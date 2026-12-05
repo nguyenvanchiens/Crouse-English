@@ -8,7 +8,6 @@ import {
   LESSON_HOW,
   REMEDY_HOW,
   REVIEW_HOW,
-  VOCAB_HOW,
   type SelfStudySession,
 } from "@/content/today";
 import { SESSIONS_PER_SPRINT, SPRINT_END, SPRINT_HOURS, SPRINT_MINUTES, SPRINT_START, WORK_SPRINTS } from "@/content/work-sprints";
@@ -113,7 +112,12 @@ export function buildToday(t: TodayInput): TodayTask[] {
     minutes: upper ? 15 : 10,
     title: dueWords > 0 ? `Ôn ${dueWords} từ đến hạn` : "Ôn từ vựng",
     why: "Từ được nhắc lại đúng lúc sắp quên thì nhớ lâu. Trang ôn đưa tối đa 15 từ mới mỗi ngày, nên thêm chủ đề không làm ngợp.",
-    steps: VOCAB_HOW,
+    steps: [
+      "Mở trang Ôn từ vựng, bấm Bắt đầu ôn.",
+      "Nhìn từ, tự nói nghĩa và đặt nhanh một câu trong đầu rồi mới bấm Xem nghĩa.",
+      "Bấm nghe phát âm, đọc to theo một lần.",
+      "Chấm thật lòng: không nhớ chắc thì bấm Chưa nhớ, từ đó sẽ quay lại ngày mai.",
+    ],
     links: [{ href: "/on-tap-tu-vung", label: "Mở Ôn từ vựng" }],
     done: vocabDone || manual("vocab"),
     auto: vocabDone,
