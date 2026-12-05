@@ -14,7 +14,7 @@
 const VERSION = "v1";
 const PAGES = `ce-pages-${VERSION}`;
 const ASSETS = `ce-assets-${VERSION}`;
-const PRECACHE = ["/", "/offline", "/hom-nay", "/tong-quan", "/lich-hoc", "/lo-trinh-cua-toi", "/on-tap-tu-vung", "/on-lai", "/manifest.webmanifest", "/icons/icon-192.png"];
+const PRECACHE = ["/", "/offline", "/hom-nay", "/tong-quan", "/cach-hoc", "/lich-hoc", "/lo-trinh-cua-toi", "/on-tap-tu-vung", "/on-lai", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

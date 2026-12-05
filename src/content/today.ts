@@ -17,6 +17,14 @@ export const LESSON_HOW: string[] = [
   "Thực hành: viết bài theo đề, xem bài mẫu, tự chấm theo các tiêu chí. Muốn chắc hơn thì nhờ AI sửa bài và giải thích lỗi.",
 ];
 
+/** How to review the day's vocabulary cards. */
+export const VOCAB_HOW: string[] = [
+  "Mở trang Ôn từ vựng, bấm Bắt đầu ôn.",
+  "Nhìn từ, tự nói nghĩa và đặt nhanh một câu trong đầu rồi mới bấm Xem nghĩa.",
+  "Bấm nghe phát âm, đọc to theo một lần.",
+  "Chấm thật lòng: không nhớ chắc thì bấm Chưa nhớ, từ đó sẽ quay lại ngày mai.",
+];
+
 export const REVIEW_HOW: string[] = [
   "Làm bài ôn tập không mở lại bài giảng, như đi thi.",
   "Câu nào sai thì mở lại đúng bài đó trong chương, đọc lại phần bài giảng liên quan.",
