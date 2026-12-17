@@ -15,6 +15,9 @@ import {
   applyStudyTime,
   applyToggleTopic,
   applyBuyReward,
+  applyFarmEarn,
+  applyFarmSpend,
+  applyFarmWelcome,
   applyEquipReward,
   applyAddCustomWord,
   applyRemoveCustomWord,
@@ -108,6 +111,25 @@ export const progress = {
   },
   toggleTopic(key: string) {
     write(applyToggleTopic(read(), key));
+  },
+  /** Spends points at the farm; false (and nothing spent) when the balance is too low. */
+  farmSpend(amount: number): boolean {
+    const state = read();
+    const next = applyFarmSpend(state, amount, new Date());
+    if (next === state) return false;
+    write(next);
+    return true;
+  },
+  /** Pays a farm order; returns the points paid after the daily cap. */
+  farmEarn(amount: number): number {
+    const { state, paid } = applyFarmEarn(read(), amount, new Date());
+    if (paid) write(state);
+    return paid;
+  },
+  farmWelcome(amount: number) {
+    const state = read();
+    const next = applyFarmWelcome(state, amount, new Date());
+    if (next !== state) write(next);
   },
   buyReward(reward: Reward) {
     write(applyBuyReward(read(), reward, new Date()));

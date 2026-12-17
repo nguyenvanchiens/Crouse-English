@@ -1,0 +1,143 @@
+/**
+ * Nông trại Từ Vựng: the farm the learner builds with the points earned by studying. Crops and animals carry
+ * their English names (tap to hear), orders arrive as short English messages to read, and watering a crop
+ * asks one word of the learner's level. Prices are set against the earning rate (a lesson brings about
+ * 25–45 points): a plot of the cheapest crop costs a few points, an animal about a lesson or three.
+ */
+
+export interface FarmItem {
+  id: string;
+  /** English, singular and plural, as an order counts them ("two eggs", "three bundles of wheat") */
+  en: string;
+  plural: string;
+  /** Vietnamese with its classifier, as an order's translation counts them ("2 quả trứng") */
+  vi: string;
+  emoji: string;
+  /** points an order pays for one */
+  value: number;
+}
+
+export interface Crop {
+  id: string;
+  /** the item a harvest puts in the barn */
+  item: string;
+  /** the plant's name, shown on the seed packet */
+  en: string;
+  vi: string;
+  emoji: string;
+  seedCost: number;
+  growMinutes: number;
+  /** items one harvest gives */
+  yield: number;
+  /** farm XP for one harvest */
+  xp: number;
+  unlock: number;
+}
+
+export interface Animal {
+  id: string;
+  en: string;
+  vi: string;
+  emoji: string;
+  cost: number;
+  /** the crop item it eats, one per meal */
+  eats: string;
+  /** the item it gives after each meal */
+  gives: string;
+  produceMinutes: number;
+  xp: number;
+  unlock: number;
+}
+
+export interface Decor {
+  id: string;
+  en: string;
+  vi: string;
+  emoji: string;
+  cost: number;
+  unlock: number;
+}
+
+export const ITEMS: Record<string, FarmItem> = {
+  wheat: { id: "wheat", en: "bundle of wheat", plural: "bundles of wheat", vi: "bó lúa mì", emoji: "🌾", value: 3 },
+  carrot: { id: "carrot", en: "carrot", plural: "carrots", vi: "củ cà rốt", emoji: "🥕", value: 6 },
+  corn: { id: "corn", en: "ear of corn", plural: "ears of corn", vi: "bắp ngô", emoji: "🌽", value: 9 },
+  tomato: { id: "tomato", en: "tomato", plural: "tomatoes", vi: "quả cà chua", emoji: "🍅", value: 12 },
+  potato: { id: "potato", en: "potato", plural: "potatoes", vi: "củ khoai tây", emoji: "🥔", value: 16 },
+  sunflower: { id: "sunflower", en: "sunflower", plural: "sunflowers", vi: "bông hướng dương", emoji: "🌻", value: 20 },
+  strawberry: { id: "strawberry", en: "box of strawberries", plural: "boxes of strawberries", vi: "hộp dâu tây", emoji: "🍓", value: 24 },
+  pumpkin: { id: "pumpkin", en: "pumpkin", plural: "pumpkins", vi: "quả bí ngô", emoji: "🎃", value: 34 },
+  egg: { id: "egg", en: "egg", plural: "eggs", vi: "quả trứng", emoji: "🥚", value: 8 },
+  wool: { id: "wool", en: "ball of wool", plural: "balls of wool", vi: "cuộn len", emoji: "🧶", value: 15 },
+  milk: { id: "milk", en: "bottle of milk", plural: "bottles of milk", vi: "chai sữa", emoji: "🥛", value: 22 },
+  honey: { id: "honey", en: "jar of honey", plural: "jars of honey", vi: "hũ mật ong", emoji: "🍯", value: 32 },
+};
+
+export const CROPS: Crop[] = [
+  { id: "wheat", item: "wheat", en: "wheat", vi: "lúa mì", emoji: "🌾", seedCost: 1, growMinutes: 2, yield: 2, xp: 1, unlock: 1 },
+  { id: "carrot", item: "carrot", en: "carrot", vi: "cà rốt", emoji: "🥕", seedCost: 3, growMinutes: 10, yield: 2, xp: 2, unlock: 1 },
+  { id: "corn", item: "corn", en: "corn", vi: "ngô", emoji: "🌽", seedCost: 5, growMinutes: 30, yield: 2, xp: 3, unlock: 2 },
+  { id: "tomato", item: "tomato", en: "tomato", vi: "cà chua", emoji: "🍅", seedCost: 7, growMinutes: 60, yield: 2, xp: 5, unlock: 3 },
+  { id: "potato", item: "potato", en: "potato", vi: "khoai tây", emoji: "🥔", seedCost: 9, growMinutes: 120, yield: 2, xp: 7, unlock: 4 },
+  { id: "sunflower", item: "sunflower", en: "sunflower", vi: "hướng dương", emoji: "🌻", seedCost: 11, growMinutes: 180, yield: 2, xp: 9, unlock: 5 },
+  { id: "strawberry", item: "strawberry", en: "strawberry", vi: "dâu tây", emoji: "🍓", seedCost: 14, growMinutes: 240, yield: 2, xp: 11, unlock: 6 },
+  { id: "pumpkin", item: "pumpkin", en: "pumpkin", vi: "bí ngô", emoji: "🎃", seedCost: 20, growMinutes: 480, yield: 2, xp: 16, unlock: 7 },
+];
+
+export const ANIMALS: Animal[] = [
+  { id: "chicken", en: "chicken", vi: "gà", emoji: "🐔", cost: 30, eats: "wheat", gives: "egg", produceMinutes: 20, xp: 2, unlock: 2 },
+  { id: "sheep", en: "sheep", vi: "cừu", emoji: "🐑", cost: 70, eats: "carrot", gives: "wool", produceMinutes: 60, xp: 4, unlock: 3 },
+  { id: "cow", en: "cow", vi: "bò", emoji: "🐄", cost: 110, eats: "corn", gives: "milk", produceMinutes: 120, xp: 6, unlock: 4 },
+  { id: "bee", en: "bee", vi: "ong", emoji: "🐝", cost: 150, eats: "sunflower", gives: "honey", produceMinutes: 180, xp: 8, unlock: 6 },
+];
+
+export const DECOR: Decor[] = [
+  { id: "tree", en: "tree", vi: "cây xanh", emoji: "🌳", cost: 15, unlock: 1 },
+  { id: "flowers", en: "flowers", vi: "khóm hoa", emoji: "🌷", cost: 20, unlock: 1 },
+  { id: "scarecrow", en: "scarecrow", vi: "bù nhìn", emoji: "🧑‍🌾", cost: 40, unlock: 2 },
+  { id: "dog", en: "dog", vi: "chú chó giữ nhà", emoji: "🐕", cost: 60, unlock: 3 },
+  { id: "windmill", en: "windmill", vi: "cối xay gió", emoji: "🌬️", cost: 90, unlock: 4 },
+  { id: "pond", en: "pond", vi: "ao cá", emoji: "🐟", cost: 120, unlock: 5 },
+  { id: "house", en: "farmhouse", vi: "nhà gỗ", emoji: "🏡", cost: 200, unlock: 6 },
+  { id: "rainbow", en: "rainbow", vi: "cầu vồng", emoji: "🌈", cost: 300, unlock: 8 },
+];
+
+/** total XP to reach each farm level: index 0 is level 1 */
+export const LEVEL_XP = [0, 20, 60, 130, 230, 370, 560, 800, 1100, 1500];
+
+/** plots at the start, and the price of each extra row of three */
+export const START_PLOTS = 6;
+export const PLOT_ROW = 3;
+export const PLOT_PRICES = [40, 80, 150, 250];
+/** animal pens at the start, and the price of each extra pair */
+export const START_PENS = 2;
+export const PEN_PAIR = 2;
+export const PEN_PRICES = [60, 120, 220];
+
+/** orders on the board at once, and how long a new one takes to arrive after one is sent or turned down */
+export const ORDER_SLOTS = 3;
+export const ORDER_WAIT_MINUTES = 10;
+/** an order pays its goods' value times this, so filling orders pays a little more than the seeds cost */
+export const ORDER_BONUS = 1.15;
+/** a watered crop is ready this much sooner (share of its whole growing time) */
+export const WATER_SPEEDUP = 0.4;
+/** the welcome gift on the first visit */
+export const WELCOME_POINTS = 20;
+
+/** Order messages: {items} is the English list in `en`, the Vietnamese list in `vi`. */
+export const ORDER_TEMPLATES: { from: string; en: string; vi: string }[] = [
+  { from: "Lan", en: "Hi! Could you send me {items}, please?", vi: "Chào bạn! Bạn gửi giúp mình {items} nhé?" },
+  { from: "Minh", en: "I'm baking a cake for my team. I need {items}.", vi: "Mình đang nướng bánh cho cả nhóm. Mình cần {items}." },
+  { from: "Sunny Café", en: "Our café is running low. We'd like {items} by today.", vi: "Quán cà phê của chúng tôi sắp hết hàng. Chúng tôi muốn có {items} trong hôm nay." },
+  { from: "Mrs. Hoa", en: "My kids love fresh food. Can I order {items}?", vi: "Bọn trẻ nhà tôi rất thích đồ tươi. Tôi đặt {items} được không?" },
+  { from: "Tuấn", en: "We're having a picnic this weekend. Please bring {items}.", vi: "Cuối tuần này chúng tôi đi dã ngoại. Mang giúp {items} nhé." },
+  { from: "Green Kitchen", en: "The restaurant needs {items} for tonight's menu.", vi: "Nhà hàng cần {items} cho thực đơn tối nay." },
+  { from: "David", en: "I'm cooking dinner for my parents. Have you got {items}?", vi: "Tôi đang nấu bữa tối cho bố mẹ. Bạn có {items} không?" },
+  { from: "Mai", en: "Our office party is on Friday. We still need {items}.", vi: "Thứ Sáu này công ty mình liên hoan. Bọn mình vẫn cần {items}." },
+];
+
+export const NUMBERS_EN = ["zero", "one", "two", "three", "four", "five", "six"];
+
+export const cropById = (id: string) => CROPS.find((c) => c.id === id);
+export const animalById = (id: string) => ANIMALS.find((a) => a.id === id);
+export const decorById = (id: string) => DECOR.find((d) => d.id === id);

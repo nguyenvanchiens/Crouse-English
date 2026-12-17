@@ -4,6 +4,7 @@ import { isLevel } from "./course-utils";
 import {
   POINTS,
   award,
+  awardFarm,
   awardGame,
   awardVocab,
   buy,
@@ -12,6 +13,7 @@ import {
   equip,
   parsePoints,
   parseRewards,
+  spend,
   type PointsState,
   type Reward,
   type RewardKind,
@@ -409,6 +411,24 @@ export function applyReviewWord(state: ProgressState, key: string, remembered: b
 export function applyGameRound(state: ProgressState, xp: number, now: Date): ProgressState {
   const next = recordActivity(state, now);
   return { ...next, points: awardGame(next.points, xp, todayKey(now), now).points };
+}
+
+/** Points spent at the farm; unchanged when the balance is too low. Not study, so the streak is left alone. */
+export function applyFarmSpend(state: ProgressState, amount: number, now: Date): ProgressState {
+  const points = spend(state.points, amount, "Chi tiêu ở nông trại", now);
+  return points === state.points ? state : { ...state, points };
+}
+
+/** A delivered farm order's pay, capped a day; returns the points actually paid. */
+export function applyFarmEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
+  const { points, paid } = awardFarm(state.points, amount, todayKey(now), now);
+  return { state: paid ? { ...state, points } : state, paid };
+}
+
+/** The farm's one-off welcome gift. */
+export function applyFarmWelcome(state: ProgressState, amount: number, now: Date): ProgressState {
+  const points = award(state.points, "farm:welcome", amount, "Quà khai trương nông trại", now);
+  return points === state.points ? state : { ...state, points };
 }
 
 export function applyBuyReward(state: ProgressState, reward: Reward, now: Date): ProgressState {

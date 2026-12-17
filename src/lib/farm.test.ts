@@ -1,0 +1,202 @@
+import { describe, expect, it } from "vitest";
+import { LEVEL_XP, ORDER_SLOTS, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById } from "@/content/farm";
+import {
+  addDecor,
+  addPens,
+  addPlots,
+  canDeliver,
+  canFeed,
+  canPlant,
+  collect,
+  deliver,
+  discardOrder,
+  emptyFarm,
+  feed,
+  growth,
+  harvest,
+  levelOf,
+  levelProgress,
+  makeOrder,
+  nextPenPrice,
+  nextPlotPrice,
+  orderText,
+  orderableItems,
+  parseFarm,
+  penStage,
+  placeAnimal,
+  plant,
+  plotStage,
+  refreshOrders,
+  water,
+  waterMissed,
+  type FarmState,
+} from "./farm";
+import { POINTS, awardFarm, emptyPoints, spend } from "./points";
+
+const MIN = 60_000;
+const T = Date.UTC(2026, 11, 17, 8);
+/** a fixed random source cycling through the given values */
+const rngOf = (...xs: number[]) => {
+  let i = 0;
+  return () => xs[i++ % xs.length];
+};
+const atLevel = (level: number): FarmState => ({ ...emptyFarm(), xp: LEVEL_XP[level - 1] });
+
+describe("levels", () => {
+  it("counts levels from the XP thresholds", () => {
+    expect(levelOf(0)).toBe(1);
+    expect(levelOf(LEVEL_XP[1] - 1)).toBe(1);
+    expect(levelOf(LEVEL_XP[1])).toBe(2);
+    expect(levelOf(999_999)).toBe(LEVEL_XP.length);
+  });
+  it("gives the XP inside the level, and 0 needed at the top", () => {
+    expect(levelProgress(LEVEL_XP[1] + 5)).toEqual({ level: 2, into: 5, need: LEVEL_XP[2] - LEVEL_XP[1] });
+    expect(levelProgress(999_999).need).toBe(0);
+  });
+});
+
+describe("crops", () => {
+  it("plants, grows and harvests into the barn with XP", () => {
+    const carrot = cropById("carrot")!;
+    let f = plant(emptyFarm(), 0, "carrot", T);
+    expect(plotStage(f.plots[0], T)).toBe("growing");
+    expect(growth(f.plots[0], T + (carrot.growMinutes * MIN) / 2)).toBeCloseTo(0.5);
+    expect(harvest(f, 0, T + MIN)).toBeNull();
+    const done = harvest(f, 0, T + carrot.growMinutes * MIN)!;
+    f = done.farm;
+    expect(f.barn.carrot).toBe(carrot.yield);
+    expect(f.xp).toBe(carrot.xp);
+    expect(plotStage(f.plots[0], T)).toBe("empty");
+  });
+  it("refuses a locked crop or a taken plot", () => {
+    expect(canPlant(emptyFarm(), 0, "pumpkin")).toBe(false);
+    const f = plant(emptyFarm(), 0, "wheat", T);
+    expect(canPlant(f, 0, "carrot")).toBe(false);
+    expect(plant(f, 0, "carrot", T)).toBe(f);
+    expect(canPlant(atLevel(cropById("pumpkin")!.unlock), 0, "pumpkin")).toBe(true);
+  });
+  it("watering once brings the harvest forward; a missed question only uses the watering up", () => {
+    const tomato = cropById("tomato")!;
+    const f = plant(atLevel(tomato.unlock), 0, "tomato", T);
+    const w = water(f, 0, T);
+    expect(w.plots[0].readyAt).toBeLessThan(f.plots[0].readyAt);
+    expect(w.plots[0].watered).toBe(true);
+    expect(water(w, 0, T)).toBe(w);
+    const m = waterMissed(f, 0, T);
+    expect(m.plots[0].readyAt).toBe(f.plots[0].readyAt);
+    expect(water(m, 0, T)).toBe(m);
+  });
+  it("watering never moves the harvest into the past", () => {
+    const f = plant(emptyFarm(), 0, "wheat", T);
+    const late = T + 2 * MIN - 1000;
+    expect(water(f, 0, late).plots[0].readyAt).toBe(late);
+  });
+});
+
+describe("animals", () => {
+  it("eats one of its crop, then gives its product once", () => {
+    let f: FarmState = { ...atLevel(2), barn: { wheat: 1 } };
+    f = placeAnimal(f, 0, "chicken");
+    expect(penStage(f.pens[0], T)).toBe("hungry");
+    f = feed(f, 0, T);
+    expect(f.barn.wheat).toBe(0);
+    expect(penStage(f.pens[0], T)).toBe("producing");
+    expect(collect(f, 0, T)).toBeNull();
+    const got = collect(f, 0, T + 20 * MIN)!;
+    expect(got.farm.barn.egg).toBe(1);
+    expect(penStage(got.farm.pens[0], T)).toBe("hungry");
+    expect(canFeed(got.farm, 0, T)).toBe(false);
+  });
+  it("needs its level and an empty pen", () => {
+    expect(placeAnimal(emptyFarm(), 0, "chicken").pens[0].animal).toBeNull();
+    const f = placeAnimal(atLevel(2), 0, "chicken");
+    expect(placeAnimal(f, 0, "chicken")).toBe(f);
+  });
+});
+
+describe("land and decorations", () => {
+  it("adds rows of plots and pairs of pens at rising prices, then stops", () => {
+    let f = emptyFarm();
+    expect(nextPlotPrice(f)).toBe(PLOT_PRICES[0]);
+    for (let i = 0; i < PLOT_PRICES.length; i++) f = addPlots(f);
+    expect(f.plots.length).toBe(START_PLOTS + PLOT_PRICES.length * PLOT_ROW);
+    expect(nextPlotPrice(f)).toBeNull();
+    expect(addPlots(f)).toBe(f);
+    expect(addPens(emptyFarm()).pens.length).toBe(START_PENS + 2);
+    expect(nextPenPrice(addPens(addPens(addPens(emptyFarm()))))).toBeNull();
+  });
+  it("buys each decoration once, from its level", () => {
+    const f = addDecor(emptyFarm(), "tree");
+    expect(f.decor).toEqual(["tree"]);
+    expect(addDecor(f, "tree")).toBe(f);
+    expect(addDecor(emptyFarm(), "rainbow").decor).toEqual([]);
+  });
+});
+
+describe("orders", () => {
+  it("asks only for unlocked crops and the products of animals kept", () => {
+    expect(orderableItems(emptyFarm()).sort()).toEqual(["carrot", "wheat"]);
+    const f = placeAnimal(atLevel(2), 0, "chicken");
+    expect(orderableItems(f)).toContain("egg");
+    expect(orderableItems(f)).not.toContain("milk");
+  });
+  it("fills empty slots once their wait is over", () => {
+    const f = refreshOrders(emptyFarm(), T, rngOf(0.3, 0.7, 0.1));
+    expect(f.slots.filter((s) => s.order)).toHaveLength(ORDER_SLOTS);
+    expect(new Set(f.slots.map((s) => s.order!.id)).size).toBe(ORDER_SLOTS);
+    const after = discardOrder(f, 0, T);
+    expect(after.slots[0].order).toBeNull();
+    expect(refreshOrders(after, T, rngOf(0.5))).toBe(after);
+    expect(refreshOrders(after, T + 10 * MIN, rngOf(0.5)).slots[0].order).not.toBeNull();
+  });
+  it("pays a little more than the goods are worth, and takes them from the barn", () => {
+    const order = makeOrder(emptyFarm(), rngOf(0.99, 0, 0.99, 0.5));
+    const f: FarmState = { ...emptyFarm(), slots: [{ order, arrivesAt: 0 }, ...emptyFarm().slots.slice(1)], barn: { wheat: 9, carrot: 9 } };
+    expect(canDeliver(f, 0)).toBe(true);
+    const r = deliver(f, 0, T)!;
+    expect(r.coins).toBe(order.coins);
+    expect(r.farm.slots[0].order).toBeNull();
+    for (const l of order.lines) expect(r.farm.barn[l.item]).toBe(9 - l.qty);
+    expect(deliver({ ...f, barn: {} }, 0, T)).toBeNull();
+  });
+  it("writes the order in English and Vietnamese, with counted plurals", () => {
+    const text = orderText({ id: "o1", template: 0, lines: [{ item: "egg", qty: 2 }, { item: "wheat", qty: 1 }, { item: "carrot", qty: 3 }], coins: 30, xp: 10 });
+    expect(text.en).toBe("Hi! Could you send me two eggs, one bundle of wheat and three carrots, please?");
+    expect(text.vi).toBe("Chào bạn! Bạn gửi giúp mình 2 quả trứng, 1 bó lúa mì và 3 củ cà rốt nhé?");
+  });
+});
+
+describe("parseFarm", () => {
+  it("keeps a valid farm and drops what is not", () => {
+    const f = plant(addPlots(atLevel(3)), 4, "corn", T);
+    expect(parseFarm(JSON.stringify(f))).toEqual(f);
+    const bad = { ...f, plots: [{ crop: "banana" }, ...f.plots.slice(1, 7)], barn: { egg: 2, gold: 5 }, decor: ["tree", "castle"] };
+    const back = parseFarm(JSON.stringify(bad));
+    expect(back.plots[0].crop).toBeNull();
+    // a half row is cut back to whole rows
+    expect(back.plots).toHaveLength(START_PLOTS);
+    expect(back.barn).toEqual({ egg: 2 });
+    expect(parseFarm("not json")).toEqual(emptyFarm());
+    expect(parseFarm(null)).toEqual(emptyFarm());
+  });
+});
+
+describe("farm points", () => {
+  const now = new Date(T);
+  it("spends only what the balance holds, merging the day's spending into one log line", () => {
+    const p = { ...emptyPoints(), earned: 10 };
+    expect(spend(p, 11, "x", now)).toBe(p);
+    const a = spend(spend(p, 3, "Chi tiêu ở nông trại", now), 4, "Chi tiêu ở nông trại", now);
+    expect(a.spent).toBe(7);
+    expect(a.log).toHaveLength(1);
+    expect(a.log[0].amount).toBe(-7);
+  });
+  it("pays farm orders up to the daily cap", () => {
+    const day = "2026-12-17";
+    const first = awardFarm(emptyPoints(), POINTS.farmDailyCap - 10, day, now);
+    const second = awardFarm(first.points, 30, day, now);
+    expect(second.paid).toBe(10);
+    expect(awardFarm(second.points, 5, day, now).paid).toBe(0);
+    expect(awardFarm(second.points, 5, "2026-12-18", now).paid).toBe(5);
+  });
+});

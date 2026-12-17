@@ -21,6 +21,8 @@ export const POINTS = {
   vocabDailyCap: 20,
   /** points a day from the games (/tro-choi), so play tops up study instead of replacing it */
   gameDailyCap: 40,
+  /** points a day from the farm's orders (/tro-choi/nong-trai), for the same reason */
+  farmDailyCap: 40,
   /** first placement test */
   placement: 10,
   /** streak milestones in days */
@@ -40,6 +42,8 @@ export interface PointsState {
   vocabToday: { day: string; n: number };
   /** points earned from the games today (for the daily cap) */
   gameToday: { day: string; n: number };
+  /** points earned from farm orders today (for the daily cap) */
+  farmToday: { day: string; n: number };
 }
 
 export interface RewardsState {
@@ -55,7 +59,7 @@ export const MAX_FREEZES = 3;
 const LOG_SIZE = 50;
 
 export function emptyPoints(): PointsState {
-  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 } };
+  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 } };
 }
 
 export function emptyRewards(): RewardsState {
@@ -86,6 +90,29 @@ export function awardGame(p: PointsState, xp: number, today: string, now: Date):
       ? [{ ...head, amount: head.amount + paid, at: now.toISOString() }, ...rest]
       : addLog(p, paid, reason, now);
   return { points: { ...p, earned: p.earned + paid, log, gameToday: { day: today, n: n + paid } }, paid };
+}
+
+/** Adds a log line, or adds to the newest one when it has the same reason and day (frequent small amounts). */
+function mergeLog(p: PointsState, amount: number, reason: string, now: Date): PointEntry[] {
+  const [head, ...rest] = p.log;
+  return head && head.reason === reason && head.at.slice(0, 10) === now.toISOString().slice(0, 10)
+    ? [{ ...head, amount: head.amount + amount, at: now.toISOString() }, ...rest]
+    : addLog(p, amount, reason, now);
+}
+
+/** Spends points on something other than the rewards shop; unchanged when the balance is too low. */
+export function spend(p: PointsState, amount: number, reason: string, now: Date): PointsState {
+  const n = Math.floor(amount);
+  if (n <= 0 || balance(p) < n) return p;
+  return { ...p, spent: p.spent + n, log: mergeLog(p, -n, reason, now) };
+}
+
+/** A farm order's pay as points, up to POINTS.farmDailyCap a day; returns the points actually paid too. */
+export function awardFarm(p: PointsState, amount: number, today: string, now: Date): { points: PointsState; paid: number } {
+  const n = p.farmToday.day === today ? p.farmToday.n : 0;
+  const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.farmDailyCap - n));
+  if (paid === 0) return { points: p, paid };
+  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Giao đơn hàng ở nông trại", now), farmToday: { day: today, n: n + paid } }, paid };
 }
 
 /** One point per remembered word, at most POINTS.vocabDailyCap a day. */
@@ -146,6 +173,7 @@ export function parsePoints(v: unknown): PointsState {
   if (!isRecord(v)) return emptyPoints();
   const vt = isRecord(v.vocabToday) ? v.vocabToday : {};
   const gt = isRecord(v.gameToday) ? v.gameToday : {};
+  const ft = isRecord(v.farmToday) ? v.farmToday : {};
   return {
     earned: nonNeg(v.earned),
     spent: Math.min(nonNeg(v.spent), nonNeg(v.earned)),
@@ -157,6 +185,7 @@ export function parsePoints(v: unknown): PointsState {
       : [],
     vocabToday: { day: typeof vt.day === "string" ? vt.day : "", n: nonNeg(vt.n) },
     gameToday: { day: typeof gt.day === "string" ? gt.day : "", n: nonNeg(gt.n) },
+    farmToday: { day: typeof ft.day === "string" ? ft.day : "", n: nonNeg(ft.n) },
   };
 }
 

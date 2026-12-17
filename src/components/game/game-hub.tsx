@@ -51,6 +51,21 @@ export function GameHub({ paths }: { paths: Record<string, Pick<PathUnit, "slug"
         )}
       </header>
 
+      <Link
+        href="/tro-choi/nong-trai"
+        className="group flex flex-col gap-4 rounded-[1.5rem] border-[2.5px] border-ink bg-gradient-to-b from-sky-deep to-[#bfe39a] p-6 shadow-[0_6px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:p-8"
+      >
+        <span className="text-5xl tracking-tight" aria-hidden>🌾🐔🥕</span>
+        <span className="flex-1">
+          <span className="block font-display text-3xl font-extrabold">Nông trại Từ Vựng</span>
+          <span className="mt-1 block max-w-2xl">Dùng xu kiếm được khi học để trồng cây, nuôi gà, bò, cừu, rồi đọc đơn hàng tiếng Anh để giao hàng và mở rộng nông trại.</span>
+        </span>
+        <span className="btn btn-primary self-start sm:self-center">
+          Vào nông trại
+          <ArrowRight className="size-5" aria-hidden />
+        </span>
+      </Link>
+
       <nav aria-label="Chọn cấp độ">
         <p className="font-semibold">Cấp độ</p>
         <ul className="mt-2 flex flex-wrap gap-2">
