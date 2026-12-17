@@ -526,26 +526,6 @@ const DIGITS: Record<string, string[]> = {
   "!": ["010", "010", "010", "000", "010"],
 };
 
-/**
- * A floating label ("+2" with a wheat icon, "+3XP"): pixel glyphs with an ink outline, centred on x, with
- * an optional icon after the text.
- */
-export function drawLabel(ctx: CanvasRenderingContext2D, x: number, y: number, text: string, color: string, icon?: HTMLCanvasElement) {
-  const tw = text.length * 4 - 1;
-  const w = tw + (icon ? icon.width + 1 : 0);
-  const left = Math.round(x - w / 2);
-  for (const [ox, oy] of [
-    [-1, 0],
-    [1, 0],
-    [0, -1],
-    [0, 1],
-    [1, 1],
-  ])
-    drawDigits(ctx, left + ox, y + oy, text, INK);
-  drawDigits(ctx, left, y, text, color);
-  if (icon) ctx.drawImage(icon, left + tw + 1, Math.round(y + 2.5 - icon.height / 2));
-}
-
 /** a coin, for floating labels */
 export function coinIcon(): HTMLCanvasElement {
   return makeSprite([".yy.", "yfYy", "yfYy", ".yy."], { ...BASE, y: "#ffd23f", f: "#fff3b0", Y: "#c9a23c" });

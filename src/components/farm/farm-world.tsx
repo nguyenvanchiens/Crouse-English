@@ -98,8 +98,9 @@ interface View { cssW: number; cssH: number; dpr: number }
  * The zoom for a scene, in whole device pixels so the pixel art stays crisp: on the farm, just enough for the
  * map to fill the view (the camera follows the farmer over the rest); in the barn, as big as the room fits.
  */
-function zoomFor(inBarn: boolean, v: View): number {
-  if (inBarn) return Math.max(2, Math.min(4, Math.floor(Math.min(v.cssW / ROOM.w, v.cssH / ROOM.h) * v.dpr) / v.dpr));
+function zoomFor(inBarn: boolean, v: View, covered = 0): number {
+  // the room fits in what the display and the bar leave uncovered
+  if (inBarn) return Math.max(2, Math.min(4, Math.floor(Math.min(v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr) / v.dpr));
   return Math.max(2, Math.ceil(Math.max(v.cssW / WORLD_W, v.cssH / WORLD_H) * v.dpr - 0.01) / v.dpr);
 }
 /** a customer on the map, for the order with this id */
@@ -270,7 +271,7 @@ export function FarmWorld({
     // ---- what happened, where: bits flying off it and a label floating up
     const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
     const stopFx = onFx((e: FxEvent) => {
-      const zoom = zoomFor(sceneRef.current === "barn", view);
+      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom);
       let x: number;
       let y: number;
       const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
@@ -318,7 +319,7 @@ export function FarmWorld({
       }
       const inBarn = sceneRef.current === "barn";
       const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
-      const zoom = zoomFor(inBarn, view);
+      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
       const p = player.current;
@@ -856,7 +857,7 @@ export function FarmWorld({
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const zoom = zoomFor(sceneRef.current === "barn", view);
+    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom);
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 
@@ -956,9 +957,11 @@ export function FarmWorld({
             </p>
           )}
           {inBarn ? (
+            near?.kind !== "door" && (
             <button type="button" onClick={() => moveTo("farm")} className="flex min-h-10 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
               <DoorOpen className="size-4" aria-hidden /> Ra ngoài
             </button>
+            )
           ) : (
             <span className="hidden items-center gap-1 rounded-full border-2 border-ink/20 px-2 py-0.5 text-xs font-bold sm:flex" title={`${weather.vi}, ${phase.vi}`}>
               <span aria-hidden>{weather.emoji}</span>

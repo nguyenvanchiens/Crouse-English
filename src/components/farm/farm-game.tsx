@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Coins, LayoutGrid, Map as MapIcon, Warehouse } from "lucide-react";
 import {
   ANIMALS,
@@ -217,6 +217,19 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       toast(`✅ Xong nhiệm vụ: ${QUEST_TEXT[kind].say(done[0].goal)}. Mở Nhiệm vụ để nhận thưởng!`);
     }
   };
+
+  // back on the farm: what grew and what can be done while the learner was away, said once a visit
+  const greeted = useRef(false);
+  useEffect(() => {
+    if (!ready || greeted.current || !farm.welcomed) return;
+    greeted.current = true;
+    const at = clock();
+    const ripe = farm.plots.filter((p) => plotStage(p, at) === "ready").length;
+    const goods = farm.pens.filter((p) => penStage(p, at) === "ready").length;
+    const orders = farm.slots.filter((_, i) => canDeliver(farm, i)).length;
+    const news = [ripe && `🌾 ${ripe} ô đã chín`, goods && `🧺 ${goods} sản phẩm chờ thu`, orders && `📦 ${orders} đơn giao được`].filter(Boolean);
+    if (news.length) window.setTimeout(() => toast(`Chào mừng trở lại! ${news.join(" · ")}`), 900);
+  }, [ready, farm, toast]);
 
   // the welcome gift, once
   useEffect(() => {
@@ -798,7 +811,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             <strong>Đơn hàng:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại,
             để nông trại là phần thưởng thêm chứ không thay việc học.
           </p>
-          <p><strong>Lên cấp:</strong> thu hoạch, thu sản phẩm và giao đơn đều cho XP. Cấp cao mở khóa cây, con và đồ trang trí mới.</p>
+          <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
+          <p><strong>Nhiệm vụ hằng ngày:</strong> mỗi ngày 3 việc, luôn có một việc luyện tiếng Anh. Xong cả 3 thì mở rương và giữ chuỗi ngày.</p>
+          <p><strong>Lên cấp:</strong> thu hoạch, thu sản phẩm, giao đơn, câu cá và nhiệm vụ đều cho XP. Cấp cao mở khóa cây, con và đồ trang trí mới. Đất và chuồng chưa mua có biển giá ngay trên bản đồ.</p>
         </div>
       </details>
 
