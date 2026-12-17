@@ -3,7 +3,7 @@
  * Replies come in three kinds: handing the order over (right when everything is in the barn), asking to wait
  * (right when it is not), and replies that are never right: off topic, rude or ungrammatical, each with why.
  */
-import { ANIMALS, CROPS, DECOR, ITEMS } from "./farm";
+import { ANIMALS, CROPS, DECOR, FISH, ITEMS } from "./farm";
 
 export interface TalkLine { en: string; vi: string }
 export interface WrongLine extends TalkLine { why: string }
@@ -66,12 +66,13 @@ export const NPC_CONFUSED: TalkLine[] = [
 
 /* ---- the notebook */
 
-export type WordGroup = "item" | "animal" | "decor" | "place" | "sky";
+export type WordGroup = "item" | "animal" | "fish" | "decor" | "place" | "sky";
 export interface NotebookWord { id: string; group: WordGroup; en: string; vi: string; emoji: string }
 
 export const WORD_GROUPS: { group: WordGroup; title: string; hint: string }[] = [
   { group: "item", title: "Nông sản", hint: "Thu hoạch hoặc thu từ vật nuôi để mở" },
   { group: "animal", title: "Vật nuôi", hint: "Mua con vật này để mở" },
+  { group: "fish", title: "Dưới hồ", hint: "Câu được con này ở hồ để mở" },
   { group: "place", title: "Nơi chốn", hint: "Đi tới chỗ này trên bản đồ để mở" },
   { group: "sky", title: "Thời tiết và thời gian", hint: "Gặp thời tiết hoặc buổi này để mở" },
   { group: "decor", title: "Trang trí", hint: "Mua món này ở cửa hàng để mở" },
@@ -88,6 +89,8 @@ export const PLACE_WORDS: Record<string, { en: string; vi: string; emoji: string
   shelf: { en: "shelf", vi: "cái kệ", emoji: "🗄️" },
   door: { en: "door", vi: "cửa ra vào", emoji: "🚪" },
   npc: { en: "customer", vi: "khách hàng", emoji: "🧑" },
+  lake: { en: "lake", vi: "cái hồ", emoji: "🎣" },
+  land: { en: "land for sale", vi: "đất đang bán", emoji: "🪧" },
 };
 
 export const SKY_WORDS: Record<string, { en: string; vi: string; emoji: string }> = {
@@ -111,6 +114,7 @@ export const NOTEBOOK: NotebookWord[] = [
     return { id: `item:${it.id}`, group: "item" as const, en, vi: crop ? crop.vi : it.vi.replace(/^(quả|cuộn|chai|hũ) /, ""), emoji: it.emoji };
   }),
   ...ANIMALS.map((a) => ({ id: `animal:${a.id}`, group: "animal" as const, en: a.en, vi: a.vi, emoji: a.emoji })),
+  ...FISH.map((x) => ({ id: `fish:${x.id}`, group: "fish" as const, en: x.en, vi: x.vi, emoji: x.emoji })),
   ...Object.entries(PLACE_WORDS).map(([k, w]) => ({ id: `place:${k}`, group: "place" as const, ...w })),
   ...Object.entries(SKY_WORDS).map(([k, w]) => ({ id: `sky:${k}`, group: "sky" as const, ...w })),
   ...DECOR.map((d) => ({ id: `decor:${d.id}`, group: "decor" as const, en: d.en, vi: d.vi, emoji: d.emoji })),

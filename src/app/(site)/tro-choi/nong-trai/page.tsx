@@ -26,7 +26,7 @@ export default async function FarmPage() {
     words[level] = Array.from({ length: Math.min(QUIZ_WORDS, pool.length) }, (_, i) => pool[Math.floor(i * step)]).map((w) => ({ w: w.word, m: w.meaning.trim() }));
   }
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-5">
       <FarmGame words={words} />
     </div>
   );

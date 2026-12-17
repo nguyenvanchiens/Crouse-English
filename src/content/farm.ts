@@ -156,3 +156,45 @@ export const NUMBERS_EN = ["zero", "one", "two", "three", "four", "five", "six"]
 export const cropById = (id: string) => CROPS.find((c) => c.id === id);
 export const animalById = (id: string) => ANIMALS.find((a) => a.id === id);
 export const decorById = (id: string) => DECOR.find((d) => d.id === id);
+
+/* ---- fishing at the lake: hear a word, pick it, land a fish (each kind goes into the notebook) */
+
+export interface Fish {
+  id: string;
+  en: string;
+  vi: string;
+  emoji: string;
+  /** how often it bites, against the others */
+  weight: number;
+  /** farm XP for landing one */
+  xp: number;
+}
+
+export const FISH: Fish[] = [
+  { id: "carp", en: "carp", vi: "cá chép", emoji: "🐟", weight: 30, xp: 1 },
+  { id: "catfish", en: "catfish", vi: "cá trê", emoji: "🐟", weight: 22, xp: 1 },
+  { id: "shrimp", en: "shrimp", vi: "con tôm", emoji: "🦐", weight: 20, xp: 1 },
+  { id: "boot", en: "old boot", vi: "chiếc ủng cũ", emoji: "👢", weight: 10, xp: 1 },
+  { id: "crab", en: "crab", vi: "con cua", emoji: "🦀", weight: 12, xp: 2 },
+  { id: "trout", en: "trout", vi: "cá hồi suối", emoji: "🐟", weight: 10, xp: 2 },
+  { id: "eel", en: "eel", vi: "con lươn", emoji: "🐍", weight: 8, xp: 2 },
+  { id: "goldfish", en: "goldfish", vi: "cá vàng", emoji: "🐠", weight: 5, xp: 3 },
+  { id: "pufferfish", en: "pufferfish", vi: "cá nóc", emoji: "🐡", weight: 4, xp: 3 },
+  { id: "turtle", en: "turtle", vi: "con rùa", emoji: "🐢", weight: 3, xp: 4 },
+];
+export const fishById = (id: string) => FISH.find((x) => x.id === id);
+
+/* ---- daily tasks: three a day, one of them always practice with English; all three open a chest */
+
+export type QuestKind = "plant" | "harvest" | "feed" | "deliver" | "water" | "talk" | "fish";
+export const QUEST_TEXT: Record<QuestKind, { say: (n: number) => string; emoji: string; xp: number; goals: number[]; learn: boolean }> = {
+  plant: { say: (n) => `Gieo hạt ${n} lần`, emoji: "🌱", xp: 3, goals: [3, 4], learn: false },
+  harvest: { say: (n) => `Thu hoạch ${n} lần`, emoji: "🧺", xp: 4, goals: [3, 4], learn: false },
+  feed: { say: (n) => `Cho vật nuôi ăn ${n} lần`, emoji: "🐔", xp: 4, goals: [2, 3], learn: false },
+  deliver: { say: (n) => `Giao ${n} đơn hàng`, emoji: "📦", xp: 6, goals: [1, 2], learn: false },
+  water: { say: (n) => `Tưới cây đúng ${n} từ`, emoji: "💧", xp: 5, goals: [2, 3], learn: true },
+  talk: { say: (n) => `Trả lời khách bằng tiếng Anh ${n} lần`, emoji: "💬", xp: 5, goals: [1, 2], learn: true },
+  fish: { say: (n) => `Nghe và câu được ${n} con cá`, emoji: "🎣", xp: 5, goals: [2, 3], learn: true },
+};
+/** the chest for finishing all three of a day's tasks */
+export const QUEST_CHEST = { points: 10, xp: 10 };

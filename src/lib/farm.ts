@@ -23,9 +23,12 @@ import {
   TALK_XP,
   WATER_SPEEDUP,
   LOOK_OPTIONS,
+  QUEST_TEXT,
   animalById,
+  fishById,
   cropById,
   decorById,
+  type QuestKind,
 } from "@/content/farm";
 import { notebookWord } from "@/content/farm-talk";
 import { shuffled, type Rng } from "./test-draw";
@@ -58,6 +61,9 @@ export interface OrderSlot {
   /** when an empty slot gets its next order */
   arrivesAt: number;
 }
+/** one of the day's tasks: done n of goal times; claimed once its reward is taken */
+export interface Quest { kind: QuestKind; goal: number; n: number; claimed: boolean }
+export interface QuestDay { day: string; list: Quest[]; chest: boolean }
 /** the farmer's look: an index into each of LOOK_OPTIONS' colour lists */
 export interface Look { skin: number; hair: number; shirt: number; pants: number }
 
@@ -75,6 +81,12 @@ export interface FarmState {
   look: Look;
   /** the notebook: words found on the farm, by id ("item:wheat"), with when they were found */
   words: Record<string, number>;
+  /** the day's three tasks, made on the first visit of the day */
+  quests: QuestDay | null;
+  /** days in a row with all three tasks done: the last such day, and how many */
+  streak: { day: string; n: number };
+  /** fish landed, by kind */
+  fish: Record<string, number>;
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -94,6 +106,9 @@ export function emptyFarm(): FarmState {
     made: 0,
     words: {},
     look: { skin: 0, hair: 0, shirt: 0, pants: 0 },
+    quests: null,
+    streak: { day: "", n: 0 },
+    fish: {},
   };
 }
 
@@ -377,6 +392,15 @@ function parseOrder(v: unknown): Order | null {
   };
 }
 
+function parseQuests(v: unknown): QuestDay | null {
+  if (!isRecord(v) || typeof v.day !== "string" || !Array.isArray(v.list)) return null;
+  const list = v.list
+    .filter((q): q is Record<string, unknown> => isRecord(q) && typeof q.kind === "string" && q.kind in QUEST_TEXT)
+    .map((q) => ({ kind: q.kind as QuestKind, goal: Math.max(1, nonNeg(q.goal)), n: nonNeg(q.n), claimed: q.claimed === true }))
+    .map((q) => ({ ...q, n: Math.min(q.n, q.goal) }));
+  return list.length ? { day: v.day, list, chest: v.chest === true } : null;
+}
+
 function parseLook(v: unknown): Look {
   const r = isRecord(v) ? v : {};
   const pick = (k: keyof Look) => {
@@ -418,6 +442,9 @@ export function parseFarm(raw: string | null): FarmState {
     welcomed: v.welcomed === true,
     made: nonNeg(v.made),
     look: parseLook(v.look),
+    quests: parseQuests(v.quests),
+    streak: isRecord(v.streak) && typeof v.streak.day === "string" ? { day: v.streak.day, n: nonNeg(v.streak.n) } : { day: "", n: 0 },
+    fish: isRecord(v.fish) ? Object.fromEntries(Object.entries(v.fish).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

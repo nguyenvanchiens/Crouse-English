@@ -70,6 +70,7 @@ export const ICON_ART: Record<string, string[]> = {
   // a customer's speech bubble: waiting to talk, or their order is ready to hand over
   chat: ["o.o.o"],
   ready: ["....g", "...g.", "g.g..", ".g..."],
+  heart: [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."],
 };
 
 /* ---- decorations */
@@ -203,22 +204,360 @@ export function drawGround(w: number, h: number): HTMLCanvasElement {
         ctx.fillRect(x, y, 1, 1);
       }
     }
-  // the dirt path along the buildings and down between the field and the pens
+  // darker, longer grass in the wild land round the farm (the wood on the right and the strip by the lake)
+  for (let y = 0; y < h; y += 3)
+    for (let x = 0; x < w; x += 3) {
+      if (!(x > 384 || y > 258) || hash(x + 1, y + 7) < 0.55) continue;
+      ctx.fillStyle = hash(x, y + 3) > 0.5 ? "#6fbd4f" : "#5aa83f";
+      ctx.fillRect(x, y, 1, 2);
+    }
+  // the dirt path along the buildings, down between the field and the pens, to the jetty
+  const path = (x: number, y: number, pw: number, ph: number) => {
+    ctx.fillStyle = "#cfae78";
+    ctx.fillRect(x - 1, y - 1, pw + 2, ph + 2);
+    ctx.fillStyle = "#e3c58f";
+    ctx.fillRect(x, y, pw, ph);
+  };
+  path(0, 80, w, 14);
+  path(250, 80, 14, 186);
   ctx.fillStyle = "#e3c58f";
-  ctx.fillRect(0, 80, w, 14);
-  ctx.fillRect(250, 80, 14, h - 80);
+  ctx.fillRect(250, 80, 14, 14);
   ctx.fillStyle = "#d2b07a";
   for (let x = 0; x < w; x += 7) ctx.fillRect(x + (hash(x, 1) * 5) | 0, 82 + ((hash(x, 2) * 10) | 0), 2, 1);
-  for (let y = 94; y < h; y += 7) ctx.fillRect(252 + ((hash(3, y) * 10) | 0), y, 1, 2);
-  // a few flowers in the grass
-  for (let k = 0; k < 40; k++) {
+  for (let y = 94; y < 262; y += 7) ctx.fillRect(252 + ((hash(3, y) * 10) | 0), y, 1, 2);
+  // flowers in the grass, in little clumps
+  const flowers = ["#ffffff", "#ffd23f", "#ff8fb1", "#b48cff"];
+  for (let k = 0; k < 70; k++) {
     const x = (hash(k, 9) * w) | 0;
     const y = (hash(9, k) * h) | 0;
-    if (y > 76 && y < 96) continue;
-    ctx.fillStyle = k % 3 ? "#ffffff" : "#ffd23f";
-    ctx.fillRect(x, y, 1, 1);
+    if ((y > 74 && y < 98) || (x > 244 && x < 270)) continue;
+    const col = flowers[k % 4];
+    for (let j = 0; j < 3; j++) {
+      const fx = x + (((hash(k, j) * 6) | 0) - 3);
+      const fy = y + (((hash(j, k) * 4) | 0) - 2);
+      ctx.fillStyle = "#3c9a3a";
+      ctx.fillRect(fx, fy + 1, 1, 1);
+      ctx.fillStyle = col;
+      ctx.fillRect(fx, fy, 1, 1);
+    }
   }
   return c;
+}
+
+/* ---- scenery: trees, pines, bushes, rocks and stumps, made in code (each a little different) */
+
+const sceneryCache = new Map<string, HTMLCanvasElement>();
+
+/** fills a shape given by a test, shaded from the top left, with an ink outline */
+function blob(w: number, h: number, inside: (x: number, y: number) => boolean, shade: (x: number, y: number) => string): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d")!;
+  const at = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && inside(x, y);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (at(x, y)) {
+        ctx.fillStyle = shade(x, y);
+        ctx.fillRect(x, y, 1, 1);
+      } else if (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1)) {
+        ctx.fillStyle = INK;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  return c;
+}
+
+/** A piece of scenery, drawn with its foot at the bottom middle of the canvas. */
+export function sceneryArt(kind: "tree" | "pine" | "bush" | "rock" | "stump", seed: number): HTMLCanvasElement {
+  const key = `${kind}:${seed}`;
+  const hit = sceneryCache.get(key);
+  if (hit) return hit;
+  let c: HTMLCanvasElement;
+  const n = (x: number, y: number) => hash(x + seed * 13, y + seed * 7);
+  if (kind === "tree" || kind === "pine") {
+    const w = kind === "tree" ? 28 : 22;
+    const h = kind === "tree" ? 34 : 38;
+    c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d")!;
+    // the trunk
+    const tx = Math.floor(w / 2) - 2;
+    px(ctx, INK, tx - 1, h - 13, 6, 13);
+    px(ctx, "#8a5a32", tx, h - 12, 4, 12);
+    px(ctx, "#6b4426", tx + 3, h - 12, 1, 12);
+    px(ctx, "#a8723f", tx, h - 12, 1, 12);
+    let crown: HTMLCanvasElement;
+    if (kind === "tree") {
+      const lean = Math.round((n(1, 1) - 0.5) * 4);
+      const balls = [
+        [14 + lean, 10, 9.5],
+        [8, 15, 7],
+        [20, 15, 7],
+        [14, 18, 7],
+      ] as const;
+      crown = blob(
+        w,
+        h - 8,
+        (x, y) => balls.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r),
+        (x, y) => {
+          const l = ((x - 14) * -0.55 + (y - 12) * -0.85) / 10 + (n(x, y) - 0.5) * 0.5;
+          return l > 0.55 ? "#a6e47a" : l > 0.1 ? "#6fc64b" : l > -0.45 ? "#4fae45" : "#2f8a3a";
+        },
+      );
+      // fruit on some trees
+      if (n(5, 5) > 0.6) {
+        const cctx = crown.getContext("2d")!;
+        for (let k = 0; k < 5; k++) px(cctx, "#e0453a", 6 + ((n(k, 2) * 16) | 0), 8 + ((n(2, k) * 12) | 0), 1, 1);
+      }
+    } else {
+      crown = blob(
+        w,
+        h - 6,
+        (x, y) => {
+          // three tiers, each wider at its foot
+          const tiers = [
+            [2, 13],
+            [10, 22],
+            [18, 31],
+          ];
+          return tiers.some(([top, foot]) => y >= top && y <= foot && Math.abs(x - w / 2 + 0.5) <= ((y - top) / (foot - top)) * (w / 2 - 1) + 1);
+        },
+        (x, y) => {
+          const l = (w / 2 - x) / (w / 2) + (n(x, y) - 0.5) * 0.6 - ((y % 9) > 6 ? 0.4 : 0);
+          return l > 0.5 ? "#6fbf6e" : l > 0 ? "#3f9a5c" : l > -0.5 ? "#2e7d4f" : "#225f3c";
+        },
+      );
+    }
+    ctx.drawImage(crown, 0, 0);
+  } else if (kind === "bush") {
+    c = blob(
+      16,
+      11,
+      (x, y) => [[5, 6, 4.5], [10, 5, 5], [8, 7, 4]].some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r) && y < 10,
+      (x, y) => {
+        const l = ((8 - x) * 0.5 + (5 - y) * 0.9) / 5 + (n(x, y) - 0.5) * 0.5;
+        return l > 0.5 ? "#8fd65e" : l > -0.1 ? "#5cb447" : "#38893a";
+      },
+    );
+    if (n(3, 3) > 0.5) {
+      const cctx = c.getContext("2d")!;
+      for (let k = 0; k < 4; k++) px(cctx, k % 2 ? "#ff8fb1" : "#ffffff", 3 + ((n(k, 4) * 10) | 0), 2 + ((n(4, k) * 5) | 0), 1, 1);
+    }
+  } else if (kind === "rock") {
+    c = blob(
+      11,
+      8,
+      (x, y) => ((x - 5) / 5) ** 2 + ((y - 4.5) / 3.6) ** 2 <= 1 && y < 7,
+      (x, y) => {
+        const l = ((5 - x) * 0.6 + (4 - y) * 0.9) / 4;
+        return l > 0.5 ? "#e4e6ee" : l > -0.2 ? "#b9bdc9" : "#8f94a3";
+      },
+    );
+  } else {
+    c = blob(
+      11,
+      8,
+      (x, y) => ((x - 5) / 5) ** 2 + ((y - 4) / 3.4) ** 2 <= 1 && y < 7,
+      (x, y) => {
+        if (y >= 4) return "#7a4c2a";
+        const r = Math.hypot(x - 5, (y - 2.5) * 1.6);
+        return r < 1.2 ? "#a8723f" : r < 2.6 ? "#e3b77a" : r < 3.4 ? "#c8945a" : "#e3b77a";
+      },
+    );
+  }
+  sceneryCache.set(key, c);
+  return c;
+}
+
+/** a soft shadow on the ground, under a tree or a walker */
+export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number) {
+  ctx.globalAlpha = 0.18;
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.ellipse(x, y, w / 2, Math.max(1.5, w / 6), 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+/* ---- the lake and its jetty */
+
+/** The lake, drawn once: water in an oval with a sandy shore, reeds and lily pads, and the jetty's planks. */
+export function drawLake(r: { x: number; y: number; w: number; h: number }, jetty: { x: number; y: number; w: number; h: number }): HTMLCanvasElement {
+  const pad = 4;
+  const c = document.createElement("canvas");
+  c.width = r.w + pad * 2;
+  c.height = r.h + pad * 2;
+  const ctx = c.getContext("2d")!;
+  const cx = r.w / 2 + pad;
+  const cy = r.h / 2 + pad;
+  const d = (x: number, y: number, grow = 0) => ((x - cx) / (r.w / 2 + grow)) ** 2 + ((y - cy) / (r.h / 2 + grow)) ** 2;
+  for (let y = 0; y < c.height; y++)
+    for (let x = 0; x < c.width; x++) {
+      const k = d(x + 0.5, y + 0.5);
+      let col: string | null = null;
+      if (k <= 1) col = k > 0.78 ? "#4fa3d9" : y < cy - r.h / 4 + hash(x, 3) * 2 ? "#7fcdf5" : "#6cc0ef";
+      else if (d(x + 0.5, y + 0.5, 1.5) <= 1) col = INK;
+      else if (d(x + 0.5, y + 0.5, 3.5) <= 1) col = hash(x, y) > 0.5 ? "#e8d29a" : "#dcc185";
+      if (col) {
+        ctx.fillStyle = col;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  // lily pads and reeds
+  for (const [lx, ly] of [
+    [r.w * 0.22, r.h * 0.62],
+    [r.w * 0.3, r.h * 0.74],
+    [r.w * 0.8, r.h * 0.55],
+  ]) {
+    px(ctx, INK, pad + lx - 3, pad + ly - 2, 7, 4);
+    px(ctx, "#5cb447", pad + lx - 2, pad + ly - 1, 5, 2);
+    px(ctx, "#3c9a3a", pad + lx, pad + ly - 1, 1, 1);
+  }
+  px(ctx, "#ff8fb1", pad + r.w * 0.8, pad + r.h * 0.55 - 2, 2, 1);
+  for (const rx of [6, 9, r.w - 8, r.w - 5]) {
+    const top = pad + r.h * 0.45 + hash(rx, 1) * 4;
+    px(ctx, "#3c9a3a", pad + rx, top, 1, 8);
+    px(ctx, "#7a4a22", pad + rx, top - 2, 1, 3);
+  }
+  // the jetty: planks across, posts at the corners
+  const jx = jetty.x - r.x + pad;
+  const jy = jetty.y - r.y + pad;
+  px(ctx, INK, jx - 1, Math.max(0, jy), jetty.w + 2, jetty.h + 1);
+  for (let y = Math.max(0, jy); y < jy + jetty.h; y += 3) {
+    px(ctx, "#c8945a", jx, y, jetty.w, 2);
+    px(ctx, "#a8723f", jx, y + 2, jetty.w, 1);
+  }
+  for (const [ox, oy] of [
+    [-2, jetty.h - 3],
+    [jetty.w, jetty.h - 3],
+    [-2, 10],
+    [jetty.w, 10],
+  ]) {
+    px(ctx, INK, jx + ox - 1, jy + oy - 1, 4, 6);
+    px(ctx, "#7a4c2a", jx + ox, jy + oy, 2, 4);
+  }
+  return c;
+}
+
+/** The lake's life, each frame: sparkles drifting on the water and two ducks paddling round. */
+export function drawLakeLife(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, t: number, night: boolean) {
+  const cx = r.x + r.w / 2;
+  const cy = r.y + r.h / 2;
+  for (let k = 0; k < 6; k++) {
+    const a = t / 2400 + k * 1.7;
+    const sx = Math.round(cx + Math.cos(a) * r.w * 0.3 * (0.5 + hash(k, 1) / 2));
+    const sy = Math.round(cy + Math.sin(a * 1.3) * r.h * 0.25);
+    if (Math.sin(t / 300 + k * 2) > 0.2) px(ctx, night ? "#9fb8ff" : "#ffffff", sx, sy, 2, 1);
+  }
+  for (let k = 0; k < 2; k++) {
+    const a = t / 9000 + k * Math.PI;
+    const dx = Math.round(cx - 24 + Math.cos(a) * r.w * 0.18);
+    const dy = Math.round(cy + 4 + Math.sin(a) * r.h * 0.16);
+    const right = -Math.sin(a) > 0;
+    const bobY = Math.round(Math.sin(t / 400 + k) * 0.6);
+    // a duck: white body, green head, orange beak
+    px(ctx, INK, dx - 4, dy - 2 + bobY, 9, 4);
+    px(ctx, "#ffffff", dx - 3, dy - 1 + bobY, 7, 2);
+    const hx = right ? dx + 2 : dx - 3;
+    px(ctx, INK, hx - 1, dy - 5 + bobY, 4, 4);
+    px(ctx, "#2c8644", hx, dy - 4 + bobY, 2, 2);
+    px(ctx, "#f28a2e", right ? hx + 2 : hx - 1, dy - 3 + bobY, 1, 1);
+    px(ctx, "rgba(255,255,255,0.6)", dx - 5, dy + 2 + bobY, 2, 1);
+  }
+}
+
+/* ---- land for sale: wild grass over the next plots or pens, and a sign with the price */
+
+export function drawForSale(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, price: number, t: number) {
+  // the outline of what can be bought, staked out with a dashed rope
+  ctx.globalAlpha = 0.5;
+  for (let x = r.x; x < r.x + r.w; x += 4) {
+    px(ctx, "#f3e3c3", x, r.y, 2, 1);
+    px(ctx, "#f3e3c3", x, r.y + r.h - 1, 2, 1);
+  }
+  for (let y = r.y; y < r.y + r.h; y += 4) {
+    px(ctx, "#f3e3c3", r.x, y, 1, 2);
+    px(ctx, "#f3e3c3", r.x + r.w - 1, y, 1, 2);
+  }
+  ctx.globalAlpha = 1;
+  // tufts of wild grass, swaying a little
+  for (let k = 0; k < Math.floor((r.w * r.h) / 90); k++) {
+    const gx = r.x + 3 + ((hash(k, r.x) * (r.w - 6)) | 0);
+    const gy = r.y + 4 + ((hash(r.y, k) * (r.h - 6)) | 0);
+    const sway = Math.sin(t / 700 + k) > 0.6 ? 1 : 0;
+    px(ctx, "#4f9e3a", gx, gy - 2, 1, 3);
+    px(ctx, "#5cb447", gx - 1 + sway, gy - 3, 1, 2);
+    px(ctx, "#5cb447", gx + 1 + sway, gy - 3, 1, 2);
+  }
+  // the sign: a post and a board with a coin and the price
+  const sx = Math.round(r.x + r.w / 2);
+  const sy = Math.round(r.y + r.h / 2);
+  px(ctx, INK, sx - 1, sy - 4, 3, 12);
+  px(ctx, "#8a5a32", sx, sy - 3, 1, 10);
+  const digits = String(price).length;
+  const bw = 10 + digits * 4;
+  px(ctx, INK, sx - bw / 2 - 1, sy - 12, bw + 2, 11);
+  px(ctx, "#f3e3c3", sx - bw / 2, sy - 11, bw, 9);
+  px(ctx, "#c8945a", sx - bw / 2, sy - 3, bw, 1);
+  const cx = sx - bw / 2 + 2;
+  px(ctx, INK, cx, sy - 10, 6, 6);
+  px(ctx, "#ffd23f", cx + 1, sy - 9, 4, 4);
+  px(ctx, "#c9a23c", cx + 3, sy - 8, 1, 2);
+  drawDigits(ctx, cx + 8, sy - 9, String(price), INK);
+}
+
+const DIGITS: Record<string, string[]> = {
+  "0": ["111", "101", "101", "101", "111"],
+  "1": ["010", "110", "010", "010", "111"],
+  "2": ["111", "001", "111", "100", "111"],
+  "3": ["111", "001", "011", "001", "111"],
+  "4": ["101", "101", "111", "001", "001"],
+  "5": ["111", "100", "111", "001", "111"],
+  "6": ["111", "100", "111", "101", "111"],
+  "7": ["111", "001", "010", "010", "010"],
+  "8": ["111", "101", "111", "101", "111"],
+  "9": ["111", "101", "111", "001", "111"],
+  "+": ["000", "010", "111", "010", "000"],
+  "-": ["000", "000", "111", "000", "000"],
+  X: ["101", "101", "010", "101", "101"],
+  P: ["110", "101", "110", "100", "100"],
+  "!": ["010", "010", "010", "000", "010"],
+};
+
+/**
+ * A floating label ("+2" with a wheat icon, "+3XP"): pixel glyphs with an ink outline, centred on x, with
+ * an optional icon after the text.
+ */
+export function drawLabel(ctx: CanvasRenderingContext2D, x: number, y: number, text: string, color: string, icon?: HTMLCanvasElement) {
+  const tw = text.length * 4 - 1;
+  const w = tw + (icon ? icon.width + 1 : 0);
+  const left = Math.round(x - w / 2);
+  for (const [ox, oy] of [
+    [-1, 0],
+    [1, 0],
+    [0, -1],
+    [0, 1],
+    [1, 1],
+  ])
+    drawDigits(ctx, left + ox, y + oy, text, INK);
+  drawDigits(ctx, left, y, text, color);
+  if (icon) ctx.drawImage(icon, left + tw + 1, Math.round(y + 2.5 - icon.height / 2));
+}
+
+/** a coin, for floating labels */
+export function coinIcon(): HTMLCanvasElement {
+  return makeSprite([".yy.", "yfYy", "yfYy", ".yy."], { ...BASE, y: "#ffd23f", f: "#fff3b0", Y: "#c9a23c" });
+}
+/** digits in a 3×5 pixel font, left to right from (x, y) */
+export function drawDigits(ctx: CanvasRenderingContext2D, x: number, y: number, text: string, color: string) {
+  ctx.fillStyle = color;
+  [...text].forEach((ch, k) => {
+    const g = DIGITS[ch];
+    if (!g) return;
+    g.forEach((row, ry) => [...row].forEach((b, rx) => b === "1" && ctx.fillRect(x + k * 4 + rx, y + ry, 1, 1)));
+  });
 }
 
 const px = (ctx: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {

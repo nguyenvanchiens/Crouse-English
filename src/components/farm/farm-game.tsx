@@ -2,8 +2,26 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BookOpen, Coins, LayoutGrid, Map as MapIcon, Shirt, Sparkles, Store, Warehouse } from "lucide-react";
-import { ANIMALS, CROPS, DECOR, EARN_PER_RIGHT, EARN_ROUND, ITEMS, LOOK_OPTIONS, ORDER_WAIT_MINUTES, TALK_XP, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
+import { Coins, LayoutGrid, Map as MapIcon, Warehouse } from "lucide-react";
+import {
+  ANIMALS,
+  CROPS,
+  DECOR,
+  EARN_PER_RIGHT,
+  EARN_ROUND,
+  ITEMS,
+  LOOK_OPTIONS,
+  ORDER_WAIT_MINUTES,
+  QUEST_TEXT,
+  TALK_XP,
+  WELCOME_POINTS,
+  WATER_SPEEDUP,
+  animalById,
+  cropById,
+  decorById,
+  type Fish,
+  type QuestKind,
+} from "@/content/farm";
 import {
   GREETINGS,
   NOTEBOOK,
@@ -53,7 +71,11 @@ import {
   type Look,
 } from "@/lib/farm";
 import { makeEarnRound, type EarnQuestion } from "@/lib/farm-earn";
-import { phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
+import { emitFx, type FxEvent } from "@/lib/farm-fx";
+import { nextStep } from "@/lib/farm-hint";
+import { chestReady, claimQuest, landFish, liveStreak, openChest, questTick, withQuests } from "@/lib/farm-quests";
+import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
+import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
 import { SHELF_ITEMS, type Target } from "@/lib/farm-world";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
@@ -63,6 +85,8 @@ import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
+import { FishingPanel, QuestPanel } from "./farm-fun";
+import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmWorld, type TargetInfo } from "./farm-world";
 
@@ -70,7 +94,17 @@ export interface QuizWord { w: string; m: string }
 
 type Dialog =
   | { kind: "earn"; back: Dialog; need?: number }
-  | { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | { kind: "orders" } | { kind: "talk" } | { kind: "notebook" } | null;
+  | { kind: "seed"; plot: number }
+  | { kind: "animal"; pen: number }
+  | { kind: "water"; plot: number }
+  | { kind: "shop" }
+  | { kind: "look" }
+  | { kind: "orders" }
+  | { kind: "talk" }
+  | { kind: "notebook" }
+  | { kind: "quests" }
+  | { kind: "fish" }
+  | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
   ["skin", "Da"],
@@ -112,6 +146,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [mode, setMode] = useState<"world" | "grid">("world");
   const [talk, setTalk] = useState<Talk | null>(null);
   const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
+  const [levelUp, setLevelUp] = useState<{ level: number; opened: string[] } | null>(null);
+  const soundOn = useSoundOn();
 
   const coins = balance(state.points);
   const today = todayKey();
@@ -127,6 +163,60 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setToasts((t) => [...t.slice(-2), { id, text }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3500);
   }, []);
+
+  /** what just happened, seen on the map and heard */
+  const fx = (e: FxEvent, sound?: Sound) => {
+    emitFx(e);
+    if (sound) play(sound);
+  };
+
+  // the music: from the first tap on the page (browsers allow no sound before), brighter by day, off in another tab
+  const mood = darkness(new Date(now)) > NIGHT * 0.5 ? "night" : "day";
+  useEffect(() => {
+    if (!soundOn) return;
+    const go = () => {
+      if (document.visibilityState === "visible") startMusic(mood);
+      else stopMusic();
+    };
+    window.addEventListener("pointerdown", go, { once: true });
+    window.addEventListener("keydown", go, { once: true });
+    document.addEventListener("visibilitychange", go);
+    // already tapped before (the sound was just turned back on, or the mood changed): carry on
+    if (navigator.userActivation?.hasBeenActive) go();
+    return () => {
+      window.removeEventListener("pointerdown", go);
+      window.removeEventListener("keydown", go);
+      document.removeEventListener("visibilitychange", go);
+    };
+  }, [soundOn, mood]);
+  useEffect(() => () => stopMusic(), []);
+
+  // today's tasks, made on the first visit of the day
+  useEffect(() => {
+    if (!ready) return;
+    const before = farm.quests?.day;
+    const next = updateFarm((f) => withQuests(f, today));
+    // the first visit of the day: a greeting, and the day's tasks
+    if (before !== next.quests?.day && farm.welcomed) {
+      const hello = { morning: "🌅 Chào buổi sáng!", afternoon: "🌤️ Chào buổi chiều!", evening: "🌇 Chào buổi tối!", night: "🌙 Khuya rồi, chăm chỉ quá!" }[phaseAt(new Date())];
+      window.setTimeout(() => toast(`${hello} Hôm nay có 3 nhiệm vụ mới, xong cả 3 để mở rương 🎁`), 600);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once a day, not on every change of the farm
+  }, [ready, today]);
+
+  /** counts something done towards today's tasks, and says so when one is finished */
+  const tick = (kind: QuestKind) => {
+    let done: { kind: QuestKind; goal: number }[] = [];
+    updateFarm((f) => {
+      const r = questTick(f, kind, todayKey());
+      done = r.done;
+      return r.farm;
+    });
+    if (done.length) {
+      play("quest");
+      toast(`✅ Xong nhiệm vụ: ${QUEST_TEXT[kind].say(done[0].goal)}. Mở Nhiệm vụ để nhận thưởng!`);
+    }
+  };
 
   // the welcome gift, once
   useEffect(() => {
@@ -190,7 +280,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const after = levelOf(next.xp);
     if (after > before) {
       const opened = unlocksAt(after);
-      toast(`🎉 Nông trại lên cấp ${after}!${opened.length ? ` Mở khóa: ${opened.join(", ")}.` : ""}`);
+      setLevelUp({ level: after, opened });
+      window.setTimeout(() => setLevelUp((l) => (l?.level === after ? null : l)), 4200);
+      fx({ kind: "level" }, "level");
     }
     return next;
   };
@@ -223,8 +315,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (stage === "ready") {
       const r = harvest(farm, i, clock());
       if (!r) return;
+      fx({ kind: "harvest", at: { kind: "plot", i }, amount: r.qty, icon: r.item, xp: r.xp }, "pop");
       change(() => r.farm);
-      toast(`+${r.qty} ${ITEMS[r.item].emoji} ${ITEMS[r.item].en} · +${r.xp} XP`);
+      tick("harvest");
     }
   };
 
@@ -232,6 +325,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const c = cropById(cropId)!;
     if (!canPlant(farm, i, cropId) || !pay(c.seedCost)) return;
     change((f) => plant(f, i, cropId, clock()));
+    fx({ kind: "plant", at: { kind: "plot", i } }, "plant");
+    tick("plant");
     setDialog(null);
   };
 
@@ -258,18 +353,28 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setQuiz({ ...quiz, picked: option });
     const i = dialog.plot;
     change((f) => (right ? water(f, i, clock()) : waterMissed(f, i, clock())));
+    if (right) {
+      play("right");
+      fx({ kind: "water", at: { kind: "plot", i } }, "water");
+      tick("water");
+    } else play("wrong");
   };
 
   const tapPen = (i: number) => {
     const p = farm.pens[i];
     const stage = penStage(p, clock());
     if (stage === "empty") setDialog({ kind: "animal", pen: i });
-    if (stage === "hungry" && canFeed(farm, i, clock())) change((f) => feed(f, i, clock()));
+    if (stage === "hungry" && canFeed(farm, i, clock())) {
+      change((f) => feed(f, i, clock()));
+      fx({ kind: "feed", at: { kind: "pen", i } }, "plant");
+      tick("feed");
+    }
     if (stage === "ready") {
       const r = collect(farm, i, clock());
       if (!r) return;
+      fx({ kind: "collect", at: { kind: "pen", i }, amount: 1, icon: r.item, xp: r.xp }, "pop");
       change(() => r.farm);
-      toast(`+1 ${ITEMS[r.item].emoji} ${ITEMS[r.item].en} · +${r.xp} XP`);
+      tick("harvest");
     }
   };
 
@@ -279,6 +384,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (target < 0) return toast("Hết chuồng trống. Mở thêm chuồng ở mục Đất & chuồng.");
     if (!canBuyAnimal(farm, target, id) || !pay(a.cost)) return;
     change((f) => placeAnimal(f, target, id));
+    fx({ kind: "buy", at: { kind: "pen", i: target } }, "buy");
     toast(`${a.emoji} Chào mừng ${a.en} (${a.vi}) đến nông trại! Nhớ cho ăn ${ITEMS[a.eats].vi}.`);
     setDialog(null);
   };
@@ -291,6 +397,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     change(() => (talked ? addTalkXp(r.farm) : r.farm));
     const xp = r.xp + (talked ? TALK_XP.give : 0);
     const paid = progress.farmEarn(r.coins);
+    fx({ kind: "deliver", at: { kind: "npc", i: slot }, amount: paid || undefined, icon: "coin", xp }, "coin");
+    tick("deliver");
     toast(
       paid === r.coins
         ? `Đã giao hàng: +${paid} xu · +${xp} XP`
@@ -330,13 +438,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const still = farm.slots[talk.slot]?.order?.id === talk.orderId;
     let answer = pickOne(NPC_CONFUSED);
     let done = false;
+    play(c.ok ? "right" : "wrong");
     if (c.ok && still && c.act === "give") {
+      tick("talk");
       sendOrder(talk.slot, true);
       answer = pickOne(NPC_THANKS);
       done = true;
     } else if (c.ok && c.act === "later") {
       const r = askToWait(farm, talk.slot);
       if (r.xp) {
+        tick("talk");
         change(() => r.farm);
         toast(`Trả lời khéo: +${r.xp} XP`);
       }
@@ -351,19 +462,48 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const price = nextPlotPrice(farm);
     if (price === null || !pay(price)) return;
     change(addPlots);
+    fx({ kind: "buy" }, "buy");
     toast("Đã mở thêm 3 ô đất.");
   };
   const buyPens = () => {
     const price = nextPenPrice(farm);
     if (price === null || !pay(price)) return;
     change(addPens);
+    fx({ kind: "buy" }, "buy");
     toast("Đã dựng thêm 2 chuồng.");
   };
   const buyDecor = (id: string) => {
     const d = decorById(id)!;
     if (!canBuyDecor(farm, id) || !pay(d.cost)) return;
     change((f) => addDecor(f, id));
+    fx({ kind: "buy" }, "buy");
     toast(`${d.emoji} Đã thêm ${d.vi} vào nông trại.`);
+  };
+
+  /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
+  const catchFish = (fish: Fish) => {
+    change((f) => landFish(f, fish));
+    const said = learn([`fish:${fish.id}`]);
+    if (said) toast(said);
+    fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
+    tick("fish");
+  };
+
+  const claim = (i: number) => {
+    const r = claimQuest(farm, i, todayKey());
+    if (!r) return;
+    change(() => r.farm);
+    play("coin");
+    emitFx({ kind: "buy", xp: r.xp });
+  };
+  const chest = () => {
+    const r = openChest(farm, todayKey());
+    if (!r) return;
+    change(() => r.farm);
+    const paid = progress.farmEarn(r.points);
+    play("level");
+    emitFx({ kind: "level" });
+    toast(`🎁 Mở rương: ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP · 🔥 chuỗi ${r.streak} ngày!`);
   };
 
   /** what using a thing on the map does */
@@ -374,6 +514,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "home") setDialog({ kind: "look" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "npc") startTalk(t.i);
+    else if (t.kind === "lake") setDialog({ kind: "fish" });
+    else if (t.kind === "land" || t.kind === "pens") {
+      setTab("land");
+      setDialog({ kind: "shop" });
+    }
     else if (t.kind === "shelf") {
       // a good on its shelf: hear its English name, in the form an order would count it
       const item = ITEMS[SHELF_ITEMS[t.i]];
@@ -432,6 +577,15 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       };
     }
     if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
+    if (t.kind === "lake") return { title: "🎣 Cầu câu cá: nghe từ tiếng Anh để câu cá", action: "Câu cá" };
+    if (t.kind === "land") {
+      const price = nextPlotPrice(farm) ?? 0;
+      return { title: `🪧 Đất đang bán: 3 ô đất · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem đất" };
+    }
+    if (t.kind === "pens") {
+      const price = nextPenPrice(farm) ?? 0;
+      return { title: `🪧 Chỗ dựng chuồng: 2 chuồng · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem chuồng" };
+    }
     return { title: "🏠 Nhà của bạn", action: "Thay đồ" };
   };
 
@@ -452,108 +606,94 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     </ul>
   );
 
+  const hint = nextStep(farm, now, coins);
+  const q = farm.quests?.day === today ? farm.quests : null;
+  const hud = (
+    <FarmHud
+      level={lp.level}
+      into={lp.into}
+      need={lp.need}
+      coins={coins}
+      bump={coins}
+      farmToday={farmToday}
+      cap={POINTS.farmDailyCap}
+      onEarn={() => openEarn()}
+      quests={{
+        done: q ? q.list.filter((x) => x.n >= x.goal).length : 0,
+        total: q ? q.list.length : 3,
+        claimable: q ? q.list.filter((x) => x.n >= x.goal && !x.claimed).length + (chestReady(farm, today) ? 1 : 0) : 0,
+      }}
+      onQuests={() => setDialog({ kind: "quests" })}
+      words={`${Object.keys(farm.words).length}/${NOTEBOOK.length}`}
+      onNotebook={() => setDialog({ kind: "notebook" })}
+      onShop={() => setDialog({ kind: "shop" })}
+      onLook={() => setDialog({ kind: "look" })}
+      soundOn={soundOn}
+      onSound={() => setMuted(soundOn)}
+    />
+  );
+  const toastList = toasts.map((t) => (
+    <p key={t.id} className="card-in max-w-md rounded-2xl border-2 border-ink bg-card px-4 py-2 text-center text-sm font-semibold shadow-[0_3px_0_0_var(--color-ink)] sm:text-base">
+      {t.text}
+    </p>
+  ));
   const barnItems = Object.entries(farm.barn).filter(([, n]) => n > 0);
   const emptyPen = farm.pens.findIndex((p) => !p.animal);
   const fresh = farm.xp === 0 && barnItems.length === 0 && farm.plots.every((p) => !p.crop);
 
   return (
-    <div className="space-y-6">
-      {/* sky, the farm's name, level and purse */}
-      <header className="relative overflow-hidden rounded-[1.75rem] border-[2.5px] border-ink bg-gradient-to-b from-sky-deep to-sky p-5 shadow-[0_6px_0_0_var(--color-ink)] sm:p-7">
-        <span aria-hidden className="pointer-events-none absolute -right-6 -top-8 size-28 rounded-full bg-sun/90 blur-[1px]" />
-        <span aria-hidden className="pointer-events-none absolute left-[38%] top-4 h-8 w-24 rounded-full bg-card/80" />
-        <span aria-hidden className="pointer-events-none absolute left-[44%] top-1 h-9 w-12 rounded-full bg-card/80" />
-        <span aria-hidden className="pointer-events-none absolute right-[22%] top-14 hidden h-6 w-20 rounded-full bg-card/70 sm:block" />
-        <div className="relative flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-bold text-ink-soft">Trò chơi</p>
-            <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Nông trại Từ Vựng</h1>
-            <p className="mt-1 max-w-xl text-ink-soft">Học để kiếm xu, trồng cây, nuôi con, rồi đọc đơn hàng tiếng Anh để giao hàng.</p>
-          </div>
-          <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
-            <div className="rounded-2xl border-2 border-ink bg-card px-4 py-2">
-              <p className="flex items-center gap-2 text-sm font-bold">
-                <Sparkles className="size-4 text-grape" aria-hidden /> Cấp {lp.level}
-              </p>
-              <span className="mt-1 block h-2.5 w-full overflow-hidden sm:w-32 rounded-full border-2 border-ink bg-card" role="progressbar" aria-label="Kinh nghiệm nông trại" aria-valuenow={lp.into} aria-valuemin={0} aria-valuemax={lp.need || lp.into}>
-                <span className="block h-full bg-grape" style={{ width: `${lp.need ? Math.round((lp.into / lp.need) * 100) : 100}%` }} />
-              </span>
-              <p className="mt-0.5 text-xs text-ink-soft">{lp.need ? `${lp.into}/${lp.need} XP` : "Cấp cao nhất"}</p>
-            </div>
-            <div className="rounded-2xl border-2 border-ink bg-card px-4 py-2">
-              <p className="flex items-center gap-2 font-display text-2xl font-extrabold">
-                <Coins className="size-6 text-tangerine-deep" aria-hidden />
-                <span className="tabular-nums">{coins.toLocaleString("vi-VN")}</span>
-                <span className="sr-only">xu</span>
-              </p>
-              <p className="text-xs text-ink-soft">
-                Hôm nay từ nông trại: {farmToday}/{POINTS.farmDailyCap} xu
-              </p>
-              <button type="button" onClick={() => openEarn()} className="mt-1 min-h-8 text-sm font-bold underline underline-offset-4">
-                + Kiếm xu nhanh
-              </button>
-            </div>
-            <button type="button" onClick={() => setDialog({ kind: "shop" })} className="btn btn-primary whitespace-nowrap px-3">
-              <Store className="size-5" aria-hidden /> Cửa hàng
-            </button>
-            <button type="button" onClick={() => setDialog({ kind: "look" })} className="btn btn-ghost whitespace-nowrap bg-card px-3">
-              <Shirt className="size-5" aria-hidden /> Thay đồ
-            </button>
-            <button type="button" onClick={() => setDialog({ kind: "notebook" })} className="btn btn-ghost col-span-2 whitespace-nowrap bg-card px-3">
-              <BookOpen className="size-5" aria-hidden /> Sổ tay {Object.keys(farm.words).length}/{NOTEBOOK.length}
-            </button>
-          </div>
+    <div className="space-y-5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-baseline gap-3">
+          <h1 className="font-display text-xl font-extrabold leading-tight sm:text-3xl">Nông trại Từ Vựng</h1>
+          <p className="hidden text-sm text-ink-soft md:block">Học để kiếm xu, trồng trọt, câu cá và giao đơn hàng tiếng Anh.</p>
         </div>
-        {mode === "grid" && farm.decor.length > 0 && (
-          <ul className="relative mt-4 flex flex-wrap gap-2" aria-label="Đồ trang trí">
-            {farm.decor.map((id) => {
-              const d = decorById(id)!;
-              return (
-                <li key={id} title={`${d.en} · ${d.vi}`} className="grid size-12 place-items-center rounded-2xl border-2 border-ink bg-card/80 text-2xl">
-                  <span aria-hidden>{d.emoji}</span>
-                  <span className="sr-only">{d.vi}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </header>
+        <div role="group" aria-label="Cách hiển thị" className="flex shrink-0 rounded-full border-2 border-ink bg-card p-1">
+          <button type="button" aria-pressed={mode === "world"} aria-label="Bản đồ 2D" onClick={() => setMode("world")} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
+            <MapIcon className="size-4" aria-hidden /> <span className="hidden sm:inline">Bản đồ 2D</span>
+          </button>
+          <button type="button" aria-pressed={mode === "grid"} aria-label="Dạng ô" onClick={() => setMode("grid")} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
+            <LayoutGrid className="size-4" aria-hidden /> <span className="hidden sm:inline">Dạng ô</span>
+          </button>
+        </div>
+      </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_21rem]">
-        <div className="min-w-0 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-semibold">{mode === "world" ? "Đi lại trên nông trại để làm việc." : "Bấm từng ô để làm việc."}</p>
-            <div role="group" aria-label="Cách hiển thị" className="flex rounded-full border-2 border-ink bg-card p-1">
-              <button type="button" aria-pressed={mode === "world"} onClick={() => setMode("world")} className="flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold aria-pressed:bg-sun">
-                <MapIcon className="size-4" aria-hidden /> Bản đồ 2D
-              </button>
-              <button type="button" aria-pressed={mode === "grid"} onClick={() => setMode("grid")} className="flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold aria-pressed:bg-sun">
-                <LayoutGrid className="size-4" aria-hidden /> Dạng ô
-              </button>
+      <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
+        <div className="min-w-0 space-y-5">
+          {mode === "world" && (
+            <div className="h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]">
+              <FarmWorld
+                farm={farm}
+                now={now}
+                onAct={act}
+                describe={describe}
+                hint={hint}
+                hud={hud}
+                toasts={toastList}
+                onNear={(t) => {
+                  const said = t && learn([`place:${t.kind}`]);
+                  if (said) toast(said);
+                }}
+              />
             </div>
-          </div>
-          {mode === "world" && fresh && (
-            <p className="rounded-2xl border-2 border-ink bg-sun px-4 py-2.5 font-semibold">
-              👋 Bắt đầu: đi tới một ô đất nâu và gieo <span lang="en">wheat</span> (lúa mì): 1 xu, chín sau 2 phút. Rồi tới bảng đơn hàng xem khách cần gì.
-            </p>
           )}
-          {mode === "world" && <FarmWorld farm={farm} now={now} onAct={act} describe={describe} onNear={(t) => {
-                const said = t && learn([`place:${t.kind}`]);
-                if (said) toast(said);
-              }} />}
-          {mode === "world" && (nextPlotPrice(farm) !== null || nextPenPrice(farm) !== null) && (
-            <div className="flex flex-wrap gap-3">
-              {nextPlotPrice(farm) !== null && (
-                <button type="button" onClick={buyLand} className="min-h-11 flex-1 rounded-2xl border-2 border-dashed border-ink bg-card/70 px-4 font-semibold hover:bg-card">
-                  + Mở thêm 3 ô đất · {nextPlotPrice(farm)} xu
-                </button>
-              )}
-              {nextPenPrice(farm) !== null && (
-                <button type="button" onClick={buyPens} className="min-h-11 flex-1 rounded-2xl border-2 border-dashed border-ink bg-card/70 px-4 font-semibold hover:bg-card">
-                  + Dựng thêm 2 chuồng · {nextPenPrice(farm)} xu
-                </button>
-              )}
-            </div>
+          {mode === "grid" && (
+            <>
+            {hud}
+            {farm.decor.length > 0 && (
+              <ul className="flex flex-wrap gap-2" aria-label="Đồ trang trí">
+                {farm.decor.map((id) => {
+                  const d = decorById(id)!;
+                  return (
+                    <li key={id} title={`${d.en} · ${d.vi}`} className="grid size-12 place-items-center rounded-2xl border-2 border-ink bg-card/80 text-2xl">
+                      <span aria-hidden>{d.emoji}</span>
+                      <span className="sr-only">{d.vi}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            </>
           )}
           {mode === "grid" && (
           <>
@@ -597,11 +737,21 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               </button>
             )}
           </section>
+
+          <section aria-labelledby="farm-lake" className="flex flex-wrap items-center gap-4 rounded-[1.5rem] border-[2.5px] border-ink bg-[#bfe3f7] p-4 sm:p-5">
+            <div className="min-w-0 flex-1 basis-56">
+              <h2 id="farm-lake" className="font-display text-2xl font-bold">🎣 Hồ câu</h2>
+              <p className="text-sm font-semibold">Nghe từ tiếng Anh rồi chọn đúng chữ để câu cá. Đã có {Object.keys(farm.fish).length}/10 loài.</p>
+            </div>
+            <button type="button" onClick={() => setDialog({ kind: "fish" })} className="btn btn-primary">
+              Câu cá
+            </button>
+          </section>
           </>
           )}
         </div>
 
-        <div className="space-y-6">
+        <div className={`space-y-5 ${mode === "world" ? "lg:h-[calc(100dvh-10.5rem)] lg:max-h-[56rem] lg:min-h-[26rem] lg:overflow-y-auto lg:pr-1" : ""}`}>
           <section aria-labelledby="farm-orders" className="rounded-[1.5rem] border-[2.5px] border-ink bg-sun-soft p-4 sm:p-5">
             <h2 id="farm-orders" className="font-display text-2xl font-bold">📋 Đơn hàng</h2>
             <p className="mt-1 text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
@@ -771,6 +921,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         {talk && <TalkPanel key={`${talk.orderId}-${talk.greeting.en}`} talk={talk} barn={farm.barn} onPick={pickReply} onClose={() => setDialog(null)} />}
       </Modal>
 
+      {/* the day's tasks */}
+      <Modal open={dialog?.kind === "quests"} onClose={() => setDialog(null)} title="📜 Nhiệm vụ hôm nay">
+        {q && <QuestPanel quests={q} streak={liveStreak(farm, today)} chestReady={chestReady(farm, today)} onClaim={claim} onChest={chest} />}
+      </Modal>
+
+      {/* fishing at the lake */}
+      <Modal open={dialog?.kind === "fish"} onClose={() => setDialog(null)} title="🎣 Câu cá bằng tai">
+        <FishingPanel pool={pool} caught={farm.fish} onCatch={catchFish} onMiss={() => fx({ kind: "miss", at: { kind: "lake", i: 0 } })} />
+      </Modal>
+
       {/* the notebook */}
       <Modal open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Sổ tay từ vựng">
         <NotebookPanel words={farm.words} />
@@ -906,12 +1066,17 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         </div>
       </Modal>
 
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex flex-col items-center gap-2 px-4 md:bottom-6">
-        {toasts.map((t) => (
-          <p key={t.id} className="max-w-md rounded-2xl border-2 border-ink bg-card px-4 py-2.5 text-center font-semibold shadow-[0_4px_0_0_var(--color-ink)]">
-            {t.text}
-          </p>
-        ))}
+      {levelUp && (
+        <div role="status" className="pointer-events-none fixed inset-x-0 top-1/3 z-50 flex justify-center px-4">
+          <div className="victory-pop rounded-[1.5rem] border-[2.5px] border-ink bg-sun px-6 py-4 text-center shadow-[0_6px_0_0_var(--color-ink)]">
+            <p className="font-display text-3xl font-extrabold">🎉 Lên cấp {levelUp.level}!</p>
+            {levelUp.opened.length > 0 && <p className="mt-1 font-semibold">Mở khóa: {levelUp.opened.join(", ")}</p>}
+          </div>
+        </div>
+      )}
+      {/* the news: under the display over the map, or at the top of the page for the tiles; read out either way */}
+      <div role="status" aria-live="polite" className={mode === "world" ? "sr-only" : "pointer-events-none fixed inset-x-0 top-20 z-40 flex flex-col items-center gap-2 px-4"}>
+        {mode === "world" ? toasts.map((t) => <p key={t.id}>{t.text}</p>) : toastList}
       </div>
     </div>
   );

@@ -2,17 +2,17 @@
  * The farm as a 2D map: where everything stands, what the farmer bumps into, and what is close enough to use.
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
-import { ITEMS } from "@/content/farm";
-import type { FarmState } from "./farm";
+import { ITEMS, PEN_PAIR, PLOT_ROW } from "@/content/farm";
+import { nextPenPrice, nextPlotPrice, type FarmState } from "./farm";
 
-export const WORLD_W = 384;
-export const WORLD_H = 256;
+export const WORLD_W = 448;
+export const WORLD_H = 320;
 /** the farmer's feet: a small box at the bottom of the sprite */
 export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -41,6 +41,51 @@ export const DECOR_SPOTS: Record<string, { x: number; y: number }> = {
 };
 
 export const START = { x: 120, y: 88 };
+
+/* ---- the land round the farm: a lake with a jetty to fish from, and trees, bushes and rocks */
+
+/** the lake, below the pens; the jetty runs into it from the end of the path */
+export const LAKE: Rect = { x: 196, y: 270, w: 124, h: 46 };
+export const JETTY: Rect = { x: 250, y: 262, w: 14, h: 28 };
+/** where the farmer stands to fish: the end of the jetty */
+export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
+
+export type SceneryKind = "tree" | "pine" | "bush" | "rock" | "stump";
+/** scenery by the point at the foot of each thing (its trunk or base), drawn back to front with everything else */
+export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
+  // the wood on the right, along the edge of the map
+  { kind: "pine", x: 400, y: 34 },
+  { kind: "tree", x: 430, y: 66 },
+  { kind: "tree", x: 404, y: 124 },
+  { kind: "pine", x: 434, y: 150 },
+  { kind: "tree", x: 406, y: 196 },
+  { kind: "pine", x: 436, y: 230 },
+  { kind: "tree", x: 410, y: 258 },
+  { kind: "bush", x: 392, y: 160 },
+  { kind: "rock", x: 424, y: 106 },
+  // along the bottom, either side of the lake
+  { kind: "tree", x: 22, y: 292 },
+  { kind: "pine", x: 52, y: 314 },
+  { kind: "tree", x: 98, y: 300 },
+  { kind: "pine", x: 140, y: 316 },
+  { kind: "tree", x: 176, y: 296 },
+  { kind: "bush", x: 74, y: 270 },
+  { kind: "bush", x: 122, y: 276 },
+  { kind: "stump", x: 160, y: 268 },
+  { kind: "rock", x: 186, y: 314 },
+  { kind: "tree", x: 340, y: 302 },
+  { kind: "pine", x: 372, y: 284 },
+  { kind: "tree", x: 404, y: 314 },
+  { kind: "pine", x: 436, y: 292 },
+  { kind: "bush", x: 330, y: 270 },
+  { kind: "rock", x: 314, y: 262 },
+];
+
+/** what of a piece of scenery the farmer bumps into: a trunk, or the whole of a low thing */
+function sceneryBase(k: { kind: SceneryKind; x: number; y: number }): Rect {
+  const w = k.kind === "bush" ? 12 : k.kind === "rock" ? 8 : 6;
+  return { x: k.x - w / 2, y: k.y - 4, w, h: 4 };
+}
 
 /* ---- customers: one for each order, waiting on the path between the buildings */
 
@@ -78,15 +123,38 @@ const center = (r: Rect) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
 /** the spot in front of a building's door, just below it */
 const front = (r: Rect) => ({ x: r.x + r.w / 2, y: r.y + r.h + 8 });
 
+/** a box round a list of boxes */
+const union = (rs: Rect[]): Rect => {
+  const x = Math.min(...rs.map((r) => r.x));
+  const y = Math.min(...rs.map((r) => r.y));
+  return { x, y, w: Math.max(...rs.map((r) => r.x + r.w)) - x, h: Math.max(...rs.map((r) => r.y + r.h)) - y };
+};
+
+/** the land for sale next to the field (the next row of plots), if any is left */
+export function landForSale(f: FarmState): Rect | null {
+  if (nextPlotPrice(f) === null) return null;
+  return union(Array.from({ length: PLOT_ROW }, (_, k) => plotRect(f.plots.length + k)));
+}
+/** the pens that can be built next, if any are left */
+export function pensForSale(f: FarmState): Rect | null {
+  if (nextPenPrice(f) === null) return null;
+  return union(Array.from({ length: PEN_PAIR }, (_, k) => penRect(f.pens.length + k)));
+}
+
 /** Everything the farmer can use, for the farm as it stands. */
 export function worldObjects(f: FarmState): WorldObject[] {
+  const land = landForSale(f);
+  const pens = pensForSale(f);
   return [
+    { kind: "lake", i: 0, rect: { x: JETTY.x - 2, y: JETTY.y + 10, w: JETTY.w + 4, h: JETTY.h - 8 }, spot: FISH_SPOT },
     { kind: "home", i: 0, rect: HOME, spot: front(HOME) },
     { kind: "board", i: 0, rect: BOARD, spot: front(BOARD) },
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
     ...f.pens.map((_, i) => ({ kind: "pen" as const, i, rect: penRect(i), spot: { x: center(penRect(i)).x, y: penRect(i).y + penRect(i).h - 6 } })),
+    ...(land ? [{ kind: "land" as const, i: 0, rect: land, spot: center(land) }] : []),
+    ...(pens ? [{ kind: "pens" as const, i: 0, rect: pens, spot: { x: center(pens).x, y: pens.y + pens.h - 6 } }] : []),
   ];
 }
 
@@ -133,7 +201,17 @@ export const BARN_DOOR_OUT = front(BARN);
 /** What the farmer cannot walk through: the lower part of each building (the roof can overlap them). */
 export function solids(): Rect[] {
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
-  return [base(HOME, 26), base(BARN, 28), base(SHOP, 22), { x: BOARD.x + 4, y: BOARD.y + 22, w: BOARD.w - 8, h: 10 }];
+  return [
+    base(HOME, 26),
+    base(BARN, 28),
+    base(SHOP, 22),
+    { x: BOARD.x + 4, y: BOARD.y + 22, w: BOARD.w - 8, h: 10 },
+    // the lake round the jetty: the farmer can walk out on the jetty, not into the water
+    { x: LAKE.x, y: LAKE.y + 2, w: JETTY.x - LAKE.x, h: LAKE.h },
+    { x: JETTY.x + JETTY.w, y: LAKE.y + 2, w: LAKE.x + LAKE.w - JETTY.x - JETTY.w, h: LAKE.h },
+    { x: JETTY.x, y: JETTY.y + JETTY.h, w: JETTY.w, h: LAKE.y + LAKE.h - JETTY.y - JETTY.h },
+    ...SCENERY.map(sceneryBase),
+  ];
 }
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
