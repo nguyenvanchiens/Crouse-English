@@ -22,6 +22,7 @@ import {
   harvest,
   levelOf,
   levelProgress,
+  orderText,
   nextPenPrice,
   nextPlotPrice,
   penStage,
@@ -34,7 +35,8 @@ import {
   type FarmState,
   type Look,
 } from "@/lib/farm";
-import type { Target } from "@/lib/farm-world";
+import { SHELF_ITEMS, type Target } from "@/lib/farm-world";
+import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance } from "@/lib/points";
 import { todayKey } from "@/lib/progress-core";
@@ -45,7 +47,7 @@ import { FarmWorld, type TargetInfo } from "./farm-world";
 
 export interface QuizWord { w: string; m: string }
 
-type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | null;
+type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | { kind: "orders" } | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
   ["skin", "Da"],
@@ -233,16 +235,19 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     toast(`${d.emoji} Đã thêm ${d.vi} vào nông trại.`);
   };
 
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-
   /** what using a thing on the map does */
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
     else if (t.kind === "pen") tapPen(t.i);
     else if (t.kind === "shop") setDialog({ kind: "shop" });
     else if (t.kind === "home") setDialog({ kind: "look" });
-    else if (t.kind === "board") scrollTo("farm-orders");
-    else if (t.kind === "barn") scrollTo("farm-barn");
+    else if (t.kind === "board") setDialog({ kind: "orders" });
+    else if (t.kind === "shelf") {
+      // a good on its shelf: hear its English name, in the form an order would count it
+      const item = ITEMS[SHELF_ITEMS[t.i]];
+      const n = farm.barn[item.id] ?? 0;
+      speak(n === 1 ? `one ${item.en}` : n > 1 ? `${n} ${item.plural}` : item.en);
+    }
   };
 
   /** what a thing on the map is, and what using it would do now */
@@ -271,12 +276,41 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       return { title: `${product.emoji} ${product.en} · ${product.vi}: đã sẵn sàng`, action: `Thu ${product.vi}` };
     }
     if (t.kind === "board") return { title: `📋 Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} đơn đang chờ`, action: "Xem đơn hàng" };
-    if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Xem kho" };
+    if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Vào kho" };
+    if (t.kind === "door") return { title: "🚪 Cửa nhà kho", action: "Ra ngoài" };
+    if (t.kind === "shelf") {
+      const item = ITEMS[SHELF_ITEMS[t.i]];
+      const n = farm.barn[item.id] ?? 0;
+      // what the good is for: the animal that eats it and the orders that ask for it
+      const eater = ANIMALS.find((a) => a.eats === item.id);
+      const wanted = farm.slots.flatMap((s) => (s.order ? s.order.lines.filter((l) => l.item === item.id).map((l) => `${orderText(s.order!).from} cần ${l.qty}`) : []));
+      const uses = [eater ? `${eater.emoji} ${eater.vi} ăn món này` : null, ...wanted].filter(Boolean).join(" · ");
+      const name = `${item.emoji} ${n === 1 ? item.en : item.plural} · ${item.vi}`;
+      return {
+        title: `${name}: ${n > 0 ? `có ${n}` : "chưa có"}${uses ? `. ${uses}` : ""}`,
+        action: "🔊 Nghe",
+      };
+    }
     if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
     return { title: "🏠 Nhà của bạn", action: "Thay đồ" };
   };
 
   if (!ready) return <div className="clay h-[32rem] animate-pulse bg-card" aria-hidden />;
+
+  const orderList = (
+    <ul className="mt-4 space-y-3">
+      {farm.slots.map((s, i) => (
+        <OrderCard
+          key={s.order?.id ?? `empty-${i}`}
+          slot={s}
+          now={now}
+          barn={farm.barn}
+          onDeliver={() => sendOrder(i)}
+          onDiscard={() => change((f) => discardOrder(f, i, clock()))}
+        />
+      ))}
+    </ul>
+  );
 
   const barnItems = Object.entries(farm.barn).filter(([, n]) => n > 0);
   const emptyPen = farm.pens.findIndex((p) => !p.animal);
@@ -422,18 +456,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <section aria-labelledby="farm-orders" className="rounded-[1.5rem] border-[2.5px] border-ink bg-sun-soft p-4 sm:p-5">
             <h2 id="farm-orders" className="font-display text-2xl font-bold">📋 Đơn hàng</h2>
             <p className="mt-1 text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
-            <ul className="mt-4 space-y-3">
-              {farm.slots.map((s, i) => (
-                <OrderCard
-                  key={s.order?.id ?? `empty-${i}`}
-                  slot={s}
-                  now={now}
-                  barn={farm.barn}
-                  onDeliver={() => sendOrder(i)}
-                  onDiscard={() => change((f) => discardOrder(f, i, clock()))}
-                />
-              ))}
-            </ul>
+            {orderList}
           </section>
 
           <section aria-labelledby="farm-barn" className="clay p-4 sm:p-5">
@@ -570,6 +593,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             )}
           </div>
         )}
+      </Modal>
+
+      {/* the order board, read where it stands */}
+      <Modal open={dialog?.kind === "orders"} onClose={() => setDialog(null)} title="📋 Bảng đơn hàng">
+        <p className="text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
+        {orderList}
       </Modal>
 
       {/* the farmer's clothes */}

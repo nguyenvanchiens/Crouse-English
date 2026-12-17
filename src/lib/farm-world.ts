@@ -2,6 +2,7 @@
  * The farm as a 2D map: where everything stands, what the farmer bumps into, and what is close enough to use.
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
+import { ITEMS } from "@/content/farm";
 import type { FarmState } from "./farm";
 
 export const WORLD_W = 384;
@@ -11,7 +12,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -69,6 +70,46 @@ export function worldObjects(f: FarmState): WorldObject[] {
   ];
 }
 
+/* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */
+
+export const ROOM = { w: 208, h: 144 };
+/** every good has its own place on a shelf, in the order of ITEMS: six on the back wall, six on two racks */
+export const SHELF_ITEMS = Object.keys(ITEMS);
+const SHELF_X = [10, 36, 62, 122, 148, 174];
+export const ROOM_DOOR: Rect = { x: 88, y: ROOM.h - 10, w: 32, h: 10 };
+/** where the farmer stands on coming in */
+export const ROOM_START = { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 14 };
+
+export function shelfRect(i: number): Rect {
+  const x = SHELF_X[i % 6];
+  return i < 6 ? { x, y: 16, w: 24, h: 28 } : { x, y: 66, w: 24, h: 30 };
+}
+
+export function roomObjects(): WorldObject[] {
+  return [
+    ...SHELF_ITEMS.map((_, i) => {
+      const r = shelfRect(i);
+      return { kind: "shelf" as const, i, rect: r, spot: { x: r.x + r.w / 2, y: i < 6 ? 54 : 106 } };
+    }),
+    { kind: "door", i: 0, rect: ROOM_DOOR, spot: { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 1 } },
+  ];
+}
+
+/** the back wall and the two racks, with an aisle between the racks down to the door */
+export function roomWalls(): Rect[] {
+  return [
+    { x: 0, y: 0, w: ROOM.w, h: 46 },
+    { x: 10, y: 84, w: 76, h: 12 },
+    { x: 122, y: 84, w: 76, h: 12 },
+  ];
+}
+
+/** stepping onto the door mat walks out */
+export const atRoomDoor = (x: number, y: number) => y >= ROOM.h - 3 && x >= ROOM_DOOR.x && x <= ROOM_DOOR.x + ROOM_DOOR.w;
+
+/** where the farmer comes out of the barn: in front of its door */
+export const BARN_DOOR_OUT = front(BARN);
+
 /** What the farmer cannot walk through: the lower part of each building (the roof can overlap them). */
 export function solids(): Rect[] {
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
@@ -82,14 +123,120 @@ const feetAt = (x: number, y: number): Rect => ({ x: x - FEET.w / 2, y: y - FEET
  * Moves the farmer's feet (x, y) by (dx, dy), one axis at a time so they slide along walls, and keeps them
  * on the map.
  */
-export function moveFeet(x: number, y: number, dx: number, dy: number, walls: Rect[] = solids()): { x: number; y: number } {
-  const clampX = (v: number) => Math.min(WORLD_W - FEET.w / 2, Math.max(FEET.w / 2, v));
-  const clampY = (v: number) => Math.min(WORLD_H - 1, Math.max(FEET.h + 14, v));
+export function moveFeet(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  walls: Rect[] = solids(),
+  size: { w: number; h: number } = { w: WORLD_W, h: WORLD_H },
+): { x: number; y: number } {
+  const clampX = (v: number) => Math.min(size.w - FEET.w / 2, Math.max(FEET.w / 2, v));
+  const clampY = (v: number) => Math.min(size.h - 1, Math.max(FEET.h + 14, v));
   let nx = clampX(x + dx);
   if (walls.some((w) => overlaps(feetAt(nx, y), w))) nx = x;
   let ny = clampY(y + dy);
   if (walls.some((w) => overlaps(feetAt(nx, ny), w))) ny = y;
   return { x: nx, y: ny };
+}
+
+const CELL = 4;
+const MIN_Y = FEET.h + 14;
+const standable = (x: number, y: number, walls: Rect[], size: { w: number; h: number }) =>
+  x >= FEET.w / 2 && x <= size.w - FEET.w / 2 && y >= MIN_Y && y <= size.h - 1 && !walls.some((w) => overlaps(feetAt(x, y), w));
+/** whether the feet can slide straight from a to b without touching a wall */
+function clearLine(a: { x: number; y: number }, b: { x: number; y: number }, walls: Rect[], size: { w: number; h: number }) {
+  const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 2);
+  for (let k = 1; k <= steps; k++) if (!standable(a.x + ((b.x - a.x) * k) / steps, a.y + ((b.y - a.y) * k) / steps, walls, size)) return false;
+  return true;
+}
+
+/**
+ * A way round the walls from one spot to another, as the corners to walk to (the last is the goal itself), for a
+ * tap's walk: A* on a 4 px grid, then straightened so the farmer walks in lines, not steps. When the goal cannot be
+ * stood on, the way leads to the closest spot that can; null when there is no way at all.
+ */
+export function findPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  walls: Rect[] = solids(),
+  size: { w: number; h: number } = { w: WORLD_W, h: WORLD_H },
+): { x: number; y: number }[] | null {
+  if (clearLine(from, to, walls, size) && standable(to.x, to.y, walls, size)) return [to];
+  const cols = Math.floor(size.w / CELL);
+  const rows = Math.floor(size.h / CELL);
+  const at = (c: number, r: number) => ({ x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 });
+  const cellOf = (p: { x: number; y: number }) => [Math.min(cols - 1, Math.max(0, Math.floor(p.x / CELL))), Math.min(rows - 1, Math.max(0, Math.floor(p.y / CELL)))];
+  const open = new Uint8Array(cols * rows);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) open[r * cols + c] = standable(at(c, r).x, at(c, r).y, walls, size) ? 1 : 0;
+  // the goal: its own cell when open, else the open cell nearest to it
+  let [gc, gr] = cellOf(to);
+  if (!open[gr * cols + gc]) {
+    let best = Infinity;
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++) {
+        if (!open[r * cols + c]) continue;
+        const d = Math.hypot(at(c, r).x - to.x, at(c, r).y - to.y);
+        if (d < best) [best, gc, gr] = [d, c, r];
+      }
+    if (best === Infinity) return null;
+  }
+  const [sc, sr] = cellOf(from);
+  const start = sr * cols + sc;
+  const goal = gr * cols + gc;
+  const g = new Float64Array(cols * rows).fill(Infinity);
+  const prev = new Int32Array(cols * rows).fill(-1);
+  const done = new Uint8Array(cols * rows);
+  const h = (i: number) => Math.hypot((i % cols) - gc, Math.floor(i / cols) - gr);
+  g[start] = 0;
+  const heap: [number, number][] = [[h(start), start]];
+  while (heap.length) {
+    // a small grid, so a sorted array is quick enough
+    heap.sort((a, b) => a[0] - b[0]);
+    const [, i] = heap.shift()!;
+    if (done[i]) continue;
+    done[i] = 1;
+    if (i === goal) break;
+    const c = i % cols;
+    const r = Math.floor(i / cols);
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const nc = c + dc;
+      const nr = r + dr;
+      if (nc < 0 || nr < 0 || nc >= cols || nr >= rows) continue;
+      const j = nr * cols + nc;
+      if (!open[j] || done[j]) continue;
+      // no cutting a wall's corner on a diagonal
+      if (dc && dr && (!open[r * cols + nc] || !open[nr * cols + c])) continue;
+      const cost = g[i] + (dc && dr ? Math.SQRT2 : 1);
+      if (cost < g[j]) {
+        g[j] = cost;
+        prev[j] = i;
+        heap.push([cost + h(j), j]);
+      }
+    }
+  }
+  if (goal !== start && prev[goal] < 0) return null;
+  const cells: { x: number; y: number }[] = [];
+  for (let i = goal; i !== start && i >= 0; i = prev[i]) cells.unshift(at(i % cols, Math.floor(i / cols)));
+  const end = open[Math.floor(to.y / CELL) * cols + Math.floor(to.x / CELL)] && standable(to.x, to.y, walls, size) ? to : cells[cells.length - 1] ?? from;
+  if (cells.length) cells[cells.length - 1] = end;
+  else cells.push(end);
+  // straighten: from each corner, go to the farthest point still in a clear line
+  const way: { x: number; y: number }[] = [];
+  let here = from;
+  let k = 0;
+  while (k < cells.length) {
+    let far = k;
+    for (let j = cells.length - 1; j > k; j--)
+      if (clearLine(here, cells[j], walls, size)) {
+        far = j;
+        break;
+      }
+    way.push(cells[far]);
+    here = cells[far];
+    k = far + 1;
+  }
+  return way;
 }
 
 /** The object the farmer is close enough to use, nearest first; null when none is in reach. */

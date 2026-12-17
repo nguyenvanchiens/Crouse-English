@@ -1,23 +1,34 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { DoorOpen } from "lucide-react";
 import { animalById, cropById } from "@/content/farm";
 import { growth, penStage, plotStage, type FarmState } from "@/lib/farm";
 import {
   BARN,
+  BARN_DOOR_OUT,
   BOARD,
   DECOR_SPOTS,
   HOME,
+  ROOM,
+  ROOM_DOOR,
+  ROOM_START,
+  SHELF_ITEMS,
   SHOP,
   SPEED,
   START,
   WORLD_H,
   WORLD_W,
+  atRoomDoor,
+  findPath,
   moveFeet,
   nearest,
   objectAt,
   penRect,
   plotRect,
+  roomObjects,
+  roomWalls,
+  shelfRect,
   solids,
   worldObjects,
   type Target,
@@ -26,8 +37,10 @@ import {
 import {
   INK,
   drawBarn,
+  drawBarnRoom,
   drawBoard,
   drawBubble,
+  drawCount,
   drawFarmhouse,
   drawGround,
   drawHome,
@@ -56,24 +69,23 @@ const KEYS: Record<string, [number, number]> = {
   d: [1, 0],
 };
 const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i === b?.i;
+/** the zoom for a scene: the farm's, or as big as the barn's room fits (up to 4×) */
+const zoomFor = (inBarn: boolean, v: { cssW: number; cssH: number; scale: number }) =>
+  inBarn ? Math.max(2, Math.min(4, Math.floor(Math.min(v.cssW / ROOM.w, v.cssH / ROOM.h)))) : v.scale;
+type Scene = "farm" | "barn";
+const FADE_MS = 360;
 
 /**
  * The farm as a 2D pixel-art map with the farmer walking on it: arrow keys or WASD to walk and E (or Space)
  * to use what is in reach, or a tap to walk somewhere and use what was tapped. The action bar below says what
  * is in reach and has the same action as a button, so the map works without a keyboard or pointer too.
+ * Using the barn walks inside it: a room with every good on its shelf, and a door back out.
  */
 export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now: number; onAct: (t: Target) => void; describe: (t: Target) => TargetInfo }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [near, setNear] = useState<Target | null>(null);
   const [view, setView] = useState({ cssW: 0, cssH: 0, scale: 2 });
-
-  // what the drawing loop reads each frame, without restarting it
-  const live = useRef({ farm, now, onAct });
-  useEffect(() => {
-    live.current = { farm, now, onAct };
-  }, [farm, now, onAct]);
-
   // fit the map to its box: whole-number zoom, at least 2×; a narrow screen follows the farmer instead
   useEffect(() => {
     const el = wrapRef.current;
@@ -97,10 +109,44 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
 
   const player = useRef({ x: START.x, y: START.y, facing: "down" as Facing, walk: 0, moving: false });
   const keys = useRef(new Set<string>());
-  const goal = useRef<{ x: number; y: number; obj: WorldObject | null; stuck: number } | null>(null);
+  /** a tap's walk: the corners of the way there, and the thing to use on arrival */
+  const goal = useRef<{ way: { x: number; y: number }[]; obj: WorldObject | null; stuck: number } | null>(null);
   const tapMark = useRef<{ x: number; y: number; t: number } | null>(null);
   const nearRef = useRef<Target | null>(null);
   const camera = useRef({ x: 0, y: 0 });
+
+  const [scene, setScene] = useState<Scene>("farm");
+  const sceneRef = useRef<Scene>("farm");
+  const fade = useRef(-Infinity);
+
+  /** walks into the barn or back out, with a short fade */
+  const moveTo = (to: Scene) => {
+    const p = player.current;
+    sceneRef.current = to;
+    setScene(to);
+    goal.current = null;
+    const at = to === "barn" ? ROOM_START : BARN_DOOR_OUT;
+    p.x = at.x;
+    p.y = at.y;
+    p.facing = to === "barn" ? "up" : "down";
+    p.moving = false;
+    fade.current = performance.now();
+    nearRef.current = null;
+    setNear(null);
+  };
+  /** using something: the barn and its door move between the scenes, the rest is the game's */
+  const use = (t: Target) => {
+    if (t.kind === "barn") moveTo("barn");
+    else if (t.kind === "door") moveTo("farm");
+    else onAct(t);
+  };
+
+  // what the drawing loop reads each frame, without restarting it
+  const live = useRef({ farm, now, use });
+  useEffect(() => {
+    live.current = { farm, now, use };
+  });
+
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -112,13 +158,13 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
     const art = sprites();
     const ground = drawGround(WORLD_W, WORLD_H);
     const walls = solids();
+    const room = drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR);
+    const roomObjs = roomObjects();
+    const roomWallList = roomWalls();
     let lookKey = "";
     let farmer = farmerSprites(live.current.farm.look);
     let raf = 0;
     let last = performance.now();
-    const viewW = view.cssW / view.scale;
-    const viewH = view.cssH / view.scale;
-
     const frame = (t: number) => {
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
@@ -128,7 +174,12 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
         lookKey = key;
         farmer = farmerSprites(f.look);
       }
-      const objects = worldObjects(f);
+      const inBarn = sceneRef.current === "barn";
+      const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
+      const zoom = zoomFor(inBarn, view);
+      const viewW = view.cssW / zoom;
+      const viewH = view.cssH / zoom;
+      const objects = inBarn ? roomObjs : worldObjects(f);
       const p = player.current;
 
       // ---- move: keys first, else towards a tapped goal
@@ -144,13 +195,22 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
       if (dx || dy) goal.current = null;
       else if (goal.current) {
         const g = goal.current;
-        const reached = g.obj ? same(nearest(objects, p.x, p.y), g.obj) : Math.hypot(g.x - p.x, g.y - p.y) < 2;
-        if (reached) {
+        while (g.way.length > 1 && Math.hypot(g.way[0].x - p.x, g.way[0].y - p.y) < 1) g.way.shift();
+        const next = g.way[0];
+        const arrived = g.way.length === 1 && Math.hypot(next.x - p.x, next.y - p.y) < 1;
+        const reached = g.obj ? same(nearest(objects, p.x, p.y), g.obj) : arrived;
+        if (arrived && !reached) goal.current = null; // at the end of the way, and still out of reach
+        else if (reached) {
           goal.current = null;
-          if (g.obj) live.current.onAct({ kind: g.obj.kind, i: g.obj.i });
+          if (g.obj) live.current.use({ kind: g.obj.kind, i: g.obj.i });
+          // walking into or out of the barn: start the next frame in the new scene
+          if (sceneRef.current !== (inBarn ? "barn" : "farm")) {
+            raf = requestAnimationFrame(frame);
+            return;
+          }
         } else {
-          dx = g.x - p.x;
-          dy = g.y - p.y;
+          dx = next.x - p.x;
+          dy = next.y - p.y;
         }
       }
       const len = Math.hypot(dx, dy);
@@ -160,7 +220,7 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
         const dist = goal.current ? Math.min(SPEED * dt, len) : SPEED * dt;
         const sx = (dx / len) * dist;
         const sy = (dy / len) * dist;
-        const moved = moveFeet(p.x, p.y, sx, sy, walls);
+        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : walls, size);
         if (goal.current) {
           // walking into a wall for a while gives up the goal
           goal.current.stuck = moved.x === p.x && moved.y === p.y ? goal.current.stuck + dt : 0;
@@ -170,32 +230,97 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
         p.y = moved.y;
         p.walk += dt;
         p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
+        // stepping onto the barn's door mat walks out
+        if (inBarn && dy > 0 && atRoomDoor(p.x, p.y)) {
+          live.current.use({ kind: "door", i: 0 });
+          raf = requestAnimationFrame(frame);
+          return;
+        }
       }
 
+      // ---- camera follows the farmer, kept inside the map
+      const cam = camera.current;
+      cam.x = Math.round(Math.min(Math.max(0, p.x - viewW / 2), Math.max(0, size.w - viewW)));
+      cam.y = Math.round(Math.min(Math.max(0, p.y - 10 - viewH / 2), Math.max(0, size.h - viewH)));
+      const offX = viewW > size.w ? Math.round((viewW - size.w) / 2) : 0;
+      const offY = viewH > size.h ? Math.round((viewH - size.h) / 2) : 0;
+      // the scene's view, with the fade of walking in or out on top
+      const blink = Math.floor(t / 500) % 2 === 0;
+      const sinceFade = t - fade.current;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = inBarn ? "#3b2a20" : "#86cf62";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const s = zoom * dpr;
+      ctx.setTransform(s, 0, 0, s, Math.round((offX - cam.x) * s), Math.round((offY - cam.y) * s));
+      ctx.imageSmoothingEnabled = false;
       const n = nearest(objects, p.x, p.y);
       const nt = n ? { kind: n.kind, i: n.i } : null;
       if (!same(nt, nearRef.current)) {
         nearRef.current = nt;
         setNear(nt);
       }
+      const drawFarmer = () => {
+        const frames = farmer[p.facing];
+        const fimg = p.moving ? frames[Math.floor(p.walk * 9) % 4] : frames[0];
+        ctx.globalAlpha = 0.25;
+        fillPx(ctx, INK, Math.round(p.x - 6), Math.round(p.y - 2), 12, 3);
+        ctx.globalAlpha = 1;
+        ctx.drawImage(fimg, Math.round(p.x - fimg.width / 2), Math.round(p.y - fimg.height + 1));
+      };
+      const highlight = () => {
+        if (!n) return;
+        const r = n.rect;
+        ctx.strokeStyle = blink ? "#ffd23f" : "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 2]);
+        ctx.strokeRect(r.x - 2.5, r.y - 2.5, r.w + 5, r.h + 5);
+        ctx.setLineDash([]);
+      };
+      const fadeOver = () => {
+        if (sinceFade >= FADE_MS) return;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1 - sinceFade / FADE_MS;
+        ctx.fillStyle = INK;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = 1;
+      };
 
-      // ---- camera follows the farmer, kept inside the map
-      const cam = camera.current;
-      cam.x = Math.round(Math.min(Math.max(0, p.x - viewW / 2), Math.max(0, WORLD_W - viewW)));
-      cam.y = Math.round(Math.min(Math.max(0, p.y - 10 - viewH / 2), Math.max(0, WORLD_H - viewH)));
-      const offX = viewW > WORLD_W ? (viewW - WORLD_W) / 2 : 0;
+      if (inBarn) {
+        ctx.drawImage(room, 0, 0);
+        // the goods: up to three on each shelf, a faint one when there are none, and a tag with the count
+        const layers: { y: number; draw: () => void }[] = [];
+        SHELF_ITEMS.forEach((id, i) => {
+          const r = shelfRect(i);
+          const img = art.crops[id] ?? art.icons[id];
+          if (!img) return;
+          const count = f.barn[id] ?? 0;
+          const wall = i < 6;
+          const base = wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const cx = r.x + r.w / 2;
+          layers.push({
+            y: wall ? r.y + r.h : r.y + r.h,
+            draw: () => {
+              const shown = count === 0 ? [0] : count === 1 ? [0] : count === 2 ? [-4, 4] : [-6, 6, 0];
+              ctx.globalAlpha = count === 0 ? 0.3 : 1;
+              for (const ox of shown) ctx.drawImage(img, Math.round(cx + ox - img.width / 2), base - img.height + (shown.length === 3 && ox === 0 ? 1 : 0));
+              ctx.globalAlpha = 1;
+              drawCount(ctx, cx, wall ? base + 5 : base + 4, count);
+            },
+          });
+        });
+        layers.push({ y: p.y, draw: drawFarmer });
+        layers.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+        highlight();
+        fadeOver();
+        raf = requestAnimationFrame(frame);
+        return;
+      }
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = "#86cf62";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const s = view.scale * dpr;
-      ctx.setTransform(s, 0, 0, s, Math.round((offX - cam.x) * s), Math.round(-cam.y * s));
-      ctx.imageSmoothingEnabled = false;
       ctx.drawImage(ground, 0, 0);
       if (f.decor.includes("rainbow")) drawRainbow(ctx, WORLD_W);
       if (f.decor.includes("pond")) drawPond(ctx, DECOR_SPOTS.pond.x, DECOR_SPOTS.pond.y, t);
 
-      const blink = Math.floor(t / 500) % 2 === 0;
       const bob = Math.round(Math.sin(t / 220) * 1.5);
 
       // ---- plots and what grows in them
@@ -267,28 +392,11 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
           items.push({ y: spot.y + img.height, draw: () => ctx.drawImage(img, spot.x, spot.y - wag) });
         }
       }
-      const frames = farmer[p.facing];
-      const fimg = p.moving ? frames[Math.floor(p.walk * 9) % 4] : frames[0];
-      items.push({
-        y: p.y,
-        draw: () => {
-          ctx.globalAlpha = 0.25;
-          fillPx(ctx, INK, Math.round(p.x - 6), Math.round(p.y - 2), 12, 3);
-          ctx.globalAlpha = 1;
-          ctx.drawImage(fimg, Math.round(p.x - fimg.width / 2), Math.round(p.y - fimg.height + 1));
-        },
-      });
+      items.push({ y: p.y, draw: drawFarmer });
       items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
 
       // ---- what is in reach, and where a tap is leading
-      if (n) {
-        const r = n.rect;
-        ctx.strokeStyle = blink ? "#ffd23f" : "#ffffff";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 2]);
-        ctx.strokeRect(r.x - 2.5, r.y - 2.5, r.w + 5, r.h + 5);
-        ctx.setLineDash([]);
-      }
+      highlight();
       const tm = tapMark.current;
       if (tm && t - tm.t < 600 && goal.current) {
         const k = (t - tm.t) / 600;
@@ -307,28 +415,48 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const viewW = view.cssW / view.scale;
-    const offX = viewW > WORLD_W ? (viewW - WORLD_W) / 2 : 0;
-    return { x: (clientX - rect.left) / view.scale - offX + camera.current.x, y: (clientY - rect.top) / view.scale + camera.current.y };
+    const size = sceneRef.current === "barn" ? ROOM : { w: WORLD_W, h: WORLD_H };
+    const zoom = zoomFor(sceneRef.current === "barn", view);
+    const viewW = view.cssW / zoom;
+    const viewH = view.cssH / zoom;
+    const offX = viewW > size.w ? Math.round((viewW - size.w) / 2) : 0;
+    const offY = viewH > size.h ? Math.round((viewH - size.h) / 2) : 0;
+    return { x: (clientX - rect.left) / zoom - offX + camera.current.x, y: (clientY - rect.top) / zoom - offY + camera.current.y };
   };
 
   const info = near ? describe(near) : null;
+  const inBarn = scene === "barn";
 
   return (
     <div>
-      <div ref={wrapRef} className="overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink bg-[#86cf62] shadow-[0_6px_0_0_var(--color-ink)]">
+      <div ref={wrapRef} className={`relative overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)] ${inBarn ? "bg-[#3b2a20]" : "bg-[#86cf62]"}`}>
+        {inBarn && (
+          <div className="absolute left-2 top-2 z-10 flex items-center gap-2">
+            <span className="rounded-full border-2 border-ink bg-card px-3 py-1 text-sm font-bold">🏚️ Trong nhà kho</span>
+            <button type="button" onClick={() => moveTo("farm")} className="flex min-h-9 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
+              <DoorOpen className="size-4" aria-hidden /> Ra ngoài
+            </button>
+          </div>
+        )}
         <canvas
           ref={canvasRef}
           tabIndex={0}
           role="application"
-          aria-label="Bản đồ nông trại. Phím mũi tên hoặc W A S D để đi, E hoặc phím cách để làm việc với thứ ở gần. Thanh bên dưới cho biết bạn đang đứng gần gì."
+          aria-label={
+            inBarn
+              ? "Bên trong nhà kho. Phím mũi tên hoặc W A S D để đi tới từng kệ hàng, E để nghe tên món hàng, Esc hoặc đi ra cửa để về nông trại."
+              : "Bản đồ nông trại. Phím mũi tên hoặc W A S D để đi, E hoặc phím cách để làm việc với thứ ở gần. Thanh bên dưới cho biết bạn đang đứng gần gì."
+          }
           style={{ width: view.cssW || "100%", height: view.cssH || 360, imageRendering: "pixelated", touchAction: "manipulation" }}
           className="block cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-sun"
           onPointerDown={(e) => {
             canvasRef.current?.focus({ preventScroll: true });
             const w = toWorld(e.clientX, e.clientY);
-            const obj = objectAt(worldObjects(live.current.farm), w.x, w.y);
-            goal.current = obj ? { x: obj.spot.x, y: obj.spot.y, obj, stuck: 0 } : { x: w.x, y: w.y, obj: null, stuck: 0 };
+            const inside = sceneRef.current === "barn";
+            const obj = objectAt(inside ? roomObjects() : worldObjects(live.current.farm), w.x, w.y);
+            const to = obj ? obj.spot : w;
+            const way = findPath(player.current, to, inside ? roomWalls() : solids(), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
+            goal.current = { way: way ?? [to], obj, stuck: 0 };
             tapMark.current = { x: w.x, y: w.y, t: performance.now() };
           }}
           onKeyDown={(e) => {
@@ -338,7 +466,10 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
               keys.current.add(k);
             } else if (k === "e" || k === " " || k === "Enter") {
               e.preventDefault();
-              if (nearRef.current && !e.repeat) onAct(nearRef.current);
+              if (nearRef.current && !e.repeat) use(nearRef.current);
+            } else if (k === "Escape" && sceneRef.current === "barn") {
+              e.preventDefault();
+              moveTo("farm");
             }
           }}
           onKeyUp={(e) => keys.current.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key)}
@@ -350,12 +481,16 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
           <>
             <p className="min-w-0 flex-1 font-semibold">{info.title}</p>
             {info.action && near && (
-              <button type="button" onClick={() => onAct(near)} className="btn btn-primary min-h-10 px-4 py-1.5 text-sm">
+              <button type="button" onClick={() => use(near)} className="btn btn-primary min-h-10 px-4 py-1.5 text-sm">
                 {info.action}
                 <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
               </button>
             )}
           </>
+        ) : inBarn ? (
+          <p className="text-sm text-ink-soft">
+            Đi tới từng kệ để xem trong kho có gì và nghe tên tiếng Anh của món hàng. Đi xuống tấm thảm đỏ ở cửa để ra ngoài.
+          </p>
         ) : (
           <p className="text-sm text-ink-soft">
             Đi tới ô đất, chuồng, bảng đơn hàng, nhà kho hoặc cửa hàng để làm việc. <span className="hidden sm:inline">Máy tính: bấm vào bản đồ rồi dùng phím mũi tên hoặc WASD, phím E để làm.</span>{" "}

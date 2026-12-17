@@ -324,10 +324,101 @@ export function drawBoard(ctx: CanvasRenderingContext2D, r: { x: number; y: numb
   }
 }
 
+/** dry and watered soil: sunlit, its body, shade, the furrow's floor, light clods, dark specks, stones */
+const SOIL = {
+  dry: { lit: "#c98d5c", body: "#a86b3c", shade: "#8c5532", deep: "#6a3e20", clod: "#bb7e4d", speck: "#93582f", stone: "#dccab0" },
+  wet: { lit: "#8f5b37", body: "#6c4125", shade: "#57331c", deep: "#3a2110", clod: "#7d4d2d", speck: "#5e381f", stone: "#a99682" },
+};
+const plotCache = new Map<string, HTMLCanvasElement>();
+
+/**
+ * A bed of tilled soil in the grass: rounded corners, a sunlit rim, two ridges heaped up where the plants grow
+ * with a deep furrow between them, clods, specks and stones all over, a shadow on the grass and tufts of grass
+ * creeping over its edge; darker, with water glinting in the furrows, once watered. Drawn once per place and
+ * state, then reused every frame.
+ */
+function plotArt(w: number, h: number, wet: boolean, seed: number): HTMLCanvasElement {
+  const o = 2; // room round the bed for its shadow and the grass
+  const c = document.createElement("canvas");
+  c.width = w + o * 2;
+  c.height = h + o * 2 + 1;
+  const ctx = c.getContext("2d")!;
+  const soil = wet ? SOIL.wet : SOIL.dry;
+  const inside = (x: number, y: number) => {
+    // a rectangle with its corners cut, so the bed looks dug, not boxed
+    const cx = Math.min(x, w - 1 - x);
+    const cy = Math.min(y, h - 1 - y);
+    return x >= 0 && y >= 0 && x < w && y < h && !(cx + cy < 2);
+  };
+  // shadow on the grass below and to the right
+  ctx.globalAlpha = 0.2;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (inside(x, y) && !inside(x - 1, y - 2)) px(ctx, INK, o + x + 1, o + y + 2, 1, 1);
+  ctx.globalAlpha = 1;
+  // the bed, pixel by pixel: rim, ridges, furrow, noise
+  const ridge = (y: number) => {
+    // two ridges, under the two rows of plants (their feet at y 15 and 31), the furrow between them
+    if (y >= 15 && y <= 17) return "furrow";
+    const top = y < 15 ? 2 : 18;
+    const bottom = y < 15 ? 14 : h - 3;
+    if (y <= top) return "lit";
+    if (y >= bottom - 1) return "shade";
+    return "body";
+  };
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (!inside(x, y)) continue;
+      const edge = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
+      let color: string;
+      if (edge) color = INK;
+      else if (!inside(x, y - 2) || !inside(x - 2, y)) color = soil.lit; // the sunlit rim, top and left
+      else if (!inside(x, y + 2) || !inside(x + 2, y)) color = soil.deep; // the shaded rim, bottom and right
+      else {
+        const band = ridge(y);
+        color = band === "lit" ? soil.lit : band === "shade" ? soil.shade : band === "furrow" ? (y === 16 ? soil.deep : soil.shade) : soil.body;
+        const n = hash(x + seed * 3, y + seed);
+        if (band !== "furrow") {
+          if (n > 0.9) color = soil.clod;
+          else if (n < 0.1) color = soil.speck;
+          // the ridge's top is broken here and there
+          if (band === "lit" && n > 0.55 && n < 0.7) color = soil.body;
+        }
+      }
+      px(ctx, color, o + x, o + y, 1, 1);
+    }
+  // a few stones, each with its shadow
+  for (let k = 0; k < 4; k++) {
+    const x = 4 + Math.floor(hash(k + seed, 11) * (w - 8));
+    const y = 4 + Math.floor(hash(11, k + seed) * (h - 8));
+    if (y >= 14 && y <= 18) continue;
+    px(ctx, soil.stone, o + x, o + y, k % 2 ? 2 : 1, 1);
+    px(ctx, soil.deep, o + x, o + y + 1, k % 2 ? 2 : 1, 1);
+  }
+  if (wet) {
+    // water standing in the furrow and on the ridges catches the light
+    for (let x = 3; x < w - 4; x += 3) if (hash(x + seed, 5) > 0.35) px(ctx, "#79b3df", o + x, o + 16, 2, 1);
+    for (let k = 0; k < 8; k++) px(ctx, "#a7744c", o + 3 + Math.floor(hash(k, seed + 3) * (w - 6)), o + 3 + Math.floor(hash(seed + 3, k) * (h - 6)), 1, 1);
+  }
+  // grass creeping over the edge
+  const tuft = (x: number, y: number) => {
+    px(ctx, "#4f9e3a", x, y, 1, 2);
+    px(ctx, "#6fc64b", x + 1, y - 1, 1, 3);
+    px(ctx, "#4f9e3a", x + 2, y, 1, 2);
+  };
+  if (hash(seed, 1) > 0.25) tuft(o - 1, o + h - 3);
+  if (hash(seed, 2) > 0.45) tuft(o + w - 3, o + h);
+  if (hash(seed, 3) > 0.55) tuft(o + w - 2, o + 1);
+  if (hash(seed, 4) > 0.6) tuft(o + 6, o - 1);
+  return c;
+}
+
 export function drawPlot(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, wet: boolean) {
-  px(ctx, INK, r.x - 1, r.y - 1, r.w + 2, r.h + 2);
-  px(ctx, wet ? "#7a4c2c" : "#a86b3c", r.x, r.y, r.w, r.h);
-  for (let y = r.y + 3; y < r.y + r.h; y += 6) px(ctx, wet ? "#5e3920" : "#8a5430", r.x + 2, y, r.w - 4, 2);
+  const key = `${r.x},${r.y},${r.w},${r.h},${wet}`;
+  let art = plotCache.get(key);
+  if (!art) {
+    art = plotArt(r.w, r.h, wet, (r.x * 7 + r.y * 13) % 97);
+    plotCache.set(key, art);
+  }
+  ctx.drawImage(art, r.x - 2, r.y - 2);
 }
 
 /** A pen: straw floor inside a wooden fence. */
@@ -409,6 +500,93 @@ export function drawBubble(ctx: CanvasRenderingContext2D, x: number, y: number, 
   px(ctx, INK, x - 2, y - 3, 4, 2);
   px(ctx, "#ffffff", x - 1, y - 3, 2, 1);
   ctx.drawImage(icon, Math.round(x - icon.width / 2), y - h);
+}
+
+/* ---- inside the barn */
+
+type R = { x: number; y: number; w: number; h: number };
+
+/**
+ * The barn's room, drawn once: plank walls with beams and a window, a plank floor, a shelf on the back wall
+ * for each of the first six goods, two racks for the other six, hay in the corners and the mat at the door.
+ */
+export function drawBarnRoom(w: number, h: number, shelves: R[], door: R): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d")!;
+  // floor planks, staggered joints
+  px(ctx, "#c99a5b", 0, 0, w, h);
+  for (let y = 46; y < h; y += 8) {
+    px(ctx, "#b5864a", 0, y, w, 1);
+    const shift = ((y / 8) % 2) * 20;
+    for (let x = shift; x < w; x += 40) px(ctx, "#a8783f", x, y + 1, 1, 7);
+  }
+  for (let k = 0; k < 60; k++) px(ctx, "#b88b50", (hash(k, 4) * w) | 0, 48 + ((hash(4, k) * (h - 50)) | 0), 2, 1);
+  // back wall: vertical planks, a beam on top and a skirting board
+  px(ctx, "#9c3a2f", 0, 0, w, 46);
+  for (let x = 0; x < w; x += 6) px(ctx, "#86302a", x, 0, 1, 46);
+  px(ctx, "#5a3a2a", 0, 0, w, 6);
+  px(ctx, INK, 0, 6, w, 1);
+  px(ctx, "#6b4a3a", 0, 42, w, 4);
+  px(ctx, INK, 0, 46, w, 1);
+  // the window in the middle, with a sign under it
+  const wx = w / 2 - 10;
+  px(ctx, INK, wx - 1, 10, 22, 16);
+  px(ctx, "#8fd3ff", wx, 11, 20, 14);
+  px(ctx, "#cdeeff", wx + 2, 13, 5, 4);
+  px(ctx, INK, wx + 10, 11, 1, 14);
+  px(ctx, INK, wx, 18, 20, 1);
+  px(ctx, INK, wx - 2, 29, 24, 10);
+  px(ctx, "#f3e3c3", wx - 1, 30, 22, 8);
+  for (let k = 0; k < 4; k++) px(ctx, "#8a5a32", wx + 2 + k * 5, 33, 3, 2);
+  // shelves: a board on brackets on the wall, or a rack standing on the floor
+  for (const r of shelves) {
+    if (r.y < 40) {
+      const by = r.y + r.h - 4;
+      px(ctx, INK, r.x - 2, by - 1, r.w + 4, 5);
+      px(ctx, "#d9a868", r.x - 1, by, r.w + 2, 2);
+      px(ctx, "#a8783f", r.x - 1, by + 2, r.w + 2, 1);
+      px(ctx, INK, r.x + 3, by + 3, 2, 3);
+      px(ctx, INK, r.x + r.w - 5, by + 3, 2, 3);
+    } else {
+      const ty = r.y + r.h - 12;
+      px(ctx, INK, r.x - 2, ty - 1, r.w + 4, 14);
+      px(ctx, "#d9a868", r.x - 1, ty, r.w + 2, 3);
+      px(ctx, "#a8783f", r.x - 1, ty + 3, r.w + 2, 9);
+      px(ctx, "#8a5a32", r.x + 3, ty + 6, r.w - 6, 1);
+      px(ctx, "#ffd23f", r.x + r.w / 2 - 1, ty + 8, 2, 1);
+    }
+  }
+  // hay bales in the lower corners
+  for (const hx of [4, w - 26]) {
+    px(ctx, INK, hx - 1, h - 25, 24, 18);
+    px(ctx, "#f0cf5c", hx, h - 24, 22, 16);
+    px(ctx, "#c9a23c", hx, h - 18, 22, 1);
+    px(ctx, "#c9a23c", hx, h - 12, 22, 1);
+    px(ctx, "#a8783f", hx + 7, h - 24, 1, 16);
+    px(ctx, "#a8783f", hx + 15, h - 24, 1, 16);
+  }
+  // the way out: a mat in the doorway, with the light of outside below it
+  px(ctx, "#86cf62", door.x, h - 3, door.w, 3);
+  px(ctx, INK, door.x - 1, door.y - 1, door.w + 2, 1);
+  px(ctx, "#e0453a", door.x, door.y, door.w, door.h - 3);
+  for (let x = door.x + 2; x < door.x + door.w - 2; x += 4) px(ctx, "#a8302a", x, door.y + 2, 2, door.h - 7);
+  return c;
+}
+
+/** A tag with a number, for how many of a good are on its shelf. */
+export function drawCount(ctx: CanvasRenderingContext2D, cx: number, y: number, n: number) {
+  const text = String(n);
+  const w = text.length * 4 + 3;
+  px(ctx, INK, Math.round(cx - w / 2) - 1, y - 1, w + 2, 9);
+  px(ctx, n > 0 ? "#ffffff" : "#c9ccd6", Math.round(cx - w / 2), y, w, 7);
+  // a 3x5 pixel font for the digits
+  const DIGITS = ["111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001", "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111"];
+  [...text].forEach((d, k) => {
+    const bits = DIGITS[+d];
+    for (let b = 0; b < 15; b++) if (bits[b] === "1") px(ctx, INK, Math.round(cx - w / 2) + 2 + k * 4 + (b % 3), y + 1 + Math.floor(b / 3), 1, 1);
+  });
 }
 
 export { px as fillPx };

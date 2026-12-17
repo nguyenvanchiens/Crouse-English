@@ -1,9 +1,94 @@
 import { describe, expect, it } from "vitest";
 import { PEN_PAIR, PEN_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS } from "@/content/farm";
 import { emptyFarm } from "./farm";
-import { BARN, START, WORLD_H, WORLD_W, moveFeet, nearest, objectAt, penRect, plotRect, solids, worldObjects } from "./farm-world";
+import {
+  BARN,
+  BARN_DOOR_OUT,
+  ROOM,
+  ROOM_START,
+  SHELF_ITEMS,
+  START,
+  WORLD_H,
+  WORLD_W,
+  atRoomDoor,
+  findPath,
+  moveFeet,
+  nearest,
+  objectAt,
+  penRect,
+  plotRect,
+  roomObjects,
+  roomWalls,
+  shelfRect,
+  solids,
+  worldObjects,
+} from "./farm-world";
 
 const inside = (r: { x: number; y: number; w: number; h: number }) => r.x >= 0 && r.y >= 0 && r.x + r.w <= WORLD_W && r.y + r.h <= WORLD_H;
+
+describe("inside the barn", () => {
+  const objs = roomObjects();
+  const walls = roomWalls();
+  const hits = (x: number, y: number) => walls.some((w) => x + 5 > w.x && x - 5 < w.x + w.w && y > w.y && y - 6 < w.y + w.h);
+
+  it("has a place on a shelf for every good, all inside the room", () => {
+    expect(SHELF_ITEMS).toHaveLength(12);
+    for (let i = 0; i < SHELF_ITEMS.length; i++) {
+      const r = shelfRect(i);
+      expect(r.x >= 0 && r.y >= 0 && r.x + r.w <= ROOM.w && r.y + r.h <= ROOM.h).toBe(true);
+    }
+  });
+
+  it("lets the farmer stand at every shelf, and reach the right one there", () => {
+    expect(hits(ROOM_START.x, ROOM_START.y)).toBe(false);
+    for (const o of objs.filter((o) => o.kind === "shelf")) {
+      expect(hits(o.spot.x, o.spot.y)).toBe(false);
+      expect(nearest(objs, o.spot.x, o.spot.y)).toMatchObject({ kind: "shelf", i: o.i });
+    }
+  });
+
+  it("walks from the door up the aisle to the back wall, and out through the door", () => {
+    let p = { ...ROOM_START };
+    for (let k = 0; k < 60; k++) p = moveFeet(p.x, p.y, 0, -2, walls, ROOM);
+    expect(p.y).toBeLessThan(60); // past the racks, stopped by the back wall
+    expect(p.y).toBeGreaterThanOrEqual(46);
+    for (let k = 0; k < 60; k++) p = moveFeet(p.x, p.y, 0, 2, walls, ROOM);
+    expect(atRoomDoor(p.x, p.y)).toBe(true);
+    expect(atRoomDoor(20, ROOM.h - 1)).toBe(false); // the wall beside the door is not a way out
+  });
+
+  it("finds the way round a rack to a shelf on the back wall", () => {
+    const shelf = objs.find((o) => o.kind === "shelf" && o.i === 0)!;
+    const way = findPath(ROOM_START, shelf.spot, walls, ROOM)!;
+    expect(way).not.toBeNull();
+    expect(way.length).toBeGreaterThan(1); // the straight line runs into the rack
+    // walking the way never touches a wall, and ends at the shelf
+    let p = { ...ROOM_START };
+    for (const w of way) {
+      for (let k = 0; k < 200 && Math.hypot(w.x - p.x, w.y - p.y) > 0.5; k++) {
+        const d = Math.hypot(w.x - p.x, w.y - p.y);
+        const step = Math.min(1, d);
+        const next = moveFeet(p.x, p.y, ((w.x - p.x) / d) * step, ((w.y - p.y) / d) * step, walls, ROOM);
+        expect(next).not.toEqual(p); // never stuck
+        p = next;
+      }
+    }
+    expect(nearest(objs, p.x, p.y)).toMatchObject({ kind: "shelf", i: 0 });
+  });
+
+  it("walks straight when nothing is in the way, and to the nearest open spot when the goal is a wall", () => {
+    expect(findPath({ x: 104, y: 120 }, { x: 104, y: 60 }, walls, ROOM)).toEqual([{ x: 104, y: 60 }]);
+    const way = findPath(ROOM_START, { x: 40, y: 90 }, walls, ROOM)!; // inside the left rack
+    const end = way[way.length - 1];
+    expect(hits(end.x, end.y)).toBe(false);
+    expect(Math.hypot(end.x - 40, end.y - 90)).toBeLessThan(16);
+  });
+
+  it("comes out in front of the barn, on open ground", () => {
+    expect(BARN_DOOR_OUT.y).toBeGreaterThan(BARN.y + BARN.h);
+    expect(moveFeet(BARN_DOOR_OUT.x, BARN_DOOR_OUT.y, 0, 0)).toEqual(BARN_DOOR_OUT);
+  });
+});
 
 describe("farm map", () => {
   it("fits every plot and pen the farm can buy on the map, without overlaps", () => {
