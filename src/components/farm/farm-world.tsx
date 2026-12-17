@@ -109,6 +109,18 @@ interface Walker { slot: number; x: number; y: number; look: Look; leaving: bool
 const lookFor = (template: number): Look => ({ skin: template % 4, hair: (template * 5 + 1) % 6, shirt: (template * 3 + 2) % 8, pants: (template + 1) % 5 });
 const FADE_MS = 360;
 
+let staticCache: { ground: HTMLCanvasElement; lake: HTMLCanvasElement; scenery: ((typeof SCENERY)[number] & { img: HTMLCanvasElement })[]; room: HTMLCanvasElement } | null = null;
+/** the ground, the lake, the trees and the barn room never change: drawn once, not each time the canvas is set up */
+function staticArt() {
+  staticCache ??= {
+    ground: drawGround(WORLD_W, WORLD_H),
+    lake: drawLake(LAKE, JETTY),
+    scenery: SCENERY.map((k, i) => ({ ...k, img: sceneryArt(k.kind, i + 1) })),
+    room: drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR),
+  };
+  return staticCache;
+}
+
 /** a bit flying off something that happened: a leaf, a clod, a drop, a coin's glint, confetti */
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 /** a label floating up: "+2" and an icon, "+3XP" */
@@ -172,7 +184,9 @@ export function FarmWorld({
     const el = wrapRef.current;
     if (!el) return;
     const fit = () => {
-      setView({ cssW: el.clientWidth, cssH: el.clientHeight, dpr: window.devicePixelRatio || 1 });
+      const next = { cssW: el.clientWidth, cssH: el.clientHeight, dpr: window.devicePixelRatio || 1 };
+      // the same size keeps the same object, so the drawing loop is not set up again
+      setView((v) => (v.cssW === next.cssW && v.cssH === next.cssH && v.dpr === next.dpr ? v : next));
       insets.current = { top: (hudRef.current?.offsetHeight ?? 0) + 8, bottom: (barRef.current?.offsetHeight ?? 0) + 8 };
       setHudH(hudRef.current?.offsetHeight ?? 56);
     };
@@ -189,6 +203,8 @@ export function FarmWorld({
   }, []);
 
   const player = useRef({ x: START.x, y: START.y, facing: "down" as Facing, walk: 0, moving: false, hop: -Infinity });
+  /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
+  const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
   /** a tap's walk: the corners of the way there, and the thing to use on arrival */
   const goal = useRef<{ way: { x: number; y: number }[]; obj: WorldObject | null; stuck: number } | null>(null);
@@ -248,22 +264,16 @@ export function FarmWorld({
     const art = sprites();
     const coin = coinIcon();
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
-    const ground = drawGround(WORLD_W, WORLD_H);
-    const lake = drawLake(LAKE, JETTY);
-    const scenery = SCENERY.map((k, i) => ({ ...k, img: sceneryArt(k.kind, i + 1) }));
+    const { ground, lake, scenery, room } = staticArt();
     const walls = solids();
-    const room = drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR);
     const roomObjs = roomObjects();
     const roomWallList = roomWalls();
-    let lookKey = "";
-    let farmer = farmerSprites(live.current.farm.look);
+    let lookNow = live.current.farm.look;
+    let farmer = farmerSprites(lookNow);
     const walkerArt = new Map<string, ReturnType<typeof farmerSprites>>();
     const shade = document.createElement("canvas");
-    const bits: Bit[] = [];
-    const floats: Float[] = [];
-    const roam = new Map<number, Roam>();
+    const { bits, floats, roam } = fxRef.current;
     let seeded = false;
-    const smooth = { x: 0, y: 0, scene: "" as Scene | "" };
     let dust = 0;
     let raf = 0;
     let last = performance.now();
@@ -312,9 +322,8 @@ export function FarmWorld({
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
       const { farm: f, now: clock, hint } = live.current;
-      const key = JSON.stringify(f.look);
-      if (key !== lookKey) {
-        lookKey = key;
+      if (f.look !== lookNow) {
+        lookNow = f.look;
         farmer = farmerSprites(f.look);
       }
       const inBarn = sceneRef.current === "barn";
@@ -417,27 +426,25 @@ export function FarmWorld({
       }
 
       // ---- camera follows the farmer, kept inside the map and clear of the display above and the bar below
+      const s = zoom * dpr;
+      /** a world position put on a whole device pixel */
+      const snap = (v: number) => Math.round(v * s) / s;
       const topW = insets.current.top / zoom;
       const botW = insets.current.bottom / zoom;
       const cam = camera.current;
       const axis = (want: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(Math.max(lo, want), hi));
       const wantX = axis(p.x - viewW / 2, 0, size.w - viewW);
       const wantY = axis(p.y - 10 - topW - (viewH - topW - botW) / 2, -topW, size.h - viewH + botW);
-      // the camera eases after the farmer (snapping when the scene changes), on whole world pixels
-      const snap = smooth.scene !== sceneRef.current;
-      smooth.scene = sceneRef.current;
-      const ease = snap ? 1 : 1 - Math.exp(-dt * 7);
-      smooth.x += (wantX - smooth.x) * ease;
-      smooth.y += (wantY - smooth.y) * ease;
-      cam.x = Math.round(smooth.x);
-      cam.y = Math.round(smooth.y);
+      // the camera is held to the farmer (as pixel-art games do: any lag makes the farmer judder against the
+      // ground), and everything moving lands on whole device pixels
+      cam.x = snap(wantX);
+      cam.y = snap(wantY);
       const blink = Math.floor(t / 500) % 2 === 0;
       const sinceFade = t - fade.current;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = inBarn ? "#3b2a20" : "#86cf62";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const s = zoom * dpr;
       const world = () => ctx.setTransform(s, 0, 0, s, Math.round(-cam.x * s), Math.round(-cam.y * s));
       world();
       ctx.imageSmoothingEnabled = false;
@@ -456,8 +463,8 @@ export function FarmWorld({
       const drawFarmer = () => {
         const frames = farmer[p.facing];
         const fimg = p.moving ? frames[Math.floor(p.walk * 9) % 4] : frames[0];
-        drawShadow(ctx, p.x, p.y - 1, 12);
-        ctx.drawImage(fimg, Math.round(p.x - fimg.width / 2), Math.round(p.y - fimg.height + 1 + hopY));
+        drawShadow(ctx, snap(p.x), snap(p.y) - 1, 12);
+        ctx.drawImage(fimg, snap(p.x) - fimg.width / 2, snap(p.y) - fimg.height + 1 + hopY);
       };
       const highlight = () => {
         if (!n) return;
@@ -624,9 +631,9 @@ export function FarmWorld({
       if (f.decor.includes("pond")) drawPond(ctx, DECOR_SPOTS.pond.x, DECOR_SPOTS.pond.y, t);
       // the land that can be bought next, with its price on a sign
       const land = landForSale(f);
-      if (land) drawForSale(ctx, land, nextPlotPrice(f)!, t);
+      if (land) drawForSale(ctx, land, nextPlotPrice(f)!);
       const morePens = pensForSale(f);
-      if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!, t);
+      if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
 
       const bob = Math.round(Math.sin(t / 220) * 1.5);
 
@@ -694,7 +701,7 @@ export function FarmWorld({
         const peck = !walking && a.id === "chicken" && Math.floor(t / 280 + i) % 3 === 0 ? 1 : 0;
         const fly = a.id === "bee" ? Math.round(Math.sin(t / 160 + i) * 2) - 4 : 0;
         const stepY = walking && Math.floor(t / 150) % 2 ? -1 : 0;
-        const ix = Math.round(r.x + 5 + m.x);
+        const ix = snap(r.x + 5 + m.x);
         const iy = r.y + r.h - 4 - img.height + peck + fly + stepY;
         if (a.id !== "bee") drawShadow(ctx, ix + img.width / 2, r.y + r.h - 4, img.width - 2);
         ctx.drawImage(img, ix, iy);
@@ -750,8 +757,8 @@ export function FarmWorld({
         items.push({
           y: c.y,
           draw: () => {
-            drawShadow(ctx, c.x, c.y - 1, 12);
-            ctx.drawImage(img, Math.round(c.x - img.width / 2), Math.round(c.y - img.height + 1));
+            drawShadow(ctx, snap(c.x), snap(c.y) - 1, 12);
+            ctx.drawImage(img, snap(c.x) - img.width / 2, snap(c.y) - img.height + 1);
             // waiting to talk, or their order is ready in the barn
             if (!c.leaving && !c.moving && order) drawBubble(ctx, Math.round(c.x), Math.round(c.y - img.height - 1 + bob), canDeliver(f, c.slot) ? art.icons.ready : art.icons.chat);
           },

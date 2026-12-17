@@ -372,13 +372,25 @@ export function sceneryArt(kind: "tree" | "pine" | "bush" | "rock" | "stump", se
 }
 
 /** a soft shadow on the ground, under a tree or a walker */
+const shadowCache = new Map<number, HTMLCanvasElement>();
 export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number) {
-  ctx.globalAlpha = 0.18;
-  ctx.fillStyle = INK;
-  ctx.beginPath();
-  ctx.ellipse(x, y, w / 2, Math.max(1.5, w / 6), 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalAlpha = 1;
+  // made once per width, then pasted: a path filled each frame for every walker costs the GPU far more
+  const key = Math.round(w * 2) / 2;
+  let img = shadowCache.get(key);
+  if (!img) {
+    const h = Math.max(1.5, key / 6);
+    img = document.createElement("canvas");
+    img.width = Math.ceil(key) + 2;
+    img.height = Math.ceil(h * 2) + 2;
+    const c = img.getContext("2d")!;
+    c.globalAlpha = 0.18;
+    c.fillStyle = INK;
+    c.beginPath();
+    c.ellipse(img.width / 2, img.height / 2, key / 2, h, 0, 0, Math.PI * 2);
+    c.fill();
+    shadowCache.set(key, img);
+  }
+  ctx.drawImage(img, x - img.width / 2, y - img.height / 2);
 }
 
 /* ---- the lake and its jetty */
@@ -470,7 +482,31 @@ export function drawLakeLife(ctx: CanvasRenderingContext2D, r: { x: number; y: n
 
 /* ---- land for sale: wild grass over the next plots or pens, and a sign with the price */
 
-export function drawForSale(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, price: number, t: number) {
+type Box = { x: number; y: number; w: number; h: number };
+const memoCache = new Map<string, HTMLCanvasElement>();
+/**
+ * Draws something that does not move once, into a picture of its own, and after that only pastes the picture:
+ * one drawImage a frame in place of hundreds of little rectangles, which is what keeps a weak laptop smooth.
+ */
+function memo(ctx: CanvasRenderingContext2D, key: string, r: Box, draw: (c: CanvasRenderingContext2D) => void, pad = 4) {
+  let img = memoCache.get(key);
+  if (!img) {
+    img = document.createElement("canvas");
+    img.width = Math.ceil(r.w) + pad * 2;
+    img.height = Math.ceil(r.h) + pad * 2;
+    const c = img.getContext("2d")!;
+    c.translate(pad - r.x, pad - r.y);
+    draw(c);
+    memoCache.set(key, img);
+  }
+  ctx.drawImage(img, r.x - pad, r.y - pad);
+}
+const boxKey = (r: Box) => `${r.x},${r.y},${r.w},${r.h}`;
+
+export function drawForSale(ctx: CanvasRenderingContext2D, r: Box, price: number) {
+  memo(ctx, `sale:${boxKey(r)}:${price}`, r, (c) => forSale(c, r, price));
+}
+function forSale(ctx: CanvasRenderingContext2D, r: Box, price: number) {
   // the outline of what can be bought, staked out with a dashed rope
   ctx.globalAlpha = 0.5;
   for (let x = r.x; x < r.x + r.w; x += 4) {
@@ -482,11 +518,11 @@ export function drawForSale(ctx: CanvasRenderingContext2D, r: { x: number; y: nu
     px(ctx, "#f3e3c3", r.x + r.w - 1, y, 1, 2);
   }
   ctx.globalAlpha = 1;
-  // tufts of wild grass, swaying a little
+  // tufts of wild grass, a few leaning
   for (let k = 0; k < Math.floor((r.w * r.h) / 90); k++) {
     const gx = r.x + 3 + ((hash(k, r.x) * (r.w - 6)) | 0);
     const gy = r.y + 4 + ((hash(r.y, k) * (r.h - 6)) | 0);
-    const sway = Math.sin(t / 700 + k) > 0.6 ? 1 : 0;
+    const sway = hash(k, r.y + 7) > 0.7 ? 1 : 0;
     px(ctx, "#4f9e3a", gx, gy - 2, 1, 3);
     px(ctx, "#5cb447", gx - 1 + sway, gy - 3, 1, 2);
     px(ctx, "#5cb447", gx + 1 + sway, gy - 3, 1, 2);
@@ -569,7 +605,10 @@ function windowAt(ctx: CanvasRenderingContext2D, x: number, y: number) {
   px(ctx, INK, x + 4, y, 1, 7);
 }
 
-export function drawHome(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }) {
+export function drawHome(ctx: CanvasRenderingContext2D, r: Box) {
+  memo(ctx, `home:${boxKey(r)}`, r, (c) => home(c, r));
+}
+function home(ctx: CanvasRenderingContext2D, r: Box) {
   walls(ctx, r.x + 4, r.y + 26, r.w - 8, r.h - 26, "#f3e3c3", "#d8c29b");
   roof(ctx, r.x, r.y, r.w, 28, "#d9534a", "#a83a32");
   px(ctx, INK, r.x + r.w / 2 - 6, r.y + r.h - 19, 12, 19);
@@ -582,7 +621,10 @@ export function drawHome(ctx: CanvasRenderingContext2D, r: { x: number; y: numbe
   px(ctx, "#9a9eab", r.x + r.w - 19, r.y + 3, 6, 10);
 }
 
-export function drawBarn(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }) {
+export function drawBarn(ctx: CanvasRenderingContext2D, r: Box) {
+  memo(ctx, `barn:${boxKey(r)}`, r, (c) => barn(c, r));
+}
+function barn(ctx: CanvasRenderingContext2D, r: Box) {
   walls(ctx, r.x + 3, r.y + 28, r.w - 6, r.h - 28, "#c9483c", "#9c3229");
   for (let x = r.x + 6; x < r.x + r.w - 6; x += 6) px(ctx, "#b13d33", x, r.y + 30, 1, r.h - 32);
   roof(ctx, r.x, r.y, r.w, 30, "#6b4a3a", "#4e3529");
@@ -602,7 +644,10 @@ export function drawBarn(ctx: CanvasRenderingContext2D, r: { x: number; y: numbe
   px(ctx, "#f3e3c3", r.x + r.w / 2 - 5, r.y + 13, 10, 8);
 }
 
-export function drawShop(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }) {
+export function drawShop(ctx: CanvasRenderingContext2D, r: Box) {
+  memo(ctx, `shop:${boxKey(r)}`, r, (c) => shop(c, r));
+}
+function shop(ctx: CanvasRenderingContext2D, r: Box) {
   // counter
   walls(ctx, r.x + 4, r.y + 30, r.w - 8, r.h - 30, "#b77a45", "#8a5a32");
   for (let x = r.x + 8; x < r.x + r.w - 6; x += 8) px(ctx, "#8a5a32", x, r.y + 32, 1, r.h - 34);
@@ -628,7 +673,10 @@ export function drawShop(ctx: CanvasRenderingContext2D, r: { x: number; y: numbe
 }
 
 /** The order board: a sign on two posts with one note per waiting order. */
-export function drawBoard(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, notes: number) {
+export function drawBoard(ctx: CanvasRenderingContext2D, r: Box, notes: number) {
+  memo(ctx, `board:${boxKey(r)}:${notes}`, r, (c) => board(c, r, notes));
+}
+function board(ctx: CanvasRenderingContext2D, r: Box, notes: number) {
   px(ctx, INK, r.x + 6, r.y + 18, 4, 16);
   px(ctx, INK, r.x + r.w - 10, r.y + 18, 4, 16);
   px(ctx, "#8a5a32", r.x + 7, r.y + 18, 2, 16);
@@ -744,7 +792,10 @@ export function drawPlot(ctx: CanvasRenderingContext2D, r: { x: number; y: numbe
 }
 
 /** A pen: straw floor inside a wooden fence. */
-export function drawPen(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }) {
+export function drawPen(ctx: CanvasRenderingContext2D, r: Box) {
+  memo(ctx, `pen:${boxKey(r)}`, r, (c) => pen(c, r));
+}
+function pen(ctx: CanvasRenderingContext2D, r: Box) {
   px(ctx, "#e9d58f", r.x, r.y, r.w, r.h);
   for (let k = 0; k < 18; k++) px(ctx, "#d3bb6c", r.x + ((hash(k, r.x) * (r.w - 3)) | 0), r.y + ((hash(r.y, k) * (r.h - 2)) | 0), 3, 1);
   const rail = (y: number) => {
@@ -989,30 +1040,46 @@ export function drawDarkness(
   s.fillRect(0, 0, shade.width, shade.height);
   s.globalCompositeOperation = "destination-out";
   for (const l of lights) {
-    const g = s.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r);
-    g.addColorStop(0, "rgba(0,0,0,0.95)");
-    g.addColorStop(0.6, "rgba(0,0,0,0.5)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    s.fillStyle = g;
-    s.beginPath();
-    s.arc(l.x, l.y, l.r, 0, Math.PI * 2);
-    s.fill();
+    const img = lightSprite("cut", l.r);
+    s.drawImage(img, l.x - img.width / 2, l.y - img.height / 2);
   }
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(shade, 0, 0);
   // a warm glow in the middle of each light
   ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = Math.min(1, dark / 0.5);
   for (const l of lights) {
-    const g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.7);
-    g.addColorStop(0, `rgba(255,190,90,${0.18 * (dark / 0.5)})`);
-    g.addColorStop(1, "rgba(255,190,90,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(l.x, l.y, l.r * 0.7, 0, Math.PI * 2);
-    ctx.fill();
+    const img = lightSprite("glow", l.r * 0.7);
+    ctx.drawImage(img, l.x - img.width / 2, l.y - img.height / 2);
   }
   ctx.restore();
+}
+
+const lightCache = new Map<string, HTMLCanvasElement>();
+/** a round light, cut out of the dark or glowing warm, made once per size (to the nearest 2 px) */
+function lightSprite(kind: "cut" | "glow", radius: number): HTMLCanvasElement {
+  const r = Math.max(2, Math.round(radius / 2) * 2);
+  const key = `${kind}:${r}`;
+  let img = lightCache.get(key);
+  if (!img) {
+    img = document.createElement("canvas");
+    img.width = img.height = r * 2;
+    const c = img.getContext("2d")!;
+    const g = c.createRadialGradient(r, r, 0, r, r, r);
+    if (kind === "cut") {
+      g.addColorStop(0, "rgba(0,0,0,0.95)");
+      g.addColorStop(0.6, "rgba(0,0,0,0.5)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      g.addColorStop(0, "rgba(255,190,90,0.18)");
+      g.addColorStop(1, "rgba(255,190,90,0)");
+    }
+    c.fillStyle = g;
+    c.fillRect(0, 0, r * 2, r * 2);
+    lightCache.set(key, img);
+  }
+  return img;
 }
 
 export { px as fillPx };
