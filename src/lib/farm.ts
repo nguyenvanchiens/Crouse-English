@@ -21,6 +21,7 @@ import {
   START_PENS,
   START_PLOTS,
   WATER_SPEEDUP,
+  LOOK_OPTIONS,
   animalById,
   cropById,
   decorById,
@@ -53,6 +54,9 @@ export interface OrderSlot {
   /** when an empty slot gets its next order */
   arrivesAt: number;
 }
+/** the farmer's look: an index into each of LOOK_OPTIONS' colour lists */
+export interface Look { skin: number; hair: number; shirt: number; pants: number }
+
 export interface FarmState {
   version: 1;
   xp: number;
@@ -64,6 +68,7 @@ export interface FarmState {
   welcomed: boolean;
   /** orders made so far, for unique ids */
   made: number;
+  look: Look;
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -81,6 +86,7 @@ export function emptyFarm(): FarmState {
     decor: [],
     welcomed: false,
     made: 0,
+    look: { skin: 0, hair: 0, shirt: 0, pants: 0 },
   };
 }
 
@@ -324,6 +330,15 @@ function parseOrder(v: unknown): Order | null {
   return { id: v.id, template: nonNeg(v.template), lines: lines.map((l) => ({ item: l.item, qty: nonNeg(l.qty) })), coins: nonNeg(v.coins), xp: nonNeg(v.xp) };
 }
 
+function parseLook(v: unknown): Look {
+  const r = isRecord(v) ? v : {};
+  const pick = (k: keyof Look) => {
+    const n = nonNeg(r[k]);
+    return n < LOOK_OPTIONS[k].length ? n : 0;
+  };
+  return { skin: pick("skin"), hair: pick("hair"), shirt: pick("shirt"), pants: pick("pants") };
+}
+
 /** Reads a saved farm, keeping what is valid; the counts of plots and pens stay within what can be bought. */
 export function parseFarm(raw: string | null): FarmState {
   const base = emptyFarm();
@@ -355,6 +370,7 @@ export function parseFarm(raw: string | null): FarmState {
     decor: Array.isArray(v.decor) ? [...new Set(v.decor.filter((d): d is string => typeof d === "string" && !!decorById(d)))] : [],
     welcomed: v.welcomed === true,
     made: nonNeg(v.made),
+    look: parseLook(v.look),
   };
 }
 

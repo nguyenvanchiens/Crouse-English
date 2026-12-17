@@ -136,6 +136,14 @@ export const ORDER_TEMPLATES: { from: string; en: string; vi: string }[] = [
   { from: "Mai", en: "Our office party is on Friday. We still need {items}.", vi: "Thứ Sáu này công ty mình liên hoan. Bọn mình vẫn cần {items}." },
 ];
 
+/** colours the farmer can wear, as [name, main, shade] */
+export const LOOK_OPTIONS: Record<"skin" | "hair" | "shirt" | "pants", [string, string, string][]> = {
+  skin: [["Sáng", "#f6cfa8", "#e0ab80"], ["Ngăm", "#d9a273", "#b97f52"], ["Hồng", "#f3c0a6", "#d99a7e"], ["Nâu", "#9a6646", "#7a4c31"]],
+  hair: [["Đen", "#2b2633", "#141119"], ["Nâu", "#6b4126", "#4a2c19"], ["Vàng", "#e7c15a", "#c49b35"], ["Đỏ", "#c4502f", "#963a20"], ["Xanh", "#3d7bd9", "#2a59a3"], ["Hồng", "#e87aa8", "#c25784"]],
+  shirt: [["Cam", "#ff8a3d", "#d96a22"], ["Xanh lá", "#3fae5c", "#2c8644"], ["Xanh dương", "#3e8fe0", "#2a6cb0"], ["Đỏ", "#e0453a", "#b3302a"], ["Vàng", "#ffd43b", "#d9ad1c"], ["Tím", "#8e6ce8", "#6a4cc0"], ["Trắng", "#f4f4f4", "#cfd3da"], ["Đen", "#3a3a48", "#24242e"]],
+  pants: [["Xanh jean", "#3c5a9a", "#2a4072"], ["Nâu", "#7a5536", "#5a3d26"], ["Đen", "#2f2f3a", "#1c1c24"], ["Xám", "#8a8f9c", "#6b707c"], ["Xanh rêu", "#4f6b3a", "#3a5029"]],
+};
+
 export const NUMBERS_EN = ["zero", "one", "two", "three", "four", "five", "six"];
 
 export const cropById = (id: string) => CROPS.find((c) => c.id === id);

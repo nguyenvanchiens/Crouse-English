@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Coins, Sparkles, Store, Warehouse } from "lucide-react";
-import { ANIMALS, CROPS, DECOR, ITEMS, ORDER_WAIT_MINUTES, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
+import { Coins, LayoutGrid, Map as MapIcon, Shirt, Sparkles, Store, Warehouse } from "lucide-react";
+import { ANIMALS, CROPS, DECOR, ITEMS, LOOK_OPTIONS, ORDER_WAIT_MINUTES, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
 import type { Level } from "@/content/types";
 import {
   addDecor,
@@ -32,17 +32,26 @@ import {
   water,
   waterMissed,
   type FarmState,
+  type Look,
 } from "@/lib/farm";
+import type { Target } from "@/lib/farm-world";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance } from "@/lib/points";
 import { todayKey } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
+import { FarmWorld, type TargetInfo } from "./farm-world";
 
 export interface QuizWord { w: string; m: string }
 
-type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | null;
+type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | null;
+const LOOK_PARTS: [keyof Look, string][] = [
+  ["hair", "Tóc"],
+  ["skin", "Da"],
+  ["shirt", "Áo"],
+  ["pants", "Quần"],
+];
 type ShopTab = "animals" | "land" | "decor";
 interface Quiz { word: QuizWord; options: string[]; picked: string | null }
 
@@ -74,6 +83,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [tab, setTab] = useState<ShopTab>("animals");
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
+  const [mode, setMode] = useState<"world" | "grid">("world");
 
   const coins = balance(state.points);
   const today = todayKey();
@@ -125,6 +135,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const p = farm.plots[i];
     const stage = plotStage(p, clock());
     if (stage === "empty") setDialog({ kind: "seed", plot: i });
+    if (stage === "growing" && !p.watered) startWater(i);
     if (stage === "ready") {
       const r = harvest(farm, i, clock());
       if (!r) return;
@@ -222,6 +233,49 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     toast(`${d.emoji} Đã thêm ${d.vi} vào nông trại.`);
   };
 
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  /** what using a thing on the map does */
+  const act = (t: Target) => {
+    if (t.kind === "plot") tapPlot(t.i);
+    else if (t.kind === "pen") tapPen(t.i);
+    else if (t.kind === "shop") setDialog({ kind: "shop" });
+    else if (t.kind === "home") setDialog({ kind: "look" });
+    else if (t.kind === "board") scrollTo("farm-orders");
+    else if (t.kind === "barn") scrollTo("farm-barn");
+  };
+
+  /** what a thing on the map is, and what using it would do now */
+  const describe = (t: Target): TargetInfo => {
+    const at = clock();
+    if (t.kind === "plot") {
+      const p = farm.plots[t.i];
+      const stage = plotStage(p, at);
+      if (stage === "empty") return { title: "Ô đất trống", action: "Gieo hạt" };
+      const c = cropById(p.crop!)!;
+      if (stage === "ready") return { title: `${c.emoji} ${c.en} · ${c.vi}: đã chín`, action: "Thu hoạch" };
+      return { title: `${c.emoji} ${c.en} · ${c.vi}: còn ${timeLeft(p.readyAt - at)}${p.watered ? " (đã tưới)" : ""}`, action: p.watered ? null : "Tưới cây 💧" };
+    }
+    if (t.kind === "pen") {
+      const p = farm.pens[t.i];
+      const stage = penStage(p, at);
+      if (stage === "empty") return { title: "Chuồng trống", action: "Mua vật nuôi" };
+      const a = animalById(p.animal!)!;
+      const food = ITEMS[a.eats];
+      const product = ITEMS[a.gives];
+      if (stage === "hungry")
+        return (farm.barn[a.eats] ?? 0) > 0
+          ? { title: `${a.emoji} ${a.en} · ${a.vi}: đang đói`, action: `Cho ăn 1 ${food.emoji}` }
+          : { title: `${a.emoji} ${a.en} đang đói, cần ${food.emoji} ${food.vi}: hãy trồng thêm`, action: null };
+      if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} còn ${timeLeft(p.readyAt! - at)}`, action: null };
+      return { title: `${product.emoji} ${product.en} · ${product.vi}: đã sẵn sàng`, action: `Thu ${product.vi}` };
+    }
+    if (t.kind === "board") return { title: `📋 Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} đơn đang chờ`, action: "Xem đơn hàng" };
+    if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Xem kho" };
+    if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
+    return { title: "🏠 Nhà của bạn", action: "Thay đồ" };
+  };
+
   if (!ready) return <div className="clay h-[32rem] animate-pulse bg-card" aria-hidden />;
 
   const barnItems = Object.entries(farm.barn).filter(([, n]) => n > 0);
@@ -262,12 +316,15 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 Hôm nay từ nông trại: {farmToday}/{POINTS.farmDailyCap} xu
               </p>
             </div>
-            <button type="button" onClick={() => setDialog({ kind: "shop" })} className="btn btn-primary col-span-2">
+            <button type="button" onClick={() => setDialog({ kind: "shop" })} className="btn btn-primary whitespace-nowrap px-3">
               <Store className="size-5" aria-hidden /> Cửa hàng
+            </button>
+            <button type="button" onClick={() => setDialog({ kind: "look" })} className="btn btn-ghost whitespace-nowrap bg-card px-3">
+              <Shirt className="size-5" aria-hidden /> Thay đồ
             </button>
           </div>
         </div>
-        {farm.decor.length > 0 && (
+        {mode === "grid" && farm.decor.length > 0 && (
           <ul className="relative mt-4 flex flex-wrap gap-2" aria-label="Đồ trang trí">
             {farm.decor.map((id) => {
               const d = decorById(id)!;
@@ -284,6 +341,39 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
       <div className="grid gap-6 lg:grid-cols-[1fr_21rem]">
         <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-semibold">{mode === "world" ? "Đi lại trên nông trại để làm việc." : "Bấm từng ô để làm việc."}</p>
+            <div role="group" aria-label="Cách hiển thị" className="flex rounded-full border-2 border-ink bg-card p-1">
+              <button type="button" aria-pressed={mode === "world"} onClick={() => setMode("world")} className="flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold aria-pressed:bg-sun">
+                <MapIcon className="size-4" aria-hidden /> Bản đồ 2D
+              </button>
+              <button type="button" aria-pressed={mode === "grid"} onClick={() => setMode("grid")} className="flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold aria-pressed:bg-sun">
+                <LayoutGrid className="size-4" aria-hidden /> Dạng ô
+              </button>
+            </div>
+          </div>
+          {mode === "world" && fresh && (
+            <p className="rounded-2xl border-2 border-ink bg-sun px-4 py-2.5 font-semibold">
+              👋 Bắt đầu: đi tới một ô đất nâu và gieo <span lang="en">wheat</span> (lúa mì): 1 xu, chín sau 2 phút. Rồi tới bảng đơn hàng xem khách cần gì.
+            </p>
+          )}
+          {mode === "world" && <FarmWorld farm={farm} now={now} onAct={act} describe={describe} />}
+          {mode === "world" && (nextPlotPrice(farm) !== null || nextPenPrice(farm) !== null) && (
+            <div className="flex flex-wrap gap-3">
+              {nextPlotPrice(farm) !== null && (
+                <button type="button" onClick={buyLand} className="min-h-11 flex-1 rounded-2xl border-2 border-dashed border-ink bg-card/70 px-4 font-semibold hover:bg-card">
+                  + Mở thêm 3 ô đất · {nextPlotPrice(farm)} xu
+                </button>
+              )}
+              {nextPenPrice(farm) !== null && (
+                <button type="button" onClick={buyPens} className="min-h-11 flex-1 rounded-2xl border-2 border-dashed border-ink bg-card/70 px-4 font-semibold hover:bg-card">
+                  + Dựng thêm 2 chuồng · {nextPenPrice(farm)} xu
+                </button>
+              )}
+            </div>
+          )}
+          {mode === "grid" && (
+          <>
           <section aria-labelledby="farm-field" className="rounded-[1.5rem] border-[2.5px] border-ink bg-[#bfe39a] p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="farm-field" className="font-display text-2xl font-bold">🌾 Cánh đồng</h2>
@@ -324,6 +414,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               </button>
             )}
           </section>
+          </>
+          )}
         </div>
 
         <div className="space-y-6">
@@ -478,6 +570,34 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             )}
           </div>
         )}
+      </Modal>
+
+      {/* the farmer's clothes */}
+      <Modal open={dialog?.kind === "look"} onClose={() => setDialog(null)} title="Thay đồ cho nhân vật">
+        <div className="space-y-4">
+          {LOOK_PARTS.map(([part, name]) => (
+            <fieldset key={part}>
+              <legend className="font-display text-lg font-bold">{name}</legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {LOOK_OPTIONS[part].map(([label, color], k) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={farm.look[part] === k}
+                    aria-label={`${name}: ${label}`}
+                    title={label}
+                    onClick={() => updateFarm((f) => ({ ...f, look: { ...f.look, [part]: k } }))}
+                    className="grid size-11 place-items-center rounded-full border-2 border-ink aria-pressed:ring-4 aria-pressed:ring-sun"
+                    style={{ background: color }}
+                  >
+                    {farm.look[part] === k && <span className="size-2.5 rounded-full border-2 border-ink bg-card" aria-hidden />}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <p className="text-sm text-ink-soft">Đồ mới được lưu ngay. Nhân vật trên bản đồ đổi theo.</p>
+        </div>
       </Modal>
 
       {/* the shop */}
