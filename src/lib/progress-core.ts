@@ -409,8 +409,14 @@ export function applyReviewWord(state: ProgressState, key: string, remembered: b
 
 /** A finished game round: counts as a day of study and pays its XP as points (capped a day). */
 export function applyGameRound(state: ProgressState, xp: number, now: Date): ProgressState {
+  return applyGameRoundPaid(state, xp, now).state;
+}
+
+/** applyGameRound, with the points actually paid after the daily cap. */
+export function applyGameRoundPaid(state: ProgressState, xp: number, now: Date): { state: ProgressState; paid: number } {
   const next = recordActivity(state, now);
-  return { ...next, points: awardGame(next.points, xp, todayKey(now), now).points };
+  const { points, paid } = awardGame(next.points, xp, todayKey(now), now);
+  return { state: { ...next, points }, paid };
 }
 
 /** Points spent at the farm; unchanged when the balance is too low. Not study, so the streak is left alone. */

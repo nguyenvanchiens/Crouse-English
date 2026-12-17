@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Droplets, Lock, Plus, Volume2, X } from "lucide-react";
+import { Check, Coins, Droplets, Lock, Plus, Volume2, X } from "lucide-react";
 import { ITEMS, animalById, cropById } from "@/content/farm";
 import { growth, orderText, penStage, plotStage, type FarmState, type OrderSlot, type Pen, type Plot } from "@/lib/farm";
 import { speak } from "@/lib/speech";
@@ -36,7 +36,10 @@ export function SayButton({ text, label, className = "" }: { text: string; label
 /** A modal on the native <dialog>: Esc and a click on the backdrop close it, focus stays inside. */
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  /** whether the page wants it open, for telling its own closing from the browser's */
+  const wanted = useRef(open);
   useEffect(() => {
+    wanted.current = open;
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) d.showModal();
@@ -45,11 +48,11 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
   return (
     <dialog
       ref={ref}
-      // Esc closes at once: the dialog's close event can arrive late, after the next thing opened it again,
-      // so a close event is only heeded while the dialog is really shut
+      // Esc closes at once. The close event can arrive late, after the page has closed this dialog itself or
+      // opened it (or another) again, so it is heeded only while the page still wants this one open.
       onCancel={onClose}
       onClose={() => {
-        if (!ref.current?.open) onClose();
+        if (wanted.current && !ref.current?.open) onClose();
       }}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
@@ -262,6 +265,8 @@ export function ShopRow({
   disabled,
   action,
   onBuy,
+  short = 0,
+  onEarn,
 }: {
   emoji: string;
   en: string;
@@ -272,6 +277,9 @@ export function ShopRow({
   disabled?: boolean;
   action: string;
   onBuy: () => void;
+  /** points missing to buy it; with onEarn, the row offers to earn them instead of a dead button */
+  short?: number;
+  onEarn?: () => void;
 }) {
   return (
     <li className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl border-2 border-ink bg-card p-3">
@@ -289,6 +297,13 @@ export function ShopRow({
       {locked ? (
         <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink/30 px-2.5 py-1 text-sm font-semibold text-ink-soft">
           <Lock className="size-3.5" aria-hidden /> Cấp {locked}
+        </span>
+      ) : short > 0 && onEarn ? (
+        <span className="flex shrink-0 items-center gap-2">
+          <span className="text-sm font-semibold text-ink-soft">{cost} xu</span>
+          <button type="button" onClick={onEarn} aria-label={`Còn thiếu ${short} xu để ${action.toLowerCase()} ${en}. Kiếm xu ngay`} className="btn btn-ghost min-h-10 bg-sun px-3 py-1.5 text-sm">
+            <Coins className="size-4" aria-hidden /> Kiếm {short} xu
+          </button>
         </span>
       ) : (
         <button type="button" onClick={onBuy} disabled={disabled} className="btn btn-primary min-h-10 shrink-0 px-3 py-1.5 text-sm disabled:opacity-50">

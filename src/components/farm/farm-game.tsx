@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BookOpen, Coins, LayoutGrid, Map as MapIcon, Shirt, Sparkles, Store, Warehouse } from "lucide-react";
-import { ANIMALS, CROPS, DECOR, ITEMS, LOOK_OPTIONS, ORDER_WAIT_MINUTES, TALK_XP, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
+import { ANIMALS, CROPS, DECOR, EARN_PER_RIGHT, EARN_ROUND, ITEMS, LOOK_OPTIONS, ORDER_WAIT_MINUTES, TALK_XP, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
 import {
   GREETINGS,
   NOTEBOOK,
@@ -52,6 +52,7 @@ import {
   type FarmState,
   type Look,
 } from "@/lib/farm";
+import { makeEarnRound, type EarnQuestion } from "@/lib/farm-earn";
 import { phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
 import { SHELF_ITEMS, type Target } from "@/lib/farm-world";
 import { speak } from "@/lib/speech";
@@ -61,12 +62,15 @@ import { todayKey } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
+import { EarnPanel } from "./farm-earn";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmWorld, type TargetInfo } from "./farm-world";
 
 export interface QuizWord { w: string; m: string }
 
-type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | { kind: "orders" } | { kind: "talk" } | { kind: "notebook" } | null;
+type Dialog =
+  | { kind: "earn"; back: Dialog; need?: number }
+  | { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | { kind: "orders" } | { kind: "talk" } | { kind: "notebook" } | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
   ["skin", "Da"],
@@ -107,10 +111,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
   const [mode, setMode] = useState<"world" | "grid">("world");
   const [talk, setTalk] = useState<Talk | null>(null);
+  const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
 
   const coins = balance(state.points);
   const today = todayKey();
   const farmToday = Math.min(POINTS.farmDailyCap, state.points.farmToday.day === today ? state.points.farmToday.n : 0);
+  const gameLeft = Math.max(0, POINTS.gameDailyCap - (state.points.gameToday.day === today ? state.points.gameToday.n : 0));
   const lp = levelProgress(farm.xp);
   // quiz words of the learner's level: the placement result, else A1
   const quizLevel: Level = ready && state.placement && LEVELS.includes(state.placement.startLevel) ? state.placement.startLevel : "A1";
@@ -188,6 +194,18 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     return next;
   };
+
+  /** "Kiếm xu nhanh": a round of words, opened over what the learner was doing and back to it after */
+  const openEarn = (need?: number) => {
+    const qs = makeEarnRound(pool, EARN_ROUND, rand);
+    if (!qs.length) return toast("Chưa có từ để đố. Học một bài để kiếm xu nhé!");
+    setEarnFirst(qs);
+    setDialog({ kind: "earn", back: dialog?.kind === "earn" ? dialog.back : dialog, need });
+    speak(qs[0].word);
+  };
+  const leaveEarn = () => setDialog(dialog?.kind === "earn" ? dialog.back : null);
+  /** for a shop row the learner cannot afford: how much is missing, and the way to earn it */
+  const earnFor = (cost: number, buyable = true) => (buyable && coins < cost ? { short: cost - coins, onEarn: () => openEarn(cost) } : {});
 
   const pay = (cost: number) => {
     if (progress.farmSpend(cost)) return true;
@@ -471,6 +489,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               <p className="text-xs text-ink-soft">
                 Hôm nay từ nông trại: {farmToday}/{POINTS.farmDailyCap} xu
               </p>
+              <button type="button" onClick={() => openEarn()} className="mt-1 min-h-8 text-sm font-bold underline underline-offset-4">
+                + Kiếm xu nhanh
+              </button>
             </div>
             <button type="button" onClick={() => setDialog({ kind: "shop" })} className="btn btn-primary whitespace-nowrap px-3">
               <Store className="size-5" aria-hidden /> Cửa hàng
@@ -644,6 +665,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               cost={c.seedCost}
               locked={c.unlock > lp.level ? c.unlock : undefined}
               disabled={coins < c.seedCost}
+              {...earnFor(c.seedCost)}
               action="Gieo"
               onBuy={() => dialog?.kind === "seed" && sow(dialog.plot, c.id)}
             />
@@ -664,6 +686,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               cost={a.cost}
               locked={a.unlock > lp.level ? a.unlock : undefined}
               disabled={coins < a.cost}
+              {...earnFor(a.cost)}
               action="Mua"
               onBuy={() => dialog?.kind === "animal" && buyAnimal(a.id, dialog.pen)}
             />
@@ -720,6 +743,26 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               </button>
             )}
           </div>
+        )}
+      </Modal>
+
+      {/* "Kiếm xu nhanh" */}
+      <Modal open={dialog?.kind === "earn"} onClose={leaveEarn} title="🪙 Kiếm xu nhanh">
+        {dialog?.kind === "earn" && (
+          <EarnPanel
+            key={earnFirst.map((q) => q.word).join("|")}
+            first={earnFirst}
+            pool={pool}
+            coins={coins}
+            need={dialog.need}
+            gameLeft={gameLeft}
+            cap={POINTS.gameDailyCap}
+            onRight={() => progress.gameEarn(EARN_PER_RIGHT)}
+            onBack={leaveEarn}
+            backLabel={
+              dialog.back?.kind === "seed" ? "Quay lại chọn hạt" : dialog.back?.kind === "animal" ? "Quay lại chọn vật nuôi" : dialog.back?.kind === "shop" ? "Quay lại cửa hàng" : "Xong"
+            }
+          />
         )}
       </Modal>
 
@@ -807,6 +850,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                     cost={a.cost}
                     locked={a.unlock > lp.level ? a.unlock : undefined}
                     disabled={coins < a.cost || emptyPen < 0}
+                    {...earnFor(a.cost, emptyPen >= 0)}
                     action="Mua"
                     onBuy={() => buyAnimal(a.id)}
                   />
@@ -823,6 +867,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 detail={nextPlotPrice(farm) === null ? "Đã mở hết đất" : `Hiện có ${farm.plots.length} ô`}
                 cost={nextPlotPrice(farm) ?? 0}
                 disabled={nextPlotPrice(farm) === null || coins < (nextPlotPrice(farm) ?? 0)}
+                {...earnFor(nextPlotPrice(farm) ?? 0, nextPlotPrice(farm) !== null)}
                 action="Mở"
                 onBuy={buyLand}
               />
@@ -833,6 +878,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 detail={nextPenPrice(farm) === null ? "Đã dựng hết chuồng" : `Hiện có ${farm.pens.length} chuồng`}
                 cost={nextPenPrice(farm) ?? 0}
                 disabled={nextPenPrice(farm) === null || coins < (nextPenPrice(farm) ?? 0)}
+                {...earnFor(nextPenPrice(farm) ?? 0, nextPenPrice(farm) !== null)}
                 action="Dựng"
                 onBuy={buyPens}
               />
@@ -850,6 +896,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   cost={d.cost}
                   locked={d.unlock > lp.level ? d.unlock : undefined}
                   disabled={farm.decor.includes(d.id) || coins < d.cost}
+                  {...earnFor(d.cost, !farm.decor.includes(d.id))}
                   action={farm.decor.includes(d.id) ? "Đã có" : "Mua"}
                   onBuy={() => buyDecor(d.id)}
                 />

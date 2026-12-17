@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { ORDER_TEMPLATES, TALK_XP } from "@/content/farm";
 import { GREETINGS, NOTEBOOK, NPC_CONFUSED, NPC_THANKS, NPC_WAIT, REPLY_GIVE, REPLY_LATER, REPLY_WRONG, notebookWord } from "@/content/farm-talk";
 import { askToWait, addTalkXp, emptyFarm, learnWords, ownedWords, parseFarm, type FarmState } from "./farm";
+import { makeEarnRound } from "./farm-earn";
+import { POINTS } from "./points";
+import { applyGameRoundPaid, emptyState } from "./progress-core";
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "./farm-sky";
 import { plant } from "./farm";
 
@@ -104,5 +107,36 @@ describe("farm sky", () => {
     expect(r.farm.plots[0].watered).toBe(true);
     expect(r.farm.plots[2].crop).toBeNull();
     expect(rainWater(r.farm, 2000).watered).toEqual([]);
+  });
+});
+
+describe("earning points quickly at the farm", () => {
+  it("asks different words, each with its own meaning among four different ones", () => {
+    let seed = 7;
+    const rng = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+    const pool = Array.from({ length: 20 }, (_, i) => ({ w: `word${i}`, m: `nghĩa ${i}` }));
+    const round = makeEarnRound(pool, 5, rng);
+    expect(round).toHaveLength(5);
+    expect(new Set(round.map((q) => q.word)).size).toBe(5);
+    for (const q of round) {
+      expect(q.options).toHaveLength(4);
+      expect(new Set(q.options).size).toBe(4);
+      expect(q.options).toContain(q.meaning);
+      expect(pool.find((p) => p.w === q.word)?.m).toBe(q.meaning);
+    }
+    expect(makeEarnRound(pool.slice(0, 3), 5, rng)).toEqual([]); // too few meanings to ask
+  });
+
+  it("pays a right answer as game points, counts as study, and stops at the daily cap", () => {
+    const now = new Date(2026, 11, 17, 10);
+    let st = emptyState();
+    const a = applyGameRoundPaid(st, 2, now);
+    expect(a.paid).toBe(2);
+    expect(a.state.points.gameToday.n).toBe(2);
+    expect(a.state.points.earned).toBeGreaterThanOrEqual(st.points.earned + 2); // a study day may pay its own points too
+    st = { ...a.state, points: { ...a.state.points, gameToday: { day: a.state.points.gameToday.day, n: POINTS.gameDailyCap - 1 } } };
+    expect(applyGameRoundPaid(st, 2, now).paid).toBe(1);
+    const full = applyGameRoundPaid(st, 2, now).state;
+    expect(applyGameRoundPaid(full, 2, now).paid).toBe(0);
   });
 });

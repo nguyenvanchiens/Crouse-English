@@ -125,6 +125,9 @@ export const WATER_SPEEDUP = 0.4;
 export const WELCOME_POINTS = 20;
 /** farm XP for a fitting reply to a customer: on handing over the order, or (once an order) on asking them to wait */
 export const TALK_XP = { give: 2, later: 1 };
+/** "Kiếm xu nhanh": questions a round, and the points for each right answer (paid as game points, capped a day) */
+export const EARN_ROUND = 5;
+export const EARN_PER_RIGHT = 2;
 
 /** Order messages: {items} is the English list in `en`, the Vietnamese list in `vi`. */
 export const ORDER_TEMPLATES: { from: string; en: string; vi: string }[] = [

@@ -12,6 +12,7 @@ import {
   applyReviewWord,
   applyDailyGoal,
   applyGameRound,
+  applyGameRoundPaid,
   applyStudyTime,
   applyToggleTopic,
   applyBuyReward,
@@ -105,6 +106,12 @@ export const progress = {
   },
   gameRound(xp: number) {
     write(applyGameRound(read(), xp, new Date()));
+  },
+  /** A game round's points; returns those actually paid after the daily cap. */
+  gameEarn(xp: number): number {
+    const { state, paid } = applyGameRoundPaid(read(), xp, new Date());
+    write(state);
+    return paid;
   },
   reviewWord(key: string, remembered: boolean) {
     write(applyReviewWord(read(), key, remembered, new Date()));
