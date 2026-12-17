@@ -45,7 +45,12 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      // Esc closes at once: the dialog's close event can arrive late, after the next thing opened it again,
+      // so a close event is only heeded while the dialog is really shut
+      onCancel={onClose}
+      onClose={() => {
+        if (!ref.current?.open) onClose();
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}

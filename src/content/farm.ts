@@ -123,6 +123,8 @@ export const ORDER_BONUS = 1.15;
 export const WATER_SPEEDUP = 0.4;
 /** the welcome gift on the first visit */
 export const WELCOME_POINTS = 20;
+/** farm XP for a fitting reply to a customer: on handing over the order, or (once an order) on asking them to wait */
+export const TALK_XP = { give: 2, later: 1 };
 
 /** Order messages: {items} is the English list in `en`, the Vietnamese list in `vi`. */
 export const ORDER_TEMPLATES: { from: string; en: string; vi: string }[] = [
@@ -134,6 +136,8 @@ export const ORDER_TEMPLATES: { from: string; en: string; vi: string }[] = [
   { from: "Green Kitchen", en: "The restaurant needs {items} for tonight's menu.", vi: "Nhà hàng cần {items} cho thực đơn tối nay." },
   { from: "David", en: "I'm cooking dinner for my parents. Have you got {items}?", vi: "Tôi đang nấu bữa tối cho bố mẹ. Bạn có {items} không?" },
   { from: "Mai", en: "Our office party is on Friday. We still need {items}.", vi: "Thứ Sáu này công ty mình liên hoan. Bọn mình vẫn cần {items}." },
+  { from: "Tom (dev team)", en: "Hi! Quick request from the dev team: could we get {items} before Friday's sprint review?", vi: "Chào bạn! Nhóm dev nhờ chút: bọn mình lấy {items} trước buổi sprint review thứ Sáu được không?" },
+  { from: "Ms. Linh (HR)", en: "Hello! We're planning a team lunch. Would it be possible to order {items}?", vi: "Xin chào! Chúng tôi đang lên kế hoạch ăn trưa cả nhóm. Có thể đặt {items} được không?" },
 ];
 
 /** colours the farmer can wear, as [name, main, shade] */

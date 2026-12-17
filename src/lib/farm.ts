@@ -20,12 +20,14 @@ import {
   PLOT_ROW,
   START_PENS,
   START_PLOTS,
+  TALK_XP,
   WATER_SPEEDUP,
   LOOK_OPTIONS,
   animalById,
   cropById,
   decorById,
 } from "@/content/farm";
+import { notebookWord } from "@/content/farm-talk";
 import { shuffled, type Rng } from "./test-draw";
 
 const MIN = 60_000;
@@ -48,6 +50,8 @@ export interface Order {
   lines: OrderLine[];
   coins: number;
   xp: number;
+  /** the customer has been asked, fittingly, to wait: that reply pays its XP once */
+  chat?: boolean;
 }
 export interface OrderSlot {
   order: Order | null;
@@ -69,6 +73,8 @@ export interface FarmState {
   /** orders made so far, for unique ids */
   made: number;
   look: Look;
+  /** the notebook: words found on the farm, by id ("item:wheat"), with when they were found */
+  words: Record<string, number>;
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -86,6 +92,7 @@ export function emptyFarm(): FarmState {
     decor: [],
     welcomed: false,
     made: 0,
+    words: {},
     look: { skin: 0, hair: 0, shirt: 0, pants: 0 },
   };
 }
@@ -305,6 +312,39 @@ export function orderText(o: Order): { from: string; en: string; vi: string } {
   return { from: t.from, en: t.en.replace("{items}", en), vi: t.vi.replace("{items}", vi) };
 }
 
+/* ---- talking to customers */
+
+/** A fitting "please wait" to a customer: XP the first time for this order, nothing after. */
+export function askToWait(f: FarmState, slot: number): { farm: FarmState; xp: number } {
+  const o = f.slots[slot]?.order;
+  if (!o || o.chat) return { farm: f, xp: 0 };
+  const slots = f.slots.map((s, k) => (k === slot ? { ...s, order: { ...o, chat: true } } : s));
+  return { farm: { ...f, slots, xp: f.xp + TALK_XP.later }, xp: TALK_XP.later };
+}
+
+/** Farm XP for handing an order over with a fitting reply. */
+export const addTalkXp = (f: FarmState): FarmState => ({ ...f, xp: f.xp + TALK_XP.give });
+
+/* ---- the notebook */
+
+/** The notebook words the farm itself shows: goods in the barn, animals in the pens, decorations bought. */
+export function ownedWords(f: FarmState): string[] {
+  return [
+    ...Object.entries(f.barn)
+      .filter(([, n]) => n > 0)
+      .map(([id]) => `item:${id}`),
+    ...f.pens.filter((p) => p.animal).map((p) => `animal:${p.animal}`),
+    ...f.decor.map((d) => `decor:${d}`),
+  ];
+}
+
+/** Adds words to the notebook; returns the farm (unchanged when nothing is new) and the words that were new. */
+export function learnWords(f: FarmState, ids: string[], now: number): { farm: FarmState; added: string[] } {
+  const added = [...new Set(ids)].filter((id) => !(id in f.words) && !!notebookWord(id));
+  if (!added.length) return { farm: f, added };
+  return { farm: { ...f, words: { ...f.words, ...Object.fromEntries(added.map((id) => [id, now])) } }, added };
+}
+
 /* ---- storage */
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -327,7 +367,14 @@ function parseOrder(v: unknown): Order | null {
   if (!isRecord(v) || !Array.isArray(v.lines)) return null;
   const lines = v.lines.filter((l): l is OrderLine => isRecord(l) && typeof l.item === "string" && !!ITEMS[l.item] && nonNeg(l.qty) > 0);
   if (!lines.length || typeof v.id !== "string") return null;
-  return { id: v.id, template: nonNeg(v.template), lines: lines.map((l) => ({ item: l.item, qty: nonNeg(l.qty) })), coins: nonNeg(v.coins), xp: nonNeg(v.xp) };
+  return {
+    id: v.id,
+    template: nonNeg(v.template),
+    lines: lines.map((l) => ({ item: l.item, qty: nonNeg(l.qty) })),
+    coins: nonNeg(v.coins),
+    xp: nonNeg(v.xp),
+    ...(v.chat === true ? { chat: true } : {}),
+  };
 }
 
 function parseLook(v: unknown): Look {
@@ -371,6 +418,7 @@ export function parseFarm(raw: string | null): FarmState {
     welcomed: v.welcomed === true,
     made: nonNeg(v.made),
     look: parseLook(v.look),
+    words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }
 

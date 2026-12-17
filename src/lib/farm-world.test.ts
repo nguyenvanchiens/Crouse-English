@@ -4,6 +4,7 @@ import { emptyFarm } from "./farm";
 import {
   BARN,
   BARN_DOOR_OUT,
+  NPC_SPOTS,
   ROOM,
   ROOM_START,
   SHELF_ITEMS,
@@ -14,6 +15,7 @@ import {
   findPath,
   moveFeet,
   nearest,
+  npcObject,
   objectAt,
   penRect,
   plotRect,
@@ -87,6 +89,19 @@ describe("inside the barn", () => {
   it("comes out in front of the barn, on open ground", () => {
     expect(BARN_DOOR_OUT.y).toBeGreaterThan(BARN.y + BARN.h);
     expect(moveFeet(BARN_DOOR_OUT.x, BARN_DOOR_OUT.y, 0, 0)).toEqual(BARN_DOOR_OUT);
+  });
+});
+
+describe("customers on the map", () => {
+  it("wait on open ground, and standing at their side talks to them, not to what is near", () => {
+    const objs = [...worldObjects(emptyFarm()), ...NPC_SPOTS.map((s, i) => npcObject(i, s.x, s.y))];
+    NPC_SPOTS.forEach((s, i) => {
+      const o = npcObject(i, s.x, s.y);
+      expect(moveFeet(o.spot.x, o.spot.y, 0, 0)).toEqual(o.spot); // the farmer can stand there
+      expect(nearest(objs, o.spot.x, o.spot.y)).toMatchObject({ kind: "npc", i });
+    });
+    // and they keep out of the way of the farmer's start
+    expect(nearest(objs, START.x, START.y)).toMatchObject({ kind: "board" });
   });
 });
 

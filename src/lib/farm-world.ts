@@ -12,7 +12,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -41,6 +41,26 @@ export const DECOR_SPOTS: Record<string, { x: number; y: number }> = {
 };
 
 export const START = { x: 120, y: 88 };
+
+/* ---- customers: one for each order, waiting on the path between the buildings */
+
+/** where the customer of each order slot waits, and where they walk in from (the path's ends) */
+export const NPC_SPOTS = [
+  { x: 92, y: 90 },
+  { x: 158, y: 90 },
+  { x: 228, y: 90 },
+];
+export const NPC_ENTRY = [
+  { x: -10, y: 88 },
+  { x: -10, y: 88 },
+  { x: WORLD_W + 10, y: 88 },
+];
+export const NPC_SPEED = 40;
+
+/** a customer standing with their feet at (x, y): the farmer talks to them from their left */
+export function npcObject(slot: number, x: number, y: number): WorldObject {
+  return { kind: "npc", i: slot, rect: { x: x - 7, y: y - 24, w: 14, h: 26 }, spot: { x: x - 14, y } };
+}
 
 export function plotRect(i: number): Rect {
   const c = i % PLOT.cols;

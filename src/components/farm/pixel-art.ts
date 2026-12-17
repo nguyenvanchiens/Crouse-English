@@ -67,6 +67,9 @@ export const ICON_ART: Record<string, string[]> = {
   honey: [".nn.", "ffff", "fyyf", "ffff", "ffff"],
   drop: ["..B..", ".BBB.", "BBxBB", "BBBBB", ".BBB."],
   bang: ["rr", "rr", "rr", "..", "rr"],
+  // a customer's speech bubble: waiting to talk, or their order is ready to hand over
+  chat: ["o.o.o"],
+  ready: ["....g", "...g.", "g.g..", ".g..."],
 };
 
 /* ---- decorations */
@@ -587,6 +590,110 @@ export function drawCount(ctx: CanvasRenderingContext2D, cx: number, y: number, 
     const bits = DIGITS[+d];
     for (let b = 0; b < 15; b++) if (bits[b] === "1") px(ctx, INK, Math.round(cx - w / 2) + 2 + k * 4 + (b % 3), y + 1 + Math.floor(b / 3), 1, 1);
   });
+}
+
+/* ---- weather and light, drawn over the scene */
+
+/** Soft shadows of clouds drifting over the map, in world units. */
+export function drawCloudShadows(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, alpha: number) {
+  ctx.fillStyle = `rgba(31,27,46,${alpha})`;
+  for (let k = 0; k < 4; k++) {
+    const cw = 90 + k * 25;
+    const x = ((t / 1000) * (6 + k * 2) + k * 137) % (w + cw * 2) - cw;
+    const y = (k * 71) % h;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 20, cw / 2, 22 + k * 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + cw / 3, y + 8, cw / 3, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** Rain over the view: slanted streaks falling, and splashes on the ground; in view units. */
+export function drawRain(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  ctx.fillStyle = "rgba(46,64,96,0.16)";
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "rgba(205,228,255,0.75)";
+  const n = Math.round((w * h) / 900);
+  for (let k = 0; k < n; k++) {
+    const sx = hash(k, 1) * (w + 40);
+    const speed = 160 + hash(k, 2) * 80;
+    const y = ((t / 1000) * speed + hash(k, 3) * h) % (h + 10) - 10;
+    const x = (sx - y * 0.25 + w) % (w + 40) - 20;
+    ctx.fillRect(Math.round(x), Math.round(y), 1, 4);
+    ctx.fillRect(Math.round(x) - 1, Math.round(y) + 4, 1, 2);
+  }
+  ctx.fillStyle = "rgba(225,240,255,0.6)";
+  for (let k = 0; k < n / 4; k++) {
+    const life = ((t / 400 + hash(k, 5)) % 1);
+    if (life > 0.4) continue;
+    const x = Math.round(hash(k, 6 + Math.floor(t / 400 + hash(k, 5))) * w);
+    const y = Math.round(hash(7 + Math.floor(t / 400 + hash(k, 5)), k) * h);
+    ctx.fillRect(x - 1, y, 1, 1);
+    ctx.fillRect(x + 1, y, 1, 1);
+    ctx.fillRect(x, y - 1, 1, 1);
+  }
+}
+
+/** Banks of fog drifting slowly across the view; in view units. */
+export function drawFog(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  ctx.fillStyle = "rgba(235,240,245,0.16)";
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "rgba(245,248,250,0.2)";
+  for (let k = 0; k < 7; k++) {
+    const bw = 80 + (k % 3) * 40;
+    const x = ((t / 1000) * (4 + (k % 4)) + k * 97) % (w + bw * 2) - bw;
+    const y = ((k * 53) % (h + 20)) - 10;
+    ctx.beginPath();
+    ctx.ellipse(x, y, bw / 2, 12 + (k % 3) * 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/**
+ * Night: the view darkened, except round each light (a soft circle); in device pixels. `shade` is a scratch
+ * canvas the size of the view, reused from frame to frame.
+ */
+export function drawDarkness(
+  ctx: CanvasRenderingContext2D,
+  shade: HTMLCanvasElement,
+  dark: number,
+  lights: { x: number; y: number; r: number }[],
+) {
+  if (shade.width !== ctx.canvas.width || shade.height !== ctx.canvas.height) {
+    shade.width = ctx.canvas.width;
+    shade.height = ctx.canvas.height;
+  }
+  const s = shade.getContext("2d")!;
+  s.globalCompositeOperation = "source-over";
+  s.clearRect(0, 0, shade.width, shade.height);
+  s.fillStyle = `rgba(12,16,44,${dark})`;
+  s.fillRect(0, 0, shade.width, shade.height);
+  s.globalCompositeOperation = "destination-out";
+  for (const l of lights) {
+    const g = s.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r);
+    g.addColorStop(0, "rgba(0,0,0,0.95)");
+    g.addColorStop(0.6, "rgba(0,0,0,0.5)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    s.fillStyle = g;
+    s.beginPath();
+    s.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+    s.fill();
+  }
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(shade, 0, 0);
+  // a warm glow in the middle of each light
+  ctx.globalCompositeOperation = "lighter";
+  for (const l of lights) {
+    const g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.7);
+    g.addColorStop(0, `rgba(255,190,90,${0.18 * (dark / 0.5)})`);
+    g.addColorStop(1, "rgba(255,190,90,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(l.x, l.y, l.r * 0.7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
 }
 
 export { px as fillPx };

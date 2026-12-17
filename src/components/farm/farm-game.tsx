@@ -2,11 +2,26 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Coins, LayoutGrid, Map as MapIcon, Shirt, Sparkles, Store, Warehouse } from "lucide-react";
-import { ANIMALS, CROPS, DECOR, ITEMS, LOOK_OPTIONS, ORDER_WAIT_MINUTES, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
+import { BookOpen, Coins, LayoutGrid, Map as MapIcon, Shirt, Sparkles, Store, Warehouse } from "lucide-react";
+import { ANIMALS, CROPS, DECOR, ITEMS, LOOK_OPTIONS, ORDER_WAIT_MINUTES, TALK_XP, WELCOME_POINTS, WATER_SPEEDUP, animalById, cropById, decorById } from "@/content/farm";
+import {
+  GREETINGS,
+  NOTEBOOK,
+  NPC_CONFUSED,
+  NPC_THANKS,
+  NPC_WAIT,
+  REPLY_GIVE,
+  REPLY_LATER,
+  REPLY_WRONG,
+  WRONG_GIVE,
+  WRONG_LATER,
+  notebookWord,
+} from "@/content/farm-talk";
 import type { Level } from "@/content/types";
 import {
   addDecor,
+  addTalkXp,
+  askToWait,
   addPens,
   addPlots,
   canBuyAnimal,
@@ -20,9 +35,11 @@ import {
   discardOrder,
   feed,
   harvest,
+  learnWords,
   levelOf,
   levelProgress,
   orderText,
+  ownedWords,
   nextPenPrice,
   nextPlotPrice,
   penStage,
@@ -35,6 +52,7 @@ import {
   type FarmState,
   type Look,
 } from "@/lib/farm";
+import { phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
 import { SHELF_ITEMS, type Target } from "@/lib/farm-world";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
@@ -43,11 +61,12 @@ import { todayKey } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
+import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmWorld, type TargetInfo } from "./farm-world";
 
 export interface QuizWord { w: string; m: string }
 
-type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | { kind: "orders" } | null;
+type Dialog = { kind: "seed"; plot: number } | { kind: "animal"; pen: number } | { kind: "water"; plot: number } | { kind: "shop" } | { kind: "look" } | { kind: "orders" } | { kind: "talk" } | { kind: "notebook" } | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
   ["skin", "Da"],
@@ -75,6 +94,7 @@ const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1"];
 /** the clock and dice of the event handlers (never called while rendering) */
 const clock = () => Date.now();
 const rand = () => Math.random();
+const pickOne = <T,>(xs: T[]): T => xs[Math.floor(rand() * xs.length)];
 
 /** The farm: grow crops, keep animals and fill English orders with the points earned by studying. */
 export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> }) {
@@ -86,6 +106,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
   const [mode, setMode] = useState<"world" | "grid">("world");
+  const [talk, setTalk] = useState<Talk | null>(null);
 
   const coins = balance(state.points);
   const today = todayKey();
@@ -112,6 +133,49 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   useEffect(() => {
     if (ready) updateFarm((f) => refreshOrders(f, now, rand));
   }, [ready, now]);
+
+  /** puts words in the notebook; returns how the new ones should be announced (nothing when none are new) */
+  const learn = (ids: string[]): string | null => {
+    let added: string[] = [];
+    updateFarm((f) => {
+      const r = learnWords(f, ids, clock());
+      added = r.added;
+      return r.farm;
+    });
+    if (added.length === 1) {
+      const w = notebookWord(added[0])!;
+      return `📖 Từ mới vào sổ tay: ${w.emoji} ${w.en} · ${w.vi}`;
+    }
+    return added.length > 1 ? `📖 ${added.length} từ mới vào sổ tay` : null;
+  };
+
+  // the rain waters what grows; the notebook takes the goods, animals and decorations the farm has, and the sky
+  useEffect(() => {
+    if (!ready) return;
+    const weather = weatherAt(now);
+    const news: string[] = [];
+    if (weather === "rainy") {
+      let watered = 0;
+      updateFarm((f) => {
+        const r = rainWater(f, now);
+        watered = r.watered.length;
+        return r.farm;
+      });
+      if (watered) news.push(`🌧️ It's rainy: trời mưa nên ${watered} ô đất được tưới, cây chín sớm hơn.`);
+    }
+    let added: string[] = [];
+    updateFarm((f) => {
+      const r = learnWords(f, [...ownedWords(f), `sky:${skyWord(weather, phaseAt(new Date(now)))}`, `sky:${phaseAt(new Date(now))}`], now);
+      added = r.added;
+      return r.farm;
+    });
+    if (added.length === 1) {
+      const w = notebookWord(added[0])!;
+      news.push(`📖 Từ mới vào sổ tay: ${w.emoji} ${w.en} · ${w.vi}`);
+    } else if (added.length > 1) news.push(`📖 ${added.length} từ mới vào sổ tay`);
+    // said once the effect is over; not cancelled, since the farm it changed runs this effect again at once
+    if (news.length) window.setTimeout(() => news.forEach(toast), 0);
+  }, [ready, now, farm, toast]);
 
   /** applies a change and announces a new level */
   const change = (fn: (f: FarmState) => FarmState) => {
@@ -201,19 +265,68 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setDialog(null);
   };
 
-  const sendOrder = (slot: number) => {
+  /** hands an order over; a fitting reply to its customer adds a little XP */
+  const sendOrder = (slot: number, talked = false) => {
     if (!canDeliver(farm, slot)) return;
     const r = deliver(farm, slot, clock());
     if (!r) return;
-    change(() => r.farm);
+    change(() => (talked ? addTalkXp(r.farm) : r.farm));
+    const xp = r.xp + (talked ? TALK_XP.give : 0);
     const paid = progress.farmEarn(r.coins);
     toast(
       paid === r.coins
-        ? `Đã giao hàng: +${paid} xu · +${r.xp} XP`
+        ? `Đã giao hàng: +${paid} xu · +${xp} XP`
         : paid > 0
-          ? `Đã giao hàng: +${paid} xu (chạm mức ${POINTS.farmDailyCap} xu hôm nay) · +${r.xp} XP`
-          : `Đã giao hàng: +${r.xp} XP. Hôm nay đã nhận đủ ${POINTS.farmDailyCap} xu từ nông trại, mai nhận tiếp nhé.`,
+          ? `Đã giao hàng: +${paid} xu (chạm mức ${POINTS.farmDailyCap} xu hôm nay) · +${xp} XP`
+          : `Đã giao hàng: +${xp} XP. Hôm nay đã nhận đủ ${POINTS.farmDailyCap} xu từ nông trại, mai nhận tiếp nhé.`,
     );
+  };
+
+  /** walks up to an order's customer: they say what they want, and the learner picks a reply */
+  const startTalk = (slot: number) => {
+    const o = farm.slots[slot]?.order;
+    if (!o) return;
+    const text = orderText(o);
+    const canGive = canDeliver(farm, slot);
+    const give = pickOne(REPLY_GIVE);
+    const later = pickOne(REPLY_LATER);
+    const choices: Choice[] = shuffled(
+      [
+        canGive ? { ...give, ok: true, act: "give" as const } : { ...give, ok: false, act: null, why: WRONG_GIVE },
+        canGive ? { ...later, ok: false, act: null, why: WRONG_LATER } : { ...later, ok: true, act: "later" as const },
+        { ...pickOne(REPLY_WRONG), ok: false, act: null },
+      ],
+      rand,
+    );
+    const greeting = pickOne(GREETINGS);
+    setTalk({ slot, orderId: o.id, from: text.from, greeting, order: { en: text.en, vi: text.vi }, lines: o.lines, choices, tried: [], answer: null, done: false });
+    setDialog({ kind: "talk" });
+    speak(`${greeting.en} ${text.en}`);
+  };
+
+  const pickReply = (k: number) => {
+    if (!talk || talk.done || talk.tried.includes(k)) return;
+    const c = talk.choices[k];
+    const tried = [...talk.tried, k];
+    // the order may have gone meanwhile (handed over from the board)
+    const still = farm.slots[talk.slot]?.order?.id === talk.orderId;
+    let answer = pickOne(NPC_CONFUSED);
+    let done = false;
+    if (c.ok && still && c.act === "give") {
+      sendOrder(talk.slot, true);
+      answer = pickOne(NPC_THANKS);
+      done = true;
+    } else if (c.ok && c.act === "later") {
+      const r = askToWait(farm, talk.slot);
+      if (r.xp) {
+        change(() => r.farm);
+        toast(`Trả lời khéo: +${r.xp} XP`);
+      }
+      answer = pickOne(NPC_WAIT);
+      done = true;
+    }
+    setTalk({ ...talk, tried, answer, done });
+    speak(answer.en);
   };
 
   const buyLand = () => {
@@ -242,6 +355,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "shop") setDialog({ kind: "shop" });
     else if (t.kind === "home") setDialog({ kind: "look" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
+    else if (t.kind === "npc") startTalk(t.i);
     else if (t.kind === "shelf") {
       // a good on its shelf: hear its English name, in the form an order would count it
       const item = ITEMS[SHELF_ITEMS[t.i]];
@@ -278,6 +392,14 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (t.kind === "board") return { title: `📋 Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} đơn đang chờ`, action: "Xem đơn hàng" };
     if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Vào kho" };
     if (t.kind === "door") return { title: "🚪 Cửa nhà kho", action: "Ra ngoài" };
+    if (t.kind === "npc") {
+      const o = farm.slots[t.i]?.order;
+      if (!o) return { title: "Khách đang đi", action: null };
+      return {
+        title: canDeliver(farm, t.i) ? `💬 ${orderText(o).from}: hàng đã đủ, giao luôn được` : `💬 ${orderText(o).from} đang chờ đơn hàng`,
+        action: "Nói chuyện",
+      };
+    }
     if (t.kind === "shelf") {
       const item = ITEMS[SHELF_ITEMS[t.i]];
       const n = farm.barn[item.id] ?? 0;
@@ -356,6 +478,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             <button type="button" onClick={() => setDialog({ kind: "look" })} className="btn btn-ghost whitespace-nowrap bg-card px-3">
               <Shirt className="size-5" aria-hidden /> Thay đồ
             </button>
+            <button type="button" onClick={() => setDialog({ kind: "notebook" })} className="btn btn-ghost col-span-2 whitespace-nowrap bg-card px-3">
+              <BookOpen className="size-5" aria-hidden /> Sổ tay {Object.keys(farm.words).length}/{NOTEBOOK.length}
+            </button>
           </div>
         </div>
         {mode === "grid" && farm.decor.length > 0 && (
@@ -374,7 +499,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_21rem]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-semibold">{mode === "world" ? "Đi lại trên nông trại để làm việc." : "Bấm từng ô để làm việc."}</p>
             <div role="group" aria-label="Cách hiển thị" className="flex rounded-full border-2 border-ink bg-card p-1">
@@ -391,7 +516,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               👋 Bắt đầu: đi tới một ô đất nâu và gieo <span lang="en">wheat</span> (lúa mì): 1 xu, chín sau 2 phút. Rồi tới bảng đơn hàng xem khách cần gì.
             </p>
           )}
-          {mode === "world" && <FarmWorld farm={farm} now={now} onAct={act} describe={describe} />}
+          {mode === "world" && <FarmWorld farm={farm} now={now} onAct={act} describe={describe} onNear={(t) => {
+                const said = t && learn([`place:${t.kind}`]);
+                if (said) toast(said);
+              }} />}
           {mode === "world" && (nextPlotPrice(farm) !== null || nextPenPrice(farm) !== null) && (
             <div className="flex flex-wrap gap-3">
               {nextPlotPrice(farm) !== null && (
@@ -593,6 +721,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             )}
           </div>
         )}
+      </Modal>
+
+      {/* a customer, in person */}
+      <Modal open={dialog?.kind === "talk"} onClose={() => setDialog(null)} title={talk ? `💬 ${talk.from}` : "Khách hàng"}>
+        {talk && <TalkPanel key={`${talk.orderId}-${talk.greeting.en}`} talk={talk} barn={farm.barn} onPick={pickReply} onClose={() => setDialog(null)} />}
+      </Modal>
+
+      {/* the notebook */}
+      <Modal open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Sổ tay từ vựng">
+        <NotebookPanel words={farm.words} />
       </Modal>
 
       {/* the order board, read where it stands */}

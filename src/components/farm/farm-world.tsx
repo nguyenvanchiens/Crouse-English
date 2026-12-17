@@ -3,13 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen } from "lucide-react";
 import { animalById, cropById } from "@/content/farm";
-import { growth, penStage, plotStage, type FarmState } from "@/lib/farm";
+import { SKY_WORDS } from "@/content/farm-talk";
+import { canDeliver, growth, penStage, plotStage, type FarmState, type Look } from "@/lib/farm";
+import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
   BARN,
   BARN_DOOR_OUT,
   BOARD,
   DECOR_SPOTS,
   HOME,
+  NPC_ENTRY,
+  NPC_SPEED,
+  NPC_SPOTS,
   ROOM,
   ROOM_DOOR,
   ROOM_START,
@@ -23,6 +28,7 @@ import {
   findPath,
   moveFeet,
   nearest,
+  npcObject,
   objectAt,
   penRect,
   plotRect,
@@ -40,7 +46,11 @@ import {
   drawBarnRoom,
   drawBoard,
   drawBubble,
+  drawCloudShadows,
   drawCount,
+  drawDarkness,
+  drawFog,
+  drawRain,
   drawFarmhouse,
   drawGround,
   drawHome,
@@ -73,15 +83,33 @@ const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i
 const zoomFor = (inBarn: boolean, v: { cssW: number; cssH: number; scale: number }) =>
   inBarn ? Math.max(2, Math.min(4, Math.floor(Math.min(v.cssW / ROOM.w, v.cssH / ROOM.h)))) : v.scale;
 type Scene = "farm" | "barn";
+/** a customer on the map, for the order with this id */
+interface Walker { slot: number; x: number; y: number; look: Look; leaving: boolean; facing: Facing; walk: number; moving: boolean }
+/** each customer dresses their own way, the same every visit */
+const lookFor = (template: number): Look => ({ skin: template % 4, hair: (template * 5 + 1) % 6, shirt: (template * 3 + 2) % 8, pants: (template + 1) % 5 });
 const FADE_MS = 360;
 
 /**
  * The farm as a 2D pixel-art map with the farmer walking on it: arrow keys or WASD to walk and E (or Space)
  * to use what is in reach, or a tap to walk somewhere and use what was tapped. The action bar below says what
  * is in reach and has the same action as a button, so the map works without a keyboard or pointer too.
- * Using the barn walks inside it: a room with every good on its shelf, and a door back out.
+ * Using the barn walks inside it: a room with every good on its shelf, and a door back out. Each order's
+ * customer walks in and waits on the path to be talked to, and the sky follows the learner's clock.
  */
-export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now: number; onAct: (t: Target) => void; describe: (t: Target) => TargetInfo }) {
+export function FarmWorld({
+  farm,
+  now,
+  onAct,
+  describe,
+  onNear,
+}: {
+  farm: FarmState;
+  now: number;
+  onAct: (t: Target) => void;
+  describe: (t: Target) => TargetInfo;
+  /** told whenever what is in reach changes */
+  onNear?: (t: Target | null) => void;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [near, setNear] = useState<Target | null>(null);
@@ -114,6 +142,9 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
   const tapMark = useRef<{ x: number; y: number; t: number } | null>(null);
   const nearRef = useRef<Target | null>(null);
   const camera = useRef({ x: 0, y: 0 });
+  const crowd = useRef(new Map<string, Walker>());
+  /** what can be used in the scene as it was last drawn, for a tap to find */
+  const objectsRef = useRef<WorldObject[]>([]);
 
   const [scene, setScene] = useState<Scene>("farm");
   const sceneRef = useRef<Scene>("farm");
@@ -142,9 +173,9 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
   };
 
   // what the drawing loop reads each frame, without restarting it
-  const live = useRef({ farm, now, use });
+  const live = useRef({ farm, now, use, onNear });
   useEffect(() => {
-    live.current = { farm, now, use };
+    live.current = { farm, now, use, onNear };
   });
 
 
@@ -163,6 +194,9 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
     const roomWallList = roomWalls();
     let lookKey = "";
     let farmer = farmerSprites(live.current.farm.look);
+    const walkerArt = new Map<string, ReturnType<typeof farmerSprites>>();
+    const shade = document.createElement("canvas");
+    let seeded = false;
     let raf = 0;
     let last = performance.now();
     const frame = (t: number) => {
@@ -179,8 +213,38 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
       const zoom = zoomFor(inBarn, view);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
-      const objects = inBarn ? roomObjs : worldObjects(f);
       const p = player.current;
+
+      // ---- customers: one walks in for each new order, waits on the path, and walks off once it is done
+      const walkers = crowd.current;
+      f.slots.forEach((s, slot) => {
+        if (!s.order || walkers.has(s.order.id)) return;
+        // the customers already waiting when the page opens are standing in their places
+        const at = seeded ? NPC_ENTRY[slot] : NPC_SPOTS[slot];
+        walkers.set(s.order.id, { slot, x: at.x, y: at.y, look: lookFor(s.order.template), leaving: false, facing: "down", walk: 0, moving: false });
+      });
+      seeded = true;
+      for (const [id, c] of walkers) {
+        if (!c.leaving && f.slots[c.slot]?.order?.id !== id) c.leaving = true;
+        const to = c.leaving ? NPC_ENTRY[c.slot] : NPC_SPOTS[c.slot];
+        const wx = to.x - c.x;
+        const wy = to.y - c.y;
+        const d = Math.hypot(wx, wy);
+        c.moving = d > 0.5;
+        if (c.moving) {
+          const step = Math.min(NPC_SPEED * dt, d);
+          c.x += (wx / d) * step;
+          c.y += (wy / d) * step;
+          c.walk += dt;
+          c.facing = Math.abs(wx) > Math.abs(wy) ? (wx > 0 ? "right" : "left") : wy > 0 ? "down" : "up";
+        } else if (c.leaving) walkers.delete(id);
+        // waiting: turn to the farmer when they come close
+        else c.facing = !inBarn && Math.hypot(p.x - c.x, p.y - c.y) < 40 ? (p.x < c.x ? "left" : "right") : "down";
+      }
+      const objects = inBarn
+        ? roomObjs
+        : [...worldObjects(f), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y))];
+      objectsRef.current = objects;
 
       // ---- move: keys first, else towards a tapped goal
       let dx = 0;
@@ -259,7 +323,12 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
       if (!same(nt, nearRef.current)) {
         nearRef.current = nt;
         setNear(nt);
+        live.current.onNear?.(nt);
       }
+      const dark = darkness(new Date(clock));
+      const weather = weatherAt(clock);
+      /** a light at a point of the scene, in device pixels for drawDarkness */
+      const light = (x: number, y: number, r: number) => ({ x: (x - cam.x + offX) * s, y: (y - cam.y + offY) * s, r: r * s });
       const drawFarmer = () => {
         const frames = farmer[p.facing];
         const fimg = p.moving ? frames[Math.floor(p.walk * 9) % 4] : frames[0];
@@ -311,6 +380,9 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
         });
         layers.push({ y: p.y, draw: drawFarmer });
         layers.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+        // the barn at night: lamplight round the farmer and moonlight at the window
+        if (dark > 0) drawDarkness(ctx, shade, dark * 0.7, [light(p.x, p.y - 10, 50), light(ROOM.w / 2, 18, 26)]);
+        ctx.setTransform(s, 0, 0, s, Math.round((offX - cam.x) * s), Math.round((offY - cam.y) * s));
         highlight();
         fadeOver();
         raf = requestAnimationFrame(frame);
@@ -393,7 +465,67 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
         }
       }
       items.push({ y: p.y, draw: drawFarmer });
+      for (const c of walkers.values()) {
+        const key = JSON.stringify(c.look);
+        let frames = walkerArt.get(key);
+        if (!frames) {
+          frames = farmerSprites(c.look);
+          walkerArt.set(key, frames);
+        }
+        const img = c.moving ? frames[c.facing][Math.floor(c.walk * 8) % 4] : frames[c.facing][0];
+        const order = f.slots[c.slot]?.order;
+        items.push({
+          y: c.y,
+          draw: () => {
+            ctx.globalAlpha = 0.25;
+            fillPx(ctx, INK, Math.round(c.x - 6), Math.round(c.y - 2), 12, 3);
+            ctx.globalAlpha = 1;
+            ctx.drawImage(img, Math.round(c.x - img.width / 2), Math.round(c.y - img.height + 1));
+            // waiting to talk, or their order is ready in the barn
+            if (!c.leaving && !c.moving && order) drawBubble(ctx, Math.round(c.x), Math.round(c.y - img.height - 1 + bob), canDeliver(f, c.slot) ? art.icons.ready : art.icons.chat);
+          },
+        });
+      }
+      // lit windows once the light goes
+      if (dark > 0.08)
+        items.push({
+          y: WORLD_H + 1,
+          draw: () => {
+            ctx.globalAlpha = Math.min(1, dark / NIGHT);
+            for (const [x, y, w, h] of [
+              [HOME.x + 11, HOME.y + 37, 3, 5],
+              [HOME.x + 15, HOME.y + 37, 3, 5],
+              [HOME.x + HOME.w - 17, HOME.y + 37, 3, 5],
+              [HOME.x + HOME.w - 13, HOME.y + 37, 3, 5],
+              [BARN.x + BARN.w / 2 - 5, BARN.y + 13, 10, 8],
+            ])
+              fillPx(ctx, "#ffd76a", x, y, w, h);
+            ctx.globalAlpha = 1;
+          },
+        });
       items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+
+      // ---- the sky: cloud shadows, rain or fog, the evening's glow and the night
+      if (weather === "cloudy" || weather === "rainy") drawCloudShadows(ctx, WORLD_W, WORLD_H, t, weather === "rainy" ? 0.12 : 0.08);
+      ctx.setTransform(s, 0, 0, s, 0, 0);
+      if (weather === "rainy") drawRain(ctx, viewW, viewH, t);
+      if (weather === "foggy") drawFog(ctx, viewW, viewH, t);
+      if (dark > 0 && dark < NIGHT) {
+        ctx.fillStyle = `rgba(255,130,60,${0.14 * (1 - Math.abs(dark / NIGHT - 0.5) * 2)})`;
+        ctx.fillRect(0, 0, viewW, viewH);
+      }
+      if (dark > 0) {
+        const lights = [
+          light(p.x, p.y - 10, 46),
+          light(HOME.x + 15, HOME.y + 40, 20),
+          light(HOME.x + HOME.w - 15, HOME.y + 40, 20),
+          light(BARN.x + BARN.w / 2, BARN.y + 17, 18),
+          light(SHOP.x + SHOP.w / 2, SHOP.y + 28, 30),
+          ...[...walkers.values()].map((c) => light(c.x, c.y - 10, 22)),
+        ];
+        drawDarkness(ctx, shade, dark, lights);
+      }
+      ctx.setTransform(s, 0, 0, s, Math.round((offX - cam.x) * s), Math.round((offY - cam.y) * s));
 
       // ---- what is in reach, and where a tap is leading
       highlight();
@@ -407,6 +539,7 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
+      fadeOver();
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -426,10 +559,29 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
 
   const info = near ? describe(near) : null;
   const inBarn = scene === "barn";
+  const phaseId = phaseAt(new Date(now));
+  const weather = SKY_WORDS[skyWord(weatherAt(now), phaseId)];
+  const phase = SKY_WORDS[phaseId];
 
   return (
     <div>
       <div ref={wrapRef} className={`relative overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)] ${inBarn ? "bg-[#3b2a20]" : "bg-[#86cf62]"}`}>
+        {!inBarn && (
+        <p
+          className="absolute right-2 top-2 z-10 rounded-full border-2 border-ink bg-card/90 px-3 py-1 text-xs font-bold sm:text-sm"
+          title={`${weather.vi}, ${phase.vi}`}
+        >
+          <span aria-hidden>{weather.emoji}</span> <span lang="en">{weather.en}</span>
+          <span className="hidden sm:inline">
+            {" "}
+            · <span lang="en">{phase.en}</span>
+          </span>
+          <span className="sr-only">
+            {" "}
+            ({weather.vi}, {phase.vi})
+          </span>
+        </p>
+        )}
         {inBarn && (
           <div className="absolute left-2 top-2 z-10 flex items-center gap-2">
             <span className="rounded-full border-2 border-ink bg-card px-3 py-1 text-sm font-bold">🏚️ Trong nhà kho</span>
@@ -447,13 +599,13 @@ export function FarmWorld({ farm, now, onAct, describe }: { farm: FarmState; now
               ? "Bên trong nhà kho. Phím mũi tên hoặc W A S D để đi tới từng kệ hàng, E để nghe tên món hàng, Esc hoặc đi ra cửa để về nông trại."
               : "Bản đồ nông trại. Phím mũi tên hoặc W A S D để đi, E hoặc phím cách để làm việc với thứ ở gần. Thanh bên dưới cho biết bạn đang đứng gần gì."
           }
-          style={{ width: view.cssW || "100%", height: view.cssH || 360, imageRendering: "pixelated", touchAction: "manipulation" }}
+          style={{ width: "100%", height: view.cssH || 360, imageRendering: "pixelated", touchAction: "manipulation" }}
           className="block cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-sun"
           onPointerDown={(e) => {
             canvasRef.current?.focus({ preventScroll: true });
             const w = toWorld(e.clientX, e.clientY);
             const inside = sceneRef.current === "barn";
-            const obj = objectAt(inside ? roomObjects() : worldObjects(live.current.farm), w.x, w.y);
+            const obj = objectAt(objectsRef.current, w.x, w.y);
             const to = obj ? obj.spot : w;
             const way = findPath(player.current, to, inside ? roomWalls() : solids(), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
             goal.current = { way: way ?? [to], obj, stuck: 0 };
