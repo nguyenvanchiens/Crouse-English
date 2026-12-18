@@ -111,12 +111,14 @@ describe("farm map", () => {
     const pens = Array.from({ length: START_PENS + PEN_PRICES.length * PEN_PAIR }, (_, i) => penRect(i));
     for (const r of [...plots, ...pens]) expect(inside(r)).toBe(true);
     const all = [...plots, ...pens, ...solids()];
+    const clashes: string[] = [];
     for (let a = 0; a < all.length; a++)
       for (let b = a + 1; b < all.length; b++) {
         const A = all[a];
         const B = all[b];
-        expect(A.x < B.x + B.w && A.x + A.w > B.x && A.y < B.y + B.h && A.y + A.h > B.y).toBe(false);
+        if (A.x < B.x + B.w && A.x + A.w > B.x && A.y < B.y + B.h && A.y + A.h > B.y) clashes.push(`${JSON.stringify(A)} × ${JSON.stringify(B)}`);
       }
+    expect(clashes).toEqual([]);
   });
 
   it("lists the buildings and one object per plot and pen", () => {

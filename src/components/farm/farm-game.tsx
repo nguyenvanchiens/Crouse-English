@@ -148,6 +148,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [mode, setMode] = useState<"world" | "grid">("world");
   /** on the farm, or in the Monster Wood past the sign at the east end of the road */
   const [place, setPlace] = useState<"farm" | "wood">("farm");
+  /** back from the wood: the farmer comes out at the gate, not by the house */
+  const [fromWood, setFromWood] = useState(false);
   const [talk, setTalk] = useState<Talk | null>(null);
   const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
   const [levelUp, setLevelUp] = useState<{ level: number; opened: string[] } | null>(null);
@@ -534,6 +536,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   /** back from the Monster Wood: farm XP for the waves cleared, and a word on the coins */
   const leaveWood = (r: BattleResult) => {
     setPlace("farm");
+    setFromWood(true);
     if (r.waves > 0) change((f) => ({ ...f, xp: f.xp + r.waves * 2 }));
     if (r.coins > 0 || r.waves > 0) toast(`⚔️ Về từ Rừng Quái Vật: ${r.coins > 0 ? `+${r.coins} xu · ` : ""}qua ${r.waves} đợt${r.waves ? ` · +${r.waves * 2} XP` : ""}`);
   };
@@ -834,6 +837,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 <BattleWorld look={farm.look} full={full} onFull={toggleFull} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
               ) : (
               <FarmWorld
+                atGate={fromWood}
                 full={full}
                 farm={farm}
                 now={now}

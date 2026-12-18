@@ -14,8 +14,13 @@ import {
   BARN_DOOR_OUT,
   BOARD,
   DECOR_SPOTS,
+  FARM_H,
+  FARM_W,
+  FX,
+  FY,
   FISH_SPOT,
   GATE,
+  GATE_SPOT,
   HOME,
   JETTY,
   LAKE,
@@ -116,7 +121,7 @@ interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: nu
  * map to fill the view (the camera follows the farmer over the rest); in the barn, as big as the room fits.
  */
 /** how far the wild land runs round the farm, in map pixels */
-const WILD = 260;
+const WILD = 120;
 /**
  * The zoom for a scene, in CSS pixels per map pixel. Screen pixels per map pixel are always even, so a map
  * pixel is whole screen pixels and so is half of one (the drawn sprites' pixels); never under about 1.6 CSS
@@ -130,7 +135,8 @@ function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0): number {
   const least = up(1.6 * v.dpr);
   // the room fits in what the display and the bar leave uncovered
   if (inBarn) return Math.max(least, down(Math.min(4, v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr)) / v.dpr;
-  const fit = Math.min(v.cssW / WORLD_W, v.cssH / WORLD_H) * v.dpr;
+  // the farm itself (not the whole world round it) is what the view is fitted to
+  const fit = Math.min(v.cssW / FARM_W, v.cssH / FARM_H) * v.dpr;
   // the even zoom nearest to fitting, measured as a ratio (so 2.9 goes up to 4 rather than down to 2)
   const lower = Math.max(2, Math.floor(fit / 2) * 2);
   const base = Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower);
@@ -282,7 +288,10 @@ export function FarmWorld({
   fishing = null,
   onFishStop,
   overlay,
+  atGate = false,
 }: {
+  /** start at the Monster Wood's gate (back from the wood), not by the house */
+  atGate?: boolean;
   /** a trip to the jetty under way: the farmer stands to it and the rod, line, float and fish are drawn */
   fishing?: FishTrip | null;
   /** the farmer walked off (or pressed Esc) mid-trip: reel in */
@@ -362,7 +371,7 @@ export function FarmWorld({
     };
   }, []);
 
-  const player = useRef({ x: START.x, y: START.y, facing: "down" as Facing, walk: 0, moving: false, hop: -Infinity });
+  const player = useRef({ ...(atGate ? GATE_SPOT : START), facing: (atGate ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity });
   /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
   const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
@@ -664,7 +673,9 @@ export function FarmWorld({
       const botW = insets.current.bottom / zoom;
       const cam = camera.current;
       const axis = (want: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(Math.max(lo, want), hi));
-      const wantX = axis(p.x - viewW / 2, 0, size.w - viewW);
+      // and, outdoors, clear of the zoom buttons on the right: the wild land beyond the map's edge shows under them
+      const rightW = inBarn ? 0 : 56 / zoom;
+      const wantX = axis(p.x - viewW / 2, 0, size.w - viewW + rightW);
       const wantY = axis(p.y - 10 - topW - (viewH - topW - botW) / 2, -topW, size.h - viewH + botW);
       // the camera is held to the farmer (as pixel-art games do: any lag makes the farmer judder against the
       // ground), and everything moving lands on whole device pixels
@@ -1005,7 +1016,7 @@ export function FarmWorld({
       if (land) ctx.drawImage(land.pond[0].img, POND_AT.x, POND_AT.y, land.pond[0].w, land.pond[0].h);
       else if (stat.lake) ctx.drawImage(stat.lake, LAKE.x - 4, LAKE.y - 4);
       drawLakeLife(ctx, LAKE, t, dark > NIGHT * 0.6);
-      if (f.decor.includes("rainbow")) drawRainbow(ctx, WORLD_W);
+      if (f.decor.includes("rainbow")) drawRainbow(ctx, FARM_W);
       if (f.decor.includes("pond")) drawPond(ctx, DECOR_SPOTS.pond.x, DECOR_SPOTS.pond.y, t);
       // the land that can be bought next, with its price on a sign
       const forSale = landForSale(f);
@@ -1169,7 +1180,9 @@ export function FarmWorld({
         },
       ];
       items.push({ y: GATE.y, draw: () => (land ? putScenic(ctx, { ...land.signpost[0], shadow: 10 }, GATE.x, GATE.y + 1) : drawGateSign(ctx, GATE.x, GATE.y)) });
-      for (const k of stat.scenery) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
+      // only what is in view (the world is wide): a crown reaches up and out from its foot
+      for (const k of stat.scenery)
+        if (k.x > cam.x - 30 && k.x < cam.x + viewW + 30 && k.y > cam.y - 4 && k.y < cam.y + viewH + 56) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
       for (const id of f.decor) {
         const spot = DECOR_SPOTS[id];
         if (!spot) continue;
@@ -1287,11 +1300,12 @@ export function FarmWorld({
         drawDarkness(ctx, shade, dark, lights);
       }
       world();
-      // fireflies glow through the dark, round the lake and the wood
+      // fireflies glow through the dark, round the lake, the wood, the orchard and the clearing
       if (dark > NIGHT * 0.5)
-        for (let k = 0; k < 16; k++) {
-          const fx = Math.round((k < 8 ? 170 + k * 22 : 330 + (k - 8) * 14) + Math.sin(t / 1900 + k * 1.3) * 10);
-          const fy = Math.round((k < 8 ? 254 : 110 + (k - 8) * 22) + Math.cos(t / 1500 + k) * 8);
+        for (let k = 0; k < 40; k++) {
+          const [bx, by] = k < 8 ? [FX + 170 + k * 22, FY + 254] : k < 16 ? [FX + 330 + (k - 8) * 14, FY + 110 + (k - 8) * 22] : k < 28 ? [40 + (k - 16) * 19, FY + 160 + ((k * 37) % 170)] : [FX + 120 + (k - 28) * 20, 50 + ((k * 23) % 60)];
+          const fx = Math.round(bx + Math.sin(t / 1900 + k * 1.3) * 10);
+          const fy = Math.round(by + Math.cos(t / 1500 + k) * 8);
           const glow = (Math.sin(t / 400 + k * 2.1) + 1) / 2;
           ctx.globalAlpha = 0.3 + glow * 0.7;
           fillPx(ctx, "#fff3a0", fx, fy, 1, 1);

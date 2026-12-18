@@ -5,8 +5,22 @@
 import { ITEMS, PEN_PAIR, PLOT_ROW } from "@/content/farm";
 import { nextPenPrice, nextPlotPrice, type FarmState } from "./farm";
 
-export const WORLD_W = 448;
-export const WORLD_H = 320;
+/**
+ * The farm itself (its buildings, field, pens and lake) is FARM_W × FARM_H, set in a wider world at (FX, FY):
+ * the road runs on both ways through it, past an orchard to the west, woods to the north and east, and a
+ * meadow south of the lake, with the way into the Monster Wood at the road's east end.
+ */
+export const FARM_W = 448;
+export const FARM_H = 320;
+export const FX = 288;
+export const FY = 176;
+export const WORLD_W = FARM_W + FX * 2;
+export const WORLD_H = FY + FARM_H + 240;
+/** the road through the farm, from one side of the world to the other (its top and bottom edges) */
+export const ROAD = { y0: FY + 80, y1: FY + 94 };
+/** a box or a point of the farm, from the farm's own coordinates to the world's */
+const box = (r: Rect): Rect => ({ ...r, x: r.x + FX, y: r.y + FY });
+const at = (x: number, y: number) => ({ x: x + FX, y: y + FY });
 /** the farmer's feet: a small box at the bottom of the sprite */
 export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
@@ -24,45 +38,49 @@ export interface WorldObject extends Target {
   spot: { x: number; y: number };
 }
 
-export const PLOT = { x0: 16, y0: 100, size: 32, gap: 8, cols: 6 };
-export const PEN = { x0: 268, y0: 100, w: 52, h: 34, gap: 6, cols: 2 };
+export const PLOT = { x0: FX + 16, y0: FY + 100, size: 32, gap: 8, cols: 6 };
+export const PEN = { x0: FX + 268, y0: FY + 100, w: 52, h: 34, gap: 6, cols: 2 };
 
-export const HOME: Rect = { x: 12, y: 8, w: 66, h: 62 };
-export const BOARD: Rect = { x: 100, y: 34, w: 34, h: 34 };
-export const BARN: Rect = { x: 150, y: 6, w: 66, h: 64 };
-export const SHOP: Rect = { x: 234, y: 18, w: 62, h: 52 };
+export const HOME: Rect = box({ x: 12, y: 8, w: 66, h: 62 });
+export const BOARD: Rect = box({ x: 100, y: 34, w: 34, h: 34 });
+export const BARN: Rect = box({ x: 150, y: 6, w: 66, h: 64 });
+export const SHOP: Rect = box({ x: 234, y: 18, w: 62, h: 52 });
 
 /** decorations stand in fixed places, out of the way of plots, pens and doors */
 export const DECOR_SPOTS: Record<string, { x: number; y: number }> = {
-  tree: { x: 314, y: 10 },
-  flowers: { x: 352, y: 54 },
-  scarecrow: { x: 236, y: 214 },
-  dog: { x: 84, y: 74 },
-  windmill: { x: 340, y: 4 },
-  pond: { x: 16, y: 222 },
-  house: { x: 302, y: 50 },
-  rainbow: { x: 0, y: 0 },
+  tree: at(314, 10),
+  flowers: at(352, 54),
+  scarecrow: at(236, 214),
+  dog: at(84, 74),
+  windmill: at(340, 4),
+  pond: at(16, 222),
+  house: at(302, 50),
+  rainbow: at(0, 0),
 };
 
-export const START = { x: 120, y: 88 };
+export const START = at(120, 88);
 
 /* ---- the land round the farm: a lake with a jetty to fish from, and trees, bushes and rocks */
 
 /** the lake, below the pens; the jetty runs into it from the end of the path */
-export const LAKE: Rect = { x: 196, y: 270, w: 124, h: 46 };
-export const JETTY: Rect = { x: 246, y: 262, w: 22, h: 28 };
+export const LAKE: Rect = box({ x: 196, y: 270, w: 124, h: 46 });
+export const JETTY: Rect = box({ x: 246, y: 262, w: 22, h: 28 });
 /** the sign at the east end of the road, where the way into the Monster Wood starts */
-export const GATE = { x: 441, y: 102 };
+export const GATE = { x: WORLD_W - 64, y: ROAD.y1 + 8 };
+/** the road ends at the gate; past it a trail runs on into the Monster Wood */
+export const ROAD_END = GATE.x + 16;
+/** where the farmer stands to use the gate, and comes back out of the wood */
+export const GATE_SPOT = { x: GATE.x - 12, y: ROAD.y1 - 2 };
 /** where the farmer stands to fish: the end of the jetty */
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 
-export type SceneryKind = "tree" | "pine" | "bush" | "rock" | "stump" | "hay";
-/** scenery by the point at the foot of each thing (its trunk or base), drawn back to front with everything else */
-export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
+export type SceneryKind = "tree" | "pine" | "apple" | "bush" | "rock" | "stump" | "hay";
+/** the farm's own scenery, in the farm's coordinates */
+const FARM_SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
   // the wood on the right, along the edge of the map
   { kind: "pine", x: 400, y: 34 },
   { kind: "tree", x: 430, y: 66 },
-  { kind: "tree", x: 404, y: 124 },
+  { kind: "tree", x: 408, y: 146 },
   { kind: "pine", x: 434, y: 150 },
   { kind: "tree", x: 406, y: 196 },
   { kind: "pine", x: 436, y: 230 },
@@ -90,26 +108,79 @@ export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
   { kind: "hay", x: 134, y: 243 },
 ];
 
+/** a cheap repeatable noise in 0..1, so the wild land is the same every visit */
+const noise = (x: number, y: number) => {
+  const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+const inBox = (x: number, y: number, r: Rect) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+
+/** the orchard west of the farm, south of the road: apple trees in rows */
+export const ORCHARD: Rect = { x: 30, y: FY + 140, w: 236, h: 196 };
+/** the lane from the road down the middle of the orchard */
+export const ORCHARD_LANE = { x: ORCHARD.x + 130, w: 12 };
+/** the clearing in the north wood, and the meadow south of the lake: flowers, and few trees */
+export const CLEARING = { x: FX + 230, y: 78, rx: 130, ry: 52 };
+export const MEADOW: Rect = { x: FX + 20, y: FY + 340, w: 420, h: 90 };
+/** the farm and its lake, where only the farm's own scenery stands */
+const FARM_AREA: Rect = { x: FX - 4, y: FY - 2, w: FARM_W + 8, h: FARM_H + 14 };
+
+/**
+ * The world's trees and things outside the farm, the same every time: an orchard in rows; woods on a jittered
+ * grid, thicker towards the world's edge and in the east by the Monster Wood, thin in the clearing and the
+ * meadow; none on the road (nor so close that a crown would hide the farmer on it), none at the gate.
+ */
+function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
+  const out: { kind: SceneryKind; x: number; y: number }[] = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) out.push({ kind: "apple", x: ORCHARD.x + 22 + c * 46, y: ORCHARD.y + 40 + r * 46 });
+  const step = 30;
+  for (let gy = 10; gy < WORLD_H; gy += step)
+    for (let gx = 10; gx < WORLD_W; gx += step) {
+      const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
+      const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 34 : 16)) continue;
+      const pastGate = x > ROAD_END;
+      const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
+      const east = x > FX + FARM_W ? (x - FX - FARM_W) / (WORLD_W - FX - FARM_W) : 0;
+      const clear = ((x - CLEARING.x) / CLEARING.rx) ** 2 + ((y - CLEARING.y) / CLEARING.ry) ** 2 < 1 || inBox(x, y, MEADOW);
+      const p = clear ? 0.05 : pastGate ? 0.95 : 0.22 + (edge < 70 ? 0.6 : 0) + east * 0.45;
+      const roll = noise(gx + 3, gy + 7);
+      if (roll > p) continue;
+      const pick = noise(gx + 11, gy + 5);
+      // low things may stand nearer the road than trees, whose crowns reach up over it
+      const small = clear ? pick < 0.85 : pick > 0.82;
+      const kind: SceneryKind = small
+        ? (["bush", "rock", "stump", "bush", "hay"] as const)[Math.floor(noise(gx, gy + 13) * (y > FY + FARM_H ? 4 : 3))]
+        : pick < 0.25 + east * 0.5 || y < FY - 40
+          ? pick < 0.45 + east * 0.4 ? "pine" : "tree"
+          : "tree";
+      if (!pastGate && (small ? y > ROAD.y0 - 6 && y < ROAD.y1 + 16 : y > ROAD.y0 - 12 && y < ROAD.y1 + 50)) continue;
+      out.push({ kind, x, y });
+    }
+  return out;
+}
+
+/** scenery by the point at the foot of each thing (its trunk or base): the farm's, then the wild land's */
+export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [...FARM_SCENERY.map((k) => ({ ...k, ...at(k.x, k.y) })), ...wildScenery()];
+
 /** what of a piece of scenery the farmer bumps into: a trunk, or the whole of a low thing */
 function sceneryBase(k: { kind: SceneryKind; x: number; y: number }): Rect {
-  const w = k.kind === "bush" ? 12 : k.kind === "rock" || k.kind === "hay" ? 9 : 6;
+  const w = k.kind === "bush" ? 12 : k.kind === "rock" || k.kind === "hay" ? 9 : k.kind === "apple" ? 7 : 6;
   return { x: k.x - w / 2, y: k.y - 4, w, h: 4 };
 }
 
 /* ---- customers: one for each order, waiting on the path between the buildings */
 
-/** where the customer of each order slot waits, and where they walk in from (the path's ends) */
-export const NPC_SPOTS = [
-  { x: 92, y: 90 },
-  { x: 158, y: 90 },
-  { x: 228, y: 90 },
-];
+/** where the customer of each order slot waits, and where they walk in from (the road's west end: east is the Monster Wood) */
+export const NPC_SPOTS = [at(92, 90), at(158, 90), at(228, 90)];
 export const NPC_ENTRY = [
-  { x: -10, y: 88 },
-  { x: -10, y: 88 },
-  { x: WORLD_W + 10, y: 88 },
+  { x: -10, y: FY + 85 },
+  { x: -10, y: FY + 88 },
+  { x: -10, y: FY + 91 },
 ];
-export const NPC_SPEED = 40;
+/** customers come a long way down the road: a brisk walk */
+export const NPC_SPEED = 60;
 
 /** a customer standing with their feet at (x, y): the farmer talks to them from their left */
 export function npcObject(slot: number, x: number, y: number): WorldObject {
@@ -157,7 +228,7 @@ export function worldObjects(f: FarmState): WorldObject[] {
   return [
     { kind: "lake", i: 0, rect: { x: JETTY.x - 2, y: JETTY.y + 10, w: JETTY.w + 4, h: JETTY.h - 8 }, spot: FISH_SPOT },
     { kind: "home", i: 0, rect: HOME, spot: front(HOME) },
-    { kind: "gate", i: 0, rect: { x: GATE.x - 11, y: GATE.y - 22, w: 22, h: 23 }, spot: { x: GATE.x - 12, y: 92 } },
+    { kind: "gate", i: 0, rect: { x: GATE.x - 11, y: GATE.y - 22, w: 22, h: 23 }, spot: GATE_SPOT },
     { kind: "board", i: 0, rect: BOARD, spot: front(BOARD) },
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
@@ -233,9 +304,12 @@ export const atRoomDoor = (x: number, y: number) => y >= ROOM.h - 3 && x >= ROOM
 export const BARN_DOOR_OUT = front(BARN);
 
 /** What the farmer cannot walk through: the lower part of each building (the roof can overlap them). */
+let solidList: Rect[] | null = null;
 export function solids(): Rect[] {
+  // the same every time (and the same list, so the way-finding grid made for it is kept)
+  if (solidList) return solidList;
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
-  return [
+  return (solidList = [
     base(HOME, 26),
     base(BARN, 28),
     base(SHOP, 22),
@@ -245,7 +319,7 @@ export function solids(): Rect[] {
     { x: JETTY.x + JETTY.w, y: LAKE.y + 2, w: LAKE.x + LAKE.w - JETTY.x - JETTY.w, h: LAKE.h },
     { x: JETTY.x, y: JETTY.y + JETTY.h, w: JETTY.w, h: LAKE.y + LAKE.h - JETTY.y - JETTY.h },
     ...SCENERY.map(sceneryBase),
-  ];
+  ]);
 }
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -283,6 +357,85 @@ function clearLine(a: { x: number; y: number }, b: { x: number; y: number }, wal
   return true;
 }
 
+/** which cells of the way-finding grid can be stood on, made once for each list of walls (the farm's is one list) */
+const grids = new WeakMap<Rect[], Map<string, Uint8Array>>();
+function openGrid(walls: Rect[], size: { w: number; h: number }, cols: number, rows: number): Uint8Array {
+  const key = `${size.w}x${size.h}`;
+  const mine = grids.get(walls) ?? new Map<string, Uint8Array>();
+  grids.set(walls, mine);
+  const known = mine.get(key);
+  if (known) return known;
+  const open = new Uint8Array(cols * rows).fill(1);
+  // walls shut the cells whose feet would touch them, wall by wall (quicker than testing every cell against every wall)
+  for (let r = 0; r < rows; r++) {
+    const y = r * CELL + CELL / 2;
+    for (let c = 0; c < cols; c++) {
+      const x = c * CELL + CELL / 2;
+      if (x < FEET.w / 2 || x > size.w - FEET.w / 2 || y < MIN_Y || y > size.h - 1) open[r * cols + c] = 0;
+    }
+  }
+  for (const w of walls) {
+    const c0 = Math.max(0, Math.floor((w.x - FEET.w / 2 - CELL / 2) / CELL));
+    const c1 = Math.min(cols - 1, Math.ceil((w.x + w.w + FEET.w / 2 - CELL / 2) / CELL));
+    const r0 = Math.max(0, Math.floor((w.y - CELL / 2) / CELL));
+    const r1 = Math.min(rows - 1, Math.ceil((w.y + w.h + FEET.h - CELL / 2) / CELL));
+    for (let r = r0; r <= r1; r++)
+      for (let c = c0; c <= c1; c++) if (open[r * cols + c] && overlaps(feetAt(c * CELL + CELL / 2, r * CELL + CELL / 2), w)) open[r * cols + c] = 0;
+  }
+  mine.set(key, open);
+  return open;
+}
+
+const STEP_C = [1, -1, 0, 0, 1, 1, -1, -1];
+const STEP_R = [0, 0, 1, -1, 1, -1, 1, -1];
+
+/** a binary heap of cells by their score, smallest first */
+class Heap {
+  private keys: number[] = [];
+  private vals: number[] = [];
+  get size() {
+    return this.keys.length;
+  }
+  push(key: number, val: number) {
+    const { keys, vals } = this;
+    let i = keys.length;
+    keys.push(key);
+    vals.push(val);
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (keys[p] <= key) break;
+      keys[i] = keys[p];
+      vals[i] = vals[p];
+      i = p;
+    }
+    keys[i] = key;
+    vals[i] = val;
+  }
+  pop(): number {
+    const { keys, vals } = this;
+    const top = vals[0];
+    const lastK = keys.pop()!;
+    const lastV = vals.pop()!;
+    const n = keys.length;
+    if (n) {
+      let i = 0;
+      for (;;) {
+        const l = i * 2 + 1;
+        if (l >= n) break;
+        const r = l + 1;
+        const m = r < n && keys[r] < keys[l] ? r : l;
+        if (keys[m] >= lastK) break;
+        keys[i] = keys[m];
+        vals[i] = vals[m];
+        i = m;
+      }
+      keys[i] = lastK;
+      vals[i] = lastV;
+    }
+    return top;
+  }
+}
+
 /**
  * A way round the walls from one spot to another, as the corners to walk to (the last is the goal itself), for a
  * tap's walk: A* on a 4 px grid, then straightened so the farmer walks in lines, not steps. When the goal cannot be
@@ -299,8 +452,7 @@ export function findPath(
   const rows = Math.floor(size.h / CELL);
   const at = (c: number, r: number) => ({ x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 });
   const cellOf = (p: { x: number; y: number }) => [Math.min(cols - 1, Math.max(0, Math.floor(p.x / CELL))), Math.min(rows - 1, Math.max(0, Math.floor(p.y / CELL)))];
-  const open = new Uint8Array(cols * rows);
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) open[r * cols + c] = standable(at(c, r).x, at(c, r).y, walls, size) ? 1 : 0;
+  const open = openGrid(walls, size, cols, rows);
   // the goal: its own cell when open, else the open cell nearest to it
   let [gc, gr] = cellOf(to);
   if (!open[gr * cols + gc]) {
@@ -308,7 +460,7 @@ export function findPath(
     for (let r = 0; r < rows; r++)
       for (let c = 0; c < cols; c++) {
         if (!open[r * cols + c]) continue;
-        const d = Math.hypot(at(c, r).x - to.x, at(c, r).y - to.y);
+        const d = (c * CELL + CELL / 2 - to.x) ** 2 + (r * CELL + CELL / 2 - to.y) ** 2;
         if (d < best) [best, gc, gr] = [d, c, r];
       }
     if (best === Infinity) return null;
@@ -319,19 +471,25 @@ export function findPath(
   const g = new Float64Array(cols * rows).fill(Infinity);
   const prev = new Int32Array(cols * rows).fill(-1);
   const done = new Uint8Array(cols * rows);
-  const h = (i: number) => Math.hypot((i % cols) - gc, Math.floor(i / cols) - gr);
+  // octile distance: exact on an open 8-way grid, so few cells are opened
+  const h = (i: number) => {
+    const dx = Math.abs((i % cols) - gc);
+    const dy = Math.abs(((i / cols) | 0) - gr);
+    return dx + dy + (Math.SQRT2 - 2) * Math.min(dx, dy);
+  };
   g[start] = 0;
-  const heap: [number, number][] = [[h(start), start]];
-  while (heap.length) {
-    // a small grid, so a sorted array is quick enough
-    heap.sort((a, b) => a[0] - b[0]);
-    const [, i] = heap.shift()!;
+  const heap = new Heap();
+  heap.push(h(start), start);
+  while (heap.size) {
+    const i = heap.pop();
     if (done[i]) continue;
     done[i] = 1;
     if (i === goal) break;
     const c = i % cols;
-    const r = Math.floor(i / cols);
-    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const r = (i / cols) | 0;
+    for (let n = 0; n < 8; n++) {
+      const dc = STEP_C[n];
+      const dr = STEP_R[n];
       const nc = c + dc;
       const nr = r + dr;
       if (nc < 0 || nr < 0 || nc >= cols || nr >= rows) continue;
@@ -343,7 +501,7 @@ export function findPath(
       if (cost < g[j]) {
         g[j] = cost;
         prev[j] = i;
-        heap.push([cost + h(j), j]);
+        heap.push(cost + h(j), j);
       }
     }
   }
@@ -354,13 +512,22 @@ export function findPath(
   if (cells.length) cells[cells.length - 1] = end;
   else cells.push(end);
   // straighten: from each corner, go to the farthest point still in a clear line
+  // (the grid turns most lines down cheaply, so the exact test runs on few)
+  const gridLine = (p: { x: number; y: number }, q: { x: number; y: number }) => {
+    const steps = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / CELL);
+    for (let k = 1; k < steps; k++) {
+      const [c, r] = cellOf({ x: p.x + ((q.x - p.x) * k) / steps, y: p.y + ((q.y - p.y) * k) / steps });
+      if (!open[r * cols + c]) return false;
+    }
+    return true;
+  };
   const way: { x: number; y: number }[] = [];
   let here = from;
   let k = 0;
   while (k < cells.length) {
     let far = k;
     for (let j = cells.length - 1; j > k; j--)
-      if (clearLine(here, cells[j], walls, size)) {
+      if (gridLine(here, cells[j]) && clearLine(here, cells[j], walls, size)) {
         far = j;
         break;
       }

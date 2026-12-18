@@ -4,6 +4,7 @@
  */
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
+import { CLEARING, FARM_H, FARM_W, FX, FY, MEADOW, ORCHARD, ORCHARD_LANE, ROAD, ROAD_END } from "@/lib/farm-world";
 import type { Land, LandSprite } from "./sheet-art";
 
 export const INK = "#1f1b2e";
@@ -303,11 +304,11 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
         ctx.fillRect(x + m, y + m, 1, 1);
       }
     }
-  // the road along the buildings goes on both ways
+  // the road comes in from the west, and ends at the Monster Wood's gate
   ctx.fillStyle = "#cfae78";
-  ctx.fillRect(0, m + 79, w + m * 2, 16);
+  ctx.fillRect(0, m + ROAD.y0 - 1, m + ROAD_END + 1, 16);
   ctx.fillStyle = "#e3c58f";
-  ctx.fillRect(0, m + 80, w + m * 2, 14);
+  ctx.fillRect(0, m + ROAD.y0, m + ROAD_END, 14);
   // woods: a tree here and there near the farm, closer together further out; none on the road
   const trees: { x: number; y: number; art: Scenic }[] = [];
   const step = 18;
@@ -316,7 +317,7 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
       const x = gx + (hash(gx, gy + 5) - 0.5) * step;
       const y = gy + (hash(gx + 9, gy) - 0.5) * step;
       const o = out(x, y);
-      if (o < 0.12 || (y > 66 && y < 112) || hash(gx + 3, gy + 1) > o * 1.4) continue;
+      if (o < 0.02 || (x < ROAD_END && y > ROAD.y0 - 14 && y < ROAD.y1 + 50) || hash(gx + 3, gy + 1) > 0.45 + o) continue;
       const r = hash(gx + 7, gy + 7);
       const kind = r < 0.5 ? "pine" : r < 0.85 ? "tree" : "bush";
       trees.push({ x, y, art: sceneryOf(kind, 40 + (((gx * 31 + gy * 17) >>> 0) % 23), land) });
@@ -326,7 +327,7 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
     for (let k2 = 0; k2 < 260; k2++) {
       const x = hash(k2, 31) * (w + m * 2) - m;
       const y = hash(31, k2) * (h + m * 2) - m;
-      if (out(x, y) < 0.04 || (y > 70 && y < 100)) continue;
+      if (out(x, y) < 0.04 || (x < ROAD_END && y > ROAD.y0 - 10 && y < ROAD.y1 + 6)) continue;
       const kind = hash(k2, 5) > 0.8 ? land.flowers : land.grass;
       trees.push({ x, y, art: scenic(kind[k2 % kind.length], 0) });
     }
@@ -351,7 +352,7 @@ export interface Scenic {
 }
 const scenic = (s: LandSprite, shadow: number): Scenic => ({ img: s.img, w: s.w, h: s.h, ax: s.ax, ay: s.ay, shadow });
 
-export type SceneryKind = "tree" | "pine" | "bush" | "rock" | "stump" | "hay";
+export type SceneryKind = "tree" | "pine" | "apple" | "bush" | "rock" | "stump" | "hay";
 
 /** a piece of scenery: drawn when the land's art is there (a variant by seed), else made in code */
 export function sceneryOf(kind: SceneryKind, seed: number, land: Land | null): Scenic {
@@ -359,13 +360,14 @@ export function sceneryOf(kind: SceneryKind, seed: number, land: Land | null): S
     const pick = (list: LandSprite[]) => list[seed % list.length];
     if (kind === "tree") return scenic(pick(land.oak), 20);
     if (kind === "pine") return scenic(pick(land.pine), 16);
+    if (kind === "apple") return scenic(land.apple[0], 20);
     if (kind === "bush") return scenic(pick(land.bush), 14);
     if (kind === "rock") return scenic(land.rock[seed % 3 === 0 ? 1 : 0], 12);
     if (kind === "stump") return scenic(land.stump[0], 14);
     return scenic(land.hay[0], 13);
   }
-  const img = sceneryArt(kind === "hay" ? "bush" : kind, seed);
-  const big = kind === "tree" || kind === "pine";
+  const img = sceneryArt(kind === "hay" ? "bush" : kind === "apple" ? "tree" : kind, seed);
+  const big = kind === "tree" || kind === "pine" || kind === "apple";
   return { img, w: img.width, h: img.height, ax: img.width / 2, ay: img.height - (big ? 0 : 1), shadow: big ? 18 : img.width };
 }
 
@@ -396,32 +398,49 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
         ctx.fillRect(x, y, 1, 1);
       }
     }
-  // darker, longer grass in the wild land round the farm (the wood on the right and the strip by the lake)
+  // darker, longer grass in the wild land: everywhere but the farm's tended lawns (and the orchard's mown rows)
+  const tended = (x: number, y: number) =>
+    (x >= FX && x <= FX + 384 && y >= FY - 10 && y <= FY + 258) || (x >= ORCHARD.x && x <= ORCHARD.x + ORCHARD.w && y >= ORCHARD.y && y <= ORCHARD.y + ORCHARD.h);
   for (let y = 0; y < h; y += 3)
     for (let x = 0; x < w; x += 3) {
-      if (!(x > 384 || y > 258) || hash(x + 1, y + 7) < 0.55) continue;
+      if (tended(x, y) || hash(x + 1, y + 7) < 0.55) continue;
       ctx.fillStyle = hash(x, y + 3) > 0.5 ? "#6fbd4f" : "#5aa83f";
       ctx.fillRect(x, y, 1, 2);
     }
-  // the dirt path along the buildings, down between the field and the pens, to the jetty
+  // the orchard's grass mown in stripes along its rows
+  for (let y = ORCHARD.y; y < ORCHARD.y + ORCHARD.h; y++)
+    if (Math.floor((y - ORCHARD.y) / 23) % 2 === 0) {
+      ctx.fillStyle = "rgba(255,255,255,0.05)";
+      ctx.fillRect(ORCHARD.x, y, ORCHARD.w, 1);
+    }
+  // the dirt road through the farm, the path down between the field and the pens to the jetty, and a lane
+  // into the orchard
   const path = (x: number, y: number, pw: number, ph: number) => {
     ctx.fillStyle = "#cfae78";
     ctx.fillRect(x - 1, y - 1, pw + 2, ph + 2);
     ctx.fillStyle = "#e3c58f";
     ctx.fillRect(x, y, pw, ph);
   };
-  path(0, 80, w, 14);
-  path(250, 80, 14, 186);
+  const jx = FX + 250;
+  const lane = ORCHARD_LANE;
+  path(0, ROAD.y0, ROAD_END, 14);
+  // past the gate the road thins to a trail into the wood
+  path(ROAD_END, ROAD.y0 + 3, 12, 8);
+  path(ROAD_END + 12, ROAD.y0 + 5, 10, 4);
+  path(jx, ROAD.y0, 14, 186);
+  path(lane.x, ROAD.y1, lane.w, ORCHARD.y + ORCHARD.h - ROAD.y1 - 6);
   ctx.fillStyle = "#e3c58f";
-  ctx.fillRect(250, 80, 14, 14);
+  ctx.fillRect(jx, ROAD.y0, 14, 14);
+  ctx.fillRect(lane.x, ROAD.y0, lane.w, 14);
   ctx.fillStyle = "#d2b07a";
-  for (let x = 0; x < w; x += 7) ctx.fillRect(x + (hash(x, 1) * 5) | 0, 82 + ((hash(x, 2) * 10) | 0), 2, 1);
-  for (let y = 94; y < 262; y += 7) ctx.fillRect(252 + ((hash(3, y) * 10) | 0), y, 1, 2);
+  for (let x = 0; x < ROAD_END - 6; x += 7) ctx.fillRect(x + (hash(x, 1) * 5) | 0, ROAD.y0 + 2 + ((hash(x, 2) * 10) | 0), 2, 1);
+  for (let y = ROAD.y1; y < FY + 262; y += 7) ctx.fillRect(jx + 2 + ((hash(3, y) * 10) | 0), y, 1, 2);
+  for (let y = ROAD.y1; y < ORCHARD.y + ORCHARD.h - 8; y += 7) ctx.fillRect(lane.x + 2 + ((hash(5, y) * (lane.w - 4)) | 0), y, 1, 2);
   // pebbles on the paths
-  for (let k2 = 0; k2 < 90; k2++) {
-    const across = hash(k2, 41) < 0.6;
-    const x = across ? (hash(k2, 43) * w) | 0 : 251 + ((hash(k2, 47) * 12) | 0);
-    const y = across ? 81 + ((hash(k2, 45) * 12) | 0) : 95 + ((hash(k2, 49) * 168) | 0);
+  for (let k2 = 0; k2 < 260; k2++) {
+    const across = hash(k2, 41) < 0.75;
+    const x = across ? (hash(k2, 43) * (ROAD_END - 2)) | 0 : jx + 1 + ((hash(k2, 47) * 12) | 0);
+    const y = across ? ROAD.y0 + 1 + ((hash(k2, 45) * 12) | 0) : ROAD.y1 + 1 + ((hash(k2, 49) * 168) | 0);
     ctx.fillStyle = hash(k2, 51) > 0.5 ? "#bfa06c" : "#f1dcad";
     ctx.fillRect(x, y, hash(k2, 53) > 0.7 ? 2 : 1, 1);
   }
@@ -431,10 +450,10 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
   }
   // flowers in the grass, in little clumps
   const flowers = ["#ffffff", "#ffd23f", "#ff8fb1", "#b48cff"];
-  for (let k = 0; k < 70; k++) {
+  for (let k = 0; k < 220; k++) {
     const x = (hash(k, 9) * w) | 0;
     const y = (hash(9, k) * h) | 0;
-    if ((y > 74 && y < 98) || (x > 244 && x < 270)) continue;
+    if ((y > ROAD.y0 - 6 && y < ROAD.y1 + 4) || (x > jx - 6 && x < jx + 20 && y > ROAD.y0)) continue;
     const col = flowers[k % 4];
     for (let j = 0; j < 3; j++) {
       const fx = x + (((hash(k, j) * 6) | 0) - 3);
@@ -449,31 +468,49 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
 }
 
 /**
- * The drawn grass tufts and wild flowers on the farm's own ground: in the lawns, along the paths' edges, and
- * never on a plot, a pen, a path, a building's step or the lake (where the farm can grow, the land stays clear).
+ * The drawn grass tufts and wild flowers on the ground: a few in the farm's lawns (never on a plot, a pen, a
+ * path, a building's step or the lake: where the farm can grow, the land stays clear), more in the wild land,
+ * and the clearing in the north wood and the meadow south of the lake full of flowers.
  */
 function groundLife(ctx: CanvasRenderingContext2D, w: number, h: number, land: Land) {
-  const busy = (x: number, y: number) =>
-    (y < 78 && x < 300) || // the buildings
-    (y > 76 && y < 100) || // the road
-    (x > 246 && x < 268) || // the path to the jetty
-    (x > 10 && x < 254 && y > 94 && y < 218) || // the field, as big as it can grow
-    (x > 262 && x < 384 && y > 94 && y < 260) || // the pens, as many as can be built
-    (x > 168 && x < 348 && y > 254); // the lake
+  // in the farm's own coordinates, what is kept clear
+  const busy = (wx: number, wy: number) => {
+    if (wx < ROAD_END + 24 && wy > ROAD.y0 - 4 && wy < ROAD.y1 + 6) return true; // the road and its trail
+    if (wx > ORCHARD_LANE.x - 3 && wx < ORCHARD_LANE.x + ORCHARD_LANE.w + 3 && wy > ROAD.y1 && wy < ORCHARD.y + ORCHARD.h) return true;
+    const x = wx - FX;
+    const y = wy - FY;
+    if (x < -4 || x > FARM_W + 4 || y < -4 || y > FARM_H + 14) return false;
+    return (
+      (y < 78 && x < 300) || // the buildings
+      (x > 246 && x < 268 && y > 70) || // the path to the jetty
+      (x > 10 && x < 254 && y > 94 && y < 218) || // the field, as big as it can grow
+      (x > 262 && x < 384 && y > 94 && y < 260) || // the pens, as many as can be built
+      (x > 168 && x < 348 && y > 254) // the lake
+    );
+  };
+  const flowery = (x: number, y: number) =>
+    ((x - CLEARING.x) / CLEARING.rx) ** 2 + ((y - CLEARING.y) / CLEARING.ry) ** 2 < 1 || (x >= MEADOW.x && x <= MEADOW.x + MEADOW.w && y >= MEADOW.y && y <= MEADOW.y + MEADOW.h);
+  const inFarm = (x: number, y: number) => x > FX && x < FX + FARM_W && y > FY && y < FY + FARM_H;
   const things: { x: number; y: number; s: LandSprite }[] = [];
-  for (let k = 0; k < 200 && things.length < 46; k++) {
+  for (let k = 0; k < 2600; k++) {
     const x = 4 + hash(k, 61) * (w - 8);
     const y = 8 + hash(61, k) * (h - 8);
     if (busy(x, y)) continue;
-    const list = hash(k, 67) > 0.72 ? land.flowers : land.grass;
+    const bloom = flowery(x, y);
+    // how likely a tuft is here: sparse on the lawns, more in the wild, thick where the flowers grow
+    const keep = bloom ? 1 : inFarm(x, y) ? 0.09 : 0.2;
+    if (hash(k, 63) > keep) continue;
+    const list = hash(k, 67) > (bloom ? 0.25 : 0.75) ? land.flowers : land.grass;
     things.push({ x, y, s: list[k % list.length] });
   }
-  // grass at the road's edges where nothing stands by it: past the shop above, past the pens below
-  for (let k = 0; k < 12; k++) {
-    const x = 304 + hash(k, 71) * (w - 308);
+  // grass at the road's edges where nothing stands by it: outside the farm, and past the shop and the pens
+  for (let k = 0; k < 60; k++) {
+    const x = hash(k, 71) * ROAD_END;
     const below = hash(k, 73) > 0.5;
-    if (below && x < 388) continue;
-    things.push({ x, y: below ? 99 : 81, s: land.grass[k % 2] });
+    const fx = x - FX;
+    if (fx > -6 && fx < (below ? 388 : 304)) continue;
+    if (below && x > ORCHARD_LANE.x - 6 && x < ORCHARD_LANE.x + ORCHARD_LANE.w + 6) continue;
+    things.push({ x, y: below ? ROAD.y1 + 5 : ROAD.y0 + 1, s: land.grass[k % 2] });
   }
   things.sort((a, b) => a.y - b.y);
   for (const t of things) ctx.drawImage(t.s.img, Math.round(t.x - t.s.ax), Math.round(t.y - t.s.ay), t.s.w, t.s.h);
@@ -1097,7 +1134,7 @@ export function drawRainbow(ctx: CanvasRenderingContext2D, w: number) {
     ctx.strokeStyle = c;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(w / 2, 150, 210 - k * 3, Math.PI * 1.08, Math.PI * 1.92);
+    ctx.arc(FX + w / 2, FY + 150, 210 - k * 3, Math.PI * 1.08, Math.PI * 1.92);
     ctx.stroke();
   });
   ctx.globalAlpha = 1;
