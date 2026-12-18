@@ -252,8 +252,8 @@ export function codeMobs(): Record<MonsterId, MobSet> {
 }
 
 let chestCache: HTMLCanvasElement | null = null;
-/** A chest on the ground, standing on (x, y), with a soft beam of light so it is seen across the clearing. */
-export function drawChest(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
+/** A chest on the ground, standing on (x, y), with a soft beam of light so it is seen across the clearing (the drawn one once loaded). */
+export function drawChest(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, drawn?: Sprite) {
   chestCache ??= makeSprite(
     [".kkkkkkkkkkkkk.", "kbbbbbbbbbbbbbk", "kbBBBBBBBBBBBbk", "kbbbbbbbbbbbbbk", "kyyyyyyyyyyyyyk", "kbbbbbbyybbbbbk", "kbbbbbbkkbbbbbk", "kbbbbbbbbbbbbbk", "kBBBBBBBBBBBBBk", ".kkkkkkkkkkkkk."],
     { k: INK, b: "#b06a2c", B: "#7a4519", y: "#ffd23f" },
@@ -265,10 +265,15 @@ export function drawChest(ctx: CanvasRenderingContext2D, x: number, y: number, t
   beam.addColorStop(1, `rgba(255,230,120,${0.25 + pulse * 0.2})`);
   ctx.fillStyle = beam;
   ctx.fillRect(x - 6, y - 44, 12, 44);
-  drawShadow(ctx, x, y, 14);
-  const img = chestCache;
   const bob = Math.round(Math.sin(t / 300));
-  ctx.drawImage(img, Math.round(x - img.width / 2), Math.round(y - img.height - bob));
+  if (drawn) {
+    drawShadow(ctx, x, y, Math.round(drawn.w * 0.8));
+    ctx.drawImage(drawn.img, Math.round((x - drawn.ax) * 2) / 2, Math.round((y - drawn.ay - bob) * 2) / 2, drawn.w, drawn.h);
+  } else {
+    drawShadow(ctx, x, y, 14);
+    const img = chestCache;
+    ctx.drawImage(img, Math.round(x - img.width / 2), Math.round(y - img.height - bob));
+  }
   // a glint going round
   const a = t / 400;
   ctx.fillStyle = "#fffbe0";

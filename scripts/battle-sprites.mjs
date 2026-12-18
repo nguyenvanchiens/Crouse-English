@@ -9,6 +9,9 @@
  * hero.png      the farmer swinging a sword: down, up, (left), right; three frames each -> hero.png
  * fx.png        slash, whirl, fireball, explosion, frost, lightning (four frames each); coin, heart, mana -> fx.png
  * arena.webp    the clearing, as the ground under the fight  -> arena.webp
+ * bow.png       the farmer with a longbow: down, up, left, right; drawing, drawn, loosed -> bow.png
+ * chest.png     a chest: shut, opening, open; shots.png: arrow, blue dart, violet bolt, bone -> items.png
+ * weapons.png   the five weapons' icons, for the page                     -> weapon-<id>.png
  *
  * Sprites are made at twice the map's resolution (the game draws each sprite pixel as half a map pixel), like
  * the farm's. Each frame's rectangle goes in the atlas with the point it stands on: bottom middle for those
@@ -96,27 +99,49 @@ const atlas = {};
   Object.assign(atlas, { bosses: await pack("bosses", out) });
 }
 
+/**
+ * where a farmer frame stands, in its box: x the middle of the blue trousers; y the lowest boot pixel just under
+ * them (not the bottom of the box, which an arrow or a blade can pass)
+ */
+function legs(img, b) {
+  let sum = 0;
+  let n = 0;
+  let x0 = Infinity;
+  let x1 = -1;
+  let bottom = -1;
+  const at = (x, y) => (y * img.w + x) * 4;
+  for (let y = b.y0; y <= b.y1; y++)
+    for (let x = b.x0; x <= b.x1; x++) {
+      const i = at(x, y);
+      if (!img.data[i + 3]) continue;
+      const [r, g, bl] = [img.data[i], img.data[i + 1], img.data[i + 2]];
+      if (bl > 120 && bl > r * 1.6 && bl > g * 1.3) {
+        sum += x;
+        n++;
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        bottom = Math.max(bottom, y);
+      }
+    }
+  if (!n) return { x: b.w / 2, y: b.h };
+  // the boots: dark browns under the trousers
+  let feet = bottom;
+  for (let y = bottom; y <= Math.min(b.y1, bottom + 80); y++)
+    for (let x = Math.max(b.x0, x0 - 12); x <= Math.min(b.x1, x1 + 12); x++) {
+      const i = at(x, y);
+      if (!img.data[i + 3]) continue;
+      const [r, g, bl] = [img.data[i], img.data[i + 1], img.data[i + 2]];
+      if (r > g && g >= bl && r < 200 && r - bl > 30) feet = Math.max(feet, y);
+    }
+  return { x: sum / n - b.x0, y: feet - b.y0 + 1 };
+}
+
 /* ---- the farmer's swing: the same size as the walking farmer (about 40 sprite pixels from hair to feet) */
 {
   const img = await load(`${SRC}/hero.png`, { strict: true });
   const rows = grid(blobs(img, 16, 300));
   const f = 40 / 280;
-  // the legs' middle: the blue of the trousers, across the frame
-  const legsX = (b) => {
-    let sum = 0;
-    let n = 0;
-    for (let y = b.y0; y <= b.y1; y++)
-      for (let x = b.x0; x <= b.x1; x++) {
-        const i = (y * img.w + x) * 4;
-        if (!img.data[i + 3]) continue;
-        const [r, g, bl] = [img.data[i], img.data[i + 1], img.data[i + 2]];
-        if (bl > 120 && bl > r * 1.6 && bl > g * 1.3) {
-          sum += x;
-          n++;
-        }
-      }
-    return n ? sum / n - b.x0 : b.w / 2;
-  };
+  const legsX = (b) => legs(img, b).x;
   const out = [];
   // the third row (facing left) is drawn inconsistently in the source: the game mirrors the fourth instead
   for (const [id, r] of [["down", 0], ["up", 1], ["right", 3]]) {
@@ -128,6 +153,24 @@ const atlas = {};
     out.push([id, frames]);
   }
   Object.assign(atlas, { hero: await pack("hero", out) });
+}
+
+/* ---- the farmer with a longbow: the same size, standing on its boots */
+{
+  const img = await load(`${SRC}/bow.png`, { strict: true });
+  const rows = grid(blobs(img, 16, 300));
+  const f = 40 / 280;
+  const out = [];
+  for (const [r, id] of ["down", "up", "left", "right"].entries()) {
+    const frames = [];
+    for (const b of rows[r].slice(0, 3)) {
+      const s = await cutOut(img, b, f, 32);
+      const l = legs(img, b);
+      frames.push(frame(s, l.x * f, l.y * f));
+    }
+    out.push([id, frames]);
+  }
+  Object.assign(atlas, { bow: await pack("bow", out) });
 }
 
 /* ---- the effects: a 4 × 7 grid of cells; what is in each cell is one frame */
@@ -172,6 +215,94 @@ const atlas = {};
     picks.push([id, [frame(s, s.w / 2, s.h)]]);
   }
   Object.assign(atlas, { fx: await pack("fx", [...out, ...picks]) });
+}
+
+/* ---- a chest (about 22 map pixels across shut) and the shots */
+{
+  // the chest has no purple of its own: every pink is fringe (its opening glow left some)
+  const chestImg = await load(`${SRC}/chest.png`);
+  // and the soft pink of the glow as it opens (gold and wood have little blue)
+  for (let i = 0; i < chestImg.w * chestImg.h; i++) {
+    const [r, g, bl] = [chestImg.data[i * 4], chestImg.data[i * 4 + 1], chestImg.data[i * 4 + 2]];
+    if (r > 180 && bl > 140 && g < r - 40) chestImg.data[i * 4 + 3] = 0;
+  }
+  const boxes = grid(blobs(chestImg, 30, 2000))[0].slice(0, 3);
+  const f = 44 / boxes[0].w;
+  // where a chest stands: the middle of its base (an open lid reaches to one side)
+  const base = (img, b) => {
+    let sum = 0;
+    let n = 0;
+    for (let y = Math.round(b.y1 - b.h * 0.15); y <= b.y1; y++)
+      for (let x = b.x0; x <= b.x1; x++)
+        if (img.data[(y * img.w + x) * 4 + 3]) {
+          sum += x;
+          n++;
+        }
+    return n ? sum / n - b.x0 : b.w / 2;
+  };
+  const chest = [];
+  for (const b of boxes) {
+    const s = await cutOut(chestImg, b, f, 28);
+    chest.push(frame(s, base(chestImg, b) * f, s.h));
+  }
+  const shotImg = await load(`${SRC}/shots.png`, { strict: true });
+  const shots = grid(blobs(shotImg, 40, 300))[0].slice(0, 4);
+  // lengths in sprite pixels; arrows and bolts stand on their head, the bone on its middle
+  const out = [["chest", chest]];
+  for (const [k, [id, len, ink]] of [["arrow", 28, true], ["dart", 26, false], ["orb", 22, false], ["bone", 16, true]].entries()) {
+    const b = shots[k];
+    const s = await cutOut(shotImg, b, len / b.w, 16, ink);
+    out.push([id, [id === "bone" ? frame(s, s.w / 2, s.h / 2) : frame(s, s.w - s.h / 2, s.h / 2)]]);
+  }
+  Object.assign(atlas, { items: await pack("items", out) });
+}
+
+/* ---- the weapons' icons for the page: 32 × 32 each, the weapon fitted in */
+{
+  // they lie at a slant, close enough that their boxes overlap: each is taken as its own joined pixels
+  const img = await load(`${SRC}/weapons.png`, { strict: true });
+  const { w, h, data } = img;
+  const label = new Int32Array(w * h).fill(-1);
+  const parts = [];
+  const stack = new Int32Array(w * h);
+  for (let start = 0; start < w * h; start++) {
+    if (label[start] >= 0 || !data[start * 4 + 3]) continue;
+    const id = parts.length;
+    let top = 0;
+    let n = 0;
+    let sx = 0;
+    stack[top++] = start;
+    label[start] = id;
+    while (top) {
+      const q = stack[--top];
+      n++;
+      sx += q % w;
+      for (const r of [q - 1, q + 1, q - w, q + w]) {
+        if (r < 0 || r >= w * h || label[r] >= 0 || !data[r * 4 + 3]) continue;
+        if ((r === q - 1 && q % w === 0) || (r === q + 1 && q % w === w - 1)) continue;
+        label[r] = id;
+        stack[top++] = r;
+      }
+    }
+    parts.push({ id, n, cx: sx / n });
+  }
+  const five = parts.sort((p, q) => q.n - p.n).slice(0, 5).sort((p, q) => p.cx - q.cx);
+  for (const [k, id] of ["sword", "axe", "spear", "bow", "staff"].entries()) {
+    const mine = { data: Buffer.alloc(w * h * 4), w, h };
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let i = 0; i < w * h; i++) {
+      if (label[i] !== five[k].id) continue;
+      data.copy(mine.data, i * 4, i * 4, i * 4 + 4);
+      const x = i % w, y = (i / w) | 0;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    const box = { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+    const icon = await cutOut(mine, box, 30 / Math.max(box.w, box.h), 20);
+    const out = sheet(32, 32);
+    paste(out, icon, Math.round((32 - icon.w) / 2), Math.round((32 - icon.h) / 2));
+    await save(out, `${OUT}/weapon-${id}.png`);
+  }
+  console.log("weapon icons", 5);
 }
 
 /* ---- the ground: the clearing over map (-60,-40)..(540,360), at two pixels a map pixel, edged by its own mirror */

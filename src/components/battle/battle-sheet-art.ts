@@ -35,11 +35,18 @@ export interface BattleArt {
   swing: Frames;
   /** where each swing frame stands, in map pixels */
   swingAt: Record<Facing, { ax: number; ay: number }[]>;
+  /** the farmer with a longbow (drawing, drawn, loosed), in the sheet's colours, and where each stands */
+  bow: Frames;
+  bowAt: Record<Facing, { ax: number; ay: number }[]>;
+  /** a chest: shut, opening, open */
+  chest: Sprite[];
+  /** what flies, pointing right: an arrow, a blue dart, a violet bolt (standing on their heads), a bone */
+  shots: Record<"arrow" | "dart" | "orb" | "bone", Sprite>;
 }
 
 type Rect = readonly [number, number, number, number, number, number];
 
-const FILES = { monsters: "monsters.png", bosses: "bosses.png", hero: "hero.png", fx: "fx.png", arena: "arena.webp" } as const;
+const FILES = { monsters: "monsters.png", bosses: "bosses.png", hero: "hero.png", fx: "fx.png", arena: "arena.webp", bow: "bow.png", items: "items.png" } as const;
 type FileName = keyof typeof FILES;
 
 let art: BattleArt | null = null;
@@ -138,6 +145,9 @@ function build(img: Record<FileName, HTMLImageElement>): BattleArt {
   const hero = S.hero;
   const facing = (rects: readonly Rect[], flip = false) => rects.map((r) => cut(img.hero, r, flip));
   const at = (rects: readonly Rect[], flip = false) => rects.map((r) => ({ ax: (flip ? r[2] - r[4] : r[4]) / 2, ay: r[5] / 2 }));
+  const bow = S.bow;
+  const bowCut = (rects: readonly Rect[]) => rects.map((r) => cut(img.bow, r));
+  const item = (r: Rect) => sprite(cut(img.items, r), r);
   return {
     mobs,
     fx,
@@ -145,5 +155,9 @@ function build(img: Record<FileName, HTMLImageElement>): BattleArt {
     arena: { img: img.arena, ...S.arena },
     swing: { down: facing(hero.down), up: facing(hero.up), right: facing(hero.right), left: facing(hero.right, true) },
     swingAt: { down: at(hero.down), up: at(hero.up), right: at(hero.right), left: at(hero.right, true) },
+    bow: { down: bowCut(bow.down), up: bowCut(bow.up), left: bowCut(bow.left), right: bowCut(bow.right) },
+    bowAt: { down: at(bow.down), up: at(bow.up), left: at(bow.left), right: at(bow.right) },
+    chest: S.items.chest.map(item),
+    shots: { arrow: item(S.items.arrow[0]), dart: item(S.items.dart[0]), orb: item(S.items.orb[0]), bone: item(S.items.bone[0]) },
   };
 }

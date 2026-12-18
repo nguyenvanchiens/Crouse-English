@@ -156,7 +156,7 @@ export type BattleEvent =
   | { type: "slam"; x: number; y: number; r: number }
   | { type: "zap"; x: number; y: number }
   | { type: "new"; kind: MonsterId }
-  | { type: "chest"; weapon: WeaponId; coins: number }
+  | { type: "chest"; weapon: WeaponId; coins: number; x: number; y: number }
   | { type: "clear"; wave: number }
   | { type: "over" };
 
@@ -376,14 +376,14 @@ function hitMob(b: Battle, m: Mob, dmg: number, rng: Rng, push?: Vec) {
 export const CHEST_CHANCE = 0.035;
 
 /** a chest opened: its coins, and a weapon other than the one in hand, most likely one not found before */
-function openChest(b: Battle, rng: Rng) {
+function openChest(b: Battle, rng: Rng, at: Vec) {
   const pool = WEAPONS.map((w) => w.id).filter((id) => id !== b.hero.weapon);
   const fresh = pool.filter((id) => !b.owned.includes(id));
   const from = fresh.length && rng() < 0.75 ? fresh : pool;
   const weapon = from[Math.floor(rng() * from.length)];
   if (!b.owned.includes(weapon)) b.owned.push(weapon);
   b.coins += CHEST_COINS;
-  b.events.push({ type: "chest", weapon, coins: CHEST_COINS });
+  b.events.push({ type: "chest", weapon, coins: CHEST_COINS, x: at.x, y: at.y });
 }
 
 function spawnDrops(b: Battle, m: Mob, rng: Rng) {
@@ -737,7 +737,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     const d = dist(p, h);
     if (p.kind === "chest") {
       if (p.age > 0.5 && d < 10) {
-        openChest(b, rng);
+        openChest(b, rng, p);
         b.drops.splice(k, 1);
       }
       continue;
@@ -764,7 +764,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
   } else if (!b.queue.length && !b.mobs.length) {
     // the coins still lying about are swept up, and the chests opened
     b.coins += b.drops.filter((p) => p.kind === "coin").length;
-    for (const p of b.drops) if (p.kind === "chest") openChest(b, rng);
+    for (const p of b.drops) if (p.kind === "chest") openChest(b, rng, p);
     b.drops = [];
     b.shots = [];
     b.marks = [];
