@@ -81,11 +81,11 @@ function WeaponIcon({ id, size = 32, className = "" }: { id: WeaponId; size?: nu
 }
 const SKILL_KEYS: Record<string, SkillId> = { "1": "spin", "2": "fireball", "3": "frost", "4": "storm", " ": "dash", j: "spin", k: "fireball", l: "frost" };
 
-/** screen pixels per map pixel: an even number of device pixels (crisp), showing about 300 by 200 of the wood */
+/** screen pixels per map pixel: an even number of device pixels (crisp), showing about 420 by 280 of the wood: wide enough to see what comes */
 function zoomFor(cssW: number, cssH: number, dpr: number) {
   const up = (x: number) => Math.max(2, Math.ceil(x / 2 - 0.005) * 2);
-  const least = up(1.6 * dpr);
-  const fit = Math.min(cssW / 300, cssH / 200) * dpr;
+  const least = up(1.3 * dpr);
+  const fit = Math.min(cssW / 420, cssH / 280) * dpr;
   const lower = Math.max(2, Math.floor(fit / 2) * 2);
   return Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower) / dpr;
 }
