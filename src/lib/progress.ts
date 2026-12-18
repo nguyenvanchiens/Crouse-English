@@ -17,6 +17,7 @@ import {
   applyToggleTopic,
   applyBuyReward,
   applyFarmEarn,
+  applyWoodEarn,
   applyFarmSpend,
   applyFarmWelcome,
   applyEquipReward,
@@ -130,6 +131,12 @@ export const progress = {
   /** Pays a farm order; returns the points paid after the daily cap. */
   farmEarn(amount: number): number {
     const { state, paid } = applyFarmEarn(read(), amount, new Date());
+    if (paid) write(state);
+    return paid;
+  },
+  /** coins brought back from the Monster Wood; returns the points actually paid (there is a daily cap) */
+  woodEarn(amount: number): number {
+    const { state, paid } = applyWoodEarn(read(), amount, new Date());
     if (paid) write(state);
     return paid;
   },

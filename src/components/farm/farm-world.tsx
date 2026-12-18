@@ -15,6 +15,7 @@ import {
   BOARD,
   DECOR_SPOTS,
   FISH_SPOT,
+  GATE,
   HOME,
   JETTY,
   LAKE,
@@ -62,6 +63,7 @@ import {
   drawFarmhouse,
   drawFog,
   drawForSale,
+  drawGateSign,
   drawGround,
   drawHome,
   drawLake,
@@ -136,7 +138,7 @@ const lookFor = (template: number): Look => ({ skin: template % 4, hair: (templa
 const FADE_MS = 360;
 
 /** the farmer's frames in a look, standing then four walking: the drawn ones once loaded, else drawn in code */
-function framesFor(look: Look): Record<Facing, HTMLCanvasElement[]> {
+export function framesFor(look: Look): Record<Facing, HTMLCanvasElement[]> {
   const drawn = farmerFrames(look);
   if (drawn) return drawn;
   const f = farmerSprites(look);
@@ -1056,6 +1058,7 @@ export function FarmWorld({
           },
         },
       ];
+      items.push({ y: GATE.y, draw: () => drawGateSign(ctx, GATE.x, GATE.y) });
       for (const k of scenery) {
         const big = k.kind === "tree" || k.kind === "pine";
         items.push({

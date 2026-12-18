@@ -87,6 +87,7 @@ import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
 import { FishCard, FishingPanel, QuestPanel } from "./farm-fun";
+import { BattleWorld, type BattleResult } from "../battle/battle-world";
 import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmerPreview, FarmWorld, type TargetInfo } from "./farm-world";
@@ -145,6 +146,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
   const [mode, setMode] = useState<"world" | "grid">("world");
+  /** on the farm, or in the Monster Wood past the sign at the east end of the road */
+  const [place, setPlace] = useState<"farm" | "wood">("farm");
   const [talk, setTalk] = useState<Talk | null>(null);
   const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
   const [levelUp, setLevelUp] = useState<{ level: number; opened: string[] } | null>(null);
@@ -528,6 +531,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     toast(`${d.emoji} Đã thêm ${d.vi} vào nông trại.`);
   };
 
+  /** back from the Monster Wood: farm XP for the waves cleared, and a word on the coins */
+  const leaveWood = (r: BattleResult) => {
+    setPlace("farm");
+    if (r.waves > 0) change((f) => ({ ...f, xp: f.xp + r.waves * 2 }));
+    if (r.coins > 0 || r.waves > 0) toast(`⚔️ Về từ Rừng Quái Vật: ${r.coins > 0 ? `+${r.coins} xu · ` : ""}qua ${r.waves} đợt${r.waves ? ` · +${r.waves * 2} XP` : ""}`);
+  };
+
   /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
   const landCatch = (fish: Fish, size?: number) => {
     change((f) => landFish(f, fish, size));
@@ -649,7 +659,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "home") setDialog({ kind: "look" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "npc") startTalk(t.i);
-    else if (t.kind === "lake") {
+    else if (t.kind === "gate") {
+      stopTrip();
+      setPlace("wood");
+    } else if (t.kind === "lake") {
       // on the map: cast, or strike when the float goes under
       const tr = tripRef.current;
       if (!tr || tr.phase === "show" || tr.phase === "lost") startCast();
@@ -717,6 +730,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       };
     }
     if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
+    if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
     if (t.kind === "lake") {
       const p = trip?.phase;
       if (p === "cast" || p === "wait") return { title: "🎣 Chờ cá cắn câu… để mắt tới cái phao (đi chỗ khác là thu cần)", action: null };
@@ -816,6 +830,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         <div className="min-w-0 space-y-5">
           {mode === "world" && (
             <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
+              {place === "wood" ? (
+                <BattleWorld look={farm.look} full={full} onFull={toggleFull} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
+              ) : (
               <FarmWorld
                 full={full}
                 farm={farm}
@@ -833,6 +850,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   if (said) toast(said);
                 }}
               />
+              )}
             </div>
           )}
           {mode === "grid" && (
@@ -909,7 +927,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           )}
         </div>
 
-        <div className={`space-y-5 ${mode === "world" ? "lg:h-[calc(100dvh-10.5rem)] lg:max-h-[56rem] lg:min-h-[26rem] lg:overflow-y-auto lg:pr-1" : ""}`}>
+        <div tabIndex={mode === "world" ? 0 : undefined} role={mode === "world" ? "region" : undefined} aria-label={mode === "world" ? "Đơn hàng và nhật ký nông trại" : undefined} className={`space-y-5 outline-offset-2 ${mode === "world" ? "lg:h-[calc(100dvh-10.5rem)] lg:max-h-[56rem] lg:min-h-[26rem] lg:overflow-y-auto lg:pr-1" : ""}`}>
           <section aria-labelledby="farm-orders" className="rounded-[1.5rem] border-[2.5px] border-ink bg-sun-soft p-4 sm:p-5">
             <h2 id="farm-orders" className="font-display text-2xl font-bold">📋 Đơn hàng</h2>
             <p className="mt-1 text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
@@ -956,6 +974,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             <strong>Đơn hàng:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại,
             để nông trại là phần thưởng thêm chứ không thay việc học.
           </p>
+          <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
           <p><strong>Nhiệm vụ hằng ngày:</strong> mỗi ngày 3 việc, luôn có một việc luyện tiếng Anh. Xong cả 3 thì mở rương và giữ chuỗi ngày.</p>
           <p><strong>Lên cấp:</strong> thu hoạch, thu sản phẩm, giao đơn, câu cá và nhiệm vụ đều cho XP. Cấp cao mở khóa cây, con và đồ trang trí mới. Đất và chuồng chưa mua có biển giá ngay trên bản đồ.</p>

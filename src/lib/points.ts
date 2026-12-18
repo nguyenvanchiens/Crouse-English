@@ -23,6 +23,8 @@ export const POINTS = {
   gameDailyCap: 40,
   /** points a day from the farm's orders (/tro-choi/nong-trai), for the same reason */
   farmDailyCap: 40,
+  /** points a day from the coins picked up in the Monster Wood, kept apart so fighting never eats into the rest */
+  woodDailyCap: 30,
   /** first placement test */
   placement: 10,
   /** streak milestones in days */
@@ -44,6 +46,8 @@ export interface PointsState {
   gameToday: { day: string; n: number };
   /** points earned from farm orders today (for the daily cap) */
   farmToday: { day: string; n: number };
+  /** points from the Monster Wood today (for the daily cap) */
+  woodToday: { day: string; n: number };
 }
 
 export interface RewardsState {
@@ -59,7 +63,7 @@ export const MAX_FREEZES = 3;
 const LOG_SIZE = 50;
 
 export function emptyPoints(): PointsState {
-  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 } };
+  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 }, woodToday: { day: "", n: 0 } };
 }
 
 export function emptyRewards(): RewardsState {
@@ -113,6 +117,14 @@ export function awardFarm(p: PointsState, amount: number, today: string, now: Da
   const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.farmDailyCap - n));
   if (paid === 0) return { points: p, paid };
   return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Giao đơn hàng ở nông trại", now), farmToday: { day: today, n: n + paid } }, paid };
+}
+
+/** Coins brought back from the Monster Wood as points, up to POINTS.woodDailyCap a day; returns those paid too. */
+export function awardWood(p: PointsState, amount: number, today: string, now: Date): { points: PointsState; paid: number } {
+  const n = p.woodToday.day === today ? p.woodToday.n : 0;
+  const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.woodDailyCap - n));
+  if (paid === 0) return { points: p, paid };
+  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Nhặt xu ở Rừng Quái Vật", now), woodToday: { day: today, n: n + paid } }, paid };
 }
 
 /** One point per remembered word, at most POINTS.vocabDailyCap a day. */
@@ -174,6 +186,7 @@ export function parsePoints(v: unknown): PointsState {
   const vt = isRecord(v.vocabToday) ? v.vocabToday : {};
   const gt = isRecord(v.gameToday) ? v.gameToday : {};
   const ft = isRecord(v.farmToday) ? v.farmToday : {};
+  const wt = isRecord(v.woodToday) ? v.woodToday : {};
   return {
     earned: nonNeg(v.earned),
     spent: Math.min(nonNeg(v.spent), nonNeg(v.earned)),
@@ -186,6 +199,7 @@ export function parsePoints(v: unknown): PointsState {
     vocabToday: { day: typeof vt.day === "string" ? vt.day : "", n: nonNeg(vt.n) },
     gameToday: { day: typeof gt.day === "string" ? gt.day : "", n: nonNeg(gt.n) },
     farmToday: { day: typeof ft.day === "string" ? ft.day : "", n: nonNeg(ft.n) },
+    woodToday: { day: typeof wt.day === "string" ? wt.day : "", n: nonNeg(wt.n) },
   };
 }
 

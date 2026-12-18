@@ -110,7 +110,7 @@ function farmerPalette(look: Look): Record<string, string> {
 }
 
 /** Rows of letters to a canvas, with a 1px outline around the shape when asked. */
-function makeSprite(rows: string[], palette: Record<string, string>, outline = true, flip = false): HTMLCanvasElement {
+export function makeSprite(rows: string[], palette: Record<string, string>, outline = true, flip = false): HTMLCanvasElement {
   const w = Math.max(...rows.map((r) => r.length));
   const h = rows.length;
   const pad = outline ? 1 : 0;
@@ -213,6 +213,40 @@ export const FISH_ART: Record<string, string[]> = {
   pufferfish: ["...P.P.P...", "..ppppppp..", ".PppbppbpP.", "PppppppppkP", ".ppbpppppp.", "Pppppxxxpp.", ".pxxxxxxxP.", "..xxxxxxx..", "...P.P.P..."],
   turtle: ["....GGGGG.....", "...GgGgGgG....", "..GgggggggG.mm", "..GgGgggGgGmkm", "..GgggggggGmm.", "...GGGGGGG....", "..mm.....mm..."],
 };
+/** the sign to the Monster Wood: crossed swords and an arrow east, on a post */
+let gateSign: HTMLCanvasElement | null = null;
+export function drawGateSign(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  gateSign ??= makeSprite(
+    [
+      "..........NR..........",
+      "..........NRRR........",
+      "..........NRRRRR......",
+      "..........NRRR........",
+      "..........NR..........",
+      "..........N...........",
+      "nnnnnnnnnnnnnnnnnnnnnn",
+      "nWWWWWWWWWWWWWWWWWWWWn",
+      "nWzWWWWzWWWWWWWRWWWWWn",
+      "nWzzWWzzWWWWWWWRRWWWWn",
+      "nWWzzzzWWWWRRRRRRRWWWn",
+      "nWWWzzWWWWWRRRRRRRRWWn",
+      "nWWzzzzWWWWRRRRRRRWWWn",
+      "nWzzWWzzWWWWWWWRRWWWWn",
+      "nWNWWWWNWWWWWWWRWWWWWn",
+      "nWWWWWWWWWWWWWWWWWWWWn",
+      "nnnnnnnnnnnnnnnnnnnnnn",
+      "..........NN..........",
+      "..........NN..........",
+      "..........NN..........",
+      "..........NN..........",
+      ".........NNNN.........",
+    ],
+    { n: "#9a6a3a", N: "#6e4824", W: "#f3e3c3", z: "#7d8190", R: "#e0453a" },
+  );
+  drawShadow(ctx, x, y - 1, 9);
+  ctx.drawImage(gateSign, Math.round(x - gateSign.width / 2), y - gateSign.height + 1);
+}
+
 let fishShared: Record<string, HTMLCanvasElement> | null = null;
 /** The sprites of what bites, made once per page. */
 export function fishSprites(): Record<string, HTMLCanvasElement> {

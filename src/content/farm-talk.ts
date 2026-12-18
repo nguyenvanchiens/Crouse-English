@@ -91,6 +91,7 @@ export const PLACE_WORDS: Record<string, { en: string; vi: string; emoji: string
   npc: { en: "customer", vi: "khách hàng", emoji: "🧑" },
   lake: { en: "lake", vi: "cái hồ", emoji: "🎣" },
   land: { en: "land for sale", vi: "đất đang bán", emoji: "🪧" },
+  gate: { en: "signpost", vi: "biển chỉ đường", emoji: "🪧" },
 };
 
 export const SKY_WORDS: Record<string, { en: string; vi: string; emoji: string }> = {

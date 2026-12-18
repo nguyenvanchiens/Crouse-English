@@ -12,7 +12,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake" | "gate";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -47,6 +47,8 @@ export const START = { x: 120, y: 88 };
 /** the lake, below the pens; the jetty runs into it from the end of the path */
 export const LAKE: Rect = { x: 196, y: 270, w: 124, h: 46 };
 export const JETTY: Rect = { x: 250, y: 262, w: 14, h: 28 };
+/** the sign at the east end of the road, where the way into the Monster Wood starts */
+export const GATE = { x: 441, y: 102 };
 /** where the farmer stands to fish: the end of the jetty */
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 
@@ -148,6 +150,7 @@ export function worldObjects(f: FarmState): WorldObject[] {
   return [
     { kind: "lake", i: 0, rect: { x: JETTY.x - 2, y: JETTY.y + 10, w: JETTY.w + 4, h: JETTY.h - 8 }, spot: FISH_SPOT },
     { kind: "home", i: 0, rect: HOME, spot: front(HOME) },
+    { kind: "gate", i: 0, rect: { x: GATE.x - 11, y: GATE.y - 22, w: 22, h: 23 }, spot: { x: GATE.x - 12, y: 92 } },
     { kind: "board", i: 0, rect: BOARD, spot: front(BOARD) },
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
