@@ -26,7 +26,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake" | "gate";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake" | "gate" | "house" | "villager";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -119,6 +119,16 @@ const inBox = (x: number, y: number, r: Rect) => x >= r.x && x <= r.x + r.w && y
 export const ORCHARD: Rect = { x: 30, y: FY + 140, w: 236, h: 196 };
 /** the lane from the road down the middle of the orchard */
 export const ORCHARD_LANE = { x: ORCHARD.x + 130, w: 12 };
+/**
+ * The village: a row of house lots by the road west of the farm, built one after another; each house's villager
+ * comes out of its door to work and goes back to it when there is nothing to do.
+ */
+export const HOUSE_LOTS: Rect[] = [196, 120, 44].map((x) => ({ x, y: ROAD.y0 - 52, w: 52, h: 44 }));
+/** the cleared ground round the village, where no wild tree grows */
+const VILLAGE: Rect = { x: 24, y: ROAD.y0 - 112, w: 252, h: 112 };
+/** where a villager stands at home: on the path before their door */
+export const houseDoor = (i: number) => ({ x: HOUSE_LOTS[i].x + HOUSE_LOTS[i].w / 2, y: HOUSE_LOTS[i].y + HOUSE_LOTS[i].h + 7 });
+
 /** the clearing in the north wood, and the meadow south of the lake: flowers, and few trees */
 export const CLEARING = { x: FX + 230, y: 78, rx: 130, ry: 52 };
 export const MEADOW: Rect = { x: FX + 20, y: FY + 340, w: 420, h: 90 };
@@ -138,7 +148,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 34 : 16)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -181,6 +191,11 @@ export const NPC_ENTRY = [
 ];
 /** customers come a long way down the road: a brisk walk */
 export const NPC_SPEED = 60;
+
+/** a villager standing with their feet at (x, y) */
+export function villagerObject(i: number, x: number, y: number): WorldObject {
+  return { kind: "villager", i, rect: { x: x - 7, y: y - 24, w: 14, h: 26 }, spot: { x: x - 14, y } };
+}
 
 /** a customer standing with their feet at (x, y): the farmer talks to them from their left */
 export function npcObject(slot: number, x: number, y: number): WorldObject {
@@ -236,6 +251,8 @@ export function worldObjects(f: FarmState): WorldObject[] {
     ...f.pens.map((_, i) => ({ kind: "pen" as const, i, rect: penRect(i), spot: { x: center(penRect(i)).x, y: penRect(i).y + penRect(i).h - 6 } })),
     ...(land ? [{ kind: "land" as const, i: 0, rect: land, spot: center(land) }] : []),
     ...(pens ? [{ kind: "pens" as const, i: 0, rect: pens, spot: { x: center(pens).x, y: pens.y + pens.h - 6 } }] : []),
+    // the houses built, and the next lot for sale
+    ...HOUSE_LOTS.slice(0, Math.min(HOUSE_LOTS.length, f.village.length + 1)).map((r, i) => ({ kind: "house" as const, i, rect: r, spot: houseDoor(i) })),
   ];
 }
 
@@ -303,13 +320,19 @@ export const atRoomDoor = (x: number, y: number) => y >= ROOM.h - 3 && x >= ROOM
 /** where the farmer comes out of the barn: in front of its door */
 export const BARN_DOOR_OUT = front(BARN);
 
-/** What the farmer cannot walk through: the lower part of each building (the roof can overlap them). */
-let solidList: Rect[] | null = null;
-export function solids(): Rect[] {
-  // the same every time (and the same list, so the way-finding grid made for it is kept)
-  if (solidList) return solidList;
+/** what of a village house the farmer bumps into: its walls (the roof can overlap them) */
+export const houseBase = (r: Rect): Rect => ({ x: r.x + 3, y: r.y + 22, w: r.w - 6, h: r.h - 22 });
+
+/** What the farmer cannot walk through: the lower part of each building (the roof can overlap them), with the
+ * village houses built so far. */
+const solidLists = new Map<number, Rect[]>();
+export function solids(houses = 0): Rect[] {
+  // the same list every time for the same farm (so the way-finding grid made for it is kept)
+  const n = Math.max(0, Math.min(HOUSE_LOTS.length, houses));
+  const known = solidLists.get(n);
+  if (known) return known;
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
-  return (solidList = [
+  const list = [
     base(HOME, 26),
     base(BARN, 28),
     base(SHOP, 22),
@@ -319,7 +342,10 @@ export function solids(): Rect[] {
     { x: JETTY.x + JETTY.w, y: LAKE.y + 2, w: LAKE.x + LAKE.w - JETTY.x - JETTY.w, h: LAKE.h },
     { x: JETTY.x, y: JETTY.y + JETTY.h, w: JETTY.w, h: LAKE.y + LAKE.h - JETTY.y - JETTY.h },
     ...SCENERY.map(sceneryBase),
-  ]);
+    ...HOUSE_LOTS.slice(0, n).map(houseBase),
+  ];
+  solidLists.set(n, list);
+  return list;
 }
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;

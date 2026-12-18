@@ -200,3 +200,88 @@ export const QUEST_TEXT: Record<QuestKind, { say: (n: number) => string; emoji: 
 };
 /** the chest for finishing all three of a day's tasks */
 export const QUEST_CHEST = { points: 10, xp: 10 };
+
+/* ---- the village: houses to build by the road, each bringing a villager to help on the farm. The villager is told
+   what to do in English (the learner picks the sentence that says it), does the work with their hands, and brings
+   the English questions of the work (a watering word) back to the learner. */
+
+export type VillagerJob = "crops" | "animals" | "rest";
+export interface Villager {
+  id: string;
+  name: string;
+  /** colours, as indexes into LOOK_OPTIONS */
+  look: { skin: number; hair: number; shirt: number; pants: number };
+  /** their house's roof and its shade */
+  roof: [string, string];
+  hello: { en: string; vi: string };
+}
+/** the houses, in the order they are built: each one's price and the farm level it needs */
+export const HOUSES: { price: number; unlock: number }[] = [
+  { price: 120, unlock: 3 },
+  { price: 240, unlock: 5 },
+  { price: 400, unlock: 7 },
+];
+export const VILLAGERS: Villager[] = [
+  {
+    id: "anna",
+    name: "Anna",
+    look: { skin: 2, hair: 3, shirt: 1, pants: 0 },
+    roof: ["#3e8fe0", "#2a6cb0"],
+    hello: { en: "Hi, I'm Anna! Thank you for the new house. I'm ready to help on the farm.", vi: "Chào bạn, mình là Anna! Cảm ơn bạn vì ngôi nhà mới. Mình sẵn sàng giúp việc ở nông trại." },
+  },
+  {
+    id: "ben",
+    name: "Ben",
+    look: { skin: 1, hair: 0, shirt: 4, pants: 1 },
+    roof: ["#3fae5c", "#2c8644"],
+    hello: { en: "Hello, I'm Ben. Nice to meet you! Just tell me what to do.", vi: "Xin chào, tôi là Ben. Rất vui được gặp bạn! Cứ bảo tôi cần làm gì nhé." },
+  },
+  {
+    id: "mia",
+    name: "Mia",
+    look: { skin: 0, hair: 5, shirt: 5, pants: 3 },
+    roof: ["#8e6ce8", "#6a4cc0"],
+    hello: { en: "Hey there, I'm Mia! I love farm work. Where should I start?", vi: "Chào nhé, mình là Mia! Mình mê việc nhà nông lắm. Mình nên bắt đầu từ đâu?" },
+  },
+];
+/** what a villager asks when the learner comes to talk */
+export const VILLAGER_ASK = [
+  { en: "Hi, boss! What should I do today?", vi: "Chào sếp! Hôm nay tôi nên làm gì?" },
+  { en: "Good to see you! What do you need me to do?", vi: "Gặp bạn vui quá! Bạn cần tôi làm gì?" },
+  { en: "I'm free right now. Any jobs for me?", vi: "Giờ tôi đang rảnh. Có việc gì cho tôi không?" },
+];
+/** the ways to say each job (one of each is offered), and the villager's answer once told */
+export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[]; reply: { en: string; vi: string }; label: string; emoji: string }> = {
+  crops: {
+    say: [
+      { en: "Could you look after the crops? Harvest them, plant them again and water them.", vi: "Bạn chăm cây giúp nhé? Thu hoạch, gieo lại rồi tưới nước." },
+      { en: "Please take care of the field: pick what is ripe and plant new seeds.", vi: "Hãy lo cánh đồng giúp: hái những gì đã chín và gieo hạt mới." },
+      { en: "Can you handle the crops today? Harvest and replant every plot.", vi: "Hôm nay bạn lo phần cây trồng được không? Thu hoạch và gieo lại mọi ô đất." },
+    ],
+    reply: { en: "Sure! I'll take care of the crops. I'll ask you when I need help with a word.", vi: "Được thôi! Tôi sẽ lo cây trồng. Khi cần giúp một từ, tôi sẽ hỏi bạn." },
+    label: "Chăm cây trồng",
+    emoji: "🌾",
+  },
+  animals: {
+    say: [
+      { en: "Could you look after the animals? Feed them and collect what they give.", vi: "Bạn chăm vật nuôi giúp nhé? Cho chúng ăn và thu những gì chúng cho." },
+      { en: "Please take care of the pens: feed the animals and collect the eggs and milk.", vi: "Hãy lo chuồng trại giúp: cho vật nuôi ăn và thu trứng, sữa." },
+      { en: "Can you handle the animals today? Keep them fed and pick up their products.", vi: "Hôm nay bạn lo vật nuôi được không? Cho chúng ăn đủ và nhặt sản phẩm." },
+    ],
+    reply: { en: "No problem. I'll look after the animals.", vi: "Không thành vấn đề. Tôi sẽ chăm vật nuôi." },
+    label: "Chăm vật nuôi",
+    emoji: "🐔",
+  },
+  rest: {
+    say: [
+      { en: "Take the day off and get some rest.", vi: "Nghỉ một ngày và nghỉ ngơi đi." },
+      { en: "You can have a break today.", vi: "Hôm nay bạn có thể nghỉ." },
+      { en: "No work today. Enjoy your day off!", vi: "Hôm nay không có việc. Tận hưởng ngày nghỉ nhé!" },
+    ],
+    reply: { en: "Thanks, boss! I'll be at home if you need me.", vi: "Cảm ơn sếp! Tôi ở nhà nếu bạn cần." },
+    label: "Nghỉ ở nhà",
+    emoji: "💤",
+  },
+};
+/** what a villager says on bringing a watering word to the learner */
+export const VILLAGER_WATER_ASK = { en: "This plot needs water. Can you help me with this word?", vi: "Ô đất này cần tưới. Bạn giúp tôi từ này được không?" };

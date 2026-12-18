@@ -22,6 +22,9 @@ import {
   START_PLOTS,
   TALK_XP,
   WATER_SPEEDUP,
+  HOUSES,
+  JOB_LINES,
+  type VillagerJob,
   LOOK_OPTIONS,
   QUEST_TEXT,
   animalById,
@@ -40,6 +43,8 @@ export interface Plot {
   plantedAt: number;
   readyAt: number;
   watered: boolean;
+  /** the crop last harvested here: what a villager plants again */
+  last?: string;
 }
 export interface Pen {
   animal: string | null;
@@ -89,6 +94,8 @@ export interface FarmState {
   fish: Record<string, number>;
   /** the biggest of each kind landed, in centimetres */
   fishBest: Record<string, number>;
+  /** the villagers, one for each house built by the road, in the order of VILLAGERS, with the job each was given */
+  village: { job: VillagerJob }[];
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -112,6 +119,7 @@ export function emptyFarm(): FarmState {
     streak: { day: "", n: 0 },
     fish: {},
     fishBest: {},
+    village: [],
   };
 }
 
@@ -184,7 +192,7 @@ export function harvest(f: FarmState, i: number, now: number): { farm: FarmState
   if (!p || plotStage(p, now) !== "ready") return null;
   const c = cropById(p.crop!)!;
   return {
-    farm: { ...f, xp: f.xp + c.xp, plots: setAt(f.plots, i, emptyPlot()), barn: { ...f.barn, [c.item]: (f.barn[c.item] ?? 0) + c.yield } },
+    farm: { ...f, xp: f.xp + c.xp, plots: setAt(f.plots, i, { ...emptyPlot(), last: c.id }), barn: { ...f.barn, [c.item]: (f.barn[c.item] ?? 0) + c.yield } },
     item: c.item,
     qty: c.yield,
     xp: c.xp,
@@ -372,8 +380,9 @@ const num = (v: unknown, d = 0) => (typeof v === "number" && Number.isFinite(v) 
 const nonNeg = (v: unknown) => Math.max(0, Math.floor(num(v)));
 
 function parsePlot(v: unknown): Plot {
-  if (!isRecord(v) || typeof v.crop !== "string" || !cropById(v.crop)) return emptyPlot();
-  return { crop: v.crop, plantedAt: num(v.plantedAt), readyAt: num(v.readyAt), watered: v.watered === true };
+  const last = isRecord(v) && typeof v.last === "string" && cropById(v.last) ? { last: v.last } : {};
+  if (!isRecord(v) || typeof v.crop !== "string" || !cropById(v.crop)) return { ...emptyPlot(), ...last };
+  return { crop: v.crop, plantedAt: num(v.plantedAt), readyAt: num(v.readyAt), watered: v.watered === true, ...last };
 }
 
 function parsePen(v: unknown): Pen {
@@ -449,6 +458,9 @@ export function parseFarm(raw: string | null): FarmState {
     streak: isRecord(v.streak) && typeof v.streak.day === "string" ? { day: v.streak.day, n: nonNeg(v.streak.n) } : { day: "", n: 0 },
     fish: isRecord(v.fish) ? Object.fromEntries(Object.entries(v.fish).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
     fishBest: isRecord(v.fishBest) ? Object.fromEntries(Object.entries(v.fishBest).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
+    village: Array.isArray(v.village)
+      ? v.village.slice(0, HOUSES.length).map((x) => ({ job: isRecord(x) && typeof x.job === "string" && x.job in JOB_LINES ? (x.job as VillagerJob) : "rest" }))
+      : [],
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

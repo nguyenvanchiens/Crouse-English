@@ -73,6 +73,9 @@ export const ICON_ART: Record<string, string[]> = {
   chat: ["o.o.o"],
   ready: ["....g", "...g.", "g.g..", ".g..."],
   heart: [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."],
+  // a villager's question for the learner, and a villager resting at home
+  ask: [".eee.", "e...e", "...e.", "..e..", ".....", "..e.."],
+  sleep: ["eeee.", "..e..", ".e...", "eeee."],
 };
 
 /* ---- decorations */
@@ -1146,6 +1149,73 @@ export function drawFarmhouse(ctx: CanvasRenderingContext2D, x: number, y: numbe
   roof(ctx, x, y, 40, 17, "#3e8fe0", "#2a6cb0");
   px(ctx, INK, x + 16, y + 24, 8, 10);
   px(ctx, "#5a3a20", x + 17, y + 25, 6, 9);
+}
+
+/**
+ * A villager's cottage, filling its lot: timber walls under a roof in the villager's colour, a door with a step,
+ * a window either side with a flower box, a chimney. Drawn once and pasted after.
+ */
+export function drawCottage(ctx: CanvasRenderingContext2D, r: Box, roofColor: string, roofShade: string) {
+  memo(ctx, `cottage:${boxKey(r)}:${roofColor}`, r, (c) => cottage(c, r, roofColor, roofShade), 6);
+}
+function cottage(ctx: CanvasRenderingContext2D, r: Box, color: string, shade: string) {
+  const wallY = r.y + 20;
+  const wallH = r.h - 20;
+  // the chimney, behind the roof
+  px(ctx, INK, r.x + r.w - 15, r.y + 1, 8, 12);
+  px(ctx, "#b0756a", r.x + r.w - 14, r.y + 2, 6, 10);
+  px(ctx, "#8f5a50", r.x + r.w - 14, r.y + 2, 6, 2);
+  walls(ctx, r.x + 4, wallY, r.w - 8, wallH, "#f3e3c3", "#d8c29b");
+  // timber posts at the corners and a beam under the eaves
+  px(ctx, "#8a5a32", r.x + 4, wallY, 2, wallH - 2);
+  px(ctx, "#8a5a32", r.x + r.w - 6, wallY, 2, wallH - 2);
+  px(ctx, "#8a5a32", r.x + 4, wallY + 2, r.w - 8, 1);
+  roof(ctx, r.x, r.y, r.w, 22, color, shade);
+  // the door, its step and its knob
+  const dx = r.x + r.w / 2 - 5;
+  px(ctx, INK, dx - 1, r.y + r.h - 15, 12, 15);
+  px(ctx, "#8a5a32", dx, r.y + r.h - 14, 10, 14);
+  px(ctx, "#6e4526", dx + 4, r.y + r.h - 14, 1, 14);
+  px(ctx, "#ffd23f", dx + 7, r.y + r.h - 7, 1, 1);
+  px(ctx, INK, dx - 3, r.y + r.h, 16, 2);
+  px(ctx, "#b9b2a4", dx - 2, r.y + r.h, 14, 1);
+  // a window each side, with a box of flowers under it
+  for (const wx of [r.x + 9, r.x + r.w - 17]) {
+    windowAt(ctx, wx, wallY + 6);
+    px(ctx, INK, wx - 1, wallY + 14, 10, 3);
+    px(ctx, "#9a6a3c", wx, wallY + 14, 8, 2);
+    px(ctx, "#e8516a", wx + 1, wallY + 13, 2, 1);
+    px(ctx, "#ffd23f", wx + 4, wallY + 13, 2, 1);
+    px(ctx, "#e8516a", wx + 6, wallY + 13, 1, 1);
+  }
+}
+
+/** A lot waiting for a house: levelled earth with a stake at each corner, a rope between them, and planks ready. */
+export function drawLot(ctx: CanvasRenderingContext2D, r: Box) {
+  memo(ctx, `lot:${boxKey(r)}`, r, (c) => lot(c, r));
+}
+function lot(ctx: CanvasRenderingContext2D, r: Box) {
+  const y0 = r.y + 16;
+  const h = r.h - 14;
+  px(ctx, "#c99c62", r.x + 3, y0 + 1, r.w - 6, h - 2);
+  px(ctx, "#b88a52", r.x + 3, y0 + h - 3, r.w - 6, 2);
+  for (let k = 0; k < 14; k++) px(ctx, "#a97c47", r.x + 6 + ((k * 23) % (r.w - 12)), y0 + 4 + ((k * 11) % (h - 8)), 2, 1);
+  // the rope round it, and the stakes
+  px(ctx, "#e9dcc0", r.x + 2, y0 + 1, r.w - 4, 1);
+  px(ctx, "#e9dcc0", r.x + 2, y0 + h - 2, r.w - 4, 1);
+  px(ctx, "#e9dcc0", r.x + 2, y0 + 1, 1, h - 2);
+  px(ctx, "#e9dcc0", r.x + r.w - 3, y0 + 1, 1, h - 2);
+  for (const [sx, sy] of [[r.x + 1, y0 - 3], [r.x + r.w - 4, y0 - 3], [r.x + 1, y0 + h - 5], [r.x + r.w - 4, y0 + h - 5]]) {
+    px(ctx, INK, sx, sy, 3, 7);
+    px(ctx, "#b07a44", sx + 1, sy + 1, 1, 5);
+  }
+  // a stack of planks
+  const px0 = r.x + r.w - 22;
+  const py0 = y0 + h - 12;
+  for (let k = 0; k < 3; k++) {
+    px(ctx, INK, px0 - 1, py0 + k * 3 - 1, 16, 4);
+    px(ctx, k % 2 ? "#c4884c" : "#d69a5a", px0, py0 + k * 3, 14, 2);
+  }
 }
 
 /** A speech bubble with an icon inside, for something that needs the farmer. */

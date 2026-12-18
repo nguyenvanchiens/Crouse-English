@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
-import { animalById, cropById } from "@/content/farm";
+import { HOUSES, VILLAGERS, animalById, cropById } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
 import { canDeliver, growth, nextPenPrice, nextPlotPrice, penStage, plotStage, type FarmState, type Look } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
 import type { Hint } from "@/lib/farm-hint";
+import { workKey, type Work } from "@/lib/farm-village";
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
   BARN,
@@ -22,6 +23,7 @@ import {
   GATE,
   GATE_SPOT,
   HOME,
+  HOUSE_LOTS,
   JETTY,
   LAKE,
   NPC_ENTRY,
@@ -43,6 +45,7 @@ import {
   WORLD_W,
   atRoomDoor,
   findPath,
+  houseDoor,
   landForSale,
   moveFeet,
   nearest,
@@ -55,6 +58,7 @@ import {
   roomWalls,
   shelfRect,
   solids,
+  villagerObject,
   worldObjects,
   type Target,
   type WorldObject,
@@ -67,6 +71,7 @@ import {
   drawBoard,
   drawBubble,
   drawCloudShadows,
+  drawCottage,
   drawCount,
   drawDarkness,
   drawFarmhouse,
@@ -77,6 +82,7 @@ import {
   drawHome,
   drawLake,
   drawLakeLife,
+  drawLot,
   drawPen,
   drawPlot,
   drawPond,
@@ -145,6 +151,28 @@ function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0): number {
   const hi = Math.max(base, up(6 * v.dpr));
   return Math.min(hi, Math.max(lo, base + step * 2)) / v.dpr;
 }
+/** What the game tells the map about the village: what a villager should do next, and doing it. */
+export interface VillageHooks {
+  plan: (i: number, taken: Set<string>, at: { x: number; y: number }) => Work | null;
+  work: (i: number, w: Work) => void;
+}
+/** a villager on the map: where they are going, and the work they are on */
+interface Townie { x: number; y: number; facing: Facing; walk: number; moving: boolean; way: { x: number; y: number }[]; task: Work | null; until: number; next: number }
+const NO_ASKS: number[] = [];
+/** villagers walk a little slower than the farmer */
+const VILLAGER_SPEED = 46;
+/** how long a piece of work takes a villager once there, in ms */
+const WORK_MS = 1100;
+/** where a villager stands to work: at the foot of a plot, inside the front of a pen */
+function workSpot(w: Work): { x: number; y: number } {
+  if ("plot" in w) {
+    const r = plotRect(w.plot);
+    return { x: r.x + r.w / 2, y: r.y + r.h - 3 };
+  }
+  const r = penRect(w.pen);
+  return { x: r.x + r.w / 2, y: r.y + r.h - 6 };
+}
+
 /** a customer on the map, for the order with this id */
 interface Walker { slot: number; x: number; y: number; look: Look; leaving: boolean; facing: Facing; walk: number; moving: boolean }
 /** each customer dresses their own way, the same every visit */
@@ -289,7 +317,13 @@ export function FarmWorld({
   onFishStop,
   overlay,
   atGate = false,
+  village,
+  asks = NO_ASKS,
 }: {
+  /** the villagers' work, from the game */
+  village?: VillageHooks;
+  /** the plots whose watering word a villager brought to the learner, waiting for an answer */
+  asks?: number[];
   /** start at the Monster Wood's gate (back from the wood), not by the house */
   atGate?: boolean;
   /** a trip to the jetty under way: the farmer stands to it and the rod, line, float and fish are drawn */
@@ -451,15 +485,17 @@ export function FarmWorld({
   /** walks to a thing on the map (by a tap, or the hint's button) and uses it on arrival */
   const walkTo = (obj: WorldObject | null, to: { x: number; y: number }) => {
     const inside = sceneRef.current === "barn";
-    const way = findPath(player.current, to, inside ? roomWalls() : solids(), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
+    const way = findPath(player.current, to, inside ? roomWalls() : solids(live.current.farm.village.length), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
     goal.current = { way: way ?? [to], obj, stuck: 0 };
   };
 
   // what the drawing loop reads each frame, without restarting it
-  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop });
+  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop, village, asks });
   useEffect(() => {
-    live.current = { farm, now, use, onNear, hint, fishing, onFishStop };
+    live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks };
   });
+  /** the villagers on the map, by their house */
+  const town = useRef(new Map<number, Townie>());
   /** the zoom notches in use: the player's, and one more in while fishing, to see the float */
   const stepNow = () => zoomStep.current + (live.current.fishing && sceneRef.current !== "barn" ? 1 : 0);
 
@@ -474,7 +510,6 @@ export function FarmWorld({
     const coin = coinIcon();
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
     let stat = staticArt(sheetArt());
-    const walls = solids();
     const roomObjs = roomObjects();
     const roomWallList = roomWalls();
     let lookNow = live.current.farm.look;
@@ -580,9 +615,69 @@ export function FarmWorld({
         // waiting: turn to the farmer when they come close
         else c.facing = !inBarn && Math.hypot(p.x - c.x, p.y - c.y) < 40 ? (p.x < c.x ? "left" : "right") : "down";
       }
+      // ---- villagers: each plans their next piece of work, walks to it, does it, and goes home when there is none
+      const walls = solids(f.village.length);
+      const hooks = live.current.village;
+      const people = town.current;
+      for (let i = 0; i < f.village.length; i++) {
+        let v = people.get(i);
+        if (!v) {
+          const d = houseDoor(i);
+          v = { x: d.x, y: d.y, facing: "down", walk: 0, moving: false, way: [], task: null, until: 0, next: t + 600 + i * 500 };
+          people.set(i, v);
+        }
+        if (!v.task && !v.way.length && t >= v.next && hooks) {
+          const taken = new Set<string>(live.current.asks.map((k) => `plot:${k}`));
+          for (const [k, o] of people) if (k !== i && o.task) taken.add(workKey(o.task));
+          const w = hooks.plan(i, taken, { x: v.x, y: v.y });
+          if (w) {
+            const way = findPath(v, workSpot(w), walls);
+            if (way) {
+              v.task = w;
+              v.way = way;
+            } else v.next = t + 3000;
+          } else {
+            const d = houseDoor(i);
+            if (Math.hypot(d.x - v.x, d.y - v.y) > 2) v.way = findPath(v, d, walls) ?? [d];
+            v.next = t + 1500;
+          }
+        }
+        if (v.way.length) {
+          const to = v.way[0];
+          const wx = to.x - v.x;
+          const wy = to.y - v.y;
+          const d = Math.hypot(wx, wy);
+          const step = VILLAGER_SPEED * dt;
+          if (d <= step) {
+            v.x = to.x;
+            v.y = to.y;
+            v.way.shift();
+          } else {
+            v.x += (wx / d) * step;
+            v.y += (wy / d) * step;
+          }
+          if (d > 0.01) v.facing = Math.abs(wx) > Math.abs(wy) ? (wx > 0 ? "right" : "left") : wy > 0 ? "down" : "up";
+          v.moving = true;
+          v.walk += dt;
+        } else {
+          v.moving = false;
+          if (v.task) {
+            v.facing = "up";
+            if (!v.until) v.until = t + WORK_MS;
+            else if (t >= v.until) {
+              hooks?.work(i, v.task);
+              v.task = null;
+              v.until = 0;
+              v.next = t + 250;
+            }
+          } else v.facing = !inBarn && Math.hypot(p.x - v.x, p.y - v.y) < 40 ? (p.x < v.x ? "left" : "right") : "down";
+        }
+      }
+      // at home and free, a villager can be talked to
+      const idle = [...people.entries()].filter(([i, v]) => i < f.village.length && !v.task && !v.way.length).map(([i, v]) => villagerObject(i, v.x, v.y));
       const objects = inBarn
         ? roomObjs
-        : [...worldObjects(f), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y))];
+        : [...worldObjects(f), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
       objectsRef.current = objects;
 
       // ---- move: keys first, else towards a tapped goal
@@ -1040,6 +1135,14 @@ export function FarmWorld({
         if (forSale) drawForSale(ctx, forSale, nextPlotPrice(f)!);
         if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
       }
+      // the next house lot, staked out with its price
+      const houseLot = HOUSE_LOTS[f.village.length];
+      if (houseLot) {
+        drawLot(ctx, houseLot);
+        const price = HOUSES[f.village.length].price;
+        if (land) drawPriceSign(ctx, land, { ...houseLot, y: houseLot.y + 6 }, price);
+        else drawForSale(ctx, houseLot, price);
+      }
 
       const bob = Math.round(Math.sin(t / 220) * 1.5);
       const sheet = sheetArt();
@@ -1207,6 +1310,52 @@ export function FarmWorld({
         }
       }
       items.push({ y: p.y, draw: drawFarmer });
+      // ---- the village: the houses built, and their villagers at home or at work
+      f.village.forEach((job, i) => {
+        const r = HOUSE_LOTS[i];
+        const who = VILLAGERS[i];
+        items.push({ y: r.y + r.h, draw: () => drawCottage(ctx, r, who.roof[0], who.roof[1]) });
+        const v = people.get(i);
+        if (!v) return;
+        const key = lookKey(who.look);
+        let frames = walkerArt.get(key);
+        if (!frames) {
+          frames = framesFor(who.look);
+          walkerArt.set(key, frames);
+        }
+        const img = v.moving ? frames[v.facing][1 + (Math.floor(v.walk * 8) % 4)] : frames[v.facing][0];
+        const working = !!v.task && !v.moving;
+        const hop = working ? -Math.round(Math.abs(Math.sin(t / 130)) * 2) : 0;
+        // what the work is about, over their head: the crop, the good, the food, the water
+        const w = v.task;
+        let icon: HTMLCanvasElement | undefined;
+        if (working && w) {
+          if (w.kind === "water") icon = art.icons.drop;
+          else if (w.kind === "plant") icon = iconFor(cropById(w.crop)?.item);
+          else if (w.kind === "harvest") icon = iconFor(cropById(f.plots[w.plot]?.crop ?? "")?.item);
+          else {
+            const a = animalById(f.pens[w.pen]?.animal ?? "");
+            icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));
+          }
+        }
+        const resting = job.job === "rest" && !v.task && !v.way.length;
+        items.push({
+          y: v.y,
+          draw: () => {
+            const { w: iw, h: ih } = sizeOf(img);
+            drawShadow(ctx, snap(v.x), snap(v.y) - 1, 12);
+            ctx.drawImage(img, snap(v.x) - iw / 2, snap(v.y) - ih + 1 + hop, iw, ih);
+            if (icon) drawBubble(ctx, Math.round(v.x), Math.round(v.y - ih - 1 + bob), icon);
+            else if (resting) drawBubble(ctx, Math.round(v.x), Math.round(v.y - ih - 1 + bob), art.icons.sleep);
+          },
+        });
+      });
+      // a watering word waiting for the learner: a question over the plot
+      for (const k of live.current.asks) {
+        const r = plotRect(k);
+        if (!f.plots[k]) continue;
+        items.push({ y: r.y + r.h + 1, draw: () => drawBubble(ctx, Math.round(r.x + r.w / 2), Math.round(r.y + 2 + bob), art.icons.ask) });
+      }
       for (const c of walkers.values()) {
         const key = lookKey(c.look);
         let frames = walkerArt.get(key);

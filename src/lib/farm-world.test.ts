@@ -155,7 +155,7 @@ describe("reach", () => {
     const objs = worldObjects(emptyFarm());
     const p = plotRect(2);
     expect(nearest(objs, p.x + 16, p.y + 16)).toMatchObject({ kind: "plot", i: 2 });
-    expect(nearest(objs, 200, 240)).toBeNull();
+    expect(nearest(objs, 640, 120)).toBeNull();
     // the gap between two plots still reaches one of them
     const q = plotRect(0);
     expect(nearest(objs, q.x + q.w + 4, q.y + q.h / 2)).toMatchObject({ kind: "plot" });
