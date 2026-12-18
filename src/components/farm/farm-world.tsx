@@ -79,6 +79,7 @@ import {
   drawRainbow,
   drawShadow,
   drawDigits,
+  drawFocus,
   drawShop,
   drawWilds,
   drawWindmill,
@@ -699,12 +700,7 @@ export function FarmWorld({
       };
       const highlight = () => {
         if (!n) return;
-        const r = n.hit ?? n.rect;
-        ctx.strokeStyle = blink ? "#ffd23f" : "#ffffff";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 2]);
-        ctx.strokeRect(r.x - 2.5, r.y - 2.5, r.w + 5, r.h + 5);
-        ctx.setLineDash([]);
+        drawFocus(ctx, n.focus ?? n.hit ?? n.rect, t);
       };
       /** the bits and labels of what just happened, over everything */
       const drawFx = () => {

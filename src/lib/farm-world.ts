@@ -16,8 +16,10 @@ export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
-  /** what a tap or the highlight takes it to be, when not the same as what the farmer reaches (rect) */
+  /** what a tap takes it to be, when not the same as what the farmer reaches (rect) */
   hit?: Rect;
+  /** what is shown as chosen when it is in reach: the thing itself as drawn, when not its hit or rect */
+  focus?: Rect;
   /** where the farmer stands to use it */
   spot: { x: number; y: number };
 }
@@ -200,7 +202,9 @@ export function roomObjects(): WorldObject[] {
   return [
     ...SHELF_ITEMS.map((_, i) => {
       const r = shelfRect(i);
-      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : 100 } };
+      // shown as chosen: the good on its shelf and its tag; in a crate, the good, the crate's front and the tag
+      const focus = i < 6 ? { x: r.x, y: r.y, w: r.w, h: 32 } : { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: 25 };
+      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, focus, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : 100 } };
     }),
     { kind: "door", i: 0, rect: ROOM_DOOR, spot: { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 1 } },
   ];

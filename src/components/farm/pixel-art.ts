@@ -1195,6 +1195,38 @@ export function drawBarnRoom(w: number, h: number, shelves: R[], door: R): HTMLC
   return c;
 }
 
+/**
+ * What is in reach, shown as chosen: four corners round it, light with a dark edge so they read on any ground,
+ * breathing out and in by half a pixel at a time (crisp, like the art) rather than blinking.
+ */
+export function drawFocus(ctx: CanvasRenderingContext2D, r: Box, t: number) {
+  const o = 1.5 + Math.round(Math.sin(t / 260) + 1) * 0.5;
+  const x0 = Math.round((r.x - o) * 2) / 2;
+  const y0 = Math.round((r.y - o) * 2) / 2;
+  const x1 = Math.round((r.x + r.w + o) * 2) / 2;
+  const y1 = Math.round((r.y + r.h + o) * 2) / 2;
+  const L = Math.max(2.5, Math.min(6, Math.round(Math.min(r.w, r.h) / 3)));
+  const T = 1;
+  const corners: [number, number, number, number][] = [
+    [x0, y0, 1, 1],
+    [x1, y0, -1, 1],
+    [x0, y1, 1, -1],
+    [x1, y1, -1, -1],
+  ];
+  // a rectangle given by a corner and a size that may run either way
+  const fr = (x: number, y: number, w: number, h: number) => ctx.fillRect(Math.min(x, x + w), Math.min(y, y + h), Math.abs(w), Math.abs(h));
+  ctx.fillStyle = INK;
+  for (const [X, Y, dx, dy] of corners) {
+    fr(X - dx * 0.5, Y - dy * 0.5, dx * (L + 1), dy * (T + 1));
+    fr(X - dx * 0.5, Y - dy * 0.5, dx * (T + 1), dy * (L + 1));
+  }
+  ctx.fillStyle = "#fff6c8";
+  for (const [X, Y, dx, dy] of corners) {
+    fr(X, Y, dx * L, dy * T);
+    fr(X, Y, dx * T, dy * L);
+  }
+}
+
 /** A tag with a number, for how many of a good are on its shelf. */
 export function drawCount(ctx: CanvasRenderingContext2D, cx: number, y: number, n: number) {
   const text = String(n);
