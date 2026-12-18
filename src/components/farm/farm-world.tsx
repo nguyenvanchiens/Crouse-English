@@ -1383,15 +1383,17 @@ export function FarmWorld({
           </button>
         </div>
       )}
-      {/* what is in reach, or what to do next: the same action as E, as a button */}
-      <div ref={barRef} className="absolute inset-x-2 bottom-2 z-10">
+      {/* what is in reach, or what to do next: the same action as E, as a button. Its height never changes (the
+          hint's row is kept when there is no hint, the bar is one fixed size): the camera keeps the farmer clear of
+          it, so a bar that grew or shrank as the farmer walked would jolt the whole map */}
+      <div ref={barRef} className="pointer-events-none absolute inset-x-2 bottom-2 z-10">
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
-        {hint && !inBarn && !fishing && !same(near, hint.target) && (
-          <div className="mb-1.5 flex justify-center">
+        <div className="mb-1.5 flex h-9 justify-center">
+          {hint && !inBarn && !fishing && !same(near, hint.target) && (
             <button
               type="button"
               onClick={goHint}
-              className="flex min-h-9 max-w-full items-center gap-2 rounded-full border-2 border-ink bg-sun py-1 pl-3 pr-1 text-left text-sm font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
+              className="pointer-events-auto flex h-9 max-w-full items-center gap-2 rounded-full border-2 border-ink bg-sun py-1 pl-3 pr-1 text-left text-sm font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
             >
               <span className="min-w-0 truncate">
                 <span aria-hidden>👉 </span>
@@ -1401,23 +1403,23 @@ export function FarmWorld({
                 <Footprints className="size-3.5" aria-hidden /> Đi tới
               </span>
             </button>
-          </div>
-        )}
-        <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border-2 border-ink bg-card/95 px-3 py-2 shadow-[0_3px_0_0_var(--color-ink)]" role="status" aria-live="polite">
+          )}
+        </div>
+        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-3 rounded-2xl border-2 border-ink bg-card/95 px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)]" role="status" aria-live="polite">
           {info ? (
             <>
-              <p className="min-w-[9rem] flex-1 text-sm font-semibold sm:text-base">{info.title}</p>
+              <p className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-base sm:leading-snug">{info.title}</p>
               {info.action && near && (
-                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 px-4 py-1.5 text-sm">
+                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-4 py-1.5 text-sm">
                   {info.action}
                   <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
                 </button>
               )}
             </>
           ) : inBarn ? (
-            <p className="min-w-0 flex-1 text-sm text-ink-soft">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
           ) : (
-            <p className="min-w-0 flex-1 text-sm text-ink-soft">
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
               <span className="hidden sm:inline">Bấm vào bản đồ rồi dùng phím mũi tên hoặc WASD, phím E để làm việc. </span>
               <span className="sm:hidden">Chạm vào nơi muốn đến. </span>
               Ra hồ phía dưới để câu cá.
@@ -1425,12 +1427,12 @@ export function FarmWorld({
           )}
           {inBarn ? (
             near?.kind !== "door" && (
-            <button type="button" onClick={() => moveTo("farm")} className="flex min-h-10 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
+            <button type="button" onClick={() => moveTo("farm")} className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
               <DoorOpen className="size-4" aria-hidden /> Ra ngoài
             </button>
             )
           ) : (
-            <span className="hidden items-center gap-1 rounded-full border-2 border-ink/20 px-2 py-0.5 text-xs font-bold sm:flex" title={`${weather.vi}, ${phase.vi}`}>
+            <span className="hidden shrink-0 items-center gap-1 rounded-full border-2 border-ink/20 px-2 py-0.5 text-xs font-bold sm:flex" title={`${weather.vi}, ${phase.vi}`}>
               <span aria-hidden>{weather.emoji}</span>
               <span lang="en" className="hidden md:inline">
                 {weather.en} · {phase.en}
