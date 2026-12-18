@@ -166,6 +166,60 @@ export function sprites(): Sprites {
   return shared;
 }
 
+/* ---- what bites at the lake, seen from the side, facing right */
+const FISH_PAL: Record<string, string> = {
+  k: INK,
+  x: "#ffffff",
+  a: "#e0a040",
+  A: "#a8682a",
+  c: "#f8dc8a",
+  r: "#e0603a",
+  s: "#7a7f8e",
+  S: "#50535f",
+  w: "#d7d9e0",
+  t: "#7fa860",
+  T: "#557a40",
+  i: "#f08aa0",
+  e: "#6c7b40",
+  E: "#46522a",
+  y: "#d8d070",
+  o: "#f7893a",
+  O: "#c9561c",
+  f: "#ffd23f",
+  p: "#f0d98a",
+  P: "#c9a85a",
+  b: "#b07a3a",
+  h: "#f79a80",
+  H: "#d86a52",
+  R: "#a8302a",
+  q: "#e0453a",
+  n: "#9a6a3a",
+  N: "#6e4824",
+  d: "#3b2a20",
+  l: "#e8d8b0",
+  g: "#5fae4a",
+  G: "#3c7a30",
+  m: "#b8d86a",
+};
+export const FISH_ART: Record<string, string[]> = {
+  carp: [".....AAAA.....", "A...AaaaaaA...", "AA.Aaaaaaaaaa.", "AAAaaaAaaaakaa", "AA.Acccccccca.", "A...AcccccA...", ".....rr.r....."],
+  catfish: ["......SSSS......", "S...SSssssSS....", "SS.Sssssssssss..", "SSSssSssssssskss", "SS.SwwwwwwwwsssS", "S...SwwwwwwS.S.S", "......S..S......"],
+  shrimp: ["...........H", "...hhhhhH.H.", "..hHhHhhhkh.", "HhhhhhhhhhH.", "HHhHhhhhhh..", "H..H.H.H...."],
+  boot: ["..nnnn....", "..nlnN....", "..nnln....", "..nlnN....", "..nnnn....", "..nnnnn...", ".nnnnnnnn.", "nnnnnnnnnn", "NNNNNNNNNN", "dddddddddd"],
+  crab: ["RR.......RR", "qR.x...x.Rq", ".q.k...k.q.", "..qqqqqqq..", ".qqqqqqqqq.", "qqRRRRRRRqq", "q.q.q.q.q.q"],
+  trout: ["....TTTTTT.....", "T..TtktttkTT...", "TTTtttttkttttt.", "TiTiiiiiiiiiikt", "TT.Twwwwwwwwtt.", "T...TTwwwTT...."],
+  eel: ["......EEEE.........", "EE..EEeeeeEE...EEE.", "eeEEeeyyyyeeEEeeeke", ".EeeeEE..EEeeeyyyE.", "..EEE......EEEE...."],
+  goldfish: ["O.....ooo...", "OO..ooooooo.", "OOOoooooookf", "OOOoofffoooo", "OO..ooooooo.", "O.....oOo..."],
+  pufferfish: ["...P.P.P...", "..ppppppp..", ".PppbppbpP.", "PppppppppkP", ".ppbpppppp.", "Pppppxxxpp.", ".pxxxxxxxP.", "..xxxxxxx..", "...P.P.P..."],
+  turtle: ["....GGGGG.....", "...GgGgGgG....", "..GgggggggG.mm", "..GgGgggGgGmkm", "..GgggggggGmm.", "...GGGGGGG....", "..mm.....mm..."],
+};
+let fishShared: Record<string, HTMLCanvasElement> | null = null;
+/** The sprites of what bites, made once per page. */
+export function fishSprites(): Record<string, HTMLCanvasElement> {
+  fishShared ??= Object.fromEntries(Object.entries(FISH_ART).map(([k, v]) => [k, makeSprite(v, FISH_PAL)]));
+  return fishShared;
+}
+
 /** The farmer's frames in a look: four walking frames per facing. */
 export function farmerSprites(look: Look): Record<Facing, HTMLCanvasElement[]> {
   const pal = farmerPalette(look);

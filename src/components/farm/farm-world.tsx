@@ -6,6 +6,7 @@ import { animalById, cropById } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
 import { canDeliver, growth, nextPenPrice, nextPlotPrice, penStage, plotStage, type FarmState, type Look } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
+import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
 import type { Hint } from "@/lib/farm-hint";
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
@@ -13,6 +14,7 @@ import {
   BARN_DOOR_OUT,
   BOARD,
   DECOR_SPOTS,
+  FISH_SPOT,
   HOME,
   JETTY,
   LAKE,
@@ -75,6 +77,7 @@ import {
   drawWindmill,
   farmerSprites,
   fillPx,
+  fishSprites,
   sceneryArt,
   sprites,
   type Facing,
@@ -103,7 +106,7 @@ interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: nu
  * map to fill the view (the camera follows the farmer over the rest); in the barn, as big as the room fits.
  */
 /** how far the wild land runs round the farm, in map pixels */
-const WILD = 160;
+const WILD = 260;
 /**
  * The zoom for a scene, in CSS pixels per map pixel. Screen pixels per map pixel are always even, so a map
  * pixel is whole screen pixels and so is half of one (the drawn sprites' pixels); never under about 1.6 CSS
@@ -118,7 +121,9 @@ function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0): number {
   // the room fits in what the display and the bar leave uncovered
   if (inBarn) return Math.max(least, down(Math.min(4, v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr)) / v.dpr;
   const fit = Math.min(v.cssW / WORLD_W, v.cssH / WORLD_H) * v.dpr;
-  const base = Math.max(least, Math.round(fit / 2) * 2);
+  // the even zoom nearest to fitting, measured as a ratio (so 2.9 goes up to 4 rather than down to 2)
+  const lower = Math.max(2, Math.floor(fit / 2) * 2);
+  const base = Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower);
   // never so far out that the view runs past the wild land, nor further in than about 6 CSS pixels
   const lo = Math.max(least, up(Math.max(v.cssW / (WORLD_W + WILD * 2), v.cssH / (WORLD_H + WILD * 2)) * v.dpr));
   const hi = Math.max(base, up(6 * v.dpr));
@@ -201,7 +206,16 @@ export function FarmWorld({
   hud,
   toasts,
   full = false,
+  fishing = null,
+  onFishStop,
+  overlay,
 }: {
+  /** a trip to the jetty under way: the farmer stands to it and the rod, line, float and fish are drawn */
+  fishing?: FishTrip | null;
+  /** the farmer walked off (or pressed Esc) mid-trip: reel in */
+  onFishStop?: () => void;
+  /** a card over the map, under the display (the fish on the line, what came of it) */
+  overlay?: ReactNode;
   /** filling the whole screen: no frame round the map */
   full?: boolean;
   farm: FarmState;
@@ -360,10 +374,12 @@ export function FarmWorld({
   };
 
   // what the drawing loop reads each frame, without restarting it
-  const live = useRef({ farm, now, use, onNear, hint });
+  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop });
   useEffect(() => {
-    live.current = { farm, now, use, onNear, hint };
+    live.current = { farm, now, use, onNear, hint, fishing, onFishStop };
   });
+  /** the zoom notches in use: the player's, and one more in while fishing, to see the float */
+  const stepNow = () => zoomStep.current + (live.current.fishing && sceneRef.current !== "barn" ? 1 : 0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -391,6 +407,11 @@ export function FarmWorld({
     const shade = document.createElement("canvas");
     const { bits, floats, roam } = fxRef.current;
     let seeded = false;
+    /** the trip the farmer last walked away from, and the trips whose splashes are made */
+    let stopped = -1;
+    let splashFor = -1;
+    let reelFor = -1;
+    const catches = fishSprites();
     let dust = 0;
     let raf = 0;
     let last = performance.now();
@@ -398,7 +419,7 @@ export function FarmWorld({
     // ---- what happened, where: bits flying off it and a label floating up
     const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
     const stopFx = onFx((e: FxEvent) => {
-      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, zoomStep.current);
+      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow());
       let x: number;
       let y: number;
       const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
@@ -445,7 +466,7 @@ export function FarmWorld({
       }
       const inBarn = sceneRef.current === "barn";
       const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
-      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, zoomStep.current);
+      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, stepNow());
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
       const p = player.current;
@@ -512,6 +533,18 @@ export function FarmWorld({
           dy = next.y - p.y;
         }
       }
+      // fishing: held still with a fish on, else walking off reels in
+      const trip = inBarn ? null : live.current.fishing;
+      if (trip) {
+        if (trip.phase === "hooked" || trip.phase === "reel") {
+          dx = 0;
+          dy = 0;
+          goal.current = null;
+        } else if ((dx || dy) && stopped !== trip.id) {
+          stopped = trip.id;
+          live.current.onFishStop?.();
+        }
+      }
       const len = Math.hypot(dx, dy);
       p.moving = len > 0;
       if (len > 0) {
@@ -540,6 +573,13 @@ export function FarmWorld({
           raf = requestAnimationFrame(frame);
           return;
         }
+      }
+
+      if (trip && !p.moving && stopped !== trip.id) {
+        p.x = FISH_SPOT.x;
+        p.y = FISH_SPOT.y;
+        p.facing = "down";
+        if (trip.phase === "show" && p.hop < trip.since) p.hop = trip.since;
       }
 
       // ---- camera follows the farmer, kept inside the map and clear of the display above and the bar below
@@ -697,6 +737,139 @@ export function FarmWorld({
           ctx.fill();
           ctx.restore();
         }
+      };
+      /** a line of half-pixel dots from a to b, sagging in the middle by `sag` */
+      const plot = (a: { x: number; y: number }, b: { x: number; y: number }, color: string, sag = 0) => {
+        const n = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 2));
+        ctx.fillStyle = color;
+        for (let k = 0; k <= n; k++) {
+          const u = k / n;
+          const x = a.x + (b.x - a.x) * u;
+          const y = a.y + (b.y - a.y) * u + sag * 4 * u * (1 - u);
+          ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, 0.5, 0.5);
+        }
+      };
+      /** rings spreading on the water, k from 0 to 1 */
+      const ripple = (x: number, y: number, k: number) => {
+        const r = 2 + k * 6;
+        ctx.globalAlpha = (1 - k) * 0.9;
+        fillPx(ctx, "#ffffff", Math.round(x - r - 1), y, 2, 0.5);
+        fillPx(ctx, "#ffffff", Math.round(x + r - 1), y, 2, 0.5);
+        fillPx(ctx, "#ffffff", Math.round(x - 1), Math.round((y - r * 0.4) * 2) / 2, 2, 0.5);
+        fillPx(ctx, "#ffffff", Math.round(x - 1), Math.round((y + r * 0.4) * 2) / 2, 2, 0.5);
+        ctx.globalAlpha = 1;
+      };
+      const splash = (x: number, y: number, n: number) => {
+        for (let k = 0; k < n; k++)
+          bits.push({ x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() - 0.5) * 30, vy: -30 - Math.random() * 30, g: 170, life: 0.45, age: 0, color: k % 2 ? "#ffffff" : "#8fd3ff", size: 1 });
+      };
+      /**
+       * A trip to the jetty: the fish's shadow coming round to the float, the float bobbing and nibbled and
+       * pulled under, the rod swung and bent, the line, and the fish flying up to be held over the head.
+       */
+      const drawFishing = (tr: FishTrip) => {
+        const age = t - tr.since;
+        const fx0 = snap(p.x);
+        const fy0 = snap(p.y);
+        const tall = sizeOf(farmer.down[0]).h;
+        const lerp = (a: { x: number; y: number }, b: { x: number; y: number }, k: number) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+        const hand = { x: fx0 + 3, y: fy0 - 8 };
+        const rest = { x: fx0 + 10, y: fy0 - 3 };
+        const high = { x: fx0 - 1, y: fy0 - tall - 6 };
+        const { bob } = tr;
+        const thrash = { x: bob.x + Math.round(Math.sin(t / 90) * 3), y: bob.y + Math.round(Math.cos(t / 130)) };
+        // in the water: the shadow and the rings
+        const shadowAt =
+          tr.phase === "wait"
+            ? (() => {
+                const k = 1 - (tr.biteAt - t) / SHADOW_MS;
+                if (k <= 0) return null;
+                const e = 1 - (1 - Math.min(1, k)) ** 2;
+                const at = lerp(tr.from, bob, e);
+                return { x: Math.round(at.x + Math.sin(t / 140) * 0.8), y: Math.round(at.y + 2) };
+              })()
+            : tr.phase === "bite" || tr.phase === "hooked"
+              ? { x: thrash.x, y: thrash.y + 2 }
+              : null;
+        if (shadowAt) {
+          ctx.fillStyle = "rgba(20,45,90,0.33)";
+          ctx.fillRect(shadowAt.x - 4, shadowAt.y - 1, 8, 3);
+          ctx.fillRect(shadowAt.x - 3, shadowAt.y - 2, 6, 1);
+          ctx.fillRect(shadowAt.x - 3, shadowAt.y + 2, 6, 1);
+        }
+        const nibble = tr.phase === "wait" && (() => {
+          const k = 1 - (tr.biteAt - t) / SHADOW_MS;
+          return (k > 0.55 && k < 0.62) || (k > 0.8 && k < 0.86);
+        })();
+        if (tr.phase === "wait") {
+          if (splashFor !== tr.id) {
+            splashFor = tr.id;
+            splash(bob.x, bob.y, 10);
+          }
+          ripple(bob.x, bob.y + 1, (age % 1400) / 1400);
+          if (nibble) ripple(bob.x, bob.y + 1, ((t % 300) / 300) * 0.6);
+        }
+        if (tr.phase === "bite" || tr.phase === "hooked") {
+          ripple(thrash.x, thrash.y + 1, (t % 500) / 500);
+          ripple(thrash.x, thrash.y + 1, ((t + 250) % 500) / 500);
+          if (Math.random() < dt * (tr.phase === "hooked" ? 10 : 5)) splash(thrash.x, thrash.y, 2);
+        }
+        if (tr.phase === "reel" && reelFor !== tr.id) {
+          reelFor = tr.id;
+          splash(bob.x, bob.y, 16);
+        }
+        // the rod's tip, by what is going on
+        const k = age / CAST_MS;
+        const tip =
+          tr.phase === "cast"
+            ? k < 0.4
+              ? lerp(rest, high, k / 0.4)
+              : lerp(high, rest, Math.min(1, (k - 0.4) / 0.6))
+            : tr.phase === "hooked"
+              ? { x: rest.x - 1 + Math.round(Math.sin(t / 45)), y: rest.y + 3 }
+              : tr.phase === "bite"
+                ? { x: rest.x, y: rest.y + 2 }
+                : tr.phase === "reel"
+                  ? lerp(rest, high, Math.min(1, (age / REEL_MS) * 2))
+                  : rest;
+        // the float: flying out on the cast, bobbing, dipped when nibbled; gone under once it bites
+        const flight = tr.phase === "cast" ? Math.max(0, Math.min(1, (k - 0.4) / 0.6)) : 1;
+        const fl = tr.phase === "cast" ? lerp(tip, bob, flight) : bob;
+        const floatAt = tr.phase === "cast" ? { x: Math.round(fl.x), y: Math.round(fl.y - Math.sin(flight * Math.PI) * 14) } : { x: bob.x, y: bob.y + (nibble ? 1 : Math.round(Math.sin(t / 320) * 0.6)) };
+        const fish = tr.fish && catches[tr.fish.id];
+        const fishAt = (() => {
+          if (!fish || (tr.phase !== "reel" && tr.phase !== "show")) return null;
+          const { width: w, height: h } = fish;
+          const end = { x: fx0 - w / 2, y: fy0 - tall - h - 1 };
+          if (tr.phase === "show") return { x: Math.round(end.x), y: Math.round(end.y + (Math.floor(t / 400) % 2 ? 0 : -1)) };
+          const r = Math.min(1, age / REEL_MS);
+          const at = lerp({ x: bob.x - w / 2, y: bob.y - h / 2 }, end, r);
+          return { x: Math.round(at.x), y: Math.round(at.y - Math.sin(r * Math.PI) * 18) };
+        })();
+        // the line, then the rod over it
+        const lineCol = "rgba(255,255,255,0.85)";
+        if (tr.phase === "cast" || tr.phase === "wait") plot(tip, { x: floatAt.x, y: floatAt.y - 3 }, lineCol, tr.phase === "wait" ? 3 : 0);
+        else if (tr.phase === "bite" || tr.phase === "hooked") plot(tip, thrash, lineCol);
+        else if (tr.phase === "reel" && fishAt && fish) plot(tip, { x: fishAt.x + fish.width - 2, y: fishAt.y + fish.height / 2 }, lineCol);
+        if (tr.phase === "cast" || tr.phase === "wait") {
+          fillPx(ctx, INK, floatAt.x - 2, floatAt.y - 4, 4, 5);
+          fillPx(ctx, "#e0453a", floatAt.x - 1, floatAt.y - 3, 2, 2);
+          fillPx(ctx, "#ffffff", floatAt.x - 1, floatAt.y - 1, 2, 1);
+        }
+        if (tr.phase !== "show") {
+          plot(hand, tip, "#7a4a22");
+          plot({ x: hand.x + 0.5, y: hand.y }, lerp(hand, tip, 0.5), "#7a4a22");
+          plot(lerp(hand, tip, 0.15), lerp(hand, tip, 0.35), "#c99a5b");
+        }
+        if (fishAt && fish) {
+          ctx.drawImage(fish, fishAt.x, fishAt.y);
+          if (tr.phase === "show" && Math.floor(t / 180) % 3 === 0) {
+            fillPx(ctx, "#ffffff", fishAt.x - 2, fishAt.y - 1, 1, 1);
+            fillPx(ctx, "#fff3a0", fishAt.x + fish.width + 1, fishAt.y + 2, 1, 1);
+          }
+        }
+        // it bit: a bubble with a "!" over the head
+        if (tr.phase === "bite") drawBubble(ctx, fx0, fy0 - tall - 1 + Math.round(Math.sin(t / 120) * 1.5), art.icons.bang);
       };
       const fadeOver = () => {
         if (sinceFade >= FADE_MS) return;
@@ -950,6 +1123,7 @@ export function FarmWorld({
           },
         });
       items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+      if (trip) drawFishing(trip);
 
       // ---- life in the air: smoke from the chimney, butterflies by day
       for (let k = 0; k < 4; k++) {
@@ -1011,8 +1185,11 @@ export function FarmWorld({
       ctx.globalAlpha = 1;
 
       // ---- what is in reach, where to go next, where a tap is leading, and what just happened
-      highlight();
-      drawHint();
+      // while fishing, the float is the thing to watch
+      if (!trip) {
+        highlight();
+        drawHint();
+      }
       const tm = tapMark.current;
       if (tm && t - tm.t < 600 && goal.current) {
         const k = (t - tm.t) / 600;
@@ -1037,7 +1214,7 @@ export function FarmWorld({
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, zoomStep.current);
+    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow());
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 
@@ -1068,6 +1245,11 @@ export function FarmWorld({
         className="block cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-sun"
         onPointerDown={(e) => {
           canvasRef.current?.focus({ preventScroll: true });
+          // fishing: a tap anywhere strikes when it bites; with a fish on, the map waits
+          if (fishing && !inBarn) {
+            if (fishing.phase === "bite") return use({ kind: "lake", i: 0 });
+            if (fishing.phase === "hooked" || fishing.phase === "reel") return;
+          }
           const w = toWorld(e.clientX, e.clientY);
           const obj = objectAt(objectsRef.current, w.x, w.y);
           walkTo(obj, obj ? obj.spot : w);
@@ -1084,6 +1266,9 @@ export function FarmWorld({
           } else if ((k === "+" || k === "=" || k === "-") && !inBarn) {
             e.preventDefault();
             zoomBy(k === "-" ? -1 : 1);
+          } else if (k === "Escape" && fishing && fishing.phase !== "hooked" && fishing.phase !== "reel") {
+            e.preventDefault();
+            onFishStop?.();
           } else if (k === "Escape" && sceneRef.current === "barn") {
             e.preventDefault();
             moveTo("farm");
@@ -1097,10 +1282,11 @@ export function FarmWorld({
         {hud}
       </div>
       <div className="pointer-events-none absolute inset-x-2 z-20 flex flex-col items-center gap-1.5" style={{ top: hudH + 16 }}>
+        {overlay}
         {toasts}
       </div>
-      {/* zoom in and out (also the mouse wheel and + / −) */}
-      {!inBarn && (
+      {/* zoom in and out (also the mouse wheel and + / −); out of the way while fishing */}
+      {!inBarn && !fishing && (
         <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
           <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
             <Plus className="size-5" aria-hidden />
@@ -1113,7 +1299,7 @@ export function FarmWorld({
       {/* what is in reach, or what to do next: the same action as E, as a button */}
       <div ref={barRef} className="absolute inset-x-2 bottom-2 z-10">
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
-        {hint && !inBarn && !same(near, hint.target) && (
+        {hint && !inBarn && !fishing && !same(near, hint.target) && (
           <div className="mb-1.5 flex justify-center">
             <button
               type="button"

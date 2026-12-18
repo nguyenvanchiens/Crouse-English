@@ -137,7 +137,13 @@ export function rollFish(rng: Rng): Fish {
   return FISH[0];
 }
 
-/** Lands a fish: counted, with its XP. */
-export function landFish(f: FarmState, fish: Fish): FarmState {
-  return { ...f, xp: f.xp + fish.xp, fish: { ...f.fish, [fish.id]: (f.fish[fish.id] ?? 0) + 1 } };
+/** Lands a fish: counted, with its XP, and kept as the record when it is the biggest of its kind yet. */
+export function landFish(f: FarmState, fish: Fish, size?: number): FarmState {
+  const best = f.fishBest[fish.id] ?? 0;
+  return {
+    ...f,
+    xp: f.xp + fish.xp,
+    fish: { ...f.fish, [fish.id]: (f.fish[fish.id] ?? 0) + 1 },
+    fishBest: size && size > best ? { ...f.fishBest, [fish.id]: size } : f.fishBest,
+  };
 }

@@ -168,19 +168,21 @@ export interface Fish {
   weight: number;
   /** farm XP for landing one */
   xp: number;
+  /** how big one comes, smallest and biggest, in centimetres */
+  cm: [number, number];
 }
 
 export const FISH: Fish[] = [
-  { id: "carp", en: "carp", vi: "cá chép", emoji: "🐟", weight: 30, xp: 1 },
-  { id: "catfish", en: "catfish", vi: "cá trê", emoji: "🐟", weight: 22, xp: 1 },
-  { id: "shrimp", en: "shrimp", vi: "con tôm", emoji: "🦐", weight: 20, xp: 1 },
-  { id: "boot", en: "old boot", vi: "chiếc ủng cũ", emoji: "👢", weight: 10, xp: 1 },
-  { id: "crab", en: "crab", vi: "con cua", emoji: "🦀", weight: 12, xp: 2 },
-  { id: "trout", en: "trout", vi: "cá hồi suối", emoji: "🐟", weight: 10, xp: 2 },
-  { id: "eel", en: "eel", vi: "con lươn", emoji: "🐍", weight: 8, xp: 2 },
-  { id: "goldfish", en: "goldfish", vi: "cá vàng", emoji: "🐠", weight: 5, xp: 3 },
-  { id: "pufferfish", en: "pufferfish", vi: "cá nóc", emoji: "🐡", weight: 4, xp: 3 },
-  { id: "turtle", en: "turtle", vi: "con rùa", emoji: "🐢", weight: 3, xp: 4 },
+  { id: "carp", en: "carp", vi: "cá chép", emoji: "🐟", weight: 30, xp: 1, cm: [20, 60] },
+  { id: "catfish", en: "catfish", vi: "cá trê", emoji: "🐟", weight: 22, xp: 1, cm: [25, 80] },
+  { id: "shrimp", en: "shrimp", vi: "con tôm", emoji: "🦐", weight: 20, xp: 1, cm: [5, 15] },
+  { id: "boot", en: "old boot", vi: "chiếc ủng cũ", emoji: "👢", weight: 10, xp: 1, cm: [24, 32] },
+  { id: "crab", en: "crab", vi: "con cua", emoji: "🦀", weight: 12, xp: 2, cm: [8, 20] },
+  { id: "trout", en: "trout", vi: "cá hồi suối", emoji: "🐟", weight: 10, xp: 2, cm: [20, 50] },
+  { id: "eel", en: "eel", vi: "con lươn", emoji: "🐍", weight: 8, xp: 2, cm: [40, 100] },
+  { id: "goldfish", en: "goldfish", vi: "cá vàng", emoji: "🐠", weight: 5, xp: 3, cm: [5, 16] },
+  { id: "pufferfish", en: "pufferfish", vi: "cá nóc", emoji: "🐡", weight: 4, xp: 3, cm: [10, 30] },
+  { id: "turtle", en: "turtle", vi: "con rùa", emoji: "🐢", weight: 3, xp: 4, cm: [15, 40] },
 ];
 export const fishById = (id: string) => FISH.find((x) => x.id === id);
 

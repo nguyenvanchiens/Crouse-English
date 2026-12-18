@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Gift, Headphones, RotateCcw } from "lucide-react";
+import { Check, Gift, Headphones, RotateCcw, X } from "lucide-react";
 import { FISH, QUEST_CHEST, QUEST_TEXT, fishById, type Fish } from "@/content/farm";
 import type { QuestDay } from "@/lib/farm";
 import { makeCast, rollFish, type Cast } from "@/lib/farm-quests";
+import { FIGHT_MS, type FishTrip } from "@/lib/farm-fishing";
+import { fishSprites } from "./pixel-art";
 import { play } from "@/lib/farm-sfx";
 import { speak } from "@/lib/speech";
 import { SayButton } from "./farm-parts";
@@ -110,7 +112,7 @@ type Phase = { kind: "ready" } | { kind: "wait" } | { kind: "bite"; cast: Cast }
  * A right pick lands a fish, a wrong one lets it go and shows the word that was said. Every kind landed goes
  * into the notebook, so the collection below fills up over the days.
  */
-export function FishingPanel({ pool, caught, onCatch, onMiss }: { pool: { w: string; m: string }[]; caught: Record<string, number>; onCatch: (fish: Fish) => void; onMiss: () => void }) {
+export function FishingPanel({ pool, caught, best = {}, onCatch, onMiss }: { pool: { w: string; m: string }[]; caught: Record<string, number>; best?: Record<string, number>; onCatch: (fish: Fish) => void; onMiss: () => void }) {
   const [phase, setPhase] = useState<Phase>({ kind: "ready" });
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -158,7 +160,11 @@ export function FishingPanel({ pool, caught, onCatch, onMiss }: { pool: { w: str
             </span>
           </>
         )}
-        {phase.kind === "caught" && <span className="card-in absolute bottom-3 left-1/2 -ml-6 text-5xl">{phase.fish.emoji}</span>}
+        {phase.kind === "caught" && (
+          <span className="card-in absolute bottom-3 left-1/2 -translate-x-1/2">
+            <FishIcon id={phase.fish.id} scale={4} />
+          </span>
+        )}
         {phase.kind === "bite" && <span className="absolute right-3 top-2 rounded-full border-2 border-ink bg-sun px-2 text-sm font-extrabold text-ink">Cá cắn câu!</span>}
       </div>
 
@@ -169,7 +175,7 @@ export function FishingPanel({ pool, caught, onCatch, onMiss }: { pool: { w: str
         {phase.kind === "caught" && (
           <div className="space-y-1">
             <p className="text-lg font-extrabold">
-              Câu được {phase.fish.emoji} <span lang="en">{phase.fish.en}</span> · {phase.fish.vi}! +{phase.fish.xp} XP
+              Câu được <span lang="en">{phase.fish.en}</span> · {phase.fish.vi}! +{phase.fish.xp} XP
               {phase.first && <span className="ml-2 rounded-full bg-tangerine px-2 py-0.5 align-middle text-xs text-white">Mới! vào sổ tay</span>}
             </p>
             <p className="flex flex-wrap items-center gap-2 text-ink-soft">
@@ -225,11 +231,9 @@ export function FishingPanel({ pool, caught, onCatch, onMiss }: { pool: { w: str
             const n = caught[x.id] ?? 0;
             const f = fishById(x.id)!;
             return (
-              <li key={x.id} title={n ? `${f.en} · ${f.vi}` : "Chưa câu được"} className={`grid aspect-square place-items-center rounded-xl border-2 border-ink text-2xl ${n ? "bg-card" : "bg-ink/10"}`}>
-                <span aria-hidden className={n ? "" : "opacity-30 grayscale"}>
-                  {n ? f.emoji : "❔"}
-                </span>
-                <span className="sr-only">{n ? `${f.en}, ${f.vi}: ${n} con` : "Chưa câu được"}</span>
+              <li key={x.id} title={n ? `${f.en} · ${f.vi}${best[f.id] ? ` · kỷ lục ${best[f.id]} cm` : ""}` : "Chưa câu được"} className={`grid aspect-square place-items-center rounded-xl border-2 border-ink text-2xl ${n ? "bg-card" : "bg-ink/10"}`}>
+                {n ? <FishIcon id={f.id} scale={2} /> : <span aria-hidden className="opacity-30 grayscale">❔</span>}
+                <span className="sr-only">{n ? `${f.en}, ${f.vi}: ${n} con${best[f.id] ? `, kỷ lục ${best[f.id]} cm` : ""}` : "Chưa câu được"}</span>
                 {n > 0 && <span aria-hidden className="-mt-1 text-[10px] font-bold leading-none tabular-nums">×{n}</span>}
               </li>
             );
@@ -238,4 +242,139 @@ export function FishingPanel({ pool, caught, onCatch, onMiss }: { pool: { w: str
       </div>
     </div>
   );
+}
+
+/** A catch's pixel sprite, scaled up by whole pixels. */
+export function FishIcon({ id, scale = 3 }: { id: string; scale?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const c = ref.current;
+    const img = fishSprites()[id];
+    if (!c || !img) return;
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext("2d")!;
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0);
+    setSize({ w: img.width, h: img.height });
+  }, [id]);
+  return <canvas ref={ref} aria-hidden className="block" style={{ imageRendering: "pixelated", width: size ? size.w * scale : 0, height: size ? size.h * scale : 0 }} />;
+}
+
+/**
+ * The card over the map while a trip to the jetty needs the player: a fish on the line (hear the word and pick
+ * it before the line gives; keys 1 to 4 pick, R hears it again), then what came of it.
+ */
+export function FishCard({ trip, kinds, onPick, onAgain, onClose }: { trip: FishTrip; kinds: number; onPick: (word: string) => void; onAgain: () => void; onClose: () => void }) {
+  const line = useRef<HTMLDivElement>(null);
+  const hooked = trip.phase === "hooked" && trip.cast;
+  // the line's strength running out, from where it stands now
+  useEffect(() => {
+    const el = line.current;
+    if (!el || trip.phase !== "hooked" || !trip.ends) return;
+    const left = Math.max(0, trip.ends - performance.now());
+    const a = el.animate([{ transform: `scaleX(${left / FIGHT_MS})` }, { transform: "scaleX(0)" }], { duration: left, fill: "forwards" });
+    return () => a.cancel();
+  }, [trip.phase, trip.ends]);
+  useEffect(() => {
+    if (!hooked) return;
+    const opts = trip.cast!.options;
+    const word = trip.cast!.word;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= opts.length) {
+        e.preventDefault();
+        onPick(opts[n - 1]);
+      } else if (e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        speak(word);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [hooked, trip.cast, onPick]);
+
+  if (trip.phase === "hooked" && trip.cast) {
+    const c = trip.cast;
+    return (
+      <section aria-label="Cá cắn câu: nghe và chọn đúng từ" className="card-in pointer-events-auto w-full max-w-md rounded-2xl border-[2.5px] border-ink bg-card p-3 shadow-[0_4px_0_0_var(--color-ink)]">
+        <div className="flex items-center gap-2">
+          <p className="flex-1 font-display text-lg font-bold leading-tight">🐟 Cá đang giãy! Nghe rồi chọn đúng từ</p>
+          <button type="button" onClick={() => speak(c.word)} className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold" title="Nghe lại (R)">
+            <Headphones className="size-4" aria-hidden /> Nghe lại
+          </button>
+        </div>
+        <div className="mt-2 h-3 overflow-hidden rounded-full border-2 border-ink bg-ink/10" aria-hidden>
+          <div ref={line} className="h-full origin-left bg-[linear-gradient(90deg,#e0453a,#ffd23f_40%,#3fae5c)]" />
+        </div>
+        <p className="mt-1 text-xs font-semibold text-ink-soft">Chọn càng nhanh cá càng to. Dây đứt khi thanh cạn.</p>
+        <ul className="mt-2 grid grid-cols-2 gap-2">
+          {c.options.map((o, k) => (
+            <li key={o}>
+              <button type="button" lang="en" onClick={() => onPick(o)} className="flex min-h-12 w-full items-center gap-2 rounded-xl border-2 border-ink bg-card px-2.5 py-1.5 text-left text-base font-bold hover:bg-sun-soft sm:text-lg">
+                <kbd className="hidden size-6 shrink-0 place-items-center rounded-md border-2 border-ink/30 text-xs sm:grid" aria-hidden>
+                  {k + 1}
+                </kbd>
+                <span className="min-w-0 break-words">{o}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
+  if ((trip.phase === "show" && trip.fish) || trip.phase === "lost") {
+    const c = trip.cast;
+    return (
+      <section aria-label={trip.phase === "show" ? "Câu được cá" : "Cá sổng mất"} className="card-in pointer-events-auto relative w-full max-w-md rounded-2xl border-[2.5px] border-ink bg-card p-3 pr-11 shadow-[0_4px_0_0_var(--color-ink)]">
+        <button type="button" onClick={onClose} aria-label="Đóng" className="absolute right-2 top-2 grid size-8 place-items-center rounded-full border-2 border-ink/30 hover:bg-sun-soft">
+          <X className="size-4" aria-hidden />
+        </button>
+        {trip.phase === "show" && trip.fish ? (
+          <div className="flex items-center gap-3">
+            <div className="grid size-20 shrink-0 place-items-center rounded-xl border-2 border-ink bg-[#bfe6ff]">
+              <FishIcon id={trip.fish.id} scale={4} />
+            </div>
+            <div className="min-w-0">
+              <p className="font-display text-lg font-bold leading-tight">
+                <span lang="en">{trip.fish.en}</span> · {trip.fish.vi}
+              </p>
+              <p className="text-sm font-bold">
+                {trip.size} cm · +{trip.fish.xp} XP
+              </p>
+              <p className="mt-1 flex flex-wrap gap-1">
+                {trip.first && <span className="rounded-full bg-tangerine px-2 py-0.5 text-xs font-bold text-white">Loài mới! · {kinds} loài</span>}
+                {trip.record && <span className="rounded-full bg-sun px-2 py-0.5 text-xs font-bold">🏆 Kỷ lục mới!</span>}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <p className="font-display text-lg font-bold">💨 Cá sổng mất rồi!</p>
+            <p className="text-sm">
+              {trip.why === "slow" ? "Phao chìm mà chưa giật cần kịp. Lần sau thấy phao chìm thì bấm ngay nhé." : trip.why === "time" ? "Để lâu quá nên dây đứt." : null}
+              {trip.why === "wrong" && trip.picked && (
+                <>
+                  Bạn chọn <span lang="en" className="font-bold">{trip.picked}</span>, nhưng từ được đọc là:
+                </>
+              )}
+            </p>
+          </div>
+        )}
+        {c && (
+          <p className="mt-2 flex flex-wrap items-center gap-2 rounded-xl bg-ink/5 px-2 py-1 text-sm">
+            {trip.phase === "show" ? "Từ vừa nghe:" : trip.why === "time" ? "Từ được đọc là:" : null}
+            <strong lang="en" className="text-base">{c.word}</strong> · {c.meaning}
+            <SayButton text={c.word} label={`Nghe lại ${c.word}`} />
+          </p>
+        )}
+        <button type="button" onClick={onAgain} className="btn btn-primary mt-2 min-h-10 w-full py-1.5 text-sm">
+          🎣 Thả câu tiếp <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
+        </button>
+      </section>
+    );
+  }
+  return null;
 }

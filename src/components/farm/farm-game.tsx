@@ -73,7 +73,8 @@ import {
 import { makeEarnRound, type EarnQuestion } from "@/lib/farm-earn";
 import { emitFx, type FxEvent } from "@/lib/farm-fx";
 import { nextStep } from "@/lib/farm-hint";
-import { chestReady, claimQuest, landFish, liveStreak, openChest, questTick, withQuests } from "@/lib/farm-quests";
+import { chestReady, claimQuest, landFish, liveStreak, makeCast, openChest, questTick, rollFish, withQuests } from "@/lib/farm-quests";
+import { CAST_MS, FIGHT_MS, HOOK_MS, REEL_MS, fishSize, planCast, type FishTrip } from "@/lib/farm-fishing";
 import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
 import { SHELF_ITEMS, type Target } from "@/lib/farm-world";
@@ -85,7 +86,7 @@ import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
-import { FishingPanel, QuestPanel } from "./farm-fun";
+import { FishCard, FishingPanel, QuestPanel } from "./farm-fun";
 import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmerPreview, FarmWorld, type TargetInfo } from "./farm-world";
@@ -528,12 +529,99 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   };
 
   /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
-  const catchFish = (fish: Fish) => {
-    change((f) => landFish(f, fish));
+  const landCatch = (fish: Fish, size?: number) => {
+    change((f) => landFish(f, fish, size));
     const said = learn([`fish:${fish.id}`]);
     if (said) toast(said);
-    fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
     tick("fish");
+  };
+  const catchFish = (fish: Fish) => {
+    landCatch(fish);
+    fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
+  };
+
+  /* ---- a trip to the jetty on the map: cast, wait, strike, then the word lands the fish */
+  const [trip, setTrip] = useState<FishTrip | null>(null);
+  const tripRef = useRef<FishTrip | null>(null);
+  const tripTimers = useRef<number[]>([]);
+  const tripId = useRef(0);
+  useEffect(() => () => tripTimers.current.forEach((k) => window.clearTimeout(k)), []);
+  const putTrip = (next: FishTrip | null) => {
+    tripRef.current = next;
+    setTrip(next);
+  };
+  const later = (ms: number, f: () => void) => {
+    tripTimers.current.push(window.setTimeout(f, ms));
+  };
+  /** whether the trip is still the one a timer was set for (and in the phase it expects) */
+  const still = (id: number, phase?: FishTrip["phase"]) => tripRef.current?.id === id && (!phase || tripRef.current.phase === phase);
+  const stopTrip = () => {
+    tripTimers.current.forEach((k) => window.clearTimeout(k));
+    tripTimers.current = [];
+    if (tripRef.current) putTrip(null);
+  };
+  const startCast = () => {
+    if (!makeCast(pool, rand)) return toast("Cần thêm từ để câu cá: học thêm vài từ trước nhé.");
+    stopTrip();
+    const id = ++tripId.current;
+    const t0 = performance.now();
+    const plan = planCast(rand, t0);
+    putTrip({ id, phase: "cast", since: t0, ...plan });
+    play("tap");
+    later(CAST_MS, () => {
+      if (!still(id, "cast")) return;
+      play("splash");
+      putTrip({ ...tripRef.current!, phase: "wait", since: performance.now() });
+    });
+    later(plan.biteAt - t0, () => {
+      if (!still(id, "wait")) return;
+      play("bite");
+      putTrip({ ...tripRef.current!, phase: "bite", since: performance.now() });
+    });
+    later(plan.biteAt - t0 + HOOK_MS, () => {
+      if (!still(id, "bite")) return;
+      putTrip({ ...tripRef.current!, phase: "lost", why: "slow", since: performance.now() });
+    });
+  };
+  /** the float went under and the player struck: the fish is on, and the word is said */
+  const strike = () => {
+    const tr = tripRef.current;
+    if (!tr || tr.phase !== "bite") return;
+    const c = makeCast(pool, rand);
+    if (!c) return stopTrip();
+    const t0 = performance.now();
+    putTrip({ ...tr, phase: "hooked", since: t0, cast: c, ends: t0 + FIGHT_MS });
+    play("pop");
+    speak(c.word);
+    later(FIGHT_MS, () => {
+      if (!still(tr.id, "hooked")) return;
+      play("wrong");
+      speak(c.word);
+      putTrip({ ...tripRef.current!, phase: "lost", why: "time", since: performance.now() });
+      fx({ kind: "miss", at: { kind: "lake", i: 0 } });
+    });
+  };
+  const pickWord = (o: string) => {
+    const tr = tripRef.current;
+    if (!tr || tr.phase !== "hooked" || !tr.cast) return;
+    const t0 = performance.now();
+    if (o.toLowerCase() === tr.cast.word.toLowerCase()) {
+      const fish = rollFish(rand);
+      const size = fishSize(fish, ((tr.ends ?? t0) - t0) / FIGHT_MS, rand);
+      const best = farm.fishBest[fish.id] ?? 0;
+      putTrip({ ...tr, phase: "reel", since: t0, fish, size, record: best > 0 && size > best, first: !farm.fish[fish.id] });
+      play("right");
+      landCatch(fish, size);
+      later(REEL_MS, () => {
+        fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
+        if (still(tr.id, "reel")) putTrip({ ...tripRef.current!, phase: "show", since: performance.now() });
+      });
+    } else {
+      play("wrong");
+      speak(tr.cast.word);
+      putTrip({ ...tr, phase: "lost", why: "wrong", picked: o, since: t0 });
+      fx({ kind: "miss", at: { kind: "lake", i: 0 } });
+    }
   };
 
   const claim = (i: number) => {
@@ -561,7 +649,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "home") setDialog({ kind: "look" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "npc") startTalk(t.i);
-    else if (t.kind === "lake") setDialog({ kind: "fish" });
+    else if (t.kind === "lake") {
+      // on the map: cast, or strike when the float goes under
+      const tr = tripRef.current;
+      if (!tr || tr.phase === "show" || tr.phase === "lost") startCast();
+      else if (tr.phase === "bite") strike();
+    }
     else if (t.kind === "land" || t.kind === "pens") {
       setTab("land");
       setDialog({ kind: "shop" });
@@ -624,7 +717,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       };
     }
     if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
-    if (t.kind === "lake") return { title: "🎣 Cầu câu cá: nghe từ tiếng Anh để câu cá", action: "Câu cá" };
+    if (t.kind === "lake") {
+      const p = trip?.phase;
+      if (p === "cast" || p === "wait") return { title: "🎣 Chờ cá cắn câu… để mắt tới cái phao (đi chỗ khác là thu cần)", action: null };
+      if (p === "bite") return { title: "❗ Phao chìm rồi! Giật cần ngay!", action: "Giật cần!" };
+      if (p === "hooked") return { title: "🐟 Cá đang giãy: nghe và chọn đúng từ", action: null };
+      if (p === "reel") return { title: "🎉 Kéo lên nào…", action: null };
+      if (p === "show" && trip?.fish) return { title: `🎉 Câu được ${trip.fish.en} · ${trip.fish.vi} · ${trip.size} cm`, action: "Thả câu tiếp" };
+      if (p === "lost") return { title: "💨 Cá sổng mất rồi", action: "Thả câu lại" };
+      return { title: "🎣 Cầu câu cá: thả câu, chờ phao chìm thì giật cần, rồi nghe từ để kéo cá lên", action: "Thả câu" };
+    }
     if (t.kind === "land") {
       const price = nextPlotPrice(farm) ?? 0;
       return { title: `🪧 Đất đang bán: 3 ô đất · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem đất" };
@@ -701,7 +803,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <button type="button" aria-pressed={mode === "world"} aria-label="Bản đồ 2D" onClick={() => setMode("world")} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
             <MapIcon className="size-4" aria-hidden /> <span className="hidden sm:inline">Bản đồ 2D</span>
           </button>
-          <button type="button" aria-pressed={mode === "grid"} aria-label="Dạng ô" onClick={() => setMode("grid")} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
+          <button type="button" aria-pressed={mode === "grid"} aria-label="Dạng ô" onClick={() => {
+            stopTrip();
+            setMode("grid");
+          }} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
             <LayoutGrid className="size-4" aria-hidden /> <span className="hidden sm:inline">Dạng ô</span>
           </button>
         </div>
@@ -720,6 +825,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 hint={hint}
                 hud={hud}
                 toasts={toastList}
+                fishing={trip}
+                onFishStop={stopTrip}
+                overlay={trip && <FishCard trip={trip} kinds={Object.keys(farm.fish).length} onPick={pickWord} onAgain={startCast} onClose={stopTrip} />}
                 onNear={(t) => {
                   const said = t && learn([`place:${t.kind}`]);
                   if (said) toast(said);
@@ -980,7 +1088,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
       {/* fishing at the lake */}
       <Modal open={dialog?.kind === "fish"} onClose={() => setDialog(null)} title="🎣 Câu cá bằng tai">
-        <FishingPanel pool={pool} caught={farm.fish} onCatch={catchFish} onMiss={() => fx({ kind: "miss", at: { kind: "lake", i: 0 } })} />
+        <FishingPanel pool={pool} caught={farm.fish} best={farm.fishBest} onCatch={catchFish} onMiss={() => fx({ kind: "miss", at: { kind: "lake", i: 0 } })} />
       </Modal>
 
       {/* the notebook */}

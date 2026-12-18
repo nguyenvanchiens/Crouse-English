@@ -87,6 +87,8 @@ export interface FarmState {
   streak: { day: string; n: number };
   /** fish landed, by kind */
   fish: Record<string, number>;
+  /** the biggest of each kind landed, in centimetres */
+  fishBest: Record<string, number>;
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -109,6 +111,7 @@ export function emptyFarm(): FarmState {
     quests: null,
     streak: { day: "", n: 0 },
     fish: {},
+    fishBest: {},
   };
 }
 
@@ -445,6 +448,7 @@ export function parseFarm(raw: string | null): FarmState {
     quests: parseQuests(v.quests),
     streak: isRecord(v.streak) && typeof v.streak.day === "string" ? { day: v.streak.day, n: nonNeg(v.streak.n) } : { day: "", n: 0 },
     fish: isRecord(v.fish) ? Object.fromEntries(Object.entries(v.fish).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
+    fishBest: isRecord(v.fishBest) ? Object.fromEntries(Object.entries(v.fishBest).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }
