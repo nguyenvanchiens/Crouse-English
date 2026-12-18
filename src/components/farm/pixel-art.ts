@@ -74,8 +74,8 @@ export const ICON_ART: Record<string, string[]> = {
   ready: ["....g", "...g.", "g.g..", ".g..."],
   heart: [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."],
   // a villager's question for the learner, and a villager resting at home
-  ask: [".eee.", "e...e", "...e.", "..e..", ".....", "..e.."],
-  sleep: ["eeee.", "..e..", ".e...", "eeee."],
+  ask: [".uuu.", "u...u", "...u.", "..u..", ".....", "..u.."],
+  sleep: ["BBB....", "..B....", ".B..BB.", "BBB..B.", "....BB."],
 };
 
 /* ---- decorations */

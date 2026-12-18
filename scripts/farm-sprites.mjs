@@ -15,6 +15,9 @@
  * ground staked out for one, the lake with its jetty, and the trees, bushes, rocks, flowers, signs, hay and
  * scarecrow; where each sits goes in LAND, [x, y, w, h, ax, ay] with (ax, ay) the point it stands on.
  *
+ * The village (village-houses, village-lot): three cottages, one for each villager, and the staked-out lot
+ * waiting for the next; in LAND (cottage, lot).
+ *
  * The barn's inside: barn-room.webp (the room, at two pixels a map pixel, the generator's mark painted out),
  * its wall shelf and floor crate in LAND (shelf), and the egg, wool, milk and honey as 12 × 12 icons (goods.png).
  *
@@ -269,6 +272,24 @@ async function landSheet() {
       shelf.push(item(await cutOut(img, b, w, (b.h * w) / b.w, 24), 0, 0));
     }
     rows.push(["shelf", shelf]);
+  }
+  // the village: three cottages (58 map pixels across, standing on the middle of their foot) and the lot
+  // waiting for one (56 across)
+  {
+    const img = await load(`${SRC}/village-houses.png`, { strict: true });
+    const boxes = grid(blobs(img, 30, 5000))[0];
+    report("village-houses", [boxes]);
+    const cottage = [];
+    for (const b of boxes.slice(0, 3)) {
+      const w = 116;
+      const s = await cutOut(img, b, w, (b.h * w) / b.w, 32);
+      cottage.push(item(s, s.w / 2, s.h));
+    }
+    rows.push(["cottage", cottage]);
+    const lotImg = await load(`${SRC}/village-lot.png`, { strict: true });
+    const lb = blobs(lotImg, 30, 5000).sort((p, q) => q.n - p.n)[0];
+    const w = 112;
+    rows.push(["lot", [item(await cutOut(lotImg, lb, w, (lb.h * w) / lb.w, 24), 0, 0)]]);
   }
   // in rows on one sheet
   let y = 0;

@@ -1138,10 +1138,18 @@ export function FarmWorld({
       // the next house lot, staked out with its price
       const houseLot = HOUSE_LOTS[f.village.length];
       if (houseLot) {
-        drawLot(ctx, houseLot);
         const price = HOUSES[f.village.length].price;
-        if (land) drawPriceSign(ctx, land, { ...houseLot, y: houseLot.y + 6 }, price);
-        else drawForSale(ctx, houseLot, price);
+        if (land) {
+          // the drawn lot, its foot on the lot's, with the price on a sign in its middle
+          const lot = land.lot[0];
+          const top = houseLot.y + houseLot.h + 2 - lot.h;
+          const left = Math.round(houseLot.x + houseLot.w / 2 - lot.w / 2);
+          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
+          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, price);
+        } else {
+          drawLot(ctx, houseLot);
+          drawForSale(ctx, houseLot, price);
+        }
       }
 
       const bob = Math.round(Math.sin(t / 220) * 1.5);
@@ -1314,7 +1322,12 @@ export function FarmWorld({
       f.village.forEach((job, i) => {
         const r = HOUSE_LOTS[i];
         const who = VILLAGERS[i];
-        items.push({ y: r.y + r.h, draw: () => drawCottage(ctx, r, who.roof[0], who.roof[1]) });
+        // the drawn cottage in the villager's colour, its foot just below the lot (the step and the grass round it)
+        const drawn = land?.cottage[i];
+        items.push({
+          y: r.y + r.h,
+          draw: () => (drawn ? putScenic(ctx, { ...drawn, shadow: 0 }, r.x + r.w / 2, r.y + r.h + 3) : drawCottage(ctx, r, who.roof[0], who.roof[1])),
+        });
         const v = people.get(i);
         if (!v) return;
         const key = lookKey(who.look);

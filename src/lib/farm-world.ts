@@ -123,7 +123,7 @@ export const ORCHARD_LANE = { x: ORCHARD.x + 130, w: 12 };
  * The village: a row of house lots by the road west of the farm, built one after another; each house's villager
  * comes out of its door to work and goes back to it when there is nothing to do.
  */
-export const HOUSE_LOTS: Rect[] = [196, 120, 44].map((x) => ({ x, y: ROAD.y0 - 52, w: 52, h: 44 }));
+export const HOUSE_LOTS: Rect[] = [194, 116, 38].map((x) => ({ x, y: ROAD.y0 - 60, w: 56, h: 52 }));
 /** the cleared ground round the village, where no wild tree grows */
 const VILLAGE: Rect = { x: 24, y: ROAD.y0 - 112, w: 252, h: 112 };
 /** where a villager stands at home: on the path before their door */
@@ -320,8 +320,8 @@ export const atRoomDoor = (x: number, y: number) => y >= ROOM.h - 3 && x >= ROOM
 /** where the farmer comes out of the barn: in front of its door */
 export const BARN_DOOR_OUT = front(BARN);
 
-/** what of a village house the farmer bumps into: its walls (the roof can overlap them) */
-export const houseBase = (r: Rect): Rect => ({ x: r.x + 3, y: r.y + 22, w: r.w - 6, h: r.h - 22 });
+/** what of a village house the farmer bumps into: its walls (the roof and the step can overlap them) */
+export const houseBase = (r: Rect): Rect => ({ x: r.x + 6, y: r.y + 28, w: r.w - 12, h: 20 });
 
 /** What the farmer cannot walk through: the lower part of each building (the roof can overlap them), with the
  * village houses built so far. */
