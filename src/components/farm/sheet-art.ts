@@ -10,7 +10,7 @@ import { LAND, SHEETS } from "./farm-sheets";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -57,6 +57,10 @@ export interface SheetArt {
   /** the farmer in the sheet's own colours: per facing, standing then four walking frames */
   farmer: Frames;
   land: Land;
+  /** the egg, wool, milk and honey in 12×12, like the crops' icons */
+  goods: Record<string, HTMLCanvasElement>;
+  /** the barn's room, at two pixels a map pixel */
+  barnRoom: HTMLImageElement;
 }
 
 /**
@@ -103,7 +107,7 @@ function loadImage(name: FileName): Promise<HTMLImageElement> {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = reject;
-    img.src = `/farm/${name}.png`;
+    img.src = `/farm/${name}.${name === "barn-room" ? "webp" : "png"}`;
   });
 }
 
@@ -166,7 +170,20 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
       list.map(([x, y, w, h, ax, ay]) => ({ img: half(cut(img.land, x, y, w, h)), w: w / 2, h: h / 2, ax: ax / 2, ay: ay / 2 })),
     ]),
   ) as Land;
-  return { plants, icons, animals: beasts, home: half(img.home), barn: half(img.barn), shop: half(img.shop), board: half(img.board), farmer: frames, land };
+  const goods = Object.fromEntries(SHEETS.goods.ids.map((id, r) => [id, cut(img.goods, 0, r * SHEETS.goods.icon, SHEETS.goods.icon, SHEETS.goods.icon)]));
+  return {
+    plants,
+    icons,
+    animals: beasts,
+    home: half(img.home),
+    barn: half(img.barn),
+    shop: half(img.shop),
+    board: half(img.board),
+    farmer: frames,
+    land,
+    goods,
+    barnRoom: half(img["barn-room"]),
+  };
 }
 
 /* ---- the farmer in any look */

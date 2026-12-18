@@ -52,8 +52,8 @@ describe("inside the barn", () => {
   it("walks from the door up the aisle to the back wall, and out through the door", () => {
     let p = { ...ROOM_START };
     for (let k = 0; k < 60; k++) p = moveFeet(p.x, p.y, 0, -2, walls, ROOM);
-    expect(p.y).toBeLessThan(60); // past the racks, stopped by the back wall
-    expect(p.y).toBeGreaterThanOrEqual(46);
+    expect(p.y).toBeLessThan(70); // up the aisle between the crates, stopped by the back wall
+    expect(p.y).toBeGreaterThanOrEqual(60);
     for (let k = 0; k < 60; k++) p = moveFeet(p.x, p.y, 0, 2, walls, ROOM);
     expect(atRoomDoor(p.x, p.y)).toBe(true);
     expect(atRoomDoor(20, ROOM.h - 1)).toBe(false); // the wall beside the door is not a way out
@@ -79,11 +79,11 @@ describe("inside the barn", () => {
   });
 
   it("walks straight when nothing is in the way, and to the nearest open spot when the goal is a wall", () => {
-    expect(findPath({ x: 104, y: 120 }, { x: 104, y: 60 }, walls, ROOM)).toEqual([{ x: 104, y: 60 }]);
-    const way = findPath(ROOM_START, { x: 40, y: 90 }, walls, ROOM)!; // inside the left rack
+    expect(findPath({ x: 104, y: 120 }, { x: 104, y: 66 }, walls, ROOM)).toEqual([{ x: 104, y: 66 }]);
+    const way = findPath(ROOM_START, { x: 60, y: 88 }, walls, ROOM)!; // inside the left crate
     const end = way[way.length - 1];
     expect(hits(end.x, end.y)).toBe(false);
-    expect(Math.hypot(end.x - 40, end.y - 90)).toBeLessThan(16);
+    expect(Math.hypot(end.x - 60, end.y - 88)).toBeLessThan(16);
   });
 
   it("comes out in front of the barn, on open ground", () => {

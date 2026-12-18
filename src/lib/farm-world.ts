@@ -16,6 +16,8 @@ export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
+  /** what a tap or the highlight takes it to be, when not the same as what the farmer reaches (rect) */
+  hit?: Rect;
   /** where the farmer stands to use it */
   spot: { x: number; y: number };
 }
@@ -167,34 +169,56 @@ export function worldObjects(f: FarmState): WorldObject[] {
 /* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */
 
 export const ROOM = { w: 208, h: 144 };
-/** every good has its own place on a shelf, in the order of ITEMS: six on the back wall, six on two racks */
+/**
+ * every good has its own place, in the order of ITEMS: six on two shelves on the back wall (one each side of
+ * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door
+ */
 export const SHELF_ITEMS = Object.keys(ITEMS);
-const SHELF_X = [10, 36, 62, 122, 148, 174];
-export const ROOM_DOOR: Rect = { x: 88, y: ROOM.h - 10, w: 32, h: 10 };
+/** the shelves on the wall and the crates on the floor, as drawn (their top left, in the room) */
+export const WALL_SHELVES = [{ x: 16, y: 31 }, { x: 146, y: 31 }];
+export const CRATES = [{ x: 42, y: 70 }, { x: 112, y: 70 }];
+export const ROOM_DOOR: Rect = { x: 86, y: ROOM.h - 10, w: 36, h: 10 };
 /** where the farmer stands on coming in */
 export const ROOM_START = { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 14 };
+/** the floor starts at the foot of the back wall */
+const FLOOR_Y = 60;
 
+/** a good's place, for reaching and tapping it: over its slot on the shelf or in the crate */
 export function shelfRect(i: number): Rect {
-  const x = SHELF_X[i % 6];
-  return i < 6 ? { x, y: 16, w: 24, h: 28 } : { x, y: 66, w: 24, h: 30 };
+  if (i < 6) {
+    const s = WALL_SHELVES[Math.floor(i / 3)];
+    // down to the floor below it, so standing there reaches it
+    return { x: s.x + 1 + (i % 3) * 15, y: s.y - 13, w: 14, h: FLOOR_Y + 6 - (s.y - 13) };
+  }
+  const c = CRATES[Math.floor((i - 6) / 3)];
+  return { x: c.x + ((i - 6) % 3) * 18, y: c.y - 6, w: 18, h: 30 };
 }
+/** a crate's good is reached from in front of the crate only: its front edge */
+const reachOf = (i: number, r: Rect): Rect => (i < 6 ? r : { ...r, y: r.y + r.h - 6, h: 6 });
 
 export function roomObjects(): WorldObject[] {
   return [
     ...SHELF_ITEMS.map((_, i) => {
       const r = shelfRect(i);
-      return { kind: "shelf" as const, i, rect: r, spot: { x: r.x + r.w / 2, y: i < 6 ? 54 : 106 } };
+      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : 100 } };
     }),
     { kind: "door", i: 0, rect: ROOM_DOOR, spot: { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 1 } },
   ];
 }
 
-/** the back wall and the two racks, with an aisle between the racks down to the door */
+/** the back wall and the side walls, the crates, the hay and barrel in the corners, and the doorway's sides */
 export function roomWalls(): Rect[] {
   return [
-    { x: 0, y: 0, w: ROOM.w, h: 46 },
-    { x: 10, y: 84, w: 76, h: 12 },
-    { x: 122, y: 84, w: 76, h: 12 },
+    { x: 0, y: 0, w: ROOM.w, h: FLOOR_Y },
+    { x: 0, y: 0, w: 10, h: ROOM.h },
+    { x: ROOM.w - 10, y: 0, w: 10, h: ROOM.h },
+    // from behind, a crate's back edge: too far to reach over it
+    ...CRATES.map((c) => ({ x: c.x, y: c.y + 10, w: 54, h: 13 })),
+    { x: 0, y: 82, w: 42, h: 42 },
+    { x: 170, y: 104, w: 38, h: 34 },
+    { x: 188, y: 88, w: 12, h: 12 },
+    { x: 74, y: 101, w: 10, h: ROOM.h - 101 },
+    { x: 124, y: 101, w: 10, h: ROOM.h - 101 },
   ];
 }
 
@@ -369,7 +393,7 @@ export function nearest(objects: WorldObject[], x: number, y: number, reach = 18
 export function objectAt(objects: WorldObject[], x: number, y: number): WorldObject | null {
   // later objects (plots, pens) sit on top of the ground, buildings first
   for (let k = objects.length - 1; k >= 0; k--) {
-    const r = objects[k].rect;
+    const r = objects[k].hit ?? objects[k].rect;
     if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) return objects[k];
   }
   return null;

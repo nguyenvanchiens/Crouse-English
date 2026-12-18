@@ -15,9 +15,13 @@
  * ground staked out for one, the lake with its jetty, and the trees, bushes, rocks, flowers, signs, hay and
  * scarecrow; where each sits goes in LAND, [x, y, w, h, ax, ay] with (ax, ay) the point it stands on.
  *
+ * The barn's inside: barn-room.webp (the room, at two pixels a map pixel, the generator's mark painted out),
+ * its wall shelf and floor crate in LAND (shelf), and the egg, wool, milk and honey as 12 × 12 icons (goods.png).
+ *
  * The sprites are made at twice the map's resolution: the game draws each sprite pixel as half a map pixel,
  * on whole screen pixels, so the characters keep their faces.
  */
+import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { blobs, blobsOf, finish, grid, load, outline, paste, prepare as prep, quantize, report, save as put, sheet, shrink, sized } from "./sprite-kit.mjs";
 
@@ -254,6 +258,18 @@ async function landSheet() {
     }
     rows.push(...byName);
   }
+  // the barn's wall shelf (46 map pixels long) and floor crate (54)
+  {
+    const img = await load(`${SRC}/barn-shelves.png`, { strict: true });
+    const boxes = grid(blobs(img, 30, 5000))[0];
+    report("barn-shelves", [boxes]);
+    const shelf = [];
+    for (const [k, w] of [92, 108].entries()) {
+      const b = boxes[k];
+      shelf.push(item(await cutOut(img, b, w, (b.h * w) / b.w, 24), 0, 0));
+    }
+    rows.push(["shelf", shelf]);
+  }
   // in rows on one sheet
   let y = 0;
   let width = 0;
@@ -277,6 +293,68 @@ async function landSheet() {
   console.log("land", `${width}x${y}`, Object.entries(land).map(([k, v]) => `${k}:${v.map((r) => `${r[2]}x${r[3]}`).join(",")}`).join(" "));
 }
 
+/** the barn's room, 208 × 144 map pixels at two pixels each: the picture fitted to the room's height, its sides trimmed */
+async function barnRoom() {
+  const src = `${SRC}/barn-room.webp`;
+  const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  // the generator's mark, bottom right over the hay: its pale, grey pixels filled in from round them
+  const box = { x0: 1590, y0: 1150, x1: 1865, y1: 1218 };
+  const mark = new Uint8Array(w * info.height);
+  for (let y = box.y0; y <= box.y1; y++)
+    for (let x = box.x0; x <= box.x1; x++) {
+      const i = (y * w + x) * 3;
+      const mx = Math.max(data[i], data[i + 1], data[i + 2]);
+      const mn = Math.min(data[i], data[i + 1], data[i + 2]);
+      if (mx > 110 && (mx - mn) / mx < 0.42) mark[y * w + x] = 1;
+    }
+  // grow the mark a little, so its soft edge goes too
+  const grown = mark.slice();
+  for (let y = box.y0; y <= box.y1; y++)
+    for (let x = box.x0; x <= box.x1; x++)
+      if (mark[y * w + x]) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) grown[(y + dy) * w + x + dx] = 1;
+  let left = grown.reduce((a, v) => a + v, 0);
+  while (left) {
+    const fill = [];
+    for (let y = box.y0 - 3; y <= box.y1 + 3; y++)
+      for (let x = box.x0 - 3; x <= box.x1 + 3; x++) {
+        const q = y * w + x;
+        if (!grown[q]) continue;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (const o of [q - 1, q + 1, q - w, q + w]) if (!grown[o]) { r += data[o * 3]; g += data[o * 3 + 1]; b += data[o * 3 + 2]; n++; }
+        if (n) fill.push([q, r / n, g / n, b / n]);
+      }
+    for (const [q, r, g, b] of fill) { data[q * 3] = r; data[q * 3 + 1] = g; data[q * 3 + 2] = b; grown[q] = 0; }
+    left -= fill.length;
+    if (!fill.length) break;
+  }
+  const H = 288;
+  const W = Math.round((w * H) / info.height);
+  await sharp(data, { raw: { width: w, height: info.height, channels: 3 } })
+    .resize(W, H, { kernel: "lanczos3" })
+    .extract({ left: Math.round((W - 416) / 2), top: 0, width: 416, height: H })
+    .sharpen({ sigma: 0.6 })
+    .webp({ quality: 90 })
+    .toFile(`${OUT}/barn-room.webp`);
+  console.log("barn-room", `416x${H}`, `(from ${W}, trimmed ${(W - 416) / 2} each side)`);
+}
+
+/** the animals' goods as 12 × 12 icons at the map's own size, like the crops' */
+async function goods() {
+  const img = await load(`${SRC}/barn-goods.png`, { strict: true });
+  const row = grid(blobs(img, 30, 2000))[0].slice(0, 4);
+  report("barn-goods", [row]);
+  const iw = 12;
+  const out = sheet(iw, iw * row.length);
+  for (const [r, b] of row.entries()) {
+    const k = iw / Math.max(b.w, b.h);
+    const s = await shrink(img, b, b.w * k, b.h * k);
+    paste(out, s, Math.round((iw - s.w) / 2), r * iw + iw - s.h);
+  }
+  await save(await finish(out, 24), "goods");
+  sizes.goods = { icon: iw, ids: ["egg", "wool", "milk", "honey"] };
+}
+
 mkdirSync(OUT, { recursive: true });
 await farmer();
 await crops();
@@ -286,7 +364,11 @@ await building("barn", 140);
 await building("shop", 132);
 await building("board", 76);
 await mascot();
-if (!dry) await landSheet();
+if (!dry) {
+  await landSheet();
+  await barnRoom();
+  await goods();
+}
 if (!dry) {
   writeFileSync(
     "src/components/farm/farm-sheets.ts",

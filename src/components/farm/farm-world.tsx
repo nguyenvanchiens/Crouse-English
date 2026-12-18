@@ -28,7 +28,9 @@ import {
   ROOM_DOOR,
   ROOM_START,
   SCENERY,
+  CRATES,
   SHELF_ITEMS,
+  WALL_SHELVES,
   SHOP,
   SPEED,
   START,
@@ -90,7 +92,7 @@ import {
   type Facing,
   type Sprites,
 } from "./pixel-art";
-import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf, type Land } from "./sheet-art";
+import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf, type Land, type SheetArt } from "./sheet-art";
 
 export interface TargetInfo { title: string; action: string | null }
 
@@ -154,7 +156,7 @@ const lookKey = (l: Look) => `${l.skin}.${l.hair}.${l.shirt}.${l.pants}`;
 /** the code-drawn sprites, with the drawn crop icons once they have loaded */
 function withSheet(base: Sprites): Sprites {
   const sheet = sheetArt();
-  return sheet ? { ...base, crops: { ...base.crops, ...sheet.icons } } : base;
+  return sheet ? { ...base, crops: { ...base.crops, ...sheet.icons, ...sheet.goods }, icons: { ...base.icons, ...sheet.goods } } : base;
 }
 /** where a drawn building sits: centred on its spot (or with its door at doorX), standing on the spot's floor */
 function placeOn(img: { width: number; height: number }, r: { x: number; y: number; w: number; h: number }, dy: number, doorX?: number) {
@@ -176,7 +178,8 @@ let staticCache: StaticArt | null = null;
  * the ground, the lake, the trees and the barn room never change: drawn once, not each time the canvas is set
  * up; again (once) when the drawn land arrives
  */
-function staticArt(land: Land | null): StaticArt {
+function staticArt(sheet: SheetArt | null): StaticArt {
+  const land = sheet?.land ?? null;
   if (staticCache && staticCache.land === land) return staticCache;
   staticCache = {
     land,
@@ -184,10 +187,25 @@ function staticArt(land: Land | null): StaticArt {
     ground: drawGround(WORLD_W, WORLD_H, land),
     lake: land ? null : drawLake(LAKE, JETTY),
     scenery: SCENERY.map((k, i) => ({ ...k, art: sceneryOf(k.kind, i + 1, land) })),
-    room: staticCache?.room ?? drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR),
+    room: sheet ? drawnRoom(sheet) : drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR),
   };
   return staticCache;
 }
+/** the drawn barn room with its wall shelves, at two pixels a map pixel (the crates stand among the walkers) */
+function drawnRoom(sheet: SheetArt): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = ROOM.w * 2;
+  c.height = ROOM.h * 2;
+  const ctx = c.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet.barnRoom, 0, 0, c.width, c.height);
+  const shelf = sheet.land.shelf[0];
+  for (const s of WALL_SHELVES) ctx.drawImage(shelf.img, s.x * 2, s.y * 2);
+  return c;
+}
+/** where the goods stand: on a wall shelf's board, or in a crate behind its front */
+const goodsBase = (i: number) => (i < 6 ? WALL_SHELVES[Math.floor(i / 3)].y + 5 : CRATES[Math.floor((i - 6) / 3)].y + 10);
+
 /** the drawn lake's place: its water over the lake, its jetty on the jetty */
 const POND_AT = { x: LAKE.x - 24, y: LAKE.y - 10 };
 /** the drawn plots are a little bigger than a plot: their planks go round it */
@@ -445,7 +463,7 @@ export function FarmWorld({
     let art = withSheet(sprites());
     const coin = coinIcon();
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
-    let stat = staticArt(sheetArt()?.land ?? null);
+    let stat = staticArt(sheetArt());
     const walls = solids();
     const roomObjs = roomObjects();
     const roomWallList = roomWalls();
@@ -455,7 +473,7 @@ export function FarmWorld({
     // the drawn sprites arrive a moment after the first frame: swap them in
     const stopArt = onSheetArt(() => {
       art = withSheet(sprites());
-      stat = staticArt(sheetArt()?.land ?? null);
+      stat = staticArt(sheetArt());
       farmer = framesFor(lookNow);
       walkerArt.clear();
     });
@@ -681,7 +699,7 @@ export function FarmWorld({
       };
       const highlight = () => {
         if (!n) return;
-        const r = n.rect;
+        const r = n.hit ?? n.rect;
         ctx.strokeStyle = blink ? "#ffd23f" : "#ffffff";
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 2]);
@@ -936,32 +954,47 @@ export function FarmWorld({
       };
 
       if (inBarn) {
-        ctx.drawImage(stat.room, 0, 0);
+        const drawn = stat.land ? sheetArt() : null;
+        ctx.drawImage(stat.room, 0, 0, ROOM.w, ROOM.h);
         // the goods: up to three on each shelf, a faint one when there are none, and a tag with the count
         const layers: { y: number; draw: () => void }[] = [];
+        // the crates stand on the floor: the farmer walks behind them and in front
+        if (drawn) {
+          const crate = drawn.land.shelf[1];
+          for (const c of CRATES) layers.push({ y: c.y + 10, draw: () => ctx.drawImage(crate.img, c.x, c.y, crate.w, crate.h) });
+        }
         SHELF_ITEMS.forEach((id, i) => {
           const r = shelfRect(i);
           const img = art.crops[id] ?? art.icons[id];
           if (!img) return;
           const count = f.barn[id] ?? 0;
           const wall = i < 6;
-          const base = wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const base = drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
           const cx = r.x + r.w / 2;
+          // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate
+          const most = drawn ? (wall ? 1 : 2) : 3;
           layers.push({
-            y: r.y + r.h,
+            y: drawn && !wall ? CRATES[0].y + 10.5 : r.y + r.h,
             draw: () => {
-              const shown = count === 0 ? [0] : count === 1 ? [0] : count === 2 ? [-4, 4] : [-6, 6, 0];
+              const n = Math.min(most, count);
+              const shown = n <= 1 ? [0] : n === 2 ? [-4, 4] : [-6, 6, 0];
               ctx.globalAlpha = count === 0 ? 0.3 : 1;
               for (const ox of shown) ctx.drawImage(img, Math.round(cx + ox - img.width / 2), base - img.height + (shown.length === 3 && ox === 0 ? 1 : 0));
               ctx.globalAlpha = 1;
-              drawCount(ctx, cx, wall ? base + 5 : base + 4, count);
+              drawCount(ctx, cx, drawn ? base + (wall ? 7 : 5) : wall ? base + 5 : base + 4, count);
             },
           });
         });
         layers.push({ y: p.y, draw: drawFarmer });
         layers.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
         // the barn at night: lamplight round the farmer and moonlight at the window
-        if (dark > 0) drawDarkness(ctx, shade, dark * 0.7, [light(p.x, p.y - 10, 50), light(ROOM.w / 2, 18, 26)]);
+        if (dark > 0)
+          drawDarkness(
+            ctx,
+            shade,
+            dark * 0.7,
+            drawn ? [light(p.x, p.y - 10, 50), light(ROOM.w / 2, 24, 24), light(66, 27, 34), light(141, 27, 34)] : [light(p.x, p.y - 10, 50), light(ROOM.w / 2, 18, 26)],
+          );
         world();
         highlight();
         drawFx();
