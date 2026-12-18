@@ -46,13 +46,13 @@ export const START = { x: 120, y: 88 };
 
 /** the lake, below the pens; the jetty runs into it from the end of the path */
 export const LAKE: Rect = { x: 196, y: 270, w: 124, h: 46 };
-export const JETTY: Rect = { x: 250, y: 262, w: 14, h: 28 };
+export const JETTY: Rect = { x: 246, y: 262, w: 22, h: 28 };
 /** the sign at the east end of the road, where the way into the Monster Wood starts */
 export const GATE = { x: 441, y: 102 };
 /** where the farmer stands to fish: the end of the jetty */
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 
-export type SceneryKind = "tree" | "pine" | "bush" | "rock" | "stump";
+export type SceneryKind = "tree" | "pine" | "bush" | "rock" | "stump" | "hay";
 /** scenery by the point at the foot of each thing (its trunk or base), drawn back to front with everything else */
 export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
   // the wood on the right, along the edge of the map
@@ -70,22 +70,25 @@ export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
   { kind: "pine", x: 52, y: 314 },
   { kind: "tree", x: 98, y: 300 },
   { kind: "pine", x: 140, y: 316 },
-  { kind: "tree", x: 176, y: 296 },
+  { kind: "tree", x: 158, y: 300 },
   { kind: "bush", x: 74, y: 270 },
   { kind: "bush", x: 122, y: 276 },
-  { kind: "stump", x: 160, y: 268 },
+  { kind: "stump", x: 186, y: 256 },
   { kind: "rock", x: 186, y: 314 },
-  { kind: "tree", x: 340, y: 302 },
+  { kind: "tree", x: 354, y: 304 },
   { kind: "pine", x: 372, y: 284 },
   { kind: "tree", x: 404, y: 314 },
   { kind: "pine", x: 436, y: 292 },
   { kind: "bush", x: 330, y: 270 },
   { kind: "rock", x: 314, y: 262 },
+  // hay on the lawn below the field
+  { kind: "hay", x: 120, y: 238 },
+  { kind: "hay", x: 134, y: 243 },
 ];
 
 /** what of a piece of scenery the farmer bumps into: a trunk, or the whole of a low thing */
 function sceneryBase(k: { kind: SceneryKind; x: number; y: number }): Rect {
-  const w = k.kind === "bush" ? 12 : k.kind === "rock" ? 8 : 6;
+  const w = k.kind === "bush" ? 12 : k.kind === "rock" || k.kind === "hay" ? 9 : 6;
   return { x: k.x - w / 2, y: k.y - 4, w, h: 4 };
 }
 

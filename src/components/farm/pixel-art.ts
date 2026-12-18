@@ -4,6 +4,7 @@
  */
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
+import type { Land, LandSprite } from "./sheet-art";
 
 export const INK = "#1f1b2e";
 
@@ -278,13 +279,16 @@ const hash = (x: number, y: number) => {
  * further out, the road along the buildings running off both ways, and woods thickening towards the edges.
  * A canvas the size of the world plus `m` on every side, drawn once; the world's ground is laid over its middle.
  */
-export function drawWilds(w: number, h: number, m: number): HTMLCanvasElement {
+export function drawWilds(w: number, h: number, m: number, land: Land | null = null): HTMLCanvasElement {
+  // with the drawn trees, at two pixels a map pixel (their own), so they stay sharp
+  const k = land ? 2 : 1;
   const c = document.createElement("canvas");
-  c.width = w + m * 2;
-  c.height = h + m * 2;
+  c.width = (w + m * 2) * k;
+  c.height = (h + m * 2) * k;
   const ctx = c.getContext("2d")!;
-  ctx.fillStyle = "#86cf62";
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.scale(k, k);
+  ctx.fillStyle = "#7cc459";
+  ctx.fillRect(0, 0, w + m * 2, h + m * 2);
   /** how far outside the farm a point is, 0 on its edge to 1 at the canvas's */
   const out = (x: number, y: number) => Math.min(1, Math.max(0, -x, x - w, -y, y - h) / m);
   for (let y = -m; y < h + m; y += 2)
@@ -295,17 +299,17 @@ export function drawWilds(w: number, h: number, m: number): HTMLCanvasElement {
         ctx.fillStyle = o > 0.35 && n > 0.97 ? "#5aa83f" : "#6fbd4f";
         ctx.fillRect(x + m, y + m, 1, 2);
       } else if (n < 0.03) {
-        ctx.fillStyle = "#a6e07f";
+        ctx.fillStyle = "#9ad977";
         ctx.fillRect(x + m, y + m, 1, 1);
       }
     }
   // the road along the buildings goes on both ways
   ctx.fillStyle = "#cfae78";
-  ctx.fillRect(0, m + 79, c.width, 16);
+  ctx.fillRect(0, m + 79, w + m * 2, 16);
   ctx.fillStyle = "#e3c58f";
-  ctx.fillRect(0, m + 80, c.width, 14);
+  ctx.fillRect(0, m + 80, w + m * 2, 14);
   // woods: a tree here and there near the farm, closer together further out; none on the road
-  const trees: { x: number; y: number; img: HTMLCanvasElement }[] = [];
+  const trees: { x: number; y: number; art: Scenic }[] = [];
   const step = 18;
   for (let gy = -m; gy < h + m + step; gy += step)
     for (let gx = -m; gx < w + m + step; gx += step) {
@@ -315,24 +319,71 @@ export function drawWilds(w: number, h: number, m: number): HTMLCanvasElement {
       if (o < 0.12 || (y > 66 && y < 112) || hash(gx + 3, gy + 1) > o * 1.4) continue;
       const r = hash(gx + 7, gy + 7);
       const kind = r < 0.5 ? "pine" : r < 0.85 ? "tree" : "bush";
-      trees.push({ x, y, img: sceneryArt(kind, 40 + (((gx * 31 + gy * 17) >>> 0) % 23)) });
+      trees.push({ x, y, art: sceneryOf(kind, 40 + (((gx * 31 + gy * 17) >>> 0) % 23), land) });
+    }
+  // and among them, with the drawn art, tall grass and wild flowers
+  if (land)
+    for (let k2 = 0; k2 < 260; k2++) {
+      const x = hash(k2, 31) * (w + m * 2) - m;
+      const y = hash(31, k2) * (h + m * 2) - m;
+      if (out(x, y) < 0.04 || (y > 70 && y < 100)) continue;
+      const kind = hash(k2, 5) > 0.8 ? land.flowers : land.grass;
+      trees.push({ x, y, art: scenic(kind[k2 % kind.length], 0) });
     }
   trees.sort((p, q) => p.y - q.y);
   for (const t of trees) {
     const x = Math.round(t.x + m), y = Math.round(t.y + m);
-    drawShadow(ctx, x, y - 1, Math.min(18, t.img.width));
-    ctx.drawImage(t.img, Math.round(x - t.img.width / 2), y - t.img.height);
+    putScenic(ctx, t.art, x, y);
   }
   return c;
 }
 
+/* ---- scenery: the drawn trees and things once loaded, else the ones made in code */
+
+/** a piece of scenery as it is drawn: its picture, its size and the point it stands on (map pixels), and its shadow's width */
+export interface Scenic {
+  img: CanvasImageSource;
+  w: number;
+  h: number;
+  ax: number;
+  ay: number;
+  shadow: number;
+}
+const scenic = (s: LandSprite, shadow: number): Scenic => ({ img: s.img, w: s.w, h: s.h, ax: s.ax, ay: s.ay, shadow });
+
+export type SceneryKind = "tree" | "pine" | "bush" | "rock" | "stump" | "hay";
+
+/** a piece of scenery: drawn when the land's art is there (a variant by seed), else made in code */
+export function sceneryOf(kind: SceneryKind, seed: number, land: Land | null): Scenic {
+  if (land) {
+    const pick = (list: LandSprite[]) => list[seed % list.length];
+    if (kind === "tree") return scenic(pick(land.oak), 20);
+    if (kind === "pine") return scenic(pick(land.pine), 16);
+    if (kind === "bush") return scenic(pick(land.bush), 14);
+    if (kind === "rock") return scenic(land.rock[seed % 3 === 0 ? 1 : 0], 12);
+    if (kind === "stump") return scenic(land.stump[0], 14);
+    return scenic(land.hay[0], 13);
+  }
+  const img = sceneryArt(kind === "hay" ? "bush" : kind, seed);
+  const big = kind === "tree" || kind === "pine";
+  return { img, w: img.width, h: img.height, ax: img.width / 2, ay: img.height - (big ? 0 : 1), shadow: big ? 18 : img.width };
+}
+
+/** draws a piece of scenery standing on (x, y), with its shadow */
+export function putScenic(ctx: CanvasRenderingContext2D, s: Scenic, x: number, y: number) {
+  if (s.shadow) drawShadow(ctx, x, y - 1, s.shadow);
+  ctx.drawImage(s.img, Math.round((x - s.ax) * 2) / 2, Math.round((y - s.ay) * 2) / 2, s.w, s.h);
+}
+
 /** The grass, paths and the field's border, drawn once into a canvas the size of the world. */
-export function drawGround(w: number, h: number): HTMLCanvasElement {
+export function drawGround(w: number, h: number, land: Land | null = null): HTMLCanvasElement {
+  const k = land ? 2 : 1;
   const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
+  c.width = w * k;
+  c.height = h * k;
   const ctx = c.getContext("2d")!;
-  ctx.fillStyle = "#86cf62";
+  ctx.scale(k, k);
+  ctx.fillStyle = "#7cc459";
   ctx.fillRect(0, 0, w, h);
   for (let y = 0; y < h; y += 2)
     for (let x = 0; x < w; x += 2) {
@@ -341,7 +392,7 @@ export function drawGround(w: number, h: number): HTMLCanvasElement {
         ctx.fillStyle = "#6fbd4f";
         ctx.fillRect(x, y, 1, 2);
       } else if (n < 0.03) {
-        ctx.fillStyle = "#a6e07f";
+        ctx.fillStyle = "#9ad977";
         ctx.fillRect(x, y, 1, 1);
       }
     }
@@ -366,6 +417,18 @@ export function drawGround(w: number, h: number): HTMLCanvasElement {
   ctx.fillStyle = "#d2b07a";
   for (let x = 0; x < w; x += 7) ctx.fillRect(x + (hash(x, 1) * 5) | 0, 82 + ((hash(x, 2) * 10) | 0), 2, 1);
   for (let y = 94; y < 262; y += 7) ctx.fillRect(252 + ((hash(3, y) * 10) | 0), y, 1, 2);
+  // pebbles on the paths
+  for (let k2 = 0; k2 < 90; k2++) {
+    const across = hash(k2, 41) < 0.6;
+    const x = across ? (hash(k2, 43) * w) | 0 : 251 + ((hash(k2, 47) * 12) | 0);
+    const y = across ? 81 + ((hash(k2, 45) * 12) | 0) : 95 + ((hash(k2, 49) * 168) | 0);
+    ctx.fillStyle = hash(k2, 51) > 0.5 ? "#bfa06c" : "#f1dcad";
+    ctx.fillRect(x, y, hash(k2, 53) > 0.7 ? 2 : 1, 1);
+  }
+  if (land) {
+    groundLife(ctx, w, h, land);
+    return c;
+  }
   // flowers in the grass, in little clumps
   const flowers = ["#ffffff", "#ffd23f", "#ff8fb1", "#b48cff"];
   for (let k = 0; k < 70; k++) {
@@ -383,6 +446,37 @@ export function drawGround(w: number, h: number): HTMLCanvasElement {
     }
   }
   return c;
+}
+
+/**
+ * The drawn grass tufts and wild flowers on the farm's own ground: in the lawns, along the paths' edges, and
+ * never on a plot, a pen, a path, a building's step or the lake (where the farm can grow, the land stays clear).
+ */
+function groundLife(ctx: CanvasRenderingContext2D, w: number, h: number, land: Land) {
+  const busy = (x: number, y: number) =>
+    (y < 78 && x < 300) || // the buildings
+    (y > 76 && y < 100) || // the road
+    (x > 246 && x < 268) || // the path to the jetty
+    (x > 10 && x < 254 && y > 94 && y < 218) || // the field, as big as it can grow
+    (x > 262 && x < 384 && y > 94 && y < 260) || // the pens, as many as can be built
+    (x > 168 && x < 348 && y > 254); // the lake
+  const things: { x: number; y: number; s: LandSprite }[] = [];
+  for (let k = 0; k < 200 && things.length < 46; k++) {
+    const x = 4 + hash(k, 61) * (w - 8);
+    const y = 8 + hash(61, k) * (h - 8);
+    if (busy(x, y)) continue;
+    const list = hash(k, 67) > 0.72 ? land.flowers : land.grass;
+    things.push({ x, y, s: list[k % list.length] });
+  }
+  // grass at the road's edges where nothing stands by it: past the shop above, past the pens below
+  for (let k = 0; k < 12; k++) {
+    const x = 304 + hash(k, 71) * (w - 308);
+    const below = hash(k, 73) > 0.5;
+    if (below && x < 388) continue;
+    things.push({ x, y: below ? 99 : 81, s: land.grass[k % 2] });
+  }
+  things.sort((a, b) => a.y - b.y);
+  for (const t of things) ctx.drawImage(t.s.img, Math.round(t.x - t.s.ax), Math.round(t.y - t.s.ay), t.s.w, t.s.h);
 }
 
 /* ---- scenery: trees, pines, bushes, rocks and stumps, made in code (each a little different) */
@@ -594,6 +688,21 @@ export function drawLake(r: { x: number; y: number; w: number; h: number }, jett
   return c;
 }
 
+/** a duck facing right, drawn at half size (two of its pixels to a map pixel) */
+const DUCK = [
+  "...........GGG...",
+  "..........GgggG..",
+  "..........GgkgGoo",
+  "...........gggo..",
+  "z...........ww...",
+  "zwwwwwwwwwwwwww..",
+  ".wwzzzzzzwwwwww..",
+  "..wwwzzzwwwwww...",
+  "...wwwwwwwwww....",
+];
+const DUCK_PAL = { w: "#ffffff", z: "#c9ccd6", g: "#2c8644", G: "#1f6a34", k: "#1f1b2e", o: "#f28a2e" };
+let ducks: { right: HTMLCanvasElement; left: HTMLCanvasElement } | null = null;
+
 /** The lake's life, each frame: sparkles drifting on the water and two ducks paddling round. */
 export function drawLakeLife(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, t: number, night: boolean) {
   const cx = r.x + r.w / 2;
@@ -610,13 +719,10 @@ export function drawLakeLife(ctx: CanvasRenderingContext2D, r: { x: number; y: n
     const dy = Math.round(cy + 4 + Math.sin(a) * r.h * 0.16);
     const right = -Math.sin(a) > 0;
     const bobY = Math.round(Math.sin(t / 400 + k) * 0.6);
-    // a duck: white body, green head, orange beak
-    px(ctx, INK, dx - 4, dy - 2 + bobY, 9, 4);
-    px(ctx, "#ffffff", dx - 3, dy - 1 + bobY, 7, 2);
-    const hx = right ? dx + 2 : dx - 3;
-    px(ctx, INK, hx - 1, dy - 5 + bobY, 4, 4);
-    px(ctx, "#2c8644", hx, dy - 4 + bobY, 2, 2);
-    px(ctx, "#f28a2e", right ? hx + 2 : hx - 1, dy - 3 + bobY, 1, 1);
+    // a duck at half-pixel detail, like the drawn art: white body, green head, orange beak
+    ducks ??= { right: makeSprite(DUCK, DUCK_PAL), left: makeSprite(DUCK, DUCK_PAL, true, true) };
+    const img = right ? ducks.right : ducks.left;
+    ctx.drawImage(img, dx - Math.floor(img.width / 2) / 2, dy - Math.floor(img.height / 2) / 2 + 1 + bobY, img.width / 2, img.height / 2);
     px(ctx, "rgba(255,255,255,0.6)", dx - 5, dy + 2 + bobY, 2, 1);
   }
 }
@@ -1082,7 +1188,7 @@ export function drawBarnRoom(w: number, h: number, shelves: R[], door: R): HTMLC
     px(ctx, "#a8783f", hx + 15, h - 24, 1, 16);
   }
   // the way out: a mat in the doorway, with the light of outside below it
-  px(ctx, "#86cf62", door.x, h - 3, door.w, 3);
+  px(ctx, "#7cc459", door.x, h - 3, door.w, 3);
   px(ctx, INK, door.x - 1, door.y - 1, door.w + 2, 1);
   px(ctx, "#e0453a", door.x, door.y, door.w, door.h - 3);
   for (let x = door.x + 2; x < door.x + door.w - 2; x += 4) px(ctx, "#a8302a", x, door.y + 2, 2, door.h - 7);

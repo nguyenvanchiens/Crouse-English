@@ -22,6 +22,8 @@ import {
   NPC_ENTRY,
   NPC_SPEED,
   NPC_SPOTS,
+  PEN,
+  PLOT,
   ROOM,
   ROOM_DOOR,
   ROOM_START,
@@ -74,18 +76,21 @@ import {
   drawRain,
   drawRainbow,
   drawShadow,
+  drawDigits,
   drawShop,
   drawWilds,
   drawWindmill,
   farmerSprites,
   fillPx,
   fishSprites,
-  sceneryArt,
+  putScenic,
+  sceneryOf,
+  type Scenic,
   sprites,
   type Facing,
   type Sprites,
 } from "./pixel-art";
-import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf } from "./sheet-art";
+import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf, type Land } from "./sheet-art";
 
 export interface TargetInfo { title: string; action: string | null }
 
@@ -158,17 +163,64 @@ function placeOn(img: { width: number; height: number }, r: { x: number; y: numb
   return { x: Math.round(x), y: Math.round(r.y + r.h + dy - h), w, h };
 }
 
-let staticCache: { wilds: HTMLCanvasElement; ground: HTMLCanvasElement; lake: HTMLCanvasElement; scenery: ((typeof SCENERY)[number] & { img: HTMLCanvasElement })[]; room: HTMLCanvasElement } | null = null;
-/** the ground, the lake, the trees and the barn room never change: drawn once, not each time the canvas is set up */
-function staticArt() {
-  staticCache ??= {
-    wilds: drawWilds(WORLD_W, WORLD_H, WILD),
-    ground: drawGround(WORLD_W, WORLD_H),
-    lake: drawLake(LAKE, JETTY),
-    scenery: SCENERY.map((k, i) => ({ ...k, img: sceneryArt(k.kind, i + 1) })),
-    room: drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR),
+interface StaticArt {
+  land: Land | null;
+  wilds: HTMLCanvasElement;
+  ground: HTMLCanvasElement;
+  lake: HTMLCanvasElement | null;
+  scenery: ((typeof SCENERY)[number] & { art: Scenic })[];
+  room: HTMLCanvasElement;
+}
+let staticCache: StaticArt | null = null;
+/**
+ * the ground, the lake, the trees and the barn room never change: drawn once, not each time the canvas is set
+ * up; again (once) when the drawn land arrives
+ */
+function staticArt(land: Land | null): StaticArt {
+  if (staticCache && staticCache.land === land) return staticCache;
+  staticCache = {
+    land,
+    wilds: drawWilds(WORLD_W, WORLD_H, WILD, land),
+    ground: drawGround(WORLD_W, WORLD_H, land),
+    lake: land ? null : drawLake(LAKE, JETTY),
+    scenery: SCENERY.map((k, i) => ({ ...k, art: sceneryOf(k.kind, i + 1, land) })),
+    room: staticCache?.room ?? drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR),
   };
   return staticCache;
+}
+/** the drawn lake's place: its water over the lake, its jetty on the jetty */
+const POND_AT = { x: LAKE.x - 24, y: LAKE.y - 10 };
+/** the drawn plots are a little bigger than a plot: their planks go round it */
+const PLOT_EDGE = 1;
+
+/** each plot or pen's box in a piece of land for sale */
+function lots(r: { x: number; y: number; w: number; h: number }, w: number, h: number, gap: number) {
+  const out: { x: number; y: number; w: number; h: number }[] = [];
+  for (let y = r.y; y < r.y + r.h; y += h + gap) for (let x = r.x; x < r.x + r.w; x += w + gap) out.push({ x, y, w, h });
+  return out;
+}
+
+let priceCoin: HTMLCanvasElement | null = null;
+/** the price of land for sale on a drawn wooden sign standing in its middle */
+function drawPriceSign(ctx: CanvasRenderingContext2D, land: Land, r: { x: number; y: number; w: number; h: number }, price: number) {
+  const sign = land.sign[0];
+  const x = Math.round(r.x + r.w / 2);
+  const y = Math.round(r.y + r.h / 2 + 8);
+  drawShadow(ctx, x, y - 1, 10);
+  ctx.drawImage(sign.img, x - sign.ax, y - sign.ay, sign.w, sign.h);
+  // the price on the board, a coin pinned to its corner
+  const text = String(price);
+  const left = x - sign.ax;
+  const tx = Math.round(left + sign.w / 2 - (text.length * 4 - 1) / 2);
+  const ty = Math.round(y - sign.ay + 4);
+  drawDigits(ctx, tx, ty, text, INK);
+  priceCoin ??= coinIcon();
+  ctx.drawImage(priceCoin, Math.round(left - 3), Math.round(y - sign.ay - 2));
+}
+
+/** a drawn pen over its box: the fence round it, the floor on the box */
+function penAt(img: { w: number; h: number }, r: { x: number; y: number; w: number; h: number }) {
+  return { x: Math.round(r.x + r.w / 2 - img.w / 2), y: r.y + r.h + 2 - img.h };
 }
 
 /** a bit flying off something that happened: a leaf, a clod, a drop, a coin's glint, confetti */
@@ -393,7 +445,7 @@ export function FarmWorld({
     let art = withSheet(sprites());
     const coin = coinIcon();
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
-    const { wilds, ground, lake, scenery, room } = staticArt();
+    let stat = staticArt(sheetArt()?.land ?? null);
     const walls = solids();
     const roomObjs = roomObjects();
     const roomWallList = roomWalls();
@@ -403,6 +455,7 @@ export function FarmWorld({
     // the drawn sprites arrive a moment after the first frame: swap them in
     const stopArt = onSheetArt(() => {
       art = withSheet(sprites());
+      stat = staticArt(sheetArt()?.land ?? null);
       farmer = framesFor(lookNow);
       walkerArt.clear();
     });
@@ -883,7 +936,7 @@ export function FarmWorld({
       };
 
       if (inBarn) {
-        ctx.drawImage(room, 0, 0);
+        ctx.drawImage(stat.room, 0, 0);
         // the goods: up to three on each shelf, a faint one when there are none, and a tag with the count
         const layers: { y: number; draw: () => void }[] = [];
         SHELF_ITEMS.forEach((id, i) => {
@@ -917,17 +970,36 @@ export function FarmWorld({
         return;
       }
 
-      ctx.drawImage(wilds, -WILD, -WILD);
-      ctx.drawImage(ground, 0, 0);
-      ctx.drawImage(lake, LAKE.x - 4, LAKE.y - 4);
+      const land = stat.land;
+      ctx.drawImage(stat.wilds, -WILD, -WILD, WORLD_W + WILD * 2, WORLD_H + WILD * 2);
+      ctx.drawImage(stat.ground, 0, 0, WORLD_W, WORLD_H);
+      if (land) ctx.drawImage(land.pond[0].img, POND_AT.x, POND_AT.y, land.pond[0].w, land.pond[0].h);
+      else if (stat.lake) ctx.drawImage(stat.lake, LAKE.x - 4, LAKE.y - 4);
       drawLakeLife(ctx, LAKE, t, dark > NIGHT * 0.6);
       if (f.decor.includes("rainbow")) drawRainbow(ctx, WORLD_W);
       if (f.decor.includes("pond")) drawPond(ctx, DECOR_SPOTS.pond.x, DECOR_SPOTS.pond.y, t);
       // the land that can be bought next, with its price on a sign
-      const land = landForSale(f);
-      if (land) drawForSale(ctx, land, nextPlotPrice(f)!);
+      const forSale = landForSale(f);
       const morePens = pensForSale(f);
-      if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
+      if (land) {
+        // still wild: overgrown plots, and the ground staked out for pens, each with its price on a sign
+        if (forSale) {
+          const wild = land.plot[2];
+          for (const r of lots(forSale, PLOT.size, PLOT.size, PLOT.gap)) ctx.drawImage(wild.img, r.x - PLOT_EDGE, r.y - PLOT_EDGE, wild.w, wild.h);
+          drawPriceSign(ctx, land, forSale, nextPlotPrice(f)!);
+        }
+        if (morePens) {
+          const lot = land.pen[1];
+          for (const r of lots(morePens, PEN.w, PEN.h, PEN.gap)) {
+            const at = penAt(lot, r);
+            ctx.drawImage(lot.img, at.x, at.y, lot.w, lot.h);
+          }
+          drawPriceSign(ctx, land, morePens, nextPenPrice(f)!);
+        }
+      } else {
+        if (forSale) drawForSale(ctx, forSale, nextPlotPrice(f)!);
+        if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
+      }
 
       const bob = Math.round(Math.sin(t / 220) * 1.5);
       const sheet = sheetArt();
@@ -936,7 +1008,11 @@ export function FarmWorld({
       f.plots.forEach((plot, i) => {
         const r = plotRect(i);
         const stage = plotStage(plot, clock);
-        drawPlot(ctx, r, stage === "growing" && plot.watered);
+        const wet = stage === "growing" && plot.watered;
+        if (land) {
+          const soil = land.plot[wet ? 1 : 0];
+          ctx.drawImage(soil.img, r.x - PLOT_EDGE, r.y - PLOT_EDGE, soil.w, soil.h);
+        } else drawPlot(ctx, r, wet);
         if (stage === "empty") return;
         const crop = cropById(plot.crop!)!;
         const grown = growth(plot, clock);
@@ -975,7 +1051,11 @@ export function FarmWorld({
       // ---- pens and animals, pottering about their pens
       f.pens.forEach((pen, i) => {
         const r = penRect(i);
-        drawPen(ctx, r);
+        if (land) {
+          const fence = land.pen[0];
+          const at = penAt(fence, r);
+          ctx.drawImage(fence.img, at.x, at.y, fence.w, fence.h);
+        } else drawPen(ctx, r);
         if (!pen.animal) {
           fillPx(ctx, "rgba(31,27,46,0.25)", r.x + r.w / 2 - 1, r.y + 10, 2, 12);
           fillPx(ctx, "rgba(31,27,46,0.25)", r.x + r.w / 2 - 6, r.y + 15, 12, 2);
@@ -1021,8 +1101,9 @@ export function FarmWorld({
         const stepY = !drawn && walking && Math.floor(t / 150) % 2 ? -1 : 0;
         const { w: iw, h: ih } = sizeOf(img);
         const ix = snap(r.x + 5 + m.x);
-        const iy = r.y + r.h - 4 - ih + peck + fly + stepY;
-        if (a.id !== "bee") drawShadow(ctx, ix + iw / 2, r.y + r.h - 4, iw - 2);
+        const floor = r.y + r.h - (land ? 7 : 4);
+        const iy = floor - ih + peck + fly + stepY;
+        if (a.id !== "bee") drawShadow(ctx, ix + iw / 2, floor, iw - 2);
         ctx.drawImage(img, ix, iy, iw, ih);
         if (stage === "hungry") drawBubble(ctx, Math.round(ix + iw / 2), Math.round(iy + bob), art.crops[a.eats]);
         if (stage === "ready") drawBubble(ctx, Math.round(ix + iw / 2), Math.round(iy + bob), art.icons[a.gives]);
@@ -1058,23 +1139,26 @@ export function FarmWorld({
           },
         },
       ];
-      items.push({ y: GATE.y, draw: () => drawGateSign(ctx, GATE.x, GATE.y) });
-      for (const k of scenery) {
-        const big = k.kind === "tree" || k.kind === "pine";
-        items.push({
-          y: k.y,
-          draw: () => {
-            drawShadow(ctx, k.x, k.y - 1, big ? 18 : k.img.width);
-            ctx.drawImage(k.img, Math.round(k.x - k.img.width / 2), k.y - k.img.height + (big ? 0 : 1));
-          },
-        });
-      }
+      items.push({ y: GATE.y, draw: () => (land ? putScenic(ctx, { ...land.signpost[0], shadow: 10 }, GATE.x, GATE.y + 1) : drawGateSign(ctx, GATE.x, GATE.y)) });
+      for (const k of stat.scenery) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
       for (const id of f.decor) {
         const spot = DECOR_SPOTS[id];
         if (!spot) continue;
         if (id === "windmill") items.push({ y: spot.y + 42, draw: () => drawWindmill(ctx, spot.x, spot.y, t) });
         else if (id === "house") items.push({ y: spot.y + 34, draw: () => drawFarmhouse(ctx, spot.x, spot.y) });
-        else if (art.decor[id]) {
+        else if (land && (id === "tree" || id === "scarecrow" || id === "flowers")) {
+          // the drawn ones stand where the small ones did: an apple tree, the scarecrow, two clumps of flowers
+          const img = art.decor[id];
+          const fx = spot.x + img.width / 2;
+          const fy = spot.y + img.height;
+          if (id === "flowers")
+            land.flowers.forEach((fl, k) => items.push({ y: fy + k * 3, draw: () => putScenic(ctx, { ...fl, shadow: 0 }, fx - 5 + k * 11, fy + k * 3) }));
+          else {
+            const drawn = id === "tree" ? { ...land.apple[0], shadow: 20 } : { ...land.scarecrow[0], shadow: 10 };
+            const foot = id === "tree" ? fy + 16 : fy;
+            items.push({ y: foot, draw: () => putScenic(ctx, drawn, fx, foot) });
+          }
+        } else if (art.decor[id]) {
           const img = art.decor[id];
           const wag = id === "dog" && Math.floor(t / 400) % 2 ? 1 : 0;
           items.push({ y: spot.y + img.height, draw: () => ctx.drawImage(img, spot.x, spot.y - wag) });

@@ -5,12 +5,12 @@
  */
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
-import { SHEETS } from "./farm-sheets";
+import { LAND, SHEETS } from "./farm-sheets";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -31,6 +31,18 @@ export const scaleOf = (img: object) => (HALF.has(img) ? 0.5 : 1);
 /** a sprite's size on the map */
 export const sizeOf = (img: { width: number; height: number }) => ({ w: img.width * scaleOf(img), h: img.height * scaleOf(img) });
 
+/** a drawn thing on the land: its picture and, in map pixels, its size and the point it stands on */
+export interface LandSprite {
+  img: HTMLCanvasElement;
+  w: number;
+  h: number;
+  ax: number;
+  ay: number;
+}
+export type LandId = keyof typeof LAND;
+/** per thing, its drawings: plot (dry, watered, wild), pen (built, staked out), pond, oak, pine, apple, bush, rock, stump, flowers, grass, sign, signpost, hay, scarecrow */
+export type Land = Record<LandId, LandSprite[]>;
+
 export interface SheetArt {
   /** per crop: seed, sprout, young plant, ripe; each a 16×16 cell of the map, standing on its bottom edge */
   plants: Record<string, HTMLCanvasElement[]>;
@@ -44,6 +56,7 @@ export interface SheetArt {
   board: HTMLImageElement;
   /** the farmer in the sheet's own colours: per facing, standing then four walking frames */
   farmer: Frames;
+  land: Land;
 }
 
 /**
@@ -147,7 +160,13 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
   const frames = Object.fromEntries(
     FACING_ROWS.map((facing, r) => [facing, [0, 1, 2, 3, 4].map((c) => half(cut(img.farmer, c * farmer.cw, r * farmer.ch, farmer.cw, farmer.ch)))]),
   ) as Frames;
-  return { plants, icons, animals: beasts, home: half(img.home), barn: half(img.barn), shop: half(img.shop), board: half(img.board), farmer: frames };
+  const land = Object.fromEntries(
+    Object.entries(LAND).map(([id, list]) => [
+      id,
+      list.map(([x, y, w, h, ax, ay]) => ({ img: half(cut(img.land, x, y, w, h)), w: w / 2, h: h / 2, ax: ax / 2, ay: ay / 2 })),
+    ]),
+  ) as Land;
+  return { plants, icons, animals: beasts, home: half(img.home), barn: half(img.barn), shop: half(img.shop), board: half(img.board), farmer: frames, land };
 }
 
 /* ---- the farmer in any look */

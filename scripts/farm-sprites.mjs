@@ -11,11 +11,15 @@
  * pixels, blobs are put in rows and columns, each is sized by one factor per sheet (kept exactly when the true
  * pixels already fit), its colours reduced, and its edge made a crisp dark outline.
  *
+ * The land (land.png, from soil, pens, pond and nature): the plots (dry, watered, still wild), a pen and the
+ * ground staked out for one, the lake with its jetty, and the trees, bushes, rocks, flowers, signs, hay and
+ * scarecrow; where each sits goes in LAND, [x, y, w, h, ax, ay] with (ax, ay) the point it stands on.
+ *
  * The sprites are made at twice the map's resolution: the game draws each sprite pixel as half a map pixel,
  * on whole screen pixels, so the characters keep their faces.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { blobs, blobsOf, finish, grid, load, paste, prepare as prep, report, save as put, sheet, shrink, sized } from "./sprite-kit.mjs";
+import { blobs, blobsOf, finish, grid, load, outline, paste, prepare as prep, quantize, report, save as put, sheet, shrink, sized } from "./sprite-kit.mjs";
 
 const SRC = "art/farm-src";
 const OUT = "public/farm";
@@ -128,6 +132,151 @@ async function mascot() {
   sizes.mascot = { w: s.w, h: s.h };
 }
 
+/* ---- the land: one sheet of everything on the ground, its frames in an atlas */
+
+const land = {};
+
+/** a sprite cut out at a size, its colours reduced and its edge outlined */
+async function cutOut(img, box, w, h, colours) {
+  const s = await shrink(img, box, w, h);
+  return outline(quantize(s, colours));
+}
+
+/** where a thing stands: the middle of the bottom of what is drawn (a tree's trunk, a post) */
+function footX(img, b) {
+  let sum = 0;
+  let n = 0;
+  for (let y = Math.round(b.y1 - Math.max(2, b.h * 0.06)); y <= b.y1; y++)
+    for (let x = b.x0; x <= b.x1; x++)
+      if (img.data[(y * img.w + x) * 4 + 3]) {
+        sum += x;
+        n++;
+      }
+  return n ? sum / n - b.x0 : b.w / 2;
+}
+
+/** a box cut down to the opaque pixels in it */
+function tight(img, b) {
+  let x0 = b.x1, y0 = b.y1, x1 = b.x0, y1 = b.y0;
+  for (let y = b.y0; y <= b.y1; y++)
+    for (let x = b.x0; x <= b.x1; x++)
+      if (img.data[(y * img.w + x) * 4 + 3]) {
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+  return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
+/** two things drawn touching, split at the thinnest column in the middle part of their box */
+function split(img, b) {
+  let best = b.x0, least = Infinity;
+  for (let x = Math.round(b.x0 + b.w * 0.3); x <= b.x0 + b.w * 0.6; x++) {
+    let n = 0;
+    for (let y = b.y0; y <= b.y1; y++) if (img.data[(y * img.w + x) * 4 + 3]) n++;
+    if (n < least) { least = n; best = x; }
+  }
+  return [tight(img, { ...b, x1: best - 1 }), tight(img, { ...b, x0: best + 1 })];
+}
+
+const item = (img, ax, ay) => ({ img, ax: Math.round(ax), ay: Math.round(ay) });
+
+async function landSheet() {
+  const rows = [];
+  // plots: dry, watered, wild; 34 map pixels square, so the planks sit just round the 32 of a plot
+  {
+    const img = await load(`${SRC}/soil.png`, { strict: true });
+    const boxes = grid(blobs(img, 30, 5000))[0];
+    report("soil", [boxes]);
+    const plot = [];
+    for (const b of boxes.slice(0, 3)) plot.push(item(await cutOut(img, b, 68, 68, 32), 0, 0));
+    rows.push(["plot", plot]);
+  }
+  // a pen and the ground staked out for one: 58 map pixels across, fence posts and all
+  {
+    const img = await load(`${SRC}/pens.png`, { strict: true });
+    const boxes = grid(blobs(img, 30, 5000))[0];
+    report("pens", [boxes]);
+    const pen = [];
+    for (const b of boxes.slice(0, 2)) {
+      const w = 116;
+      pen.push(item(await cutOut(img, b, w, (b.h * w) / b.w, 40), 0, 0));
+    }
+    rows.push(["pen", pen]);
+  }
+  // the lake: sized so its water is the lake's 124 map pixels across; the water's and the jetty's boxes are told
+  {
+    const img = await load(`${SRC}/pond.png`, { strict: true });
+    const b = blobs(img, 30, 5000).sort((p, q) => q.n - p.n)[0];
+    // the water: the blue joined to the middle of the lake, lily pads and the jetty's shadow counted in by rows
+    const isWater = (q) => {
+      const i = q * 4;
+      return img.data[i + 3] && img.data[i + 2] > 140 && img.data[i + 2] > img.data[i] + 50 && img.data[i + 2] > img.data[i + 1] + 10;
+    };
+    const seen = new Uint8Array(img.w * img.h);
+    let start = Math.round(b.cy + b.h * 0.15) * img.w + Math.round(b.x0 + b.w * 0.5);
+    while (!isWater(start)) start += 1;
+    const stack = [start];
+    seen[start] = 1;
+    let wx0 = img.w, wx1 = 0, wy0 = img.h, wy1 = 0;
+    while (stack.length) {
+      const q = stack.pop();
+      const x = q % img.w, y = (q / img.w) | 0;
+      wx0 = Math.min(wx0, x); wx1 = Math.max(wx1, x); wy0 = Math.min(wy0, y); wy1 = Math.max(wy1, y);
+      for (const r of [q - 1, q + 1, q - img.w, q + img.w]) if (!seen[r] && isWater(r)) { seen[r] = 1; stack.push(r); }
+    }
+    const f = 248 / (wx1 - wx0 + 1);
+    const s = await cutOut(img, b, b.w * f, b.h * f, 48);
+    const map = (v, o) => Math.round(((v - o) * f) / 2);
+    console.log("pond", `${s.w}x${s.h}`, "water (map px in the sprite)", { x: map(wx0, b.x0), y: map(wy0, b.y0), w: map(wx1, wx0), h: map(wy1, wy0) });
+    rows.push(["pond", [item(s, 0, 0)]]);
+  }
+  // nature: each thing to its own height (map pixels), standing on the middle of its foot
+  {
+    const img = await load(`${SRC}/nature.png`, { strict: true });
+    const lines = grid(blobs(img, 3, 800));
+    const last = lines[2];
+    const merged = last.pop();
+    last.push(...split(img, merged));
+    report("nature", lines);
+    const names = [
+      ["oak", 46], ["oak", 46], ["pine", 48], ["pine", 44], ["apple", 44],
+      ["bush", 14], ["bush", 15], ["rock", 13], ["rock", 7], ["stump", 12], ["flowers", 12],
+      ["flowers", 11], ["grass", 9], ["grass", 11], ["sign", 24], ["signpost", 22], ["hay", 12], ["scarecrow", 26],
+    ];
+    const all = lines.flat();
+    const byName = new Map();
+    for (const [k, [id, h]] of names.entries()) {
+      const b = all[k];
+      const f = (h * 2) / b.h;
+      const s = await cutOut(img, b, b.w * f, h * 2, id === "oak" || id === "pine" || id === "apple" ? 32 : 24);
+      const list = byName.get(id) ?? [];
+      list.push(item(s, footX(img, b) * f, s.h));
+      byName.set(id, list);
+    }
+    rows.push(...byName);
+  }
+  // in rows on one sheet
+  let y = 0;
+  let width = 0;
+  const placed = [];
+  for (const [id, frames] of rows) {
+    let x = 0;
+    let rh = 0;
+    land[id] = frames.map((f) => {
+      placed.push({ f, x, y });
+      const r = [x, y, f.img.w, f.img.h, f.ax, f.ay];
+      x += f.img.w + 1;
+      rh = Math.max(rh, f.img.h);
+      return r;
+    });
+    width = Math.max(width, x);
+    y += rh + 1;
+  }
+  const out = sheet(width, y);
+  for (const p of placed) paste(out, p.f.img, p.x, p.y);
+  await save(out, "land");
+  console.log("land", `${width}x${y}`, Object.entries(land).map(([k, v]) => `${k}:${v.map((r) => `${r[2]}x${r[3]}`).join(",")}`).join(" "));
+}
+
 mkdirSync(OUT, { recursive: true });
 await farmer();
 await crops();
@@ -137,10 +286,11 @@ await building("barn", 140);
 await building("shop", 132);
 await building("board", 76);
 await mascot();
+if (!dry) await landSheet();
 if (!dry) {
   writeFileSync(
     "src/components/farm/farm-sheets.ts",
-    `/** Sizes of the sprite sheets in public/farm, written by scripts/farm-sprites.mjs: do not edit by hand. Sprite pixels, two to a map pixel (the crop icons and the mascot are at their own size). */\nexport const SHEETS = ${JSON.stringify(sizes, null, 2)} as const;\n`,
+    `/** Sizes of the sprite sheets in public/farm, written by scripts/farm-sprites.mjs: do not edit by hand. Sprite pixels, two to a map pixel (the crop icons and the mascot are at their own size). */\nexport const SHEETS = ${JSON.stringify(sizes, null, 2)} as const;\n\n/** The land's frames on land.png: [x, y, w, h, ax, ay] in sprite pixels, (ax, ay) the point each stands on. */\nexport const LAND = ${JSON.stringify(land)} as const;\n`,
   );
   console.log(sizes);
 }
