@@ -185,6 +185,59 @@ const hash = (x: number, y: number) => {
   return s - Math.floor(s);
 };
 
+/**
+ * The wild land round the farm, seen when the view is wider than the map: the same grass, longer and darker
+ * further out, the road along the buildings running off both ways, and woods thickening towards the edges.
+ * A canvas the size of the world plus `m` on every side, drawn once; the world's ground is laid over its middle.
+ */
+export function drawWilds(w: number, h: number, m: number): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = w + m * 2;
+  c.height = h + m * 2;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#86cf62";
+  ctx.fillRect(0, 0, c.width, c.height);
+  /** how far outside the farm a point is, 0 on its edge to 1 at the canvas's */
+  const out = (x: number, y: number) => Math.min(1, Math.max(0, -x, x - w, -y, y - h) / m);
+  for (let y = -m; y < h + m; y += 2)
+    for (let x = -m; x < w + m; x += 2) {
+      const n = hash(x, y);
+      const o = out(x, y);
+      if (n > 0.93 - o * 0.25) {
+        ctx.fillStyle = o > 0.35 && n > 0.97 ? "#5aa83f" : "#6fbd4f";
+        ctx.fillRect(x + m, y + m, 1, 2);
+      } else if (n < 0.03) {
+        ctx.fillStyle = "#a6e07f";
+        ctx.fillRect(x + m, y + m, 1, 1);
+      }
+    }
+  // the road along the buildings goes on both ways
+  ctx.fillStyle = "#cfae78";
+  ctx.fillRect(0, m + 79, c.width, 16);
+  ctx.fillStyle = "#e3c58f";
+  ctx.fillRect(0, m + 80, c.width, 14);
+  // woods: a tree here and there near the farm, closer together further out; none on the road
+  const trees: { x: number; y: number; img: HTMLCanvasElement }[] = [];
+  const step = 18;
+  for (let gy = -m; gy < h + m + step; gy += step)
+    for (let gx = -m; gx < w + m + step; gx += step) {
+      const x = gx + (hash(gx, gy + 5) - 0.5) * step;
+      const y = gy + (hash(gx + 9, gy) - 0.5) * step;
+      const o = out(x, y);
+      if (o < 0.12 || (y > 66 && y < 112) || hash(gx + 3, gy + 1) > o * 1.4) continue;
+      const r = hash(gx + 7, gy + 7);
+      const kind = r < 0.5 ? "pine" : r < 0.85 ? "tree" : "bush";
+      trees.push({ x, y, img: sceneryArt(kind, 40 + (((gx * 31 + gy * 17) >>> 0) % 23)) });
+    }
+  trees.sort((p, q) => p.y - q.y);
+  for (const t of trees) {
+    const x = Math.round(t.x + m), y = Math.round(t.y + m);
+    drawShadow(ctx, x, y - 1, Math.min(18, t.img.width));
+    ctx.drawImage(t.img, Math.round(x - t.img.width / 2), y - t.img.height);
+  }
+  return c;
+}
+
 /** The grass, paths and the field's border, drawn once into a canvas the size of the world. */
 export function drawGround(w: number, h: number): HTMLCanvasElement {
   const c = document.createElement("canvas");

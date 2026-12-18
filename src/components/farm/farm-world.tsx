@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { DoorOpen, Footprints } from "lucide-react";
+import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { animalById, cropById } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
 import { canDeliver, growth, nextPenPrice, nextPlotPrice, penStage, plotStage, type FarmState, type Look } from "@/lib/farm";
@@ -71,6 +71,7 @@ import {
   drawRainbow,
   drawShadow,
   drawShop,
+  drawWilds,
   drawWindmill,
   farmerSprites,
   fillPx,
@@ -101,19 +102,27 @@ interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: nu
  * The zoom for a scene, in whole device pixels so the pixel art stays crisp: on the farm, just enough for the
  * map to fill the view (the camera follows the farmer over the rest); in the barn, as big as the room fits.
  */
-function zoomFor(inBarn: boolean, v: View, covered = 0): number {
-  // screen pixels per map pixel: always even, so a map pixel is whole screen pixels and so is half of one (the
-  // drawn sprites' pixels); and never under about 1.6 CSS pixels, to stay readable
+/** how far the wild land runs round the farm, in map pixels */
+const WILD = 160;
+/**
+ * The zoom for a scene, in CSS pixels per map pixel. Screen pixels per map pixel are always even, so a map
+ * pixel is whole screen pixels and so is half of one (the drawn sprites' pixels); never under about 1.6 CSS
+ * pixels, to stay readable. On the farm: as near as can be to the whole farm in view (the wild land round it
+ * fills the rest of a wide screen), then `step` notches in or out as the player likes. In the barn: as big as
+ * the room fits.
+ */
+function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0): number {
   const up = (x: number) => Math.max(2, Math.ceil(x / 2 - 0.005) * 2);
   const down = (x: number) => Math.max(2, Math.floor(x / 2 + 0.005) * 2);
   const least = up(1.6 * v.dpr);
   // the room fits in what the display and the bar leave uncovered
   if (inBarn) return Math.max(least, down(Math.min(4, v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr)) / v.dpr;
-  const fill = up(Math.max(v.cssW / WORLD_W, v.cssH / WORLD_H) * v.dpr);
-  // a tall phone screen would need a huge zoom to fill its height: keep at least ~220 px of the farm across
-  // instead, and let plain grass show above and below
-  const across = down((v.cssW / 220) * v.dpr);
-  return Math.max(least, Math.min(fill, across)) / v.dpr;
+  const fit = Math.min(v.cssW / WORLD_W, v.cssH / WORLD_H) * v.dpr;
+  const base = Math.max(least, Math.round(fit / 2) * 2);
+  // never so far out that the view runs past the wild land, nor further in than about 6 CSS pixels
+  const lo = Math.max(least, up(Math.max(v.cssW / (WORLD_W + WILD * 2), v.cssH / (WORLD_H + WILD * 2)) * v.dpr));
+  const hi = Math.max(base, up(6 * v.dpr));
+  return Math.min(hi, Math.max(lo, base + step * 2)) / v.dpr;
 }
 /** a customer on the map, for the order with this id */
 interface Walker { slot: number; x: number; y: number; look: Look; leaving: boolean; facing: Facing; walk: number; moving: boolean }
@@ -142,10 +151,11 @@ function placeOn(img: { width: number; height: number }, r: { x: number; y: numb
   return { x: Math.round(x), y: Math.round(r.y + r.h + dy - h), w, h };
 }
 
-let staticCache: { ground: HTMLCanvasElement; lake: HTMLCanvasElement; scenery: ((typeof SCENERY)[number] & { img: HTMLCanvasElement })[]; room: HTMLCanvasElement } | null = null;
+let staticCache: { wilds: HTMLCanvasElement; ground: HTMLCanvasElement; lake: HTMLCanvasElement; scenery: ((typeof SCENERY)[number] & { img: HTMLCanvasElement })[]; room: HTMLCanvasElement } | null = null;
 /** the ground, the lake, the trees and the barn room never change: drawn once, not each time the canvas is set up */
 function staticArt() {
   staticCache ??= {
+    wilds: drawWilds(WORLD_W, WORLD_H, WILD),
     ground: drawGround(WORLD_W, WORLD_H),
     lake: drawLake(LAKE, JETTY),
     scenery: SCENERY.map((k, i) => ({ ...k, img: sceneryArt(k.kind, i + 1) })),
@@ -283,6 +293,44 @@ export function FarmWorld({
   const fade = useRef(-Infinity);
 
   /** walks into the barn or back out, with a short fade */
+  /** the player's zoom, in notches in (+) or out (-) from the zoom that shows the farm; kept between visits */
+  const zoomStep = useRef(0);
+  useEffect(() => {
+    zoomStep.current = Number(localStorage.getItem("ce:farm:zoom")) || 0;
+  }, []);
+  /** a notch in or out, when there is one to go */
+  const zoomBy = (d: number) => {
+    const covered = insets.current.top + insets.current.bottom;
+    const now = zoomFor(false, view, covered, zoomStep.current);
+    let next = zoomStep.current + d;
+    // the notches past either end are dropped, so one press back always does something
+    while (zoomFor(false, view, covered, next) === now && Math.abs(next - zoomStep.current) < 6) next += d;
+    if (zoomFor(false, view, covered, next) === now) return;
+    const start = zoomFor(false, view, covered, 0);
+    // stored as how far from the farm-sized zoom it really is
+    zoomStep.current = Math.round(((zoomFor(false, view, covered, next) - start) * view.dpr) / 2);
+    localStorage.setItem("ce:farm:zoom", String(zoomStep.current));
+  };
+  const zoomByRef = useRef(zoomBy);
+  useEffect(() => {
+    zoomByRef.current = zoomBy;
+  });
+  // the mouse wheel zooms the map (not the page) while over it
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    let acc = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (sceneRef.current === "barn" || e.ctrlKey) return;
+      e.preventDefault();
+      acc += e.deltaY;
+      if (Math.abs(acc) < 60) return;
+      zoomByRef.current(acc < 0 ? 1 : -1);
+      acc = 0;
+    };
+    c.addEventListener("wheel", onWheel, { passive: false });
+    return () => c.removeEventListener("wheel", onWheel);
+  }, []);
   const moveTo = (to: Scene) => {
     const p = player.current;
     sceneRef.current = to;
@@ -327,7 +375,7 @@ export function FarmWorld({
     let art = withSheet(sprites());
     const coin = coinIcon();
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
-    const { ground, lake, scenery, room } = staticArt();
+    const { wilds, ground, lake, scenery, room } = staticArt();
     const walls = solids();
     const roomObjs = roomObjects();
     const roomWallList = roomWalls();
@@ -350,7 +398,7 @@ export function FarmWorld({
     // ---- what happened, where: bits flying off it and a label floating up
     const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
     const stopFx = onFx((e: FxEvent) => {
-      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom);
+      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, zoomStep.current);
       let x: number;
       let y: number;
       const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
@@ -397,7 +445,7 @@ export function FarmWorld({
       }
       const inBarn = sceneRef.current === "barn";
       const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
-      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom);
+      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, zoomStep.current);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
       const p = player.current;
@@ -694,6 +742,7 @@ export function FarmWorld({
         return;
       }
 
+      ctx.drawImage(wilds, -WILD, -WILD);
       ctx.drawImage(ground, 0, 0);
       ctx.drawImage(lake, LAKE.x - 4, LAKE.y - 4);
       drawLakeLife(ctx, LAKE, t, dark > NIGHT * 0.6);
@@ -988,7 +1037,7 @@ export function FarmWorld({
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom);
+    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, zoomStep.current);
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 
@@ -1032,6 +1081,9 @@ export function FarmWorld({
           } else if (k === "e" || k === " " || k === "Enter") {
             e.preventDefault();
             if (nearRef.current && !e.repeat) use(nearRef.current);
+          } else if ((k === "+" || k === "=" || k === "-") && !inBarn) {
+            e.preventDefault();
+            zoomBy(k === "-" ? -1 : 1);
           } else if (k === "Escape" && sceneRef.current === "barn") {
             e.preventDefault();
             moveTo("farm");
@@ -1047,6 +1099,17 @@ export function FarmWorld({
       <div className="pointer-events-none absolute inset-x-2 z-20 flex flex-col items-center gap-1.5" style={{ top: hudH + 16 }}>
         {toasts}
       </div>
+      {/* zoom in and out (also the mouse wheel and + / −) */}
+      {!inBarn && (
+        <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+          <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
+            <Plus className="size-5" aria-hidden />
+          </button>
+          <button type="button" onClick={() => zoomBy(-1)} aria-label="Thu nhỏ bản đồ" title="Thu nhỏ (−)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
+            <Minus className="size-5" aria-hidden />
+          </button>
+        </div>
+      )}
       {/* what is in reach, or what to do next: the same action as E, as a button */}
       <div ref={barRef} className="absolute inset-x-2 bottom-2 z-10">
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
