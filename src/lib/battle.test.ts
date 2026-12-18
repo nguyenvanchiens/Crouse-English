@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MONSTERS, RUNES, WAVES } from "@/content/battle";
-import { HERO_START, newBattle, offerRunes, runeChoices, startWave, step, takeRune, waveKinds, type Battle } from "./battle";
+import { CHEST_COINS, weaponById } from "@/content/battle";
+import { HERO_START, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, waveKinds, type Battle } from "./battle";
 
 /** a repeatable stand-in for Math.random */
 const dice = (seed = 1) => {
@@ -38,6 +39,65 @@ describe("the Monster Wood", () => {
       expect(b.drops).toHaveLength(0);
       expect(b.seen).toEqual(["slime"]);
     }
+  });
+
+  it("shoots a magic arrow at a monster out of the sword's reach, and the arrow strikes it", () => {
+    const rng = dice(7);
+    const b = newBattle(rng);
+    b.queue = [{ kind: "slime", at: b.t, x: HERO_START.x + 90, y: HERO_START.y }];
+    step(b, still, 1 / 60, rng);
+    const m = b.mobs[0];
+    m.hp = m.maxHp = 1000;
+    // held still where it stands, and one more to come so the wave stays open
+    m.frozenUntil = 1e9;
+    b.queue.push({ kind: "slime", at: 1e9, x: 40, y: 60 });
+    let shot = false;
+    for (let k = 0; k < 60; k++) {
+      step(b, still, 1 / 60, rng);
+      shot ||= b.events.some((e) => e.type === "shoot");
+    }
+    expect(shot).toBe(true);
+    expect(m.hp).toBeLessThan(1000);
+    // it does not shoot what is beyond its reach
+    m.x = HERO_START.x + 200;
+    m.hp = 1000;
+    b.shots = [];
+    for (let k = 0; k < 60; k++) step(b, still, 1 / 60, rng);
+    expect(m.hp).toBe(1000);
+  });
+
+  it("drops a chest from a boss; walking onto it opens a weapon, and a weapon taken changes the plain attack", () => {
+    const rng = dice(11);
+    const b = newBattle(rng, { owned: ["sword", "axe"] });
+    expect(b.hero.weapon).toBe("sword");
+    b.queue = [{ kind: "golem", at: b.t, x: HERO_START.x + 60, y: HERO_START.y }];
+    step(b, still, 1 / 60, rng);
+    b.queue.push({ kind: "slime", at: 1e9, x: 40, y: 60 });
+    b.mobs[0].hp = 1;
+    b.mobs[0].frozenUntil = 1e9;
+    for (let k = 0; k < 120 && b.mobs.length; k++) step(b, still, 1 / 60, rng);
+    const chest = b.drops.find((d) => d.kind === "chest");
+    expect(chest).toBeDefined();
+    const coins = b.coins;
+    // walk onto it once it has landed
+    for (let k = 0; k < 60; k++) step(b, still, 1 / 60, rng);
+    b.hero.x = chest!.x;
+    b.hero.y = chest!.y;
+    let opened: string | null = null;
+    for (let k = 0; k < 10 && !opened; k++) {
+      step(b, still, 1 / 60, rng);
+      for (const e of b.events) if (e.type === "chest") opened = e.weapon;
+    }
+    expect(opened).not.toBeNull();
+    expect(opened).not.toBe("sword");
+    expect(b.owned).toContain(opened);
+    expect(b.coins).toBeGreaterThanOrEqual(coins + CHEST_COINS);
+    // a bow: strong shots from far off, a weak blow; the brave runes' haste kept
+    takeRune(b, "brave", false);
+    equip(b, "bow");
+    expect(b.hero.stats.shotRange).toBe(weaponById("bow").shot);
+    expect(b.hero.stats.atk).toBe(weaponById("bow").atk);
+    expect(b.hero.stats.atkEvery).toBeCloseTo(weaponById("bow").every * 0.78);
   });
 
   it("casts a skill only with the mana and when it is ready, and the storm only when charged", () => {
@@ -113,11 +173,12 @@ describe("the Monster Wood", () => {
     }
     const c = newBattle(rng);
     const speed = c.hero.stats.speed;
+    const baseHp = c.hero.maxHp;
     takeRune(c, "swift", false);
     expect(c.hero.stats.speed).toBeGreaterThan(speed);
     c.hero.hp = 10;
     takeRune(c, "sturdy", true);
-    expect(c.hero.maxHp).toBe(150);
+    expect(c.hero.maxHp).toBe(baseHp + 30);
     expect(c.hero.hp).toBeGreaterThan(40);
   });
 

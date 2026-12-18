@@ -2,16 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { MONSTERS, RUNE_COINS, SKILLS, WAVES, runeById, type MonsterId, type RuneId, type SkillId } from "@/content/battle";
-import { BOUNDS, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
+import { MONSTERS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, weaponById, type MonsterId, type RuneId, type SkillId, type WeaponId } from "@/content/battle";
+import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
 import { play, type Sound } from "@/lib/farm-sfx";
 import { POINTS } from "@/lib/points";
 import { speak } from "@/lib/speech";
 import { framesFor } from "../farm/farm-world";
 import { INK, drawShadow } from "../farm/pixel-art";
-import { onSheetArt, sizeOf } from "../farm/sheet-art";
-import { WOODS, drawArena, drawCoin, drawPickup, mobArt } from "./battle-art";
+import { inLook, onSheetArt, sizeOf, type Facing } from "../farm/sheet-art";
+import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
+import { battleArt, onBattleArt, type Sprite } from "./battle-sheet-art";
 
 /** the dice of the handlers and the loop (never called while rendering) */
 const rand = () => Math.random();
@@ -23,7 +24,8 @@ type Ui =
   | { kind: "rune"; offers: RuneId[]; have: number[] }
   | { kind: "quiz"; rune: RuneId; choices: string[] }
   | { kind: "answer"; rune: RuneId; right: boolean; picked: string }
-  | { kind: "end"; won: boolean; wave: number; coins: number; paid: number; kills: number; best: number; record: boolean };
+  | { kind: "end"; won: boolean; wave: number; coins: number; paid: number; kills: number; best: number; record: boolean }
+  | { kind: "chest"; weapon: WeaponId; coins: number; then: Ui };
 
 export interface BattleResult {
   coins: number;
@@ -36,19 +38,39 @@ export interface BattleResult {
 const clearedOf = (b: Battle) => (b.phase === "rune" ? b.wave : b.wave - 1);
 
 const KEY = "ce:battle:v1";
-interface Record0 { best: number; kills: number; runs: number }
+/** the best run, all monsters felled, runs played; the weapons found (kept from run to run) and the one last taken */
+interface Record0 { best: number; kills: number; runs: number; weapons: WeaponId[]; weapon: WeaponId }
+const isWeapon = (x: unknown): x is WeaponId => WEAPONS.some((w) => w.id === x);
 function readRecord(): Record0 {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    return { best: Math.max(0, Number(v?.best) || 0), kills: Math.max(0, Number(v?.kills) || 0), runs: Math.max(0, Number(v?.runs) || 0) };
+    const weapons = [...new Set<WeaponId>(["sword", ...(Array.isArray(v?.weapons) ? v.weapons.filter(isWeapon) : [])])];
+    return {
+      best: Math.max(0, Number(v?.best) || 0),
+      kills: Math.max(0, Number(v?.kills) || 0),
+      runs: Math.max(0, Number(v?.runs) || 0),
+      weapons,
+      weapon: isWeapon(v?.weapon) && weapons.includes(v.weapon) ? v.weapon : "sword",
+    };
   } catch {
-    return { best: 0, kills: 0, runs: 0 };
+    return { best: 0, kills: 0, runs: 0, weapons: ["sword"], weapon: "sword" };
   }
+}
+function writeRecord(change: Partial<Record0>): Record0 {
+  const next = { ...readRecord(), ...change };
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // a full or blocked storage: the run still counts on screen
+  }
+  return next;
 }
 
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0],
 };
+/** how long the farmer's sword swing shows, in milliseconds (three frames) */
+const SWING_MS = 270;
 const SKILL_KEYS: Record<string, SkillId> = { "1": "spin", "2": "fireball", "3": "frost", "4": "storm", " ": "dash", j: "spin", k: "fireball", l: "frost" };
 
 /** screen pixels per map pixel: an even number of device pixels (crisp), showing about 300 by 200 of the wood */
@@ -60,7 +82,7 @@ function zoomFor(cssW: number, cssH: number, dpr: number) {
   return Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower) / dpr;
 }
 
-interface Fx { kind: "slash" | "spin" | "frost" | "boom" | "slam" | "zap" | "ghost"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: HTMLCanvasElement }
+interface Fx { kind: "slash" | "spin" | "frost" | "boom" | "slam" | "zap" | "ghost"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 interface Float { x: number; y: number; age: number; text: string; color: string; big: boolean }
 
@@ -87,6 +109,11 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
   const [ui, setUi] = useState<Ui>({ kind: "intro" });
   const [toasts, setToasts] = useState<{ id: number; kind: MonsterId }[]>([]);
   const [wave, setWave] = useState(1);
+  // the weapons found so far and the one in hand (this component is only ever shown on the client, after a tap)
+  const [armory, setArmory] = useState(() => readRecord());
+  const [weapon, setWeapon] = useState<WeaponId>(armory.weapon);
+  /** chests opened and not yet shown */
+  const chestQ = useRef<{ weapon: WeaponId; coins: number }[]>([]);
   const battle = useRef<Battle | null>(null);
   const uiRef = useRef<Ui>(ui);
   const keys = useRef(new Set<string>());
@@ -146,7 +173,9 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
 
   // ---- the run: made once, played again from the end screen
   const begin = () => {
-    battle.current = newBattle(rand);
+    battle.current = newBattle(rand, { weapon, owned: armory.weapons });
+    chestQ.current = [];
+    writeRecord({ weapon });
     paidRef.current = false;
     paidSum.current = 0;
     setWave(1);
@@ -163,7 +192,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
     const cleared = won ? WAVES : clearedOf(b);
     const rec = readRecord();
     const record = cleared > rec.best;
-    localStorage.setItem(KEY, JSON.stringify({ best: Math.max(rec.best, cleared), kills: rec.kills + b.kills, runs: rec.runs + 1 }));
+    writeRecord({ best: Math.max(rec.best, cleared), kills: rec.kills + b.kills, runs: rec.runs + 1 });
     return { paid, cleared, record, best: Math.max(rec.best, cleared) };
   };
   const leave = () => {
@@ -222,11 +251,22 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
     const s = zoom * dpr;
     const viewW = view.cssW / zoom;
     const viewH = view.cssH / zoom;
-    const arena = drawArena();
-    const mobs = mobArt();
+    // the drawn art once it has loaded; until then the code-drawn clearing and monsters
+    let art = battleArt();
+    let arena: HTMLCanvasElement | null = null;
+    let mobs = art?.mobs ?? codeMobs();
     let hero = framesFor(live.current.look);
     let lookNow = live.current.look;
+    let swing = art ? inLook(art.swing, lookNow) : null;
+    /** the farmer's last swing of the sword: when, and which way */
+    let swung: { t: number; facing: Facing } | null = null;
     const stopArt = onSheetArt(() => (hero = framesFor(lookNow)));
+    const stopBattleArt = onBattleArt(() => {
+      art = battleArt();
+      if (!art) return;
+      mobs = art.mobs;
+      swing = inLook(art.swing, lookNow);
+    });
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fx: Fx[] = [];
@@ -261,6 +301,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       if (live.current.look !== lookNow) {
         lookNow = live.current.look;
         hero = framesFor(lookNow);
+        if (art) swing = inLook(art.swing, lookNow);
       }
       // ---- input: keys, or the stick
       let mx = 0;
@@ -314,7 +355,10 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             burst(e.x, e.y, ["#ffd23f", "#f28a2e", "#e0453a", "#ffffff"], 22, 80);
             shake = still ? 0 : Math.max(shake, 0.08);
             sound("splash", 80);
-          } else if (e.type === "slash") fx.push({ kind: "slash", x: e.x, y: e.y, age: 0, life: 0.16, ang: e.ang });
+          } else if (e.type === "slash") {
+            fx.push({ kind: "slash", x: e.x, y: e.y, age: 0, life: 0.16, ang: e.ang });
+            swung = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)) };
+          }
           else if (e.type === "slam") {
             fx.push({ kind: "slam", x: e.x, y: e.y, age: 0, life: 0.45, r: e.r });
             burst(e.x, e.y, ["#b99b68", "#8a6a40", "#ffffff"], 30, 100);
@@ -327,18 +371,32 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             window.setTimeout(() => setToasts((list) => list.filter((x) => x.id !== id)), 3800);
             speak(MONSTERS[e.kind].en);
           } else if (e.type === "clear") sound("level", 0);
+          else if (e.type === "chest") {
+            chestQ.current.push({ weapon: e.weapon, coins: e.coins });
+            const rec = readRecord();
+            if (!rec.weapons.includes(e.weapon)) setArmory(writeRecord({ weapons: [...rec.weapons, e.weapon] }));
+            sound("level", 0);
+            burst(b.hero.x, b.hero.y - 10, ["#ffd23f", "#fff3b0", "#ffffff"], 26, 90);
+          } else if (e.type === "shoot") sound("tap", 160);
         }
         // dash afterimages
-        if (b.hero.dashT > 0) fx.push({ kind: "ghost", x: b.hero.x, y: b.hero.y, age: 0, life: 0.2, img: heroImg(b) });
+        if (b.hero.dashT > 0) fx.push({ kind: "ghost", x: b.hero.x, y: b.hero.y, age: 0, life: 0.2, img: heroSprite(b, t) });
         const now = b.phase as Battle["phase"];
+        let next: Ui = null;
         if (was === "fight" && now === "rune") {
           const offers = offerRunes(b, rand);
-          setUi({ kind: "rune", offers, have: offers.map((id) => b.hero.runes[id] ?? 0) });
+          next = { kind: "rune", offers, have: offers.map((id) => b.hero.runes[id] ?? 0) };
         }
         if (now === "over" || now === "won") {
           const r = settle(now === "won");
-          if (r) setUi({ kind: "end", won: now === "won", wave: b.wave, coins: b.coins, paid: r.paid, kills: b.kills, best: r.best, record: r.record });
+          if (r) next = { kind: "end", won: now === "won", wave: b.wave, coins: b.coins, paid: r.paid, kills: b.kills, best: r.best, record: r.record };
         }
+        // a chest opened comes first; what was to follow waits behind it
+        const box = chestQ.current.shift();
+        if (box) {
+          speak(weaponById(box.weapon).en);
+          setUi({ kind: "chest", ...box, then: next });
+        } else if (next) setUi(next);
       }
 
       // ---- the camera follows the farmer, kept within the wood
@@ -361,7 +419,13 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform(s, 0, 0, s, Math.round(-ox * s), Math.round(-oy * s));
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(arena, -WOODS, -WOODS);
+      if (art) {
+        const a = art.arena;
+        ctx.drawImage(a.img, a.x, a.y, a.w, a.h);
+      } else {
+        arena ??= drawArena();
+        ctx.drawImage(arena, -WOODS, -WOODS);
+      }
       if (b) draw(b, t, dt);
       // ---- labels in screen pixels, so they read at any zoom
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -422,11 +486,43 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       raf = requestAnimationFrame(frame);
     };
 
-    const heroImg = (b: Battle) => {
+    const facingOf = (x: number, y: number): Facing => (Math.abs(x) > Math.abs(y) ? (x > 0 ? "right" : "left") : y > 0 ? "down" : "up");
+    /** the farmer: swinging the sword for a moment after each blow (once the drawn swing has loaded), else walking or standing */
+    const heroSprite = (b: Battle, t: number): Sprite => {
       const h = b.hero;
-      const facing = Math.abs(h.face.x) > Math.abs(h.face.y) ? (h.face.x > 0 ? "right" : "left") : h.face.y > 0 ? "down" : "up";
-      const list = hero[facing];
-      return h.moving ? list[1 + (Math.floor(h.walk * 10) % 4)] : list[0];
+      if (swing && art && swung && t - swung.t < SWING_MS) {
+        const k = Math.min(2, Math.floor(((t - swung.t) / SWING_MS) * 3));
+        const img = swing[swung.facing][k];
+        const at = art.swingAt[swung.facing][k];
+        return { img, w: img.width / 2, h: img.height / 2, ax: at.ax, ay: at.ay };
+      }
+      const list = hero[facingOf(h.face.x, h.face.y)];
+      const img = h.moving ? list[1 + (Math.floor(h.walk * 10) % 4)] : list[0];
+      const { w, h: ih } = sizeOf(img);
+      return { img, w, h: ih, ax: w / 2, ay: ih - 1 };
+    };
+    /** a sprite standing on (x, y), on whole sprite pixels */
+    const put = (sp: Sprite, x: number, y: number) => ctx.drawImage(sp.img, Math.round((x - sp.ax) * 2) / 2, Math.round((y - sp.ay) * 2) / 2, sp.w, sp.h);
+    /** an effect's frame at u (0 to 1) of its life: sized so its widest frame is w map pixels, turned by ang, squashed onto the ground */
+    const fxPut = (list: Sprite[], u: number, x: number, y: number, w: number, ang = 0, squash = 1) => {
+      const sp = list[Math.min(list.length - 1, Math.floor(u * list.length))];
+      const k = w / Math.max(...list.map((f) => f.w));
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1, squash);
+      if (ang) ctx.rotate(ang);
+      ctx.drawImage(sp.img, -sp.ax * k, -sp.ay * k, sp.w * k, sp.h * k);
+      ctx.restore();
+    };
+    /** which of a monster's two frames: its action where the drawing has one, else a step or a flap */
+    const frameOf = (b: Battle, m: Battle["mobs"][number]) => {
+      if (m.frozenUntil > b.t) return 0;
+      const beat = (hz: number) => Math.floor((b.t + m.seed) * hz) % 2;
+      if (m.kind === "golem") return m.mode === "slam" ? 1 : 0;
+      if (m.kind === "kingslime") return m.mode === "leap" ? 1 : 0;
+      if (m.kind === "wolf") return m.mode === "wind" ? 1 : 0;
+      if (m.kind === "skeleton") return m.shootCd < 0.35 ? 1 : 0;
+      return beat(m.kind === "bat" ? 9 : m.kind === "ghost" ? 2 : 4);
     };
 
     /** the wood's goings-on, in map pixels */
@@ -462,8 +558,22 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       for (const p of b.drops) {
         drawShadow(ctx, Math.round(p.x), Math.round(p.y), 5);
         const y = Math.round(p.y - p.z);
-        if (p.kind === "coin") drawCoin(ctx, Math.round(p.x), y, t + p.id * 37);
-        else drawPickup(ctx, p.kind, Math.round(p.x), y + Math.round(Math.sin(t / 200 + p.id)));
+        const bob = Math.round(Math.sin(t / 200 + p.id));
+        if (p.kind === "chest") drawChest(ctx, Math.round(p.x), y, t);
+        else if (art) put(art.pick[p.kind], p.x, y + (p.kind === "coin" ? 0 : bob));
+        else if (p.kind === "coin") drawCoin(ctx, Math.round(p.x), y, t + p.id * 37);
+        else drawPickup(ctx, p.kind, Math.round(p.x), y + bob);
+      }
+      // the drawn effects that lie on the ground (the whirl, the frost), under everyone
+      if (art) {
+        for (const e of fx) {
+          if (e.kind !== "spin" && e.kind !== "frost") continue;
+          const u = Math.min(1, e.age / e.life);
+          ctx.globalAlpha = Math.min(1, (1 - u) * 2);
+          if (e.kind === "spin") fxPut(art.fx.whirl, u, e.x, e.y + 4, 92, u * 3, 0.62);
+          else fxPut(art.fx.frost, u, e.x, e.y + 4, 176, 0, 0.6);
+        }
+        ctx.globalAlpha = 1;
       }
       // everyone, back to front
       const items: { y: number; draw: () => void }[] = [];
@@ -475,23 +585,23 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
           draw: () => {
             const set = b.t - m.hitAt < 0.09 ? art.flash : m.slowUntil > b.t ? art.cold : art;
             const frames = m.face > 0 ? set.right : set.left;
-            const speed = m.kind === "bat" ? 9 : m.kind === "golem" ? 2 : 4;
-            const f = m.kind === "golem" ? (m.mode === "slam" ? 1 : 0) : m.frozenUntil > b.t ? 0 : Math.floor((b.t + m.seed) * speed) % 2;
-            const img = frames[f];
-            let x = Math.round(m.x - img.width / 2);
+            const sp = frames[frameOf(b, m)];
+            let x = m.x;
             let lift = m.kind === "bat" ? 8 + Math.round(Math.sin(b.t * 6 + m.seed) * 2) : 0;
+            // the drawn walkers bob a pixel as they go
+            if (art && (m.kind === "mushroom" || m.kind === "skeleton" || m.kind === "wolf") && m.frozenUntil <= b.t) lift += Math.round(Math.abs(Math.sin((b.t + m.seed) * 9)));
             if (m.kind === "wolf" && m.mode === "wind") x += Math.round(Math.sin(t / 25));
             if (m.kind === "golem" && m.mode === "slam") lift = 3;
             if (m.kind === "kingslime" && m.mode === "leap") lift = Math.round(Math.sin(Math.min(1, 1 - m.modeT / 1.1) * Math.PI) * 34);
-            drawShadow(ctx, Math.round(m.x), Math.round(m.y), Math.max(6, img.width - 4));
+            drawShadow(ctx, Math.round(m.x), Math.round(m.y), Math.max(6, Math.round(sp.w * 0.7)));
             ctx.globalAlpha = m.kind === "ghost" ? ((b.t + m.seed) % 3 > 2 ? 0.25 : 0.85) : 1;
-            ctx.drawImage(img, x, Math.round(m.y - img.height - lift));
+            put(sp, x, m.y - lift);
             ctx.globalAlpha = 1;
             // a little health bar once hurt (the bosses' is at the top of the screen)
             if (!def.boss && m.hp < m.maxHp) {
-              const w = Math.max(10, img.width - 2);
+              const w = Math.max(10, Math.min(22, Math.round(sp.w) - 2));
               const bx = Math.round(m.x - w / 2);
-              const by = Math.round(m.y - img.height - lift - 4);
+              const by = Math.round(m.y - sp.ay - lift - 3);
               ctx.fillStyle = INK;
               ctx.fillRect(bx - 0.5, by - 0.5, w + 1, 2);
               ctx.fillStyle = "#e0453a";
@@ -503,18 +613,53 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       items.push({
         y: h.y,
         draw: () => {
-          const img = heroImg(b);
-          const { w, h: ih } = sizeOf(img);
+          const sp = heroSprite(b, t);
           drawShadow(ctx, Math.round(h.x), Math.round(h.y) - 1, 12);
           if (h.invuln > 0 && h.dashT <= 0 && Math.floor(t / 70) % 2) ctx.globalAlpha = 0.35;
-          ctx.drawImage(img, Math.round(h.x * 2) / 2 - w / 2, Math.round(h.y) - ih + 1, w, ih);
+          put(sp, h.x, h.y);
           ctx.globalAlpha = 1;
         },
       });
       items.sort((p, q) => p.y - q.y).forEach((it) => it.draw());
       // shots
       for (const sh of b.shots) {
-        if (sh.kind === "fireball") {
+        if (sh.kind === "fireball" && art) {
+          if (Math.random() < 0.5) bits.push({ x: sh.x, y: sh.y, vx: -sh.vx * 0.1 + (Math.random() - 0.5) * 10, vy: -sh.vy * 0.1 - 10, g: -20, life: 0.25, age: 0, color: Math.random() > 0.5 ? "#ffd23f" : "#f28a2e", size: 1 });
+          // the flying frames (the first is the spark it starts from), flickering
+          fxPut(art.fx.fireball.slice(1), ((t / 70) % 3) / 3, sh.x, sh.y, 6 * sh.r + 6, Math.atan2(sh.vy, sh.vx));
+        } else if (sh.kind === "arrow") {
+          ctx.save();
+          ctx.translate(Math.round(sh.x), Math.round(sh.y));
+          ctx.rotate(Math.atan2(sh.vy, sh.vx));
+          if (sh.style === "bow") {
+            // an arrow: shaft, head, feathers
+            ctx.fillStyle = INK;
+            ctx.fillRect(-7, -1, 12, 2);
+            ctx.fillStyle = "#c08a4a";
+            ctx.fillRect(-6, -0.5, 9, 1);
+            ctx.fillStyle = "#ecf0f8";
+            ctx.fillRect(3, -1, 2, 2);
+            ctx.fillStyle = "#e0453a";
+            ctx.fillRect(-7, -1.5, 2, 1);
+            ctx.fillRect(-7, 0.5, 2, 1);
+          } else if (sh.style === "staff") {
+            // a bolt of violet light
+            ctx.fillStyle = "rgba(180,120,255,0.35)";
+            ctx.beginPath();
+            ctx.arc(0, 0, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#e9d8ff";
+            ctx.fillRect(-1.5, -1.5, 3, 3);
+          } else {
+            // a dart of blue light
+            ctx.fillStyle = "rgba(143,211,255,0.5)";
+            ctx.fillRect(-7, -1.5, 11, 3);
+            ctx.fillStyle = "#f4fbff";
+            ctx.fillRect(-5, -0.5, 9, 1);
+          }
+          ctx.restore();
+          if (sh.style !== "bow" && Math.random() < 0.5) bits.push({ x: sh.x, y: sh.y, vx: -sh.vx * 0.05, vy: -sh.vy * 0.05, g: 0, life: 0.2, age: 0, color: sh.style === "staff" ? "#c7a6ff" : "#bfe6ff", size: 1 });
+        } else if (sh.kind === "fireball") {
           if (Math.random() < 0.8) bits.push({ x: sh.x, y: sh.y, vx: -sh.vx * 0.1 + (Math.random() - 0.5) * 10, vy: -sh.vy * 0.1 - 10, g: -20, life: 0.25, age: 0, color: Math.random() > 0.5 ? "#ffd23f" : "#f28a2e", size: 1 });
           ctx.fillStyle = "rgba(255,140,40,0.35)";
           ctx.beginPath();
@@ -548,7 +693,15 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
         }
         const u = e.age / e.life;
         ctx.globalAlpha = 1 - u;
-        if (e.kind === "slash") {
+        if (art && e.kind !== "ghost" && e.kind !== "slam") {
+          // the drawn effects carry their own fading, so only a little more here
+          ctx.globalAlpha = Math.min(1, (1 - u) * 2);
+          if (e.kind === "slash") {
+            // the swinging farmer draws the blade's arc; the arc alone until that has loaded
+            if (!swing) fxPut(art.fx.slash, u, e.x, e.y, 22, e.ang);
+          } else if (e.kind === "boom") fxPut(art.fx.boom, u, e.x, e.y - 4, e.r! * 2.8);
+          else if (e.kind === "zap") fxPut(art.fx.bolt, u, e.x, e.y + 2, 60);
+        } else if (e.kind === "slash") {
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -599,9 +752,8 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             ctx.stroke();
           }
         } else if (e.kind === "ghost" && e.img) {
-          const { w, h: ih } = sizeOf(e.img);
           ctx.globalAlpha = (1 - u) * 0.4;
-          ctx.drawImage(e.img, Math.round(e.x * 2) / 2 - w / 2, Math.round(e.y) - ih + 1, w, ih);
+          put(e.img, e.x, e.y);
         }
         ctx.globalAlpha = 1;
       }
@@ -647,10 +799,28 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
     return () => {
       cancelAnimationFrame(raf);
       stopArt();
+      stopBattleArt();
     };
   }, [view]);
 
   /* ---- between waves: a rune, then its word */
+  /** a chest's weapon taken in hand, or left (it is kept in the armory either way); then what was waiting */
+  const closeChest = (take: boolean) => {
+    const b = battle.current;
+    if (!b || ui?.kind !== "chest") return;
+    if (take) {
+      equip(b, ui.weapon);
+      setWeapon(ui.weapon);
+      writeRecord({ weapon: ui.weapon });
+      play("buy");
+    }
+    const box = chestQ.current.shift();
+    if (box) {
+      speak(weaponById(box.weapon).en);
+      setUi({ kind: "chest", ...box, then: ui.then });
+    } else setUi(ui.then);
+    if (!ui.then) canvasRef.current?.focus({ preventScroll: true });
+  };
   const pickRune = (id: RuneId) => {
     speak(runeById(id).en);
     setUi({ kind: "quiz", rune: id, choices: runeChoices(id, rand) });
@@ -675,9 +845,10 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
   };
   // number keys pick on the rune screens
   useEffect(() => {
-    if (!ui || (ui.kind !== "rune" && ui.kind !== "quiz" && ui.kind !== "answer")) return;
+    if (!ui || (ui.kind !== "rune" && ui.kind !== "quiz" && ui.kind !== "answer" && ui.kind !== "chest")) return;
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key);
+      if (ui.kind === "chest" && (n === 1 || n === 2)) closeChest(n === 1);
       if (ui.kind === "rune" && n >= 1 && n <= ui.offers.length) pickRune(ui.offers[n - 1]);
       else if (ui.kind === "quiz" && n >= 1 && n <= ui.choices.length) answer(ui.choices[n - 1]);
       else if (ui.kind === "answer" && (e.key === "Enter" || e.key === " ")) {
@@ -740,6 +911,9 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
           <div className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-ink bg-ink/15" title="Năng lượng (mana)">
             <div ref={mp} className="h-full bg-[#4a90ff]" style={{ width: "100%" }} />
           </div>
+          <p className="mt-1 truncate text-[11px] font-bold text-ink-soft">
+            <span aria-hidden>{weaponById(weapon).emoji}</span> <span lang="en">{weaponById(weapon).en}</span> · {weaponById(weapon).vi}
+          </p>
         </div>
         <div ref={bossBox} className="pointer-events-none absolute left-1/2 top-20 w-[min(22rem,70%)] -translate-x-1/2 md:top-0 md:w-[min(22rem,45%)] rounded-2xl border-2 border-ink bg-card/95 px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] md:block" style={{ display: "none" }}>
           <span ref={bossName} lang="en" className="block text-center text-xs font-extrabold" />
@@ -808,7 +982,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
 
       {/* the screens over the wood */}
       {ui && (
-        <div className="absolute inset-0 z-20 grid place-items-center overflow-y-auto bg-ink/45 p-3 pt-20">
+        <div className="absolute inset-0 z-20 grid place-items-center overflow-y-auto bg-ink/45 p-3 pt-28">
           {ui.kind === "intro" && (
             <section aria-labelledby="battle-intro" className={card}>
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
@@ -820,8 +994,33 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
                 <li>🗡️ <strong>Đánh thường:</strong> tự động chém con quái ở gần.</li>
                 <li>✨ <strong>Kỹ năng:</strong> 1 🌀 chém xoáy · 2 🔥 cầu lửa · 3 ❄️ băng giá · 4 ⚡ sấm sét (nạp bằng cách hạ quái) · phím cách 💨 lướt né đòn.</li>
                 <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
+                <li>🏹 <strong>Đánh xa:</strong> không có quái ở sát bên thì tự bắn vào con gần nhất (yếu hơn chém).</li>
+                <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh.</li>
                 <li>⚠️ Vòng đỏ dưới đất là đòn sắp đánh xuống: tránh ra ngay!</li>
               </ul>
+              <fieldset className="mt-3">
+                <legend className="text-sm font-bold">Vũ khí mang theo ({armory.weapons.length}/{WEAPONS.length} đã tìm thấy, rơi từ rương báu)</legend>
+                <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+                  {WEAPONS.map((w) => {
+                    const have = armory.weapons.includes(w.id);
+                    return (
+                      <button
+                        key={w.id}
+                        type="button"
+                        disabled={!have}
+                        aria-pressed={weapon === w.id}
+                        onClick={() => setWeapon(w.id)}
+                        title={have ? `${w.vi}: ${w.does}` : "Chưa tìm thấy"}
+                        className="flex flex-col items-center rounded-xl border-2 border-ink/25 bg-card px-1 py-1.5 text-center aria-pressed:border-ink aria-pressed:bg-sun-soft disabled:opacity-60"
+                      >
+                        <span aria-hidden className="text-2xl">{have ? w.emoji : "❔"}</span>
+                        <span lang="en" className="text-xs font-bold leading-tight">{have ? w.en : "???"}</span>
+                        {have && <span className="text-[11px] leading-tight text-ink-soft">{w.vi}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
               <button type="button" onClick={begin} className="btn btn-primary mt-4 w-full">
                 ⚔️ Vào trận
               </button>
@@ -840,6 +1039,43 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
               </div>
             </section>
           )}
+          {ui.kind === "chest" && (() => {
+            const w = weaponById(ui.weapon);
+            const now = weaponById(weapon);
+            return (
+              <section aria-labelledby="battle-chest" className={card}>
+                <h2 id="battle-chest" className="font-display text-xl font-bold">
+                  📦 Rương báu! <span className="text-base">+{ui.coins} xu</span>
+                </h2>
+                <div className="mt-2 flex items-center gap-3 rounded-2xl border-2 border-ink bg-sun-soft p-3">
+                  <span aria-hidden className="text-5xl">{w.emoji}</span>
+                  <div>
+                    <p lang="en" className="font-display text-2xl font-bold leading-tight">{w.en}</p>
+                    <p className="text-sm">
+                      nghĩa là <strong>{w.vi}</strong>
+                    </p>
+                    <p lang="en" className="text-sm text-ink-soft">{w.does}</p>
+                  </div>
+                </div>
+                <p className="mt-2 text-sm text-ink-soft">
+                  Đánh gần {w.atk} sát thương mỗi {w.every}s, tầm {w.reach} · bắn xa tới {w.shot}
+                  {w.pierces ? ", xuyên qua quái" : ""}. Đang cầm: <span lang="en">{now.en}</span> ({now.atk} mỗi {now.every}s). Vũ khí đã được cất vào kho.
+                </p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <button type="button" onClick={() => closeChest(true)} className="btn btn-primary">
+                    <span>
+                      {w.emoji} Trang bị <span lang="en">{w.en}</span>
+                    </span>
+                  </button>
+                  <button type="button" onClick={() => closeChest(false)} className="btn btn-ghost bg-card">
+                    <span>
+                      Giữ <span lang="en">{now.en}</span>
+                    </span>
+                  </button>
+                </div>
+              </section>
+            );
+          })()}
           {ui.kind === "rune" && (
             <section aria-labelledby="battle-rune" className={`${card} max-w-2xl`}>
               <h2 id="battle-rune" className="font-display text-xl font-bold">

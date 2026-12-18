@@ -8,7 +8,7 @@ import type { Look } from "@/lib/farm";
 import { SHEETS } from "./farm-sheets";
 
 export type Facing = "down" | "up" | "left" | "right";
-type Frames = Record<Facing, HTMLCanvasElement[]>;
+export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
 const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board"] as const;
 type FileName = (typeof FILES)[number];
@@ -182,10 +182,11 @@ const lum = (r: number, g: number, b: number) => 0.299 * r + 0.587 * g + 0.114 *
 const hex = (c: string): [number, number, number] => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const mix = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 
-/** for each part, its colours in the sheet from darkest to lightest, as a place from 0 to 1 */
-let tones: Map<string, number> | null = null;
+/** for each part, its colours in a set of frames from darkest to lightest, as a place from 0 to 1 */
+const toneMaps = new WeakMap<Frames, Map<string, number>>();
 function toneMap(base: Frames): Map<string, number> {
-  if (tones) return tones;
+  const known = toneMaps.get(base);
+  if (known) return known;
   const seen: Record<Part, Map<string, number>> = { skin: new Map(), hair: new Map(), shirt: new Map(), pants: new Map() };
   for (const f of Object.values(base).flat()) {
     const d = f.getContext("2d")!.getImageData(0, 0, f.width, f.height).data;
@@ -195,23 +196,30 @@ function toneMap(base: Frames): Map<string, number> {
       if (part) seen[part].set(`${part}:${d[i]},${d[i + 1]},${d[i + 2]}`, lum(d[i], d[i + 1], d[i + 2]));
     }
   }
-  tones = new Map();
+  const tones = new Map<string, number>();
   for (const m of Object.values(seen)) {
     const list = [...m].sort((a, b) => a[1] - b[1]);
-    list.forEach(([key], k) => tones!.set(key, list.length > 1 ? k / (list.length - 1) : 0.5));
+    list.forEach(([key], k) => tones.set(key, list.length > 1 ? k / (list.length - 1) : 0.5));
   }
+  toneMaps.set(base, tones);
   return tones;
 }
 
-const looks = new Map<string, Frames>();
+const looks = new WeakMap<Frames, Map<string, Frames>>();
 
 /** the farmer's frames in a look: per facing, standing then four walking frames */
 export function farmerFrames(look: Look): Frames | null {
-  if (!art) return null;
+  return art ? inLook(art.farmer, look) : null;
+}
+
+/** any frames of the farmer drawn in the sheet's colours (walking, swinging a sword), recoloured for a look */
+export function inLook(base: Frames, look: Look): Frames {
   const key = `${look.skin}.${look.hair}.${look.shirt}.${look.pants}`;
-  const done = looks.get(key);
+  const mine = looks.get(base) ?? new Map<string, Frames>();
+  looks.set(base, mine);
+  const done = mine.get(key);
   if (done) return done;
-  const map = toneMap(art.farmer);
+  const map = toneMap(base);
   // each part runs from a deep shade through its shade and colour to a highlight
   const ramp = (part: Part) => {
     const [, color, shadeColor] = LOOK_OPTIONS[part][look[part]] ?? LOOK_OPTIONS[part][0];
@@ -226,7 +234,7 @@ export function farmerFrames(look: Look): Frames | null {
     return mix(stops[k], stops[k + 1], x - k);
   };
   const frames = Object.fromEntries(
-    (Object.entries(art.farmer) as [Facing, HTMLCanvasElement[]][]).map(([facing, list]) => [
+    (Object.entries(base) as [Facing, HTMLCanvasElement[]][]).map(([facing, list]) => [
       facing,
       list.map((src) => {
         const c = cut(src, 0, 0, src.width, src.height);
@@ -244,10 +252,11 @@ export function farmerFrames(look: Look): Frames | null {
           d[i + 2] = b;
         }
         ctx.putImageData(data, 0, 0);
-        return half(c);
+        if (HALF.has(src)) HALF.add(c);
+        return c;
       }),
     ]),
   ) as Frames;
-  looks.set(key, frames);
+  mine.set(key, frames);
   return frames;
 }

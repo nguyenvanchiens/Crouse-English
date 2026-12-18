@@ -30,7 +30,7 @@ export const MONSTERS: Record<MonsterId, Monster> = {
   wolf: { id: "wolf", en: "wolf", vi: "con sói", hp: 55, speed: 36, dmg: 12, coins: 0.7, r: 7 },
   ghost: { id: "ghost", en: "ghost", vi: "con ma", hp: 36, speed: 32, dmg: 10, coins: 0.7, r: 6 },
   golem: { id: "golem", en: "golem", vi: "người đá", hp: 900, speed: 16, dmg: 22, coins: 6, r: 14, boss: true },
-  kingslime: { id: "kingslime", en: "king slime", vi: "vua quái nhầy", hp: 1300, speed: 20, dmg: 20, coins: 10, r: 16, boss: true },
+  kingslime: { id: "kingslime", en: "king slime", vi: "vua quái nhầy", hp: 1000, speed: 20, dmg: 20, coins: 10, r: 16, boss: true },
 };
 
 export type SkillId = "spin" | "fireball" | "frost" | "storm" | "dash";
@@ -93,3 +93,41 @@ export const runeById = (id: RuneId) => RUNES.find((r) => r.id === id)!;
 export const WAVES = 10;
 /** coins for a rune's meaning picked right */
 export const RUNE_COINS = 1;
+
+export type WeaponId = "sword" | "axe" | "spear" | "bow" | "staff";
+
+/**
+ * What the farmer fights with: each changes the plain attack. The sword's blow (atk every `every` seconds,
+ * within `reach`, hurting others within `cleave` of the one struck); and, with nothing in reach, a shot at one
+ * up to `shot` away: `share` of the blow's damage, `pace` times the blow's wait, flying at `speed`, through
+ * every monster in its way when it `pierces`. Found in chests in the Monster Wood, and kept.
+ */
+export interface Weapon {
+  id: WeaponId;
+  en: string;
+  vi: string;
+  emoji: string;
+  does: string;
+  atk: number;
+  every: number;
+  reach: number;
+  cleave: number;
+  shot: number;
+  share: number;
+  pace: number;
+  speed: number;
+  pierces: boolean;
+  /** the share of damage taken it lets through: a blade fought up close guards, a bow or a staff does not */
+  guard: number;
+}
+
+export const WEAPONS: Weapon[] = [
+  { id: "sword", en: "wooden sword", vi: "kiếm gỗ", emoji: "🗡️", does: "Quick blows, and a magic arrow at range", atk: 15, every: 0.5, reach: 26, cleave: 16, shot: 130, share: 0.7, pace: 1.3, speed: 240, pierces: false, guard: 0.8 },
+  { id: "axe", en: "battle axe", vi: "rìu chiến", emoji: "🪓", does: "Slow, heavy blows that hit all around", atk: 28, every: 0.8, reach: 28, cleave: 26, shot: 100, share: 0.45, pace: 1.2, speed: 220, pierces: false, guard: 0.7 },
+  { id: "spear", en: "long spear", vi: "giáo dài", emoji: "🔱", does: "Strikes from further away", atk: 20, every: 0.55, reach: 44, cleave: 8, shot: 120, share: 0.6, pace: 1.3, speed: 260, pierces: false, guard: 0.8 },
+  { id: "bow", en: "longbow", vi: "cung dài", emoji: "🏹", does: "Strong arrows from far off; weak up close", atk: 8, every: 0.5, reach: 14, cleave: 0, shot: 200, share: 0.85, pace: 1.1, speed: 320, pierces: false, guard: 1.15 },
+  { id: "staff", en: "magic staff", vi: "gậy phép", emoji: "🪄", does: "Bolts that pass through every monster", atk: 9, every: 0.6, reach: 24, cleave: 6, shot: 170, share: 0.7, pace: 1.2, speed: 200, pierces: true, guard: 1.15 },
+];
+export const weaponById = (id: WeaponId) => WEAPONS.find((w) => w.id === id)!;
+/** coins in a chest, besides its weapon */
+export const CHEST_COINS = 3;

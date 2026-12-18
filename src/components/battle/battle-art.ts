@@ -5,6 +5,7 @@
 import type { MonsterId } from "@/content/battle";
 import { ARENA, BOUNDS, ROCKS } from "@/lib/battle";
 import { INK, drawShadow, makeSprite, sceneryArt } from "../farm/pixel-art";
+import type { MobSet, Sprite } from "./battle-sheet-art";
 
 const PAL: Record<string, string> = {
   k: INK,
@@ -239,4 +240,37 @@ export function drawPickup(ctx: CanvasRenderingContext2D, kind: "heart" | "mana"
   };
   const img = pickCache[kind];
   ctx.drawImage(img, Math.round(x - img.width / 2), Math.round(y - img.height));
+}
+
+const asSprite = (c: HTMLCanvasElement): Sprite => ({ img: c, w: c.width, h: c.height, ax: c.width / 2, ay: c.height });
+/** The code-drawn monsters as sprites, standing on their bottom middle (until the drawn ones have loaded). */
+export function codeMobs(): Record<MonsterId, MobSet> {
+  const sides = (s: { right: HTMLCanvasElement[]; left: HTMLCanvasElement[] }) => ({ right: s.right.map(asSprite), left: s.left.map(asSprite) });
+  return Object.fromEntries(
+    (Object.entries(mobArt()) as [MonsterId, MobArt][]).map(([id, a]) => [id, { ...sides(a), flash: sides(a.flash), cold: sides(a.cold) }]),
+  ) as Record<MonsterId, MobSet>;
+}
+
+let chestCache: HTMLCanvasElement | null = null;
+/** A chest on the ground, standing on (x, y), with a soft beam of light so it is seen across the clearing. */
+export function drawChest(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
+  chestCache ??= makeSprite(
+    [".kkkkkkkkkkkkk.", "kbbbbbbbbbbbbbk", "kbBBBBBBBBBBBbk", "kbbbbbbbbbbbbbk", "kyyyyyyyyyyyyyk", "kbbbbbbyybbbbbk", "kbbbbbbkkbbbbbk", "kbbbbbbbbbbbbbk", "kBBBBBBBBBBBBBk", ".kkkkkkkkkkkkk."],
+    { k: INK, b: "#b06a2c", B: "#7a4519", y: "#ffd23f" },
+    false,
+  );
+  const pulse = 0.5 + 0.5 * Math.sin(t / 260);
+  const beam = ctx.createLinearGradient(0, y - 44, 0, y);
+  beam.addColorStop(0, "rgba(255,230,120,0)");
+  beam.addColorStop(1, `rgba(255,230,120,${0.25 + pulse * 0.2})`);
+  ctx.fillStyle = beam;
+  ctx.fillRect(x - 6, y - 44, 12, 44);
+  drawShadow(ctx, x, y, 14);
+  const img = chestCache;
+  const bob = Math.round(Math.sin(t / 300));
+  ctx.drawImage(img, Math.round(x - img.width / 2), Math.round(y - img.height - bob));
+  // a glint going round
+  const a = t / 400;
+  ctx.fillStyle = "#fffbe0";
+  ctx.fillRect(Math.round(x + Math.cos(a) * 9), Math.round(y - 7 - bob + Math.sin(a) * 6), 1, 1);
 }
