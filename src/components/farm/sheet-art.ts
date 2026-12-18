@@ -1,0 +1,253 @@
+/**
+ * The farm's drawn sprites (public/farm, made from art/farm-src by scripts/farm-sprites.mjs): loaded once a
+ * page, cut into frames, and the farmer recoloured for each look. Until they have loaded (or if they never
+ * do) the game draws its art in code, so nothing waits on them.
+ */
+import { LOOK_OPTIONS } from "@/content/farm";
+import type { Look } from "@/lib/farm";
+import { SHEETS } from "./farm-sheets";
+
+export type Facing = "down" | "up" | "left" | "right";
+type Frames = Record<Facing, HTMLCanvasElement[]>;
+
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board"] as const;
+type FileName = (typeof FILES)[number];
+const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
+const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
+const FACING_ROWS: Facing[] = ["down", "up", "left", "right"];
+
+/**
+ * The drawn sprites are made at twice the map's resolution: drawn at half their size, each of their pixels is
+ * half a map pixel (the map is zoomed by an even number of screen pixels, so that is still whole screen
+ * pixels). These are marked here; the crop icons are at the map's own size.
+ */
+const HALF = new WeakSet<object>();
+const half = <T extends object>(x: T): T => {
+  HALF.add(x);
+  return x;
+};
+/** how big to draw a sprite, as a share of its pixel size */
+export const scaleOf = (img: object) => (HALF.has(img) ? 0.5 : 1);
+/** a sprite's size on the map */
+export const sizeOf = (img: { width: number; height: number }) => ({ w: img.width * scaleOf(img), h: img.height * scaleOf(img) });
+
+export interface SheetArt {
+  /** per crop: seed, sprout, young plant, ripe; each a 16×16 cell of the map, standing on its bottom edge */
+  plants: Record<string, HTMLCanvasElement[]>;
+  /** per crop: the ripe crop in 12×12, for bubbles, shelves and labels */
+  icons: Record<string, HTMLCanvasElement>;
+  /** per animal: standing, walking, its own action (pecking, chewing, grazing; a bee's wingbeats) */
+  animals: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[] }>;
+  home: HTMLImageElement;
+  barn: HTMLImageElement;
+  shop: HTMLImageElement;
+  board: HTMLImageElement;
+  /** the farmer in the sheet's own colours: per facing, standing then four walking frames */
+  farmer: Frames;
+}
+
+/**
+ * Where the drawn buildings sit on their spots and where their windows, chimney and door are, in the
+ * sprite's own pixels (measured on the sprites). The barn is placed so its door is where the farmer walks in.
+ */
+export const BUILDING = {
+  home: { dy: 6, windows: [[19, 45, 7, 8], [61, 47, 5, 8]] as const, chimney: [20, 10] as const, lights: [[23, 49], [63, 51]] as const },
+  barn: { doorX: 28, dy: 0, windows: [[25, 25, 6, 7], [63, 45, 4, 4]] as const, lights: [[28, 29], [65, 47]] as const },
+  shop: { dy: 2 },
+  board: { dy: 2 },
+};
+
+let art: SheetArt | null = null;
+let started = false;
+const waiting = new Set<() => void>();
+
+/** the drawn sprites once loaded, or null */
+export const sheetArt = () => art;
+
+/** starts loading (once a page) and calls back when the sprites are ready; returns a way to stop waiting */
+export function onSheetArt(ready: () => void): () => void {
+  if (art) {
+    ready();
+    return () => {};
+  }
+  waiting.add(ready);
+  if (!started && typeof window !== "undefined") {
+    started = true;
+    Promise.all(FILES.map(loadImage))
+      .then((imgs) => {
+        art = build(Object.fromEntries(FILES.map((f, i) => [f, imgs[i]])) as Record<FileName, HTMLImageElement>);
+        waiting.forEach((f) => f());
+        waiting.clear();
+      })
+      // the art drawn in code stays
+      .catch(() => {});
+  }
+  return () => waiting.delete(ready);
+}
+
+function loadImage(name: FileName): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = `/farm/${name}.png`;
+  });
+}
+
+function canvas(w: number, h: number) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
+/** a cell of a sheet as its own canvas, mirrored when asked */
+function cut(img: CanvasImageSource, x: number, y: number, w: number, h: number, flip = false): HTMLCanvasElement {
+  const c = canvas(w, h);
+  const ctx = c.getContext("2d")!;
+  if (flip) {
+    ctx.translate(w, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(img, x, y, w, h, 0, 0, w, h);
+  return c;
+}
+
+/** frames cut down to the box round all of them, so they stay lined up with one another */
+function trim(frames: HTMLCanvasElement[]): HTMLCanvasElement[] {
+  let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+  for (const f of frames) {
+    const d = f.getContext("2d")!.getImageData(0, 0, f.width, f.height).data;
+    for (let y = 0; y < f.height; y++)
+      for (let x = 0; x < f.width; x++)
+        if (d[(y * f.width + x) * 4 + 3]) {
+          x0 = Math.min(x0, x);
+          x1 = Math.max(x1, x);
+          y0 = Math.min(y0, y);
+          y1 = Math.max(y1, y);
+        }
+  }
+  if (x1 < 0) return frames;
+  return frames.map((f) => cut(f, x0, y0, x1 - x0 + 1, y1 - y0 + 1));
+}
+
+function build(img: Record<FileName, HTMLImageElement>): SheetArt {
+  const { crops, animals, farmer } = SHEETS;
+  const plants: SheetArt["plants"] = {};
+  const icons: SheetArt["icons"] = {};
+  CROP_ROWS.forEach((id, r) => {
+    plants[id] = [0, 1, 2, 3].map((c) => half(cut(img.crops, c * crops.cw, r * crops.ch, crops.cw, crops.ch)));
+    icons[id] = cut(img["crop-icons"], 0, r * crops.icon, crops.icon, crops.icon);
+  });
+  const beasts: SheetArt["animals"] = {};
+  ANIMAL_ROWS.forEach((id, r) => {
+    const right = trim([0, 1, 2].map((c) => cut(img.animals, c * animals.cw, r * animals.ch, animals.cw, animals.ch)));
+    beasts[id] = { right: right.map(half), left: right.map((f) => half(cut(f, 0, 0, f.width, f.height, true))) };
+  });
+  const frames = Object.fromEntries(
+    FACING_ROWS.map((facing, r) => [facing, [0, 1, 2, 3, 4].map((c) => half(cut(img.farmer, c * farmer.cw, r * farmer.ch, farmer.cw, farmer.ch)))]),
+  ) as Frames;
+  return { plants, icons, animals: beasts, home: half(img.home), barn: half(img.barn), shop: half(img.shop), board: half(img.board), farmer: frames };
+}
+
+/* ---- the farmer in any look */
+
+type Part = "skin" | "hair" | "shirt" | "pants";
+
+function hsv(r: number, g: number, b: number): [number, number, number] {
+  const mx = Math.max(r, g, b) / 255;
+  const mn = Math.min(r, g, b) / 255;
+  const d = mx - mn;
+  let h = 0;
+  if (d) {
+    const [R, G, B] = [r / 255, g / 255, b / 255];
+    h = mx === R ? ((G - B) / d) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4;
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+  return [h, mx ? d / mx : 0, mx];
+}
+
+/** which part of the farmer a pixel belongs to, from its colour and how far down the frame it is (0 to 1) */
+function partOf(r: number, g: number, b: number, down: number): Part | null {
+  const [h, s, v] = hsv(r, g, b);
+  if (h >= 195 && h <= 245 && s > 0.4 && v > 0.3) return "pants";
+  if ((h >= 335 || h <= 9) && s > 0.55 && v > 0.55) return "shirt";
+  if (h >= 8 && h <= 38 && s >= 0.25 && s <= 0.6 && v > 0.72) return "skin";
+  if (h >= 8 && h <= 28 && s > 0.6 && v > 0.42 && down < 0.6) return "hair";
+  return null;
+}
+
+const lum = (r: number, g: number, b: number) => 0.299 * r + 0.587 * g + 0.114 * b;
+const hex = (c: string): [number, number, number] => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const mix = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
+/** for each part, its colours in the sheet from darkest to lightest, as a place from 0 to 1 */
+let tones: Map<string, number> | null = null;
+function toneMap(base: Frames): Map<string, number> {
+  if (tones) return tones;
+  const seen: Record<Part, Map<string, number>> = { skin: new Map(), hair: new Map(), shirt: new Map(), pants: new Map() };
+  for (const f of Object.values(base).flat()) {
+    const d = f.getContext("2d")!.getImageData(0, 0, f.width, f.height).data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      const part = partOf(d[i], d[i + 1], d[i + 2], Math.floor(i / 4 / f.width) / f.height);
+      if (part) seen[part].set(`${part}:${d[i]},${d[i + 1]},${d[i + 2]}`, lum(d[i], d[i + 1], d[i + 2]));
+    }
+  }
+  tones = new Map();
+  for (const m of Object.values(seen)) {
+    const list = [...m].sort((a, b) => a[1] - b[1]);
+    list.forEach(([key], k) => tones!.set(key, list.length > 1 ? k / (list.length - 1) : 0.5));
+  }
+  return tones;
+}
+
+const looks = new Map<string, Frames>();
+
+/** the farmer's frames in a look: per facing, standing then four walking frames */
+export function farmerFrames(look: Look): Frames | null {
+  if (!art) return null;
+  const key = `${look.skin}.${look.hair}.${look.shirt}.${look.pants}`;
+  const done = looks.get(key);
+  if (done) return done;
+  const map = toneMap(art.farmer);
+  // each part runs from a deep shade through its shade and colour to a highlight
+  const ramp = (part: Part) => {
+    const [, color, shadeColor] = LOOK_OPTIONS[part][look[part]] ?? LOOK_OPTIONS[part][0];
+    const c = hex(color);
+    const sh = hex(shadeColor);
+    return [mix(sh, [20, 16, 30], 0.35), sh, c, mix(c, [255, 255, 255], 0.3)];
+  };
+  const ramps: Record<Part, number[][]> = { skin: ramp("skin"), hair: ramp("hair"), shirt: ramp("shirt"), pants: ramp("pants") };
+  const at = (stops: number[][], t: number) => {
+    const x = t * (stops.length - 1);
+    const k = Math.min(stops.length - 2, Math.floor(x));
+    return mix(stops[k], stops[k + 1], x - k);
+  };
+  const frames = Object.fromEntries(
+    (Object.entries(art.farmer) as [Facing, HTMLCanvasElement[]][]).map(([facing, list]) => [
+      facing,
+      list.map((src) => {
+        const c = cut(src, 0, 0, src.width, src.height);
+        const ctx = c.getContext("2d")!;
+        const data = ctx.getImageData(0, 0, c.width, c.height);
+        const d = data.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (!d[i + 3]) continue;
+          const part = partOf(d[i], d[i + 1], d[i + 2], Math.floor(i / 4 / c.width) / c.height);
+          if (!part) continue;
+          const t = map.get(`${part}:${d[i]},${d[i + 1]},${d[i + 2]}`) ?? 0.5;
+          const [r, g, b] = at(ramps[part], t);
+          d[i] = r;
+          d[i + 1] = g;
+          d[i + 2] = b;
+        }
+        ctx.putImageData(data, 0, 0);
+        return half(c);
+      }),
+    ]),
+  ) as Frames;
+  looks.set(key, frames);
+  return frames;
+}

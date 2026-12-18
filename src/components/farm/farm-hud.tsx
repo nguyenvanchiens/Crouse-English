@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { BookOpen, Coins, Plus, ScrollText, Shirt, Sparkles, Store, Volume2, VolumeX } from "lucide-react";
+import { BookOpen, Coins, Maximize, Minimize, Plus, ScrollText, Shirt, Sparkles, Store, Volume2, VolumeX } from "lucide-react";
 
 /** a round button of the display: an icon, its name beside it on a wide screen, and a badge when it wants a tap */
 function HudButton({ icon, label, extra, badge, nudge, onClick, pressed, iconOnly, wide }: { icon: ReactNode; label: string; extra?: string; badge?: string; nudge?: boolean; onClick: () => void; pressed?: boolean; iconOnly?: boolean; wide?: boolean }) {
@@ -47,6 +47,8 @@ export function FarmHud({
   onLook,
   soundOn,
   onSound,
+  full,
+  onFull,
 }: {
   level: number;
   into: number;
@@ -65,6 +67,10 @@ export function FarmHud({
   onLook: () => void;
   soundOn: boolean;
   onSound: () => void;
+  /** playing on the whole screen */
+  full: boolean;
+  /** only on the map */
+  onFull?: () => void;
 }) {
   const pct = need ? Math.round((into / need) * 100) : 100;
   return (
@@ -105,13 +111,25 @@ export function FarmHud({
         <HudButton icon={<Store className="size-5" aria-hidden />} label="Cửa hàng" onClick={onShop} />
         {/* on a phone the clothes are changed at the farmhouse, to keep the display to two rows */}
         <HudButton icon={<Shirt className="size-5" aria-hidden />} label="Thay đồ" onClick={onLook} wide />
-        <HudButton
-          icon={soundOn ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
-          label={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
-          pressed={soundOn}
-          iconOnly
-          onClick={onSound}
-        />
+        {/* two small buttons share one place, so a phone's display stays two rows */}
+        <div className="flex gap-1.5">
+          <HudButton
+            icon={soundOn ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+            label={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
+            pressed={soundOn}
+            iconOnly
+            onClick={onSound}
+          />
+          {onFull && (
+            <HudButton
+              icon={full ? <Minimize className="size-5" aria-hidden /> : <Maximize className="size-5" aria-hidden />}
+              label={full ? "Thoát toàn màn hình" : "Chơi toàn màn hình"}
+              pressed={full}
+              iconOnly
+              onClick={onFull}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

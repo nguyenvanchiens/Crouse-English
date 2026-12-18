@@ -88,7 +88,7 @@ import { EarnPanel } from "./farm-earn";
 import { FishingPanel, QuestPanel } from "./farm-fun";
 import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
-import { FarmWorld, type TargetInfo } from "./farm-world";
+import { FarmerPreview, FarmWorld, type TargetInfo } from "./farm-world";
 
 export interface QuizWord { w: string; m: string }
 
@@ -148,6 +148,40 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
   const [levelUp, setLevelUp] = useState<{ level: number; opened: string[] } | null>(null);
   const soundOn = useSoundOn();
+
+  // ---- playing on the whole screen: the map laid over the page, and the browser's own full screen where it has
+  // one (not on an iPhone, where the map still fills the window)
+  const [full, setFull] = useState(false);
+  const toggleFull = () => {
+    if (full) {
+      setFull(false);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
+    setFull(true);
+    document.documentElement.requestFullscreen?.({ navigationUI: "hide" })?.catch(() => {});
+  };
+  useEffect(() => {
+    if (!full) return;
+    // leaving the browser's full screen (Esc, F11) leaves ours too
+    const left = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    // Esc leaves it too where the browser has no full screen of its own (and no dialog is open to close first)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.fullscreenElement && !document.querySelector("dialog[open]")) setFull(false);
+    };
+    const html = document.documentElement;
+    const overflow = html.style.overflow;
+    html.style.overflow = "hidden";
+    document.addEventListener("fullscreenchange", left);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = overflow;
+      document.removeEventListener("fullscreenchange", left);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [full]);
 
   const coins = balance(state.points);
   const today = todayKey();
@@ -643,6 +677,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       onLook={() => setDialog({ kind: "look" })}
       soundOn={soundOn}
       onSound={() => setMuted(soundOn)}
+      full={full}
+      onFull={mode === "world" ? toggleFull : undefined}
     />
   );
   const toastList = toasts.map((t) => (
@@ -674,8 +710,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 space-y-5">
           {mode === "world" && (
-            <div className="h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]">
+            <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
               <FarmWorld
+                full={full}
                 farm={farm}
                 now={now}
                 onAct={act}
@@ -960,6 +997,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       {/* the farmer's clothes */}
       <Modal open={dialog?.kind === "look"} onClose={() => setDialog(null)} title="Thay đồ cho nhân vật">
         <div className="space-y-4">
+          <div className="grid place-items-center rounded-2xl border-2 border-ink bg-[#86cf62] py-3">
+            <FarmerPreview look={farm.look} />
+          </div>
           {LOOK_PARTS.map(([part, name]) => (
             <fieldset key={part}>
               <legend className="font-display text-lg font-bold">{name}</legend>
@@ -1082,10 +1122,14 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {levelUp && (
-        <div role="status" className="pointer-events-none fixed inset-x-0 top-1/3 z-50 flex justify-center px-4">
-          <div className="victory-pop rounded-[1.5rem] border-[2.5px] border-ink bg-sun px-6 py-4 text-center shadow-[0_6px_0_0_var(--color-ink)]">
-            <p className="font-display text-3xl font-extrabold">🎉 Lên cấp {levelUp.level}!</p>
-            {levelUp.opened.length > 0 && <p className="mt-1 font-semibold">Mở khóa: {levelUp.opened.join(", ")}</p>}
+        <div role="status" className="pointer-events-none fixed inset-x-0 top-1/3 z-[70] flex justify-center px-4">
+          <div className="victory-pop flex items-end gap-3 rounded-[1.5rem] border-[2.5px] border-ink bg-sun py-3 pl-3 pr-6 text-left shadow-[0_6px_0_0_var(--color-ink)]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a tiny pixel sprite, shown at its own size */}
+            <img src="/farm/mascot.png" alt="" width={60} height={96} className="h-24 w-[3.75rem] shrink-0 [image-rendering:pixelated]" />
+            <div className="pb-2">
+              <p className="font-display text-3xl font-extrabold">🎉 Lên cấp {levelUp.level}!</p>
+              {levelUp.opened.length > 0 && <p className="mt-1 font-semibold">Mở khóa: {levelUp.opened.join(", ")}</p>}
+            </div>
           </div>
         </div>
       )}
