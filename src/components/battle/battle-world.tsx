@@ -300,13 +300,13 @@ function drawDragon(ctx: CanvasRenderingContext2D, body: Vec[], lift: number, t:
 /** keys to skills: 1 to 4 the weapon's own (j, k, l the first three too), Space the dash */
 const SKILL_KEYS: Record<string, number | "dash"> = { "1": 0, "2": 1, "3": 2, "4": 3, " ": "dash", j: 0, k: 1, l: 2 };
 
-/** screen pixels per map pixel: an even number of device pixels (crisp), showing about 420 by 280 of the wood: wide enough to see what comes */
+/** screen pixels per map pixel: wide enough to see what comes, never so close the ground goes soft */
 function zoomFor(cssW: number, cssH: number, dpr: number) {
-  const up = (x: number) => Math.max(2, Math.ceil(x / 2 - 0.005) * 2);
-  const least = up(1.3 * dpr);
-  const fit = Math.min(cssW / 420, cssH / 280) * dpr;
-  const lower = Math.max(2, Math.floor(fit / 2) * 2);
-  return Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower) / dpr;
+  // whole device pixels to a map pixel, enough to show about 560 by 340 of the clearing: the ground's picture,
+  // two pixels to a map pixel, then shows at most half as big again, so it stays crisp
+  const least = Math.max(2, Math.round(1.3 * dpr));
+  const fit = Math.min(cssW / 560, cssH / 340) * dpr;
+  return Math.max(least, Math.round(fit)) / dpr;
 }
 
 /** the sparks each weapon's skill gives off as it begins */
@@ -970,16 +970,24 @@ export function BattleWorld({
       if (where !== "wood" && !ground) {
         // the stage's ground still loading: the wood, frozen over or scorched
         ctx.fillStyle = HAZE[where] ?? "rgba(70,24,12,0.6)";
-        ctx.fillRect(-WOODS - 200, -WOODS - 200, 1400, 1000);
+        ctx.fillRect(-WOODS - 400, -WOODS - 400, 2400, 1800);
       }
       // the swamp's poison pools: a sickly green over them, bubbles rising and popping
       if (stageById(where).ground === "poison") {
         ctx.save();
         for (const [k, p] of PATCHES.entries()) {
-          ctx.fillStyle = `rgba(140,230,60,${0.2 + 0.06 * Math.sin(t / 600 + k)})`;
+          // the pools are drawn in the picture: only a soft breathing sheen over them, fading out to their rims
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.scale(1, p.ry / p.rx);
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.rx);
+          g.addColorStop(0, `rgba(170,255,90,${0.12 + 0.05 * Math.sin(t / 600 + k)})`);
+          g.addColorStop(1, "rgba(170,255,90,0)");
+          ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.ellipse(p.x, p.y, p.rx * 0.9, p.ry * 0.9, 0, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.rx, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
           for (let n = 0; n < Math.ceil(p.rx / 8); n++) {
             const u = ((t / 1000) * 0.6 + n * 0.37 + k * 0.21) % 1;
             const a = n * 2.4 + k;
@@ -990,6 +998,34 @@ export function BattleWorld({
             ctx.beginPath();
             ctx.arc(bx, by, 0.8 + u * 2.2, 0, Math.PI * 2);
             ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      // the tomb's cursed sand: a violet glow breathing over each patch, motes of the curse drifting up out of it
+      if (stageById(where).ground === "curse") {
+        ctx.save();
+        for (const [k, p] of PATCHES.entries()) {
+          const pulse = 0.5 + 0.5 * Math.sin(t / 700 + k * 1.3);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.scale(1, p.ry / p.rx);
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.rx);
+          g.addColorStop(0, `rgba(170,90,255,${0.32 + 0.12 * pulse})`);
+          g.addColorStop(0.7, `rgba(140,60,230,${0.18 + 0.08 * pulse})`);
+          g.addColorStop(1, "rgba(120,40,200,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          for (let n = 0; n < Math.ceil(p.rx / 7); n++) {
+            const u = ((t / 1000) * 0.45 + n * 0.29 + k * 0.17) % 1;
+            const a = n * 2.4 + k;
+            const mx = p.x + Math.cos(a) * p.rx * 0.75 * ((n % 4) / 4 + 0.15);
+            const my = p.y + Math.sin(a) * p.ry * 0.75 * ((n % 4) / 4 + 0.15) - u * 14;
+            ctx.fillStyle = `rgba(225,180,255,${0.85 * Math.sin(u * Math.PI)})`;
+            ctx.fillRect(mx - 0.8, my - 0.8, 1.6, 1.6);
           }
         }
         ctx.restore();

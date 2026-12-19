@@ -447,18 +447,18 @@ function cellsOf(img, cols, rows, strict = null) {
   console.log("skill icons", 5);
 }
 
-/* ---- the ground: the clearing over map (-60,-40)..(540,360), at two pixels a map pixel, edged by its own mirror */
+/* ---- the ground: the clearing over map (0,0)..(960,640), at two pixels a map pixel, edged by its own mirror */
 {
   const src = `${SRC}/arena.webp`;
   // the generator's mark in the bottom-right trees, covered by the leaves just below it
   const patch = await sharp(src).extract({ left: 1590, top: 1212, width: 280, height: 58 }).toBuffer();
   const clean = await sharp(src).composite([{ input: patch, left: 1590, top: 1154 }]).toBuffer();
   const edge = 80;
-  await sharp(await sharp(clean).resize(1200, 800, { kernel: "lanczos3" }).toBuffer())
+  await sharp(await sharp(clean).resize(1920, 1280, { kernel: "lanczos3" }).toBuffer())
     .extend({ top: edge, bottom: edge, left: edge, right: edge, extendWith: "mirror" })
-    .webp({ quality: 88 })
+    .webp({ quality: 80, effort: 6 })
     .toFile(`${OUT}/arena.webp`);
-  atlas.arena = { x: -60 - edge / 2, y: -40 - edge / 2, w: 600 + edge, h: 400 + edge };
+  atlas.arena = { x: -edge / 2, y: -edge / 2, w: 960 + edge, h: 640 + edge };
   console.log("arena", atlas.arena);
 }
 

@@ -7,21 +7,25 @@
 import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
-export const ARENA = { w: 480, h: 320 };
+export const ARENA = { w: 960, h: 640 };
 /** where anyone can stand: inside the ring of trees */
-export const BOUNDS = { x0: 30, y0: 44, x1: 450, y1: 300 };
+export const BOUNDS = { x0: 84, y0: 96, x1: 888, y1: 564 };
 /** rocks round the clearing (where the arena picture has them): the farmer and the walking monsters go round them */
 export const ROCKS = [
-  { x: 83, y: 58, r: 16 },
-  { x: 382, y: 56, r: 16 },
-  { x: 28, y: 136, r: 12 },
-  { x: 430, y: 152, r: 13 },
-  { x: 53, y: 278, r: 15 },
-  { x: 88, y: 287, r: 6 },
-  { x: 452, y: 262, r: 11 },
-  { x: 428, y: 279, r: 7 },
+  { x: 298, y: 74, r: 22 },
+  { x: 771, y: 90, r: 25 },
+  { x: 309, y: 232, r: 10 },
+  { x: 76, y: 276, r: 19 },
+  { x: 868, y: 255, r: 16 },
+  { x: 592, y: 314, r: 10 },
+  { x: 891, y: 392, r: 20 },
+  { x: 67, y: 422, r: 25 },
+  { x: 548, y: 530, r: 10 },
+  { x: 282, y: 562, r: 20 },
+  { x: 664, y: 582, r: 22 },
+  { x: 856, y: 541, r: 13 },
 ];
-export const HERO_START = { x: 240, y: 172 };
+export const HERO_START = { x: 512, y: 282 };
 
 export interface Vec { x: number; y: number }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MONSTERS, RUNES, WAVES } from "@/content/battle";
 import { CHEST_COINS, weaponById } from "@/content/battle";
-import { HERO_START, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, waveKinds, type Battle } from "./battle";
+import { BOUNDS, HERO_START, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, waveKinds, type Battle } from "./battle";
 
 /** a repeatable stand-in for Math.random */
 const dice = (seed = 1) => {
@@ -149,7 +149,7 @@ describe("the Monster Wood", () => {
     run(b, 0.5, rng, { move: { x: 1, y: 0 }, cast: null });
     expect(b.hero.x).toBeGreaterThan(HERO_START.x + 20);
     run(b, 20, rng, { move: { x: 1, y: 0 }, cast: null });
-    expect(b.hero.x).toBeLessThanOrEqual(450);
+    expect(b.hero.x).toBeLessThanOrEqual(BOUNDS.x1);
     const x = b.hero.x;
     b.hero.x = 200;
     step(b, { move: { x: -1, y: 0 }, cast: "dash" }, 1 / 60, rng);

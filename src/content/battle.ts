@@ -140,12 +140,13 @@ export const STAGES: Stage[] = [
 export const stageById = (id: StageId) => STAGES.find((s) => s.id === id)!;
 /** the patches of the clearing (bare earth in the wood, ice in the cave, lava on the volcano): the same on each */
 export const PATCHES: Patch[] = [
-  { x: 155, y: 172, rx: 46, ry: 40 },
-  { x: 360, y: 186, rx: 38, ry: 28 },
-  { x: 187, y: 60, rx: 15, ry: 11 },
-  { x: 254, y: 67, rx: 16, ry: 11 },
-  { x: 226, y: 270, rx: 26, ry: 16 },
-  { x: 364, y: 288, rx: 22, ry: 14 },
+  { x: 280, y: 346, rx: 62, ry: 56 },
+  { x: 406, y: 454, rx: 58, ry: 46 },
+  { x: 616, y: 216, rx: 48, ry: 38 },
+  { x: 718, y: 360, rx: 45, ry: 38 },
+  { x: 388, y: 164, rx: 28, ry: 18 },
+  { x: 458, y: 350, rx: 35, ry: 18 },
+  { x: 659, y: 506, rx: 35, ry: 26 },
 ];
 /** lava's burn; how long ice keeps you sliding (seconds to come to your new way); quicksand's hold on your speed; the bog's poison and its hold; the mana cursed ground drains a second; the dark fire's burn */
 export const GROUND = { burn: 7, slide: 0.45, sand: 0.5, poison: 5, bog: 0.75, drain: 14, dark: 9 };
