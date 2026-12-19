@@ -16,13 +16,13 @@ import {
   TALK_XP,
   WELCOME_POINTS,
   WATER_SPEEDUP,
-  FARM_JOBS,
   FRUITS,
   HOUSES,
   ORCHARD_HOUSES,
   JOB_LINES,
   NUMBERS_EN,
   PICKER_LINES,
+  VILLAGE_SPARE,
   sellPrice,
   TREE_COUNT,
   VILLAGERS,
@@ -95,7 +95,7 @@ import { CAST_MS, FIGHT_MS, HOOK_MS, REEL_MS, fishSize, planCast, type FishTrip 
 import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
 import { ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, type Target } from "@/lib/farm-world";
-import { buildHouse, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
+import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance } from "@/lib/points";
@@ -592,21 +592,21 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   /* ---- the village */
 
   /**
-   * talks to a villager: a farm villager asks if there is something special to do (or says hello on moving in),
-   * and one way to say each job is offered; an orchard villager says how the picking goes
+   * talks to a villager: a farm villager asks if there is something special to do (or says hello on moving in), an
+   * orchard villager says how the picking goes; then a way to send them to work, or home, is offered in English
    */
   const openVillager = (i: number, hello = false) => {
     const who = VILLAGERS[i];
     if (!who || (!isBuilt(farm, i) && !hello)) return;
     const orchard = HOUSES[i].row === "orchard";
     const ripe = Array.from({ length: TREE_COUNT }, (_, k) => treeStage(farm, k, clock())).includes("ready");
-    const line = hello ? who.hello : orchard ? PICKER_LINES[ripe ? "busy" : "wait"] : pickOne(VILLAGER_ASK);
-    const options = orchard
-      ? []
-      : shuffled(
-          FARM_JOBS.map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
-          rand,
-        );
+    const home = jobOf(farm, i) === "rest";
+    const line = hello ? who.hello : home ? pickOne(VILLAGER_ASK.rest) : orchard ? PICKER_LINES[ripe ? "busy" : "wait"] : pickOne(VILLAGER_ASK.work);
+    // work and home, each said one way or another: the learner reads which is which
+    const options = shuffled(
+      jobsFor(i).map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
+      rand,
+    );
     setVtalk({ i, line, options, picked: null });
     setDialog({ kind: "villager" });
     speak(line.en);
@@ -666,6 +666,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         else if (w.kind === "plant") fx({ kind: "plant", at: { kind: "plot", i: w.plot } });
         else if (w.kind === "pick") fx({ kind: "harvest", at: { kind: "tree", i: w.tree }, amount: r.qty, icon: r.item, xp: r.xp });
         else if (w.kind === "collect") fx({ kind: "collect", at: { kind: "pen", i: w.pen }, amount: 1, icon: r.item, xp: r.xp });
+        else if (w.kind === "buy") {
+          const a = animalById(w.animal)!;
+          const name = VILLAGERS[i].name;
+          fx({ kind: "buy", at: { kind: "pen", i: w.pen } }, "buy");
+          toast(`${a.emoji} ${name} đã mua một con ${a.vi} (-${a.cost} xu): ${name} bought a ${a.en}.`);
+          speak(`${name} bought a ${a.en}.`);
+        }
         else fx({ kind: "feed", at: { kind: "pen", i: w.pen } });
       },
     };
@@ -1173,9 +1180,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
           <p>
-            <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến và tự làm mọi việc: thu hoạch, gieo lại đúng
-            loại cây cũ (hạt trả bằng xu của bạn, thiếu xu thì gieo lúa mì), cho vật nuôi ăn, thu sản phẩm. Hết xu mua hạt thì có thông báo để bạn đi kiếm xu. Muốn ai chỉ làm một việc,
-            đến nói chuyện và chọn câu tiếng Anh để giao việc. Khi cây cần tưới, người dân mang câu hỏi từ vựng về để bạn trả lời.
+            <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến và tự làm mọi việc: thu hoạch, gieo đủ
+            loại cây (ưu tiên thứ đơn hàng và vật nuôi đang cần; hạt trả bằng xu của bạn), cho vật nuôi ăn, thu sản phẩm, và mua thêm vật nuôi cho chuồng trống khi còn dư xu (luôn chừa
+            {VILLAGE_SPARE} xu mua hạt). Hết xu mua hạt thì có thông báo để bạn đi kiếm xu. Muốn ai nghỉ hay đi làm lại, đến nói chuyện và chọn câu tiếng Anh. Khi cây cần tưới, người
+            dân mang câu hỏi từ vựng về để bạn trả lời.
           </p>
           <p>
             <strong>Vườn cây ăn quả:</strong> phía tây nông trại, mỗi hàng một loại: táo, cam (cấp 3), chanh vàng (cấp 4), đào (cấp 6). Quả chín thì đến gần cây bấm E để hái. Xây nhà vườn

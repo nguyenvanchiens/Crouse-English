@@ -1395,6 +1395,7 @@ export function FarmWorld({
           else if (w.kind === "pick") icon = iconFor(fruitOfTree(w.tree).item);
           else if (w.kind === "plant") icon = iconFor(cropById(w.crop)?.item);
           else if (w.kind === "harvest") icon = iconFor(cropById(f.plots[w.plot]?.crop ?? "")?.item);
+          else if (w.kind === "buy") icon = coin;
           else {
             const a = animalById(f.pens[w.pen]?.animal ?? "");
             icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));

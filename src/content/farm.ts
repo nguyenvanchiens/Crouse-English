@@ -241,14 +241,20 @@ export const QUEST_TEXT: Record<QuestKind, { say: (n: number) => string; emoji: 
 export const QUEST_CHEST = { points: 10, xp: 10 };
 
 /* ---- the village: houses to build by the road, each bringing a villager to help on the farm, and houses by the
-   orchard, whose villagers pick its fruit. A villager does whatever needs doing on their own; the learner may tell
-   one in English to keep to one job (picking the sentence that says it). The villager does the work with their
+   orchard, whose villagers pick its fruit. A villager at work does whatever needs doing on their own; the learner
+   tells one in English to go to work or to stay at home (picking the sentence that says it). The villager does the work with their
    hands and brings the English questions of the work (a watering word) back to the learner. */
 
-/** auto: everything on the farm that needs doing; fruit: the orchard (the orchard houses' villagers) */
-export type VillagerJob = "auto" | "crops" | "animals" | "rest" | "fruit";
-/** the jobs a farm villager can be told, in the order they are offered */
-export const FARM_JOBS: VillagerJob[] = ["auto", "crops", "animals", "rest"];
+/**
+ * at work or at home: a farm villager at work (auto) does everything the farm needs, from the harvest to sowing a
+ * mix of crops and buying animals for empty pens with the coins to spare; an orchard villager at work (fruit) picks
+ */
+export type VillagerJob = "auto" | "rest" | "fruit";
+/** what a farm villager can be told, and an orchard villager */
+export const FARM_JOBS: VillagerJob[] = ["auto", "rest"];
+export const GROVE_JOBS: VillagerJob[] = ["fruit", "rest"];
+/** coins the villagers always leave in the purse when they buy an animal: the seeds come first */
+export const VILLAGE_SPARE = 50;
 export interface Villager {
   id: string;
   name: string;
@@ -310,11 +316,17 @@ export const VILLAGERS: Villager[] = [
   },
 ];
 /** what a villager asks when the learner comes to talk */
-export const VILLAGER_ASK = [
-  { en: "Hi, boss! I'm keeping busy. Do you want me to do something special?", vi: "Chào sếp! Tôi vẫn đang làm việc. Bạn muốn tôi làm việc gì riêng không?" },
-  { en: "Good to see you! Is there anything you need me to do?", vi: "Gặp bạn vui quá! Bạn có cần tôi làm gì không?" },
-  { en: "Hello! Everything is going well. Any changes for me?", vi: "Chào bạn! Mọi việc đều ổn. Có gì thay đổi cho tôi không?" },
-];
+export const VILLAGER_ASK = {
+  work: [
+    { en: "Hi, boss! I'm keeping busy. Should I keep working, or can I take a break?", vi: "Chào sếp! Tôi vẫn đang làm việc. Tôi làm tiếp hay được nghỉ một chút?" },
+    { en: "Good to see you! The farm is busy today. Do you need me to keep going?", vi: "Gặp bạn vui quá! Hôm nay nông trại nhiều việc. Bạn cần tôi làm tiếp không?" },
+    { en: "Hello! Everything is going well. Any changes for me?", vi: "Chào bạn! Mọi việc đều ổn. Có gì thay đổi cho tôi không?" },
+  ],
+  rest: [
+    { en: "Hi, boss! I'm having a nice rest at home. Is it time to go back to work?", vi: "Chào sếp! Tôi đang nghỉ ở nhà rất thoải mái. Đến giờ quay lại làm việc chưa?" },
+    { en: "Hello! I'm enjoying my day off. Do you need me on the farm?", vi: "Chào bạn! Tôi đang tận hưởng ngày nghỉ. Bạn cần tôi ra nông trại không?" },
+  ],
+};
 /** what an orchard villager says when the learner comes to talk, by how the orchard is doing */
 export const PICKER_LINES = {
   busy: { en: "The fruit is ripe, so I'm picking it now. It all goes into the barn.", vi: "Quả chín rồi nên tôi đang hái. Tất cả đều vào nhà kho." },
@@ -324,33 +336,16 @@ export const PICKER_LINES = {
 export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[]; reply: { en: string; vi: string }; label: string; emoji: string }> = {
   auto: {
     say: [
-      { en: "Just do whatever needs doing on the farm.", vi: "Cứ làm bất cứ việc gì cần làm ở nông trại nhé." },
-      { en: "Please help with everything: the crops and the animals.", vi: "Hãy giúp mọi việc: cả cây trồng lẫn vật nuôi." },
-      { en: "Can you look after the whole farm for me?", vi: "Bạn trông cả nông trại giúp tôi được không?" },
+      { en: "Time to go to work. Please do whatever the farm needs.", vi: "Đến giờ đi làm rồi. Nông trại cần gì thì làm nấy nhé." },
+      { en: "Could you go back to work on the farm, please?", vi: "Bạn quay lại làm việc ở nông trại giúp tôi nhé?" },
+      { en: "Let's get to work! Look after the crops and the animals.", vi: "Bắt tay vào việc thôi! Lo cả cây trồng lẫn vật nuôi nhé." },
     ],
-    reply: { en: "Got it! I'll do whatever needs doing. I'll ask you when I need help with a word.", vi: "Rõ rồi! Việc gì cần, tôi làm. Khi cần giúp một từ, tôi sẽ hỏi bạn." },
-    label: "Làm mọi việc",
+    reply: {
+      en: "On my way! I'll plant, harvest, feed the animals, and buy new ones when we have coins to spare. I'll ask you when I need help with a word.",
+      vi: "Tôi đi ngay! Tôi sẽ gieo, thu hoạch, cho vật nuôi ăn và mua thêm con mới khi dư xu. Khi cần giúp một từ, tôi sẽ hỏi bạn.",
+    },
+    label: "Đi làm",
     emoji: "🧺",
-  },
-  crops: {
-    say: [
-      { en: "Could you look after the crops? Harvest them, plant them again and water them.", vi: "Bạn chăm cây giúp nhé? Thu hoạch, gieo lại rồi tưới nước." },
-      { en: "Please take care of the field: pick what is ripe and plant new seeds.", vi: "Hãy lo cánh đồng giúp: hái những gì đã chín và gieo hạt mới." },
-      { en: "Can you handle the crops today? Harvest and replant every plot.", vi: "Hôm nay bạn lo phần cây trồng được không? Thu hoạch và gieo lại mọi ô đất." },
-    ],
-    reply: { en: "Sure! I'll take care of the crops. I'll ask you when I need help with a word.", vi: "Được thôi! Tôi sẽ lo cây trồng. Khi cần giúp một từ, tôi sẽ hỏi bạn." },
-    label: "Chăm cây trồng",
-    emoji: "🌾",
-  },
-  animals: {
-    say: [
-      { en: "Could you look after the animals? Feed them and collect what they give.", vi: "Bạn chăm vật nuôi giúp nhé? Cho chúng ăn và thu những gì chúng cho." },
-      { en: "Please take care of the pens: feed the animals and collect the eggs and milk.", vi: "Hãy lo chuồng trại giúp: cho vật nuôi ăn và thu trứng, sữa." },
-      { en: "Can you handle the animals today? Keep them fed and pick up their products.", vi: "Hôm nay bạn lo vật nuôi được không? Cho chúng ăn đủ và nhặt sản phẩm." },
-    ],
-    reply: { en: "No problem. I'll look after the animals.", vi: "Không thành vấn đề. Tôi sẽ chăm vật nuôi." },
-    label: "Chăm vật nuôi",
-    emoji: "🐔",
   },
   rest: {
     say: [
@@ -363,9 +358,13 @@ export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[];
     emoji: "💤",
   },
   fruit: {
-    say: [],
-    reply: { en: "I'll pick the fruit when it's ripe.", vi: "Quả chín là tôi đi hái." },
-    label: "Hái quả",
+    say: [
+      { en: "Time to go to work. Please pick the ripe fruit.", vi: "Đến giờ đi làm rồi. Hái giúp tôi quả chín nhé." },
+      { en: "Could you go back to the orchard, please?", vi: "Bạn quay lại vườn cây giúp tôi nhé?" },
+      { en: "Let's get to work! The fruit trees need you.", vi: "Bắt tay vào việc thôi! Vườn cây cần bạn đấy." },
+    ],
+    reply: { en: "On my way! I'll pick the fruit when it's ripe.", vi: "Tôi đi ngay! Quả chín là tôi đi hái." },
+    label: "Đi làm",
     emoji: "🍎",
   },
 };

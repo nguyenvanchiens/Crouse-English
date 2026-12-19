@@ -5,7 +5,7 @@
  * English, the call for help when a villager brings a watering word to the learner, and the word that the
  * villagers have no coins left for seeds.
  */
-import { HOUSES, JOB_LINES, VILLAGERS, type VillagerJob } from "@/content/farm";
+import { HOUSES, JOB_LINES, VILLAGE_SPARE, VILLAGERS, type VillagerJob } from "@/content/farm";
 import { SayButton } from "./farm-parts";
 import { FarmerPreview } from "./farm-world";
 
@@ -38,7 +38,7 @@ export function BuildPanel({
       <p className="text-ink-soft">
         {house.row === "orchard"
           ? "Xây một ngôi nhà vườn ở cuối vườn cây ăn quả, sẽ có người dọn đến ở và tự đi hái quả chín: táo, cam, chanh vàng, đào. Quả vào nhà kho để giao cho khách."
-          : "Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và tự làm mọi việc ở nông trại: thu hoạch, gieo lại, cho vật nuôi ăn. Câu hỏi từ vựng khi tưới cây thì người dân mang về để bạn trả lời."}
+          : "Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và tự làm mọi việc ở nông trại: thu hoạch, gieo đủ loại cây, cho vật nuôi ăn, mua thêm vật nuôi khi dư xu. Câu hỏi từ vựng khi tưới cây thì người dân mang về để bạn trả lời."}
       </p>
       <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-ink bg-[#86cf62] p-3 sm:flex-row sm:gap-4">
         <FarmerPreview look={who.look} />
@@ -92,12 +92,16 @@ export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTa
         </div>
       </div>
       <p className="text-sm font-semibold">
-        Đang làm: {now.emoji} {now.label}
+        Bây giờ: {now.emoji} {job === "rest" ? "đang nghỉ ở nhà" : "đang đi làm"}
       </p>
       {talk.options.length > 0 && (
         <div>
-          <p className="font-display text-lg font-bold">Giao việc bằng tiếng Anh (nếu muốn)</p>
-          <p className="text-sm text-ink-soft">{who.name} tự làm mọi việc. Muốn {who.name} chỉ làm một việc thì chọn câu nói đúng việc đó.</p>
+          <p className="font-display text-lg font-bold">Bảo đi làm hay nghỉ: chọn câu tiếng Anh</p>
+          <p className="text-sm text-ink-soft">
+            {HOUSES[talk.i].row === "orchard"
+              ? `Đi làm thì ${who.name} hái hết quả chín trong vườn. Nghỉ thì ở nhà, không làm gì.`
+              : `Đi làm thì ${who.name} tự lo mọi việc: thu hoạch, gieo đủ loại cây, cho vật nuôi ăn, thu sản phẩm, và mua thêm vật nuôi cho chuồng trống khi còn dư xu (luôn để lại ${VILLAGE_SPARE} xu mua hạt). Nghỉ thì ở nhà, không làm gì.`}
+          </p>
           <ul className="mt-3 space-y-2">
             {talk.options.map((o, k) => {
               const chosen = talk.picked === k;

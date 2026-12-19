@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FRUITS, HOUSES, LEVEL_XP, ORCHARD_COLS, ORCHARD_HOUSES, STREET_HOUSES, TREE_COUNT, VILLAGERS, cropById, fruitOfTree } from "@/content/farm";
+import { CROPS, FRUITS, HOUSES, LEVEL_XP, ORCHARD_COLS, ORCHARD_HOUSES, STREET_HOUSES, TREE_COUNT, VILLAGERS, VILLAGE_SPARE, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { emptyFarm, harvest, orderableItems, parseFarm, pickTree, placeAnimal, plant, treeStage, type FarmState } from "./farm";
-import { buildHouse, builtHouses, canWork, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, outOfSeedMoney, seedFor, setJob, workKey } from "./farm-village";
+import { animalToBuy, buildHouse, builtHouses, canWork, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, outOfSeedMoney, setJob, sowable, workKey } from "./farm-village";
 import { HOUSE_LOTS, ORCHARD_TREES, START, findPath, houseBase, houseDoor, moveFeet, solids, worldObjects } from "./farm-world";
 
 const T = 1_000_000;
@@ -37,7 +37,14 @@ describe("the village's houses", () => {
     expect(isBuilt(f, first)).toBe(true);
     expect(builtHouses(f)).toEqual([first]);
     expect(jobOf(f, first)).toBe("fruit");
-    expect(setJob(f, first, "rest")).toBe(f);
+    // sent home, and back to work
+    const home = setJob(f, first, "rest");
+    expect(jobOf(home, first)).toBe("rest");
+    expect(nextWork(home, jobOf(home, first), T, { taken: none, coins: 0 })).toBeNull();
+    expect(parseFarm(JSON.stringify(home)).groveRest).toEqual([true]);
+    expect(jobOf(setJob(home, first, "fruit"), first)).toBe("fruit");
+    expect(setJob(f, first, "auto")).toBe(f);
+    expect(setJob(f, second, "rest")).toBe(f);
     expect(parseFarm(JSON.stringify(f)).grove).toBe(1);
     expect(parseFarm(JSON.stringify({ ...f, grove: 99 })).grove).toBe(ORCHARD_HOUSES.length);
   });
@@ -48,9 +55,14 @@ describe("the village's houses", () => {
     expect(STREET_HOUSES.length + ORCHARD_HOUSES.length).toBe(HOUSES.length);
   });
 
-  it("keeps the villagers and their jobs through a save", () => {
-    const f = setJob(buildHouse(atLevel(5), 0), 0, "animals");
-    expect(parseFarm(JSON.stringify(f)).village).toEqual([{ job: "animals", told: true }]);
+  it("keeps the villagers, at work or at home, through a save", () => {
+    const f = setJob(buildHouse(atLevel(5), 0), 0, "rest");
+    expect(jobOf(f, 0)).toBe("rest");
+    expect(jobOf(setJob(f, 0, "auto"), 0)).toBe("auto");
+    expect(setJob(f, 0, "fruit")).toBe(f);
+    expect(parseFarm(JSON.stringify(f)).village).toEqual([{ job: "rest", told: true }]);
+    // the one-job orders of before: back to work
+    expect(parseFarm(JSON.stringify({ ...f, village: [{ job: "animals", told: true }, { job: "crops", told: true }] })).village).toEqual([{ job: "auto" }, { job: "auto" }]);
     expect(parseFarm(JSON.stringify({ ...f, village: [{ job: "dance", told: true }, 7] })).village).toEqual([{ job: "auto" }, { job: "auto" }]);
     expect(parseFarm(JSON.stringify({ ...f, village: undefined })).village).toEqual([]);
     // from before villagers worked on their own: whatever needs doing
@@ -115,44 +127,72 @@ describe("the orchard", () => {
 });
 
 describe("a villager's work", () => {
-  it("plants again what grew on a plot, else wheat, and only crops the farm has unlocked", () => {
-    let f = plant(atLevel(3), 0, "corn", T);
-    f = harvest(f, 0, T + 31 * MIN)!.farm;
-    expect(f.plots[0].last).toBe("corn");
-    expect(seedFor(f, 0)).toBe("corn");
-    expect(seedFor(f, 1)).toBe("wheat");
-    expect(seedFor({ ...f, xp: 0 }, 0)).toBe("wheat");
+  it("sows what the orders and the animals need first, else a mix of the crops the farm has unlocked", () => {
+    const f = atLevel(4);
+    const unlocked = CROPS.filter((c) => c.unlock <= 4).map((c) => c.id);
+    // over the plots and some time, more than one kind of crop, and only unlocked ones the purse can pay
+    const picks = new Set<string>();
+    for (let i = 0; i < f.plots.length; i++) for (let t = 0; t < 6; t++) picks.add(sowable(f, i, 99, T + t * 10 * MIN)!);
+    expect(picks.size).toBeGreaterThan(1);
+    for (const p of picks) expect(unlocked).toContain(p);
+    // the same pick while a villager walks to the plot
+    expect(sowable(f, 0, 99, T)).toBe(sowable(f, 0, 99, T + MIN));
+    // the cheapest only, when that is all the money pays for
+    expect(sowable(f, 0, cropById("wheat")!.seedCost, T)).toBe("wheat");
+    expect(sowable(f, 0, 0, T)).toBeNull();
+    // a chicken to feed and no wheat in the barn: wheat
+    expect(sowable(placeAnimal(f, 0, "chicken"), 0, 99, T)).toBe("wheat");
+    // an order for carrots the barn cannot fill: carrots
+    const ordered: FarmState = { ...f, slots: [{ order: { id: "o", template: 0, lines: [{ item: "carrot", qty: 4 }], coins: 1, xp: 1 }, wait: 0 }, ...f.slots.slice(1)] as FarmState["slots"] };
+    expect(sowable(ordered, 0, 99, T)).toBe("carrot");
+    expect(sowable({ ...ordered, barn: { carrot: 9 } }, 0, 99, T)).not.toBe(undefined);
   });
 
-  it("looks after the crops: the ripe first, then the empty plots it can pay for, then those to water", () => {
-    let f = plant(atLevel(1), 0, "wheat", T);
-    f = plant(f, 1, "carrot", T);
-    const at = T + 3 * MIN;
-    expect(nextWork(f, "crops", at, { taken: none, coins: 10 })).toEqual({ kind: "harvest", plot: 0 });
-    expect(nextWork(f, "crops", at, { taken: new Set(["plot:0"]), coins: 10 })).toEqual({ kind: "plant", plot: 2, crop: "wheat" });
-    // no money for seeds: the crop to water
-    expect(nextWork(f, "crops", at, { taken: new Set(["plot:0"]), coins: 0 })).toEqual({ kind: "water", plot: 1 });
-    expect(nextWork(f, "rest", at, { taken: none, coins: 10 })).toBeNull();
-  });
-
-  it("does whatever needs doing when not told: the ripe and the goods, the hungry, the sowing, the watering", () => {
+  it("does everything at work: the ripe and the goods, the hungry, the sowing, the watering", () => {
     let f = placeAnimal(plant(atLevel(2), 0, "wheat", T), 0, "chicken");
+    f = plant(f, 1, "carrot", T);
     f = { ...f, barn: { wheat: 1 } };
     const at = T + 3 * MIN;
     expect(nextWork(f, "auto", at, { taken: none, coins: 5 })).toEqual({ kind: "harvest", plot: 0 });
     expect(nextWork(f, "auto", at, { taken: new Set(["plot:0"]), coins: 5 })).toEqual({ kind: "feed", pen: 0 });
     expect(nextWork(f, "auto", at, { taken: new Set(["plot:0", "pen:0"]), coins: 5 })).toMatchObject({ kind: "plant" });
+    // no money for seeds: the crop to water
+    expect(nextWork(f, "auto", at, { taken: new Set(["plot:0", "pen:0"]), coins: 0 })).toEqual({ kind: "water", plot: 1 });
+    // at home: nothing
+    expect(nextWork(f, "rest", at, { taken: none, coins: 99 })).toBeNull();
   });
 
-  it("sows wheat when the plot's own seed is too dear, and says when there is no money even for that", () => {
+  it("buys an animal for an empty pen when the coins left after the seeds can spare it", () => {
+    // every plot growing, and its watering asked of the learner: nothing else to do
+    let f = atLevel(4);
+    f = f.plots.reduce((g, _, i) => plant(g, i, "wheat", T), f);
+    const asked = f.plots.map((_, i) => `plot:${i}`);
+    const cost = animalById("chicken")!.cost;
+    expect(nextWork(f, "auto", T, { taken: new Set(asked), coins: cost + VILLAGE_SPARE - 1 })).toBeNull();
+    const w = nextWork(f, "auto", T, { taken: new Set(asked), coins: 999 })!;
+    expect(w).toMatchObject({ kind: "buy", pen: 0 });
+    // the kind the farm has fewest of, the dearer between equals
+    expect(animalToBuy(f, 999)).toBe("cow");
+    expect(animalToBuy(placeAnimal(f, 0, "cow"), 999)).toBe("sheep");
+    expect(animalToBuy(f, cost + VILLAGE_SPARE)).toBe("chicken");
+    expect(animalToBuy(atLevel(1), 999)).toBeNull();
+    // one at a time
+    expect(nextWork(f, "auto", T, { taken: new Set([...asked, workKey(w)]), coins: 999 })).toBeNull();
+    const r = doWork(f, w, T, 999)!;
+    expect(r.cost).toBe(animalById((w as { animal: string }).animal)!.cost);
+    expect(r.farm.pens[0].animal).toBe((w as { animal: string }).animal);
+    expect(canWork(f, w, T, 10)).toBe(false);
+  });
+
+  it("says when there is no money even for the cheapest seed, while someone is at work", () => {
     let f = plant(atLevel(3), 0, "tomato", T);
     f = harvest(f, 0, T + 61 * MIN)!.farm;
     f = { ...f, plots: f.plots.slice(0, 1), village: [{ job: "auto" }] };
-    expect(nextWork(f, "crops", T, { taken: none, coins: 3 })).toEqual({ kind: "plant", plot: 0, crop: "wheat" });
+    expect(nextWork(f, "auto", T, { taken: none, coins: 3 })).toMatchObject({ kind: "plant", plot: 0 });
     expect(outOfSeedMoney(f, 3, T)).toBe(false);
     expect(outOfSeedMoney(f, 0, T)).toBe(true);
-    // no one looks after the crops: nothing to say
-    expect(outOfSeedMoney({ ...f, village: [{ job: "animals", told: true }] }, 0, T)).toBe(false);
+    // everyone at home: nothing to say
+    expect(outOfSeedMoney({ ...f, village: [{ job: "rest", told: true }] }, 0, T)).toBe(false);
   });
 
   it("picks the ripe fruit, nearest first, and none of a row not yet bearing", () => {
@@ -167,8 +207,8 @@ describe("a villager's work", () => {
 
   it("goes for the nearest of the work of a kind", () => {
     const f = atLevel(1);
-    const w = nextWork(f, "crops", T, { taken: none, coins: 99, near: (x) => ("plot" in x ? Math.abs(x.plot - 4) : 9) });
-    expect(w).toEqual({ kind: "plant", plot: 4, crop: "wheat" });
+    const w = nextWork(f, "auto", T, { taken: none, coins: 99, near: (x) => ("plot" in x ? Math.abs(x.plot - 4) : 9) });
+    expect(w).toMatchObject({ kind: "plant", plot: 4 });
   });
 
   it("spends the purse once over the plots it plans", () => {
@@ -177,7 +217,7 @@ describe("a villager's work", () => {
     // enough for two seeds: two plots are planned, the rest wait
     const planned = new Set<string>();
     for (let k = 0; k < 6; k++) {
-      const w = nextWork(f, "crops", T, { taken: planned, coins: c * 2 });
+      const w = nextWork(f, "auto", T, { taken: planned, coins: c * 2 });
       if (!w) break;
       planned.add(workKey(w));
     }
@@ -186,13 +226,15 @@ describe("a villager's work", () => {
 
   it("looks after the animals: collects, then feeds from the barn", () => {
     let f = placeAnimal(atLevel(2), 0, "chicken");
-    expect(nextWork(f, "animals", T, { taken: none, coins: 0 })).toBeNull();
+    f = f.plots.reduce((g, _, i) => plant(g, i, "wheat", T), f);
+    const asked = new Set(f.plots.map((_, i) => `plot:${i}`));
+    expect(nextWork(f, "auto", T, { taken: asked, coins: 0 })).toBeNull();
     f = { ...f, barn: { wheat: 1 } };
-    expect(nextWork(f, "animals", T, { taken: none, coins: 0 })).toEqual({ kind: "feed", pen: 0 });
+    expect(nextWork(f, "auto", T, { taken: asked, coins: 0 })).toEqual({ kind: "feed", pen: 0 });
     const fed = doWork(f, { kind: "feed", pen: 0 }, T, 0)!;
     expect(fed.farm.barn.wheat).toBe(0);
     const ready = T + 21 * MIN;
-    expect(nextWork(fed.farm, "animals", ready, { taken: none, coins: 0 })).toEqual({ kind: "collect", pen: 0 });
+    expect(nextWork(fed.farm, "auto", ready, { taken: asked, coins: 0 })).toEqual({ kind: "collect", pen: 0 });
     const got = doWork(fed.farm, { kind: "collect", pen: 0 }, ready, 0)!;
     expect(got.farm.barn.egg).toBe(1);
     expect(got.item).toBe("egg");

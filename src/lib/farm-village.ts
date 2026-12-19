@@ -1,12 +1,44 @@
 /**
  * The village: houses built by the road, each with a villager who works on the farm, and houses by the orchard,
- * whose villagers pick its fruit. A villager does whatever needs doing on their own (harvests, plants again, feeds,
- * collects; picks the ripe fruit), unless the learner tells them in English to keep to one job, and brings the
- * work's English questions back to the learner: a crop to water waits for the learner to answer its word.
+ * whose villagers pick its fruit. A villager at work does whatever needs doing on their own (harvests, sows a mix of
+ * crops, feeds, collects, buys animals for empty pens with the coins to spare; picks the ripe fruit), until the
+ * learner tells them in English to stay at home, and brings the work's English questions back to the learner: a crop
+ * to water waits for the learner to answer its word.
  * Pure functions, like the farm's own rules: seeds are paid by the caller, which says what it can afford.
  */
-import { HOUSES, ORCHARD_HOUSES, STREET_HOUSES, TREE_COUNT, VILLAGERS, cropById, animalById, type VillagerJob } from "@/content/farm";
-import { canFeed, canPlant, canWater, collect, feed, harvest, levelOf, penStage, pickTree, plant, plotStage, treeStage, type FarmState } from "./farm";
+import {
+  ANIMALS,
+  CROPS,
+  FARM_JOBS,
+  GROVE_JOBS,
+  HOUSES,
+  ORCHARD_HOUSES,
+  STREET_HOUSES,
+  TREE_COUNT,
+  VILLAGERS,
+  VILLAGE_SPARE,
+  animalById,
+  cropById,
+  type VillagerJob,
+} from "@/content/farm";
+import {
+  canBuyAnimal,
+  canFeed,
+  canPlant,
+  canWater,
+  collect,
+  feed,
+  harvest,
+  levelOf,
+  penStage,
+  pickTree,
+  placeAnimal,
+  plant,
+  plotStage,
+  treeStage,
+  wantedGoods,
+  type FarmState,
+} from "./farm";
 
 export type HouseRow = "street" | "orchard";
 /** a house that can be built next in its row: which (index into HOUSES and VILLAGERS), its price and level */
@@ -23,11 +55,13 @@ export function isBuilt(f: FarmState, i: number): boolean {
 /** the houses built, by index into HOUSES */
 export const builtHouses = (f: FarmState): number[] => HOUSES.flatMap((_, i) => (isBuilt(f, i) ? [i] : []));
 
-/** a villager's job: a farm villager's own (whatever needs doing, unless told), the orchard's for its villagers */
+/** a villager's job: at work (the farm's, or the orchard's for its villagers) or at home */
 export function jobOf(f: FarmState, i: number): VillagerJob {
-  if (HOUSES[i]?.row === "orchard") return "fruit";
-  return f.village[STREET_HOUSES.indexOf(i)]?.job ?? "auto";
+  if (HOUSES[i]?.row === "orchard") return f.groveRest[ORCHARD_HOUSES.indexOf(i)] ? "rest" : "fruit";
+  return f.village[STREET_HOUSES.indexOf(i)]?.job === "rest" ? "rest" : "auto";
 }
+/** what a villager can be told: to go to work or to stay at home */
+export const jobsFor = (i: number): VillagerJob[] => (HOUSES[i]?.row === "orchard" ? GROVE_JOBS : FARM_JOBS);
 
 /** the next house that can be built in a row, and whether the farm's level allows it yet */
 export function nextHouse(f: FarmState, row: HouseRow = "street"): HouseOffer | null {
@@ -47,13 +81,17 @@ export function houseOffer(f: FarmState, i: number): HouseOffer | null {
 export function buildHouse(f: FarmState, i: number): FarmState {
   const h = houseOffer(f, i);
   if (!h || !h.open) return f;
-  return h.row === "street" ? { ...f, village: [...f.village, { job: "auto" }] } : { ...f, grove: f.grove + 1 };
+  return h.row === "street" ? { ...f, village: [...f.village, { job: "auto" }] } : { ...f, grove: f.grove + 1, groveRest: [...f.groveRest, false] };
 }
 
-/** the learner tells a farm villager (house i) to keep to a job */
+/** the learner tells the villager of house i to go to work or to stay at home */
 export function setJob(f: FarmState, i: number, job: VillagerJob): FarmState {
+  if (!isBuilt(f, i) || !jobsFor(i).includes(job)) return f;
+  if (HOUSES[i].row === "orchard") {
+    const k = ORCHARD_HOUSES.indexOf(i);
+    return { ...f, groveRest: Array.from({ length: f.grove }, (_, n) => (n === k ? job === "rest" : !!f.groveRest[n])) };
+  }
   const k = STREET_HOUSES.indexOf(i);
-  if (k < 0 || !f.village[k] || job === "fruit") return f;
   return { ...f, village: f.village.map((v, n) => (n === k ? { job, told: true } : v)) };
 }
 
@@ -66,41 +104,69 @@ export type Work =
   | { kind: "water"; plot: number }
   | { kind: "collect"; pen: number }
   | { kind: "feed"; pen: number }
-  | { kind: "pick"; tree: number };
+  | { kind: "pick"; tree: number }
+  | { kind: "buy"; pen: number; animal: string };
 
 /** a key for what a piece of work is done to, so two villagers never go for the same thing */
 export const workKey = (w: Work) => ("plot" in w ? `plot:${w.plot}` : "pen" in w ? `pen:${w.pen}` : `tree:${w.tree}`);
 
-/** the crop a villager plants on an empty plot: what grew there last, else wheat; only one the farm has unlocked */
-export function seedFor(f: FarmState, i: number): string | null {
-  const want = f.plots[i]?.last ?? "wheat";
-  const c = cropById(want);
-  if (c && levelOf(f.xp) >= c.unlock) return c.id;
-  return levelOf(f.xp) >= (cropById("wheat")?.unlock ?? 1) ? "wheat" : null;
-}
+/** a number from a few things, the same each time they are: the villagers' "random" picks stay put while they walk */
+const mix = (...n: number[]) => n.reduce((h, x) => Math.imul(h ^ Math.floor(x), 2654435761) >>> 0, 2166136261);
+/** how long a villager keeps to the same pick of crop for a plot */
+const PICK_MS = 10 * 60_000;
 
-/** the seed a villager can pay for on an empty plot: its own (seedFor), else wheat when that is too dear */
-function sowable(f: FarmState, i: number, money: number): string | null {
-  for (const id of [seedFor(f, i), "wheat"]) {
-    const c = id ? cropById(id) : undefined;
-    if (c && canPlant(f, i, c.id) && money >= c.seedCost) return c.id;
+/**
+ * The crop a villager sows on empty plot i with the money there is: first what the open orders and the animals need
+ * and the barn (with what grows) cannot give; otherwise any crop the farm has unlocked and the money can pay for,
+ * picked at random, so the field grows a mix. Null when not even the cheapest seed can be paid for.
+ */
+export function sowable(f: FarmState, i: number, money: number, now: number): string | null {
+  const level = levelOf(f.xp);
+  const ok = CROPS.filter((c) => c.unlock <= level && c.seedCost <= money && canPlant(f, i, c.id));
+  if (!ok.length) return null;
+  const need = wantedGoods(f);
+  for (const p of f.pens) {
+    const a = p.animal ? animalById(p.animal) : undefined;
+    if (a) need[a.eats] = (need[a.eats] ?? 0) + 2;
   }
-  return null;
+  const short = (id: string, item: string) => {
+    const growing = f.plots.filter((p) => p.crop === id).length * (cropById(id)?.yield ?? 0);
+    return (need[item] ?? 0) - (f.barn[item] ?? 0) - growing;
+  };
+  const wanted = ok.filter((c) => short(c.id, c.item) > 0).sort((a, b) => short(b.id, b.item) - short(a.id, a.item));
+  if (wanted.length) return wanted[0].id;
+  return ok[mix(i + 1, Math.floor(now / PICK_MS), f.plots.filter((p) => p.crop).length) % ok.length].id;
 }
 
 /**
- * Whether the farm's villagers are stuck for seed money: one of them looks after the crops, and an empty plot waits
- * for a seed the coins cannot pay for, not even wheat. The game then tells the learner to go and earn some.
+ * The animal the villagers buy for an empty pen, with VILLAGE_SPARE coins left over: what the open orders want,
+ * else the kind the farm has fewest of (the dearer between equals); null when the purse has none to spare.
+ */
+export function animalToBuy(f: FarmState, money: number): string | null {
+  const level = levelOf(f.xp);
+  const want = wantedGoods(f);
+  const count = (id: string) => f.pens.filter((p) => p.animal === id).length;
+  const ok = ANIMALS.filter((a) => a.unlock <= level && money >= a.cost + VILLAGE_SPARE);
+  ok.sort((a, b) => Number((want[b.gives] ?? 0) > 0) - Number((want[a.gives] ?? 0) > 0) || count(a.id) - count(b.id) || b.cost - a.cost);
+  return ok[0]?.id ?? null;
+}
+
+/**
+ * Whether the farm's villagers are stuck for seed money: one of them is at work, and an empty plot waits for a seed
+ * the coins cannot pay for, not even the cheapest. The game then tells the learner to go and earn some.
  */
 export function outOfSeedMoney(f: FarmState, coins: number, now: number): boolean {
-  if (!f.village.some((v) => v.job === "auto" || v.job === "crops")) return false;
-  return f.plots.some((p, i) => plotStage(p, now) === "empty" && !!seedFor(f, i) && !sowable(f, i, coins));
+  if (!f.village.some((v) => v.job !== "rest")) return false;
+  const level = levelOf(f.xp);
+  if (!CROPS.some((c) => c.unlock <= level)) return false;
+  return f.plots.some((p, i) => plotStage(p, now) === "empty" && !sowable(f, i, coins, now));
 }
 
 /**
- * A villager's next piece of work for their job, nearest first to where they stand: the ripe crops, the goods and
- * the ripe fruit first, then the hungry animals, the empty plots (when the seed can be paid for), then the crops to
- * water. `taken` holds what others are doing or what waits for the learner (keys of workKey).
+ * A villager's next piece of work, nearest first to where they stand: the ripe crops, the goods and the ripe fruit
+ * first, then the hungry animals, the empty plots (when a seed can be paid for), the crops to water, and last an
+ * animal for an empty pen, when the coins left after the seeds can spare one. `taken` holds what others are doing or
+ * what waits for the learner (keys of workKey).
  */
 export function nextWork(
   f: FarmState,
@@ -121,39 +187,40 @@ export function nextWork(
     for (let i = 0; i < TREE_COUNT; i++) if (treeStage(f, i, now) === "ready") ripe.push({ kind: "pick", tree: i });
     return nearest(ripe);
   }
-  const crops = job === "crops" || job === "auto";
-  const animals = job === "animals" || job === "auto";
+  if (job !== "auto") return null;
   const ripe: Work[] = [];
   const sow: Work[] = [];
   const dry: Work[] = [];
   const goods: Work[] = [];
   const hungry: Work[] = [];
-  if (crops) {
-    // the seeds of the plots others are on their way to plant come out of the same purse
-    let money = coins;
-    f.plots.forEach((p, i) => {
-      const crop = taken.has(`plot:${i}`) && plotStage(p, now) === "empty" ? sowable(f, i, money) : null;
-      if (crop) money -= cropById(crop)?.seedCost ?? 0;
-    });
-    f.plots.forEach((p, i) => {
-      const stage = plotStage(p, now);
-      if (stage === "ready") ripe.push({ kind: "harvest", plot: i });
-      else if (stage === "empty") {
-        const crop = taken.has(`plot:${i}`) ? null : sowable(f, i, money);
-        if (crop) sow.push({ kind: "plant", plot: i, crop });
-      } else if (canWater(f, i, now)) dry.push({ kind: "water", plot: i });
-    });
-  }
-  if (animals)
-    f.pens.forEach((p, i) => {
-      const stage = penStage(p, now);
-      if (stage === "ready") goods.push({ kind: "collect", pen: i });
-      else if (stage === "hungry" && canFeed(f, i, now)) hungry.push({ kind: "feed", pen: i });
-    });
-  if (job === "crops") return nearest(ripe) ?? nearest(sow) ?? nearest(dry);
-  if (job === "animals") return nearest(goods) ?? nearest(hungry);
-  if (job === "auto") return nearest([...ripe, ...goods]) ?? nearest(hungry) ?? nearest(sow) ?? nearest(dry);
-  return null;
+  // the seeds of the plots others are on their way to plant come out of the same purse
+  let money = coins;
+  f.plots.forEach((p, i) => {
+    const crop = taken.has(`plot:${i}`) && plotStage(p, now) === "empty" ? sowable(f, i, money, now) : null;
+    if (crop) money -= cropById(crop)?.seedCost ?? 0;
+  });
+  f.plots.forEach((p, i) => {
+    const stage = plotStage(p, now);
+    if (stage === "ready") ripe.push({ kind: "harvest", plot: i });
+    else if (stage === "empty") {
+      const crop = taken.has(`plot:${i}`) ? null : sowable(f, i, money, now);
+      if (crop) {
+        sow.push({ kind: "plant", plot: i, crop });
+        money -= cropById(crop)?.seedCost ?? 0;
+      }
+    } else if (canWater(f, i, now)) dry.push({ kind: "water", plot: i });
+  });
+  f.pens.forEach((p, i) => {
+    const stage = penStage(p, now);
+    if (stage === "ready") goods.push({ kind: "collect", pen: i });
+    else if (stage === "hungry" && canFeed(f, i, now)) hungry.push({ kind: "feed", pen: i });
+  });
+  // one animal at a time, and only once every empty plot has its seed
+  const empties = f.pens.flatMap((p, i) => (p.animal ? [] : [i]));
+  const buying = empties.some((i) => taken.has(`pen:${i}`));
+  const animal = !buying && empties.length ? animalToBuy(f, money) : null;
+  const buy: Work[] = animal ? empties.map((pen) => ({ kind: "buy", pen, animal })) : [];
+  return nearest([...ripe, ...goods]) ?? nearest(hungry) ?? nearest(sow) ?? nearest(dry) ?? nearest(buy);
 }
 
 /** whether a piece of work can still be done (the farm may have changed on the way to it) */
@@ -163,6 +230,7 @@ export function canWork(f: FarmState, w: Work, now: number, coins: number): bool
   if (w.kind === "water") return canWater(f, w.plot, now);
   if (w.kind === "collect") return !!f.pens[w.pen] && penStage(f.pens[w.pen], now) === "ready";
   if (w.kind === "pick") return treeStage(f, w.tree, now) === "ready";
+  if (w.kind === "buy") return canBuyAnimal(f, w.pen, w.animal) && coins >= (animalById(w.animal)?.cost ?? Infinity) + VILLAGE_SPARE;
   return canFeed(f, w.pen, now);
 }
 
@@ -192,5 +260,6 @@ export function doWork(
     return r && { farm: r.farm, item: r.item, qty: r.qty, xp: r.xp };
   }
   if (w.kind === "feed") return { farm: feed(f, w.pen, now), item: animalById(f.pens[w.pen].animal!)!.eats };
+  if (w.kind === "buy") return { farm: placeAnimal(f, w.pen, w.animal), cost: animalById(w.animal)!.cost };
   return null;
 }

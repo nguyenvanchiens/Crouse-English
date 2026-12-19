@@ -22,7 +22,6 @@ import {
   START_PLOTS,
   TALK_XP,
   WATER_SPEEDUP,
-  FARM_JOBS,
   FRUITS,
   ORCHARD_HOUSES,
   STREET_HOUSES,
@@ -106,6 +105,8 @@ export interface FarmState {
   village: { job: VillagerJob; told?: boolean }[];
   /** the houses built by the orchard (their villagers pick the fruit) */
   grove: number;
+  /** which of the orchard's villagers were told to stay at home, by house built */
+  groveRest: boolean[];
   /** the orchard's trees, by index: when each bears ripe fruit again (0: ripe now) */
   trees: number[];
 }
@@ -133,6 +134,7 @@ export function emptyFarm(): FarmState {
     fishBest: {},
     village: [],
     grove: 0,
+    groveRest: [],
     trees: Array.from({ length: TREE_COUNT }, () => 0),
   };
 }
@@ -519,12 +521,11 @@ export function parseFarm(raw: string | null): FarmState {
       ? v.village
           .slice(0, STREET_HOUSES.length)
           .map((x) =>
-            isRecord(x) && x.told === true && typeof x.job === "string" && FARM_JOBS.includes(x.job as VillagerJob)
-              ? { job: x.job as VillagerJob, told: true }
-              : { job: "auto" as const },
+            isRecord(x) && x.told === true && x.job === "rest" ? { job: "rest" as const, told: true } : { job: "auto" as const },
           )
       : [],
     grove: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)),
+    groveRest: Array.from({ length: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)) }, (_, k) => Array.isArray(v.groveRest) && v.groveRest[k] === true),
     trees: Array.from({ length: TREE_COUNT }, (_, k) => (Array.isArray(v.trees) ? Math.max(0, num(v.trees[k])) : 0)),
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
