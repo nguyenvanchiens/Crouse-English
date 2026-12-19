@@ -20,6 +20,8 @@ import {
   applyWoodEarn,
   applyFarmSpend,
   applyFarmWelcome,
+  applyRaceBet,
+  applyRacePay,
   applyEquipReward,
   applyAddCustomWord,
   applyRemoveCustomWord,
@@ -139,6 +141,20 @@ export const progress = {
     const { state, paid } = applyWoodEarn(read(), amount, new Date());
     if (paid) write(state);
     return paid;
+  },
+  /** a bet at the race track; false (and nothing staked) when the balance is too low */
+  raceBet(stake: number): boolean {
+    const state = read();
+    const next = applyRaceBet(state, stake, new Date());
+    if (next === state) return false;
+    write(next);
+    return true;
+  },
+  /** a winning bet paid back at the race track */
+  racePay(amount: number) {
+    const state = read();
+    const next = applyRacePay(state, amount, new Date());
+    if (next !== state) write(next);
   },
   farmWelcome(amount: number) {
     const state = read();

@@ -10,6 +10,9 @@ import {
   ICE_FROM,
   SHELF_ITEMS,
   START,
+  ROAD,
+  TRACK,
+  TRACK_SPOT,
   WORLD_H,
   WORLD_W,
   atRoomDoor,
@@ -126,6 +129,19 @@ describe("farm map", () => {
         if (A.x < B.x + B.w && A.x + A.w > B.x && A.y < B.y + B.h && A.y + A.h > B.y) clashes.push(`${JSON.stringify(A)} × ${JSON.stringify(B)}`);
       }
     expect(clashes).toEqual([]);
+  });
+
+  it("puts the race track by the road, clear of trees, walked round once built, reached from the road", () => {
+    const walls = solids([], true);
+    const house = walls.at(-1)!;
+    expect(house.x).toBeGreaterThan(TRACK.x);
+    expect(house.y + house.h).toBeLessThanOrEqual(ROAD.y0);
+    // nothing else stands on the lot
+    for (const w of solids()) expect(w.x < TRACK.x + TRACK.w && w.x + w.w > TRACK.x && w.y < TRACK.y + TRACK.h && w.y + w.h > TRACK.y).toBe(false);
+    expect(moveFeet(TRACK_SPOT.x, TRACK_SPOT.y, 0, 0, walls)).toEqual(TRACK_SPOT);
+    expect(moveFeet(TRACK_SPOT.x, TRACK_SPOT.y, 0, -30, walls).y).toBeGreaterThan(house.y + house.h - 1);
+    expect(findPath(START, TRACK_SPOT, walls, { w: WORLD_W, h: WORLD_H })).not.toBeNull();
+    expect(worldObjects(emptyFarm()).some((o) => o.kind === "track")).toBe(true);
   });
 
   it("lists the buildings and one object per plot and pen", () => {

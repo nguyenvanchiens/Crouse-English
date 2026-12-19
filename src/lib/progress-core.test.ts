@@ -6,6 +6,8 @@ import {
   applyLearnerName,
   applyFarmEarn,
   applyPlacement,
+  applyRaceBet,
+  applyRacePay,
   applyStudyTime,
   applyWoodEarn,
   certificateStatus,
@@ -18,10 +20,12 @@ import {
   lessonKey,
   nextStreak,
   parseState,
+  raceCapOf,
   todayKey,
   woodCapOf,
 } from "./progress-core";
-import { POINTS } from "./points";
+import { POINTS, balance, parsePoints, raceDay } from "./points";
+import { RACE } from "@/content/race";
 
 const lesson = (slug: string) => ({ slug, title: slug, minutes: 5, steps: [] });
 const course: Course = {
@@ -250,5 +254,43 @@ describe("play caps follow study", () => {
     const after = applyWoodEarn(applyStudyTime(applyStudyTime(idle.state, 300, now), 300, now), 10, now);
     expect(after.paid).toBe(10);
     expect(applyFarmEarn(studied(), 999, now).paid).toBe(POINTS.farmDailyCap * POINTS.studyBoost);
+  });
+
+  it("lets the race track's day of winnings double on a day of study", () => {
+    expect(raceCapOf(emptyState(), now)).toBe(RACE.winCap);
+    expect(raceCapOf(studied(), now)).toBe(RACE.winCap * POINTS.studyBoost);
+  });
+});
+
+describe("race track bets", () => {
+  const now = new Date(2026, 11, 19, 20, 0);
+  const rich = () => {
+    const st = emptyState();
+    return { ...st, points: { ...st.points, earned: 100 } };
+  };
+
+  it("spends the stake and pays a win back, keeping the day's tally", () => {
+    const bet = applyRaceBet(rich(), 20, now);
+    expect(balance(bet.points)).toBe(80);
+    expect(raceDay(bet.points, todayKey(now))).toEqual({ staked: 20, paid: 0 });
+    expect(bet.points.log[0]).toMatchObject({ amount: -20, reason: "Cược ở trường đua" });
+    const won = applyRacePay(bet, 94, now);
+    expect(balance(won.points)).toBe(174);
+    expect(raceDay(won.points, todayKey(now))).toEqual({ staked: 20, paid: 94 });
+    expect(parsePoints(JSON.parse(JSON.stringify(won.points))).raceToday).toEqual({ day: todayKey(now), staked: 20, paid: 94 });
+    // a new day starts the tally again
+    expect(raceDay(won.points, "2026-12-20")).toEqual({ staked: 0, paid: 0 });
+  });
+
+  it("stakes nothing beyond the balance, and is not study", () => {
+    const st = rich();
+    expect(applyRaceBet(st, 101, now)).toBe(st);
+    expect(applyRaceBet(st, 0, now)).toBe(st);
+    expect(applyRaceBet(st, 10, now).streak).toEqual(st.streak);
+    expect(applyRacePay(st, 0, now)).toBe(st);
+  });
+
+  it("reads an old save without the race tally", () => {
+    expect(parsePoints({ earned: 5, spent: 0 }).raceToday).toEqual({ day: "", staked: 0, paid: 0 });
   });
 });

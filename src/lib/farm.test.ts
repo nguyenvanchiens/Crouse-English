@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { RACE } from "@/content/race";
 import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PEN_PRICES, POND_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
 import {
   addDecor,
@@ -13,6 +14,8 @@ import {
   deliver,
   discardOrder,
   emptyFarm,
+  buildTrack,
+  canBuildTrack,
   feed,
   growth,
   harvest,
@@ -287,5 +290,20 @@ describe("fish ponds", () => {
     // an odd pond left over is dropped (ponds come in pairs)
     const three = { ...f, pens: [...f.pens, { animal: null, readyAt: null, water: true }] };
     expect(pondCount(parseFarm(JSON.stringify(three)))).toBe(2);
+  });
+});
+
+describe("race track", () => {
+  it("is built once, from its level", () => {
+    const young = emptyFarm();
+    expect(canBuildTrack(young)).toBe(false);
+    expect(buildTrack(young)).toBe(young);
+    const f = { ...young, xp: LEVEL_XP[RACE.unlock - 1] };
+    expect(canBuildTrack(f)).toBe(true);
+    const built = buildTrack(f);
+    expect(built.track).toBe(true);
+    expect(canBuildTrack(built)).toBe(false);
+    expect(parseFarm(JSON.stringify(built)).track).toBe(true);
+    expect(parseFarm(JSON.stringify({ ...built, track: "yes" })).track).toBe(false);
   });
 });

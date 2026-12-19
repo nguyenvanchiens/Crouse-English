@@ -1602,3 +1602,73 @@ function lightSprite(kind: "cut" | "glow", radius: number): HTMLCanvasElement {
 }
 
 export { px as fillPx };
+
+/** The race track's house: a pavilion under a striped tent roof, a chequered banner over its arched door, and a pennant on top. */
+export function drawRaceHouse(ctx: CanvasRenderingContext2D, r: Box, t: number) {
+  memo(ctx, `race:${boxKey(r)}`, r, (c) => raceHouse(c, r));
+  // the pennant on its pole over the roof, waving
+  const fx = r.x + r.w / 2;
+  px(ctx, INK, fx - 1, r.y - 14, 3, 16);
+  px(ctx, "#ffd23f", fx, r.y - 13, 1, 14);
+  for (let k = 0; k < 12; k++) {
+    const wave = Math.round(Math.sin(t / 180 - k * 0.6) * 1.2);
+    const h = Math.max(1, 7 - Math.floor(k / 2));
+    px(ctx, INK, fx + 2 + k, r.y - 14 + wave + (7 - h) / 2 - 1, 1, h + 2);
+    px(ctx, k % 4 < 2 ? "#e0453a" : "#ffffff", fx + 2 + k, r.y - 14 + wave + (7 - h) / 2, 1, h);
+  }
+}
+function raceHouse(ctx: CanvasRenderingContext2D, r: Box) {
+  const wallY = r.y + 30;
+  walls(ctx, r.x + 5, wallY, r.w - 10, r.h - 30, "#f3e3c3", "#d8c29b");
+  for (let x = r.x + 10; x < r.x + r.w - 8; x += 7) px(ctx, "#e4cfa6", x, wallY + 2, 1, r.h - 34);
+  // the tent roof, in red and white stripes
+  const h = 30;
+  for (let row = 0; row < h; row++) {
+    const inset = Math.round(((h - 1 - row) / h) * (r.w / 2 - 6));
+    px(ctx, INK, r.x + inset - 1, r.y + row, r.w - inset * 2 + 2, 1);
+    for (let x = r.x + inset; x < r.x + r.w - inset; x++) {
+      const stripe = Math.floor((x - r.x - r.w / 2 + 400) / 7) % 2 === 0;
+      px(ctx, stripe ? (row % 5 === 4 ? "#b8322b" : "#e0453a") : row % 5 === 4 ? "#d9dce4" : "#ffffff", x, r.y + row, 1, 1);
+    }
+  }
+  // the scalloped edge of the tent
+  px(ctx, INK, r.x - 2, r.y + h, r.w + 4, 1);
+  for (let x = r.x - 1; x < r.x + r.w + 1; x += 6) {
+    const red = Math.floor((x - r.x + 1) / 6) % 2 === 0;
+    px(ctx, INK, x, r.y + h + 1, 6, 3);
+    px(ctx, red ? "#e0453a" : "#ffffff", x + 1, r.y + h + 1, 4, 2);
+  }
+  // the chequered banner over the door
+  const bw = 40;
+  const bx = r.x + r.w / 2 - bw / 2;
+  const by = wallY + 5;
+  px(ctx, INK, bx - 1, by - 1, bw + 2, 8);
+  for (let k = 0; k < bw / 3; k++)
+    for (let j = 0; j < 2; j++) px(ctx, (k + j) % 2 ? INK : "#ffffff", bx + k * 3, by + j * 3, 3, 3);
+  px(ctx, "#ffffff", bx + bw - 1, by, 1, 6);
+  // the arched door, open, with the track's sand inside
+  const dw = 16;
+  const dx = r.x + r.w / 2 - dw / 2;
+  const dy = r.y + r.h - 16;
+  px(ctx, INK, dx - 1, dy - 2, dw + 2, 18);
+  px(ctx, INK, dx + 2, dy - 4, dw - 4, 2);
+  px(ctx, "#e9c27a", dx, dy, dw, 16);
+  px(ctx, "#e9c27a", dx + 3, dy - 3, dw - 6, 3);
+  px(ctx, "#c99a5b", dx, dy + 10, dw, 6);
+  px(ctx, "#ffffff", dx + 3, dy + 11, dw - 6, 1);
+  // a window each side, with faces of the crowd in it
+  for (const wx of [r.x + 11, r.x + r.w - 25]) {
+    px(ctx, INK, wx - 1, dy - 3, 16, 11);
+    px(ctx, "#8fd3ff", wx, dy - 2, 14, 9);
+    ["#f4c9a0", "#c98a5b", "#f4c9a0"].forEach((skin, k) => {
+      px(ctx, ["#6b3f22", "#1f1b2e", "#e0a040"][k], wx + 1 + k * 5, dy + 1, 3, 2);
+      px(ctx, skin, wx + 1 + k * 5, dy + 3, 3, 3);
+    });
+  }
+  // a rosette sign of the track on the left wall
+  px(ctx, INK, r.x + 8, wallY + 4, 9, 9);
+  px(ctx, "#ffd23f", r.x + 9, wallY + 5, 7, 7);
+  px(ctx, "#e0453a", r.x + 11, wallY + 7, 3, 3);
+  px(ctx, INK, r.x + 10, wallY + 13, 2, 4);
+  px(ctx, INK, r.x + 13, wallY + 13, 2, 4);
+}

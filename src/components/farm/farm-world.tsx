@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
+import { RACE } from "@/content/race";
 import { canDeliver, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
@@ -48,6 +49,8 @@ import {
   WALL_SHELVES,
   SHOP,
   SPEED,
+  TRACK,
+  TRACK_SPOT,
   START,
   WORLD_H,
   WORLD_W,
@@ -102,6 +105,7 @@ import {
   drawDigits,
   drawFocus,
   drawShop,
+  drawRaceHouse,
   drawWilds,
   drawWindmill,
   farmerSprites,
@@ -403,7 +407,7 @@ export function FarmWorld({
   fishing = null,
   onFishStop,
   overlay,
-  atGate = false,
+  back = null,
   village,
   asks = NO_ASKS,
 }: {
@@ -411,8 +415,8 @@ export function FarmWorld({
   village?: VillageHooks;
   /** the plots whose watering word a villager brought to the learner, waiting for an answer */
   asks?: number[];
-  /** start at the Monster Wood's gate (back from the wood), not by the house */
-  atGate?: boolean;
+  /** start where the farmer came back from: the Monster Wood's gate or the race track's door, not by the house */
+  back?: "wood" | "race" | null;
   /** a trip to the jetty under way: the farmer stands to it and the rod, line, float and fish are drawn */
   fishing?: FishTrip | null;
   /** the farmer walked off (or pressed Esc) mid-trip: reel in */
@@ -492,7 +496,7 @@ export function FarmWorld({
     };
   }, []);
 
-  const player = useRef({ ...(atGate ? GATE_SPOT : START), facing: (atGate ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity });
+  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity });
   /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
   const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
@@ -577,7 +581,7 @@ export function FarmWorld({
   /** walks to a thing on the map (by a tap, or the hint's button) and uses it on arrival */
   const walkTo = (obj: WorldObject | null, to: { x: number; y: number }) => {
     const inside = sceneRef.current === "barn";
-    const way = findPath(player.current, to, inside ? roomWalls() : solids(builtHouses(live.current.farm)), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
+    const way = findPath(player.current, to, inside ? roomWalls() : solids(builtHouses(live.current.farm), live.current.farm.track), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
     goal.current = { way: way ?? [to], obj, stuck: 0 };
   };
 
@@ -709,7 +713,7 @@ export function FarmWorld({
       }
       // ---- villagers: each plans their next piece of work, walks to it, does it, and goes home when there is none
       const built = builtHouses(f);
-      const walls = solids(built);
+      const walls = solids(built, f.track);
       const hooks = live.current.village;
       const people = town.current;
       for (const i of built) {
@@ -1283,6 +1287,19 @@ export function FarmWorld({
           drawForSale(ctx, houseLot, price);
         }
       }
+      // the race track's lot, staked out with its price until it is built
+      if (!f.track) {
+        if (land) {
+          const lot = land.lot[0];
+          const top = TRACK.y + TRACK.h + 2 - lot.h;
+          const left = Math.round(TRACK.x + TRACK.w / 2 - lot.w / 2);
+          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
+          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, RACE.price);
+        } else {
+          drawLot(ctx, TRACK);
+          drawForSale(ctx, TRACK, RACE.price);
+        }
+      }
 
       const bob = Math.round(Math.sin(t / 220) * 1.5);
       const sheet = sheetArt();
@@ -1484,6 +1501,7 @@ export function FarmWorld({
           },
         },
       ];
+      if (f.track) items.push({ y: TRACK.y + TRACK.h, draw: () => drawRaceHouse(ctx, TRACK, t) });
       // the gate of logs over the road's end, the trail running on under it into the wood
       items.push({ y: GATE_FOOT.y, draw: () => (land ? putScenic(ctx, { ...land.gate[0], shadow: 0 }, GATE_FOOT.x, GATE_FOOT.y) : drawGateSign(ctx, GATE.x, GATE.y)) });
       // only what is in view (the world is wide): a crown reaches up and out from its foot
@@ -1661,6 +1679,7 @@ export function FarmWorld({
               ]
             : [light(HOME.x + 15, HOME.y + 40, 20), light(HOME.x + HOME.w - 15, HOME.y + 40, 20), light(BARN.x + BARN.w / 2, BARN.y + 17, 18)]),
           light(SHOP.x + SHOP.w / 2, SHOP.y + 28, 30),
+          ...(f.track ? [light(TRACK.x + TRACK.w / 2, TRACK.y + TRACK.h - 8, 26)] : []),
           light(JETTY.x + JETTY.w / 2, JETTY.y + 4, 22),
           ...[...walkers.values()].map((c) => light(c.x, c.y - 10, 22)),
         ];

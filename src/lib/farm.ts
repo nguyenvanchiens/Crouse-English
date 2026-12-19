@@ -40,6 +40,7 @@ import {
   type QuestKind,
 } from "@/content/farm";
 import { notebookWord } from "@/content/farm-talk";
+import { RACE } from "@/content/race";
 import { shuffled, type Rng } from "./test-draw";
 
 const MIN = 60_000;
@@ -113,6 +114,8 @@ export interface FarmState {
   groveRest: boolean[];
   /** the orchard's trees, by index: when each bears ripe fruit again (0: ripe now) */
   trees: number[];
+  /** whether the race track by the road has been built */
+  track: boolean;
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -146,6 +149,7 @@ export function emptyFarm(): FarmState {
     grove: 0,
     groveRest: [],
     trees: Array.from({ length: TREE_COUNT }, () => 0),
+    track: false,
   };
 }
 
@@ -329,6 +333,13 @@ export function addPens(f: FarmState): FarmState {
 
 export function addPonds(f: FarmState): FarmState {
   return nextPondPrice(f) === null ? f : { ...f, pens: [...f.pens, ...Array.from({ length: POND_PAIR }, emptyPond)] };
+}
+
+/** whether the race track can be built now: not yet built, and the farm is up to its level */
+export const canBuildTrack = (f: FarmState): boolean => !f.track && levelOf(f.xp) >= RACE.unlock;
+
+export function buildTrack(f: FarmState): FarmState {
+  return canBuildTrack(f) ? { ...f, track: true } : f;
 }
 
 export function canBuyDecor(f: FarmState, id: string): boolean {
@@ -551,6 +562,7 @@ export function parseFarm(raw: string | null): FarmState {
     grove: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)),
     groveRest: Array.from({ length: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)) }, (_, k) => Array.isArray(v.groveRest) && v.groveRest[k] === true),
     trees: Array.from({ length: TREE_COUNT }, (_, k) => (Array.isArray(v.trees) ? Math.max(0, num(v.trees[k])) : 0)),
+    track: v.track === true,
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

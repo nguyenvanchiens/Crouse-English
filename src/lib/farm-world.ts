@@ -27,7 +27,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -81,6 +81,13 @@ export const GATE_FOOT = { x: GATE.x + 8, y: GATE.y + 2 };
 /** where the farmer stands to use the gate, and comes back out of the wood */
 export const GATE_SPOT = { x: GATE.x - 12, y: ROAD.y1 - 2 };
 /** where the farmer stands to fish: the end of the jetty */
+/** the race track's house, by the road between the farm and the gate to the Monster Wood (a lot for sale until built) */
+export const TRACK: Rect = { x: FX + FARM_W + 36, y: ROAD.y0 - 64, w: 80, h: 60 };
+/** where the farmer stands to go in, and comes back out */
+export const TRACK_SPOT = { x: TRACK.x + TRACK.w / 2, y: TRACK.y + TRACK.h + 8 };
+/** the cleared ground round it, where no wild tree grows */
+const TRACK_GROUND: Rect = { x: TRACK.x - 26, y: TRACK.y - 70, w: TRACK.w + 52, h: 134 };
+
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 
 export type SceneryKind = "tree" | "pine" | "apple" | "bush" | "rock" | "stump" | "hay";
@@ -177,7 +184,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -300,6 +307,7 @@ export function worldObjects(f: FarmState): WorldObject[] {
     { kind: "board", i: 0, rect: BOARD, spot: front(BOARD) },
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
+    { kind: "track", i: 0, rect: TRACK, spot: TRACK_SPOT },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
     ...f.pens.map((_, i) => {
       const r = penRect(f.pens, i);
@@ -408,12 +416,12 @@ export const BARN_DOOR_OUT = front(BARN);
 export const houseBase = (r: Rect): Rect => ({ x: r.x + 6, y: r.y + 28, w: r.w - 12, h: 20 });
 
 /** What the farmer cannot walk through: the lower part of each building (the roof can overlap them), the trees'
- * trunks, with the village houses built so far (by index into HOUSE_LOTS). */
+ * trunks, with the village houses built so far (by index into HOUSE_LOTS) and the race track once built. */
 const solidLists = new Map<string, Rect[]>();
-export function solids(houses: readonly number[] = []): Rect[] {
+export function solids(houses: readonly number[] = [], track = false): Rect[] {
   // the same list every time for the same farm (so the way-finding grid made for it is kept)
   const built = houses.filter((i) => !!HOUSE_LOTS[i]);
-  const key = built.join(",");
+  const key = `${built.join(",")}${track ? ":track" : ""}`;
   const known = solidLists.get(key);
   if (known) return known;
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
@@ -429,6 +437,7 @@ export function solids(houses: readonly number[] = []): Rect[] {
     ...SCENERY.map(sceneryBase),
     ...ORCHARD_TREES.map((t) => sceneryBase({ kind: "apple", ...t })),
     ...built.map((i) => houseBase(HOUSE_LOTS[i])),
+    ...(track ? [base(TRACK, 30)] : []),
   ];
   solidLists.set(key, list);
   return list;

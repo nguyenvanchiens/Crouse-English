@@ -1,6 +1,7 @@
 import type { Course, Lesson, Level } from "@/content/types";
 import { FINAL_PASS } from "@/content/review";
 import { isLevel } from "./course-utils";
+import { RACE } from "@/content/race";
 import {
   POINTS,
   award,
@@ -14,6 +15,8 @@ import {
   equip,
   parsePoints,
   parseRewards,
+  raceBet,
+  racePay,
   spend,
   type PointsState,
   type Reward,
@@ -441,6 +444,21 @@ export function applyFarmEarn(state: ProgressState, amount: number, now: Date, r
 export function applyWoodEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
   const { points, paid } = awardWood(state.points, amount, todayKey(now), now, woodCapOf(state, now));
   return { state: paid ? { ...state, points } : state, paid };
+}
+
+/** what the race track lets the learner win a day, net: more on a day of study, as the farm's pay */
+export const raceCapOf = (state: ProgressState, now: Date = new Date()): number => RACE.winCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+
+/** A bet at the race track: its stake spent; unchanged when the balance is too low. Not study: the streak stays. */
+export function applyRaceBet(state: ProgressState, stake: number, now: Date): ProgressState {
+  const points = raceBet(state.points, stake, todayKey(now), now);
+  return points === state.points ? state : { ...state, points };
+}
+
+/** A winning bet paid back at the race track. */
+export function applyRacePay(state: ProgressState, amount: number, now: Date): ProgressState {
+  const points = racePay(state.points, amount, todayKey(now), now);
+  return points === state.points ? state : { ...state, points };
 }
 
 /** The farm's one-off welcome gift. */

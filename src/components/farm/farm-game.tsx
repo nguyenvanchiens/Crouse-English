@@ -51,6 +51,8 @@ import {
 import type { Level } from "@/content/types";
 import {
   addDecor,
+  buildTrack,
+  canBuildTrack,
   addTalkXp,
   askToWait,
   addPens,
@@ -101,8 +103,9 @@ import { ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, type Target } from "@/li
 import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
-import { POINTS, balance } from "@/lib/points";
-import { farmCapOf, goalMet, todayKey, woodCapOf } from "@/lib/progress-core";
+import { POINTS, balance, raceDay } from "@/lib/points";
+import { farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { RACE } from "@/content/race";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
@@ -114,6 +117,7 @@ import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./farm-world";
 import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
 import { SellPanel } from "./farm-sell";
+import { RaceHall, takeTicket } from "./race-hall";
 
 export interface QuizWord { w: string; m: string }
 
@@ -131,6 +135,7 @@ type Dialog =
   | { kind: "fish" }
   | { kind: "house"; i: number }
   | { kind: "villager" }
+  | { kind: "track" }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -177,10 +182,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
   const [mode, setMode] = useState<"world" | "grid">("world");
-  /** on the farm, or in the Monster Wood past the sign at the east end of the road */
-  const [place, setPlace] = useState<"farm" | "wood">("farm");
-  /** back from the wood: the farmer comes out at the gate, not by the house */
-  const [fromWood, setFromWood] = useState(false);
+  /** on the farm, in the Monster Wood past the sign at the east end of the road, or at the race track by it */
+  const [place, setPlace] = useState<"farm" | "wood" | "race">("farm");
+  /** where the farmer comes back out: at the wood's gate or the track's door, not by the house */
+  const [back, setBack] = useState<"wood" | "race" | null>(null);
   const [talk, setTalk] = useState<Talk | null>(null);
   const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
   const [levelUp, setLevelUp] = useState<{ level: number; opened: string[] } | null>(null);
@@ -233,6 +238,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const woodCap = woodCapOf(state);
   const farmToday = Math.min(farmCap, state.points.farmToday.day === today ? state.points.farmToday.n : 0);
   const woodLeft = Math.max(0, woodCap - (state.points.woodToday.day === today ? state.points.woodToday.n : 0));
+  const raceCap = raceCapOf(state);
+  const raceToday = raceDay(state.points, today);
   const gameLeft = Math.max(0, POINTS.gameDailyCap - (state.points.gameToday.day === today ? state.points.gameToday.n : 0));
   const lp = levelProgress(farm.xp);
   // quiz words of the learner's level: the placement result, else A1
@@ -318,6 +325,18 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     progress.farmWelcome(WELCOME_POINTS);
     updateFarm((f) => ({ ...f, welcomed: true }));
   }, [ready, farm.welcomed]);
+
+  // a bet whose race was not seen to its end (the page was closed midway) is settled on the next visit
+  const ticketChecked = useRef(false);
+  useEffect(() => {
+    if (!ready || ticketChecked.current) return;
+    ticketChecked.current = true;
+    const t = takeTicket();
+    if (!t) return;
+    if (t.pay) progress.racePay(t.pay);
+    // (told once the page has settled)
+    window.setTimeout(() => toast(t.pay ? `🏁 Vé cược ván trước đã thắng: +${t.pay} xu.` : `🏁 Vé cược ván trước không thắng (mất ${t.stake} xu).`), 0);
+  }, [ready, toast]);
 
   // orders arrive when their wait is over
   useEffect(() => {
@@ -710,11 +729,26 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   /** back from the Monster Wood: farm XP for the waves cleared, and a word on the coins */
   const leaveWood = (r: BattleResult) => {
     setPlace("farm");
-    setFromWood(true);
+    setBack("wood");
     if (r.waves > 0) change((f) => ({ ...f, xp: f.xp + r.waves * 2 }));
     const short = r.picked > r.coins ? ` (hôm nay đã nhận đủ ${woodCap} xu từ rừng${boosted ? "" : `, học đủ mục tiêu để nâng lên ${woodCap * POINTS.studyBoost}`})` : "";
     if (r.picked > 0 || r.waves > 0)
       toast(`⚔️ Về từ Rừng Quái Vật: +${r.coins} xu${short} · qua ${r.waves} đợt${r.waves ? ` · +${r.waves * 2} XP` : ""}`);
+  };
+
+  /** back from the race track, with a word on a bet paid on the way out */
+  const leaveRace = (note?: string) => {
+    setPlace("farm");
+    setBack("race");
+    if (note) toast(note);
+  };
+  /** builds the race track by the road */
+  const buildRace = () => {
+    if (!canBuildTrack(farm) || !pay(RACE.price)) return;
+    change(buildTrack);
+    fx({ kind: "buy" }, "buy");
+    setDialog(null);
+    toast("🏁 Đã xây trường đua! Vào trong để đặt xu đoán con thú về nhất.");
   };
 
   /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
@@ -847,6 +881,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "gate") {
       stopTrip();
       setPlace("wood");
+    } else if (t.kind === "track") {
+      stopTrip();
+      if (farm.track) setPlace("race");
+      else setDialog({ kind: "track" });
     } else if (t.kind === "lake") {
       // on the map: cast, or strike when the float goes under
       const tr = tripRef.current;
@@ -938,6 +976,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       return { title: `🪧 Đất xây ${what} · ${h.price} xu${why}`, action: "Xem nhà" };
     }
     if (t.kind === "shop") return { title: "🏪 Sạp chợ: bán nông sản, mua vật nuôi, đất và đồ trang trí", action: "Vào sạp" };
+    if (t.kind === "track") {
+      if (farm.track) return { title: "🏁 Trường đua thú: đặt xu đoán con về nhất, mỗi ván từ 20 giây", action: "Vào trường đua" };
+      const why = lp.level < RACE.unlock ? ` · cần cấp ${RACE.unlock}` : coins < RACE.price ? ` (còn thiếu ${RACE.price - coins} xu)` : "";
+      return { title: `🪧 Đất xây trường đua thú · ${RACE.price} xu${why}`, action: "Xem" };
+    }
     if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
     if (t.kind === "lake") {
       const p = trip?.phase;
@@ -1047,11 +1090,23 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         <div className="min-w-0 space-y-5">
           {mode === "world" && (
             <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
-              {place === "wood" ? (
+              {place === "race" ? (
+                <RaceHall
+                  full={full}
+                  onFull={toggleFull}
+                  coins={coins}
+                  net={raceToday.paid - raceToday.staked}
+                  winCap={raceCap}
+                  boosted={boosted}
+                  onBet={(n) => progress.raceBet(n)}
+                  onPay={(n) => progress.racePay(n)}
+                  onLeave={leaveRace}
+                />
+              ) : place === "wood" ? (
                 <BattleWorld look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
               ) : (
               <FarmWorld
-                atGate={fromWood}
+                back={back}
                 village={villageHooks}
                 asks={askPlots}
                 full={full}
@@ -1216,6 +1271,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             với nửa giá trị. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại (đơn hàng và bán hàng cộng chung) và {POINTS.woodDailyCap} xu từ Rừng Quái Vật; ngày nào học đủ mục tiêu thì cả hai mức nhân đôi, để chơi là phần thưởng của việc học chứ không thay nó.
           </p>
           <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
+          <p>
+            <strong>Trường đua thú:</strong> từ cấp {RACE.unlock}, xây trường đua ({RACE.price} xu) trên lô đất bên đường, giữa nông trại và cổng rừng. Mỗi ván sáu con thú chạy trong
+            {" "}{RACE.durations[0]} giây (hoặc lâu hơn nếu bạn chọn); đặt {RACE.minStake}–{RACE.maxStake} xu vào con bạn đoán về nhất, thắng thì nhận lại xu cược nhân tỉ lệ. Trả lời
+            đúng câu hỏi may mắn (một cụm từ tiếng Anh) thì ván đó trả thêm 10%. Tỉ lệ đã trừ phần của nhà cái nên về lâu dài cược sẽ hụt một chút; mỗi ngày thắng tối đa {RACE.winCap} xu
+            (học đủ mục tiêu thì gấp đôi) và thua tối đa {RACE.lossCap} xu.
+          </p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
           <p>
             <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến và tự làm mọi việc: thu hoạch, gieo đủ
@@ -1344,6 +1405,34 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         ) : (
           <p>Đã xây hết nhà ở đây.</p>
         )}
+      </Modal>
+
+      {/* the race track's lot */}
+      <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Xây trường đua thú">
+        <div className="space-y-4">
+          <p className="text-ink-soft">
+            Một trường đua nhỏ bên đường: sáu con thú chạy mỗi ván {RACE.durations[0]} giây trở lên, bạn đặt xu vào con đoán sẽ về nhất. Bình luận viên đọc cuộc đua bằng
+            tiếng Anh, và trước mỗi ván có một câu hỏi may mắn về cụm từ tiếng Anh dùng được cả ở chỗ làm.
+          </p>
+          <p className="rounded-2xl border-2 border-ink bg-[#86cf62] p-3 text-center text-3xl" aria-hidden>
+            🐇 🐕 🐐 🐖 🦆 🐢
+          </p>
+          {lp.level < RACE.unlock ? (
+            <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">🔒 Cần nông trại cấp {RACE.unlock} để xây trường đua (bạn đang cấp {lp.level}).</p>
+          ) : (
+            coins < RACE.price && (
+              <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">
+                Còn thiếu {RACE.price - coins} xu.{" "}
+                <button type="button" onClick={() => openEarn(RACE.price)} className="underline underline-offset-4">
+                  Kiếm xu nhanh
+                </button>
+              </p>
+            )
+          )}
+          <button type="button" disabled={!canBuildTrack(farm) || coins < RACE.price} onClick={buildRace} className="btn btn-primary w-full disabled:opacity-60">
+            🏁 Xây trường đua · {RACE.price} xu
+          </button>
+        </div>
       </Modal>
 
       {/* telling a villager their job */}
