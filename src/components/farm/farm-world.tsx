@@ -1501,7 +1501,15 @@ export function FarmWorld({
           },
         },
       ];
-      if (f.track) items.push({ y: TRACK.y + TRACK.h, draw: () => drawRaceHouse(ctx, TRACK, t) });
+      if (f.track)
+        items.push({
+          y: TRACK.y + TRACK.h,
+          draw: () => {
+            if (!sheet) return drawRaceHouse(ctx, TRACK, t);
+            const at = placeOn(sheet.raceHouse, TRACK, BUILDING.raceHouse.dy);
+            ctx.drawImage(sheet.raceHouse, at.x, at.y, at.w, at.h);
+          },
+        });
       // the gate of logs over the road's end, the trail running on under it into the wood
       items.push({ y: GATE_FOOT.y, draw: () => (land ? putScenic(ctx, { ...land.gate[0], shadow: 0 }, GATE_FOOT.x, GATE_FOOT.y) : drawGateSign(ctx, GATE.x, GATE.y)) });
       // only what is in view (the world is wide): a crown reaches up and out from its foot

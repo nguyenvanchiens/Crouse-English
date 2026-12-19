@@ -1,10 +1,11 @@
 /**
- * The race track, drawn in code: the stand with its crowd, six sand lanes between white rails, the starting
- * stalls and the chequered line, and the runners in two running frames. Everything is in track pixels (TRACK_W by
- * TRACK_H), scaled up whole by the caller.
+ * The race track: the drawn picture (stand and crowd, six sand lanes, stalls, the chequered line) with the drawn
+ * runners in four running frames once they have loaded, and until then the same drawn in code, the runners in two
+ * frames. Everything is in track pixels (TRACK_W by TRACK_H), scaled up by the caller.
  */
 import { RUNNERS } from "@/content/race";
 import { INK, drawShadow, makeSprite } from "./pixel-art";
+import { RACE_SHEETS } from "./race-sheets";
 
 export const TRACK_W = 320;
 export const TRACK_H = 180;
@@ -75,7 +76,7 @@ const px = (ctx: CanvasRenderingContext2D, color: string, x: number, y: number, 
 };
 
 let still: HTMLCanvasElement | null = null;
-/** what never moves: the sky, the stand, the rails, the lanes, the line (drawn once) */
+/** what never moves on the track drawn in code: the stand, the rails, the lanes, the line (drawn once) */
 function stillTrack(): HTMLCanvasElement {
   if (still) return still;
   const c = document.createElement("canvas");
@@ -135,6 +136,63 @@ function stillTrack(): HTMLCanvasElement {
   return c;
 }
 
+/* ---- the drawn art (public/farm, from art/farm-src by scripts/race-sprites.mjs): loaded when the track is first
+ * opened; until then (or if it never loads) the track is drawn in code */
+
+interface Drawn {
+  track: HTMLImageElement;
+  /** per runner, four running frames, two sprite pixels to a track pixel */
+  runners: Record<string, HTMLCanvasElement[]>;
+}
+let drawn: Drawn | null = null;
+let loading = false;
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((ok, fail) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = fail;
+    img.src = src;
+  });
+/** starts loading the drawn art (once a page) */
+export function loadRaceArt() {
+  if (loading || drawn) return;
+  loading = true;
+  Promise.all([loadImage("/farm/race-track.webp"), loadImage("/farm/race-runners.png")])
+    .then(([track, sheet]) => {
+      const { cw, ch, ids } = RACE_SHEETS.runners;
+      const runners: Record<string, HTMLCanvasElement[]> = {};
+      ids.forEach((id, r) => {
+        runners[id] = [0, 1, 2, 3].map((c) => {
+          const cell = document.createElement("canvas");
+          cell.width = cw;
+          cell.height = ch;
+          cell.getContext("2d")!.drawImage(sheet, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
+          return cell;
+        });
+      });
+      drawn = { track, runners };
+    })
+    .catch(() => {
+      // the track drawn in code it is
+    });
+}
+
+/** where the lanes, the stalls' front and the line are, on the drawn track or the one drawn in code */
+export interface TrackGeo {
+  laneY0: number;
+  laneH: number;
+  startX: number;
+  finishX: number;
+  /** the drawn picture, kept smooth (the screen filled), or drawn in code (scaled by whole pixels) */
+  smooth: boolean;
+  /** how far past the line a runner's nose comes to a stop */
+  stop: number;
+}
+const CODE_GEO: TrackGeo = { laneY0: LANE_Y0, laneH: LANE_H, startX: START_X, finishX: FINISH_X, stop: 8, smooth: false };
+const T = RACE_SHEETS.track;
+const DRAWN_GEO: TrackGeo = { laneY0: T.laneY0, laneH: T.laneH, startX: T.startX, finishX: T.finishX, stop: 13, smooth: true };
+export const trackGeo = (): TrackGeo => (drawn ? DRAWN_GEO : CODE_GEO);
+
 const CROWD = ["#e0453a", "#4a90ff", "#ffd23f", "#3c9a3a", "#ffffff", "#8a5cc4", "#f28a2e", "#f4a3b4"];
 const SKIN = ["#f4c9a0", "#c98a5b", "#8a5a32", "#f0b98a"];
 
@@ -145,7 +203,7 @@ export interface TrackScene {
   cheer: number;
   /** the stalls' gates: shut before the start */
   open: boolean;
-  /** where each lane's runner is: its nose's x in track pixels, whether it is running, and its frame clock */
+  /** where each lane's runner is: its nose's x in track pixels, and whether it is running */
   runners: { x: number; running: boolean }[];
   /** the lane the learner bet on, if any */
   pick: number | null;
@@ -155,10 +213,8 @@ export interface TrackScene {
   confetti: boolean;
 }
 
-/** One frame of the track. */
-export function drawTrack(ctx: CanvasRenderingContext2D, s: TrackScene) {
-  ctx.drawImage(stillTrack(), 0, 0);
-  // the crowd on the benches: heads that bob, more when they cheer
+/** the crowd, drawn in code: heads on the benches that bob, more when they cheer */
+function codeCrowd(ctx: CanvasRenderingContext2D, s: TrackScene) {
   for (let row = 0; row < 3; row++)
     for (let k = 0; k < 40; k++) {
       const x = k * 8 + (row % 2) * 4 + 1;
@@ -170,47 +226,85 @@ export function drawTrack(ctx: CanvasRenderingContext2D, s: TrackScene) {
       px(ctx, CROWD[(k * 3 + row * 5) % CROWD.length], x, y + 3, 4, 3);
       if (jump && seed % 3 === 0) px(ctx, CROWD[(k + row) % CROWD.length], x + 1, y - 3, 2, 2);
     }
-  // the starting stalls: a box for each lane, its gate up once the race is on
+}
+
+/** the stalls drawn in code: a box for each lane, its gate up once the race is on */
+function codeStalls(ctx: CanvasRenderingContext2D, open: boolean) {
   RUNNERS.forEach((_, k) => {
     const y = LANE_Y0 + k * LANE_H;
     px(ctx, INK, 4, y + 1, START_X - 3, LANE_H - 1);
     px(ctx, "#9a9eab", 5, y + 2, START_X - 5, LANE_H - 3);
     px(ctx, LANE_COLOURS[k], 7, y + 4, 7, 9);
     px(ctx, "#ffffff", 9, y + 6, 3, 5);
-    if (!s.open) {
+    if (!open) {
       px(ctx, INK, START_X - 1, y + 1, 3, LANE_H - 1);
       px(ctx, "#ffffff", START_X, y + 2, 1, LANE_H - 3);
     }
   });
+}
+
+/** the drawn track: the picture kept smooth, and the crowd in each bay of the stand jumping as it cheers */
+function drawnTrack(ctx: CanvasRenderingContext2D, d: Drawn, s: TrackScene) {
+  const k = d.track.naturalWidth / TRACK_W;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(d.track, 0, 0, TRACK_W, TRACK_H);
+  const [top, bottom] = T.crowd;
+  for (let b = 0; b + 1 < T.bays.length; b++) {
+    const jump = s.cheer > 0 && Math.sin(s.t / (120 + b * 23) + b * 2.1) > 1 - s.cheer * 1.5 ? 1 : 0;
+    if (!jump) continue;
+    const x0 = T.bays[b];
+    const w = T.bays[b + 1] - x0;
+    ctx.drawImage(d.track, x0 * k, top * k, w * k, (bottom - top) * k, x0, top - jump, w, bottom - top);
+  }
+  ctx.imageSmoothingEnabled = false;
+}
+
+/** One frame of the track. */
+export function drawTrack(ctx: CanvasRenderingContext2D, s: TrackScene) {
+  const d = drawn;
+  const g = trackGeo();
+  if (d) drawnTrack(ctx, d, s);
+  else {
+    ctx.drawImage(stillTrack(), 0, 0);
+    codeCrowd(ctx, s);
+    codeStalls(ctx, s.open);
+  }
   // the lane bet on glows a little
   if (s.pick !== null) {
     ctx.fillStyle = "rgba(255,210,63,0.28)";
-    ctx.fillRect(START_X + 3, LANE_Y0 + s.pick * LANE_H + 1, FINISH_X - START_X - 3, LANE_H - 1);
+    ctx.fillRect(g.startX + 3, Math.round(g.laneY0 + s.pick * g.laneH) + 1, g.finishX - g.startX - 3, Math.round(g.laneH) - 1);
   }
   const art = runnerSprites();
   s.runners.forEach((r, k) => {
-    const frames = art[RUNNERS[k].id];
-    const frame = r.running ? Math.floor(s.t / 95 + k * 0.4) % 2 : 0;
+    const id = RUNNERS[k].id;
+    const frames = d ? d.runners[id] : art[id];
+    const frame = r.running ? Math.floor(s.t / (d ? 80 : 95) + k * 0.4) % frames.length : d ? 1 : 0;
     const img = frames[frame];
-    const foot = LANE_Y0 + k * LANE_H + LANE_H - 3;
-    const hop = r.running ? (frame ? -1 : 0) : 0;
-    const x = Math.round(r.x - img.width);
-    drawShadow(ctx, x + img.width / 2, foot + 1, img.width - 4);
+    const w = d ? img.width / 2 : img.width;
+    const h = d ? img.height / 2 : img.height;
+    const foot = Math.round(g.laneY0 + (k + 1) * g.laneH) - (d ? 2 : 3);
+    const hop = !d && r.running && frame ? -1 : 0;
+    const x = Math.round(r.x - w);
+    const top = foot - h + 1 + hop;
+    drawShadow(ctx, x + w / 2, foot + 1, w - 6);
     // dust kicked up behind a runner on the move
     if (r.running)
-      for (let d = 0; d < 3; d++) {
-        const age = ((s.t / 140 + d / 3 + k * 0.3) % 1);
+      for (let p = 0; p < 3; p++) {
+        const age = (s.t / 140 + p / 3 + k * 0.3) % 1;
         ctx.fillStyle = `rgba(214,176,112,${0.75 * (1 - age)})`;
-        ctx.fillRect(Math.round(x - 2 - age * 10), Math.round(foot - 2 - age * 4 - d), 2, 2);
+        ctx.fillRect(Math.round(x + (d ? 4 : -2) - age * 10), Math.round(foot - 2 - age * 4 - p), 2, 2);
       }
-    ctx.drawImage(img, x, foot - img.height + 1 + hop);
-    // the cloth in the lane's colour on its back
-    px(ctx, INK, x + 4, foot - img.height + 5 + hop, 5, 4);
-    px(ctx, LANE_COLOURS[k], x + 5, foot - img.height + 6 + hop, 3, 2);
+    ctx.drawImage(img, x, top, w, h);
+    // drawn in code: the cloth in the lane's colour on its back
+    if (!d) {
+      px(ctx, INK, x + 4, top + 4, 5, 4);
+      px(ctx, LANE_COLOURS[k], x + 5, top + 5, 3, 2);
+    }
     // the learner's runner: an arrow over it
     if (s.pick === k) {
-      const ay = foot - img.height - 5 + Math.round(Math.sin(s.t / 160) * 1);
-      const ax = x + Math.round(img.width / 2);
+      const ay = top - 4 + Math.round(Math.sin(s.t / 160) * 1);
+      const ax = x + Math.round(w / 2);
       px(ctx, INK, ax - 3, ay - 1, 7, 3);
       px(ctx, INK, ax - 2, ay + 2, 5, 1);
       px(ctx, INK, ax - 1, ay + 3, 3, 1);
@@ -218,11 +312,11 @@ export function drawTrack(ctx: CanvasRenderingContext2D, s: TrackScene) {
       px(ctx, "#ffd23f", ax - 1, ay + 1, 3, 1);
       px(ctx, "#ffd23f", ax, ay + 2, 1, 1);
     }
-    // the first three places, on a ribbon by the line
+    // the first three places, on a ribbon just ahead of its nose
     const place = s.places[k];
     if (place && place <= 3) {
-      const bx = TRACK_W - 11;
-      const by = LANE_Y0 + k * LANE_H + 3;
+      const bx = Math.min(TRACK_W - 9, Math.round(r.x) + 2);
+      const by = foot - 11;
       px(ctx, INK, bx - 1, by - 1, 9, 11);
       px(ctx, ["#ffd23f", "#d9dce4", "#d9925b"][place - 1], bx, by, 7, 9);
       const digit = [

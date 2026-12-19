@@ -7,7 +7,7 @@ import { play, useSoundOn } from "@/lib/farm-sfx";
 import { closedWhy, commentary, lineup, luckyQuestion, makeRace, maxStake, payout, positionAt, seeded, type Call, type Entry, type Lucky, type Race } from "@/lib/race";
 import { speak } from "@/lib/speech";
 import { SayButton } from "./farm-parts";
-import { FINISH_X, LANE_COLOURS, START_X, TRACK_H, TRACK_W, drawTrack } from "./race-art";
+import { LANE_COLOURS, TRACK_H, TRACK_W, drawTrack, loadRaceArt, trackGeo } from "./race-art";
 
 /** the dice of the handlers and of a fresh lineup (never while rendering a frame) */
 const rand = () => Math.random();
@@ -120,6 +120,9 @@ export function RaceHall({
   const bet = Math.max(RACE.minStake, Math.min(stake, top));
   const canBet = phase === "bet" && !closed && pick !== null && top >= RACE.minStake && coins >= bet;
 
+  // ---- the drawn track and runners, loaded the first time the track is opened
+  useEffect(() => loadRaceArt(), []);
+
   // ---- the canvas's size in real screen pixels
   useEffect(() => {
     const el = wrapRef.current;
@@ -168,9 +171,6 @@ export function RaceHall({
     canvas.height = view.devH;
     const ctx = canvas.getContext("2d")!;
     const fitScale = Math.min(view.devW / TRACK_W, view.devH / TRACK_H);
-    const scale = fitScale >= 1 ? Math.floor(fitScale) : fitScale;
-    const ox = Math.round((view.devW - TRACK_W * scale) / 2);
-    const oy = Math.round((view.devH - TRACK_H * scale) / 2);
     const calls = race ? commentary(race) : [];
     let next = 0;
     // calls already past (the effect ran again mid-race, after a resize): skip them
@@ -183,6 +183,11 @@ export function RaceHall({
     let lastLeft = -1;
     const frame = (ms: number) => {
       const t = race && phase !== "bet" ? (ms - start) / 1000 : 0;
+      // the drawn track (a smooth picture) fills the screen; the one drawn in code is scaled by whole pixels
+      const g = trackGeo();
+      const scale = g.smooth || fitScale < 1 ? fitScale : Math.floor(fitScale);
+      const ox = Math.round((view.devW - TRACK_W * scale) / 2);
+      const oy = Math.round((view.devH - TRACK_H * scale) / 2);
       // sky over the stand, grass below the track, where the screen is taller than the track
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = "#86cf62";
@@ -192,12 +197,12 @@ export function RaceHall({
       ctx.imageSmoothingEnabled = false;
       ctx.setTransform(scale, 0, 0, scale, ox, oy);
       const runners = RUNNERS.map((_, k) => {
-        if (!race || phase === "bet") return { x: START_X - 2, running: false };
+        if (!race || phase === "bet") return { x: g.startX - 2, running: false };
         const end = race.finish[k];
         const after = Math.max(0, t - end);
         // past the line it slows to a stop a little way on
-        const on = Math.min(8, after * 14 - after * after * 4);
-        return { x: START_X + positionAt(race, k, t) * (FINISH_X - START_X) + Math.max(0, on), running: t < end + 1.6 };
+        const on = Math.min(g.stop, after * 14 - after * after * 4);
+        return { x: g.startX + positionAt(race, k, t) * (g.finishX - g.startX) + Math.max(0, on), running: t < end + 1.6 };
       });
       const won = !!race && pick !== null && race.order[0] === live.current.ticket?.lane;
       const places = RUNNERS.map((_, k) => (race && phase !== "bet" && race.finish[k] <= t ? race.order.indexOf(k) + 1 : null));
@@ -294,7 +299,7 @@ export function RaceHall({
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-[inherit] bg-[#86cf62] md:flex-row">
       {/* the track */}
-      <div ref={wrapRef} className="relative h-[42%] shrink-0 md:h-auto md:min-w-0 md:flex-1">
+      <div ref={wrapRef} className={`relative shrink-0 md:h-auto md:min-w-0 md:flex-1 ${phase === "bet" ? "h-[42%]" : "h-[60%]"}`}>
         <canvas ref={canvasRef} className="absolute inset-0 size-full [image-rendering:pixelated]" aria-label="Đường đua: sáu con thú chạy trên sáu làn" role="img" />
         <div className="pointer-events-none absolute inset-x-2 top-2 z-10 flex items-start justify-between gap-2">
           <p className="rounded-full border-2 border-ink bg-card px-3 py-1.5 text-sm font-extrabold shadow-[0_2px_0_0_var(--color-ink)]">

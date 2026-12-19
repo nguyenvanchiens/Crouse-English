@@ -11,7 +11,7 @@ import { POND_SHEETS } from "./pond-sheets";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -69,6 +69,8 @@ export interface SheetArt {
     fish: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[] }>;
     ice: HTMLImageElement;
   };
+  /** the race track's house by the road */
+  raceHouse: HTMLImageElement;
 }
 
 /**
@@ -77,6 +79,7 @@ export interface SheetArt {
  */
 export const BUILDING = {
   home: { dy: 6, windows: [[19, 45, 7, 8], [61, 47, 5, 8]] as const, chimney: [20, 10] as const, lights: [[23, 49], [63, 51]] as const },
+  raceHouse: { dy: 3 },
   barn: { doorX: 28, dy: 0, windows: [[25, 25, 6, 7], [63, 45, 4, 4]] as const, lights: [[28, 29], [65, 47]] as const },
   shop: { dy: 2 },
   board: { dy: 2 },
@@ -201,6 +204,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     goods,
     barnRoom: half(img["barn-room"]),
     ponds: { pond: half(cut(img.ponds, px, py, pw, ph)), lot: half(cut(img.ponds, lx, ly, lw, lh)), fish, ice: half(img["ice-box"]) },
+    raceHouse: half(img["race-house"]),
   };
 }
 
