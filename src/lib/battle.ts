@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 480, h: 320 };
@@ -82,6 +82,8 @@ export interface Hero extends Vec {
   charge: number;
   /** the dragon skill's level: how many dragons it sends */
   dragonLv: number;
+  /** each skill's level, bought at the camp */
+  skillLv: Partial<Record<SkillId, number>>;
   /** the spear's charge still to run */
   charge2: { t: number; dir: Vec; struck: number[] } | null;
   stats: Stats;
@@ -275,6 +277,7 @@ export interface Start {
   weapon?: WeaponId;
   tier?: Tier;
   owned?: WeaponId[];
+  skills?: Partial<Record<SkillId, number>>;
   potions?: Record<PotionId, number>;
 }
 
@@ -301,6 +304,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       cds: Object.fromEntries(SKILLS.map((k) => [k.id, 0])) as Record<SkillId, number>,
       charge: 0,
       dragonLv: 1,
+      skillLv: { ...start.skills },
       charge2: null,
       stats: { ...BASE },
       runes: {},
@@ -505,8 +509,10 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   if (h.cds[id] > 0 || h.mp < s.mp) return;
   if (s.ult && h.charge < 100) return;
   if (id === "charge" && h.charge2) return;
-  const mul = TIER_ART[h.tier - 1] * (s.element === "fire" ? h.stats.fireMul : 1);
-  const grow = h.tier - 1;
+  const lv = h.skillLv[id] ?? 1;
+  const mul = TIER_ART[h.tier - 1] * skillPower(lv) * (s.element === "fire" ? h.stats.fireMul : 1);
+  // the weapon's tier and the skill's level each grow it a step
+  const grow = h.tier - 1 + skillSteps(lv);
   const shot = (kind: Shot["kind"], dir: Vec, speed: number, life: number, r: number, dmg: number, pierce = true): Shot => ({
     id: b.nextId++,
     x: h.x + dir.x * 6,
@@ -650,7 +656,7 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
     }
     case "arrowrain": {
       const at = aimAt(b, ART.rain.aim, 70);
-      b.zones.push({ id: b.nextId++, kind: "rain", ...at, r: ART.rain.r + ART.rain.grow * grow, from: b.t, at: b.t + ART.rain.wait, every: ART.rain.every, left: ART.rain.volleys[grow], dmg: ART.rain.dmg * mul });
+      b.zones.push({ id: b.nextId++, kind: "rain", ...at, r: ART.rain.r + ART.rain.grow * grow, from: b.t, at: b.t + ART.rain.wait, every: ART.rain.every, left: ART.rain.volleys[Math.min(grow, ART.rain.volleys.length - 1)], dmg: ART.rain.dmg * mul });
       break;
     }
     case "icearrow": {
@@ -695,7 +701,7 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   }
   h.mp -= s.mp;
   if (s.ult) h.charge = 0;
-  h.cds[id] = s.cd * (id === "dash" ? 1 : h.stats.cdMul);
+  h.cds[id] = s.cd * (id === "dash" ? 1 : h.stats.cdMul * (1 - SKILL_UP.cd * ((h.skillLv[id] ?? 1) - 1)));
   b.events.push({ type: "cast", skill: id, x: h.x, y: h.y });
 }
 

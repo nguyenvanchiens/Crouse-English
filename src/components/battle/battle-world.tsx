@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
 import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
-import { addPotion, addWeapon, bestTier, choose, countOf, hasWeapon, merge, parseKit, withPotions, type Kit } from "@/lib/battle-gear";
+import { addPotion, addWeapon, bestTier, choose, countOf, hasWeapon, levelUp, merge, parseKit, skillLevel, withPotions, type Kit } from "@/lib/battle-gear";
 import { ForgePanel, WeaponIcon } from "./battle-forge";
+import { SkillsPanel, canRaiseAny, nextCost } from "./battle-skills";
 import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
 import { play, type Sound } from "@/lib/farm-sfx";
@@ -449,7 +450,7 @@ export function BattleWorld({
     weaponRef.current = weapon;
   }, [weapon]);
   /** the intro's two faces: into the fight, or the forge */
-  const [camp, setCamp] = useState<"fight" | "forge">("fight");
+  const [camp, setCamp] = useState<"fight" | "forge" | "skills">("fight");
   /** the potions left in this run, for the buttons */
   const [pots, setPots] = useState<Record<PotionId, number>>(armory.kit.potions);
   /** the stage picked, and for the drawing before a run starts */
@@ -478,6 +479,13 @@ export function BattleWorld({
     const k = updateKit((k1) => merge(k1, id, t));
     setWeapon(k.weapon);
     setTier(k.tier);
+    play("level");
+  };
+  /* ---- the skills */
+  const levelSkill = (id: SkillId) => {
+    const cost = nextCost(readRecord().kit, id);
+    if (cost === null || !spend(cost)) return;
+    updateKit((k) => levelUp(k, id));
     play("level");
   };
   const buyPotion = (id: PotionId) => {
@@ -549,7 +557,7 @@ export function BattleWorld({
   const begin = () => {
     const kit = updateKit((k) => choose(k, weapon, tier));
     setArmory(writeRecord({ stage }));
-    battle.current = newBattle(rand, { stage, weapon: kit.weapon, tier: kit.tier, owned: WEAPONS.filter((w) => hasWeapon(kit.gear, w.id)).map((w) => w.id), potions: kit.potions });
+    battle.current = newBattle(rand, { stage, weapon: kit.weapon, tier: kit.tier, owned: WEAPONS.filter((w) => hasWeapon(kit.gear, w.id)).map((w) => w.id), potions: kit.potions, skills: kit.skills });
     setPots(kit.potions);
     chestQ.current = [];
     paidRef.current = false;
@@ -1888,6 +1896,11 @@ export function BattleWorld({
             <span aria-hidden className="absolute bottom-0.5 right-1 text-[10px] font-extrabold leading-none text-ink">
               {key === "Space" ? "␣" : key}
             </span>
+            {id !== "dash" && skillLevel(armory.kit, id) > 1 && (
+              <span aria-hidden className="absolute right-0.5 top-0.5 rounded-full bg-sun px-1 text-[9px] font-extrabold leading-tight text-ink">
+                {skillLevel(armory.kit, id)}
+              </span>
+            )}
             {sk.mp > 0 && (
               <span aria-hidden className="absolute left-1 top-0.5 text-[9px] font-extrabold leading-none text-[#2a6cb0]">
                 {sk.mp}
@@ -1927,22 +1940,28 @@ export function BattleWorld({
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
                 ⚔️ <span lang="en">Monster Wood</span> <span className="text-base font-semibold text-ink-soft">· Rừng Quái Vật</span>
               </h2>
-              <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-2 gap-1.5">
-                {([["fight", "⚔️", "Fight", "Vào trận"], ["forge", "🔨", "Forge", "Lò rèn"]] as const).map(([id, icon, en, vi]) => (
+              <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-3 gap-1.5">
+                {([["fight", "⚔️", "Fight", "Vào trận"], ["forge", "🔨", "Forge", "Lò rèn"], ["skills", "🌀", "Skills", "Chiêu"]] as const).map(([id, icon, en, vi]) => (
                   <button
                     key={id}
                     type="button"
                     role="tab"
                     aria-selected={camp === id}
                     onClick={() => setCamp(id)}
-                    className="min-h-10 rounded-xl border-2 border-ink/30 bg-card text-sm font-bold aria-selected:border-ink aria-selected:bg-sun"
+                    className="relative min-h-10 rounded-xl border-2 border-ink/30 bg-card px-1 text-sm font-bold leading-tight aria-selected:border-ink aria-selected:bg-sun"
                   >
-                    {icon} <span lang="en">{en}</span> <span className="font-semibold text-ink-soft">· {vi}</span>
+                    {icon} <span lang="en">{en}</span>
+                    <span className="block text-xs font-semibold text-ink-soft">{vi}</span>
+                    {id === "skills" && camp !== "skills" && canRaiseAny(armory.kit, coins, weapon) && (
+                      <span aria-hidden className="absolute right-1 top-1 size-2.5 rounded-full border border-ink bg-[#ff6b5e]" />
+                    )}
                   </button>
                 ))}
               </div>
               {camp === "forge" ? (
                 <ForgePanel kit={armory.kit} coins={coins} onBuy={buyWeapon} onMerge={forgeWeapon} onPotion={buyPotion} />
+              ) : camp === "skills" ? (
+                <SkillsPanel kit={armory.kit} coins={coins} weapon={weapon} onLevel={levelSkill} />
               ) : (
               <>
               <fieldset className="mt-3">
@@ -2021,6 +2040,7 @@ export function BattleWorld({
                         {k + 1} · <span lang="en">{skillById(id).en}</span>
                       </span>
                       <span className="text-[10px] leading-tight text-ink-soft">{skillById(id).vi}</span>
+                      <span className="text-[10px] font-extrabold leading-tight" lang="en">Lv {skillLevel(armory.kit, id)}</span>
                     </span>
                   ))}
                 </div>

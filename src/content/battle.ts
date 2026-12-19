@@ -336,6 +336,25 @@ export const tierStars = (tier: Tier) => "★".repeat(tier);
  * The forge at the wood's edge, paid in the farm's coins: a new weapon of the first tier, and the fee to forge two
  * of one tier into one of the next.
  */
+/**
+ * A skill's levels, bought at the camp with coins and kept for good: each level hits a fifth harder and comes back a
+ * little sooner, and at levels 3 and 5 the skill grows a step (one more sword, axe or spike, a wider storm…), the same
+ * step a weapon of the next tier gives.
+ */
+export const SKILL_MAX = 5;
+export const SKILL_UP = {
+  /** damage added a level */
+  dmg: 0.2,
+  /** cooldown taken off a level */
+  cd: 0.05,
+  /** coins to reach each level (index 2 to 5) */
+  cost: [0, 0, 25, 50, 90, 150] as readonly number[],
+};
+/** how much harder a skill hits at a level */
+export const skillPower = (lv: number) => 1 + SKILL_UP.dmg * (lv - 1);
+/** the steps a level has grown the skill by */
+export const skillSteps = (lv: number) => (lv >= 3 ? 1 : 0) + (lv >= 5 ? 1 : 0);
+
 export const FORGE = {
   buy: { sword: 30, axe: 45, spear: 45, bow: 60, staff: 75 } as Record<WeaponId, number>,
   merge: { 1: 20, 2: 60 } as Record<1 | 2, number>,
@@ -375,7 +394,7 @@ export const ART = {
   /** the blizzard: ice falling on a ring, slowing, then freezing at its last fall */
   blizzard: { dmg: 12, r: 44, grow: 6, wait: 0.25, every: 0.25, falls: 6, freeze: 1, aim: 200 },
   charge: { dmg: 60, speed: 330, time: 0.26, reach: 14, aim: 170 },
-  rain: { dmg: 14, every: 0.2, r: 32, grow: 5, volleys: [5, 6, 7], wait: 0.3, aim: 220 },
+  rain: { dmg: 14, every: 0.2, r: 32, grow: 5, volleys: [5, 6, 7, 8, 9], wait: 0.3, aim: 220 },
   meteor: { dmg: 95, r: 46, grow: 8, wait: 0.75, aim: 200 },
   wave: { dmg: 30, speed: 220, life: 0.75, r: 9 },
   swords: { dmg: 100, r: 16, max: 10, wait: 0.25, gap: 0.08 },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ART, KITS, MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, WEAPONS, flies, skillById, weaponById, type SkillId } from "@/content/battle";
-import { addPotion, addWeapon, bestTier, canMerge, choose, merge, parseKit, startKit, withPotions } from "./battle-gear";
+import { ART, KITS, SKILL_MAX, SKILL_UP, MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, WEAPONS, flies, skillById, weaponById, type SkillId } from "@/content/battle";
+import { addPotion, addWeapon, bestTier, canLevel, canMerge, choose, levelUp, merge, parseKit, skillLevel, startKit, withPotions } from "./battle-gear";
 import { ELITE, drink, eliteChance, groundAt, newBattle, power, startWave, step, waveKinds } from "./battle";
 
 const dice = (seed = 1) => {
@@ -100,9 +100,9 @@ describe("each weapon's own skills", () => {
   const go = (b: ReturnType<typeof newBattle>, seconds: number, rng: () => number, cast: SkillId | null = null) => {
     for (let k = 0; k < seconds * 60; k++) step(b, { move: { x: 0, y: 0 }, cast: k === 0 ? cast : null }, 1 / 60, rng);
   };
-  const ready = (weapon: (typeof WEAPONS)[number]["id"], tier: 1 | 2 | 3 = 1) => {
+  const ready = (weapon: (typeof WEAPONS)[number]["id"], tier: 1 | 2 | 3 = 1, skills: Partial<Record<SkillId, number>> = {}) => {
     const rng = dice(5);
-    const b = newBattle(rng, { weapon, tier });
+    const b = newBattle(rng, { weapon, tier, skills });
     b.hero.stats.atkRange = 0;
     b.hero.stats.shotRange = 0;
     b.hero.charge = 100;
@@ -151,6 +151,28 @@ describe("each weapon's own skills", () => {
     expect(hurt(3)).toBeGreaterThan(hurt(1) * 1.8);
   });
 
+  it("makes a skill of a higher level hit harder, come back sooner, and grow a step at levels 3 and 5", () => {
+    const hurt = (lv: number) => {
+      const { b, rng } = ready("axe", 1, { quake: lv });
+      const m = ring(b, 40);
+      go(b, 1 / 60, rng, "quake");
+      const spikes = b.zones.filter((z) => z.kind === "spike").length;
+      const cd = b.hero.cds.quake;
+      go(b, 0.5, rng);
+      return { dmg: 5000 - m.hp, spikes, cd };
+    };
+    const one = hurt(1);
+    const two = hurt(2);
+    const three = hurt(3);
+    const five = hurt(5);
+    expect(two.dmg).toBeGreaterThan(one.dmg);
+    expect(two.cd).toBeLessThan(one.cd);
+    expect(two.spikes).toBe(one.spikes);
+    expect(three.spikes).toBe(one.spikes + 1);
+    expect(five.spikes).toBe(one.spikes + 2);
+    expect(five.dmg).toBeGreaterThan(one.dmg * 1.6);
+  });
+
   it("throws its skills out to the monsters, not round the farmer's feet", () => {
     // the whirlwind goes forward, cutting a monster further off again and again
     let { b, rng } = ready("sword");
@@ -195,6 +217,21 @@ describe("each weapon's own skills", () => {
     expect(b.shots.some((s) => s.kind === "axe")).toBe(true);
     go(b, 2.2, rng);
     expect(b.shots.some((s) => s.kind === "axe")).toBe(false);
+  });
+});
+
+describe("skill levels", () => {
+  it("raises a skill one level at a time to the top, keeps it, and reads back only sane levels", () => {
+    let k = startKit();
+    expect(skillLevel(k, "slashwave")).toBe(1);
+    for (let n = 1; n < SKILL_MAX; n++) k = levelUp(k, "slashwave");
+    expect(skillLevel(k, "slashwave")).toBe(SKILL_MAX);
+    expect(canLevel(k, "slashwave")).toBe(false);
+    expect(levelUp(k, "slashwave")).toBe(k);
+    expect(parseKit(JSON.parse(JSON.stringify(k))).skills.slashwave).toBe(SKILL_MAX);
+    expect(parseKit({ skills: { slashwave: 99, quake: -3, nonsense: 4 } }).skills).toEqual({ slashwave: SKILL_MAX });
+    // each level dearer than the last
+    for (let lv = 3; lv <= SKILL_MAX; lv++) expect(SKILL_UP.cost[lv]).toBeGreaterThan(SKILL_UP.cost[lv - 1]);
   });
 });
 

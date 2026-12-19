@@ -3,7 +3,7 @@
  * into the wood, and the potions carried. Two of a weapon at one tier forge into one of the next. Pure: the caller
  * pays the forge's prices.
  */
-import { POTION_MAX, TIERS, WEAPONS, type PotionId, type Tier, type WeaponId } from "@/content/battle";
+import { KITS, POTION_MAX, SKILL_MAX, TIERS, WEAPONS, type PotionId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 
 /** per weapon, how many at the first, second and third tier */
 export type Gear = Record<WeaponId, [number, number, number]>;
@@ -13,13 +13,15 @@ export interface Kit {
   weapon: WeaponId;
   tier: Tier;
   potions: Record<PotionId, number>;
+  /** each skill's level (1 when never raised) */
+  skills: Partial<Record<SkillId, number>>;
 }
 
 export const emptyGear = (): Gear => Object.fromEntries(WEAPONS.map((w) => [w.id, [0, 0, 0]])) as unknown as Gear;
 export const startKit = (): Kit => {
   const gear = emptyGear();
   gear.sword[0] = 1;
-  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 } };
+  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {} };
 };
 
 export const countOf = (g: Gear, id: WeaponId, tier: Tier) => g[id][tier - 1];
@@ -58,6 +60,14 @@ export const canAddPotion = (k: Kit, id: PotionId) => k.potions[id] < POTION_MAX
 export function addPotion(k: Kit, id: PotionId): Kit {
   return canAddPotion(k, id) ? { ...k, potions: { ...k.potions, [id]: k.potions[id] + 1 } } : k;
 }
+/** a skill's level */
+export const skillLevel = (k: Kit, id: SkillId) => k.skills[id] ?? 1;
+/** whether a skill can be raised a level (it is not at the top) */
+export const canLevel = (k: Kit, id: SkillId) => skillLevel(k, id) < SKILL_MAX;
+/** a skill a level up */
+export function levelUp(k: Kit, id: SkillId): Kit {
+  return canLevel(k, id) ? { ...k, skills: { ...k.skills, [id]: skillLevel(k, id) + 1 } } : k;
+}
 /** the potions left after a run */
 export const withPotions = (k: Kit, potions: Record<PotionId, number>): Kit => ({ ...k, potions: { hp: Math.max(0, potions.hp), mp: Math.max(0, potions.mp) } });
 
@@ -89,6 +99,13 @@ export function parseKit(v: unknown): Kit {
     const id = isId(o.weapon) && hasWeapon(k.gear, o.weapon) ? o.weapon : WEAPONS.find((w) => hasWeapon(k.gear, w.id))!.id;
     k.weapon = id;
     k.tier = bestTier(k.gear, id) || 1;
+  }
+  if (typeof o.skills === "object" && o.skills !== null) {
+    const sk = o.skills as Record<string, unknown>;
+    for (const id of Object.values(KITS).flat()) {
+      const lv = Math.min(SKILL_MAX, n(sk[id]));
+      if (lv > 1) k.skills[id] = lv;
+    }
   }
   if (typeof o.potions === "object" && o.potions !== null) {
     const p = o.potions as Record<string, unknown>;
