@@ -8,11 +8,12 @@ import type { Look } from "@/lib/farm";
 import { LAND, SHEETS } from "./farm-sheets";
 import { POND_SHEETS } from "./pond-sheets";
 import { GARDEN_SHEET } from "./garden-sheets";
+import { SIGN_SHEET } from "./sign-sheet";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -77,6 +78,8 @@ export interface SheetArt {
    * stump) standing on their foot's middle, the woodpile in three sizes, and the gardener's cottage
    */
   garden: { pieces: Record<keyof typeof GARDEN_SHEET.pieces, LandSprite>; house: HTMLImageElement };
+  /** a signpost's board in pieces (its ends and a stretch of its middle, with the planks' seam and without) and a post */
+  sign: Record<keyof typeof SIGN_SHEET.pieces, HTMLCanvasElement>;
 }
 
 /**
@@ -217,6 +220,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     ponds: { pond: half(cut(img.ponds, px, py, pw, ph)), lot: half(cut(img.ponds, lx, ly, lw, lh)), fish, ice: half(img["ice-box"]) },
     raceHouse: half(img["race-house"]),
     garden: { pieces, house: half(img["garden-house"]) },
+    sign: Object.fromEntries(Object.entries(SIGN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, half(cut(img.signpost, x, y, w, h))])) as SheetArt["sign"],
   };
 }
 

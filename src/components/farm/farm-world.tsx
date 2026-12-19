@@ -126,6 +126,7 @@ import {
   type Facing,
   type Sprites,
 } from "./pixel-art";
+import { SIGN_SHEET } from "./sign-sheet";
 import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf, type Land, type SheetArt } from "./sheet-art";
 
 export interface TargetInfo { title: string; action: string | null }
@@ -309,7 +310,8 @@ function lots(r: { x: number; y: number; w: number; h: number }, w: number, h: n
  * A signpost: a board of planks on two posts, as wide as its words, standing on (x, y); the English name in bold,
  * whose house it is in small letters under it. The words are drawn at the screen's own fineness, to be read.
  */
-function drawSignpost(ctx: CanvasRenderingContext2D, s: Signpost, font: string) {
+function drawSignpost(ctx: CanvasRenderingContext2D, s: Signpost, font: string, art: SheetArt["sign"] | null) {
+  if (art) return drawnSignpost(ctx, s, font, art);
   const big = `700 6px ${font}`;
   const small = `600 5px ${font}`;
   ctx.font = big;
@@ -342,6 +344,46 @@ function drawSignpost(ctx: CanvasRenderingContext2D, s: Signpost, font: string) 
     ctx.font = small;
     ctx.fillStyle = "#4a2c16";
     ctx.fillText(s.sub, left + w / 2, top + 12.4);
+  }
+  ctx.textAlign = "left";
+}
+
+/**
+ * The drawn signpost: the board's two ends with a stretch of its middle between them, as wide as the words, on its
+ * two posts. A name alone on the board without the seam, larger; a name and a line under it either side of the seam.
+ */
+function drawnSignpost(ctx: CanvasRenderingContext2D, s: Signpost, font: string, art: SheetArt["sign"]) {
+  const big = s.sub ? `700 5.5px ${font}` : `700 6.5px ${font}`;
+  const small = `600 4.5px ${font}`;
+  ctx.font = big;
+  let tw = ctx.measureText(s.title).width;
+  if (s.sub) {
+    ctx.font = small;
+    tw = Math.max(tw, ctx.measureText(s.sub).width);
+  }
+  const [l, m, r] = s.sub ? [art.leftSeam, art.midSeam, art.rightSeam] : [art.left, art.mid, art.right];
+  const end = sizeOf(l);
+  const bh = end.h;
+  const w = Math.max(24, Math.ceil(tw) + end.w * 2 - 2);
+  const post = sizeOf(art.post);
+  const left = Math.round(s.x - w / 2);
+  const top = Math.round(s.y - post.h - bh + 1);
+  drawShadow(ctx, Math.round(s.x), Math.round(s.y) - 1, w - 2);
+  // the posts first, their tops behind the board
+  for (const at of [SIGN_SHEET.postAt, 1 - SIGN_SHEET.postAt]) ctx.drawImage(art.post, Math.round(left + w * at - post.w / 2), top + bh - 1, post.w, post.h);
+  ctx.drawImage(l, left, top, end.w, bh);
+  ctx.drawImage(m, left + end.w, top, w - end.w * 2, bh);
+  ctx.drawImage(r, left + w - end.w, top, end.w, bh);
+  ctx.fillStyle = "#3a2212";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = big;
+  const seam = SIGN_SHEET.seam / 2;
+  ctx.fillText(s.title, left + w / 2, s.sub ? top + seam - 1.1 : top + bh / 2 + 2.3);
+  if (s.sub) {
+    ctx.font = small;
+    ctx.fillStyle = "#4a2c16";
+    ctx.fillText(s.sub, left + w / 2, top + seam + 4.4);
   }
   ctx.textAlign = "left";
 }
@@ -1601,7 +1643,7 @@ export function FarmWorld({
       items.push({ y: p.y, draw: drawFarmer });
       // ---- a signpost in front of each building
       for (const s of signposts(f))
-        if (s.x > cam.x - 30 && s.x < cam.x + viewW + 30 && s.y > cam.y - 4 && s.y < cam.y + viewH + 20) items.push({ y: s.y, draw: () => drawSignpost(ctx, s, font) });
+        if (s.x > cam.x - 30 && s.x < cam.x + viewW + 30 && s.y > cam.y - 4 && s.y < cam.y + viewH + 20) items.push({ y: s.y, draw: () => drawSignpost(ctx, s, font, sheet?.sign ?? null) });
       // ---- the garden: what has come up on the grass, shaking under each chop (the farmer's or the gardener's)
       const choppers = new Set([...people.values()].filter((v) => v.task?.kind === "clear" && v.until && !v.moving).map((v) => (v.task as { spot: number }).spot));
       for (const d of liveDebris(f)) {
