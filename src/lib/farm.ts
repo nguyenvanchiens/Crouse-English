@@ -45,6 +45,7 @@ import {
 } from "@/content/farm";
 import { notebookWord } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
+import { PET_LOVE, petById } from "@/content/pets";
 import { shuffled, type Rng } from "./test-draw";
 
 const MIN = 60_000;
@@ -127,6 +128,18 @@ export interface FarmState {
   debris: Debris[];
   /** when the next thing comes up (0: the garden has not begun to grow yet) */
   debrisAt: number;
+  /** the pets bought, and the one walking with the farmer (-1: none) */
+  pets: OwnedPet[];
+  petOut: number;
+}
+
+/** a pet of the farm: its kind, its name, how much it likes its owner, and the tricks that counted on its last day */
+export interface OwnedPet {
+  kind: string;
+  name: string;
+  love: number;
+  day: string;
+  n: number;
 }
 
 /** a weed, branch, rock, sapling or a felled tree's stump on its spot: when it came up, and the chops it has had so far */
@@ -173,6 +186,8 @@ export function emptyFarm(): FarmState {
     gardenRest: false,
     debris: [],
     debrisAt: 0,
+    pets: [],
+    petOut: -1,
   };
 }
 
@@ -514,6 +529,7 @@ export function ownedWords(f: FarmState): string[] {
       .map(([id]) => (ITEMS[id]?.yard ? `garden:${id}` : `item:${id}`)),
     ...f.pens.filter((p) => p.animal).map((p) => `animal:${p.animal}`),
     ...f.decor.map((d) => `decor:${d}`),
+    ...f.pets.map((p) => `pet:${p.kind}`),
   ];
 }
 
@@ -531,6 +547,23 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 }
 const num = (v: unknown, d = 0) => (typeof v === "number" && Number.isFinite(v) ? v : d);
 const nonNeg = (v: unknown) => Math.max(0, Math.floor(num(v)));
+
+/** the pets from storage: one of each kind, each as it makes sense; the one walking, if there is one */
+function parsePets(v: unknown, out: unknown): { pets: OwnedPet[]; petOut: number } {
+  const pets: OwnedPet[] = [];
+  for (const o of Array.isArray(v) ? v : []) {
+    if (!isRecord(o) || typeof o.kind !== "string" || !petById(o.kind) || pets.some((p) => p.kind === o.kind)) continue;
+    pets.push({
+      kind: o.kind,
+      name: typeof o.name === "string" && o.name.trim() ? o.name.trim().slice(0, 16) : petById(o.kind)!.names[0],
+      love: Math.min(PET_LOVE.max, nonNeg(o.love)),
+      day: typeof o.day === "string" ? o.day : "",
+      n: Math.min(PET_LOVE.perDay, nonNeg(o.n)),
+    });
+  }
+  const i = typeof out === "number" && Number.isInteger(out) && out >= 0 && out < pets.length ? out : -1;
+  return { pets, petOut: i };
+}
 
 const DEBRIS_KINDS = ["weed", "branch", "rock", "sapling", "stump"] as const;
 function parseDebris(v: unknown): Debris[] {
@@ -651,6 +684,7 @@ export function parseFarm(raw: string | null): FarmState {
     gardenRest: nonNeg(v.garden) > 0 && v.gardenRest === true,
     debris: parseDebris(v.debris),
     debrisAt: num(v.debrisAt),
+    ...parsePets(v.pets, v.petOut),
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

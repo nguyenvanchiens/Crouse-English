@@ -4,6 +4,7 @@
  * (right when it is not), and replies that are never right: off topic, rude or ungrammatical, each with why.
  */
 import { ANIMALS, CROPS, DEBRIS, DECOR, FISH, ITEMS } from "./farm";
+import { PETS } from "./pets";
 
 export interface TalkLine { en: string; vi: string }
 export interface WrongLine extends TalkLine { why: string }
@@ -66,7 +67,7 @@ export const NPC_CONFUSED: TalkLine[] = [
 
 /* ---- the notebook */
 
-export type WordGroup = "item" | "animal" | "fish" | "decor" | "place" | "sky" | "garden";
+export type WordGroup = "item" | "animal" | "fish" | "decor" | "place" | "sky" | "garden" | "pet";
 export interface NotebookWord { id: string; group: WordGroup; en: string; vi: string; emoji: string }
 
 export const WORD_GROUPS: { group: WordGroup; title: string; hint: string }[] = [
@@ -77,6 +78,7 @@ export const WORD_GROUPS: { group: WordGroup; title: string; hint: string }[] = 
   { group: "sky", title: "Thời tiết và thời gian", hint: "Gặp thời tiết hoặc buổi này để mở" },
   { group: "decor", title: "Trang trí", hint: "Mua món này ở cửa hàng để mở" },
   { group: "garden", title: "Dọn vườn", hint: "Dọn thứ này trong vườn (hoặc có nó trong đống gỗ) để mở" },
+  { group: "pet", title: "Thú cưng", hint: "Mua con này ở cửa hàng thú cưng để mở" },
 ];
 
 /** the farm's places, by the kind of thing they are on the map */
@@ -93,6 +95,7 @@ export const PLACE_WORDS: Record<string, { en: string; vi: string; emoji: string
   lake: { en: "lake", vi: "cái hồ", emoji: "🎣" },
   land: { en: "land for sale", vi: "đất đang bán", emoji: "🪧" },
   gate: { en: "signpost", vi: "biển chỉ đường", emoji: "🪧" },
+  petshop: { en: "pet shop", vi: "cửa hàng thú cưng", emoji: "🐾" },
 };
 
 export const SKY_WORDS: Record<string, { en: string; vi: string; emoji: string }> = {
@@ -126,5 +129,6 @@ export const NOTEBOOK: NotebookWord[] = [
   ...Object.values(ITEMS)
     .filter((it) => it.yard)
     .map((it) => ({ id: `garden:${it.id}`, group: "garden" as const, en: it.en, vi: it.vi.replace(/^(khúc|hòn) /, ""), emoji: it.emoji })),
+  ...PETS.map((p) => ({ id: `pet:${p.id}`, group: "pet" as const, en: p.en, vi: p.vi.replace(/^con /, ""), emoji: p.emoji })),
 ];
 export const notebookWord = (id: string) => NOTEBOOK.find((w) => w.id === id);

@@ -127,6 +127,10 @@ import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./
 import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
+import { PetShopPanel, PetTalkPanel } from "./pet-shop";
+import type { PetShow } from "./farm-world";
+import { PETS, petById, PET_LOVE, type PetTrick } from "@/content/pets";
+import { buyPet, canBuyPet, doTrick, setPetOut } from "@/lib/farm-pets";
 
 export interface QuizWord { w: string; m: string }
 
@@ -145,6 +149,8 @@ type Dialog =
   | { kind: "house"; i: number }
   | { kind: "villager" }
   | { kind: "track" }
+  | { kind: "petshop" }
+  | { kind: "pet"; i: number }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -193,6 +199,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const [tab, setTab] = useState<ShopTab>("animals");
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
+  /** the walking pet's trick (or puzzled look) of the moment, for the map */
+  const [petShow, setPetShow] = useState<PetShow | null>(null);
   const [mode, setMode] = useState<"world" | "grid">("world");
   /** on the farm, in the Monster Wood past the sign at the east end of the road, or at the race track by it */
   const [place, setPlace] = useState<"farm" | "wood" | "race">("farm");
@@ -791,6 +799,41 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (note) toast(note);
   };
   /** builds the race track by the road */
+  /* ---- the pet shop */
+  const buyPetNow = (kind: string, name: string) => {
+    const p = petById(kind);
+    if (!p || !canBuyPet(farm, kind) || !pay(p.price)) return;
+    change((f) => buyPet(f, kind, name));
+    fx({ kind: "buy" }, "buy");
+    setDialog(null);
+    speak(`Hello, ${name}!`);
+    const said = learn([`pet:${kind}`]);
+    toast(`${p.emoji} Chào mừng ${name} về nhà! ${name} sẽ đi theo bạn, bấm vào ${name} để ra lệnh bằng tiếng Anh.`);
+    if (said) window.setTimeout(() => toast(said), 400);
+  };
+  /** a pet to play with: it comes out for a walk, so the trick is seen on the map */
+  const playPet = (i: number) => {
+    if (!farm.pets[i]) return;
+    if (farm.petOut !== i) change((f) => setPetOut(f, i));
+    setDialog({ kind: "pet", i });
+  };
+  const petRight = (i: number, trick: PetTrick) => {
+    const pet = farm.pets[i];
+    const kind = pet && petById(pet.kind);
+    if (!kind) return;
+    const r = doTrick(farm, i, todayKey());
+    change(() => r.farm);
+    setDialog(null);
+    setPetShow({ at: performance.now(), move: trick.move, hearts: r.rewarded });
+    play("right");
+    speak(`${trick.en} ... ${kind.praise}`);
+    toast(`${kind.emoji} "${trick.en}" ${pet.name} làm ngay! ${kind.praise}${r.rewarded ? ` +${PET_LOVE.trick} ❤️ · +${r.xp} XP` : ""}`);
+  };
+  const petWrong = () => {
+    play("wrong");
+    setPetShow({ at: performance.now(), move: null, hearts: false });
+  };
+
   const buildRace = () => {
     if (!canBuildTrack(farm) || !pay(RACE.price)) return;
     change(buildTrack);
@@ -927,6 +970,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     else if (t.kind === "tree") tapTree(t.i);
     else if (t.kind === "debris") tapDebris(t.i);
+    else if (t.kind === "petshop") setDialog({ kind: "petshop" });
     else if (t.kind === "gate") {
       stopTrip();
       setPlace("wood");
@@ -1043,6 +1087,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       if (farm.track) return { title: "🏁 Trường đua thú: đặt xu đoán con về nhất, mỗi ván từ 20 giây", action: "Vào trường đua" };
       const why = lp.level < RACE.unlock ? ` · cần cấp ${RACE.unlock}` : coins < RACE.price ? ` (còn thiếu ${RACE.price - coins} xu)` : "";
       return { title: `🪧 Đất xây trường đua thú · ${RACE.price} xu${why}`, action: "Xem" };
+    }
+    if (t.kind === "petshop") {
+      const out = farm.pets[farm.petOut];
+      return { title: `🐾 Cửa hàng thú cưng: chọn, đặt tên và dắt thú cưng đi dạo${out ? ` · ${out.name} đang đi cùng bạn` : ""}`, action: "Vào cửa hàng" };
     }
     if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
     if (t.kind === "lake") {
@@ -1171,6 +1219,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               ) : (
               <FarmWorld
                 back={back}
+                petShow={petShow}
+                onPet={() => farm.petOut >= 0 && playPet(farm.petOut)}
                 village={villageHooks}
                 asks={askPlots}
                 full={full}
@@ -1347,6 +1397,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             (chop down the tree, 3 nhát). Cành và cây cho gỗ 🪵, đá cho đá 🪨, xếp ở đống gỗ cạnh nhà người làm vườn và bán ở sạp. Từ cấp {HOUSES[GARDEN_HOUSES[0]].unlock}, xây nhà cho{" "}
             {VILLAGERS[GARDEN_HOUSES[0]].name} ({HOUSES[GARDEN_HOUSES[0]].price} xu) ở bãi cỏ phía bắc: {VILLAGERS[GARDEN_HOUSES[0]].name} tự đi dọn hết.
           </p>
+          <p>
+            <strong>Thú cưng:</strong> cửa hàng thú cưng bên đường (giữa sạp chợ và trường đua) có {PETS.length} loài, từ {Math.min(...PETS.map((p) => p.price))} xu. Mua và đặt tên,
+            thú cưng sẽ đi theo bạn. Bấm vào nó để ra lệnh bằng tiếng Anh (Sit!, Roll over!, Come here!…): chọn đúng câu thì nó làm trò, thân với bạn hơn (+{PET_LOVE.trick} ❤️) và
+            trang trại được +{PET_LOVE.xp} XP, {PET_LOVE.perDay} lần mỗi ngày cho mỗi con.
+          </p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
           <p>
             <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến và tự làm mọi việc: thu hoạch, gieo đủ
@@ -1478,6 +1533,33 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the race track's lot */}
+      <Modal open={dialog?.kind === "petshop"} onClose={() => setDialog(null)} title="🐾 Cửa hàng thú cưng">
+        <PetShopPanel
+          farm={farm}
+          coins={coins}
+          level={lp.level}
+          onBuy={buyPetNow}
+          onWalk={(i) => change((f) => setPetOut(f, i))}
+          onPlay={playPet}
+          onEarn={(need) => openEarn(need)}
+        />
+      </Modal>
+      <Modal
+        open={dialog?.kind === "pet" && !!farm.pets[dialog.i]}
+        onClose={() => setDialog(null)}
+        title={dialog?.kind === "pet" && farm.pets[dialog.i] ? `${petById(farm.pets[dialog.i].kind)?.emoji ?? "🐾"} Chơi với ${farm.pets[dialog.i].name}` : "Thú cưng"}
+      >
+        {dialog?.kind === "pet" && farm.pets[dialog.i] && (
+          <PetTalkPanel
+            key={dialog.i}
+            pet={farm.pets[dialog.i]}
+            today={todayKey()}
+            rand={rand}
+            onRight={(trick) => petRight(dialog.i, trick)}
+            onWrong={petWrong}
+          />
+        )}
+      </Modal>
       <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Xây trường đua thú">
         <div className="space-y-4">
           <p className="text-ink-soft">
@@ -1618,6 +1700,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           {tab === "animals" && (
             <>
               {emptyPen < 0 && <p className="mb-2 text-sm font-semibold text-ink-soft">Hết chuồng trống: dựng thêm chuồng ở mục Đất & chuồng.</p>}
+              <p className="mb-2 text-sm text-ink-soft">
+                Muốn nuôi chó, mèo hay thỏ đi theo mình?{" "}
+                <button type="button" onClick={() => setDialog({ kind: "petshop" })} className="font-semibold text-ink underline underline-offset-4">
+                  Ghé cửa hàng thú cưng 🐾
+                </button>
+              </p>
               <ul className="space-y-2">
                 {ANIMALS.filter((a) => !a.water).map((a) => (
                   <ShopRow

@@ -27,7 +27,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris" | "petshop" | "pet";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -87,6 +87,9 @@ export const TRACK: Rect = { x: FX + FARM_W + 36, y: ROAD.y0 - 64, w: 80, h: 60 
 export const TRACK_SPOT = { x: TRACK.x + TRACK.w / 2, y: TRACK.y + TRACK.h + 8 };
 /** the cleared ground round it, where no wild tree grows */
 const TRACK_GROUND: Rect = { x: TRACK.x - 26, y: TRACK.y - 70, w: TRACK.w + 52, h: 134 };
+/** the pet shop, by the road between the stall's end of the farm and the race track; its door on the road */
+export const PET_SHOP: Rect = { x: FX + 424, y: ROAD.y0 - 62, w: 64, h: 58 };
+export const PET_SHOP_SPOT = { x: PET_SHOP.x + PET_SHOP.w / 2, y: PET_SHOP.y + PET_SHOP.h + 8 };
 /**
  * The gardener's shed, in the clearing north of the farm, above the way between the barn and the stall; the logs
  * and stones of the garden are stacked beside it. No wild tree grows round it.
@@ -100,9 +103,7 @@ export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 export type SceneryKind = "tree" | "pine" | "apple" | "bush" | "rock" | "stump" | "hay";
 /** the farm's own scenery, in the farm's coordinates */
 const FARM_SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
-  // the wood on the right, along the edge of the map
-  { kind: "pine", x: 464, y: 34 },
-  { kind: "tree", x: 494, y: 66 },
+  // the wood on the right, along the edge of the map (the pet shop stands where its first trees were)
   { kind: "tree", x: 472, y: 146 },
   { kind: "pine", x: 498, y: 150 },
   { kind: "tree", x: 470, y: 196 },
@@ -193,7 +194,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -237,6 +238,10 @@ export const NPC_ENTRY = [
 /** customers come a long way down the road: a brisk walk */
 export const NPC_SPEED = 60;
 
+/** the pet walking with the farmer, standing at (x, y): played with by a tap, or by the action key when nothing else is near */
+export function petObject(x: number, y: number): WorldObject {
+  return { kind: "pet", i: 0, rect: { x: x - 4, y: y - 3, w: 8, h: 3 }, hit: { x: x - 9, y: y - 14, w: 18, h: 16 }, focus: { x: x - 8, y: y - 13, w: 16, h: 14 }, spot: { x, y } };
+}
 /** a villager standing with their feet at (x, y) */
 export function villagerObject(i: number, x: number, y: number): WorldObject {
   return { kind: "villager", i, rect: { x: x - 7, y: y - 24, w: 14, h: 26 }, spot: { x: x - 14, y } };
@@ -317,6 +322,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
     { kind: "track", i: 0, rect: TRACK, spot: TRACK_SPOT },
+    { kind: "petshop", i: 0, rect: PET_SHOP, spot: PET_SHOP_SPOT },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
     ...f.pens.map((_, i) => {
       const r = penRect(f.pens, i);
@@ -347,6 +353,7 @@ const SIGN_AT = {
   barn: { x: BARN.x + BARN.w - 7, y: BARN.y + BARN.h + 7 },
   shop: { x: SHOP.x + SHOP.w - 4, y: SHOP.y + SHOP.h + 7 },
   track: { x: TRACK.x + 10, y: TRACK.y + TRACK.h + 2 },
+  petshop: { x: PET_SHOP.x + PET_SHOP.w - 6, y: PET_SHOP.y + PET_SHOP.h + 2 },
   lots: HOUSE_LOTS.map((r) => ({ x: r.x + 8, y: r.y + r.h + 4 })),
 };
 /** the signposts of the farm as it stands: the buildings', the race track's once built, and each house's built */
@@ -355,6 +362,7 @@ export function signposts(f: FarmState): Signpost[] {
     { ...SIGN_AT.home, title: SIGNS.home },
     { ...SIGN_AT.barn, title: SIGNS.barn },
     { ...SIGN_AT.shop, title: SIGNS.shop },
+    { ...SIGN_AT.petshop, title: SIGNS.petshop },
     ...(f.track ? [{ ...SIGN_AT.track, title: SIGNS.track }] : []),
     ...builtHouses(f).map((i) => ({ ...SIGN_AT.lots[i], title: SIGNS[HOUSES[i].row], sub: `${VILLAGERS[i].name}'s house` })),
   ];
@@ -391,7 +399,8 @@ export const DEBRIS_SPOTS: { x: number; y: number }[] = (() => {
     ...ORCHARD_TREES.map((t) => ({ x: t.x - 19, y: t.y - 46, w: 38, h: 54 })),
     ...HOUSE_LOTS.map((r) => ({ x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 22 })),
     grow(WOODPILE, 4),
-    ...[SIGN_AT.home, SIGN_AT.barn, SIGN_AT.shop, SIGN_AT.track, ...SIGN_AT.lots].map(signGround),
+    ...[SIGN_AT.home, SIGN_AT.barn, SIGN_AT.shop, SIGN_AT.track, SIGN_AT.petshop, ...SIGN_AT.lots].map(signGround),
+    { x: PET_SHOP.x - 6, y: PET_SHOP.y - 30, w: PET_SHOP.w + 12, h: PET_SHOP.h + 46 },
     ...NPC_SPOTS.map((p) => ({ x: p.x - 12, y: p.y - 24, w: 24, h: 30 })),
   ];
   const zones: Rect[] = [
@@ -545,6 +554,7 @@ export function solids(houses: readonly number[] = [], track = false): Rect[] {
     ...SCENERY.map(sceneryBase),
     ...ORCHARD_TREES.map((t) => sceneryBase({ kind: "apple", ...t })),
     ...built.map((i) => houseBase(HOUSE_LOTS[i])),
+    base(PET_SHOP, 28),
     ...(track ? [base(TRACK, 30)] : []),
   ];
   solidLists.set(key, list);
