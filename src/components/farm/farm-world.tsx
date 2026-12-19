@@ -132,26 +132,29 @@ interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: nu
  * The zoom for a scene, in whole device pixels so the pixel art stays crisp: on the farm, just enough for the
  * map to fill the view (the camera follows the farmer over the rest); in the barn, as big as the room fits.
  */
+/** how much of the land round the farm the full screen shows at first, each side, in map pixels */
+const FULL_MARGIN = { x: 200, y: 110 };
 /** how far the wild land runs round the farm, in map pixels */
-const WILD = 120;
+const WILD = 200;
 /**
  * The zoom for a scene, in CSS pixels per map pixel. Screen pixels per map pixel are always even, so a map
- * pixel is whole screen pixels and so is half of one (the drawn sprites' pixels); never under about 1.6 CSS
- * pixels, to stay readable. On the farm: as near as can be to the whole farm in view (the wild land round it
- * fills the rest of a wide screen), then `step` notches in or out as the player likes. In the barn: as big as
- * the room fits.
+ * pixel is whole screen pixels and so is half of one (the drawn sprites' pixels); never under one CSS pixel (two
+ * screen pixels on a plain screen). On the farm: as near as can be to the whole farm in view (the wild land round
+ * it fills the rest of a wide screen), or on the full screen all of it with the land round it, then `step`
+ * notches in or out as the player likes. In the barn: as big as the room fits.
  */
-function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0): number {
+function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0, full = false): number {
   const up = (x: number) => Math.max(2, Math.ceil(x / 2 - 0.005) * 2);
   const down = (x: number) => Math.max(2, Math.floor(x / 2 + 0.005) * 2);
-  const least = up(1.6 * v.dpr);
+  const least = up(v.dpr);
   // the room fits in what the display and the bar leave uncovered
   if (inBarn) return Math.max(least, down(Math.min(4, v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr)) / v.dpr;
   // the farm itself (not the whole world round it) is what the view is fitted to
-  const fit = Math.min(v.cssW / FARM_W, v.cssH / FARM_H) * v.dpr;
-  // the even zoom nearest to fitting, measured as a ratio (so 2.9 goes up to 4 rather than down to 2)
+  // (on the full screen, the farm with the orchard, the village and the wood round it, all of it in view)
+  const fit = (full ? Math.min(v.cssW / (FARM_W + FULL_MARGIN.x * 2), (v.cssH - covered) / (FARM_H + FULL_MARGIN.y * 2)) : Math.min(v.cssW / FARM_W, v.cssH / FARM_H)) * v.dpr;
+  // the even zoom nearest to fitting, measured as a ratio (so 2.9 goes up to 4 rather than down to 2); on the full screen the one below
   const lower = Math.max(2, Math.floor(fit / 2) * 2);
-  const base = Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower);
+  const base = Math.max(least, !full && fit / lower > (lower + 2) / fit ? lower + 2 : lower);
   // never so far out that the view runs past the wild land, nor further in than about 6 CSS pixels
   const lo = Math.max(least, up(Math.max(v.cssW / (WORLD_W + WILD * 2), v.cssH / (WORLD_H + WILD * 2)) * v.dpr));
   const hi = Math.max(base, up(6 * v.dpr));
@@ -450,20 +453,25 @@ export function FarmWorld({
   /** walks into the barn or back out, with a short fade */
   /** the player's zoom, in notches in (+) or out (-) from the zoom that shows the farm; kept between visits */
   const zoomStep = useRef(0);
+  /** on the full screen the map starts further out */
+  const fullRef = useRef(full);
+  useEffect(() => {
+    fullRef.current = full;
+  }, [full]);
   useEffect(() => {
     zoomStep.current = Number(localStorage.getItem("ce:farm:zoom")) || 0;
   }, []);
   /** a notch in or out, when there is one to go */
   const zoomBy = (d: number) => {
     const covered = insets.current.top + insets.current.bottom;
-    const now = zoomFor(false, view, covered, zoomStep.current);
+    const now = zoomFor(false, view, covered, zoomStep.current, fullRef.current);
     let next = zoomStep.current + d;
     // the notches past either end are dropped, so one press back always does something
-    while (zoomFor(false, view, covered, next) === now && Math.abs(next - zoomStep.current) < 6) next += d;
-    if (zoomFor(false, view, covered, next) === now) return;
-    const start = zoomFor(false, view, covered, 0);
+    while (zoomFor(false, view, covered, next, fullRef.current) === now && Math.abs(next - zoomStep.current) < 6) next += d;
+    if (zoomFor(false, view, covered, next, fullRef.current) === now) return;
+    const start = zoomFor(false, view, covered, 0, fullRef.current);
     // stored as how far from the farm-sized zoom it really is
-    zoomStep.current = Math.round(((zoomFor(false, view, covered, next) - start) * view.dpr) / 2);
+    zoomStep.current = Math.round(((zoomFor(false, view, covered, next, fullRef.current) - start) * view.dpr) / 2);
     localStorage.setItem("ce:farm:zoom", String(zoomStep.current));
   };
   const zoomByRef = useRef(zoomBy);
@@ -562,7 +570,7 @@ export function FarmWorld({
     // ---- what happened, where: bits flying off it and a label floating up
     const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
     const stopFx = onFx((e: FxEvent) => {
-      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow());
+      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       let x: number;
       let y: number;
       const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
@@ -609,7 +617,7 @@ export function FarmWorld({
       }
       const inBarn = sceneRef.current === "barn";
       const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
-      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, stepNow());
+      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
       const p = player.current;
@@ -1556,7 +1564,7 @@ export function FarmWorld({
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow());
+    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 
