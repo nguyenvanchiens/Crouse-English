@@ -302,11 +302,13 @@ const SKILL_KEYS: Record<string, number | "dash"> = { "1": 0, "2": 1, "3": 2, "4
 
 /** screen pixels per map pixel: wide enough to see what comes, never so close the ground goes soft */
 function zoomFor(cssW: number, cssH: number, dpr: number) {
-  // whole device pixels to a map pixel, enough to show about 560 by 340 of the clearing: the ground's picture,
-  // two pixels to a map pixel, then shows at most half as big again, so it stays crisp
-  const least = Math.max(2, Math.round(1.3 * dpr));
+  // an even number of device pixels to a map pixel: the ground and the sprites are drawn two pixels to a map pixel,
+  // so each of their pixels lands on whole screen pixels; two (pixel for pixel, the sharpest) wherever the screen
+  // can show about 560 by 340 of the clearing that way, more only on a small screen
+  const even = (x: number) => Math.max(2, Math.round(x / 2) * 2);
+  const least = even(1.3 * dpr);
   const fit = Math.min(cssW / 560, cssH / 340) * dpr;
-  return Math.max(least, Math.round(fit)) / dpr;
+  return Math.max(least, Math.max(2, Math.floor(fit / 2) * 2)) / dpr;
 }
 
 /** the sparks each weapon's skill gives off as it begins */
