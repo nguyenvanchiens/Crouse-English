@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { DRAGON, FORGE, MONSTERS, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { ART_KEY, ARTS, DRAGON, FORGE, MONSTERS, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 import { addPotion, addWeapon, bestTier, choose, countOf, hasWeapon, merge, parseKit, withPotions, type Kit } from "@/lib/battle-gear";
 import { ForgePanel, WeaponIcon } from "./battle-forge";
 import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
@@ -288,7 +288,15 @@ function zoomFor(cssW: number, cssH: number, dpr: number) {
   return Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower) / dpr;
 }
 
-interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
+/** the sparks each weapon's skill gives off as it begins */
+const ART_GLOW: Record<WeaponId, string[]> = {
+  sword: ["#ffffff", "#bfe6ff", "#8fd3ff"],
+  axe: ["#ffd23f", "#b99b68", "#ffffff"],
+  spear: ["#fff3b0", "#8ff5e4", "#ffffff"],
+  bow: ["#dff3ff", "#8fd3ff", "#ffffff"],
+  staff: ["#c7a6ff", "#ffd23f", "#ffffff"],
+};
+interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest" | "whirl" | "quake" | "arrowfall"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 interface Float { x: number; y: number; age: number; text: string; color: string; big: boolean }
 
@@ -382,6 +390,8 @@ export function BattleWorld({
   const uiRef = useRef<Ui>(ui);
   const keys = useRef(new Set<string>());
   const castQ = useRef<SkillId | null>(null);
+  const artQ = useRef(false);
+  const artEl = useRef<HTMLButtonElement | null>(null);
   const joy = useRef<{ id: number; ox: number; oy: number; x: number; y: number } | null>(null);
   const paidRef = useRef(false);
   const paidSum = useRef(0);
@@ -479,6 +489,9 @@ export function BattleWorld({
       } else if (SKILL_KEYS[k] && !u) {
         e.preventDefault();
         castQ.current = SKILL_KEYS[k];
+      } else if (k === "r" && !u) {
+        e.preventDefault();
+        artQ.current = true;
       } else if ((k === "q" || k === "e") && !u) {
         e.preventDefault();
         drinkQ.current = k === "q" ? "hp" : "mp";
@@ -597,8 +610,9 @@ export function BattleWorld({
       }
       if (b && !uiRef.current && b.phase === "fight") {
         const was = b.phase;
-        step(b, { move: { x: mx, y: my }, cast: castQ.current, drink: drinkQ.current }, dt, rand);
+        step(b, { move: { x: mx, y: my }, cast: castQ.current, drink: drinkQ.current, art: artQ.current }, dt, rand);
         castQ.current = null;
+        artQ.current = false;
         drinkQ.current = null;
         // ---- what happened: effects, sounds, and the next screen
         let zaps = 0;
@@ -656,7 +670,30 @@ export function BattleWorld({
             speak(MONSTERS[e.kind].en);
           } else if (e.type === "clear") sound("level", 0);
           else if (e.type === "upgrade") speak("Level up! Two dragons.");
-          else if (e.type === "drink") {
+          else if (e.type === "art") {
+            speak(ARTS[e.weapon].en);
+            sound(e.weapon === "staff" ? "level" : "buy", 0);
+            burst(e.x, e.y - 8, ART_GLOW[e.weapon], 16 + e.tier * 6, 70);
+          } else if (e.type === "strike") {
+            if (e.kind === "spin") {
+              fx.push({ kind: "whirl", x: e.x, y: e.y - 6, age: 0, life: 0.2, r: e.r, ang: Math.random() * Math.PI * 2 });
+              sound("pop", 110);
+            } else if (e.kind === "quake") {
+              fx.push({ kind: "quake", x: e.x, y: e.y, age: 0, life: 0.55, r: e.r });
+              burst(e.x, e.y, ["#b99b68", "#8a6a40", "#efe2c4", "#ffd23f"], 40, 120);
+              shake = still ? 0 : Math.max(shake, 0.35);
+              sound("splash", 0);
+            } else if (e.kind === "rain") {
+              for (let i = 0; i < 7; i++) fx.push({ kind: "arrowfall", x: e.x + (Math.random() - 0.5) * e.r * 1.6, y: e.y + (Math.random() - 0.5) * e.r * 0.9, age: -Math.random() * 0.12, life: 0.22 });
+              sound("tap", 60);
+            } else {
+              fx.push({ kind: "boom", x: e.x, y: e.y, age: 0, life: 0.45, r: e.r });
+              fx.push({ kind: "quake", x: e.x, y: e.y, age: 0, life: 0.6, r: e.r * 1.1 });
+              burst(e.x, e.y - 6, ["#ffd23f", "#f28a2e", "#e0453a", "#c7a6ff", "#ffffff"], 50, 130);
+              shake = still ? 0 : Math.max(shake, 0.4);
+              sound("splash", 0);
+            }
+          } else if (e.type === "drink") {
             const left = { ...b.potions };
             updateKit((k) => withPotions(k, left));
             setPots(left);
@@ -675,7 +712,7 @@ export function BattleWorld({
           }
         }
         // dash afterimages
-        if (b.hero.dashT > 0) fx.push({ kind: "ghost", x: b.hero.x, y: b.hero.y, age: 0, life: 0.2, img: heroSprite(b, t) });
+        if (b.hero.dashT > 0 || b.hero.charge2) fx.push({ kind: "ghost", x: b.hero.x, y: b.hero.y, age: 0, life: 0.2, img: heroSprite(b, t) });
         const now = b.phase as Battle["phase"];
         let next: Ui = null;
         if (was === "fight" && now === "rune") {
@@ -846,6 +883,27 @@ export function BattleWorld({
         ctx.ellipse(mk.x, mk.y, mk.r, mk.r * 0.55, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
+      // where a weapon skill will land: the rain's ring, the meteor's ring filling up
+      for (const z of b.zones) {
+        const k = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
+        const gold = z.kind === "meteor";
+        ctx.fillStyle = gold ? `rgba(255,160,60,${0.1 + 0.2 * k})` : "rgba(143,211,255,0.16)";
+        ctx.beginPath();
+        ctx.ellipse(z.x, z.y, z.r, z.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = gold ? "#ffd23f" : "#dff3ff";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 2]);
+        ctx.lineDashOffset = -t / 60;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (gold) {
+          ctx.fillStyle = "rgba(255,210,63,0.35)";
+          ctx.beginPath();
+          ctx.ellipse(z.x, z.y, z.r * k, z.r * 0.55 * k, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
       // where the next monsters come in: a dark swirl
       for (const q of b.queue) {
         const k = 1 - (q.at - b.t) / 0.8;
@@ -924,6 +982,46 @@ export function BattleWorld({
         },
       });
       items.sort((p, q) => p.y - q.y).forEach((it) => it.draw());
+      // the sword's whirlwind round the farmer while it spins
+      if (h.spinT > 0) {
+        const r = 36 + 6 * (h.tier - 1);
+        if (art) {
+          ctx.globalAlpha = 0.85;
+          fxPut(art.fx.whirl, ((t / 50) % 4) / 4, h.x, h.y - 6, r * 2.3, t / 40);
+          ctx.globalAlpha = 1;
+        } else {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 3; i++) {
+            const a = t / 45 + (i * Math.PI * 2) / 3;
+            ctx.beginPath();
+            ctx.ellipse(h.x, h.y - 6, r, r * 0.55, 0, a, a + 1.2);
+            ctx.stroke();
+          }
+        }
+      }
+      // the meteor falling onto its ring
+      for (const z of b.zones) {
+        if (z.kind !== "meteor") continue;
+        const k = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
+        const mx = z.x + (1 - k) * 70;
+        const my = z.y - 6 - (1 - k) * 170;
+        if (Math.random() < 0.9) bits.push({ x: mx + (Math.random() - 0.5) * 6, y: my, vx: 30 + Math.random() * 20, vy: -60 - Math.random() * 30, g: 0, life: 0.3, age: 0, color: ["#ffd23f", "#f28a2e", "#e0453a"][Math.floor(Math.random() * 3)], size: 2 });
+        const size = 5 + z.r / 12;
+        if (art) fxPut(art.fx.fireball.slice(1), ((t / 70) % 3) / 3, mx, my, size * 8, Math.atan2(170, -70));
+        else {
+          ctx.fillStyle = "rgba(255,140,40,0.4)";
+          ctx.beginPath();
+          ctx.arc(mx, my, size + 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f28a2e";
+          ctx.beginPath();
+          ctx.arc(mx, my, size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fff3b0";
+          ctx.fillRect(Math.round(mx - 2), Math.round(my - 2), 3, 3);
+        }
+      }
       // the dragons, over everyone: a body along where each has been, fading in and out
       for (const d of b.dragons) {
         const body = alongPath([{ x: d.x, y: d.y }, ...d.trail], 5, 15);
@@ -1012,7 +1110,50 @@ export function BattleWorld({
         if (e.age < 0) continue;
         const u = e.age / e.life;
         ctx.globalAlpha = 1 - u;
-        if (art && e.kind !== "ghost" && e.kind !== "slam") {
+        if (e.kind === "whirl") {
+          // a cut of the whirlwind: a bright arc round the farmer
+          ctx.globalAlpha = 1 - u;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.5 * (1 - u) + 0.5;
+          ctx.beginPath();
+          ctx.ellipse(e.x, e.y, e.r! * (0.8 + u * 0.3), e.r! * 0.55 * (0.8 + u * 0.3), 0, e.ang!, e.ang! + 2.4);
+          ctx.stroke();
+        } else if (e.kind === "quake") {
+          // the ground cracking out in rings
+          for (const s of [1, 0.65]) {
+            ctx.globalAlpha = (1 - u) * s;
+            ctx.strokeStyle = s === 1 ? "#efe2c4" : "#ffd23f";
+            ctx.lineWidth = 3 * (1 - u) + 0.5;
+            const rr = e.r! * (0.2 + u * 0.9) * s;
+            ctx.beginPath();
+            ctx.ellipse(e.x, e.y, rr, rr * 0.55, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = INK;
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4 + 0.3;
+            const l = e.r! * Math.min(1, u * 2.5) * 0.8;
+            ctx.globalAlpha = 1 - u;
+            ctx.beginPath();
+            ctx.moveTo(e.x, e.y);
+            ctx.lineTo(e.x + Math.cos(a) * l, e.y + Math.sin(a) * l * 0.55);
+            ctx.strokeStyle = "rgba(60,40,20,0.7)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        } else if (e.kind === "arrowfall") {
+          // an arrow coming straight down, sticking in the ground
+          const y = e.y - 60 * (1 - Math.min(1, u * 1.6));
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = INK;
+          ctx.fillRect(Math.round(e.x) - 1, Math.round(y) - 11, 2, 11);
+          ctx.fillStyle = "#c08a4a";
+          ctx.fillRect(Math.round(e.x) - 0.5, Math.round(y) - 10, 1, 9);
+          ctx.fillStyle = "#e0453a";
+          ctx.fillRect(Math.round(e.x) - 1.5, Math.round(y) - 11, 3, 2);
+          ctx.fillStyle = "#ecf0f8";
+          ctx.fillRect(Math.round(e.x) - 1, Math.round(y) - 1, 2, 2);
+        } else if (art && e.kind !== "ghost" && e.kind !== "slam") {
           // the drawn effects carry their own fading, so only a little more here
           ctx.globalAlpha = Math.min(1, (1 - u) * 2);
           if (e.kind === "slash") {
@@ -1134,6 +1275,12 @@ export function BattleWorld({
         el.style.setProperty("--cd", String(Math.max(0, Math.min(1, left))));
         el.dataset.ready = String(left <= 0 && h.mp >= sk.mp);
         if (sk.id === "dragon") el.dataset.lv = String(h.dragonLv);
+      }
+      if (artEl.current) {
+        const a = ARTS[h.weapon];
+        const left = h.artCd / (a.cd * h.stats.cdMul);
+        artEl.current.style.setProperty("--cd", String(Math.max(0, Math.min(1, left))));
+        artEl.current.dataset.ready = String(left <= 0 && h.mp >= a.mp);
       }
       const boss = b.mobs.find((m) => MONSTERS[m.kind].boss);
       if (bossBox.current) bossBox.current.style.display = boss ? "" : "none";
@@ -1331,6 +1478,26 @@ export function BattleWorld({
             )}
           </button>
         ))}
+        <button
+          ref={artEl}
+          type="button"
+          title={`${ARTS[weapon].vi} · ${ARTS[weapon].en} (phím ${ART_KEY}): ${ARTS[weapon].does} · ${ARTS[weapon].mp} MP`}
+          aria-label={`Kỹ năng vũ khí: ${ARTS[weapon].vi}, phím ${ART_KEY}`}
+          onPointerDown={(e) => {
+            e.preventDefault();
+            if (!ui) artQ.current = true;
+          }}
+          onClick={(e) => {
+            if (e.detail === 0 && !ui) artQ.current = true;
+          }}
+          className="pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-[#e9d8ff] shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16"
+        >
+          <WeaponIcon id={weapon} tier={tier} size={36} className="size-9 sm:size-10" />
+          <span aria-hidden className="absolute right-0.5 top-0 text-sm leading-none">{ARTS[weapon].emoji}</span>
+          <span aria-hidden className="absolute inset-0" style={{ background: "conic-gradient(rgba(31,27,46,0.6) calc(var(--cd, 0) * 360deg), transparent 0)" }} />
+          <span aria-hidden className="absolute bottom-0.5 right-1 text-[10px] font-extrabold leading-none text-ink">{ART_KEY}</span>
+          <span aria-hidden className="absolute left-1 top-0.5 text-[9px] font-extrabold leading-none text-[#2a6cb0]">{ARTS[weapon].mp}</span>
+        </button>
         {(Object.keys(POTIONS) as PotionId[]).map((id) => (
           <button
             key={id}
@@ -1396,6 +1563,9 @@ export function BattleWorld({
                 <li>🗡️ <strong>Đánh thường:</strong> tự động chém con quái ở gần.</li>
                 <li>✨ <strong>Kỹ năng:</strong> 1 🐉 rồng thần (hạ trùm đợt 5: lên cấp 2, hai con rồng) · 2 🔥 cầu lửa · 3 ❄️ băng giá · 4 ⚡ sấm sét (nạp bằng cách hạ quái) · phím cách 💨 lướt né đòn.</li>
                 <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
+                <li>
+                  {ARTS[weapon].emoji} <strong>Kỹ năng vũ khí (phím {ART_KEY}):</strong> mỗi loại một chiêu riêng: kiếm <span lang="en">{ARTS.sword.en}</span> (lốc xoáy), rìu <span lang="en">{ARTS.axe.en}</span> (dậm đất làm choáng), giáo <span lang="en">{ARTS.spear.en}</span> (lao xuyên đàn quái), cung <span lang="en">{ARTS.bow.en}</span> (mưa tên), gậy <span lang="en">{ARTS.staff.en}</span> (thiên thạch). Vũ khí bậc càng cao, chiêu càng mạnh và rộng.
+                </li>
                 <li>🏹 <strong>Đánh xa:</strong> không có quái ở sát bên thì tự bắn vào con gần nhất (yếu hơn chém).</li>
                 <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh. Hai vũ khí giống nhau rèn thành một vũ khí mạnh hơn ở 🔨 Lò rèn.</li>
                 <li>🧪 <strong>Bình thuốc:</strong> Q uống {POTIONS.hp.vi}, E uống {POTIONS.mp.vi} (mua ở Lò rèn, bạn đang có {armory.kit.potions.hp} và {armory.kit.potions.mp}).</li>

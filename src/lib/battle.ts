@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { DRAGON, MONSTERS, POTIONS, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { ART, ARTS, DRAGON, MONSTERS, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 480, h: 320 };
@@ -80,6 +80,11 @@ export interface Hero extends Vec {
   charge: number;
   /** the dragon skill's level: how many dragons it sends */
   dragonLv: number;
+  /** the weapon skill's wait, the sword's spin left (and its next cut), and the spear's charge */
+  artCd: number;
+  spinT: number;
+  spinCut: number;
+  charge2: { t: number; dir: Vec; struck: number[] } | null;
   stats: Stats;
   runes: Partial<Record<RuneId, number>>;
 }
@@ -151,6 +156,18 @@ export interface Drop extends Vec {
   age: number;
 }
 
+/** where a weapon skill lands: the arrows' rain or the meteor, going off at `at` (again every `every`, `left` times) */
+export interface Zone extends Vec {
+  id: number;
+  kind: "rain" | "meteor";
+  r: number;
+  from: number;
+  at: number;
+  every: number;
+  left: number;
+  dmg: number;
+}
+
 /** a warning on the ground: when it runs out, whoever stands in it is hit */
 export interface Mark extends Vec {
   r: number;
@@ -176,6 +193,8 @@ export type BattleEvent =
   | { type: "clear"; wave: number }
   | { type: "upgrade"; skill: SkillId; level: number }
   | { type: "drink"; potion: PotionId; x: number; y: number }
+  | { type: "art"; weapon: WeaponId; tier: Tier; x: number; y: number }
+  | { type: "strike"; kind: "spin" | "quake" | "rain" | "meteor"; x: number; y: number; r: number }
   | { type: "over" };
 
 export interface Battle {
@@ -188,6 +207,7 @@ export interface Battle {
   dragons: Dragon[];
   drops: Drop[];
   marks: Mark[];
+  zones: Zone[];
   /** who is still to come this wave, when and where */
   queue: { kind: MonsterId; at: number; x: number; y: number }[];
   coins: number;
@@ -209,6 +229,8 @@ export interface Input {
   cast: SkillId | null;
   /** a potion to drink */
   drink?: PotionId | null;
+  /** the weapon's own skill */
+  art?: boolean;
 }
 
 const BASE: Stats = {
@@ -266,6 +288,10 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       cds: { dragon: 0, fireball: 0, frost: 0, storm: 0, dash: 0 },
       charge: 0,
       dragonLv: 1,
+      artCd: 0,
+      spinT: 0,
+      spinCut: 0,
+      charge2: null,
       stats: { ...BASE },
       runes: {},
       weapon: "sword",
@@ -276,6 +302,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     dragons: [],
     drops: [],
     marks: [],
+    zones: [],
     queue: [],
     coins: 0,
     kills: 0,
@@ -484,6 +511,50 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   b.events.push({ type: "cast", skill: id, x: h.x, y: h.y });
 }
 
+/** where a skill aims: the nearest monster within reach, or a way ahead of the farmer */
+function aimAt(b: Battle, within: number, ahead: number): Vec {
+  const h = b.hero;
+  const m = nearestMob(b, h, within);
+  return m ? { x: m.x, y: m.y } : { x: h.x + h.face.x * ahead, y: h.y + h.face.y * ahead };
+}
+
+/** the weapon's own skill, its strength by the weapon's tier */
+export function useArt(b: Battle, rng: Rng) {
+  const h = b.hero;
+  const a = ARTS[h.weapon];
+  if (h.artCd > 0 || h.mp < a.mp || h.charge2 || h.spinT > 0) return;
+  const mul = TIER_ART[h.tier - 1];
+  const grow = h.tier - 1;
+  if (h.weapon === "sword") {
+    h.spinT = ART.spin.time[grow];
+    h.spinCut = 0;
+  } else if (h.weapon === "axe") {
+    const r = ART.quake.r + ART.quake.grow * grow;
+    for (const m of b.mobs) {
+      if (dist(m, h) > r + MONSTERS[m.kind].r) continue;
+      hitMob(b, m, ART.quake.dmg * mul, rng, norm({ x: m.x - h.x, y: m.y - h.y }));
+      if (MONSTERS[m.kind].boss) m.slowUntil = b.t + ART.quake.stun * 1.5;
+      else m.frozenUntil = b.t + ART.quake.stun + 0.2 * grow;
+    }
+    b.events.push({ type: "strike", kind: "quake", x: h.x, y: h.y, r });
+  } else if (h.weapon === "spear") {
+    const m = nearestMob(b, h, ART.charge.aim);
+    const dir = m ? norm({ x: m.x - h.x, y: m.y - h.y }) : h.face;
+    h.charge2 = { t: ART.charge.time + 0.04 * grow, dir, struck: [] };
+    h.face = dir;
+    h.invuln = Math.max(h.invuln, ART.charge.time + 0.15);
+  } else if (h.weapon === "bow") {
+    const at = aimAt(b, ART.rain.aim, 70);
+    b.zones.push({ id: b.nextId++, kind: "rain", ...at, r: ART.rain.r + ART.rain.grow * grow, from: b.t, at: b.t + ART.rain.wait, every: ART.rain.every, left: ART.rain.volleys[grow], dmg: ART.rain.dmg * mul });
+  } else {
+    const at = aimAt(b, ART.meteor.aim, 80);
+    b.zones.push({ id: b.nextId++, kind: "meteor", ...at, r: ART.meteor.r + ART.meteor.grow * grow, from: b.t, at: b.t + ART.meteor.wait, every: 0, left: 1, dmg: ART.meteor.dmg * mul });
+  }
+  h.mp -= a.mp;
+  h.artCd = a.cd * h.stats.cdMul;
+  b.events.push({ type: "art", weapon: h.weapon, tier: h.tier, x: h.x, y: h.y });
+}
+
 /** one monster's turn: how each kind moves and attacks */
 function think(b: Battle, m: Mob, dt: number, rng: Rng) {
   const h = b.hero;
@@ -629,13 +700,29 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
   // ---- the farmer
   for (const k of Object.keys(h.cds) as SkillId[]) h.cds[k] = Math.max(0, h.cds[k] - dt);
   h.atkCd -= dt;
+  h.artCd = Math.max(0, h.artCd - dt);
   h.invuln = Math.max(0, h.invuln - dt);
   h.mp = Math.min(h.maxMp, h.mp + h.stats.mpRegen * dt);
   const move = { x: Math.max(-1, Math.min(1, input.move.x)), y: Math.max(-1, Math.min(1, input.move.y)) };
   const ml = Math.hypot(move.x, move.y);
   if (input.cast) cast(b, input.cast, move, rng);
   if (input.drink) drink(b, input.drink);
-  if (h.dashT > 0) {
+  if (input.art) useArt(b, rng);
+  if (h.charge2) {
+    // the spear's charge: straight on, through everyone in the way (each struck once, thrown aside)
+    const c = h.charge2;
+    c.t -= dt;
+    h.x += c.dir.x * ART.charge.speed * dt;
+    h.y += c.dir.y * ART.charge.speed * dt;
+    h.moving = true;
+    for (const m of b.mobs) {
+      if (c.struck.includes(m.id) || dist(m, h) > ART.charge.reach + MONSTERS[m.kind].r) continue;
+      c.struck.push(m.id);
+      const side = (m.x - h.x) * -c.dir.y + (m.y - h.y) * c.dir.x >= 0 ? 1 : -1;
+      hitMob(b, m, ART.charge.dmg * TIER_ART[h.tier - 1], rng, { x: -c.dir.y * side * 130 + c.dir.x * 40, y: c.dir.x * side * 130 + c.dir.y * 40 });
+    }
+    if (c.t <= 0) h.charge2 = null;
+  } else if (h.dashT > 0) {
     h.dashT -= dt;
     h.x += h.dashDir.x * 320 * dt;
     h.y += h.dashDir.y * 320 * dt;
@@ -665,8 +752,33 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     }
   }
   b.dragons = b.dragons.filter((d) => d.age < DRAGON.life);
+  // the sword's whirlwind: a cut all round, again and again while it spins
+  if (h.spinT > 0) {
+    h.spinT -= dt;
+    h.spinCut -= dt;
+    if (h.spinCut <= 0) {
+      h.spinCut += ART.spin.every;
+      const r = ART.spin.r + ART.spin.grow * (h.tier - 1);
+      for (const m of b.mobs) if (dist(m, h) < r + MONSTERS[m.kind].r) hitMob(b, m, ART.spin.dmg * TIER_ART[h.tier - 1], rng, norm({ x: m.x - h.x, y: m.y - h.y }));
+      b.events.push({ type: "strike", kind: "spin", x: h.x, y: h.y, r });
+    }
+  }
+  // the arrows' rain and the meteor come down
+  for (let k = b.zones.length - 1; k >= 0; k--) {
+    const z = b.zones[k];
+    if (z.at > b.t) continue;
+    for (const m of b.mobs) {
+      if (dist(m, z) > z.r + MONSTERS[m.kind].r) continue;
+      hitMob(b, m, z.dmg, rng, z.kind === "meteor" ? norm({ x: m.x - z.x, y: m.y - z.y }) : undefined);
+      if (z.kind === "meteor") m.slowUntil = b.t + 2;
+    }
+    b.events.push({ type: "strike", kind: z.kind, x: z.x, y: z.y, r: z.r });
+    z.left -= 1;
+    z.at += z.every;
+    if (z.left <= 0) b.zones.splice(k, 1);
+  }
   // swings at whatever is in reach, by itself
-  if (h.atkCd <= 0) {
+  if (h.atkCd <= 0 && h.spinT <= 0 && !h.charge2) {
     const target = nearestMob(b, h, h.stats.atkRange + 6);
     if (target) {
       h.atkCd = h.stats.atkEvery;
@@ -826,6 +938,9 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     b.shots = [];
     b.dragons = [];
     b.marks = [];
+    b.zones = [];
+    h.spinT = 0;
+    h.charge2 = null;
     b.events.push({ type: "clear", wave: b.wave });
     // the first boss beaten: the dragon skill sends two
     if (b.wave === DRAGON.upgrade && h.dragonLv < 2) {

@@ -205,3 +205,36 @@ export const POTIONS: Record<PotionId, Potion> = {
   mp: { id: "mp", en: "mana potion", vi: "bình phép", emoji: "💧", price: 12, key: "E", gives: 40, does: "Gives back 40 mana" },
 };
 export const POTION_MAX = 5;
+
+/**
+ * Each weapon's own skill (key R): a sword spins, an axe shakes the ground, a spear charges, a bow rains arrows and a
+ * staff calls a meteor. A higher tier makes it stronger (TIER_ART) and wider.
+ */
+export interface WeaponArt {
+  en: string;
+  vi: string;
+  emoji: string;
+  /** what it does, in plain English */
+  does: string;
+  mp: number;
+  /** seconds */
+  cd: number;
+}
+export const ARTS: Record<WeaponId, WeaponArt> = {
+  sword: { en: "Whirlwind", vi: "Lốc kiếm", emoji: "🌀", does: "Spin and cut everything around you", mp: 18, cd: 6 },
+  axe: { en: "Earthquake", vi: "Động đất", emoji: "💥", does: "Smash the ground: everyone near is hurt and stunned", mp: 20, cd: 7 },
+  spear: { en: "Charge", vi: "Xung phong", emoji: "🏇", does: "Rush forward through every monster in your way", mp: 14, cd: 5 },
+  bow: { en: "Arrow Rain", vi: "Mưa tên", emoji: "🌧️", does: "Arrows rain down on the nearest crowd", mp: 18, cd: 6 },
+  staff: { en: "Meteor", vi: "Thiên thạch", emoji: "☄️", does: "A meteor falls and blasts a wide circle", mp: 24, cd: 8 },
+};
+export const ART_KEY = "R";
+/** a weapon skill's damage at each tier */
+export const TIER_ART = [1, 1.5, 2.2] as const;
+/** each skill's numbers: damage, reach, and how long or how many times */
+export const ART = {
+  spin: { dmg: 16, every: 0.14, r: 36, grow: 6, time: [0.7, 0.8, 1] },
+  quake: { dmg: 55, r: 56, grow: 10, stun: 1.3 },
+  charge: { dmg: 60, speed: 330, time: 0.26, reach: 14, aim: 170 },
+  rain: { dmg: 14, every: 0.2, r: 32, grow: 5, volleys: [5, 6, 7], wait: 0.3, aim: 220 },
+  meteor: { dmg: 95, r: 46, grow: 8, wait: 0.75, aim: 200 },
+} as const;
