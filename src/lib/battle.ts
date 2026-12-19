@@ -220,7 +220,7 @@ const BASE: Stats = {
   guard: 1,
   dmgMul: 1,
   cdMul: 1,
-  mpRegen: 5,
+  mpRegen: 8,
   pickup: 22,
   crit: 0,
   lifesteal: 0,
@@ -755,7 +755,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     if (m.hp > 0) continue;
     b.mobs.splice(k, 1);
     b.kills += 1;
-    h.charge = Math.min(100, h.charge + (MONSTERS[m.kind].boss ? 50 : 7));
+    h.charge = Math.min(100, h.charge + (MONSTERS[m.kind].boss ? 50 : 12));
     spawnDrops(b, m, rng);
     // a chest: always from a boss, now and then (one a wave) from the rest after the first wave
     if (MONSTERS[m.kind].boss || (b.wave >= 2 && !b.chestWave && rng() < CHEST_CHANCE)) {

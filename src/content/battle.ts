@@ -50,11 +50,11 @@ export interface Skill {
 }
 
 export const SKILLS: Skill[] = [
-  { id: "dragon", key: "1", vi: "Rồng thần", en: "Dragon", mp: 16, cd: 6, emoji: "🐉", say: "Gọi rồng bay uốn lượn xuyên qua đàn quái; hạ trùm đợt 5 thì lên cấp 2: hai con rồng" },
-  { id: "fireball", key: "2", vi: "Cầu lửa", en: "Fireball", mp: 15, cd: 2.5, emoji: "🔥", say: "Ném cầu lửa vào con quái gần nhất, nổ lan" },
-  { id: "frost", key: "3", vi: "Băng giá", en: "Frost", mp: 20, cd: 9, emoji: "❄️", say: "Làm chậm và đóng băng quái xung quanh" },
+  { id: "dragon", key: "1", vi: "Rồng thần", en: "Dragon", mp: 12, cd: 3, emoji: "🐉", say: "Gọi rồng bay uốn lượn xuyên qua đàn quái; hạ trùm đợt 5 thì lên cấp 2: hai con rồng" },
+  { id: "fireball", key: "2", vi: "Cầu lửa", en: "Fireball", mp: 10, cd: 1.2, emoji: "🔥", say: "Ném cầu lửa vào con quái gần nhất, nổ lan" },
+  { id: "frost", key: "3", vi: "Băng giá", en: "Frost", mp: 14, cd: 4.5, emoji: "❄️", say: "Làm chậm và đóng băng quái xung quanh" },
   { id: "storm", key: "4", vi: "Sấm sét", en: "Storm", mp: 0, cd: 0, emoji: "⚡", say: "Tuyệt chiêu: sét đánh mọi con quái, nạp đầy bằng cách hạ quái" },
-  { id: "dash", key: "Space", vi: "Lướt", en: "Dash", mp: 0, cd: 2.2, emoji: "💨", say: "Lướt nhanh và né mọi đòn trong chốc lát" },
+  { id: "dash", key: "Space", vi: "Lướt", en: "Dash", mp: 0, cd: 1.2, emoji: "💨", say: "Lướt nhanh và né mọi đòn trong chốc lát" },
 ];
 export const skillById = (id: SkillId) => SKILLS.find((s) => s.id === id)!;
 /**
