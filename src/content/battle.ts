@@ -107,29 +107,66 @@ export const PATCHES: Patch[] = [
 /** lava's burn, and how long ice keeps you sliding (seconds to come to your new way) */
 export const GROUND = { burn: 7, slide: 0.45 };
 
-export type SkillId = "dragon" | "fireball" | "frost" | "storm" | "dash";
+export type SkillId =
+  | "dash"
+  | "slashwave" | "whirlwind" | "guard" | "swordrain"
+  | "axethrow" | "quake" | "berserk" | "titanchop"
+  | "thrust" | "charge" | "dragon" | "dragonfury"
+  | "multishot" | "arrowrain" | "icearrow" | "phoenix"
+  | "fireball" | "frost" | "meteor" | "storm";
 
 export interface Skill {
   id: SkillId;
-  /** its key, as shown on the button */
-  key: string;
   vi: string;
   en: string;
   mp: number;
-  /** seconds; the storm has none, it waits on its charge */
+  /** seconds; a finishing move has none, it waits on its charge (filled by felling monsters) */
   cd: number;
   emoji: string;
   /** a line for the button's tooltip */
   say: string;
+  /** a finishing move, on key 4 */
+  ult?: boolean;
+  /** what it is made of, for the runes that strengthen fire or frost */
+  element?: "fire" | "frost";
 }
 
 export const SKILLS: Skill[] = [
-  { id: "dragon", key: "1", vi: "Rồng thần", en: "Dragon", mp: 12, cd: 3, emoji: "🐉", say: "Gọi rồng bay uốn lượn xuyên qua đàn quái; hạ trùm đợt 5 thì lên cấp 2: hai con rồng" },
-  { id: "fireball", key: "2", vi: "Cầu lửa", en: "Fireball", mp: 10, cd: 1.2, emoji: "🔥", say: "Ném cầu lửa vào con quái gần nhất, nổ lan" },
-  { id: "frost", key: "3", vi: "Băng giá", en: "Frost", mp: 14, cd: 4.5, emoji: "❄️", say: "Làm chậm và đóng băng quái xung quanh" },
-  { id: "storm", key: "4", vi: "Sấm sét", en: "Storm", mp: 0, cd: 0, emoji: "⚡", say: "Tuyệt chiêu: sét đánh mọi con quái, nạp đầy bằng cách hạ quái" },
-  { id: "dash", key: "Space", vi: "Lướt", en: "Dash", mp: 0, cd: 1.2, emoji: "💨", say: "Lướt nhanh và né mọi đòn trong chốc lát" },
+  { id: "dash", vi: "Lướt", en: "Dash", mp: 0, cd: 1.2, emoji: "💨", say: "Lướt nhanh và né mọi đòn trong chốc lát" },
+  // the sword: quick and sure
+  { id: "slashwave", vi: "Sóng kiếm", en: "Slash Wave", mp: 8, cd: 1.2, emoji: "🌙", say: "Chém ra một làn sóng kiếm bay xuyên qua quái" },
+  { id: "whirlwind", vi: "Lốc kiếm", en: "Whirlwind", mp: 16, cd: 5, emoji: "🌀", say: "Xoay tròn, chém mọi con quái quanh mình" },
+  { id: "guard", vi: "Khiên thép", en: "Iron Guard", mp: 12, cd: 8, emoji: "🛡️", say: "Giơ khiên: đẩy quái ra và chỉ chịu một phần tư sát thương trong chốc lát" },
+  { id: "swordrain", vi: "Mưa kiếm", en: "Sword Rain", mp: 0, cd: 0, emoji: "⚔️", say: "Tuyệt chiêu: kiếm khổng lồ rơi xuống những con quái gần nhất", ult: true },
+  // the axe: heavy and wild
+  { id: "axethrow", vi: "Phi rìu", en: "Axe Throw", mp: 8, cd: 1.5, emoji: "🪓", say: "Ném rìu xoay bay ra rồi quay về, chém cả hai lượt" },
+  { id: "quake", vi: "Động đất", en: "Earthquake", mp: 16, cd: 6, emoji: "💥", say: "Dậm đất: quái quanh mình bị thương và choáng" },
+  { id: "berserk", vi: "Cuồng nộ", en: "Berserk", mp: 14, cd: 10, emoji: "😡", say: "Nổi giận vài giây: đánh nhanh hơn, mạnh hơn và hút máu" },
+  { id: "titanchop", vi: "Rìu khổng lồ", en: "Titan Chop", mp: 0, cd: 0, emoji: "🌟", say: "Tuyệt chiêu: một chiếc rìu vàng khổng lồ bổ xuống cả một đường dài", ult: true },
+  // the spear: reach and the dragon
+  { id: "thrust", vi: "Đâm xuyên", en: "Piercing Thrust", mp: 7, cd: 1, emoji: "📍", say: "Đâm một nhát dài xuyên qua hàng quái" },
+  { id: "charge", vi: "Xung phong", en: "Charge", mp: 12, cd: 4, emoji: "🏇", say: "Lao thẳng tới, xuyên qua mọi con quái trên đường" },
+  { id: "dragon", vi: "Rồng thần", en: "Dragon", mp: 12, cd: 3, emoji: "🐉", say: "Gọi rồng bay uốn lượn xuyên qua đàn quái; hạ trùm đợt 5 thì lên cấp 2: hai con rồng", element: "fire" },
+  { id: "dragonfury", vi: "Long nộ", en: "Dragon Fury", mp: 0, cd: 0, emoji: "🐲", say: "Tuyệt chiêu: tám con rồng bay ra khắp mọi hướng", ult: true, element: "fire" },
+  // the bow: from far off
+  { id: "multishot", vi: "Tên chùm", en: "Multishot", mp: 8, cd: 1.4, emoji: "🎯", say: "Bắn năm mũi tên xòe ra cùng lúc" },
+  { id: "arrowrain", vi: "Mưa tên", en: "Arrow Rain", mp: 16, cd: 5, emoji: "🌧️", say: "Tên rơi như mưa xuống chỗ quái đông nhất" },
+  { id: "icearrow", vi: "Tên băng", en: "Ice Arrow", mp: 12, cd: 4, emoji: "🧊", say: "Mũi tên băng bay xuyên, đóng băng quái nó trúng", element: "frost" },
+  { id: "phoenix", vi: "Tên phượng hoàng", en: "Phoenix Arrow", mp: 0, cd: 0, emoji: "🦅", say: "Tuyệt chiêu: mũi tên lửa hình phượng hoàng bay xuyên cả bãi", ult: true, element: "fire" },
+  // the staff: magic
+  { id: "fireball", vi: "Cầu lửa", en: "Fireball", mp: 10, cd: 1.2, emoji: "🔥", say: "Ném cầu lửa vào con quái gần nhất, nổ lan", element: "fire" },
+  { id: "frost", vi: "Băng giá", en: "Frost", mp: 14, cd: 4.5, emoji: "❄️", say: "Làm chậm và đóng băng quái xung quanh", element: "frost" },
+  { id: "meteor", vi: "Thiên thạch", en: "Meteor", mp: 22, cd: 7, emoji: "☄️", say: "Gọi thiên thạch rơi xuống, nổ một vùng rộng", element: "fire" },
+  { id: "storm", vi: "Sấm sét", en: "Storm", mp: 0, cd: 0, emoji: "⚡", say: "Tuyệt chiêu: sét đánh mọi con quái", ult: true },
 ];
+/** each weapon's four skills, on keys 1 to 4 (the fourth its finishing move); the dash is everyone's, on Space */
+export const KITS: Record<WeaponId, [SkillId, SkillId, SkillId, SkillId]> = {
+  sword: ["slashwave", "whirlwind", "guard", "swordrain"],
+  axe: ["axethrow", "quake", "berserk", "titanchop"],
+  spear: ["thrust", "charge", "dragon", "dragonfury"],
+  bow: ["multishot", "arrowrain", "icearrow", "phoenix"],
+  staff: ["fireball", "frost", "meteor", "storm"],
+};
 export const skillById = (id: SkillId) => SKILLS.find((s) => s.id === id)!;
 /**
  * The dragon: it flies out of the farmer towards the nearest monster, weaving, through everything in its way (each
@@ -159,7 +196,7 @@ export const RUNES: Rune[] = [
   { id: "sturdy", en: "sturdy", vi: "cứng cáp, chắc khỏe", does: "More health", emoji: "🛡️", max: 3 },
   { id: "wise", en: "wise", vi: "khôn ngoan", does: "Skills come back sooner", emoji: "🦉", max: 3 },
   { id: "greedy", en: "greedy", vi: "tham lam", does: "More coins, picked up from further away", emoji: "🪙", max: 2 },
-  { id: "fiery", en: "fiery", vi: "rực lửa", does: "Bigger, stronger fireballs", emoji: "🔥", max: 3 },
+  { id: "fiery", en: "fiery", vi: "rực lửa", does: "Fire skills hit harder", emoji: "🔥", max: 3 },
   { id: "icy", en: "icy", vi: "lạnh giá", does: "Frost lasts longer and hits harder", emoji: "🧊", max: 3 },
   { id: "vampiric", en: "vampiric", vi: "hút máu (như ma cà rồng)", does: "Heal a little when you hit", emoji: "🧛", max: 2 },
   { id: "calm", en: "calm", vi: "bình tĩnh", does: "Mana comes back faster", emoji: "🧘", max: 3 },
@@ -280,29 +317,7 @@ export const POTIONS: Record<PotionId, Potion> = {
 };
 export const POTION_MAX = 5;
 
-/**
- * Each weapon's own skill (key R): a sword spins, an axe shakes the ground, a spear charges, a bow rains arrows and a
- * staff calls a meteor. A higher tier makes it stronger (TIER_ART) and wider.
- */
-export interface WeaponArt {
-  en: string;
-  vi: string;
-  emoji: string;
-  /** what it does, in plain English */
-  does: string;
-  mp: number;
-  /** seconds */
-  cd: number;
-}
-export const ARTS: Record<WeaponId, WeaponArt> = {
-  sword: { en: "Whirlwind", vi: "Lốc kiếm", emoji: "🌀", does: "Spin and cut everything around you", mp: 18, cd: 6 },
-  axe: { en: "Earthquake", vi: "Động đất", emoji: "💥", does: "Smash the ground: everyone near is hurt and stunned", mp: 20, cd: 7 },
-  spear: { en: "Charge", vi: "Xung phong", emoji: "🏇", does: "Rush forward through every monster in your way", mp: 14, cd: 5 },
-  bow: { en: "Arrow Rain", vi: "Mưa tên", emoji: "🌧️", does: "Arrows rain down on the nearest crowd", mp: 18, cd: 6 },
-  staff: { en: "Meteor", vi: "Thiên thạch", emoji: "☄️", does: "A meteor falls and blasts a wide circle", mp: 24, cd: 8 },
-};
-export const ART_KEY = "R";
-/** a weapon skill's damage at each tier */
+/** a skill's damage at each tier of the weapon */
 export const TIER_ART = [1, 1.5, 2.2] as const;
 /** each skill's numbers: damage, reach, and how long or how many times */
 export const ART = {
@@ -311,4 +326,17 @@ export const ART = {
   charge: { dmg: 60, speed: 330, time: 0.26, reach: 14, aim: 170 },
   rain: { dmg: 14, every: 0.2, r: 32, grow: 5, volleys: [5, 6, 7], wait: 0.3, aim: 220 },
   meteor: { dmg: 95, r: 46, grow: 8, wait: 0.75, aim: 200 },
+  wave: { dmg: 30, speed: 220, life: 0.75, r: 9 },
+  guard: { time: 2.5, grow: 0.5, take: 0.25, push: 160, r: 42, dmg: 10 },
+  swords: { dmg: 100, r: 16, max: 10, wait: 0.25, gap: 0.08 },
+  axe: { dmg: 26, speed: 230, out: 0.5, r: 7 },
+  rage: { time: 5, every: 0.55, dmg: 1.35, steal: 0.12, speed: 1.15 },
+  chop: { dmg: 150, len: 150, r: 22, wait: 0.45, stun: 1.2, aim: 170 },
+  thrust: { dmg: 38, len: 72, r: 12, push: 60 },
+  fury: { dragons: 8 },
+  multi: { dmg: 18, n: 5, fan: 0.45, speed: 300, life: 0.7 },
+  ice: { dmg: 45, speed: 320, life: 0.8, r: 4, freeze: 1.4 },
+  phoenix: { dmg: 160, speed: 230, life: 2, r: 14 },
+  storm: { dmg: 90, max: 12 },
+  fireball: { dmg: 40 },
 } as const;

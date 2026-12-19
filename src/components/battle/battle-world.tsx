@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { ART_KEY, ARTS, DRAGON, FORGE, MONSTERS, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { DRAGON, KITS, skillById, FORGE, MONSTERS, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 import { addPotion, addWeapon, bestTier, choose, countOf, hasWeapon, merge, parseKit, withPotions, type Kit } from "@/lib/battle-gear";
 import { ForgePanel, WeaponIcon } from "./battle-forge";
 import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
@@ -14,6 +14,7 @@ import { framesFor } from "../farm/farm-world";
 import { INK, drawShadow } from "../farm/pixel-art";
 import { inLook, onSheetArt, sizeOf, type Facing } from "../farm/sheet-art";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
+import { drawBigSword, drawGhostAxe, drawSkillShot, loadSkillArt } from "./skill-art";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type BattleArt, type Sprite } from "./battle-sheet-art";
 
 /** the dice of the handlers and the loop (never called while rendering) */
@@ -296,7 +297,8 @@ function drawDragon(ctx: CanvasRenderingContext2D, body: Vec[], lift: number, t:
   ctx.restore();
 }
 
-const SKILL_KEYS: Record<string, SkillId> = { "1": "dragon", "2": "fireball", "3": "frost", "4": "storm", " ": "dash", j: "dragon", k: "fireball", l: "frost" };
+/** keys to skills: 1 to 4 the weapon's own (j, k, l the first three too), Space the dash */
+const SKILL_KEYS: Record<string, number | "dash"> = { "1": 0, "2": 1, "3": 2, "4": 3, " ": "dash", j: 0, k: 1, l: 2 };
 
 /** screen pixels per map pixel: an even number of device pixels (crisp), showing about 420 by 280 of the wood: wide enough to see what comes */
 function zoomFor(cssW: number, cssH: number, dpr: number) {
@@ -315,7 +317,7 @@ const ART_GLOW: Record<WeaponId, string[]> = {
   bow: ["#dff3ff", "#8fd3ff", "#ffffff"],
   staff: ["#c7a6ff", "#ffd23f", "#ffffff"],
 };
-interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest" | "whirl" | "quake" | "arrowfall"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
+interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest" | "whirl" | "quake" | "arrowfall" | "thrust"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 interface Float { x: number; y: number; age: number; text: string; color: string; big: boolean }
 
@@ -386,6 +388,11 @@ export function BattleWorld({
   const [armory, setArmory] = useState(() => readRecord());
   const [weapon, setWeapon] = useState<WeaponId>(armory.kit.weapon);
   const [tier, setTier] = useState<Tier>(armory.kit.tier);
+  /** the weapon picked, for the keys before a run has begun */
+  const weaponRef = useRef(weapon);
+  useEffect(() => {
+    weaponRef.current = weapon;
+  }, [weapon]);
   /** the intro's two faces: into the fight, or the forge */
   const [camp, setCamp] = useState<"fight" | "forge">("fight");
   /** the potions left in this run, for the buttons */
@@ -430,8 +437,6 @@ export function BattleWorld({
   const uiRef = useRef<Ui>(ui);
   const keys = useRef(new Set<string>());
   const castQ = useRef<SkillId | null>(null);
-  const artQ = useRef(false);
-  const artEl = useRef<HTMLButtonElement | null>(null);
   const joy = useRef<{ id: number; ox: number; oy: number; x: number; y: number } | null>(null);
   const paidRef = useRef(false);
   const paidSum = useRef(0);
@@ -533,12 +538,11 @@ export function BattleWorld({
       if (KEYS[k]) {
         e.preventDefault();
         keys.current.add(k);
-      } else if (SKILL_KEYS[k] && !u) {
+      } else if (SKILL_KEYS[k] !== undefined && !u) {
         e.preventDefault();
-        castQ.current = SKILL_KEYS[k];
-      } else if (k === "r" && !u) {
-        e.preventDefault();
-        artQ.current = true;
+        const slot = SKILL_KEYS[k];
+        const held = battle.current?.hero.weapon ?? weaponRef.current;
+        castQ.current = slot === "dash" ? "dash" : KITS[held][slot];
       } else if ((k === "q" || k === "e") && !u) {
         e.preventDefault();
         drinkQ.current = k === "q" ? "hp" : "mp";
@@ -581,6 +585,7 @@ export function BattleWorld({
     const viewH = view.cssH / zoom;
     // the drawn art once it has loaded; until then the code-drawn clearing and monsters
     let art = battleArt();
+    loadSkillArt();
     let arena: HTMLCanvasElement | null = null;
     let mobs = art?.mobs ?? codeMobs();
     let hero = framesFor(live.current.look);
@@ -657,9 +662,8 @@ export function BattleWorld({
       }
       if (b && !uiRef.current && b.phase === "fight") {
         const was = b.phase;
-        step(b, { move: { x: mx, y: my }, cast: castQ.current, drink: drinkQ.current, art: artQ.current }, dt, rand);
+        step(b, { move: { x: mx, y: my }, cast: castQ.current, drink: drinkQ.current }, dt, rand);
         castQ.current = null;
-        artQ.current = false;
         drinkQ.current = null;
         // ---- what happened: effects, sounds, and the next screen
         let zaps = 0;
@@ -680,7 +684,13 @@ export function BattleWorld({
               burst(e.x, e.y - 6, ["#ffffff", "#bfe6ff", "#8fd3ff"], 30, 90);
             }
             if (e.skill === "storm") stormFlash = 0.35;
-            sound(e.skill === "frost" ? "water" : e.skill === "storm" ? "level" : "tap", 0);
+            const sk = skillById(e.skill);
+            if (e.skill !== "dash") burst(e.x, e.y - 8, ART_GLOW[b.hero.weapon], sk.ult ? 40 : 12, sk.ult ? 110 : 60);
+            if (e.skill === "berserk") burst(e.x, e.y - 10, ["#ff3b30", "#ff8a3d", "#ffd23f"], 36, 90);
+            if (e.skill === "dragonfury") fx.push({ kind: "summon", x: e.x, y: e.y, age: 0, life: 0.8 });
+            // a big skill says its English name
+            if (sk.ult || sk.cd >= 4) speak(sk.en);
+            sound(e.skill === "frost" || e.skill === "icearrow" ? "water" : sk.ult ? "level" : e.skill === "dash" ? "tap" : "buy", 0);
           } else if (e.type === "hurt") {
             hurtFlash = 0.3;
             shake = still ? 0 : Math.max(shake, 0.18);
@@ -717,12 +727,22 @@ export function BattleWorld({
             speak(MONSTERS[e.kind].en);
           } else if (e.type === "clear") sound("level", 0);
           else if (e.type === "upgrade") speak("Level up! Two dragons.");
-          else if (e.type === "art") {
-            speak(ARTS[e.weapon].en);
-            sound(e.weapon === "staff" ? "level" : "buy", 0);
-            burst(e.x, e.y - 8, ART_GLOW[e.weapon], 16 + e.tier * 6, 70);
-          } else if (e.type === "strike") {
-            if (e.kind === "spin") {
+          else if (e.type === "strike") {
+            if (e.kind === "thrust") {
+              fx.push({ kind: "thrust", x: e.x, y: e.y, age: 0, life: 0.22, r: e.r, ang: e.ang });
+              sound("pop", 60);
+            } else if (e.kind === "guard") {
+              burst(e.x, e.y - 8, ["#dff3ff", "#8fd3ff", "#ffffff"], 24, 90);
+            } else if (e.kind === "sword") {
+              fx.push({ kind: "quake", x: e.x, y: e.y, age: 0, life: 0.35, r: e.r * 1.4 });
+              burst(e.x, e.y - 4, ["#ffffff", "#bfe6ff", "#ffd23f"], 14, 80);
+              shake = still ? 0 : Math.max(shake, 0.12);
+              sound("pop", 40);
+            } else if (e.kind === "chop") {
+              burst(e.x, e.y, ["#ffd23f", "#fff3b0", "#b99b68", "#ffffff"], 50, 140);
+              shake = still ? 0 : Math.max(shake, 0.45);
+              sound("splash", 0);
+            } else if (e.kind === "spin") {
               fx.push({ kind: "whirl", x: e.x, y: e.y - 6, age: 0, life: 0.2, r: e.r, ang: Math.random() * Math.PI * 2 });
               sound("pop", 110);
             } else if (e.kind === "quake") {
@@ -944,7 +964,19 @@ export function BattleWorld({
       // where a weapon skill will land: the rain's ring, the meteor's ring filling up
       for (const z of b.zones) {
         const k = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
-        const gold = z.kind === "meteor";
+        if (z.kind === "chop") {
+          // the giant axe's line, lighting up as it comes
+          ctx.save();
+          ctx.translate(z.x, z.y);
+          ctx.rotate(Math.atan2(z.dir!.y, z.dir!.x));
+          ctx.fillStyle = `rgba(255,210,63,${0.12 + 0.25 * k})`;
+          ctx.fillRect(0, -z.r * 0.6, z.len!, z.r * 1.2);
+          ctx.fillStyle = "rgba(255,243,176,0.45)";
+          ctx.fillRect(0, -z.r * 0.6, z.len! * k, z.r * 1.2);
+          ctx.restore();
+          continue;
+        }
+        const gold = z.kind === "meteor" || z.kind === "sword";
         ctx.fillStyle = gold ? `rgba(255,160,60,${0.1 + 0.2 * k})` : "rgba(143,211,255,0.16)";
         ctx.beginPath();
         ctx.ellipse(z.x, z.y, z.r, z.r * 0.55, 0, 0, Math.PI * 2);
@@ -1042,6 +1074,21 @@ export function BattleWorld({
         },
       });
       items.sort((p, q) => p.y - q.y).forEach((it) => it.draw());
+      // the iron guard's shield round the farmer, and the axe's rage burning about them
+      if (h.guardT > 0) {
+        const pulse = 0.5 + 0.5 * Math.sin(t / 90);
+        ctx.globalAlpha = Math.min(1, h.guardT * 2) * (0.35 + 0.2 * pulse);
+        ctx.fillStyle = "#bfe6ff";
+        ctx.beginPath();
+        ctx.ellipse(h.x, h.y - 12, 15, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = Math.min(1, h.guardT * 2);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      if (h.rageT > 0 && Math.random() < 0.8) bits.push({ x: h.x + (Math.random() - 0.5) * 14, y: h.y - Math.random() * 20, vx: (Math.random() - 0.5) * 10, vy: -25 - Math.random() * 20, g: 0, life: 0.4, age: 0, color: ["#ff3b30", "#ff8a3d", "#ffd23f"][Math.floor(Math.random() * 3)], size: 1 });
       // the sword's whirlwind round the farmer while it spins
       if (h.spinT > 0) {
         const r = 36 + 6 * (h.tier - 1);
@@ -1062,6 +1109,25 @@ export function BattleWorld({
       }
       // the meteor falling onto its ring
       for (const z of b.zones) {
+        const k0 = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
+        if (z.kind === "sword") {
+          // a giant sword coming down point first
+          const y = z.y - (1 - k0 * k0) * 150;
+          drawBigSword(ctx, z.x, y, 1);
+          continue;
+        }
+        if (z.kind === "chop") {
+          // a golden ghost of an axe, raised, then brought down along its line
+          const ang = Math.atan2(z.dir!.y, z.dir!.x);
+          ctx.save();
+          ctx.translate(z.x, z.y - 8);
+          ctx.rotate(ang);
+          ctx.globalAlpha = 0.55 + 0.4 * k0;
+          drawGhostAxe(ctx, z.len!, z.r, 1 - k0);
+          ctx.restore();
+          ctx.globalAlpha = 1;
+          continue;
+        }
         if (z.kind !== "meteor") continue;
         const k = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
         const mx = z.x + (1 - k) * 70;
@@ -1092,6 +1158,10 @@ export function BattleWorld({
       }
       // shots
       for (const sh of b.shots) {
+        if (sh.kind === "wave" || sh.kind === "axe" || sh.kind === "ice" || sh.kind === "phoenix") {
+          drawSkillShot(ctx, sh, t, (x, y, color, vx = 0, vy = 0) => bits.push({ x, y, vx, vy, g: 0, life: 0.3, age: 0, color, size: 1 }));
+          continue;
+        }
         if (sh.kind === "fireball" && art) {
           if (Math.random() < 0.5) bits.push({ x: sh.x, y: sh.y, vx: -sh.vx * 0.1 + (Math.random() - 0.5) * 10, vy: -sh.vy * 0.1 - 10, g: -20, life: 0.25, age: 0, color: Math.random() > 0.5 ? "#ffd23f" : "#f28a2e", size: 1 });
           // the flying frames (the first is the spark it starts from), flickering
@@ -1184,7 +1254,23 @@ export function BattleWorld({
         if (e.age < 0) continue;
         const u = e.age / e.life;
         ctx.globalAlpha = 1 - u;
-        if (e.kind === "whirl") {
+        if (e.kind === "thrust") {
+          // the spear's streak of light along its thrust
+          ctx.save();
+          ctx.translate(e.x, e.y);
+          ctx.rotate(e.ang!);
+          ctx.globalAlpha = 1 - u;
+          ctx.fillStyle = "rgba(255,243,176,0.6)";
+          ctx.fillRect(4, -3, e.r! * (0.6 + u * 0.4), 6);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(4, -1, e.r! * (0.6 + u * 0.4), 2);
+          ctx.beginPath();
+          ctx.moveTo(e.r! * (0.6 + u * 0.4) + 4, -4);
+          ctx.lineTo(e.r! * (0.6 + u * 0.4) + 12, 0);
+          ctx.lineTo(e.r! * (0.6 + u * 0.4) + 4, 4);
+          ctx.fill();
+          ctx.restore();
+        } else if (e.kind === "whirl") {
           // a cut of the whirlwind: a bright arc round the farmer
           ctx.globalAlpha = 1 - u;
           ctx.strokeStyle = "#ffffff";
@@ -1345,16 +1431,10 @@ export function BattleWorld({
       for (const sk of SKILLS) {
         const el = skillEls.current[sk.id];
         if (!el) continue;
-        const left = sk.id === "storm" ? 1 - h.charge / 100 : sk.cd ? h.cds[sk.id] / (sk.cd * (sk.id === "dash" ? 1 : h.stats.cdMul)) : 0;
+        const left = sk.ult ? 1 - h.charge / 100 : sk.cd ? h.cds[sk.id] / (sk.cd * (sk.id === "dash" ? 1 : h.stats.cdMul)) : 0;
         el.style.setProperty("--cd", String(Math.max(0, Math.min(1, left))));
         el.dataset.ready = String(left <= 0 && h.mp >= sk.mp);
         if (sk.id === "dragon") el.dataset.lv = String(h.dragonLv);
-      }
-      if (artEl.current) {
-        const a = ARTS[h.weapon];
-        const left = h.artCd / (a.cd * h.stats.cdMul);
-        artEl.current.style.setProperty("--cd", String(Math.max(0, Math.min(1, left))));
-        artEl.current.dataset.ready = String(left <= 0 && h.mp >= a.mp);
       }
       const boss = b.mobs.find((m) => MONSTERS[m.kind].boss);
       if (bossBox.current) bossBox.current.style.display = boss ? "" : "none";
@@ -1517,15 +1597,18 @@ export function BattleWorld({
 
       {/* the skills: keys on a keyboard, buttons for a thumb */}
       <div className="pointer-events-none absolute bottom-3 right-3 z-10 grid grid-cols-3 gap-2 sm:flex sm:items-end">
-        {SKILLS.map((sk) => (
+        {[...KITS[weapon], "dash" as SkillId].map((id, slot) => {
+          const sk = skillById(id);
+          const key = id === "dash" ? "Space" : String(slot + 1);
+          return (
           <button
             key={sk.id}
             ref={(el) => {
               skillEls.current[sk.id] = el;
             }}
             type="button"
-            title={`${sk.vi} (${sk.key === "Space" ? "phím cách" : `phím ${sk.key}`}): ${sk.say}${sk.mp ? ` · ${sk.mp} MP` : ""}`}
-            aria-label={`${sk.vi}, phím ${sk.key === "Space" ? "cách" : sk.key}`}
+            title={`${sk.vi} (${key === "Space" ? "phím cách" : `phím ${key}`}): ${sk.say}${sk.mp ? ` · ${sk.mp} MP` : ""}`}
+            aria-label={`${sk.vi}, phím ${key === "Space" ? "cách" : key}`}
             onPointerDown={(e) => {
               e.preventDefault();
               if (!ui) castQ.current = sk.id;
@@ -1534,7 +1617,7 @@ export function BattleWorld({
               // a keyboard's Enter on the button (a pointer already cast on pointerdown)
               if (e.detail === 0 && !ui) castQ.current = sk.id;
             }}
-            className={`group pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.id === "storm" ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
+            className={`group pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.ult ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- an 80-pixel sprite shown at half, nothing to optimise */}
             <img src={`/battle/skill-${sk.id}.png`} alt="" aria-hidden width={40} height={40} className="size-9 sm:size-10" />
@@ -1543,7 +1626,7 @@ export function BattleWorld({
             )}
             <span aria-hidden className="absolute inset-0" style={{ background: "conic-gradient(rgba(31,27,46,0.6) calc(var(--cd, 0) * 360deg), transparent 0)" }} />
             <span aria-hidden className="absolute bottom-0.5 right-1 text-[10px] font-extrabold leading-none text-ink">
-              {sk.key === "Space" ? "␣" : sk.key}
+              {key === "Space" ? "␣" : key}
             </span>
             {sk.mp > 0 && (
               <span aria-hidden className="absolute left-1 top-0.5 text-[9px] font-extrabold leading-none text-[#2a6cb0]">
@@ -1551,27 +1634,8 @@ export function BattleWorld({
               </span>
             )}
           </button>
-        ))}
-        <button
-          ref={artEl}
-          type="button"
-          title={`${ARTS[weapon].vi} · ${ARTS[weapon].en} (phím ${ART_KEY}): ${ARTS[weapon].does} · ${ARTS[weapon].mp} MP`}
-          aria-label={`Kỹ năng vũ khí: ${ARTS[weapon].vi}, phím ${ART_KEY}`}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            if (!ui) artQ.current = true;
-          }}
-          onClick={(e) => {
-            if (e.detail === 0 && !ui) artQ.current = true;
-          }}
-          className="pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-[#e9d8ff] shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16"
-        >
-          <WeaponIcon id={weapon} tier={tier} size={36} className="size-9 sm:size-10" />
-          <span aria-hidden className="absolute right-0.5 top-0 text-sm leading-none">{ARTS[weapon].emoji}</span>
-          <span aria-hidden className="absolute inset-0" style={{ background: "conic-gradient(rgba(31,27,46,0.6) calc(var(--cd, 0) * 360deg), transparent 0)" }} />
-          <span aria-hidden className="absolute bottom-0.5 right-1 text-[10px] font-extrabold leading-none text-ink">{ART_KEY}</span>
-          <span aria-hidden className="absolute left-1 top-0.5 text-[9px] font-extrabold leading-none text-[#2a6cb0]">{ARTS[weapon].mp}</span>
-        </button>
+          );
+        })}
         {(Object.keys(POTIONS) as PotionId[]).map((id) => (
           <button
             key={id}
@@ -1635,11 +1699,22 @@ export function BattleWorld({
               <ul className="mt-3 grid gap-1.5 text-sm">
                 <li>🕹️ <strong>Di chuyển:</strong> phím mũi tên / WASD, hoặc kéo ngón tay ở nửa trái màn hình.</li>
                 <li>🗡️ <strong>Đánh thường:</strong> tự động chém con quái ở gần.</li>
-                <li>✨ <strong>Kỹ năng:</strong> 1 🐉 rồng thần (hạ trùm đợt 5: lên cấp 2, hai con rồng) · 2 🔥 cầu lửa · 3 ❄️ băng giá · 4 ⚡ sấm sét (nạp bằng cách hạ quái) · phím cách 💨 lướt né đòn.</li>
-                <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
                 <li>
-                  {ARTS[weapon].emoji} <strong>Kỹ năng vũ khí (phím {ART_KEY}):</strong> mỗi loại một chiêu riêng: kiếm <span lang="en">{ARTS.sword.en}</span> (lốc xoáy), rìu <span lang="en">{ARTS.axe.en}</span> (dậm đất làm choáng), giáo <span lang="en">{ARTS.spear.en}</span> (lao xuyên đàn quái), cung <span lang="en">{ARTS.bow.en}</span> (mưa tên), gậy <span lang="en">{ARTS.staff.en}</span> (thiên thạch). Vũ khí bậc càng cao, chiêu càng mạnh và rộng.
+                  ✨ <strong>Kỹ năng:</strong> mỗi loại vũ khí có bộ 4 chiêu riêng (phím 1 đến 4; phím 4 là tuyệt chiêu, nạp đầy bằng cách hạ quái), phím cách 💨 lướt né đòn. Vũ khí bậc càng cao, chiêu càng mạnh. Bộ chiêu của <span lang="en">{weaponName(weapon, tier).en}</span>:
+                  <span className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-4">
+                    {KITS[weapon].map((id, k) => (
+                      <span key={id} title={skillById(id).say} className="flex items-center gap-1 rounded-lg border-2 border-ink/20 bg-card px-1.5 py-1">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- an 80-pixel sprite shown small, nothing to optimise */}
+                        <img src={`/battle/skill-${id}.png`} alt="" aria-hidden width={28} height={28} className="size-7 shrink-0" />
+                        <span className="min-w-0 text-xs leading-tight">
+                          <strong>{k + 1}</strong> <span lang="en" className="font-bold">{skillById(id).en}</span>
+                          <span className="block text-ink-soft">{skillById(id).vi}</span>
+                        </span>
+                      </span>
+                    ))}
+                  </span>
                 </li>
+                <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
                 <li>🏹 <strong>Đánh xa:</strong> không có quái ở sát bên thì tự bắn vào con gần nhất (yếu hơn chém).</li>
                 <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh. Hai vũ khí giống nhau rèn thành một vũ khí mạnh hơn ở 🔨 Lò rèn.</li>
                 <li>🧪 <strong>Bình thuốc:</strong> Q uống {POTIONS.hp.vi}, E uống {POTIONS.mp.vi} (mua ở Lò rèn, bạn đang có {armory.kit.potions.hp} và {armory.kit.potions.mp}).</li>
@@ -1780,7 +1855,7 @@ export function BattleWorld({
               <h2 id="battle-rune" className="font-display text-xl font-bold">
                 🎉 Qua đợt {wave}! Chọn một ngọc sức mạnh
               </h2>
-              {wave === DRAGON.upgrade && (
+              {wave === DRAGON.upgrade && KITS[weapon].includes("dragon") && (
                 <p className="mt-2 rounded-xl border-2 border-ink bg-sun-soft px-3 py-2 font-semibold">
                   🐉 Hạ được trùm! Kỹ năng Rồng thần lên cấp 2: từ giờ mỗi lần gọi ra <span lang="en">two dragons</span> (hai con rồng).
                 </p>

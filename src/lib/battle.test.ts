@@ -102,7 +102,8 @@ describe("the Monster Wood", () => {
 
   it("casts a skill only with the mana and when it is ready, and the storm only when charged", () => {
     const rng = dice(5);
-    const b = newBattle(rng);
+    // the dragon is the spear's, the storm the staff's
+    const b = newBattle(rng, { weapon: "spear" });
     b.queue = [];
     b.mobs = [];
     // two slimes right next to the farmer
@@ -130,6 +131,7 @@ describe("the Monster Wood", () => {
     step(b, { move: { x: 0, y: 0 }, cast: "dragon" }, 1 / 60, rng);
     expect(b.hero.mp).toBeGreaterThanOrEqual(mp2);
     // the storm waits on its charge
+    equip(b, "staff");
     b.hero.charge = 40;
     step(b, { move: { x: 0, y: 0 }, cast: "storm" }, 1 / 60, rng);
     expect(b.hero.charge).toBe(40);

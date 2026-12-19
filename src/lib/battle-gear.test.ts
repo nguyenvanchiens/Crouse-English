@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, flies, weaponById } from "@/content/battle";
+import { KITS, MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, WEAPONS, flies, skillById, weaponById, type SkillId } from "@/content/battle";
 import { addPotion, addWeapon, bestTier, canMerge, choose, merge, parseKit, startKit, withPotions } from "./battle-gear";
 import { drink, groundAt, newBattle, step, waveKinds } from "./battle";
 
@@ -89,52 +89,84 @@ describe("potions and tiers in the fight", () => {
   });
 });
 
-describe("each weapon's own skill", () => {
+describe("each weapon's own skills", () => {
   const ring = (b: ReturnType<typeof newBattle>, d: number) => {
     // one monster just beside the farmer, the rest of the wave held back
-    b.queue = [];
+    b.queue = [{ kind: "slime", at: 99, x: 40, y: 60 }];
     b.mobs = [];
-    b.mobs.push({ id: 999, kind: "mushroom", x: b.hero.x + d, y: b.hero.y, hp: 500, maxHp: 500, vx: 0, vy: 0, hitAt: -9, touchCd: 9, slowUntil: 0, frozenUntil: 0, mode: "walk", modeT: 9, aim: { x: 0, y: 0 }, seed: 0, shootCd: 9, splits: 0, face: 1 });
+    b.mobs.push({ id: 999, kind: "mushroom", x: b.hero.x + d, y: b.hero.y, hp: 5000, maxHp: 5000, vx: 0, vy: 0, hitAt: -9, touchCd: 9, slowUntil: 0, frozenUntil: 999, mode: "walk", modeT: 9, aim: { x: 0, y: 0 }, seed: 0, shootCd: 9, splits: 0, face: 1 });
     return b.mobs[0];
   };
-  const go = (b: ReturnType<typeof newBattle>, seconds: number, rng: () => number, art = false) => {
-    for (let k = 0; k < seconds * 60; k++) step(b, { move: { x: 0, y: 0 }, cast: null, art: art && k === 0 }, 1 / 60, rng);
+  const go = (b: ReturnType<typeof newBattle>, seconds: number, rng: () => number, cast: SkillId | null = null) => {
+    for (let k = 0; k < seconds * 60; k++) step(b, { move: { x: 0, y: 0 }, cast: k === 0 ? cast : null }, 1 / 60, rng);
+  };
+  const ready = (weapon: (typeof WEAPONS)[number]["id"], tier: 1 | 2 | 3 = 1) => {
+    const rng = dice(5);
+    const b = newBattle(rng, { weapon, tier });
+    b.hero.stats.atkRange = 0;
+    b.hero.stats.shotRange = 0;
+    b.hero.charge = 100;
+    b.hero.mp = b.hero.maxMp;
+    b.hero.face = { x: 1, y: 0 };
+    return { b, rng };
   };
 
-  it("spins the sword, quakes the axe (stunning), charges the spear, rains arrows and drops a meteor", () => {
-    for (const weapon of ["sword", "axe", "spear", "bow", "staff"] as const) {
-      const rng = dice(5);
-      const b = newBattle(rng, { weapon });
-      b.hero.stats.atkRange = 0;
-      b.hero.stats.shotRange = 0;
-      const m = ring(b, 20);
-      const mp = b.hero.mp;
-      go(b, 1.2, rng, true);
-      expect(b.hero.mp, weapon).toBeLessThan(mp + 1.2 * b.hero.stats.mpRegen);
-      expect(m.hp, weapon).toBeLessThan(500);
-      expect(b.hero.artCd, weapon).toBeGreaterThan(0);
-      if (weapon === "axe") expect(m.frozenUntil).toBeGreaterThan(0);
+  it("gives each weapon four skills of its own, the fourth a finishing move, and every one of them works", () => {
+    const all = new Set<SkillId>();
+    for (const w of WEAPONS) {
+      const kit = KITS[w.id];
+      expect(kit.length).toBe(4);
+      expect(skillById(kit[3]).ult).toBe(true);
+      kit.forEach((id) => all.add(id));
+      for (const id of kit) {
+        const { b, rng } = ready(w.id);
+        const m = ring(b, 20);
+        go(b, 1 / 60, rng, id);
+        expect(b.hero.cds[id] > 0 || !!skillById(id).ult, `${w.id} ${id}`).toBe(true);
+        go(b, 1.6, rng);
+        if (id === "berserk") expect(b.hero.rageT).toBeGreaterThan(0);
+        else expect(m.hp, `${w.id} ${id}`).toBeLessThan(5000);
+        if (skillById(id).ult) expect(b.hero.charge).toBeLessThan(100);
+      }
     }
+    expect(all.size).toBe(20);
   });
 
-  it("hits harder at a higher tier, and waits out its cooldown", () => {
+  it("will not use another weapon's skill, nor a finishing move before it is charged", () => {
+    const { b, rng } = ready("sword");
+    const m = ring(b, 20);
+    go(b, 0.5, rng, "fireball");
+    expect(m.hp).toBe(5000);
+    b.hero.charge = 40;
+    go(b, 0.6, rng, "swordrain");
+    expect(m.hp).toBe(5000);
+  });
+
+  it("hits harder with a weapon of a higher tier, guards, and rages", () => {
     const hurt = (tier: 1 | 3) => {
-      const rng = dice(9);
-      const b = newBattle(rng, { weapon: "axe", tier });
-      b.hero.stats.atkRange = 0;
-      b.hero.stats.shotRange = 0;
+      const { b, rng } = ready("axe", tier);
       const m = ring(b, 20);
-      go(b, 0.1, rng, true);
-      return 500 - m.hp;
+      go(b, 0.1, rng, "quake");
+      return 5000 - m.hp;
     };
     expect(hurt(3)).toBeGreaterThan(hurt(1) * 1.8);
-    const rng = dice(2);
-    const b = newBattle(rng, { weapon: "axe" });
-    ring(b, 20);
-    go(b, 0.1, rng, true);
-    const mp = b.hero.mp;
-    go(b, 0.05, rng, true);
-    expect(b.hero.mp).toBeGreaterThanOrEqual(mp);
+    const { b, rng } = ready("sword");
+    ring(b, 60);
+    go(b, 0.05, rng, "guard");
+    const hp = b.hero.hp;
+    b.hero.invuln = 0;
+    b.marks.push({ x: b.hero.x, y: b.hero.y, r: 30, from: b.t, until: b.t, dmg: 40, by: 999 });
+    go(b, 0.05, rng);
+    expect(hp - b.hero.hp).toBeLessThanOrEqual(Math.ceil(40 * 0.8 * 0.25));
+  });
+
+  it("brings the thrown axe back to the farmer", () => {
+    const { b, rng } = ready("axe");
+    ring(b, 200);
+    go(b, 0.05, rng, "axethrow");
+    expect(b.shots.some((s) => s.kind === "axe")).toBe(true);
+    go(b, 2.2, rng);
+    expect(b.shots.some((s) => s.kind === "axe")).toBe(false);
   });
 });
 
