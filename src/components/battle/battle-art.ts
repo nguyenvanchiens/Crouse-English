@@ -2,7 +2,7 @@
  * The Monster Wood's pixel art, drawn in code: the monsters (two frames each, facing right, with a white copy
  * for the flash of a hit and a blue one for frost), and the clearing with its ring of trees, drawn once.
  */
-import type { MonsterId } from "@/content/battle";
+import { MONSTERS, type MonsterId } from "@/content/battle";
 import { ARENA, BOUNDS, ROCKS } from "@/lib/battle";
 import { INK, drawShadow, makeSprite, sceneryArt } from "../farm/pixel-art";
 import type { MobSet, Sprite } from "./battle-sheet-art";
@@ -68,7 +68,7 @@ const GOLEM = [
   ".....sssss....sssss.....",
   "....SSSSSS....SSSSSS....",
 ];
-const ART: Record<MonsterId, [string[], string[]]> = {
+const ART: Partial<Record<MonsterId, [string[], string[]]>> = {
   slime: [SLIME_A, SLIME_B],
   bat: [
     ["P...........P", "PP.........PP", "PPp..ppp..pPP", ".PPppprprpPP.", "..PPpppppPP..", "....ppppp....", ".....p.p....."],
@@ -115,7 +115,7 @@ export interface MobArt {
 }
 
 let cache: Record<MonsterId, MobArt> | null = null;
-/** The monsters' sprites, made once per page. */
+/** The monsters' sprites, made once per page: the later stages' monsters drawn as the wood's they move like. */
 export function mobArt(): Record<MonsterId, MobArt> {
   if (cache) return cache;
   const white = tinted("#ffffff", 1);
@@ -127,6 +127,7 @@ export function mobArt(): Record<MonsterId, MobArt> {
   cache = Object.fromEntries(
     (Object.entries(ART) as [MonsterId, [string[], string[]]][]).map(([id, rows]) => [id, { ...set(rows, PAL), flash: set(rows, white), cold: set(rows, blue) }]),
   ) as Record<MonsterId, MobArt>;
+  for (const m of Object.values(MONSTERS)) cache[m.id] ??= cache[m.base];
   return cache;
 }
 

@@ -6,6 +6,7 @@
 import type { MonsterId } from "@/content/battle";
 import type { Facing, Frames } from "../farm/sheet-art";
 import { BATTLE_SHEETS } from "./battle-sheets";
+import { STAGE_SHEETS } from "./stage-sheets";
 
 /** a picture with the size it is drawn at and the point it stands on, all in map pixels */
 export interface Sprite {
@@ -172,4 +173,34 @@ function build(img: Record<FileName, HTMLImageElement>): BattleArt {
     dragon: { head: D.head.map(dr), body: dr(D.body[0]), fin: dr(D.fin[0]), tail: dr(D.tail[0]), pearl: dr(D.pearl[0]), summon: D.summon.map(dr) },
     storm: { cloud: S.storm.cloud.map(st), pillar: S.storm.pillar.map(st), impact: S.storm.impact.map(st) },
   };
+}
+
+/** a later stage's drawn monsters and ground, loaded the first time the stage is picked */
+export interface StageArt {
+  mobs: Partial<Record<MonsterId, MobSet>>;
+  arena: { img: HTMLImageElement; x: number; y: number; w: number; h: number };
+}
+type ArtStage = keyof typeof STAGE_SHEETS;
+const stages: Partial<Record<ArtStage, StageArt>> = {};
+const stageStarted = new Set<ArtStage>();
+
+/** a stage's drawn art once loaded, or null (the wood's art, or the code's, stands in meanwhile) */
+export const stageArt = (id: string): StageArt | null => stages[id as ArtStage] ?? null;
+
+/** starts loading a stage's art (once a page); calls back when it is ready */
+export function loadStageArt(id: string, ready: () => void = () => {}) {
+  if (!(id in STAGE_SHEETS) || typeof window === "undefined") return;
+  const s = id as ArtStage;
+  if (stages[s]) return ready();
+  if (stageStarted.has(s)) return;
+  stageStarted.add(s);
+  Promise.all([loadImage(`stage-${s}.png`), loadImage(`arena-${s}.webp`)])
+    .then(([sheet, arena]) => {
+      const S = STAGE_SHEETS[s];
+      const mobs: Partial<Record<MonsterId, MobSet>> = {};
+      for (const [mid, rects] of Object.entries(S.mobs)) mobs[mid as MonsterId] = mobSet(sheet, rects as readonly Rect[]);
+      stages[s] = { mobs, arena: { img: arena, ...S.arena } };
+      ready();
+    })
+    .catch(() => stageStarted.delete(s));
 }

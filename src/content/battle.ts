@@ -4,7 +4,18 @@
  * rune is an English adjective whose meaning must be picked to get its full power.
  */
 
-export type MonsterId = "slime" | "bat" | "mushroom" | "skeleton" | "wolf" | "ghost" | "golem" | "kingslime";
+export type MonsterId =
+  | "slime" | "bat" | "mushroom" | "skeleton" | "wolf" | "ghost" | "golem" | "kingslime"
+  | "iceslime" | "icebat" | "icegolem" | "snowman" | "frostwolf" | "yeti" | "frostgiant"
+  | "lavaslime" | "firebat" | "magmagolem" | "imp" | "hellhound" | "titan" | "phoenix";
+
+/**
+ * How a monster moves and attacks: hops; weaves in flying; walks straight at the farmer; fades in and out; keeps
+ * its distance and throws; stalks, crouches and charges; plods and slams the ground round it (calling its little
+ * ones); the king slime's splitting and leaping; the giant's boulders thrown where the farmer stands; the firebird
+ * circling overhead and raining fire.
+ */
+export type Act = "hop" | "weave" | "walk" | "fade" | "throw" | "charge" | "slam" | "king" | "giant" | "flyer";
 
 export interface Monster {
   id: MonsterId;
@@ -20,18 +31,81 @@ export interface Monster {
   /** how far it reaches, for touching the farmer */
   r: number;
   boss?: boolean;
+  act: Act;
+  /** the wood's monster it is drawn as until its own art has loaded */
+  base: MonsterId;
+  /** the little ones it calls, or splits into */
+  spawn?: MonsterId;
+  /** what it throws */
+  shot?: "bone" | "snow" | "fire";
 }
 
 export const MONSTERS: Record<MonsterId, Monster> = {
-  slime: { id: "slime", en: "slime", vi: "quái nhầy", hp: 30, speed: 26, dmg: 8, coins: 0.4, r: 6 },
-  bat: { id: "bat", en: "bat", vi: "con dơi", hp: 16, speed: 58, dmg: 6, coins: 0.4, r: 5 },
-  mushroom: { id: "mushroom", en: "mushroom", vi: "cây nấm", hp: 48, speed: 18, dmg: 10, coins: 0.5, r: 6 },
-  skeleton: { id: "skeleton", en: "skeleton", vi: "bộ xương", hp: 40, speed: 24, dmg: 6, coins: 0.6, r: 6 },
-  wolf: { id: "wolf", en: "wolf", vi: "con sói", hp: 55, speed: 36, dmg: 12, coins: 0.7, r: 7 },
-  ghost: { id: "ghost", en: "ghost", vi: "con ma", hp: 36, speed: 32, dmg: 10, coins: 0.7, r: 6 },
-  golem: { id: "golem", en: "golem", vi: "người đá", hp: 900, speed: 16, dmg: 22, coins: 6, r: 14, boss: true },
-  kingslime: { id: "kingslime", en: "king slime", vi: "vua quái nhầy", hp: 1000, speed: 20, dmg: 20, coins: 10, r: 16, boss: true },
+  slime: { id: "slime", en: "slime", vi: "quái nhầy", hp: 30, speed: 26, dmg: 8, coins: 0.4, r: 6, act: "hop", base: "slime" },
+  bat: { id: "bat", en: "bat", vi: "con dơi", hp: 16, speed: 58, dmg: 6, coins: 0.4, r: 5, act: "weave", base: "bat" },
+  mushroom: { id: "mushroom", en: "mushroom", vi: "cây nấm", hp: 48, speed: 18, dmg: 10, coins: 0.5, r: 6, act: "walk", base: "mushroom" },
+  skeleton: { id: "skeleton", en: "skeleton", vi: "bộ xương", hp: 40, speed: 24, dmg: 6, coins: 0.6, r: 6, act: "throw", base: "skeleton", shot: "bone" },
+  wolf: { id: "wolf", en: "wolf", vi: "con sói", hp: 55, speed: 36, dmg: 12, coins: 0.7, r: 7, act: "charge", base: "wolf" },
+  ghost: { id: "ghost", en: "ghost", vi: "con ma", hp: 36, speed: 32, dmg: 10, coins: 0.7, r: 6, act: "fade", base: "ghost" },
+  golem: { id: "golem", en: "golem", vi: "người đá", hp: 900, speed: 16, dmg: 22, coins: 6, r: 14, boss: true, act: "slam", base: "golem", spawn: "slime" },
+  kingslime: { id: "kingslime", en: "king slime", vi: "vua quái nhầy", hp: 1000, speed: 20, dmg: 20, coins: 10, r: 16, boss: true, act: "king", base: "kingslime", spawn: "slime" },
+  // the Frozen Cave
+  iceslime: { id: "iceslime", en: "ice slime", vi: "quái nhầy băng", hp: 48, speed: 28, dmg: 10, coins: 0.5, r: 6, act: "hop", base: "slime" },
+  icebat: { id: "icebat", en: "frost bat", vi: "dơi băng", hp: 26, speed: 62, dmg: 8, coins: 0.5, r: 5, act: "weave", base: "bat" },
+  icegolem: { id: "icegolem", en: "ice golem", vi: "người băng nhỏ", hp: 80, speed: 20, dmg: 13, coins: 0.7, r: 7, act: "walk", base: "mushroom" },
+  snowman: { id: "snowman", en: "snowman", vi: "người tuyết", hp: 60, speed: 24, dmg: 9, coins: 0.8, r: 6, act: "throw", base: "skeleton", shot: "snow" },
+  frostwolf: { id: "frostwolf", en: "frost wolf", vi: "sói tuyết", hp: 85, speed: 38, dmg: 15, coins: 0.9, r: 7, act: "charge", base: "wolf" },
+  yeti: { id: "yeti", en: "yeti", vi: "người tuyết khổng lồ", hp: 1500, speed: 17, dmg: 26, coins: 9, r: 15, boss: true, act: "slam", base: "golem", spawn: "iceslime" },
+  frostgiant: { id: "frostgiant", en: "frost giant", vi: "khổng lồ băng giá", hp: 1800, speed: 15, dmg: 26, coins: 14, r: 16, boss: true, act: "giant", base: "golem", spawn: "icegolem" },
+  // the Volcano
+  lavaslime: { id: "lavaslime", en: "lava slime", vi: "quái nhầy dung nham", hp: 70, speed: 30, dmg: 13, coins: 0.7, r: 6, act: "hop", base: "slime" },
+  firebat: { id: "firebat", en: "fire bat", vi: "dơi lửa", hp: 38, speed: 66, dmg: 10, coins: 0.7, r: 5, act: "weave", base: "bat" },
+  magmagolem: { id: "magmagolem", en: "magma golem", vi: "người dung nham", hp: 115, speed: 21, dmg: 16, coins: 0.9, r: 7, act: "walk", base: "mushroom" },
+  imp: { id: "imp", en: "fire imp", vi: "tiểu quỷ lửa", hp: 80, speed: 28, dmg: 12, coins: 1, r: 6, act: "throw", base: "skeleton", shot: "fire" },
+  hellhound: { id: "hellhound", en: "hellhound", vi: "chó săn địa ngục", hp: 120, speed: 40, dmg: 18, coins: 1.1, r: 7, act: "charge", base: "wolf" },
+  titan: { id: "titan", en: "lava titan", vi: "khổng lồ dung nham", hp: 2300, speed: 17, dmg: 30, coins: 12, r: 16, boss: true, act: "slam", base: "golem", spawn: "lavaslime" },
+  phoenix: { id: "phoenix", en: "phoenix", vi: "phượng hoàng lửa", hp: 2500, speed: 46, dmg: 24, coins: 18, r: 14, boss: true, act: "flyer", base: "kingslime", spawn: "firebat" },
 };
+
+/** whether a monster flies, over the rocks */
+export const flies = (id: MonsterId) => ["weave", "fade", "flyer"].includes(MONSTERS[id].act);
+
+export type StageId = "wood" | "ice" | "lava";
+/** a patch of the ground that does something: ice to slide on, or lava that burns (an ellipse, in map pixels) */
+export interface Patch { x: number; y: number; rx: number; ry: number }
+/**
+ * The places to fight, one after another: each opens once the last is won (all ten waves). Each has its monsters, in
+ * the order they first come (at waves 1, 2, 3, 4 and 6, and 7 for a sixth), and its two bosses (waves 5 and 10).
+ */
+export interface Stage {
+  id: StageId;
+  en: string;
+  vi: string;
+  emoji: string;
+  pool: MonsterId[];
+  bosses: [MonsterId, MonsterId];
+  /** what the patches on its ground do */
+  ground: "grass" | "ice" | "lava";
+  /** said once it opens */
+  about: string;
+}
+export const STAGES: Stage[] = [
+  { id: "wood", en: "Monster Wood", vi: "Rừng Quái Vật", emoji: "🌲", pool: ["slime", "bat", "mushroom", "skeleton", "wolf", "ghost"], bosses: ["golem", "kingslime"], ground: "grass", about: "Slimes, bats and wolves in a green wood." },
+  { id: "ice", en: "Frozen Cave", vi: "Hang Băng", emoji: "❄️", pool: ["iceslime", "icebat", "icegolem", "snowman", "frostwolf"], bosses: ["yeti", "frostgiant"], ground: "ice", about: "The ice is slippery: you slide on it." },
+  { id: "lava", en: "Volcano", vi: "Núi Lửa", emoji: "🌋", pool: ["lavaslime", "firebat", "magmagolem", "imp", "hellhound"], bosses: ["titan", "phoenix"], ground: "lava", about: "The lava burns: keep off it." },
+];
+export const stageById = (id: StageId) => STAGES.find((s) => s.id === id)!;
+/** the patches of the clearing (bare earth in the wood, ice in the cave, lava on the volcano): the same on each */
+export const PATCHES: Patch[] = [
+  { x: 155, y: 172, rx: 46, ry: 40 },
+  { x: 360, y: 186, rx: 38, ry: 28 },
+  { x: 187, y: 60, rx: 15, ry: 11 },
+  { x: 254, y: 67, rx: 16, ry: 11 },
+  { x: 226, y: 270, rx: 26, ry: 16 },
+  { x: 364, y: 288, rx: 22, ry: 14 },
+];
+/** lava's burn, and how long ice keeps you sliding (seconds to come to your new way) */
+export const GROUND = { burn: 7, slide: 0.45 };
 
 export type SkillId = "dragon" | "fireball" | "frost" | "storm" | "dash";
 

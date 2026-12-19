@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, ARTS, DRAGON, MONSTERS, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { ART, ARTS, DRAGON, GROUND, MONSTERS, PATCHES, flies, stageById, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 480, h: 320 };
@@ -67,6 +67,8 @@ export interface Hero extends Vec {
   mp: number;
   maxMp: number;
   face: Vec;
+  /** how it is moving: straight from the stick, except on ice, where it slides round to the new way */
+  vel: Vec;
   moving: boolean;
   /** seconds walked, for the walking frames */
   walk: number;
@@ -135,7 +137,7 @@ export interface Shot extends Vec {
   r: number;
   dmg: number;
   from: "hero" | "mob";
-  kind: "fireball" | "arrow" | "bone";
+  kind: "fireball" | "arrow" | "bone" | "snow" | "fire";
   /** whose arrow: the weapon it flew from */
   style?: WeaponId;
   /** the monsters an arrow that goes through has struck already */
@@ -198,6 +200,8 @@ export type BattleEvent =
   | { type: "over" };
 
 export interface Battle {
+  /** where the fight is */
+  stage: StageId;
   t: number;
   wave: number;
   phase: "fight" | "rune" | "over" | "won";
@@ -261,6 +265,7 @@ const BASE: Stats = {
 
 /** what a battle starts with: the weapon in hand and its tier, those found before, and the potions carried */
 export interface Start {
+  stage?: StageId;
   weapon?: WeaponId;
   tier?: Tier;
   owned?: WeaponId[];
@@ -269,6 +274,7 @@ export interface Start {
 
 export function newBattle(rng: Rng, start: Start = {}): Battle {
   const b: Battle = {
+    stage: start.stage ?? "wood",
     t: 0,
     wave: 0,
     phase: "fight",
@@ -279,6 +285,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       mp: 60,
       maxMp: 60,
       face: { x: 0, y: 1 },
+      vel: { x: 0, y: 0 },
       moving: false,
       walk: 0,
       dashT: 0,
@@ -318,16 +325,15 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
   return b;
 }
 
+/** the waves at which each of a stage's monsters first comes */
+const COMES = [1, 2, 3, 4, 6, 7];
+
 /** who comes in a wave: more of them, and new kinds, as the waves go on; a boss on the fifth and the last */
-export function waveKinds(n: number): MonsterId[] {
-  const pool: MonsterId[] = ["slime"];
-  if (n >= 2) pool.push("bat");
-  if (n >= 3) pool.push("mushroom");
-  if (n >= 4) pool.push("skeleton");
-  if (n >= 6) pool.push("wolf");
-  if (n >= 7) pool.push("ghost");
-  if (n === 5) return ["golem", ...Array.from({ length: 6 }, (_, k) => pool[k % pool.length])];
-  if (n === WAVES) return ["kingslime", ...Array.from({ length: 8 }, (_, k) => pool[(k * 3) % pool.length])];
+export function waveKinds(n: number, stage: StageId = "wood"): MonsterId[] {
+  const st = stageById(stage);
+  const pool = st.pool.filter((_, k) => n >= COMES[k]);
+  if (n === 5) return [st.bosses[0], ...Array.from({ length: 6 }, (_, k) => pool[k % pool.length])];
+  if (n === WAVES) return [st.bosses[1], ...Array.from({ length: 8 }, (_, k) => pool[(k * 3) % pool.length])];
   const count = 6 + n * 2;
   // the newest kind comes most, so it gets learned
   return Array.from({ length: count }, (_, k) => (k % 3 === 0 ? pool[pool.length - 1] : pool[k % pool.length]));
@@ -349,7 +355,7 @@ export function startWave(b: Battle, rng: Rng) {
   b.wave += 1;
   b.phase = "fight";
   b.chestWave = false;
-  const kinds = waveKinds(b.wave);
+  const kinds = waveKinds(b.wave, b.stage);
   const gap = Math.max(0.35, 1.15 - b.wave * 0.08);
   b.queue = kinds.map((kind, k) => {
     const boss = MONSTERS[kind].boss;
@@ -401,7 +407,7 @@ export function nearestMob(b: Battle, p: Vec, within = Infinity): Mob | null {
 
 /** a ghost is out of reach while it fades (one second in every three) */
 export function faded(b: Battle, m: Mob): boolean {
-  return m.kind === "ghost" && (b.t + m.seed) % 3 > 2;
+  return MONSTERS[m.kind].act === "fade" && (b.t + m.seed) % 3 > 2;
 }
 
 function hurtHero(b: Battle, dmg: number) {
@@ -511,6 +517,13 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   b.events.push({ type: "cast", skill: id, x: h.x, y: h.y });
 }
 
+/** what the ground is like where someone stands: ice or lava on a patch of the later stages, else nothing */
+export function groundAt(b: Battle, p: Vec): "ice" | "lava" | null {
+  const g = stageById(b.stage).ground;
+  if (g === "grass") return null;
+  return PATCHES.some((q) => ((p.x - q.x) / q.rx) ** 2 + ((p.y - q.y) / q.ry) ** 2 < 1) ? g : null;
+}
+
 /** where a skill aims: the nearest monster within reach, or a way ahead of the farmer */
 function aimAt(b: Battle, within: number, ahead: number): Vec {
   const h = b.hero;
@@ -568,21 +581,21 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
   let my = 0;
   m.modeT -= dt;
   if (m.frozenUntil > b.t) return;
-  switch (m.kind) {
-    case "slime":
-    case "kingslime": {
+  switch (def.act) {
+    case "hop":
+    case "king": {
       // hops: a burst of movement, then a rest
-      const hop = (b.t * (m.kind === "slime" ? 1.1 : 0.8) + m.seed) % 1 < 0.5;
+      const hop = (b.t * (def.act === "hop" ? 1.1 : 0.8) + m.seed) % 1 < 0.5;
       if (hop) {
         mx = dir.x * sp * 1.9;
         my = dir.y * sp * 1.9;
       }
-      if (m.kind === "kingslime") {
+      if (def.act === "king") {
         // splits at two thirds and one third, and now and then leaps onto where the farmer stood
         const at = m.hp / m.maxHp;
         if ((m.splits === 0 && at < 0.66) || (m.splits === 1 && at < 0.33)) {
           m.splits += 1;
-          for (let k = 0; k < 4; k++) b.mobs.push(makeMob(b, "slime", m.x + (k - 1.5) * 10, m.y + 6, rng));
+          for (let k = 0; k < 4; k++) b.mobs.push(makeMob(b, def.spawn ?? "slime", m.x + (k - 1.5) * 10, m.y + 6, rng));
         }
         if (m.mode === "walk" && m.modeT <= 0) {
           m.mode = "leap";
@@ -603,19 +616,19 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
       }
       break;
     }
-    case "bat": {
+    case "weave": {
       // flutters in, weaving side to side
       const side = Math.sin(b.t * 5 + m.seed) * 0.9;
       mx = (dir.x - dir.y * side) * sp;
       my = (dir.y + dir.x * side) * sp;
       break;
     }
-    case "mushroom":
-    case "ghost":
+    case "walk":
+    case "fade":
       mx = dir.x * sp;
       my = dir.y * sp;
       break;
-    case "skeleton": {
+    case "throw": {
       // keeps its distance and throws bones
       const k = d > 95 ? 1 : d < 60 ? -0.8 : 0;
       mx = dir.x * sp * k + -dir.y * sp * 0.3 * Math.sin(m.seed + b.t);
@@ -623,11 +636,11 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
       m.shootCd -= dt;
       if (m.shootCd <= 0 && d < 140) {
         m.shootCd = 3.2 + rng() * 1.2;
-        b.shots.push({ id: b.nextId++, x: m.x, y: m.y - 8, vx: dir.x * 92, vy: dir.y * 92, r: 3, dmg: def.dmg, from: "mob", kind: "bone", life: 2.2, blast: 0 });
+        b.shots.push({ id: b.nextId++, x: m.x, y: m.y - 8, vx: dir.x * 92, vy: dir.y * 92, r: 3, dmg: def.dmg, from: "mob", kind: def.shot ?? "bone", life: 2.2, blast: 0 });
       }
       break;
     }
-    case "wolf": {
+    case "charge": {
       // stalks, crouches (a warning), then charges in a straight line
       if (m.mode === "walk") {
         mx = dir.x * sp;
@@ -652,7 +665,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
       }
       break;
     }
-    case "golem": {
+    case "slam": {
       // plods after the farmer; every few seconds raises its fists and slams the ground round it
       if (m.mode === "walk") {
         mx = dir.x * sp;
@@ -665,7 +678,62 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
       } else if (m.modeT <= 0) {
         m.mode = "walk";
         m.modeT = 3.2 + rng();
-        for (let k = 0; k < 2; k++) b.mobs.push(makeMob(b, "slime", m.x + (k ? 14 : -14), m.y + 8, rng));
+        for (let k = 0; k < 2; k++) b.mobs.push(makeMob(b, def.spawn ?? "slime", m.x + (k ? 14 : -14), m.y + 8, rng));
+      }
+      break;
+    }
+    case "giant": {
+      // plods after the farmer; every few seconds lifts a boulder and throws it where the farmer stands (three when hurt)
+      if (m.mode === "walk") {
+        mx = dir.x * sp;
+        my = dir.y * sp;
+        if (m.modeT <= 0) {
+          m.mode = "wind";
+          m.modeT = 0.8;
+        }
+      } else if (m.mode === "wind") {
+        if (m.modeT <= 0) {
+          const many = m.hp < m.maxHp / 2 ? 3 : 1;
+          for (let k = 0; k < many; k++) {
+            const off = k ? { x: (rng() - 0.5) * 100, y: (rng() - 0.5) * 70 } : { x: 0, y: 0 };
+            b.marks.push({ x: h.x + off.x, y: h.y + off.y, r: 26, from: b.t, until: b.t + 1.1, dmg: def.dmg, by: m.id });
+          }
+          m.mode = "slam";
+          m.modeT = 0.5;
+        }
+      } else if (m.modeT <= 0) {
+        m.mode = "walk";
+        m.modeT = 3 + rng();
+        if (def.spawn && rng() < 0.5) b.mobs.push(makeMob(b, def.spawn, m.x + 16, m.y + 8, rng));
+      }
+      break;
+    }
+    case "flyer": {
+      // circles over the farmer; now and then rains fire round where the farmer is, and every other time calls its bats
+      if (m.mode === "walk") {
+        const ang = Math.atan2((m.y - h.y) / 0.7, m.x - h.x) + 0.9;
+        const to2 = norm({ x: h.x + Math.cos(ang) * 82 - m.x, y: h.y + Math.sin(ang) * 58 - m.y });
+        mx = to2.x * sp;
+        my = to2.y * sp;
+        if (m.modeT <= 0) {
+          m.mode = "wind";
+          m.modeT = 0.7;
+        }
+      } else if (m.mode === "wind") {
+        if (m.modeT <= 0) {
+          const n = m.hp < m.maxHp / 2 ? 6 : 4;
+          for (let k = 0; k < n; k++) {
+            const off = k ? { x: (rng() - 0.5) * 110, y: (rng() - 0.5) * 70 } : { x: 0, y: 0 };
+            b.marks.push({ x: h.x + off.x, y: h.y + off.y, r: 20, from: b.t, until: b.t + 1 + k * 0.12, dmg: def.dmg, by: m.id });
+          }
+          m.splits += 1;
+          if (def.spawn && m.splits % 2 === 0) for (let k = 0; k < 2; k++) b.mobs.push(makeMob(b, def.spawn, m.x + (k ? 12 : -12), m.y, rng));
+          m.mode = "slam";
+          m.modeT = 0.6;
+        }
+      } else if (m.modeT <= 0) {
+        m.mode = "walk";
+        m.modeT = 2.6 + rng();
       }
       break;
     }
@@ -727,16 +795,23 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     h.x += h.dashDir.x * 320 * dt;
     h.y += h.dashDir.y * 320 * dt;
     h.moving = true;
-  } else if (ml > 0.05) {
+  } else {
+    // the stick's way at once, or on ice a slide round to it
     const k = Math.min(1, ml);
-    const dir = norm(move);
-    h.x += dir.x * h.stats.speed * k * dt;
-    h.y += dir.y * h.stats.speed * k * dt;
-    h.face = dir;
-    h.moving = true;
-    h.walk += dt;
-  } else h.moving = false;
+    const dir = ml > 0.05 ? norm(move) : { x: 0, y: 0 };
+    const want = { x: dir.x * h.stats.speed * k, y: dir.y * h.stats.speed * k };
+    const ground = groundAt(b, h);
+    const ease = ground === "ice" ? 1 - Math.exp(-dt / GROUND.slide) : 1;
+    h.vel = { x: h.vel.x + (want.x - h.vel.x) * ease, y: h.vel.y + (want.y - h.vel.y) * ease };
+    h.x += h.vel.x * dt;
+    h.y += h.vel.y * dt;
+    if (ml > 0.05) h.face = dir;
+    h.moving = Math.hypot(h.vel.x, h.vel.y) > 4;
+    if (h.moving) h.walk += dt;
+  }
   keepOut(h, 5, true);
+  // lava burns whoever stands in it
+  if (groundAt(b, h) === "lava" && !h.charge2 && h.dashT <= 0) hurtHero(b, GROUND.burn);
   // the dragons fly, weaving, through what is in their way
   for (const d of b.dragons) {
     d.age += dt;
@@ -806,7 +881,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
   for (const m of b.mobs) {
     think(b, m, dt, rng);
     const def = MONSTERS[m.kind];
-    keepOut(m, Math.min(def.r, 10), m.kind !== "ghost" && m.kind !== "bat");
+    keepOut(m, Math.min(def.r, 10), !flies(m.kind));
     m.touchCd -= dt;
     if (!faded(b, m) && m.touchCd <= 0 && dist(m, h) < def.r + 5) {
       m.touchCd = 0.8;

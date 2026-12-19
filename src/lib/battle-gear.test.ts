@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { POTION_MAX, POTIONS, TIER_ATK, weaponById } from "@/content/battle";
+import { MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, flies, weaponById } from "@/content/battle";
 import { addPotion, addWeapon, bestTier, canMerge, choose, merge, parseKit, startKit, withPotions } from "./battle-gear";
-import { drink, newBattle, step } from "./battle";
+import { drink, groundAt, newBattle, step, waveKinds } from "./battle";
 
 const dice = (seed = 1) => {
   let s = seed;
@@ -135,5 +135,59 @@ describe("each weapon's own skill", () => {
     const mp = b.hero.mp;
     go(b, 0.05, rng, true);
     expect(b.hero.mp).toBeGreaterThanOrEqual(mp);
+  });
+});
+
+describe("the stages", () => {
+  it("brings each stage's own monsters, and its two bosses on the fifth and the last wave", () => {
+    for (const st of STAGES) {
+      expect(waveKinds(1, st.id).every((k) => k === st.pool[0])).toBe(true);
+      expect(waveKinds(5, st.id)[0]).toBe(st.bosses[0]);
+      expect(waveKinds(WAVES, st.id)[0]).toBe(st.bosses[1]);
+      for (let n = 1; n <= WAVES; n++) for (const k of waveKinds(n, st.id)) expect(st.pool.includes(k) || st.bosses.includes(k)).toBe(true);
+    }
+  });
+
+  it("slides the farmer on ice and burns them on lava, but not in the wood", () => {
+    const at = PATCHES[0];
+    const ice = newBattle(dice(), { stage: "ice" });
+    const wood = newBattle(dice(), { stage: "wood" });
+    const lava = newBattle(dice(), { stage: "lava" });
+    for (const b of [ice, wood, lava]) {
+      // one monster still to come, so the wave goes on
+      b.queue = [{ kind: 'slime', at: 99, x: 40, y: 60 }];
+      b.mobs = [];
+      b.hero.x = at.x;
+      b.hero.y = at.y;
+    }
+    expect(groundAt(ice, ice.hero)).toBe("ice");
+    expect(groundAt(wood, wood.hero)).toBe(null);
+    const push = { move: { x: 1, y: 0 }, cast: null };
+    step(ice, push, 1 / 60, dice());
+    step(wood, push, 1 / 60, dice());
+    expect(ice.hero.x - at.x).toBeLessThan((wood.hero.x - at.x) / 2);
+    const hp = lava.hero.hp;
+    step(lava, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, dice());
+    expect(lava.hero.hp).toBeLessThan(hp);
+  });
+
+  it("has the frost giant throw boulders where the farmer stands, and the phoenix rain fire, flying over the rocks", () => {
+    for (const kind of ["frostgiant", "phoenix"] as const) {
+      const rng = dice(4);
+      const b = newBattle(rng, { stage: kind === "phoenix" ? "lava" : "ice" });
+      b.queue = [];
+      b.mobs = [];
+      b.hero.invuln = 99;
+      b.queue.push({ kind, at: 0, x: 240, y: 80 });
+      let marks = 0;
+      for (let k = 0; k < 60 * 8; k++) {
+        step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, rng);
+        marks = Math.max(marks, b.marks.length);
+      }
+      expect(marks, kind).toBeGreaterThan(0);
+    }
+    expect(flies("phoenix")).toBe(true);
+    expect(flies("frostgiant")).toBe(false);
+    expect(MONSTERS.phoenix.boss && MONSTERS.yeti.boss).toBe(true);
   });
 });
