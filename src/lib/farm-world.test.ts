@@ -34,7 +34,7 @@ describe("inside the barn", () => {
   const hits = (x: number, y: number) => walls.some((w) => x + 5 > w.x && x - 5 < w.x + w.w && y > w.y && y - 6 < w.y + w.h);
 
   it("has a place on a shelf for every good, all inside the room", () => {
-    expect(SHELF_ITEMS).toHaveLength(12);
+    expect(SHELF_ITEMS).toHaveLength(16);
     for (let i = 0; i < SHELF_ITEMS.length; i++) {
       const r = shelfRect(i);
       expect(r.x >= 0 && r.y >= 0 && r.x + r.w <= ROOM.w && r.y + r.h <= ROOM.h).toBe(true);

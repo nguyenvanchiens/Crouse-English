@@ -16,12 +16,18 @@ import {
   TALK_XP,
   WELCOME_POINTS,
   WATER_SPEEDUP,
+  FARM_JOBS,
+  FRUITS,
   HOUSES,
+  ORCHARD_HOUSES,
   JOB_LINES,
+  NUMBERS_EN,
+  PICKER_LINES,
+  TREE_COUNT,
   VILLAGERS,
   VILLAGER_ASK,
   VILLAGER_WATER_ASK,
-  type VillagerJob,
+  fruitOfTree,
   animalById,
   cropById,
   decorById,
@@ -67,10 +73,12 @@ import {
   nextPenPrice,
   nextPlotPrice,
   penStage,
+  pickTree,
   placeAnimal,
   plant,
   plotStage,
   refreshOrders,
+  treeStage,
   water,
   waterMissed,
   type FarmState,
@@ -83,8 +91,8 @@ import { chestReady, claimQuest, landFish, liveStreak, makeCast, openChest, ques
 import { CAST_MS, FIGHT_MS, HOOK_MS, REEL_MS, fishSize, planCast, type FishTrip } from "@/lib/farm-fishing";
 import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
-import { SHELF_ITEMS, penRect, plotRect, type Target } from "@/lib/farm-world";
-import { buildHouse, doWork, nextHouse, nextWork, setJob, type Work } from "@/lib/farm-village";
+import { ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, type Target } from "@/lib/farm-world";
+import { buildHouse, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance } from "@/lib/points";
@@ -98,7 +106,7 @@ import { BattleWorld, type BattleResult } from "../battle/battle-world";
 import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./farm-world";
-import { AskChip, BuildPanel, VillagerPanel, type VillagerTalk } from "./farm-village";
+import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
 
 export interface QuizWord { w: string; m: string }
 
@@ -114,7 +122,7 @@ type Dialog =
   | { kind: "notebook" }
   | { kind: "quests" }
   | { kind: "fish" }
-  | { kind: "house" }
+  | { kind: "house"; i: number }
   | { kind: "villager" }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
@@ -132,7 +140,8 @@ function unlocksAt(level: number): string[] {
     ...CROPS.filter((c) => c.unlock === level).map((c) => c.vi),
     ...ANIMALS.filter((a) => a.unlock === level).map((a) => a.vi),
     ...DECOR.filter((d) => d.unlock === level).map((d) => d.vi),
-    ...HOUSES.flatMap((h, i) => (h.unlock === level ? [`nhà dân cho ${VILLAGERS[i].name}`] : [])),
+    ...FRUITS.filter((x) => x.unlock === level && x.unlock > 1).map((x) => x.vi),
+    ...HOUSES.flatMap((h, i) => (h.unlock === level ? [`${h.row === "orchard" ? "nhà vườn" : "nhà dân"} cho ${VILLAGERS[i].name}`] : [])),
   ];
 }
 
@@ -394,6 +403,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
   };
 
+  /** picks a ripe tree of the orchard by hand, and says what was picked in English */
+  const tapTree = (i: number) => {
+    const r = pickTree(farm, i, clock());
+    if (!r) return;
+    fx({ kind: "harvest", at: { kind: "tree", i }, amount: r.qty, icon: r.item, xp: r.xp }, "pop");
+    change(() => r.farm);
+    tick("harvest");
+    speak(`${NUMBERS_EN[r.qty] ?? r.qty} ${r.qty === 1 ? ITEMS[r.item].en : ITEMS[r.item].plural}`);
+  };
+
   const sow = (i: number, cropId: string) => {
     const c = cropById(cropId)!;
     if (!canPlant(farm, i, cropId) || !pay(c.seedCost)) return;
@@ -549,16 +568,22 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   };
   /* ---- the village */
 
-  /** talks to a villager: they ask what to do (or say hello on moving in), and one way to say each job is offered */
+  /**
+   * talks to a villager: a farm villager asks if there is something special to do (or says hello on moving in),
+   * and one way to say each job is offered; an orchard villager says how the picking goes
+   */
   const openVillager = (i: number, hello = false) => {
     const who = VILLAGERS[i];
-    if (!who || !farm.village[i] && !hello) return;
-    const line = hello ? who.hello : pickOne(VILLAGER_ASK);
-    const jobs: VillagerJob[] = ["crops", "animals", "rest"];
-    const options = shuffled(
-      jobs.map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
-      rand,
-    );
+    if (!who || (!isBuilt(farm, i) && !hello)) return;
+    const orchard = HOUSES[i].row === "orchard";
+    const ripe = Array.from({ length: TREE_COUNT }, (_, k) => treeStage(farm, k, clock())).includes("ready");
+    const line = hello ? who.hello : orchard ? PICKER_LINES[ripe ? "busy" : "wait"] : pickOne(VILLAGER_ASK);
+    const options = orchard
+      ? []
+      : shuffled(
+          FARM_JOBS.map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
+          rand,
+        );
     setVtalk({ i, line, options, picked: null });
     setDialog({ kind: "villager" });
     speak(line.en);
@@ -571,14 +596,17 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     play("right");
     speak(JOB_LINES[o.job].reply.en);
   };
-  const build = () => {
-    const h = nextHouse(farm);
+  const build = (i: number) => {
+    const h = houseOffer(farm, i);
     if (!h || !h.open || !pay(h.price)) return;
-    change(buildHouse);
+    change((f) => buildHouse(f, h.i));
     fx({ kind: "buy", at: { kind: "house", i: h.i } }, "buy");
-    toast(`🏡 Đã xây nhà cho ${VILLAGERS[h.i].name}! Giao việc bằng tiếng Anh để bắt đầu.`);
+    const name = VILLAGERS[h.i].name;
+    toast(h.row === "orchard" ? `🏡 Đã xây nhà vườn cho ${name}! ${name} sẽ hái quả chín trong vườn.` : `🏡 Đã xây nhà cho ${name}! ${name} sẽ tự làm mọi việc ở nông trại.`);
     openVillager(h.i, true);
   };
+  /** the villagers cannot buy seeds: the learner is told to earn some coins */
+  const seedBroke = outOfSeedMoney(farm, coins, now);
   /** the oldest question still waiting: its villager asks the watering word */
   const liveAsks = asks.filter((a) => canWater(farm, a.plot, now));
   const answerAsk = () => {
@@ -591,13 +619,14 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   useEffect(() => {
     villageRef.current = {
       plan: (i, taken, at) => {
-        const v = farm.village[i];
-        if (!v || v.job === "rest") return null;
+        const job = jobOf(farm, i);
+        if (!isBuilt(farm, i) || job === "rest") return null;
         const spot = (w: Work) => {
+          if (w.kind === "pick") return Math.hypot(ORCHARD_TREES[w.tree].x - at.x, ORCHARD_TREES[w.tree].y - at.y);
           const r = "plot" in w ? plotRect(w.plot) : penRect(w.pen);
           return Math.hypot(r.x + r.w / 2 - at.x, r.y + r.h / 2 - at.y);
         };
-        return nextWork(farm, v.job, clock(), { taken, coins, near: spot });
+        return nextWork(farm, job, clock(), { taken, coins, near: spot });
       },
       work: (i, w) => {
         const at = clock();
@@ -612,6 +641,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         change((f) => doWork(f, w, at, Infinity)?.farm ?? f);
         if (w.kind === "harvest") fx({ kind: "harvest", at: { kind: "plot", i: w.plot }, amount: r.qty, icon: r.item, xp: r.xp });
         else if (w.kind === "plant") fx({ kind: "plant", at: { kind: "plot", i: w.plot } });
+        else if (w.kind === "pick") fx({ kind: "harvest", at: { kind: "tree", i: w.tree }, amount: r.qty, icon: r.item, xp: r.xp });
         else if (w.kind === "collect") fx({ kind: "collect", at: { kind: "pen", i: w.pen }, amount: 1, icon: r.item, xp: r.xp });
         else fx({ kind: "feed", at: { kind: "pen", i: w.pen } });
       },
@@ -759,9 +789,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "npc") startTalk(t.i);
     else if (t.kind === "villager") openVillager(t.i);
     else if (t.kind === "house") {
-      if (t.i < farm.village.length) openVillager(t.i);
-      else setDialog({ kind: "house" });
+      if (isBuilt(farm, t.i)) openVillager(t.i);
+      else setDialog({ kind: "house", i: t.i });
     }
+    else if (t.kind === "tree") tapTree(t.i);
     else if (t.kind === "gate") {
       stopTrip();
       setPlace("wood");
@@ -832,17 +863,26 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         action: "🔊 Nghe",
       };
     }
-    if (t.kind === "villager" || (t.kind === "house" && t.i < farm.village.length)) {
+    if (t.kind === "tree") {
+      const fruit = fruitOfTree(t.i);
+      const stage = treeStage(farm, t.i, at);
+      const name = `${fruit.emoji} ${fruit.en} · ${fruit.vi}`;
+      if (stage === "locked") return { title: `${name}: ra quả từ cấp ${fruit.unlock}`, action: null };
+      if (stage === "growing") return { title: `${name}: quả còn xanh, chín sau ${timeLeft(farm.trees[t.i] - at)}`, action: null };
+      return { title: `${name}: quả đã chín`, action: `Hái ${fruit.yield} quả` };
+    }
+    if (t.kind === "villager" || (t.kind === "house" && isBuilt(farm, t.i))) {
       const who = VILLAGERS[t.i];
-      const job = JOB_LINES[farm.village[t.i]?.job ?? "rest"];
+      const job = JOB_LINES[jobOf(farm, t.i)];
       const ask = liveAsks.find((a) => a.who === t.i);
       return { title: `${t.kind === "house" ? "🏡 Nhà của" : "🧑‍🌾"} ${who.name} · ${job.emoji} ${job.label}${ask ? " · đang chờ bạn trả lời một từ" : ""}`, action: "Nói chuyện" };
     }
     if (t.kind === "house") {
-      const h = nextHouse(farm);
+      const h = houseOffer(farm, t.i);
       if (!h) return { title: "🏡 Xóm đã đủ nhà", action: null };
       const why = !h.open ? ` · cần cấp ${h.unlock}` : coins < h.price ? ` (còn thiếu ${h.price - coins} xu)` : "";
-      return { title: `🪧 Đất xây nhà dân: ${VILLAGERS[h.i].name} sẽ dọn đến giúp việc · ${h.price} xu${why}`, action: "Xem nhà" };
+      const what = h.row === "orchard" ? `nhà vườn: ${VILLAGERS[h.i].name} sẽ dọn đến hái quả` : `nhà dân: ${VILLAGERS[h.i].name} sẽ dọn đến giúp việc`;
+      return { title: `🪧 Đất xây ${what} · ${h.price} xu${why}`, action: "Xem nhà" };
     }
     if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
     if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
@@ -885,7 +925,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   );
 
   const hint = nextStep(farm, now, coins);
-  const house = nextHouse(farm);
+  const house = nextHouse(farm, "street");
+  const grove = nextHouse(farm, "orchard");
+  const building = dialog?.kind === "house" ? houseOffer(farm, dialog.i) : null;
   const q = farm.quests?.day === today ? farm.quests : null;
   const hud = (
     <FarmHud
@@ -967,7 +1009,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   trip ? (
                     <FishCard trip={trip} kinds={Object.keys(farm.fish).length} onPick={pickWord} onAgain={startCast} onClose={stopTrip} />
                   ) : (
-                    liveAsks.length > 0 && dialog === null && <AskChip who={liveAsks[0].who} count={liveAsks.length} onAnswer={answerAsk} />
+                    dialog === null &&
+                    (liveAsks.length > 0 || seedBroke) && (
+                      <div className="flex flex-col items-center gap-2">
+                        {liveAsks.length > 0 && <AskChip who={liveAsks[0].who} count={liveAsks.length} onAnswer={answerAsk} />}
+                        {seedBroke && <SeedMoneyChip onEarn={() => openEarn()} />}
+                      </div>
+                    )
                   )
                 }
                 onNear={(t) => {
@@ -1102,9 +1150,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
           <p>
-            <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến. Đến nói chuyện và chọn câu tiếng Anh để giao việc:
-            chăm cây (thu hoạch, gieo lại đúng loại cây cũ, hạt trả bằng xu của bạn) hoặc chăm vật nuôi (cho ăn, thu sản phẩm). Khi cây cần tưới, người dân mang câu hỏi từ vựng về để
-            bạn trả lời. Người dân chỉ làm việc khi bạn đang mở bản đồ nông trại.
+            <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến và tự làm mọi việc: thu hoạch, gieo lại đúng
+            loại cây cũ (hạt trả bằng xu của bạn, thiếu xu thì gieo lúa mì), cho vật nuôi ăn, thu sản phẩm. Hết xu mua hạt thì có thông báo để bạn đi kiếm xu. Muốn ai chỉ làm một việc,
+            đến nói chuyện và chọn câu tiếng Anh để giao việc. Khi cây cần tưới, người dân mang câu hỏi từ vựng về để bạn trả lời.
+          </p>
+          <p>
+            <strong>Vườn cây ăn quả:</strong> phía tây nông trại, mỗi hàng một loại: táo, cam (cấp 3), chanh vàng (cấp 4), đào (cấp 6). Quả chín thì đến gần cây bấm E để hái. Xây nhà vườn
+            ở cuối vườn (từ cấp {HOUSES[3].unlock}) thì người dân ở đó tự đi hái. Quả vào nhà kho và khách sẽ đặt mua. Người dân chỉ làm việc khi bạn đang mở bản đồ nông trại.
           </p>
           <p><strong>Nhiệm vụ hằng ngày:</strong> mỗi ngày 3 việc, luôn có một việc luyện tiếng Anh. Xong cả 3 thì mở rương và giữ chuỗi ngày.</p>
           <p><strong>Lên cấp:</strong> thu hoạch, thu sản phẩm, giao đơn, câu cá và nhiệm vụ đều cho XP. Cấp cao mở khóa cây, con và đồ trang trí mới. Đất và chuồng chưa mua có biển giá ngay trên bản đồ.</p>
@@ -1217,13 +1269,17 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the next house in the village */}
-      <Modal open={dialog?.kind === "house"} onClose={() => setDialog(null)} title="🏡 Xây nhà dân">
-        {house ? <BuildPanel i={house.i} level={lp.level} coins={coins} onBuild={build} onEarn={() => openEarn(house.price)} /> : <p>Xóm đã đủ {HOUSES.length} nhà.</p>}
+      <Modal open={dialog?.kind === "house"} onClose={() => setDialog(null)} title={building?.row === "orchard" ? "🏡 Xây nhà vườn" : "🏡 Xây nhà dân"}>
+        {building ? (
+          <BuildPanel i={building.i} level={lp.level} coins={coins} onBuild={() => build(building.i)} onEarn={() => openEarn(building.price)} />
+        ) : (
+          <p>Đã xây hết nhà ở đây.</p>
+        )}
       </Modal>
 
       {/* telling a villager their job */}
       <Modal open={dialog?.kind === "villager"} onClose={() => setDialog(null)} title={vtalk ? `🧑‍🌾 ${VILLAGERS[vtalk.i].name}` : "Người dân"}>
-        {vtalk && <VillagerPanel key={`${vtalk.i}-${vtalk.line.en}`} talk={vtalk} job={farm.village[vtalk.i]?.job ?? "rest"} onPick={pickJob} onClose={() => setDialog(null)} />}
+        {vtalk && <VillagerPanel key={`${vtalk.i}-${vtalk.line.en}`} talk={vtalk} job={jobOf(farm, vtalk.i)} onPick={pickJob} onClose={() => setDialog(null)} />}
       </Modal>
 
       {/* "Kiếm xu nhanh" */}
@@ -1379,13 +1435,25 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 emoji="🏡"
                 en="house"
                 vi={house ? `nhà dân: ${VILLAGERS[house.i].name} dọn đến giúp việc` : "nhà dân"}
-                detail={house ? `Đã có ${farm.village.length}/${HOUSES.length} nhà · thu hoạch, gieo lại, cho vật nuôi ăn giúp bạn` : "Đã xây hết nhà"}
+                detail={house ? `Đã có ${farm.village.length}/${HOUSES.length - ORCHARD_HOUSES.length} nhà · tự thu hoạch, gieo lại, cho vật nuôi ăn` : "Đã xây hết nhà dân"}
                 cost={house?.price ?? 0}
                 locked={house && !house.open ? house.unlock : undefined}
                 disabled={!house || coins < house.price}
                 {...earnFor(house?.price ?? 0, !!house)}
                 action="Xem"
-                onBuy={() => setDialog({ kind: "house" })}
+                onBuy={() => house && setDialog({ kind: "house", i: house.i })}
+              />
+              <ShopRow
+                emoji="🍎"
+                en="orchard house"
+                vi={grove ? `nhà vườn: ${VILLAGERS[grove.i].name} dọn đến hái quả` : "nhà vườn"}
+                detail={grove ? `Đã có ${farm.grove}/${ORCHARD_HOUSES.length} nhà · tự hái quả chín trong vườn` : "Đã xây hết nhà vườn"}
+                cost={grove?.price ?? 0}
+                locked={grove && !grove.open ? grove.unlock : undefined}
+                disabled={!grove || coins < grove.price}
+                {...earnFor(grove?.price ?? 0, !!grove)}
+                action="Xem"
+                onBuy={() => grove && setDialog({ kind: "house", i: grove.i })}
               />
             </ul>
           )}

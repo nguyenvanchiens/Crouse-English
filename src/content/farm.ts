@@ -71,7 +71,43 @@ export const ITEMS: Record<string, FarmItem> = {
   wool: { id: "wool", en: "ball of wool", plural: "balls of wool", vi: "cuộn len", emoji: "🧶", value: 15 },
   milk: { id: "milk", en: "bottle of milk", plural: "bottles of milk", vi: "chai sữa", emoji: "🥛", value: 22 },
   honey: { id: "honey", en: "jar of honey", plural: "jars of honey", vi: "hũ mật ong", emoji: "🍯", value: 32 },
+  apple: { id: "apple", en: "apple", plural: "apples", vi: "quả táo", emoji: "🍎", value: 4 },
+  orange: { id: "orange", en: "orange", plural: "oranges", vi: "quả cam", emoji: "🍊", value: 7 },
+  lemon: { id: "lemon", en: "lemon", plural: "lemons", vi: "quả chanh vàng", emoji: "🍋", value: 10 },
+  peach: { id: "peach", en: "peach", plural: "peaches", vi: "quả đào", emoji: "🍑", value: 13 },
 };
+
+/**
+ * The orchard's fruit, one kind to each of its rows (nearest the road first): a ripe tree is picked by hand or by
+ * a villager from the orchard houses, and bears again after its time. A row bears once the farm reaches its level.
+ */
+export interface Fruit {
+  id: string;
+  /** the item a picking puts in the barn */
+  item: string;
+  en: string;
+  vi: string;
+  emoji: string;
+  growMinutes: number;
+  /** items one picking gives */
+  yield: number;
+  xp: number;
+  unlock: number;
+  /** the fruit's colour on the tree: light, main, shade */
+  colour: [string, string, string];
+}
+export const FRUITS: Fruit[] = [
+  { id: "apple", item: "apple", en: "apple tree", vi: "cây táo", emoji: "🍎", growMinutes: 20, yield: 3, xp: 2, unlock: 1, colour: ["#ff6b5e", "#e0262f", "#981624"] },
+  { id: "orange", item: "orange", en: "orange tree", vi: "cây cam", emoji: "🍊", growMinutes: 40, yield: 3, xp: 3, unlock: 3, colour: ["#ffc35a", "#ff8a1c", "#c25a0e"] },
+  { id: "lemon", item: "lemon", en: "lemon tree", vi: "cây chanh vàng", emoji: "🍋", growMinutes: 60, yield: 3, xp: 4, unlock: 4, colour: ["#fff59a", "#ffd91c", "#c99a0a"] },
+  { id: "peach", item: "peach", en: "peach tree", vi: "cây đào", emoji: "🍑", growMinutes: 90, yield: 3, xp: 5, unlock: 6, colour: ["#ffc7d2", "#ff7aa0", "#c2456e"] },
+];
+/** the orchard: its rows (one fruit each) and the trees in a row */
+export const ORCHARD_ROWS = FRUITS.length;
+export const ORCHARD_COLS = 5;
+export const TREE_COUNT = ORCHARD_ROWS * ORCHARD_COLS;
+/** the fruit of a tree, by its row */
+export const fruitOfTree = (i: number) => FRUITS[Math.floor(i / ORCHARD_COLS)];
 
 export const CROPS: Crop[] = [
   { id: "wheat", item: "wheat", en: "wheat", vi: "lúa mì", emoji: "🌾", seedCost: 1, growMinutes: 2, yield: 2, xp: 1, unlock: 1 },
@@ -201,11 +237,15 @@ export const QUEST_TEXT: Record<QuestKind, { say: (n: number) => string; emoji: 
 /** the chest for finishing all three of a day's tasks */
 export const QUEST_CHEST = { points: 10, xp: 10 };
 
-/* ---- the village: houses to build by the road, each bringing a villager to help on the farm. The villager is told
-   what to do in English (the learner picks the sentence that says it), does the work with their hands, and brings
-   the English questions of the work (a watering word) back to the learner. */
+/* ---- the village: houses to build by the road, each bringing a villager to help on the farm, and houses by the
+   orchard, whose villagers pick its fruit. A villager does whatever needs doing on their own; the learner may tell
+   one in English to keep to one job (picking the sentence that says it). The villager does the work with their
+   hands and brings the English questions of the work (a watering word) back to the learner. */
 
-export type VillagerJob = "crops" | "animals" | "rest";
+/** auto: everything on the farm that needs doing; fruit: the orchard (the orchard houses' villagers) */
+export type VillagerJob = "auto" | "crops" | "animals" | "rest" | "fruit";
+/** the jobs a farm villager can be told, in the order they are offered */
+export const FARM_JOBS: VillagerJob[] = ["auto", "crops", "animals", "rest"];
 export interface Villager {
   id: string;
   name: string;
@@ -215,43 +255,80 @@ export interface Villager {
   roof: [string, string];
   hello: { en: string; vi: string };
 }
-/** the houses, in the order they are built: each one's price and the farm level it needs */
-export const HOUSES: { price: number; unlock: number }[] = [
-  { price: 120, unlock: 3 },
-  { price: 240, unlock: 5 },
-  { price: 400, unlock: 7 },
+/**
+ * The houses: three by the road (farm work), then two by the orchard (fruit picking); each row is built in its own
+ * order. Each one's price and the farm level it needs.
+ */
+export const HOUSES: { price: number; unlock: number; row: "street" | "orchard" }[] = [
+  { price: 120, unlock: 3, row: "street" },
+  { price: 240, unlock: 5, row: "street" },
+  { price: 400, unlock: 7, row: "street" },
+  { price: 150, unlock: 4, row: "orchard" },
+  { price: 300, unlock: 6, row: "orchard" },
 ];
+/** the houses of each row, by index into HOUSES */
+export const STREET_HOUSES = HOUSES.flatMap((h, i) => (h.row === "street" ? [i] : []));
+export const ORCHARD_HOUSES = HOUSES.flatMap((h, i) => (h.row === "orchard" ? [i] : []));
 export const VILLAGERS: Villager[] = [
   {
     id: "anna",
     name: "Anna",
     look: { skin: 2, hair: 3, shirt: 1, pants: 0 },
     roof: ["#3e8fe0", "#2a6cb0"],
-    hello: { en: "Hi, I'm Anna! Thank you for the new house. I'm ready to help on the farm.", vi: "Chào bạn, mình là Anna! Cảm ơn bạn vì ngôi nhà mới. Mình sẵn sàng giúp việc ở nông trại." },
+    hello: { en: "Hi, I'm Anna! Thank you for the new house. I'll help with everything on the farm.", vi: "Chào bạn, mình là Anna! Cảm ơn bạn vì ngôi nhà mới. Mình sẽ giúp mọi việc ở nông trại." },
   },
   {
     id: "ben",
     name: "Ben",
     look: { skin: 1, hair: 0, shirt: 4, pants: 1 },
     roof: ["#3fae5c", "#2c8644"],
-    hello: { en: "Hello, I'm Ben. Nice to meet you! Just tell me what to do.", vi: "Xin chào, tôi là Ben. Rất vui được gặp bạn! Cứ bảo tôi cần làm gì nhé." },
+    hello: { en: "Hello, I'm Ben. Nice to meet you! I'll get to work right away.", vi: "Xin chào, tôi là Ben. Rất vui được gặp bạn! Tôi sẽ bắt tay vào việc ngay." },
   },
   {
     id: "mia",
     name: "Mia",
     look: { skin: 0, hair: 5, shirt: 5, pants: 3 },
     roof: ["#8e6ce8", "#6a4cc0"],
-    hello: { en: "Hey there, I'm Mia! I love farm work. Where should I start?", vi: "Chào nhé, mình là Mia! Mình mê việc nhà nông lắm. Mình nên bắt đầu từ đâu?" },
+    hello: { en: "Hey there, I'm Mia! I love farm work. I'll start with whatever needs doing.", vi: "Chào nhé, mình là Mia! Mình mê việc nhà nông lắm. Việc gì cần làm, mình làm trước." },
+  },
+  {
+    id: "leo",
+    name: "Leo",
+    look: { skin: 3, hair: 1, shirt: 0, pants: 4 },
+    roof: ["#f0a030", "#c77a16"],
+    hello: { en: "Hi, I'm Leo! I grew up in an orchard. I'll pick the fruit when it's ripe.", vi: "Chào bạn, mình là Leo! Mình lớn lên trong một vườn cây. Quả chín là mình đi hái." },
+  },
+  {
+    id: "sara",
+    name: "Sara",
+    look: { skin: 2, hair: 2, shirt: 3, pants: 0 },
+    roof: ["#2fb8a8", "#1f8a7e"],
+    hello: { en: "Hello, I'm Sara. What a lovely orchard! I'll keep the trees picked for you.", vi: "Xin chào, tôi là Sara. Vườn cây đẹp quá! Tôi sẽ hái quả giúp bạn." },
   },
 ];
 /** what a villager asks when the learner comes to talk */
 export const VILLAGER_ASK = [
-  { en: "Hi, boss! What should I do today?", vi: "Chào sếp! Hôm nay tôi nên làm gì?" },
-  { en: "Good to see you! What do you need me to do?", vi: "Gặp bạn vui quá! Bạn cần tôi làm gì?" },
-  { en: "I'm free right now. Any jobs for me?", vi: "Giờ tôi đang rảnh. Có việc gì cho tôi không?" },
+  { en: "Hi, boss! I'm keeping busy. Do you want me to do something special?", vi: "Chào sếp! Tôi vẫn đang làm việc. Bạn muốn tôi làm việc gì riêng không?" },
+  { en: "Good to see you! Is there anything you need me to do?", vi: "Gặp bạn vui quá! Bạn có cần tôi làm gì không?" },
+  { en: "Hello! Everything is going well. Any changes for me?", vi: "Chào bạn! Mọi việc đều ổn. Có gì thay đổi cho tôi không?" },
 ];
+/** what an orchard villager says when the learner comes to talk, by how the orchard is doing */
+export const PICKER_LINES = {
+  busy: { en: "The fruit is ripe, so I'm picking it now. It all goes into the barn.", vi: "Quả chín rồi nên tôi đang hái. Tất cả đều vào nhà kho." },
+  wait: { en: "All the ripe fruit is picked. I'm waiting for the next fruit to grow.", vi: "Quả chín đã hái hết. Tôi đang chờ lứa quả tiếp theo." },
+};
 /** the ways to say each job (one of each is offered), and the villager's answer once told */
 export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[]; reply: { en: string; vi: string }; label: string; emoji: string }> = {
+  auto: {
+    say: [
+      { en: "Just do whatever needs doing on the farm.", vi: "Cứ làm bất cứ việc gì cần làm ở nông trại nhé." },
+      { en: "Please help with everything: the crops and the animals.", vi: "Hãy giúp mọi việc: cả cây trồng lẫn vật nuôi." },
+      { en: "Can you look after the whole farm for me?", vi: "Bạn trông cả nông trại giúp tôi được không?" },
+    ],
+    reply: { en: "Got it! I'll do whatever needs doing. I'll ask you when I need help with a word.", vi: "Rõ rồi! Việc gì cần, tôi làm. Khi cần giúp một từ, tôi sẽ hỏi bạn." },
+    label: "Làm mọi việc",
+    emoji: "🧺",
+  },
   crops: {
     say: [
       { en: "Could you look after the crops? Harvest them, plant them again and water them.", vi: "Bạn chăm cây giúp nhé? Thu hoạch, gieo lại rồi tưới nước." },
@@ -281,6 +358,12 @@ export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[];
     reply: { en: "Thanks, boss! I'll be at home if you need me.", vi: "Cảm ơn sếp! Tôi ở nhà nếu bạn cần." },
     label: "Nghỉ ở nhà",
     emoji: "💤",
+  },
+  fruit: {
+    say: [],
+    reply: { en: "I'll pick the fruit when it's ripe.", vi: "Quả chín là tôi đi hái." },
+    label: "Hái quả",
+    emoji: "🍎",
   },
 };
 /** what a villager says on bringing a watering word to the learner */

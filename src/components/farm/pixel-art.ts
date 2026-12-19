@@ -4,7 +4,7 @@
  */
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
-import { CLEARING, FARM_H, FARM_W, FX, FY, MEADOW, ORCHARD, ORCHARD_LANE, ROAD, ROAD_END } from "@/lib/farm-world";
+import { CLEARING, FARM_H, FARM_W, FX, FY, GROVE_PATH, MEADOW, ORCHARD, ORCHARD_LANE, ROAD, ROAD_END } from "@/lib/farm-world";
 import type { Land, LandSprite } from "./sheet-art";
 
 export const INK = "#1f1b2e";
@@ -75,6 +75,11 @@ export const ICON_ART: Record<string, string[]> = {
   heart: [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."],
   // a villager's question for the learner, and a villager resting at home
   ask: [".uuu.", "u...u", "...u.", "..u..", ".....", "..u.."],
+  // the orchard's fruit
+  apple: ["....nL..", "...nLL..", ".rrrnrr.", "rrxrrrrr", "rxrrrrrr", "rrrrrrRr", ".rrrrRR.", "..rRRR.."],
+  orange: ["...LL...", "..oLoo..", ".oooooo.", "ooxooooo", "oxoooooO", "ooooooOO", ".ooooOO.", "..oOOO.."],
+  lemon: ["....LL..", "..ffff..", ".fxffff.", "fxfffffY", "fffffffY", ".ffffYY.", "..fYYY.."],
+  peach: ["....LL..", "...LL...", ".iiiPii.", "ixiiPiii", "iiiiPiii", "iiiPiiiP", ".iiPiPP.", "..PPPP.."],
   sleep: ["BBB....", "..B....", ".B..BB.", "BBB..B.", "....BB."],
 };
 
@@ -374,6 +379,115 @@ export function sceneryOf(kind: SceneryKind, seed: number, land: Land | null): S
   return { img, w: img.width, h: img.height, ax: img.width / 2, ay: img.height - (big ? 0 : 1), shadow: big ? 18 : img.width };
 }
 
+/* ---- recolouring the drawn art: an orchard tree's fruit, a cottage's roof */
+
+const hsv = (r: number, g: number, b: number): [number, number, number] => {
+  const mx = Math.max(r, g, b);
+  const d = mx - Math.min(r, g, b);
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx / 255];
+};
+const rgbOf = (hex: string) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
+const fromHsv = (h: number, s: number, v: number) => {
+  const c = v * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = v - c;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+};
+/** a drawn sprite's pixels, changed by `paint`, as a new canvas of the same size */
+function repaint(s: LandSprite, paint: (d: Uint8ClampedArray, w: number, h: number) => void, shadow: number): Scenic {
+  const c = document.createElement("canvas");
+  c.width = s.img.width;
+  c.height = s.img.height;
+  const ctx = c.getContext("2d")!;
+  ctx.drawImage(s.img, 0, 0);
+  const data = ctx.getImageData(0, 0, c.width, c.height);
+  paint(data.data, c.width, c.height);
+  ctx.putImageData(data, 0, 0);
+  return { img: c, w: s.w, h: s.h, ax: s.ax, ay: s.ay, shadow };
+}
+
+/** the apple tree's leaves, darkest first: what its fruit turns to while it is still green */
+const LEAF = ["#114929", "#1b6123", "#2d771d", "#479118", "#62a716", "#7dbc14"].map(rgbOf);
+const fruitTrees = new WeakMap<Land, Map<string, Scenic>>();
+/**
+ * An orchard tree as drawn: the apple tree, its apples in a fruit's colours (light, main, shade) when ripe, or green
+ * among the leaves while the fruit grows (colours null)
+ */
+export function fruitTree(land: Land | null, colours: readonly [string, string, string] | null, seed: number): Scenic {
+  if (!land) return sceneryOf("apple", seed, null);
+  const mine = fruitTrees.get(land) ?? new Map<string, Scenic>();
+  fruitTrees.set(land, mine);
+  const key = colours ? colours.join() : "green";
+  const known = mine.get(key);
+  if (known) return known;
+  const [light, main, shade] = (colours ?? []).map(rgbOf);
+  const made = repaint(
+    land.apple[0],
+    (d) => {
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 128) continue;
+        const [h, s, v] = hsv(d[i], d[i + 1], d[i + 2]);
+        // the apples: red, not the brown of the trunk
+        if (!((h >= 335 || h <= 13) && s > 0.55 && v > 0.3)) continue;
+        let c = colours ? (v > 0.93 ? light : v > 0.62 ? main : shade) : LEAF[Math.min(5, Math.floor(v * 6))];
+        if (colours && v < 0.45) c = c.map((n) => n * 0.65);
+        [d[i], d[i + 1], d[i + 2]] = c;
+      }
+    },
+    20,
+  );
+  mine.set(key, made);
+  return made;
+}
+
+const cottages = new WeakMap<Land, Map<string, Scenic>>();
+/** a drawn cottage with its roof in another colour: the first cottage's blue roof, turned to the colour's hue */
+export function tintedCottage(land: Land, roof: string): Scenic {
+  const mine = cottages.get(land) ?? new Map<string, Scenic>();
+  cottages.set(land, mine);
+  const known = mine.get(roof);
+  if (known) return known;
+  const [hue] = hsv(...(rgbOf(roof) as [number, number, number]));
+  const made = repaint(
+    land.cottage[0],
+    (d, w, h) => {
+      const blue = (p: number) => {
+        if (d[p * 4 + 3] < 128) return false;
+        const [hh, s] = hsv(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+        return hh >= 195 && hh <= 250 && s > 0.3;
+      };
+      // the roof: the blue that joins the top of the picture (the windows' blue glass is apart from it)
+      const roofPx = new Uint8Array(w * h);
+      const todo: number[] = [];
+      for (let p = 0; p < Math.floor(h * 0.3) * w; p++)
+        if (blue(p)) {
+          roofPx[p] = 1;
+          todo.push(p);
+        }
+      while (todo.length) {
+        const p = todo.pop()!;
+        const x = p % w;
+        for (const n of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w])
+          if (n >= 0 && n < w * h && !roofPx[n] && blue(n)) {
+            roofPx[n] = 1;
+            todo.push(n);
+          }
+      }
+      for (let p = 0; p < w * h; p++) {
+        if (!roofPx[p]) continue;
+        const [, s, v] = hsv(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+        [d[p * 4], d[p * 4 + 1], d[p * 4 + 2]] = fromHsv(hue, s, v);
+      }
+    },
+    0,
+  );
+  mine.set(roof, made);
+  return made;
+}
+
 /** draws a piece of scenery standing on (x, y), with its shadow */
 export function putScenic(ctx: CanvasRenderingContext2D, s: Scenic, x: number, y: number) {
   if (s.shadow) drawShadow(ctx, x, y - 1, s.shadow);
@@ -431,14 +545,17 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
   path(ROAD_END, ROAD.y0 + 3, 12, 8);
   path(ROAD_END + 12, ROAD.y0 + 5, 10, 4);
   path(jx, ROAD.y0, 14, 186);
-  path(lane.x, ROAD.y1, lane.w, ORCHARD.y + ORCHARD.h - ROAD.y1 - 6);
+  // the lane runs on past the orchard to the path along the orchard houses' doors
+  path(lane.x, ROAD.y1, lane.w, GROVE_PATH.y - ROAD.y1);
+  path(GROVE_PATH.x, GROVE_PATH.y, GROVE_PATH.w, GROVE_PATH.h);
   ctx.fillStyle = "#e3c58f";
   ctx.fillRect(jx, ROAD.y0, 14, 14);
   ctx.fillRect(lane.x, ROAD.y0, lane.w, 14);
   ctx.fillStyle = "#d2b07a";
   for (let x = 0; x < ROAD_END - 6; x += 7) ctx.fillRect(x + (hash(x, 1) * 5) | 0, ROAD.y0 + 2 + ((hash(x, 2) * 10) | 0), 2, 1);
   for (let y = ROAD.y1; y < FY + 262; y += 7) ctx.fillRect(jx + 2 + ((hash(3, y) * 10) | 0), y, 1, 2);
-  for (let y = ROAD.y1; y < ORCHARD.y + ORCHARD.h - 8; y += 7) ctx.fillRect(lane.x + 2 + ((hash(5, y) * (lane.w - 4)) | 0), y, 1, 2);
+  for (let y = ROAD.y1; y < GROVE_PATH.y - 2; y += 7) ctx.fillRect(lane.x + 2 + ((hash(5, y) * (lane.w - 4)) | 0), y, 1, 2);
+  for (let x = GROVE_PATH.x + 3; x < GROVE_PATH.x + GROVE_PATH.w - 3; x += 7) ctx.fillRect(x, GROVE_PATH.y + 2 + ((hash(x, 9) * (GROVE_PATH.h - 4)) | 0), 2, 1);
   // pebbles on the paths
   for (let k2 = 0; k2 < 260; k2++) {
     const across = hash(k2, 41) < 0.75;
@@ -479,7 +596,9 @@ function groundLife(ctx: CanvasRenderingContext2D, w: number, h: number, land: L
   // in the farm's own coordinates, what is kept clear
   const busy = (wx: number, wy: number) => {
     if (wx < ROAD_END + 24 && wy > ROAD.y0 - 4 && wy < ROAD.y1 + 6) return true; // the road and its trail
-    if (wx > ORCHARD_LANE.x - 3 && wx < ORCHARD_LANE.x + ORCHARD_LANE.w + 3 && wy > ROAD.y1 && wy < ORCHARD.y + ORCHARD.h) return true;
+    if (wx > ORCHARD_LANE.x - 3 && wx < ORCHARD_LANE.x + ORCHARD_LANE.w + 3 && wy > ROAD.y1 && wy < GROVE_PATH.y) return true;
+    // the path along the orchard houses, and their lots above it
+    if (wx > GROVE_PATH.x - 4 && wx < GROVE_PATH.x + GROVE_PATH.w + 4 && wy > ORCHARD.y + ORCHARD.h + 10 && wy < GROVE_PATH.y + GROVE_PATH.h + 4) return true;
     const x = wx - FX;
     const y = wy - FY;
     if (x < -4 || x > FARM_W + 4 || y < -4 || y > FARM_H + 14) return false;

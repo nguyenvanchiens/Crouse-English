@@ -2,7 +2,8 @@
 
 /**
  * The village's dialogs: building the next house (and meeting who moves in), telling a villager their job in
- * English, and the call for help when a villager brings a watering word to the learner.
+ * English, the call for help when a villager brings a watering word to the learner, and the word that the
+ * villagers have no coins left for seeds.
  */
 import { HOUSES, JOB_LINES, VILLAGERS, type VillagerJob } from "@/content/farm";
 import { SayButton } from "./farm-parts";
@@ -35,8 +36,9 @@ export function BuildPanel({
   return (
     <div className="space-y-4">
       <p className="text-ink-soft">
-        Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và giúp bạn làm nông: thu hoạch, gieo lại, cho vật nuôi ăn. Bạn giao việc bằng tiếng Anh, còn câu hỏi từ vựng
-        khi tưới cây thì người dân mang về để bạn trả lời.
+        {house.row === "orchard"
+          ? "Xây một ngôi nhà vườn ở cuối vườn cây ăn quả, sẽ có người dọn đến ở và tự đi hái quả chín: táo, cam, chanh vàng, đào. Quả vào nhà kho để giao cho khách."
+          : "Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và tự làm mọi việc ở nông trại: thu hoạch, gieo lại, cho vật nuôi ăn. Câu hỏi từ vựng khi tưới cây thì người dân mang về để bạn trả lời."}
       </p>
       <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-ink bg-[#86cf62] p-3 sm:flex-row sm:gap-4">
         <FarmerPreview look={who.look} />
@@ -92,29 +94,31 @@ export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTa
       <p className="text-sm font-semibold">
         Đang làm: {now.emoji} {now.label}
       </p>
-      <div>
-        <p className="font-display text-lg font-bold">Giao việc bằng tiếng Anh</p>
-        <p className="text-sm text-ink-soft">Chọn câu nói đúng việc bạn muốn. {who.name} sẽ làm đúng theo câu bạn chọn.</p>
-        <ul className="mt-3 space-y-2">
-          {talk.options.map((o, k) => {
-            const chosen = talk.picked === k;
-            return (
-              <li key={o.job} className="flex items-center gap-2">
-                <button
-                  type="button"
-                  lang="en"
-                  onClick={() => onPick(k)}
-                  aria-pressed={chosen}
-                  className={`min-h-12 min-w-0 flex-1 rounded-xl border-2 border-ink px-4 py-2 text-left font-semibold ${chosen ? "bg-leaf-soft" : "bg-card hover:bg-sun-soft"}`}
-                >
-                  {o.en}
-                </button>
-                <SayButton text={o.en} />
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      {talk.options.length > 0 && (
+        <div>
+          <p className="font-display text-lg font-bold">Giao việc bằng tiếng Anh (nếu muốn)</p>
+          <p className="text-sm text-ink-soft">{who.name} tự làm mọi việc. Muốn {who.name} chỉ làm một việc thì chọn câu nói đúng việc đó.</p>
+          <ul className="mt-3 space-y-2">
+            {talk.options.map((o, k) => {
+              const chosen = talk.picked === k;
+              return (
+                <li key={o.job} className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    lang="en"
+                    onClick={() => onPick(k)}
+                    aria-pressed={chosen}
+                    className={`min-h-12 min-w-0 flex-1 rounded-xl border-2 border-ink px-4 py-2 text-left font-semibold ${chosen ? "bg-leaf-soft" : "bg-card hover:bg-sun-soft"}`}
+                  >
+                    {o.en}
+                  </button>
+                  <SayButton text={o.en} />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       <div role="status" aria-live="polite">
         {picked && (
           <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2">
@@ -143,6 +147,21 @@ export function AskChip({ who, count, onAnswer }: { who: number; count: number; 
         {name} cần bạn trả lời một từ để tưới cây{count > 1 ? ` (còn ${count} câu)` : ""}
       </span>
       <span className="ml-1 shrink-0 rounded-full border-2 border-ink bg-sun px-3 py-0.5">Trả lời</span>
+    </button>
+  );
+}
+
+/** over the map: the villagers have no coins left for seeds, so the empty plots wait; a way to earn some */
+export function SeedMoneyChip({ onEarn }: { onEarn: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onEarn}
+      className="card-in pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl border-2 border-ink bg-sun-soft px-4 py-2 text-left text-sm font-semibold shadow-[0_3px_0_0_var(--color-ink)] hover:bg-sun sm:text-base"
+    >
+      <span aria-hidden>🪙</span>
+      <span>Hết xu mua hạt giống: người dân không gieo được ô trống</span>
+      <span className="ml-1 shrink-0 rounded-full border-2 border-ink bg-sun px-3 py-0.5">Kiếm xu</span>
     </button>
   );
 }

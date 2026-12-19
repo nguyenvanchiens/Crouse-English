@@ -134,8 +134,8 @@ describe("land and decorations", () => {
 });
 
 describe("orders", () => {
-  it("asks only for unlocked crops and the products of animals kept", () => {
-    expect(orderableItems(emptyFarm()).sort()).toEqual(["carrot", "wheat"]);
+  it("asks only for unlocked crops and fruit, and the products of animals kept", () => {
+    expect(orderableItems(emptyFarm()).sort()).toEqual(["apple", "carrot", "wheat"]);
     const f = placeAnimal(atLevel(2), 0, "chicken");
     expect(orderableItems(f)).toContain("egg");
     expect(orderableItems(f)).not.toContain("milk");
@@ -151,7 +151,7 @@ describe("orders", () => {
   });
   it("pays a little more than the goods are worth, and takes them from the barn", () => {
     const order = makeOrder(emptyFarm(), rngOf(0.99, 0, 0.99, 0.5));
-    const f: FarmState = { ...emptyFarm(), slots: [{ order, arrivesAt: 0 }, ...emptyFarm().slots.slice(1)], barn: { wheat: 9, carrot: 9 } };
+    const f: FarmState = { ...emptyFarm(), slots: [{ order, arrivesAt: 0 }, ...emptyFarm().slots.slice(1)], barn: { wheat: 9, carrot: 9, apple: 9 } };
     expect(canDeliver(f, 0)).toBe(true);
     const r = deliver(f, 0, T)!;
     expect(r.coins).toBe(order.coins);

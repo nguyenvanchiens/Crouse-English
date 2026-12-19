@@ -22,8 +22,12 @@ import {
   START_PLOTS,
   TALK_XP,
   WATER_SPEEDUP,
-  HOUSES,
-  JOB_LINES,
+  FARM_JOBS,
+  FRUITS,
+  ORCHARD_HOUSES,
+  STREET_HOUSES,
+  TREE_COUNT,
+  fruitOfTree,
   type VillagerJob,
   LOOK_OPTIONS,
   QUEST_TEXT,
@@ -94,8 +98,15 @@ export interface FarmState {
   fish: Record<string, number>;
   /** the biggest of each kind landed, in centimetres */
   fishBest: Record<string, number>;
-  /** the villagers, one for each house built by the road, in the order of VILLAGERS, with the job each was given */
-  village: { job: VillagerJob }[];
+  /**
+   * the villagers, one for each house built by the road, in the order of VILLAGERS, with their job: whatever needs
+   * doing, unless the learner told them one (told)
+   */
+  village: { job: VillagerJob; told?: boolean }[];
+  /** the houses built by the orchard (their villagers pick the fruit) */
+  grove: number;
+  /** the orchard's trees, by index: when each bears ripe fruit again (0: ripe now) */
+  trees: number[];
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -120,6 +131,8 @@ export function emptyFarm(): FarmState {
     fish: {},
     fishBest: {},
     village: [],
+    grove: 0,
+    trees: Array.from({ length: TREE_COUNT }, () => 0),
   };
 }
 
@@ -246,6 +259,30 @@ export function collect(f: FarmState, i: number, now: number): { farm: FarmState
   };
 }
 
+/* ---- the orchard */
+
+export type TreeStage = "locked" | "growing" | "ready";
+
+/** a tree's row bears once the farm reaches its level; then it is ripe, or growing its next fruit */
+export function treeStage(f: FarmState, i: number, now: number): TreeStage {
+  const fruit = fruitOfTree(i);
+  if (!fruit || levelOf(f.xp) < fruit.unlock) return "locked";
+  return now >= (f.trees[i] ?? 0) ? "ready" : "growing";
+}
+
+/** picks a ripe tree: its fruit into the barn, and the tree bears again after its time */
+export function pickTree(f: FarmState, i: number, now: number): { farm: FarmState; item: string; qty: number; xp: number } | null {
+  if (treeStage(f, i, now) !== "ready") return null;
+  const fruit = fruitOfTree(i);
+  const trees = Array.from({ length: TREE_COUNT }, (_, k) => (k === i ? now + fruit.growMinutes * MIN : f.trees[k] ?? 0));
+  return {
+    farm: { ...f, xp: f.xp + fruit.xp, trees, barn: { ...f.barn, [fruit.item]: (f.barn[fruit.item] ?? 0) + fruit.yield } },
+    item: fruit.item,
+    qty: fruit.yield,
+    xp: fruit.xp,
+  };
+}
+
 /* ---- land, pens and decorations */
 
 export const nextPlotPrice = (f: FarmState): number | null => PLOT_PRICES[(f.plots.length - START_PLOTS) / PLOT_ROW] ?? null;
@@ -270,13 +307,14 @@ export function addDecor(f: FarmState, id: string): FarmState {
 
 /* ---- orders */
 
-/** Items an order may ask for: unlocked crops, and the products of animals the farm keeps. */
+/** Items an order may ask for: unlocked crops and fruit, and the products of animals the farm keeps. */
 export function orderableItems(f: FarmState): string[] {
   const level = levelOf(f.xp);
   const crops = CROPS.filter((c) => c.unlock <= level).map((c) => c.item);
   const kept = new Set(f.pens.map((p) => p.animal).filter((a): a is string => !!a));
   const products = ANIMALS.filter((a) => kept.has(a.id)).map((a) => a.gives);
-  return [...crops, ...products];
+  const fruit = FRUITS.filter((x) => x.unlock <= level).map((x) => x.item);
+  return [...crops, ...products, ...fruit];
 }
 
 export function makeOrder(f: FarmState, rng: Rng): Order {
@@ -458,9 +496,18 @@ export function parseFarm(raw: string | null): FarmState {
     streak: isRecord(v.streak) && typeof v.streak.day === "string" ? { day: v.streak.day, n: nonNeg(v.streak.n) } : { day: "", n: 0 },
     fish: isRecord(v.fish) ? Object.fromEntries(Object.entries(v.fish).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
     fishBest: isRecord(v.fishBest) ? Object.fromEntries(Object.entries(v.fishBest).filter(([k, n]) => !!fishById(k) && nonNeg(n) > 0).map(([k, n]) => [k, nonNeg(n)])) : {},
+    // a job the learner told is kept; otherwise (and from before villagers worked on their own) whatever needs doing
     village: Array.isArray(v.village)
-      ? v.village.slice(0, HOUSES.length).map((x) => ({ job: isRecord(x) && typeof x.job === "string" && x.job in JOB_LINES ? (x.job as VillagerJob) : "rest" }))
+      ? v.village
+          .slice(0, STREET_HOUSES.length)
+          .map((x) =>
+            isRecord(x) && x.told === true && typeof x.job === "string" && FARM_JOBS.includes(x.job as VillagerJob)
+              ? { job: x.job as VillagerJob, told: true }
+              : { job: "auto" as const },
+          )
       : [],
+    grove: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)),
+    trees: Array.from({ length: TREE_COUNT }, (_, k) => (Array.isArray(v.trees) ? Math.max(0, num(v.trees[k])) : 0)),
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

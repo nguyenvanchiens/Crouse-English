@@ -2,8 +2,9 @@
  * The farm as a 2D map: where everything stands, what the farmer bumps into, and what is close enough to use.
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
-import { ITEMS, PEN_PAIR, PLOT_ROW } from "@/content/farm";
+import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, TREE_COUNT } from "@/content/farm";
 import { nextPenPrice, nextPlotPrice, type FarmState } from "./farm";
+import { builtHouses, nextHouse } from "./farm-village";
 
 /**
  * The farm itself (its buildings, field, pens and lake) is FARM_W × FARM_H, set in a wider world at (FX, FY):
@@ -26,7 +27,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake" | "gate" | "house" | "villager";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake" | "gate" | "house" | "villager" | "tree";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -119,11 +120,31 @@ const inBox = (x: number, y: number, r: Rect) => x >= r.x && x <= r.x + r.w && y
 export const ORCHARD: Rect = { x: 30, y: FY + 140, w: 236, h: 196 };
 /** the lane from the road down the middle of the orchard */
 export const ORCHARD_LANE = { x: ORCHARD.x + 130, w: 12 };
+/** the orchard's trees, by index (row by row from the road, each row one fruit): the foot of each trunk */
+export const ORCHARD_TREES = Array.from({ length: TREE_COUNT }, (_, i) => ({
+  x: ORCHARD.x + 22 + (i % ORCHARD_COLS) * 46,
+  y: ORCHARD.y + 40 + Math.floor(i / ORCHARD_COLS) * 46,
+}));
+/** a tree of the orchard: reached at its trunk, tapped anywhere on it, picked standing just below it */
+export function treeObject(i: number): WorldObject {
+  const t = ORCHARD_TREES[i];
+  return { kind: "tree", i, rect: { x: t.x - 9, y: t.y - 16, w: 18, h: 18 }, hit: { x: t.x - 18, y: t.y - 42, w: 36, h: 44 }, focus: { x: t.x - 18, y: t.y - 42, w: 36, h: 44 }, spot: { x: t.x, y: t.y + 8 } };
+}
 /**
- * The village: a row of house lots by the road west of the farm, built one after another; each house's villager
- * comes out of its door to work and goes back to it when there is nothing to do.
+ * The village: house lots in a row by the road west of the farm (farm work) and two below the orchard, either side
+ * of its lane (fruit picking), each row built one after another; each house's villager comes out of its door to
+ * work and goes back to it when there is nothing to do. In the order of HOUSES.
  */
-export const HOUSE_LOTS: Rect[] = [194, 116, 38].map((x) => ({ x, y: ROAD.y0 - 60, w: 56, h: 52 }));
+const ORCHARD_LOT_Y = ORCHARD.y + ORCHARD.h + 14;
+export const HOUSE_LOTS: Rect[] = HOUSES.map((h, i) =>
+  h.row === "street"
+    ? { x: [194, 116, 38][i], y: ROAD.y0 - 60, w: 56, h: 52 }
+    : { x: [ORCHARD_LANE.x - 62, ORCHARD_LANE.x + ORCHARD_LANE.w + 6][i - 3], y: ORCHARD_LOT_Y, w: 56, h: 52 },
+);
+/** the path below the orchard houses, along their doors, that the orchard's lane runs down to */
+export const GROVE_PATH: Rect = { x: ORCHARD_LANE.x - 70, y: ORCHARD_LOT_Y + 56, w: ORCHARD_LANE.w + 140, h: 10 };
+/** the cleared ground round the orchard houses */
+const GROVE: Rect = { x: GROVE_PATH.x - 14, y: ORCHARD.y + ORCHARD.h, w: GROVE_PATH.w + 28, h: GROVE_PATH.y + GROVE_PATH.h + 22 - ORCHARD.y - ORCHARD.h };
 /** the cleared ground round the village, where no wild tree grows */
 const VILLAGE: Rect = { x: 24, y: ROAD.y0 - 112, w: 252, h: 112 };
 /** where a villager stands at home: on the path before their door */
@@ -142,13 +163,12 @@ const FARM_AREA: Rect = { x: FX - 4, y: FY - 2, w: FARM_W + 8, h: FARM_H + 14 };
  */
 function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
   const out: { kind: SceneryKind; x: number; y: number }[] = [];
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) out.push({ kind: "apple", x: ORCHARD.x + 22 + c * 46, y: ORCHARD.y + 40 + r * 46 });
   const step = 30;
   for (let gy = 10; gy < WORLD_H; gy += step)
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 34 : 16)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -251,9 +271,16 @@ export function worldObjects(f: FarmState): WorldObject[] {
     ...f.pens.map((_, i) => ({ kind: "pen" as const, i, rect: penRect(i), spot: { x: center(penRect(i)).x, y: penRect(i).y + penRect(i).h - 6 } })),
     ...(land ? [{ kind: "land" as const, i: 0, rect: land, spot: center(land) }] : []),
     ...(pens ? [{ kind: "pens" as const, i: 0, rect: pens, spot: { x: center(pens).x, y: pens.y + pens.h - 6 } }] : []),
-    // the houses built, and the next lot for sale
-    ...HOUSE_LOTS.slice(0, Math.min(HOUSE_LOTS.length, f.village.length + 1)).map((r, i) => ({ kind: "house" as const, i, rect: r, spot: houseDoor(i) })),
+    // the houses built, and the next lot for sale in each row
+    ...houseLots(f).map((i) => ({ kind: "house" as const, i, rect: HOUSE_LOTS[i], spot: houseDoor(i) })),
+    ...ORCHARD_TREES.map((_, i) => treeObject(i)),
   ];
+}
+
+/** the house lots there is something on: the houses built, and the next lot for sale in each row */
+export function houseLots(f: FarmState): number[] {
+  const next = [nextHouse(f, "street"), nextHouse(f, "orchard")].flatMap((h) => (h ? [h.i] : []));
+  return [...builtHouses(f), ...next].sort((a, b) => a - b);
 }
 
 /* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */
@@ -261,12 +288,16 @@ export function worldObjects(f: FarmState): WorldObject[] {
 export const ROOM = { w: 208, h: 144 };
 /**
  * every good has its own place, in the order of ITEMS: six on two shelves on the back wall (one each side of
- * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door
+ * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door,
+ * and the orchard's fruit in two baskets either side of the door
  */
 export const SHELF_ITEMS = Object.keys(ITEMS);
 /** the shelves on the wall and the crates on the floor, as drawn (their top left, in the room) */
 export const WALL_SHELVES = [{ x: 16, y: 31 }, { x: 146, y: 31 }];
 export const CRATES = [{ x: 42, y: 70 }, { x: 112, y: 70 }];
+export const BASKETS = [{ x: 44, y: 106 }, { x: 136, y: 106 }];
+/** a basket's size, and how many goods each holds */
+export const BASKET = { w: 30, h: 16, holds: 2 };
 export const ROOM_DOOR: Rect = { x: 86, y: ROOM.h - 10, w: 36, h: 10 };
 /** where the farmer stands on coming in */
 export const ROOM_START = { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 14 };
@@ -280,8 +311,13 @@ export function shelfRect(i: number): Rect {
     // down to the floor below it, so standing there reaches it
     return { x: s.x + 1 + (i % 3) * 15, y: s.y - 13, w: 14, h: FLOOR_Y + 6 - (s.y - 13) };
   }
-  const c = CRATES[Math.floor((i - 6) / 3)];
-  return { x: c.x + ((i - 6) % 3) * 18, y: c.y - 6, w: 18, h: 30 };
+  if (i < 12) {
+    const c = CRATES[Math.floor((i - 6) / 3)];
+    return { x: c.x + ((i - 6) % 3) * 18, y: c.y - 6, w: 18, h: 30 };
+  }
+  const b = BASKETS[Math.floor((i - 12) / BASKET.holds)];
+  const slot = BASKET.w / BASKET.holds;
+  return { x: b.x + ((i - 12) % BASKET.holds) * slot, y: b.y - 8, w: slot, h: BASKET.h + 8 };
 }
 /** a crate's good is reached from in front of the crate only: its front edge */
 const reachOf = (i: number, r: Rect): Rect => (i < 6 ? r : { ...r, y: r.y + r.h - 6, h: 6 });
@@ -291,8 +327,8 @@ export function roomObjects(): WorldObject[] {
     ...SHELF_ITEMS.map((_, i) => {
       const r = shelfRect(i);
       // shown as chosen: the good on its shelf and its tag; in a crate, the good, the crate's front and the tag
-      const focus = i < 6 ? { x: r.x, y: r.y, w: r.w, h: 32 } : { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: 25 };
-      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, focus, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : 100 } };
+      const focus = i < 6 ? { x: r.x, y: r.y, w: r.w, h: 32 } : i < 12 ? { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: 25 } : { x: r.x, y: r.y, w: r.w, h: r.h + 2 };
+      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, focus, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : i < 12 ? 100 : r.y + r.h + 7 } };
     }),
     { kind: "door", i: 0, rect: ROOM_DOOR, spot: { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 1 } },
   ];
@@ -306,6 +342,7 @@ export function roomWalls(): Rect[] {
     { x: ROOM.w - 10, y: 0, w: 10, h: ROOM.h },
     // from behind, a crate's back edge: too far to reach over it
     ...CRATES.map((c) => ({ x: c.x, y: c.y + 10, w: 54, h: 13 })),
+    ...BASKETS.map((b) => ({ x: b.x + 1, y: b.y + 4, w: BASKET.w - 2, h: BASKET.h - 6 })),
     { x: 0, y: 82, w: 42, h: 42 },
     { x: 170, y: 104, w: 38, h: 34 },
     { x: 188, y: 88, w: 12, h: 12 },
@@ -323,13 +360,14 @@ export const BARN_DOOR_OUT = front(BARN);
 /** what of a village house the farmer bumps into: its walls (the roof and the step can overlap them) */
 export const houseBase = (r: Rect): Rect => ({ x: r.x + 6, y: r.y + 28, w: r.w - 12, h: 20 });
 
-/** What the farmer cannot walk through: the lower part of each building (the roof can overlap them), with the
- * village houses built so far. */
-const solidLists = new Map<number, Rect[]>();
-export function solids(houses = 0): Rect[] {
+/** What the farmer cannot walk through: the lower part of each building (the roof can overlap them), the trees'
+ * trunks, with the village houses built so far (by index into HOUSE_LOTS). */
+const solidLists = new Map<string, Rect[]>();
+export function solids(houses: readonly number[] = []): Rect[] {
   // the same list every time for the same farm (so the way-finding grid made for it is kept)
-  const n = Math.max(0, Math.min(HOUSE_LOTS.length, houses));
-  const known = solidLists.get(n);
+  const built = houses.filter((i) => !!HOUSE_LOTS[i]);
+  const key = built.join(",");
+  const known = solidLists.get(key);
   if (known) return known;
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
   const list = [
@@ -342,9 +380,10 @@ export function solids(houses = 0): Rect[] {
     { x: JETTY.x + JETTY.w, y: LAKE.y + 2, w: LAKE.x + LAKE.w - JETTY.x - JETTY.w, h: LAKE.h },
     { x: JETTY.x, y: JETTY.y + JETTY.h, w: JETTY.w, h: LAKE.y + LAKE.h - JETTY.y - JETTY.h },
     ...SCENERY.map(sceneryBase),
-    ...HOUSE_LOTS.slice(0, n).map(houseBase),
+    ...ORCHARD_TREES.map((t) => sceneryBase({ kind: "apple", ...t })),
+    ...built.map((i) => houseBase(HOUSE_LOTS[i])),
   ];
-  solidLists.set(n, list);
+  solidLists.set(key, list);
   return list;
 }
 

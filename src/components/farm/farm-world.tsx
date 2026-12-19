@@ -2,18 +2,21 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
-import { HOUSES, VILLAGERS, animalById, cropById } from "@/content/farm";
+import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
-import { canDeliver, growth, nextPenPrice, nextPlotPrice, penStage, plotStage, type FarmState, type Look } from "@/lib/farm";
+import { canDeliver, growth, nextPenPrice, nextPlotPrice, penStage, plotStage, treeStage, type FarmState, type Look } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
 import type { Hint } from "@/lib/farm-hint";
-import { workKey, type Work } from "@/lib/farm-village";
+import { builtHouses, isBuilt, jobOf, nextHouse, workKey, type Work } from "@/lib/farm-village";
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
   BARN,
   BARN_DOOR_OUT,
+  BASKET,
+  BASKETS,
   BOARD,
+  ORCHARD_TREES,
   DECOR_SPOTS,
   FARM_H,
   FARM_W,
@@ -73,6 +76,8 @@ import {
   drawCloudShadows,
   drawCottage,
   drawCount,
+  fruitTree,
+  tintedCottage,
   drawDarkness,
   drawFarmhouse,
   drawFog,
@@ -163,8 +168,9 @@ const NO_ASKS: number[] = [];
 const VILLAGER_SPEED = 46;
 /** how long a piece of work takes a villager once there, in ms */
 const WORK_MS = 1100;
-/** where a villager stands to work: at the foot of a plot, inside the front of a pen */
+/** where a villager stands to work: at the foot of a plot, inside the front of a pen, below a tree */
 function workSpot(w: Work): { x: number; y: number } {
+  if (w.kind === "pick") return { x: ORCHARD_TREES[w.tree].x, y: ORCHARD_TREES[w.tree].y + 8 };
   if ("plot" in w) {
     const r = plotRect(w.plot);
     return { x: r.x + r.w / 2, y: r.y + r.h - 3 };
@@ -238,6 +244,24 @@ function drawnRoom(sheet: SheetArt): HTMLCanvasElement {
   for (const s of WALL_SHELVES) ctx.drawImage(shelf.img, s.x * 2, s.y * 2);
   return c;
 }
+/** a woven fruit basket on the barn's floor: its back and inside (drawn behind the fruit), or its front */
+function drawBasket(ctx: CanvasRenderingContext2D, x: number, y: number, front: boolean) {
+  const { w, h } = BASKET;
+  if (!front) {
+    fillPx(ctx, INK, x, y + 3, w, 5);
+    fillPx(ctx, "#8a5a32", x + 1, y + 4, w - 2, 3);
+    fillPx(ctx, "#5e3b1f", x + 2, y + 6, w - 4, 2);
+    return;
+  }
+  fillPx(ctx, INK, x, y + 7, w, h - 7);
+  fillPx(ctx, "#c68a4a", x + 1, y + 8, w - 2, h - 9);
+  // the weave: rows of light and dark reed, the rim on top
+  for (let ry = y + 10; ry < y + h - 1; ry += 3)
+    for (let rx = x + 1 + ((ry - y) % 2 ? 0 : 2); rx < x + w - 2; rx += 4) fillPx(ctx, "#9c6a36", rx, ry, 2, 1);
+  fillPx(ctx, "#e2b072", x + 1, y + 8, w - 2, 1);
+  fillPx(ctx, "#9c6a36", x + 1, y + h - 2, w - 2, 1);
+}
+
 /** where the goods stand: on a wall shelf's board, or in a crate behind its front */
 const goodsBase = (i: number) => (i < 6 ? WALL_SHELVES[Math.floor(i / 3)].y + 5 : CRATES[Math.floor((i - 6) / 3)].y + 10);
 
@@ -485,7 +509,7 @@ export function FarmWorld({
   /** walks to a thing on the map (by a tap, or the hint's button) and uses it on arrival */
   const walkTo = (obj: WorldObject | null, to: { x: number; y: number }) => {
     const inside = sceneRef.current === "barn";
-    const way = findPath(player.current, to, inside ? roomWalls() : solids(live.current.farm.village.length), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
+    const way = findPath(player.current, to, inside ? roomWalls() : solids(builtHouses(live.current.farm)), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
     goal.current = { way: way ?? [to], obj, stuck: 0 };
   };
 
@@ -616,14 +640,15 @@ export function FarmWorld({
         else c.facing = !inBarn && Math.hypot(p.x - c.x, p.y - c.y) < 40 ? (p.x < c.x ? "left" : "right") : "down";
       }
       // ---- villagers: each plans their next piece of work, walks to it, does it, and goes home when there is none
-      const walls = solids(f.village.length);
+      const built = builtHouses(f);
+      const walls = solids(built);
       const hooks = live.current.village;
       const people = town.current;
-      for (let i = 0; i < f.village.length; i++) {
+      for (const i of built) {
         let v = people.get(i);
         if (!v) {
           const d = houseDoor(i);
-          v = { x: d.x, y: d.y, facing: "down", walk: 0, moving: false, way: [], task: null, until: 0, next: t + 600 + i * 500 };
+          v = { x: d.x, y: d.y, facing: "down", walk: 0, moving: false, way: [], task: null, until: 0, next: t + 600 + (i % 3) * 500 };
           people.set(i, v);
         }
         if (!v.task && !v.way.length && t >= v.next && hooks) {
@@ -674,7 +699,7 @@ export function FarmWorld({
         }
       }
       // at home and free, a villager can be talked to
-      const idle = [...people.entries()].filter(([i, v]) => i < f.village.length && !v.task && !v.way.length).map(([i, v]) => villagerObject(i, v.x, v.y));
+      const idle = [...people.entries()].filter(([i, v]) => isBuilt(f, i) && !v.task && !v.way.length).map(([i, v]) => villagerObject(i, v.x, v.y));
       const objects = inBarn
         ? roomObjs
         : [...worldObjects(f), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
@@ -1065,25 +1090,32 @@ export function FarmWorld({
           const crate = drawn.land.shelf[1];
           for (const c of CRATES) layers.push({ y: c.y + 10, draw: () => ctx.drawImage(crate.img, c.x, c.y, crate.w, crate.h) });
         }
+        // the fruit baskets either side of the door: the back of the basket behind the fruit, its front before it
+        for (const b of BASKETS) {
+          layers.push({ y: b.y + 3, draw: () => drawBasket(ctx, b.x, b.y, false) });
+          layers.push({ y: b.y + 9, draw: () => drawBasket(ctx, b.x, b.y, true) });
+        }
         SHELF_ITEMS.forEach((id, i) => {
           const r = shelfRect(i);
           const img = art.crops[id] ?? art.icons[id];
           if (!img) return;
           const count = f.barn[id] ?? 0;
           const wall = i < 6;
-          const base = drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const basket = i >= 12;
+          const base = basket ? r.y + 15 : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
           const cx = r.x + r.w / 2;
-          // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate
-          const most = drawn ? (wall ? 1 : 2) : 3;
+          // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate; a
+          // basket's place holds one, in among the others
+          const most = basket ? 1 : drawn ? (wall ? 1 : 2) : 3;
           layers.push({
-            y: drawn && !wall ? CRATES[0].y + 10.5 : r.y + r.h,
+            y: basket ? r.y + 18 : drawn && !wall ? CRATES[0].y + 10.5 : r.y + r.h,
             draw: () => {
               const n = Math.min(most, count);
               const shown = n <= 1 ? [0] : n === 2 ? [-4, 4] : [-6, 6, 0];
               ctx.globalAlpha = count === 0 ? 0.3 : 1;
               for (const ox of shown) ctx.drawImage(img, Math.round(cx + ox - img.width / 2), base - img.height + (shown.length === 3 && ox === 0 ? 1 : 0));
               ctx.globalAlpha = 1;
-              drawCount(ctx, cx, drawn ? base + (wall ? 7 : 5) : wall ? base + 5 : base + 4, count);
+              drawCount(ctx, cx, basket ? base + 7 : drawn ? base + (wall ? 7 : 5) : wall ? base + 5 : base + 4, count);
             },
           });
         });
@@ -1135,10 +1167,11 @@ export function FarmWorld({
         if (forSale) drawForSale(ctx, forSale, nextPlotPrice(f)!);
         if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
       }
-      // the next house lot, staked out with its price
-      const houseLot = HOUSE_LOTS[f.village.length];
-      if (houseLot) {
-        const price = HOUSES[f.village.length].price;
+      // the next house lot in each row, staked out with its price
+      for (const next of [nextHouse(f, "street"), nextHouse(f, "orchard")]) {
+        if (!next) continue;
+        const houseLot = HOUSE_LOTS[next.i];
+        const price = next.price;
         if (land) {
           // the drawn lot, its foot on the lot's, with the price on a sign in its middle
           const lot = land.lot[0];
@@ -1318,12 +1351,20 @@ export function FarmWorld({
         }
       }
       items.push({ y: p.y, draw: drawFarmer });
+      // ---- the orchard: each tree with its fruit ripe in its colours, or green while it grows (none on a row not yet bearing)
+      ORCHARD_TREES.forEach((tr, i) => {
+        if (tr.x < cam.x - 30 || tr.x > cam.x + viewW + 30 || tr.y < cam.y - 4 || tr.y > cam.y + viewH + 56) return;
+        const stage = treeStage(f, i, clock);
+        const look = fruitTree(land, stage === "ready" ? fruitOfTree(i).colour : null, i + 1);
+        items.push({ y: tr.y, draw: () => putScenic(ctx, look, tr.x, tr.y) });
+      });
       // ---- the village: the houses built, and their villagers at home or at work
-      f.village.forEach((job, i) => {
+      builtHouses(f).forEach((i) => {
         const r = HOUSE_LOTS[i];
         const who = VILLAGERS[i];
+        const job = jobOf(f, i);
         // the drawn cottage in the villager's colour, its foot just below the lot (the step and the grass round it)
-        const drawn = land?.cottage[i];
+        const drawn = land ? (land.cottage[i] ?? tintedCottage(land, who.roof[0])) : null;
         items.push({
           y: r.y + r.h,
           draw: () => (drawn ? putScenic(ctx, { ...drawn, shadow: 0 }, r.x + r.w / 2, r.y + r.h + 3) : drawCottage(ctx, r, who.roof[0], who.roof[1])),
@@ -1344,6 +1385,7 @@ export function FarmWorld({
         let icon: HTMLCanvasElement | undefined;
         if (working && w) {
           if (w.kind === "water") icon = art.icons.drop;
+          else if (w.kind === "pick") icon = iconFor(fruitOfTree(w.tree).item);
           else if (w.kind === "plant") icon = iconFor(cropById(w.crop)?.item);
           else if (w.kind === "harvest") icon = iconFor(cropById(f.plots[w.plot]?.crop ?? "")?.item);
           else {
@@ -1351,7 +1393,7 @@ export function FarmWorld({
             icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));
           }
         }
-        const resting = job.job === "rest" && !v.task && !v.way.length;
+        const resting = job === "rest" && !v.task && !v.way.length;
         items.push({
           y: v.y,
           draw: () => {
