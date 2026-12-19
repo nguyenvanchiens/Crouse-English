@@ -15,11 +15,13 @@
  * ground staked out for one, the lake with its jetty, and the trees, bushes, rocks, flowers, signs, hay and
  * scarecrow; where each sits goes in LAND, [x, y, w, h, ax, ay] with (ax, ay) the point it stands on.
  *
- * The village (village-houses, village-lot): three cottages, one for each villager, and the staked-out lot
- * waiting for the next; in LAND (cottage, lot).
+ * The village (village-houses, orchard-houses, village-lot): five cottages, one for each villager (three by the
+ * road, two by the orchard), and the staked-out lot waiting for the next; in LAND (cottage, lot). The way into
+ * the Monster Wood (wood-gate): a gate of logs at the road's east end; in LAND (gate).
  *
  * The barn's inside: barn-room.webp (the room, at two pixels a map pixel, the generator's mark painted out),
- * its wall shelf and floor crate in LAND (shelf), and the egg, wool, milk and honey as 12 × 12 icons (goods.png).
+ * its wall shelf and floor crate in LAND (shelf), the fruit baskets by the door in LAND (basket), and the egg,
+ * wool, milk, honey and the orchard's fruit as 12 × 12 icons (goods.png, from barn-goods and fruit-icons).
  *
  * The sprites are made at twice the map's resolution: the game draws each sprite pixel as half a map pixel,
  * on whole screen pixels, so the characters keep their faces.
@@ -285,11 +287,38 @@ async function landSheet() {
       const s = await cutOut(img, b, w, (b.h * w) / b.w, 32);
       cottage.push(item(s, s.w / 2, s.h));
     }
+    // the orchard's two, after the road's
+    const orchard = await load(`${SRC}/orchard-houses.png`, { strict: true });
+    const more = grid(blobs(orchard, 30, 5000))[0];
+    report("orchard-houses", [more]);
+    for (const b of more.slice(0, 2)) {
+      const w = 116;
+      const s = await cutOut(orchard, b, w, (b.h * w) / b.w, 32);
+      cottage.push(item(s, s.w / 2, s.h));
+    }
     rows.push(["cottage", cottage]);
     const lotImg = await load(`${SRC}/village-lot.png`, { strict: true });
     const lb = blobs(lotImg, 30, 5000).sort((p, q) => q.n - p.n)[0];
     const w = 112;
     rows.push(["lot", [item(await cutOut(lotImg, lb, w, (lb.h * w) / lb.w, 24), 0, 0)]]);
+  }
+  // a fruit basket in the barn (30 map pixels across)
+  {
+    const img = await load(`${SRC}/fruit-baskets.png`, { strict: true });
+    const boxes = grid(blobs(img, 30, 5000))[0];
+    report("fruit-baskets", [boxes]);
+    const b = boxes[0];
+    const w = 60;
+    rows.push(["basket", [item(await cutOut(img, b, w, (b.h * w) / b.w, 24), 0, 0)]]);
+  }
+  // the gate into the Monster Wood: 64 map pixels across, standing on the middle of its foot
+  {
+    const img = await load(`${SRC}/wood-gate.png`, { strict: true });
+    const b = blobs(img, 60, 5000).sort((p, q) => q.n - p.n)[0];
+    report("wood-gate", [[b]]);
+    const w = 128;
+    const s = await cutOut(img, b, w, (b.h * w) / b.w, 40);
+    rows.push(["gate", [item(s, s.w / 2, s.h)]]);
   }
   // in rows on one sheet
   let y = 0;
@@ -360,20 +389,24 @@ async function barnRoom() {
   console.log("barn-room", `416x${H}`, `(from ${W}, trimmed ${(W - 416) / 2} each side)`);
 }
 
-/** the animals' goods as 12 × 12 icons at the map's own size, like the crops' */
+/** the animals' goods and the orchard's fruit as 12 × 12 icons at the map's own size, like the crops' */
 async function goods() {
   const img = await load(`${SRC}/barn-goods.png`, { strict: true });
   const row = grid(blobs(img, 30, 2000))[0].slice(0, 4);
   report("barn-goods", [row]);
+  const fruitImg = await load(`${SRC}/fruit-icons.png`, { strict: true });
+  const fruit = grid(blobs(fruitImg, 30, 2000))[0].slice(0, 4);
+  report("fruit-icons", [fruit]);
+  const all = [...row.map((b) => [img, b]), ...fruit.map((b) => [fruitImg, b])];
   const iw = 12;
-  const out = sheet(iw, iw * row.length);
-  for (const [r, b] of row.entries()) {
+  const out = sheet(iw, iw * all.length);
+  for (const [r, [from, b]] of all.entries()) {
     const k = iw / Math.max(b.w, b.h);
-    const s = await shrink(img, b, b.w * k, b.h * k);
+    const s = await shrink(from, b, b.w * k, b.h * k);
     paste(out, s, Math.round((iw - s.w) / 2), r * iw + iw - s.h);
   }
   await save(await finish(out, 24), "goods");
-  sizes.goods = { icon: iw, ids: ["egg", "wool", "milk", "honey"] };
+  sizes.goods = { icon: iw, ids: ["egg", "wool", "milk", "honey", "apple", "orange", "lemon", "peach"] };
 }
 
 mkdirSync(OUT, { recursive: true });

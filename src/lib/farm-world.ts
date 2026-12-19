@@ -70,6 +70,8 @@ export const JETTY: Rect = box({ x: 246, y: 262, w: 22, h: 28 });
 export const GATE = { x: WORLD_W - 64, y: ROAD.y1 + 8 };
 /** the road ends at the gate; past it a trail runs on into the Monster Wood */
 export const ROAD_END = GATE.x + 16;
+/** the gate of logs stands with its foot here, over the road's end: the road and the trail run on between its posts */
+export const GATE_FOOT = { x: GATE.x + 8, y: GATE.y + 2 };
 /** where the farmer stands to use the gate, and comes back out of the wood */
 export const GATE_SPOT = { x: GATE.x - 12, y: ROAD.y1 - 2 };
 /** where the farmer stands to fish: the end of the jetty */
@@ -169,7 +171,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
       if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
-      if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 34 : 16)) continue;
+      if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
       const east = x > FX + FARM_W ? (x - FX - FARM_W) / (WORLD_W - FX - FARM_W) : 0;
@@ -263,7 +265,7 @@ export function worldObjects(f: FarmState): WorldObject[] {
   return [
     { kind: "lake", i: 0, rect: { x: JETTY.x - 2, y: JETTY.y + 10, w: JETTY.w + 4, h: JETTY.h - 8 }, spot: FISH_SPOT },
     { kind: "home", i: 0, rect: HOME, spot: front(HOME) },
-    { kind: "gate", i: 0, rect: { x: GATE.x - 11, y: GATE.y - 22, w: 22, h: 23 }, spot: GATE_SPOT },
+    { kind: "gate", i: 0, rect: { x: GATE.x - 11, y: GATE.y - 22, w: 22, h: 23 }, hit: { x: GATE_FOOT.x - 32, y: GATE_FOOT.y - 56, w: 64, h: 56 }, focus: { x: GATE_FOOT.x - 32, y: GATE_FOOT.y - 56, w: 64, h: 56 }, spot: GATE_SPOT },
     { kind: "board", i: 0, rect: BOARD, spot: front(BOARD) },
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },

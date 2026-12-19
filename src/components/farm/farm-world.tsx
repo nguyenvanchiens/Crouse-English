@@ -24,6 +24,7 @@ import {
   FY,
   FISH_SPOT,
   GATE,
+  GATE_FOOT,
   GATE_SPOT,
   HOME,
   HOUSE_LOTS,
@@ -1090,10 +1091,15 @@ export function FarmWorld({
           const crate = drawn.land.shelf[1];
           for (const c of CRATES) layers.push({ y: c.y + 10, draw: () => ctx.drawImage(crate.img, c.x, c.y, crate.w, crate.h) });
         }
-        // the fruit baskets either side of the door: the back of the basket behind the fruit, its front before it
+        // the fruit baskets either side of the door, the fruit in them: drawn, or the back of the basket behind the
+        // fruit and its front before it
         for (const b of BASKETS) {
-          layers.push({ y: b.y + 3, draw: () => drawBasket(ctx, b.x, b.y, false) });
-          layers.push({ y: b.y + 9, draw: () => drawBasket(ctx, b.x, b.y, true) });
+          const basket = drawn?.land.basket[0];
+          if (basket) layers.push({ y: b.y + 3, draw: () => ctx.drawImage(basket.img, b.x, b.y - 2, basket.w, basket.h) });
+          else {
+            layers.push({ y: b.y + 3, draw: () => drawBasket(ctx, b.x, b.y, false) });
+            layers.push({ y: b.y + 9, draw: () => drawBasket(ctx, b.x, b.y, true) });
+          }
         }
         SHELF_ITEMS.forEach((id, i) => {
           const r = shelfRect(i);
@@ -1102,7 +1108,7 @@ export function FarmWorld({
           const count = f.barn[id] ?? 0;
           const wall = i < 6;
           const basket = i >= 12;
-          const base = basket ? r.y + 15 : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const base = basket ? r.y + (drawn ? 17 : 15) : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
           const cx = r.x + r.w / 2;
           // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate; a
           // basket's place holds one, in among the others
@@ -1323,7 +1329,8 @@ export function FarmWorld({
           },
         },
       ];
-      items.push({ y: GATE.y, draw: () => (land ? putScenic(ctx, { ...land.signpost[0], shadow: 10 }, GATE.x, GATE.y + 1) : drawGateSign(ctx, GATE.x, GATE.y)) });
+      // the gate of logs over the road's end, the trail running on under it into the wood
+      items.push({ y: GATE_FOOT.y, draw: () => (land ? putScenic(ctx, { ...land.gate[0], shadow: 0 }, GATE_FOOT.x, GATE_FOOT.y) : drawGateSign(ctx, GATE.x, GATE.y)) });
       // only what is in view (the world is wide): a crown reaches up and out from its foot
       for (const k of stat.scenery)
         if (k.x > cam.x - 30 && k.x < cam.x + viewW + 30 && k.y > cam.y - 4 && k.y < cam.y + viewH + 56) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
