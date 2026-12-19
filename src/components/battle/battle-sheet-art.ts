@@ -42,11 +42,16 @@ export interface BattleArt {
   chest: Sprite[];
   /** what flies, pointing right: an arrow, a blue dart, a violet bolt (standing on their heads), a bone */
   shots: Record<"arrow" | "dart" | "orb" | "bone", Sprite>;
+  /**
+   * the dragon skill: the head (four frames, facing right, standing on its neck), a body ring, a ring with a fin,
+   * the tail (pointing left, standing where it joins), the pearl it chases, and the summoning circle (four frames)
+   */
+  dragon: { head: Sprite[]; body: Sprite; fin: Sprite; tail: Sprite; pearl: Sprite; summon: Sprite[] };
 }
 
 type Rect = readonly [number, number, number, number, number, number];
 
-const FILES = { monsters: "monsters.png", bosses: "bosses.png", hero: "hero.png", fx: "fx.png", arena: "arena.webp", bow: "bow.png", items: "items.png" } as const;
+const FILES = { monsters: "monsters.png", bosses: "bosses.png", hero: "hero.png", fx: "fx.png", arena: "arena.webp", bow: "bow.png", items: "items.png", dragon: "dragon.png" } as const;
 type FileName = keyof typeof FILES;
 
 let art: BattleArt | null = null;
@@ -148,6 +153,8 @@ function build(img: Record<FileName, HTMLImageElement>): BattleArt {
   const bow = S.bow;
   const bowCut = (rects: readonly Rect[]) => rects.map((r) => cut(img.bow, r));
   const item = (r: Rect) => sprite(cut(img.items, r), r);
+  const dr = (r: Rect) => sprite(cut(img.dragon, r), r);
+  const D = S.dragon;
   return {
     mobs,
     fx,
@@ -159,5 +166,6 @@ function build(img: Record<FileName, HTMLImageElement>): BattleArt {
     bowAt: { down: at(bow.down), up: at(bow.up), left: at(bow.left), right: at(bow.right) },
     chest: S.items.chest.map(item),
     shots: { arrow: item(S.items.arrow[0]), dart: item(S.items.dart[0]), orb: item(S.items.orb[0]), bone: item(S.items.bone[0]) },
+    dragon: { head: D.head.map(dr), body: dr(D.body[0]), fin: dr(D.fin[0]), tail: dr(D.tail[0]), pearl: dr(D.pearl[0]), summon: D.summon.map(dr) },
   };
 }

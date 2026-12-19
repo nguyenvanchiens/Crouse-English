@@ -12,6 +12,8 @@
  * bow.png       the farmer with a longbow: down, up, left, right; drawing, drawn, loosed -> bow.png
  * chest.png     a chest: shut, opening, open; shots.png: arrow, blue dart, violet bolt, bone -> items.png
  * weapons.png   the five weapons' icons, for the page                     -> weapon-<id>.png
+ * dragon.webp   the dragon skill on black: its head (four frames, facing right); a body ring, a ring with a fin,
+ *               the tail (pointing left), a pearl; the summoning circle (four frames)  -> dragon.png
  *
  * Sprites are made at twice the map's resolution (the game draws each sprite pixel as half a map pixel), like
  * the farm's. Each frame's rectangle goes in the atlas with the point it stands on: bottom middle for those
@@ -303,6 +305,68 @@ function legs(img, b) {
     await save(out, `${OUT}/weapon-${id}.png`);
   }
   console.log("weapon icons", 5);
+}
+
+/* ---- the dragon: a 4 × 3 grid on black, the black (and the generator's mark) made clear */
+{
+  const { data, info } = await sharp(`${SRC}/dragon.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  const h = info.height;
+  for (let i = 0; i < w * h; i++) {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    const dark = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) < 34;
+    const mark = x > w * 0.8 && y > h * 0.89 && y < h * 0.96;
+    data[i * 4 + 3] = dark || mark ? 0 : 255;
+  }
+  const img = { data, w, h };
+  const cw = w / 4;
+  const ch = h / 3;
+  const all = blobs(img, 6, 60);
+  const cell = (c, r) => {
+    const mine = all.filter((b) => Math.floor(b.cx / cw) === c && Math.floor(b.cy / ch) === r);
+    const x0 = Math.min(...mine.map((b) => b.x0));
+    const y0 = Math.min(...mine.map((b) => b.y0));
+    const x1 = Math.max(...mine.map((b) => b.x1));
+    const y1 = Math.max(...mine.map((b) => b.y1));
+    return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  };
+  // the head about 24 map pixels across, standing on its neck; a ring about 13 across; the parts at the ring's scale
+  const heads = [0, 1, 2, 3].map((c) => cell(c, 0));
+  const hf = 48 / Math.max(...heads.map((b) => b.w));
+  const head = [];
+  for (const b of heads) {
+    const sp = await cutOut(img, b, hf, 24);
+    head.push(frame(sp, sp.w * 0.3, sp.h * 0.68));
+  }
+  const ring = cell(0, 1);
+  const rf = 26 / ring.w;
+  const part = async (c, ax, ay, colours, ink = true) => {
+    const sp = await cutOut(img, cell(c, 1), rf, colours, ink);
+    return [frame(sp, sp.w * ax, sp.h * ay)];
+  };
+  const body = await part(0, 0.5, 0.5, 16);
+  // the finned ring stands on its ring's middle: the fin rises above
+  const finBox = cell(1, 1);
+  const fin = await part(1, 0.5, 1 - (ring.h / finBox.h) * 0.5, 16);
+  const tail = await part(2, 0.9, 0.62, 18);
+  const pearlBox = cell(3, 1);
+  const pearlSp = await cutOut(img, pearlBox, 22 / pearlBox.w, 14, false);
+  const summons = [0, 1, 2, 3].map((c) => cell(c, 2));
+  const sf = 150 / Math.max(...summons.map((b) => b.w));
+  const summon = [];
+  for (const b of summons) {
+    const sp = await cutOut(img, b, sf, 18, false);
+    summon.push(frame(sp, sp.w / 2, sp.h / 2));
+  }
+  atlas.dragon = await pack("dragon", [
+    ["head", head],
+    ["body", body],
+    ["fin", fin],
+    ["tail", tail],
+    ["pearl", [frame(pearlSp, pearlSp.w / 2, pearlSp.h / 2)]],
+    ["summon", summon],
+  ]);
 }
 
 /* ---- the ground: the clearing over map (-60,-40)..(540,360), at two pixels a map pixel, edged by its own mirror */

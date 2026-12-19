@@ -62,7 +62,7 @@ export const skillById = (id: SkillId) => SKILLS.find((s) => s.id === id)!;
  * monster struck once), for its time. Clearing the wave with the first boss (DRAGON.upgrade) raises the skill to
  * its second level: two dragons, weaving about each other.
  */
-export const DRAGON = { speed: 165, life: 1.7, dmg: 48, reach: 9, sway: 16, swayRate: 8, push: 110, aim: 210, upgrade: 5, trail: 34 };
+export const DRAGON = { speed: 165, life: 1.7, dmg: 48, reach: 11, sway: 16, swayRate: 8, push: 110, aim: 210, upgrade: 5, trail: 60 };
 
 export type RuneId = "swift" | "mighty" | "sturdy" | "wise" | "greedy" | "fiery" | "icy" | "vampiric" | "calm" | "brave" | "lucky" | "tough";
 

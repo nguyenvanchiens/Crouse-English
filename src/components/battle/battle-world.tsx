@@ -12,7 +12,7 @@ import { framesFor } from "../farm/farm-world";
 import { INK, drawShadow } from "../farm/pixel-art";
 import { inLook, onSheetArt, sizeOf, type Facing } from "../farm/sheet-art";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
-import { battleArt, onBattleArt, type Sprite } from "./battle-sheet-art";
+import { battleArt, onBattleArt, type BattleArt, type Sprite } from "./battle-sheet-art";
 
 /** the dice of the handlers and the loop (never called while rendering) */
 const rand = () => Math.random();
@@ -79,6 +79,25 @@ function WeaponIcon({ id, size = 32, className = "" }: { id: WeaponId; size?: nu
   // eslint-disable-next-line @next/next/no-img-element -- a 32-pixel sprite, shown at whole multiples, nothing to optimise
   return <img src={`/battle/weapon-${id}.png`} alt="" width={size} height={size} className={`shrink-0 [image-rendering:pixelated] ${className}`} />;
 }
+/** points every `gap` along a path (from its start), at most `count`: a body evenly jointed whatever the frame rate */
+function alongPath(path: Vec[], gap: number, count: number): Vec[] {
+  const out: Vec[] = path.length ? [path[0]] : [];
+  let want = gap;
+  let run = 0;
+  for (let i = 1; i < path.length && out.length < count; i++) {
+    const a = path[i - 1];
+    const b = path[i];
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    while (len > 0 && run + len >= want && out.length < count) {
+      const k = (want - run) / len;
+      out.push({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+      want += gap;
+    }
+    run += len;
+  }
+  return out;
+}
+
 /** the dragon's colours: scales, their shade, the ink round it, its belly and horns, its eye */
 const DRAGON_INK = "#0f2a33";
 const DRAGON_SCALE = ["#3fd6c0", "#22a596", "#167a72"];
@@ -91,6 +110,59 @@ const DRAGON_GLOW = ["#fff1a8", "#8ff5e4", "#ffd23f"];
  * fin on every other ring), and a head with golden horns, a mane, an eye and whiskers, looking the way it flies.
  * Points are on the ground; the dragon flies `lift` above them, its shadow under the head.
  */
+/**
+ * A dragon in flight, drawn from its art: rings along where it has been, thinning to the tail (a golden fin on every
+ * third), the tail turned to the last of them, the head turned the way it flies (never upside down, its jaw
+ * snapping), and the pearl it chases just ahead, under a glow.
+ */
+function drawDragonArt(ctx: CanvasRenderingContext2D, art: BattleArt["dragon"], body: Vec[], lift: number, t: number, alpha: number) {
+  if (body.length < 3) return;
+  const n = body.length;
+  const head = body[0];
+  const ang = Math.atan2(head.y - body[2].y, head.x - body[2].x);
+  ctx.save();
+  ctx.globalAlpha = 0.28 * alpha;
+  ctx.fillStyle = "#1b1030";
+  ctx.beginPath();
+  ctx.ellipse(head.x, head.y + 2, 9, 3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = alpha;
+  const turned = (sp: Sprite, x: number, y: number, a: number, k = 1) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(a);
+    if (Math.cos(a) < 0) ctx.scale(1, -1);
+    ctx.drawImage(sp.img, -sp.ax * k, -sp.ay * k, sp.w * k, sp.h * k);
+    ctx.restore();
+  };
+  const at = (i: number) => ({ x: body[i].x, y: body[i].y - lift - Math.sin(t / 90 - i * 0.7) * 1 });
+  // the tail, joined to the ring before it
+  const end = at(n - 1);
+  const prev = at(n - 2);
+  turned(art.tail, end.x, end.y, Math.atan2(prev.y - end.y, prev.x - end.x), 0.85);
+  // the rings, tail to head
+  for (let i = n - 2; i >= 1; i--) {
+    const p = at(i);
+    const k = 0.55 + 0.45 * (1 - i / n);
+    const sp = i % 3 === 1 ? art.fin : art.body;
+    ctx.drawImage(sp.img, p.x - sp.ax * k, p.y - sp.ay * k, sp.w * k, sp.h * k);
+  }
+  // the pearl ahead, then the head
+  const h = at(0);
+  const glow = 0.35 + Math.sin(t / 110) * 0.12;
+  const px = h.x + Math.cos(ang) * 15;
+  const py = h.y + Math.sin(ang) * 15 - 3 + Math.sin(t / 130) * 1.5;
+  ctx.globalAlpha = glow * alpha;
+  ctx.fillStyle = "#8ff5e4";
+  ctx.beginPath();
+  ctx.arc(px, py, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(art.pearl.img, px - art.pearl.ax * 0.6, py - art.pearl.ay * 0.6, art.pearl.w * 0.6, art.pearl.h * 0.6);
+  turned(art.head[Math.floor(t / 110) % art.head.length], h.x, h.y, ang);
+  ctx.restore();
+}
+
 function drawDragon(ctx: CanvasRenderingContext2D, body: Vec[], lift: number, t: number, alpha: number) {
   if (body.length < 2) return;
   const head = body[0];
@@ -477,7 +549,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             if (MONSTERS[e.kind].boss) shake = still ? 0 : 0.5;
           } else if (e.type === "cast") {
             if (e.skill === "dragon") {
-              fx.push({ kind: "summon", x: e.x, y: e.y, age: 0, life: 0.45 });
+              fx.push({ kind: "summon", x: e.x, y: e.y, age: 0, life: 0.6 });
               burst(e.x, e.y - 8, DRAGON_GLOW, 26, 80);
             }
             if (e.skill === "frost") {
@@ -725,10 +797,11 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       // the drawn effects that lie on the ground (the whirl, the frost), under everyone
       if (art) {
         for (const e of fx) {
-          if (e.kind !== "frost") continue;
+          if (e.kind !== "frost" && e.kind !== "summon") continue;
           const u = Math.min(1, e.age / e.life);
           ctx.globalAlpha = Math.min(1, (1 - u) * 2);
-          fxPut(art.fx.frost, u, e.x, e.y + 4, 176, 0, 0.6);
+          if (e.kind === "summon") fxPut(art.dragon.summon, u, e.x, e.y + 2, 74);
+          else fxPut(art.fx.frost, u, e.x, e.y + 4, 176, 0, 0.6);
         }
         ctx.globalAlpha = 1;
       }
@@ -780,9 +853,10 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       items.sort((p, q) => p.y - q.y).forEach((it) => it.draw());
       // the dragons, over everyone: a body along where each has been, fading in and out
       for (const d of b.dragons) {
-        const body = [{ x: d.x, y: d.y }, ...d.trail.filter((_, k) => k % 2 === 1)].slice(0, 15);
+        const body = alongPath([{ x: d.x, y: d.y }, ...d.trail], 5, 15);
         const alpha = Math.min(1, d.age / 0.08, (DRAGON.life - d.age) / 0.25);
-        drawDragon(ctx, body, 10, t, alpha);
+        if (art) drawDragonArt(ctx, art.dragon, body, 12, t, alpha);
+        else drawDragon(ctx, body, 10, t, alpha);
         if (Math.random() < 0.6) bits.push({ x: d.x + (Math.random() - 0.5) * 6, y: d.y - 10, vx: (Math.random() - 0.5) * 20, vy: -10 - Math.random() * 10, g: 10, life: 0.35, age: 0, color: DRAGON_GLOW[Math.floor(Math.random() * 3)], size: 1 });
       }
       // shots
