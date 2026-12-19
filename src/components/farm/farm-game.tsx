@@ -1,0 +1,1692 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Coins, LayoutGrid, Map as MapIcon, Warehouse } from "lucide-react";
+import {
+  ANIMALS,
+  CROPS,
+  DECOR,
+  EARN_PER_RIGHT,
+  EARN_ROUND,
+  ITEMS,
+  LOOK_OPTIONS,
+  ORDER_WAIT_MINUTES,
+  QUEST_TEXT,
+  TALK_XP,
+  WELCOME_POINTS,
+  WATER_SPEEDUP,
+  FRUITS,
+  HOUSES,
+  ORCHARD_HOUSES,
+  JOB_LINES,
+  NUMBERS_EN,
+  PICKER_LINES,
+  VILLAGE_SPARE,
+  sellPrice,
+  TREE_COUNT,
+  VILLAGERS,
+  VILLAGER_ASK,
+  VILLAGER_WATER_ASK,
+  fruitOfTree,
+  animalById,
+  cropById,
+  decorById,
+  type Fish,
+  type QuestKind,
+} from "@/content/farm";
+import {
+  GREETINGS,
+  NOTEBOOK,
+  NPC_CONFUSED,
+  NPC_THANKS,
+  NPC_WAIT,
+  REPLY_GIVE,
+  REPLY_LATER,
+  REPLY_WRONG,
+  WRONG_GIVE,
+  WRONG_LATER,
+  notebookWord,
+} from "@/content/farm-talk";
+import type { Level } from "@/content/types";
+import {
+  addDecor,
+  buildTrack,
+  canBuildTrack,
+  addTalkXp,
+  askToWait,
+  addPens,
+  addPonds,
+  addPlots,
+  canBuyAnimal,
+  canBuyDecor,
+  canDeliver,
+  canFeed,
+  canPlant,
+  canWater,
+  collect,
+  deliver,
+  discardOrder,
+  feed,
+  harvest,
+  learnWords,
+  levelOf,
+  levelProgress,
+  orderText,
+  ownedWords,
+  nextPenPrice,
+  nextPondPrice,
+  pondCount,
+  nextPlotPrice,
+  penStage,
+  pickTree,
+  placeAnimal,
+  sellGoods,
+  wantedGoods,
+  plant,
+  plotStage,
+  refreshOrders,
+  treeStage,
+  water,
+  waterMissed,
+  type FarmState,
+  type Look,
+} from "@/lib/farm";
+import { makeEarnRound, type EarnQuestion } from "@/lib/farm-earn";
+import { emitFx, type FxEvent } from "@/lib/farm-fx";
+import { nextStep } from "@/lib/farm-hint";
+import { chestReady, claimQuest, landFish, liveStreak, makeCast, openChest, questTick, rollFish, withQuests } from "@/lib/farm-quests";
+import { CAST_MS, FIGHT_MS, HOOK_MS, REEL_MS, fishSize, planCast, type FishTrip } from "@/lib/farm-fishing";
+import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
+import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
+import { ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, type Target } from "@/lib/farm-world";
+import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
+import { speak } from "@/lib/speech";
+import { updateFarm, useFarm } from "@/lib/farm-store";
+import { POINTS, balance, raceDay } from "@/lib/points";
+import { farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { RACE } from "@/content/race";
+import { progress, useProgress } from "@/lib/progress";
+import { shuffled } from "@/lib/test-draw";
+import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
+import { EarnPanel } from "./farm-earn";
+import { FishCard, FishingPanel, QuestPanel } from "./farm-fun";
+import { BattleWorld, type BattleResult } from "../battle/battle-world";
+import { FarmHud } from "./farm-hud";
+import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
+import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./farm-world";
+import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
+import { SellPanel } from "./farm-sell";
+import { RaceHall, takeTicket } from "./race-hall";
+
+export interface QuizWord { w: string; m: string }
+
+type Dialog =
+  | { kind: "earn"; back: Dialog; need?: number }
+  | { kind: "seed"; plot: number }
+  | { kind: "animal"; pen: number }
+  | { kind: "water"; plot: number }
+  | { kind: "shop" }
+  | { kind: "look" }
+  | { kind: "orders" }
+  | { kind: "talk" }
+  | { kind: "notebook" }
+  | { kind: "quests" }
+  | { kind: "fish" }
+  | { kind: "house"; i: number }
+  | { kind: "villager" }
+  | { kind: "track" }
+  | null;
+const LOOK_PARTS: [keyof Look, string][] = [
+  ["hair", "Tóc"],
+  ["skin", "Da"],
+  ["shirt", "Áo"],
+  ["pants", "Quần"],
+];
+type ShopTab = "sell" | "animals" | "land" | "decor";
+interface Quiz { word: QuizWord; options: string[]; picked: string | null }
+
+/** what a farm level opens, for the level-up message */
+function unlocksAt(level: number): string[] {
+  return [
+    ...CROPS.filter((c) => c.unlock === level).map((c) => c.vi),
+    ...ANIMALS.filter((a) => a.unlock === level).map((a) => a.vi),
+    ...DECOR.filter((d) => d.unlock === level).map((d) => d.vi),
+    ...FRUITS.filter((x) => x.unlock === level && x.unlock > 1).map((x) => x.vi),
+    ...HOUSES.flatMap((h, i) => (h.unlock === level ? [`${h.row === "orchard" ? "nhà vườn" : "nhà dân"} cho ${VILLAGERS[i].name}`] : [])),
+  ];
+}
+
+function useNow(ms = 1000) {
+  const [now, setNow] = useState(() => clock());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(clock()), ms);
+    return () => window.clearInterval(id);
+  }, [ms]);
+  return now;
+}
+
+const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1"];
+/** the clock and dice of the event handlers (never called while rendering) */
+const clock = () => Date.now();
+const rand = () => Math.random();
+const pickOne = <T,>(xs: T[]): T => xs[Math.floor(rand() * xs.length)];
+
+/** The farm: grow crops, keep animals and fill English orders with the points earned by studying. */
+export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> }) {
+  const farm = useFarm();
+  const { state, ready } = useProgress();
+  const now = useNow();
+  const [dialog, setDialog] = useState<Dialog>(null);
+  const [tab, setTab] = useState<ShopTab>("animals");
+  const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
+  const [mode, setMode] = useState<"world" | "grid">("world");
+  /** on the farm, in the Monster Wood past the sign at the east end of the road, or at the race track by it */
+  const [place, setPlace] = useState<"farm" | "wood" | "race">("farm");
+  /** where the farmer comes back out: at the wood's gate or the track's door, not by the house */
+  const [back, setBack] = useState<"wood" | "race" | null>(null);
+  const [talk, setTalk] = useState<Talk | null>(null);
+  const [earnFirst, setEarnFirst] = useState<EarnQuestion[]>([]);
+  const [levelUp, setLevelUp] = useState<{ level: number; opened: string[] } | null>(null);
+  /** a talk with a villager, and the plots whose watering word a villager brought to the learner */
+  const [vtalk, setVtalk] = useState<VillagerTalk | null>(null);
+  const [asks, setAsks] = useState<{ plot: number; who: number }[]>([]);
+  /** the villager whose question the watering quiz is, if it is one */
+  const [waterWho, setWaterWho] = useState<number | null>(null);
+  const soundOn = useSoundOn();
+
+  // ---- playing on the whole screen: the map laid over the page, and the browser's own full screen where it has
+  // one (not on an iPhone, where the map still fills the window)
+  const [full, setFull] = useState(false);
+  const toggleFull = () => {
+    if (full) {
+      setFull(false);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
+    setFull(true);
+    document.documentElement.requestFullscreen?.({ navigationUI: "hide" })?.catch(() => {});
+  };
+  useEffect(() => {
+    if (!full) return;
+    // leaving the browser's full screen (Esc, F11) leaves ours too
+    const left = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    // Esc leaves it too where the browser has no full screen of its own (and no dialog is open to close first)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.fullscreenElement && !document.querySelector("dialog[open]")) setFull(false);
+    };
+    const html = document.documentElement;
+    const overflow = html.style.overflow;
+    html.style.overflow = "hidden";
+    document.addEventListener("fullscreenchange", left);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = overflow;
+      document.removeEventListener("fullscreenchange", left);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [full]);
+
+  const coins = balance(state.points);
+  const today = todayKey();
+  // the farm's and the wood's pay a day, doubled on a day the study goal is met
+  const boosted = goalMet(state);
+  const farmCap = farmCapOf(state);
+  const woodCap = woodCapOf(state);
+  const farmToday = Math.min(farmCap, state.points.farmToday.day === today ? state.points.farmToday.n : 0);
+  const woodLeft = Math.max(0, woodCap - (state.points.woodToday.day === today ? state.points.woodToday.n : 0));
+  const raceCap = raceCapOf(state);
+  const raceToday = raceDay(state.points, today);
+  const gameLeft = Math.max(0, POINTS.gameDailyCap - (state.points.gameToday.day === today ? state.points.gameToday.n : 0));
+  const lp = levelProgress(farm.xp);
+  // quiz words of the learner's level: the placement result, else A1
+  const quizLevel: Level = ready && state.placement && LEVELS.includes(state.placement.startLevel) ? state.placement.startLevel : "A1";
+  const pool = useMemo(() => words[quizLevel] ?? words.A1 ?? [], [words, quizLevel]);
+
+  const toast = useCallback((text: string) => {
+    const id = clock() + rand();
+    setToasts((t) => [...t.slice(-2), { id, text }]);
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3500);
+  }, []);
+
+  /** what just happened, seen on the map and heard */
+  const fx = (e: FxEvent, sound?: Sound) => {
+    emitFx(e);
+    if (sound) play(sound);
+  };
+
+  // the music: from the first tap on the page (browsers allow no sound before), brighter by day, off in another tab
+  const mood = darkness(new Date(now)) > NIGHT * 0.5 ? "night" : "day";
+  useEffect(() => {
+    if (!soundOn) return;
+    const go = () => {
+      if (document.visibilityState === "visible") startMusic(mood);
+      else stopMusic();
+    };
+    window.addEventListener("pointerdown", go, { once: true });
+    window.addEventListener("keydown", go, { once: true });
+    document.addEventListener("visibilitychange", go);
+    // already tapped before (the sound was just turned back on, or the mood changed): carry on
+    if (navigator.userActivation?.hasBeenActive) go();
+    return () => {
+      window.removeEventListener("pointerdown", go);
+      window.removeEventListener("keydown", go);
+      document.removeEventListener("visibilitychange", go);
+    };
+  }, [soundOn, mood]);
+  useEffect(() => () => stopMusic(), []);
+
+  // today's tasks, made on the first visit of the day
+  useEffect(() => {
+    if (!ready) return;
+    const before = farm.quests?.day;
+    const next = updateFarm((f) => withQuests(f, today));
+    // the first visit of the day: a greeting, and the day's tasks
+    if (before !== next.quests?.day && farm.welcomed) {
+      const hello = { morning: "🌅 Chào buổi sáng!", afternoon: "🌤️ Chào buổi chiều!", evening: "🌇 Chào buổi tối!", night: "🌙 Khuya rồi, chăm chỉ quá!" }[phaseAt(new Date())];
+      window.setTimeout(() => toast(`${hello} Hôm nay có 3 nhiệm vụ mới, xong cả 3 để mở rương 🎁`), 600);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once a day, not on every change of the farm
+  }, [ready, today]);
+
+  /** counts something done towards today's tasks, and says so when one is finished */
+  const tick = (kind: QuestKind) => {
+    let done: { kind: QuestKind; goal: number }[] = [];
+    updateFarm((f) => {
+      const r = questTick(f, kind, todayKey());
+      done = r.done;
+      return r.farm;
+    });
+    if (done.length) {
+      play("quest");
+      toast(`✅ Xong nhiệm vụ: ${QUEST_TEXT[kind].say(done[0].goal)}. Mở Nhiệm vụ để nhận thưởng!`);
+    }
+  };
+
+  // back on the farm: what grew and what can be done while the learner was away, said once a visit
+  const greeted = useRef(false);
+  useEffect(() => {
+    if (!ready || greeted.current || !farm.welcomed) return;
+    greeted.current = true;
+    const at = clock();
+    const ripe = farm.plots.filter((p) => plotStage(p, at) === "ready").length;
+    const goods = farm.pens.filter((p) => penStage(p, at) === "ready").length;
+    const orders = farm.slots.filter((_, i) => canDeliver(farm, i)).length;
+    const news = [ripe && `🌾 ${ripe} ô đã chín`, goods && `🧺 ${goods} sản phẩm chờ thu`, orders && `📦 ${orders} đơn giao được`].filter(Boolean);
+    if (news.length) window.setTimeout(() => toast(`Chào mừng trở lại! ${news.join(" · ")}`), 900);
+  }, [ready, farm, toast]);
+
+  // the welcome gift, once
+  useEffect(() => {
+    if (!ready || farm.welcomed) return;
+    progress.farmWelcome(WELCOME_POINTS);
+    updateFarm((f) => ({ ...f, welcomed: true }));
+  }, [ready, farm.welcomed]);
+
+  // a bet whose race was not seen to its end (the page was closed midway) is settled on the next visit
+  const ticketChecked = useRef(false);
+  useEffect(() => {
+    if (!ready || ticketChecked.current) return;
+    ticketChecked.current = true;
+    const t = takeTicket();
+    if (!t) return;
+    if (t.pay) progress.racePay(t.pay);
+    // (told once the page has settled)
+    window.setTimeout(() => toast(t.pay ? `🏁 Vé cược ván trước đã thắng: +${t.pay} xu.` : `🏁 Vé cược ván trước không thắng (mất ${t.stake} xu).`), 0);
+  }, [ready, toast]);
+
+  // orders arrive when their wait is over
+  useEffect(() => {
+    if (ready) updateFarm((f) => refreshOrders(f, now, rand));
+  }, [ready, now]);
+
+  /** puts words in the notebook; returns how the new ones should be announced (nothing when none are new) */
+  const learn = (ids: string[]): string | null => {
+    let added: string[] = [];
+    updateFarm((f) => {
+      const r = learnWords(f, ids, clock());
+      added = r.added;
+      return r.farm;
+    });
+    if (added.length === 1) {
+      const w = notebookWord(added[0])!;
+      return `📖 Từ mới vào sổ tay: ${w.emoji} ${w.en} · ${w.vi}`;
+    }
+    return added.length > 1 ? `📖 ${added.length} từ mới vào sổ tay` : null;
+  };
+
+  // the rain waters what grows; the notebook takes the goods, animals and decorations the farm has, and the sky
+  useEffect(() => {
+    if (!ready) return;
+    const weather = weatherAt(now);
+    const news: string[] = [];
+    if (weather === "rainy") {
+      let watered = 0;
+      updateFarm((f) => {
+        const r = rainWater(f, now);
+        watered = r.watered.length;
+        return r.farm;
+      });
+      if (watered) news.push(`🌧️ It's rainy: trời mưa nên ${watered} ô đất được tưới, cây chín sớm hơn.`);
+    }
+    let added: string[] = [];
+    updateFarm((f) => {
+      const r = learnWords(f, [...ownedWords(f), `sky:${skyWord(weather, phaseAt(new Date(now)))}`, `sky:${phaseAt(new Date(now))}`], now);
+      added = r.added;
+      return r.farm;
+    });
+    if (added.length === 1) {
+      const w = notebookWord(added[0])!;
+      news.push(`📖 Từ mới vào sổ tay: ${w.emoji} ${w.en} · ${w.vi}`);
+    } else if (added.length > 1) news.push(`📖 ${added.length} từ mới vào sổ tay`);
+    // said once the effect is over; not cancelled, since the farm it changed runs this effect again at once
+    if (news.length) window.setTimeout(() => news.forEach(toast), 0);
+  }, [ready, now, farm, toast]);
+
+  /** applies a change and announces a new level */
+  const change = (fn: (f: FarmState) => FarmState) => {
+    const before = levelOf(farm.xp);
+    const next = updateFarm(fn);
+    const after = levelOf(next.xp);
+    if (after > before) {
+      const opened = unlocksAt(after);
+      setLevelUp({ level: after, opened });
+      window.setTimeout(() => setLevelUp((l) => (l?.level === after ? null : l)), 4200);
+      fx({ kind: "level" }, "level");
+    }
+    return next;
+  };
+
+  /** "Kiếm xu nhanh": a round of words, opened over what the learner was doing and back to it after */
+  const openEarn = (need?: number) => {
+    const qs = makeEarnRound(pool, EARN_ROUND, rand);
+    if (!qs.length) return toast("Chưa có từ để đố. Học một bài để kiếm xu nhé!");
+    setEarnFirst(qs);
+    setDialog({ kind: "earn", back: dialog?.kind === "earn" ? dialog.back : dialog, need });
+    speak(qs[0].word);
+  };
+  const leaveEarn = () => setDialog(dialog?.kind === "earn" ? dialog.back : null);
+  /** for a shop row the learner cannot afford: how much is missing, and the way to earn it */
+  const earnFor = (cost: number, buyable = true) => (buyable && coins < cost ? { short: cost - coins, onEarn: () => openEarn(cost) } : {});
+
+  const pay = (cost: number) => {
+    if (progress.farmSpend(cost)) return true;
+    toast(`Chưa đủ xu: cần ${cost} xu, bạn có ${coins}. Học thêm một bài để kiếm xu nhé!`);
+    return false;
+  };
+
+  /* ---- actions */
+
+  const tapPlot = (i: number) => {
+    const p = farm.plots[i];
+    const stage = plotStage(p, clock());
+    if (stage === "empty") setDialog({ kind: "seed", plot: i });
+    if (stage === "growing" && !p.watered) startWater(i);
+    if (stage === "ready") {
+      const r = harvest(farm, i, clock());
+      if (!r) return;
+      fx({ kind: "harvest", at: { kind: "plot", i }, amount: r.qty, icon: r.item, xp: r.xp }, "pop");
+      change(() => r.farm);
+      tick("harvest");
+    }
+  };
+
+  /** picks a ripe tree of the orchard by hand, and says what was picked in English */
+  const tapTree = (i: number) => {
+    const r = pickTree(farm, i, clock());
+    if (!r) return;
+    fx({ kind: "harvest", at: { kind: "tree", i }, amount: r.qty, icon: r.item, xp: r.xp }, "pop");
+    change(() => r.farm);
+    tick("harvest");
+    speak(`${NUMBERS_EN[r.qty] ?? r.qty} ${r.qty === 1 ? ITEMS[r.item].en : ITEMS[r.item].plural}`);
+  };
+
+  const sow = (i: number, cropId: string) => {
+    const c = cropById(cropId)!;
+    if (!canPlant(farm, i, cropId) || !pay(c.seedCost)) return;
+    change((f) => plant(f, i, cropId, clock()));
+    fx({ kind: "plant", at: { kind: "plot", i } }, "plant");
+    tick("plant");
+    setDialog(null);
+  };
+
+  const startWater = (i: number, who: number | null = null) => {
+    if (!canWater(farm, i, clock())) return;
+    setWaterWho(who);
+    if (pool.length < 4) {
+      change((f) => water(f, i, clock()));
+      return;
+    }
+    const word = pool[Math.floor(rand() * pool.length)];
+    const others = shuffled(
+      pool.filter((x) => x.m !== word.m),
+      rand,
+    )
+      .slice(0, 3)
+      .map((x) => x.m);
+    setQuiz({ word, options: shuffled([word.m, ...others], rand), picked: null });
+    setDialog({ kind: "water", plot: i });
+  };
+
+  const answer = (option: string) => {
+    if (!quiz || quiz.picked || dialog?.kind !== "water") return;
+    const right = option === quiz.word.m;
+    setQuiz({ ...quiz, picked: option });
+    const i = dialog.plot;
+    change((f) => (right ? water(f, i, clock()) : waterMissed(f, i, clock())));
+    setAsks((a) => a.filter((x) => x.plot !== i));
+    if (right) {
+      play("right");
+      fx({ kind: "water", at: { kind: "plot", i } }, "water");
+      tick("water");
+    } else play("wrong");
+  };
+
+  const tapPen = (i: number) => {
+    const p = farm.pens[i];
+    const stage = penStage(p, clock());
+    if (stage === "empty") setDialog({ kind: "animal", pen: i });
+    if (stage === "hungry" && canFeed(farm, i, clock())) {
+      change((f) => feed(f, i, clock()));
+      fx({ kind: "feed", at: { kind: "pen", i } }, "plant");
+      tick("feed");
+    }
+    if (stage === "ready") {
+      const r = collect(farm, i, clock());
+      if (!r) return;
+      fx({ kind: "collect", at: { kind: "pen", i }, amount: 1, icon: r.item, xp: r.xp }, "pop");
+      change(() => r.farm);
+      tick("harvest");
+    }
+  };
+
+  const buyAnimal = (id: string, pen?: number) => {
+    const a = animalById(id)!;
+    const target = pen ?? farm.pens.findIndex((p) => !p.animal && !!p.water === !!a.water);
+    if (target < 0) return toast(a.water ? "Hết ao trống. Đào thêm ao ở mục Đất & chuồng." : "Hết chuồng trống. Mở thêm chuồng ở mục Đất & chuồng.");
+    if (!canBuyAnimal(farm, target, id) || !pay(a.cost)) return;
+    change((f) => placeAnimal(f, target, id));
+    fx({ kind: "buy", at: { kind: "pen", i: target } }, "buy");
+    toast(
+      a.water
+        ? `${a.emoji} Đã thả ${a.en} (${a.vi}) xuống ao! Nhớ cho ăn ${ITEMS[a.eats].vi}.`
+        : `${a.emoji} Chào mừng ${a.en} (${a.vi}) đến nông trại! Nhớ cho ăn ${ITEMS[a.eats].vi}.`,
+    );
+    setDialog(null);
+  };
+
+  /** the market stall: the shop, open on selling */
+  const openStall = () => {
+    setTab("sell");
+    setDialog({ kind: "shop" });
+  };
+  /** sells goods at the stall, no more than today's farm pay still allows, and says what went in English */
+  const sellItem = (item: string, n: number) => {
+    const room = farmCap - farmToday;
+    if (room <= 0) return;
+    const q = Math.min(n, Math.max(1, Math.floor(room / sellPrice(item))));
+    const r = sellGoods(farm, item, q);
+    if (!r) return;
+    change(() => r.farm);
+    const paid = progress.farmEarn(r.coins, "Bán nông sản ở nông trại");
+    fx({ kind: "deliver", at: { kind: "shop", i: 0 }, amount: paid || undefined, icon: "coin" }, "coin");
+    speak(`${NUMBERS_EN[r.qty] ?? r.qty} ${r.qty === 1 ? ITEMS[item].en : ITEMS[item].plural}`);
+    toast(`🏪 Đã bán ${r.qty} ${ITEMS[item].vi}: +${paid} xu`);
+  };
+
+  /** hands an order over; a fitting reply to its customer adds a little XP */
+  const sendOrder = (slot: number, talked = false) => {
+    if (!canDeliver(farm, slot)) return;
+    const r = deliver(farm, slot, clock());
+    if (!r) return;
+    change(() => (talked ? addTalkXp(r.farm) : r.farm));
+    const xp = r.xp + (talked ? TALK_XP.give : 0);
+    const paid = progress.farmEarn(r.coins);
+    fx({ kind: "deliver", at: { kind: "npc", i: slot }, amount: paid || undefined, icon: "coin", xp }, "coin");
+    tick("deliver");
+    toast(
+      paid === r.coins
+        ? `Đã giao hàng: +${paid} xu · +${xp} XP`
+        : paid > 0
+          ? `Đã giao hàng: +${paid} xu (chạm mức ${farmCap} xu hôm nay) · +${xp} XP`
+          : `Đã giao hàng: +${xp} XP. Hôm nay đã nhận đủ ${farmCap} xu từ nông trại${boosted ? ", mai nhận tiếp nhé." : `. Học đủ mục tiêu hôm nay để nâng lên ${farmCap * POINTS.studyBoost} xu.`}`,
+    );
+  };
+
+  /** walks up to an order's customer: they say what they want, and the learner picks a reply */
+  const startTalk = (slot: number) => {
+    const o = farm.slots[slot]?.order;
+    if (!o) return;
+    const text = orderText(o);
+    const canGive = canDeliver(farm, slot);
+    const give = pickOne(REPLY_GIVE);
+    const later = pickOne(REPLY_LATER);
+    const choices: Choice[] = shuffled(
+      [
+        canGive ? { ...give, ok: true, act: "give" as const } : { ...give, ok: false, act: null, why: WRONG_GIVE },
+        canGive ? { ...later, ok: false, act: null, why: WRONG_LATER } : { ...later, ok: true, act: "later" as const },
+        { ...pickOne(REPLY_WRONG), ok: false, act: null },
+      ],
+      rand,
+    );
+    const greeting = pickOne(GREETINGS);
+    setTalk({ slot, orderId: o.id, from: text.from, greeting, order: { en: text.en, vi: text.vi }, lines: o.lines, choices, tried: [], answer: null, done: false });
+    setDialog({ kind: "talk" });
+    speak(`${greeting.en} ${text.en}`);
+  };
+
+  const pickReply = (k: number) => {
+    if (!talk || talk.done || talk.tried.includes(k)) return;
+    const c = talk.choices[k];
+    const tried = [...talk.tried, k];
+    // the order may have gone meanwhile (handed over from the board)
+    const still = farm.slots[talk.slot]?.order?.id === talk.orderId;
+    let answer = pickOne(NPC_CONFUSED);
+    let done = false;
+    play(c.ok ? "right" : "wrong");
+    if (c.ok && still && c.act === "give") {
+      tick("talk");
+      sendOrder(talk.slot, true);
+      answer = pickOne(NPC_THANKS);
+      done = true;
+    } else if (c.ok && c.act === "later") {
+      const r = askToWait(farm, talk.slot);
+      if (r.xp) {
+        tick("talk");
+        change(() => r.farm);
+        toast(`Trả lời khéo: +${r.xp} XP`);
+      }
+      answer = pickOne(NPC_WAIT);
+      done = true;
+    }
+    setTalk({ ...talk, tried, answer, done });
+    speak(answer.en);
+  };
+
+  const buyLand = () => {
+    const price = nextPlotPrice(farm);
+    if (price === null || !pay(price)) return;
+    change(addPlots);
+    fx({ kind: "buy" }, "buy");
+    toast("Đã mở thêm 3 ô đất.");
+  };
+  const buyPens = () => {
+    const price = nextPenPrice(farm);
+    if (price === null || !pay(price)) return;
+    change(addPens);
+    fx({ kind: "buy" }, "buy");
+    toast("Đã dựng thêm 2 chuồng.");
+  };
+  const buyPonds = () => {
+    const price = nextPondPrice(farm);
+    if (price === null || !pay(price)) return;
+    change(addPonds);
+    fx({ kind: "buy" }, "buy");
+    toast("Đã đào thêm 2 ao cá. Thả cá giống vào ao để nuôi.");
+  };
+  /* ---- the village */
+
+  /**
+   * talks to a villager: a farm villager asks if there is something special to do (or says hello on moving in), an
+   * orchard villager says how the picking goes; then a way to send them to work, or home, is offered in English
+   */
+  const openVillager = (i: number, hello = false) => {
+    const who = VILLAGERS[i];
+    if (!who || (!isBuilt(farm, i) && !hello)) return;
+    const orchard = HOUSES[i].row === "orchard";
+    const ripe = Array.from({ length: TREE_COUNT }, (_, k) => treeStage(farm, k, clock())).includes("ready");
+    const home = jobOf(farm, i) === "rest";
+    const line = hello ? who.hello : home ? pickOne(VILLAGER_ASK.rest) : orchard ? PICKER_LINES[ripe ? "busy" : "wait"] : pickOne(VILLAGER_ASK.work);
+    // work and home, each said one way or another: the learner reads which is which
+    const options = shuffled(
+      jobsFor(i).map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
+      rand,
+    );
+    setVtalk({ i, line, options, picked: null });
+    setDialog({ kind: "villager" });
+    speak(line.en);
+  };
+  const pickJob = (k: number) => {
+    if (!vtalk) return;
+    const o = vtalk.options[k];
+    change((f) => setJob(f, vtalk.i, o.job));
+    setVtalk({ ...vtalk, picked: k });
+    play("right");
+    speak(JOB_LINES[o.job].reply.en);
+  };
+  const build = (i: number) => {
+    const h = houseOffer(farm, i);
+    if (!h || !h.open || !pay(h.price)) return;
+    change((f) => buildHouse(f, h.i));
+    fx({ kind: "buy", at: { kind: "house", i: h.i } }, "buy");
+    const name = VILLAGERS[h.i].name;
+    toast(h.row === "orchard" ? `🏡 Đã xây nhà vườn cho ${name}! ${name} sẽ hái quả chín trong vườn.` : `🏡 Đã xây nhà cho ${name}! ${name} sẽ tự làm mọi việc ở nông trại.`);
+    openVillager(h.i, true);
+  };
+  /** the villagers cannot buy seeds: the learner is told to earn some coins */
+  const seedBroke = outOfSeedMoney(farm, coins, now);
+  /** the oldest question still waiting: its villager asks the watering word */
+  const liveAsks = asks.filter((a) => canWater(farm, a.plot, now));
+  const answerAsk = () => {
+    const a = liveAsks[0];
+    if (a) startWater(a.plot, a.who);
+  };
+  /** what the map's villagers do: plan the next piece of work, and do it on arrival (the latest of these, made after
+   * each render and read through a ref, behind hooks that stay the same object) */
+  const villageRef = useRef<VillageHooks | null>(null);
+  useEffect(() => {
+    villageRef.current = {
+      plan: (i, taken, at) => {
+        const job = jobOf(farm, i);
+        if (!isBuilt(farm, i) || job === "rest") return null;
+        const spot = (w: Work) => {
+          if (w.kind === "pick") return Math.hypot(ORCHARD_TREES[w.tree].x - at.x, ORCHARD_TREES[w.tree].y - at.y);
+          const r = "plot" in w ? plotRect(w.plot) : penRect(farm.pens, w.pen);
+          return Math.hypot(r.x + r.w / 2 - at.x, r.y + r.h / 2 - at.y);
+        };
+        return nextWork(farm, job, clock(), { taken, coins, near: spot });
+      },
+      work: (i, w) => {
+        const at = clock();
+        if (w.kind === "water") {
+          // the word is the learner's to answer: the villager brings it, and goes on with other work
+          if (canWater(farm, w.plot, at) && !liveAsks.some((a) => a.plot === w.plot)) setAsks((a) => [...a.filter((x) => x.plot !== w.plot), { plot: w.plot, who: i }]);
+          return;
+        }
+        const r = doWork(farm, w, at, coins);
+        if (!r) return;
+        if (r.cost && !progress.farmSpend(r.cost)) return;
+        change((f) => doWork(f, w, at, Infinity)?.farm ?? f);
+        if (w.kind === "harvest") fx({ kind: "harvest", at: { kind: "plot", i: w.plot }, amount: r.qty, icon: r.item, xp: r.xp });
+        else if (w.kind === "plant") fx({ kind: "plant", at: { kind: "plot", i: w.plot } });
+        else if (w.kind === "pick") fx({ kind: "harvest", at: { kind: "tree", i: w.tree }, amount: r.qty, icon: r.item, xp: r.xp });
+        else if (w.kind === "collect") fx({ kind: "collect", at: { kind: "pen", i: w.pen }, amount: 1, icon: r.item, xp: r.xp });
+        else if (w.kind === "buy") {
+          const a = animalById(w.animal)!;
+          const name = VILLAGERS[i].name;
+          fx({ kind: "buy", at: { kind: "pen", i: w.pen } }, "buy");
+          toast(`${a.emoji} ${name} đã mua một con ${a.vi} (-${a.cost} xu): ${name} bought a ${a.en}.`);
+          speak(`${name} bought a ${a.en}.`);
+        }
+        else fx({ kind: "feed", at: { kind: "pen", i: w.pen } });
+      },
+    };
+  });
+  const villageHooks = useMemo<VillageHooks>(() => ({ plan: (...a) => villageRef.current?.plan(...a) ?? null, work: (...a) => villageRef.current?.work(...a) }), []);
+  const askPlots = liveAsks.map((a) => a.plot);
+
+  const buyDecor = (id: string) => {
+    const d = decorById(id)!;
+    if (!canBuyDecor(farm, id) || !pay(d.cost)) return;
+    change((f) => addDecor(f, id));
+    fx({ kind: "buy" }, "buy");
+    toast(`${d.emoji} Đã thêm ${d.vi} vào nông trại.`);
+  };
+
+  /** back from the Monster Wood: farm XP for the waves cleared, and a word on the coins */
+  const leaveWood = (r: BattleResult) => {
+    setPlace("farm");
+    setBack("wood");
+    if (r.waves > 0) change((f) => ({ ...f, xp: f.xp + r.waves * 2 }));
+    const short = r.picked > r.coins ? ` (hôm nay đã nhận đủ ${woodCap} xu từ rừng${boosted ? "" : `, học đủ mục tiêu để nâng lên ${woodCap * POINTS.studyBoost}`})` : "";
+    if (r.picked > 0 || r.waves > 0)
+      toast(`⚔️ Về từ Rừng Quái Vật: +${r.coins} xu${short} · qua ${r.waves} đợt${r.waves ? ` · +${r.waves * 2} XP` : ""}`);
+  };
+
+  /** back from the race track, with a word on a bet paid on the way out */
+  const leaveRace = (note?: string) => {
+    setPlace("farm");
+    setBack("race");
+    if (note) toast(note);
+  };
+  /** builds the race track by the road */
+  const buildRace = () => {
+    if (!canBuildTrack(farm) || !pay(RACE.price)) return;
+    change(buildTrack);
+    fx({ kind: "buy" }, "buy");
+    setDialog(null);
+    toast("🏁 Đã xây trường đua! Vào trong để đặt xu đoán con thú về nhất.");
+  };
+
+  /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
+  const landCatch = (fish: Fish, size?: number) => {
+    change((f) => landFish(f, fish, size));
+    const said = learn([`fish:${fish.id}`]);
+    if (said) toast(said);
+    tick("fish");
+  };
+  const catchFish = (fish: Fish) => {
+    landCatch(fish);
+    fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
+  };
+
+  /* ---- a trip to the jetty on the map: cast, wait, strike, then the word lands the fish */
+  const [trip, setTrip] = useState<FishTrip | null>(null);
+  const tripRef = useRef<FishTrip | null>(null);
+  const tripTimers = useRef<number[]>([]);
+  const tripId = useRef(0);
+  useEffect(() => () => tripTimers.current.forEach((k) => window.clearTimeout(k)), []);
+  const putTrip = (next: FishTrip | null) => {
+    tripRef.current = next;
+    setTrip(next);
+  };
+  const later = (ms: number, f: () => void) => {
+    tripTimers.current.push(window.setTimeout(f, ms));
+  };
+  /** whether the trip is still the one a timer was set for (and in the phase it expects) */
+  const still = (id: number, phase?: FishTrip["phase"]) => tripRef.current?.id === id && (!phase || tripRef.current.phase === phase);
+  const stopTrip = () => {
+    tripTimers.current.forEach((k) => window.clearTimeout(k));
+    tripTimers.current = [];
+    if (tripRef.current) putTrip(null);
+  };
+  const startCast = () => {
+    if (!makeCast(pool, rand)) return toast("Cần thêm từ để câu cá: học thêm vài từ trước nhé.");
+    stopTrip();
+    const id = ++tripId.current;
+    const t0 = performance.now();
+    const plan = planCast(rand, t0);
+    putTrip({ id, phase: "cast", since: t0, ...plan });
+    play("tap");
+    later(CAST_MS, () => {
+      if (!still(id, "cast")) return;
+      play("splash");
+      putTrip({ ...tripRef.current!, phase: "wait", since: performance.now() });
+    });
+    later(plan.biteAt - t0, () => {
+      if (!still(id, "wait")) return;
+      play("bite");
+      putTrip({ ...tripRef.current!, phase: "bite", since: performance.now() });
+    });
+    later(plan.biteAt - t0 + HOOK_MS, () => {
+      if (!still(id, "bite")) return;
+      putTrip({ ...tripRef.current!, phase: "lost", why: "slow", since: performance.now() });
+    });
+  };
+  /** the float went under and the player struck: the fish is on, and the word is said */
+  const strike = () => {
+    const tr = tripRef.current;
+    if (!tr || tr.phase !== "bite") return;
+    const c = makeCast(pool, rand);
+    if (!c) return stopTrip();
+    const t0 = performance.now();
+    putTrip({ ...tr, phase: "hooked", since: t0, cast: c, ends: t0 + FIGHT_MS });
+    play("pop");
+    speak(c.word);
+    later(FIGHT_MS, () => {
+      if (!still(tr.id, "hooked")) return;
+      play("wrong");
+      speak(c.word);
+      putTrip({ ...tripRef.current!, phase: "lost", why: "time", since: performance.now() });
+      fx({ kind: "miss", at: { kind: "lake", i: 0 } });
+    });
+  };
+  const pickWord = (o: string) => {
+    const tr = tripRef.current;
+    if (!tr || tr.phase !== "hooked" || !tr.cast) return;
+    const t0 = performance.now();
+    if (o.toLowerCase() === tr.cast.word.toLowerCase()) {
+      const fish = rollFish(rand);
+      const size = fishSize(fish, ((tr.ends ?? t0) - t0) / FIGHT_MS, rand);
+      const best = farm.fishBest[fish.id] ?? 0;
+      putTrip({ ...tr, phase: "reel", since: t0, fish, size, record: best > 0 && size > best, first: !farm.fish[fish.id] });
+      play("right");
+      landCatch(fish, size);
+      later(REEL_MS, () => {
+        fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
+        if (still(tr.id, "reel")) putTrip({ ...tripRef.current!, phase: "show", since: performance.now() });
+      });
+    } else {
+      play("wrong");
+      speak(tr.cast.word);
+      putTrip({ ...tr, phase: "lost", why: "wrong", picked: o, since: t0 });
+      fx({ kind: "miss", at: { kind: "lake", i: 0 } });
+    }
+  };
+
+  const claim = (i: number) => {
+    const r = claimQuest(farm, i, todayKey());
+    if (!r) return;
+    change(() => r.farm);
+    play("coin");
+    emitFx({ kind: "buy", xp: r.xp });
+  };
+  const chest = () => {
+    const r = openChest(farm, todayKey());
+    if (!r) return;
+    change(() => r.farm);
+    const paid = progress.farmEarn(r.points);
+    play("level");
+    emitFx({ kind: "level" });
+    toast(`🎁 Mở rương: ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP · 🔥 chuỗi ${r.streak} ngày!`);
+  };
+
+  /** what using a thing on the map does */
+  const act = (t: Target) => {
+    if (t.kind === "plot") tapPlot(t.i);
+    else if (t.kind === "pen") tapPen(t.i);
+    else if (t.kind === "shop") openStall();
+    else if (t.kind === "home") setDialog({ kind: "look" });
+    else if (t.kind === "board") setDialog({ kind: "orders" });
+    else if (t.kind === "npc") startTalk(t.i);
+    else if (t.kind === "villager") openVillager(t.i);
+    else if (t.kind === "house") {
+      if (isBuilt(farm, t.i)) openVillager(t.i);
+      else setDialog({ kind: "house", i: t.i });
+    }
+    else if (t.kind === "tree") tapTree(t.i);
+    else if (t.kind === "gate") {
+      stopTrip();
+      setPlace("wood");
+    } else if (t.kind === "track") {
+      stopTrip();
+      if (farm.track) setPlace("race");
+      else setDialog({ kind: "track" });
+    } else if (t.kind === "lake") {
+      // on the map: cast, or strike when the float goes under
+      const tr = tripRef.current;
+      if (!tr || tr.phase === "show" || tr.phase === "lost") startCast();
+      else if (tr.phase === "bite") strike();
+    }
+    else if (t.kind === "land" || t.kind === "pens" || t.kind === "ponds") {
+      setTab("land");
+      setDialog({ kind: "shop" });
+    }
+    else if (t.kind === "shelf") {
+      // a good on its shelf: hear its English name, in the form an order would count it
+      const item = ITEMS[SHELF_ITEMS[t.i]];
+      const n = farm.barn[item.id] ?? 0;
+      speak(n === 1 ? `one ${item.en}` : n > 1 ? `${n} ${item.plural}` : item.en);
+    }
+  };
+
+  /** what a thing on the map is, and what using it would do now */
+  const describe = (t: Target): TargetInfo => {
+    const at = clock();
+    if (t.kind === "plot") {
+      const p = farm.plots[t.i];
+      const stage = plotStage(p, at);
+      if (stage === "empty") return { title: "Ô đất trống", action: "Gieo hạt" };
+      const c = cropById(p.crop!)!;
+      if (stage === "ready") return { title: `${c.emoji} ${c.en} · ${c.vi}: đã chín`, action: "Thu hoạch" };
+      return { title: `${c.emoji} ${c.en} · ${c.vi}: còn ${timeLeft(p.readyAt - at)}${p.watered ? " (đã tưới)" : ""}`, action: p.watered ? null : "Tưới cây 💧" };
+    }
+    if (t.kind === "pen") {
+      const p = farm.pens[t.i];
+      const stage = penStage(p, at);
+      if (stage === "empty") return p.water ? { title: "Ao cá trống", action: "Thả cá giống" } : { title: "Chuồng trống", action: "Mua vật nuôi" };
+      const a = animalById(p.animal!)!;
+      const food = ITEMS[a.eats];
+      const product = ITEMS[a.gives];
+      if (stage === "hungry")
+        return (farm.barn[a.eats] ?? 0) > 0
+          ? { title: `${a.emoji} ${a.en} · ${a.vi}: đang đói`, action: `Cho ăn 1 ${food.emoji}` }
+          : { title: `${a.emoji} ${a.en} đang đói, cần ${food.emoji} ${food.vi}: hãy trồng thêm`, action: null };
+      if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} còn ${timeLeft(p.readyAt! - at)}`, action: null };
+      return p.water
+        ? { title: `${product.emoji} ${product.en} · ${product.vi}: cá đã lớn`, action: "Kéo lưới" }
+        : { title: `${product.emoji} ${product.en} · ${product.vi}: đã sẵn sàng`, action: `Thu ${product.vi}` };
+    }
+    if (t.kind === "board") return { title: `📋 Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} đơn đang chờ`, action: "Xem đơn hàng" };
+    if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Vào kho" };
+    if (t.kind === "door") return { title: "🚪 Cửa nhà kho", action: "Ra ngoài" };
+    if (t.kind === "npc") {
+      const o = farm.slots[t.i]?.order;
+      if (!o) return { title: "Khách đang đi", action: null };
+      return {
+        title: canDeliver(farm, t.i) ? `💬 ${orderText(o).from}: hàng đã đủ, giao luôn được` : `💬 ${orderText(o).from} đang chờ đơn hàng`,
+        action: "Nói chuyện",
+      };
+    }
+    if (t.kind === "shelf") {
+      const item = ITEMS[SHELF_ITEMS[t.i]];
+      const n = farm.barn[item.id] ?? 0;
+      // what the good is for: the animal that eats it and the orders that ask for it
+      const eater = ANIMALS.find((a) => a.eats === item.id);
+      const wanted = farm.slots.flatMap((s) => (s.order ? s.order.lines.filter((l) => l.item === item.id).map((l) => `${orderText(s.order!).from} cần ${l.qty}`) : []));
+      const uses = [eater ? `${eater.emoji} ${eater.vi} ăn món này` : null, ...wanted].filter(Boolean).join(" · ");
+      const name = `${item.emoji} ${n === 1 ? item.en : item.plural} · ${item.vi}`;
+      return {
+        title: `${name}: ${n > 0 ? `có ${n}` : "chưa có"}${uses ? `. ${uses}` : ""}`,
+        action: "🔊 Nghe",
+      };
+    }
+    if (t.kind === "tree") {
+      const fruit = fruitOfTree(t.i);
+      const stage = treeStage(farm, t.i, at);
+      const name = `${fruit.emoji} ${fruit.en} · ${fruit.vi}`;
+      if (stage === "locked") return { title: `${name}: ra quả từ cấp ${fruit.unlock}`, action: null };
+      if (stage === "growing") return { title: `${name}: quả còn xanh, chín sau ${timeLeft(farm.trees[t.i] - at)}`, action: null };
+      return { title: `${name}: quả đã chín`, action: `Hái ${fruit.yield} quả` };
+    }
+    if (t.kind === "villager" || (t.kind === "house" && isBuilt(farm, t.i))) {
+      const who = VILLAGERS[t.i];
+      const job = JOB_LINES[jobOf(farm, t.i)];
+      const ask = liveAsks.find((a) => a.who === t.i);
+      return { title: `${t.kind === "house" ? "🏡 Nhà của" : "🧑‍🌾"} ${who.name} · ${job.emoji} ${job.label}${ask ? " · đang chờ bạn trả lời một từ" : ""}`, action: "Nói chuyện" };
+    }
+    if (t.kind === "house") {
+      const h = houseOffer(farm, t.i);
+      if (!h) return { title: "🏡 Xóm đã đủ nhà", action: null };
+      const why = !h.open ? ` · cần cấp ${h.unlock}` : coins < h.price ? ` (còn thiếu ${h.price - coins} xu)` : "";
+      const what = h.row === "orchard" ? `nhà vườn: ${VILLAGERS[h.i].name} sẽ dọn đến hái quả` : `nhà dân: ${VILLAGERS[h.i].name} sẽ dọn đến giúp việc`;
+      return { title: `🪧 Đất xây ${what} · ${h.price} xu${why}`, action: "Xem nhà" };
+    }
+    if (t.kind === "shop") return { title: "🏪 Sạp chợ: bán nông sản, mua vật nuôi, đất và đồ trang trí", action: "Vào sạp" };
+    if (t.kind === "track") {
+      if (farm.track) return { title: "🏁 Trường đua thú: đặt xu đoán con về nhất, mỗi ván từ 20 giây", action: "Vào trường đua" };
+      const why = lp.level < RACE.unlock ? ` · cần cấp ${RACE.unlock}` : coins < RACE.price ? ` (còn thiếu ${RACE.price - coins} xu)` : "";
+      return { title: `🪧 Đất xây trường đua thú · ${RACE.price} xu${why}`, action: "Xem" };
+    }
+    if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
+    if (t.kind === "lake") {
+      const p = trip?.phase;
+      if (p === "cast" || p === "wait") return { title: "🎣 Chờ cá cắn câu… để mắt tới cái phao (đi chỗ khác là thu cần)", action: null };
+      if (p === "bite") return { title: "❗ Phao chìm rồi! Giật cần ngay!", action: "Giật cần!" };
+      if (p === "hooked") return { title: "🐟 Cá đang giãy: nghe và chọn đúng từ", action: null };
+      if (p === "reel") return { title: "🎉 Kéo lên nào…", action: null };
+      if (p === "show" && trip?.fish) return { title: `🎉 Câu được ${trip.fish.en} · ${trip.fish.vi} · ${trip.size} cm`, action: "Thả câu tiếp" };
+      if (p === "lost") return { title: "💨 Cá sổng mất rồi", action: "Thả câu lại" };
+      return { title: "🎣 Cầu câu cá: thả câu, chờ phao chìm thì giật cần, rồi nghe từ để kéo cá lên", action: "Thả câu" };
+    }
+    if (t.kind === "land") {
+      const price = nextPlotPrice(farm) ?? 0;
+      return { title: `🪧 Đất đang bán: 3 ô đất · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem đất" };
+    }
+    if (t.kind === "pens") {
+      const price = nextPenPrice(farm) ?? 0;
+      return { title: `🪧 Chỗ dựng chuồng: 2 chuồng · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem chuồng" };
+    }
+    if (t.kind === "ponds") {
+      const price = nextPondPrice(farm) ?? 0;
+      return { title: `🪧 Chỗ đào ao: 2 ao nuôi cá · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem ao" };
+    }
+    return { title: "🏠 Nhà của bạn", action: "Thay đồ" };
+  };
+
+  if (!ready) return <div className="clay h-[32rem] animate-pulse bg-card" aria-hidden />;
+
+  const orderList = (
+    <ul className="mt-4 space-y-3">
+      {farm.slots.map((s, i) => (
+        <OrderCard
+          key={s.order?.id ?? `empty-${i}`}
+          slot={s}
+          now={now}
+          barn={farm.barn}
+          onDeliver={() => sendOrder(i)}
+          onDiscard={() => change((f) => discardOrder(f, i, clock()))}
+        />
+      ))}
+    </ul>
+  );
+
+  const hint = nextStep(farm, now, coins);
+  const house = nextHouse(farm, "street");
+  const grove = nextHouse(farm, "orchard");
+  const building = dialog?.kind === "house" ? houseOffer(farm, dialog.i) : null;
+  const q = farm.quests?.day === today ? farm.quests : null;
+  const hud = (
+    <FarmHud
+      level={lp.level}
+      into={lp.into}
+      need={lp.need}
+      coins={coins}
+      bump={coins}
+      farmToday={farmToday}
+      cap={farmCap}
+      onEarn={() => openEarn()}
+      quests={{
+        done: q ? q.list.filter((x) => x.n >= x.goal).length : 0,
+        total: q ? q.list.length : 3,
+        claimable: q ? q.list.filter((x) => x.n >= x.goal && !x.claimed).length + (chestReady(farm, today) ? 1 : 0) : 0,
+      }}
+      onQuests={() => setDialog({ kind: "quests" })}
+      words={`${Object.keys(farm.words).length}/${NOTEBOOK.length}`}
+      onNotebook={() => setDialog({ kind: "notebook" })}
+      onShop={() => setDialog({ kind: "shop" })}
+      onLook={() => setDialog({ kind: "look" })}
+      soundOn={soundOn}
+      onSound={() => setMuted(soundOn)}
+      full={full}
+      onFull={mode === "world" ? toggleFull : undefined}
+    />
+  );
+  const toastList = toasts.map((t) => (
+    <p key={t.id} className="card-in max-w-md rounded-2xl border-2 border-ink bg-card px-4 py-2 text-center text-sm font-semibold shadow-[0_3px_0_0_var(--color-ink)] sm:text-base">
+      {t.text}
+    </p>
+  ));
+  const barnItems = Object.entries(farm.barn).filter(([, n]) => n > 0);
+  const emptyPen = farm.pens.findIndex((p) => !p.animal && !p.water);
+  const emptyPond = farm.pens.findIndex((p) => !p.animal && p.water);
+  const choosingFish = dialog?.kind === "animal" && !!farm.pens[dialog.pen]?.water;
+  const fresh = farm.xp === 0 && barnItems.length === 0 && farm.plots.every((p) => !p.crop);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-baseline gap-3">
+          <h1 className="font-display text-xl font-extrabold leading-tight sm:text-3xl">Nông trại Từ Vựng</h1>
+          <p className="hidden text-sm text-ink-soft md:block">Học để kiếm xu, trồng trọt, câu cá và giao đơn hàng tiếng Anh.</p>
+        </div>
+        <div role="group" aria-label="Cách hiển thị" className="flex shrink-0 rounded-full border-2 border-ink bg-card p-1">
+          <button type="button" aria-pressed={mode === "world"} aria-label="Bản đồ 2D" onClick={() => setMode("world")} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
+            <MapIcon className="size-4" aria-hidden /> <span className="hidden sm:inline">Bản đồ 2D</span>
+          </button>
+          <button type="button" aria-pressed={mode === "grid"} aria-label="Dạng ô" onClick={() => {
+            stopTrip();
+            setMode("grid");
+          }} className="flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-semibold aria-pressed:bg-sun sm:px-3">
+            <LayoutGrid className="size-4" aria-hidden /> <span className="hidden sm:inline">Dạng ô</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
+        <div className="min-w-0 space-y-5">
+          {mode === "world" && (
+            <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
+              {place === "race" ? (
+                <RaceHall
+                  full={full}
+                  onFull={toggleFull}
+                  coins={coins}
+                  net={raceToday.paid - raceToday.staked}
+                  winCap={raceCap}
+                  boosted={boosted}
+                  onBet={(n) => progress.raceBet(n)}
+                  onPay={(n) => progress.racePay(n)}
+                  onLeave={leaveRace}
+                />
+              ) : place === "wood" ? (
+                <BattleWorld look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
+              ) : (
+              <FarmWorld
+                back={back}
+                village={villageHooks}
+                asks={askPlots}
+                full={full}
+                farm={farm}
+                now={now}
+                onAct={act}
+                describe={describe}
+                hint={hint}
+                hud={hud}
+                toasts={toastList}
+                fishing={trip}
+                onFishStop={stopTrip}
+                overlay={
+                  trip ? (
+                    <FishCard trip={trip} kinds={Object.keys(farm.fish).length} onPick={pickWord} onAgain={startCast} onClose={stopTrip} />
+                  ) : (
+                    dialog === null &&
+                    (liveAsks.length > 0 || seedBroke) && (
+                      <div className="flex flex-col items-center gap-2">
+                        {liveAsks.length > 0 && <AskChip who={liveAsks[0].who} count={liveAsks.length} onAnswer={answerAsk} />}
+                        {seedBroke && <SeedMoneyChip onEarn={() => openEarn()} onSell={Object.values(farm.barn).some((n) => n > 0) ? openStall : undefined} />}
+                      </div>
+                    )
+                  )
+                }
+                onNear={(t) => {
+                  const said = t && learn([`place:${t.kind}`]);
+                  if (said) toast(said);
+                }}
+              />
+              )}
+            </div>
+          )}
+          {mode === "grid" && (
+            <>
+            {hud}
+            {farm.decor.length > 0 && (
+              <ul className="flex flex-wrap gap-2" aria-label="Đồ trang trí">
+                {farm.decor.map((id) => {
+                  const d = decorById(id)!;
+                  return (
+                    <li key={id} title={`${d.en} · ${d.vi}`} className="grid size-12 place-items-center rounded-2xl border-2 border-ink bg-card/80 text-2xl">
+                      <span aria-hidden>{d.emoji}</span>
+                      <span className="sr-only">{d.vi}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            </>
+          )}
+          {mode === "grid" && (
+          <>
+          <section aria-labelledby="farm-field" className="rounded-[1.5rem] border-[2.5px] border-ink bg-[#bfe39a] p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="farm-field" className="font-display text-2xl font-bold">🌾 Cánh đồng</h2>
+              <p className="text-sm font-semibold">Bấm 💧 để tưới: đúng một từ, cây chín sớm hơn {Math.round(WATER_SPEEDUP * 100)}%</p>
+            </div>
+            {fresh && (
+              <p className="mt-3 rounded-2xl border-2 border-ink bg-sun px-4 py-2.5 font-semibold">👋 Bắt đầu: bấm một ô đất và gieo <span lang="en">wheat</span> (lúa mì): 1 xu, chín sau 2 phút. Rồi xem đơn hàng bên cạnh cần gì.</p>
+            )}
+            <ul className="mt-4 grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6">
+              {farm.plots.map((p, i) => (
+                <li key={i}>
+                  <PlotTile plot={p} now={now} onTap={() => tapPlot(i)} onWater={() => startWater(i)} />
+                </li>
+              ))}
+            </ul>
+            {nextPlotPrice(farm) !== null && (
+              <button type="button" onClick={buyLand} className="mt-4 min-h-11 w-full rounded-2xl border-2 border-dashed border-ink bg-card/60 font-semibold hover:bg-card">
+                + Mở thêm 3 ô đất · {nextPlotPrice(farm)} xu
+              </button>
+            )}
+          </section>
+
+          <section aria-labelledby="farm-pens" className="rounded-[1.5rem] border-[2.5px] border-ink bg-[#f4e7c9] p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="farm-pens" className="font-display text-2xl font-bold">🐾 Chuồng trại và ao cá</h2>
+              <p className="text-sm font-semibold">Cho ăn bằng nông sản, rồi thu sản phẩm</p>
+            </div>
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+              {farm.pens.map((p, i) => (
+                <li key={i}>
+                  <PenTile pen={p} now={now} barn={farm.barn} onTap={() => tapPen(i)} />
+                </li>
+              ))}
+            </ul>
+            {nextPenPrice(farm) !== null && (
+              <button type="button" onClick={buyPens} className="mt-4 min-h-11 w-full rounded-2xl border-2 border-dashed border-ink bg-card/60 font-semibold hover:bg-card">
+                + Dựng thêm 2 chuồng · {nextPenPrice(farm)} xu
+              </button>
+            )}
+            {nextPondPrice(farm) !== null && (
+              <button type="button" onClick={buyPonds} className="mt-2 min-h-11 w-full rounded-2xl border-2 border-dashed border-ink bg-[#cdeaf8]/70 font-semibold hover:bg-[#cdeaf8]">
+                + Đào thêm 2 ao nuôi cá · {nextPondPrice(farm)} xu
+              </button>
+            )}
+          </section>
+
+          <section aria-labelledby="farm-lake" className="flex flex-wrap items-center gap-4 rounded-[1.5rem] border-[2.5px] border-ink bg-[#bfe3f7] p-4 sm:p-5">
+            <div className="min-w-0 flex-1 basis-56">
+              <h2 id="farm-lake" className="font-display text-2xl font-bold">🎣 Hồ câu</h2>
+              <p className="text-sm font-semibold">Nghe từ tiếng Anh rồi chọn đúng chữ để câu cá. Đã có {Object.keys(farm.fish).length}/10 loài.</p>
+            </div>
+            <button type="button" onClick={() => setDialog({ kind: "fish" })} className="btn btn-primary">
+              Câu cá
+            </button>
+          </section>
+          </>
+          )}
+        </div>
+
+        <div tabIndex={mode === "world" ? 0 : undefined} role={mode === "world" ? "region" : undefined} aria-label={mode === "world" ? "Đơn hàng và nhật ký nông trại" : undefined} className={`space-y-5 outline-offset-2 ${mode === "world" ? "lg:h-[calc(100dvh-10.5rem)] lg:max-h-[56rem] lg:min-h-[26rem] lg:overflow-y-auto lg:pr-1" : ""}`}>
+          <section aria-labelledby="farm-orders" className="rounded-[1.5rem] border-[2.5px] border-ink bg-sun-soft p-4 sm:p-5">
+            <h2 id="farm-orders" className="font-display text-2xl font-bold">📋 Đơn hàng</h2>
+            <p className="mt-1 text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
+            {orderList}
+          </section>
+
+          <section aria-labelledby="farm-barn" className="clay p-4 sm:p-5">
+            <h2 id="farm-barn" className="flex items-center gap-2 font-display text-2xl font-bold">
+              <Warehouse className="size-6" aria-hidden /> Kho
+            </h2>
+            {barnItems.length ? (
+              <ul className="mt-3 grid grid-cols-2 gap-2">
+                {barnItems.map(([id, n]) => (
+                  <li key={id} className="flex items-center gap-2 rounded-xl border-2 border-ink bg-card px-2.5 py-1.5">
+                    <span className="text-xl" aria-hidden>{ITEMS[id].emoji}</span>
+                    <span className="min-w-0 flex-1 text-sm">
+                      <span className="block font-bold" lang="en">{ITEMS[id].plural}</span>
+                      <span className="block text-ink-soft">{ITEMS[id].vi}</span>
+                    </span>
+                    <span className="font-display text-lg font-extrabold tabular-nums">{n}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-ink-soft">Kho đang trống. Gieo hạt rồi thu hoạch để có hàng.</p>
+            )}
+          </section>
+        </div>
+      </div>
+
+      <details className="clay-soft group">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+          Cách chơi và kiếm xu
+          <span aria-hidden className="text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <div className="space-y-2 px-5 pb-5">
+          <p>
+            <strong>Xu đến từ việc học:</strong> học xong bài, ôn từ vựng, chơi các trò khác đều được xu (xem{" "}
+            <Link href="/doi-qua" className="font-semibold underline underline-offset-4">cách tích xu</Link>). Lần đầu vào nông trại được tặng {WELCOME_POINTS} xu.
+          </p>
+          <p><strong>Trồng trọt:</strong> bấm ô đất để gieo hạt, cây lớn theo thời gian thật. Bấm 💧 và chọn đúng nghĩa của từ để cây chín sớm hơn.</p>
+          <p><strong>Chăn nuôi:</strong> mua vật nuôi, cho ăn bằng nông sản (gà ăn lúa mì, cừu ăn cà rốt, bò ăn ngô, ong ăn hướng dương), rồi thu sản phẩm.</p>
+          <p>
+            <strong>Ao nuôi cá:</strong> đào ao dưới dãy chuồng, thả cá giống (cá rô phi ăn lúa mì, cá hồi ăn ngô, tôm hùm ăn cá rô phi), cho ăn rồi kéo lưới. Để ý tiếng Anh: nhiều loài cá
+            số nhiều không đổi (one salmon, three salmon), còn tôm hùm thì có -s (three lobsters).
+          </p>
+          <p>
+            <strong>Đơn hàng và sạp chợ:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Hàng nào không có khách đặt thì mang ra sạp chợ bán
+            với nửa giá trị. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại (đơn hàng và bán hàng cộng chung) và {POINTS.woodDailyCap} xu từ Rừng Quái Vật; ngày nào học đủ mục tiêu thì cả hai mức nhân đôi, để chơi là phần thưởng của việc học chứ không thay nó.
+          </p>
+          <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
+          <p>
+            <strong>Trường đua thú:</strong> từ cấp {RACE.unlock}, xây trường đua ({RACE.price} xu) trên lô đất bên đường, giữa nông trại và cổng rừng. Mỗi ván sáu con thú chạy trong
+            {" "}{RACE.durations[0]} giây (hoặc lâu hơn nếu bạn chọn); đặt {RACE.minStake}–{RACE.maxStake} xu vào con bạn đoán về nhất, thắng thì nhận lại xu cược nhân tỉ lệ. Trả lời
+            đúng câu hỏi may mắn (một cụm từ tiếng Anh) thì ván đó trả thêm 10%. Tỉ lệ đã trừ phần của nhà cái nên về lâu dài cược sẽ hụt một chút; mỗi ngày thắng tối đa {RACE.winCap} xu
+            (học đủ mục tiêu thì gấp đôi) và thua tối đa {RACE.lossCap} xu.
+          </p>
+          <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
+          <p>
+            <strong>Nhà dân:</strong> từ cấp {HOUSES[0].unlock}, xây nhà trên các lô đất bên đường phía tây. Mỗi nhà có một người dân dọn đến và tự làm mọi việc: thu hoạch, gieo đủ
+            loại cây (ưu tiên thứ đơn hàng và vật nuôi đang cần; hạt trả bằng xu của bạn), cho vật nuôi ăn, thu sản phẩm, và mua thêm vật nuôi cho chuồng trống khi còn dư xu (luôn chừa
+            {VILLAGE_SPARE} xu mua hạt). Hết xu mua hạt thì có thông báo để bạn đi kiếm xu. Muốn ai nghỉ hay đi làm lại, đến nói chuyện và chọn câu tiếng Anh. Khi cây cần tưới, người
+            dân mang câu hỏi từ vựng về để bạn trả lời.
+          </p>
+          <p>
+            <strong>Vườn cây ăn quả:</strong> phía tây nông trại, mỗi hàng một loại: táo, cam (cấp 3), chanh vàng (cấp 4), đào (cấp 6). Quả chín thì đến gần cây bấm E để hái. Xây nhà vườn
+            ở cuối vườn (từ cấp {HOUSES[3].unlock}) thì người dân ở đó tự đi hái. Quả vào nhà kho và khách sẽ đặt mua. Người dân chỉ làm việc khi bạn đang mở bản đồ nông trại.
+          </p>
+          <p><strong>Nhiệm vụ hằng ngày:</strong> mỗi ngày 3 việc, luôn có một việc luyện tiếng Anh. Xong cả 3 thì mở rương và giữ chuỗi ngày.</p>
+          <p><strong>Lên cấp:</strong> thu hoạch, thu sản phẩm, giao đơn, câu cá và nhiệm vụ đều cho XP. Cấp cao mở khóa cây, con và đồ trang trí mới. Đất và chuồng chưa mua có biển giá ngay trên bản đồ.</p>
+        </div>
+      </details>
+
+      {/* seed packets for an empty plot */}
+      <Modal open={dialog?.kind === "seed"} onClose={() => setDialog(null)} title="Chọn hạt giống">
+        <ul className="space-y-2">
+          {CROPS.map((c) => (
+            <ShopRow
+              key={c.id}
+              emoji={c.emoji}
+              en={c.en}
+              vi={c.vi}
+              detail={`Chín sau ${timeLeft(c.growMinutes * 60_000)} · thu ${c.yield} ${ITEMS[c.item].vi}`}
+              cost={c.seedCost}
+              locked={c.unlock > lp.level ? c.unlock : undefined}
+              disabled={coins < c.seedCost}
+              {...earnFor(c.seedCost)}
+              action="Gieo"
+              onBuy={() => dialog?.kind === "seed" && sow(dialog.plot, c.id)}
+            />
+          ))}
+        </ul>
+      </Modal>
+
+      {/* an animal for an empty pen */}
+      <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "Chọn cá giống" : "Chọn vật nuôi"}>
+        <ul className="space-y-2">
+          {ANIMALS.filter((a) => !!a.water === choosingFish).map((a) => (
+            <ShopRow
+              key={a.id}
+              emoji={a.emoji}
+              en={a.en}
+              vi={a.vi}
+              detail={`Ăn ${ITEMS[a.eats].emoji} ${ITEMS[a.eats].vi} · cho ${ITEMS[a.gives].emoji} ${ITEMS[a.gives].vi} sau ${timeLeft(a.produceMinutes * 60_000)}`}
+              cost={a.cost}
+              locked={a.unlock > lp.level ? a.unlock : undefined}
+              disabled={coins < a.cost}
+              {...earnFor(a.cost)}
+              action="Mua"
+              onBuy={() => dialog?.kind === "animal" && buyAnimal(a.id, dialog.pen)}
+            />
+          ))}
+        </ul>
+      </Modal>
+
+      {/* the watering question */}
+      <Modal
+        open={dialog?.kind === "water"}
+        onClose={() => {
+          setDialog(null);
+          setQuiz(null);
+        }}
+        title="💧 Tưới cây"
+      >
+        {quiz && (
+          <div>
+            {waterWho !== null && VILLAGERS[waterWho] && (
+              <div className="mb-3 rounded-xl border-2 border-ink bg-card p-3">
+                <div className="flex items-start gap-2">
+                  <p className="min-w-0 flex-1 font-semibold">
+                    {VILLAGERS[waterWho].name}: <span lang="en">{VILLAGER_WATER_ASK.en}</span>
+                  </p>
+                  <SayButton text={VILLAGER_WATER_ASK.en} />
+                </div>
+                <p className="mt-1 text-sm text-ink-soft">{VILLAGER_WATER_ASK.vi}</p>
+              </div>
+            )}
+            <p className="text-ink-soft">Chọn đúng nghĩa của từ để cây chín sớm hơn {Math.round(WATER_SPEEDUP * 100)}%.</p>
+            <div className="mt-4 flex items-center justify-center gap-3 rounded-2xl border-2 border-ink bg-sky p-5">
+              <p lang="en" className="font-display text-3xl font-extrabold">{quiz.word.w}</p>
+              <SayButton text={quiz.word.w} />
+            </div>
+            <ul className="mt-4 grid gap-2">
+              {quiz.options.map((o) => {
+                const isRight = o === quiz.word.m;
+                const tone = quiz.picked ? (isRight ? "bg-leaf-soft border-leaf" : o === quiz.picked ? "bg-tangerine-soft border-tangerine-deep" : "opacity-60") : "hover:bg-sun-soft";
+                return (
+                  <li key={o}>
+                    <button type="button" onClick={() => answer(o)} disabled={!!quiz.picked} className={`min-h-12 w-full rounded-xl border-2 border-ink bg-card px-4 py-2 text-left font-semibold ${tone}`}>
+                      {o}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <div role="status" aria-live="polite" className="mt-4">
+              {quiz.picked && (
+                <p className="font-semibold">
+                  {quiz.picked === quiz.word.m ? "✅ Chính xác! Cây đã được tưới và sẽ chín sớm hơn." : `Chưa đúng: “${quiz.word.w}” nghĩa là “${quiz.word.m}”. Cây vẫn lớn bình thường.`}
+                </p>
+              )}
+            </div>
+            {quiz.picked && (
+              <button
+                type="button"
+                className="btn btn-primary mt-4 w-full"
+                onClick={() => {
+                  setDialog(null);
+                  setQuiz(null);
+                }}
+              >
+                Xong
+              </button>
+            )}
+          </div>
+        )}
+      </Modal>
+
+      {/* the next house in the village */}
+      <Modal open={dialog?.kind === "house"} onClose={() => setDialog(null)} title={building?.row === "orchard" ? "🏡 Xây nhà vườn" : "🏡 Xây nhà dân"}>
+        {building ? (
+          <BuildPanel i={building.i} level={lp.level} coins={coins} onBuild={() => build(building.i)} onEarn={() => openEarn(building.price)} />
+        ) : (
+          <p>Đã xây hết nhà ở đây.</p>
+        )}
+      </Modal>
+
+      {/* the race track's lot */}
+      <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Xây trường đua thú">
+        <div className="space-y-4">
+          <p className="text-ink-soft">
+            Một trường đua nhỏ bên đường: sáu con thú chạy mỗi ván {RACE.durations[0]} giây trở lên, bạn đặt xu vào con đoán sẽ về nhất. Bình luận viên đọc cuộc đua bằng
+            tiếng Anh, và trước mỗi ván có một câu hỏi may mắn về cụm từ tiếng Anh dùng được cả ở chỗ làm.
+          </p>
+          <p className="rounded-2xl border-2 border-ink bg-[#86cf62] p-3 text-center text-3xl" aria-hidden>
+            🐇 🐕 🐐 🐖 🦆 🐢
+          </p>
+          {lp.level < RACE.unlock ? (
+            <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">🔒 Cần nông trại cấp {RACE.unlock} để xây trường đua (bạn đang cấp {lp.level}).</p>
+          ) : (
+            coins < RACE.price && (
+              <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">
+                Còn thiếu {RACE.price - coins} xu.{" "}
+                <button type="button" onClick={() => openEarn(RACE.price)} className="underline underline-offset-4">
+                  Kiếm xu nhanh
+                </button>
+              </p>
+            )
+          )}
+          <button type="button" disabled={!canBuildTrack(farm) || coins < RACE.price} onClick={buildRace} className="btn btn-primary w-full disabled:opacity-60">
+            🏁 Xây trường đua · {RACE.price} xu
+          </button>
+        </div>
+      </Modal>
+
+      {/* telling a villager their job */}
+      <Modal open={dialog?.kind === "villager"} onClose={() => setDialog(null)} title={vtalk ? `🧑‍🌾 ${VILLAGERS[vtalk.i].name}` : "Người dân"}>
+        {vtalk && <VillagerPanel key={`${vtalk.i}-${vtalk.line.en}`} talk={vtalk} job={jobOf(farm, vtalk.i)} onPick={pickJob} onClose={() => setDialog(null)} />}
+      </Modal>
+
+      {/* "Kiếm xu nhanh" */}
+      <Modal open={dialog?.kind === "earn"} onClose={leaveEarn} title="🪙 Kiếm xu nhanh">
+        {dialog?.kind === "earn" && (
+          <EarnPanel
+            key={earnFirst.map((q) => q.word).join("|")}
+            first={earnFirst}
+            pool={pool}
+            coins={coins}
+            need={dialog.need}
+            gameLeft={gameLeft}
+            cap={POINTS.gameDailyCap}
+            onRight={() => progress.gameEarn(EARN_PER_RIGHT)}
+            onBack={leaveEarn}
+            backLabel={
+              dialog.back?.kind === "seed" ? "Quay lại chọn hạt" : dialog.back?.kind === "animal" ? "Quay lại chọn vật nuôi" : dialog.back?.kind === "shop" ? "Quay lại cửa hàng" : "Xong"
+            }
+          />
+        )}
+      </Modal>
+
+      {/* a customer, in person */}
+      <Modal open={dialog?.kind === "talk"} onClose={() => setDialog(null)} title={talk ? `💬 ${talk.from}` : "Khách hàng"}>
+        {talk && <TalkPanel key={`${talk.orderId}-${talk.greeting.en}`} talk={talk} barn={farm.barn} onPick={pickReply} onClose={() => setDialog(null)} />}
+      </Modal>
+
+      {/* the day's tasks */}
+      <Modal open={dialog?.kind === "quests"} onClose={() => setDialog(null)} title="📜 Nhiệm vụ hôm nay">
+        {q && <QuestPanel quests={q} streak={liveStreak(farm, today)} chestReady={chestReady(farm, today)} onClaim={claim} onChest={chest} />}
+      </Modal>
+
+      {/* fishing at the lake */}
+      <Modal open={dialog?.kind === "fish"} onClose={() => setDialog(null)} title="🎣 Câu cá bằng tai">
+        <FishingPanel pool={pool} caught={farm.fish} best={farm.fishBest} onCatch={catchFish} onMiss={() => fx({ kind: "miss", at: { kind: "lake", i: 0 } })} />
+      </Modal>
+
+      {/* the notebook */}
+      <Modal open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Sổ tay từ vựng">
+        <NotebookPanel words={farm.words} />
+      </Modal>
+
+      {/* the order board, read where it stands */}
+      <Modal open={dialog?.kind === "orders"} onClose={() => setDialog(null)} title="📋 Bảng đơn hàng">
+        <p className="text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
+        {orderList}
+      </Modal>
+
+      {/* the farmer's clothes */}
+      <Modal open={dialog?.kind === "look"} onClose={() => setDialog(null)} title="Thay đồ cho nhân vật">
+        <div className="space-y-4">
+          <div className="grid place-items-center rounded-2xl border-2 border-ink bg-[#86cf62] py-3">
+            <FarmerPreview look={farm.look} />
+          </div>
+          {LOOK_PARTS.map(([part, name]) => (
+            <fieldset key={part}>
+              <legend className="font-display text-lg font-bold">{name}</legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {LOOK_OPTIONS[part].map(([label, color], k) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={farm.look[part] === k}
+                    aria-label={`${name}: ${label}`}
+                    title={label}
+                    onClick={() => updateFarm((f) => ({ ...f, look: { ...f.look, [part]: k } }))}
+                    className="grid size-11 place-items-center rounded-full border-2 border-ink aria-pressed:ring-4 aria-pressed:ring-sun"
+                    style={{ background: color }}
+                  >
+                    {farm.look[part] === k && <span className="size-2.5 rounded-full border-2 border-ink bg-card" aria-hidden />}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <p className="text-sm text-ink-soft">Đồ mới được lưu ngay. Nhân vật trên bản đồ đổi theo.</p>
+        </div>
+      </Modal>
+
+      {/* the shop */}
+      <Modal open={dialog?.kind === "shop"} onClose={() => setDialog(null)} title="Cửa hàng nông trại">
+        <p className="flex items-center gap-2 font-semibold">
+          <Coins className="size-5 text-tangerine-deep" aria-hidden /> Bạn có {coins.toLocaleString("vi-VN")} xu
+        </p>
+        <div role="tablist" aria-label="Loại hàng" className="mt-3 flex flex-wrap gap-2">
+          {(
+            [
+              ["sell", "Bán nông sản"],
+              ["animals", "Vật nuôi"],
+              ["land", "Đất & chuồng"],
+              ["decor", "Trang trí"],
+            ] as [ShopTab, string][]
+          ).map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className="min-h-10 rounded-full border-2 border-ink px-4 font-semibold aria-selected:bg-sun"
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div role="tabpanel" className="mt-4">
+          {tab === "sell" && <SellPanel barn={farm.barn} wanted={wantedGoods(farm)} room={farmCap - farmToday} cap={farmCap} onSell={sellItem} />}
+          {tab === "animals" && (
+            <>
+              {emptyPen < 0 && <p className="mb-2 text-sm font-semibold text-ink-soft">Hết chuồng trống: dựng thêm chuồng ở mục Đất & chuồng.</p>}
+              <ul className="space-y-2">
+                {ANIMALS.filter((a) => !a.water).map((a) => (
+                  <ShopRow
+                    key={a.id}
+                    emoji={a.emoji}
+                    en={a.en}
+                    vi={a.vi}
+                    detail={`Ăn ${ITEMS[a.eats].vi} · cho ${ITEMS[a.gives].vi}`}
+                    cost={a.cost}
+                    locked={a.unlock > lp.level ? a.unlock : undefined}
+                    disabled={coins < a.cost || emptyPen < 0}
+                    {...earnFor(a.cost, emptyPen >= 0)}
+                    action="Mua"
+                    onBuy={() => buyAnimal(a.id)}
+                  />
+                ))}
+              </ul>
+              <h3 className="mb-2 mt-4 font-display text-lg font-bold">🐟 Cá giống cho ao</h3>
+              {emptyPond < 0 && (
+                <p className="mb-2 text-sm font-semibold text-ink-soft">{pondCount(farm) ? "Hết ao trống: đào thêm ao ở mục Đất & chuồng." : "Chưa có ao: đào ao nuôi cá ở mục Đất & chuồng."}</p>
+              )}
+              <ul className="space-y-2">
+                {ANIMALS.filter((a) => a.water).map((a) => (
+                  <ShopRow
+                    key={a.id}
+                    emoji={a.emoji}
+                    en={a.en}
+                    vi={a.vi}
+                    detail={`Ăn ${ITEMS[a.eats].vi} · mỗi bữa cho thêm 1 ${ITEMS[a.gives].vi}`}
+                    cost={a.cost}
+                    locked={a.unlock > lp.level ? a.unlock : undefined}
+                    disabled={coins < a.cost || emptyPond < 0}
+                    {...earnFor(a.cost, emptyPond >= 0)}
+                    action="Thả"
+                    onBuy={() => buyAnimal(a.id)}
+                  />
+                ))}
+              </ul>
+            </>
+          )}
+          {tab === "land" && (
+            <ul className="space-y-2">
+              <ShopRow
+                emoji="🟫"
+                en="field"
+                vi="3 ô đất"
+                detail={nextPlotPrice(farm) === null ? "Đã mở hết đất" : `Hiện có ${farm.plots.length} ô`}
+                cost={nextPlotPrice(farm) ?? 0}
+                disabled={nextPlotPrice(farm) === null || coins < (nextPlotPrice(farm) ?? 0)}
+                {...earnFor(nextPlotPrice(farm) ?? 0, nextPlotPrice(farm) !== null)}
+                action="Mở"
+                onBuy={buyLand}
+              />
+              <ShopRow
+                emoji="🏠"
+                en="barn"
+                vi="2 chuồng"
+                detail={nextPenPrice(farm) === null ? "Đã dựng hết chuồng" : `Hiện có ${farm.pens.length - pondCount(farm)} chuồng`}
+                cost={nextPenPrice(farm) ?? 0}
+                disabled={nextPenPrice(farm) === null || coins < (nextPenPrice(farm) ?? 0)}
+                {...earnFor(nextPenPrice(farm) ?? 0, nextPenPrice(farm) !== null)}
+                action="Dựng"
+                onBuy={buyPens}
+              />
+              <ShopRow
+                emoji="🐟"
+                en="fish pond"
+                vi="2 ao nuôi cá"
+                detail={nextPondPrice(farm) === null ? "Đã đào hết ao" : `Hiện có ${pondCount(farm)} ao · nuôi cá rô phi, cá hồi, tôm hùm`}
+                cost={nextPondPrice(farm) ?? 0}
+                disabled={nextPondPrice(farm) === null || coins < (nextPondPrice(farm) ?? 0)}
+                {...earnFor(nextPondPrice(farm) ?? 0, nextPondPrice(farm) !== null)}
+                action="Đào"
+                onBuy={buyPonds}
+              />
+              <ShopRow
+                emoji="🏡"
+                en="house"
+                vi={house ? `nhà dân: ${VILLAGERS[house.i].name} dọn đến giúp việc` : "nhà dân"}
+                detail={house ? `Đã có ${farm.village.length}/${HOUSES.length - ORCHARD_HOUSES.length} nhà · tự thu hoạch, gieo lại, cho vật nuôi ăn` : "Đã xây hết nhà dân"}
+                cost={house?.price ?? 0}
+                locked={house && !house.open ? house.unlock : undefined}
+                disabled={!house || coins < house.price}
+                {...earnFor(house?.price ?? 0, !!house)}
+                action="Xem"
+                onBuy={() => house && setDialog({ kind: "house", i: house.i })}
+              />
+              <ShopRow
+                emoji="🍎"
+                en="orchard house"
+                vi={grove ? `nhà vườn: ${VILLAGERS[grove.i].name} dọn đến hái quả` : "nhà vườn"}
+                detail={grove ? `Đã có ${farm.grove}/${ORCHARD_HOUSES.length} nhà · tự hái quả chín trong vườn` : "Đã xây hết nhà vườn"}
+                cost={grove?.price ?? 0}
+                locked={grove && !grove.open ? grove.unlock : undefined}
+                disabled={!grove || coins < grove.price}
+                {...earnFor(grove?.price ?? 0, !!grove)}
+                action="Xem"
+                onBuy={() => grove && setDialog({ kind: "house", i: grove.i })}
+              />
+            </ul>
+          )}
+          {tab === "decor" && (
+            <ul className="space-y-2">
+              {DECOR.map((d) => (
+                <ShopRow
+                  key={d.id}
+                  emoji={d.emoji}
+                  en={d.en}
+                  vi={d.vi}
+                  detail={farm.decor.includes(d.id) ? "Đã có" : undefined}
+                  cost={d.cost}
+                  locked={d.unlock > lp.level ? d.unlock : undefined}
+                  disabled={farm.decor.includes(d.id) || coins < d.cost}
+                  {...earnFor(d.cost, !farm.decor.includes(d.id))}
+                  action={farm.decor.includes(d.id) ? "Đã có" : "Mua"}
+                  onBuy={() => buyDecor(d.id)}
+                />
+              ))}
+            </ul>
+          )}
+        </div>
+      </Modal>
+
+      {levelUp && (
+        <div role="status" className="pointer-events-none fixed inset-x-0 top-1/3 z-[70] flex justify-center px-4">
+          <div className="victory-pop flex items-end gap-3 rounded-[1.5rem] border-[2.5px] border-ink bg-sun py-3 pl-3 pr-6 text-left shadow-[0_6px_0_0_var(--color-ink)]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a tiny pixel sprite, shown at its own size */}
+            <img src="/farm/mascot.png" alt="" width={60} height={96} className="h-24 w-[3.75rem] shrink-0 [image-rendering:pixelated]" />
+            <div className="pb-2">
+              <p className="font-display text-3xl font-extrabold">🎉 Lên cấp {levelUp.level}!</p>
+              {levelUp.opened.length > 0 && <p className="mt-1 font-semibold">Mở khóa: {levelUp.opened.join(", ")}</p>}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* the news: under the display over the map, or at the top of the page for the tiles; read out either way */}
+      <div role="status" aria-live="polite" className={mode === "world" ? "sr-only" : "pointer-events-none fixed inset-x-0 top-20 z-40 flex flex-col items-center gap-2 px-4"}>
+        {mode === "world" ? toasts.map((t) => <p key={t.id}>{t.text}</p>) : toastList}
+      </div>
+    </div>
+  );
+}

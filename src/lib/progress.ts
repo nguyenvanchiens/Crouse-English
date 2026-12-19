@@ -12,9 +12,16 @@ import {
   applyReviewWord,
   applyDailyGoal,
   applyGameRound,
+  applyGameRoundPaid,
   applyStudyTime,
   applyToggleTopic,
   applyBuyReward,
+  applyFarmEarn,
+  applyWoodEarn,
+  applyFarmSpend,
+  applyFarmWelcome,
+  applyRaceBet,
+  applyRacePay,
   applyEquipReward,
   applyAddCustomWord,
   applyRemoveCustomWord,
@@ -103,11 +110,56 @@ export const progress = {
   gameRound(xp: number) {
     write(applyGameRound(read(), xp, new Date()));
   },
+  /** A game round's points; returns those actually paid after the daily cap. */
+  gameEarn(xp: number): number {
+    const { state, paid } = applyGameRoundPaid(read(), xp, new Date());
+    write(state);
+    return paid;
+  },
   reviewWord(key: string, remembered: boolean) {
     write(applyReviewWord(read(), key, remembered, new Date()));
   },
   toggleTopic(key: string) {
     write(applyToggleTopic(read(), key));
+  },
+  /** Spends points at the farm; false (and nothing spent) when the balance is too low. */
+  farmSpend(amount: number): boolean {
+    const state = read();
+    const next = applyFarmSpend(state, amount, new Date());
+    if (next === state) return false;
+    write(next);
+    return true;
+  },
+  /** Pays a farm order (or a sale at its stall); returns the points paid after the daily cap. */
+  farmEarn(amount: number, reason?: string): number {
+    const { state, paid } = applyFarmEarn(read(), amount, new Date(), reason);
+    if (paid) write(state);
+    return paid;
+  },
+  /** coins brought back from the Monster Wood; returns the points actually paid (there is a daily cap) */
+  woodEarn(amount: number): number {
+    const { state, paid } = applyWoodEarn(read(), amount, new Date());
+    if (paid) write(state);
+    return paid;
+  },
+  /** a bet at the race track; false (and nothing staked) when the balance is too low */
+  raceBet(stake: number): boolean {
+    const state = read();
+    const next = applyRaceBet(state, stake, new Date());
+    if (next === state) return false;
+    write(next);
+    return true;
+  },
+  /** a winning bet paid back at the race track */
+  racePay(amount: number) {
+    const state = read();
+    const next = applyRacePay(state, amount, new Date());
+    if (next !== state) write(next);
+  },
+  farmWelcome(amount: number) {
+    const state = read();
+    const next = applyFarmWelcome(state, amount, new Date());
+    if (next !== state) write(next);
   },
   buyReward(reward: Reward) {
     write(applyBuyReward(read(), reward, new Date()));

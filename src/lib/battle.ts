@@ -1,0 +1,892 @@
+/**
+ * The Monster Wood's fighting, as a simulation: the farmer, the monsters and what they do, shots, drops and the
+ * waves. One `step` moves it all on by a slice of time; the page draws it and feeds it the player's input. It is
+ * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
+ * for the page's sounds and effects. No drawing or clock here, so it can be tested.
+ */
+import { DRAGON, MONSTERS, RUNES, WAVES, skillById, type MonsterId, type RuneId, type SkillId, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import type { Rng } from "./test-draw";
+
+export const ARENA = { w: 480, h: 320 };
+/** where anyone can stand: inside the ring of trees */
+export const BOUNDS = { x0: 30, y0: 44, x1: 450, y1: 300 };
+/** rocks round the clearing (where the arena picture has them): the farmer and the walking monsters go round them */
+export const ROCKS = [
+  { x: 83, y: 58, r: 16 },
+  { x: 382, y: 56, r: 16 },
+  { x: 28, y: 136, r: 12 },
+  { x: 430, y: 152, r: 13 },
+  { x: 53, y: 278, r: 15 },
+  { x: 88, y: 287, r: 6 },
+  { x: 452, y: 262, r: 11 },
+  { x: 428, y: 279, r: 7 },
+];
+export const HERO_START = { x: 240, y: 172 };
+
+export interface Vec { x: number; y: number }
+
+export interface Stats {
+  speed: number;
+  atk: number;
+  /** seconds between swings */
+  atkEvery: number;
+  atkRange: number;
+  /** others hurt round the one struck, this close to it */
+  cleave: number;
+  /** how far the plain attack reaches as a shot, when nothing is close enough to strike */
+  shotRange: number;
+  /** a shot's damage as a share of a blow's, its wait as a share of a blow's, its speed, and whether it goes through */
+  shotShare: number;
+  shotPace: number;
+  shotSpeed: number;
+  pierce: boolean;
+  /** the share of each wait between blows and shots (brave runes cut it) */
+  haste: number;
+  /** the share of damage taken that the weapon lets through (a blade guards, a bow does not) */
+  guard: number;
+  dmgMul: number;
+  cdMul: number;
+  mpRegen: number;
+  pickup: number;
+  crit: number;
+  lifesteal: number;
+  /** the share of damage taken */
+  armor: number;
+  coinMul: number;
+  fireMul: number;
+  frostDur: number;
+  frostDmg: number;
+}
+
+export interface Hero extends Vec {
+  /** what it fights with */
+  weapon: WeaponId;
+  hp: number;
+  maxHp: number;
+  mp: number;
+  maxMp: number;
+  face: Vec;
+  moving: boolean;
+  /** seconds walked, for the walking frames */
+  walk: number;
+  dashT: number;
+  dashDir: Vec;
+  /** seconds left of not being hurt */
+  invuln: number;
+  atkCd: number;
+  cds: Record<SkillId, number>;
+  /** the storm's charge, 0 to 100 */
+  charge: number;
+  /** the dragon skill's level: how many dragons it sends */
+  dragonLv: number;
+  stats: Stats;
+  runes: Partial<Record<RuneId, number>>;
+}
+
+export type MobMode = "walk" | "wind" | "charge" | "slam" | "leap";
+
+export interface Mob extends Vec {
+  id: number;
+  kind: MonsterId;
+  hp: number;
+  maxHp: number;
+  /** knocked back */
+  vx: number;
+  vy: number;
+  /** when it was last hit, for the flash */
+  hitAt: number;
+  touchCd: number;
+  slowUntil: number;
+  frozenUntil: number;
+  mode: MobMode;
+  modeT: number;
+  aim: Vec;
+  /** a per-monster offset, so a crowd does not move as one */
+  seed: number;
+  shootCd: number;
+  /** the king slime's splits done */
+  splits: number;
+  face: number;
+}
+
+/** a dragon in flight: where it set out and which way, how long it has flown, its side of the weave */
+export interface Dragon extends Vec {
+  id: number;
+  from: Vec;
+  dir: Vec;
+  age: number;
+  side: number;
+  /** the monsters it has struck already */
+  struck: number[];
+  /** where it has been, latest first, for its body */
+  trail: Vec[];
+}
+
+export interface Shot extends Vec {
+  id: number;
+  vx: number;
+  vy: number;
+  r: number;
+  dmg: number;
+  from: "hero" | "mob";
+  kind: "fireball" | "arrow" | "bone";
+  /** whose arrow: the weapon it flew from */
+  style?: WeaponId;
+  /** the monsters an arrow that goes through has struck already */
+  struck?: number[];
+  life: number;
+  /** a fireball's blast */
+  blast: number;
+}
+
+export interface Drop extends Vec {
+  id: number;
+  kind: "coin" | "heart" | "mana" | "chest";
+  /** height of its bounce, and its speed upwards */
+  z: number;
+  vz: number;
+  vx: number;
+  vy: number;
+  age: number;
+}
+
+/** a warning on the ground: when it runs out, whoever stands in it is hit */
+export interface Mark extends Vec {
+  r: number;
+  from: number;
+  until: number;
+  dmg: number;
+  by: number;
+}
+
+export type BattleEvent =
+  | { type: "hit"; x: number; y: number; dmg: number; crit: boolean }
+  | { type: "die"; x: number; y: number; kind: MonsterId }
+  | { type: "cast"; skill: SkillId; x: number; y: number }
+  | { type: "hurt"; dmg: number }
+  | { type: "pick"; kind: Drop["kind"] }
+  | { type: "boom"; x: number; y: number; r: number }
+  | { type: "slash"; x: number; y: number; ang: number }
+  | { type: "shoot"; x: number; y: number; ang: number }
+  | { type: "slam"; x: number; y: number; r: number }
+  | { type: "zap"; x: number; y: number }
+  | { type: "new"; kind: MonsterId }
+  | { type: "chest"; weapon: WeaponId; coins: number; x: number; y: number }
+  | { type: "clear"; wave: number }
+  | { type: "upgrade"; skill: SkillId; level: number }
+  | { type: "over" };
+
+export interface Battle {
+  t: number;
+  wave: number;
+  phase: "fight" | "rune" | "over" | "won";
+  hero: Hero;
+  mobs: Mob[];
+  shots: Shot[];
+  dragons: Dragon[];
+  drops: Drop[];
+  marks: Mark[];
+  /** who is still to come this wave, when and where */
+  queue: { kind: MonsterId; at: number; x: number; y: number }[];
+  coins: number;
+  kills: number;
+  seen: MonsterId[];
+  nextId: number;
+  events: BattleEvent[];
+  /** the weapons the player has found (in any run), so a chest favours new ones */
+  owned: WeaponId[];
+  /** a chest has come out of a common monster this wave (one a wave at most) */
+  chestWave: boolean;
+}
+
+export interface Input {
+  /** where the player is steering, each part from -1 to 1 */
+  move: Vec;
+  cast: SkillId | null;
+}
+
+const BASE: Stats = {
+  speed: 70,
+  atk: 12,
+  atkEvery: 0.5,
+  atkRange: 26,
+  cleave: 12,
+  shotRange: 130,
+  shotShare: 0.7,
+  shotPace: 1.3,
+  shotSpeed: 240,
+  pierce: false,
+  haste: 1,
+  guard: 1,
+  dmgMul: 1,
+  cdMul: 1,
+  mpRegen: 8,
+  pickup: 22,
+  crit: 0,
+  lifesteal: 0,
+  armor: 1,
+  coinMul: 1,
+  fireMul: 1,
+  frostDur: 2.5,
+  frostDmg: 15,
+};
+
+/** what a battle starts with: the weapon in hand and those found before */
+export interface Start {
+  weapon?: WeaponId;
+  owned?: WeaponId[];
+}
+
+export function newBattle(rng: Rng, start: Start = {}): Battle {
+  const b: Battle = {
+    t: 0,
+    wave: 0,
+    phase: "fight",
+    hero: {
+      ...HERO_START,
+      hp: 150,
+      maxHp: 150,
+      mp: 60,
+      maxMp: 60,
+      face: { x: 0, y: 1 },
+      moving: false,
+      walk: 0,
+      dashT: 0,
+      dashDir: { x: 0, y: 1 },
+      invuln: 0,
+      atkCd: 0,
+      cds: { dragon: 0, fireball: 0, frost: 0, storm: 0, dash: 0 },
+      charge: 0,
+      dragonLv: 1,
+      stats: { ...BASE },
+      runes: {},
+      weapon: "sword",
+    },
+    mobs: [],
+    shots: [],
+    dragons: [],
+    drops: [],
+    marks: [],
+    queue: [],
+    coins: 0,
+    kills: 0,
+    seen: [],
+    owned: [...new Set<WeaponId>(["sword", ...(start.owned ?? [])])],
+    chestWave: false,
+    nextId: 1,
+    events: [],
+  };
+  equip(b, start.weapon ?? "sword");
+  startWave(b, rng);
+  return b;
+}
+
+/** who comes in a wave: more of them, and new kinds, as the waves go on; a boss on the fifth and the last */
+export function waveKinds(n: number): MonsterId[] {
+  const pool: MonsterId[] = ["slime"];
+  if (n >= 2) pool.push("bat");
+  if (n >= 3) pool.push("mushroom");
+  if (n >= 4) pool.push("skeleton");
+  if (n >= 6) pool.push("wolf");
+  if (n >= 7) pool.push("ghost");
+  if (n === 5) return ["golem", ...Array.from({ length: 6 }, (_, k) => pool[k % pool.length])];
+  if (n === WAVES) return ["kingslime", ...Array.from({ length: 8 }, (_, k) => pool[(k * 3) % pool.length])];
+  const count = 6 + n * 2;
+  // the newest kind comes most, so it gets learned
+  return Array.from({ length: count }, (_, k) => (k % 3 === 0 ? pool[pool.length - 1] : pool[k % pool.length]));
+}
+
+/** a place on the edge of the clearing, for a monster to come in from */
+function edgePoint(rng: Rng): Vec {
+  const side = Math.floor(rng() * 4);
+  const u = rng();
+  const { x0, y0, x1, y1 } = BOUNDS;
+  if (side === 0) return { x: x0 + 6 + u * (x1 - x0 - 12), y: y0 + 4 };
+  if (side === 1) return { x: x0 + 6 + u * (x1 - x0 - 12), y: y1 - 4 };
+  if (side === 2) return { x: x0 + 4, y: y0 + 6 + u * (y1 - y0 - 12) };
+  return { x: x1 - 4, y: y0 + 6 + u * (y1 - y0 - 12) };
+}
+
+/** the next wave: its monsters lined up to come in, a little apart */
+export function startWave(b: Battle, rng: Rng) {
+  b.wave += 1;
+  b.phase = "fight";
+  b.chestWave = false;
+  const kinds = waveKinds(b.wave);
+  const gap = Math.max(0.35, 1.15 - b.wave * 0.08);
+  b.queue = kinds.map((kind, k) => {
+    const boss = MONSTERS[kind].boss;
+    const at = boss ? { x: ARENA.w / 2, y: BOUNDS.y0 + 30 } : edgePoint(rng);
+    return { kind, at: b.t + 1 + (boss ? 0.5 : k * gap), ...at };
+  });
+}
+
+function makeMob(b: Battle, kind: MonsterId, x: number, y: number, rng: Rng): Mob {
+  const m = MONSTERS[kind];
+  const hp = Math.round(m.hp * (1 + 0.08 * (b.wave - 1)));
+  return { id: b.nextId++, kind, x, y, hp, maxHp: hp, vx: 0, vy: 0, hitAt: -9, touchCd: 0.6, slowUntil: 0, frozenUntil: 0, mode: "walk", modeT: 1 + rng() * 2, aim: { x, y }, seed: rng() * 10, shootCd: 1 + rng() * 1.5, splits: 0, face: 1 };
+}
+
+const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
+const norm = (v: Vec): Vec => {
+  const l = Math.hypot(v.x, v.y);
+  return l > 0 ? { x: v.x / l, y: v.y / l } : { x: 0, y: 0 };
+};
+
+/** keeps a body inside the clearing and out of the rocks */
+function keepOut(p: Vec, r: number, rocks: boolean) {
+  p.x = Math.min(BOUNDS.x1 - r, Math.max(BOUNDS.x0 + r, p.x));
+  p.y = Math.min(BOUNDS.y1, Math.max(BOUNDS.y0 + r, p.y));
+  if (!rocks) return;
+  for (const k of ROCKS) {
+    const d = Math.hypot(p.x - k.x, p.y - k.y);
+    const need = k.r + r;
+    if (d < need && d > 0.001) {
+      p.x = k.x + ((p.x - k.x) / d) * need;
+      p.y = k.y + ((p.y - k.y) / d) * need;
+    }
+  }
+}
+
+export function nearestMob(b: Battle, p: Vec, within = Infinity): Mob | null {
+  let best: Mob | null = null;
+  let bd = within;
+  for (const m of b.mobs) {
+    if (faded(b, m)) continue;
+    const d = dist(m, p);
+    if (d < bd) {
+      bd = d;
+      best = m;
+    }
+  }
+  return best;
+}
+
+/** a ghost is out of reach while it fades (one second in every three) */
+export function faded(b: Battle, m: Mob): boolean {
+  return m.kind === "ghost" && (b.t + m.seed) % 3 > 2;
+}
+
+function hurtHero(b: Battle, dmg: number) {
+  const h = b.hero;
+  if (h.invuln > 0 || b.phase !== "fight") return;
+  const n = Math.max(1, Math.round(dmg * h.stats.armor * h.stats.guard));
+  h.hp = Math.max(0, h.hp - n);
+  h.invuln = 0.6;
+  b.events.push({ type: "hurt", dmg: n });
+}
+
+function hitMob(b: Battle, m: Mob, dmg: number, rng: Rng, push?: Vec) {
+  if (faded(b, m) || m.hp <= 0) return;
+  const h = b.hero;
+  const crit = rng() < h.stats.crit;
+  const n = Math.max(1, Math.round(dmg * h.stats.dmgMul * (crit ? 2 : 1)));
+  m.hp -= n;
+  m.hitAt = b.t;
+  if (push && !MONSTERS[m.kind].boss) {
+    m.vx += push.x;
+    m.vy += push.y;
+  }
+  if (h.stats.lifesteal) h.hp = Math.min(h.maxHp, h.hp + n * h.stats.lifesteal);
+  b.events.push({ type: "hit", x: m.x, y: m.y - 8, dmg: n, crit });
+}
+
+/** the chance a common monster drops a chest (after the first wave, one a wave) */
+export const CHEST_CHANCE = 0.035;
+
+/** a chest opened: its coins, and a weapon other than the one in hand, most likely one not found before */
+function openChest(b: Battle, rng: Rng, at: Vec) {
+  const pool = WEAPONS.map((w) => w.id).filter((id) => id !== b.hero.weapon);
+  const fresh = pool.filter((id) => !b.owned.includes(id));
+  const from = fresh.length && rng() < 0.75 ? fresh : pool;
+  const weapon = from[Math.floor(rng() * from.length)];
+  if (!b.owned.includes(weapon)) b.owned.push(weapon);
+  b.coins += CHEST_COINS;
+  b.events.push({ type: "chest", weapon, coins: CHEST_COINS, x: at.x, y: at.y });
+}
+
+function spawnDrops(b: Battle, m: Mob, rng: Rng) {
+  const def = MONSTERS[m.kind];
+  const want = def.coins * b.hero.stats.coinMul;
+  const n = Math.floor(want) + (rng() < want % 1 ? 1 : 0);
+  const add = (kind: Drop["kind"]) => {
+    const a = rng() * Math.PI * 2;
+    const v = 20 + rng() * 30;
+    b.drops.push({ id: b.nextId++, kind, x: m.x, y: m.y, z: 0, vz: 50 + rng() * 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6, age: 0 });
+  };
+  for (let k = 0; k < n; k++) add("coin");
+  if (rng() < 0.06) add("heart");
+  if (rng() < 0.08) add("mana");
+}
+
+/** where a dragon is after flying for a time: out along its way, swaying to its side and back */
+export function dragonAt(d: Pick<Dragon, "from" | "dir" | "side">, age: number): Vec {
+  const along = DRAGON.speed * age;
+  // the sway starts at nothing, so the dragon leaves the farmer's hands; two dragons sway opposite ways
+  const sway = Math.sin(age * DRAGON.swayRate) * DRAGON.sway * Math.min(1, age * 4) * d.side;
+  return { x: d.from.x + d.dir.x * along - d.dir.y * sway, y: d.from.y + d.dir.y * along + d.dir.x * sway };
+}
+
+function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
+  const h = b.hero;
+  const s = skillById(id);
+  if (h.cds[id] > 0 || h.mp < s.mp) return;
+  if (id === "storm" && h.charge < 100) return;
+  if (id === "dash") {
+    const dir = move.x || move.y ? norm(move) : h.face;
+    h.dashT = 0.16;
+    h.dashDir = dir;
+    h.invuln = Math.max(h.invuln, 0.3);
+  } else if (id === "dragon") {
+    // towards the nearest monster, else the way the farmer faces; a second dragon weaves the other way
+    const target = nearestMob(b, h, DRAGON.aim);
+    const dir = target ? norm({ x: target.x - h.x, y: target.y - h.y }) : h.face;
+    const sides = h.dragonLv >= 2 ? [1, -1] : [1];
+    for (const side of sides) {
+      const from = { x: h.x, y: h.y - 6 };
+      b.dragons.push({ id: b.nextId++, ...from, from, dir, age: 0, side, struck: [], trail: [] });
+    }
+  } else if (id === "fireball") {
+    const target = nearestMob(b, h, 170);
+    const dir = target ? norm({ x: target.x - h.x, y: target.y - 4 - (h.y - 8) }) : h.face;
+    b.shots.push({ id: b.nextId++, x: h.x + dir.x * 6, y: h.y - 8 + dir.y * 6, vx: dir.x * 175, vy: dir.y * 175, r: 3 + h.stats.fireMul, dmg: 40 * h.stats.fireMul, from: "hero", kind: "fireball", life: 1.3, blast: 22 * Math.sqrt(h.stats.fireMul) });
+  } else if (id === "frost") {
+    for (const m of b.mobs) {
+      if (dist(m, h) < 76 + MONSTERS[m.kind].r) {
+        hitMob(b, m, h.stats.frostDmg, rng);
+        m.slowUntil = b.t + h.stats.frostDur;
+        if (!MONSTERS[m.kind].boss) m.frozenUntil = b.t + 0.9;
+      }
+    }
+  } else if (id === "storm") {
+    const targets = [...b.mobs].filter((m) => !faded(b, m)).sort((p, q) => dist(p, h) - dist(q, h)).slice(0, 12);
+    for (const m of targets) {
+      hitMob(b, m, 90, rng);
+      b.events.push({ type: "zap", x: m.x, y: m.y });
+    }
+    h.charge = 0;
+  }
+  h.mp -= s.mp;
+  h.cds[id] = s.cd * (id === "dash" ? 1 : h.stats.cdMul);
+  b.events.push({ type: "cast", skill: id, x: h.x, y: h.y });
+}
+
+/** one monster's turn: how each kind moves and attacks */
+function think(b: Battle, m: Mob, dt: number, rng: Rng) {
+  const h = b.hero;
+  const def = MONSTERS[m.kind];
+  const to = { x: h.x - m.x, y: h.y - m.y };
+  const d = Math.hypot(to.x, to.y);
+  const dir = norm(to);
+  const slow = m.slowUntil > b.t ? 0.45 : 1;
+  const sp = def.speed * slow;
+  let mx = 0;
+  let my = 0;
+  m.modeT -= dt;
+  if (m.frozenUntil > b.t) return;
+  switch (m.kind) {
+    case "slime":
+    case "kingslime": {
+      // hops: a burst of movement, then a rest
+      const hop = (b.t * (m.kind === "slime" ? 1.1 : 0.8) + m.seed) % 1 < 0.5;
+      if (hop) {
+        mx = dir.x * sp * 1.9;
+        my = dir.y * sp * 1.9;
+      }
+      if (m.kind === "kingslime") {
+        // splits at two thirds and one third, and now and then leaps onto where the farmer stood
+        const at = m.hp / m.maxHp;
+        if ((m.splits === 0 && at < 0.66) || (m.splits === 1 && at < 0.33)) {
+          m.splits += 1;
+          for (let k = 0; k < 4; k++) b.mobs.push(makeMob(b, "slime", m.x + (k - 1.5) * 10, m.y + 6, rng));
+        }
+        if (m.mode === "walk" && m.modeT <= 0) {
+          m.mode = "leap";
+          m.modeT = 1.1;
+          m.aim = { x: h.x, y: h.y };
+          b.marks.push({ x: h.x, y: h.y, r: 34, from: b.t, until: b.t + 1.1, dmg: def.dmg, by: m.id });
+        } else if (m.mode === "leap") {
+          const k = Math.min(1, dt / Math.max(0.05, m.modeT));
+          m.x += (m.aim.x - m.x) * k;
+          m.y += (m.aim.y - m.y) * k;
+          mx = 0;
+          my = 0;
+          if (m.modeT <= 0) {
+            m.mode = "walk";
+            m.modeT = 4 + rng() * 2;
+          }
+        }
+      }
+      break;
+    }
+    case "bat": {
+      // flutters in, weaving side to side
+      const side = Math.sin(b.t * 5 + m.seed) * 0.9;
+      mx = (dir.x - dir.y * side) * sp;
+      my = (dir.y + dir.x * side) * sp;
+      break;
+    }
+    case "mushroom":
+    case "ghost":
+      mx = dir.x * sp;
+      my = dir.y * sp;
+      break;
+    case "skeleton": {
+      // keeps its distance and throws bones
+      const k = d > 95 ? 1 : d < 60 ? -0.8 : 0;
+      mx = dir.x * sp * k + -dir.y * sp * 0.3 * Math.sin(m.seed + b.t);
+      my = dir.y * sp * k + dir.x * sp * 0.3 * Math.sin(m.seed + b.t);
+      m.shootCd -= dt;
+      if (m.shootCd <= 0 && d < 140) {
+        m.shootCd = 3.2 + rng() * 1.2;
+        b.shots.push({ id: b.nextId++, x: m.x, y: m.y - 8, vx: dir.x * 92, vy: dir.y * 92, r: 3, dmg: def.dmg, from: "mob", kind: "bone", life: 2.2, blast: 0 });
+      }
+      break;
+    }
+    case "wolf": {
+      // stalks, crouches (a warning), then charges in a straight line
+      if (m.mode === "walk") {
+        mx = dir.x * sp;
+        my = dir.y * sp;
+        if (d < 85 && m.modeT <= 0) {
+          m.mode = "wind";
+          m.modeT = 0.6;
+          m.aim = dir;
+        }
+      } else if (m.mode === "wind") {
+        if (m.modeT <= 0) {
+          m.mode = "charge";
+          m.modeT = 0.45;
+        }
+      } else if (m.mode === "charge") {
+        mx = m.aim.x * 175 * slow;
+        my = m.aim.y * 175 * slow;
+        if (m.modeT <= 0) {
+          m.mode = "walk";
+          m.modeT = 1.6;
+        }
+      }
+      break;
+    }
+    case "golem": {
+      // plods after the farmer; every few seconds raises its fists and slams the ground round it
+      if (m.mode === "walk") {
+        mx = dir.x * sp;
+        my = dir.y * sp;
+        if (m.modeT <= 0) {
+          m.mode = "slam";
+          m.modeT = 1.0;
+          b.marks.push({ x: m.x, y: m.y, r: 46, from: b.t, until: b.t + 1.0, dmg: def.dmg, by: m.id });
+        }
+      } else if (m.modeT <= 0) {
+        m.mode = "walk";
+        m.modeT = 3.2 + rng();
+        for (let k = 0; k < 2; k++) b.mobs.push(makeMob(b, "slime", m.x + (k ? 14 : -14), m.y + 8, rng));
+      }
+      break;
+    }
+  }
+  if (Math.abs(mx) > 0.5) m.face = mx > 0 ? 1 : -1;
+  m.x += (mx + m.vx) * dt;
+  m.y += (my + m.vy) * dt;
+  const fade = Math.pow(0.86, dt * 60);
+  m.vx *= fade;
+  m.vy *= fade;
+}
+
+/** Moves the fight on by dt seconds. */
+export function step(b: Battle, input: Input, dt: number, rng: Rng) {
+  b.events = [];
+  if (b.phase !== "fight") return;
+  b.t += dt;
+  const h = b.hero;
+
+  // ---- monsters come in
+  for (let k = b.queue.length - 1; k >= 0; k--) {
+    const q = b.queue[k];
+    if (q.at > b.t) continue;
+    b.queue.splice(k, 1);
+    b.mobs.push(makeMob(b, q.kind, q.x, q.y, rng));
+    if (!b.seen.includes(q.kind)) {
+      b.seen.push(q.kind);
+      b.events.push({ type: "new", kind: q.kind });
+    }
+  }
+
+  // ---- the farmer
+  for (const k of Object.keys(h.cds) as SkillId[]) h.cds[k] = Math.max(0, h.cds[k] - dt);
+  h.atkCd -= dt;
+  h.invuln = Math.max(0, h.invuln - dt);
+  h.mp = Math.min(h.maxMp, h.mp + h.stats.mpRegen * dt);
+  const move = { x: Math.max(-1, Math.min(1, input.move.x)), y: Math.max(-1, Math.min(1, input.move.y)) };
+  const ml = Math.hypot(move.x, move.y);
+  if (input.cast) cast(b, input.cast, move, rng);
+  if (h.dashT > 0) {
+    h.dashT -= dt;
+    h.x += h.dashDir.x * 320 * dt;
+    h.y += h.dashDir.y * 320 * dt;
+    h.moving = true;
+  } else if (ml > 0.05) {
+    const k = Math.min(1, ml);
+    const dir = norm(move);
+    h.x += dir.x * h.stats.speed * k * dt;
+    h.y += dir.y * h.stats.speed * k * dt;
+    h.face = dir;
+    h.moving = true;
+    h.walk += dt;
+  } else h.moving = false;
+  keepOut(h, 5, true);
+  // the dragons fly, weaving, through what is in their way
+  for (const d of b.dragons) {
+    d.age += dt;
+    const p = dragonAt(d, d.age);
+    d.trail.unshift({ x: d.x, y: d.y });
+    if (d.trail.length > DRAGON.trail) d.trail.pop();
+    d.x = p.x;
+    d.y = p.y;
+    for (const m of b.mobs) {
+      if (d.struck.includes(m.id) || faded(b, m) || dist(m, d) > DRAGON.reach + MONSTERS[m.kind].r) continue;
+      d.struck.push(m.id);
+      hitMob(b, m, DRAGON.dmg * h.stats.fireMul, rng, { x: d.dir.x * DRAGON.push, y: d.dir.y * DRAGON.push });
+    }
+  }
+  b.dragons = b.dragons.filter((d) => d.age < DRAGON.life);
+  // swings at whatever is in reach, by itself
+  if (h.atkCd <= 0) {
+    const target = nearestMob(b, h, h.stats.atkRange + 6);
+    if (target) {
+      h.atkCd = h.stats.atkEvery;
+      const dir = norm({ x: target.x - h.x, y: target.y - h.y });
+      if (!h.moving) h.face = dir;
+      hitMob(b, target, h.stats.atk, rng, { x: dir.x * 60, y: dir.y * 60 });
+      // a little cleave round the one struck
+      for (const m of b.mobs) if (m !== target && dist(m, target) < h.stats.cleave) hitMob(b, m, h.stats.atk * 0.5, rng);
+      b.events.push({ type: "slash", x: h.x + dir.x * 10, y: h.y - 6 + dir.y * 8, ang: Math.atan2(dir.y, dir.x) });
+    } else {
+      // nothing in reach of the blade: a shot at the nearest one further off (an arrow, a bolt, a magic dart)
+      const st = h.stats;
+      const far = nearestMob(b, h, st.shotRange);
+      if (far) {
+        h.atkCd = st.atkEvery * st.shotPace;
+        const dir = norm({ x: far.x - h.x, y: far.y - 6 - (h.y - 8) });
+        if (!h.moving) h.face = dir;
+        b.shots.push({ id: b.nextId++, x: h.x + dir.x * 6, y: h.y - 8 + dir.y * 6, vx: dir.x * st.shotSpeed, vy: dir.y * st.shotSpeed, r: 2, dmg: st.atk * st.shotShare, from: "hero", kind: "arrow", life: st.shotRange / st.shotSpeed + 0.15, blast: 0, style: h.weapon, struck: st.pierce ? [] : undefined });
+        b.events.push({ type: "shoot", x: h.x, y: h.y - 8, ang: Math.atan2(dir.y, dir.x) });
+      }
+    }
+  }
+
+  // ---- monsters
+  for (const m of b.mobs) {
+    think(b, m, dt, rng);
+    const def = MONSTERS[m.kind];
+    keepOut(m, Math.min(def.r, 10), m.kind !== "ghost" && m.kind !== "bat");
+    m.touchCd -= dt;
+    if (!faded(b, m) && m.touchCd <= 0 && dist(m, h) < def.r + 5) {
+      m.touchCd = 0.8;
+      hurtHero(b, def.dmg);
+    }
+  }
+  // a crowd spreads out rather than piling up
+  for (let i = 0; i < b.mobs.length; i++)
+    for (let j = i + 1; j < b.mobs.length; j++) {
+      const p = b.mobs[i];
+      const q = b.mobs[j];
+      const need = (MONSTERS[p.kind].r + MONSTERS[q.kind].r) * 0.8;
+      const dx = q.x - p.x;
+      const dy = q.y - p.y;
+      const d = Math.hypot(dx, dy);
+      if (d < need && d > 0.001) {
+        const push = (need - d) / 2;
+        const pb = MONSTERS[p.kind].boss ? 0 : 1;
+        const qb = MONSTERS[q.kind].boss ? 0 : 1;
+        p.x -= (dx / d) * push * pb;
+        p.y -= (dy / d) * push * pb;
+        q.x += (dx / d) * push * qb;
+        q.y += (dy / d) * push * qb;
+      }
+    }
+
+  // ---- shots
+  for (let k = b.shots.length - 1; k >= 0; k--) {
+    const s = b.shots[k];
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= dt;
+    let gone = s.life <= 0 || s.x < BOUNDS.x0 - 10 || s.x > BOUNDS.x1 + 10 || s.y < BOUNDS.y0 - 20 || s.y > BOUNDS.y1 + 10;
+    if (s.from === "hero") {
+      const hit = b.mobs.find((m) => !faded(b, m) && Math.hypot(m.x - s.x, m.y - 6 - s.y) < MONSTERS[m.kind].r + s.r);
+      if (s.kind === "arrow" && s.struck) {
+        // a bolt that goes through: each monster in its way once
+        for (const m of b.mobs) {
+          if (s.struck.includes(m.id) || faded(b, m) || Math.hypot(m.x - s.x, m.y - 6 - s.y) >= MONSTERS[m.kind].r + s.r) continue;
+          s.struck.push(m.id);
+          hitMob(b, m, s.dmg, rng);
+        }
+      } else if (s.kind === "arrow") {
+        // an arrow strikes the first it meets, and is spent
+        if (hit) hitMob(b, hit, s.dmg, rng, { x: Math.sign(s.vx) * 25, y: Math.sign(s.vy) * 25 });
+        gone ||= !!hit;
+      } else if (hit || gone) {
+        for (const m of b.mobs) if (Math.hypot(m.x - s.x, m.y - 6 - s.y) < s.blast + MONSTERS[m.kind].r) hitMob(b, m, s.dmg, rng, norm({ x: m.x - s.x, y: m.y - s.y }));
+        b.events.push({ type: "boom", x: s.x, y: s.y, r: s.blast });
+        gone = true;
+      }
+    } else if (Math.hypot(h.x - s.x, h.y - 8 - s.y) < 6 + s.r) {
+      hurtHero(b, s.dmg);
+      gone = true;
+    }
+    if (gone) b.shots.splice(k, 1);
+  }
+
+  // ---- the warnings on the ground go off
+  for (let k = b.marks.length - 1; k >= 0; k--) {
+    const mk = b.marks[k];
+    if (mk.until > b.t) continue;
+    b.marks.splice(k, 1);
+    if (!b.mobs.some((m) => m.id === mk.by)) continue;
+    b.events.push({ type: "slam", x: mk.x, y: mk.y, r: mk.r });
+    if (dist(h, mk) < mk.r) hurtHero(b, mk.dmg);
+  }
+
+  // ---- the fallen drop their coins
+  for (let k = b.mobs.length - 1; k >= 0; k--) {
+    const m = b.mobs[k];
+    if (m.hp > 0) continue;
+    b.mobs.splice(k, 1);
+    b.kills += 1;
+    h.charge = Math.min(100, h.charge + (MONSTERS[m.kind].boss ? 50 : 12));
+    spawnDrops(b, m, rng);
+    // a chest: always from a boss, now and then (one a wave) from the rest after the first wave
+    if (MONSTERS[m.kind].boss || (b.wave >= 2 && !b.chestWave && rng() < CHEST_CHANCE)) {
+      if (!MONSTERS[m.kind].boss) b.chestWave = true;
+      b.drops.push({ id: b.nextId++, kind: "chest", x: m.x, y: m.y, z: 0, vz: 70, vx: 0, vy: 0, age: 0 });
+    }
+    b.events.push({ type: "die", x: m.x, y: m.y, kind: m.kind });
+  }
+
+  // ---- drops bounce, then fly to the farmer once near
+  for (let k = b.drops.length - 1; k >= 0; k--) {
+    const p = b.drops[k];
+    p.age += dt;
+    if (p.z > 0 || p.vz > 0) {
+      p.vz -= 260 * dt;
+      p.z = Math.max(0, p.z + p.vz * dt);
+      if (p.z === 0) p.vz = 0;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      keepOut(p, 2, false);
+    }
+    const d = dist(p, h);
+    if (p.kind === "chest") {
+      if (p.age > 0.5 && d < 10) {
+        openChest(b, rng, p);
+        b.drops.splice(k, 1);
+      }
+      continue;
+    }
+    if (p.age > 0.35 && d < h.stats.pickup) {
+      const dir = norm({ x: h.x - p.x, y: h.y - 4 - p.y });
+      const v = 120 + (h.stats.pickup - d) * 6;
+      p.x += dir.x * v * dt;
+      p.y += dir.y * v * dt;
+    }
+    if (p.age > 0.35 && dist(p, { x: h.x, y: h.y - 4 }) < 6) {
+      if (p.kind === "coin") b.coins += 1;
+      else if (p.kind === "heart") h.hp = Math.min(h.maxHp, h.hp + 18);
+      else h.mp = Math.min(h.maxMp, h.mp + 25);
+      b.events.push({ type: "pick", kind: p.kind });
+      b.drops.splice(k, 1);
+    }
+  }
+
+  // ---- the end of a wave, or of the farmer
+  if (h.hp <= 0) {
+    b.phase = "over";
+    b.events.push({ type: "over" });
+  } else if (!b.queue.length && !b.mobs.length) {
+    // the coins still lying about are swept up, and the chests opened
+    b.coins += b.drops.filter((p) => p.kind === "coin").length;
+    for (const p of b.drops) if (p.kind === "chest") openChest(b, rng, p);
+    b.drops = [];
+    b.shots = [];
+    b.dragons = [];
+    b.marks = [];
+    b.events.push({ type: "clear", wave: b.wave });
+    // the first boss beaten: the dragon skill sends two
+    if (b.wave === DRAGON.upgrade && h.dragonLv < 2) {
+      h.dragonLv = 2;
+      b.events.push({ type: "upgrade", skill: "dragon", level: 2 });
+    }
+    b.phase = b.wave >= WAVES ? "won" : "rune";
+    h.hp = Math.min(h.maxHp, h.hp + h.maxHp * 0.25);
+  }
+}
+
+/** A weapon in hand: the plain attack becomes its own, with the runes' haste kept. */
+export function equip(b: Battle, id: WeaponId) {
+  const w = weaponById(id);
+  const s = b.hero.stats;
+  b.hero.weapon = id;
+  s.atk = w.atk;
+  s.atkEvery = w.every * s.haste;
+  s.atkRange = w.reach;
+  s.cleave = w.cleave;
+  s.shotRange = w.shot;
+  s.shotShare = w.share;
+  s.shotPace = w.pace;
+  s.shotSpeed = w.speed;
+  s.pierce = w.pierces;
+  s.guard = w.guard;
+}
+
+/** Three runes to choose from, none already taken as often as it can be. */
+export function offerRunes(b: Battle, rng: Rng): RuneId[] {
+  const open = RUNES.filter((r) => (b.hero.runes[r.id] ?? 0) < r.max).map((r) => r.id);
+  const out: RuneId[] = [];
+  while (out.length < 3 && open.length) out.push(open.splice(Math.floor(rng() * open.length), 1)[0]);
+  return out;
+}
+
+/** A rune taken: its power for the rest of the run, and with the meaning picked right, a heal on top. */
+export function takeRune(b: Battle, id: RuneId, right: boolean) {
+  const h = b.hero;
+  const s = h.stats;
+  h.runes[id] = (h.runes[id] ?? 0) + 1;
+  if (id === "swift") s.speed *= 1.12;
+  else if (id === "mighty") s.dmgMul += 0.22;
+  else if (id === "sturdy") {
+    h.maxHp += 30;
+    h.hp += 30;
+  } else if (id === "wise") s.cdMul *= 0.82;
+  else if (id === "greedy") {
+    s.coinMul += 0.5;
+    s.pickup += 14;
+  } else if (id === "fiery") s.fireMul += 0.4;
+  else if (id === "icy") {
+    s.frostDur += 1.2;
+    s.frostDmg += 12;
+  } else if (id === "vampiric") s.lifesteal += 0.04;
+  else if (id === "calm") s.mpRegen *= 1.4;
+  else if (id === "brave") {
+    s.haste *= 0.78;
+    s.atkEvery *= 0.78;
+  }
+  else if (id === "lucky") s.crit += 0.12;
+  else if (id === "tough") s.armor *= 0.82;
+  if (right) h.hp = Math.min(h.maxHp, h.hp + h.maxHp * 0.3);
+}
+
+/** the four meanings for a rune's question: its own and three others, in the order given by rng */
+export function runeChoices(id: RuneId, rng: Rng): string[] {
+  const right = RUNES.find((r) => r.id === id)!.vi;
+  const others = RUNES.filter((r) => r.id !== id).map((r) => r.vi);
+  const pick: string[] = [];
+  while (pick.length < 3) pick.push(others.splice(Math.floor(rng() * others.length), 1)[0]);
+  const all = [right, ...pick];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  return all;
+}

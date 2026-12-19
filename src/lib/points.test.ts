@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { REWARDS } from "@/content/rewards";
-import { POINTS, award, balance, buy, canBuy, emptyPoints, emptyRewards, equip, parsePoints, parseRewards } from "./points";
+import { POINTS, award, awardWood, balance, buy, canBuy, emptyPoints, emptyRewards, equip, parsePoints, parseRewards } from "./points";
 import {
   applyBuyReward,
   applyCompleteLesson,
@@ -138,5 +138,20 @@ describe("parsing", () => {
   it("round-trips through storage", () => {
     const s = applyCompleteLesson(emptyState(), "c", "l1", 100, day(1));
     expect(parseState(JSON.stringify(s)).points).toEqual(s.points);
+  });
+});
+
+describe("the Monster Wood's coins", () => {
+  it("pays up to its own daily cap, apart from the farm's", () => {
+    const now = new Date("2026-12-18T10:00:00Z");
+    const a = awardWood(emptyPoints(), 25, "2026-12-18", now);
+    expect(a.paid).toBe(25);
+    const b = awardWood(a.points, 25, "2026-12-18", now);
+    expect(b.paid).toBe(POINTS.woodDailyCap - 25);
+    expect(b.points.earned).toBe(POINTS.woodDailyCap);
+    // the farm's cap is untouched, and a new day starts again
+    expect(b.points.farmToday.n).toBe(0);
+    expect(awardWood(b.points, 25, "2026-12-19", now).paid).toBe(25);
+    expect(parsePoints(JSON.parse(JSON.stringify(b.points))).woodToday).toEqual({ day: "2026-12-18", n: POINTS.woodDailyCap });
   });
 });

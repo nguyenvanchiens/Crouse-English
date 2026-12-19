@@ -4,17 +4,28 @@ import {
   applyCompleteLesson,
   applyEnroll,
   applyLearnerName,
+  applyFarmEarn,
   applyPlacement,
+  applyRaceBet,
+  applyRacePay,
+  applyStudyTime,
+  applyWoodEarn,
   certificateStatus,
   courseProgress,
   displayStreak,
   emptyState,
+  farmCapOf,
+  goalMet,
   lastCompletedAt,
   lessonKey,
   nextStreak,
   parseState,
+  raceCapOf,
   todayKey,
+  woodCapOf,
 } from "./progress-core";
+import { POINTS, balance, parsePoints, raceDay } from "./points";
+import { RACE } from "@/content/race";
 
 const lesson = (slug: string) => ({ slug, title: slug, minutes: 5, steps: [] });
 const course: Course = {
@@ -214,5 +225,72 @@ describe("certificateStatus", () => {
   it("counts the best attempt", () => {
     const s = applyCompleteLesson(doAll(50), "c", "f", 90, new Date());
     expect(certificateStatus(withFinal, s)).toEqual({ status: "earned", finalScore: 90 });
+  });
+});
+
+describe("play caps follow study", () => {
+  const now = new Date(2026, 11, 19, 20, 0);
+  /** a day of study: the goal (10 minutes by default) in five-minute pieces */
+  const studied = () => {
+    let st = emptyState();
+    for (let i = 0; i < st.dailyGoal / 5; i++) st = applyStudyTime(st, 300, now);
+    return st;
+  };
+
+  it("doubles the farm and wood caps once the day's study goal is met", () => {
+    expect(goalMet(emptyState(), now)).toBe(false);
+    expect(woodCapOf(emptyState(), now)).toBe(POINTS.woodDailyCap);
+    expect(farmCapOf(emptyState(), now)).toBe(POINTS.farmDailyCap);
+    const st = studied();
+    expect(goalMet(st, now)).toBe(true);
+    expect(woodCapOf(st, now)).toBe(POINTS.woodDailyCap * POINTS.studyBoost);
+    expect(farmCapOf(st, now)).toBe(POINTS.farmDailyCap * POINTS.studyBoost);
+  });
+
+  it("pays the wood past its base cap only on a day of study", () => {
+    const idle = applyWoodEarn(emptyState(), 999, now);
+    expect(idle.paid).toBe(POINTS.woodDailyCap);
+    expect(applyWoodEarn(idle.state, 10, now).paid).toBe(0);
+    const after = applyWoodEarn(applyStudyTime(applyStudyTime(idle.state, 300, now), 300, now), 10, now);
+    expect(after.paid).toBe(10);
+    expect(applyFarmEarn(studied(), 999, now).paid).toBe(POINTS.farmDailyCap * POINTS.studyBoost);
+  });
+
+  it("lets the race track's day of winnings double on a day of study", () => {
+    expect(raceCapOf(emptyState(), now)).toBe(RACE.winCap);
+    expect(raceCapOf(studied(), now)).toBe(RACE.winCap * POINTS.studyBoost);
+  });
+});
+
+describe("race track bets", () => {
+  const now = new Date(2026, 11, 19, 20, 0);
+  const rich = () => {
+    const st = emptyState();
+    return { ...st, points: { ...st.points, earned: 100 } };
+  };
+
+  it("spends the stake and pays a win back, keeping the day's tally", () => {
+    const bet = applyRaceBet(rich(), 20, now);
+    expect(balance(bet.points)).toBe(80);
+    expect(raceDay(bet.points, todayKey(now))).toEqual({ staked: 20, paid: 0 });
+    expect(bet.points.log[0]).toMatchObject({ amount: -20, reason: "Cược ở trường đua" });
+    const won = applyRacePay(bet, 94, now);
+    expect(balance(won.points)).toBe(174);
+    expect(raceDay(won.points, todayKey(now))).toEqual({ staked: 20, paid: 94 });
+    expect(parsePoints(JSON.parse(JSON.stringify(won.points))).raceToday).toEqual({ day: todayKey(now), staked: 20, paid: 94 });
+    // a new day starts the tally again
+    expect(raceDay(won.points, "2026-12-20")).toEqual({ staked: 0, paid: 0 });
+  });
+
+  it("stakes nothing beyond the balance, and is not study", () => {
+    const st = rich();
+    expect(applyRaceBet(st, 101, now)).toBe(st);
+    expect(applyRaceBet(st, 0, now)).toBe(st);
+    expect(applyRaceBet(st, 10, now).streak).toEqual(st.streak);
+    expect(applyRacePay(st, 0, now)).toBe(st);
+  });
+
+  it("reads an old save without the race tally", () => {
+    expect(parsePoints({ earned: 5, spent: 0 }).raceToday).toEqual({ day: "", staked: 0, paid: 0 });
   });
 });

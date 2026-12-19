@@ -480,6 +480,51 @@ body {
   animation: screen-shake 320ms ease-in-out 140ms;
 }
 
+/* The farm (components/farm): a float bobbing on the lake, a bite's jerk, and a badge asking to be tapped. */
+@keyframes farm-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+.farm-bob {
+  animation: farm-bob 1.6s ease-in-out infinite;
+}
+@keyframes farm-bite {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(10px) rotate(-12deg);
+  }
+  60% {
+    transform: translateY(4px) rotate(8deg);
+  }
+}
+.farm-bite {
+  animation: farm-bite 380ms ease-in-out infinite;
+}
+@keyframes farm-nudge {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1.18) rotate(-6deg);
+  }
+  90% {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+.farm-nudge {
+  animation: farm-nudge 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

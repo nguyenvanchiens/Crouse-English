@@ -1,9 +1,12 @@
 import type { Course, Lesson, Level } from "@/content/types";
 import { FINAL_PASS } from "@/content/review";
 import { isLevel } from "./course-utils";
+import { RACE } from "@/content/race";
 import {
   POINTS,
   award,
+  awardFarm,
+  awardWood,
   awardGame,
   awardVocab,
   buy,
@@ -12,6 +15,9 @@ import {
   equip,
   parsePoints,
   parseRewards,
+  raceBet,
+  racePay,
+  spend,
   type PointsState,
   type Reward,
   type RewardKind,
@@ -407,8 +413,58 @@ export function applyReviewWord(state: ProgressState, key: string, remembered: b
 
 /** A finished game round: counts as a day of study and pays its XP as points (capped a day). */
 export function applyGameRound(state: ProgressState, xp: number, now: Date): ProgressState {
+  return applyGameRoundPaid(state, xp, now).state;
+}
+
+/** applyGameRound, with the points actually paid after the daily cap. */
+export function applyGameRoundPaid(state: ProgressState, xp: number, now: Date): { state: ProgressState; paid: number } {
   const next = recordActivity(state, now);
-  return { ...next, points: awardGame(next.points, xp, todayKey(now), now).points };
+  const { points, paid } = awardGame(next.points, xp, todayKey(now), now);
+  return { state: { ...next, points }, paid };
+}
+
+/** Points spent at the farm; unchanged when the balance is too low. Not study, so the streak is left alone. */
+export function applyFarmSpend(state: ProgressState, amount: number, now: Date): ProgressState {
+  const points = spend(state.points, amount, "Chi tiêu ở nông trại", now);
+  return points === state.points ? state : { ...state, points };
+}
+
+/** A delivered farm order's pay, capped a day; returns the points actually paid. */
+/** whether the day's study goal has been met (the farm's and the wood's caps are higher then) */
+export const goalMet = (state: ProgressState, now: Date = new Date()): boolean => studySeconds(state, todayKey(now)) >= state.dailyGoal * 60;
+/** the points the farm may pay a day, and the wood: more on a day of study */
+export const farmCapOf = (state: ProgressState, now: Date = new Date()): number => POINTS.farmDailyCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+export const woodCapOf = (state: ProgressState, now: Date = new Date()): number => POINTS.woodDailyCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+
+export function applyFarmEarn(state: ProgressState, amount: number, now: Date, reason?: string): { state: ProgressState; paid: number } {
+  const { points, paid } = awardFarm(state.points, amount, todayKey(now), now, reason, farmCapOf(state, now));
+  return { state: paid ? { ...state, points } : state, paid };
+}
+
+export function applyWoodEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
+  const { points, paid } = awardWood(state.points, amount, todayKey(now), now, woodCapOf(state, now));
+  return { state: paid ? { ...state, points } : state, paid };
+}
+
+/** what the race track lets the learner win a day, net: more on a day of study, as the farm's pay */
+export const raceCapOf = (state: ProgressState, now: Date = new Date()): number => RACE.winCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+
+/** A bet at the race track: its stake spent; unchanged when the balance is too low. Not study: the streak stays. */
+export function applyRaceBet(state: ProgressState, stake: number, now: Date): ProgressState {
+  const points = raceBet(state.points, stake, todayKey(now), now);
+  return points === state.points ? state : { ...state, points };
+}
+
+/** A winning bet paid back at the race track. */
+export function applyRacePay(state: ProgressState, amount: number, now: Date): ProgressState {
+  const points = racePay(state.points, amount, todayKey(now), now);
+  return points === state.points ? state : { ...state, points };
+}
+
+/** The farm's one-off welcome gift. */
+export function applyFarmWelcome(state: ProgressState, amount: number, now: Date): ProgressState {
+  const points = award(state.points, "farm:welcome", amount, "Quà khai trương nông trại", now);
+  return points === state.points ? state : { ...state, points };
 }
 
 export function applyBuyReward(state: ProgressState, reward: Reward, now: Date): ProgressState {

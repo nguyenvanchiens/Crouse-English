@@ -1,0 +1,1917 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
+import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
+import { SKY_WORDS } from "@/content/farm-talk";
+import { RACE } from "@/content/race";
+import { canDeliver, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
+import { onFx, type FxEvent } from "@/lib/farm-fx";
+import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
+import type { Hint } from "@/lib/farm-hint";
+import { builtHouses, isBuilt, jobOf, nextHouse, workKey, type Work } from "@/lib/farm-village";
+import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
+import {
+  BARN,
+  BARN_DOOR_OUT,
+  BASKET,
+  BASKETS,
+  BOARD,
+  ORCHARD_TREES,
+  DECOR_SPOTS,
+  FARM_H,
+  FARM_W,
+  FX,
+  FY,
+  FISH_SPOT,
+  GATE,
+  GATE_FOOT,
+  GATE_SPOT,
+  HOME,
+  HOUSE_LOTS,
+  JETTY,
+  LAKE,
+  NPC_ENTRY,
+  NPC_SPEED,
+  NPC_SPOTS,
+  PEN,
+  PLOT,
+  ROOM,
+  ROOM_DOOR,
+  ROOM_START,
+  SCENERY,
+  CRATES,
+  ICEBOX,
+  ICE_FROM,
+  pondsForSale,
+  POND,
+  SHELF_ITEMS,
+  WALL_SHELVES,
+  SHOP,
+  SPEED,
+  TRACK,
+  TRACK_SPOT,
+  START,
+  WORLD_H,
+  WORLD_W,
+  atRoomDoor,
+  findPath,
+  houseDoor,
+  landForSale,
+  moveFeet,
+  nearest,
+  npcObject,
+  objectAt,
+  penRect,
+  pensForSale,
+  plotRect,
+  roomObjects,
+  roomWalls,
+  shelfRect,
+  solids,
+  villagerObject,
+  worldObjects,
+  type Target,
+  type WorldObject,
+} from "@/lib/farm-world";
+import {
+  INK,
+  coinIcon,
+  drawBarn,
+  drawBarnRoom,
+  drawBoard,
+  drawBubble,
+  drawCloudShadows,
+  drawCottage,
+  drawCount,
+  fruitTree,
+  tintedCottage,
+  drawDarkness,
+  drawFarmhouse,
+  drawFog,
+  drawForSale,
+  drawGateSign,
+  drawGround,
+  drawHome,
+  drawLake,
+  drawLakeLife,
+  drawLot,
+  drawPen,
+  drawPlot,
+  drawPond,
+  drawRain,
+  drawRainbow,
+  drawShadow,
+  drawDigits,
+  drawFocus,
+  drawShop,
+  drawRaceHouse,
+  drawWilds,
+  drawWindmill,
+  farmerSprites,
+  fillPx,
+  fishSprites,
+  putScenic,
+  sceneryOf,
+  type Scenic,
+  sprites,
+  type Facing,
+  type Sprites,
+} from "./pixel-art";
+import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf, type Land, type SheetArt } from "./sheet-art";
+
+export interface TargetInfo { title: string; action: string | null }
+
+const KEYS: Record<string, [number, number]> = {
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  w: [0, -1],
+  s: [0, 1],
+  a: [-1, 0],
+  d: [1, 0],
+};
+const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i === b?.i;
+type Scene = "farm" | "barn";
+/** the view in CSS pixels, the screen's pixel ratio, and the canvas's exact size in screen pixels */
+interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: number }
+/**
+ * The zoom for a scene, in whole device pixels so the pixel art stays crisp: on the farm, just enough for the
+ * map to fill the view (the camera follows the farmer over the rest); in the barn, as big as the room fits.
+ */
+/** how much of the land round the farm the full screen shows at first, each side, in map pixels */
+const FULL_MARGIN = { x: 200, y: 110 };
+/** how far the wild land runs round the farm, in map pixels */
+const WILD = 200;
+/**
+ * The zoom for a scene, in CSS pixels per map pixel. Screen pixels per map pixel are always even, so a map
+ * pixel is whole screen pixels and so is half of one (the drawn sprites' pixels); never under one CSS pixel (two
+ * screen pixels on a plain screen). On the farm: as near as can be to the whole farm in view (the wild land round
+ * it fills the rest of a wide screen), or on the full screen all of it with the land round it, then `step`
+ * notches in or out as the player likes. In the barn: as big as the room fits.
+ */
+function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0, full = false): number {
+  const up = (x: number) => Math.max(2, Math.ceil(x / 2 - 0.005) * 2);
+  const down = (x: number) => Math.max(2, Math.floor(x / 2 + 0.005) * 2);
+  const least = up(v.dpr);
+  // the room fits in what the display and the bar leave uncovered
+  if (inBarn) return Math.max(least, down(Math.min(4, v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr)) / v.dpr;
+  // the farm itself (not the whole world round it) is what the view is fitted to
+  // (on the full screen, the farm with the orchard, the village and the wood round it, all of it in view)
+  const fit = (full ? Math.min(v.cssW / (FARM_W + FULL_MARGIN.x * 2), (v.cssH - covered) / (FARM_H + FULL_MARGIN.y * 2)) : Math.min(v.cssW / FARM_W, v.cssH / FARM_H)) * v.dpr;
+  // the even zoom nearest to fitting, measured as a ratio (so 2.9 goes up to 4 rather than down to 2); on the full screen the one below
+  const lower = Math.max(2, Math.floor(fit / 2) * 2);
+  const base = Math.max(least, !full && fit / lower > (lower + 2) / fit ? lower + 2 : lower);
+  // never so far out that the view runs past the wild land, nor further in than about 6 CSS pixels
+  const lo = Math.max(least, up(Math.max(v.cssW / (WORLD_W + WILD * 2), v.cssH / (WORLD_H + WILD * 2)) * v.dpr));
+  const hi = Math.max(base, up(6 * v.dpr));
+  return Math.min(hi, Math.max(lo, base + step * 2)) / v.dpr;
+}
+/** What the game tells the map about the village: what a villager should do next, and doing it. */
+export interface VillageHooks {
+  plan: (i: number, taken: Set<string>, at: { x: number; y: number }) => Work | null;
+  work: (i: number, w: Work) => void;
+}
+/** a villager on the map: where they are going, and the work they are on */
+interface Townie { x: number; y: number; facing: Facing; walk: number; moving: boolean; way: { x: number; y: number }[]; task: Work | null; until: number; next: number }
+const NO_ASKS: number[] = [];
+/** villagers walk a little slower than the farmer */
+const VILLAGER_SPEED = 46;
+/** how long a piece of work takes a villager once there, in ms */
+const WORK_MS = 1100;
+/** where a villager stands to work: at the foot of a plot, inside the front of a pen, below a tree */
+function workSpot(w: Work, pens: readonly Pen[]): { x: number; y: number } {
+  if (w.kind === "pick") return { x: ORCHARD_TREES[w.tree].x, y: ORCHARD_TREES[w.tree].y + 8 };
+  if ("plot" in w) {
+    const r = plotRect(w.plot);
+    return { x: r.x + r.w / 2, y: r.y + r.h - 3 };
+  }
+  const r = penRect(pens, w.pen);
+  return { x: r.x + r.w / 2, y: r.y + r.h - 6 };
+}
+
+/** a customer on the map, for the order with this id */
+interface Walker { slot: number; x: number; y: number; look: Look; leaving: boolean; facing: Facing; walk: number; moving: boolean }
+/** each customer dresses their own way, the same every visit */
+const lookFor = (template: number): Look => ({ skin: template % 4, hair: (template * 5 + 1) % 6, shirt: (template * 3 + 2) % 8, pants: (template + 1) % 5 });
+const FADE_MS = 360;
+
+/** the farmer's frames in a look, standing then four walking: the drawn ones once loaded, else drawn in code */
+export function framesFor(look: Look): Record<Facing, HTMLCanvasElement[]> {
+  const drawn = farmerFrames(look);
+  if (drawn) return drawn;
+  const f = farmerSprites(look);
+  const withStand = (list: HTMLCanvasElement[]) => [list[0], ...list];
+  return { down: withStand(f.down), up: withStand(f.up), left: withStand(f.left), right: withStand(f.right) };
+}
+const lookKey = (l: Look) => `${l.skin}.${l.hair}.${l.shirt}.${l.pants}`;
+/** the code-drawn sprites, with the drawn crop icons once they have loaded */
+function withSheet(base: Sprites): Sprites {
+  const sheet = sheetArt();
+  return sheet ? { ...base, crops: { ...base.crops, ...sheet.icons, ...sheet.goods }, icons: { ...base.icons, ...sheet.goods } } : base;
+}
+/** where a drawn building sits: centred on its spot (or with its door at doorX), standing on the spot's floor */
+function placeOn(img: { width: number; height: number }, r: { x: number; y: number; w: number; h: number }, dy: number, doorX?: number) {
+  const { w, h } = sizeOf(img);
+  const x = doorX === undefined ? r.x + r.w / 2 - w / 2 : r.x + r.w / 2 - doorX;
+  return { x: Math.round(x), y: Math.round(r.y + r.h + dy - h), w, h };
+}
+
+interface StaticArt {
+  land: Land | null;
+  wilds: HTMLCanvasElement;
+  ground: HTMLCanvasElement;
+  lake: HTMLCanvasElement | null;
+  scenery: ((typeof SCENERY)[number] & { art: Scenic })[];
+  room: HTMLCanvasElement;
+}
+let staticCache: StaticArt | null = null;
+/**
+ * the ground, the lake, the trees and the barn room never change: drawn once, not each time the canvas is set
+ * up; again (once) when the drawn land arrives
+ */
+function staticArt(sheet: SheetArt | null): StaticArt {
+  const land = sheet?.land ?? null;
+  if (staticCache && staticCache.land === land) return staticCache;
+  staticCache = {
+    land,
+    wilds: drawWilds(WORLD_W, WORLD_H, WILD, land),
+    ground: drawGround(WORLD_W, WORLD_H, land),
+    lake: land ? null : drawLake(LAKE, JETTY),
+    scenery: SCENERY.map((k, i) => ({ ...k, art: sceneryOf(k.kind, i + 1, land) })),
+    room: sheet ? drawnRoom(sheet) : drawBarnRoom(ROOM.w, ROOM.h, SHELF_ITEMS.map((_, i) => shelfRect(i)), ROOM_DOOR),
+  };
+  return staticCache;
+}
+/** the drawn barn room with its wall shelves, at two pixels a map pixel (the crates stand among the walkers) */
+function drawnRoom(sheet: SheetArt): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = ROOM.w * 2;
+  c.height = ROOM.h * 2;
+  const ctx = c.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet.barnRoom, 0, 0, c.width, c.height);
+  const shelf = sheet.land.shelf[0];
+  for (const s of WALL_SHELVES) ctx.drawImage(shelf.img, s.x * 2, s.y * 2);
+  return c;
+}
+/** a woven fruit basket on the barn's floor: its back and inside (drawn behind the fruit), or its front */
+function drawBasket(ctx: CanvasRenderingContext2D, x: number, y: number, front: boolean) {
+  const { w, h } = BASKET;
+  if (!front) {
+    fillPx(ctx, INK, x, y + 3, w, 5);
+    fillPx(ctx, "#8a5a32", x + 1, y + 4, w - 2, 3);
+    fillPx(ctx, "#5e3b1f", x + 2, y + 6, w - 4, 2);
+    return;
+  }
+  fillPx(ctx, INK, x, y + 7, w, h - 7);
+  fillPx(ctx, "#c68a4a", x + 1, y + 8, w - 2, h - 9);
+  // the weave: rows of light and dark reed, the rim on top
+  for (let ry = y + 10; ry < y + h - 1; ry += 3)
+    for (let rx = x + 1 + ((ry - y) % 2 ? 0 : 2); rx < x + w - 2; rx += 4) fillPx(ctx, "#9c6a36", rx, ry, 2, 1);
+  fillPx(ctx, "#e2b072", x + 1, y + 8, w - 2, 1);
+  fillPx(ctx, "#9c6a36", x + 1, y + h - 2, w - 2, 1);
+}
+
+/** where the goods stand: on a wall shelf's board, or in a crate behind its front */
+const goodsBase = (i: number) => (i < 6 ? WALL_SHELVES[Math.floor(i / 3)].y + 5 : CRATES[Math.floor((i - 6) / 3)].y + 10);
+
+/** the drawn lake's place: its water over the lake, its jetty on the jetty */
+const POND_AT = { x: LAKE.x - 24, y: LAKE.y - 10 };
+/** the drawn plots are a little bigger than a plot: their planks go round it */
+const PLOT_EDGE = 1;
+
+/** each plot or pen's box in a piece of land for sale */
+function lots(r: { x: number; y: number; w: number; h: number }, w: number, h: number, gap: number) {
+  const out: { x: number; y: number; w: number; h: number }[] = [];
+  for (let y = r.y; y < r.y + r.h; y += h + gap) for (let x = r.x; x < r.x + r.w; x += w + gap) out.push({ x, y, w, h });
+  return out;
+}
+
+let priceCoin: HTMLCanvasElement | null = null;
+/** the price of land for sale on a drawn wooden sign standing in its middle */
+function drawPriceSign(ctx: CanvasRenderingContext2D, land: Land, r: { x: number; y: number; w: number; h: number }, price: number) {
+  const sign = land.sign[0];
+  const x = Math.round(r.x + r.w / 2);
+  const y = Math.round(r.y + r.h / 2 + 8);
+  drawShadow(ctx, x, y - 1, 10);
+  ctx.drawImage(sign.img, x - sign.ax, y - sign.ay, sign.w, sign.h);
+  // the price on the board, a coin pinned to its corner
+  const text = String(price);
+  const left = x - sign.ax;
+  const tx = Math.round(left + sign.w / 2 - (text.length * 4 - 1) / 2);
+  const ty = Math.round(y - sign.ay + 4);
+  drawDigits(ctx, tx, ty, text, INK);
+  priceCoin ??= coinIcon();
+  ctx.drawImage(priceCoin, Math.round(left - 3), Math.round(y - sign.ay - 2));
+}
+
+/** a drawn pen over its box: the fence round it, the floor on the box */
+/** a fish pond: a rim of stones round clear water, with a few lily pads at a corner */
+function drawFishPond(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, t: number, i: number) {
+  const { x, y, w, h } = r;
+  // the outline, with its corners cut round
+  fillPx(ctx, INK, x + 3, y + 2, w - 6, h - 2);
+  fillPx(ctx, INK, x + 1, y + 4, w - 2, h - 6);
+  fillPx(ctx, "#b7ae9c", x + 4, y + 3, w - 8, h - 4);
+  fillPx(ctx, "#b7ae9c", x + 2, y + 5, w - 4, h - 8);
+  // the stones of the rim, lighter on top and darker below
+  for (let k = 0; k < w - 8; k += 5) {
+    fillPx(ctx, "#d8d0bf", x + 5 + k, y + 3, 3, 1);
+    fillPx(ctx, "#8e8676", x + 4 + k, y + h - 3, 3, 1);
+  }
+  for (let k = 0; k < h - 10; k += 5) {
+    fillPx(ctx, "#8e8676", x + 2, y + 6 + k, 1, 3);
+    fillPx(ctx, "#8e8676", x + w - 3, y + 6 + k, 1, 3);
+  }
+  // the water: deeper at the edge, ripples drifting across it
+  fillPx(ctx, "#3f8fc6", x + 5, y + 6, w - 10, h - 11);
+  fillPx(ctx, "#5fb4e6", x + 6, y + 8, w - 12, h - 14);
+  for (let k = 0; k < 3; k++) {
+    const rx = x + 8 + Math.round(((t / 90 + k * 17 + i * 11) % (w - 22)));
+    fillPx(ctx, "#a9ddf7", rx, y + 11 + k * 6, 5, 1);
+  }
+  // lily pads in the far corner
+  fillPx(ctx, "#3c9a3a", x + w - 13, y + 8, 5, 3);
+  fillPx(ctx, "#5fbf4f", x + w - 12, y + 8, 3, 2);
+  fillPx(ctx, "#ff8fb1", x + w - 10, y + 8, 1, 1);
+}
+
+/** the ground staked out for fish ponds still to dig */
+function drawPondLot(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }) {
+  fillPx(ctx, "rgba(31,27,46,0.35)", r.x + 2, r.y + 3, r.w - 4, r.h - 4);
+  fillPx(ctx, "#b98f5e", r.x + 3, r.y + 4, r.w - 6, r.h - 6);
+  fillPx(ctx, "#a37a4b", r.x + 6, r.y + 8, r.w - 12, r.h - 14);
+  for (const [sx, sy] of [[r.x + 2, r.y + 2], [r.x + r.w - 4, r.y + 2], [r.x + 2, r.y + r.h - 5], [r.x + r.w - 4, r.y + r.h - 5]]) {
+    fillPx(ctx, INK, sx, sy - 3, 2, 6);
+    fillPx(ctx, "#e8d8b0", sx, sy - 3, 2, 2);
+  }
+}
+
+/** the ice box in the barn's corner, open, with ice in it (the fish stand in it) */
+function drawIceBox(ctx: CanvasRenderingContext2D) {
+  const { x, y, w, h } = ICEBOX;
+  // the box
+  fillPx(ctx, INK, x - 1, y - 1, w + 2, h + 2);
+  fillPx(ctx, "#e8f2fa", x, y, w, h);
+  fillPx(ctx, "#3e8fe0", x, y + h - 9, w, 9);
+  fillPx(ctx, "#2a6cb0", x, y + h - 2, w, 2);
+  // the ice inside
+  fillPx(ctx, "#cfe9fb", x + 2, y + 2, w - 4, h - 12);
+  for (let k = 0; k < w - 6; k += 4) fillPx(ctx, "#ffffff", x + 3 + k, y + 3 + (k % 8 ? 2 : 0), 2, 2);
+  fillPx(ctx, "#ffffff", x + 3, y + h - 7, 6, 1);
+}
+
+function penAt(img: { w: number; h: number }, r: { x: number; y: number; w: number; h: number }) {
+  return { x: Math.round(r.x + r.w / 2 - img.w / 2), y: r.y + r.h + 2 - img.h };
+}
+
+/** a bit flying off something that happened: a leaf, a clod, a drop, a coin's glint, confetti */
+interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
+/** a label floating up: "+2" and an icon, "+3XP" */
+interface Float { x: number; y: number; age: number; lines: { text: string; color: string; icon?: HTMLCanvasElement }[] }
+/** where an animal is in its pen, and where it is going */
+interface Roam { x: number; to: number; wait: number; facing: "left" | "right" }
+
+const BITS: Record<string, string[]> = {
+  harvest: ["#6fc64b", "#3c9a3a", "#a6e47a", "#b77a45"],
+  collect: ["#ffffff", "#ffd23f", "#f3e3c3"],
+  plant: ["#7a4a22", "#9c7240", "#5a3a20"],
+  water: ["#8fd3ff", "#3e8fe0", "#ffffff"],
+  deliver: ["#ffd23f", "#fff3b0", "#f28a2e"],
+  feed: ["#f0cf5c", "#c9a23c", "#ffffff"],
+  buy: ["#ffd23f", "#ff8fb1", "#8fd3ff", "#ffffff"],
+  fish: ["#8fd3ff", "#ffffff", "#3e8fe0"],
+  miss: ["#c9ccd6", "#9a9eab"],
+  level: ["#e0453a", "#ffd23f", "#6fc64b", "#3e8fe0", "#8e6ce8", "#ff8fb1"],
+};
+
+/**
+ * The farm as a 2D pixel-art map filling its box, with the farmer walking on it: arrow keys or WASD to walk
+ * and E (or Space) to use what is in reach, or a tap to walk somewhere and use what was tapped. The bar along
+ * the bottom says what is in reach (or what to do next) with the same action as a button, so the map works
+ * without a keyboard or pointer too. Using the barn walks inside it. Each order's customer walks in and waits on
+ * the path, the sky follows the learner's clock, and what happens bursts and floats up where it happened.
+ */
+export function FarmWorld({
+  farm,
+  now,
+  onAct,
+  describe,
+  onNear,
+  hint,
+  hud,
+  toasts,
+  full = false,
+  fishing = null,
+  onFishStop,
+  overlay,
+  back = null,
+  village,
+  asks = NO_ASKS,
+}: {
+  /** the villagers' work, from the game */
+  village?: VillageHooks;
+  /** the plots whose watering word a villager brought to the learner, waiting for an answer */
+  asks?: number[];
+  /** start where the farmer came back from: the Monster Wood's gate or the race track's door, not by the house */
+  back?: "wood" | "race" | null;
+  /** a trip to the jetty under way: the farmer stands to it and the rod, line, float and fish are drawn */
+  fishing?: FishTrip | null;
+  /** the farmer walked off (or pressed Esc) mid-trip: reel in */
+  onFishStop?: () => void;
+  /** a card over the map, under the display (the fish on the line, what came of it) */
+  overlay?: ReactNode;
+  /** filling the whole screen: no frame round the map */
+  full?: boolean;
+  farm: FarmState;
+  now: number;
+  onAct: (t: Target) => void;
+  describe: (t: Target) => TargetInfo;
+  /** told whenever what is in reach changes */
+  onNear?: (t: Target | null) => void;
+  /** the next thing worth doing: an arrow over it, and a line in the bar when nothing is in reach */
+  hint?: Hint | null;
+  /** the game's heads-up display, over the top of the map */
+  hud?: ReactNode;
+  /** news of the moment, shown just under the display */
+  toasts?: ReactNode;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState<Target | null>(null);
+  const [view, setView] = useState<View>({ cssW: 0, cssH: 0, dpr: 1, devW: 0, devH: 0 });
+  const [hudH, setHudH] = useState(56);
+  /** the parts of the view under the display and the bar, in CSS pixels, kept clear of the farmer by the camera */
+  const insets = useRef({ top: 0, bottom: 0 });
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    /**
+     * The canvas's size in real screen pixels, as the browser lays it out. With the screen scaled (125%, 150%)
+     * the CSS size times the ratio is not a whole number: a canvas of the rounded size gets stretched unevenly,
+     * some art pixels one screen pixel wide and some two, which looks smeared. Sized exactly, none are.
+     */
+    let dev: { w: number; h: number } | null = null;
+    const fit = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const next = {
+        cssW: el.clientWidth,
+        cssH: el.clientHeight,
+        dpr,
+        // trusted only when it agrees with the CSS size and the ratio (an emulated screen can disagree)
+        devW: dev && Math.abs(dev.w - el.clientWidth * dpr) <= 2 ? dev.w : Math.round(el.clientWidth * dpr),
+        devH: dev && Math.abs(dev.h - el.clientHeight * dpr) <= 2 ? dev.h : Math.round(el.clientHeight * dpr),
+      };
+      // the same size keeps the same object, so the drawing loop is not set up again
+      setView((v) => (v.cssW === next.cssW && v.cssH === next.cssH && v.dpr === next.dpr && v.devW === next.devW && v.devH === next.devH ? v : next));
+      insets.current = { top: (hudRef.current?.offsetHeight ?? 0) + 8, bottom: (barRef.current?.offsetHeight ?? 0) + 8 };
+      setHudH(hudRef.current?.offsetHeight ?? 56);
+    };
+    fit();
+    const ro = new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const box = e.target === canvasRef.current ? e.devicePixelContentBoxSize?.[0] : undefined;
+        if (box) dev = { w: box.inlineSize, h: box.blockSize };
+      }
+      fit();
+    });
+    ro.observe(el);
+    if (canvasRef.current) {
+      try {
+        ro.observe(canvasRef.current, { box: "device-pixel-content-box" });
+      } catch {
+        // an older browser: the rounded size it is
+      }
+    }
+    if (hudRef.current) ro.observe(hudRef.current);
+    if (barRef.current) ro.observe(barRef.current);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+
+  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity });
+  /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
+  const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
+  const keys = useRef(new Set<string>());
+  /** a tap's walk: the corners of the way there, and the thing to use on arrival */
+  const goal = useRef<{ way: { x: number; y: number }[]; obj: WorldObject | null; stuck: number } | null>(null);
+  const tapMark = useRef<{ x: number; y: number; t: number } | null>(null);
+  const nearRef = useRef<Target | null>(null);
+  const camera = useRef({ x: 0, y: 0 });
+  const crowd = useRef(new Map<string, Walker>());
+  /** what can be used in the scene as it was last drawn, for a tap to find */
+  const objectsRef = useRef<WorldObject[]>([]);
+
+  const [scene, setScene] = useState<Scene>("farm");
+  const sceneRef = useRef<Scene>("farm");
+  const fade = useRef(-Infinity);
+
+  /** walks into the barn or back out, with a short fade */
+  /** the player's zoom, in notches in (+) or out (-) from the zoom that shows the farm; kept between visits */
+  const zoomStep = useRef(0);
+  /** on the full screen the map starts further out */
+  const fullRef = useRef(full);
+  useEffect(() => {
+    fullRef.current = full;
+  }, [full]);
+  useEffect(() => {
+    zoomStep.current = Number(localStorage.getItem("ce:farm:zoom")) || 0;
+  }, []);
+  /** a notch in or out, when there is one to go */
+  const zoomBy = (d: number) => {
+    const covered = insets.current.top + insets.current.bottom;
+    const now = zoomFor(false, view, covered, zoomStep.current, fullRef.current);
+    let next = zoomStep.current + d;
+    // the notches past either end are dropped, so one press back always does something
+    while (zoomFor(false, view, covered, next, fullRef.current) === now && Math.abs(next - zoomStep.current) < 6) next += d;
+    if (zoomFor(false, view, covered, next, fullRef.current) === now) return;
+    const start = zoomFor(false, view, covered, 0, fullRef.current);
+    // stored as how far from the farm-sized zoom it really is
+    zoomStep.current = Math.round(((zoomFor(false, view, covered, next, fullRef.current) - start) * view.dpr) / 2);
+    localStorage.setItem("ce:farm:zoom", String(zoomStep.current));
+  };
+  const zoomByRef = useRef(zoomBy);
+  useEffect(() => {
+    zoomByRef.current = zoomBy;
+  });
+  // the mouse wheel zooms the map (not the page) while over it
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    let acc = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (sceneRef.current === "barn" || e.ctrlKey) return;
+      e.preventDefault();
+      acc += e.deltaY;
+      if (Math.abs(acc) < 60) return;
+      zoomByRef.current(acc < 0 ? 1 : -1);
+      acc = 0;
+    };
+    c.addEventListener("wheel", onWheel, { passive: false });
+    return () => c.removeEventListener("wheel", onWheel);
+  }, []);
+  const moveTo = (to: Scene) => {
+    const p = player.current;
+    sceneRef.current = to;
+    setScene(to);
+    goal.current = null;
+    const at = to === "barn" ? ROOM_START : BARN_DOOR_OUT;
+    p.x = at.x;
+    p.y = at.y;
+    p.facing = to === "barn" ? "up" : "down";
+    p.moving = false;
+    fade.current = performance.now();
+    nearRef.current = null;
+    setNear(null);
+  };
+  /** using something: the barn and its door move between the scenes, the rest is the game's */
+  const use = (t: Target) => {
+    player.current.hop = performance.now();
+    if (t.kind === "barn") moveTo("barn");
+    else if (t.kind === "door") moveTo("farm");
+    else onAct(t);
+  };
+  /** walks to a thing on the map (by a tap, or the hint's button) and uses it on arrival */
+  const walkTo = (obj: WorldObject | null, to: { x: number; y: number }) => {
+    const inside = sceneRef.current === "barn";
+    const way = findPath(player.current, to, inside ? roomWalls() : solids(builtHouses(live.current.farm), live.current.farm.track), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
+    goal.current = { way: way ?? [to], obj, stuck: 0 };
+  };
+
+  // what the drawing loop reads each frame, without restarting it
+  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop, village, asks });
+  useEffect(() => {
+    live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks };
+  });
+  /** the villagers on the map, by their house */
+  const town = useRef(new Map<number, Townie>());
+  /** the zoom notches in use: the player's, and one more in while fishing, to see the float */
+  const stepNow = () => zoomStep.current + (live.current.fishing && sceneRef.current !== "barn" ? 1 : 0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !view.cssW) return;
+    const dpr = view.dpr;
+    canvas.width = view.devW;
+    canvas.height = view.devH;
+    const ctx = canvas.getContext("2d")!;
+    let art = withSheet(sprites());
+    const coin = coinIcon();
+    const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
+    let stat = staticArt(sheetArt());
+    const roomObjs = roomObjects();
+    const roomWallList = roomWalls();
+    let lookNow = live.current.farm.look;
+    let farmer = framesFor(lookNow);
+    const walkerArt = new Map<string, ReturnType<typeof framesFor>>();
+    // the drawn sprites arrive a moment after the first frame: swap them in
+    const stopArt = onSheetArt(() => {
+      art = withSheet(sprites());
+      stat = staticArt(sheetArt());
+      farmer = framesFor(lookNow);
+      walkerArt.clear();
+    });
+    const shade = document.createElement("canvas");
+    const { bits, floats, roam } = fxRef.current;
+    let seeded = false;
+    /** the trip the farmer last walked away from, and the trips whose splashes are made */
+    let stopped = -1;
+    let splashFor = -1;
+    let reelFor = -1;
+    const catches = fishSprites();
+    let dust = 0;
+    let raf = 0;
+    let last = performance.now();
+
+    // ---- what happened, where: bits flying off it and a label floating up
+    const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
+    const stopFx = onFx((e: FxEvent) => {
+      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+      let x: number;
+      let y: number;
+      const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
+      if (o) {
+        x = o.rect.x + o.rect.w / 2;
+        y = o.rect.y + Math.min(o.rect.h / 2, 12);
+      } else {
+        x = player.current.x;
+        y = player.current.y - 20;
+      }
+      const colors = BITS[e.kind] ?? BITS.buy;
+      if (e.kind === "level") {
+        // confetti over the whole view
+        const cam = camera.current;
+        for (let k = 0; k < 90; k++)
+          bits.push({ x: cam.x + Math.random() * (view.cssW / zoom), y: cam.y - 4 - Math.random() * 30, vx: (Math.random() - 0.5) * 30, vy: 20 + Math.random() * 40, g: 30, life: 2.4 + Math.random(), age: 0, color: colors[k % colors.length], size: 2 });
+      } else {
+        const n = e.kind === "miss" ? 6 : e.kind === "water" ? 18 : 26;
+        for (let k = 0; k < n; k++) {
+          const a = Math.random() * Math.PI * 2;
+          const v = 25 + Math.random() * 45;
+          bits.push(
+            e.kind === "water"
+              ? { x: x + (Math.random() - 0.5) * 24, y: y - 18 - Math.random() * 8, vx: 0, vy: 40 + Math.random() * 30, g: 120, life: 0.45, age: 0, color: colors[k % colors.length], size: 1 }
+              : { x, y, vx: Math.cos(a) * v * 1.2, vy: Math.sin(a) * v - 60, g: 170, life: 0.7 + Math.random() * 0.5, age: 0, color: colors[k % colors.length], size: Math.random() > 0.5 ? 2 : 1 },
+          );
+        }
+      }
+      if (e.kind === "deliver")
+        for (let k = 0; k < 3; k++) floats.push({ x: x + (k - 1) * 7, y: y - 14 - k * 3, age: -k * 0.15, lines: [{ text: "", color: "#ffffff", icon: art.icons.heart }] });
+      const lines: Float["lines"] = [];
+      if (e.amount) lines.push({ text: `+${e.amount}`, color: e.icon === "coin" ? "#ffd23f" : "#ffffff", icon: iconFor(e.icon) });
+      if (e.xp) lines.push({ text: `+${e.xp} XP`, color: "#d7c8ff" });
+      if (lines.length) floats.push({ x, y: y - 6, age: 0, lines });
+    });
+
+    const frame = (t: number) => {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      const { farm: f, now: clock, hint } = live.current;
+      if (f.look !== lookNow) {
+        lookNow = f.look;
+        farmer = framesFor(f.look);
+      }
+      const inBarn = sceneRef.current === "barn";
+      const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
+      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+      const viewW = view.cssW / zoom;
+      const viewH = view.cssH / zoom;
+      const p = player.current;
+
+      // ---- customers: one walks in for each new order, waits on the path, and walks off once it is done
+      const walkers = crowd.current;
+      f.slots.forEach((s, slot) => {
+        if (!s.order || walkers.has(s.order.id)) return;
+        // the customers already waiting when the page opens are standing in their places
+        const at = seeded ? NPC_ENTRY[slot] : NPC_SPOTS[slot];
+        walkers.set(s.order.id, { slot, x: at.x, y: at.y, look: lookFor(s.order.template), leaving: false, facing: "down", walk: 0, moving: false });
+      });
+      seeded = true;
+      for (const [id, c] of walkers) {
+        if (!c.leaving && f.slots[c.slot]?.order?.id !== id) c.leaving = true;
+        const to = c.leaving ? NPC_ENTRY[c.slot] : NPC_SPOTS[c.slot];
+        const wx = to.x - c.x;
+        const wy = to.y - c.y;
+        const d = Math.hypot(wx, wy);
+        c.moving = d > 0.5;
+        if (c.moving) {
+          const step = Math.min(NPC_SPEED * dt, d);
+          c.x += (wx / d) * step;
+          c.y += (wy / d) * step;
+          c.walk += dt;
+          c.facing = Math.abs(wx) > Math.abs(wy) ? (wx > 0 ? "right" : "left") : wy > 0 ? "down" : "up";
+        } else if (c.leaving) walkers.delete(id);
+        // waiting: turn to the farmer when they come close
+        else c.facing = !inBarn && Math.hypot(p.x - c.x, p.y - c.y) < 40 ? (p.x < c.x ? "left" : "right") : "down";
+      }
+      // ---- villagers: each plans their next piece of work, walks to it, does it, and goes home when there is none
+      const built = builtHouses(f);
+      const walls = solids(built, f.track);
+      const hooks = live.current.village;
+      const people = town.current;
+      for (const i of built) {
+        let v = people.get(i);
+        if (!v) {
+          const d = houseDoor(i);
+          v = { x: d.x, y: d.y, facing: "down", walk: 0, moving: false, way: [], task: null, until: 0, next: t + 600 + (i % 3) * 500 };
+          people.set(i, v);
+        }
+        if (!v.task && !v.way.length && t >= v.next && hooks) {
+          const taken = new Set<string>(live.current.asks.map((k) => `plot:${k}`));
+          for (const [k, o] of people) if (k !== i && o.task) taken.add(workKey(o.task));
+          const w = hooks.plan(i, taken, { x: v.x, y: v.y });
+          if (w) {
+            const way = findPath(v, workSpot(w, live.current.farm.pens), walls);
+            if (way) {
+              v.task = w;
+              v.way = way;
+            } else v.next = t + 3000;
+          } else {
+            const d = houseDoor(i);
+            if (Math.hypot(d.x - v.x, d.y - v.y) > 2) v.way = findPath(v, d, walls) ?? [d];
+            v.next = t + 1500;
+          }
+        }
+        if (v.way.length) {
+          const to = v.way[0];
+          const wx = to.x - v.x;
+          const wy = to.y - v.y;
+          const d = Math.hypot(wx, wy);
+          const step = VILLAGER_SPEED * dt;
+          if (d <= step) {
+            v.x = to.x;
+            v.y = to.y;
+            v.way.shift();
+          } else {
+            v.x += (wx / d) * step;
+            v.y += (wy / d) * step;
+          }
+          if (d > 0.01) v.facing = Math.abs(wx) > Math.abs(wy) ? (wx > 0 ? "right" : "left") : wy > 0 ? "down" : "up";
+          v.moving = true;
+          v.walk += dt;
+        } else {
+          v.moving = false;
+          if (v.task) {
+            v.facing = "up";
+            if (!v.until) v.until = t + WORK_MS;
+            else if (t >= v.until) {
+              hooks?.work(i, v.task);
+              v.task = null;
+              v.until = 0;
+              v.next = t + 250;
+            }
+          } else v.facing = !inBarn && Math.hypot(p.x - v.x, p.y - v.y) < 40 ? (p.x < v.x ? "left" : "right") : "down";
+        }
+      }
+      // at home and free, a villager can be talked to
+      const idle = [...people.entries()].filter(([i, v]) => isBuilt(f, i) && !v.task && !v.way.length).map(([i, v]) => villagerObject(i, v.x, v.y));
+      const objects = inBarn
+        ? roomObjs
+        : [...worldObjects(f), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
+      objectsRef.current = objects;
+
+      // ---- move: keys first, else towards a tapped goal
+      let dx = 0;
+      let dy = 0;
+      for (const k of keys.current) {
+        const v = KEYS[k];
+        if (v) {
+          dx += v[0];
+          dy += v[1];
+        }
+      }
+      if (dx || dy) goal.current = null;
+      else if (goal.current) {
+        const g = goal.current;
+        while (g.way.length > 1 && Math.hypot(g.way[0].x - p.x, g.way[0].y - p.y) < 1) g.way.shift();
+        const next = g.way[0];
+        const arrived = g.way.length === 1 && Math.hypot(next.x - p.x, next.y - p.y) < 1;
+        const reached = g.obj ? same(nearest(objects, p.x, p.y), g.obj) : arrived;
+        if (arrived && !reached) goal.current = null; // at the end of the way, and still out of reach
+        else if (reached) {
+          goal.current = null;
+          if (g.obj) live.current.use({ kind: g.obj.kind, i: g.obj.i });
+          // walking into or out of the barn: start the next frame in the new scene
+          if (sceneRef.current !== (inBarn ? "barn" : "farm")) {
+            raf = requestAnimationFrame(frame);
+            return;
+          }
+        } else {
+          dx = next.x - p.x;
+          dy = next.y - p.y;
+        }
+      }
+      // fishing: held still with a fish on, else walking off reels in
+      const trip = inBarn ? null : live.current.fishing;
+      if (trip) {
+        if (trip.phase === "hooked" || trip.phase === "reel") {
+          dx = 0;
+          dy = 0;
+          goal.current = null;
+        } else if ((dx || dy) && stopped !== trip.id) {
+          stopped = trip.id;
+          live.current.onFishStop?.();
+        }
+      }
+      const len = Math.hypot(dx, dy);
+      p.moving = len > 0;
+      if (len > 0) {
+        // keys walk at full speed (diagonals too); a goal is never overshot
+        const dist = goal.current ? Math.min(SPEED * dt, len) : SPEED * dt;
+        const sx = (dx / len) * dist;
+        const sy = (dy / len) * dist;
+        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : walls, size);
+        if (goal.current) {
+          // walking into a wall for a while gives up the goal
+          goal.current.stuck = moved.x === p.x && moved.y === p.y ? goal.current.stuck + dt : 0;
+          if (goal.current.stuck > 0.4) goal.current = null;
+        }
+        p.x = moved.x;
+        p.y = moved.y;
+        p.walk += dt;
+        p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
+        // little puffs of dust behind the feet
+        if ((dust -= dt) <= 0 && !inBarn) {
+          dust = 0.22;
+          bits.push({ x: p.x - (dx / len) * 4 + (Math.random() - 0.5) * 4, y: p.y - 1, vx: (-dx / len) * 6, vy: -6 - Math.random() * 4, g: 10, life: 0.45, age: 0, color: "#efe2c4", size: 2 });
+        }
+        // stepping onto the barn's door mat walks out
+        if (inBarn && dy > 0 && atRoomDoor(p.x, p.y)) {
+          live.current.use({ kind: "door", i: 0 });
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+      }
+
+      if (trip && !p.moving && stopped !== trip.id) {
+        p.x = FISH_SPOT.x;
+        p.y = FISH_SPOT.y;
+        p.facing = "down";
+        if (trip.phase === "show" && p.hop < trip.since) p.hop = trip.since;
+      }
+
+      // ---- camera follows the farmer, kept inside the map and clear of the display above and the bar below
+      const s = zoom * dpr;
+      /** a world position put on a whole device pixel */
+      const snap = (v: number) => Math.round(v * s) / s;
+      const topW = insets.current.top / zoom;
+      const botW = insets.current.bottom / zoom;
+      const cam = camera.current;
+      const axis = (want: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(Math.max(lo, want), hi));
+      // and, outdoors, clear of the zoom buttons on the right: the wild land beyond the map's edge shows under them
+      const rightW = inBarn ? 0 : 56 / zoom;
+      const wantX = axis(p.x - viewW / 2, 0, size.w - viewW + rightW);
+      const wantY = axis(p.y - 10 - topW - (viewH - topW - botW) / 2, -topW, size.h - viewH + botW);
+      // the camera is held to the farmer (as pixel-art games do: any lag makes the farmer judder against the
+      // ground), and everything moving lands on whole device pixels
+      cam.x = snap(wantX);
+      cam.y = snap(wantY);
+      const blink = Math.floor(t / 500) % 2 === 0;
+      const sinceFade = t - fade.current;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = inBarn ? "#3b2a20" : "#86cf62";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const world = () => ctx.setTransform(s, 0, 0, s, Math.round(-cam.x * s), Math.round(-cam.y * s));
+      world();
+      ctx.imageSmoothingEnabled = false;
+      const n = nearest(objects, p.x, p.y);
+      const nt = n ? { kind: n.kind, i: n.i } : null;
+      if (!same(nt, nearRef.current)) {
+        nearRef.current = nt;
+        setNear(nt);
+        live.current.onNear?.(nt);
+      }
+      const dark = darkness(new Date(clock));
+      const weather = weatherAt(clock);
+      /** a light at a point of the scene, in device pixels for drawDarkness */
+      const light = (x: number, y: number, r: number) => ({ x: (x - cam.x) * s, y: (y - cam.y) * s, r: r * s });
+      const hopY = t - p.hop < 220 ? -Math.round(Math.sin(((t - p.hop) / 220) * Math.PI) * 3) : 0;
+      const drawFarmer = () => {
+        const frames = farmer[p.facing];
+        const fimg = p.moving ? frames[1 + (Math.floor(p.walk * 9) % 4)] : frames[0];
+        const { w, h } = sizeOf(fimg);
+        drawShadow(ctx, snap(p.x), snap(p.y) - 1, 12);
+        ctx.drawImage(fimg, snap(p.x) - w / 2, snap(p.y) - h + 1 + hopY, w, h);
+      };
+      const highlight = () => {
+        if (!n) return;
+        drawFocus(ctx, n.focus ?? n.hit ?? n.rect, t);
+      };
+      /** the bits and labels of what just happened, over everything */
+      const drawFx = () => {
+        for (let k = bits.length - 1; k >= 0; k--) {
+          const b = bits[k];
+          b.age += dt;
+          if (b.age >= b.life) {
+            bits.splice(k, 1);
+            continue;
+          }
+          b.vy += b.g * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          ctx.globalAlpha = Math.min(1, (b.life - b.age) * 3);
+          fillPx(ctx, b.color, Math.round(b.x), Math.round(b.y), b.size, b.size);
+        }
+        ctx.globalAlpha = 1;
+        // the labels, in screen pixels so they read well at any zoom: big, bold, outlined, popping in
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+        const px1 = dpr * Math.max(1, zoom / 2.2);
+        ctx.textBaseline = "middle";
+        ctx.lineJoin = "round";
+        for (let k = floats.length - 1; k >= 0; k--) {
+          const fl = floats[k];
+          fl.age += dt;
+          if (fl.age >= 1.6) {
+            floats.splice(k, 1);
+            continue;
+          }
+          if (fl.age < 0) continue;
+          const rise = (Math.min(1, fl.age / 0.45) * 16 + fl.age * 5) * zoom * dpr;
+          const pop = fl.age < 0.18 ? 0.6 + (fl.age / 0.18) * 0.6 : fl.age < 0.3 ? 1.2 - ((fl.age - 0.18) / 0.12) * 0.2 : 1;
+          ctx.globalAlpha = fl.age > 1.15 ? (1.6 - fl.age) / 0.45 : 1;
+          fl.lines.forEach((ln, j) => {
+            const size = (j === 0 ? 24 : 16) * px1 * pop;
+            ctx.font = `800 ${size}px ${font}, sans-serif`;
+            const tw = ln.text ? ctx.measureText(ln.text).width : 0;
+            const iz = ln.icon ? Math.max(2, Math.round((j === 0 ? 2.5 : 2) * px1 * Math.max(1, zoom / 2))) : 0;
+            const iw = ln.icon ? ln.icon.width * iz : 0;
+            const w = tw + (ln.icon && ln.text ? 4 * px1 : 0) + iw;
+            const cx = (fl.x - cam.x) * s;
+            const cy = (fl.y - cam.y) * s - rise + j * 22 * px1;
+            const left = cx - w / 2;
+            if (ln.text) {
+              ctx.lineWidth = 5 * px1;
+              ctx.strokeStyle = INK;
+              ctx.strokeText(ln.text, left, cy);
+              ctx.fillStyle = ln.color;
+              ctx.fillText(ln.text, left, cy);
+            }
+            if (ln.icon) ctx.drawImage(ln.icon, Math.round(left + w - iw), Math.round(cy - (ln.icon.height * iz) / 2), ln.icon.width * iz, ln.icon.height * iz);
+          });
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      };
+      /** the hint's arrow: bouncing over the thing, or at the edge of the view pointing to it */
+      const drawHint = () => {
+        if (!hint) return;
+        const o = objects.find((k) => k.kind === hint.target.kind && k.i === hint.target.i);
+        if (!o || same(nt, hint.target)) return;
+        const ax = Math.round(o.rect.x + o.rect.w / 2);
+        const ay = Math.round(o.rect.y - 4 + Math.sin(t / 180) * 2);
+        const lo = { x: cam.x + 8, y: cam.y + topW + 8 };
+        const hi = { x: cam.x + viewW - 8, y: cam.y + viewH - botW - 8 };
+        if (ax > lo.x && ax < hi.x && ay > lo.y && ay < hi.y) {
+          // a fat yellow arrow pointing down at it
+          fillPx(ctx, INK, ax - 4, ay - 12, 9, 6);
+          fillPx(ctx, INK, ax - 6, ay - 7, 13, 2);
+          fillPx(ctx, INK, ax - 5, ay - 5, 11, 2);
+          fillPx(ctx, INK, ax - 3, ay - 3, 7, 2);
+          fillPx(ctx, INK, ax - 1, ay - 1, 3, 2);
+          fillPx(ctx, "#ffd23f", ax - 3, ay - 11, 7, 5);
+          fillPx(ctx, "#ffd23f", ax - 5, ay - 6, 11, 1);
+          fillPx(ctx, "#ffd23f", ax - 4, ay - 5, 9, 2);
+          fillPx(ctx, "#ffd23f", ax - 2, ay - 3, 5, 2);
+          fillPx(ctx, "#ffd23f", ax, ay - 1, 1, 1);
+          fillPx(ctx, "#fff3b0", ax - 2, ay - 10, 1, 3);
+        } else {
+          // at the edge of the view, a pointer towards it
+          const ex = Math.min(Math.max(ax, lo.x), hi.x);
+          const ey = Math.min(Math.max(ay, lo.y), hi.y);
+          const ang = Math.atan2(ay - ey, ax - ex);
+          const pulse = 1 + (Math.sin(t / 150) + 1) * 0.5;
+          ctx.save();
+          ctx.translate(Math.round(ex), Math.round(ey));
+          ctx.rotate(ang);
+          ctx.fillStyle = INK;
+          ctx.beginPath();
+          ctx.moveTo(6 + pulse, 0);
+          ctx.lineTo(-5, -6);
+          ctx.lineTo(-5, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#ffd23f";
+          ctx.beginPath();
+          ctx.moveTo(4 + pulse, 0);
+          ctx.lineTo(-4, -4);
+          ctx.lineTo(-4, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      };
+      /** a line of half-pixel dots from a to b, sagging in the middle by `sag` */
+      const plot = (a: { x: number; y: number }, b: { x: number; y: number }, color: string, sag = 0) => {
+        const n = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 2));
+        ctx.fillStyle = color;
+        for (let k = 0; k <= n; k++) {
+          const u = k / n;
+          const x = a.x + (b.x - a.x) * u;
+          const y = a.y + (b.y - a.y) * u + sag * 4 * u * (1 - u);
+          ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, 0.5, 0.5);
+        }
+      };
+      /** rings spreading on the water, k from 0 to 1 */
+      const ripple = (x: number, y: number, k: number) => {
+        const r = 2 + k * 6;
+        ctx.globalAlpha = (1 - k) * 0.9;
+        fillPx(ctx, "#ffffff", Math.round(x - r - 1), y, 2, 0.5);
+        fillPx(ctx, "#ffffff", Math.round(x + r - 1), y, 2, 0.5);
+        fillPx(ctx, "#ffffff", Math.round(x - 1), Math.round((y - r * 0.4) * 2) / 2, 2, 0.5);
+        fillPx(ctx, "#ffffff", Math.round(x - 1), Math.round((y + r * 0.4) * 2) / 2, 2, 0.5);
+        ctx.globalAlpha = 1;
+      };
+      const splash = (x: number, y: number, n: number) => {
+        for (let k = 0; k < n; k++)
+          bits.push({ x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() - 0.5) * 30, vy: -30 - Math.random() * 30, g: 170, life: 0.45, age: 0, color: k % 2 ? "#ffffff" : "#8fd3ff", size: 1 });
+      };
+      /**
+       * A trip to the jetty: the fish's shadow coming round to the float, the float bobbing and nibbled and
+       * pulled under, the rod swung and bent, the line, and the fish flying up to be held over the head.
+       */
+      const drawFishing = (tr: FishTrip) => {
+        const age = t - tr.since;
+        const fx0 = snap(p.x);
+        const fy0 = snap(p.y);
+        const tall = sizeOf(farmer.down[0]).h;
+        const lerp = (a: { x: number; y: number }, b: { x: number; y: number }, k: number) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+        const hand = { x: fx0 + 3, y: fy0 - 8 };
+        const rest = { x: fx0 + 10, y: fy0 - 3 };
+        const high = { x: fx0 - 1, y: fy0 - tall - 6 };
+        const { bob } = tr;
+        const thrash = { x: bob.x + Math.round(Math.sin(t / 90) * 3), y: bob.y + Math.round(Math.cos(t / 130)) };
+        // in the water: the shadow and the rings
+        const shadowAt =
+          tr.phase === "wait"
+            ? (() => {
+                const k = 1 - (tr.biteAt - t) / SHADOW_MS;
+                if (k <= 0) return null;
+                const e = 1 - (1 - Math.min(1, k)) ** 2;
+                const at = lerp(tr.from, bob, e);
+                return { x: Math.round(at.x + Math.sin(t / 140) * 0.8), y: Math.round(at.y + 2) };
+              })()
+            : tr.phase === "bite" || tr.phase === "hooked"
+              ? { x: thrash.x, y: thrash.y + 2 }
+              : null;
+        if (shadowAt) {
+          ctx.fillStyle = "rgba(20,45,90,0.33)";
+          ctx.fillRect(shadowAt.x - 4, shadowAt.y - 1, 8, 3);
+          ctx.fillRect(shadowAt.x - 3, shadowAt.y - 2, 6, 1);
+          ctx.fillRect(shadowAt.x - 3, shadowAt.y + 2, 6, 1);
+        }
+        const nibble = tr.phase === "wait" && (() => {
+          const k = 1 - (tr.biteAt - t) / SHADOW_MS;
+          return (k > 0.55 && k < 0.62) || (k > 0.8 && k < 0.86);
+        })();
+        if (tr.phase === "wait") {
+          if (splashFor !== tr.id) {
+            splashFor = tr.id;
+            splash(bob.x, bob.y, 10);
+          }
+          ripple(bob.x, bob.y + 1, (age % 1400) / 1400);
+          if (nibble) ripple(bob.x, bob.y + 1, ((t % 300) / 300) * 0.6);
+        }
+        if (tr.phase === "bite" || tr.phase === "hooked") {
+          ripple(thrash.x, thrash.y + 1, (t % 500) / 500);
+          ripple(thrash.x, thrash.y + 1, ((t + 250) % 500) / 500);
+          if (Math.random() < dt * (tr.phase === "hooked" ? 10 : 5)) splash(thrash.x, thrash.y, 2);
+        }
+        if (tr.phase === "reel" && reelFor !== tr.id) {
+          reelFor = tr.id;
+          splash(bob.x, bob.y, 16);
+        }
+        // the rod's tip, by what is going on
+        const k = age / CAST_MS;
+        const tip =
+          tr.phase === "cast"
+            ? k < 0.4
+              ? lerp(rest, high, k / 0.4)
+              : lerp(high, rest, Math.min(1, (k - 0.4) / 0.6))
+            : tr.phase === "hooked"
+              ? { x: rest.x - 1 + Math.round(Math.sin(t / 45)), y: rest.y + 3 }
+              : tr.phase === "bite"
+                ? { x: rest.x, y: rest.y + 2 }
+                : tr.phase === "reel"
+                  ? lerp(rest, high, Math.min(1, (age / REEL_MS) * 2))
+                  : rest;
+        // the float: flying out on the cast, bobbing, dipped when nibbled; gone under once it bites
+        const flight = tr.phase === "cast" ? Math.max(0, Math.min(1, (k - 0.4) / 0.6)) : 1;
+        const fl = tr.phase === "cast" ? lerp(tip, bob, flight) : bob;
+        const floatAt = tr.phase === "cast" ? { x: Math.round(fl.x), y: Math.round(fl.y - Math.sin(flight * Math.PI) * 14) } : { x: bob.x, y: bob.y + (nibble ? 1 : Math.round(Math.sin(t / 320) * 0.6)) };
+        const fish = tr.fish && catches[tr.fish.id];
+        const fishAt = (() => {
+          if (!fish || (tr.phase !== "reel" && tr.phase !== "show")) return null;
+          const { width: w, height: h } = fish;
+          const end = { x: fx0 - w / 2, y: fy0 - tall - h - 1 };
+          if (tr.phase === "show") return { x: Math.round(end.x), y: Math.round(end.y + (Math.floor(t / 400) % 2 ? 0 : -1)) };
+          const r = Math.min(1, age / REEL_MS);
+          const at = lerp({ x: bob.x - w / 2, y: bob.y - h / 2 }, end, r);
+          return { x: Math.round(at.x), y: Math.round(at.y - Math.sin(r * Math.PI) * 18) };
+        })();
+        // the line, then the rod over it
+        const lineCol = "rgba(255,255,255,0.85)";
+        if (tr.phase === "cast" || tr.phase === "wait") plot(tip, { x: floatAt.x, y: floatAt.y - 3 }, lineCol, tr.phase === "wait" ? 3 : 0);
+        else if (tr.phase === "bite" || tr.phase === "hooked") plot(tip, thrash, lineCol);
+        else if (tr.phase === "reel" && fishAt && fish) plot(tip, { x: fishAt.x + fish.width - 2, y: fishAt.y + fish.height / 2 }, lineCol);
+        if (tr.phase === "cast" || tr.phase === "wait") {
+          fillPx(ctx, INK, floatAt.x - 2, floatAt.y - 4, 4, 5);
+          fillPx(ctx, "#e0453a", floatAt.x - 1, floatAt.y - 3, 2, 2);
+          fillPx(ctx, "#ffffff", floatAt.x - 1, floatAt.y - 1, 2, 1);
+        }
+        if (tr.phase !== "show") {
+          plot(hand, tip, "#7a4a22");
+          plot({ x: hand.x + 0.5, y: hand.y }, lerp(hand, tip, 0.5), "#7a4a22");
+          plot(lerp(hand, tip, 0.15), lerp(hand, tip, 0.35), "#c99a5b");
+        }
+        if (fishAt && fish) {
+          ctx.drawImage(fish, fishAt.x, fishAt.y);
+          if (tr.phase === "show" && Math.floor(t / 180) % 3 === 0) {
+            fillPx(ctx, "#ffffff", fishAt.x - 2, fishAt.y - 1, 1, 1);
+            fillPx(ctx, "#fff3a0", fishAt.x + fish.width + 1, fishAt.y + 2, 1, 1);
+          }
+        }
+        // it bit: a bubble with a "!" over the head
+        if (tr.phase === "bite") drawBubble(ctx, fx0, fy0 - tall - 1 + Math.round(Math.sin(t / 120) * 1.5), art.icons.bang);
+      };
+      const fadeOver = () => {
+        if (sinceFade >= FADE_MS) return;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1 - sinceFade / FADE_MS;
+        ctx.fillStyle = INK;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = 1;
+      };
+
+      if (inBarn) {
+        const drawn = stat.land ? sheetArt() : null;
+        ctx.drawImage(stat.room, 0, 0, ROOM.w, ROOM.h);
+        // the goods: up to three on each shelf, a faint one when there are none, and a tag with the count
+        const layers: { y: number; draw: () => void }[] = [];
+        // the crates stand on the floor: the farmer walks behind them and in front
+        if (drawn) {
+          const crate = drawn.land.shelf[1];
+          for (const c of CRATES) layers.push({ y: c.y + 10, draw: () => ctx.drawImage(crate.img, c.x, c.y, crate.w, crate.h) });
+        }
+        // the fruit baskets either side of the door, the fruit in them: drawn, or the back of the basket behind the
+        // fruit and its front before it
+        for (const b of BASKETS) {
+          const basket = drawn?.land.basket[0];
+          if (basket) layers.push({ y: b.y + 3, draw: () => ctx.drawImage(basket.img, b.x, b.y - 2, basket.w, basket.h) });
+          else {
+            layers.push({ y: b.y + 3, draw: () => drawBasket(ctx, b.x, b.y, false) });
+            layers.push({ y: b.y + 9, draw: () => drawBasket(ctx, b.x, b.y, true) });
+          }
+        }
+        // the ice box: drawn, standing on its place's front edge, the fish stood in its ice; or in code
+        const iceArt = drawn?.ponds.ice;
+        const iceAt = iceArt && { ...sizeOf(iceArt), x: Math.round(ICEBOX.x + ICEBOX.w / 2 - sizeOf(iceArt).w / 2), bottom: ICEBOX.y + ICEBOX.h + 2 };
+        layers.push({ y: ICEBOX.y, draw: () => (iceArt && iceAt ? ctx.drawImage(iceArt, iceAt.x, iceAt.bottom - iceAt.h, iceAt.w, iceAt.h) : drawIceBox(ctx)) });
+        SHELF_ITEMS.forEach((id, i) => {
+          const r = shelfRect(i);
+          const img = art.crops[id] ?? art.icons[id];
+          if (!img) return;
+          const count = f.barn[id] ?? 0;
+          const wall = i < 6;
+          const ice = i >= ICE_FROM;
+          const basket = i >= 12 && !ice;
+          const base = ice ? (iceAt ? iceAt.bottom - iceAt.h + Math.round(iceAt.h * 0.64) : ICEBOX.y + 15) : basket ? r.y + (drawn ? 17 : 15) : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const cx = r.x + r.w / 2;
+          // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate; a
+          // basket's place holds one, in among the others
+          const most = basket || ice ? 1 : drawn ? (wall ? 1 : 2) : 3;
+          layers.push({
+            y: ice ? ICEBOX.y + 1 : basket ? r.y + 18 : drawn && !wall ? CRATES[0].y + 10.5 : r.y + r.h,
+            draw: () => {
+              const n = Math.min(most, count);
+              const shown = n <= 1 ? [0] : n === 2 ? [-4, 4] : [-6, 6, 0];
+              ctx.globalAlpha = count === 0 ? 0.3 : 1;
+              // a fish stands head up in the ice, so the three fit side by side
+              if (ice) {
+                ctx.save();
+                ctx.translate(Math.round(cx - img.height / 2), base);
+                ctx.rotate(-Math.PI / 2);
+                ctx.drawImage(img, 0, 0);
+                ctx.restore();
+              } else for (const ox of shown) ctx.drawImage(img, Math.round(cx + ox - img.width / 2), base - img.height + (shown.length === 3 && ox === 0 ? 1 : 0));
+              ctx.globalAlpha = 1;
+              drawCount(ctx, cx, ice ? ICEBOX.y + ICEBOX.h - 4 : basket ? base + 7 : drawn ? base + (wall ? 7 : 5) : wall ? base + 5 : base + 4, count);
+            },
+          });
+        });
+        layers.push({ y: p.y, draw: drawFarmer });
+        layers.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+        // the barn at night: lamplight round the farmer and moonlight at the window
+        if (dark > 0)
+          drawDarkness(
+            ctx,
+            shade,
+            dark * 0.7,
+            drawn ? [light(p.x, p.y - 10, 50), light(ROOM.w / 2, 24, 24), light(66, 27, 34), light(141, 27, 34)] : [light(p.x, p.y - 10, 50), light(ROOM.w / 2, 18, 26)],
+          );
+        world();
+        highlight();
+        drawFx();
+        fadeOver();
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+
+      const land = stat.land;
+      ctx.drawImage(stat.wilds, -WILD, -WILD, WORLD_W + WILD * 2, WORLD_H + WILD * 2);
+      ctx.drawImage(stat.ground, 0, 0, WORLD_W, WORLD_H);
+      if (land) ctx.drawImage(land.pond[0].img, POND_AT.x, POND_AT.y, land.pond[0].w, land.pond[0].h);
+      else if (stat.lake) ctx.drawImage(stat.lake, LAKE.x - 4, LAKE.y - 4);
+      drawLakeLife(ctx, LAKE, t, dark > NIGHT * 0.6);
+      if (f.decor.includes("rainbow")) drawRainbow(ctx, FARM_W);
+      if (f.decor.includes("pond")) drawPond(ctx, DECOR_SPOTS.pond.x, DECOR_SPOTS.pond.y, t);
+      // the land that can be bought next, with its price on a sign
+      const forSale = landForSale(f);
+      const morePens = pensForSale(f);
+      if (land) {
+        // still wild: overgrown plots, and the ground staked out for pens, each with its price on a sign
+        if (forSale) {
+          const wild = land.plot[2];
+          for (const r of lots(forSale, PLOT.size, PLOT.size, PLOT.gap)) ctx.drawImage(wild.img, r.x - PLOT_EDGE, r.y - PLOT_EDGE, wild.w, wild.h);
+          drawPriceSign(ctx, land, forSale, nextPlotPrice(f)!);
+        }
+        if (morePens) {
+          const lot = land.pen[1];
+          for (const r of lots(morePens, PEN.w, PEN.h, PEN.gap)) {
+            const at = penAt(lot, r);
+            ctx.drawImage(lot.img, at.x, at.y, lot.w, lot.h);
+          }
+          drawPriceSign(ctx, land, morePens, nextPenPrice(f)!);
+        }
+      } else {
+        if (forSale) drawForSale(ctx, forSale, nextPlotPrice(f)!);
+        if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
+      }
+      // the ground staked out for the next fish ponds, with its price
+      const morePonds = pondsForSale(f);
+      if (morePonds) {
+        const lotArt = stat.land ? sheetArt()?.ponds.lot : undefined;
+        for (const r of lots(morePonds, POND.w, POND.h, POND.gap)) {
+          if (!lotArt) drawPondLot(ctx, r);
+          else {
+            const { w, h } = sizeOf(lotArt);
+            ctx.drawImage(lotArt, Math.round(r.x + r.w / 2 - w / 2), r.y + r.h + 1 - h, w, h);
+          }
+        }
+        if (land) drawPriceSign(ctx, land, morePonds, nextPondPrice(f)!);
+        else drawForSale(ctx, morePonds, nextPondPrice(f)!);
+      }
+      // the next house lot in each row, staked out with its price
+      for (const next of [nextHouse(f, "street"), nextHouse(f, "orchard")]) {
+        if (!next) continue;
+        const houseLot = HOUSE_LOTS[next.i];
+        const price = next.price;
+        if (land) {
+          // the drawn lot, its foot on the lot's, with the price on a sign in its middle
+          const lot = land.lot[0];
+          const top = houseLot.y + houseLot.h + 2 - lot.h;
+          const left = Math.round(houseLot.x + houseLot.w / 2 - lot.w / 2);
+          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
+          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, price);
+        } else {
+          drawLot(ctx, houseLot);
+          drawForSale(ctx, houseLot, price);
+        }
+      }
+      // the race track's lot, staked out with its price until it is built
+      if (!f.track) {
+        if (land) {
+          const lot = land.lot[0];
+          const top = TRACK.y + TRACK.h + 2 - lot.h;
+          const left = Math.round(TRACK.x + TRACK.w / 2 - lot.w / 2);
+          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
+          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, RACE.price);
+        } else {
+          drawLot(ctx, TRACK);
+          drawForSale(ctx, TRACK, RACE.price);
+        }
+      }
+
+      const bob = Math.round(Math.sin(t / 220) * 1.5);
+      const sheet = sheetArt();
+
+      // ---- plots and what grows in them, swaying a little in the wind
+      f.plots.forEach((plot, i) => {
+        const r = plotRect(i);
+        const stage = plotStage(plot, clock);
+        const wet = stage === "growing" && plot.watered;
+        if (land) {
+          const soil = land.plot[wet ? 1 : 0];
+          ctx.drawImage(soil.img, r.x - PLOT_EDGE, r.y - PLOT_EDGE, soil.w, soil.h);
+        } else drawPlot(ctx, r, wet);
+        if (stage === "empty") return;
+        const crop = cropById(plot.crop!)!;
+        const grown = growth(plot, clock);
+        const drawn = sheet?.plants[crop.id];
+        // drawn: seed, sprout, young plant, ripe; in code: two sprouts and the crop
+        const img = drawn
+          ? drawn[stage === "ready" ? 3 : grown < 0.25 ? 0 : grown < 0.6 ? 1 : 2]
+          : stage === "ready"
+            ? art.crops[crop.id]
+            : grown < 0.5
+              ? art.sproutA
+              : art.sproutB;
+        [
+          [0, 0],
+          [16, 0],
+          [0, 16],
+          [16, 16],
+        ].forEach(([cx, cy], k) => {
+          const sway = Math.sin(t / 900 + i + k * 0.7) > 0.75 ? 1 : 0;
+          const { w, h } = sizeOf(img);
+          ctx.drawImage(img, Math.round(r.x + cx + 8 - w / 2) + sway, r.y + cy + 15 - h, w, h);
+        });
+        if (stage === "growing") {
+          const g = growth(plot, clock);
+          fillPx(ctx, INK, r.x + 2, r.y - 6, r.w - 4, 4);
+          fillPx(ctx, "#ffffff", r.x + 3, r.y - 5, r.w - 6, 2);
+          fillPx(ctx, plot.watered ? "#3e8fe0" : "#3fae5c", r.x + 3, r.y - 5, Math.round((r.w - 6) * g), 2);
+          if (!plot.watered && blink) ctx.drawImage(art.icons.drop, r.x + r.w - 6, r.y - 2);
+        } else {
+          drawBubble(ctx, r.x + r.w / 2, r.y + 2 + bob, art.icons.bang);
+          // a ripe crop sparkles
+          if (Math.sin(t / 260 + i * 2) > 0.85) fillPx(ctx, "#ffffff", r.x + 4 + ((i * 7) % 24), r.y + 6 + ((i * 5) % 18), 1, 1);
+        }
+      });
+
+      // ---- pens and animals, pottering about their pens
+      f.pens.forEach((pen, i) => {
+        const r = penRect(f.pens, i);
+        if (pen.water) {
+          const drawnPond = land ? sheet?.ponds : undefined;
+          if (!drawnPond) drawFishPond(ctx, r, t, i);
+          else {
+            const { w, h } = sizeOf(drawnPond.pond);
+            ctx.drawImage(drawnPond.pond, Math.round(r.x + r.w / 2 - w / 2), r.y + r.h + 1 - h, w, h);
+          }
+          if (!pen.animal) {
+            fillPx(ctx, "rgba(255,255,255,0.45)", r.x + r.w / 2 - 1, r.y + 11, 2, 10);
+            fillPx(ctx, "rgba(255,255,255,0.45)", r.x + r.w / 2 - 5, r.y + 15, 10, 2);
+            return;
+          }
+          const a = animalById(pen.animal)!;
+          const stage = penStage(pen, clock);
+          const swim = drawnPond?.fish[a.id];
+          const img = art.crops[a.gives];
+          if (swim) {
+            // the drawn ones: two, to and fro, their tails beating; hungry, they wait at the near edge
+            const { w: fw, h: fh } = sizeOf(swim.right[0]);
+            const span = Math.max(0, (r.w - 20 - fw) / 2);
+            for (let k = 0; k < 2; k++) {
+              const phase = t / 1900 + i * 1.7 + k * 3.1;
+              const hungry = stage === "hungry";
+              const right = hungry ? k === 0 : Math.cos(phase) > 0;
+              const frame = (right ? swim.right : swim.left)[Math.floor(t / (hungry ? 420 : 260) + k) % 2];
+              const fx = hungry ? Math.round(r.x + r.w / 2 - fw / 2 + (k ? 8 : -8)) : Math.round(r.x + r.w / 2 - fw / 2 + Math.sin(phase) * span);
+              const fy = hungry ? r.y + r.h - 10 - fh : Math.round(r.y + 6 + k * 8 + Math.sin(phase * 2.3));
+              ctx.globalAlpha = 0.92;
+              ctx.drawImage(frame, fx, fy, fw, fh);
+              ctx.globalAlpha = 1;
+            }
+          } else if (img) {
+            // two of them, swimming to and fro; hungry, they crowd the near edge with their mouths up
+            const span = Math.max(0, (r.w - 16 - img.width) / 2);
+            for (let k = 0; k < 2; k++) {
+              const phase = t / 1700 + i * 1.7 + k * 3.1;
+              const hungry = stage === "hungry";
+              const fx = hungry ? r.x + 8 + k * 14 + Math.round(Math.sin(t / 300 + k) * 1) : Math.round(r.x + r.w / 2 - img.width / 2 + Math.sin(phase) * span);
+              const fy = hungry ? r.y + r.h - 13 - img.height + 4 : Math.round(r.y + 10 + k * 7 + Math.sin(phase * 2.3));
+              const right = hungry ? k === 0 : Math.cos(phase) > 0;
+              ctx.globalAlpha = 0.9;
+              if (right) ctx.drawImage(img, fx, fy);
+              else {
+                ctx.save();
+                ctx.translate(fx + img.width, fy);
+                ctx.scale(-1, 1);
+                ctx.drawImage(img, 0, 0);
+                ctx.restore();
+              }
+              ctx.globalAlpha = 1;
+            }
+          }
+          if (stage === "hungry") drawBubble(ctx, Math.round(r.x + r.w / 2), Math.round(r.y + 4 + bob), art.crops[a.eats] ?? art.icons[a.eats]);
+          if (stage === "ready") drawBubble(ctx, Math.round(r.x + r.w / 2), Math.round(r.y + 4 + bob), art.crops[a.gives]);
+          if (stage === "producing") {
+            const left = (pen.readyAt! - clock) / (a.produceMinutes * 60_000);
+            fillPx(ctx, INK, r.x + 6, r.y - 2, r.w - 12, 4);
+            fillPx(ctx, "#ffffff", r.x + 7, r.y - 1, r.w - 14, 2);
+            fillPx(ctx, "#3e8fe0", r.x + 7, r.y - 1, Math.round((r.w - 14) * (1 - left)), 2);
+          }
+          return;
+        }
+        if (land) {
+          const fence = land.pen[0];
+          const at = penAt(fence, r);
+          ctx.drawImage(fence.img, at.x, at.y, fence.w, fence.h);
+        } else drawPen(ctx, r);
+        if (!pen.animal) {
+          fillPx(ctx, "rgba(31,27,46,0.25)", r.x + r.w / 2 - 1, r.y + 10, 2, 12);
+          fillPx(ctx, "rgba(31,27,46,0.25)", r.x + r.w / 2 - 6, r.y + 15, 12, 2);
+          roam.delete(i);
+          return;
+        }
+        const a = animalById(pen.animal)!;
+        const stage = penStage(pen, clock);
+        const drawn = sheet?.animals[a.id];
+        const pair = drawn ? { right: drawn.right[0], left: drawn.left[0] } : art.animals[a.id];
+        const room = r.w - 10 - sizeOf(pair.right).w;
+        let m = roam.get(i);
+        if (!m) {
+          m = { x: room / 2, to: room / 2, wait: 1, facing: "right" };
+          roam.set(i, m);
+        }
+        // a hungry animal waits at the fence; the others wander
+        if (stage === "hungry") m.to = 0;
+        if (Math.abs(m.to - m.x) > 0.5) {
+          const step = Math.sign(m.to - m.x) * Math.min(Math.abs(m.to - m.x), (a.id === "bee" ? 18 : 9) * dt);
+          m.x += step;
+          m.facing = step > 0 ? "right" : "left";
+        } else if ((m.wait -= dt) <= 0) {
+          m.to = Math.random() * room;
+          m.wait = 1 + Math.random() * 2.5;
+        }
+        const walking = Math.abs(m.to - m.x) > 0.5;
+        const pecking = !walking && a.id === "chicken" && Math.floor(t / 280 + i) % 3 === 0;
+        // the drawn animals: a bee beats its wings; the others step as they walk, and stop now and then for
+        // their own thing (a chicken pecks, a sheep chews, a cow grazes)
+        const frame = !drawn
+          ? 0
+          : a.id === "bee"
+            ? Math.floor(t / 90 + i) % 3
+            : walking
+              ? Math.floor(t / 160) % 2
+              : pecking || (a.id !== "chicken" && Math.floor(t / 1600 + i * 0.7) % 3 === 0)
+                ? 2
+                : 0;
+        const img = drawn ? drawn[m.facing][frame] : pair[m.facing];
+        const peck = !drawn && pecking ? 1 : 0;
+        const fly = a.id === "bee" ? Math.round(Math.sin(t / 160 + i) * 2) - 4 : 0;
+        const stepY = !drawn && walking && Math.floor(t / 150) % 2 ? -1 : 0;
+        const { w: iw, h: ih } = sizeOf(img);
+        const ix = snap(r.x + 5 + m.x);
+        const floor = r.y + r.h - (land ? 7 : 4);
+        const iy = floor - ih + peck + fly + stepY;
+        if (a.id !== "bee") drawShadow(ctx, ix + iw / 2, floor, iw - 2);
+        ctx.drawImage(img, ix, iy, iw, ih);
+        if (stage === "hungry") drawBubble(ctx, Math.round(ix + iw / 2), Math.round(iy + bob), art.crops[a.eats]);
+        if (stage === "ready") drawBubble(ctx, Math.round(ix + iw / 2), Math.round(iy + bob), art.icons[a.gives]);
+        if (stage === "producing") {
+          const left = (pen.readyAt! - clock) / (a.produceMinutes * 60_000);
+          fillPx(ctx, INK, r.x + 6, r.y + 3, r.w - 12, 4);
+          fillPx(ctx, "#ffffff", r.x + 7, r.y + 4, r.w - 14, 2);
+          fillPx(ctx, "#f28a2e", r.x + 7, r.y + 4, Math.round((r.w - 14) * (1 - left)), 2);
+        }
+      });
+
+      // ---- buildings, scenery, decorations and people, back to front
+      const notes = f.slots.filter((x) => x.order).length;
+      const homeAt = sheet && placeOn(sheet.home, HOME, BUILDING.home.dy);
+      const barnAt = sheet && placeOn(sheet.barn, BARN, BUILDING.barn.dy, BUILDING.barn.doorX);
+      const items: { y: number; draw: () => void }[] = [
+        { y: HOME.y + HOME.h, draw: () => (sheet && homeAt ? ctx.drawImage(sheet.home, homeAt.x, homeAt.y, homeAt.w, homeAt.h) : drawHome(ctx, HOME)) },
+        { y: BARN.y + BARN.h, draw: () => (sheet && barnAt ? ctx.drawImage(sheet.barn, barnAt.x, barnAt.y, barnAt.w, barnAt.h) : drawBarn(ctx, BARN)) },
+        {
+          y: SHOP.y + SHOP.h,
+          draw: () => {
+            if (!sheet) return drawShop(ctx, SHOP);
+            const at = placeOn(sheet.shop, SHOP, BUILDING.shop.dy);
+            ctx.drawImage(sheet.shop, at.x, at.y, at.w, at.h);
+          },
+        },
+        {
+          y: BOARD.y + BOARD.h,
+          draw: () => {
+            if (!sheet) return drawBoard(ctx, BOARD, notes);
+            const at = placeOn(sheet.board, BOARD, BUILDING.board.dy);
+            ctx.drawImage(sheet.board, at.x, at.y, at.w, at.h);
+          },
+        },
+      ];
+      if (f.track)
+        items.push({
+          y: TRACK.y + TRACK.h,
+          draw: () => {
+            if (!sheet) return drawRaceHouse(ctx, TRACK, t);
+            const at = placeOn(sheet.raceHouse, TRACK, BUILDING.raceHouse.dy);
+            ctx.drawImage(sheet.raceHouse, at.x, at.y, at.w, at.h);
+          },
+        });
+      // the gate of logs over the road's end, the trail running on under it into the wood
+      items.push({ y: GATE_FOOT.y, draw: () => (land ? putScenic(ctx, { ...land.gate[0], shadow: 0 }, GATE_FOOT.x, GATE_FOOT.y) : drawGateSign(ctx, GATE.x, GATE.y)) });
+      // only what is in view (the world is wide): a crown reaches up and out from its foot
+      for (const k of stat.scenery)
+        if (k.x > cam.x - 30 && k.x < cam.x + viewW + 30 && k.y > cam.y - 4 && k.y < cam.y + viewH + 56) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
+      for (const id of f.decor) {
+        const spot = DECOR_SPOTS[id];
+        if (!spot) continue;
+        if (id === "windmill") items.push({ y: spot.y + 42, draw: () => drawWindmill(ctx, spot.x, spot.y, t) });
+        else if (id === "house") items.push({ y: spot.y + 34, draw: () => drawFarmhouse(ctx, spot.x, spot.y) });
+        else if (land && (id === "tree" || id === "scarecrow" || id === "flowers")) {
+          // the drawn ones stand where the small ones did: an apple tree, the scarecrow, two clumps of flowers
+          const img = art.decor[id];
+          const fx = spot.x + img.width / 2;
+          const fy = spot.y + img.height;
+          if (id === "flowers")
+            land.flowers.forEach((fl, k) => items.push({ y: fy + k * 3, draw: () => putScenic(ctx, { ...fl, shadow: 0 }, fx - 5 + k * 11, fy + k * 3) }));
+          else {
+            const drawn = id === "tree" ? { ...land.apple[0], shadow: 20 } : { ...land.scarecrow[0], shadow: 10 };
+            const foot = id === "tree" ? fy + 16 : fy;
+            items.push({ y: foot, draw: () => putScenic(ctx, drawn, fx, foot) });
+          }
+        } else if (art.decor[id]) {
+          const img = art.decor[id];
+          const wag = id === "dog" && Math.floor(t / 400) % 2 ? 1 : 0;
+          items.push({ y: spot.y + img.height, draw: () => ctx.drawImage(img, spot.x, spot.y - wag) });
+        }
+      }
+      items.push({ y: p.y, draw: drawFarmer });
+      // ---- the orchard: each tree with its fruit ripe in its colours, or green while it grows (none on a row not yet bearing)
+      ORCHARD_TREES.forEach((tr, i) => {
+        if (tr.x < cam.x - 30 || tr.x > cam.x + viewW + 30 || tr.y < cam.y - 4 || tr.y > cam.y + viewH + 56) return;
+        const stage = treeStage(f, i, clock);
+        const look = fruitTree(land, stage === "ready" ? fruitOfTree(i).colour : null, i + 1);
+        items.push({ y: tr.y, draw: () => putScenic(ctx, look, tr.x, tr.y) });
+      });
+      // ---- the village: the houses built, and their villagers at home or at work
+      builtHouses(f).forEach((i) => {
+        const r = HOUSE_LOTS[i];
+        const who = VILLAGERS[i];
+        const job = jobOf(f, i);
+        // the drawn cottage in the villager's colour, its foot just below the lot (the step and the grass round it)
+        const drawn = land ? (land.cottage[i] ?? tintedCottage(land, who.roof[0])) : null;
+        items.push({
+          y: r.y + r.h,
+          draw: () => (drawn ? putScenic(ctx, { ...drawn, shadow: 0 }, r.x + r.w / 2, r.y + r.h + 3) : drawCottage(ctx, r, who.roof[0], who.roof[1])),
+        });
+        const v = people.get(i);
+        if (!v) return;
+        const key = lookKey(who.look);
+        let frames = walkerArt.get(key);
+        if (!frames) {
+          frames = framesFor(who.look);
+          walkerArt.set(key, frames);
+        }
+        const img = v.moving ? frames[v.facing][1 + (Math.floor(v.walk * 8) % 4)] : frames[v.facing][0];
+        const working = !!v.task && !v.moving;
+        const hop = working ? -Math.round(Math.abs(Math.sin(t / 130)) * 2) : 0;
+        // what the work is about, over their head: the crop, the good, the food, the water
+        const w = v.task;
+        let icon: HTMLCanvasElement | undefined;
+        if (working && w) {
+          if (w.kind === "water") icon = art.icons.drop;
+          else if (w.kind === "pick") icon = iconFor(fruitOfTree(w.tree).item);
+          else if (w.kind === "plant") icon = iconFor(cropById(w.crop)?.item);
+          else if (w.kind === "harvest") icon = iconFor(cropById(f.plots[w.plot]?.crop ?? "")?.item);
+          else if (w.kind === "buy") icon = coin;
+          else {
+            const a = animalById(f.pens[w.pen]?.animal ?? "");
+            icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));
+          }
+        }
+        const resting = job === "rest" && !v.task && !v.way.length;
+        items.push({
+          y: v.y,
+          draw: () => {
+            const { w: iw, h: ih } = sizeOf(img);
+            drawShadow(ctx, snap(v.x), snap(v.y) - 1, 12);
+            ctx.drawImage(img, snap(v.x) - iw / 2, snap(v.y) - ih + 1 + hop, iw, ih);
+            if (icon) drawBubble(ctx, Math.round(v.x), Math.round(v.y - ih - 1 + bob), icon);
+            else if (resting) drawBubble(ctx, Math.round(v.x), Math.round(v.y - ih - 1 + bob), art.icons.sleep);
+          },
+        });
+      });
+      // a watering word waiting for the learner: a question over the plot
+      for (const k of live.current.asks) {
+        const r = plotRect(k);
+        if (!f.plots[k]) continue;
+        items.push({ y: r.y + r.h + 1, draw: () => drawBubble(ctx, Math.round(r.x + r.w / 2), Math.round(r.y + 2 + bob), art.icons.ask) });
+      }
+      for (const c of walkers.values()) {
+        const key = lookKey(c.look);
+        let frames = walkerArt.get(key);
+        if (!frames) {
+          frames = framesFor(c.look);
+          walkerArt.set(key, frames);
+        }
+        const img = c.moving ? frames[c.facing][1 + (Math.floor(c.walk * 8) % 4)] : frames[c.facing][0];
+        const order = f.slots[c.slot]?.order;
+        items.push({
+          y: c.y,
+          draw: () => {
+            const { w, h } = sizeOf(img);
+            drawShadow(ctx, snap(c.x), snap(c.y) - 1, 12);
+            ctx.drawImage(img, snap(c.x) - w / 2, snap(c.y) - h + 1, w, h);
+            // waiting to talk, or their order is ready in the barn
+            if (!c.leaving && !c.moving && order) drawBubble(ctx, Math.round(c.x), Math.round(c.y - h - 1 + bob), canDeliver(f, c.slot) ? art.icons.ready : art.icons.chat);
+          },
+        });
+      }
+      // lit windows once the light goes
+      if (dark > 0.08)
+        items.push({
+          y: WORLD_H + 1,
+          draw: () => {
+            ctx.globalAlpha = Math.min(1, dark / NIGHT);
+            const windows =
+              homeAt && barnAt
+                ? [
+                    ...BUILDING.home.windows.map(([x, y, w, h]) => [homeAt.x + x, homeAt.y + y, w, h]),
+                    ...BUILDING.barn.windows.map(([x, y, w, h]) => [barnAt.x + x, barnAt.y + y, w, h]),
+                  ]
+                : [
+                    [HOME.x + 11, HOME.y + 37, 3, 5],
+                    [HOME.x + 15, HOME.y + 37, 3, 5],
+                    [HOME.x + HOME.w - 17, HOME.y + 37, 3, 5],
+                    [HOME.x + HOME.w - 13, HOME.y + 37, 3, 5],
+                    [BARN.x + BARN.w / 2 - 5, BARN.y + 13, 10, 8],
+                  ];
+            for (const [x, y, w, h] of windows)
+              fillPx(ctx, "#ffd76a", x, y, w, h);
+            ctx.globalAlpha = 1;
+          },
+        });
+      items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+      if (trip) drawFishing(trip);
+
+      // ---- life in the air: smoke from the chimney, butterflies by day
+      for (let k = 0; k < 4; k++) {
+        const age = ((t / 1000 + k * 0.9) % 3.6) / 3.6;
+        const [cx, cy] = homeAt ? [homeAt.x + BUILDING.home.chimney[0], homeAt.y + BUILDING.home.chimney[1]] : [HOME.x + HOME.w - 16, HOME.y + 1];
+        const sx = cx + Math.round(Math.sin(age * 6 + k) * 2 + age * 6);
+        const sy = cy - Math.round(age * 22);
+        ctx.globalAlpha = (1 - age) * 0.55;
+        fillPx(ctx, "#ffffff", sx, sy, 2 + Math.round(age * 3), 2 + Math.round(age * 2));
+      }
+      ctx.globalAlpha = 1;
+      if (dark < 0.2 && weather !== "rainy" && weather !== "foggy")
+        for (let k = 0; k < 5; k++) {
+          const bx = Math.round(60 + k * 80 + Math.sin(t / 1700 + k * 2) * 30 + Math.sin(t / 530 + k) * 6);
+          const by = Math.round(120 + ((k * 53) % 140) + Math.cos(t / 1300 + k * 3) * 18);
+          const up = Math.floor(t / 120 + k) % 2 === 0;
+          const col = ["#ffffff", "#ffd23f", "#ff8fb1", "#8fd3ff", "#f28a2e"][k];
+          fillPx(ctx, INK, bx, by, 1, 2);
+          fillPx(ctx, col, bx - 2, by - (up ? 1 : 0), 2, up ? 2 : 1);
+          fillPx(ctx, col, bx + 1, by - (up ? 1 : 0), 2, up ? 2 : 1);
+        }
+
+      // ---- the sky: cloud shadows, rain or fog, the evening's glow and the night
+      if (weather === "cloudy" || weather === "rainy") drawCloudShadows(ctx, WORLD_W, WORLD_H, t, weather === "rainy" ? 0.12 : 0.08);
+      ctx.setTransform(s, 0, 0, s, 0, 0);
+      if (weather === "rainy") drawRain(ctx, viewW, viewH, t);
+      if (weather === "foggy") drawFog(ctx, viewW, viewH, t);
+      if (dark > 0 && dark < NIGHT) {
+        ctx.fillStyle = `rgba(255,130,60,${0.14 * (1 - Math.abs(dark / NIGHT - 0.5) * 2)})`;
+        ctx.fillRect(0, 0, viewW, viewH);
+      }
+      if (dark > 0) {
+        const lights = [
+          light(p.x, p.y - 10, 46),
+          ...(homeAt && barnAt
+            ? [
+                ...BUILDING.home.lights.map(([x, y]) => light(homeAt.x + x, homeAt.y + y, 20)),
+                ...BUILDING.barn.lights.map(([x, y], k) => light(barnAt.x + x, barnAt.y + y, k ? 16 : 18)),
+              ]
+            : [light(HOME.x + 15, HOME.y + 40, 20), light(HOME.x + HOME.w - 15, HOME.y + 40, 20), light(BARN.x + BARN.w / 2, BARN.y + 17, 18)]),
+          light(SHOP.x + SHOP.w / 2, SHOP.y + 28, 30),
+          ...(f.track ? [light(TRACK.x + TRACK.w / 2, TRACK.y + TRACK.h - 8, 26)] : []),
+          light(JETTY.x + JETTY.w / 2, JETTY.y + 4, 22),
+          ...[...walkers.values()].map((c) => light(c.x, c.y - 10, 22)),
+        ];
+        drawDarkness(ctx, shade, dark, lights);
+      }
+      world();
+      // fireflies glow through the dark, round the lake, the wood, the orchard and the clearing
+      if (dark > NIGHT * 0.5)
+        for (let k = 0; k < 40; k++) {
+          const [bx, by] = k < 8 ? [LAKE.x - 26 + k * 22, LAKE.y - 16] : k < 16 ? [FX + FARM_W - 118 + (k - 8) * 14, FY + 110 + (k - 8) * 22] : k < 28 ? [40 + (k - 16) * 19, FY + 160 + ((k * 37) % 170)] : [FX + 120 + (k - 28) * 20, 50 + ((k * 23) % 60)];
+          const fx = Math.round(bx + Math.sin(t / 1900 + k * 1.3) * 10);
+          const fy = Math.round(by + Math.cos(t / 1500 + k) * 8);
+          const glow = (Math.sin(t / 400 + k * 2.1) + 1) / 2;
+          ctx.globalAlpha = 0.3 + glow * 0.7;
+          fillPx(ctx, "#fff3a0", fx, fy, 1, 1);
+          ctx.globalAlpha = glow * 0.35;
+          fillPx(ctx, "#fff3a0", fx - 1, fy - 1, 3, 3);
+        }
+      ctx.globalAlpha = 1;
+
+      // ---- what is in reach, where to go next, where a tap is leading, and what just happened
+      // while fishing, the float is the thing to watch
+      if (!trip) {
+        highlight();
+        drawHint();
+      }
+      const tm = tapMark.current;
+      if (tm && t - tm.t < 600 && goal.current) {
+        // (a tap can come in after the frame began: its ring starts at its smallest)
+        const k = Math.max(0, (t - tm.t) / 600);
+        ctx.strokeStyle = "#ffffff";
+        ctx.globalAlpha = 1 - k;
+        ctx.beginPath();
+        ctx.ellipse(tm.x, tm.y, 3 + k * 5, 2 + k * 3, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      drawFx();
+      fadeOver();
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      stopFx();
+      stopArt();
+    };
+  }, [view]);
+
+  const toWorld = (clientX: number, clientY: number) => {
+    const rect = canvasRef.current!.getBoundingClientRect();
+    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+    return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
+  };
+
+  const info = near ? describe(near) : null;
+  const inBarn = scene === "barn";
+  const phaseId = phaseAt(new Date(now));
+  const weather = SKY_WORDS[skyWord(weatherAt(now), phaseId)];
+  const phase = SKY_WORDS[phaseId];
+  const goHint = () => {
+    if (!hint) return;
+    const o = objectsRef.current.find((k) => k.kind === hint.target.kind && k.i === hint.target.i);
+    if (o) walkTo(o, o.spot);
+    canvasRef.current?.focus({ preventScroll: true });
+  };
+
+  return (
+    <div ref={wrapRef} className={`relative h-full overflow-hidden ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"} ${inBarn ? "bg-[#3b2a20]" : "bg-[#86cf62]"}`}>
+      <canvas
+        ref={canvasRef}
+        tabIndex={0}
+        role="application"
+        aria-label={
+          inBarn
+            ? "Bên trong nhà kho. Phím mũi tên hoặc W A S D để đi tới từng kệ hàng, E để nghe tên món hàng, Esc hoặc đi ra cửa để về nông trại."
+            : "Bản đồ nông trại. Phím mũi tên hoặc W A S D để đi, E hoặc phím cách để làm việc với thứ ở gần. Thanh dưới cùng cho biết bạn đang đứng gần gì và nên làm gì tiếp."
+        }
+        style={{ width: "100%", height: "100%", imageRendering: "pixelated", touchAction: "manipulation" }}
+        className="block cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-sun"
+        onPointerDown={(e) => {
+          canvasRef.current?.focus({ preventScroll: true });
+          // fishing: a tap anywhere strikes when it bites; with a fish on, the map waits
+          if (fishing && !inBarn) {
+            if (fishing.phase === "bite") return use({ kind: "lake", i: 0 });
+            if (fishing.phase === "hooked" || fishing.phase === "reel") return;
+          }
+          const w = toWorld(e.clientX, e.clientY);
+          const obj = objectAt(objectsRef.current, w.x, w.y);
+          walkTo(obj, obj ? obj.spot : w);
+          tapMark.current = { x: w.x, y: w.y, t: performance.now() };
+        }}
+        onKeyDown={(e) => {
+          const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+          if (KEYS[k]) {
+            e.preventDefault();
+            keys.current.add(k);
+          } else if (k === "e" || k === " " || k === "Enter") {
+            e.preventDefault();
+            if (nearRef.current && !e.repeat) use(nearRef.current);
+          } else if ((k === "+" || k === "=" || k === "-") && !inBarn) {
+            e.preventDefault();
+            zoomBy(k === "-" ? -1 : 1);
+          } else if (k === "Escape" && fishing && fishing.phase !== "hooked" && fishing.phase !== "reel") {
+            e.preventDefault();
+            onFishStop?.();
+          } else if (k === "Escape" && sceneRef.current === "barn") {
+            e.preventDefault();
+            moveTo("farm");
+          }
+        }}
+        onKeyUp={(e) => keys.current.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key)}
+        onBlur={() => keys.current.clear()}
+      />
+      {/* the game's display, over the top of the map */}
+      <div ref={hudRef} className="pointer-events-none absolute inset-x-2 top-2 z-10">
+        {hud}
+      </div>
+      <div className="pointer-events-none absolute inset-x-2 z-20 flex flex-col items-center gap-1.5" style={{ top: hudH + 16 }}>
+        {overlay}
+        {toasts}
+      </div>
+      {/* zoom in and out (also the mouse wheel and + / −); out of the way while fishing */}
+      {!inBarn && !fishing && (
+        <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+          <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
+            <Plus className="size-5" aria-hidden />
+          </button>
+          <button type="button" onClick={() => zoomBy(-1)} aria-label="Thu nhỏ bản đồ" title="Thu nhỏ (−)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
+            <Minus className="size-5" aria-hidden />
+          </button>
+        </div>
+      )}
+      {/* what is in reach, or what to do next: the same action as E, as a button. Its height never changes (the
+          hint's row is kept when there is no hint, the bar is one fixed size): the camera keeps the farmer clear of
+          it, so a bar that grew or shrank as the farmer walked would jolt the whole map */}
+      <div ref={barRef} className="pointer-events-none absolute inset-x-2 bottom-2 z-10">
+        {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
+        <div className="mb-1.5 flex h-9 justify-center">
+          {hint && !inBarn && !fishing && !same(near, hint.target) && (
+            <button
+              type="button"
+              onClick={goHint}
+              className="pointer-events-auto flex h-9 max-w-full items-center gap-2 rounded-full border-2 border-ink bg-sun py-1 pl-3 pr-1 text-left text-sm font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
+            >
+              <span className="min-w-0 truncate">
+                <span aria-hidden>👉 </span>
+                {hint.say}
+              </span>
+              <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink bg-card px-2 py-0.5 text-xs">
+                <Footprints className="size-3.5" aria-hidden /> Đi tới
+              </span>
+            </button>
+          )}
+        </div>
+        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-3 rounded-2xl border-2 border-ink bg-card/95 px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)]" role="status" aria-live="polite">
+          {info ? (
+            <>
+              <p className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-base sm:leading-snug">{info.title}</p>
+              {info.action && near && (
+                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-4 py-1.5 text-sm">
+                  {info.action}
+                  <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
+                </button>
+              )}
+            </>
+          ) : inBarn ? (
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
+          ) : (
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
+              <span className="hidden sm:inline">Bấm vào bản đồ rồi dùng phím mũi tên hoặc WASD, phím E để làm việc. </span>
+              <span className="sm:hidden">Chạm vào nơi muốn đến. </span>
+              Ra hồ phía dưới để câu cá.
+            </p>
+          )}
+          {inBarn ? (
+            near?.kind !== "door" && (
+            <button type="button" onClick={() => moveTo("farm")} className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
+              <DoorOpen className="size-4" aria-hidden /> Ra ngoài
+            </button>
+            )
+          ) : (
+            <span className="hidden shrink-0 items-center gap-1 rounded-full border-2 border-ink/20 px-2 py-0.5 text-xs font-bold sm:flex" title={`${weather.vi}, ${phase.vi}`}>
+              <span aria-hidden>{weather.emoji}</span>
+              <span lang="en" className="hidden md:inline">
+                {weather.en} · {phase.en}
+              </span>
+              <span className="sr-only">
+                {" "}
+                ({weather.vi}, {phase.vi})
+              </span>
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The farmer in a look, walking on the spot and turning round, four times as big: in the clothes dialog, so a
+ * change shows at once. Standing still for anyone who asked for less motion.
+ */
+export function FarmerPreview({ look }: { look: Look }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [artReady, setArtReady] = useState(() => sheetArt() !== null);
+  useEffect(() => onSheetArt(() => setArtReady(true)), []);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const ctx = c.getContext("2d")!;
+    const frames = framesFor(look);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const turn: Facing[] = ["down", "left", "up", "right"];
+    let raf = 0;
+    const draw = (t: number) => {
+      const facing = still ? "down" : turn[Math.floor(t / 1600) % 4];
+      const img = still ? frames.down[0] : frames[facing][1 + (Math.floor(t / 130) % 4)];
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, Math.round((c.width - img.width) / 2), c.height - img.height);
+      if (!still) raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [look, artReady]);
+  return <canvas ref={ref} width={28} height={42} className="h-[126px] w-[84px] [image-rendering:pixelated]" role="img" aria-label="Nhân vật của bạn" />;
+}
