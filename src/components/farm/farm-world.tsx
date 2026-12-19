@@ -5,13 +5,16 @@ import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
-import { canDeliver, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
+import { canDeliver, debrisKind, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
 import type { Hint } from "@/lib/farm-hint";
 import { builtHouses, isBuilt, jobOf, nextHouse, workKey, type Work } from "@/lib/farm-village";
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
+  DEBRIS_SPOTS,
+  WOODPILE,
+  liveDebris,
   BARN,
   BARN_DOOR_OUT,
   BASKET,
@@ -76,6 +79,8 @@ import {
 } from "@/lib/farm-world";
 import {
   INK,
+  debrisLook,
+  drawWoodpile,
   coinIcon,
   drawBarn,
   drawBarnRoom,
@@ -178,11 +183,19 @@ interface Townie { x: number; y: number; facing: Facing; walk: number; moving: b
 const NO_ASKS: number[] = [];
 /** villagers walk a little slower than the farmer */
 const VILLAGER_SPEED = 46;
-/** how long a piece of work takes a villager once there, in ms */
+/** how long a piece of work takes a villager once there, in ms: clearing the garden, a while for each chop */
 const WORK_MS = 1100;
+const CHOP_MS = 650;
+const workMs = (w: Work, f: FarmState, now: number) => {
+  if (w.kind !== "clear") return WORK_MS;
+  const d = f.debris.find((x) => x.spot === w.spot);
+  const kind = d ? debrisKind(d, now) : "weed";
+  return CHOP_MS * (kind === "tree" ? 4 : kind === "rock" ? 2 : 1) + 300;
+};
 /** where a villager stands to work: at the foot of a plot, inside the front of a pen, below a tree */
 function workSpot(w: Work, pens: readonly Pen[]): { x: number; y: number } {
   if (w.kind === "pick") return { x: ORCHARD_TREES[w.tree].x, y: ORCHARD_TREES[w.tree].y + 8 };
+  if (w.kind === "clear") return { x: DEBRIS_SPOTS[w.spot].x, y: DEBRIS_SPOTS[w.spot].y + 7 };
   if ("plot" in w) {
     const r = plotRect(w.plot);
     return { x: r.x + r.w / 2, y: r.y + r.h - 3 };
@@ -384,6 +397,7 @@ const BITS: Record<string, string[]> = {
   buy: ["#ffd23f", "#ff8fb1", "#8fd3ff", "#ffffff"],
   fish: ["#8fd3ff", "#ffffff", "#3e8fe0"],
   miss: ["#c9ccd6", "#9a9eab"],
+  chop: ["#b77a45", "#8a5a30", "#6fc64b", "#3c9a3a", "#c9ccd6"],
   level: ["#e0453a", "#ffd23f", "#6fc64b", "#3e8fe0", "#8e6ce8", "#ff8fb1"],
 };
 
@@ -620,6 +634,8 @@ export function FarmWorld({
     });
     const shade = document.createElement("canvas");
     const { bits, floats, roam } = fxRef.current;
+    /** the chops each thing in the garden has had, and when the last one landed (it shakes) */
+    const chops = new Map<number, { hits: number; at: number }>();
     let seeded = false;
     /** the trip the farmer last walked away from, and the trips whose splashes are made */
     let stopped = -1;
@@ -760,7 +776,7 @@ export function FarmWorld({
           v.moving = false;
           if (v.task) {
             v.facing = "up";
-            if (!v.until) v.until = t + WORK_MS;
+            if (!v.until) v.until = t + workMs(v.task, f, clock);
             else if (t >= v.until) {
               hooks?.work(i, v.task);
               v.task = null;
@@ -774,7 +790,7 @@ export function FarmWorld({
       const idle = [...people.entries()].filter(([i, v]) => isBuilt(f, i) && !v.task && !v.way.length).map(([i, v]) => villagerObject(i, v.x, v.y));
       const objects = inBarn
         ? roomObjs
-        : [...worldObjects(f), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
+        : [...worldObjects(f, clock), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
       objectsRef.current = objects;
 
       // ---- move: keys first, else towards a tapped goal
@@ -1271,7 +1287,7 @@ export function FarmWorld({
         else drawForSale(ctx, morePonds, nextPondPrice(f)!);
       }
       // the next house lot in each row, staked out with its price
-      for (const next of [nextHouse(f, "street"), nextHouse(f, "orchard")]) {
+      for (const next of [nextHouse(f, "street"), nextHouse(f, "orchard"), nextHouse(f, "garden")]) {
         if (!next) continue;
         const houseLot = HOUSE_LOTS[next.i];
         const price = next.price;
@@ -1539,6 +1555,23 @@ export function FarmWorld({
         }
       }
       items.push({ y: p.y, draw: drawFarmer });
+      // ---- the garden: what has come up on the grass, shaking under each chop (the farmer's or the gardener's)
+      const choppers = new Set([...people.values()].filter((v) => v.task?.kind === "clear" && v.until && !v.moving).map((v) => (v.task as { spot: number }).spot));
+      for (const d of liveDebris(f)) {
+        const at = DEBRIS_SPOTS[d.spot];
+        if (at.x < cam.x - 30 || at.x > cam.x + viewW + 30 || at.y < cam.y - 4 || at.y > cam.y + viewH + 50) continue;
+        const seen = chops.get(d.spot);
+        if (!seen || seen.hits !== d.hits) chops.set(d.spot, { hits: d.hits, at: seen ? t : -1e9 });
+        const since = t - (chops.get(d.spot)?.at ?? -1e9);
+        const chopping = choppers.has(d.spot) && t % CHOP_MS < 160;
+        const shake = since < 260 || chopping ? Math.round(Math.sin(t / 22) * 1.5) : 0;
+        const look = debrisLook(debrisKind(d, clock), d.spot + 1, land);
+        items.push({ y: at.y, draw: () => putScenic(ctx, look, at.x + shake, at.y) });
+      }
+      // the garden's logs and stones, stacked by the gardener's shed
+      const logs = f.barn.log ?? 0;
+      const stones = f.barn.stone ?? 0;
+      if (logs || stones) items.push({ y: WOODPILE.y + WOODPILE.h, draw: () => drawWoodpile(ctx, WOODPILE, logs, stones) });
       // ---- the orchard: each tree with its fruit ripe in its colours, or green while it grows (none on a row not yet bearing)
       ORCHARD_TREES.forEach((tr, i) => {
         if (tr.x < cam.x - 30 || tr.x > cam.x + viewW + 30 || tr.y < cam.y - 4 || tr.y > cam.y + viewH + 56) return;
@@ -1577,6 +1610,7 @@ export function FarmWorld({
           else if (w.kind === "plant") icon = iconFor(cropById(w.crop)?.item);
           else if (w.kind === "harvest") icon = iconFor(cropById(f.plots[w.plot]?.crop ?? "")?.item);
           else if (w.kind === "buy") icon = coin;
+          else if (w.kind === "clear") icon = art.icons.axe;
           else {
             const a = animalById(f.pens[w.pen]?.animal ?? "");
             icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));

@@ -5,7 +5,7 @@
  */
 import type { Target } from "./farm-world";
 
-export type FxKind = "harvest" | "collect" | "plant" | "water" | "deliver" | "feed" | "buy" | "level" | "fish" | "miss";
+export type FxKind = "harvest" | "collect" | "plant" | "water" | "deliver" | "feed" | "buy" | "level" | "fish" | "miss" | "chop";
 
 export interface FxEvent {
   kind: FxKind;

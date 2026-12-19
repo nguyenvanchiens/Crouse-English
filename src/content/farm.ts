@@ -15,6 +15,8 @@ export interface FarmItem {
   emoji: string;
   /** points an order pays for one */
   value: number;
+  /** from clearing the garden: kept in the woodpile by the gardener's shed, not on the barn's shelves (and never ordered) */
+  yard?: boolean;
 }
 
 export interface Crop {
@@ -81,6 +83,9 @@ export const ITEMS: Record<string, FarmItem> = {
   tilapia: { id: "tilapia", en: "tilapia", plural: "tilapia", vi: "con cá rô phi", emoji: "🐟", value: 10 },
   salmon: { id: "salmon", en: "salmon", plural: "salmon", vi: "con cá hồi", emoji: "🐠", value: 26 },
   lobster: { id: "lobster", en: "lobster", plural: "lobsters", vi: "con tôm hùm", emoji: "🦞", value: 38 },
+  // from clearing the garden: the wild trees and branches give logs, the rocks stones
+  log: { id: "log", en: "log", plural: "logs", vi: "khúc gỗ", emoji: "🪵", value: 6, yard: true },
+  stone: { id: "stone", en: "stone", plural: "stones", vi: "hòn đá", emoji: "🪨", value: 4, yard: true },
 };
 
 /**
@@ -262,10 +267,11 @@ export const QUEST_CHEST = { points: 10, xp: 10 };
  * at work or at home: a farm villager at work (auto) does everything the farm needs, from the harvest to sowing a
  * mix of crops and buying animals for empty pens with the coins to spare; an orchard villager at work (fruit) picks
  */
-export type VillagerJob = "auto" | "rest" | "fruit";
+export type VillagerJob = "auto" | "rest" | "fruit" | "tidy";
 /** what a farm villager can be told, and an orchard villager */
 export const FARM_JOBS: VillagerJob[] = ["auto", "rest"];
 export const GROVE_JOBS: VillagerJob[] = ["fruit", "rest"];
+export const GARDEN_JOBS: VillagerJob[] = ["tidy", "rest"];
 /** coins the villagers always leave in the purse when they buy an animal: the seeds come first */
 export const VILLAGE_SPARE = 50;
 export interface Villager {
@@ -281,16 +287,18 @@ export interface Villager {
  * The houses: three by the road (farm work), then two by the orchard (fruit picking); each row is built in its own
  * order. Each one's price and the farm level it needs.
  */
-export const HOUSES: { price: number; unlock: number; row: "street" | "orchard" }[] = [
+export const HOUSES: { price: number; unlock: number; row: "street" | "orchard" | "garden" }[] = [
   { price: 120, unlock: 3, row: "street" },
   { price: 240, unlock: 5, row: "street" },
   { price: 400, unlock: 7, row: "street" },
   { price: 150, unlock: 4, row: "orchard" },
   { price: 300, unlock: 6, row: "orchard" },
+  { price: 180, unlock: 4, row: "garden" },
 ];
 /** the houses of each row, by index into HOUSES */
 export const STREET_HOUSES = HOUSES.flatMap((h, i) => (h.row === "street" ? [i] : []));
 export const ORCHARD_HOUSES = HOUSES.flatMap((h, i) => (h.row === "orchard" ? [i] : []));
+export const GARDEN_HOUSES = HOUSES.flatMap((h, i) => (h.row === "garden" ? [i] : []));
 export const VILLAGERS: Villager[] = [
   {
     id: "anna",
@@ -327,6 +335,16 @@ export const VILLAGERS: Villager[] = [
     roof: ["#2fb8a8", "#1f8a7e"],
     hello: { en: "Hello, I'm Sara. What a lovely orchard! I'll keep the trees picked for you.", vi: "Xin chào, tôi là Sara. Vườn cây đẹp quá! Tôi sẽ hái quả giúp bạn." },
   },
+  {
+    id: "tom",
+    name: "Tom",
+    look: { skin: 1, hair: 4, shirt: 2, pants: 2 },
+    roof: ["#c4553f", "#9a3b2a"],
+    hello: {
+      en: "Hi, I'm Tom, the gardener! I'll pull up the weeds, clear away the rocks and chop down the wild trees.",
+      vi: "Chào bạn, mình là Tom, người làm vườn! Mình sẽ nhổ cỏ dại, dọn đá và chặt cây mọc hoang.",
+    },
+  },
 ];
 /** what a villager asks when the learner comes to talk */
 export const VILLAGER_ASK = {
@@ -344,6 +362,11 @@ export const VILLAGER_ASK = {
 export const PICKER_LINES = {
   busy: { en: "The fruit is ripe, so I'm picking it now. It all goes into the barn.", vi: "Quả chín rồi nên tôi đang hái. Tất cả đều vào nhà kho." },
   wait: { en: "All the ripe fruit is picked. I'm waiting for the next fruit to grow.", vi: "Quả chín đã hái hết. Tôi đang chờ lứa quả tiếp theo." },
+};
+/** what the gardener says when the learner comes to talk, by how the garden is doing */
+export const GARDENER_LINES = {
+  busy: { en: "The weeds are growing back, so I'm tidying up the garden.", vi: "Cỏ dại lại mọc rồi nên tôi đang dọn dẹp khu vườn." },
+  wait: { en: "The garden is neat and tidy now. I'll clear it again when the weeds grow back.", vi: "Khu vườn giờ gọn gàng sạch sẽ rồi. Khi cỏ dại mọc lại tôi sẽ dọn tiếp." },
 };
 /** the ways to say each job (one of each is offered), and the villager's answer once told */
 export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[]; reply: { en: string; vi: string }; label: string; emoji: string }> = {
@@ -380,6 +403,75 @@ export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[];
     label: "Đi làm",
     emoji: "🍎",
   },
+  tidy: {
+    say: [
+      { en: "Time to go to work. Please tidy up the garden.", vi: "Đến giờ đi làm rồi. Dọn dẹp khu vườn giúp tôi nhé." },
+      { en: "Could you clear the weeds and the wild trees, please?", vi: "Bạn dọn giúp tôi cỏ dại và cây mọc hoang nhé?" },
+      { en: "Let's get to work! The garden is getting messy.", vi: "Bắt tay vào việc thôi! Khu vườn đang bừa bộn rồi." },
+    ],
+    reply: { en: "On my way! I'll keep the garden neat and stack the logs and stones by my shed.", vi: "Tôi đi ngay! Tôi sẽ giữ khu vườn gọn gàng và xếp gỗ, đá cạnh nhà kho nhỏ của tôi." },
+    label: "Đi dọn vườn",
+    emoji: "🪓",
+  },
+};
+
+/* ---- the garden: weeds, branches, rocks and saplings come up on the grass by themselves, and a sapling left alone
+   grows into a tree. The farmer clears them by hand (a tree takes a few chops), or the gardener does it; the trees
+   and branches give logs, the rocks stones, to sell at the stall. Each one teaches the verb for clearing it. */
+
+export type DebrisKind = "weed" | "branch" | "rock" | "sapling" | "tree";
+export interface DebrisInfo {
+  id: DebrisKind;
+  en: string;
+  vi: string;
+  emoji: string;
+  /** what clearing it is called: the phrase to learn, and a sentence saying it was done */
+  verb: { en: string; vi: string };
+  done: { en: string; vi: string };
+  /** taps (or chops) to clear it */
+  hits: number;
+  /** what it gives, how many, and XP */
+  item?: string;
+  qty: number;
+  xp: number;
+}
+export const DEBRIS: Record<DebrisKind, DebrisInfo> = {
+  weed: {
+    id: "weed", en: "weeds", vi: "cỏ dại", emoji: "🌿", hits: 1, qty: 0, xp: 1,
+    verb: { en: "pull up the weeds", vi: "nhổ cỏ dại" },
+    done: { en: "You pulled up the weeds.", vi: "Bạn đã nhổ cỏ dại." },
+  },
+  branch: {
+    id: "branch", en: "branch", vi: "cành cây khô", emoji: "🥢", hits: 1, item: "log", qty: 1, xp: 1,
+    verb: { en: "pick up the branch", vi: "nhặt cành cây" },
+    done: { en: "You picked up a fallen branch.", vi: "Bạn đã nhặt một cành cây rụng." },
+  },
+  rock: {
+    id: "rock", en: "rock", vi: "tảng đá", emoji: "🪨", hits: 2, item: "stone", qty: 2, xp: 2,
+    verb: { en: "break up the rock", vi: "đập vỡ tảng đá" },
+    done: { en: "You broke up the rock.", vi: "Bạn đã đập vỡ tảng đá." },
+  },
+  sapling: {
+    id: "sapling", en: "sapling", vi: "cây non", emoji: "🌱", hits: 1, qty: 0, xp: 1,
+    verb: { en: "dig up the sapling", vi: "đào cây non lên" },
+    done: { en: "You dug up the sapling before it grew into a tree.", vi: "Bạn đã đào cây non lên trước khi nó thành cây to." },
+  },
+  tree: {
+    id: "tree", en: "tree", vi: "cây mọc hoang", emoji: "🌳", hits: 3, item: "log", qty: 3, xp: 4,
+    verb: { en: "chop down the tree", vi: "chặt cây" },
+    done: { en: "You chopped down the tree. Timber!", vi: "Bạn đã chặt đổ cây. Cây đổ đây!" },
+  },
+};
+/**
+ * How the garden grows: a new thing every while (a random wait between the two), never more than MAX at once; the
+ * kinds that come up, by weight; and how long a sapling takes to grow into a tree. A new farm starts with a few.
+ */
+export const GARDEN = {
+  everyMin: [14, 26] as const,
+  max: 14,
+  start: 6,
+  treeHours: 6,
+  weights: { weed: 34, branch: 20, rock: 16, sapling: 30 } as Record<Exclude<DebrisKind, "tree">, number>,
 };
 /** what a villager says on bringing a watering word to the learner */
 export const VILLAGER_WATER_ASK = { en: "This plot needs water. Can you help me with this word?", vi: "Ô đất này cần tưới. Bạn giúp tôi từ này được không?" };

@@ -81,6 +81,11 @@ export const ICON_ART: Record<string, string[]> = {
   lemon: ["....LL..", "..ffff..", ".fxffff.", "fxfffffY", "fffffffY", ".ffffYY.", "..fYYY.."],
   peach: ["....LL..", "...LL...", ".iiiPii.", "ixiiPiii", "iiiiPiii", "iiiPiiiP", ".iiPiPP.", "..PPPP.."],
   sleep: ["BBB....", "..B....", ".B..BB.", "BBB..B.", "....BB."],
+  // the gardener at work
+  axe: [".zzz...", "zzZz...", "zZzn...", ".z.n...", "...n...", "...n...", "...n..."],
+  // the garden's logs and stones
+  log: ["..nnnnnn.", ".pWpnnnnN", "pWqWpnnnN", ".pWpnnnNN", "..nNNNNN."],
+  stone: ["..zzz...", ".zxzzZ..", "zzzzzZZ.", "zzzZZZZ.", ".ZZZZZ.."],
 };
 
 /* ---- decorations */
@@ -1671,4 +1676,182 @@ function raceHouse(ctx: CanvasRenderingContext2D, r: Box) {
   px(ctx, "#e0453a", r.x + 11, wallY + 7, 3, 3);
   px(ctx, INK, r.x + 10, wallY + 13, 2, 4);
   px(ctx, INK, r.x + 13, wallY + 13, 2, 4);
+}
+
+/* ---- the garden: what comes up on the grass by itself, and the woodpile by the gardener's shed */
+
+const debrisCache = new Map<string, HTMLCanvasElement>();
+/** a dark line round what is drawn on a canvas, one pixel wide (half a map pixel, like the drawn art's) */
+function outlined(c: HTMLCanvasElement, ink = "#1f2a16"): HTMLCanvasElement {
+  const ctx = c.getContext("2d")!;
+  const { width: w, height: h } = c;
+  const d = ctx.getImageData(0, 0, w, h).data;
+  const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 100;
+  ctx.fillStyle = ink;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      if (!solid(x, y) && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) ctx.fillRect(x, y, 1, 1);
+  return c;
+}
+/** weeds, at two pixels a map pixel: a clump of dark ragged blades with dandelions in flower and one gone to seed */
+function weedArt(seed: number): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = 34;
+  c.height = 28;
+  const ctx = c.getContext("2d")!;
+  const n = (k: number) => hash(seed * 17 + k, seed * 5 + k * 3);
+  const dark = ["#2c6b26", "#3d8a2c", "#4f9e30"];
+  for (let k = 0; k < 9; k++) {
+    const x0 = 5 + k * 3 + Math.round(n(k) * 2);
+    const tall = 9 + Math.round(n(k + 20) * 11);
+    const lean = (n(k + 40) - 0.5) * 0.9;
+    for (let y = 0; y < tall; y++) {
+      const x = Math.round(x0 + lean * y * (y / tall));
+      const wide = y < tall - 3 ? 2 : 1;
+      px(ctx, dark[k % 3], x, 26 - y, wide, 1);
+      if (y > 2 && y < tall - 2 && k % 2 === 0) px(ctx, "#7cc24a", x, 26 - y, 1, 1);
+    }
+  }
+  // the flowers on their stalks: two yellow heads, one white clock of seeds
+  const heads = [
+    { x: 9 + Math.round(n(60) * 4), y: 6 + Math.round(n(61) * 4), seed: false },
+    { x: 22 + Math.round(n(62) * 4), y: 4 + Math.round(n(63) * 3), seed: n(64) > 0.4 },
+  ];
+  for (const f of heads) {
+    px(ctx, "#3d8a2c", f.x, f.y + 3, 1, 26 - f.y - 3);
+    if (f.seed) {
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(f.x + 0.5, f.y + 0.5, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      px(ctx, "#cfd6dd", f.x + 1, f.y + 1, 2, 2);
+    } else {
+      px(ctx, "#f2b51c", f.x - 2, f.y - 1, 5, 4);
+      px(ctx, "#f2b51c", f.x - 1, f.y - 2, 3, 6);
+      px(ctx, "#ffe066", f.x - 1, f.y - 1, 2, 2);
+    }
+  }
+  return outlined(c);
+}
+/** a fallen branch, at two pixels a map pixel: a crooked bough with a twig and two dry leaves */
+function branchArt(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = 36;
+  c.height = 16;
+  const ctx = c.getContext("2d")!;
+  for (let x = 2; x < 33; x++) {
+    const y = Math.round(9 + Math.sin(x / 5) * 1.6 - x / 14);
+    const thick = x < 26 ? 4 : 3;
+    px(ctx, "#7a4a22", x, y, 1, thick);
+    px(ctx, "#b77a45", x, y, 1, 1);
+    if (x % 7 === 3) px(ctx, "#5a3a20", x, y + 1, 1, 2);
+  }
+  // the twig, up and to the right, with its leaves
+  for (let k = 0; k < 8; k++) px(ctx, "#8a5a32", 20 + k, 7 - Math.round(k * 0.7), 2, 1);
+  px(ctx, "#c99a3c", 27, 0, 4, 2);
+  px(ctx, "#a57a2a", 28, 1, 3, 1);
+  px(ctx, "#c99a3c", 12, 4, 3, 3);
+  px(ctx, "#8a5a32", 13, 7, 1, 2);
+  return outlined(c, "#2a1d12");
+}
+const debrisSprite = (key: string, make: () => HTMLCanvasElement) => {
+  let c = debrisCache.get(key);
+  if (!c) {
+    c = make();
+    debrisCache.set(key, c);
+  }
+  return c;
+};
+/**
+ * A thing in the garden as drawn, standing on its spot: a wild tree and a rock as the land's own ones, a sapling as
+ * a small oak, weeds and a fallen branch at the drawn art's fineness (two pixels a map pixel); each its own by its seed.
+ */
+export function debrisLook(kind: "weed" | "branch" | "rock" | "sapling" | "tree", seed: number, land: Land | null): Scenic {
+  if (kind === "tree") return sceneryOf("tree", seed, land);
+  if (kind === "rock") return sceneryOf("rock", seed, land);
+  if (kind === "sapling") {
+    if (land) {
+      const oak = land.oak[seed % land.oak.length];
+      const k = 0.42;
+      return { img: oak.img, w: oak.w * k, h: oak.h * k, ax: oak.ax * k, ay: oak.ay * k, shadow: 9 };
+    }
+    const img = sceneryArt("tree", seed);
+    return { img, w: img.width / 2, h: img.height / 2, ax: img.width / 4, ay: img.height / 2, shadow: 8 };
+  }
+  const img = kind === "weed" ? debrisSprite(`weed:${seed % 5}`, () => weedArt(seed % 5)) : debrisSprite("branch", branchArt);
+  const flip = kind === "branch" && seed % 2 === 1;
+  const w = img.width / 2;
+  const h = img.height / 2;
+  return { img: flip ? debrisSprite("branch:flip", () => flipped(img)) : img, w, h, ax: w / 2, ay: h - 0.5, shadow: kind === "weed" ? 12 : 14 };
+}
+const flipped = (img: HTMLCanvasElement) => {
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext("2d")!;
+  ctx.translate(img.width, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(img, 0, 0);
+  return c;
+};
+
+/** the logs and stones from the garden, stacked beside the gardener's shed: more of each as there are more */
+const piles = new Map<string, HTMLCanvasElement>();
+function pileArt(logs: number, stones: number): HTMLCanvasElement {
+  // drawn at two pixels a map pixel, like the drawn art: the logs' cut ends in a heap of rows (4, 3, 2, 1), the
+  // stones in a mound at its side
+  const c = document.createElement("canvas");
+  c.width = 60;
+  c.height = 40;
+  const ctx = c.getContext("2d")!;
+  const ring = (x: number, y: number) => {
+    ctx.fillStyle = "#2a1d12";
+    ctx.beginPath();
+    ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#c98f55";
+    ctx.beginPath();
+    ctx.arc(x, y, 4.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e8c48c";
+    ctx.beginPath();
+    ctx.arc(x - 0.5, y - 0.5, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#a8723f";
+    ctx.fillRect(Math.round(x - 1), Math.round(y - 1), 2, 2);
+  };
+  const rows = [4, 3, 2, 1];
+  let left = Math.min(10, Math.ceil(logs / 2));
+  for (let row = 0; row < rows.length && left > 0; row++) {
+    const n = Math.min(rows[row], left);
+    left -= n;
+    for (let k = 0; k < n; k++) ring(7 + row * 5.5 + k * 11, 33 - row * 9);
+  }
+  const heap = Math.min(6, Math.ceil(stones / 2));
+  const spots = [[50, 35], [56, 35], [53, 30], [46, 31], [57, 29], [52, 25]];
+  for (let k = 0; k < heap; k++) {
+    const [x, y] = spots[k];
+    ctx.fillStyle = "#2a2733";
+    ctx.beginPath();
+    ctx.ellipse(x, y, 4.6, 3.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#9a9eab";
+    ctx.beginPath();
+    ctx.ellipse(x, y, 3.4, 2.7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#d4d7df";
+    ctx.fillRect(x - 2, y - 2, 2, 1);
+  }
+  return c;
+}
+/** draws the woodpile on its place, its foot on the place's foot */
+export function drawWoodpile(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, logs: number, stones: number) {
+  const key = `${Math.min(10, Math.ceil(logs / 2))}:${Math.min(6, Math.ceil(stones / 2))}`;
+  let img = piles.get(key);
+  if (!img) {
+    img = pileArt(logs, stones);
+    piles.set(key, img);
+  }
+  drawShadow(ctx, r.x + r.w / 2, r.y + r.h - 1, r.w + 2);
+  ctx.drawImage(img, r.x - 2, r.y + r.h - 20, 30, 20);
 }

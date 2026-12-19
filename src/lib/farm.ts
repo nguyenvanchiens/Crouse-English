@@ -30,6 +30,10 @@ import {
   TREE_COUNT,
   fruitOfTree,
   sellPrice,
+  DEBRIS,
+  GARDEN,
+  GARDEN_HOUSES,
+  type DebrisKind,
   type VillagerJob,
   LOOK_OPTIONS,
   QUEST_TEXT,
@@ -116,6 +120,21 @@ export interface FarmState {
   trees: number[];
   /** whether the race track by the road has been built */
   track: boolean;
+  /** the gardener's shed (0 or 1 built), and whether the gardener was told to stay at home */
+  garden: number;
+  gardenRest: boolean;
+  /** what has come up in the garden, each on its spot (by index into the map's DEBRIS_SPOTS) */
+  debris: Debris[];
+  /** when the next thing comes up (0: the garden has not begun to grow yet) */
+  debrisAt: number;
+}
+
+/** a weed, branch, rock or sapling on its spot: when it came up, and the chops it has had so far */
+export interface Debris {
+  spot: number;
+  kind: Exclude<DebrisKind, "tree">;
+  at: number;
+  hits: number;
 }
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
@@ -150,6 +169,10 @@ export function emptyFarm(): FarmState {
     groveRest: [],
     trees: Array.from({ length: TREE_COUNT }, () => 0),
     track: false,
+    garden: 0,
+    gardenRest: false,
+    debris: [],
+    debrisAt: 0,
   };
 }
 
@@ -351,6 +374,46 @@ export function addDecor(f: FarmState, id: string): FarmState {
   return canBuyDecor(f, id) ? { ...f, decor: [...f.decor, id] } : f;
 }
 
+/* ---- the garden */
+
+/** what a thing in the garden is now: a sapling left long enough has grown into a tree */
+export const debrisKind = (d: Debris, now: number): DebrisKind =>
+  d.kind === "sapling" && now - d.at >= GARDEN.treeHours * 60 * MIN ? "tree" : d.kind;
+/** the thing on a spot, if any */
+export const debrisOn = (f: FarmState, spot: number) => f.debris.find((d) => d.spot === spot);
+
+/**
+ * One tap (a pull, a chop, a blow of the hammer) on the thing on a spot: the farm after it, and once it gives way
+ * (done) what it was and what came of it: logs or stones into the barn, and XP. Null when nothing is there.
+ */
+export function hitDebris(
+  f: FarmState,
+  spot: number,
+  now: number,
+  hits = 1,
+): { farm: FarmState; kind: DebrisKind; done: boolean; left: number; item?: string; qty: number; xp: number } | null {
+  const d = debrisOn(f, spot);
+  if (!d) return null;
+  const kind = debrisKind(d, now);
+  const info = DEBRIS[kind];
+  const had = Math.min(info.hits, d.hits + Math.max(1, hits));
+  if (had < info.hits) {
+    return { farm: { ...f, debris: f.debris.map((x) => (x === d ? { ...x, hits: had } : x)) }, kind, done: false, left: info.hits - had, qty: 0, xp: 0 };
+  }
+  const barn = info.item ? { ...f.barn, [info.item]: (f.barn[info.item] ?? 0) + info.qty } : f.barn;
+  return {
+    farm: { ...f, barn, xp: f.xp + info.xp, debris: f.debris.filter((x) => x !== d) },
+    kind,
+    done: true,
+    left: 0,
+    item: info.item,
+    qty: info.item ? info.qty : 0,
+    xp: info.xp,
+  };
+}
+/** clears the thing on a spot at once, all its chops (the gardener's way) */
+export const clearDebris = (f: FarmState, spot: number, now: number) => hitDebris(f, spot, now, 99);
+
 /* ---- orders */
 
 /** Items an order may ask for: unlocked crops and fruit, and the products of animals the farm keeps. */
@@ -442,7 +505,7 @@ export function ownedWords(f: FarmState): string[] {
   return [
     ...Object.entries(f.barn)
       .filter(([, n]) => n > 0)
-      .map(([id]) => `item:${id}`),
+      .map(([id]) => (ITEMS[id]?.yard ? `garden:${id}` : `item:${id}`)),
     ...f.pens.filter((p) => p.animal).map((p) => `animal:${p.animal}`),
     ...f.decor.map((d) => `decor:${d}`),
   ];
@@ -462,6 +525,21 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 }
 const num = (v: unknown, d = 0) => (typeof v === "number" && Number.isFinite(v) ? v : d);
 const nonNeg = (v: unknown) => Math.max(0, Math.floor(num(v)));
+
+const DEBRIS_KINDS = ["weed", "branch", "rock", "sapling"] as const;
+function parseDebris(v: unknown): Debris[] {
+  if (!Array.isArray(v)) return [];
+  const seen = new Set<number>();
+  const out: Debris[] = [];
+  for (const d of v) {
+    if (!isRecord(d) || !DEBRIS_KINDS.includes(d.kind as (typeof DEBRIS_KINDS)[number])) continue;
+    const spot = nonNeg(d.spot);
+    if (seen.has(spot)) continue;
+    seen.add(spot);
+    out.push({ spot, kind: d.kind as Debris["kind"], at: num(d.at), hits: nonNeg(d.hits) });
+  }
+  return out.slice(0, GARDEN.max);
+}
 
 function parsePlot(v: unknown): Plot {
   const last = isRecord(v) && typeof v.last === "string" && cropById(v.last) ? { last: v.last } : {};
@@ -563,6 +641,10 @@ export function parseFarm(raw: string | null): FarmState {
     groveRest: Array.from({ length: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)) }, (_, k) => Array.isArray(v.groveRest) && v.groveRest[k] === true),
     trees: Array.from({ length: TREE_COUNT }, (_, k) => (Array.isArray(v.trees) ? Math.max(0, num(v.trees[k])) : 0)),
     track: v.track === true,
+    garden: Math.min(GARDEN_HOUSES.length, nonNeg(v.garden)),
+    gardenRest: nonNeg(v.garden) > 0 && v.gardenRest === true,
+    debris: parseDebris(v.debris),
+    debrisAt: num(v.debrisAt),
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

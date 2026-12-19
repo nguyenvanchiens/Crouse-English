@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CROPS, FRUITS, HOUSES, LEVEL_XP, ORCHARD_COLS, ORCHARD_HOUSES, STREET_HOUSES, TREE_COUNT, VILLAGERS, VILLAGE_SPARE, animalById, cropById, fruitOfTree } from "@/content/farm";
+import { CROPS, FRUITS, GARDEN_HOUSES, HOUSES, LEVEL_XP, ORCHARD_COLS, ORCHARD_HOUSES, STREET_HOUSES, TREE_COUNT, VILLAGERS, VILLAGE_SPARE, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { emptyFarm, harvest, orderableItems, parseFarm, pickTree, placeAnimal, plant, treeStage, type FarmState } from "./farm";
 import { animalToBuy, buildHouse, builtHouses, canWork, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, outOfSeedMoney, setJob, sowable, workKey } from "./farm-village";
 import { HOUSE_LOTS, ORCHARD_TREES, START, findPath, houseBase, houseDoor, moveFeet, solids, worldObjects } from "./farm-world";
@@ -52,7 +52,7 @@ describe("the village's houses", () => {
   it("has a villager, a lot and a door for every house", () => {
     expect(VILLAGERS).toHaveLength(HOUSES.length);
     expect(HOUSE_LOTS).toHaveLength(HOUSES.length);
-    expect(STREET_HOUSES.length + ORCHARD_HOUSES.length).toBe(HOUSES.length);
+    expect(STREET_HOUSES.length + ORCHARD_HOUSES.length + GARDEN_HOUSES.length).toBe(HOUSES.length);
   });
 
   it("keeps the villagers, at work or at home, through a save", () => {
@@ -71,8 +71,8 @@ describe("the village's houses", () => {
 
   it("shows the next lot for sale and the houses built, on the map", () => {
     const lots = (f: FarmState) => worldObjects(f).filter((o) => o.kind === "house").map((o) => o.i);
-    expect(lots(emptyFarm())).toEqual([0, ORCHARD_HOUSES[0]]);
-    expect(lots(buildHouse(atLevel(3), 0))).toEqual([0, 1, ORCHARD_HOUSES[0]]);
+    expect(lots(emptyFarm())).toEqual([0, ORCHARD_HOUSES[0], GARDEN_HOUSES[0]]);
+    expect(lots(buildHouse(atLevel(3), 0))).toEqual([0, 1, ORCHARD_HOUSES[0], GARDEN_HOUSES[0]]);
   });
 
   it("puts the houses where nothing else stands, with a door that can be walked to", () => {

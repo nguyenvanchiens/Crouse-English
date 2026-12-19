@@ -3,7 +3,7 @@
  * Replies come in three kinds: handing the order over (right when everything is in the barn), asking to wait
  * (right when it is not), and replies that are never right: off topic, rude or ungrammatical, each with why.
  */
-import { ANIMALS, CROPS, DECOR, FISH, ITEMS } from "./farm";
+import { ANIMALS, CROPS, DEBRIS, DECOR, FISH, ITEMS } from "./farm";
 
 export interface TalkLine { en: string; vi: string }
 export interface WrongLine extends TalkLine { why: string }
@@ -66,7 +66,7 @@ export const NPC_CONFUSED: TalkLine[] = [
 
 /* ---- the notebook */
 
-export type WordGroup = "item" | "animal" | "fish" | "decor" | "place" | "sky";
+export type WordGroup = "item" | "animal" | "fish" | "decor" | "place" | "sky" | "garden";
 export interface NotebookWord { id: string; group: WordGroup; en: string; vi: string; emoji: string }
 
 export const WORD_GROUPS: { group: WordGroup; title: string; hint: string }[] = [
@@ -76,6 +76,7 @@ export const WORD_GROUPS: { group: WordGroup; title: string; hint: string }[] = 
   { group: "place", title: "Nơi chốn", hint: "Đi tới chỗ này trên bản đồ để mở" },
   { group: "sky", title: "Thời tiết và thời gian", hint: "Gặp thời tiết hoặc buổi này để mở" },
   { group: "decor", title: "Trang trí", hint: "Mua món này ở cửa hàng để mở" },
+  { group: "garden", title: "Dọn vườn", hint: "Dọn thứ này trong vườn (hoặc có nó trong đống gỗ) để mở" },
 ];
 
 /** the farm's places, by the kind of thing they are on the map */
@@ -109,7 +110,7 @@ export const SKY_WORDS: Record<string, { en: string; vi: string; emoji: string }
 /** every word the notebook can hold; ids are "<group>:<id>" */
 export const NOTEBOOK: NotebookWord[] = [
   ...Object.values(ITEMS)
-    .filter((it) => !ANIMALS.some((a) => a.water && a.gives === it.id))
+    .filter((it) => !it.yard && !ANIMALS.some((a) => a.water && a.gives === it.id))
     .map((it) => {
     const crop = CROPS.find((c) => c.item === it.id);
     // a crop by its plant's name ("wheat"), an animal's product by its own ("egg", "wool")
@@ -121,5 +122,9 @@ export const NOTEBOOK: NotebookWord[] = [
   ...Object.entries(PLACE_WORDS).map(([k, w]) => ({ id: `place:${k}`, group: "place" as const, ...w })),
   ...Object.entries(SKY_WORDS).map(([k, w]) => ({ id: `sky:${k}`, group: "sky" as const, ...w })),
   ...DECOR.map((d) => ({ id: `decor:${d.id}`, group: "decor" as const, en: d.en, vi: d.vi, emoji: d.emoji })),
+  ...Object.values(DEBRIS).map((d) => ({ id: `garden:${d.id}`, group: "garden" as const, en: d.en, vi: d.vi, emoji: d.emoji })),
+  ...Object.values(ITEMS)
+    .filter((it) => it.yard)
+    .map((it) => ({ id: `garden:${it.id}`, group: "garden" as const, en: it.en, vi: it.vi.replace(/^(khúc|hòn) /, ""), emoji: it.emoji })),
 ];
 export const notebookWord = (id: string) => NOTEBOOK.find((w) => w.id === id);

@@ -3,7 +3,7 @@
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
 import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, TREE_COUNT } from "@/content/farm";
-import { landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
+import { debrisKind, landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
 import { builtHouses, nextHouse } from "./farm-village";
 
 /**
@@ -27,7 +27,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -87,6 +87,13 @@ export const TRACK: Rect = { x: FX + FARM_W + 36, y: ROAD.y0 - 64, w: 80, h: 60 
 export const TRACK_SPOT = { x: TRACK.x + TRACK.w / 2, y: TRACK.y + TRACK.h + 8 };
 /** the cleared ground round it, where no wild tree grows */
 const TRACK_GROUND: Rect = { x: TRACK.x - 26, y: TRACK.y - 70, w: TRACK.w + 52, h: 134 };
+/**
+ * The gardener's shed, in the clearing north of the farm, above the way between the barn and the stall; the logs
+ * and stones of the garden are stacked beside it. No wild tree grows round it.
+ */
+export const GARDEN_LOT: Rect = { x: FX + 198, y: 100, w: 56, h: 52 };
+export const WOODPILE: Rect = { x: GARDEN_LOT.x + GARDEN_LOT.w + 4, y: GARDEN_LOT.y + 30, w: 26, h: 20 };
+const GARDEN_GROUND: Rect = { x: GARDEN_LOT.x - 30, y: GARDEN_LOT.y - 34, w: GARDEN_LOT.w + 90, h: FY - GARDEN_LOT.y + 34 };
 
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 
@@ -153,7 +160,9 @@ export function treeObject(i: number): WorldObject {
  */
 const ORCHARD_LOT_Y = ORCHARD.y + ORCHARD.h + 14;
 export const HOUSE_LOTS: Rect[] = HOUSES.map((h, i) =>
-  h.row === "street"
+  h.row === "garden"
+    ? GARDEN_LOT
+    : h.row === "street"
     ? { x: [194, 116, 38][i], y: ROAD.y0 - 60, w: 56, h: 52 }
     : { x: [ORCHARD_LANE.x - 62, ORCHARD_LANE.x + ORCHARD_LANE.w + 6][i - 3], y: ORCHARD_LOT_Y, w: 56, h: 52 },
 );
@@ -184,7 +193,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -296,7 +305,7 @@ export function pondsForSale(f: FarmState): Rect | null {
 }
 
 /** Everything the farmer can use, for the farm as it stands. */
-export function worldObjects(f: FarmState): WorldObject[] {
+export function worldObjects(f: FarmState, now = 0): WorldObject[] {
   const land = landForSale(f);
   const pens = pensForSale(f);
   const ponds = pondsForSale(f);
@@ -319,13 +328,87 @@ export function worldObjects(f: FarmState): WorldObject[] {
     // the houses built, and the next lot for sale in each row
     ...houseLots(f).map((i) => ({ kind: "house" as const, i, rect: HOUSE_LOTS[i], spot: houseDoor(i) })),
     ...ORCHARD_TREES.map((_, i) => treeObject(i)),
+    ...liveDebris(f).map((d) => debrisObject(d.spot, debrisKind(d, now) === "tree")),
   ];
 }
 
 /** the house lots there is something on: the houses built, and the next lot for sale in each row */
 export function houseLots(f: FarmState): number[] {
-  const next = [nextHouse(f, "street"), nextHouse(f, "orchard")].flatMap((h) => (h ? [h.i] : []));
+  const next = [nextHouse(f, "street"), nextHouse(f, "orchard"), nextHouse(f, "garden")].flatMap((h) => (h ? [h.i] : []));
   return [...builtHouses(f), ...next].sort((a, b) => a - b);
+}
+
+/* ---- the garden: the places on the grass where weeds, branches, rocks and saplings can come up */
+
+const grow = (r: Rect, m: number): Rect => ({ x: r.x - m, y: r.y - m, w: r.w + m * 2, h: r.h + m * 2 });
+const meet = (a: Rect, b: Rect) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+/** what a thing in the garden covers, standing on (x, y) */
+const debrisFoot = (x: number, y: number): Rect => ({ x: x - 9, y: y - 12, w: 18, h: 14 });
+/**
+ * Every spot where something can come up, the same each visit: on a loose grid over the farm's lawns, the village,
+ * the orchard (between its rows) and round the orchard houses; never on a path, a building, a lot, the lake, a
+ * decoration's place, nor under a tree's crown. The field and the pens may grow over the land not bought yet: a
+ * spot under a plot or a pen is only free while there is none (debrisSpotFree).
+ */
+export const DEBRIS_SPOTS: { x: number; y: number }[] = (() => {
+  const blocked: Rect[] = [
+    ...[HOME, BARN, SHOP, BOARD].flatMap((r) => [grow(r, 4), { x: r.x + r.w / 2 - 14, y: r.y + r.h, w: 28, h: ROAD.y0 - r.y - r.h }]),
+    { x: 0, y: ROAD.y0 - 8, w: WORLD_W, h: ROAD.y1 - ROAD.y0 + 14 },
+    { x: FX + 246, y: ROAD.y0, w: 22, h: JETTY.y + 6 - ROAD.y0 },
+    { x: ORCHARD_LANE.x - 6, y: ROAD.y1, w: ORCHARD_LANE.w + 12, h: GROVE_PATH.y - ROAD.y1 },
+    grow(GROVE_PATH, 6),
+    grow(LAKE, 8),
+    grow(JETTY, 6),
+    box({ x: 292, y: -20, w: 130, h: 104 }),
+    box({ x: 72, y: 60, w: 36, h: 30 }),
+    box({ x: 218, y: 292, w: 36, h: 42 }),
+    box({ x: 32, y: 298, w: 56, h: 42 }),
+    ...SCENERY.map((k) => (k.kind === "tree" || k.kind === "pine" ? { x: k.x - 17, y: k.y - 46, w: 34, h: 52 } : { x: k.x - 11, y: k.y - 14, w: 22, h: 20 })),
+    ...ORCHARD_TREES.map((t) => ({ x: t.x - 19, y: t.y - 46, w: 38, h: 54 })),
+    ...HOUSE_LOTS.map((r) => ({ x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 22 })),
+    grow(WOODPILE, 4),
+    ...NPC_SPOTS.map((p) => ({ x: p.x - 12, y: p.y - 24, w: 24, h: 30 })),
+  ];
+  const zones: Rect[] = [
+    { x: FX + 6, y: FY + 6, w: 446, h: FARM_H - 6 },
+    VILLAGE,
+    { x: ORCHARD.x, y: ORCHARD.y, w: ORCHARD.w, h: ORCHARD.h },
+    GROVE,
+  ];
+  const out: { x: number; y: number }[] = [];
+  const step = 24;
+  for (const z of zones)
+    for (let gy = z.y + 12; gy < z.y + z.h; gy += step)
+      for (let gx = z.x + 10; gx < z.x + z.w - 8; gx += step) {
+        const x = Math.round(gx + (noise(gx + 1, gy) - 0.5) * 10);
+        const y = Math.round(gy + (noise(gy, gx + 2) - 0.5) * 10);
+        const foot = debrisFoot(x, y);
+        if (!inBox(x, y, z) || blocked.some((r) => meet(foot, r))) continue;
+        if (out.some((p) => Math.abs(p.x - x) < 18 && Math.abs(p.y - y) < 16)) continue;
+        out.push({ x, y });
+      }
+  return out;
+})();
+
+/** whether a spot is open ground now: not under a plot or a pen, nor the land or pens for sale next */
+export function debrisSpotFree(f: FarmState, spot: number): boolean {
+  const p = DEBRIS_SPOTS[spot];
+  if (!p) return false;
+  const foot = debrisFoot(p.x, p.y);
+  const taken = [
+    ...f.plots.map((_, i) => plotRect(i)),
+    ...f.pens.map((_, i) => penRect(f.pens, i)),
+    ...[landForSale(f), pensForSale(f), pondsForSale(f)].filter((r): r is Rect => !!r),
+  ];
+  return !taken.some((r) => meet(foot, grow(r, 4)));
+}
+/** what has come up on the garden's open ground (a plot or pen built over a spot leaves it behind) */
+export const liveDebris = (f: FarmState) => f.debris.filter((d) => debrisSpotFree(f, d.spot));
+/** a thing in the garden: reached from below it, tapped anywhere on it (a tree's whole crown) */
+export function debrisObject(spot: number, tree = false): WorldObject {
+  const p = DEBRIS_SPOTS[spot];
+  const hit = tree ? { x: p.x - 16, y: p.y - 44, w: 32, h: 46 } : { x: p.x - 10, y: p.y - 14, w: 20, h: 16 };
+  return { kind: "debris", i: spot, rect: debrisFoot(p.x, p.y), hit, focus: hit, spot: { x: p.x, y: p.y + 7 } };
 }
 
 /* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */
@@ -336,7 +419,7 @@ export const ROOM = { w: 208, h: 144 };
  * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door,
  * the orchard's fruit in two baskets either side of the door, and the ponds' fish in an ice box in the corner
  */
-export const SHELF_ITEMS = Object.keys(ITEMS);
+export const SHELF_ITEMS = Object.keys(ITEMS).filter((id) => !ITEMS[id].yard);
 /** the shelves on the wall and the crates on the floor, as drawn (their top left, in the room) */
 export const WALL_SHELVES = [{ x: 16, y: 31 }, { x: 146, y: 31 }];
 export const CRATES = [{ x: 42, y: 70 }, { x: 112, y: 70 }];

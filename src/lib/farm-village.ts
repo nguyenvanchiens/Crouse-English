@@ -10,6 +10,8 @@ import {
   ANIMALS,
   CROPS,
   FARM_JOBS,
+  GARDEN_HOUSES,
+  GARDEN_JOBS,
   GROVE_JOBS,
   HOUSES,
   ORCHARD_HOUSES,
@@ -26,6 +28,7 @@ import {
   canFeed,
   canPlant,
   canWater,
+  clearDebris,
   collect,
   feed,
   harvest,
@@ -40,12 +43,12 @@ import {
   type FarmState,
 } from "./farm";
 
-export type HouseRow = "street" | "orchard";
+export type HouseRow = "street" | "orchard" | "garden";
 /** a house that can be built next in its row: which (index into HOUSES and VILLAGERS), its price and level */
 export interface HouseOffer { i: number; row: HouseRow; price: number; unlock: number; open: boolean }
 
-const rowOf = (row: HouseRow) => (row === "street" ? STREET_HOUSES : ORCHARD_HOUSES);
-const builtIn = (f: FarmState, row: HouseRow) => (row === "street" ? f.village.length : f.grove);
+const rowOf = (row: HouseRow) => (row === "street" ? STREET_HOUSES : row === "orchard" ? ORCHARD_HOUSES : GARDEN_HOUSES);
+const builtIn = (f: FarmState, row: HouseRow) => (row === "street" ? f.village.length : row === "orchard" ? f.grove : f.garden);
 
 /** whether house i (index into HOUSES) has been built */
 export function isBuilt(f: FarmState, i: number): boolean {
@@ -58,10 +61,11 @@ export const builtHouses = (f: FarmState): number[] => HOUSES.flatMap((_, i) => 
 /** a villager's job: at work (the farm's, or the orchard's for its villagers) or at home */
 export function jobOf(f: FarmState, i: number): VillagerJob {
   if (HOUSES[i]?.row === "orchard") return f.groveRest[ORCHARD_HOUSES.indexOf(i)] ? "rest" : "fruit";
+  if (HOUSES[i]?.row === "garden") return f.gardenRest ? "rest" : "tidy";
   return f.village[STREET_HOUSES.indexOf(i)]?.job === "rest" ? "rest" : "auto";
 }
 /** what a villager can be told: to go to work or to stay at home */
-export const jobsFor = (i: number): VillagerJob[] => (HOUSES[i]?.row === "orchard" ? GROVE_JOBS : FARM_JOBS);
+export const jobsFor = (i: number): VillagerJob[] => (HOUSES[i]?.row === "orchard" ? GROVE_JOBS : HOUSES[i]?.row === "garden" ? GARDEN_JOBS : FARM_JOBS);
 
 /** the next house that can be built in a row, and whether the farm's level allows it yet */
 export function nextHouse(f: FarmState, row: HouseRow = "street"): HouseOffer | null {
@@ -81,12 +85,14 @@ export function houseOffer(f: FarmState, i: number): HouseOffer | null {
 export function buildHouse(f: FarmState, i: number): FarmState {
   const h = houseOffer(f, i);
   if (!h || !h.open) return f;
+  if (h.row === "garden") return { ...f, garden: f.garden + 1, gardenRest: false };
   return h.row === "street" ? { ...f, village: [...f.village, { job: "auto" }] } : { ...f, grove: f.grove + 1, groveRest: [...f.groveRest, false] };
 }
 
 /** the learner tells the villager of house i to go to work or to stay at home */
 export function setJob(f: FarmState, i: number, job: VillagerJob): FarmState {
   if (!isBuilt(f, i) || !jobsFor(i).includes(job)) return f;
+  if (HOUSES[i].row === "garden") return { ...f, gardenRest: job === "rest" };
   if (HOUSES[i].row === "orchard") {
     const k = ORCHARD_HOUSES.indexOf(i);
     return { ...f, groveRest: Array.from({ length: f.grove }, (_, n) => (n === k ? job === "rest" : !!f.groveRest[n])) };
@@ -105,10 +111,12 @@ export type Work =
   | { kind: "collect"; pen: number }
   | { kind: "feed"; pen: number }
   | { kind: "pick"; tree: number }
-  | { kind: "buy"; pen: number; animal: string };
+  | { kind: "buy"; pen: number; animal: string }
+  | { kind: "clear"; spot: number };
 
 /** a key for what a piece of work is done to, so two villagers never go for the same thing */
-export const workKey = (w: Work) => ("plot" in w ? `plot:${w.plot}` : "pen" in w ? `pen:${w.pen}` : `tree:${w.tree}`);
+export const workKey = (w: Work) =>
+  "plot" in w ? `plot:${w.plot}` : "pen" in w ? `pen:${w.pen}` : "spot" in w ? `debris:${w.spot}` : `tree:${w.tree}`;
 
 /** a number from a few things, the same each time they are: the villagers' "random" picks stay put while they walk */
 const mix = (...n: number[]) => n.reduce((h, x) => Math.imul(h ^ Math.floor(x), 2654435761) >>> 0, 2166136261);
@@ -183,6 +191,7 @@ export function nextWork(
     const d = opts.near;
     return d ? ok.reduce((a, b) => (d(b) < d(a) ? b : a)) : ok[0];
   };
+  if (job === "tidy") return nearest(f.debris.map((d) => ({ kind: "clear" as const, spot: d.spot })));
   if (job === "fruit") {
     const ripe: Work[] = [];
     for (let i = 0; i < TREE_COUNT; i++) if (treeStage(f, i, now) === "ready") ripe.push({ kind: "pick", tree: i });
@@ -237,6 +246,7 @@ export function canWork(f: FarmState, w: Work, now: number, coins: number): bool
   if (w.kind === "water") return canWater(f, w.plot, now);
   if (w.kind === "collect") return !!f.pens[w.pen] && penStage(f.pens[w.pen], now) === "ready";
   if (w.kind === "pick") return treeStage(f, w.tree, now) === "ready";
+  if (w.kind === "clear") return f.debris.some((d) => d.spot === w.spot);
   if (w.kind === "buy") return canBuyAnimal(f, w.pen, w.animal) && coins >= (animalById(w.animal)?.cost ?? Infinity) + VILLAGE_SPARE;
   return canFeed(f, w.pen, now);
 }
@@ -264,6 +274,10 @@ export function doWork(
   }
   if (w.kind === "pick") {
     const r = pickTree(f, w.tree, now);
+    return r && { farm: r.farm, item: r.item, qty: r.qty, xp: r.xp };
+  }
+  if (w.kind === "clear") {
+    const r = clearDebris(f, w.spot, now);
     return r && { farm: r.farm, item: r.item, qty: r.qty, xp: r.xp };
   }
   if (w.kind === "feed") return { farm: feed(f, w.pen, now), item: animalById(f.pens[w.pen].animal!)!.eats };

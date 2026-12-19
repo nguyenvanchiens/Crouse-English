@@ -6,7 +6,7 @@
  */
 import { useSyncExternalStore } from "react";
 
-export type Sound = "pop" | "coin" | "plant" | "water" | "right" | "wrong" | "level" | "quest" | "tap" | "splash" | "bite" | "buy";
+export type Sound = "pop" | "coin" | "plant" | "water" | "right" | "wrong" | "level" | "quest" | "tap" | "splash" | "bite" | "buy" | "chop" | "timber";
 
 const KEY = "ce:farm:sound";
 const VOLUME = 0.16;
@@ -137,6 +137,17 @@ export function play(sound: Sound) {
     case "splash":
       noise(a, t, 0.35, 800, 1);
       tone(a, t, "sine", 300, 900, 0.12, 0.5);
+      break;
+    case "chop":
+      // a dull knock of the axe on wood, with a scrape of leaves
+      tone(a, t, "triangle", 260, 110, 0.07, 1.1);
+      noise(a, t, 0.08, 1800, 0.5);
+      break;
+    case "timber":
+      // the last chop, then the tree's creak and its fall into the grass
+      tone(a, t, "triangle", 260, 110, 0.07, 1.1);
+      tone(a, t + 0.12, "sawtooth", 140, 90, 0.35, 0.25);
+      noise(a, t + 0.45, 0.4, 500, 1);
       break;
     case "bite":
       tone(a, t, "sine", 700, 1400, 0.05, 0.6);

@@ -36,7 +36,9 @@ export function BuildPanel({
   return (
     <div className="space-y-4">
       <p className="text-ink-soft">
-        {house.row === "orchard"
+        {house.row === "garden"
+          ? "Xây nhà cho người làm vườn ở bãi cỏ phía bắc nông trại. Cỏ dại, cành khô, đá và cây non tự mọc khắp nơi, cây non để lâu thành cây to. Người làm vườn sẽ tự đi nhổ cỏ, dọn đá, chặt cây và xếp gỗ, đá cạnh nhà để bạn bán ở sạp."
+          : house.row === "orchard"
           ? "Xây một ngôi nhà vườn ở cuối vườn cây ăn quả, sẽ có người dọn đến ở và tự đi hái quả chín: táo, cam, chanh vàng, đào. Quả vào nhà kho để giao cho khách."
           : "Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và tự làm mọi việc ở nông trại: thu hoạch, gieo đủ loại cây, cho vật nuôi ăn, mua thêm vật nuôi khi dư xu. Câu hỏi từ vựng khi tưới cây thì người dân mang về để bạn trả lời."}
       </p>
@@ -98,7 +100,9 @@ export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTa
         <div>
           <p className="font-display text-lg font-bold">Bảo đi làm hay nghỉ: chọn câu tiếng Anh</p>
           <p className="text-sm text-ink-soft">
-            {HOUSES[talk.i].row === "orchard"
+            {HOUSES[talk.i].row === "garden"
+              ? `Đi làm thì ${who.name} đi dọn chỗ gần nhất: nhổ cỏ dại, nhặt cành, đập đá, chặt cây mọc hoang. Gỗ và đá xếp cạnh nhà. Nghỉ thì ở nhà, cỏ cứ thế mọc.`
+              : HOUSES[talk.i].row === "orchard"
               ? `Đi làm thì ${who.name} hái hết quả chín trong vườn. Nghỉ thì ở nhà, không làm gì.`
               : `Đi làm thì ${who.name} tự lo mọi việc: thu hoạch, gieo đủ loại cây, cho vật nuôi ăn, thu sản phẩm, và mua thêm vật nuôi cho chuồng trống khi còn dư xu (luôn để lại ${VILLAGE_SPARE} xu mua hạt). Nghỉ thì ở nhà, không làm gì.`}
           </p>
