@@ -137,3 +137,71 @@ export const WEAPONS: Weapon[] = [
 export const weaponById = (id: WeaponId) => WEAPONS.find((w) => w.id === id)!;
 /** coins in a chest, besides its weapon */
 export const CHEST_COINS = 3;
+
+/**
+ * A weapon's tier: two of the same weapon at one tier are forged into one of the next, which looks different, hits
+ * harder and swings a little faster, and has a stronger weapon skill. Each tier has its own English name.
+ */
+export type Tier = 1 | 2 | 3;
+export const TIERS: Tier[] = [1, 2, 3];
+export const TIER_NAMES: Record<WeaponId, { en: string; vi: string }[]> = {
+  sword: [
+    { en: "wooden sword", vi: "kiếm gỗ" },
+    { en: "steel sword", vi: "kiếm thép" },
+    { en: "flame sword", vi: "kiếm lửa" },
+  ],
+  axe: [
+    { en: "battle axe", vi: "rìu chiến" },
+    { en: "iron axe", vi: "rìu sắt hai lưỡi" },
+    { en: "thunder axe", vi: "rìu sấm sét" },
+  ],
+  spear: [
+    { en: "long spear", vi: "giáo dài" },
+    { en: "silver spear", vi: "giáo bạc" },
+    { en: "dragon spear", vi: "giáo rồng" },
+  ],
+  bow: [
+    { en: "longbow", vi: "cung dài" },
+    { en: "hunter's bow", vi: "cung thợ săn" },
+    { en: "star bow", vi: "cung sao" },
+  ],
+  staff: [
+    { en: "magic staff", vi: "gậy phép" },
+    { en: "crystal staff", vi: "gậy pha lê" },
+    { en: "storm staff", vi: "gậy bão tố" },
+  ],
+};
+export const weaponName = (id: WeaponId, tier: Tier) => TIER_NAMES[id][tier - 1];
+/** a tier's blow: its damage, and its wait between blows, against the first tier's */
+export const TIER_ATK = [1, 1.45, 2] as const;
+export const TIER_EVERY = [1, 0.94, 0.86] as const;
+/** the stars a tier is shown with */
+export const tierStars = (tier: Tier) => "★".repeat(tier);
+
+/**
+ * The forge at the wood's edge, paid in the farm's coins: a new weapon of the first tier, and the fee to forge two
+ * of one tier into one of the next.
+ */
+export const FORGE = {
+  buy: { sword: 30, axe: 45, spear: 45, bow: 60, staff: 75 } as Record<WeaponId, number>,
+  merge: { 1: 20, 2: 60 } as Record<1 | 2, number>,
+};
+
+/** potions, bought at the forge and drunk in a fight (each kind on its own key); a few of each at most */
+export type PotionId = "hp" | "mp";
+export interface Potion {
+  id: PotionId;
+  en: string;
+  vi: string;
+  emoji: string;
+  price: number;
+  key: string;
+  /** what one gives back: a share of full health, or mana */
+  gives: number;
+  does: string;
+}
+export const POTIONS: Record<PotionId, Potion> = {
+  hp: { id: "hp", en: "health potion", vi: "bình máu", emoji: "❤️", price: 15, key: "Q", gives: 0.45, does: "Heals almost half your health" },
+  mp: { id: "mp", en: "mana potion", vi: "bình phép", emoji: "💧", price: 12, key: "E", gives: 40, does: "Gives back 40 mana" },
+};
+export const POTION_MAX = 5;

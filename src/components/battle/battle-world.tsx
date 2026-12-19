@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { DRAGON, MONSTERS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, weaponById, type MonsterId, type RuneId, type SkillId, type WeaponId } from "@/content/battle";
+import { DRAGON, FORGE, MONSTERS, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { addPotion, addWeapon, bestTier, choose, countOf, hasWeapon, merge, parseKit, withPotions, type Kit } from "@/lib/battle-gear";
+import { ForgePanel, WeaponIcon } from "./battle-forge";
 import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
 import { play, type Sound } from "@/lib/farm-sfx";
@@ -41,22 +43,20 @@ export interface BattleResult {
 const clearedOf = (b: Battle) => (b.phase === "rune" ? b.wave : b.wave - 1);
 
 const KEY = "ce:battle:v1";
-/** the best run, all monsters felled, runs played; the weapons found (kept from run to run) and the one last taken */
-interface Record0 { best: number; kills: number; runs: number; weapons: WeaponId[]; weapon: WeaponId }
-const isWeapon = (x: unknown): x is WeaponId => WEAPONS.some((w) => w.id === x);
+/** the best run, all monsters felled, runs played; the gear (weapons at their tiers, the one taken, potions), kept from run to run */
+interface Record0 { best: number; kills: number; runs: number; kit: Kit }
 function readRecord(): Record0 {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    const weapons = [...new Set<WeaponId>(["sword", ...(Array.isArray(v?.weapons) ? v.weapons.filter(isWeapon) : [])])];
     return {
       best: Math.max(0, Number(v?.best) || 0),
       kills: Math.max(0, Number(v?.kills) || 0),
       runs: Math.max(0, Number(v?.runs) || 0),
-      weapons,
-      weapon: isWeapon(v?.weapon) && weapons.includes(v.weapon) ? v.weapon : "sword",
+      // an older record kept the weapons found as a list, at its top
+      kit: parseKit(v?.kit ?? v),
     };
   } catch {
-    return { best: 0, kills: 0, runs: 0, weapons: ["sword"], weapon: "sword" };
+    return { best: 0, kills: 0, runs: 0, kit: parseKit(null) };
   }
 }
 function writeRecord(change: Partial<Record0>): Record0 {
@@ -77,11 +77,6 @@ const SWING_MS = 270;
 /** how long the farmer's draw and loose of the longbow shows, in milliseconds (three frames) */
 const BOW_MS = 330;
 
-/** a weapon's drawn icon (32 pixels, kept crisp at whole multiples) */
-function WeaponIcon({ id, size = 32, className = "" }: { id: WeaponId; size?: number; className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element -- a 32-pixel sprite, shown at whole multiples, nothing to optimise
-  return <img src={`/battle/weapon-${id}.png`} alt="" width={size} height={size} className={`shrink-0 [image-rendering:pixelated] ${className}`} />;
-}
 /** points every `gap` along a path (from its start), at most `count`: a body evenly jointed whatever the frame rate */
 function alongPath(path: Vec[], gap: number, count: number): Vec[] {
   const out: Vec[] = path.length ? [path[0]] : [];
@@ -327,7 +322,12 @@ export function BattleWorld({
   pay,
   onEarn,
   onLeave,
+  coins = 0,
+  spend = () => false,
 }: {
+  /** the farm's coins, and paying the forge out of them */
+  coins?: number;
+  spend?: (n: number) => boolean;
   look: Look;
   full: boolean;
   onFull?: () => void;
@@ -343,7 +343,39 @@ export function BattleWorld({
   const [wave, setWave] = useState(1);
   // the weapons found so far and the one in hand (this component is only ever shown on the client, after a tap)
   const [armory, setArmory] = useState(() => readRecord());
-  const [weapon, setWeapon] = useState<WeaponId>(armory.weapon);
+  const [weapon, setWeapon] = useState<WeaponId>(armory.kit.weapon);
+  const [tier, setTier] = useState<Tier>(armory.kit.tier);
+  /** the intro's two faces: into the fight, or the forge */
+  const [camp, setCamp] = useState<"fight" | "forge">("fight");
+  /** the potions left in this run, for the buttons */
+  const [pots, setPots] = useState<Record<PotionId, number>>(armory.kit.potions);
+  const drinkQ = useRef<PotionId | null>(null);
+  /** the kit changed and kept */
+  const updateKit = (fn: (k: Kit) => Kit) => {
+    const next = writeRecord({ kit: fn(readRecord().kit) });
+    setArmory(next);
+    return next.kit;
+  };
+  /* ---- the forge */
+  const buyWeapon = (id: WeaponId) => {
+    if (!spend(FORGE.buy[id])) return;
+    updateKit((k) => addWeapon(k, id));
+    play("buy");
+  };
+  const forgeWeapon = (id: WeaponId, t: 1 | 2) => {
+    const k0 = readRecord().kit;
+    if (countOf(k0.gear, id, t) < 2 || !spend(FORGE.merge[t])) return;
+    const k = updateKit((k1) => merge(k1, id, t));
+    setWeapon(k.weapon);
+    setTier(k.tier);
+    play("level");
+  };
+  const buyPotion = (id: PotionId) => {
+    if (readRecord().kit.potions[id] >= 5 || !spend(POTIONS[id].price)) return;
+    const k = updateKit((k1) => addPotion(k1, id));
+    setPots(k.potions);
+    play("buy");
+  };
   /** chests opened and not yet shown */
   const chestQ = useRef<{ weapon: WeaponId; coins: number }[]>([]);
   const battle = useRef<Battle | null>(null);
@@ -405,9 +437,10 @@ export function BattleWorld({
 
   // ---- the run: made once, played again from the end screen
   const begin = () => {
-    battle.current = newBattle(rand, { weapon, owned: armory.weapons });
+    const kit = updateKit((k) => choose(k, weapon, tier));
+    battle.current = newBattle(rand, { weapon: kit.weapon, tier: kit.tier, owned: WEAPONS.filter((w) => hasWeapon(kit.gear, w.id)).map((w) => w.id), potions: kit.potions });
+    setPots(kit.potions);
     chestQ.current = [];
-    writeRecord({ weapon });
     paidRef.current = false;
     paidSum.current = 0;
     setWave(1);
@@ -446,6 +479,9 @@ export function BattleWorld({
       } else if (SKILL_KEYS[k] && !u) {
         e.preventDefault();
         castQ.current = SKILL_KEYS[k];
+      } else if ((k === "q" || k === "e") && !u) {
+        e.preventDefault();
+        drinkQ.current = k === "q" ? "hp" : "mp";
       } else if (k === "Escape" || k === "p") {
         if (!u) setUi({ kind: "pause" });
         else if (u.kind === "pause") setUi(null);
@@ -561,8 +597,9 @@ export function BattleWorld({
       }
       if (b && !uiRef.current && b.phase === "fight") {
         const was = b.phase;
-        step(b, { move: { x: mx, y: my }, cast: castQ.current }, dt, rand);
+        step(b, { move: { x: mx, y: my }, cast: castQ.current, drink: drinkQ.current }, dt, rand);
         castQ.current = null;
+        drinkQ.current = null;
         // ---- what happened: effects, sounds, and the next screen
         let zaps = 0;
         for (const e of b.events) {
@@ -619,11 +656,17 @@ export function BattleWorld({
             speak(MONSTERS[e.kind].en);
           } else if (e.type === "clear") sound("level", 0);
           else if (e.type === "upgrade") speak("Level up! Two dragons.");
+          else if (e.type === "drink") {
+            const left = { ...b.potions };
+            updateKit((k) => withPotions(k, left));
+            setPots(left);
+            sound("water", 0);
+            burst(e.x, e.y - 12, e.potion === "hp" ? ["#ff6b6b", "#ffd0d0", "#ffffff"] : ["#4a90ff", "#bfe0ff", "#ffffff"], 18, 50);
+          }
           else if (e.type === "chest") {
             chestQ.current.push({ weapon: e.weapon, coins: e.coins });
             fx.push({ kind: "chest", x: e.x, y: e.y, age: 0, life: 1.4 });
-            const rec = readRecord();
-            if (!rec.weapons.includes(e.weapon)) setArmory(writeRecord({ weapons: [...rec.weapons, e.weapon] }));
+            updateKit((k) => addWeapon(k, e.weapon));
             sound("level", 0);
             burst(b.hero.x, b.hero.y - 10, ["#ffd23f", "#fff3b0", "#ffffff"], 26, 90);
           } else if (e.type === "shoot") {
@@ -1112,9 +1155,12 @@ export function BattleWorld({
     const b = battle.current;
     if (!b || ui?.kind !== "chest") return;
     if (take) {
-      equip(b, ui.weapon);
+      // the best of that weapon there is
+      const t = bestTier(readRecord().kit.gear, ui.weapon) || 1;
+      equip(b, ui.weapon, t);
       setWeapon(ui.weapon);
-      writeRecord({ weapon: ui.weapon });
+      setTier(t);
+      updateKit((k) => choose(k, ui.weapon, t));
       play("buy");
     }
     const box = chestQ.current.shift();
@@ -1215,7 +1261,7 @@ export function BattleWorld({
             <div ref={mp} className="h-full bg-[#4a90ff]" style={{ width: "100%" }} />
           </div>
           <p className="mt-1 truncate text-[11px] font-bold text-ink-soft">
-            <WeaponIcon id={weapon} size={16} className="mr-0.5 inline-block align-[-3px] [image-rendering:auto]" /> <span lang="en">{weaponById(weapon).en}</span> · {weaponById(weapon).vi}
+            <WeaponIcon id={weapon} tier={tier} size={16} className="mr-0.5 inline-block align-[-3px] [image-rendering:auto]" /> <span lang="en">{weaponName(weapon, tier).en}</span> {tier > 1 && <span className="text-[#c98a00]">{tierStars(tier)}</span>} · {weaponName(weapon, tier).vi}
           </p>
         </div>
         <div ref={bossBox} className="pointer-events-none absolute left-1/2 top-20 w-[min(22rem,70%)] -translate-x-1/2 md:top-0 md:w-[min(22rem,45%)] rounded-2xl border-2 border-ink bg-card/95 px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] md:block" style={{ display: "none" }}>
@@ -1285,6 +1331,27 @@ export function BattleWorld({
             )}
           </button>
         ))}
+        {(Object.keys(POTIONS) as PotionId[]).map((id) => (
+          <button
+            key={id}
+            type="button"
+            title={`${POTIONS[id].vi} (phím ${POTIONS[id].key}): ${POTIONS[id].does}`}
+            aria-label={`${POTIONS[id].vi}, phím ${POTIONS[id].key}, còn ${pots[id]}`}
+            disabled={pots[id] <= 0}
+            onPointerDown={(e) => {
+              e.preventDefault();
+              if (!ui) drinkQ.current = id;
+            }}
+            onClick={(e) => {
+              if (e.detail === 0 && !ui) drinkQ.current = id;
+            }}
+            className="pointer-events-auto relative grid size-11 place-items-center self-end rounded-2xl border-[2.5px] border-ink bg-card text-xl shadow-[0_3px_0_0_var(--color-ink)] disabled:opacity-40 sm:size-12"
+          >
+            <span aria-hidden>{POTIONS[id].emoji}</span>
+            <span aria-hidden className="absolute bottom-0.5 right-1 text-[10px] font-extrabold leading-none">{POTIONS[id].key}</span>
+            <span aria-hidden className="absolute left-1 top-0.5 text-[10px] font-extrabold leading-none">{pots[id]}</span>
+          </button>
+        ))}
       </div>
 
       {/* the screens over the wood */}
@@ -1295,6 +1362,24 @@ export function BattleWorld({
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
                 ⚔️ Rừng Quái Vật
               </h2>
+              <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-2 gap-1.5">
+                {([["fight", "⚔️ Vào trận"], ["forge", "🔨 Lò rèn"]] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={camp === id}
+                    onClick={() => setCamp(id)}
+                    className="min-h-10 rounded-xl border-2 border-ink/30 bg-card text-sm font-bold aria-selected:border-ink aria-selected:bg-sun"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {camp === "forge" ? (
+                <ForgePanel kit={armory.kit} coins={coins} onBuy={buyWeapon} onMerge={forgeWeapon} onPotion={buyPotion} />
+              ) : (
+              <>
               <p className="mt-1 text-sm">Sống sót qua {WAVES} đợt quái, nhặt xu chúng rơi ra. Đợt 5 và đợt cuối có trùm. Xu nhặt được sẽ vào ví khi bạn rời rừng.</p>
               <p className="mt-2 rounded-xl bg-sun-soft px-3 py-2 text-sm" data-testid="wood-pay">
                 {pay.left > 0 ? (
@@ -1312,32 +1397,52 @@ export function BattleWorld({
                 <li>✨ <strong>Kỹ năng:</strong> 1 🐉 rồng thần (hạ trùm đợt 5: lên cấp 2, hai con rồng) · 2 🔥 cầu lửa · 3 ❄️ băng giá · 4 ⚡ sấm sét (nạp bằng cách hạ quái) · phím cách 💨 lướt né đòn.</li>
                 <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
                 <li>🏹 <strong>Đánh xa:</strong> không có quái ở sát bên thì tự bắn vào con gần nhất (yếu hơn chém).</li>
-                <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh.</li>
+                <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh. Hai vũ khí giống nhau rèn thành một vũ khí mạnh hơn ở 🔨 Lò rèn.</li>
+                <li>🧪 <strong>Bình thuốc:</strong> Q uống {POTIONS.hp.vi}, E uống {POTIONS.mp.vi} (mua ở Lò rèn, bạn đang có {armory.kit.potions.hp} và {armory.kit.potions.mp}).</li>
                 <li>⚠️ Vòng đỏ dưới đất là đòn sắp đánh xuống: tránh ra ngay!</li>
               </ul>
               <fieldset className="mt-3">
-                <legend className="text-sm font-bold">Vũ khí mang theo ({armory.weapons.length}/{WEAPONS.length} đã tìm thấy, rơi từ rương báu)</legend>
+                <legend className="text-sm font-bold">
+                  Vũ khí mang theo ({WEAPONS.filter((w) => hasWeapon(armory.kit.gear, w.id)).length}/{WEAPONS.length} loại · mua và rèn ở Lò rèn, hoặc tìm trong rương báu)
+                </legend>
                 <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
                   {WEAPONS.map((w) => {
-                    const have = armory.weapons.includes(w.id);
+                    const have = hasWeapon(armory.kit.gear, w.id);
+                    const tiers = ([1, 2, 3] as Tier[]).filter((t) => countOf(armory.kit.gear, w.id, t) > 0);
+                    const shown = weapon === w.id ? tier : tiers[tiers.length - 1] ?? 1;
                     return (
-                      <button
-                        key={w.id}
-                        type="button"
-                        disabled={!have}
-                        aria-pressed={weapon === w.id}
-                        onClick={() => setWeapon(w.id)}
-                        title={have ? `${w.vi}: ${w.does}` : "Chưa tìm thấy"}
-                        className="flex flex-col items-center rounded-xl border-2 border-ink/25 bg-card px-1 py-1.5 text-center aria-pressed:border-ink aria-pressed:bg-sun-soft disabled:opacity-60"
-                      >
-                        {have ? <WeaponIcon id={w.id} /> : <span aria-hidden className="grid size-8 place-items-center text-2xl">❔</span>}
-                        <span lang="en" className="text-xs font-bold leading-tight">{have ? w.en : "???"}</span>
-                        {have && <span className="text-[11px] leading-tight text-ink-soft">{w.vi}</span>}
-                      </button>
+                      <div key={w.id} className={`flex flex-col items-center rounded-xl border-2 px-1 py-1.5 text-center ${weapon === w.id ? "border-ink bg-sun-soft" : "border-ink/25 bg-card"} ${have ? "" : "opacity-60"}`}>
+                        {have ? <WeaponIcon id={w.id} tier={shown} /> : <span aria-hidden className="grid size-8 place-items-center text-2xl">❔</span>}
+                        <span lang="en" className="text-xs font-bold leading-tight">{have ? weaponName(w.id, shown).en : "???"}</span>
+                        {have && <span className="text-[11px] leading-tight text-ink-soft">{weaponName(w.id, shown).vi}</span>}
+                        {have && (
+                          <span className="mt-1 flex flex-wrap justify-center gap-1">
+                            {tiers.map((t) => (
+                              <button
+                                key={t}
+                                type="button"
+                                aria-pressed={weapon === w.id && tier === t}
+                                aria-label={`Mang ${weaponName(w.id, t).en} (${weaponName(w.id, t).vi}), bậc ${t}`}
+                                title={`${weaponName(w.id, t).vi}: ${w.does}`}
+                                onClick={() => {
+                                  setWeapon(w.id);
+                                  setTier(t);
+                                }}
+                                className="min-h-7 rounded-full border-2 border-ink/30 bg-card px-1.5 text-[11px] font-extrabold leading-none text-[#b07800] aria-pressed:border-ink aria-pressed:bg-sun"
+                              >
+                                {tierStars(t)}
+                              </button>
+                            ))}
+                          </span>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
               </fieldset>
+
+              </>
+              )}
               <button type="button" onClick={begin} className="btn btn-primary mt-4 w-full">
                 ⚔️ Vào trận
               </button>
@@ -1358,7 +1463,8 @@ export function BattleWorld({
           )}
           {ui.kind === "chest" && (() => {
             const w = weaponById(ui.weapon);
-            const now = weaponById(weapon);
+            const now = { ...weaponById(weapon), ...weaponName(weapon, tier) };
+            const owned = countOf(armory.kit.gear, ui.weapon, 1);
             return (
               <section aria-labelledby="battle-chest" className={card}>
                 <h2 id="battle-chest" className="font-display text-xl font-bold">
@@ -1376,7 +1482,8 @@ export function BattleWorld({
                 </div>
                 <p className="mt-2 text-sm text-ink-soft">
                   Đánh gần {w.atk} sát thương mỗi {w.every}s, tầm {w.reach} · bắn xa tới {w.shot}
-                  {w.pierces ? ", xuyên qua quái" : ""}. Đang cầm: <span lang="en">{now.en}</span> ({now.atk} mỗi {now.every}s). Vũ khí đã được cất vào kho.
+                  {w.pierces ? ", xuyên qua quái" : ""}. Đang cầm: <span lang="en">{now.en}</span>. Đã cất vào kho: bạn có {owned} cây <span lang="en">{w.en}</span>
+                  {owned >= 2 ? <>, đủ để rèn thành <strong lang="en">{weaponName(ui.weapon, 2).en}</strong> ở Lò rèn!</> : " (2 cây thì rèn được bậc ★★ ở Lò rèn)."}
                 </p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   <button type="button" onClick={() => closeChest(true)} className="btn btn-primary">

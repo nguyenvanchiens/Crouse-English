@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { DRAGON, MONSTERS, RUNES, WAVES, skillById, type MonsterId, type RuneId, type SkillId, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { DRAGON, MONSTERS, POTIONS, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 480, h: 320 };
@@ -59,8 +59,9 @@ export interface Stats {
 }
 
 export interface Hero extends Vec {
-  /** what it fights with */
+  /** what it fights with, and its tier */
   weapon: WeaponId;
+  tier: Tier;
   hp: number;
   maxHp: number;
   mp: number;
@@ -174,6 +175,7 @@ export type BattleEvent =
   | { type: "chest"; weapon: WeaponId; coins: number; x: number; y: number }
   | { type: "clear"; wave: number }
   | { type: "upgrade"; skill: SkillId; level: number }
+  | { type: "drink"; potion: PotionId; x: number; y: number }
   | { type: "over" };
 
 export interface Battle {
@@ -197,12 +199,16 @@ export interface Battle {
   owned: WeaponId[];
   /** a chest has come out of a common monster this wave (one a wave at most) */
   chestWave: boolean;
+  /** the potions carried, drunk one at a time */
+  potions: Record<PotionId, number>;
 }
 
 export interface Input {
   /** where the player is steering, each part from -1 to 1 */
   move: Vec;
   cast: SkillId | null;
+  /** a potion to drink */
+  drink?: PotionId | null;
 }
 
 const BASE: Stats = {
@@ -231,10 +237,12 @@ const BASE: Stats = {
   frostDmg: 15,
 };
 
-/** what a battle starts with: the weapon in hand and those found before */
+/** what a battle starts with: the weapon in hand and its tier, those found before, and the potions carried */
 export interface Start {
   weapon?: WeaponId;
+  tier?: Tier;
   owned?: WeaponId[];
+  potions?: Record<PotionId, number>;
 }
 
 export function newBattle(rng: Rng, start: Start = {}): Battle {
@@ -261,6 +269,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       stats: { ...BASE },
       runes: {},
       weapon: "sword",
+      tier: 1,
     },
     mobs: [],
     shots: [],
@@ -275,8 +284,9 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     chestWave: false,
     nextId: 1,
     events: [],
+    potions: { hp: start.potions?.hp ?? 0, mp: start.potions?.mp ?? 0 },
   };
-  equip(b, start.weapon ?? "sword");
+  equip(b, start.weapon ?? "sword", start.tier ?? 1);
   startWave(b, rng);
   return b;
 }
@@ -394,9 +404,12 @@ function hitMob(b: Battle, m: Mob, dmg: number, rng: Rng, push?: Vec) {
 /** the chance a common monster drops a chest (after the first wave, one a wave) */
 export const CHEST_CHANCE = 0.035;
 
-/** a chest opened: its coins, and a weapon other than the one in hand, most likely one not found before */
+/**
+ * a chest opened: its coins, and a weapon of the first tier, most likely one not found before (one already found is
+ * still worth having: two of a kind forge into a better one)
+ */
 function openChest(b: Battle, rng: Rng, at: Vec) {
-  const pool = WEAPONS.map((w) => w.id).filter((id) => id !== b.hero.weapon);
+  const pool = WEAPONS.map((w) => w.id);
   const fresh = pool.filter((id) => !b.owned.includes(id));
   const from = fresh.length && rng() < 0.75 ? fresh : pool;
   const weapon = from[Math.floor(rng() * from.length)];
@@ -621,6 +634,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
   const move = { x: Math.max(-1, Math.min(1, input.move.x)), y: Math.max(-1, Math.min(1, input.move.y)) };
   const ml = Math.hypot(move.x, move.y);
   if (input.cast) cast(b, input.cast, move, rng);
+  if (input.drink) drink(b, input.drink);
   if (h.dashT > 0) {
     h.dashT -= dt;
     h.x += h.dashDir.x * 320 * dt;
@@ -824,12 +838,28 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
 }
 
 /** A weapon in hand: the plain attack becomes its own, with the runes' haste kept. */
-export function equip(b: Battle, id: WeaponId) {
+/** a potion drunk, when there is one and it would do something */
+export function drink(b: Battle, id: PotionId) {
+  const h = b.hero;
+  if (b.potions[id] <= 0) return;
+  if (id === "hp") {
+    if (h.hp >= h.maxHp) return;
+    h.hp = Math.min(h.maxHp, h.hp + Math.round(h.maxHp * POTIONS.hp.gives));
+  } else {
+    if (h.mp >= h.maxMp) return;
+    h.mp = Math.min(h.maxMp, h.mp + POTIONS.mp.gives);
+  }
+  b.potions = { ...b.potions, [id]: b.potions[id] - 1 };
+  b.events.push({ type: "drink", potion: id, x: h.x, y: h.y });
+}
+
+export function equip(b: Battle, id: WeaponId, tier: Tier = 1) {
   const w = weaponById(id);
   const s = b.hero.stats;
   b.hero.weapon = id;
-  s.atk = w.atk;
-  s.atkEvery = w.every * s.haste;
+  b.hero.tier = tier;
+  s.atk = Math.round(w.atk * TIER_ATK[tier - 1]);
+  s.atkEvery = w.every * TIER_EVERY[tier - 1] * s.haste;
   s.atkRange = w.reach;
   s.cleave = w.cleave;
   s.shotRange = w.shot;
