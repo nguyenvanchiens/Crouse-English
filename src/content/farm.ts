@@ -419,7 +419,7 @@ export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[];
    grows into a tree. The farmer clears them by hand (a tree takes a few chops), or the gardener does it; the trees
    and branches give logs, the rocks stones, to sell at the stall. Each one teaches the verb for clearing it. */
 
-export type DebrisKind = "weed" | "branch" | "rock" | "sapling" | "tree";
+export type DebrisKind = "weed" | "branch" | "rock" | "sapling" | "tree" | "stump";
 export interface DebrisInfo {
   id: DebrisKind;
   en: string;
@@ -461,6 +461,12 @@ export const DEBRIS: Record<DebrisKind, DebrisInfo> = {
     verb: { en: "chop down the tree", vi: "chặt cây" },
     done: { en: "You chopped down the tree. Timber!", vi: "Bạn đã chặt đổ cây. Cây đổ đây!" },
   },
+  // what a felled tree leaves behind
+  stump: {
+    id: "stump", en: "tree stump", vi: "gốc cây", emoji: "🪵", hits: 2, item: "log", qty: 1, xp: 2,
+    verb: { en: "dig up the stump", vi: "đào gốc cây" },
+    done: { en: "You dug up the stump. The ground is clear now.", vi: "Bạn đã đào gốc cây. Mặt đất giờ đã sạch." },
+  },
 };
 /**
  * How the garden grows: a new thing every while (a random wait between the two), never more than MAX at once; the
@@ -471,7 +477,7 @@ export const GARDEN = {
   max: 14,
   start: 6,
   treeHours: 6,
-  weights: { weed: 34, branch: 20, rock: 16, sapling: 30 } as Record<Exclude<DebrisKind, "tree">, number>,
+  weights: { weed: 34, branch: 20, rock: 16, sapling: 30 } as Record<"weed" | "branch" | "rock" | "sapling", number>,
 };
 /** what a villager says on bringing a watering word to the learner */
 export const VILLAGER_WATER_ASK = { en: "This plot needs water. Can you help me with this word?", vi: "Ô đất này cần tưới. Bạn giúp tôi từ này được không?" };

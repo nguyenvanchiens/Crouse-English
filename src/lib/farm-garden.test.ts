@@ -114,7 +114,7 @@ describe("the garden growing", () => {
 });
 
 describe("clearing the garden", () => {
-  it("takes a chop for each of a tree's hits, then gives its logs and XP", () => {
+  it("takes a chop for each of a tree's hits, gives its logs and XP, and leaves its stump to dig up", () => {
     let f = withDebris([{ kind: "sapling", at: T - 10 * HOUR }]);
     const spot = f.debris[0].spot;
     for (let k = 1; k < DEBRIS.tree.hits; k++) {
@@ -124,10 +124,17 @@ describe("clearing the garden", () => {
     }
     const r = hitDebris(f, spot, T)!;
     expect(r).toMatchObject({ kind: "tree", done: true, item: "log", qty: DEBRIS.tree.qty, xp: DEBRIS.tree.xp });
-    expect(r.farm.debris).toEqual([]);
+    expect(r.farm.debris).toEqual([{ spot, kind: "stump", at: T, hits: 0 }]);
     expect(r.farm.barn.log).toBe(DEBRIS.tree.qty);
     expect(r.farm.xp).toBe(DEBRIS.tree.xp);
-    expect(hitDebris(r.farm, spot, T)).toBeNull();
+    // the stump: two digs, one more log
+    const dug = hitDebris(r.farm, spot, T)!;
+    expect(dug).toMatchObject({ kind: "stump", done: false, left: 1 });
+    const gone = hitDebris(dug.farm, spot, T)!;
+    expect(gone).toMatchObject({ kind: "stump", done: true, item: "log", qty: DEBRIS.stump.qty });
+    expect(gone.farm.debris).toEqual([]);
+    expect(gone.farm.barn.log).toBe(DEBRIS.tree.qty + DEBRIS.stump.qty);
+    expect(hitDebris(gone.farm, spot, T)).toBeNull();
   });
 
   it("pulls up weeds at a tap, for XP only; breaks a rock into stones", () => {
@@ -147,9 +154,9 @@ describe("clearing the garden", () => {
     expect(back.debrisAt).toBe(f.debrisAt);
     expect(back.garden).toBe(1);
     expect(back.gardenRest).toBe(true);
-    const bad = parseFarm(JSON.stringify({ ...f, garden: 9, debris: [{ spot: 3, kind: "tree" }, { spot: 4, kind: "weed" }, { spot: 4, kind: "rock" }, 7] }));
+    const bad = parseFarm(JSON.stringify({ ...f, garden: 9, debris: [{ spot: 3, kind: "tree" }, { spot: 4, kind: "weed" }, { spot: 4, kind: "rock" }, 7, { spot: 5, kind: "stump", hits: 1 }] }));
     expect(bad.garden).toBe(1);
-    expect(bad.debris).toEqual([{ spot: 4, kind: "weed", at: 0, hits: 0 }]);
+    expect(bad.debris).toEqual([{ spot: 4, kind: "weed", at: 0, hits: 0 }, { spot: 5, kind: "stump", at: 0, hits: 1 }]);
     expect(parseFarm("{}")).toMatchObject({ garden: 0, gardenRest: false, debris: [], debrisAt: 0 });
   });
 
@@ -188,8 +195,12 @@ describe("the gardener", () => {
     expect(nextWork(f, "tidy", T, { taken: new Set([`debris:${b}`]), coins: 0 })).toEqual({ kind: "clear", spot: a });
     const r = doWork(f, w, T, 0)!;
     expect(r).toMatchObject({ item: "log", qty: DEBRIS.tree.qty, xp: DEBRIS.tree.xp });
-    expect(r.farm.debris.map((d) => d.spot)).toEqual([a]);
-    expect(canWork(r.farm, w, T, 0)).toBe(false);
+    // the tree's stump is left, the next thing to clear there
+    expect(r.farm.debris.map((d) => `${d.spot}:${d.kind}`)).toEqual([`${a}:weed`, `${b}:stump`]);
+    expect(canWork(r.farm, w, T, 0)).toBe(true);
+    const s = doWork(r.farm, w, T, 0)!;
+    expect(s.farm.debris.map((d) => d.spot)).toEqual([a]);
+    expect(canWork(s.farm, w, T, 0)).toBe(false);
   });
 
   it("stays at home when told to, and goes back to work", () => {

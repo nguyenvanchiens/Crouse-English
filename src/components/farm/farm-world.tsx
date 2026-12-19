@@ -13,6 +13,7 @@ import { builtHouses, isBuilt, jobOf, nextHouse, workKey, type Work } from "@/li
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
   DEBRIS_SPOTS,
+  GARDEN_LOT,
   WOODPILE,
   liveDebris,
   BARN,
@@ -190,7 +191,7 @@ const workMs = (w: Work, f: FarmState, now: number) => {
   if (w.kind !== "clear") return WORK_MS;
   const d = f.debris.find((x) => x.spot === w.spot);
   const kind = d ? debrisKind(d, now) : "weed";
-  return CHOP_MS * (kind === "tree" ? 4 : kind === "rock" ? 2 : 1) + 300;
+  return CHOP_MS * (kind === "tree" ? 4 : kind === "rock" || kind === "stump" ? 2 : 1) + 300;
 };
 /** where a villager stands to work: at the foot of a plot, inside the front of a pen, below a tree */
 function workSpot(w: Work, pens: readonly Pen[]): { x: number; y: number } {
@@ -1565,13 +1566,19 @@ export function FarmWorld({
         const since = t - (chops.get(d.spot)?.at ?? -1e9);
         const chopping = choppers.has(d.spot) && t % CHOP_MS < 160;
         const shake = since < 260 || chopping ? Math.round(Math.sin(t / 22) * 1.5) : 0;
-        const look = debrisLook(debrisKind(d, clock), d.spot + 1, land);
+        const look = debrisLook(debrisKind(d, clock), d.spot + 1, land, sheet?.garden ?? null);
         items.push({ y: at.y, draw: () => putScenic(ctx, look, at.x + shake, at.y) });
       }
       // the garden's logs and stones, stacked by the gardener's shed
       const logs = f.barn.log ?? 0;
       const stones = f.barn.stone ?? 0;
-      if (logs || stones) items.push({ y: WOODPILE.y + WOODPILE.h, draw: () => drawWoodpile(ctx, WOODPILE, logs, stones) });
+      if (logs || stones) {
+        // the drawn heap a size up as it grows (a few, a dozen or so, more), else the one drawn in code
+        const total = logs + stones;
+        const pile = sheet?.garden.pieces[total <= 6 ? "pile0" : total <= 16 ? "pile1" : "pile2"];
+        const foot = WOODPILE.y + WOODPILE.h;
+        items.push({ y: foot, draw: () => (pile ? putScenic(ctx, { img: pile.img, w: pile.w, h: pile.h, ax: 0, ay: pile.h, shadow: 0 }, WOODPILE.x, foot) : drawWoodpile(ctx, WOODPILE, logs, stones)) });
+      }
       // ---- the orchard: each tree with its fruit ripe in its colours, or green while it grows (none on a row not yet bearing)
       ORCHARD_TREES.forEach((tr, i) => {
         if (tr.x < cam.x - 30 || tr.x > cam.x + viewW + 30 || tr.y < cam.y - 4 || tr.y > cam.y + viewH + 56) return;
@@ -1586,9 +1593,18 @@ export function FarmWorld({
         const job = jobOf(f, i);
         // the drawn cottage in the villager's colour, its foot just below the lot (the step and the grass round it)
         const drawn = land ? (land.cottage[i] ?? tintedCottage(land, who.roof[0])) : null;
+        const shed = r === GARDEN_LOT && sheet ? sheet.garden.house : null;
         items.push({
           y: r.y + r.h,
-          draw: () => (drawn ? putScenic(ctx, { ...drawn, shadow: 0 }, r.x + r.w / 2, r.y + r.h + 3) : drawCottage(ctx, r, who.roof[0], who.roof[1])),
+          draw: () => {
+            // the gardener's own cottage, with his tools and wheelbarrow
+            if (shed) {
+              const at = placeOn(shed, r, BUILDING.gardenHouse.dy);
+              return ctx.drawImage(shed, at.x, at.y, at.w, at.h);
+            }
+            if (drawn) putScenic(ctx, { ...drawn, shadow: 0 }, r.x + r.w / 2, r.y + r.h + 3);
+            else drawCottage(ctx, r, who.roof[0], who.roof[1]);
+          },
         });
         const v = people.get(i);
         if (!v) return;

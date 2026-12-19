@@ -7,11 +7,12 @@ import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
 import { LAND, SHEETS } from "./farm-sheets";
 import { POND_SHEETS } from "./pond-sheets";
+import { GARDEN_SHEET } from "./garden-sheets";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -71,6 +72,11 @@ export interface SheetArt {
   };
   /** the race track's house by the road */
   raceHouse: HTMLImageElement;
+  /**
+   * the garden: its pieces (the weeds, a dandelion gone to seed, a thistle, the fallen branch, the sapling, the
+   * stump) standing on their foot's middle, the woodpile in three sizes, and the gardener's cottage
+   */
+  garden: { pieces: Record<keyof typeof GARDEN_SHEET.pieces, LandSprite>; house: HTMLImageElement };
 }
 
 /**
@@ -80,6 +86,7 @@ export interface SheetArt {
 export const BUILDING = {
   home: { dy: 6, windows: [[19, 45, 7, 8], [61, 47, 5, 8]] as const, chimney: [20, 10] as const, lights: [[23, 49], [63, 51]] as const },
   raceHouse: { dy: 3 },
+  gardenHouse: { dy: 5 },
   barn: { doorX: 28, dy: 0, windows: [[25, 25, 6, 7], [63, 45, 4, 4]] as const, lights: [[28, 29], [65, 47]] as const },
   shop: { dy: 2 },
   board: { dy: 2 },
@@ -182,6 +189,10 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     ]),
   ) as Land;
   const goods = Object.fromEntries(SHEETS.goods.ids.map((id, r) => [id, cut(img.goods, 0, r * SHEETS.goods.icon, SHEETS.goods.icon, SHEETS.goods.icon)]));
+  for (const [id, [x, y, w, h]] of Object.entries(GARDEN_SHEET.icons)) goods[id] = cut(img.garden, x, y, w, h);
+  const pieces = Object.fromEntries(
+    Object.entries(GARDEN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, { img: half(cut(img.garden, x, y, w, h)), w: w / 2, h: h / 2, ax: w / 4, ay: h / 2 - 1 }]),
+  ) as SheetArt["garden"]["pieces"];
   const P = POND_SHEETS;
   const fish = Object.fromEntries(
     P.fish.ids.map((id, r) => {
@@ -205,6 +216,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     barnRoom: half(img["barn-room"]),
     ponds: { pond: half(cut(img.ponds, px, py, pw, ph)), lot: half(cut(img.ponds, lx, ly, lw, lh)), fish, ice: half(img["ice-box"]) },
     raceHouse: half(img["race-house"]),
+    garden: { pieces, house: half(img["garden-house"]) },
   };
 }
 

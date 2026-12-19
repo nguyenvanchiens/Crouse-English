@@ -5,7 +5,7 @@
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
 import { CLEARING, FARM_H, FARM_W, FIELD_MAX, FX, FY, GROVE_PATH, JETTY, LAKE, MEADOW, ORCHARD, ORCHARD_LANE, PENS_MAX, ROAD, ROAD_END } from "@/lib/farm-world";
-import type { Land, LandSprite } from "./sheet-art";
+import type { Land, LandSprite, SheetArt } from "./sheet-art";
 
 export const INK = "#1f1b2e";
 
@@ -1763,12 +1763,24 @@ const debrisSprite = (key: string, make: () => HTMLCanvasElement) => {
   return c;
 };
 /**
- * A thing in the garden as drawn, standing on its spot: a wild tree and a rock as the land's own ones, a sapling as
- * a small oak, weeds and a fallen branch at the drawn art's fineness (two pixels a map pixel); each its own by its seed.
+ * A thing in the garden as drawn, standing on its spot: the garden's drawn pieces once loaded (weeds of three kinds
+ * by the seed, the branch, the sapling, the stump), a wild tree and a rock as the land's own; until then made in
+ * code at the drawn art's fineness (two pixels a map pixel).
  */
-export function debrisLook(kind: "weed" | "branch" | "rock" | "sapling" | "tree", seed: number, land: Land | null): Scenic {
+export function debrisLook(
+  kind: "weed" | "branch" | "rock" | "sapling" | "tree" | "stump",
+  seed: number,
+  land: Land | null,
+  garden: SheetArt["garden"] | null = null,
+): Scenic {
   if (kind === "tree") return sceneryOf("tree", seed, land);
   if (kind === "rock") return sceneryOf("rock", seed, land);
+  if (garden) {
+    const g = garden.pieces;
+    const piece = kind === "weed" ? [g.weed, g.seed, g.thistle][seed % 3] : g[kind];
+    return scenic(piece, 0);
+  }
+  if (kind === "stump") return sceneryOf("stump", seed, land);
   if (kind === "sapling") {
     if (land) {
       const oak = land.oak[seed % land.oak.length];

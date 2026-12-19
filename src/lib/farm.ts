@@ -129,7 +129,7 @@ export interface FarmState {
   debrisAt: number;
 }
 
-/** a weed, branch, rock or sapling on its spot: when it came up, and the chops it has had so far */
+/** a weed, branch, rock, sapling or a felled tree's stump on its spot: when it came up, and the chops it has had so far */
 export interface Debris {
   spot: number;
   kind: Exclude<DebrisKind, "tree">;
@@ -384,7 +384,8 @@ export const debrisOn = (f: FarmState, spot: number) => f.debris.find((d) => d.s
 
 /**
  * One tap (a pull, a chop, a blow of the hammer) on the thing on a spot: the farm after it, and once it gives way
- * (done) what it was and what came of it: logs or stones into the barn, and XP. Null when nothing is there.
+ * (done) what it was and what came of it: logs or stones into the barn, and XP. A felled tree leaves its stump,
+ * to dig up next. Null when nothing is there.
  */
 export function hitDebris(
   f: FarmState,
@@ -402,7 +403,12 @@ export function hitDebris(
   }
   const barn = info.item ? { ...f.barn, [info.item]: (f.barn[info.item] ?? 0) + info.qty } : f.barn;
   return {
-    farm: { ...f, barn, xp: f.xp + info.xp, debris: f.debris.filter((x) => x !== d) },
+    farm: {
+      ...f,
+      barn,
+      xp: f.xp + info.xp,
+      debris: kind === "tree" ? f.debris.map((x) => (x === d ? { spot, kind: "stump" as const, at: now, hits: 0 } : x)) : f.debris.filter((x) => x !== d),
+    },
     kind,
     done: true,
     left: 0,
@@ -411,7 +417,7 @@ export function hitDebris(
     xp: info.xp,
   };
 }
-/** clears the thing on a spot at once, all its chops (the gardener's way) */
+/** clears the thing on a spot at once, all its chops (the gardener's way; a tree's stump is left for the next go) */
 export const clearDebris = (f: FarmState, spot: number, now: number) => hitDebris(f, spot, now, 99);
 
 /* ---- orders */
@@ -526,7 +532,7 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 const num = (v: unknown, d = 0) => (typeof v === "number" && Number.isFinite(v) ? v : d);
 const nonNeg = (v: unknown) => Math.max(0, Math.floor(num(v)));
 
-const DEBRIS_KINDS = ["weed", "branch", "rock", "sapling"] as const;
+const DEBRIS_KINDS = ["weed", "branch", "rock", "sapling", "stump"] as const;
 function parseDebris(v: unknown): Debris[] {
   if (!Array.isArray(v)) return [];
   const seen = new Set<number>();

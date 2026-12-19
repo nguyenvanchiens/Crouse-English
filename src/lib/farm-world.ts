@@ -92,7 +92,7 @@ const TRACK_GROUND: Rect = { x: TRACK.x - 26, y: TRACK.y - 70, w: TRACK.w + 52, 
  * and stones of the garden are stacked beside it. No wild tree grows round it.
  */
 export const GARDEN_LOT: Rect = { x: FX + 198, y: 100, w: 56, h: 52 };
-export const WOODPILE: Rect = { x: GARDEN_LOT.x + GARDEN_LOT.w + 4, y: GARDEN_LOT.y + 30, w: 26, h: 20 };
+export const WOODPILE: Rect = { x: GARDEN_LOT.x + GARDEN_LOT.w + 6, y: GARDEN_LOT.y + 26, w: 44, h: 24 };
 const GARDEN_GROUND: Rect = { x: GARDEN_LOT.x - 30, y: GARDEN_LOT.y - 34, w: GARDEN_LOT.w + 90, h: FY - GARDEN_LOT.y + 34 };
 
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
