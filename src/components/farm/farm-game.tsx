@@ -1002,36 +1002,36 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (t.kind === "plot") {
       const p = farm.plots[t.i];
       const stage = plotStage(p, at);
-      if (stage === "empty") return { title: "Ô đất trống", action: "Gieo hạt" };
+      if (stage === "empty") return { title: "Empty plot · Ô đất trống", action: "Sow · Gieo hạt" };
       const c = cropById(p.crop!)!;
-      if (stage === "ready") return { title: `${c.emoji} ${c.en} · ${c.vi}: đã chín`, action: "Thu hoạch" };
-      return { title: `${c.emoji} ${c.en} · ${c.vi}: còn ${timeLeft(p.readyAt - at)}${p.watered ? " (đã tưới)" : ""}`, action: p.watered ? null : "Tưới cây 💧" };
+      if (stage === "ready") return { title: `${c.emoji} ${c.en} · ${c.vi}: ready!`, action: "Harvest · Thu hoạch" };
+      return { title: `${c.emoji} ${c.en} · ${c.vi}: ⏳ ${timeLeft(p.readyAt - at)}${p.watered ? " · watered 💧" : ""}`, action: p.watered ? null : "Water 💧 · Tưới" };
     }
     if (t.kind === "pen") {
       const p = farm.pens[t.i];
       const stage = penStage(p, at);
-      if (stage === "empty") return p.water ? { title: "Ao cá trống", action: "Thả cá giống" } : { title: "Chuồng trống", action: "Mua vật nuôi" };
+      if (stage === "empty") return p.water ? { title: "Empty pond · Ao cá trống", action: "Stock fish · Thả cá" } : { title: "Empty pen · Chuồng trống", action: "Buy animals · Mua" };
       const a = animalById(p.animal!)!;
       const food = ITEMS[a.eats];
       const product = ITEMS[a.gives];
       if (stage === "hungry")
         return (farm.barn[a.eats] ?? 0) > 0
-          ? { title: `${a.emoji} ${a.en} · ${a.vi}: đang đói`, action: `Cho ăn 1 ${food.emoji}` }
-          : { title: `${a.emoji} ${a.en} đang đói, cần ${food.emoji} ${food.vi}: hãy trồng thêm`, action: null };
-      if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} còn ${timeLeft(p.readyAt! - at)}`, action: null };
+          ? { title: `${a.emoji} ${a.en} · ${a.vi}: hungry · đói`, action: `Feed 1 ${food.emoji} · Cho ăn` }
+          : { title: `${a.emoji} ${a.en} is hungry: grow ${food.emoji} ${food.en} · cần ${food.vi}`, action: null };
+      if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} ⏳ ${timeLeft(p.readyAt! - at)}`, action: null };
       return p.water
-        ? { title: `${product.emoji} ${product.en} · ${product.vi}: cá đã lớn`, action: "Kéo lưới" }
-        : { title: `${product.emoji} ${product.en} · ${product.vi}: đã sẵn sàng`, action: `Thu ${product.vi}` };
+        ? { title: `${product.emoji} ${product.en} · ${product.vi}: grown!`, action: "Pull the net · Kéo lưới" }
+        : { title: `${product.emoji} ${product.en} · ${product.vi}: ready!`, action: "Collect · Thu" };
     }
-    if (t.kind === "board") return { title: `📋 Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} đơn đang chờ`, action: "Xem đơn hàng" };
-    if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Vào kho" };
-    if (t.kind === "door") return { title: "🚪 Cửa nhà kho", action: "Ra ngoài" };
+    if (t.kind === "board") return { title: `📋 Order board · Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} waiting`, action: "Orders · Xem đơn" };
+    if (t.kind === "barn") return { title: "🏚️ Barn · Nhà kho", action: "Go in · Vào kho" };
+    if (t.kind === "door") return { title: "🚪 Barn door · Cửa kho", action: "Go out · Ra ngoài" };
     if (t.kind === "npc") {
       const o = farm.slots[t.i]?.order;
-      if (!o) return { title: "Khách đang đi", action: null };
+      if (!o) return { title: "Customer leaving · Khách đang đi", action: null };
       return {
-        title: canDeliver(farm, t.i) ? `💬 ${orderText(o).from}: hàng đã đủ, giao luôn được` : `💬 ${orderText(o).from} đang chờ đơn hàng`,
-        action: "Nói chuyện",
+        title: canDeliver(farm, t.i) ? `💬 ${orderText(o).from}: order ready, hand it over · giao được` : `💬 ${orderText(o).from} is waiting · đang chờ hàng`,
+        action: "Talk · Nói chuyện",
       };
     }
     if (t.kind === "shelf") {
@@ -1039,83 +1039,83 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const n = farm.barn[item.id] ?? 0;
       // what the good is for: the animal that eats it and the orders that ask for it
       const eater = ANIMALS.find((a) => a.eats === item.id);
-      const wanted = farm.slots.flatMap((s) => (s.order ? s.order.lines.filter((l) => l.item === item.id).map((l) => `${orderText(s.order!).from} cần ${l.qty}`) : []));
-      const uses = [eater ? `${eater.emoji} ${eater.vi} ăn món này` : null, ...wanted].filter(Boolean).join(" · ");
+      const wanted = farm.slots.flatMap((s) => (s.order ? s.order.lines.filter((l) => l.item === item.id).map((l) => `${orderText(s.order!).from} needs ${l.qty}`) : []));
+      const uses = [eater ? `${eater.emoji} ${eater.en} eats this` : null, ...wanted].filter(Boolean).join(" · ");
       const name = `${item.emoji} ${n === 1 ? item.en : item.plural} · ${item.vi}`;
       return {
-        title: `${name}: ${n > 0 ? `có ${n}` : "chưa có"}${uses ? `. ${uses}` : ""}`,
-        action: "🔊 Nghe",
+        title: `${name}: ${n > 0 ? `${n} in stock` : "none yet · chưa có"}${uses ? `. ${uses}` : ""}`,
+        action: "🔊 Listen · Nghe",
       };
     }
     if (t.kind === "tree") {
       const fruit = fruitOfTree(t.i);
       const stage = treeStage(farm, t.i, at);
       const name = `${fruit.emoji} ${fruit.en} · ${fruit.vi}`;
-      if (stage === "locked") return { title: `${name}: ra quả từ cấp ${fruit.unlock}`, action: null };
-      if (stage === "growing") return { title: `${name}: quả còn xanh, chín sau ${timeLeft(farm.trees[t.i] - at)}`, action: null };
-      return { title: `${name}: quả đã chín`, action: `Hái ${fruit.yield} quả` };
+      if (stage === "locked") return { title: `${name}: fruit from level ${fruit.unlock} · từ cấp ${fruit.unlock}`, action: null };
+      if (stage === "growing") return { title: `${name}: still green · ⏳ ${timeLeft(farm.trees[t.i] - at)}`, action: null };
+      return { title: `${name}: ripe!`, action: `Pick ${fruit.yield} · Hái quả` };
     }
     if (t.kind === "debris") {
       const d = debrisOn(farm, t.i);
-      if (!d) return { title: "Đã dọn sạch", action: null };
+      if (!d) return { title: "All clear · Đã dọn sạch", action: null };
       const info = DEBRIS[debrisKind(d, at)];
-      const grows = d.kind === "sapling" && info.id === "sapling" ? ` · thành cây to sau ${timeLeft(d.at + GARDEN.treeHours * 3_600_000 - at)}` : "";
-      const gives = info.item ? ` · ra ${info.qty} ${ITEMS[info.item].emoji}` : "";
-      const left = info.hits > 1 ? ` (${info.hits - d.hits} nhát)` : "";
+      const grows = d.kind === "sapling" && info.id === "sapling" ? ` · a big tree in ⏳ ${timeLeft(d.at + GARDEN.treeHours * 3_600_000 - at)}` : "";
+      const gives = info.item ? ` · gives ${info.qty} ${ITEMS[info.item].emoji}` : "";
+      const left = info.hits > 1 ? ` (${info.hits - d.hits} hits)` : "";
       return { title: `${info.emoji} ${info.en} · ${info.vi}${gives}${grows}`, action: `${info.verb.en}${left}` };
     }
     if (t.kind === "villager" || (t.kind === "house" && isBuilt(farm, t.i))) {
       const who = VILLAGERS[t.i];
       const job = JOB_LINES[jobOf(farm, t.i)];
       const ask = liveAsks.find((a) => a.who === t.i);
-      return { title: `${t.kind === "house" ? "🏡 Nhà của" : "🧑‍🌾"} ${who.name} · ${job.emoji} ${job.label}${ask ? " · đang chờ bạn trả lời một từ" : ""}`, action: "Nói chuyện" };
+      return { title: `${t.kind === "house" ? "🏡 Home of" : "🧑‍🌾"} ${who.name} · ${job.emoji} ${job.label}${ask ? " · waiting for your word · chờ bạn trả lời" : ""}`, action: "Talk · Nói chuyện" };
     }
     if (t.kind === "house") {
       const h = houseOffer(farm, t.i);
-      if (!h) return { title: "🏡 Xóm đã đủ nhà", action: null };
-      const why = !h.open ? ` · cần cấp ${h.unlock}` : coins < h.price ? ` (còn thiếu ${h.price - coins} xu)` : "";
+      if (!h) return { title: "🏡 The village is full · Xóm đã đủ nhà", action: null };
+      const why = !h.open ? ` · needs level ${h.unlock}` : coins < h.price ? ` (${h.price - coins} xu short)` : "";
       const what =
         h.row === "orchard"
-          ? `nhà vườn: ${VILLAGERS[h.i].name} sẽ dọn đến hái quả`
+          ? `an orchard house: ${VILLAGERS[h.i].name} will pick fruit · nhà vườn`
           : h.row === "garden"
-            ? `nhà người làm vườn: ${VILLAGERS[h.i].name} sẽ dọn cỏ, chặt cây mọc hoang`
-            : `nhà dân: ${VILLAGERS[h.i].name} sẽ dọn đến giúp việc`;
-      return { title: `🪧 Đất xây ${what} · ${h.price} xu${why}`, action: "Xem nhà" };
+            ? `a gardener's house: ${VILLAGERS[h.i].name} will clear weeds · nhà làm vườn`
+            : `a cottage: ${VILLAGERS[h.i].name} will help out · nhà dân`;
+      return { title: `🪧 Build ${what} · ${h.price} xu${why}`, action: "See · Xem nhà" };
     }
-    if (t.kind === "shop") return { title: "🏪 Sạp chợ: bán nông sản, mua vật nuôi, đất và đồ trang trí", action: "Vào sạp" };
+    if (t.kind === "shop") return { title: "🏪 Market · Sạp chợ: sell crops, buy animals, land and decor", action: "Go in · Vào sạp" };
     if (t.kind === "track") {
-      if (farm.track) return { title: "🏁 Trường đua thú: đặt xu đoán con về nhất, mỗi ván từ 20 giây", action: "Vào trường đua" };
-      const why = lp.level < RACE.unlock ? ` · cần cấp ${RACE.unlock}` : coins < RACE.price ? ` (còn thiếu ${RACE.price - coins} xu)` : "";
-      return { title: `🪧 Đất xây trường đua thú · ${RACE.price} xu${why}`, action: "Xem" };
+      if (farm.track) return { title: "🏁 Race track · Trường đua: bet on the winner, 20 s a race", action: "Go in · Vào" };
+      const why = lp.level < RACE.unlock ? ` · needs level ${RACE.unlock}` : coins < RACE.price ? ` (${RACE.price - coins} xu short)` : "";
+      return { title: `🪧 Build a race track · Trường đua · ${RACE.price} xu${why}`, action: "See · Xem" };
     }
     if (t.kind === "petshop") {
       const out = farm.pets[farm.petOut];
-      return { title: `🐾 Cửa hàng thú cưng: chọn, đặt tên và dắt thú cưng đi dạo${out ? ` · ${out.name} đang đi cùng bạn` : ""}`, action: "Vào cửa hàng" };
+      return { title: `🐾 Pet shop · Thú cưng: choose, name and walk a pet${out ? ` · ${out.name} is with you` : ""}`, action: "Go in · Vào" };
     }
-    if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
+    if (t.kind === "gate") return { title: "⚔️ Monster Wood · Rừng Quái Vật: fight with skills, win coins", action: "Enter · Vào rừng" };
     if (t.kind === "lake") {
       const p = trip?.phase;
-      if (p === "cast" || p === "wait") return { title: "🎣 Chờ cá cắn câu… để mắt tới cái phao (đi chỗ khác là thu cần)", action: null };
-      if (p === "bite") return { title: "❗ Phao chìm rồi! Giật cần ngay!", action: "Giật cần!" };
-      if (p === "hooked") return { title: "🐟 Cá đang giãy: nghe và chọn đúng từ", action: null };
-      if (p === "reel") return { title: "🎉 Kéo lên nào…", action: null };
-      if (p === "show" && trip?.fish) return { title: `🎉 Câu được ${trip.fish.en} · ${trip.fish.vi} · ${trip.size} cm`, action: "Thả câu tiếp" };
-      if (p === "lost") return { title: "💨 Cá sổng mất rồi", action: "Thả câu lại" };
-      return { title: "🎣 Cầu câu cá: thả câu, chờ phao chìm thì giật cần, rồi nghe từ để kéo cá lên", action: "Thả câu" };
+      if (p === "cast" || p === "wait") return { title: "🎣 Wait for a bite… watch the float · chờ cá cắn", action: null };
+      if (p === "bite") return { title: "❗ A bite! Strike now! · Giật cần ngay!", action: "Strike! · Giật!" };
+      if (p === "hooked") return { title: "🐟 Hooked! Listen and pick the word · nghe và chọn từ", action: null };
+      if (p === "reel") return { title: "🎉 Reeling in… · kéo lên nào", action: null };
+      if (p === "show" && trip?.fish) return { title: `🎉 You caught a ${trip.fish.en} · ${trip.fish.vi} · ${trip.size} cm`, action: "Cast again · Câu tiếp" };
+      if (p === "lost") return { title: "💨 It got away · Cá sổng mất rồi", action: "Cast again · Câu lại" };
+      return { title: "🎣 Fishing pier · Cầu câu: cast, strike when the float sinks, then listen", action: "Cast · Thả câu" };
     }
     if (t.kind === "land") {
       const price = nextPlotPrice(farm) ?? 0;
-      return { title: `🪧 Đất đang bán: 3 ô đất · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem đất" };
+      return { title: `🪧 Land for sale · Đất bán: 3 plots · ${price} xu${coins < price ? ` (${price - coins} xu short)` : ""}`, action: "See · Xem đất" };
     }
     if (t.kind === "pens") {
       const price = nextPenPrice(farm) ?? 0;
-      return { title: `🪧 Chỗ dựng chuồng: 2 chuồng · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem chuồng" };
+      return { title: `🪧 Room for pens · Chỗ dựng chuồng: 2 pens · ${price} xu${coins < price ? ` (${price - coins} xu short)` : ""}`, action: "See · Xem" };
     }
     if (t.kind === "ponds") {
       const price = nextPondPrice(farm) ?? 0;
-      return { title: `🪧 Chỗ đào ao: 2 ao nuôi cá · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem ao" };
+      return { title: `🪧 Room for ponds · Chỗ đào ao: 2 fish ponds · ${price} xu${coins < price ? ` (${price - coins} xu short)` : ""}`, action: "See · Xem" };
     }
-    return { title: "🏠 Nhà của bạn", action: "Thay đồ" };
+    return { title: "🏠 Your house · Nhà của bạn", action: "Outfit · Thay đồ" };
   };
 
   if (!ready) return <div className="clay h-[32rem] animate-pulse bg-card" aria-hidden />;
@@ -1419,7 +1419,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </details>
 
       {/* seed packets for an empty plot */}
-      <Modal open={dialog?.kind === "seed"} onClose={() => setDialog(null)} title="Chọn hạt giống">
+      <Modal open={dialog?.kind === "seed"} onClose={() => setDialog(null)} title="🌱 Choose seeds · Chọn hạt giống">
         <ul className="space-y-2">
           {CROPS.map((c) => (
             <ShopRow
@@ -1440,7 +1440,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* an animal for an empty pen */}
-      <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "Chọn cá giống" : "Chọn vật nuôi"}>
+      <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "🐟 Choose fish · Chọn cá giống" : "🐄 Choose animals · Chọn vật nuôi"}>
         <ul className="space-y-2">
           {ANIMALS.filter((a) => !!a.water === choosingFish).map((a) => (
             <ShopRow
@@ -1533,7 +1533,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the race track's lot */}
-      <Modal open={dialog?.kind === "petshop"} onClose={() => setDialog(null)} title="🐾 Cửa hàng thú cưng">
+      <Modal open={dialog?.kind === "petshop"} onClose={() => setDialog(null)} title="🐾 Pet shop · Cửa hàng thú cưng">
         <PetShopPanel
           farm={farm}
           coins={coins}
@@ -1560,7 +1560,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           />
         )}
       </Modal>
-      <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Xây trường đua thú">
+      <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Build a race track · Xây trường đua">
         <div className="space-y-4">
           <p className="text-ink-soft">
             Một trường đua nhỏ bên đường: sáu con thú chạy mỗi ván {RACE.durations[0]} giây trở lên, bạn đặt xu vào con đoán sẽ về nhất. Bình luận viên đọc cuộc đua bằng
@@ -1593,7 +1593,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* "Kiếm xu nhanh" */}
-      <Modal open={dialog?.kind === "earn"} onClose={leaveEarn} title="🪙 Kiếm xu nhanh">
+      <Modal open={dialog?.kind === "earn"} onClose={leaveEarn} title="🪙 Earn coins · Kiếm xu nhanh">
         {dialog?.kind === "earn" && (
           <EarnPanel
             key={earnFirst.map((q) => q.word).join("|")}
@@ -1618,28 +1618,28 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the day's tasks */}
-      <Modal open={dialog?.kind === "quests"} onClose={() => setDialog(null)} title="📜 Nhiệm vụ hôm nay">
+      <Modal open={dialog?.kind === "quests"} onClose={() => setDialog(null)} title="📜 Today's quests · Nhiệm vụ hôm nay">
         {q && <QuestPanel quests={q} streak={liveStreak(farm, today)} chestReady={chestReady(farm, today)} onClaim={claim} onChest={chest} />}
       </Modal>
 
       {/* fishing at the lake */}
-      <Modal open={dialog?.kind === "fish"} onClose={() => setDialog(null)} title="🎣 Câu cá bằng tai">
+      <Modal open={dialog?.kind === "fish"} onClose={() => setDialog(null)} title="🎣 Fishing by ear · Câu cá bằng tai">
         <FishingPanel pool={pool} caught={farm.fish} best={farm.fishBest} onCatch={catchFish} onMiss={() => fx({ kind: "miss", at: { kind: "lake", i: 0 } })} />
       </Modal>
 
       {/* the notebook */}
-      <Modal open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Sổ tay từ vựng">
+      <Modal open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Word notebook · Sổ tay từ vựng">
         <NotebookPanel words={farm.words} />
       </Modal>
 
       {/* the order board, read where it stands */}
-      <Modal open={dialog?.kind === "orders"} onClose={() => setDialog(null)} title="📋 Bảng đơn hàng">
+      <Modal open={dialog?.kind === "orders"} onClose={() => setDialog(null)} title="📋 Order board · Bảng đơn hàng">
         <p className="text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
         {orderList}
       </Modal>
 
       {/* the farmer's clothes */}
-      <Modal open={dialog?.kind === "look"} onClose={() => setDialog(null)} title="Thay đồ cho nhân vật">
+      <Modal open={dialog?.kind === "look"} onClose={() => setDialog(null)} title="👕 Outfit · Thay đồ">
         <div className="space-y-4">
           <div className="grid place-items-center rounded-2xl border-2 border-ink bg-[#86cf62] py-3">
             <FarmerPreview look={farm.look} />
@@ -1670,7 +1670,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the shop */}
-      <Modal open={dialog?.kind === "shop"} onClose={() => setDialog(null)} title="Cửa hàng nông trại">
+      <Modal open={dialog?.kind === "shop"} onClose={() => setDialog(null)} title="🏪 Farm shop · Cửa hàng">
         <p className="flex items-center gap-2 font-semibold">
           <Coins className="size-5 text-tangerine-deep" aria-hidden /> Bạn có {coins.toLocaleString("vi-VN")} xu
         </p>

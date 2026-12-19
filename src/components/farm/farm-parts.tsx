@@ -63,7 +63,11 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
       {open && (
         <div className="max-h-[85dvh] overflow-y-auto p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
-            <h2 className="font-display text-2xl font-bold">{title}</h2>
+            {/* "English · Tiếng Việt": the Vietnamese smaller after it */}
+            <h2 className="font-display text-2xl font-bold">
+              {title.split(" · ")[0]}
+              {title.includes(" · ") && <span className="block text-sm font-semibold text-ink-soft">{title.split(" · ").slice(1).join(" · ")}</span>}
+            </h2>
             <button type="button" onClick={onClose} aria-label="Đóng" className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink hover:bg-sun-soft">
               <X className="size-5" aria-hidden />
             </button>

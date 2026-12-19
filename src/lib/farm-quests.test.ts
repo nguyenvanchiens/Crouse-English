@@ -121,8 +121,8 @@ describe("the next step", () => {
     expect(nextStep(f, now, 5)).toMatchObject({ target: { kind: "plot", i: 0 } });
     expect(nextStep(f, now, 0)).toBeNull();
     const sown = plant(f, 2, "wheat", now);
-    expect(nextStep(sown, now + 1, 0)).toMatchObject({ target: { kind: "plot", i: 2 }, say: expect.stringContaining("Tưới") });
-    expect(nextStep(sown, now + 3 * MIN, 0)).toMatchObject({ target: { kind: "plot", i: 2 }, say: expect.stringContaining("thu hoạch") });
+    expect(nextStep(sown, now + 1, 0)).toMatchObject({ target: { kind: "plot", i: 2 }, say: expect.stringContaining("Water") });
+    expect(nextStep(sown, now + 3 * MIN, 0)).toMatchObject({ target: { kind: "plot", i: 2 }, say: expect.stringContaining("harvest") });
   });
   it("offers the land for sale once it can be paid for, and the sign stands where the land will be", () => {
     const f = { ...emptyFarm(), plots: emptyFarm().plots.map(() => ({ crop: "wheat", plantedAt: now, readyAt: now + 999 * MIN, watered: true })) };

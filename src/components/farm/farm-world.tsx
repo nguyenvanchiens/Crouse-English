@@ -499,6 +499,17 @@ const BITS: Record<string, string[]> = {
   level: ["#e0453a", "#ffd23f", "#6fc64b", "#3e8fe0", "#8e6ce8", "#ff8fb1"],
 };
 
+/** an action written "English · Tiếng Việt": the English on the button, the Vietnamese after it where there is room */
+function ActionLabel({ text }: { text: string }) {
+  const [en, vi] = text.split(" · ");
+  return (
+    <>
+      <span lang="en">{en}</span>
+      {vi && <span className="hidden font-semibold opacity-80 sm:inline"> · {vi}</span>}
+    </>
+  );
+}
+
 /**
  * The farm as a 2D pixel-art map filling its box, with the farmer walking on it: arrow keys or WASD to walk
  * and E (or Space) to use what is in reach, or a tap to walk somewhere and use what was tapped. The bar along
@@ -2129,7 +2140,7 @@ export function FarmWorld({
                 {hint.say}
               </span>
               <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink bg-card px-2 py-0.5 text-xs">
-                <Footprints className="size-3.5" aria-hidden /> Đi tới
+                <Footprints className="size-3.5" aria-hidden /> <span lang="en">Go</span>
               </span>
             </button>
           )}
@@ -2140,7 +2151,7 @@ export function FarmWorld({
               <p className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-base sm:leading-snug">{info.title}</p>
               {info.action && near && (
                 <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-4 py-1.5 text-sm">
-                  {info.action}
+                  <ActionLabel text={info.action} />
                   <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
                 </button>
               )}

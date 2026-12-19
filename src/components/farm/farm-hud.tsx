@@ -4,17 +4,22 @@ import type { ReactNode } from "react";
 import { BookOpen, Coins, Maximize, Minimize, Plus, ScrollText, Shirt, Sparkles, Store, Volume2, VolumeX } from "lucide-react";
 
 /** a round button of the display: an icon, its name beside it on a wide screen, and a badge when it wants a tap */
-function HudButton({ icon, label, extra, badge, nudge, onClick, pressed, iconOnly, wide }: { icon: ReactNode; label: string; extra?: string; badge?: string; nudge?: boolean; onClick: () => void; pressed?: boolean; iconOnly?: boolean; wide?: boolean }) {
+function HudButton({ icon, label, vi, extra, badge, nudge, onClick, pressed, iconOnly, wide }: { icon: ReactNode; label: string; vi?: string; extra?: string; badge?: string; nudge?: boolean; onClick: () => void; pressed?: boolean; iconOnly?: boolean; wide?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={pressed}
-      aria-label={`${label}${extra ? ` ${extra}` : ""}${badge ? `, ${badge} việc cần nhận` : ""}`}
+      aria-label={`${label}${vi ? ` (${vi})` : ""}${extra ? ` ${extra}` : ""}${badge ? `, ${badge} việc cần nhận` : ""}`}
       className={`relative min-h-10 min-w-10 ${wide ? "hidden sm:flex" : "flex"} items-center justify-center gap-1.5 rounded-full border-2 border-ink bg-card px-2.5 text-sm font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft active:translate-y-px active:shadow-none ${nudge ? "farm-nudge" : ""}`}
     >
       {icon}
-      {!iconOnly && <span className="hidden xl:inline">{label}</span>}
+      {!iconOnly && (
+        <span className="hidden xl:inline">
+          <span lang="en">{label}</span>
+          {vi && <span className="text-xs font-semibold text-ink-soft"> · {vi}</span>}
+        </span>
+      )}
       {extra && <span className="hidden text-xs text-ink-soft sm:inline">{extra}</span>}
       {badge && (
         <span aria-hidden className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full border-2 border-ink bg-tangerine px-1 text-[11px] leading-4 text-white">
@@ -80,7 +85,7 @@ export function FarmHud({
           <span className="grid size-7 place-items-center rounded-full border-2 border-ink bg-grape font-display text-sm font-extrabold text-white">{level}</span>
           <span className="flex flex-col">
             <span className="flex items-center gap-1 text-xs font-bold leading-none">
-              <Sparkles className="size-3 text-grape" aria-hidden /> Cấp {level}
+              <Sparkles className="size-3 text-grape" aria-hidden /> <span lang="en">Level {level}</span>
             </span>
             <span className="mt-1 block h-2 w-16 overflow-hidden rounded-full border border-ink bg-card sm:w-20" role="progressbar" aria-label="Kinh nghiệm nông trại" aria-valuenow={into} aria-valuemin={0} aria-valuemax={need || into}>
               <span className="block h-full bg-grape transition-[width] duration-500" style={{ width: `${pct}%` }} />
@@ -101,16 +106,17 @@ export function FarmHud({
       <div className="pointer-events-auto grid min-w-0 grid-cols-2 justify-items-end gap-1.5 sm:flex sm:flex-wrap sm:justify-end">
         <HudButton
           icon={<ScrollText className="size-5" aria-hidden />}
-          label="Nhiệm vụ"
+          label="Quests"
+          vi="Nhiệm vụ"
           extra={`${quests.done}/${quests.total}`}
           badge={quests.claimable ? String(quests.claimable) : undefined}
           nudge={quests.claimable > 0}
           onClick={onQuests}
         />
-        <HudButton icon={<BookOpen className="size-5" aria-hidden />} label="Sổ tay" extra={words} onClick={onNotebook} />
-        <HudButton icon={<Store className="size-5" aria-hidden />} label="Cửa hàng" onClick={onShop} />
+        <HudButton icon={<BookOpen className="size-5" aria-hidden />} label="Words" vi="Sổ tay" extra={words} onClick={onNotebook} />
+        <HudButton icon={<Store className="size-5" aria-hidden />} label="Shop" vi="Cửa hàng" onClick={onShop} />
         {/* on a phone the clothes are changed at the farmhouse, to keep the display to two rows */}
-        <HudButton icon={<Shirt className="size-5" aria-hidden />} label="Thay đồ" onClick={onLook} wide />
+        <HudButton icon={<Shirt className="size-5" aria-hidden />} label="Outfit" vi="Thay đồ" onClick={onLook} wide />
         {/* two small buttons share one place, so a phone's display stays two rows */}
         <div className="flex gap-1.5">
           <HudButton
