@@ -144,11 +144,11 @@ export const LEVEL_XP = [0, 20, 60, 130, 230, 370, 560, 800, 1100, 1500];
 /** plots at the start, and the price of each extra row of three */
 export const START_PLOTS = 6;
 export const PLOT_ROW = 3;
-export const PLOT_PRICES = [40, 80, 150, 250];
+export const PLOT_PRICES = [40, 80, 150, 250, 350, 450, 600, 800];
 /** animal pens at the start, and the price of each extra pair */
 export const START_PENS = 2;
 export const PEN_PAIR = 2;
-export const PEN_PRICES = [60, 120, 220];
+export const PEN_PRICES = [60, 120, 220, 320, 450];
 
 /** orders on the board at once, and how long a new one takes to arrive after one is sent or turned down */
 export const ORDER_SLOTS = 3;

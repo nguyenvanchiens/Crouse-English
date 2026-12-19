@@ -4,7 +4,7 @@
  */
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
-import { CLEARING, FARM_H, FARM_W, FX, FY, GROVE_PATH, MEADOW, ORCHARD, ORCHARD_LANE, ROAD, ROAD_END } from "@/lib/farm-world";
+import { CLEARING, FARM_H, FARM_W, FIELD_MAX, FX, FY, GROVE_PATH, JETTY, LAKE, MEADOW, ORCHARD, ORCHARD_LANE, PENS_MAX, ROAD, ROAD_END } from "@/lib/farm-world";
 import type { Land, LandSprite } from "./sheet-art";
 
 export const INK = "#1f1b2e";
@@ -517,7 +517,7 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
     }
   // darker, longer grass in the wild land: everywhere but the farm's tended lawns (and the orchard's mown rows)
   const tended = (x: number, y: number) =>
-    (x >= FX && x <= FX + 384 && y >= FY - 10 && y <= FY + 258) || (x >= ORCHARD.x && x <= ORCHARD.x + ORCHARD.w && y >= ORCHARD.y && y <= ORCHARD.y + ORCHARD.h);
+    (x >= FX && x <= FX + PENS_MAX.x + PENS_MAX.w && y >= FY - 10 && y <= FY + PENS_MAX.y + PENS_MAX.h) || (x >= ORCHARD.x && x <= ORCHARD.x + ORCHARD.w && y >= ORCHARD.y && y <= ORCHARD.y + ORCHARD.h);
   for (let y = 0; y < h; y += 3)
     for (let x = 0; x < w; x += 3) {
       if (tended(x, y) || hash(x + 1, y + 7) < 0.55) continue;
@@ -544,7 +544,7 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
   // past the gate the road thins to a trail into the wood
   path(ROAD_END, ROAD.y0 + 3, 12, 8);
   path(ROAD_END + 12, ROAD.y0 + 5, 10, 4);
-  path(jx, ROAD.y0, 14, 186);
+  path(jx, ROAD.y0, 14, JETTY.y + 4 - ROAD.y0);
   // the lane runs on past the orchard to the path along the orchard houses' doors
   path(lane.x, ROAD.y1, lane.w, GROVE_PATH.y - ROAD.y1);
   path(GROVE_PATH.x, GROVE_PATH.y, GROVE_PATH.w, GROVE_PATH.h);
@@ -553,14 +553,14 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
   ctx.fillRect(lane.x, ROAD.y0, lane.w, 14);
   ctx.fillStyle = "#d2b07a";
   for (let x = 0; x < ROAD_END - 6; x += 7) ctx.fillRect(x + (hash(x, 1) * 5) | 0, ROAD.y0 + 2 + ((hash(x, 2) * 10) | 0), 2, 1);
-  for (let y = ROAD.y1; y < FY + 262; y += 7) ctx.fillRect(jx + 2 + ((hash(3, y) * 10) | 0), y, 1, 2);
+  for (let y = ROAD.y1; y < JETTY.y; y += 7) ctx.fillRect(jx + 2 + ((hash(3, y) * 10) | 0), y, 1, 2);
   for (let y = ROAD.y1; y < GROVE_PATH.y - 2; y += 7) ctx.fillRect(lane.x + 2 + ((hash(5, y) * (lane.w - 4)) | 0), y, 1, 2);
   for (let x = GROVE_PATH.x + 3; x < GROVE_PATH.x + GROVE_PATH.w - 3; x += 7) ctx.fillRect(x, GROVE_PATH.y + 2 + ((hash(x, 9) * (GROVE_PATH.h - 4)) | 0), 2, 1);
   // pebbles on the paths
   for (let k2 = 0; k2 < 260; k2++) {
     const across = hash(k2, 41) < 0.75;
     const x = across ? (hash(k2, 43) * (ROAD_END - 2)) | 0 : jx + 1 + ((hash(k2, 47) * 12) | 0);
-    const y = across ? ROAD.y0 + 1 + ((hash(k2, 45) * 12) | 0) : ROAD.y1 + 1 + ((hash(k2, 49) * 168) | 0);
+    const y = across ? ROAD.y0 + 1 + ((hash(k2, 45) * 12) | 0) : ROAD.y1 + 1 + ((hash(k2, 49) * (JETTY.y - ROAD.y1 - 6)) | 0);
     ctx.fillStyle = hash(k2, 51) > 0.5 ? "#bfa06c" : "#f1dcad";
     ctx.fillRect(x, y, hash(k2, 53) > 0.7 ? 2 : 1, 1);
   }
@@ -605,9 +605,9 @@ function groundLife(ctx: CanvasRenderingContext2D, w: number, h: number, land: L
     return (
       (y < 78 && x < 300) || // the buildings
       (x > 246 && x < 268 && y > 70) || // the path to the jetty
-      (x > 10 && x < 254 && y > 94 && y < 218) || // the field, as big as it can grow
-      (x > 262 && x < 384 && y > 94 && y < 260) || // the pens, as many as can be built
-      (x > 168 && x < 348 && y > 254) // the lake
+      (x > FIELD_MAX.x && x < FIELD_MAX.x + FIELD_MAX.w && y > FIELD_MAX.y && y < FIELD_MAX.y + FIELD_MAX.h) || // the field, as big as it can grow
+      (x > PENS_MAX.x && x < PENS_MAX.x + PENS_MAX.w && y > PENS_MAX.y && y < PENS_MAX.y + PENS_MAX.h) || // the pens and the fish ponds, as many as can be built
+      (x > LAKE.x - FX - 28 && x < LAKE.x - FX + LAKE.w + 28 && y > LAKE.y - FY - 16) // the lake
     );
   };
   const flowery = (x: number, y: number) =>
@@ -630,7 +630,7 @@ function groundLife(ctx: CanvasRenderingContext2D, w: number, h: number, land: L
     const x = hash(k, 71) * ROAD_END;
     const below = hash(k, 73) > 0.5;
     const fx = x - FX;
-    if (fx > -6 && fx < (below ? 388 : 304)) continue;
+    if (fx > -6 && fx < (below ? PENS_MAX.x + PENS_MAX.w + 4 : 304)) continue;
     if (below && x > ORCHARD_LANE.x - 6 && x < ORCHARD_LANE.x + ORCHARD_LANE.w + 6) continue;
     things.push({ x, y: below ? ROAD.y1 + 5 : ROAD.y0 + 1, s: land.grass[k % 2] });
   }

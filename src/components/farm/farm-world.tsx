@@ -1523,7 +1523,7 @@ export function FarmWorld({
       // fireflies glow through the dark, round the lake, the wood, the orchard and the clearing
       if (dark > NIGHT * 0.5)
         for (let k = 0; k < 40; k++) {
-          const [bx, by] = k < 8 ? [FX + 170 + k * 22, FY + 254] : k < 16 ? [FX + 330 + (k - 8) * 14, FY + 110 + (k - 8) * 22] : k < 28 ? [40 + (k - 16) * 19, FY + 160 + ((k * 37) % 170)] : [FX + 120 + (k - 28) * 20, 50 + ((k * 23) % 60)];
+          const [bx, by] = k < 8 ? [LAKE.x - 26 + k * 22, LAKE.y - 16] : k < 16 ? [FX + FARM_W - 118 + (k - 8) * 14, FY + 110 + (k - 8) * 22] : k < 28 ? [40 + (k - 16) * 19, FY + 160 + ((k * 37) % 170)] : [FX + 120 + (k - 28) * 20, 50 + ((k * 23) % 60)];
           const fx = Math.round(bx + Math.sin(t / 1900 + k * 1.3) * 10);
           const fy = Math.round(by + Math.cos(t / 1500 + k) * 8);
           const glow = (Math.sin(t / 400 + k * 2.1) + 1) / 2;

@@ -11,8 +11,8 @@ import { builtHouses, nextHouse } from "./farm-village";
  * the road runs on both ways through it, past an orchard to the west, woods to the north and east, and a
  * meadow south of the lake, with the way into the Monster Wood at the road's east end.
  */
-export const FARM_W = 448;
-export const FARM_H = 320;
+export const FARM_W = 512;
+export const FARM_H = 400;
 export const FX = 288;
 export const FY = 176;
 export const WORLD_W = FARM_W + FX * 2;
@@ -40,7 +40,11 @@ export interface WorldObject extends Target {
 }
 
 export const PLOT = { x0: FX + 16, y0: FY + 100, size: 32, gap: 8, cols: 6 };
-export const PEN = { x0: FX + 268, y0: FY + 100, w: 52, h: 34, gap: 6, cols: 2 };
+/** pens: two columns of four, then a third column beside them */
+export const PEN = { x0: FX + 268, y0: FY + 100, w: 52, h: 34, gap: 6, cols: 2, rows: 4 };
+/** the field and the pens as big as they can grow, with the fish ponds below the pens (in farm coordinates) */
+export const FIELD_MAX = { x: 10, y: 94, w: 244, h: 204 };
+export const PENS_MAX = { x: 262, y: 94, w: 178, h: 246 };
 
 export const HOME: Rect = box({ x: 12, y: 8, w: 66, h: 62 });
 export const BOARD: Rect = box({ x: 100, y: 34, w: 34, h: 34 });
@@ -51,10 +55,10 @@ export const SHOP: Rect = box({ x: 234, y: 18, w: 62, h: 52 });
 export const DECOR_SPOTS: Record<string, { x: number; y: number }> = {
   tree: at(314, 10),
   flowers: at(352, 54),
-  scarecrow: at(236, 214),
+  scarecrow: at(226, 304),
   dog: at(84, 74),
   windmill: at(340, 4),
-  pond: at(16, 222),
+  pond: at(40, 306),
   house: at(302, 50),
   rainbow: at(0, 0),
 };
@@ -64,8 +68,8 @@ export const START = at(120, 88);
 /* ---- the land round the farm: a lake with a jetty to fish from, and trees, bushes and rocks */
 
 /** the lake, below the pens; the jetty runs into it from the end of the path */
-export const LAKE: Rect = box({ x: 196, y: 270, w: 124, h: 46 });
-export const JETTY: Rect = box({ x: 246, y: 262, w: 22, h: 28 });
+export const LAKE: Rect = box({ x: 196, y: 350, w: 124, h: 46 });
+export const JETTY: Rect = box({ x: 246, y: 342, w: 22, h: 28 });
 /** the sign at the east end of the road, where the way into the Monster Wood starts */
 export const GATE = { x: WORLD_W - 64, y: ROAD.y1 + 8 };
 /** the road ends at the gate; past it a trail runs on into the Monster Wood */
@@ -81,34 +85,35 @@ export type SceneryKind = "tree" | "pine" | "apple" | "bush" | "rock" | "stump" 
 /** the farm's own scenery, in the farm's coordinates */
 const FARM_SCENERY: { kind: SceneryKind; x: number; y: number }[] = [
   // the wood on the right, along the edge of the map
-  { kind: "pine", x: 400, y: 34 },
-  { kind: "tree", x: 430, y: 66 },
-  { kind: "tree", x: 408, y: 146 },
-  { kind: "pine", x: 434, y: 150 },
-  { kind: "tree", x: 406, y: 196 },
-  { kind: "pine", x: 436, y: 230 },
-  { kind: "tree", x: 410, y: 258 },
-  { kind: "bush", x: 392, y: 160 },
-  { kind: "rock", x: 424, y: 106 },
+  { kind: "pine", x: 464, y: 34 },
+  { kind: "tree", x: 494, y: 66 },
+  { kind: "tree", x: 472, y: 146 },
+  { kind: "pine", x: 498, y: 150 },
+  { kind: "tree", x: 470, y: 196 },
+  { kind: "pine", x: 500, y: 230 },
+  { kind: "tree", x: 474, y: 268 },
+  { kind: "bush", x: 456, y: 160 },
+  { kind: "rock", x: 488, y: 106 },
+  { kind: "pine", x: 496, y: 306 },
   // along the bottom, either side of the lake
-  { kind: "tree", x: 22, y: 292 },
-  { kind: "pine", x: 52, y: 314 },
-  { kind: "tree", x: 98, y: 300 },
-  { kind: "pine", x: 140, y: 316 },
-  { kind: "tree", x: 158, y: 300 },
-  { kind: "bush", x: 74, y: 270 },
-  { kind: "bush", x: 122, y: 276 },
-  { kind: "stump", x: 186, y: 256 },
-  { kind: "rock", x: 186, y: 314 },
-  { kind: "tree", x: 354, y: 304 },
-  { kind: "pine", x: 372, y: 284 },
-  { kind: "tree", x: 404, y: 314 },
-  { kind: "pine", x: 436, y: 292 },
-  { kind: "bush", x: 330, y: 270 },
-  { kind: "rock", x: 314, y: 262 },
+  { kind: "tree", x: 22, y: 372 },
+  { kind: "pine", x: 52, y: 394 },
+  { kind: "tree", x: 98, y: 380 },
+  { kind: "pine", x: 140, y: 396 },
+  { kind: "tree", x: 158, y: 380 },
+  { kind: "bush", x: 74, y: 350 },
+  { kind: "bush", x: 122, y: 356 },
+  { kind: "stump", x: 186, y: 336 },
+  { kind: "rock", x: 186, y: 394 },
+  { kind: "tree", x: 368, y: 384 },
+  { kind: "pine", x: 392, y: 364 },
+  { kind: "tree", x: 440, y: 392 },
+  { kind: "pine", x: 470, y: 372 },
+  { kind: "bush", x: 344, y: 356 },
+  { kind: "rock", x: 334, y: 346 },
   // hay on the lawn below the field
-  { kind: "hay", x: 120, y: 238 },
-  { kind: "hay", x: 134, y: 243 },
+  { kind: "hay", x: 120, y: 318 },
+  { kind: "hay", x: 134, y: 323 },
 ];
 
 /** a cheap repeatable noise in 0..1, so the wild land is the same every visit */
@@ -154,7 +159,7 @@ export const houseDoor = (i: number) => ({ x: HOUSE_LOTS[i].x + HOUSE_LOTS[i].w 
 
 /** the clearing in the north wood, and the meadow south of the lake: flowers, and few trees */
 export const CLEARING = { x: FX + 230, y: 78, rx: 130, ry: 52 };
-export const MEADOW: Rect = { x: FX + 20, y: FY + 340, w: 420, h: 90 };
+export const MEADOW: Rect = { x: FX + 20, y: FY + FARM_H + 20, w: FARM_W - 28, h: 90 };
 /** the farm and its lake, where only the farm's own scenery stands */
 const FARM_AREA: Rect = { x: FX - 4, y: FY - 2, w: FARM_W + 8, h: FARM_H + 14 };
 
@@ -231,8 +236,10 @@ export function plotRect(i: number): Rect {
 }
 
 export function penRect(i: number): Rect {
-  const c = i % PEN.cols;
-  const r = Math.floor(i / PEN.cols);
+  // the first eight two by two, row by row; the rest down a third column
+  const first = PEN.cols * PEN.rows;
+  const c = i < first ? i % PEN.cols : PEN.cols + Math.floor((i - first) / PEN.rows);
+  const r = i < first ? Math.floor(i / PEN.cols) : (i - first) % PEN.rows;
   return { x: PEN.x0 + c * (PEN.w + PEN.gap), y: PEN.y0 + r * (PEN.h + PEN.gap), w: PEN.w, h: PEN.h };
 }
 

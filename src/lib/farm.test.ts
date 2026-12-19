@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
+import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PEN_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
 import {
   addDecor,
   addPens,
@@ -124,7 +124,10 @@ describe("land and decorations", () => {
     expect(nextPlotPrice(f)).toBeNull();
     expect(addPlots(f)).toBe(f);
     expect(addPens(emptyFarm()).pens.length).toBe(START_PENS + 2);
-    expect(nextPenPrice(addPens(addPens(addPens(emptyFarm()))))).toBeNull();
+    let full = emptyFarm();
+    for (let i = 0; i < PEN_PRICES.length; i++) full = addPens(full);
+    expect(full.pens.length).toBe(START_PENS + PEN_PRICES.length * 2);
+    expect(nextPenPrice(full)).toBeNull();
   });
   it("buys each decoration once, from its level", () => {
     const f = addDecor(emptyFarm(), "tree");
