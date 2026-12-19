@@ -236,12 +236,18 @@ for (const [stage, sheets] of Object.entries(STAGES)) {
   }
   const patch = await sharp(src).extract({ left: 1590, top: 1212, width: 280, height: 58 }).toBuffer();
   const clean = await sharp(src).composite([{ input: patch, left: 1590, top: 1154 }]).toBuffer();
-  const edge = 80;
-  await sharp(await sharp(clean).resize(1920, 1280, { kernel: "lanczos3" }).modulate({ brightness: LIFT[stage] ?? 1 }).toBuffer())
+  // snapped to one pixel a map pixel in a small palette, so it shows crisp at any whole zoom
+  const edge = 40;
+  const snapped = await sharp(clean)
+    .resize(960, 640, { kernel: "lanczos3" })
+    .modulate({ brightness: LIFT[stage] ?? 1 })
+    .png({ palette: true, colours: 96, dither: 0 })
+    .toBuffer();
+  await sharp(snapped)
     .extend({ top: edge, bottom: edge, left: edge, right: edge, extendWith: "mirror" })
-    .webp({ quality: 80, effort: 6 })
+    .webp({ lossless: true, effort: 6 })
     .toFile(`${OUT}/arena-${stage}.webp`);
-  atlas[stage] = { mobs, arena: { x: -edge / 2, y: -edge / 2, w: 960 + edge, h: 640 + edge } };
+  atlas[stage] = { mobs, arena: { x: -edge, y: -edge, w: 960 + 2 * edge, h: 640 + 2 * edge } };
 }
 
 writeFileSync(

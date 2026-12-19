@@ -447,18 +447,24 @@ function cellsOf(img, cols, rows, strict = null) {
   console.log("skill icons", 5);
 }
 
-/* ---- the ground: the clearing over map (0,0)..(960,640), at two pixels a map pixel, edged by its own mirror */
+/* ---- the ground: the clearing over map (0,0)..(960,640), snapped to one pixel a map pixel in a small palette (so it
+   shows crisp at any whole zoom), a little calmer in colour, edged by its own mirror */
 {
   const src = `${SRC}/arena.webp`;
   // the generator's mark in the bottom-right trees, covered by the leaves just below it
   const patch = await sharp(src).extract({ left: 1590, top: 1212, width: 280, height: 58 }).toBuffer();
   const clean = await sharp(src).composite([{ input: patch, left: 1590, top: 1154 }]).toBuffer();
-  const edge = 80;
-  await sharp(await sharp(clean).resize(1920, 1280, { kernel: "lanczos3" }).toBuffer())
+  const edge = 40;
+  const snapped = await sharp(clean)
+    .resize(960, 640, { kernel: "lanczos3" })
+    .modulate({ saturation: 0.85, brightness: 0.94 })
+    .png({ palette: true, colours: 96, dither: 0 })
+    .toBuffer();
+  await sharp(snapped)
     .extend({ top: edge, bottom: edge, left: edge, right: edge, extendWith: "mirror" })
-    .webp({ quality: 80, effort: 6 })
+    .webp({ lossless: true, effort: 6 })
     .toFile(`${OUT}/arena.webp`);
-  atlas.arena = { x: -edge / 2, y: -edge / 2, w: 960 + edge, h: 640 + edge };
+  atlas.arena = { x: -edge, y: -edge, w: 960 + 2 * edge, h: 640 + 2 * edge };
   console.log("arena", atlas.arena);
 }
 
