@@ -130,6 +130,8 @@ export interface Dragon extends Vec {
   /** where it has been, latest first, for its body */
   trail: Vec[];
   dmg: number;
+  /** the level of the skill that sent it, for how it is drawn */
+  lv?: number;
 }
 
 export interface Shot extends Vec {
@@ -148,6 +150,8 @@ export interface Shot extends Vec {
   aim?: number;
   /** whose arrow: the weapon it flew from */
   style?: WeaponId;
+  /** a skill's shot: the skill's level, for how it is drawn (empowered at 3, awakened at 5) */
+  lv?: number;
   /** the monsters an arrow that goes through has struck already */
   struck?: number[];
   life: number;
@@ -179,6 +183,8 @@ export interface Zone extends Vec {
   every: number;
   left: number;
   dmg: number;
+  /** the skill's level, for how it is drawn */
+  lv?: number;
 }
 
 /** a warning on the ground: when it runs out, whoever stands in it is hit */
@@ -193,7 +199,7 @@ export interface Mark extends Vec {
 export type BattleEvent =
   | { type: "hit"; x: number; y: number; dmg: number; crit: boolean }
   | { type: "die"; x: number; y: number; kind: MonsterId }
-  | { type: "cast"; skill: SkillId; x: number; y: number }
+  | { type: "cast"; skill: SkillId; x: number; y: number; lv: number }
   | { type: "hurt"; dmg: number }
   | { type: "pick"; kind: Drop["kind"] }
   | { type: "boom"; x: number; y: number; r: number }
@@ -528,6 +534,8 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
     style: h.weapon,
     struck: pierce ? [] : undefined,
   });
+  // what the skill sends out is marked with its level, so a raised skill is drawn grander
+  const sent = { shots: b.shots.length, zones: b.zones.length, dragons: b.dragons.length };
   switch (id) {
     case "dash": {
       const dir = move.x || move.y ? norm(move) : h.face;
@@ -699,10 +707,11 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
       break;
     }
   }
+  for (const x of [...b.shots.slice(sent.shots), ...b.zones.slice(sent.zones), ...b.dragons.slice(sent.dragons)]) x.lv = lv;
   h.mp -= s.mp;
   if (s.ult) h.charge = 0;
   h.cds[id] = s.cd * (id === "dash" ? 1 : h.stats.cdMul * (1 - SKILL_UP.cd * ((h.skillLv[id] ?? 1) - 1)));
-  b.events.push({ type: "cast", skill: id, x: h.x, y: h.y });
+  b.events.push({ type: "cast", skill: id, x: h.x, y: h.y, lv });
 }
 
 /** what the ground is like where someone stands: on a patch of the later stages, that stage's ground (ice, lava, quicksand…), else nothing */

@@ -326,6 +326,22 @@ const CIRCLE: Record<WeaponId, { sk: SkillFx; rgb: Rgb }> = {
   staff: { sk: "circle-arcane", rgb: [190, 140, 255] },
 };
 type Rgb = readonly [number, number, number];
+/** a raised skill's light: its weapon's colour once empowered (level 3), gold over it once awakened (level 5) */
+const SKILL_RGB: Record<WeaponId, Rgb> = { sword: [140, 200, 255], axe: [255, 120, 40], spear: [80, 240, 200], bow: [150, 255, 130], staff: [190, 140, 255] };
+const GOLD: Rgb = [255, 210, 80];
+/** an awakened skill drawn warmer and brighter, toward gold (where the browser can filter a canvas) */
+const AWAKE = "sepia(0.8) saturate(2.6) hue-rotate(-10deg) brightness(1.2)";
+/** the light round what a raised skill sent out, and the sparks it sheds */
+function aura(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, lv: number, rgb: Rgb, t: number, bits: Bit[]) {
+  if (lv < 3) return;
+  const pulse = 0.5 + 0.5 * Math.sin(t / 90 + x * 0.1);
+  glow(ctx, x, y, size * (1.4 + 0.2 * pulse), rgb, 0.5);
+  const shed = (color: string) => bits.push({ x: x + (Math.random() - 0.5) * size, y: y + (Math.random() - 0.5) * size, vx: (Math.random() - 0.5) * 16, vy: -8 - Math.random() * 14, g: -6, life: 0.4, age: 0, color, size: 1 });
+  if (Math.random() < 0.3) shed(`rgb(${rgb.join(",")})`);
+  if (lv < 5) return;
+  glow(ctx, x, y, size * (2 + 0.35 * pulse), GOLD, 0.42);
+  if (Math.random() < 0.55) shed(Math.random() < 0.5 ? "#fff3b0" : "#ffd23f");
+}
 interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest" | "whirl" | "quake" | "arrowfall" | "thrust" | "star" | "dust" | "circle" | "shock" | "spike" | "icicle"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite; sk?: SkillFx; rgb?: Rgb }
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 interface Float { x: number; y: number; age: number; text: string; color: string; big: boolean }
@@ -760,6 +776,15 @@ export function BattleWorld({
                 ultRgb = c.rgb;
                 shake = still ? 0 : Math.max(shake, 0.2);
               }
+            }
+            // a raised skill: its magic circle every time (empowered), and a golden shockwave once awakened
+            if (e.skill !== "dash" && e.lv >= 3 && !(sk.ult || sk.cd >= 4)) {
+              const c = CIRCLE[b.hero.weapon];
+              fx.push({ kind: "circle", x: e.x, y: e.y, age: 0, life: 0.6, r: 48, sk: c.sk, rgb: SKILL_RGB[b.hero.weapon] });
+            }
+            if (e.skill !== "dash" && e.lv >= 5) {
+              fx.push({ kind: "shock", x: e.x, y: e.y, age: 0, life: 0.5, r: 70, rgb: GOLD });
+              burst(e.x, e.y - 10, ["#ffd23f", "#fff3b0", "#ffffff"], 22, 90);
             }
             // a big skill says its English name
             if (sk.ult || sk.cd >= 4) speak(sk.en);
@@ -1287,7 +1312,7 @@ export function BattleWorld({
           fx.push({ kind: "dust", x: h.x - d.x * 6 + (Math.random() - 0.5) * 8, y: h.y + (Math.random() - 0.5) * 4, age: 0, life: 0.45, r: 12 + Math.random() * 6 });
       }
       // the meteor falling onto its ring
-      for (const z of b.zones) {
+      const drawZoneTop = (z: Battle["zones"][number]) => {
         const k0 = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
         if (z.kind === "sword") {
           // a giant sword coming down point first
@@ -1304,7 +1329,7 @@ export function BattleWorld({
           glow(ctx, z.x, z.y, z.r * 1.6, [255, 236, 170], 0.25 + 0.45 * k0, 0.55);
           glow(ctx, z.x, y - 20, 18, [220, 240, 255], 0.5);
           drawBigSword(ctx, z.x, y, 1);
-          continue;
+          return;
         }
         if (z.kind === "chop") {
           // a golden ghost of an axe, raised, then brought down along its line
@@ -1316,9 +1341,9 @@ export function BattleWorld({
           drawGhostAxe(ctx, z.len!, z.r, 1 - k0);
           ctx.restore();
           ctx.globalAlpha = 1;
-          continue;
+          return;
         }
-        if (z.kind !== "meteor") continue;
+        if (z.kind !== "meteor") return;
         const k = Math.max(0, Math.min(1, (b.t - z.from) / Math.max(0.01, z.at - z.from)));
         const mx = z.x + (1 - k) * 70;
         const my = z.y - 6 - (1 - k) * 170;
@@ -1326,7 +1351,7 @@ export function BattleWorld({
         const size = 5 + z.r / 12;
         glow(ctx, z.x, z.y, z.r * (0.6 + k * 0.8), [255, 120, 30], 0.2 + 0.4 * k, 0.55);
         glow(ctx, mx, my, size * 5, [255, 140, 40], 0.7);
-        if (putSkill(ctx, "meteor", mx, my, size * 9)) continue;
+        if (putSkill(ctx, "meteor", mx, my, size * 9)) return;
         if (art) fxPut(art.fx.fireball.slice(1), ((t / 70) % 3) / 3, mx, my, size * 8, Math.atan2(170, -70));
         else {
           ctx.fillStyle = "rgba(255,140,40,0.4)";
@@ -1340,37 +1365,54 @@ export function BattleWorld({
           ctx.fillStyle = "#fff3b0";
           ctx.fillRect(Math.round(mx - 2), Math.round(my - 2), 3, 3);
         }
+      };
+      for (const z of b.zones) {
+        const zlv = z.lv ?? 1;
+        if (zlv >= 3) aura(ctx, z.x, z.y, z.r * 0.8, zlv, SKILL_RGB[b.hero.weapon], t, bits);
+        if (zlv >= 5) {
+          ctx.save();
+          ctx.filter = AWAKE;
+        }
+        drawZoneTop(z);
+        if (zlv >= 5) ctx.restore();
       }
       // the dragons, over everyone: a body along where each has been, fading in and out
       for (const d of b.dragons) {
         const body = alongPath([{ x: d.x, y: d.y }, ...d.trail], 5, 15);
         const alpha = Math.min(1, d.age / 0.08, (DRAGON.life - d.age) / 0.25);
+        const lv = d.lv ?? 1;
+        aura(ctx, d.x, d.y - 8, 16, lv, SKILL_RGB.spear, t, bits);
+        if (lv >= 5) {
+          ctx.save();
+          ctx.filter = AWAKE;
+        }
         if (art) drawDragonArt(ctx, art.dragon, body, 12, t, alpha);
         else drawDragon(ctx, body, 10, t, alpha);
+        if (lv >= 5) ctx.restore();
         if (Math.random() < 0.6) bits.push({ x: d.x + (Math.random() - 0.5) * 6, y: d.y - 10, vx: (Math.random() - 0.5) * 20, vy: -10 - Math.random() * 10, g: 10, life: 0.35, age: 0, color: DRAGON_GLOW[Math.floor(Math.random() * 3)], size: 1 });
       }
       // shots
-      for (const sh of b.shots) {
+      const drawShot = (sh: Battle["shots"][number]) => {
         const spark = (x: number, y: number, color: string, vx = 0, vy = 0) => bits.push({ x, y, vx, vy, g: 0, life: 0.3, age: 0, color, size: 1 });
         if (sh.kind === "tornado") {
           drawTornado(ctx, sh, t, spark);
-          continue;
+          return;
         }
         if (sh.kind === "flysword") {
           drawFlySword(ctx, sh, t, spark);
-          continue;
+          return;
         }
         if (sh.kind === "fireaxe") {
           drawFireAxe(ctx, sh, t, spark);
-          continue;
+          return;
         }
         if (sh.kind === "arrow" && sh.from === "hero" && sh.style && sh.style !== "bow") {
           const tier = b.hero.tier;
-          if (drawBasicShot(ctx, sh, t, TRAIL[sh.style][tier - 1], weaponPic(sh.style, tier), spark)) continue;
+          if (drawBasicShot(ctx, sh, t, TRAIL[sh.style][tier - 1], weaponPic(sh.style, tier), spark)) return;
         }
         if (sh.kind === "wave" || sh.kind === "axe" || sh.kind === "ice" || sh.kind === "phoenix") {
           drawSkillShot(ctx, sh, t, (x, y, color, vx = 0, vy = 0) => bits.push({ x, y, vx, vy, g: 0, life: 0.3, age: 0, color, size: 1 }));
-          continue;
+          return;
         }
         if (sh.kind === "fireball" && art) {
           if (Math.random() < 0.5) bits.push({ x: sh.x, y: sh.y, vx: -sh.vx * 0.1 + (Math.random() - 0.5) * 10, vy: -sh.vy * 0.1 - 10, g: -20, life: 0.25, age: 0, color: Math.random() > 0.5 ? "#ffd23f" : "#f28a2e", size: 1 });
@@ -1452,6 +1494,16 @@ export function BattleWorld({
           ctx.fillRect(-3, -1, 6, 2);
           ctx.restore();
         }
+      };
+      for (const sh of b.shots) {
+        const lv = sh.from === "hero" ? (sh.lv ?? 1) : 1;
+        aura(ctx, sh.x, sh.y, Math.max(8, sh.r * 1.6), lv, SKILL_RGB[b.hero.weapon], t, bits);
+        if (lv >= 5) {
+          ctx.save();
+          ctx.filter = AWAKE;
+        }
+        drawShot(sh);
+        if (lv >= 5) ctx.restore();
       }
       // effects
       for (let k = fx.length - 1; k >= 0; k--) {
@@ -1885,7 +1937,7 @@ export function BattleWorld({
               // a keyboard's Enter on the button (a pointer already cast on pointerdown)
               if (e.detail === 0 && !ui) castQ.current = sk.id;
             }}
-            className={`group pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.ult ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
+            className={`group pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.id !== "dash" && skillLevel(armory.kit, sk.id) >= 5 ? "border-[#e0a800] shadow-[0_3px_0_0_var(--color-ink),0_0_10px_2px_#ffd23f]" : "border-ink"} ${sk.ult ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- an 80-pixel sprite shown at half, nothing to optimise */}
             <img src={`/battle/skill-${sk.id}.png`} alt="" aria-hidden width={40} height={40} className="size-9 sm:size-10" />
@@ -1897,8 +1949,11 @@ export function BattleWorld({
               {key === "Space" ? "␣" : key}
             </span>
             {id !== "dash" && skillLevel(armory.kit, id) > 1 && (
-              <span aria-hidden className="absolute right-0.5 top-0.5 rounded-full bg-sun px-1 text-[9px] font-extrabold leading-tight text-ink">
-                {skillLevel(armory.kit, id)}
+              <span
+                aria-hidden
+                className={`absolute right-0.5 top-0.5 rounded-full px-1 text-[9px] font-extrabold leading-tight ${skillLevel(armory.kit, id) >= 5 ? "bg-[#ffd23f] text-ink shadow-[0_0_6px_#ffd23f]" : skillLevel(armory.kit, id) >= 3 ? "bg-tangerine text-white" : "bg-sun text-ink"}`}
+              >
+                {skillLevel(armory.kit, id) >= 5 ? "★" : skillLevel(armory.kit, id)}
               </span>
             )}
             {sk.mp > 0 && (
