@@ -6,11 +6,12 @@
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
 import { LAND, SHEETS } from "./farm-sheets";
+import { POND_SHEETS } from "./pond-sheets";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -61,6 +62,13 @@ export interface SheetArt {
   goods: Record<string, HTMLCanvasElement>;
   /** the barn's room, at two pixels a map pixel */
   barnRoom: HTMLImageElement;
+  /** a fish pond and the ground staked out for one; per pond fish, two swimming frames each way; the barn's ice box */
+  ponds: {
+    pond: HTMLCanvasElement;
+    lot: HTMLCanvasElement;
+    fish: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[] }>;
+    ice: HTMLImageElement;
+  };
 }
 
 /**
@@ -171,6 +179,15 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     ]),
   ) as Land;
   const goods = Object.fromEntries(SHEETS.goods.ids.map((id, r) => [id, cut(img.goods, 0, r * SHEETS.goods.icon, SHEETS.goods.icon, SHEETS.goods.icon)]));
+  const P = POND_SHEETS;
+  const fish = Object.fromEntries(
+    P.fish.ids.map((id, r) => {
+      const right = [0, 1].map((c) => cut(img["pond-fish"], c * P.fish.cw, r * P.fish.ch, P.fish.cw, P.fish.ch));
+      return [id, { right: right.map(half), left: right.map((f) => half(cut(f, 0, 0, f.width, f.height, true))) }];
+    }),
+  );
+  const [px, py, pw, ph] = P.ponds.pond;
+  const [lx, ly, lw, lh] = P.ponds.lot;
   return {
     plants,
     icons,
@@ -183,6 +200,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     land,
     goods,
     barnRoom: half(img["barn-room"]),
+    ponds: { pond: half(cut(img.ponds, px, py, pw, ph)), lot: half(cut(img.ponds, lx, ly, lw, lh)), fish, ice: half(img["ice-box"]) },
   };
 }
 

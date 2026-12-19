@@ -1168,7 +1168,10 @@ export function FarmWorld({
             layers.push({ y: b.y + 9, draw: () => drawBasket(ctx, b.x, b.y, true) });
           }
         }
-        layers.push({ y: ICEBOX.y, draw: () => drawIceBox(ctx) });
+        // the ice box: drawn, standing on its place's front edge, the fish stood in its ice; or in code
+        const iceArt = drawn?.ponds.ice;
+        const iceAt = iceArt && { ...sizeOf(iceArt), x: Math.round(ICEBOX.x + ICEBOX.w / 2 - sizeOf(iceArt).w / 2), bottom: ICEBOX.y + ICEBOX.h + 2 };
+        layers.push({ y: ICEBOX.y, draw: () => (iceArt && iceAt ? ctx.drawImage(iceArt, iceAt.x, iceAt.bottom - iceAt.h, iceAt.w, iceAt.h) : drawIceBox(ctx)) });
         SHELF_ITEMS.forEach((id, i) => {
           const r = shelfRect(i);
           const img = art.crops[id] ?? art.icons[id];
@@ -1177,7 +1180,7 @@ export function FarmWorld({
           const wall = i < 6;
           const ice = i >= ICE_FROM;
           const basket = i >= 12 && !ice;
-          const base = ice ? ICEBOX.y + 15 : basket ? r.y + (drawn ? 17 : 15) : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const base = ice ? (iceAt ? iceAt.bottom - iceAt.h + Math.round(iceAt.h * 0.64) : ICEBOX.y + 15) : basket ? r.y + (drawn ? 17 : 15) : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
           const cx = r.x + r.w / 2;
           // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate; a
           // basket's place holds one, in among the others
@@ -1252,7 +1255,14 @@ export function FarmWorld({
       // the ground staked out for the next fish ponds, with its price
       const morePonds = pondsForSale(f);
       if (morePonds) {
-        for (const r of lots(morePonds, POND.w, POND.h, POND.gap)) drawPondLot(ctx, r);
+        const lotArt = stat.land ? sheetArt()?.ponds.lot : undefined;
+        for (const r of lots(morePonds, POND.w, POND.h, POND.gap)) {
+          if (!lotArt) drawPondLot(ctx, r);
+          else {
+            const { w, h } = sizeOf(lotArt);
+            ctx.drawImage(lotArt, Math.round(r.x + r.w / 2 - w / 2), r.y + r.h + 1 - h, w, h);
+          }
+        }
         if (land) drawPriceSign(ctx, land, morePonds, nextPondPrice(f)!);
         else drawForSale(ctx, morePonds, nextPondPrice(f)!);
       }
@@ -1325,7 +1335,12 @@ export function FarmWorld({
       f.pens.forEach((pen, i) => {
         const r = penRect(f.pens, i);
         if (pen.water) {
-          drawFishPond(ctx, r, t, i);
+          const drawnPond = land ? sheet?.ponds : undefined;
+          if (!drawnPond) drawFishPond(ctx, r, t, i);
+          else {
+            const { w, h } = sizeOf(drawnPond.pond);
+            ctx.drawImage(drawnPond.pond, Math.round(r.x + r.w / 2 - w / 2), r.y + r.h + 1 - h, w, h);
+          }
           if (!pen.animal) {
             fillPx(ctx, "rgba(255,255,255,0.45)", r.x + r.w / 2 - 1, r.y + 11, 2, 10);
             fillPx(ctx, "rgba(255,255,255,0.45)", r.x + r.w / 2 - 5, r.y + 15, 10, 2);
@@ -1333,8 +1348,24 @@ export function FarmWorld({
           }
           const a = animalById(pen.animal)!;
           const stage = penStage(pen, clock);
+          const swim = drawnPond?.fish[a.id];
           const img = art.crops[a.gives];
-          if (img) {
+          if (swim) {
+            // the drawn ones: two, to and fro, their tails beating; hungry, they wait at the near edge
+            const { w: fw, h: fh } = sizeOf(swim.right[0]);
+            const span = Math.max(0, (r.w - 20 - fw) / 2);
+            for (let k = 0; k < 2; k++) {
+              const phase = t / 1900 + i * 1.7 + k * 3.1;
+              const hungry = stage === "hungry";
+              const right = hungry ? k === 0 : Math.cos(phase) > 0;
+              const frame = (right ? swim.right : swim.left)[Math.floor(t / (hungry ? 420 : 260) + k) % 2];
+              const fx = hungry ? Math.round(r.x + r.w / 2 - fw / 2 + (k ? 8 : -8)) : Math.round(r.x + r.w / 2 - fw / 2 + Math.sin(phase) * span);
+              const fy = hungry ? r.y + r.h - 10 - fh : Math.round(r.y + 6 + k * 8 + Math.sin(phase * 2.3));
+              ctx.globalAlpha = 0.92;
+              ctx.drawImage(frame, fx, fy, fw, fh);
+              ctx.globalAlpha = 1;
+            }
+          } else if (img) {
             // two of them, swimming to and fro; hungry, they crowd the near edge with their mouths up
             const span = Math.max(0, (r.w - 16 - img.width) / 2);
             for (let k = 0; k < 2; k++) {
