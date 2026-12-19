@@ -1836,10 +1836,10 @@ export function BattleWorld({
           {ui.kind === "intro" && (
             <section aria-labelledby="battle-intro" className={card}>
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
-                ⚔️ Rừng Quái Vật
+                ⚔️ <span lang="en">Monster Wood</span> <span className="text-base font-semibold text-ink-soft">· Rừng Quái Vật</span>
               </h2>
               <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-2 gap-1.5">
-                {([["fight", "⚔️ Vào trận"], ["forge", "🔨 Lò rèn"]] as const).map(([id, label]) => (
+                {([["fight", "⚔️", "Fight", "Vào trận"], ["forge", "🔨", "Forge", "Lò rèn"]] as const).map(([id, icon, en, vi]) => (
                   <button
                     key={id}
                     type="button"
@@ -1848,7 +1848,7 @@ export function BattleWorld({
                     onClick={() => setCamp(id)}
                     className="min-h-10 rounded-xl border-2 border-ink/30 bg-card text-sm font-bold aria-selected:border-ink aria-selected:bg-sun"
                   >
-                    {label}
+                    {icon} <span lang="en">{en}</span> <span className="font-semibold text-ink-soft">· {vi}</span>
                   </button>
                 ))}
               </div>
@@ -1857,7 +1857,7 @@ export function BattleWorld({
               ) : (
               <>
               <fieldset className="mt-3">
-                <legend className="text-sm font-bold">Chọn màn</legend>
+                <legend className="text-sm font-bold"><span lang="en">Choose a stage</span> <span className="font-semibold text-ink-soft">· Chọn màn</span></legend>
                 <div className="mt-1.5 grid gap-1.5 sm:grid-cols-3">
                   {STAGES.map((st) => {
                     const open = stageOpen(armory, st.id);
@@ -1873,10 +1873,11 @@ export function BattleWorld({
                       >
                         <span aria-hidden className="text-2xl">{open ? st.emoji : "🔒"}</span>
                         <span className="min-w-0">
-                          <span className="block font-bold leading-tight">{st.vi}</span>
-                          <span lang="en" className="block text-xs leading-tight text-ink-soft">{st.en}</span>
+                          <span lang="en" className="block font-bold leading-tight">{st.en}</span>
+                          <span className="block text-xs leading-tight text-ink-soft">{st.vi}</span>
                           <span className="block text-[11px] font-bold leading-tight text-ink-soft">
-                            {!open ? "Chưa mở" : won ? `🏆 Đã thắng · kỷ lục ${armory.bests[st.id]} đợt` : `Kỷ lục ${armory.bests[st.id]}/${WAVES} đợt`}
+                            <span lang="en">{!open ? "🔒 Locked" : won ? `🏆 Cleared · best ${armory.bests[st.id]}` : `Best ${armory.bests[st.id]}/${WAVES} waves`}</span>{" "}
+                            <span className="font-semibold">({!open ? "chưa mở" : won ? "đã thắng" : "kỷ lục"})</span>
                           </span>
                         </span>
                       </button>
@@ -1885,7 +1886,7 @@ export function BattleWorld({
                 </div>
               </fieldset>
               <fieldset className="mt-3">
-                <legend className="text-sm font-bold">Vũ khí</legend>
+                <legend className="text-sm font-bold"><span lang="en">Weapons</span> <span className="font-semibold text-ink-soft">· Vũ khí</span></legend>
                 <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
                   {WEAPONS.map((w) => {
                     const have = hasWeapon(armory.kit.gear, w.id);
@@ -1922,7 +1923,7 @@ export function BattleWorld({
                 </div>
               </fieldset>
               <div className="mt-3">
-                <p className="text-sm font-bold">Chiêu</p>
+                <p className="text-sm font-bold"><span lang="en">Skills</span> <span className="font-semibold text-ink-soft">· Chiêu</span></p>
                 <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                   {KITS[weapon].map((id, k) => (
                     <span key={id} title={`${skillById(id).vi}: ${skillById(id).say}`} className="flex flex-col items-center rounded-lg border-2 border-ink/20 bg-card px-1 py-1 text-center">
@@ -1931,21 +1932,24 @@ export function BattleWorld({
                       <span className="text-[11px] font-bold leading-tight">
                         {k + 1} · <span lang="en">{skillById(id).en}</span>
                       </span>
+                      <span className="text-[10px] leading-tight text-ink-soft">{skillById(id).vi}</span>
                     </span>
                   ))}
                 </div>
               </div>
               <p className="mt-3 text-xs text-ink-soft">
-                WASD / kéo để đi · tự đánh · 1–4 chiêu (4 nạp bằng hạ quái) · Space lướt · Q/E bình thuốc
+                <span lang="en">Move: WASD · Skills: 1–4 · Dash: Space · Potions: Q/E</span>
+                <span className="block">Đi: WASD hoặc kéo · tự đánh · chiêu 4 nạp bằng hạ quái</span>
               </p>
               <p className="mt-1 text-xs text-ink-soft" data-testid="wood-pay">
-                🪙 {pay.left > 0 ? `Hôm nay còn nhận được ${pay.left}/${pay.cap} xu` : `Hôm nay đã nhận đủ ${pay.cap} xu`}
+                🪙 <span lang="en">{pay.left > 0 ? `Coins left today: ${pay.left}/${pay.cap}` : `Today's coins: all ${pay.cap} earned`}</span>{" "}
+                ({pay.left > 0 ? "xu còn nhận hôm nay" : "đã nhận đủ xu hôm nay"})
                 {pay.boosted ? " (đã nhân đôi)" : ""}
               </p>
               </>
               )}
               <button type="button" onClick={begin} className="btn btn-primary mt-4 w-full">
-                ⚔️ Vào trận
+                ⚔️ <span lang="en">Fight!</span> · Vào trận
               </button>
             </section>
           )}
