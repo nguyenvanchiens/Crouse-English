@@ -202,7 +202,7 @@ export type BattleEvent =
   | { type: "clear"; wave: number }
   | { type: "upgrade"; skill: SkillId; level: number }
   | { type: "drink"; potion: PotionId; x: number; y: number }
-  | { type: "strike"; kind: "spin" | "quake" | "rain" | "meteor" | "sword" | "chop" | "thrust" | "guard"; x: number; y: number; r: number; ang?: number }
+  | { type: "strike"; kind: "spin" | "quake" | "rain" | "meteor" | "sword" | "chop" | "thrust" | "guard"; x: number; y: number; r: number; ang?: number; len?: number }
   | { type: "over" };
 
 export interface Battle {
@@ -982,7 +982,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
       hitMob(b, m, z.dmg, rng, z.kind === "meteor" || z.kind === "sword" ? norm({ x: m.x - z.x, y: m.y - z.y }) : undefined);
       if (z.kind === "meteor") m.slowUntil = b.t + 2;
     }
-    b.events.push({ type: "strike", kind: z.kind, x: z.x, y: z.y, r: z.r });
+    b.events.push({ type: "strike", kind: z.kind, x: z.x, y: z.y, r: z.r, ...(z.dir ? { ang: Math.atan2(z.dir.y, z.dir.x), len: z.len } : {}) });
     z.left -= 1;
     z.at += z.every;
     if (z.left <= 0) b.zones.splice(k, 1);

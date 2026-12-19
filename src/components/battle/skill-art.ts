@@ -21,6 +21,89 @@ export interface SkillSprites {
 }
 let sprites: SkillSprites = {};
 
+/**
+ * The other drawn effects, each at its own point: the ground cracking (the quake, where a giant sword or axe comes
+ * down), the iron guard's bubble, the rage's ring of fire and its flames, the meteor (on its rock), the arrow of the
+ * arrow rain (on its tip), the spear's beam (from its end), the charge's gust, the flash of a blow, a puff of dust.
+ */
+const POINTS = {
+  crack: [0.5, 0.5],
+  shield: [0.5, 0.5],
+  flamering: [0.5, 0.5],
+  meteor: [0.2, 0.8],
+  arrowdown: [0.68, 1],
+  beam: [0, 0.5],
+  gust: [0.4, 0.5],
+  rage: [0.5, 0.95],
+  star: [0.5, 0.5],
+  dust: [0.5, 0.5],
+  "circle-sword": [0.5, 0.5],
+  "circle-fire": [0.5, 0.5],
+  "circle-dragon": [0.5, 0.5],
+  "circle-wind": [0.5, 0.5],
+  "circle-arcane": [0.5, 0.5],
+  shock: [0.5, 0.5],
+} as const;
+export type SkillFx = keyof typeof POINTS;
+const more: Partial<Record<SkillFx, Sprite>> = {};
+
+/** draws one of those effects w wide (squashed to lie on the ground), turned by ang; false until it has loaded */
+export function putSkill(ctx: CanvasRenderingContext2D, id: SkillFx, x: number, y: number, w: number, ang = 0, squash = 1, flip = false) {
+  const sp = more[id];
+  if (!sp) return false;
+  const k = w / sp.w;
+  ctx.save();
+  // squashed onto the ground first, then turned on it
+  ctx.translate(x, y);
+  ctx.scale(1, squash);
+  if (ang) ctx.rotate(ang);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(sp.img, -sp.ax * k, -sp.ay * k, sp.w * k, sp.h * k);
+  ctx.restore();
+  return true;
+}
+/**
+ * A soft light added onto what is under it (so it brightens rather than covers): r across, at most alpha strong, in
+ * colour [r, g, b], squashed to lie on the ground.
+ */
+export function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rgb: readonly [number, number, number], alpha: number, squash = 1) {
+  if (alpha <= 0 || r <= 0) return;
+  const [R, G, B] = rgb;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.translate(x, y);
+  ctx.scale(1, squash);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+  g.addColorStop(0, `rgba(${R},${G},${B},${alpha})`);
+  g.addColorStop(0.45, `rgba(${R},${G},${B},${alpha * 0.45})`);
+  g.addColorStop(1, `rgba(${R},${G},${B},0)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(-r, -r, r * 2, r * 2);
+  ctx.restore();
+}
+
+/** a bright ring opening out on the ground (u from 0 to 1), drawn in code when the drawn one has not loaded */
+export function shockwave(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, u: number, rgb: readonly [number, number, number]) {
+  const rr = r * (0.25 + u * 0.95);
+  const a = (1 - u) * (1 - u);
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = a;
+  if (!putSkill(ctx, "shock", x, y, rr * 2.2, 0, 0.55)) {
+    ctx.strokeStyle = `rgb(${rgb.join(",")})`;
+    ctx.lineWidth = 5 * (1 - u) + 1;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rr, rr * 0.55, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.5 * (1 - u) + 0.5;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** whether one of those effects has loaded (so the code's own drawing can stand aside) */
+export const hasSkill = (id: SkillFx) => !!more[id];
 let loading = false;
 /** starts loading the drawn effects (once a page); each one is used as soon as it arrives */
 export function loadSkillArt() {
@@ -37,6 +120,11 @@ export function loadSkillArt() {
   one("phoenix", (sp) => (sprites = { ...sprites, phoenix: [sp] }));
   one("sword", (sp) => (sprites = { ...sprites, sword: sp }), true);
   one("bigaxe", (sp) => (sprites = { ...sprites, bigaxe: sp }));
+  for (const [id, [fx, fy]] of Object.entries(POINTS)) {
+    const img = new Image();
+    img.onload = () => (more[id as SkillFx] = { img, w: img.naturalWidth, h: img.naturalHeight, ax: img.naturalWidth * fx, ay: img.naturalHeight * fy });
+    img.src = `/battle/fx-${id}.png`;
+  }
 }
 
 function put(ctx: CanvasRenderingContext2D, sp: Sprite, x: number, y: number, w: number, ang = 0) {
@@ -53,6 +141,7 @@ export function drawSkillShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number
   const ang = Math.atan2(sh.vy, sh.vx);
   if (sh.kind === "wave") {
     if (Math.random() < 0.5) spark(sh.x, sh.y, Math.random() > 0.5 ? "#dff3ff" : "#8fd3ff", -sh.vx * 0.05, -sh.vy * 0.05);
+    glow(ctx, sh.x, sh.y, sh.r * 3, [90, 170, 255], 0.55);
     if (sprites.wave) return put(ctx, sprites.wave, sh.x, sh.y, sh.r * 3.4, ang);
     ctx.save();
     ctx.translate(sh.x, sh.y);
@@ -86,6 +175,7 @@ export function drawSkillShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number
     ctx.restore();
   } else if (sh.kind === "ice") {
     if (Math.random() < 0.6) spark(sh.x, sh.y, Math.random() > 0.5 ? "#ffffff" : "#8fd3ff", -sh.vx * 0.05, -sh.vy * 0.05);
+    glow(ctx, sh.x, sh.y, 16, [120, 200, 255], 0.5);
     if (sprites.ice) return put(ctx, sprites.ice, sh.x, sh.y, 28, ang);
     ctx.save();
     ctx.translate(sh.x, sh.y);
@@ -105,6 +195,7 @@ export function drawSkillShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number
     ctx.restore();
   } else if (sh.kind === "phoenix") {
     for (let k = 0; k < 3; k++) spark(sh.x - Math.cos(ang) * 10 + (Math.random() - 0.5) * 10, sh.y - Math.sin(ang) * 10 + (Math.random() - 0.5) * 10, ["#ffd23f", "#f28a2e", "#e0453a"][k], -sh.vx * 0.2, -sh.vy * 0.2 - 10);
+    glow(ctx, sh.x, sh.y, 44, [255, 120, 30], 0.6);
     if (sprites.phoenix?.length) return put(ctx, sprites.phoenix[Math.floor(t / 90) % sprites.phoenix.length], sh.x, sh.y, 56, ang);
     ctx.save();
     ctx.translate(sh.x, sh.y);

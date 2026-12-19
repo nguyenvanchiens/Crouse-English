@@ -6,9 +6,9 @@
  *
  * Each sheet is a grid of icons, read cell by cell (left to right, top to bottom); a cell named null is skipped.
  *
- * Then the skills' flying effects, art/battle-src/skill-fx.png (2 rows of 3), each into public/battle/fx-<id>.png at its
- * longest side's size (twice what the canvas draws), pointing right (the sword down); the wave is turned to lead with
- * its curve.
+ * Then the skills' effects, from art/battle-src/skill-fx*.png (2 rows of 3 each), each into public/battle/fx-<id>.png at
+ * its longest side's size (twice what the canvas draws), pointing right (the sword and the falling arrow down); the wave
+ * is turned to lead with its curve.
  */
 import { blobs, load, paste, quantize, save, sheet, shrink } from "./sprite-kit.mjs";
 
@@ -41,15 +41,49 @@ function boxIn(img, x0, y0, x1, y1) {
   return bx1 < 0 ? null : { x0: bx0, y0: by0, x1: bx1, y1: by1, w: bx1 - bx0 + 1, h: by1 - by0 + 1 };
 }
 
-/** each effect: its cell, its longest side, and whether to mirror it */
-const FX = [
-  { id: "wave", cell: 0, size: 72, flip: true },
-  { id: "axe", cell: 1, size: 48 },
-  { id: "ice", cell: 2, size: 56 },
-  { id: "phoenix", cell: 3, size: 120 },
-  { id: "sword", cell: 4, size: 120 },
-  { id: "bigaxe", cell: 5, size: 300 },
-];
+/**
+ * Each effect sheet (2 rows of 3) and, for each effect: its cell, its longest side, whether to mirror it, and whether to
+ * turn its greenish fringe (left by the cut-out) gold.
+ */
+const FX = {
+  "art/battle-src/skill-fx.png": [
+    { id: "wave", cell: 0, size: 72, flip: true },
+    { id: "axe", cell: 1, size: 48 },
+    { id: "ice", cell: 2, size: 56 },
+    { id: "phoenix", cell: 3, size: 120 },
+    { id: "sword", cell: 4, size: 120 },
+    { id: "bigaxe", cell: 5, size: 300 },
+  ],
+  "art/battle-src/skill-fx-2.png": [
+    { id: "crack", cell: 1, size: 200 },
+    { id: "shield", cell: 2, size: 96 },
+    { id: "flamering", cell: 3, size: 110 },
+    { id: "meteor", cell: 5, size: 170 },
+  ],
+  "art/battle-src/skill-fx-3.png": [
+    { id: "arrowdown", cell: 0, size: 56 },
+    { id: "beam", cell: 1, size: 170 },
+    { id: "gust", cell: 2, size: 110 },
+    { id: "rage", cell: 3, size: 100 },
+    { id: "star", cell: 4, size: 100, gold: true },
+    { id: "dust", cell: 5, size: 56 },
+  ],
+  "art/battle-src/skill-circles.png": [
+    { id: "circle-sword", cell: 0, size: 240 },
+    { id: "circle-fire", cell: 1, size: 240 },
+    { id: "circle-dragon", cell: 2, size: 240 },
+    { id: "circle-wind", cell: 3, size: 240 },
+    { id: "circle-arcane", cell: 4, size: 240 },
+    { id: "shock", cell: 5, size: 240 },
+  ],
+};
+
+function gild(img) {
+  for (let i = 0; i < img.data.length; i += 4) {
+    const [r, g, b] = [img.data[i], img.data[i + 1], img.data[i + 2]];
+    if (g > r + 8 && g > b) [img.data[i], img.data[i + 1], img.data[i + 2]] = [255, Math.min(230, g + 30), 80];
+  }
+}
 
 function mirror(img) {
   const d = Buffer.from(img.data);
@@ -87,9 +121,12 @@ for (const s of SHEETS) {
   }
 }
 
-const fx = await load("art/battle-src/skill-fx.png", { strict: true }).catch(() => null);
-if (!fx) console.log("no art/battle-src/skill-fx.png");
-else {
+for (const [file, list] of Object.entries(FX)) {
+  const fx = await load(file, { strict: true }).catch(() => null);
+  if (!fx) {
+    console.log("no", file);
+    continue;
+  }
   // the effects spill over the grid's lines, so each drawn piece goes to the cell its middle is in
   const cells = [];
   for (const p of blobs(fx, 6, 30)) {
@@ -97,12 +134,13 @@ else {
     const b = cells[k];
     cells[k] = b ? { x0: Math.min(b.x0, p.x0), y0: Math.min(b.y0, p.y0), x1: Math.max(b.x1, p.x1), y1: Math.max(b.y1, p.y1) } : { ...p };
   }
-  for (const e of FX) {
+  for (const e of list) {
     const c0 = cells[e.cell];
     const b = c0 && { ...c0, w: c0.x1 - c0.x0 + 1, h: c0.y1 - c0.y0 + 1 };
-    if (!b) throw new Error(`skill-fx: nothing in cell ${e.cell}`);
+    if (!b) throw new Error(`${file}: nothing in cell ${e.cell}`);
     const f = e.size / Math.max(b.w, b.h);
     const img = await shrink(fx, b, b.w * f, b.h * f);
+    if (e.gold) gild(img);
     quantize(img, 48);
     if (e.flip) mirror(img);
     await save(img, `public/battle/fx-${e.id}.png`);
