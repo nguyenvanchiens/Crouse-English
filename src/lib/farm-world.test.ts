@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { PEN_PAIR, PEN_PRICES, PLOT_PRICES, PLOT_ROW, POND_PAIR, POND_PRICES, START_PENS, START_PLOTS } from "@/content/farm";
+import { SIGNS } from "@/content/farm";
 import { emptyFarm } from "./farm";
 import {
   BARN,
   BARN_DOOR_OUT,
+  HOUSE_LOTS,
   NPC_SPOTS,
+  houseDoor,
+  signposts,
   ROOM,
   ROOM_START,
   ICE_FROM,
@@ -186,5 +190,30 @@ describe("reach", () => {
     expect(nearest(objs, BARN.x + BARN.w / 2, BARN.y + BARN.h + 14)).toMatchObject({ kind: "barn" });
     expect(objectAt(objs, p.x + 1, p.y + 1)).toMatchObject({ kind: "plot", i: 2 });
     expect(objectAt(objs, BARN.x + 10, BARN.y + 10)).toMatchObject({ kind: "barn" });
+  });
+});
+
+describe("the signposts", () => {
+  it("names each building in English, a villager's house with whose it is, once it stands", () => {
+    const bare = signposts(emptyFarm()).map((s) => s.title);
+    expect(bare).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop]);
+    const full = { ...emptyFarm(), track: true, village: [{ job: "auto" as const }], grove: 1, groveRest: [false], garden: 1 };
+    const signs = signposts(full);
+    expect(signs.map((s) => s.title)).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.track, SIGNS.street, SIGNS.orchard, SIGNS.garden]);
+    expect(signs.find((s) => s.title === SIGNS.garden)?.sub).toBe("Tom's house");
+  });
+
+  it("stands each one in front of its building, on open ground off the road, clear of the door", () => {
+    const full = { ...emptyFarm(), track: true, village: [{ job: "auto" as const }, { job: "auto" as const }, { job: "auto" as const }], grove: 2, groveRest: [false, false], garden: 1 };
+    const walls = solids([0, 1, 2, 3, 4, 5], true);
+    for (const s of signposts(full)) {
+      expect(moveFeet(s.x, s.y, 0, 0, walls)).toEqual({ x: s.x, y: s.y });
+      expect(s.y < ROAD.y0 || s.y > ROAD.y1 + 8).toBe(true);
+    }
+    for (let i = 0; i < HOUSE_LOTS.length; i++) {
+      const d = houseDoor(i);
+      const s = signposts(full)[4 + i];
+      expect(Math.abs(s.x - d.x)).toBeGreaterThan(12);
+    }
   });
 });

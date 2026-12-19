@@ -13,6 +13,8 @@ import { builtHouses, isBuilt, jobOf, nextHouse, workKey, type Work } from "@/li
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import {
   DEBRIS_SPOTS,
+  signposts,
+  type Signpost,
   GARDEN_LOT,
   WOODPILE,
   liveDebris,
@@ -301,6 +303,47 @@ function lots(r: { x: number; y: number; w: number; h: number }, w: number, h: n
   const out: { x: number; y: number; w: number; h: number }[] = [];
   for (let y = r.y; y < r.y + r.h; y += h + gap) for (let x = r.x; x < r.x + r.w; x += w + gap) out.push({ x, y, w, h });
   return out;
+}
+
+/**
+ * A signpost: a board of planks on two posts, as wide as its words, standing on (x, y); the English name in bold,
+ * whose house it is in small letters under it. The words are drawn at the screen's own fineness, to be read.
+ */
+function drawSignpost(ctx: CanvasRenderingContext2D, s: Signpost, font: string) {
+  const big = `700 6px ${font}`;
+  const small = `600 5px ${font}`;
+  ctx.font = big;
+  let tw = ctx.measureText(s.title).width;
+  if (s.sub) {
+    ctx.font = small;
+    tw = Math.max(tw, ctx.measureText(s.sub).width);
+  }
+  const w = Math.max(18, Math.ceil(tw) + 8);
+  const h = s.sub ? 14 : 9;
+  const left = Math.round(s.x - w / 2);
+  const top = Math.round(s.y - 4 - h);
+  drawShadow(ctx, Math.round(s.x), Math.round(s.y) - 1, w - 4);
+  // the posts, then the board over them: an outline, the planks, a light top edge and the seams between planks
+  for (const px of [left + 3, left + w - 5]) {
+    fillPx(ctx, "#3a2212", px - 1, top + 2, 4, h + 2);
+    fillPx(ctx, "#8a5a32", px, top + 2, 2, h + 2);
+  }
+  fillPx(ctx, "#3a2212", left, top, w, h);
+  fillPx(ctx, "#d7a36a", left + 1, top + 1, w - 2, h - 2);
+  fillPx(ctx, "#ecc48f", left + 1, top + 1, w - 2, 1);
+  fillPx(ctx, "#b9844f", left + 1, top + h - 2, w - 2, 1);
+  if (s.sub) fillPx(ctx, "#c4905a", left + 2, top + 8, w - 4, 1);
+  ctx.fillStyle = "#3a2212";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = big;
+  ctx.fillText(s.title, left + w / 2, top + 6.6);
+  if (s.sub) {
+    ctx.font = small;
+    ctx.fillStyle = "#4a2c16";
+    ctx.fillText(s.sub, left + w / 2, top + 12.4);
+  }
+  ctx.textAlign = "left";
 }
 
 let priceCoin: HTMLCanvasElement | null = null;
@@ -1556,6 +1599,9 @@ export function FarmWorld({
         }
       }
       items.push({ y: p.y, draw: drawFarmer });
+      // ---- a signpost in front of each building
+      for (const s of signposts(f))
+        if (s.x > cam.x - 30 && s.x < cam.x + viewW + 30 && s.y > cam.y - 4 && s.y < cam.y + viewH + 20) items.push({ y: s.y, draw: () => drawSignpost(ctx, s, font) });
       // ---- the garden: what has come up on the grass, shaking under each chop (the farmer's or the gardener's)
       const choppers = new Set([...people.values()].filter((v) => v.task?.kind === "clear" && v.until && !v.moving).map((v) => (v.task as { spot: number }).spot));
       for (const d of liveDebris(f)) {

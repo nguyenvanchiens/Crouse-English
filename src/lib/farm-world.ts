@@ -2,7 +2,7 @@
  * The farm as a 2D map: where everything stands, what the farmer bumps into, and what is close enough to use.
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
-import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, TREE_COUNT } from "@/content/farm";
+import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, SIGNS, TREE_COUNT, VILLAGERS } from "@/content/farm";
 import { debrisKind, landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
 import { builtHouses, nextHouse } from "./farm-village";
 
@@ -338,6 +338,30 @@ export function houseLots(f: FarmState): number[] {
   return [...builtHouses(f), ...next].sort((a, b) => a - b);
 }
 
+/* ---- the signposts: one in front of each building, at a front corner (clear of the door), saying what it is */
+
+export interface Signpost { x: number; y: number; title: string; sub?: string }
+/** where each one stands (the foot between its two posts): the buildings, then the house lots by index */
+const SIGN_AT = {
+  home: { x: HOME.x + 9, y: HOME.y + HOME.h + 7 },
+  barn: { x: BARN.x + BARN.w - 7, y: BARN.y + BARN.h + 7 },
+  shop: { x: SHOP.x + SHOP.w - 4, y: SHOP.y + SHOP.h + 7 },
+  track: { x: TRACK.x + 10, y: TRACK.y + TRACK.h + 2 },
+  lots: HOUSE_LOTS.map((r) => ({ x: r.x + 8, y: r.y + r.h + 4 })),
+};
+/** the signposts of the farm as it stands: the buildings', the race track's once built, and each house's built */
+export function signposts(f: FarmState): Signpost[] {
+  return [
+    { ...SIGN_AT.home, title: SIGNS.home },
+    { ...SIGN_AT.barn, title: SIGNS.barn },
+    { ...SIGN_AT.shop, title: SIGNS.shop },
+    ...(f.track ? [{ ...SIGN_AT.track, title: SIGNS.track }] : []),
+    ...builtHouses(f).map((i) => ({ ...SIGN_AT.lots[i], title: SIGNS[HOUSES[i].row], sub: `${VILLAGERS[i].name}'s house` })),
+  ];
+}
+/** the ground a signpost takes, at most (the longest name's board) */
+const signGround = (p: { x: number; y: number }): Rect => ({ x: p.x - 22, y: p.y - 18, w: 44, h: 20 });
+
 /* ---- the garden: the places on the grass where weeds, branches, rocks and saplings can come up */
 
 const grow = (r: Rect, m: number): Rect => ({ x: r.x - m, y: r.y - m, w: r.w + m * 2, h: r.h + m * 2 });
@@ -367,6 +391,7 @@ export const DEBRIS_SPOTS: { x: number; y: number }[] = (() => {
     ...ORCHARD_TREES.map((t) => ({ x: t.x - 19, y: t.y - 46, w: 38, h: 54 })),
     ...HOUSE_LOTS.map((r) => ({ x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 22 })),
     grow(WOODPILE, 4),
+    ...[SIGN_AT.home, SIGN_AT.barn, SIGN_AT.shop, SIGN_AT.track, ...SIGN_AT.lots].map(signGround),
     ...NPC_SPOTS.map((p) => ({ x: p.x - 12, y: p.y - 24, w: 24, h: 30 })),
   ];
   const zones: Rect[] = [

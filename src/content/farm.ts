@@ -363,6 +363,19 @@ export const PICKER_LINES = {
   busy: { en: "The fruit is ripe, so I'm picking it now. It all goes into the barn.", vi: "Quả chín rồi nên tôi đang hái. Tất cả đều vào nhà kho." },
   wait: { en: "All the ripe fruit is picked. I'm waiting for the next fruit to grow.", vi: "Quả chín đã hái hết. Tôi đang chờ lứa quả tiếp theo." },
 };
+/**
+ * The signposts in front of the buildings, in English: what each one is. A villager's house says what its villager
+ * does, with whose house it is underneath.
+ */
+export const SIGNS = {
+  home: "Farmhouse",
+  barn: "Barn",
+  shop: "Market",
+  track: "Race Track",
+  street: "Farmhand",
+  orchard: "Fruit Picker",
+  garden: "Gardener",
+} as const;
 /** what the gardener says when the learner comes to talk, by how the garden is doing */
 export const GARDENER_LINES = {
   busy: { en: "The weeds are growing back, so I'm tidying up the garden.", vi: "Cỏ dại lại mọc rồi nên tôi đang dọn dẹp khu vườn." },
