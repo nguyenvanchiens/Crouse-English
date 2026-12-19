@@ -28,7 +28,10 @@ type Ui =
   | { kind: "chest"; weapon: WeaponId; coins: number; then: Ui };
 
 export interface BattleResult {
+  /** what went into the wallet */
   coins: number;
+  /** what was picked up, more than went in once the day's wood pay is used up */
+  picked: number;
   waves: number;
   kills: number;
 }
@@ -310,7 +313,28 @@ const DEATH_COLORS: Record<MonsterId, string[]> = {
  * on a touch screen), the plain attack is by itself, and four skills and a dash are on keys and buttons. Coins
  * dropped are paid into the wallet at the end; between waves, a rune is an English adjective to understand.
  */
-export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Look; full: boolean; onFull?: () => void; onEarn: (coins: number) => number; onLeave: (r: BattleResult) => void }) {
+/** what the wood may still pay today, of how much, and whether meeting the study goal doubled it */
+export interface WoodPay {
+  left: number;
+  cap: number;
+  boosted: boolean;
+}
+
+export function BattleWorld({
+  look,
+  full,
+  onFull,
+  pay,
+  onEarn,
+  onLeave,
+}: {
+  look: Look;
+  full: boolean;
+  onFull?: () => void;
+  pay: WoodPay;
+  onEarn: (coins: number) => number;
+  onLeave: (r: BattleResult) => void;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [view, setView] = useState({ cssW: 0, cssH: 0, dpr: 1, devW: 0, devH: 0 });
@@ -406,7 +430,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
   const leave = () => {
     const b = battle.current;
     if (b && b.phase !== "over" && b.phase !== "won") settle(false);
-    onLeave({ coins: paidSum.current, waves: b ? (b.phase === "won" ? WAVES : clearedOf(b)) : 0, kills: b?.kills ?? 0 });
+    onLeave({ coins: paidSum.current, picked: b?.coins ?? 0, waves: b ? (b.phase === "won" ? WAVES : clearedOf(b)) : 0, kills: b?.kills ?? 0 });
   };
 
   // ---- keys: move, skills, pause
@@ -1271,7 +1295,17 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
                 ⚔️ Rừng Quái Vật
               </h2>
-              <p className="mt-1 text-sm">Sống sót qua {WAVES} đợt quái, nhặt xu chúng rơi ra. Đợt 5 và đợt cuối có trùm. Xu nhặt được sẽ vào ví khi bạn rời rừng (tối đa {POINTS.woodDailyCap} xu từ rừng mỗi ngày).</p>
+              <p className="mt-1 text-sm">Sống sót qua {WAVES} đợt quái, nhặt xu chúng rơi ra. Đợt 5 và đợt cuối có trùm. Xu nhặt được sẽ vào ví khi bạn rời rừng.</p>
+              <p className="mt-2 rounded-xl bg-sun-soft px-3 py-2 text-sm" data-testid="wood-pay">
+                {pay.left > 0 ? (
+                  <>
+                    🪙 Hôm nay rừng còn trả được <strong>{pay.left}</strong>/{pay.cap} xu.
+                  </>
+                ) : (
+                  <>🪙 Hôm nay đã nhận đủ {pay.cap} xu từ rừng: vẫn đánh được để lấy kỷ lục và XP, mai nhận xu tiếp.</>
+                )}{" "}
+                {pay.boosted ? "Mức này đã nhân đôi vì hôm nay bạn học đủ mục tiêu." : `Học đủ mục tiêu hôm nay thì mức này nhân đôi (${pay.cap * POINTS.studyBoost} xu).`}
+              </p>
               <ul className="mt-3 grid gap-1.5 text-sm">
                 <li>🕹️ <strong>Di chuyển:</strong> phím mũi tên / WASD, hoặc kéo ngón tay ở nửa trái màn hình.</li>
                 <li>🗡️ <strong>Đánh thường:</strong> tự động chém con quái ở gần.</li>
@@ -1435,7 +1469,9 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
               <ul className="mt-2 grid gap-1 text-sm">
                 <li>
                   🪙 Nhặt được <strong>{ui.coins} xu</strong>
-                  {ui.paid < ui.coins ? ` · vào ví ${ui.paid} xu (đã chạm giới hạn xu hôm nay)` : " · đã vào ví"}
+                  {ui.paid < ui.coins
+                    ? ` · vào ví ${ui.paid} xu: đã nhận đủ ${pay.cap} xu từ rừng hôm nay${pay.boosted ? "" : `, học đủ mục tiêu để nâng lên ${pay.cap * POINTS.studyBoost}`}`
+                    : " · đã vào ví"}
                 </li>
                 <li>⚔️ Hạ {ui.kills} quái · qua {ui.won ? WAVES : ui.wave - 1} đợt</li>
                 <li>
@@ -1446,7 +1482,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
                 <button type="button" onClick={begin} className="btn btn-primary">
                   ⚔️ Chơi lại
                 </button>
-                <button type="button" onClick={() => onLeave({ coins: ui.paid, waves: ui.won ? WAVES : ui.wave - 1, kills: ui.kills })} className="btn btn-ghost bg-card">
+                <button type="button" onClick={() => onLeave({ coins: ui.paid, picked: ui.coins, waves: ui.won ? WAVES : ui.wave - 1, kills: ui.kills })} className="btn btn-ghost bg-card">
                   <DoorOpen className="size-5" aria-hidden /> Về nông trại
                 </button>
               </div>

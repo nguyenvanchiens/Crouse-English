@@ -427,13 +427,19 @@ export function applyFarmSpend(state: ProgressState, amount: number, now: Date):
 }
 
 /** A delivered farm order's pay, capped a day; returns the points actually paid. */
+/** whether the day's study goal has been met (the farm's and the wood's caps are higher then) */
+export const goalMet = (state: ProgressState, now: Date = new Date()): boolean => studySeconds(state, todayKey(now)) >= state.dailyGoal * 60;
+/** the points the farm may pay a day, and the wood: more on a day of study */
+export const farmCapOf = (state: ProgressState, now: Date = new Date()): number => POINTS.farmDailyCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+export const woodCapOf = (state: ProgressState, now: Date = new Date()): number => POINTS.woodDailyCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+
 export function applyFarmEarn(state: ProgressState, amount: number, now: Date, reason?: string): { state: ProgressState; paid: number } {
-  const { points, paid } = awardFarm(state.points, amount, todayKey(now), now, reason);
+  const { points, paid } = awardFarm(state.points, amount, todayKey(now), now, reason, farmCapOf(state, now));
   return { state: paid ? { ...state, points } : state, paid };
 }
 
 export function applyWoodEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
-  const { points, paid } = awardWood(state.points, amount, todayKey(now), now);
+  const { points, paid } = awardWood(state.points, amount, todayKey(now), now, woodCapOf(state, now));
   return { state: paid ? { ...state, points } : state, paid };
 }
 

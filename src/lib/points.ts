@@ -24,7 +24,9 @@ export const POINTS = {
   /** points a day from the farm (/tro-choi/nong-trai: its orders and what is sold at its stall), for the same reason */
   farmDailyCap: 60,
   /** points a day from the coins picked up in the Monster Wood, kept apart so fighting never eats into the rest */
-  woodDailyCap: 30,
+  woodDailyCap: 40,
+  /** the farm's and the wood's caps are this many times higher on a day the study goal is met: play follows study */
+  studyBoost: 2,
   /** first placement test */
   placement: 10,
   /** streak milestones in days */
@@ -112,17 +114,24 @@ export function spend(p: PointsState, amount: number, reason: string, now: Date)
 }
 
 /** A farm order's pay (or a sale's) as points, up to POINTS.farmDailyCap a day; returns the points actually paid too. */
-export function awardFarm(p: PointsState, amount: number, today: string, now: Date, reason = "Giao đơn hàng ở nông trại"): { points: PointsState; paid: number } {
+export function awardFarm(
+  p: PointsState,
+  amount: number,
+  today: string,
+  now: Date,
+  reason = "Giao đơn hàng ở nông trại",
+  cap: number = POINTS.farmDailyCap,
+): { points: PointsState; paid: number } {
   const n = p.farmToday.day === today ? p.farmToday.n : 0;
-  const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.farmDailyCap - n));
+  const paid = Math.max(0, Math.min(Math.floor(amount), cap - n));
   if (paid === 0) return { points: p, paid };
   return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, reason, now), farmToday: { day: today, n: n + paid } }, paid };
 }
 
 /** Coins brought back from the Monster Wood as points, up to POINTS.woodDailyCap a day; returns those paid too. */
-export function awardWood(p: PointsState, amount: number, today: string, now: Date): { points: PointsState; paid: number } {
+export function awardWood(p: PointsState, amount: number, today: string, now: Date, cap: number = POINTS.woodDailyCap): { points: PointsState; paid: number } {
   const n = p.woodToday.day === today ? p.woodToday.n : 0;
-  const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.woodDailyCap - n));
+  const paid = Math.max(0, Math.min(Math.floor(amount), cap - n));
   if (paid === 0) return { points: p, paid };
   return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Nhặt xu ở Rừng Quái Vật", now), woodToday: { day: today, n: n + paid } }, paid };
 }

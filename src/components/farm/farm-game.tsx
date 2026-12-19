@@ -99,7 +99,7 @@ import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nex
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance } from "@/lib/points";
-import { todayKey } from "@/lib/progress-core";
+import { farmCapOf, goalMet, todayKey, woodCapOf } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
@@ -224,7 +224,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
   const coins = balance(state.points);
   const today = todayKey();
-  const farmToday = Math.min(POINTS.farmDailyCap, state.points.farmToday.day === today ? state.points.farmToday.n : 0);
+  // the farm's and the wood's pay a day, doubled on a day the study goal is met
+  const boosted = goalMet(state);
+  const farmCap = farmCapOf(state);
+  const woodCap = woodCapOf(state);
+  const farmToday = Math.min(farmCap, state.points.farmToday.day === today ? state.points.farmToday.n : 0);
+  const woodLeft = Math.max(0, woodCap - (state.points.woodToday.day === today ? state.points.woodToday.n : 0));
   const gameLeft = Math.max(0, POINTS.gameDailyCap - (state.points.gameToday.day === today ? state.points.gameToday.n : 0));
   const lp = levelProgress(farm.xp);
   // quiz words of the learner's level: the placement result, else A1
@@ -494,7 +499,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   };
   /** sells goods at the stall, no more than today's farm pay still allows, and says what went in English */
   const sellItem = (item: string, n: number) => {
-    const room = POINTS.farmDailyCap - farmToday;
+    const room = farmCap - farmToday;
     if (room <= 0) return;
     const q = Math.min(n, Math.max(1, Math.floor(room / sellPrice(item))));
     const r = sellGoods(farm, item, q);
@@ -520,8 +525,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       paid === r.coins
         ? `Đã giao hàng: +${paid} xu · +${xp} XP`
         : paid > 0
-          ? `Đã giao hàng: +${paid} xu (chạm mức ${POINTS.farmDailyCap} xu hôm nay) · +${xp} XP`
-          : `Đã giao hàng: +${xp} XP. Hôm nay đã nhận đủ ${POINTS.farmDailyCap} xu từ nông trại, mai nhận tiếp nhé.`,
+          ? `Đã giao hàng: +${paid} xu (chạm mức ${farmCap} xu hôm nay) · +${xp} XP`
+          : `Đã giao hàng: +${xp} XP. Hôm nay đã nhận đủ ${farmCap} xu từ nông trại${boosted ? ", mai nhận tiếp nhé." : `. Học đủ mục tiêu hôm nay để nâng lên ${farmCap * POINTS.studyBoost} xu.`}`,
     );
   };
 
@@ -693,7 +698,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setPlace("farm");
     setFromWood(true);
     if (r.waves > 0) change((f) => ({ ...f, xp: f.xp + r.waves * 2 }));
-    if (r.coins > 0 || r.waves > 0) toast(`⚔️ Về từ Rừng Quái Vật: ${r.coins > 0 ? `+${r.coins} xu · ` : ""}qua ${r.waves} đợt${r.waves ? ` · +${r.waves * 2} XP` : ""}`);
+    const short = r.picked > r.coins ? ` (hôm nay đã nhận đủ ${woodCap} xu từ rừng${boosted ? "" : `, học đủ mục tiêu để nâng lên ${woodCap * POINTS.studyBoost}`})` : "";
+    if (r.picked > 0 || r.waves > 0)
+      toast(`⚔️ Về từ Rừng Quái Vật: +${r.coins} xu${short} · qua ${r.waves} đợt${r.waves ? ` · +${r.waves * 2} XP` : ""}`);
   };
 
   /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
@@ -967,7 +974,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       coins={coins}
       bump={coins}
       farmToday={farmToday}
-      cap={POINTS.farmDailyCap}
+      cap={farmCap}
       onEarn={() => openEarn()}
       quests={{
         done: q ? q.list.filter((x) => x.n >= x.goal).length : 0,
@@ -1019,7 +1026,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           {mode === "world" && (
             <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
               {place === "wood" ? (
-                <BattleWorld look={farm.look} full={full} onFull={toggleFull} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
+                <BattleWorld look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
               ) : (
               <FarmWorld
                 atGate={fromWood}
@@ -1175,7 +1182,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <p><strong>Chăn nuôi:</strong> mua vật nuôi, cho ăn bằng nông sản (gà ăn lúa mì, cừu ăn cà rốt, bò ăn ngô, ong ăn hướng dương), rồi thu sản phẩm.</p>
           <p>
             <strong>Đơn hàng và sạp chợ:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Hàng nào không có khách đặt thì mang ra sạp chợ bán
-            với nửa giá trị. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại (đơn hàng và bán hàng cộng chung), để nông trại là phần thưởng thêm chứ không thay việc học.
+            với nửa giá trị. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại (đơn hàng và bán hàng cộng chung) và {POINTS.woodDailyCap} xu từ Rừng Quái Vật; ngày nào học đủ mục tiêu thì cả hai mức nhân đôi, để chơi là phần thưởng của việc học chứ không thay nó.
           </p>
           <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
@@ -1417,7 +1424,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           ))}
         </div>
         <div role="tabpanel" className="mt-4">
-          {tab === "sell" && <SellPanel barn={farm.barn} wanted={wantedGoods(farm)} room={POINTS.farmDailyCap - farmToday} cap={POINTS.farmDailyCap} onSell={sellItem} />}
+          {tab === "sell" && <SellPanel barn={farm.barn} wanted={wantedGoods(farm)} room={farmCap - farmToday} cap={farmCap} onSell={sellItem} />}
           {tab === "animals" && (
             <>
               {emptyPen < 0 && <p className="mb-2 text-sm font-semibold text-ink-soft">Hết chuồng trống: dựng thêm chuồng ở mục Đất & chuồng.</p>}

@@ -4,17 +4,24 @@ import {
   applyCompleteLesson,
   applyEnroll,
   applyLearnerName,
+  applyFarmEarn,
   applyPlacement,
+  applyStudyTime,
+  applyWoodEarn,
   certificateStatus,
   courseProgress,
   displayStreak,
   emptyState,
+  farmCapOf,
+  goalMet,
   lastCompletedAt,
   lessonKey,
   nextStreak,
   parseState,
   todayKey,
+  woodCapOf,
 } from "./progress-core";
+import { POINTS } from "./points";
 
 const lesson = (slug: string) => ({ slug, title: slug, minutes: 5, steps: [] });
 const course: Course = {
@@ -214,5 +221,34 @@ describe("certificateStatus", () => {
   it("counts the best attempt", () => {
     const s = applyCompleteLesson(doAll(50), "c", "f", 90, new Date());
     expect(certificateStatus(withFinal, s)).toEqual({ status: "earned", finalScore: 90 });
+  });
+});
+
+describe("play caps follow study", () => {
+  const now = new Date(2026, 11, 19, 20, 0);
+  /** a day of study: the goal (10 minutes by default) in five-minute pieces */
+  const studied = () => {
+    let st = emptyState();
+    for (let i = 0; i < st.dailyGoal / 5; i++) st = applyStudyTime(st, 300, now);
+    return st;
+  };
+
+  it("doubles the farm and wood caps once the day's study goal is met", () => {
+    expect(goalMet(emptyState(), now)).toBe(false);
+    expect(woodCapOf(emptyState(), now)).toBe(POINTS.woodDailyCap);
+    expect(farmCapOf(emptyState(), now)).toBe(POINTS.farmDailyCap);
+    const st = studied();
+    expect(goalMet(st, now)).toBe(true);
+    expect(woodCapOf(st, now)).toBe(POINTS.woodDailyCap * POINTS.studyBoost);
+    expect(farmCapOf(st, now)).toBe(POINTS.farmDailyCap * POINTS.studyBoost);
+  });
+
+  it("pays the wood past its base cap only on a day of study", () => {
+    const idle = applyWoodEarn(emptyState(), 999, now);
+    expect(idle.paid).toBe(POINTS.woodDailyCap);
+    expect(applyWoodEarn(idle.state, 10, now).paid).toBe(0);
+    const after = applyWoodEarn(applyStudyTime(applyStudyTime(idle.state, 300, now), 300, now), 10, now);
+    expect(after.paid).toBe(10);
+    expect(applyFarmEarn(studied(), 999, now).paid).toBe(POINTS.farmDailyCap * POINTS.studyBoost);
   });
 });
