@@ -519,7 +519,7 @@ function aimAt(b: Battle, within: number, ahead: number): Vec {
 }
 
 /** the weapon's own skill, its strength by the weapon's tier */
-export function useArt(b: Battle, rng: Rng) {
+export function weaponArt(b: Battle, rng: Rng) {
   const h = b.hero;
   const a = ARTS[h.weapon];
   if (h.artCd > 0 || h.mp < a.mp || h.charge2 || h.spinT > 0) return;
@@ -707,7 +707,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
   const ml = Math.hypot(move.x, move.y);
   if (input.cast) cast(b, input.cast, move, rng);
   if (input.drink) drink(b, input.drink);
-  if (input.art) useArt(b, rng);
+  if (input.art) weaponArt(b, rng);
   if (h.charge2) {
     // the spear's charge: straight on, through everyone in the way (each struck once, thrown aside)
     const c = h.charge2;
