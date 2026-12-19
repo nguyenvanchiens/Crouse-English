@@ -1856,43 +1856,8 @@ export function BattleWorld({
                 <ForgePanel kit={armory.kit} coins={coins} onBuy={buyWeapon} onMerge={forgeWeapon} onPotion={buyPotion} />
               ) : (
               <>
-              <p className="mt-1 text-sm">Sống sót qua {WAVES} đợt quái, nhặt xu chúng rơi ra. Đợt 5 và đợt cuối có trùm. Xu nhặt được sẽ vào ví khi bạn rời rừng.</p>
-              <p className="mt-2 rounded-xl bg-sun-soft px-3 py-2 text-sm" data-testid="wood-pay">
-                {pay.left > 0 ? (
-                  <>
-                    🪙 Hôm nay rừng còn trả được <strong>{pay.left}</strong>/{pay.cap} xu.
-                  </>
-                ) : (
-                  <>🪙 Hôm nay đã nhận đủ {pay.cap} xu từ rừng: vẫn đánh được để lấy kỷ lục và XP, mai nhận xu tiếp.</>
-                )}{" "}
-                {pay.boosted ? "Mức này đã nhân đôi vì hôm nay bạn học đủ mục tiêu." : `Học đủ mục tiêu hôm nay thì mức này nhân đôi (${pay.cap * POINTS.studyBoost} xu).`}
-              </p>
-              <ul className="mt-3 grid gap-1.5 text-sm">
-                <li>🕹️ <strong>Di chuyển:</strong> phím mũi tên / WASD, hoặc kéo ngón tay ở nửa trái màn hình.</li>
-                <li>🗡️ <strong>Đánh thường:</strong> tự động chém con quái ở gần.</li>
-                <li>
-                  ✨ <strong>Kỹ năng:</strong> mỗi loại vũ khí có bộ 4 chiêu riêng (phím 1 đến 4; phím 4 là tuyệt chiêu, nạp đầy bằng cách hạ quái), phím cách 💨 lướt né đòn. Vũ khí bậc càng cao, chiêu càng mạnh. Bộ chiêu của <span lang="en">{weaponName(weapon, tier).en}</span>:
-                  <span className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-4">
-                    {KITS[weapon].map((id, k) => (
-                      <span key={id} title={skillById(id).say} className="flex items-center gap-1 rounded-lg border-2 border-ink/20 bg-card px-1.5 py-1">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- an 80-pixel sprite shown small, nothing to optimise */}
-                        <img src={`/battle/skill-${id}.png`} alt="" aria-hidden width={28} height={28} className="size-7 shrink-0" />
-                        <span className="min-w-0 text-xs leading-tight">
-                          <strong>{k + 1}</strong> <span lang="en" className="font-bold">{skillById(id).en}</span>
-                          <span className="block text-ink-soft">{skillById(id).vi}</span>
-                        </span>
-                      </span>
-                    ))}
-                  </span>
-                </li>
-                <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
-                <li>🏹 <strong>Đánh xa:</strong> không có quái ở sát bên thì tự bắn vào con gần nhất (yếu hơn chém).</li>
-                <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh. Hai vũ khí giống nhau rèn thành một vũ khí mạnh hơn ở 🔨 Lò rèn.</li>
-                <li>🧪 <strong>Bình thuốc:</strong> Q uống {POTIONS.hp.vi}, E uống {POTIONS.mp.vi} (mua ở Lò rèn, bạn đang có {armory.kit.potions.hp} và {armory.kit.potions.mp}).</li>
-                <li>⚠️ Vòng đỏ dưới đất là đòn sắp đánh xuống: tránh ra ngay!</li>
-              </ul>
               <fieldset className="mt-3">
-                <legend className="text-sm font-bold">Chọn màn (thắng đủ 10 đợt của màn trước để mở màn sau)</legend>
+                <legend className="text-sm font-bold">Chọn màn</legend>
                 <div className="mt-1.5 grid gap-1.5 sm:grid-cols-3">
                   {STAGES.map((st) => {
                     const open = stageOpen(armory, st.id);
@@ -1918,15 +1883,10 @@ export function BattleWorld({
                     );
                   })}
                 </div>
-                <p className="mt-1.5 text-sm text-ink-soft">
-                  {stageById(stage).emoji} Trùm: <span lang="en">{MONSTERS[stageById(stage).bosses[0]].en}</span> (đợt 5) và <span lang="en">{MONSTERS[stageById(stage).bosses[1]].en}</span> (đợt 10). <span lang="en">{stageById(stage).about}</span>
-                </p>
               </fieldset>
               <fieldset className="mt-3">
-                <legend className="text-sm font-bold">
-                  Vũ khí mang theo ({WEAPONS.filter((w) => hasWeapon(armory.kit.gear, w.id)).length}/{WEAPONS.length} loại · mua và rèn ở Lò rèn, hoặc tìm trong rương báu)
-                </legend>
-                <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+                <legend className="text-sm font-bold">Vũ khí</legend>
+                <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
                   {WEAPONS.map((w) => {
                     const have = hasWeapon(armory.kit.gear, w.id);
                     const tiers = ([1, 2, 3] as Tier[]).filter((t) => countOf(armory.kit.gear, w.id, t) > 0);
@@ -1961,7 +1921,27 @@ export function BattleWorld({
                   })}
                 </div>
               </fieldset>
-
+              <div className="mt-3">
+                <p className="text-sm font-bold">Chiêu</p>
+                <div className="mt-1.5 grid grid-cols-4 gap-1.5">
+                  {KITS[weapon].map((id, k) => (
+                    <span key={id} title={`${skillById(id).vi}: ${skillById(id).say}`} className="flex flex-col items-center rounded-lg border-2 border-ink/20 bg-card px-1 py-1 text-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- an 80-pixel sprite shown small, nothing to optimise */}
+                      <img src={`/battle/skill-${id}.png`} alt="" aria-hidden width={32} height={32} className="size-8" />
+                      <span className="text-[11px] font-bold leading-tight">
+                        {k + 1} · <span lang="en">{skillById(id).en}</span>
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-ink-soft">
+                WASD / kéo để đi · tự đánh · 1–4 chiêu (4 nạp bằng hạ quái) · Space lướt · Q/E bình thuốc
+              </p>
+              <p className="mt-1 text-xs text-ink-soft" data-testid="wood-pay">
+                🪙 {pay.left > 0 ? `Hôm nay còn nhận được ${pay.left}/${pay.cap} xu` : `Hôm nay đã nhận đủ ${pay.cap} xu`}
+                {pay.boosted ? " (đã nhân đôi)" : ""}
+              </p>
               </>
               )}
               <button type="button" onClick={begin} className="btn btn-primary mt-4 w-full">
