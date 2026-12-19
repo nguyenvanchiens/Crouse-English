@@ -118,13 +118,16 @@ describe("the Monster Wood", () => {
     b.queue.push({ kind: "slime", at: 1e9, x: 40, y: 60 });
     const before = b.mobs.reduce((n, m) => n + m.hp, 0);
     const mp = b.hero.mp;
-    step(b, { move: { x: 0, y: 0 }, cast: "spin" }, 1 / 60, rng);
+    step(b, { move: { x: 0, y: 0 }, cast: "dragon" }, 1 / 60, rng);
     expect(b.hero.mp).toBeLessThan(mp);
-    expect(b.hero.cds.spin).toBeGreaterThan(0);
+    expect(b.hero.cds.dragon).toBeGreaterThan(0);
+    expect(b.dragons).toHaveLength(1);
+    // it flies on through the crowd, and is gone after its time
+    for (let k = 0; k < 20; k++) step(b, still, 1 / 60, rng);
     expect(b.mobs.reduce((n, m) => n + Math.max(0, m.hp), 0)).toBeLessThan(before);
     // again at once: on cooldown, nothing spent
     const mp2 = b.hero.mp;
-    step(b, { move: { x: 0, y: 0 }, cast: "spin" }, 1 / 60, rng);
+    step(b, { move: { x: 0, y: 0 }, cast: "dragon" }, 1 / 60, rng);
     expect(b.hero.mp).toBeGreaterThanOrEqual(mp2);
     // the storm waits on its charge
     b.hero.charge = 40;

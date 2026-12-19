@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { MONSTERS, RUNES, WAVES, skillById, type MonsterId, type RuneId, type SkillId, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { DRAGON, MONSTERS, RUNES, WAVES, skillById, type MonsterId, type RuneId, type SkillId, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 480, h: 320 };
@@ -77,6 +77,8 @@ export interface Hero extends Vec {
   cds: Record<SkillId, number>;
   /** the storm's charge, 0 to 100 */
   charge: number;
+  /** the dragon skill's level: how many dragons it sends */
+  dragonLv: number;
   stats: Stats;
   runes: Partial<Record<RuneId, number>>;
 }
@@ -105,6 +107,19 @@ export interface Mob extends Vec {
   /** the king slime's splits done */
   splits: number;
   face: number;
+}
+
+/** a dragon in flight: where it set out and which way, how long it has flown, its side of the weave */
+export interface Dragon extends Vec {
+  id: number;
+  from: Vec;
+  dir: Vec;
+  age: number;
+  side: number;
+  /** the monsters it has struck already */
+  struck: number[];
+  /** where it has been, latest first, for its body */
+  trail: Vec[];
 }
 
 export interface Shot extends Vec {
@@ -158,6 +173,7 @@ export type BattleEvent =
   | { type: "new"; kind: MonsterId }
   | { type: "chest"; weapon: WeaponId; coins: number; x: number; y: number }
   | { type: "clear"; wave: number }
+  | { type: "upgrade"; skill: SkillId; level: number }
   | { type: "over" };
 
 export interface Battle {
@@ -167,6 +183,7 @@ export interface Battle {
   hero: Hero;
   mobs: Mob[];
   shots: Shot[];
+  dragons: Dragon[];
   drops: Drop[];
   marks: Mark[];
   /** who is still to come this wave, when and where */
@@ -238,14 +255,16 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       dashDir: { x: 0, y: 1 },
       invuln: 0,
       atkCd: 0,
-      cds: { spin: 0, fireball: 0, frost: 0, storm: 0, dash: 0 },
+      cds: { dragon: 0, fireball: 0, frost: 0, storm: 0, dash: 0 },
       charge: 0,
+      dragonLv: 1,
       stats: { ...BASE },
       runes: {},
       weapon: "sword",
     },
     mobs: [],
     shots: [],
+    dragons: [],
     drops: [],
     marks: [],
     queue: [],
@@ -400,6 +419,14 @@ function spawnDrops(b: Battle, m: Mob, rng: Rng) {
   if (rng() < 0.08) add("mana");
 }
 
+/** where a dragon is after flying for a time: out along its way, swaying to its side and back */
+export function dragonAt(d: Pick<Dragon, "from" | "dir" | "side">, age: number): Vec {
+  const along = DRAGON.speed * age;
+  // the sway starts at nothing, so the dragon leaves the farmer's hands; two dragons sway opposite ways
+  const sway = Math.sin(age * DRAGON.swayRate) * DRAGON.sway * Math.min(1, age * 4) * d.side;
+  return { x: d.from.x + d.dir.x * along - d.dir.y * sway, y: d.from.y + d.dir.y * along + d.dir.x * sway };
+}
+
 function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   const h = b.hero;
   const s = skillById(id);
@@ -410,13 +437,14 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
     h.dashT = 0.16;
     h.dashDir = dir;
     h.invuln = Math.max(h.invuln, 0.3);
-  } else if (id === "spin") {
-    for (const m of b.mobs) {
-      const d = dist(m, h);
-      if (d < 36 + MONSTERS[m.kind].r) {
-        const dir = norm({ x: m.x - h.x, y: m.y - h.y });
-        hitMob(b, m, 30, rng, { x: dir.x * 160, y: dir.y * 160 });
-      }
+  } else if (id === "dragon") {
+    // towards the nearest monster, else the way the farmer faces; a second dragon weaves the other way
+    const target = nearestMob(b, h, DRAGON.aim);
+    const dir = target ? norm({ x: target.x - h.x, y: target.y - h.y }) : h.face;
+    const sides = h.dragonLv >= 2 ? [1, -1] : [1];
+    for (const side of sides) {
+      const from = { x: h.x, y: h.y - 6 };
+      b.dragons.push({ id: b.nextId++, ...from, from, dir, age: 0, side, struck: [], trail: [] });
     }
   } else if (id === "fireball") {
     const target = nearestMob(b, h, 170);
@@ -608,6 +636,21 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     h.walk += dt;
   } else h.moving = false;
   keepOut(h, 5, true);
+  // the dragons fly, weaving, through what is in their way
+  for (const d of b.dragons) {
+    d.age += dt;
+    const p = dragonAt(d, d.age);
+    d.trail.unshift({ x: d.x, y: d.y });
+    if (d.trail.length > DRAGON.trail) d.trail.pop();
+    d.x = p.x;
+    d.y = p.y;
+    for (const m of b.mobs) {
+      if (d.struck.includes(m.id) || faded(b, m) || dist(m, d) > DRAGON.reach + MONSTERS[m.kind].r) continue;
+      d.struck.push(m.id);
+      hitMob(b, m, DRAGON.dmg * h.stats.fireMul, rng, { x: d.dir.x * DRAGON.push, y: d.dir.y * DRAGON.push });
+    }
+  }
+  b.dragons = b.dragons.filter((d) => d.age < DRAGON.life);
   // swings at whatever is in reach, by itself
   if (h.atkCd <= 0) {
     const target = nearestMob(b, h, h.stats.atkRange + 6);
@@ -767,8 +810,14 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     for (const p of b.drops) if (p.kind === "chest") openChest(b, rng, p);
     b.drops = [];
     b.shots = [];
+    b.dragons = [];
     b.marks = [];
     b.events.push({ type: "clear", wave: b.wave });
+    // the first boss beaten: the dragon skill sends two
+    if (b.wave === DRAGON.upgrade && h.dragonLv < 2) {
+      h.dragonLv = 2;
+      b.events.push({ type: "upgrade", skill: "dragon", level: 2 });
+    }
     b.phase = b.wave >= WAVES ? "won" : "rune";
     h.hp = Math.min(h.maxHp, h.hp + h.maxHp * 0.25);
   }

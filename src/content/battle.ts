@@ -33,7 +33,7 @@ export const MONSTERS: Record<MonsterId, Monster> = {
   kingslime: { id: "kingslime", en: "king slime", vi: "vua quái nhầy", hp: 1000, speed: 20, dmg: 20, coins: 10, r: 16, boss: true },
 };
 
-export type SkillId = "spin" | "fireball" | "frost" | "storm" | "dash";
+export type SkillId = "dragon" | "fireball" | "frost" | "storm" | "dash";
 
 export interface Skill {
   id: SkillId;
@@ -50,13 +50,19 @@ export interface Skill {
 }
 
 export const SKILLS: Skill[] = [
-  { id: "spin", key: "1", vi: "Chém xoáy", en: "Spin", mp: 12, cd: 5, emoji: "🌀", say: "Chém một vòng quanh mình, đẩy lùi quái" },
+  { id: "dragon", key: "1", vi: "Rồng thần", en: "Dragon", mp: 16, cd: 6, emoji: "🐉", say: "Gọi rồng bay uốn lượn xuyên qua đàn quái; hạ trùm đợt 5 thì lên cấp 2: hai con rồng" },
   { id: "fireball", key: "2", vi: "Cầu lửa", en: "Fireball", mp: 15, cd: 2.5, emoji: "🔥", say: "Ném cầu lửa vào con quái gần nhất, nổ lan" },
   { id: "frost", key: "3", vi: "Băng giá", en: "Frost", mp: 20, cd: 9, emoji: "❄️", say: "Làm chậm và đóng băng quái xung quanh" },
   { id: "storm", key: "4", vi: "Sấm sét", en: "Storm", mp: 0, cd: 0, emoji: "⚡", say: "Tuyệt chiêu: sét đánh mọi con quái, nạp đầy bằng cách hạ quái" },
   { id: "dash", key: "Space", vi: "Lướt", en: "Dash", mp: 0, cd: 2.2, emoji: "💨", say: "Lướt nhanh và né mọi đòn trong chốc lát" },
 ];
 export const skillById = (id: SkillId) => SKILLS.find((s) => s.id === id)!;
+/**
+ * The dragon: it flies out of the farmer towards the nearest monster, weaving, through everything in its way (each
+ * monster struck once), for its time. Clearing the wave with the first boss (DRAGON.upgrade) raises the skill to
+ * its second level: two dragons, weaving about each other.
+ */
+export const DRAGON = { speed: 165, life: 1.7, dmg: 48, reach: 9, sway: 16, swayRate: 8, push: 110, aim: 210, upgrade: 5, trail: 34 };
 
 export type RuneId = "swift" | "mighty" | "sturdy" | "wise" | "greedy" | "fiery" | "icy" | "vampiric" | "calm" | "brave" | "lucky" | "tough";
 

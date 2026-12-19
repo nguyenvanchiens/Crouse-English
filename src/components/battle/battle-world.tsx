@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { MONSTERS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, weaponById, type MonsterId, type RuneId, type SkillId, type WeaponId } from "@/content/battle";
+import { DRAGON, MONSTERS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, weaponById, type MonsterId, type RuneId, type SkillId, type WeaponId } from "@/content/battle";
 import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
 import { play, type Sound } from "@/lib/farm-sfx";
@@ -79,7 +79,135 @@ function WeaponIcon({ id, size = 32, className = "" }: { id: WeaponId; size?: nu
   // eslint-disable-next-line @next/next/no-img-element -- a 32-pixel sprite, shown at whole multiples, nothing to optimise
   return <img src={`/battle/weapon-${id}.png`} alt="" width={size} height={size} className={`shrink-0 [image-rendering:pixelated] ${className}`} />;
 }
-const SKILL_KEYS: Record<string, SkillId> = { "1": "spin", "2": "fireball", "3": "frost", "4": "storm", " ": "dash", j: "spin", k: "fireball", l: "frost" };
+/** the dragon's colours: scales, their shade, the ink round it, its belly and horns, its eye */
+const DRAGON_INK = "#0f2a33";
+const DRAGON_SCALE = ["#3fd6c0", "#22a596", "#167a72"];
+const DRAGON_GOLD = ["#fff1a8", "#ffd23f", "#e09a1c"];
+/** the dragon's light, for its sparks */
+const DRAGON_GLOW = ["#fff1a8", "#8ff5e4", "#ffd23f"];
+
+/**
+ * A dragon in flight, drawn in code: a body of scaled rings along where it has been (thinning to the tail, a golden
+ * fin on every other ring), and a head with golden horns, a mane, an eye and whiskers, looking the way it flies.
+ * Points are on the ground; the dragon flies `lift` above them, its shadow under the head.
+ */
+function drawDragon(ctx: CanvasRenderingContext2D, body: Vec[], lift: number, t: number, alpha: number) {
+  if (body.length < 2) return;
+  const head = body[0];
+  ctx.save();
+  ctx.globalAlpha = 0.3 * alpha;
+  ctx.fillStyle = "#1b1030";
+  ctx.beginPath();
+  ctx.ellipse(head.x, head.y + 2, 7, 2.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = alpha;
+  const n = body.length;
+  const size = (i: number) => 1.6 + 4.4 * Math.pow(1 - i / n, 0.8);
+  // ink first, then the scales over it, tail to head
+  for (const pass of [0, 1, 2])
+    for (let i = n - 1; i >= 1; i--) {
+      const p = body[i];
+      const r = size(i);
+      const y = p.y - lift - Math.sin(t / 90 - i * 0.7) * 0.8;
+      if (pass === 0) {
+        ctx.fillStyle = DRAGON_INK;
+        ctx.beginPath();
+        ctx.arc(p.x, y, r + 1, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pass === 1) {
+        ctx.fillStyle = DRAGON_SCALE[i % 2 ? 1 : 0];
+        ctx.beginPath();
+        ctx.arc(p.x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = DRAGON_SCALE[2];
+        ctx.fillRect(p.x - r * 0.6, y + r * 0.25, r * 1.2, r * 0.45);
+        ctx.fillStyle = DRAGON_GOLD[0];
+        ctx.fillRect(p.x - r * 0.35, y + r * 0.45, r * 0.7, r * 0.35);
+      } else if (i % 2 === 0 && i < n - 1) {
+        ctx.fillStyle = DRAGON_GOLD[1];
+        ctx.beginPath();
+        ctx.moveTo(p.x - r * 0.5, y - r * 0.6);
+        ctx.lineTo(p.x, y - r - 3);
+        ctx.lineTo(p.x + r * 0.5, y - r * 0.6);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+  // the head, looking from the ring behind it to where it is; never upside down
+  const back = body[Math.min(2, n - 1)];
+  const ang = Math.atan2(head.y - back.y, head.x - back.x);
+  ctx.translate(head.x, head.y - lift);
+  ctx.rotate(ang);
+  if (Math.cos(ang) < 0) ctx.scale(1, -1);
+  const jaw = Math.sin(t / 70) > 0.3 ? 1.2 : 0;
+  // mane, flickering behind the head
+  ctx.fillStyle = DRAGON_GOLD[2];
+  for (let k = 0; k < 4; k++) {
+    const flick = Math.sin(t / 60 + k) * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-2, -3 + k * 1.6);
+    ctx.lineTo(-9 - k + flick, -6 + k * 2.6);
+    ctx.lineTo(-3, -1 + k * 1.6);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // horns
+  ctx.fillStyle = DRAGON_INK;
+  ctx.fillRect(-3, -9, 2.5, 6);
+  ctx.fillRect(0, -10, 2.5, 7);
+  ctx.fillStyle = DRAGON_GOLD[1];
+  ctx.fillRect(-2.5, -8.5, 1.5, 5);
+  ctx.fillRect(0.5, -9.5, 1.5, 6);
+  // head and snout, with a jaw that snaps
+  ctx.fillStyle = DRAGON_INK;
+  ctx.beginPath();
+  ctx.moveTo(-5, -5);
+  ctx.lineTo(4, -5.5);
+  ctx.lineTo(10, -2.5);
+  ctx.lineTo(10, 0.5);
+  ctx.lineTo(4, 1);
+  ctx.lineTo(10, 1 + jaw);
+  ctx.lineTo(9, 3.5 + jaw);
+  ctx.lineTo(-4, 5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = DRAGON_SCALE[0];
+  ctx.beginPath();
+  ctx.moveTo(-4, -4);
+  ctx.lineTo(4, -4.5);
+  ctx.lineTo(9, -2);
+  ctx.lineTo(9, 0);
+  ctx.lineTo(-3, 1);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = DRAGON_GOLD[0];
+  ctx.beginPath();
+  ctx.moveTo(-3, 2);
+  ctx.lineTo(8.5, 1.5 + jaw);
+  ctx.lineTo(8, 2.8 + jaw);
+  ctx.lineTo(-3, 4);
+  ctx.closePath();
+  ctx.fill();
+  // eye, nostril
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(1, -3.5, 2.5, 2);
+  ctx.fillStyle = "#e0453a";
+  ctx.fillRect(2.2, -3.2, 1.2, 1.4);
+  ctx.fillStyle = DRAGON_INK;
+  ctx.fillRect(8, -2, 1, 1);
+  // whiskers, trailing
+  ctx.strokeStyle = DRAGON_GOLD[1];
+  ctx.lineWidth = 0.8;
+  for (const k of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(7, -0.5);
+    ctx.quadraticCurveTo(2, k * 4 + Math.sin(t / 80) * 2, -6, k * 5 + 1);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+const SKILL_KEYS: Record<string, SkillId> = { "1": "dragon", "2": "fireball", "3": "frost", "4": "storm", " ": "dash", j: "dragon", k: "fireball", l: "frost" };
 
 /** screen pixels per map pixel: an even number of device pixels (crisp), showing about 420 by 280 of the wood: wide enough to see what comes */
 function zoomFor(cssW: number, cssH: number, dpr: number) {
@@ -90,7 +218,7 @@ function zoomFor(cssW: number, cssH: number, dpr: number) {
   return Math.max(least, fit / lower > (lower + 2) / fit ? lower + 2 : lower) / dpr;
 }
 
-interface Fx { kind: "slash" | "spin" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
+interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite }
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 interface Float { x: number; y: number; age: number; text: string; color: string; big: boolean }
 
@@ -348,7 +476,10 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             burst(e.x, e.y - 5, DEATH_COLORS[e.kind], MONSTERS[e.kind].boss ? 60 : 14, MONSTERS[e.kind].boss ? 110 : 60);
             if (MONSTERS[e.kind].boss) shake = still ? 0 : 0.5;
           } else if (e.type === "cast") {
-            if (e.skill === "spin") fx.push({ kind: "spin", x: e.x, y: e.y - 6, age: 0, life: 0.32 });
+            if (e.skill === "dragon") {
+              fx.push({ kind: "summon", x: e.x, y: e.y, age: 0, life: 0.45 });
+              burst(e.x, e.y - 8, DRAGON_GLOW, 26, 80);
+            }
             if (e.skill === "frost") {
               fx.push({ kind: "frost", x: e.x, y: e.y - 4, age: 0, life: 0.5 });
               burst(e.x, e.y - 6, ["#ffffff", "#bfe6ff", "#8fd3ff"], 30, 90);
@@ -387,6 +518,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             window.setTimeout(() => setToasts((list) => list.filter((x) => x.id !== id)), 3800);
             speak(MONSTERS[e.kind].en);
           } else if (e.type === "clear") sound("level", 0);
+          else if (e.type === "upgrade") speak("Level up! Two dragons.");
           else if (e.type === "chest") {
             chestQ.current.push({ weapon: e.weapon, coins: e.coins });
             fx.push({ kind: "chest", x: e.x, y: e.y, age: 0, life: 1.4 });
@@ -593,11 +725,10 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       // the drawn effects that lie on the ground (the whirl, the frost), under everyone
       if (art) {
         for (const e of fx) {
-          if (e.kind !== "spin" && e.kind !== "frost") continue;
+          if (e.kind !== "frost") continue;
           const u = Math.min(1, e.age / e.life);
           ctx.globalAlpha = Math.min(1, (1 - u) * 2);
-          if (e.kind === "spin") fxPut(art.fx.whirl, u, e.x, e.y + 4, 92, u * 3, 0.62);
-          else fxPut(art.fx.frost, u, e.x, e.y + 4, 176, 0, 0.6);
+          fxPut(art.fx.frost, u, e.x, e.y + 4, 176, 0, 0.6);
         }
         ctx.globalAlpha = 1;
       }
@@ -647,6 +778,13 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
         },
       });
       items.sort((p, q) => p.y - q.y).forEach((it) => it.draw());
+      // the dragons, over everyone: a body along where each has been, fading in and out
+      for (const d of b.dragons) {
+        const body = [{ x: d.x, y: d.y }, ...d.trail.filter((_, k) => k % 2 === 1)].slice(0, 15);
+        const alpha = Math.min(1, d.age / 0.08, (DRAGON.life - d.age) / 0.25);
+        drawDragon(ctx, body, 10, t, alpha);
+        if (Math.random() < 0.6) bits.push({ x: d.x + (Math.random() - 0.5) * 6, y: d.y - 10, vx: (Math.random() - 0.5) * 20, vy: -10 - Math.random() * 10, g: 10, life: 0.35, age: 0, color: DRAGON_GLOW[Math.floor(Math.random() * 3)], size: 1 });
+      }
       // shots
       for (const sh of b.shots) {
         if (sh.kind === "fireball" && art) {
@@ -744,17 +882,26 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
           ctx.beginPath();
           ctx.arc(e.x, e.y, 7 + u * 3, e.ang! - 1.1 + u * 0.6, e.ang! + 1.1 + u * 0.6);
           ctx.stroke();
-        } else if (e.kind === "spin") {
-          ctx.strokeStyle = "#fff3b0";
-          ctx.lineWidth = 3 * (1 - u) + 0.5;
+        } else if (e.kind === "summon") {
+          // a ring of light on the ground, opening out, with marks of runes turning on it
+          const r = 8 + u * 30;
+          ctx.globalAlpha = 1 - u;
+          ctx.strokeStyle = "#8ff5e4";
+          ctx.lineWidth = 2.5 * (1 - u) + 0.5;
           ctx.beginPath();
-          ctx.ellipse(e.x, e.y + 4, 14 + u * 24, (14 + u * 24) * 0.6, 0, u * 7, u * 7 + Math.PI * 1.6);
+          ctx.ellipse(e.x, e.y, r, r * 0.7, 0, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.strokeStyle = "#ffffff";
+          ctx.strokeStyle = "#ffd23f";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.ellipse(e.x, e.y + 4, 10 + u * 26, (10 + u * 26) * 0.6, 0, 0, Math.PI * 2);
+          ctx.ellipse(e.x, e.y, r * 0.72, r * 0.5, 0, 0, Math.PI * 2);
           ctx.stroke();
+          ctx.fillStyle = "#e8fbff";
+          for (let k = 0; k < 8; k++) {
+            const a = u * 3 + (k * Math.PI) / 4;
+            ctx.fillRect(Math.round(e.x + Math.cos(a) * r * 0.86) - 1, Math.round(e.y + Math.sin(a) * r * 0.6) - 1, 2, 2);
+          }
+          ctx.globalAlpha = 1;
         } else if (e.kind === "frost") {
           ctx.fillStyle = "rgba(143,211,255,0.25)";
           ctx.beginPath();
@@ -825,6 +972,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
         const left = sk.id === "storm" ? 1 - h.charge / 100 : sk.cd ? h.cds[sk.id] / (sk.cd * (sk.id === "dash" ? 1 : h.stats.cdMul)) : 0;
         el.style.setProperty("--cd", String(Math.max(0, Math.min(1, left))));
         el.dataset.ready = String(left <= 0 && h.mp >= sk.mp);
+        if (sk.id === "dragon") el.dataset.lv = String(h.dragonLv);
       }
       const boss = b.mobs.find((m) => MONSTERS[m.kind].boss);
       if (bossBox.current) bossBox.current.style.display = boss ? "" : "none";
@@ -1001,9 +1149,12 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
               // a keyboard's Enter on the button (a pointer already cast on pointerdown)
               if (e.detail === 0 && !ui) castQ.current = sk.id;
             }}
-            className={`pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.id === "storm" ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
+            className={`group pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.id === "storm" ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
           >
             <span aria-hidden>{sk.emoji}</span>
+            {sk.id === "dragon" && (
+              <span aria-hidden className="absolute left-1 top-0.5 hidden text-[10px] font-extrabold leading-none text-ink group-data-[lv=2]:block">×2</span>
+            )}
             <span aria-hidden className="absolute inset-0" style={{ background: "conic-gradient(rgba(31,27,46,0.6) calc(var(--cd, 0) * 360deg), transparent 0)" }} />
             <span aria-hidden className="absolute bottom-0.5 right-1 text-[10px] font-extrabold leading-none text-ink">
               {sk.key === "Space" ? "␣" : sk.key}
@@ -1029,7 +1180,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
               <ul className="mt-3 grid gap-1.5 text-sm">
                 <li>🕹️ <strong>Di chuyển:</strong> phím mũi tên / WASD, hoặc kéo ngón tay ở nửa trái màn hình.</li>
                 <li>🗡️ <strong>Đánh thường:</strong> tự động chém con quái ở gần.</li>
-                <li>✨ <strong>Kỹ năng:</strong> 1 🌀 chém xoáy · 2 🔥 cầu lửa · 3 ❄️ băng giá · 4 ⚡ sấm sét (nạp bằng cách hạ quái) · phím cách 💨 lướt né đòn.</li>
+                <li>✨ <strong>Kỹ năng:</strong> 1 🐉 rồng thần (hạ trùm đợt 5: lên cấp 2, hai con rồng) · 2 🔥 cầu lửa · 3 ❄️ băng giá · 4 ⚡ sấm sét (nạp bằng cách hạ quái) · phím cách 💨 lướt né đòn.</li>
                 <li>🔤 <strong>Giữa các đợt:</strong> chọn một ngọc là một tính từ tiếng Anh. Chọn đúng nghĩa thì được hồi máu và thêm {RUNE_COINS} xu.</li>
                 <li>🏹 <strong>Đánh xa:</strong> không có quái ở sát bên thì tự bắn vào con gần nhất (yếu hơn chém).</li>
                 <li>📦 <strong>Rương báu:</strong> trùm luôn rơi rương, quái thường thỉnh thoảng; trong rương có vũ khí mang tên tiếng Anh.</li>
@@ -1118,6 +1269,11 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
               <h2 id="battle-rune" className="font-display text-xl font-bold">
                 🎉 Qua đợt {wave}! Chọn một ngọc sức mạnh
               </h2>
+              {wave === DRAGON.upgrade && (
+                <p className="mt-2 rounded-xl border-2 border-ink bg-sun-soft px-3 py-2 font-semibold">
+                  🐉 Hạ được trùm! Kỹ năng Rồng thần lên cấp 2: từ giờ mỗi lần gọi ra <span lang="en">two dragons</span> (hai con rồng).
+                </p>
+              )}
               <p className="text-sm text-ink-soft">Mỗi ngọc là một tính từ tiếng Anh. Chọn xong sẽ phải đoán nghĩa của nó.</p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-3">
                 {ui.offers.map((id, k) => {
