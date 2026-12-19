@@ -14,6 +14,10 @@
  * weapons.png   the five weapons' icons, for the page                     -> weapon-<id>.png
  * dragon.webp   the dragon skill on black: its head (four frames, facing right); a body ring, a ring with a fin,
  *               the tail (pointing left), a pearl; the summoning circle (four frames)  -> dragon.png
+ * storm.webp    the storm on black: its cloud, its pillar of lightning, its strike on the ground (four frames each)
+ *               -> storm.png
+ * skill-icons.webp  the five skills' button icons in a row on black (dragon, fireball, frost, storm, dash)
+ *               -> skill-<id>.png
  *
  * Sprites are made at twice the map's resolution (the game draws each sprite pixel as half a map pixel), like
  * the farm's. Each frame's rectangle goes in the atlas with the point it stands on: bottom middle for those
@@ -307,23 +311,45 @@ function legs(img, b) {
   console.log("weapon icons", 5);
 }
 
-/* ---- the dragon: a 4 × 3 grid on black, the black (and the generator's mark) made clear */
-{
-  const { data, info } = await sharp(`${SRC}/dragon.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+/**
+ * a picture made on black, the black made clear (below `dark` in every channel) and the generator's mark too (in
+ * the bottom-right corner: given as fractions of the picture, x from, y from, y to)
+ */
+async function onBlack(file, dark, mark = [0.8, 0.89, 0.96]) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width;
   const h = info.height;
   for (let i = 0; i < w * h; i++) {
     const x = i % w;
     const y = Math.floor(i / w);
-    const dark = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) < 34;
-    const mark = x > w * 0.8 && y > h * 0.89 && y < h * 0.96;
-    data[i * 4 + 3] = dark || mark ? 0 : 255;
+    const clear = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) < dark;
+    const signed = x > w * mark[0] && y > h * mark[1] && y < h * mark[2];
+    data[i * 4 + 3] = clear || signed ? 0 : 255;
   }
-  const img = { data, w, h };
-  const cw = w / 4;
-  const ch = h / 3;
+  return { data, w, h };
+}
+/**
+ * the box round everything in cell (c, r) of a picture cut into cols × rows: by its blobs, or (`strict`, when the
+ * frames overflow the grid or their sparks reach the next) by the pixels between the edges given, per row its top
+ * and bottom and its columns' edges
+ */
+function cellsOf(img, cols, rows, strict = null) {
+  const cw = img.w / cols;
+  const ch = img.h / rows;
+  if (strict)
+    return (c, r) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+      const [top, bottom] = strict.rows[r];
+      const xs = strict.cols[r];
+      for (let y = top; y < bottom; y++)
+        for (let x = xs[c]; x < xs[c + 1]; x++) {
+          if (!img.data[(y * img.w + x) * 4 + 3]) continue;
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+    };
   const all = blobs(img, 6, 60);
-  const cell = (c, r) => {
+  return (c, r) => {
     const mine = all.filter((b) => Math.floor(b.cx / cw) === c && Math.floor(b.cy / ch) === r);
     const x0 = Math.min(...mine.map((b) => b.x0));
     const y0 = Math.min(...mine.map((b) => b.y0));
@@ -331,6 +357,12 @@ function legs(img, b) {
     const y1 = Math.max(...mine.map((b) => b.y1));
     return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1 };
   };
+}
+
+/* ---- the dragon: a 4 × 3 grid on black */
+{
+  const img = await onBlack(`${SRC}/dragon.webp`, 34);
+  const cell = cellsOf(img, 4, 3);
   // the head about 24 map pixels across, standing on its neck; a ring about 13 across; the parts at the ring's scale
   const heads = [0, 1, 2, 3].map((c) => cell(c, 0));
   const hf = 48 / Math.max(...heads.map((b) => b.w));
@@ -367,6 +399,52 @@ function legs(img, b) {
     ["pearl", [frame(pearlSp, pearlSp.w / 2, pearlSp.h / 2)]],
     ["summon", summon],
   ]);
+}
+
+/* ---- the storm: a 4 × 3 grid on black (its cloud a deep navy, so only the blackest is clear) */
+{
+  const img = await onBlack(`${SRC}/storm.webp`, 20);
+  // the edges between the frames, where the picture is empty (or, between the two strikes, nearly)
+  const cell = cellsOf(img, 4, 3, {
+    rows: [[0, 385], [385, 887], [887, 1200]],
+    cols: [
+      [0, 325, 718, 1155, 1600],
+      [0, 318, 715, 1198, 1600],
+      [0, 326, 728, 1167, 1600],
+    ],
+  });
+  // per row: its name, how big its largest frame becomes (sprite pixels, across; the pillar, down), where it stands
+  const ROWS = [
+    ["cloud", 140, "middle", 20],
+    ["pillar", 190, "foot", 16],
+    ["impact", 110, "middle", 16],
+  ];
+  const rows = [];
+  for (const [r, [id, size, stand, colours]] of ROWS.entries()) {
+    const boxes = [0, 1, 2, 3].map((c) => cell(c, r));
+    const f = size / Math.max(...boxes.map((b) => (id === "pillar" ? b.h : b.w)));
+    const frames = [];
+    for (const b of boxes) {
+      const sp = await cutOut(img, b, f, colours, false);
+      frames.push(stand === "foot" ? frame(sp, sp.w / 2, sp.h) : frame(sp, sp.w / 2, sp.h / 2));
+    }
+    rows.push([id, frames]);
+  }
+  atlas.storm = await pack("storm", rows);
+}
+
+/* ---- the skill buttons' icons: five in a row, each about 40 pixels in an 80 square (shown at half) */
+{
+  const img = await onBlack(`${SRC}/skill-icons.webp`, 24, [0.8, 0.85, 0.99]);
+  const cell = cellsOf(img, 5, 1);
+  for (const [c, id] of ["dragon", "fireball", "frost", "storm", "dash"].entries()) {
+    const b = cell(c, 0);
+    const icon = await cutOut(img, b, 76 / Math.max(b.w, b.h), 32, false);
+    const out = sheet(80, 80);
+    paste(out, icon, Math.round((80 - icon.w) / 2), Math.round((80 - icon.h) / 2));
+    await save(out, `${OUT}/skill-${id}.png`);
+  }
+  console.log("skill icons", 5);
 }
 
 /* ---- the ground: the clearing over map (-60,-40)..(540,360), at two pixels a map pixel, edged by its own mirror */

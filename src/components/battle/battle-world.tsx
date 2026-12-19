@@ -540,6 +540,7 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
         step(b, { move: { x: mx, y: my }, cast: castQ.current }, dt, rand);
         castQ.current = null;
         // ---- what happened: effects, sounds, and the next screen
+        let zaps = 0;
         for (const e of b.events) {
           if (e.type === "hit") {
             floats.push({ x: e.x, y: e.y, age: 0, text: e.crit ? `${e.dmg}!` : String(e.dmg), color: e.crit ? "#ffd23f" : "#ffffff", big: e.crit });
@@ -583,7 +584,10 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             burst(e.x, e.y, ["#b99b68", "#8a6a40", "#ffffff"], 30, 100);
             shake = still ? 0 : Math.max(shake, 0.3);
             sound("buy", 0);
-          } else if (e.type === "zap") fx.push({ kind: "zap", x: e.x, y: e.y, age: 0, life: 0.28, r: Math.random() * 1000 });
+          } else if (e.type === "zap") {
+            // one strike after another, a moment apart; the drawn storm takes longer (cloud, pillar, strike)
+            fx.push({ kind: "zap", x: e.x, y: e.y, age: -0.035 * zaps++, life: art ? 0.62 : 0.28, r: Math.random() * 1000 });
+          }
           else if (e.type === "new") {
             const id = ++toastId;
             setToasts((list) => [...list, { id, kind: e.kind }]);
@@ -797,10 +801,12 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
       // the drawn effects that lie on the ground (the whirl, the frost), under everyone
       if (art) {
         for (const e of fx) {
-          if (e.kind !== "frost" && e.kind !== "summon") continue;
+          if ((e.kind !== "frost" && e.kind !== "summon" && e.kind !== "zap") || e.age < 0) continue;
           const u = Math.min(1, e.age / e.life);
           ctx.globalAlpha = Math.min(1, (1 - u) * 2);
-          if (e.kind === "summon") fxPut(art.dragon.summon, u, e.x, e.y + 2, 74);
+          if (e.kind === "zap") {
+            if (u > 0.3) fxPut(art.storm.impact, (u - 0.3) / 0.7, e.x, e.y + 2, 56);
+          } else if (e.kind === "summon") fxPut(art.dragon.summon, u, e.x, e.y + 2, 74);
           else fxPut(art.fx.frost, u, e.x, e.y + 4, 176, 0, 0.6);
         }
         ctx.globalAlpha = 1;
@@ -935,6 +941,8 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
           fx.splice(k, 1);
           continue;
         }
+        // not begun yet (a strike waiting its turn)
+        if (e.age < 0) continue;
         const u = e.age / e.life;
         ctx.globalAlpha = 1 - u;
         if (art && e.kind !== "ghost" && e.kind !== "slam") {
@@ -949,7 +957,19 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             ctx.globalAlpha = u < 0.7 ? 1 : (1 - u) / 0.3;
             put(art.chest[u < 0.25 ? 1 : 2], e.x, e.y);
           }
-          else if (e.kind === "zap") fxPut(art.fx.bolt, u, e.x, e.y + 2, 60);
+          else if (e.kind === "zap") {
+            // the cloud gathers over the monster, the pillar comes down from it in the middle of its time
+            ctx.globalAlpha = Math.min(1, (1 - u) * 3);
+            fxPut(art.storm.cloud, u, e.x, e.y - 84, 58);
+            if (u > 0.22 && u < 0.8) {
+              const v = (u - 0.22) / 0.58;
+              // the first crack briefly, the blazing pillar longest, then its branches and its fading
+              const sp = art.storm.pillar[v < 0.12 ? 0 : v < 0.5 ? 1 : v < 0.8 ? 2 : 3];
+              const k = 84 / Math.max(...art.storm.pillar.map((p) => p.h));
+              ctx.globalAlpha = 1;
+              ctx.drawImage(sp.img, e.x - sp.ax * k, e.y + 2 - sp.ay * k, sp.w * k, sp.h * k);
+            }
+          }
         } else if (e.kind === "slash") {
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 2;
@@ -1225,7 +1245,8 @@ export function BattleWorld({ look, full, onFull, onEarn, onLeave }: { look: Loo
             }}
             className={`group pointer-events-auto relative grid size-14 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card text-2xl shadow-[0_3px_0_0_var(--color-ink)] data-[ready=false]:opacity-70 sm:size-16 ${sk.id === "storm" ? "bg-sun-soft" : ""} ${sk.id === "dash" ? "col-start-3 row-start-1" : ""}`}
           >
-            <span aria-hidden>{sk.emoji}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- an 80-pixel sprite shown at half, nothing to optimise */}
+            <img src={`/battle/skill-${sk.id}.png`} alt="" aria-hidden width={40} height={40} className="size-9 sm:size-10" />
             {sk.id === "dragon" && (
               <span aria-hidden className="absolute left-1 top-0.5 hidden text-[10px] font-extrabold leading-none text-ink group-data-[lv=2]:block">×2</span>
             )}
