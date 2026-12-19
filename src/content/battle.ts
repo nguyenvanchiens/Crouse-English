@@ -7,7 +7,11 @@
 export type MonsterId =
   | "slime" | "bat" | "mushroom" | "skeleton" | "wolf" | "ghost" | "golem" | "kingslime"
   | "iceslime" | "icebat" | "icegolem" | "snowman" | "frostwolf" | "yeti" | "frostgiant"
-  | "lavaslime" | "firebat" | "magmagolem" | "imp" | "hellhound" | "titan" | "phoenix";
+  | "lavaslime" | "firebat" | "magmagolem" | "imp" | "hellhound" | "titan" | "phoenix"
+  | "sandslime" | "vulture" | "sandgolem" | "cactus" | "fennec" | "sphinx" | "djinn"
+  | "scarab" | "falcon" | "guardian" | "mummy" | "jackal" | "pharaoh" | "anubis"
+  | "bogslime" | "mosquito" | "zombie" | "shaman" | "croc" | "hydra" | "witch"
+  | "shadowslime" | "vampire" | "darkknight" | "wraith" | "archer" | "demonlord" | "blackdragon";
 
 /**
  * How a monster moves and attacks: hops; weaves in flying; walks straight at the farmer; fades in and out; keeps
@@ -37,7 +41,7 @@ export interface Monster {
   /** the little ones it calls, or splits into */
   spawn?: MonsterId;
   /** what it throws */
-  shot?: "bone" | "snow" | "fire";
+  shot?: "bone" | "snow" | "fire" | "poison" | "curse";
 }
 
 export const MONSTERS: Record<MonsterId, Monster> = {
@@ -65,18 +69,51 @@ export const MONSTERS: Record<MonsterId, Monster> = {
   hellhound: { id: "hellhound", en: "hellhound", vi: "chó săn địa ngục", hp: 120, speed: 40, dmg: 18, coins: 1.1, r: 7, act: "charge", base: "wolf" },
   titan: { id: "titan", en: "lava titan", vi: "khổng lồ dung nham", hp: 2300, speed: 17, dmg: 30, coins: 12, r: 16, boss: true, act: "slam", base: "golem", spawn: "lavaslime" },
   phoenix: { id: "phoenix", en: "phoenix", vi: "phượng hoàng lửa", hp: 2500, speed: 46, dmg: 24, coins: 18, r: 14, boss: true, act: "flyer", base: "kingslime", spawn: "firebat" },
+  // the Desert
+  sandslime: { id: "sandslime", en: "sand slime", vi: "quái nhầy cát", hp: 95, speed: 30, dmg: 15, coins: 0.8, r: 6, act: "hop", base: "slime" },
+  vulture: { id: "vulture", en: "vulture", vi: "chim kền kền", hp: 52, speed: 68, dmg: 12, coins: 0.8, r: 5, act: "weave", base: "bat" },
+  sandgolem: { id: "sandgolem", en: "sand golem", vi: "người cát", hp: 155, speed: 21, dmg: 18, coins: 1, r: 7, act: "walk", base: "mushroom" },
+  cactus: { id: "cactus", en: "cactus", vi: "xương rồng", hp: 108, speed: 26, dmg: 14, coins: 1.1, r: 6, act: "throw", base: "skeleton", shot: "fire" },
+  fennec: { id: "fennec", en: "desert fox", vi: "cáo sa mạc", hp: 160, speed: 44, dmg: 20, coins: 1.2, r: 7, act: "charge", base: "wolf" },
+  sphinx: { id: "sphinx", en: "sphinx", vi: "tượng nhân sư", hp: 3000, speed: 16, dmg: 32, coins: 14, r: 16, boss: true, act: "giant", base: "golem", spawn: "sandslime" },
+  djinn: { id: "djinn", en: "djinn", vi: "thần đèn", hp: 3200, speed: 44, dmg: 26, coins: 20, r: 14, boss: true, act: "flyer", base: "kingslime", spawn: "vulture" },
+  // the Tomb
+  scarab: { id: "scarab", en: "scarab", vi: "bọ hung", hp: 125, speed: 32, dmg: 17, coins: 0.9, r: 6, act: "hop", base: "slime" },
+  falcon: { id: "falcon", en: "falcon", vi: "chim ưng", hp: 66, speed: 72, dmg: 14, coins: 0.9, r: 5, act: "weave", base: "bat" },
+  guardian: { id: "guardian", en: "tomb guardian", vi: "tượng giữ mộ", hp: 200, speed: 21, dmg: 20, coins: 1.1, r: 7, act: "walk", base: "mushroom" },
+  mummy: { id: "mummy", en: "mummy", vi: "xác ướp", hp: 140, speed: 25, dmg: 16, coins: 1.2, r: 6, act: "throw", base: "skeleton", shot: "curse" },
+  jackal: { id: "jackal", en: "jackal", vi: "chó rừng", hp: 210, speed: 46, dmg: 22, coins: 1.3, r: 7, act: "charge", base: "wolf" },
+  pharaoh: { id: "pharaoh", en: "pharaoh", vi: "pharaoh", hp: 3800, speed: 17, dmg: 34, coins: 16, r: 16, boss: true, act: "slam", base: "golem", spawn: "mummy" },
+  anubis: { id: "anubis", en: "Anubis", vi: "thần Anubis", hp: 4000, speed: 18, dmg: 34, coins: 22, r: 16, boss: true, act: "giant", base: "golem", spawn: "jackal" },
+  // the Swamp
+  bogslime: { id: "bogslime", en: "bog slime", vi: "quái nhầy độc", hp: 155, speed: 30, dmg: 19, coins: 1, r: 6, act: "hop", base: "slime" },
+  mosquito: { id: "mosquito", en: "mosquito", vi: "con muỗi", hp: 80, speed: 76, dmg: 15, coins: 1, r: 5, act: "weave", base: "bat" },
+  zombie: { id: "zombie", en: "zombie", vi: "thây ma", hp: 250, speed: 20, dmg: 22, coins: 1.2, r: 7, act: "walk", base: "mushroom" },
+  shaman: { id: "shaman", en: "goblin shaman", vi: "yêu tinh pháp sư", hp: 175, speed: 26, dmg: 18, coins: 1.3, r: 6, act: "throw", base: "skeleton", shot: "poison" },
+  croc: { id: "croc", en: "crocodile", vi: "cá sấu", hp: 260, speed: 46, dmg: 25, coins: 1.4, r: 7, act: "charge", base: "wolf" },
+  hydra: { id: "hydra", en: "hydra", vi: "rắn chín đầu", hp: 4600, speed: 15, dmg: 36, coins: 18, r: 16, boss: true, act: "slam", base: "golem", spawn: "bogslime" },
+  witch: { id: "witch", en: "witch", vi: "phù thủy", hp: 4800, speed: 48, dmg: 30, coins: 24, r: 14, boss: true, act: "flyer", base: "kingslime", spawn: "mosquito" },
+  // the Dark Castle
+  shadowslime: { id: "shadowslime", en: "shadow slime", vi: "quái nhầy bóng tối", hp: 190, speed: 32, dmg: 21, coins: 1.1, r: 6, act: "hop", base: "slime" },
+  vampire: { id: "vampire", en: "vampire bat", vi: "dơi hút máu", hp: 95, speed: 80, dmg: 17, coins: 1.1, r: 5, act: "weave", base: "bat" },
+  darkknight: { id: "darkknight", en: "dark knight", vi: "hiệp sĩ bóng tối", hp: 310, speed: 21, dmg: 26, coins: 1.4, r: 7, act: "walk", base: "mushroom" },
+  wraith: { id: "wraith", en: "wraith", vi: "bóng ma", hp: 170, speed: 36, dmg: 22, coins: 1.3, r: 6, act: "fade", base: "ghost" },
+  archer: { id: "archer", en: "skeleton archer", vi: "xương cung thủ", hp: 210, speed: 26, dmg: 20, coins: 1.4, r: 6, act: "throw", base: "skeleton", shot: "curse" },
+  demonlord: { id: "demonlord", en: "demon lord", vi: "chúa quỷ", hp: 5600, speed: 17, dmg: 40, coins: 22, r: 16, boss: true, act: "giant", base: "golem", spawn: "shadowslime" },
+  blackdragon: { id: "blackdragon", en: "black dragon", vi: "rồng đen", hp: 6000, speed: 50, dmg: 34, coins: 30, r: 14, boss: true, act: "flyer", base: "kingslime", spawn: "vampire" },
 };
 
 /** whether a monster flies, over the rocks */
 export const flies = (id: MonsterId) => ["weave", "fade", "flyer"].includes(MONSTERS[id].act);
 
-export type StageId = "wood" | "ice" | "lava";
-/** a patch of the ground that does something: ice to slide on, or lava that burns (an ellipse, in map pixels) */
+export type StageId = "wood" | "ice" | "lava" | "desert" | "tomb" | "swamp" | "castle";
+/** a patch of the ground that does something: ice to slide on, lava that burns, quicksand that holds you, cursed sand that drains your mana, a poison bog, dark fire that does both (an ellipse, in map pixels) */
 export interface Patch { x: number; y: number; rx: number; ry: number }
 /**
  * The places to fight, one after another: each opens once the last is won (all ten waves). Each has its monsters, in
  * the order they first come (at waves 1, 2, 3, 4 and 6, and 7 for a sixth), and its two bosses (waves 5 and 10).
  */
+export type Ground = "grass" | "ice" | "lava" | "sand" | "curse" | "poison" | "void";
 export interface Stage {
   id: StageId;
   en: string;
@@ -85,14 +122,20 @@ export interface Stage {
   pool: MonsterId[];
   bosses: [MonsterId, MonsterId];
   /** what the patches on its ground do */
-  ground: "grass" | "ice" | "lava";
+  ground: Ground;
+  /** how much tougher its monsters are than their numbers (health and blows), to even out the climb from stage to stage */
+  tough: number;
   /** said once it opens */
   about: string;
 }
 export const STAGES: Stage[] = [
-  { id: "wood", en: "Monster Wood", vi: "Rừng Quái Vật", emoji: "🌲", pool: ["slime", "bat", "mushroom", "skeleton", "wolf", "ghost"], bosses: ["golem", "kingslime"], ground: "grass", about: "Slimes, bats and wolves in a green wood." },
-  { id: "ice", en: "Frozen Cave", vi: "Hang Băng", emoji: "❄️", pool: ["iceslime", "icebat", "icegolem", "snowman", "frostwolf"], bosses: ["yeti", "frostgiant"], ground: "ice", about: "The ice is slippery: you slide on it." },
-  { id: "lava", en: "Volcano", vi: "Núi Lửa", emoji: "🌋", pool: ["lavaslime", "firebat", "magmagolem", "imp", "hellhound"], bosses: ["titan", "phoenix"], ground: "lava", about: "The lava burns: keep off it." },
+  { id: "wood", tough: 1.35, en: "Monster Wood", vi: "Rừng Quái Vật", emoji: "🌲", pool: ["slime", "bat", "mushroom", "skeleton", "wolf", "ghost"], bosses: ["golem", "kingslime"], ground: "grass", about: "Slimes, bats and wolves in a green wood." },
+  { id: "ice", tough: 1.35, en: "Frozen Cave", vi: "Hang Băng", emoji: "❄️", pool: ["iceslime", "icebat", "icegolem", "snowman", "frostwolf"], bosses: ["yeti", "frostgiant"], ground: "ice", about: "The ice is slippery: you slide on it." },
+  { id: "lava", tough: 1.3, en: "Volcano", vi: "Núi Lửa", emoji: "🌋", pool: ["lavaslime", "firebat", "magmagolem", "imp", "hellhound"], bosses: ["titan", "phoenix"], ground: "lava", about: "The lava burns: keep off it." },
+  { id: "desert", tough: 1.2, en: "Desert", vi: "Sa Mạc", emoji: "🏜️", pool: ["sandslime", "vulture", "sandgolem", "cactus", "fennec"], bosses: ["sphinx", "djinn"], ground: "sand", about: "Quicksand slows you down." },
+  { id: "tomb", tough: 1, en: "Tomb", vi: "Lăng Mộ", emoji: "🏺", pool: ["scarab", "falcon", "guardian", "mummy", "jackal"], bosses: ["pharaoh", "anubis"], ground: "curse", about: "Cursed sand drains your mana." },
+  { id: "swamp", tough: 1, en: "Swamp", vi: "Đầm Lầy", emoji: "🐊", pool: ["bogslime", "mosquito", "zombie", "shaman", "croc"], bosses: ["hydra", "witch"], ground: "poison", about: "The bog is poison: it hurts and slows you." },
+  { id: "castle", tough: 1, en: "Dark Castle", vi: "Lâu Đài Bóng Tối", emoji: "🏰", pool: ["shadowslime", "vampire", "darkknight", "wraith", "archer"], bosses: ["demonlord", "blackdragon"], ground: "void", about: "Dark fire burns you and drains your mana." },
 ];
 export const stageById = (id: StageId) => STAGES.find((s) => s.id === id)!;
 /** the patches of the clearing (bare earth in the wood, ice in the cave, lava on the volcano): the same on each */
@@ -104,8 +147,8 @@ export const PATCHES: Patch[] = [
   { x: 226, y: 270, rx: 26, ry: 16 },
   { x: 364, y: 288, rx: 22, ry: 14 },
 ];
-/** lava's burn, and how long ice keeps you sliding (seconds to come to your new way) */
-export const GROUND = { burn: 7, slide: 0.45 };
+/** lava's burn; how long ice keeps you sliding (seconds to come to your new way); quicksand's hold on your speed; the bog's poison and its hold; the mana cursed ground drains a second; the dark fire's burn */
+export const GROUND = { burn: 7, slide: 0.45, sand: 0.5, poison: 5, bog: 0.75, drain: 14, dark: 9 };
 
 export type SkillId =
   | "dash"

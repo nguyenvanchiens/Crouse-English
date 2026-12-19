@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ART, KITS, MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, WEAPONS, flies, skillById, weaponById, type SkillId } from "@/content/battle";
 import { addPotion, addWeapon, bestTier, canMerge, choose, merge, parseKit, startKit, withPotions } from "./battle-gear";
-import { drink, groundAt, newBattle, step, waveKinds } from "./battle";
+import { ELITE, drink, eliteChance, groundAt, newBattle, power, startWave, step, waveKinds } from "./battle";
 
 const dice = (seed = 1) => {
   let s = seed;
@@ -249,5 +249,87 @@ describe("the stages", () => {
     expect(flies("phoenix")).toBe(true);
     expect(flies("frostgiant")).toBe(false);
     expect(MONSTERS.phoenix.boss && MONSTERS.yeti.boss).toBe(true);
+  });
+
+  it("has seven stages, each a monster set of its own, harder than the one before", () => {
+    expect(STAGES.map((s) => s.id)).toEqual(["wood", "ice", "lava", "desert", "tomb", "swamp", "castle"]);
+    const seen = new Set<string>();
+    let last = 0;
+    for (const st of STAGES.slice(1)) {
+      for (const k of [...st.pool, ...st.bosses]) {
+        expect(seen.has(k), k).toBe(false);
+        seen.add(k);
+      }
+      for (const k of st.bosses) {
+        expect(MONSTERS[k].boss, k).toBe(true);
+        expect(MONSTERS[k].spawn && !MONSTERS[MONSTERS[k].spawn!].boss, k).toBe(true);
+      }
+      for (const k of st.pool) expect(MONSTERS[k].boss, k).toBeFalsy();
+      const hp = st.bosses.reduce((n, k) => n + MONSTERS[k].hp, 0);
+      expect(hp, st.id).toBeGreaterThan(last);
+      last = hp;
+    }
+  });
+
+  it("holds the farmer in quicksand and the bog, poisons them in the bog, and drains their mana on cursed ground", () => {
+    const at = PATCHES[0];
+    const make = (stage: "wood" | "desert" | "swamp" | "tomb" | "castle") => {
+      const b = newBattle(dice(), { stage });
+      b.queue = [{ kind: "slime", at: 99, x: 40, y: 60 }];
+      b.mobs = [];
+      b.hero.x = at.x;
+      b.hero.y = at.y;
+      return b;
+    };
+    const wood = make("wood");
+    const sand = make("desert");
+    const bog = make("swamp");
+    const push = { move: { x: 1, y: 0 }, cast: null };
+    for (const b of [wood, sand, bog]) step(b, push, 1 / 10, dice());
+    expect(groundAt(sand, { x: at.x, y: at.y })).toBe("sand");
+    expect(sand.hero.x - at.x).toBeLessThan((wood.hero.x - at.x) * 0.6);
+    expect(bog.hero.x - at.x).toBeLessThan((wood.hero.x - at.x) * 0.8);
+    expect(bog.hero.hp).toBeLessThan(wood.hero.hp);
+    for (const stage of ["tomb", "castle"] as const) {
+      const b = make(stage);
+      const mp = b.hero.mp;
+      step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 2, dice());
+      expect(b.hero.mp, stage).toBeLessThan(mp);
+    }
+    const dark = make("castle");
+    step(dark, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, dice());
+    expect(dark.hero.hp).toBeLessThan(wood.hero.hp + 1);
+  });
+});
+
+describe("the harder fights", () => {
+  it("brings more monsters each wave, and none as elites on the first", () => {
+    for (const n of [2, 3, 4, 7, 8, 9]) expect(waveKinds(n).length).toBeGreaterThan(waveKinds(n - 1).length);
+    expect(waveKinds(1).length).toBeGreaterThanOrEqual(10);
+    expect(eliteChance(1, "castle")).toBe(0);
+    expect(eliteChance(8, "castle")).toBeGreaterThan(eliteChance(8, "wood"));
+    expect(eliteChance(9, "wood")).toBeGreaterThan(eliteChance(3, "wood"));
+  });
+
+  it("makes monsters hit harder each wave, an elite harder still, with more health and more coins", () => {
+    const slime = MONSTERS.slime.dmg;
+    expect(power({ wave: 1, stage: "tomb" }, { kind: "slime" })).toBe(slime);
+    expect(power({ wave: 10, stage: "tomb" }, { kind: "slime" })).toBeGreaterThan(slime);
+    expect(power({ wave: 1, stage: "tomb" }, { kind: "slime", elite: true })).toBeGreaterThan(slime);
+    // the first stages tougher than their numbers, so the climb is even
+    expect(power({ wave: 1, stage: "wood" }, { kind: "slime" })).toBeGreaterThan(slime);
+    const rng = dice(9);
+    const b = newBattle(rng, { stage: "castle" });
+    b.wave = 8;
+    startWave(b, rng);
+    expect(b.queue.some((q) => q.elite)).toBe(true);
+    expect(b.queue.some((q) => !q.elite)).toBe(true);
+    expect(b.queue.filter((q) => MONSTERS[q.kind].boss).every((q) => !q.elite)).toBe(true);
+    b.queue.forEach((q) => (q.at = 0));
+    step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, rng);
+    const elite = b.mobs.find((m) => m.elite)!;
+    const plain = b.mobs.find((m) => !m.elite && m.kind === elite.kind);
+    if (plain) expect(elite.maxHp).toBeCloseTo(plain.maxHp * ELITE.hp, -1);
+    expect(ELITE.coins).toBeGreaterThan(1);
   });
 });

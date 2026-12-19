@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 480, h: 320 };
@@ -112,6 +112,8 @@ export interface Mob extends Vec {
   /** the king slime's splits done */
   splits: number;
   face: number;
+  /** a stronger one of its kind, glowing red: more health, harder blows, more coins */
+  elite?: boolean;
 }
 
 /** a dragon in flight: where it set out and which way, how long it has flown, its side of the weave */
@@ -135,7 +137,7 @@ export interface Shot extends Vec {
   r: number;
   dmg: number;
   from: "hero" | "mob";
-  kind: "fireball" | "arrow" | "bone" | "snow" | "fire" | "wave" | "axe" | "ice" | "phoenix" | "tornado" | "flysword" | "fireaxe";
+  kind: "fireball" | "arrow" | "bone" | "snow" | "fire" | "poison" | "curse" | "wave" | "axe" | "ice" | "phoenix" | "tornado" | "flysword" | "fireaxe";
   /** a thrown axe on its way back */
   back?: boolean;
   /** the whirlwind's next cut; a flying sword's wait before it seeks */
@@ -219,7 +221,7 @@ export interface Battle {
   marks: Mark[];
   zones: Zone[];
   /** who is still to come this wave, when and where */
-  queue: { kind: MonsterId; at: number; x: number; y: number }[];
+  queue: { kind: MonsterId; at: number; x: number; y: number; elite?: boolean }[];
   coins: number;
   kills: number;
   seen: MonsterId[];
@@ -333,9 +335,9 @@ const COMES = [1, 2, 3, 4, 6, 7];
 export function waveKinds(n: number, stage: StageId = "wood"): MonsterId[] {
   const st = stageById(stage);
   const pool = st.pool.filter((_, k) => n >= COMES[k]);
-  if (n === 5) return [st.bosses[0], ...Array.from({ length: 6 }, (_, k) => pool[k % pool.length])];
-  if (n === WAVES) return [st.bosses[1], ...Array.from({ length: 8 }, (_, k) => pool[(k * 3) % pool.length])];
-  const count = 6 + n * 2;
+  if (n === 5) return [st.bosses[0], ...Array.from({ length: 9 }, (_, k) => pool[k % pool.length])];
+  if (n === WAVES) return [st.bosses[1], ...Array.from({ length: 12 }, (_, k) => pool[(k * 3) % pool.length])];
+  const count = Math.round(8 + n * 2.4);
   // the newest kind comes most, so it gets learned
   return Array.from({ length: count }, (_, k) => (k % 3 === 0 ? pool[pool.length - 1] : pool[k % pool.length]));
 }
@@ -357,18 +359,32 @@ export function startWave(b: Battle, rng: Rng) {
   b.phase = "fight";
   b.chestWave = false;
   const kinds = waveKinds(b.wave, b.stage);
-  const gap = Math.max(0.35, 1.15 - b.wave * 0.08);
+  const gap = Math.max(0.3, 1.05 - b.wave * 0.08);
+  const elites = eliteChance(b.wave, b.stage);
   b.queue = kinds.map((kind, k) => {
     const boss = MONSTERS[kind].boss;
     const at = boss ? { x: ARENA.w / 2, y: BOUNDS.y0 + 30 } : edgePoint(rng);
-    return { kind, at: b.t + 1 + (boss ? 0.5 : k * gap), ...at };
+    return { kind, at: b.t + 1 + (boss ? 0.5 : k * gap), ...at, elite: !boss && rng() < elites };
   });
 }
 
-function makeMob(b: Battle, kind: MonsterId, x: number, y: number, rng: Rng): Mob {
+/** how many of a wave come as elites: none at first, then more each wave and on each later stage */
+export function eliteChance(wave: number, stage: StageId): number {
+  if (wave < 2) return 0;
+  return Math.min(0.32, 0.03 * wave + 0.025 * STAGES.findIndex((s) => s.id === stage));
+}
+/** an elite's health, blows and coins against its kind's */
+export const ELITE = { hp: 2.2, dmg: 1.4, coins: 3 };
+
+/** how hard a monster hits: harder each wave, and an elite harder still */
+export function power(b: Pick<Battle, "wave" | "stage">, m: Pick<Mob, "kind" | "elite">): number {
+  return Math.round(MONSTERS[m.kind].dmg * stageById(b.stage).tough * (1 + 0.06 * (b.wave - 1)) * (m.elite ? ELITE.dmg : 1));
+}
+
+function makeMob(b: Battle, kind: MonsterId, x: number, y: number, rng: Rng, elite = false): Mob {
   const m = MONSTERS[kind];
-  const hp = Math.round(m.hp * (1 + 0.08 * (b.wave - 1)));
-  return { id: b.nextId++, kind, x, y, hp, maxHp: hp, vx: 0, vy: 0, hitAt: -9, touchCd: 0.6, slowUntil: 0, frozenUntil: 0, mode: "walk", modeT: 1 + rng() * 2, aim: { x, y }, seed: rng() * 10, shootCd: 1 + rng() * 1.5, splits: 0, face: 1 };
+  const hp = Math.round(m.hp * stageById(b.stage).tough * (1 + 0.12 * (b.wave - 1)) * (elite ? ELITE.hp : 1));
+  return { elite, id: b.nextId++, kind, x, y, hp, maxHp: hp, vx: 0, vy: 0, hitAt: -9, touchCd: 0.6, slowUntil: 0, frozenUntil: 0, mode: "walk", modeT: 1 + rng() * 2, aim: { x, y }, seed: rng() * 10, shootCd: 1 + rng() * 1.5, splits: 0, face: 1 };
 }
 
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -416,7 +432,7 @@ function hurtHero(b: Battle, dmg: number) {
   if (h.invuln > 0 || b.phase !== "fight") return;
   const n = Math.max(1, Math.round(dmg * h.stats.armor * h.stats.guard));
   h.hp = Math.max(0, h.hp - n);
-  h.invuln = 0.6;
+  h.invuln = 0.45;
   b.events.push({ type: "hurt", dmg: n });
 }
 
@@ -454,7 +470,7 @@ function openChest(b: Battle, rng: Rng, at: Vec) {
 
 function spawnDrops(b: Battle, m: Mob, rng: Rng) {
   const def = MONSTERS[m.kind];
-  const want = def.coins * b.hero.stats.coinMul;
+  const want = def.coins * b.hero.stats.coinMul * (m.elite ? ELITE.coins : 1);
   const n = Math.floor(want) + (rng() < want % 1 ? 1 : 0);
   const add = (kind: Drop["kind"]) => {
     const a = rng() * Math.PI * 2;
@@ -683,8 +699,8 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   b.events.push({ type: "cast", skill: id, x: h.x, y: h.y });
 }
 
-/** what the ground is like where someone stands: ice or lava on a patch of the later stages, else nothing */
-export function groundAt(b: Battle, p: Vec): "ice" | "lava" | null {
+/** what the ground is like where someone stands: on a patch of the later stages, that stage's ground (ice, lava, quicksand…), else nothing */
+export function groundAt(b: Battle, p: Vec): Exclude<Ground, "grass"> | null {
   const g = stageById(b.stage).ground;
   if (g === "grass") return null;
   return PATCHES.some((q) => ((p.x - q.x) / q.rx) ** 2 + ((p.y - q.y) / q.ry) ** 2 < 1) ? g : null;
@@ -705,7 +721,8 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
   const d = Math.hypot(to.x, to.y);
   const dir = norm(to);
   const slow = m.slowUntil > b.t ? 0.45 : 1;
-  const sp = def.speed * slow;
+  // quicker each wave, so running round them gets harder
+  const sp = def.speed * slow * (1 + 0.03 * (b.wave - 1)) * (m.elite ? 1.1 : 1);
   let mx = 0;
   let my = 0;
   m.modeT -= dt;
@@ -730,7 +747,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
           m.mode = "leap";
           m.modeT = 1.1;
           m.aim = { x: h.x, y: h.y };
-          b.marks.push({ x: h.x, y: h.y, r: 34, from: b.t, until: b.t + 1.1, dmg: def.dmg, by: m.id });
+          b.marks.push({ x: h.x, y: h.y, r: 34, from: b.t, until: b.t + 1.1, dmg: power(b, m), by: m.id });
         } else if (m.mode === "leap") {
           const k = Math.min(1, dt / Math.max(0.05, m.modeT));
           m.x += (m.aim.x - m.x) * k;
@@ -765,7 +782,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
       m.shootCd -= dt;
       if (m.shootCd <= 0 && d < 140) {
         m.shootCd = 3.2 + rng() * 1.2;
-        b.shots.push({ id: b.nextId++, x: m.x, y: m.y - 8, vx: dir.x * 92, vy: dir.y * 92, r: 3, dmg: def.dmg, from: "mob", kind: def.shot ?? "bone", life: 2.2, blast: 0 });
+        b.shots.push({ id: b.nextId++, x: m.x, y: m.y - 8, vx: dir.x * 92, vy: dir.y * 92, r: 3, dmg: power(b, m), from: "mob", kind: def.shot ?? "bone", life: 2.2, blast: 0 });
       }
       break;
     }
@@ -802,7 +819,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
         if (m.modeT <= 0) {
           m.mode = "slam";
           m.modeT = 1.0;
-          b.marks.push({ x: m.x, y: m.y, r: 46, from: b.t, until: b.t + 1.0, dmg: def.dmg, by: m.id });
+          b.marks.push({ x: m.x, y: m.y, r: 46, from: b.t, until: b.t + 1.0, dmg: power(b, m), by: m.id });
         }
       } else if (m.modeT <= 0) {
         m.mode = "walk";
@@ -825,7 +842,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
           const many = m.hp < m.maxHp / 2 ? 3 : 1;
           for (let k = 0; k < many; k++) {
             const off = k ? { x: (rng() - 0.5) * 100, y: (rng() - 0.5) * 70 } : { x: 0, y: 0 };
-            b.marks.push({ x: h.x + off.x, y: h.y + off.y, r: 26, from: b.t, until: b.t + 1.1, dmg: def.dmg, by: m.id });
+            b.marks.push({ x: h.x + off.x, y: h.y + off.y, r: 26, from: b.t, until: b.t + 1.1, dmg: power(b, m), by: m.id });
           }
           m.mode = "slam";
           m.modeT = 0.5;
@@ -853,7 +870,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
           const n = m.hp < m.maxHp / 2 ? 6 : 4;
           for (let k = 0; k < n; k++) {
             const off = k ? { x: (rng() - 0.5) * 110, y: (rng() - 0.5) * 70 } : { x: 0, y: 0 };
-            b.marks.push({ x: h.x + off.x, y: h.y + off.y, r: 20, from: b.t, until: b.t + 1 + k * 0.12, dmg: def.dmg, by: m.id });
+            b.marks.push({ x: h.x + off.x, y: h.y + off.y, r: 20, from: b.t, until: b.t + 1 + k * 0.12, dmg: power(b, m), by: m.id });
           }
           m.splits += 1;
           if (def.spawn && m.splits % 2 === 0) for (let k = 0; k < 2; k++) b.mobs.push(makeMob(b, def.spawn, m.x + (k ? 12 : -12), m.y, rng));
@@ -887,7 +904,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     const q = b.queue[k];
     if (q.at > b.t) continue;
     b.queue.splice(k, 1);
-    b.mobs.push(makeMob(b, q.kind, q.x, q.y, rng));
+    b.mobs.push(makeMob(b, q.kind, q.x, q.y, rng, q.elite));
     if (!b.seen.includes(q.kind)) {
       b.seen.push(q.kind);
       b.events.push({ type: "new", kind: q.kind });
@@ -926,9 +943,10 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     // the stick's way at once, or on ice a slide round to it
     const k = Math.min(1, ml);
     const dir = ml > 0.05 ? norm(move) : { x: 0, y: 0 };
-    const sp = h.stats.speed;
-    const want = { x: dir.x * sp * k, y: dir.y * sp * k };
     const ground = groundAt(b, h);
+    // quicksand and the bog hold the farmer back
+    const sp = h.stats.speed * (ground === "sand" ? GROUND.sand : ground === "poison" ? GROUND.bog : 1);
+    const want = { x: dir.x * sp * k, y: dir.y * sp * k };
     const ease = ground === "ice" ? 1 - Math.exp(-dt / GROUND.slide) : 1;
     h.vel = { x: h.vel.x + (want.x - h.vel.x) * ease, y: h.vel.y + (want.y - h.vel.y) * ease };
     h.x += h.vel.x * dt;
@@ -938,8 +956,14 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     if (h.moving) h.walk += dt;
   }
   keepOut(h, 5, true);
-  // lava burns whoever stands in it
-  if (groundAt(b, h) === "lava" && !h.charge2 && h.dashT <= 0) hurtHero(b, GROUND.burn);
+  // lava burns whoever stands in it, the bog poisons, dark fire burns; cursed ground drains mana
+  const under = groundAt(b, h);
+  if (!h.charge2 && h.dashT <= 0) {
+    if (under === "lava") hurtHero(b, GROUND.burn);
+    else if (under === "poison") hurtHero(b, GROUND.poison);
+    else if (under === "void") hurtHero(b, GROUND.dark);
+  }
+  if (under === "curse" || under === "void") h.mp = Math.max(0, h.mp - (GROUND.drain + h.stats.mpRegen) * dt);
   // the dragons fly, weaving, through what is in their way
   for (const d of b.dragons) {
     d.age += dt;
@@ -1023,7 +1047,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     m.touchCd -= dt;
     if (!faded(b, m) && m.touchCd <= 0 && dist(m, h) < def.r + 5) {
       m.touchCd = 0.8;
-      hurtHero(b, def.dmg);
+      hurtHero(b, power(b, m));
     }
   }
   // a crowd spreads out rather than piling up
