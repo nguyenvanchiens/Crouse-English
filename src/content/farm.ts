@@ -47,6 +47,8 @@ export interface Animal {
   produceMinutes: number;
   xp: number;
   unlock: number;
+  /** a fish: lives in a fish pond, not a pen, and what it gives is more of its own kind */
+  water?: boolean;
 }
 
 export interface Decor {
@@ -75,6 +77,10 @@ export const ITEMS: Record<string, FarmItem> = {
   orange: { id: "orange", en: "orange", plural: "oranges", vi: "quả cam", emoji: "🍊", value: 7 },
   lemon: { id: "lemon", en: "lemon", plural: "lemons", vi: "quả chanh vàng", emoji: "🍋", value: 10 },
   peach: { id: "peach", en: "peach", plural: "peaches", vi: "quả đào", emoji: "🍑", value: 13 },
+  // from the fish ponds: most fish say the same for one and for many ("three salmon"), a lobster does not
+  tilapia: { id: "tilapia", en: "tilapia", plural: "tilapia", vi: "con cá rô phi", emoji: "🐟", value: 10 },
+  salmon: { id: "salmon", en: "salmon", plural: "salmon", vi: "con cá hồi", emoji: "🐠", value: 26 },
+  lobster: { id: "lobster", en: "lobster", plural: "lobsters", vi: "con tôm hùm", emoji: "🦞", value: 38 },
 };
 
 /**
@@ -125,6 +131,10 @@ export const ANIMALS: Animal[] = [
   { id: "sheep", en: "sheep", vi: "cừu", emoji: "🐑", cost: 70, eats: "carrot", gives: "wool", produceMinutes: 60, xp: 4, unlock: 3 },
   { id: "cow", en: "cow", vi: "bò", emoji: "🐄", cost: 110, eats: "corn", gives: "milk", produceMinutes: 120, xp: 6, unlock: 4 },
   { id: "bee", en: "bee", vi: "ong", emoji: "🐝", cost: 150, eats: "sunflower", gives: "honey", produceMinutes: 180, xp: 8, unlock: 6 },
+  // the fish ponds' fish: fed from the field (a lobster eats the tilapia), each meal nets one more of them
+  { id: "tilapia", en: "tilapia", vi: "cá rô phi", emoji: "🐟", cost: 50, eats: "wheat", gives: "tilapia", produceMinutes: 30, xp: 3, unlock: 3, water: true },
+  { id: "salmon", en: "salmon", vi: "cá hồi", emoji: "🐠", cost: 120, eats: "corn", gives: "salmon", produceMinutes: 120, xp: 6, unlock: 5, water: true },
+  { id: "lobster", en: "lobster", vi: "tôm hùm", emoji: "🦞", cost: 180, eats: "tilapia", gives: "lobster", produceMinutes: 180, xp: 9, unlock: 7, water: true },
 ];
 
 export const DECOR: Decor[] = [
@@ -149,6 +159,9 @@ export const PLOT_PRICES = [40, 80, 150, 250, 350, 450, 600, 800];
 export const START_PENS = 2;
 export const PEN_PAIR = 2;
 export const PEN_PRICES = [60, 120, 220, 320, 450];
+/** fish ponds, dug two at a time below the pens: none at the start */
+export const POND_PAIR = 2;
+export const POND_PRICES = [100, 200, 350];
 
 /** orders on the board at once, and how long a new one takes to arrive after one is sent or turned down */
 export const ORDER_SLOTS = 3;

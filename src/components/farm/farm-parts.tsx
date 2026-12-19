@@ -150,26 +150,30 @@ export function PenTile({ pen, now, barn, onTap }: { pen: Pen; now: number; barn
   const total = a ? a.produceMinutes * 60_000 : 1;
   const label =
     stage === "empty"
-      ? "Chuồng trống, bấm để mua vật nuôi"
+      ? pen.water
+        ? "Ao cá trống, bấm để thả cá giống"
+        : "Chuồng trống, bấm để mua vật nuôi"
       : stage === "hungry"
         ? hasFood
           ? `${a!.vi} (${a!.en}) đang đói, bấm để cho ăn 1 ${food!.vi}`
           : `${a!.vi} (${a!.en}) đang đói, cần ${food!.vi}: hãy trồng thêm`
         : stage === "producing"
           ? `${a!.vi} đang làm ra ${product!.vi}, còn ${timeLeft(pen.readyAt! - now)}`
-          : `${product!.vi} đã sẵn sàng, bấm để thu`;
+          : pen.water
+            ? `${product!.vi} đã lớn, bấm để kéo lưới`
+            : `${product!.vi} đã sẵn sàng, bấm để thu`;
   return (
     <button
       type="button"
       onClick={onTap}
       disabled={stage === "producing" || (stage === "hungry" && !hasFood)}
       aria-label={label}
-      className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] border-dashed border-ink bg-[#dff3c8] p-3 transition-transform enabled:hover:-translate-y-0.5 disabled:cursor-default"
+      className={`flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] border-dashed border-ink p-3 transition-transform enabled:hover:-translate-y-0.5 disabled:cursor-default ${pen.water ? "bg-[#cdeaf8]" : "bg-[#dff3c8]"}`}
     >
       {stage === "empty" && (
         <span className="flex flex-col items-center text-ink-soft">
           <Plus className="size-7" strokeWidth={3} aria-hidden />
-          <span className="text-sm font-bold">Mua vật nuôi</span>
+          <span className="text-sm font-bold">{pen.water ? "Thả cá giống" : "Mua vật nuôi"}</span>
         </span>
       )}
       {a && (
@@ -193,7 +197,7 @@ export function PenTile({ pen, now, barn, onTap }: { pen: Pen; now: number; barn
       )}
       {stage === "ready" && (
         <span className="flex items-center gap-1 rounded-full border-2 border-ink bg-sun px-2 py-0.5 text-xs font-extrabold">
-          <span className="animate-bounce text-lg" aria-hidden>{product!.emoji}</span> Thu
+          <span className="animate-bounce text-lg" aria-hidden>{product!.emoji}</span> {pen.water ? "Kéo lưới" : "Thu"}
         </span>
       )}
     </button>

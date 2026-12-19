@@ -2,8 +2,8 @@
  * The farm as a 2D map: where everything stands, what the farmer bumps into, and what is close enough to use.
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
-import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, TREE_COUNT } from "@/content/farm";
-import { nextPenPrice, nextPlotPrice, type FarmState } from "./farm";
+import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, TREE_COUNT } from "@/content/farm";
+import { landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
 import { builtHouses, nextHouse } from "./farm-village";
 
 /**
@@ -27,7 +27,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "lake" | "gate" | "house" | "villager" | "tree";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -45,6 +45,8 @@ export const PEN = { x0: FX + 268, y0: FY + 100, w: 52, h: 34, gap: 6, cols: 2, 
 /** the field and the pens as big as they can grow, with the fish ponds below the pens (in farm coordinates) */
 export const FIELD_MAX = { x: 10, y: 94, w: 244, h: 204 };
 export const PENS_MAX = { x: 262, y: 94, w: 178, h: 246 };
+/** fish ponds below the pens, the same size: three columns of two, dug a column (a pair) at a time */
+export const POND = { x0: FX + 268, y0: FY + 262, w: 52, h: 34, gap: 6, rows: 2 };
 
 export const HOME: Rect = box({ x: 12, y: 8, w: 66, h: 62 });
 export const BOARD: Rect = box({ x: 100, y: 34, w: 34, h: 34 });
@@ -235,7 +237,23 @@ export function plotRect(i: number): Rect {
   return { x: PLOT.x0 + c * (PLOT.size + PLOT.gap), y: PLOT.y0 + r * (PLOT.size + PLOT.gap), w: PLOT.size, h: PLOT.size };
 }
 
-export function penRect(i: number): Rect {
+/** a fish pond's place, by how many ponds come before it */
+export function pondRect(k: number): Rect {
+  const c = Math.floor(k / POND.rows);
+  const r = k % POND.rows;
+  return { x: POND.x0 + c * (POND.w + POND.gap), y: POND.y0 + r * (POND.h + POND.gap), w: POND.w, h: POND.h };
+}
+
+/** a pen's place on the map, or a fish pond's: by how many of its own kind come before it */
+export function penRect(pens: readonly Pen[], i: number): Rect {
+  const water = !!pens[i]?.water;
+  let k = 0;
+  for (let j = 0; j < i; j++) if (!!pens[j].water === water) k++;
+  return water ? pondRect(k) : landPenRect(k);
+}
+
+/** a pen on land's place, by how many pens come before it */
+export function landPenRect(i: number): Rect {
   // the first eight two by two, row by row; the rest down a third column
   const first = PEN.cols * PEN.rows;
   const c = i < first ? i % PEN.cols : PEN.cols + Math.floor((i - first) / PEN.rows);
@@ -262,13 +280,19 @@ export function landForSale(f: FarmState): Rect | null {
 /** the pens that can be built next, if any are left */
 export function pensForSale(f: FarmState): Rect | null {
   if (nextPenPrice(f) === null) return null;
-  return union(Array.from({ length: PEN_PAIR }, (_, k) => penRect(f.pens.length + k)));
+  return union(Array.from({ length: PEN_PAIR }, (_, k) => landPenRect(landPens(f) + k)));
+}
+/** the fish ponds that can be dug next, if any are left */
+export function pondsForSale(f: FarmState): Rect | null {
+  if (nextPondPrice(f) === null) return null;
+  return union(Array.from({ length: POND_PAIR }, (_, k) => pondRect(pondCount(f) + k)));
 }
 
 /** Everything the farmer can use, for the farm as it stands. */
 export function worldObjects(f: FarmState): WorldObject[] {
   const land = landForSale(f);
   const pens = pensForSale(f);
+  const ponds = pondsForSale(f);
   return [
     { kind: "lake", i: 0, rect: { x: JETTY.x - 2, y: JETTY.y + 10, w: JETTY.w + 4, h: JETTY.h - 8 }, spot: FISH_SPOT },
     { kind: "home", i: 0, rect: HOME, spot: front(HOME) },
@@ -277,9 +301,13 @@ export function worldObjects(f: FarmState): WorldObject[] {
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
-    ...f.pens.map((_, i) => ({ kind: "pen" as const, i, rect: penRect(i), spot: { x: center(penRect(i)).x, y: penRect(i).y + penRect(i).h - 6 } })),
+    ...f.pens.map((_, i) => {
+      const r = penRect(f.pens, i);
+      return { kind: "pen" as const, i, rect: r, spot: { x: center(r).x, y: r.y + r.h - 6 } };
+    }),
     ...(land ? [{ kind: "land" as const, i: 0, rect: land, spot: center(land) }] : []),
     ...(pens ? [{ kind: "pens" as const, i: 0, rect: pens, spot: { x: center(pens).x, y: pens.y + pens.h - 6 } }] : []),
+    ...(ponds ? [{ kind: "ponds" as const, i: 0, rect: ponds, spot: { x: center(ponds).x, y: ponds.y + ponds.h - 6 } }] : []),
     // the houses built, and the next lot for sale in each row
     ...houseLots(f).map((i) => ({ kind: "house" as const, i, rect: HOUSE_LOTS[i], spot: houseDoor(i) })),
     ...ORCHARD_TREES.map((_, i) => treeObject(i)),
@@ -298,7 +326,7 @@ export const ROOM = { w: 208, h: 144 };
 /**
  * every good has its own place, in the order of ITEMS: six on two shelves on the back wall (one each side of
  * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door,
- * and the orchard's fruit in two baskets either side of the door
+ * the orchard's fruit in two baskets either side of the door, and the ponds' fish in an ice box in the corner
  */
 export const SHELF_ITEMS = Object.keys(ITEMS);
 /** the shelves on the wall and the crates on the floor, as drawn (their top left, in the room) */
@@ -307,6 +335,13 @@ export const CRATES = [{ x: 42, y: 70 }, { x: 112, y: 70 }];
 export const BASKETS = [{ x: 44, y: 106 }, { x: 136, y: 106 }];
 /** a basket's size, and how many goods each holds */
 export const BASKET = { w: 30, h: 16, holds: 2 };
+/**
+ * the ice box for the fish, in the corner right of the door: its body, three places. The doorway's side and the
+ * basket close it off in front, so the farmer comes round behind the crate and takes the fish from behind it.
+ */
+export const ICEBOX = { x: 168, y: 104, w: 30, h: 24, holds: 3 };
+/** the first good kept in the ice box */
+export const ICE_FROM = 12 + BASKETS.length * BASKET.holds;
 export const ROOM_DOOR: Rect = { x: 86, y: ROOM.h - 10, w: 36, h: 10 };
 /** where the farmer stands on coming in */
 export const ROOM_START = { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 14 };
@@ -324,12 +359,16 @@ export function shelfRect(i: number): Rect {
     const c = CRATES[Math.floor((i - 6) / 3)];
     return { x: c.x + ((i - 6) % 3) * 18, y: c.y - 6, w: 18, h: 30 };
   }
+  if (i >= ICE_FROM) {
+    const slot = ICEBOX.w / ICEBOX.holds;
+    return { x: ICEBOX.x + (i - ICE_FROM) * slot, y: ICEBOX.y - 6, w: slot, h: ICEBOX.h + 6 };
+  }
   const b = BASKETS[Math.floor((i - 12) / BASKET.holds)];
   const slot = BASKET.w / BASKET.holds;
   return { x: b.x + ((i - 12) % BASKET.holds) * slot, y: b.y - 8, w: slot, h: BASKET.h + 8 };
 }
-/** a crate's good is reached from in front of the crate only: its front edge */
-const reachOf = (i: number, r: Rect): Rect => (i < 6 ? r : { ...r, y: r.y + r.h - 6, h: 6 });
+/** a crate's good is reached from in front of the crate only: its front edge; the ice box's from behind */
+const reachOf = (i: number, r: Rect): Rect => (i < 6 ? r : i >= ICE_FROM ? { ...r, h: 6 } : { ...r, y: r.y + r.h - 6, h: 6 });
 
 export function roomObjects(): WorldObject[] {
   return [
@@ -337,7 +376,7 @@ export function roomObjects(): WorldObject[] {
       const r = shelfRect(i);
       // shown as chosen: the good on its shelf and its tag; in a crate, the good, the crate's front and the tag
       const focus = i < 6 ? { x: r.x, y: r.y, w: r.w, h: 32 } : i < 12 ? { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: 25 } : { x: r.x, y: r.y, w: r.w, h: r.h + 2 };
-      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, focus, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : i < 12 ? 100 : r.y + r.h + 7 } };
+      return { kind: "shelf" as const, i, rect: reachOf(i, r), hit: r, focus, spot: { x: r.x + r.w / 2, y: i < 6 ? FLOOR_Y + 6 : i < 12 ? 100 : i >= ICE_FROM ? ICEBOX.y - 1 : r.y + r.h + 7 } };
     }),
     { kind: "door", i: 0, rect: ROOM_DOOR, spot: { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 1 } },
   ];
@@ -353,8 +392,7 @@ export function roomWalls(): Rect[] {
     ...CRATES.map((c) => ({ x: c.x, y: c.y + 10, w: 54, h: 13 })),
     ...BASKETS.map((b) => ({ x: b.x + 1, y: b.y + 4, w: BASKET.w - 2, h: BASKET.h - 6 })),
     { x: 0, y: 82, w: 42, h: 42 },
-    { x: 170, y: 104, w: 38, h: 34 },
-    { x: 188, y: 88, w: 12, h: 12 },
+    { x: ICEBOX.x, y: ICEBOX.y, w: ROOM.w - ICEBOX.x, h: ICEBOX.h },
     { x: 74, y: 101, w: 10, h: ROOM.h - 101 },
     { x: 124, y: 101, w: 10, h: ROOM.h - 101 },
   ];

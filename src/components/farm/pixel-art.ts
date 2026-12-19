@@ -168,7 +168,8 @@ export function sprites(): Sprites {
   shared = {
     sproutA: makeSprite(SPROUT_A, BASE),
     sproutB: makeSprite(SPROUT_B, BASE),
-    crops: map(CROP_ART, (r) => makeSprite(r, BASE)),
+    // the crops, and the fish the ponds give (as goods: in the barn, over a pond, in a customer's order)
+    crops: { ...map(CROP_ART, (r) => makeSprite(r, BASE)), ...Object.fromEntries(POND_GOODS.map((k) => [k, makeSprite(FISH_ART[k], FISH_PAL)])) },
     animals: map(ANIMAL_ART, (r) => ({ right: makeSprite(r, BASE), left: makeSprite(r, BASE, true, true) })),
     icons: map(ICON_ART, (r) => makeSprite(r, BASE)),
     decor: map(DECOR_ART, (r) => makeSprite(r, BASE)),
@@ -179,6 +180,13 @@ export function sprites(): Sprites {
 /* ---- what bites at the lake, seen from the side, facing right */
 const FISH_PAL: Record<string, string> = {
   k: INK,
+  L: "#8fa39a",
+  J: "#5d7068",
+  u: "#d3ddd8",
+  V: "#ec8a6e",
+  v: "#f9c3ab",
+  z: "#a3aec0",
+  Z: "#6a7488",
   x: "#ffffff",
   a: "#e0a040",
   A: "#a8682a",
@@ -222,7 +230,13 @@ export const FISH_ART: Record<string, string[]> = {
   goldfish: ["O.....ooo...", "OO..ooooooo.", "OOOoooooookf", "OOOoofffoooo", "OO..ooooooo.", "O.....oOo..."],
   pufferfish: ["...P.P.P...", "..ppppppp..", ".PppbppbpP.", "PppppppppkP", ".ppbpppppp.", "Pppppxxxpp.", ".pxxxxxxxP.", "..xxxxxxx..", "...P.P.P..."],
   turtle: ["....GGGGG.....", "...GgGgGgG....", "..GgggggggG.mm", "..GgGgggGgGmkm", "..GgggggggGmm.", "...GGGGGGG....", "..mm.....mm..."],
+  // the fish ponds' fish
+  tilapia: ["....JJJJ.....", "J..JLLLLJJ...", "JJJLJLJLLLL..", "JJLLJLJLLLkL.", "JJ.Luuuuuuu..", "J...JJuuJ...."],
+  salmon: [".....zzzzz......", "Z..zzZzzzzzz....", "ZZzVVVVVVVVVVk..", "ZZVVvVVVVVVVVVV.", "ZZ.vvvvvvvvvvv..", "Z....vvv.vv....."],
+  lobster: ["..........qq.", "R.R.R....qRq.", ".qqqqqqqq.q..", "RqqRqqRqqqkqq", ".qqqqqqqq.q..", "R.R.R....qRq.", "..........qq."],
 };
+/** the goods of the fish ponds, drawn like the fish at the lake */
+const POND_GOODS = ["tilapia", "salmon", "lobster"];
 /** the sign to the Monster Wood: crossed swords and an arrow east, on a post */
 let gateSign: HTMLCanvasElement | null = null;
 export function drawGateSign(ctx: CanvasRenderingContext2D, x: number, y: number) {

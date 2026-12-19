@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PEN_PAIR, PEN_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS } from "@/content/farm";
+import { PEN_PAIR, PEN_PRICES, PLOT_PRICES, PLOT_ROW, POND_PAIR, POND_PRICES, START_PENS, START_PLOTS } from "@/content/farm";
 import { emptyFarm } from "./farm";
 import {
   BARN,
@@ -7,6 +7,7 @@ import {
   NPC_SPOTS,
   ROOM,
   ROOM_START,
+  ICE_FROM,
   SHELF_ITEMS,
   START,
   WORLD_H,
@@ -17,7 +18,8 @@ import {
   nearest,
   npcObject,
   objectAt,
-  penRect,
+  landPenRect,
+  pondRect,
   plotRect,
   roomObjects,
   roomWalls,
@@ -34,7 +36,7 @@ describe("inside the barn", () => {
   const hits = (x: number, y: number) => walls.some((w) => x + 5 > w.x && x - 5 < w.x + w.w && y > w.y && y - 6 < w.y + w.h);
 
   it("has a place on a shelf for every good, all inside the room", () => {
-    expect(SHELF_ITEMS).toHaveLength(16);
+    expect(SHELF_ITEMS).toHaveLength(19);
     for (let i = 0; i < SHELF_ITEMS.length; i++) {
       const r = shelfRect(i);
       expect(r.x >= 0 && r.y >= 0 && r.x + r.w <= ROOM.w && r.y + r.h <= ROOM.h).toBe(true);
@@ -47,6 +49,10 @@ describe("inside the barn", () => {
       expect(hits(o.spot.x, o.spot.y)).toBe(false);
       expect(nearest(objs, o.spot.x, o.spot.y)).toMatchObject({ kind: "shelf", i: o.i });
     }
+  });
+
+  it("finds a way from the door round the crate to the ice box's fish", () => {
+    for (const o of objs.filter((o) => o.kind === "shelf" && o.i >= ICE_FROM)) expect(findPath(ROOM_START, o.spot, walls, ROOM)).not.toBeNull();
   });
 
   it("walks from the door up the aisle to the back wall, and out through the door", () => {
@@ -108,9 +114,10 @@ describe("customers on the map", () => {
 describe("farm map", () => {
   it("fits every plot and pen the farm can buy on the map, without overlaps", () => {
     const plots = Array.from({ length: START_PLOTS + PLOT_PRICES.length * PLOT_ROW }, (_, i) => plotRect(i));
-    const pens = Array.from({ length: START_PENS + PEN_PRICES.length * PEN_PAIR }, (_, i) => penRect(i));
-    for (const r of [...plots, ...pens]) expect(inside(r)).toBe(true);
-    const all = [...plots, ...pens, ...solids()];
+    const pens = Array.from({ length: START_PENS + PEN_PRICES.length * PEN_PAIR }, (_, i) => landPenRect(i));
+    const ponds = Array.from({ length: POND_PRICES.length * POND_PAIR }, (_, i) => pondRect(i));
+    for (const r of [...plots, ...pens, ...ponds]) expect(inside(r)).toBe(true);
+    const all = [...plots, ...pens, ...ponds, ...solids()];
     const clashes: string[] = [];
     for (let a = 0; a < all.length; a++)
       for (let b = a + 1; b < all.length; b++) {

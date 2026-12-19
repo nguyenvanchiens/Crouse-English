@@ -139,14 +139,15 @@ export function sowable(f: FarmState, i: number, money: number, now: number): st
 }
 
 /**
- * The animal the villagers buy for an empty pen, with VILLAGE_SPARE coins left over: what the open orders want,
- * else the kind the farm has fewest of (the dearer between equals); null when the purse has none to spare.
+ * The animal the villagers buy for an empty pen (or the fish for an empty pond), with VILLAGE_SPARE coins left over:
+ * what the open orders want, else the kind the farm has fewest of (the dearer between equals); null when the purse
+ * has none to spare.
  */
-export function animalToBuy(f: FarmState, money: number): string | null {
+export function animalToBuy(f: FarmState, money: number, water = false): string | null {
   const level = levelOf(f.xp);
   const want = wantedGoods(f);
   const count = (id: string) => f.pens.filter((p) => p.animal === id).length;
-  const ok = ANIMALS.filter((a) => a.unlock <= level && money >= a.cost + VILLAGE_SPARE);
+  const ok = ANIMALS.filter((a) => !!a.water === water && a.unlock <= level && money >= a.cost + VILLAGE_SPARE);
   ok.sort((a, b) => Number((want[b.gives] ?? 0) > 0) - Number((want[a.gives] ?? 0) > 0) || count(a.id) - count(b.id) || b.cost - a.cost);
   return ok[0]?.id ?? null;
 }
@@ -218,8 +219,14 @@ export function nextWork(
   // one animal at a time, and only once every empty plot has its seed
   const empties = f.pens.flatMap((p, i) => (p.animal ? [] : [i]));
   const buying = empties.some((i) => taken.has(`pen:${i}`));
-  const animal = !buying && empties.length ? animalToBuy(f, money) : null;
-  const buy: Work[] = animal ? empties.map((pen) => ({ kind: "buy", pen, animal })) : [];
+  const onLand = empties.filter((i) => !f.pens[i].water);
+  const inWater = empties.filter((i) => f.pens[i].water);
+  const animal = !buying && onLand.length ? animalToBuy(f, money) : null;
+  const fish = !buying && inWater.length ? animalToBuy(f, money, true) : null;
+  const buy: Work[] = [
+    ...(animal ? onLand.map((pen) => ({ kind: "buy" as const, pen, animal })) : []),
+    ...(fish ? inWater.map((pen) => ({ kind: "buy" as const, pen, animal: fish })) : []),
+  ];
   return nearest([...ripe, ...goods]) ?? nearest(hungry) ?? nearest(sow) ?? nearest(dry) ?? nearest(buy);
 }
 

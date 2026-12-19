@@ -108,7 +108,9 @@ export const SKY_WORDS: Record<string, { en: string; vi: string; emoji: string }
 
 /** every word the notebook can hold; ids are "<group>:<id>" */
 export const NOTEBOOK: NotebookWord[] = [
-  ...Object.values(ITEMS).map((it) => {
+  ...Object.values(ITEMS)
+    .filter((it) => !ANIMALS.some((a) => a.water && a.gives === it.id))
+    .map((it) => {
     const crop = CROPS.find((c) => c.item === it.id);
     // a crop by its plant's name ("wheat"), an animal's product by its own ("egg", "wool")
     const en = crop ? crop.en : it.id;

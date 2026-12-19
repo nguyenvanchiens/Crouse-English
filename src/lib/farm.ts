@@ -17,6 +17,8 @@ import {
   PEN_PAIR,
   PEN_PRICES,
   PLOT_PRICES,
+  POND_PAIR,
+  POND_PRICES,
   PLOT_ROW,
   START_PENS,
   START_PLOTS,
@@ -52,6 +54,8 @@ export interface Plot {
 }
 export interface Pen {
   animal: string | null;
+  /** a fish pond: only fish live in it, and only there */
+  water?: boolean;
   /** null: hungry, waiting for a meal; otherwise when its product is ready */
   readyAt: number | null;
 }
@@ -113,6 +117,12 @@ export interface FarmState {
 
 const emptyPlot = (): Plot => ({ crop: null, plantedAt: 0, readyAt: 0, watered: false });
 const emptyPen = (): Pen => ({ animal: null, readyAt: null });
+const emptyPond = (): Pen => ({ animal: null, readyAt: null, water: true });
+/** whether an animal can live in a pen: fish in a pond, the others in a pen on land */
+export const fitsPen = (p: Pen, animalId: string) => !!animalById(animalId)?.water === !!p.water;
+/** the pens on land and the fish ponds, how many of each */
+export const landPens = (f: FarmState) => f.pens.filter((p) => !p.water).length;
+export const pondCount = (f: FarmState) => f.pens.filter((p) => p.water).length;
 
 export function emptyFarm(): FarmState {
   return {
@@ -227,12 +237,12 @@ export function penStage(p: Pen, now: number): PenStage {
 
 export function canBuyAnimal(f: FarmState, i: number, animalId: string): boolean {
   const a = animalById(animalId);
-  return !!a && !!f.pens[i] && !f.pens[i].animal && levelOf(f.xp) >= a.unlock;
+  return !!a && !!f.pens[i] && !f.pens[i].animal && fitsPen(f.pens[i], animalId) && levelOf(f.xp) >= a.unlock;
 }
 
 export function placeAnimal(f: FarmState, i: number, animalId: string): FarmState {
   if (!canBuyAnimal(f, i, animalId)) return f;
-  return { ...f, pens: setAt(f.pens, i, { animal: animalId, readyAt: null }) };
+  return { ...f, pens: setAt(f.pens, i, { ...f.pens[i], animal: animalId, readyAt: null }) };
 }
 
 export function canFeed(f: FarmState, i: number, now: number): boolean {
@@ -306,7 +316,8 @@ export function sellGoods(f: FarmState, item: string, n: number): { farm: FarmSt
 /* ---- land, pens and decorations */
 
 export const nextPlotPrice = (f: FarmState): number | null => PLOT_PRICES[(f.plots.length - START_PLOTS) / PLOT_ROW] ?? null;
-export const nextPenPrice = (f: FarmState): number | null => PEN_PRICES[(f.pens.length - START_PENS) / PEN_PAIR] ?? null;
+export const nextPenPrice = (f: FarmState): number | null => PEN_PRICES[(landPens(f) - START_PENS) / PEN_PAIR] ?? null;
+export const nextPondPrice = (f: FarmState): number | null => POND_PRICES[pondCount(f) / POND_PAIR] ?? null;
 
 export function addPlots(f: FarmState): FarmState {
   return nextPlotPrice(f) === null ? f : { ...f, plots: [...f.plots, ...Array.from({ length: PLOT_ROW }, emptyPlot)] };
@@ -314,6 +325,10 @@ export function addPlots(f: FarmState): FarmState {
 
 export function addPens(f: FarmState): FarmState {
   return nextPenPrice(f) === null ? f : { ...f, pens: [...f.pens, ...Array.from({ length: PEN_PAIR }, emptyPen)] };
+}
+
+export function addPonds(f: FarmState): FarmState {
+  return nextPondPrice(f) === null ? f : { ...f, pens: [...f.pens, ...Array.from({ length: POND_PAIR }, emptyPond)] };
 }
 
 export function canBuyDecor(f: FarmState, id: string): boolean {
@@ -444,8 +459,10 @@ function parsePlot(v: unknown): Plot {
 }
 
 function parsePen(v: unknown): Pen {
-  if (!isRecord(v) || typeof v.animal !== "string" || !animalById(v.animal)) return emptyPen();
-  return { animal: v.animal, readyAt: typeof v.readyAt === "number" && Number.isFinite(v.readyAt) ? v.readyAt : null };
+  const water = isRecord(v) && v.water === true;
+  const empty = water ? emptyPond() : emptyPen();
+  if (!isRecord(v) || typeof v.animal !== "string" || !animalById(v.animal) || !fitsPen(empty, v.animal)) return empty;
+  return { ...empty, animal: v.animal, readyAt: typeof v.readyAt === "number" && Number.isFinite(v.readyAt) ? v.readyAt : null };
 }
 
 function parseOrder(v: unknown): Order | null {
@@ -492,8 +509,11 @@ export function parseFarm(raw: string | null): FarmState {
   if (!isRecord(v) || v.version !== 1) return base;
   const maxPlots = START_PLOTS + PLOT_PRICES.length * PLOT_ROW;
   const maxPens = START_PENS + PEN_PRICES.length * PEN_PAIR;
+  const maxPonds = POND_PRICES.length * POND_PAIR;
   const plots = Array.isArray(v.plots) ? v.plots.slice(0, maxPlots).map(parsePlot) : base.plots;
-  const pens = Array.isArray(v.pens) ? v.pens.slice(0, maxPens).map(parsePen) : base.pens;
+  const all = Array.isArray(v.pens) ? v.pens.map(parsePen) : base.pens;
+  const pens = all.filter((p) => !p.water).slice(0, maxPens);
+  const ponds = all.filter((p) => p.water).slice(0, maxPonds);
   const slots = Array.isArray(v.slots)
     ? v.slots.slice(0, ORDER_SLOTS).map((s) => (isRecord(s) ? { order: parseOrder(s.order), arrivesAt: num(s.arrivesAt) } : { order: null, arrivesAt: 0 }))
     : base.slots;
@@ -505,7 +525,11 @@ export function parseFarm(raw: string | null): FarmState {
     xp: nonNeg(v.xp),
     // whole rows and pairs only, never fewer than at the start
     plots: plots.length < START_PLOTS ? base.plots : plots.slice(0, START_PLOTS + Math.floor((plots.length - START_PLOTS) / PLOT_ROW) * PLOT_ROW),
-    pens: pens.length < START_PENS ? base.pens : pens.slice(0, START_PENS + Math.floor((pens.length - START_PENS) / PEN_PAIR) * PEN_PAIR),
+    // (the pens on land first, then the ponds: each kind keeps its own order, so its place on the map)
+    pens: [
+      ...(pens.length < START_PENS ? base.pens : pens.slice(0, START_PENS + Math.floor((pens.length - START_PENS) / PEN_PAIR) * PEN_PAIR)),
+      ...ponds.slice(0, Math.floor(ponds.length / POND_PAIR) * POND_PAIR),
+    ],
     barn,
     slots,
     decor: Array.isArray(v.decor) ? [...new Set(v.decor.filter((d): d is string => typeof d === "string" && !!decorById(d)))] : [],

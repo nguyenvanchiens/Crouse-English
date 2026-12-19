@@ -54,6 +54,7 @@ import {
   addTalkXp,
   askToWait,
   addPens,
+  addPonds,
   addPlots,
   canBuyAnimal,
   canBuyDecor,
@@ -72,6 +73,8 @@ import {
   orderText,
   ownedWords,
   nextPenPrice,
+  nextPondPrice,
+  pondCount,
   nextPlotPrice,
   penStage,
   pickTree,
@@ -482,13 +485,17 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   };
 
   const buyAnimal = (id: string, pen?: number) => {
-    const target = pen ?? farm.pens.findIndex((p) => !p.animal);
     const a = animalById(id)!;
-    if (target < 0) return toast("Hết chuồng trống. Mở thêm chuồng ở mục Đất & chuồng.");
+    const target = pen ?? farm.pens.findIndex((p) => !p.animal && !!p.water === !!a.water);
+    if (target < 0) return toast(a.water ? "Hết ao trống. Đào thêm ao ở mục Đất & chuồng." : "Hết chuồng trống. Mở thêm chuồng ở mục Đất & chuồng.");
     if (!canBuyAnimal(farm, target, id) || !pay(a.cost)) return;
     change((f) => placeAnimal(f, target, id));
     fx({ kind: "buy", at: { kind: "pen", i: target } }, "buy");
-    toast(`${a.emoji} Chào mừng ${a.en} (${a.vi}) đến nông trại! Nhớ cho ăn ${ITEMS[a.eats].vi}.`);
+    toast(
+      a.water
+        ? `${a.emoji} Đã thả ${a.en} (${a.vi}) xuống ao! Nhớ cho ăn ${ITEMS[a.eats].vi}.`
+        : `${a.emoji} Chào mừng ${a.en} (${a.vi}) đến nông trại! Nhớ cho ăn ${ITEMS[a.eats].vi}.`,
+    );
     setDialog(null);
   };
 
@@ -594,6 +601,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     fx({ kind: "buy" }, "buy");
     toast("Đã dựng thêm 2 chuồng.");
   };
+  const buyPonds = () => {
+    const price = nextPondPrice(farm);
+    if (price === null || !pay(price)) return;
+    change(addPonds);
+    fx({ kind: "buy" }, "buy");
+    toast("Đã đào thêm 2 ao cá. Thả cá giống vào ao để nuôi.");
+  };
   /* ---- the village */
 
   /**
@@ -651,7 +665,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         if (!isBuilt(farm, i) || job === "rest") return null;
         const spot = (w: Work) => {
           if (w.kind === "pick") return Math.hypot(ORCHARD_TREES[w.tree].x - at.x, ORCHARD_TREES[w.tree].y - at.y);
-          const r = "plot" in w ? plotRect(w.plot) : penRect(w.pen);
+          const r = "plot" in w ? plotRect(w.plot) : penRect(farm.pens, w.pen);
           return Math.hypot(r.x + r.w / 2 - at.x, r.y + r.h / 2 - at.y);
         };
         return nextWork(farm, job, clock(), { taken, coins, near: spot });
@@ -839,7 +853,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       if (!tr || tr.phase === "show" || tr.phase === "lost") startCast();
       else if (tr.phase === "bite") strike();
     }
-    else if (t.kind === "land" || t.kind === "pens") {
+    else if (t.kind === "land" || t.kind === "pens" || t.kind === "ponds") {
       setTab("land");
       setDialog({ kind: "shop" });
     }
@@ -865,7 +879,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (t.kind === "pen") {
       const p = farm.pens[t.i];
       const stage = penStage(p, at);
-      if (stage === "empty") return { title: "Chuồng trống", action: "Mua vật nuôi" };
+      if (stage === "empty") return p.water ? { title: "Ao cá trống", action: "Thả cá giống" } : { title: "Chuồng trống", action: "Mua vật nuôi" };
       const a = animalById(p.animal!)!;
       const food = ITEMS[a.eats];
       const product = ITEMS[a.gives];
@@ -874,7 +888,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           ? { title: `${a.emoji} ${a.en} · ${a.vi}: đang đói`, action: `Cho ăn 1 ${food.emoji}` }
           : { title: `${a.emoji} ${a.en} đang đói, cần ${food.emoji} ${food.vi}: hãy trồng thêm`, action: null };
       if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} còn ${timeLeft(p.readyAt! - at)}`, action: null };
-      return { title: `${product.emoji} ${product.en} · ${product.vi}: đã sẵn sàng`, action: `Thu ${product.vi}` };
+      return p.water
+        ? { title: `${product.emoji} ${product.en} · ${product.vi}: cá đã lớn`, action: "Kéo lưới" }
+        : { title: `${product.emoji} ${product.en} · ${product.vi}: đã sẵn sàng`, action: `Thu ${product.vi}` };
     }
     if (t.kind === "board") return { title: `📋 Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} đơn đang chờ`, action: "Xem đơn hàng" };
     if (t.kind === "barn") return { title: "🏚️ Nhà kho", action: "Vào kho" };
@@ -941,6 +957,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const price = nextPenPrice(farm) ?? 0;
       return { title: `🪧 Chỗ dựng chuồng: 2 chuồng · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem chuồng" };
     }
+    if (t.kind === "ponds") {
+      const price = nextPondPrice(farm) ?? 0;
+      return { title: `🪧 Chỗ đào ao: 2 ao nuôi cá · ${price} xu${coins < price ? ` (còn thiếu ${price - coins} xu)` : ""}`, action: "Xem ao" };
+    }
     return { title: "🏠 Nhà của bạn", action: "Thay đồ" };
   };
 
@@ -998,7 +1018,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     </p>
   ));
   const barnItems = Object.entries(farm.barn).filter(([, n]) => n > 0);
-  const emptyPen = farm.pens.findIndex((p) => !p.animal);
+  const emptyPen = farm.pens.findIndex((p) => !p.animal && !p.water);
+  const emptyPond = farm.pens.findIndex((p) => !p.animal && p.water);
+  const choosingFish = dialog?.kind === "animal" && !!farm.pens[dialog.pen]?.water;
   const fresh = farm.xp === 0 && barnItems.length === 0 && farm.plots.every((p) => !p.crop);
 
   return (
@@ -1107,7 +1129,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
           <section aria-labelledby="farm-pens" className="rounded-[1.5rem] border-[2.5px] border-ink bg-[#f4e7c9] p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="farm-pens" className="font-display text-2xl font-bold">🐾 Chuồng trại</h2>
+              <h2 id="farm-pens" className="font-display text-2xl font-bold">🐾 Chuồng trại và ao cá</h2>
               <p className="text-sm font-semibold">Cho ăn bằng nông sản, rồi thu sản phẩm</p>
             </div>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
@@ -1120,6 +1142,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             {nextPenPrice(farm) !== null && (
               <button type="button" onClick={buyPens} className="mt-4 min-h-11 w-full rounded-2xl border-2 border-dashed border-ink bg-card/60 font-semibold hover:bg-card">
                 + Dựng thêm 2 chuồng · {nextPenPrice(farm)} xu
+              </button>
+            )}
+            {nextPondPrice(farm) !== null && (
+              <button type="button" onClick={buyPonds} className="mt-2 min-h-11 w-full rounded-2xl border-2 border-dashed border-ink bg-[#cdeaf8]/70 font-semibold hover:bg-[#cdeaf8]">
+                + Đào thêm 2 ao nuôi cá · {nextPondPrice(farm)} xu
               </button>
             )}
           </section>
@@ -1181,6 +1208,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <p><strong>Trồng trọt:</strong> bấm ô đất để gieo hạt, cây lớn theo thời gian thật. Bấm 💧 và chọn đúng nghĩa của từ để cây chín sớm hơn.</p>
           <p><strong>Chăn nuôi:</strong> mua vật nuôi, cho ăn bằng nông sản (gà ăn lúa mì, cừu ăn cà rốt, bò ăn ngô, ong ăn hướng dương), rồi thu sản phẩm.</p>
           <p>
+            <strong>Ao nuôi cá:</strong> đào ao dưới dãy chuồng, thả cá giống (cá rô phi ăn lúa mì, cá hồi ăn ngô, tôm hùm ăn cá rô phi), cho ăn rồi kéo lưới. Để ý tiếng Anh: nhiều loài cá
+            số nhiều không đổi (one salmon, three salmon), còn tôm hùm thì có -s (three lobsters).
+          </p>
+          <p>
             <strong>Đơn hàng và sạp chợ:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Hàng nào không có khách đặt thì mang ra sạp chợ bán
             với nửa giá trị. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại (đơn hàng và bán hàng cộng chung) và {POINTS.woodDailyCap} xu từ Rừng Quái Vật; ngày nào học đủ mục tiêu thì cả hai mức nhân đôi, để chơi là phần thưởng của việc học chứ không thay nó.
           </p>
@@ -1223,9 +1254,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* an animal for an empty pen */}
-      <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title="Chọn vật nuôi">
+      <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "Chọn cá giống" : "Chọn vật nuôi"}>
         <ul className="space-y-2">
-          {ANIMALS.map((a) => (
+          {ANIMALS.filter((a) => !!a.water === choosingFish).map((a) => (
             <ShopRow
               key={a.id}
               emoji={a.emoji}
@@ -1429,7 +1460,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             <>
               {emptyPen < 0 && <p className="mb-2 text-sm font-semibold text-ink-soft">Hết chuồng trống: dựng thêm chuồng ở mục Đất & chuồng.</p>}
               <ul className="space-y-2">
-                {ANIMALS.map((a) => (
+                {ANIMALS.filter((a) => !a.water).map((a) => (
                   <ShopRow
                     key={a.id}
                     emoji={a.emoji}
@@ -1441,6 +1472,27 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                     disabled={coins < a.cost || emptyPen < 0}
                     {...earnFor(a.cost, emptyPen >= 0)}
                     action="Mua"
+                    onBuy={() => buyAnimal(a.id)}
+                  />
+                ))}
+              </ul>
+              <h3 className="mb-2 mt-4 font-display text-lg font-bold">🐟 Cá giống cho ao</h3>
+              {emptyPond < 0 && (
+                <p className="mb-2 text-sm font-semibold text-ink-soft">{pondCount(farm) ? "Hết ao trống: đào thêm ao ở mục Đất & chuồng." : "Chưa có ao: đào ao nuôi cá ở mục Đất & chuồng."}</p>
+              )}
+              <ul className="space-y-2">
+                {ANIMALS.filter((a) => a.water).map((a) => (
+                  <ShopRow
+                    key={a.id}
+                    emoji={a.emoji}
+                    en={a.en}
+                    vi={a.vi}
+                    detail={`Ăn ${ITEMS[a.eats].vi} · mỗi bữa cho thêm 1 ${ITEMS[a.gives].vi}`}
+                    cost={a.cost}
+                    locked={a.unlock > lp.level ? a.unlock : undefined}
+                    disabled={coins < a.cost || emptyPond < 0}
+                    {...earnFor(a.cost, emptyPond >= 0)}
+                    action="Thả"
                     onBuy={() => buyAnimal(a.id)}
                   />
                 ))}
@@ -1464,12 +1516,23 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 emoji="🏠"
                 en="barn"
                 vi="2 chuồng"
-                detail={nextPenPrice(farm) === null ? "Đã dựng hết chuồng" : `Hiện có ${farm.pens.length} chuồng`}
+                detail={nextPenPrice(farm) === null ? "Đã dựng hết chuồng" : `Hiện có ${farm.pens.length - pondCount(farm)} chuồng`}
                 cost={nextPenPrice(farm) ?? 0}
                 disabled={nextPenPrice(farm) === null || coins < (nextPenPrice(farm) ?? 0)}
                 {...earnFor(nextPenPrice(farm) ?? 0, nextPenPrice(farm) !== null)}
                 action="Dựng"
                 onBuy={buyPens}
+              />
+              <ShopRow
+                emoji="🐟"
+                en="fish pond"
+                vi="2 ao nuôi cá"
+                detail={nextPondPrice(farm) === null ? "Đã đào hết ao" : `Hiện có ${pondCount(farm)} ao · nuôi cá rô phi, cá hồi, tôm hùm`}
+                cost={nextPondPrice(farm) ?? 0}
+                disabled={nextPondPrice(farm) === null || coins < (nextPondPrice(farm) ?? 0)}
+                {...earnFor(nextPondPrice(farm) ?? 0, nextPondPrice(farm) !== null)}
+                action="Đào"
+                onBuy={buyPonds}
               />
               <ShopRow
                 emoji="🏡"

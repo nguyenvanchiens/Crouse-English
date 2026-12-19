@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
-import { canDeliver, growth, nextPenPrice, nextPlotPrice, penStage, plotStage, treeStage, type FarmState, type Look } from "@/lib/farm";
+import { canDeliver, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
 import type { Hint } from "@/lib/farm-hint";
@@ -40,6 +40,10 @@ import {
   ROOM_START,
   SCENERY,
   CRATES,
+  ICEBOX,
+  ICE_FROM,
+  pondsForSale,
+  POND,
   SHELF_ITEMS,
   WALL_SHELVES,
   SHOP,
@@ -173,13 +177,13 @@ const VILLAGER_SPEED = 46;
 /** how long a piece of work takes a villager once there, in ms */
 const WORK_MS = 1100;
 /** where a villager stands to work: at the foot of a plot, inside the front of a pen, below a tree */
-function workSpot(w: Work): { x: number; y: number } {
+function workSpot(w: Work, pens: readonly Pen[]): { x: number; y: number } {
   if (w.kind === "pick") return { x: ORCHARD_TREES[w.tree].x, y: ORCHARD_TREES[w.tree].y + 8 };
   if ("plot" in w) {
     const r = plotRect(w.plot);
     return { x: r.x + r.w / 2, y: r.y + r.h - 3 };
   }
-  const r = penRect(w.pen);
+  const r = penRect(pens, w.pen);
   return { x: r.x + r.w / 2, y: r.y + r.h - 6 };
 }
 
@@ -300,6 +304,61 @@ function drawPriceSign(ctx: CanvasRenderingContext2D, land: Land, r: { x: number
 }
 
 /** a drawn pen over its box: the fence round it, the floor on the box */
+/** a fish pond: a rim of stones round clear water, with a few lily pads at a corner */
+function drawFishPond(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, t: number, i: number) {
+  const { x, y, w, h } = r;
+  // the outline, with its corners cut round
+  fillPx(ctx, INK, x + 3, y + 2, w - 6, h - 2);
+  fillPx(ctx, INK, x + 1, y + 4, w - 2, h - 6);
+  fillPx(ctx, "#b7ae9c", x + 4, y + 3, w - 8, h - 4);
+  fillPx(ctx, "#b7ae9c", x + 2, y + 5, w - 4, h - 8);
+  // the stones of the rim, lighter on top and darker below
+  for (let k = 0; k < w - 8; k += 5) {
+    fillPx(ctx, "#d8d0bf", x + 5 + k, y + 3, 3, 1);
+    fillPx(ctx, "#8e8676", x + 4 + k, y + h - 3, 3, 1);
+  }
+  for (let k = 0; k < h - 10; k += 5) {
+    fillPx(ctx, "#8e8676", x + 2, y + 6 + k, 1, 3);
+    fillPx(ctx, "#8e8676", x + w - 3, y + 6 + k, 1, 3);
+  }
+  // the water: deeper at the edge, ripples drifting across it
+  fillPx(ctx, "#3f8fc6", x + 5, y + 6, w - 10, h - 11);
+  fillPx(ctx, "#5fb4e6", x + 6, y + 8, w - 12, h - 14);
+  for (let k = 0; k < 3; k++) {
+    const rx = x + 8 + Math.round(((t / 90 + k * 17 + i * 11) % (w - 22)));
+    fillPx(ctx, "#a9ddf7", rx, y + 11 + k * 6, 5, 1);
+  }
+  // lily pads in the far corner
+  fillPx(ctx, "#3c9a3a", x + w - 13, y + 8, 5, 3);
+  fillPx(ctx, "#5fbf4f", x + w - 12, y + 8, 3, 2);
+  fillPx(ctx, "#ff8fb1", x + w - 10, y + 8, 1, 1);
+}
+
+/** the ground staked out for fish ponds still to dig */
+function drawPondLot(ctx: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }) {
+  fillPx(ctx, "rgba(31,27,46,0.35)", r.x + 2, r.y + 3, r.w - 4, r.h - 4);
+  fillPx(ctx, "#b98f5e", r.x + 3, r.y + 4, r.w - 6, r.h - 6);
+  fillPx(ctx, "#a37a4b", r.x + 6, r.y + 8, r.w - 12, r.h - 14);
+  for (const [sx, sy] of [[r.x + 2, r.y + 2], [r.x + r.w - 4, r.y + 2], [r.x + 2, r.y + r.h - 5], [r.x + r.w - 4, r.y + r.h - 5]]) {
+    fillPx(ctx, INK, sx, sy - 3, 2, 6);
+    fillPx(ctx, "#e8d8b0", sx, sy - 3, 2, 2);
+  }
+}
+
+/** the ice box in the barn's corner, open, with ice in it (the fish stand in it) */
+function drawIceBox(ctx: CanvasRenderingContext2D) {
+  const { x, y, w, h } = ICEBOX;
+  // the box
+  fillPx(ctx, INK, x - 1, y - 1, w + 2, h + 2);
+  fillPx(ctx, "#e8f2fa", x, y, w, h);
+  fillPx(ctx, "#3e8fe0", x, y + h - 9, w, 9);
+  fillPx(ctx, "#2a6cb0", x, y + h - 2, w, 2);
+  // the ice inside
+  fillPx(ctx, "#cfe9fb", x + 2, y + 2, w - 4, h - 12);
+  for (let k = 0; k < w - 6; k += 4) fillPx(ctx, "#ffffff", x + 3 + k, y + 3 + (k % 8 ? 2 : 0), 2, 2);
+  fillPx(ctx, "#ffffff", x + 3, y + h - 7, 6, 1);
+}
+
 function penAt(img: { w: number; h: number }, r: { x: number; y: number; w: number; h: number }) {
   return { x: Math.round(r.x + r.w / 2 - img.w / 2), y: r.y + r.h + 2 - img.h };
 }
@@ -665,7 +724,7 @@ export function FarmWorld({
           for (const [k, o] of people) if (k !== i && o.task) taken.add(workKey(o.task));
           const w = hooks.plan(i, taken, { x: v.x, y: v.y });
           if (w) {
-            const way = findPath(v, workSpot(w), walls);
+            const way = findPath(v, workSpot(w, live.current.farm.pens), walls);
             if (way) {
               v.task = w;
               v.way = way;
@@ -1109,27 +1168,36 @@ export function FarmWorld({
             layers.push({ y: b.y + 9, draw: () => drawBasket(ctx, b.x, b.y, true) });
           }
         }
+        layers.push({ y: ICEBOX.y, draw: () => drawIceBox(ctx) });
         SHELF_ITEMS.forEach((id, i) => {
           const r = shelfRect(i);
           const img = art.crops[id] ?? art.icons[id];
           if (!img) return;
           const count = f.barn[id] ?? 0;
           const wall = i < 6;
-          const basket = i >= 12;
-          const base = basket ? r.y + (drawn ? 17 : 15) : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
+          const ice = i >= ICE_FROM;
+          const basket = i >= 12 && !ice;
+          const base = ice ? ICEBOX.y + 15 : basket ? r.y + (drawn ? 17 : 15) : drawn ? goodsBase(i) : wall ? r.y + r.h - 4 : r.y + r.h - 12;
           const cx = r.x + r.w / 2;
           // drawn, the places are closer together: one on a wall shelf (its tag says how many), two in a crate; a
           // basket's place holds one, in among the others
-          const most = basket ? 1 : drawn ? (wall ? 1 : 2) : 3;
+          const most = basket || ice ? 1 : drawn ? (wall ? 1 : 2) : 3;
           layers.push({
-            y: basket ? r.y + 18 : drawn && !wall ? CRATES[0].y + 10.5 : r.y + r.h,
+            y: ice ? ICEBOX.y + 1 : basket ? r.y + 18 : drawn && !wall ? CRATES[0].y + 10.5 : r.y + r.h,
             draw: () => {
               const n = Math.min(most, count);
               const shown = n <= 1 ? [0] : n === 2 ? [-4, 4] : [-6, 6, 0];
               ctx.globalAlpha = count === 0 ? 0.3 : 1;
-              for (const ox of shown) ctx.drawImage(img, Math.round(cx + ox - img.width / 2), base - img.height + (shown.length === 3 && ox === 0 ? 1 : 0));
+              // a fish stands head up in the ice, so the three fit side by side
+              if (ice) {
+                ctx.save();
+                ctx.translate(Math.round(cx - img.height / 2), base);
+                ctx.rotate(-Math.PI / 2);
+                ctx.drawImage(img, 0, 0);
+                ctx.restore();
+              } else for (const ox of shown) ctx.drawImage(img, Math.round(cx + ox - img.width / 2), base - img.height + (shown.length === 3 && ox === 0 ? 1 : 0));
               ctx.globalAlpha = 1;
-              drawCount(ctx, cx, basket ? base + 7 : drawn ? base + (wall ? 7 : 5) : wall ? base + 5 : base + 4, count);
+              drawCount(ctx, cx, ice ? ICEBOX.y + ICEBOX.h - 4 : basket ? base + 7 : drawn ? base + (wall ? 7 : 5) : wall ? base + 5 : base + 4, count);
             },
           });
         });
@@ -1180,6 +1248,13 @@ export function FarmWorld({
       } else {
         if (forSale) drawForSale(ctx, forSale, nextPlotPrice(f)!);
         if (morePens) drawForSale(ctx, morePens, nextPenPrice(f)!);
+      }
+      // the ground staked out for the next fish ponds, with its price
+      const morePonds = pondsForSale(f);
+      if (morePonds) {
+        for (const r of lots(morePonds, POND.w, POND.h, POND.gap)) drawPondLot(ctx, r);
+        if (land) drawPriceSign(ctx, land, morePonds, nextPondPrice(f)!);
+        else drawForSale(ctx, morePonds, nextPondPrice(f)!);
       }
       // the next house lot in each row, staked out with its price
       for (const next of [nextHouse(f, "street"), nextHouse(f, "orchard")]) {
@@ -1248,7 +1323,48 @@ export function FarmWorld({
 
       // ---- pens and animals, pottering about their pens
       f.pens.forEach((pen, i) => {
-        const r = penRect(i);
+        const r = penRect(f.pens, i);
+        if (pen.water) {
+          drawFishPond(ctx, r, t, i);
+          if (!pen.animal) {
+            fillPx(ctx, "rgba(255,255,255,0.45)", r.x + r.w / 2 - 1, r.y + 11, 2, 10);
+            fillPx(ctx, "rgba(255,255,255,0.45)", r.x + r.w / 2 - 5, r.y + 15, 10, 2);
+            return;
+          }
+          const a = animalById(pen.animal)!;
+          const stage = penStage(pen, clock);
+          const img = art.crops[a.gives];
+          if (img) {
+            // two of them, swimming to and fro; hungry, they crowd the near edge with their mouths up
+            const span = Math.max(0, (r.w - 16 - img.width) / 2);
+            for (let k = 0; k < 2; k++) {
+              const phase = t / 1700 + i * 1.7 + k * 3.1;
+              const hungry = stage === "hungry";
+              const fx = hungry ? r.x + 8 + k * 14 + Math.round(Math.sin(t / 300 + k) * 1) : Math.round(r.x + r.w / 2 - img.width / 2 + Math.sin(phase) * span);
+              const fy = hungry ? r.y + r.h - 13 - img.height + 4 : Math.round(r.y + 10 + k * 7 + Math.sin(phase * 2.3));
+              const right = hungry ? k === 0 : Math.cos(phase) > 0;
+              ctx.globalAlpha = 0.9;
+              if (right) ctx.drawImage(img, fx, fy);
+              else {
+                ctx.save();
+                ctx.translate(fx + img.width, fy);
+                ctx.scale(-1, 1);
+                ctx.drawImage(img, 0, 0);
+                ctx.restore();
+              }
+              ctx.globalAlpha = 1;
+            }
+          }
+          if (stage === "hungry") drawBubble(ctx, Math.round(r.x + r.w / 2), Math.round(r.y + 4 + bob), art.crops[a.eats] ?? art.icons[a.eats]);
+          if (stage === "ready") drawBubble(ctx, Math.round(r.x + r.w / 2), Math.round(r.y + 4 + bob), art.crops[a.gives]);
+          if (stage === "producing") {
+            const left = (pen.readyAt! - clock) / (a.produceMinutes * 60_000);
+            fillPx(ctx, INK, r.x + 6, r.y - 2, r.w - 12, 4);
+            fillPx(ctx, "#ffffff", r.x + 7, r.y - 1, r.w - 14, 2);
+            fillPx(ctx, "#3e8fe0", r.x + 7, r.y - 1, Math.round((r.w - 14) * (1 - left)), 2);
+          }
+          return;
+        }
         if (land) {
           const fence = land.pen[0];
           const at = penAt(fence, r);
@@ -1542,7 +1658,8 @@ export function FarmWorld({
       }
       const tm = tapMark.current;
       if (tm && t - tm.t < 600 && goal.current) {
-        const k = (t - tm.t) / 600;
+        // (a tap can come in after the frame began: its ring starts at its smallest)
+        const k = Math.max(0, (t - tm.t) / 600);
         ctx.strokeStyle = "#ffffff";
         ctx.globalAlpha = 1 - k;
         ctx.beginPath();

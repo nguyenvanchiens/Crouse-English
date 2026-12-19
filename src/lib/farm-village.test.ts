@@ -184,6 +184,19 @@ describe("a villager's work", () => {
     expect(canWork(f, w, T, 10)).toBe(false);
   });
 
+  it("stocks an empty fish pond with fish, never a pen with them", () => {
+    let f = atLevel(7);
+    f = f.plots.reduce((g, _, i) => plant(g, i, "wheat", T), f);
+    f = { ...f, pens: [{ animal: "cow", readyAt: T + 99 * MIN }, { animal: "cow", readyAt: T + 99 * MIN }, { animal: null, readyAt: null, water: true }, { animal: null, readyAt: null, water: true }] };
+    const asked = new Set(f.plots.map((_, i) => `plot:${i}`));
+    const w = nextWork(f, "auto", T, { taken: asked, coins: 999 })!;
+    expect(w).toMatchObject({ kind: "buy" });
+    expect(f.pens[(w as { pen: number }).pen].water).toBe(true);
+    expect(animalById((w as { animal: string }).animal)!.water).toBe(true);
+    expect(animalToBuy(f, 999, true)).toBe("lobster");
+    expect(animalToBuy(f, 999)).not.toBe("lobster");
+  });
+
   it("says when there is no money even for the cheapest seed, while someone is at work", () => {
     let f = plant(atLevel(3), 0, "tomato", T);
     f = harvest(f, 0, T + 61 * MIN)!.farm;

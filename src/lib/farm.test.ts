@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PEN_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
+import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PEN_PRICES, POND_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
 import {
   addDecor,
   addPens,
   addPlots,
+  addPonds,
+  canBuyAnimal,
   canDeliver,
   canFeed,
   canPlant,
@@ -19,6 +21,8 @@ import {
   makeOrder,
   nextPenPrice,
   nextPlotPrice,
+  nextPondPrice,
+  pondCount,
   orderText,
   orderableItems,
   parseFarm,
@@ -226,5 +230,62 @@ describe("the market stall", () => {
     expect(sellGoods(f, "milk", 1)).toBeNull();
     expect(sellGoods(f, "wheat", 0)).toBeNull();
     expect(sellGoods(f, "nope", 1)).toBeNull();
+  });
+});
+
+describe("fish ponds", () => {
+  const at = (level: number) => ({ ...emptyFarm(), xp: LEVEL_XP[level - 1] });
+
+  it("digs ponds two at a time at rising prices, apart from the pens", () => {
+    let f = at(7);
+    expect(pondCount(f)).toBe(0);
+    expect(nextPondPrice(f)).toBe(POND_PRICES[0]);
+    for (let i = 0; i < POND_PRICES.length; i++) f = addPonds(f);
+    expect(pondCount(f)).toBe(POND_PRICES.length * 2);
+    expect(nextPondPrice(f)).toBeNull();
+    // the pens on land are counted on their own
+    expect(nextPenPrice(f)).toBe(PEN_PRICES[0]);
+    expect(addPens(f).pens.filter((p) => !p.water)).toHaveLength(START_PENS + 2);
+  });
+
+  it("keeps fish in the ponds and the other animals out of them", () => {
+    const f = addPonds(at(7));
+    const pond = f.pens.findIndex((p) => p.water);
+    expect(canBuyAnimal(f, pond, "tilapia")).toBe(true);
+    expect(canBuyAnimal(f, pond, "cow")).toBe(false);
+    expect(canBuyAnimal(f, 0, "tilapia")).toBe(false);
+    expect(canBuyAnimal(at(2), 0, "tilapia")).toBe(false);
+  });
+
+  it("feeds a fish from the field and nets one more of it, which an order can ask for", () => {
+    let f = addPonds(at(7));
+    const pond = f.pens.findIndex((p) => p.water);
+    f = { ...placeAnimal(f, pond, "tilapia"), barn: { wheat: 1 } };
+    expect(f.pens[pond].water).toBe(true);
+    expect(canFeed(f, pond, T)).toBe(true);
+    f = feed(f, pond, T);
+    expect(f.barn.wheat).toBe(0);
+    const r = collect(f, pond, T + 31 * MIN)!;
+    expect(r.item).toBe("tilapia");
+    expect(r.farm.barn.tilapia).toBe(1);
+    expect(r.farm.pens[pond]).toMatchObject({ animal: "tilapia", water: true, readyAt: null });
+    expect(orderableItems(r.farm)).toContain("tilapia");
+    // most fish say the same for one and for many
+    expect(ITEMS.salmon.plural).toBe("salmon");
+    expect(ITEMS.lobster.plural).toBe("lobsters");
+  });
+
+  it("keeps the ponds and their fish through saving, and drops a fish found in a pen", () => {
+    let f = addPonds(addPens(at(7)));
+    const pond = f.pens.findIndex((p) => p.water);
+    f = placeAnimal(f, pond, "salmon");
+    const back = parseFarm(JSON.stringify(f));
+    expect(pondCount(back)).toBe(2);
+    expect(back.pens.find((p) => p.water && p.animal)?.animal).toBe("salmon");
+    const odd = { ...f, pens: [{ animal: "salmon", readyAt: null }, ...f.pens.slice(1)] };
+    expect(parseFarm(JSON.stringify(odd)).pens[0].animal).toBeNull();
+    // an odd pond left over is dropped (ponds come in pairs)
+    const three = { ...f, pens: [...f.pens, { animal: null, readyAt: null, water: true }] };
+    expect(pondCount(parseFarm(JSON.stringify(three)))).toBe(2);
   });
 });
