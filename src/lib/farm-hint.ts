@@ -27,6 +27,8 @@ export function nextStep(f: FarmState, now: number, coins: number): Hint | null 
   const level = levelOf(f.xp);
   const cheapest = Math.min(...CROPS.filter((c) => c.unlock <= level).map((c) => c.seedCost));
   const empty = f.plots.findIndex((p) => !p.crop);
+  // no coins for seeds, and goods in the barn: the stall buys them
+  if (empty >= 0 && coins < cheapest && Object.values(f.barn).some((n) => n > 0)) return { target: { kind: "shop", i: 0 }, say: "Hết xu mua hạt: mang nông sản ra sạp chợ bán" };
   if (empty >= 0 && coins >= cheapest) return { target: { kind: "plot", i: empty }, say: "Ô đất đang trống: tới gieo hạt" };
   const pen = f.pens.findIndex((p) => !p.animal);
   const animal = ANIMALS.filter((a) => a.unlock <= level).sort((a, b) => a.cost - b.cost)[0];

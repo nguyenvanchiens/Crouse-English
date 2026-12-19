@@ -21,8 +21,8 @@ export const POINTS = {
   vocabDailyCap: 20,
   /** points a day from the games (/tro-choi), so play tops up study instead of replacing it */
   gameDailyCap: 40,
-  /** points a day from the farm's orders (/tro-choi/nong-trai), for the same reason */
-  farmDailyCap: 40,
+  /** points a day from the farm (/tro-choi/nong-trai: its orders and what is sold at its stall), for the same reason */
+  farmDailyCap: 60,
   /** points a day from the coins picked up in the Monster Wood, kept apart so fighting never eats into the rest */
   woodDailyCap: 30,
   /** first placement test */
@@ -111,12 +111,12 @@ export function spend(p: PointsState, amount: number, reason: string, now: Date)
   return { ...p, spent: p.spent + n, log: mergeLog(p, -n, reason, now) };
 }
 
-/** A farm order's pay as points, up to POINTS.farmDailyCap a day; returns the points actually paid too. */
-export function awardFarm(p: PointsState, amount: number, today: string, now: Date): { points: PointsState; paid: number } {
+/** A farm order's pay (or a sale's) as points, up to POINTS.farmDailyCap a day; returns the points actually paid too. */
+export function awardFarm(p: PointsState, amount: number, today: string, now: Date, reason = "Giao đơn hàng ở nông trại"): { points: PointsState; paid: number } {
   const n = p.farmToday.day === today ? p.farmToday.n : 0;
   const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.farmDailyCap - n));
   if (paid === 0) return { points: p, paid };
-  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Giao đơn hàng ở nông trại", now), farmToday: { day: today, n: n + paid } }, paid };
+  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, reason, now), farmToday: { day: today, n: n + paid } }, paid };
 }
 
 /** Coins brought back from the Monster Wood as points, up to POINTS.woodDailyCap a day; returns those paid too. */

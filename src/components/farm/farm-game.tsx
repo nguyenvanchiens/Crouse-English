@@ -23,6 +23,7 @@ import {
   JOB_LINES,
   NUMBERS_EN,
   PICKER_LINES,
+  sellPrice,
   TREE_COUNT,
   VILLAGERS,
   VILLAGER_ASK,
@@ -75,6 +76,8 @@ import {
   penStage,
   pickTree,
   placeAnimal,
+  sellGoods,
+  wantedGoods,
   plant,
   plotStage,
   refreshOrders,
@@ -107,6 +110,7 @@ import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./farm-world";
 import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
+import { SellPanel } from "./farm-sell";
 
 export interface QuizWord { w: string; m: string }
 
@@ -131,7 +135,7 @@ const LOOK_PARTS: [keyof Look, string][] = [
   ["shirt", "Áo"],
   ["pants", "Quần"],
 ];
-type ShopTab = "animals" | "land" | "decor";
+type ShopTab = "sell" | "animals" | "land" | "decor";
 interface Quiz { word: QuizWord; options: string[]; picked: string | null }
 
 /** what a farm level opens, for the level-up message */
@@ -483,6 +487,25 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setDialog(null);
   };
 
+  /** the market stall: the shop, open on selling */
+  const openStall = () => {
+    setTab("sell");
+    setDialog({ kind: "shop" });
+  };
+  /** sells goods at the stall, no more than today's farm pay still allows, and says what went in English */
+  const sellItem = (item: string, n: number) => {
+    const room = POINTS.farmDailyCap - farmToday;
+    if (room <= 0) return;
+    const q = Math.min(n, Math.max(1, Math.floor(room / sellPrice(item))));
+    const r = sellGoods(farm, item, q);
+    if (!r) return;
+    change(() => r.farm);
+    const paid = progress.farmEarn(r.coins, "Bán nông sản ở nông trại");
+    fx({ kind: "deliver", at: { kind: "shop", i: 0 }, amount: paid || undefined, icon: "coin" }, "coin");
+    speak(`${NUMBERS_EN[r.qty] ?? r.qty} ${r.qty === 1 ? ITEMS[item].en : ITEMS[item].plural}`);
+    toast(`🏪 Đã bán ${r.qty} ${ITEMS[item].vi}: +${paid} xu`);
+  };
+
   /** hands an order over; a fitting reply to its customer adds a little XP */
   const sendOrder = (slot: number, talked = false) => {
     if (!canDeliver(farm, slot)) return;
@@ -783,7 +806,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
     else if (t.kind === "pen") tapPen(t.i);
-    else if (t.kind === "shop") setDialog({ kind: "shop" });
+    else if (t.kind === "shop") openStall();
     else if (t.kind === "home") setDialog({ kind: "look" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "npc") startTalk(t.i);
@@ -884,7 +907,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const what = h.row === "orchard" ? `nhà vườn: ${VILLAGERS[h.i].name} sẽ dọn đến hái quả` : `nhà dân: ${VILLAGERS[h.i].name} sẽ dọn đến giúp việc`;
       return { title: `🪧 Đất xây ${what} · ${h.price} xu${why}`, action: "Xem nhà" };
     }
-    if (t.kind === "shop") return { title: "🏪 Cửa hàng", action: "Mở cửa hàng" };
+    if (t.kind === "shop") return { title: "🏪 Sạp chợ: bán nông sản, mua vật nuôi, đất và đồ trang trí", action: "Vào sạp" };
     if (t.kind === "gate") return { title: "⚔️ Lối vào Rừng Quái Vật: đánh quái bằng kỹ năng, nhặt xu", action: "Vào rừng" };
     if (t.kind === "lake") {
       const p = trip?.phase;
@@ -1013,7 +1036,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                     (liveAsks.length > 0 || seedBroke) && (
                       <div className="flex flex-col items-center gap-2">
                         {liveAsks.length > 0 && <AskChip who={liveAsks[0].who} count={liveAsks.length} onAnswer={answerAsk} />}
-                        {seedBroke && <SeedMoneyChip onEarn={() => openEarn()} />}
+                        {seedBroke && <SeedMoneyChip onEarn={() => openEarn()} onSell={Object.values(farm.barn).some((n) => n > 0) ? openStall : undefined} />}
                       </div>
                     )
                   )
@@ -1144,8 +1167,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <p><strong>Trồng trọt:</strong> bấm ô đất để gieo hạt, cây lớn theo thời gian thật. Bấm 💧 và chọn đúng nghĩa của từ để cây chín sớm hơn.</p>
           <p><strong>Chăn nuôi:</strong> mua vật nuôi, cho ăn bằng nông sản (gà ăn lúa mì, cừu ăn cà rốt, bò ăn ngô, ong ăn hướng dương), rồi thu sản phẩm.</p>
           <p>
-            <strong>Đơn hàng:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại,
-            để nông trại là phần thưởng thêm chứ không thay việc học.
+            <strong>Đơn hàng và sạp chợ:</strong> đọc đơn tiếng Anh (bấm loa để nghe), giao đủ hàng để nhận xu và XP. Hàng nào không có khách đặt thì mang ra sạp chợ bán
+            với nửa giá trị. Mỗi ngày nhận tối đa {POINTS.farmDailyCap} xu từ nông trại (đơn hàng và bán hàng cộng chung), để nông trại là phần thưởng thêm chứ không thay việc học.
           </p>
           <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
           <p><strong>Câu cá:</strong> ra cầu gỗ ở hồ phía dưới bản đồ, nghe một từ tiếng Anh rồi chọn đúng chữ để kéo cá lên. Có 10 loài để sưu tầm, mỗi loài là một từ mới trong sổ tay.</p>
@@ -1367,6 +1390,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         <div role="tablist" aria-label="Loại hàng" className="mt-3 flex flex-wrap gap-2">
           {(
             [
+              ["sell", "Bán nông sản"],
               ["animals", "Vật nuôi"],
               ["land", "Đất & chuồng"],
               ["decor", "Trang trí"],
@@ -1385,6 +1409,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           ))}
         </div>
         <div role="tabpanel" className="mt-4">
+          {tab === "sell" && <SellPanel barn={farm.barn} wanted={wantedGoods(farm)} room={POINTS.farmDailyCap - farmToday} cap={POINTS.farmDailyCap} onSell={sellItem} />}
           {tab === "animals" && (
             <>
               {emptyPen < 0 && <p className="mb-2 text-sm font-semibold text-ink-soft">Hết chuồng trống: dựng thêm chuồng ở mục Đất & chuồng.</p>}

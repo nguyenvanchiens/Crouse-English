@@ -28,6 +28,7 @@ import {
   STREET_HOUSES,
   TREE_COUNT,
   fruitOfTree,
+  sellPrice,
   type VillagerJob,
   LOOK_OPTIONS,
   QUEST_TEXT,
@@ -281,6 +282,23 @@ export function pickTree(f: FarmState, i: number, now: number): { farm: FarmStat
     qty: fruit.yield,
     xp: fruit.xp,
   };
+}
+
+/* ---- the market stall */
+
+/** how many of each good the open orders ask for */
+export function wantedGoods(f: FarmState): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const s of f.slots) for (const l of s.order?.lines ?? []) out[l.item] = (out[l.item] ?? 0) + l.qty;
+  return out;
+}
+
+/** sells up to n of a good from the barn at the stall: the farm after it, the coins it pays and how many went */
+export function sellGoods(f: FarmState, item: string, n: number): { farm: FarmState; coins: number; qty: number } | null {
+  const have = f.barn[item] ?? 0;
+  const qty = Math.min(have, Math.floor(n));
+  if (!ITEMS[item] || qty <= 0) return null;
+  return { farm: { ...f, barn: { ...f.barn, [item]: have - qty } }, coins: qty * sellPrice(item), qty };
 }
 
 /* ---- land, pens and decorations */

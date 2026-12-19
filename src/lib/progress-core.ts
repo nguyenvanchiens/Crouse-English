@@ -427,8 +427,8 @@ export function applyFarmSpend(state: ProgressState, amount: number, now: Date):
 }
 
 /** A delivered farm order's pay, capped a day; returns the points actually paid. */
-export function applyFarmEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
-  const { points, paid } = awardFarm(state.points, amount, todayKey(now), now);
+export function applyFarmEarn(state: ProgressState, amount: number, now: Date, reason?: string): { state: ProgressState; paid: number } {
+  const { points, paid } = awardFarm(state.points, amount, todayKey(now), now, reason);
   return { state: paid ? { ...state, points } : state, paid };
 }
 

@@ -128,9 +128,9 @@ export const progress = {
     write(next);
     return true;
   },
-  /** Pays a farm order; returns the points paid after the daily cap. */
-  farmEarn(amount: number): number {
-    const { state, paid } = applyFarmEarn(read(), amount, new Date());
+  /** Pays a farm order (or a sale at its stall); returns the points paid after the daily cap. */
+  farmEarn(amount: number, reason?: string): number {
+    const { state, paid } = applyFarmEarn(read(), amount, new Date(), reason);
     if (paid) write(state);
     return paid;
   },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEVEL_XP, ORDER_SLOTS, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById } from "@/content/farm";
+import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
 import {
   addDecor,
   addPens,
@@ -27,6 +27,7 @@ import {
   plant,
   plotStage,
   refreshOrders,
+  sellGoods,
   water,
   waterMissed,
   type FarmState,
@@ -198,5 +199,29 @@ describe("farm points", () => {
     expect(second.paid).toBe(10);
     expect(awardFarm(second.points, 5, day, now).paid).toBe(0);
     expect(awardFarm(second.points, 5, "2026-12-18", now).paid).toBe(5);
+  });
+  it("logs a sale under its own reason", () => {
+    expect(awardFarm(emptyPoints(), 6, "2026-12-17", now, "Bán nông sản ở nông trại").points.log[0].reason).toBe("Bán nông sản ở nông trại");
+  });
+});
+
+describe("the market stall", () => {
+  it("pays half a good's value, at least a coin, and less than an order would", () => {
+    for (const it of Object.values(ITEMS)) {
+      expect(sellPrice(it.id)).toBe(Math.max(1, Math.ceil(it.value / 2)));
+      if (it.value > 1) expect(sellPrice(it.id)).toBeLessThan(it.value * ORDER_BONUS);
+    }
+  });
+  it("sells from the barn, no more than it holds", () => {
+    const f = { ...emptyFarm(), barn: { wheat: 3, egg: 1 } };
+    const r = sellGoods(f, "wheat", 5)!;
+    expect(r.qty).toBe(3);
+    expect(r.coins).toBe(3 * sellPrice("wheat"));
+    expect(r.farm.barn.wheat).toBe(0);
+    expect(r.farm.barn.egg).toBe(1);
+    expect(f.barn.wheat).toBe(3);
+    expect(sellGoods(f, "milk", 1)).toBeNull();
+    expect(sellGoods(f, "wheat", 0)).toBeNull();
+    expect(sellGoods(f, "nope", 1)).toBeNull();
   });
 });

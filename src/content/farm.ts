@@ -155,6 +155,9 @@ export const ORDER_SLOTS = 3;
 export const ORDER_WAIT_MINUTES = 10;
 /** an order pays its goods' value times this, so filling orders pays a little more than the seeds cost */
 export const ORDER_BONUS = 1.15;
+/** what the market stall pays for one of a good, against its value: half (an order pays more, and XP too) */
+export const SELL_SHARE = 0.5;
+export const sellPrice = (item: string) => Math.max(1, Math.ceil((ITEMS[item]?.value ?? 0) * SELL_SHARE));
 /** a watered crop is ready this much sooner (share of its whole growing time) */
 export const WATER_SPEEDUP = 0.4;
 /** the welcome gift on the first visit */
