@@ -109,8 +109,8 @@ export const GROUND = { burn: 7, slide: 0.45 };
 
 export type SkillId =
   | "dash"
-  | "slashwave" | "whirlwind" | "guard" | "swordrain"
-  | "axethrow" | "quake" | "berserk" | "titanchop"
+  | "slashwave" | "whirlwind" | "flyswords" | "swordrain"
+  | "axethrow" | "quake" | "fireaxes" | "titanchop"
   | "thrust" | "charge" | "dragon" | "dragonfury"
   | "multishot" | "arrowrain" | "icearrow" | "phoenix"
   | "fireball" | "frost" | "meteor" | "storm";
@@ -135,13 +135,13 @@ export const SKILLS: Skill[] = [
   { id: "dash", vi: "Lướt", en: "Dash", mp: 0, cd: 1.2, emoji: "💨", say: "Lướt nhanh và né mọi đòn trong chốc lát" },
   // the sword: quick and sure
   { id: "slashwave", vi: "Sóng kiếm", en: "Slash Wave", mp: 8, cd: 1.2, emoji: "🌙", say: "Chém ra một làn sóng kiếm bay xuyên qua quái" },
-  { id: "whirlwind", vi: "Lốc kiếm", en: "Whirlwind", mp: 16, cd: 5, emoji: "🌀", say: "Xoay tròn, chém mọi con quái quanh mình" },
-  { id: "guard", vi: "Khiên thép", en: "Iron Guard", mp: 12, cd: 8, emoji: "🛡️", say: "Giơ khiên: đẩy quái ra và chỉ chịu một phần tư sát thương trong chốc lát" },
+  { id: "whirlwind", vi: "Lốc kiếm", en: "Whirlwind", mp: 16, cd: 5, emoji: "🌀", say: "Tung một cơn lốc lưỡi kiếm bay về phía trước, cuốn và chém quái trên đường" },
+  { id: "flyswords", vi: "Phi kiếm", en: "Flying Swords", mp: 14, cd: 5, emoji: "🗡️", say: "Những thanh kiếm ánh sáng bay ra, mỗi thanh tự tìm một con quái" },
   { id: "swordrain", vi: "Mưa kiếm", en: "Sword Rain", mp: 0, cd: 0, emoji: "⚔️", say: "Tuyệt chiêu: kiếm khổng lồ rơi xuống những con quái gần nhất", ult: true },
   // the axe: heavy and wild
   { id: "axethrow", vi: "Phi rìu", en: "Axe Throw", mp: 8, cd: 1.5, emoji: "🪓", say: "Ném rìu xoay bay ra rồi quay về, chém cả hai lượt" },
-  { id: "quake", vi: "Động đất", en: "Earthquake", mp: 16, cd: 6, emoji: "💥", say: "Dậm đất: quái quanh mình bị thương và choáng" },
-  { id: "berserk", vi: "Cuồng nộ", en: "Berserk", mp: 14, cd: 10, emoji: "😡", say: "Nổi giận vài giây: đánh nhanh hơn, mạnh hơn và hút máu" },
+  { id: "quake", vi: "Địa chấn", en: "Earth Spikes", mp: 16, cd: 6, emoji: "🪨", say: "Gai đá trồi lên thành một đường dài về phía quái, làm chúng choáng" },
+  { id: "fireaxes", vi: "Rìu lửa", en: "Fire Axes", mp: 16, cd: 5, emoji: "🔥", say: "Ném ba chiếc rìu lửa xoay hình quạt, xuyên qua quái rồi nổ tung", element: "fire" },
   { id: "titanchop", vi: "Rìu khổng lồ", en: "Titan Chop", mp: 0, cd: 0, emoji: "🌟", say: "Tuyệt chiêu: một chiếc rìu vàng khổng lồ bổ xuống cả một đường dài", ult: true },
   // the spear: reach and the dragon
   { id: "thrust", vi: "Đâm xuyên", en: "Piercing Thrust", mp: 7, cd: 1, emoji: "📍", say: "Đâm một nhát dài xuyên qua hàng quái" },
@@ -155,14 +155,14 @@ export const SKILLS: Skill[] = [
   { id: "phoenix", vi: "Tên phượng hoàng", en: "Phoenix Arrow", mp: 0, cd: 0, emoji: "🦅", say: "Tuyệt chiêu: mũi tên lửa hình phượng hoàng bay xuyên cả bãi", ult: true, element: "fire" },
   // the staff: magic
   { id: "fireball", vi: "Cầu lửa", en: "Fireball", mp: 10, cd: 1.2, emoji: "🔥", say: "Ném cầu lửa vào con quái gần nhất, nổ lan", element: "fire" },
-  { id: "frost", vi: "Băng giá", en: "Frost", mp: 14, cd: 4.5, emoji: "❄️", say: "Làm chậm và đóng băng quái xung quanh", element: "frost" },
+  { id: "frost", vi: "Bão tuyết", en: "Blizzard", mp: 16, cd: 5, emoji: "❄️", say: "Gọi bão tuyết trút băng nhọn xuống chỗ quái: làm chậm, rồi đóng băng", element: "frost" },
   { id: "meteor", vi: "Thiên thạch", en: "Meteor", mp: 22, cd: 7, emoji: "☄️", say: "Gọi thiên thạch rơi xuống, nổ một vùng rộng", element: "fire" },
   { id: "storm", vi: "Sấm sét", en: "Storm", mp: 0, cd: 0, emoji: "⚡", say: "Tuyệt chiêu: sét đánh mọi con quái", ult: true },
 ];
 /** each weapon's four skills, on keys 1 to 4 (the fourth its finishing move); the dash is everyone's, on Space */
 export const KITS: Record<WeaponId, [SkillId, SkillId, SkillId, SkillId]> = {
-  sword: ["slashwave", "whirlwind", "guard", "swordrain"],
-  axe: ["axethrow", "quake", "berserk", "titanchop"],
+  sword: ["slashwave", "whirlwind", "flyswords", "swordrain"],
+  axe: ["axethrow", "quake", "fireaxes", "titanchop"],
   spear: ["thrust", "charge", "dragon", "dragonfury"],
   bow: ["multishot", "arrowrain", "icearrow", "phoenix"],
   staff: ["fireball", "frost", "meteor", "storm"],
@@ -321,16 +321,22 @@ export const POTION_MAX = 5;
 export const TIER_ART = [1, 1.5, 2.2] as const;
 /** each skill's numbers: damage, reach, and how long or how many times */
 export const ART = {
-  spin: { dmg: 16, every: 0.14, r: 36, grow: 6, time: [0.7, 0.8, 1] },
-  quake: { dmg: 55, r: 56, grow: 10, stun: 1.3 },
+  /** the whirlwind thrown forward: cutting all in it every so often, drawing them in */
+  tornado: { dmg: 14, every: 0.15, r: 24, grow: 4, speed: 105, life: 1.5, pull: 40 },
+  /** the flying swords: how many (more at each tier), each seeking its own monster */
+  fly: { dmg: 42, n: 4, speed: 270, turn: 9, life: 1.6, r: 6, wait: 0.18 },
+  /** the earth spikes: rising one after another along a line */
+  spikes: { dmg: 45, n: 6, step: 20, from: 18, r: 16, wait: 0.12, gap: 0.06, stun: 1, aim: 170 },
+  /** the fire axes: three in a fan, through everyone, bursting at the end */
+  fireaxe: { dmg: 30, n: 3, fan: 0.32, speed: 215, life: 0.75, r: 8, blast: 26 },
+  /** the blizzard: ice falling on a ring, slowing, then freezing at its last fall */
+  blizzard: { dmg: 12, r: 44, grow: 6, wait: 0.25, every: 0.25, falls: 6, freeze: 1, aim: 200 },
   charge: { dmg: 60, speed: 330, time: 0.26, reach: 14, aim: 170 },
   rain: { dmg: 14, every: 0.2, r: 32, grow: 5, volleys: [5, 6, 7], wait: 0.3, aim: 220 },
   meteor: { dmg: 95, r: 46, grow: 8, wait: 0.75, aim: 200 },
   wave: { dmg: 30, speed: 220, life: 0.75, r: 9 },
-  guard: { time: 2.5, grow: 0.5, take: 0.25, push: 160, r: 42, dmg: 10 },
   swords: { dmg: 100, r: 16, max: 10, wait: 0.25, gap: 0.08 },
   axe: { dmg: 26, speed: 230, out: 0.5, r: 7 },
-  rage: { time: 5, every: 0.55, dmg: 1.35, steal: 0.12, speed: 1.15 },
   chop: { dmg: 150, len: 150, r: 22, wait: 0.45, stun: 1.2, aim: 170 },
   thrust: { dmg: 38, len: 72, r: 12, push: 60 },
   fury: { dragons: 8 },

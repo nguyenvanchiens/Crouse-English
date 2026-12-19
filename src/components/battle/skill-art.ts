@@ -22,19 +22,18 @@ export interface SkillSprites {
 let sprites: SkillSprites = {};
 
 /**
- * The other drawn effects, each at its own point: the ground cracking (the quake, where a giant sword or axe comes
- * down), the iron guard's bubble, the rage's ring of fire and its flames, the meteor (on its rock), the arrow of the
- * arrow rain (on its tip), the spear's beam (from its end), the charge's gust, the flash of a blow, a puff of dust.
+ * The other drawn effects, each at its own point: the ground cracking (where a giant sword or axe comes down, under the
+ * earth spikes), a ring of fire, the meteor (on its rock), the arrow of the arrow rain and the blizzard's icicle (on
+ * their tips), the spear's beam (from its end), the charge's gust, the flash of a blow, a puff of dust, each weapon's
+ * magic circle, a shockwave, the thrown whirlwind and the earth spikes (on the ground), a burning axe.
  */
 const POINTS = {
   crack: [0.5, 0.5],
-  shield: [0.5, 0.5],
   flamering: [0.5, 0.5],
   meteor: [0.2, 0.8],
   arrowdown: [0.68, 1],
   beam: [0, 0.5],
   gust: [0.4, 0.5],
-  rage: [0.5, 0.95],
   star: [0.5, 0.5],
   dust: [0.5, 0.5],
   "circle-sword": [0.5, 0.5],
@@ -43,6 +42,10 @@ const POINTS = {
   "circle-wind": [0.5, 0.5],
   "circle-arcane": [0.5, 0.5],
   shock: [0.5, 0.5],
+  tornado: [0.5, 0.95],
+  spikes: [0.5, 0.95],
+  fireaxe: [0.5, 0.5],
+  icicle: [0.12, 0.97],
 } as const;
 export type SkillFx = keyof typeof POINTS;
 const more: Partial<Record<SkillFx, Sprite>> = {};
@@ -304,4 +307,113 @@ export function drawGhostAxe(ctx: CanvasRenderingContext2D, len: number, r: numb
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.restore();
+}
+
+/** the sword's whirlwind thrown forward: a tornado of blades on the ground, swaying, throwing off wind */
+export function drawTornado(ctx: CanvasRenderingContext2D, sh: Shot, t: number, spark: Spark) {
+  const k = 1 + (sh.r - 24) / 30;
+  ctx.fillStyle = "rgba(20,30,60,0.22)";
+  ctx.beginPath();
+  ctx.ellipse(sh.x, sh.y + 2, 15 * k, 5 * k, 0, 0, Math.PI * 2);
+  ctx.fill();
+  glow(ctx, sh.x, sh.y - 16 * k, 30 * k, [140, 200, 255], 0.45);
+  const sway = Math.sin(t / 70) * 1.5;
+  if (!putSkill(ctx, "tornado", sh.x + sway, sh.y + 3, 38 * k, 0, 1, Math.floor(t / 90) % 2 === 1)) {
+    ctx.strokeStyle = "rgba(220,240,255,0.85)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const w = (6 + i * 3.5) * k;
+      ctx.beginPath();
+      ctx.ellipse(sh.x + sway * (i / 4), sh.y - i * 7 * k, w, w * 0.35, 0, t / 60 + i, t / 60 + i + 4.5);
+      ctx.stroke();
+    }
+  }
+  for (let i = 0; i < 2; i++) {
+    const a = t / 70 + Math.random() * 6.28;
+    const h = Math.random() * 34 * k;
+    spark(sh.x + Math.cos(a) * (6 + h * 0.4), sh.y - h, Math.random() > 0.5 ? "#ffffff" : "#bfe6ff", -Math.sin(a) * 60, -20);
+  }
+}
+
+/** a sword of light: rising point up, then flying point first after its monster, ghosts of it behind */
+export function drawFlySword(ctx: CanvasRenderingContext2D, sh: Shot, t: number, spark: Spark) {
+  const rising = (sh.tick ?? 0) > 0;
+  const ang = rising ? -Math.PI / 2 : Math.atan2(sh.vy, sh.vx);
+  glow(ctx, sh.x - Math.cos(ang) * 10, sh.y - Math.sin(ang) * 10, 18, [120, 190, 255], 0.65);
+  if (!sprites.sword) {
+    ctx.strokeStyle = "#e6f2ff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(sh.x, sh.y);
+    ctx.lineTo(sh.x - Math.cos(ang) * 18, sh.y - Math.sin(ang) * 18);
+    ctx.stroke();
+    return;
+  }
+  if (!rising) {
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let k = 3; k >= 1; k--) {
+      ctx.globalAlpha = 0.22 / k;
+      put(ctx, sprites.sword, sh.x - (sh.vx / 270) * k * 7, sh.y - (sh.vy / 270) * k * 7, 9, ang - Math.PI / 2);
+    }
+    ctx.restore();
+    spark(sh.x - Math.cos(ang) * 14, sh.y - Math.sin(ang) * 14, Math.random() > 0.5 ? "#dff3ff" : "#8fd3ff", -sh.vx * 0.05, -sh.vy * 0.05);
+  }
+  put(ctx, sprites.sword, sh.x, sh.y + (rising ? Math.sin(t / 60) : 0), 9, ang - Math.PI / 2);
+}
+
+/** a burning axe, spinning as it flies, throwing off fire */
+export function drawFireAxe(ctx: CanvasRenderingContext2D, sh: Shot, t: number, spark: Spark) {
+  glow(ctx, sh.x, sh.y, 22, [255, 130, 30], 0.6);
+  for (let k = 0; k < 2; k++) spark(sh.x + (Math.random() - 0.5) * 10, sh.y + (Math.random() - 0.5) * 10, ["#ffd23f", "#f28a2e", "#e0453a"][Math.floor(Math.random() * 3)], -sh.vx * 0.15, -sh.vy * 0.15 - 15);
+  if (putSkill(ctx, "fireaxe", sh.x, sh.y, 24, t / 40)) return;
+  ctx.fillStyle = "#f28a2e";
+  ctx.beginPath();
+  ctx.arc(sh.x, sh.y, 6, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/**
+ * A weapon's own shot at a monster out of its reach: the sword's little wave of light, the axe itself spinning, the
+ * spear itself thrown, the staff's orb of light (each in its tier's colour). The bow's arrow is drawn elsewhere.
+ */
+export function drawBasicShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number, rgb: readonly [number, number, number], pic: HTMLImageElement | null, spark: Spark) {
+  const ang = Math.atan2(sh.vy, sh.vx);
+  const color = `rgb(${rgb.join(",")})`;
+  if (sh.style === "sword") {
+    glow(ctx, sh.x, sh.y, 12, rgb, 0.55);
+    if (Math.random() < 0.5) spark(sh.x, sh.y, color, -sh.vx * 0.05, -sh.vy * 0.05);
+    return !!sprites.wave && (put(ctx, sprites.wave, sh.x, sh.y, 15, ang), true);
+  }
+  if (sh.style === "axe" || sh.style === "spear") {
+    if (!pic) return false;
+    const spear = sh.style === "spear";
+    const size = spear ? 20 : 13;
+    glow(ctx, sh.x, sh.y, spear ? 12 : 10, rgb, 0.4);
+    if (spear && Math.random() < 0.6) spark(sh.x - Math.cos(ang) * 10, sh.y - Math.sin(ang) * 10, color, -sh.vx * 0.05, -sh.vy * 0.05);
+    ctx.save();
+    ctx.translate(sh.x, sh.y);
+    ctx.rotate(spear ? ang + Math.PI / 4 : t / 30);
+    // the spear flies point first, its tip on the shot; the axe turns about its middle
+    if (spear) ctx.drawImage(pic, -size * 0.9, -size * 0.1, size, size);
+    else ctx.drawImage(pic, -size / 2, -size / 2, size, size);
+    ctx.restore();
+    return true;
+  }
+  if (sh.style === "staff") {
+    // an orb of light, pulsing, with a tail of sparks
+    const pulse = 1 + 0.15 * Math.sin(t / 50);
+    glow(ctx, sh.x, sh.y, 16 * pulse, rgb, 0.75);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(sh.x, sh.y, 3.5 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(sh.x, sh.y, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    for (let k = 0; k < 2; k++) spark(sh.x + (Math.random() - 0.5) * 4, sh.y + (Math.random() - 0.5) * 4, Math.random() > 0.4 ? color : "#ffffff", -sh.vx * 0.15 + (Math.random() - 0.5) * 20, -sh.vy * 0.15 + (Math.random() - 0.5) * 20);
+    return true;
+  }
+  return false;
 }

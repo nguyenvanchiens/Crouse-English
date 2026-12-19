@@ -14,7 +14,8 @@ import { framesFor } from "../farm/farm-world";
 import { INK, drawShadow } from "../farm/pixel-art";
 import { inLook, onSheetArt, sizeOf, type Facing } from "../farm/sheet-art";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
-import { drawBigSword, drawGhostAxe, drawSkillShot, glow, hasSkill, loadSkillArt, putSkill, shockwave, type SkillFx } from "./skill-art";
+import { BLOW_MS, TRAIL, drawHeld, heldBehind, weaponPic } from "./held-weapon";
+import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow, hasSkill, loadSkillArt, putSkill, shockwave, type SkillFx } from "./skill-art";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type BattleArt, type Sprite } from "./battle-sheet-art";
 
 /** the dice of the handlers and the loop (never called while rendering) */
@@ -92,8 +93,6 @@ function writeRecord(change: Partial<Record0>): Record0 {
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0],
 };
-/** how long the farmer's sword swing shows, in milliseconds (three frames) */
-const SWING_MS = 270;
 /** how long the farmer's draw and loose of the longbow shows, in milliseconds (three frames) */
 const BOW_MS = 330;
 
@@ -325,8 +324,8 @@ const CIRCLE: Record<WeaponId, { sk: SkillFx; rgb: Rgb }> = {
   bow: { sk: "circle-wind", rgb: [150, 255, 130] },
   staff: { sk: "circle-arcane", rgb: [190, 140, 255] },
 };
-type Rgb = [number, number, number];
-interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest" | "whirl" | "quake" | "arrowfall" | "thrust" | "star" | "dust" | "circle" | "shock"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite; sk?: SkillFx; rgb?: Rgb }
+type Rgb = readonly [number, number, number];
+interface Fx { kind: "slash" | "summon" | "frost" | "boom" | "slam" | "zap" | "ghost" | "chest" | "whirl" | "quake" | "arrowfall" | "thrust" | "star" | "dust" | "circle" | "shock" | "spike" | "icicle"; x: number; y: number; age: number; life: number; ang?: number; r?: number; img?: Sprite; sk?: SkillFx; rgb?: Rgb }
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 interface Float { x: number; y: number; age: number; text: string; color: string; big: boolean }
 
@@ -599,17 +598,15 @@ export function BattleWorld({
     let mobs = art?.mobs ?? codeMobs();
     let hero = framesFor(live.current.look);
     let lookNow = live.current.look;
-    let swing = art ? inLook(art.swing, lookNow) : null;
     let bowF = art ? inLook(art.bow, lookNow) : null;
-    /** the farmer's last swing of the sword, and last draw of the bow: when, and which way */
-    let swung: { t: number; facing: Facing } | null = null;
+    /** the farmer's last blow with the weapon in hand (when, which way, aimed where), and last draw of the bow */
+    let swung: { t: number; facing: Facing; ang: number } | null = null;
     let aimed: { t: number; facing: Facing } | null = null;
     const stopArt = onSheetArt(() => (hero = framesFor(lookNow)));
     const stopBattleArt = onBattleArt(() => {
       art = battleArt();
       if (!art) return;
       mobs = art.mobs;
-      swing = inLook(art.swing, lookNow);
       bowF = inLook(art.bow, lookNow);
     });
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-baloo").trim() || "system-ui";
@@ -650,7 +647,6 @@ export function BattleWorld({
         lookNow = live.current.look;
         hero = framesFor(lookNow);
         if (art) {
-          swing = inLook(art.swing, lookNow);
           bowF = inLook(art.bow, lookNow);
         }
       }
@@ -691,14 +687,13 @@ export function BattleWorld({
               fx.push({ kind: "summon", x: e.x, y: e.y, age: 0, life: 0.6 });
               burst(e.x, e.y - 8, DRAGON_GLOW, 26, 80);
             }
-            if (e.skill === "frost") {
-              fx.push({ kind: "frost", x: e.x, y: e.y - 4, age: 0, life: 0.5 });
-              burst(e.x, e.y - 6, ["#ffffff", "#bfe6ff", "#8fd3ff"], 30, 90);
-            }
             if (e.skill === "storm") stormFlash = 0.35;
             const sk = skillById(e.skill);
             if (e.skill !== "dash") burst(e.x, e.y - 8, ART_GLOW[b.hero.weapon], sk.ult ? 40 : 12, sk.ult ? 110 : 60);
-            if (e.skill === "berserk") burst(e.x, e.y - 10, ["#ff3b30", "#ff8a3d", "#ffd23f"], 36, 90);
+            if (e.skill !== "dash" && b.hero.weapon !== "bow") {
+              const f = b.hero.face;
+              swung = { t, facing: facingOf(f.x, f.y), ang: Math.atan2(f.y, f.x) };
+            }
             if (e.skill === "dragonfury") fx.push({ kind: "summon", x: e.x, y: e.y, age: 0, life: 0.8 });
             // a big skill opens its weapon's magic circle under the farmer; an ultimate a wide one, with a flash
             if (sk.ult || sk.cd >= 4) {
@@ -729,10 +724,27 @@ export function BattleWorld({
             shake = still ? 0 : Math.max(shake, 0.08);
             sound("splash", 80);
           } else if (e.type === "slash") {
-            fx.push({ kind: "slash", x: e.x, y: e.y, age: 0, life: 0.16, ang: e.ang });
-            // with a longbow in hand, a blow up close is the bow's draw too
-            if (b.hero.weapon === "bow") aimed = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)) };
-            else swung = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)) };
+            // with a longbow in hand, a blow up close is the bow's draw too; any other weapon swings in the hand
+            const w = b.hero.weapon;
+            if (w === "bow") {
+              fx.push({ kind: "slash", x: e.x, y: e.y, age: 0, life: 0.16, ang: e.ang });
+              aimed = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)) };
+            } else {
+              swung = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)), ang: e.ang };
+              // where the blow lands, when it lands: each weapon's own flash
+              const rgb = TRAIL[w][b.hero.tier - 1];
+              const hex = `rgb(${rgb.join(",")})`;
+              const at = { sword: -0.05, axe: -0.15, spear: -0.08, staff: -0.12, bow: 0 }[w];
+              const ix = e.x + Math.cos(e.ang) * 6;
+              const iy = e.y + Math.sin(e.ang) * 4;
+              fx.push({ kind: "star", x: ix, y: iy, age: at, life: 0.2, r: w === "axe" ? 26 : w === "staff" ? 18 : 16 });
+              if (w === "axe") {
+                fx.push({ kind: "quake", x: ix, y: iy + 6, age: at, life: 0.45, r: 12 });
+                fx.push({ kind: "dust", x: ix, y: iy + 4, age: at, life: 0.4, r: 14 });
+              }
+              if (w === "staff") fx.push({ kind: "shock", x: ix, y: iy + 6, age: at, life: 0.35, r: 22, rgb });
+              burst(ix, iy, [hex, "#ffffff"], w === "axe" ? 10 : 6, 60);
+            }
           }
           else if (e.type === "slam") {
             fx.push({ kind: "slam", x: e.x, y: e.y, age: 0, life: 0.45, r: e.r });
@@ -754,9 +766,27 @@ export function BattleWorld({
             if (e.kind === "thrust") {
               fx.push({ kind: "thrust", x: e.x, y: e.y, age: 0, life: 0.22, r: e.r, ang: e.ang });
               sound("pop", 60);
-            } else if (e.kind === "guard") {
-              fx.push({ kind: "shock", x: e.x, y: e.y, age: 0, life: 0.45, r: e.r * 1.4, rgb: [130, 210, 255] });
-              burst(e.x, e.y - 8, ["#dff3ff", "#8fd3ff", "#ffffff"], 24, 90);
+            } else if (e.kind === "flysword") {
+              fx.push({ kind: "star", x: e.x, y: e.y, age: 0, life: 0.22, r: 22 });
+              burst(e.x, e.y, ["#ffffff", "#bfe6ff", "#8fd3ff"], 10, 70);
+              sound("pop", 70);
+            } else if (e.kind === "spike") {
+              // a spike of rock bursting up, the ground cracked under it, dust thrown out
+              fx.push({ kind: "quake", x: e.x, y: e.y, age: 0, life: 0.6, r: e.r * 1.2 });
+              fx.push({ kind: "spike", x: e.x, y: e.y, age: 0, life: 0.7, r: e.r });
+              fx.push({ kind: "dust", x: e.x - 8, y: e.y + 2, age: 0, life: 0.45, r: 16 });
+              fx.push({ kind: "dust", x: e.x + 8, y: e.y + 2, age: 0.05, life: 0.5, r: 14 });
+              burst(e.x, e.y - 6, ["#b99b68", "#8a6a40", "#efe2c4"], 10, 90);
+              shake = still ? 0 : Math.max(shake, 0.12);
+              sound("tap", 40);
+            } else if (e.kind === "blizzard") {
+              // icicles coming down over the ring
+              for (let i = 0; i < 5; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const d = Math.sqrt(Math.random()) * e.r;
+                fx.push({ kind: "icicle", x: e.x + Math.cos(a) * d, y: e.y + Math.sin(a) * d * 0.55, age: -i * 0.035, life: 0.34, ang: 0 });
+              }
+              sound("water", 80);
             } else if (e.kind === "sword") {
               fx.push({ kind: "quake", x: e.x, y: e.y, age: 0, life: 0.5, r: e.r * 1.4 });
               fx.push({ kind: "star", x: e.x, y: e.y - 6, age: 0, life: 0.25, r: e.r * 2.4 });
@@ -776,19 +806,6 @@ export function BattleWorld({
               fx.push({ kind: "star", x: e.x + Math.cos(a) * len * 0.75, y: e.y + Math.sin(a) * len * 0.75 - 6, age: 0, life: 0.3, r: e.r * 3 });
               burst(e.x, e.y, ["#ffd23f", "#fff3b0", "#b99b68", "#ffffff"], 50, 140);
               shake = still ? 0 : Math.max(shake, 0.45);
-              sound("splash", 0);
-            } else if (e.kind === "spin") {
-              fx.push({ kind: "whirl", x: e.x, y: e.y - 6, age: 0, life: 0.2, r: e.r, ang: Math.random() * Math.PI * 2 });
-              sound("pop", 110);
-            } else if (e.kind === "quake") {
-              fx.push({ kind: "quake", x: e.x, y: e.y, age: 0, life: 0.7, r: e.r });
-              fx.push({ kind: "shock", x: e.x, y: e.y, age: 0, life: 0.55, r: e.r * 1.5, rgb: [255, 200, 110] });
-              for (let i = 0; i < 8; i++) {
-                const a = (i * Math.PI) / 4 + Math.random() * 0.4;
-                fx.push({ kind: "dust", x: e.x + Math.cos(a) * e.r * 0.8, y: e.y + Math.sin(a) * e.r * 0.45, age: -Math.random() * 0.1, life: 0.5, r: 16 + Math.random() * 8 });
-              }
-              burst(e.x, e.y, ["#b99b68", "#8a6a40", "#efe2c4", "#ffd23f"], 40, 120);
-              shake = still ? 0 : Math.max(shake, 0.35);
               sound("splash", 0);
             } else if (e.kind === "rain") {
               for (let i = 0; i < 7; i++) fx.push({ kind: "arrowfall", x: e.x + (Math.random() - 0.5) * e.r * 1.6, y: e.y + (Math.random() - 0.5) * e.r * 0.9, age: -Math.random() * 0.12, life: 0.4 });
@@ -817,6 +834,7 @@ export function BattleWorld({
           } else if (e.type === "shoot") {
             sound("tap", 160);
             if (b.hero.weapon === "bow") aimed = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)) };
+            else swung = { t, facing: facingOf(Math.cos(e.ang), Math.sin(e.ang)), ang: e.ang };
           }
         }
         // dash afterimages
@@ -950,19 +968,13 @@ export function BattleWorld({
     };
 
     const facingOf = (x: number, y: number): Facing => (Math.abs(x) > Math.abs(y) ? (x > 0 ? "right" : "left") : y > 0 ? "down" : "up");
-    /** the farmer: swinging the sword for a moment after each blow (once the drawn swing has loaded), else walking or standing */
+    /** the farmer: drawing the bow for a moment after each shot (once its frames have loaded), else walking or standing (the weapon in hand is drawn over) */
     const heroSprite = (b: Battle, t: number): Sprite => {
       const h = b.hero;
       if (h.weapon === "bow" && bowF && art && aimed && t - aimed.t < BOW_MS) {
         const k = Math.min(2, Math.floor(((t - aimed.t) / BOW_MS) * 3));
         const img = bowF[aimed.facing][k];
         const at = art.bowAt[aimed.facing][k];
-        return { img, w: img.width / 2, h: img.height / 2, ax: at.ax, ay: at.ay };
-      }
-      if (h.weapon !== "bow" && swing && art && swung && t - swung.t < SWING_MS) {
-        const k = Math.min(2, Math.floor(((t - swung.t) / SWING_MS) * 3));
-        const img = swing[swung.facing][k];
-        const at = art.swingAt[swung.facing][k];
         return { img, w: img.width / 2, h: img.height / 2, ax: at.ax, ay: at.ay };
       }
       const list = hero[facingOf(h.face.x, h.face.y)];
@@ -1032,6 +1044,17 @@ export function BattleWorld({
           ctx.restore();
           continue;
         }
+        if (z.kind === "spike") continue;
+        if (z.kind === "blizzard") {
+          // frost spreading on the ground, snow blowing over it
+          glow(ctx, z.x, z.y, z.r * 1.2, [150, 210, 255], 0.35, 0.55);
+          if (art) {
+            ctx.globalAlpha = 0.55;
+            fxPut(art.fx.frost, 0.35 + (((t / 110) % 4) / 4) * 0.5, z.x, z.y + 2, z.r * 2.6, 0, 0.6);
+            ctx.globalAlpha = 1;
+          }
+          for (let i = 0; i < 2; i++) bits.push({ x: z.x + (Math.random() - 0.3) * z.r * 2, y: z.y - 50 - Math.random() * 30, vx: -30, vy: 70, g: 0, life: 0.75, age: 0, color: Math.random() > 0.3 ? "#ffffff" : "#bfe6ff", size: Math.random() > 0.7 ? 2 : 1 });
+        }
         const gold = z.kind === "meteor" || z.kind === "sword";
         ctx.fillStyle = gold ? `rgba(255,160,60,${0.1 + 0.2 * k})` : "rgba(143,211,255,0.16)";
         ctx.beginPath();
@@ -1094,12 +1117,6 @@ export function BattleWorld({
         }
       }
       ctx.globalAlpha = 1;
-      if (b.hero.rageT > 0) {
-        ctx.globalAlpha = Math.min(1, b.hero.rageT * 2) * (0.75 + 0.25 * Math.sin(t / 70));
-        glow(ctx, b.hero.x, b.hero.y - 8, 34, [255, 70, 30], 0.45, 0.8);
-        putSkill(ctx, "flamering", b.hero.x, b.hero.y, 40 + 3 * Math.sin(t / 110), 0, 0.5);
-        ctx.globalAlpha = 1;
-      }
       // the drawn effects that lie on the ground (the whirl, the frost), under everyone
       if (art) {
         for (const e of fx) {
@@ -1155,62 +1172,23 @@ export function BattleWorld({
         draw: () => {
           const sp = heroSprite(b, t);
           drawShadow(ctx, Math.round(h.x), Math.round(h.y) - 1, 12);
-          if (h.rageT > 0) {
-            // the rage's flames rising behind the farmer, flickering
-            ctx.globalAlpha = Math.min(1, h.rageT * 2) * 0.8;
-            putSkill(ctx, "rage", h.x, h.y + 2, 30 + 2 * Math.sin(t / 60), 0, 1, Math.floor(t / 110) % 2 === 1);
-            ctx.globalAlpha = 1;
-          }
+          // the weapon in hand (not the bow, which is in the drawing): behind the farmer when they face away
+          const facing = facingOf(h.face.x, h.face.y);
+          const blowP = swung ? (t - swung.t) / BLOW_MS[h.weapon] : 1;
+          const held = () => drawHeld(ctx, h.weapon, h.tier, h.x, h.y, facing, t, h.moving, swung && blowP < 1 ? { p: blowP, ang: swung.ang } : null);
           if (h.invuln > 0 && h.dashT <= 0 && Math.floor(t / 70) % 2) ctx.globalAlpha = 0.35;
+          if (heldBehind(facing)) held();
           put(sp, h.x, h.y);
+          if (!heldBehind(facing)) held();
           ctx.globalAlpha = 1;
         },
       });
       items.sort((p, q) => p.y - q.y).forEach((it) => it.draw());
-      // the iron guard's shield round the farmer, and the axe's rage burning about them
-      if (h.guardT > 0 && hasSkill("shield")) {
-        const pulse = 0.5 + 0.5 * Math.sin(t / 90);
-        ctx.globalAlpha = Math.min(1, h.guardT * 2) * (0.6 + 0.25 * pulse);
-        glow(ctx, h.x, h.y - 13, 30, [110, 200, 255], 0.35 + 0.15 * pulse);
-        putSkill(ctx, "shield", h.x, h.y - 13, 40 + pulse * 2);
-        ctx.globalAlpha = 1;
-      } else if (h.guardT > 0) {
-        const pulse = 0.5 + 0.5 * Math.sin(t / 90);
-        ctx.globalAlpha = Math.min(1, h.guardT * 2) * (0.35 + 0.2 * pulse);
-        ctx.fillStyle = "#bfe6ff";
-        ctx.beginPath();
-        ctx.ellipse(h.x, h.y - 12, 15, 17, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = Math.min(1, h.guardT * 2);
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-      if (h.rageT > 0 && Math.random() < 0.8) bits.push({ x: h.x + (Math.random() - 0.5) * 14, y: h.y - Math.random() * 20, vx: (Math.random() - 0.5) * 10, vy: -25 - Math.random() * 20, g: 0, life: 0.4, age: 0, color: ["#ff3b30", "#ff8a3d", "#ffd23f"][Math.floor(Math.random() * 3)], size: 1 });
       // the spear's charge: a gust of wind and dust before the farmer, dust left behind
       if (h.charge2) {
         const d = h.charge2.dir;
         if (putSkill(ctx, "gust", h.x + d.x * 16, h.y - 8 + d.y * 16, 46, Math.atan2(d.y, d.x)) && Math.random() < 0.5)
           fx.push({ kind: "dust", x: h.x - d.x * 6 + (Math.random() - 0.5) * 8, y: h.y + (Math.random() - 0.5) * 4, age: 0, life: 0.45, r: 12 + Math.random() * 6 });
-      }
-      // the sword's whirlwind round the farmer while it spins
-      if (h.spinT > 0) {
-        const r = 36 + 6 * (h.tier - 1);
-        if (art) {
-          ctx.globalAlpha = 0.85;
-          fxPut(art.fx.whirl, ((t / 50) % 4) / 4, h.x, h.y - 6, r * 2.3, t / 40);
-          ctx.globalAlpha = 1;
-        } else {
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 2;
-          for (let i = 0; i < 3; i++) {
-            const a = t / 45 + (i * Math.PI * 2) / 3;
-            ctx.beginPath();
-            ctx.ellipse(h.x, h.y - 6, r, r * 0.55, 0, a, a + 1.2);
-            ctx.stroke();
-          }
-        }
       }
       // the meteor falling onto its ring
       for (const z of b.zones) {
@@ -1277,6 +1255,23 @@ export function BattleWorld({
       }
       // shots
       for (const sh of b.shots) {
+        const spark = (x: number, y: number, color: string, vx = 0, vy = 0) => bits.push({ x, y, vx, vy, g: 0, life: 0.3, age: 0, color, size: 1 });
+        if (sh.kind === "tornado") {
+          drawTornado(ctx, sh, t, spark);
+          continue;
+        }
+        if (sh.kind === "flysword") {
+          drawFlySword(ctx, sh, t, spark);
+          continue;
+        }
+        if (sh.kind === "fireaxe") {
+          drawFireAxe(ctx, sh, t, spark);
+          continue;
+        }
+        if (sh.kind === "arrow" && sh.from === "hero" && sh.style && sh.style !== "bow") {
+          const tier = b.hero.tier;
+          if (drawBasicShot(ctx, sh, t, TRAIL[sh.style][tier - 1], weaponPic(sh.style, tier), spark)) continue;
+        }
         if (sh.kind === "wave" || sh.kind === "axe" || sh.kind === "ice" || sh.kind === "phoenix") {
           drawSkillShot(ctx, sh, t, (x, y, color, vx = 0, vy = 0) => bits.push({ x, y, vx, vy, g: 0, life: 0.3, age: 0, color, size: 1 }));
           continue;
@@ -1375,6 +1370,40 @@ export function BattleWorld({
         ctx.globalAlpha = 1 - u;
         if ((e.kind === "quake" && hasSkill("crack")) || e.kind === "circle" || e.kind === "shock") {
           // drawn on the ground, under everyone
+        } else if (e.kind === "spike") {
+          // bursting up, standing, then sinking back into the ground
+          const rise = u < 0.12 ? u / 0.12 : u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3;
+          ctx.globalAlpha = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3;
+          if (!putSkill(ctx, "spikes", e.x, e.y + 4, e.r! * (1.15 + ((e.x * 7) % 3) * 0.08), 0, Math.max(0.05, rise * (rise > 0.95 && u < 0.2 ? 1.12 : 1)))) {
+            ctx.fillStyle = "#8a6a40";
+            ctx.beginPath();
+            ctx.moveTo(e.x - 6, e.y + 3);
+            ctx.lineTo(e.x, e.y + 3 - 22 * rise);
+            ctx.lineTo(e.x + 6, e.y + 3);
+            ctx.fill();
+          }
+        } else if (e.kind === "icicle") {
+          // falling at a slant, then shattering where it lands
+          const fall = Math.min(1, u / 0.55);
+          ctx.globalAlpha = 1;
+          if (fall < 1) {
+            const x = e.x + 36 * (1 - fall);
+            const y = e.y - 80 * (1 - fall);
+            glow(ctx, x, y - 6, 10, [150, 210, 255], 0.5);
+            if (!putSkill(ctx, "icicle", x, y, 13)) {
+              ctx.fillStyle = "#bfe6ff";
+              ctx.fillRect(Math.round(x) - 1, Math.round(y) - 10, 2, 10);
+            }
+          } else {
+            if (!e.ang) {
+              e.ang = 1;
+              burst(e.x, e.y - 2, ["#ffffff", "#bfe6ff", "#8fd3ff"], 8, 60);
+            }
+            const v = (u - 0.55) / 0.45;
+            glow(ctx, e.x, e.y, 14 * (1 - v) + 4, [170, 220, 255], 0.7 * (1 - v), 0.6);
+            ctx.globalAlpha = 1 - v;
+            putSkill(ctx, "star", e.x, e.y - 2, 14 * (0.6 + v * 0.5), v);
+          }
         } else if (e.kind === "star") {
           // the flash of a heavy blow: quick to open, quick to go
           glow(ctx, e.x, e.y, e.r! * 0.8, [255, 230, 150], 0.8 * (1 - u));
@@ -1459,8 +1488,8 @@ export function BattleWorld({
           // the drawn effects carry their own fading, so only a little more here
           ctx.globalAlpha = Math.min(1, (1 - u) * 2);
           if (e.kind === "slash") {
-            // the swinging farmer draws the blade's arc; the arc alone until that has loaded
-            if (!swing) fxPut(art.fx.slash, u, e.x, e.y, 22, e.ang);
+            // a blow up close with the bow in hand
+            fxPut(art.fx.slash, u, e.x, e.y, 22, e.ang);
           } else if (e.kind === "boom") fxPut(art.fx.boom, u, e.x, e.y - 4, e.r! * 2.8);
           else if (e.kind === "chest") {
             // the lid opens on its gold, then the open chest fades away

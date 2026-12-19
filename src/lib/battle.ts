@@ -82,11 +82,7 @@ export interface Hero extends Vec {
   charge: number;
   /** the dragon skill's level: how many dragons it sends */
   dragonLv: number;
-  /** the sword's spin left (and its next cut), the spear's charge, the iron guard and the axe's rage still to run */
-  guardT: number;
-  rageT: number;
-  spinT: number;
-  spinCut: number;
+  /** the spear's charge still to run */
   charge2: { t: number; dir: Vec; struck: number[] } | null;
   stats: Stats;
   runes: Partial<Record<RuneId, number>>;
@@ -139,9 +135,13 @@ export interface Shot extends Vec {
   r: number;
   dmg: number;
   from: "hero" | "mob";
-  kind: "fireball" | "arrow" | "bone" | "snow" | "fire" | "wave" | "axe" | "ice" | "phoenix";
+  kind: "fireball" | "arrow" | "bone" | "snow" | "fire" | "wave" | "axe" | "ice" | "phoenix" | "tornado" | "flysword" | "fireaxe";
   /** a thrown axe on its way back */
   back?: boolean;
+  /** the whirlwind's next cut; a flying sword's wait before it seeks */
+  tick?: number;
+  /** the monster a flying sword seeks */
+  aim?: number;
   /** whose arrow: the weapon it flew from */
   style?: WeaponId;
   /** the monsters an arrow that goes through has struck already */
@@ -165,7 +165,7 @@ export interface Drop extends Vec {
 /** where a weapon skill lands: the arrows' rain or the meteor, going off at `at` (again every `every`, `left` times) */
 export interface Zone extends Vec {
   id: number;
-  kind: "rain" | "meteor" | "sword" | "chop";
+  kind: "rain" | "meteor" | "sword" | "chop" | "spike" | "blizzard";
   /** the titan chop's line: its way and length (r its half width) */
   dir?: Vec;
   len?: number;
@@ -202,7 +202,7 @@ export type BattleEvent =
   | { type: "clear"; wave: number }
   | { type: "upgrade"; skill: SkillId; level: number }
   | { type: "drink"; potion: PotionId; x: number; y: number }
-  | { type: "strike"; kind: "spin" | "quake" | "rain" | "meteor" | "sword" | "chop" | "thrust" | "guard"; x: number; y: number; r: number; ang?: number; len?: number }
+  | { type: "strike"; kind: "rain" | "meteor" | "sword" | "chop" | "thrust" | "spike" | "blizzard" | "flysword"; x: number; y: number; r: number; ang?: number; len?: number }
   | { type: "over" };
 
 export interface Battle {
@@ -299,10 +299,6 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       cds: Object.fromEntries(SKILLS.map((k) => [k.id, 0])) as Record<SkillId, number>,
       charge: 0,
       dragonLv: 1,
-      guardT: 0,
-      rageT: 0,
-      spinT: 0,
-      spinCut: 0,
       charge2: null,
       stats: { ...BASE },
       runes: {},
@@ -418,7 +414,7 @@ export function faded(b: Battle, m: Mob): boolean {
 function hurtHero(b: Battle, dmg: number) {
   const h = b.hero;
   if (h.invuln > 0 || b.phase !== "fight") return;
-  const n = Math.max(1, Math.round(dmg * h.stats.armor * h.stats.guard * (h.guardT > 0 ? ART.guard.take : 1)));
+  const n = Math.max(1, Math.round(dmg * h.stats.armor * h.stats.guard));
   h.hp = Math.max(0, h.hp - n);
   h.invuln = 0.6;
   b.events.push({ type: "hurt", dmg: n });
@@ -428,16 +424,14 @@ function hitMob(b: Battle, m: Mob, dmg: number, rng: Rng, push?: Vec) {
   if (faded(b, m) || m.hp <= 0) return;
   const h = b.hero;
   const crit = rng() < h.stats.crit;
-  const rage = h.rageT > 0;
-  const n = Math.max(1, Math.round(dmg * h.stats.dmgMul * (crit ? 2 : 1) * (rage ? ART.rage.dmg : 1)));
+  const n = Math.max(1, Math.round(dmg * h.stats.dmgMul * (crit ? 2 : 1)));
   m.hp -= n;
   m.hitAt = b.t;
   if (push && !MONSTERS[m.kind].boss) {
     m.vx += push.x;
     m.vy += push.y;
   }
-  const steal = h.stats.lifesteal + (rage ? ART.rage.steal : 0);
-  if (steal) h.hp = Math.min(h.maxHp, h.hp + n * steal);
+  if (h.stats.lifesteal) h.hp = Math.min(h.maxHp, h.hp + n * h.stats.lifesteal);
   b.events.push({ type: "hit", x: m.x, y: m.y - 8, dmg: n, crit });
 }
 
@@ -494,7 +488,7 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   if (id !== "dash" && !KITS[h.weapon].includes(id)) return;
   if (h.cds[id] > 0 || h.mp < s.mp) return;
   if (s.ult && h.charge < 100) return;
-  if ((id === "whirlwind" || id === "charge") && (h.spinT > 0 || h.charge2)) return;
+  if (id === "charge" && h.charge2) return;
   const mul = TIER_ART[h.tier - 1] * (s.element === "fire" ? h.stats.fireMul : 1);
   const grow = h.tier - 1;
   const shot = (kind: Shot["kind"], dir: Vec, speed: number, life: number, r: number, dmg: number, pierce = true): Shot => ({
@@ -527,18 +521,24 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
       b.shots.push(shot("wave", dir, ART.wave.speed, ART.wave.life, ART.wave.r + grow * 2, ART.wave.dmg * mul));
       break;
     }
-    case "whirlwind":
-      h.spinT = ART.spin.time[grow];
-      h.spinCut = 0;
+    case "whirlwind": {
+      // a whirlwind of blades thrown forward, cutting all it passes again and again
+      const dir = aimDir(b, 200);
+      h.face = dir;
+      const T = ART.tornado;
+      b.shots.push({ ...shot("tornado", dir, T.speed, T.life + 0.2 * grow, T.r + T.grow * grow, T.dmg * mul), y: h.y + dir.y * 6, tick: 0 });
       break;
-    case "guard": {
-      h.guardT = ART.guard.time + ART.guard.grow * grow;
-      for (const m of b.mobs) {
-        if (dist(m, h) > ART.guard.r + MONSTERS[m.kind].r) continue;
-        const away = norm({ x: m.x - h.x, y: m.y - h.y });
-        hitMob(b, m, ART.guard.dmg * mul, rng, { x: away.x * ART.guard.push, y: away.y * ART.guard.push });
+    }
+    case "flyswords": {
+      // swords of light rising round the farmer, then each off after its own monster
+      const F = ART.fly;
+      const n = F.n + grow;
+      const prey = b.mobs.filter((m) => !faded(b, m)).sort((p, q) => dist(p, h) - dist(q, h));
+      for (let k = 0; k < n; k++) {
+        const a = -Math.PI / 2 + (k - (n - 1) / 2) * 0.55;
+        const out = { x: Math.cos(a), y: Math.sin(a) };
+        b.shots.push({ ...shot("flysword", out, 70, F.life, F.r, F.dmg * mul, false), x: h.x + out.x * 12, y: h.y - 10 + out.y * 8, tick: F.wait + k * 0.03, aim: prey.length ? prey[k % prey.length].id : undefined });
       }
-      b.events.push({ type: "strike", kind: "guard", x: h.x, y: h.y, r: ART.guard.r });
       break;
     }
     case "swordrain": {
@@ -555,19 +555,28 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
       break;
     }
     case "quake": {
-      const r = ART.quake.r + ART.quake.grow * grow;
-      for (const m of b.mobs) {
-        if (dist(m, h) > r + MONSTERS[m.kind].r) continue;
-        hitMob(b, m, ART.quake.dmg * mul, rng, norm({ x: m.x - h.x, y: m.y - h.y }));
-        if (MONSTERS[m.kind].boss) m.slowUntil = b.t + ART.quake.stun * 1.5;
-        else m.frozenUntil = b.t + ART.quake.stun + 0.2 * grow;
+      // spikes of rock bursting up one after another along a line towards the monsters
+      const P = ART.spikes;
+      const dir = aimDir(b, P.aim);
+      h.face = dir;
+      for (let k = 0; k < P.n + grow; k++) {
+        const d = P.from + k * P.step;
+        b.zones.push({ id: b.nextId++, kind: "spike", x: h.x + dir.x * d, y: h.y + dir.y * d, r: P.r + grow * 2, from: b.t, at: b.t + P.wait + k * P.gap, every: 0, left: 1, dmg: P.dmg * mul });
       }
-      b.events.push({ type: "strike", kind: "quake", x: h.x, y: h.y, r });
       break;
     }
-    case "berserk":
-      h.rageT = ART.rage.time + grow;
+    case "fireaxes": {
+      // burning axes thrown in a fan, through everyone, bursting where they end
+      const A = ART.fireaxe;
+      const dir = aimDir(b, 200);
+      h.face = dir;
+      const a0 = Math.atan2(dir.y, dir.x);
+      for (let k = 0; k < A.n; k++) {
+        const a = a0 + A.fan * (k - (A.n - 1) / 2);
+        b.shots.push({ ...shot("fireaxe", { x: Math.cos(a), y: Math.sin(a) }, A.speed, A.life, A.r, A.dmg * mul), blast: A.blast + grow * 4 });
+      }
       break;
+    }
     case "titanchop": {
       const dir = aimDir(b, ART.chop.aim);
       h.face = dir;
@@ -647,15 +656,13 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
       b.shots.push({ id: b.nextId++, x: h.x + dir.x * 6, y: h.y - 8 + dir.y * 6, vx: dir.x * 175, vy: dir.y * 175, r: 3 + h.stats.fireMul, dmg: ART.fireball.dmg * mul, from: "hero", kind: "fireball", life: 1.3, blast: 22 * Math.sqrt(h.stats.fireMul) });
       break;
     }
-    case "frost":
-      for (const m of b.mobs) {
-        if (dist(m, h) < 76 + MONSTERS[m.kind].r) {
-          hitMob(b, m, h.stats.frostDmg * mul, rng);
-          m.slowUntil = b.t + h.stats.frostDur;
-          if (!MONSTERS[m.kind].boss) m.frozenUntil = b.t + 0.9;
-        }
-      }
+    case "frost": {
+      // a blizzard over the monsters: ice falling again and again, slowing, freezing at the last
+      const Z = ART.blizzard;
+      const at = aimAt(b, Z.aim, 80);
+      b.zones.push({ id: b.nextId++, kind: "blizzard", ...at, r: Z.r + Z.grow * grow, from: b.t, at: b.t + Z.wait, every: Z.every, left: Z.falls, dmg: (Z.dmg + h.stats.frostDmg * 0.4) * mul });
       break;
+    }
     case "meteor": {
       const at = aimAt(b, ART.meteor.aim, 80);
       b.zones.push({ id: b.nextId++, kind: "meteor", ...at, r: ART.meteor.r + ART.meteor.grow * grow, from: b.t, at: b.t + ART.meteor.wait, every: 0, left: 1, dmg: ART.meteor.dmg * mul });
@@ -890,8 +897,6 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
   // ---- the farmer
   for (const k of Object.keys(h.cds) as SkillId[]) h.cds[k] = Math.max(0, h.cds[k] - dt);
   h.atkCd -= dt;
-  h.guardT = Math.max(0, h.guardT - dt);
-  h.rageT = Math.max(0, h.rageT - dt);
   h.invuln = Math.max(0, h.invuln - dt);
   h.mp = Math.min(h.maxMp, h.mp + h.stats.mpRegen * dt);
   const move = { x: Math.max(-1, Math.min(1, input.move.x)), y: Math.max(-1, Math.min(1, input.move.y)) };
@@ -921,7 +926,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     // the stick's way at once, or on ice a slide round to it
     const k = Math.min(1, ml);
     const dir = ml > 0.05 ? norm(move) : { x: 0, y: 0 };
-    const sp = h.stats.speed * (h.rageT > 0 ? ART.rage.speed : 1);
+    const sp = h.stats.speed;
     const want = { x: dir.x * sp * k, y: dir.y * sp * k };
     const ground = groundAt(b, h);
     const ease = ground === "ice" ? 1 - Math.exp(-dt / GROUND.slide) : 1;
@@ -950,17 +955,6 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     }
   }
   b.dragons = b.dragons.filter((d) => d.age < DRAGON.life);
-  // the sword's whirlwind: a cut all round, again and again while it spins
-  if (h.spinT > 0) {
-    h.spinT -= dt;
-    h.spinCut -= dt;
-    if (h.spinCut <= 0) {
-      h.spinCut += ART.spin.every;
-      const r = ART.spin.r + ART.spin.grow * (h.tier - 1);
-      for (const m of b.mobs) if (dist(m, h) < r + MONSTERS[m.kind].r) hitMob(b, m, ART.spin.dmg * TIER_ART[h.tier - 1], rng, norm({ x: m.x - h.x, y: m.y - h.y }));
-      b.events.push({ type: "strike", kind: "spin", x: h.x, y: h.y, r });
-    }
-  }
   // the arrows' rain and the meteor come down
   for (let k = b.zones.length - 1; k >= 0; k--) {
     const z = b.zones[k];
@@ -979,8 +973,16 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
         continue;
       }
       if (dist(m, z) > z.r + mr) continue;
-      hitMob(b, m, z.dmg, rng, z.kind === "meteor" || z.kind === "sword" ? norm({ x: m.x - z.x, y: m.y - z.y }) : undefined);
+      hitMob(b, m, z.dmg, rng, z.kind === "meteor" || z.kind === "sword" || z.kind === "spike" ? norm({ x: m.x - z.x, y: m.y - z.y }) : undefined);
       if (z.kind === "meteor") m.slowUntil = b.t + 2;
+      if (z.kind === "spike") {
+        if (MONSTERS[m.kind].boss) m.slowUntil = b.t + ART.spikes.stun * 1.5;
+        else m.frozenUntil = Math.max(m.frozenUntil, b.t + ART.spikes.stun);
+      }
+      if (z.kind === "blizzard") {
+        m.slowUntil = b.t + h.stats.frostDur;
+        if (z.left === 1 && !MONSTERS[m.kind].boss) m.frozenUntil = b.t + ART.blizzard.freeze;
+      }
     }
     b.events.push({ type: "strike", kind: z.kind, x: z.x, y: z.y, r: z.r, ...(z.dir ? { ang: Math.atan2(z.dir.y, z.dir.x), len: z.len } : {}) });
     z.left -= 1;
@@ -988,9 +990,9 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     if (z.left <= 0) b.zones.splice(k, 1);
   }
   // swings at whatever is in reach, by itself
-  if (h.atkCd <= 0 && h.spinT <= 0 && !h.charge2) {
+  if (h.atkCd <= 0 && !h.charge2) {
     const target = nearestMob(b, h, h.stats.atkRange + 6);
-    const pace = h.rageT > 0 ? ART.rage.every : 1;
+    const pace = 1;
     if (target) {
       h.atkCd = h.stats.atkEvery * pace;
       const dir = norm({ x: target.x - h.x, y: target.y - h.y });
@@ -1067,6 +1069,56 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
         if (s.struck!.includes(m.id) || faded(b, m) || Math.hypot(m.x - s.x, m.y - 6 - s.y) >= MONSTERS[m.kind].r + s.r) continue;
         s.struck!.push(m.id);
         hitMob(b, m, s.dmg, rng, norm({ x: s.vx, y: s.vy }));
+      }
+    } else if (s.from === "hero" && s.kind === "tornado") {
+      // the whirlwind: drawing the monsters near it in, cutting all in it every so often
+      s.tick! -= dt;
+      const T = ART.tornado;
+      for (const m of b.mobs) {
+        if (faded(b, m) || MONSTERS[m.kind].boss) continue;
+        const d = Math.hypot(s.x - m.x, s.y - m.y);
+        if (d < s.r * 2 && d > 2) {
+          m.x += ((s.x - m.x) / d) * T.pull * dt;
+          m.y += ((s.y - m.y) / d) * T.pull * dt;
+        }
+      }
+      if (s.tick! <= 0) {
+        s.tick = T.every;
+        for (const m of b.mobs) if (!faded(b, m) && Math.hypot(m.x - s.x, m.y - s.y) < MONSTERS[m.kind].r + s.r) hitMob(b, m, s.dmg, rng);
+      }
+    } else if (s.from === "hero" && s.kind === "flysword") {
+      // a flying sword: rising a moment, then turning after its monster (or the nearest, if that one is gone)
+      s.tick! -= dt;
+      const F = ART.fly;
+      if (s.tick! <= 0) {
+        let prey = b.mobs.find((m) => m.id === s.aim && !faded(b, m) && m.hp > 0);
+        if (!prey) {
+          prey = nearestMob(b, s, 260) ?? undefined;
+          s.aim = prey?.id;
+        }
+        const want = prey ? norm({ x: prey.x - s.x, y: prey.y - 6 - s.y }) : norm({ x: s.vx, y: s.vy });
+        const cur = norm({ x: s.vx, y: s.vy });
+        const k = Math.min(1, F.turn * dt);
+        const dir = norm({ x: cur.x + (want.x - cur.x) * k, y: cur.y + (want.y - cur.y) * k });
+        s.vx = dir.x * F.speed;
+        s.vy = dir.y * F.speed;
+      }
+      const hit = b.mobs.find((m) => !faded(b, m) && Math.hypot(m.x - s.x, m.y - 6 - s.y) < MONSTERS[m.kind].r + s.r);
+      if (hit && s.tick! <= 0) {
+        hitMob(b, hit, s.dmg, rng, norm({ x: s.vx, y: s.vy }));
+        b.events.push({ type: "strike", kind: "flysword", x: s.x, y: s.y, r: 10 });
+        gone = true;
+      }
+    } else if (s.from === "hero" && s.kind === "fireaxe") {
+      // a burning axe: through everyone in its way, bursting where it ends
+      for (const m of b.mobs) {
+        if (s.struck!.includes(m.id) || faded(b, m) || Math.hypot(m.x - s.x, m.y - 6 - s.y) >= MONSTERS[m.kind].r + s.r) continue;
+        s.struck!.push(m.id);
+        hitMob(b, m, s.dmg, rng, norm({ x: s.vx, y: s.vy }));
+      }
+      if (gone) {
+        for (const m of b.mobs) if (Math.hypot(m.x - s.x, m.y - 6 - s.y) < s.blast + MONSTERS[m.kind].r) hitMob(b, m, s.dmg, rng, norm({ x: m.x - s.x, y: m.y - s.y }));
+        b.events.push({ type: "boom", x: s.x, y: s.y, r: s.blast });
       }
     } else if (s.from === "hero" && (s.kind === "wave" || s.kind === "ice" || s.kind === "phoenix")) {
       // through everyone in the way: the ice arrow freezes, the phoenix burns
@@ -1179,7 +1231,6 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     b.dragons = [];
     b.marks = [];
     b.zones = [];
-    h.spinT = 0;
     h.charge2 = null;
     b.events.push({ type: "clear", wave: b.wave });
     // the first boss beaten: the dragon skill sends two

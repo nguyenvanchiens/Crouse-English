@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { KITS, MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, WEAPONS, flies, skillById, weaponById, type SkillId } from "@/content/battle";
+import { ART, KITS, MONSTERS, PATCHES, POTION_MAX, POTIONS, STAGES, TIER_ATK, WAVES, WEAPONS, flies, skillById, weaponById, type SkillId } from "@/content/battle";
 import { addPotion, addWeapon, bestTier, canMerge, choose, merge, parseKit, startKit, withPotions } from "./battle-gear";
 import { drink, groundAt, newBattle, step, waveKinds } from "./battle";
 
@@ -124,8 +124,7 @@ describe("each weapon's own skills", () => {
         go(b, 1 / 60, rng, id);
         expect(b.hero.cds[id] > 0 || !!skillById(id).ult, `${w.id} ${id}`).toBe(true);
         go(b, 1.6, rng);
-        if (id === "berserk") expect(b.hero.rageT).toBeGreaterThan(0);
-        else expect(m.hp, `${w.id} ${id}`).toBeLessThan(5000);
+        expect(m.hp, `${w.id} ${id}`).toBeLessThan(5000);
         if (skillById(id).ult) expect(b.hero.charge).toBeLessThan(100);
       }
     }
@@ -142,22 +141,51 @@ describe("each weapon's own skills", () => {
     expect(m.hp).toBe(5000);
   });
 
-  it("hits harder with a weapon of a higher tier, guards, and rages", () => {
+  it("hits harder with a weapon of a higher tier", () => {
     const hurt = (tier: 1 | 3) => {
       const { b, rng } = ready("axe", tier);
-      const m = ring(b, 20);
-      go(b, 0.1, rng, "quake");
+      const m = ring(b, 40);
+      go(b, 0.5, rng, "quake");
       return 5000 - m.hp;
     };
     expect(hurt(3)).toBeGreaterThan(hurt(1) * 1.8);
+  });
+
+  it("throws its skills out to the monsters, not round the farmer's feet", () => {
+    // the whirlwind goes forward, cutting a monster further off again and again
+    let { b, rng } = ready("sword");
+    let m = ring(b, 90);
+    go(b, 1 / 60, rng, "whirlwind");
+    const x0 = b.shots.find((s) => s.kind === "tornado")!.x;
+    go(b, 0.5, rng);
+    expect(b.shots.find((s) => s.kind === "tornado")!.x).toBeGreaterThan(x0 + 30);
+    go(b, 1.2, rng);
+    expect(5000 - m.hp).toBeGreaterThan(ART.tornado.dmg * 2);
+    // the earth spikes run out along a line and stun what they strike
+    ({ b, rng } = ready("axe"));
+    m = ring(b, 100);
+    m.frozenUntil = 0;
+    go(b, 0.6, rng, "quake");
+    expect(m.hp).toBeLessThan(5000);
+    expect(m.frozenUntil).toBeGreaterThan(b.t);
+    // the blizzard falls where the monster is, slowing it
+    ({ b, rng } = ready("staff"));
+    m = ring(b, 120);
+    go(b, 0.6, rng, "frost");
+    expect(b.zones.some((z) => z.kind === "blizzard" && Math.abs(z.x - m.x) < 1)).toBe(true);
+    expect(m.slowUntil).toBeGreaterThan(b.t);
+  });
+
+  it("sends each flying sword after a monster of its own", () => {
     const { b, rng } = ready("sword");
-    ring(b, 60);
-    go(b, 0.05, rng, "guard");
-    const hp = b.hero.hp;
-    b.hero.invuln = 0;
-    b.marks.push({ x: b.hero.x, y: b.hero.y, r: 30, from: b.t, until: b.t, dmg: 40, by: 999 });
-    go(b, 0.05, rng);
-    expect(hp - b.hero.hp).toBeLessThanOrEqual(Math.ceil(40 * 0.8 * 0.25));
+    const p = ring(b, 70);
+    const q = { ...p, id: 998, y: p.y - 70, x: p.x - 40 };
+    b.mobs.push(q);
+    go(b, 1 / 60, rng, "flyswords");
+    expect(b.shots.filter((s) => s.kind === "flysword").length).toBe(ART.fly.n);
+    go(b, 1.4, rng);
+    expect(p.hp).toBeLessThan(5000);
+    expect(q.hp).toBeLessThan(5000);
   });
 
   it("brings the thrown axe back to the farmer", () => {

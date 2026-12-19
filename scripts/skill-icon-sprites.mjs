@@ -17,13 +17,19 @@ const SHEETS = [
     file: "art/battle-src/skill-icons-2.png",
     rows: 4,
     cols: 4,
-    ids: [null, null, null, "guard", null, "quake", "whirlwind", null, null, null, null, null, "slashwave", "axethrow", null, "berserk"],
+    ids: [null, null, null, null, null, "quake", "whirlwind", null, null, null, null, null, "slashwave", "axethrow", null, null],
   },
   {
     file: "art/battle-src/skill-icons-3.png",
     rows: 2,
     cols: 5,
     ids: ["swordrain", "titanchop", "thrust", "charge", "dragonfury", "multishot", "arrowrain", "icearrow", "phoenix", "meteor"],
+  },
+  {
+    file: "art/battle-src/skill-fx-4.png",
+    rows: 2,
+    cols: 3,
+    ids: ["flyswords", "fireaxes", null, null, null, null],
   },
 ];
 
@@ -56,7 +62,6 @@ const FX = {
   ],
   "art/battle-src/skill-fx-2.png": [
     { id: "crack", cell: 1, size: 200 },
-    { id: "shield", cell: 2, size: 96 },
     { id: "flamering", cell: 3, size: 110 },
     { id: "meteor", cell: 5, size: 170 },
   ],
@@ -64,7 +69,6 @@ const FX = {
     { id: "arrowdown", cell: 0, size: 56 },
     { id: "beam", cell: 1, size: 170 },
     { id: "gust", cell: 2, size: 110 },
-    { id: "rage", cell: 3, size: 100 },
     { id: "star", cell: 4, size: 100, gold: true },
     { id: "dust", cell: 5, size: 56 },
   ],
@@ -75,6 +79,12 @@ const FX = {
     { id: "circle-wind", cell: 3, size: 240 },
     { id: "circle-arcane", cell: 4, size: 240 },
     { id: "shock", cell: 5, size: 240 },
+  ],
+  "art/battle-src/skill-fx-4.png": [
+    { id: "tornado", cell: 2, size: 120 },
+    { id: "spikes", cell: 3, size: 110 },
+    { id: "fireaxe", cell: 4, size: 64 },
+    { id: "icicle", cell: 5, size: 64 },
   ],
 };
 
