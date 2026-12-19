@@ -373,7 +373,7 @@ export function drawPet(ctx: Ctx, kind: string, x: number, y: number, p: PetPose
   let w = PW / 2;
   let h = PH / 2;
   if (art) {
-    const c = pose === 2 ? art.sit : art.walk[Math.floor(p.walk * 8) % art.walk.length];
+    const c = pose === 2 ? art.sit : art.walk[(tr ? pose * 2 : Math.floor(p.walk * 10)) % art.walk.length];
     img = c;
     w = c.width / 2;
     h = c.height / 2;

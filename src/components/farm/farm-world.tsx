@@ -195,8 +195,10 @@ const VILLAGER_SPEED = 46;
 /** a trick shown by the walking pet: since when (performance.now), the move (null: puzzled) and whether it pleased it */
 export interface PetShow { at: number; move: TrickMove | null; hearts: boolean }
 const TRICK_MS = 1400;
-/** how close behind the farmer the pet keeps */
+/** where the pet appears by the farmer, how far it wanders from them before it runs after them, and its trot */
 const HEEL = 15;
+const LEASH = 46;
+const PET_TROT = 30;
 /** how long a piece of work takes a villager once there, in ms: clearing the garden, a while for each chop */
 const WORK_MS = 1100;
 const CHOP_MS = 650;
@@ -707,7 +709,19 @@ export function FarmWorld({
     live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow };
   });
   /** the walking pet: where it is, which way it faces, and the farmer's steps it is following */
-  const petRef = useRef({ kind: "", x: 0, y: 0, left: false, moving: false, walk: 0, trail: [] as { x: number; y: number }[] });
+  const petRef = useRef({
+    kind: "",
+    x: 0,
+    y: 0,
+    left: false,
+    moving: false,
+    walk: 0,
+    trail: [] as { x: number; y: number }[],
+    /** where it is trotting to, and until when it sits */
+    goal: null as { x: number; y: number } | null,
+    until: 0,
+    catching: false,
+  });
   /** the villagers on the map, by their house */
   const town = useRef(new Map<number, Townie>());
   /** the zoom notches in use: the player's, and one more in while fishing, to see the float */
@@ -977,28 +991,38 @@ export function FarmWorld({
         if (trip.phase === "show" && p.hop < trip.since) p.hop = trip.since;
       }
 
-      // ---- the walking pet follows the farmer's steps (round the walls the farmer went round), and sits at heel
+      // ---- the walking pet roams round the farmer by itself: it picks a spot near them, trots there, sits a
+      // while, and goes off again; left behind, it runs after them along their steps (round the walls they went round)
       const own = inBarn ? null : petOut(f);
       const pet = petRef.current;
       const show = live.current.petShow;
       const showing = !!show && t - show.at < TRICK_MS;
       if (own) {
-        if (pet.kind !== own.kind || Math.hypot(pet.x - p.x, pet.y - p.y) > 120) {
+        const far = Math.hypot(pet.x - p.x, pet.y - p.y);
+        if (pet.kind !== own.kind || far > 140) {
           pet.kind = own.kind;
           pet.x = p.x + (p.facing === "left" ? HEEL : -HEEL);
           pet.y = p.y + 1;
           pet.trail = [];
+          pet.goal = null;
+          pet.catching = false;
         }
         const end = pet.trail[pet.trail.length - 1];
         if (!end || Math.hypot(end.x - p.x, end.y - p.y) > 3) pet.trail.push({ x: p.x, y: p.y });
         if (pet.trail.length > 80) pet.trail.shift();
+        const was = pet.x;
         pet.moving = false;
-        if (showing) pet.trail = [];
-        else if (Math.hypot(p.x - pet.x, p.y - pet.y) <= HEEL) pet.trail = [];
-        else {
-          let budget = SPEED * 1.15 * dt;
-          const was = pet.x;
-          while (budget > 0 && pet.trail.length && Math.hypot(p.x - pet.x, p.y - pet.y) > HEEL) {
+        if (far > LEASH) pet.catching = true;
+        else if (far < LEASH / 2) pet.catching = false;
+        if (showing) {
+          pet.goal = null;
+          pet.until = t + 900;
+          pet.trail = [];
+        } else if (pet.catching) {
+          // running to catch up, along the farmer's steps
+          pet.goal = null;
+          let budget = SPEED * 1.3 * dt;
+          while (budget > 0 && pet.trail.length) {
             const to = pet.trail[0];
             const d = Math.hypot(to.x - pet.x, to.y - pet.y);
             if (d <= budget) {
@@ -1013,12 +1037,48 @@ export function FarmWorld({
             }
             pet.moving = true;
           }
-          if (pet.moving) {
-            pet.walk += dt;
-            if (Math.abs(pet.x - was) > 0.05) pet.left = pet.x < was;
+          pet.until = t + 300;
+        } else {
+          // near: its own wanders, the farmer's steps no longer needed
+          pet.trail = [];
+          if (pet.goal && Math.hypot(pet.goal.x - p.x, pet.goal.y - p.y) > LEASH) pet.goal = null;
+          if (!pet.goal && t >= pet.until) {
+            for (let k = 0; k < 6 && !pet.goal; k++) {
+              const a = Math.random() * Math.PI * 2;
+              const r = 12 + Math.random() * (LEASH - 20);
+              const g = { x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r * 0.7 };
+              if (g.x < 4 || g.y < 4 || g.x > WORLD_W - 4 || g.y > WORLD_H - 4) continue;
+              if (walls.some((w) => g.x >= w.x - 3 && g.x < w.x + w.w + 3 && g.y >= w.y - 2 && g.y < w.y + w.h + 2)) continue;
+              pet.goal = g;
+            }
+            if (!pet.goal) pet.until = t + 500;
+          }
+          if (pet.goal) {
+            const dx = pet.goal.x - pet.x;
+            const dy = pet.goal.y - pet.y;
+            const d = Math.hypot(dx, dy);
+            const step = Math.min(d, PET_TROT * dt);
+            if (d < 0.6) {
+              // there: a sit, then off again
+              pet.goal = null;
+              pet.until = t + 1200 + Math.random() * 2600;
+            } else {
+              const moved = moveFeet(pet.x, pet.y, (dx / d) * step, (dy / d) * step, walls, size);
+              if (moved.x === pet.x && moved.y === pet.y) {
+                pet.goal = null;
+                pet.until = t + 400;
+              } else {
+                pet.x = moved.x;
+                pet.y = moved.y;
+                pet.moving = true;
+              }
+            }
           }
         }
-        if (!pet.moving && !showing && Math.abs(p.x - pet.x) > 2) pet.left = p.x < pet.x;
+        if (pet.moving) {
+          pet.walk += dt * (pet.catching ? 1.3 : 0.8);
+          if (Math.abs(pet.x - was) > 0.05) pet.left = pet.x < was;
+        } else if (showing && Math.abs(p.x - pet.x) > 2) pet.left = p.x < pet.x;
       } else pet.kind = "";
 
       // ---- camera follows the farmer, kept inside the map and clear of the display above and the bar below
@@ -1704,14 +1764,21 @@ export function FarmWorld({
       }
       items.push({ y: p.y, draw: drawFarmer });
       // ---- the pet shop by the road, and the pet at the farmer's heels
-      items.push({ y: PET_SHOP.y + PET_SHOP.h, draw: () => drawPetShop(ctx, PET_SHOP, t) });
+      items.push({
+        y: PET_SHOP.y + PET_SHOP.h,
+        draw: () => {
+          if (!sheet) return drawPetShop(ctx, PET_SHOP, t);
+          const at = placeOn(sheet.petShop, PET_SHOP, BUILDING.petShop.dy);
+          ctx.drawImage(sheet.petShop, at.x, at.y, at.w, at.h);
+        },
+      });
       if (own) {
         const k = show ? (t - show.at) / TRICK_MS : 1;
         const trick = show && show.move && k < 1 ? { move: show.move, k, hearts: show.hearts } : null;
         items.push({
           y: pet.y,
           draw: () => {
-            drawPet(ctx, own.kind, snap(pet.x), snap(pet.y), { left: pet.left, moving: pet.moving, walk: pet.walk, trick });
+            drawPet(ctx, own.kind, snap(pet.x), snap(pet.y), { left: pet.left, moving: pet.moving, walk: pet.walk, trick }, sheet?.pets ?? null);
             if (show && !show.move && k < 1) drawPuzzled(ctx, Math.round(pet.x), Math.round(pet.y), k);
           },
         });

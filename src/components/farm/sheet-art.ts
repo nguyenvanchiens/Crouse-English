@@ -9,11 +9,13 @@ import { LAND, SHEETS } from "./farm-sheets";
 import { POND_SHEETS } from "./pond-sheets";
 import { GARDEN_SHEET } from "./garden-sheets";
 import { SIGN_SHEET } from "./sign-sheet";
+import { PET_SHEET } from "./pet-sheet";
+import type { PetSprites } from "./pet-art";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -80,6 +82,9 @@ export interface SheetArt {
   garden: { pieces: Record<keyof typeof GARDEN_SHEET.pieces, LandSprite>; house: HTMLImageElement };
   /** a signpost's board in pieces (its ends and a stretch of its middle, with the planks' seam and without) and a post */
   sign: Record<keyof typeof SIGN_SHEET.pieces, HTMLCanvasElement>;
+  /** each pet's walk (four steps) and its sit, facing right; and the pet shop by the road */
+  pets: PetSprites;
+  petShop: HTMLImageElement;
 }
 
 /**
@@ -90,6 +95,7 @@ export const BUILDING = {
   home: { dy: 6, windows: [[19, 45, 7, 8], [61, 47, 5, 8]] as const, chimney: [20, 10] as const, lights: [[23, 49], [63, 51]] as const },
   raceHouse: { dy: 3 },
   gardenHouse: { dy: 5 },
+  petShop: { dy: 4 },
   barn: { doorX: 28, dy: 0, windows: [[25, 25, 6, 7], [63, 45, 4, 4]] as const, lights: [[28, 29], [65, 47]] as const },
   shop: { dy: 2 },
   board: { dy: 2 },
@@ -219,6 +225,13 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     barnRoom: half(img["barn-room"]),
     ponds: { pond: half(cut(img.ponds, px, py, pw, ph)), lot: half(cut(img.ponds, lx, ly, lw, lh)), fish, ice: half(img["ice-box"]) },
     raceHouse: half(img["race-house"]),
+    pets: Object.fromEntries(
+      Object.entries(PET_SHEET.pets).map(([id, p]) => [
+        id,
+        { walk: p.walk.map(([x, y, w, h]) => half(cut(img.pets, x, y, w, h))), sit: half(cut(img.pets, p.sit[0], p.sit[1], p.sit[2], p.sit[3])) },
+      ]),
+    ),
+    petShop: half(img["pet-shop"]),
     garden: { pieces, house: half(img["garden-house"]) },
     sign: Object.fromEntries(Object.entries(SIGN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, half(cut(img.signpost, x, y, w, h))])) as SheetArt["sign"],
   };

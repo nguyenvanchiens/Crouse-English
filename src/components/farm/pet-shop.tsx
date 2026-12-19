@@ -11,18 +11,25 @@ import type { FarmState, OwnedPet } from "@/lib/farm";
 import { heartsOf, tricksLeft } from "@/lib/farm-pets";
 import { SayButton } from "./farm-parts";
 import { petStill } from "./pet-art";
+import { onSheetArt, sheetArt } from "./sheet-art";
 
 /** a pet, sitting, drawn big and sharp */
 function PetPic({ kind, className = "" }: { kind: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [artReady, setArtReady] = useState(() => sheetArt() !== null);
+  useEffect(() => onSheetArt(() => setArtReady(true)), []);
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
+    // the drawn pet sitting once the art has come, else the one drawn in code; the canvas its size, filling its box
+    const img = sheetArt()?.pets[kind]?.sit ?? petStill(kind);
+    c.width = img.width;
+    c.height = img.height;
     const ctx = c.getContext("2d")!;
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.drawImage(petStill(kind), 0, 0);
-  }, [kind]);
-  return <canvas ref={ref} width={40} height={34} aria-hidden className={`[image-rendering:pixelated] ${className}`} />;
+    ctx.drawImage(img, 0, 0);
+  }, [kind, artReady]);
+  return <canvas ref={ref} width={40} height={34} aria-hidden className={`object-contain object-bottom [image-rendering:pixelated] ${className}`} />;
 }
 
 /** a pet's hearts, out of five */
@@ -139,7 +146,7 @@ export function PetShopPanel({
           return (
             <li key={p.id} className="flex flex-col gap-2 rounded-2xl border-2 border-ink bg-card p-3">
               <div className="flex items-start gap-3">
-                <PetPic kind={p.id} className={`h-[51px] w-[60px] shrink-0 ${locked ? "opacity-40 grayscale" : ""}`} />
+                <PetPic kind={p.id} className={`h-14 w-16 shrink-0 ${locked ? "opacity-40 grayscale" : ""}`} />
                 <div className="min-w-0 flex-1">
                   <p className="font-bold">
                     <span lang="en">{own ? own.name : p.en}</span>{" "}
@@ -238,7 +245,7 @@ export function PetTalkPanel({
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-[#d9f2fa] p-3">
-        <PetPic kind={pet.kind} className="h-[51px] w-[60px] shrink-0" />
+        <PetPic kind={pet.kind} className="h-14 w-16 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="font-bold">
             <span lang="en">{pet.name}</span> <span className="font-semibold text-ink-soft">· {kind.emoji} {kind.vi}</span>

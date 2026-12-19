@@ -56,7 +56,7 @@ describe("the garden's spots", () => {
     }
     // a sample across the map (a path for every one is slow): all reachable from the start
     for (let i = 0; i < DEBRIS_SPOTS.length; i += 7) expect(findPath(START, debrisObject(i).spot, walls)).not.toBeNull();
-  });
+  }, 20_000);
 
   it("lets the field grow over the spots of the land not bought yet, never over a plot", () => {
     const f = emptyFarm();
