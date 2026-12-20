@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check, DoorOpen, X } from "lucide-react";
 import { CASINO, CASINO_GAMES, DICE_PAYS, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
@@ -128,6 +128,36 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
     return () => {
       doc.style.overflow = was;
     };
+  }, []);
+
+  // on a big screen the table is drawn bigger, as a game is, to fill the screen: as wide as the screen and as tall as
+  // the table needs; a phone keeps it at its own size and scrolls
+  const box = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState({ zoom: 1, width: 0, height: 0 });
+  const zoomNow = useRef(1);
+  useLayoutEffect(() => {
+    const b = box.current;
+    const c = content.current;
+    if (!b || !c) return;
+    const measure = () => {
+      const W = b.clientWidth;
+      const H = b.clientHeight;
+      let z = 1;
+      if (W >= 1100 && H >= 620) {
+        // the table's own height, at the zoom it is drawn at now
+        const tall = c.getBoundingClientRect().height / zoomNow.current;
+        z = Math.max(1, Math.min(2.6, (H * 0.97) / tall, W / 960));
+      }
+      if (Math.abs(z - zoomNow.current) < 0.02) return;
+      zoomNow.current = z;
+      setFit(z > 1 ? { zoom: z, width: Math.min(W / z, 1500), height: Math.floor(H / z) - 1 } : { zoom: 1, width: 0, height: 0 });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(b);
+    ro.observe(c);
+    return () => ro.disconnect();
   }, []);
 
   const say = (en: string, vi?: string) => setLine({ en, vi });
@@ -289,7 +319,7 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
       {/* a light over this one table, the room dark round it */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,214,140,0.16)_0%,rgba(28,12,14,0)_45%,rgba(10,4,6,0.85)_100%)]" />
       {/* the bar: coins, the table's name, what is left today, the lucky phrase, standing up */}
-      <div className="relative z-20 flex flex-wrap items-center gap-1.5 p-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+      <div className="relative z-20 flex flex-wrap items-center gap-1.5 p-2 pt-[max(0.5rem,env(safe-area-inset-top))]" style={fit.zoom > 1 ? { zoom: Math.min(fit.zoom, 1.5) } : undefined}>
         <span className="rounded-full border-2 border-ink bg-card px-2.5 py-1 text-sm font-extrabold">🪙 {coins}</span>
         <h2 className="flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1 font-display text-base font-extrabold text-[#f3e7b5]">
           <span aria-hidden>{g.emoji}</span> <span lang="en">{g.en}</span>
@@ -367,13 +397,18 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
       )}
 
       {/* the table: the dealer across it, the game on the felt, the learner's seat in front */}
-      <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-        <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col items-center justify-center gap-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <Dealer line={line} />
-          {g.id === "roulette" && <Roulette {...props} />}
-          {g.id === "hilo" && <HiLo {...props} />}
-          {g.id === "slots" && <Slots {...props} />}
-          {g.id === "dice" && <Dice {...props} />}
+      <div ref={box} className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+        <div
+          className="mx-auto flex min-h-full w-full max-w-5xl flex-col items-center justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          style={fit.zoom > 1 ? { zoom: fit.zoom, width: fit.width, maxWidth: "none", minHeight: fit.height } : undefined}
+        >
+          <div ref={content} className="flex w-full flex-col items-center">
+            <Dealer line={line} />
+            {g.id === "roulette" && <Roulette {...props} />}
+            {g.id === "hilo" && <HiLo {...props} />}
+            {g.id === "slots" && <Slots {...props} />}
+            {g.id === "dice" && <Dice {...props} />}
+          </div>
         </div>
       </div>
     </div>
