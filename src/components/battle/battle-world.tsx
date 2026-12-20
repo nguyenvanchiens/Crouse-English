@@ -18,7 +18,7 @@ import { drawPet } from "../farm/pet-art";
 import { petById } from "@/content/pets";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
 import { BLOW_MS, TRAIL, drawHeld, heldBehind, weaponPic } from "./held-weapon";
-import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow, hasSkill, loadSkillArt, putSkill, shockwave, type SkillFx } from "./skill-art";
+import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow, hasSkill, loadSkillArt, putSkill, shockwave, awakeCtx, type SkillFx } from "./skill-art";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type BattleArt, type Sprite } from "./battle-sheet-art";
 
 /** the dice of the handlers and the loop (never called while rendering) */
@@ -335,8 +335,6 @@ type Rgb = readonly [number, number, number];
 /** a raised skill's light: its weapon's colour once empowered (level 3), gold over it once awakened (level 5) */
 const SKILL_RGB: Record<WeaponId, Rgb> = { sword: [140, 200, 255], axe: [255, 120, 40], spear: [80, 240, 200], bow: [150, 255, 130], staff: [190, 140, 255] };
 const GOLD: Rgb = [255, 210, 80];
-/** an awakened skill drawn warmer and brighter, toward gold (where the browser can filter a canvas) */
-const AWAKE = "sepia(0.8) saturate(2.6) hue-rotate(-10deg) brightness(1.2)";
 /** the light round what a raised skill sent out, and the sparks it sheds */
 function aura(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, lv: number, rgb: Rgb, t: number, bits: Bit[]) {
   if (lv < 3) return;
@@ -701,7 +699,9 @@ export function BattleWorld({
     if (!canvas || !view.cssW) return;
     canvas.width = view.devW;
     canvas.height = view.devH;
-    const ctx = canvas.getContext("2d")!;
+    const ctx0 = canvas.getContext("2d")!;
+    /** the canvas drawn on: ctx0, or its golden face while an awakened skill is drawn */
+    let ctx = ctx0;
     const dpr = view.dpr;
     const zoom = zoomFor(view.cssW, view.cssH, dpr);
     const s = zoom * dpr;
@@ -1465,11 +1465,10 @@ export function BattleWorld({
         const zlv = z.lv ?? 1;
         if (zlv >= 3) aura(ctx, z.x, z.y, z.r * 0.8, zlv, SKILL_RGB[b.hero.weapon], t, bits);
         if (zlv >= 5) {
-          ctx.save();
-          ctx.filter = AWAKE;
+          ctx = awakeCtx(ctx0);
         }
         drawZoneTop(z);
-        if (zlv >= 5) ctx.restore();
+        ctx = ctx0;
       }
       // the dragons, over everyone: a body along where each has been, fading in and out
       for (const d of b.dragons) {
@@ -1478,12 +1477,11 @@ export function BattleWorld({
         const lv = d.lv ?? 1;
         aura(ctx, d.x, d.y - 8, 16, lv, SKILL_RGB.spear, t, bits);
         if (lv >= 5) {
-          ctx.save();
-          ctx.filter = AWAKE;
+          ctx = awakeCtx(ctx0);
         }
         if (art) drawDragonArt(ctx, art.dragon, body, 12, t, alpha);
         else drawDragon(ctx, body, 10, t, alpha);
-        if (lv >= 5) ctx.restore();
+        ctx = ctx0;
         if (Math.random() < 0.6) bits.push({ x: d.x + (Math.random() - 0.5) * 6, y: d.y - 10, vx: (Math.random() - 0.5) * 20, vy: -10 - Math.random() * 10, g: 10, life: 0.35, age: 0, color: DRAGON_GLOW[Math.floor(Math.random() * 3)], size: 1 });
       }
       // shots
@@ -1594,11 +1592,10 @@ export function BattleWorld({
         const lv = sh.from === "hero" ? (sh.lv ?? 1) : 1;
         aura(ctx, sh.x, sh.y, Math.max(8, sh.r * 1.6), lv, SKILL_RGB[b.hero.weapon], t, bits);
         if (lv >= 5) {
-          ctx.save();
-          ctx.filter = AWAKE;
+          ctx = awakeCtx(ctx0);
         }
         drawShot(sh);
-        if (lv >= 5) ctx.restore();
+        ctx = ctx0;
       }
       // effects
       for (let k = fx.length - 1; k >= 0; k--) {

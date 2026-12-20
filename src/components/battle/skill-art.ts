@@ -417,3 +417,59 @@ export function drawBasicShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number
   }
   return false;
 }
+
+/* ---- an awakened skill (level 5), drawn golden */
+
+/** the golden look of an awakened skill: warmer and brighter */
+export const AWAKE = "sepia(0.8) saturate(2.6) hue-rotate(-10deg) brightness(1.2)";
+/** each picture's golden copy, made once: a canvas filter applied on every draw stalls the frame */
+const golden = new WeakMap<object, CanvasImageSource>();
+function goldenOf(img: CanvasImageSource): CanvasImageSource {
+  const hit = golden.get(img);
+  if (hit) return hit;
+  const w = (img as HTMLImageElement).naturalWidth || (img as HTMLCanvasElement).width || 0;
+  const h = (img as HTMLImageElement).naturalHeight || (img as HTMLCanvasElement).height || 0;
+  // not loaded yet: drawn as it is, and made golden once it has
+  if (!w || !h) return img;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const cx = c.getContext("2d");
+  if (!cx || !("filter" in cx)) {
+    golden.set(img, img);
+    return img;
+  }
+  cx.filter = AWAKE;
+  cx.drawImage(img, 0, 0);
+  golden.set(img, c);
+  return c;
+}
+const awake = new WeakMap<CanvasRenderingContext2D, CanvasRenderingContext2D>();
+/**
+ * The canvas as an awakened skill draws on it: every picture drawn is its golden copy, everything else goes
+ * straight through. Costs a picture's filter once, not every frame.
+ */
+export function awakeCtx(ctx: CanvasRenderingContext2D): CanvasRenderingContext2D {
+  const had = awake.get(ctx);
+  if (had) return had;
+  const fns = new Map<PropertyKey, unknown>();
+  const draw = (img: CanvasImageSource, ...rest: number[]) => (ctx.drawImage as (...a: unknown[]) => void)(goldenOf(img), ...rest);
+  const p = new Proxy(ctx, {
+    get(t, k) {
+      if (k === "drawImage") return draw;
+      const v = Reflect.get(t, k, t);
+      if (typeof v !== "function") return v;
+      let f = fns.get(k);
+      if (!f) {
+        f = (v as (...a: unknown[]) => unknown).bind(t);
+        fns.set(k, f);
+      }
+      return f;
+    },
+    set(t, k, v) {
+      return Reflect.set(t, k, v, t);
+    },
+  });
+  awake.set(ctx, p);
+  return p;
+}
