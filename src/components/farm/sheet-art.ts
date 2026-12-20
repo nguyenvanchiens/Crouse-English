@@ -17,7 +17,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -86,6 +86,8 @@ export interface SheetArt {
   casinoCups: HTMLImageElement;
   /** the round sic bo table on the other side */
   casinoSicbo: HTMLImageElement;
+  /** the flight game's arcade cabinet against the back wall */
+  casinoFlight: HTMLImageElement;
   /**
    * the garden: its pieces (the weeds, a dandelion gone to seed, a thistle, the fallen branch, the sapling, the
    * stump) standing on their foot's middle, the woodpile in three sizes, and the gardener's cottage
@@ -247,6 +249,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     casinoBlackjack: half(img["casino-blackjack"]),
     casinoCups: half(img["casino-cups"]),
     casinoSicbo: half(img["casino-sicbo"]),
+    casinoFlight: half(img["casino-flight"]),
     pets: Object.fromEntries(
       Object.entries(PET_SHEET.pets).map(([id, p]) => [
         id,

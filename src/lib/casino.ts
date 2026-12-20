@@ -2,7 +2,7 @@
  * The casino's tables, worked out: what a bet pays, the dealer's English call for each result, and the lucky
  * phrase before a round. Pure: the dice come in as `rand`, so the tables can be tested.
  */
-import { BLACKJACK, CASINO_PHRASES, CUP_PLACES, SICBO, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO_PHRASES, CUP_PLACES, FLIGHT, SICBO, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
 
 type Rand = () => number;
 const pick = (rand: Rand, n: number) => Math.min(n - 1, Math.floor(rand() * n));
@@ -143,6 +143,47 @@ export function sicboCall(d: SicboDice): { en: string; vi: string } {
   if (a === c) return { en: `Triple ${PLURAL[a]}! ${cap(numberWord(sum))}. The house takes big and small.`, vi: `Bộ ba ${a}, ${sum} điểm: Tài Xỉu đều thua` };
   const side = sum >= 11 ? "Big" : "Small";
   return { en: `${cap(numberWord(a))}, ${numberWord(b)} and ${numberWord(c)}: ${numberWord(sum)}. ${side}!`, vi: `${sum} điểm · ${sum >= 11 ? "Tài" : "Xỉu"}, ${sum % 2 ? "lẻ" : "chẵn"}` };
+}
+
+/* ---- the flight game */
+
+/**
+ * Where the plane flies away, drawn before take-off: it reaches x or more with a chance of (1 − edge) / x, so a
+ * cash-out at any x returns about 97% of the stake in the long run; 4 flights in a hundred go at 1.00×, before any cash-out.
+ */
+export function flightCrash(rand: Rand): number {
+  const r = rand();
+  return Math.min(FLIGHT.top, Math.max(1, Math.floor((100 * (1 - FLIGHT.edge)) / (1 - r) + 1e-9) / 100));
+}
+/** the multiplier after so many milliseconds in the air, down to the hundredth */
+export const flightAt = (ms: number) => Math.floor(100 * Math.exp((FLIGHT.growth * ms) / 1000) + 1e-9) / 100;
+/** how long the plane takes to reach a multiplier (ms) */
+export const flightTime = (m: number) => (Math.log(m) / FLIGHT.growth) * 1000;
+/** a multiplier written as on the screen: 2.35×, 10.00× */
+export const flightMark = (m: number) => `${m.toFixed(2)}×`;
+/** 0 to 9,999 in words: "one thousand two hundred and five" */
+function wholeWord(n: number): string {
+  if (n < 100) return numberWord(n);
+  const parts: string[] = [];
+  if (n >= 1000) parts.push(`${numberWord(Math.floor(n / 1000))} thousand`);
+  const h = Math.floor((n % 1000) / 100);
+  if (h) parts.push(`${numberWord(h)} hundred`);
+  const rest = n % 100;
+  return rest ? `${parts.join(" ")} and ${numberWord(rest)}` : parts.join(" ");
+}
+/** a multiplier said aloud: "two point three five", "two point five", "ten" */
+export function multiplierWord(m: number): string {
+  const [whole, frac] = m.toFixed(2).split(".");
+  const digits = frac.replace(/0+$/, "");
+  return digits ? `${wholeWord(Number(whole))} point ${[...digits].map((d) => ONES[Number(d)]).join(" ")}` : wholeWord(Number(whole));
+}
+const viMark = (m: number) => `${m.toFixed(2).replace(".", ",")}×`;
+/** the dealer's call as the learner cashes out */
+export const cashOutCall = (m: number) => ({ en: `Cashed out at ${multiplierWord(m)} times!`, vi: `Chốt ở ${viMark(m)}` });
+/** the dealer's call as the plane flies away, with the learner's cash-out if there was one */
+export function flewAwayCall(crash: number, cashed: number | null): { en: string; vi: string } {
+  const en = crash <= 1 ? "It flew away at once!" : `It flew away at ${multiplierWord(crash)}!`;
+  return { en, vi: cashed ? `Bay mất ở ${viMark(crash)} · bạn đã chốt ở ${viMark(cashed)}` : `Máy bay bay mất ở ${viMark(crash)}` };
 }
 
 /* ---- cups and ball */

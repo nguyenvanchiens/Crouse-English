@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CASINO_PHRASES, CUPS, DICE_PAYS, SLOT_SYMBOLS } from "@/content/casino";
+import { CASINO_PHRASES, CUPS, DICE_PAYS, FLIGHT, SLOT_SYMBOLS } from "@/content/casino";
 import {
+  cashOutCall,
+  flewAwayCall,
+  flightAt,
+  flightCrash,
+  flightMark,
+  flightTime,
+  multiplierWord,
   SICBO_SPOTS,
   sicboCall,
   sicboReturn,
@@ -243,5 +250,42 @@ describe("sic bo", () => {
     expect(sicboCall([1, 1, 3]).en).toBe("One, one and three: five. Small!");
     expect(sicboCall([4, 4, 4]).en).toBe("Triple fours! Twelve. The house takes big and small.");
     expect(sicboCall([6, 2, 5]).vi).toBe("13 điểm · Tài, lẻ");
+  });
+});
+
+describe("the flight game", () => {
+  // evenly spread draws stand in for the dice: exact shares, no luck in the test
+  const N = 100000;
+  const crashes = Array.from({ length: N }, (_, k) => flightCrash(() => (k + 0.5) / N));
+
+  it("returns a little under 97% at any cash-out, and flies away at once 4 times in 100", () => {
+    for (const x of [1.01, 1.5, 2, 3, 5, 10, 50]) {
+      const back = (crashes.filter((c) => c > x).length * x) / N;
+      expect(back, String(x)).toBeGreaterThan(0.94);
+      expect(back, String(x)).toBeLessThanOrEqual(0.97);
+    }
+    const once = crashes.filter((c) => c === 1).length / N;
+    expect(once).toBeGreaterThan(0.035);
+    expect(once).toBeLessThan(0.045);
+    expect(Math.max(...crashes)).toBeLessThanOrEqual(FLIGHT.top);
+  });
+
+  it("climbs from 1.00× along its curve", () => {
+    expect(flightAt(0)).toBe(1);
+    expect(flightAt(flightTime(2) + 1)).toBe(2);
+    expect(flightAt(flightTime(10) + 1)).toBe(10);
+    expect(flightMark(2.5)).toBe("2.50×");
+  });
+
+  it("says a multiplier as it is said in English", () => {
+    expect(multiplierWord(2.35)).toBe("two point three five");
+    expect(multiplierWord(2.5)).toBe("two point five");
+    expect(multiplierWord(1.05)).toBe("one point zero five");
+    expect(multiplierWord(10)).toBe("ten");
+    expect(multiplierWord(105.2)).toBe("one hundred and five point two");
+    expect(multiplierWord(1200)).toBe("one thousand two hundred");
+    expect(cashOutCall(2.1).en).toBe("Cashed out at two point one times!");
+    expect(flewAwayCall(1, null).en).toBe("It flew away at once!");
+    expect(flewAwayCall(5.3, 2.1)).toEqual({ en: "It flew away at five point three!", vi: "Bay mất ở 5,30× · bạn đã chốt ở 2,10×" });
   });
 });

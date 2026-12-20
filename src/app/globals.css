@@ -609,6 +609,30 @@ body {
 .sicbo-shake {
   animation: sicbo-shake 230ms ease-in-out infinite;
 }
+/* the flight game: clouds going past the plane, and the plane rocking a little in the air */
+@keyframes flight-cloud {
+  from {
+    left: 100%;
+  }
+  to {
+    left: -6rem;
+  }
+}
+.flight-cloud {
+  animation: flight-cloud 10s linear infinite;
+}
+@keyframes flight-bob {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -4px;
+  }
+}
+.flight-bob {
+  animation: flight-bob 700ms ease-in-out infinite;
+}
 @keyframes lever-pull {
   0%,
   100% {

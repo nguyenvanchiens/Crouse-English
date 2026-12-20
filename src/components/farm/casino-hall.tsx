@@ -3,13 +3,14 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import { Check, DoorOpen, X } from "lucide-react";
-import { BLACKJACK, CASINO, CASINO_GAMES, CUPS, DICE_PAYS, SICBO, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO, CASINO_GAMES, CUPS, DICE_PAYS, FLIGHT, SICBO, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
 import type { Look } from "@/lib/farm";
 import {
   blackjackEnd,
   canStand,
   cardMark,
   cardName,
+  cashOutCall,
   casinoLucky,
   colourOf,
   cupPlace,
@@ -19,6 +20,10 @@ import {
   diceCall,
   diceReturn,
   drawCard,
+  flewAwayCall,
+  flightAt,
+  flightCrash,
+  flightMark,
   handTotal,
   hiloDone,
   hiloStep,
@@ -94,7 +99,7 @@ interface GameProps {
   place: () => boolean;
   /** a round ended: the dealer's call, each stake with what it returns, a gloss */
   settle: (call: string, parts: StakeOn[], vi?: string) => void;
-  say: (line: string) => void;
+  say: (line: string, vi?: string) => void;
   /** the learner's seat and chips, between the felt and the button */
   seat: ReactNode;
 }
@@ -433,6 +438,7 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
             {g.id === "blackjack" && <Blackjack {...props} />}
             {g.id === "cups" && <Cups {...props} />}
             {g.id === "sicbo" && <SicBo {...props} />}
+            {g.id === "flight" && <Flight {...props} />}
           </div>
         </div>
       </div>
@@ -1622,6 +1628,189 @@ function SicBo({ busy, setBusy, canPlay, bets, total, addTo, place, settle, say,
           </>
         )}
       </PlayButton>
+    </>
+  );
+}
+
+/* ---- the flight game: the plane climbs over the sky, the stake growing with it, until it flies away */
+
+/** where on the sky the plane is after so many seconds, in percent of its width and height: the axes stretch as it climbs */
+function skyAt(s: number, sMax: number, mMax: number) {
+  return { x: 7 + (86 * s) / sMax, y: 88 - (74 * (Math.exp(FLIGHT.growth * s) - 1)) / (mMax - 1) };
+}
+const PAST_COLOUR = (m: number) => (m >= 10 ? "bg-[#ffd23f] text-ink" : m >= 2 ? "bg-[#7b4bc4] text-white" : "bg-[#1e5bb8] text-white");
+
+function Flight({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameProps) {
+  const [phase, setPhase] = useState<"idle" | "fly" | "gone">("idle");
+  const [m, setM] = useState(1);
+  const [cashed, setCashed] = useState<number | null>(null);
+  const [auto, setAuto] = useState(0);
+  const [past, setPast] = useState<number[]>([]);
+  const crash = useRef(1);
+  const t0 = useRef(0);
+  const now = useRef(1);
+  const frame = useRef(0);
+  const cashedAt = useRef<number | null>(null);
+  const staked = useRef(0);
+  const later = useTimers();
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  const cashOut = (at: number) => {
+    if (cashedAt.current !== null) return;
+    cashedAt.current = at;
+    setCashed(at);
+    const c = cashOutCall(at);
+    settle(c.en, [{ stake: staked.current, returns: at }], c.vi);
+  };
+  const flewAway = () => {
+    const c = crash.current;
+    now.current = c;
+    setM(c);
+    setPhase("gone");
+    setPast((p) => [c, ...p].slice(0, FLIGHT.history));
+    const call = flewAwayCall(c, cashedAt.current);
+    if (cashedAt.current === null) settle(call.en, [{ stake: staked.current, returns: 0 }], call.vi);
+    else say(call.en, call.vi);
+    // the plane is seen going off the sky before the next round
+    later(() => setBusy(false), 900);
+  };
+  const takeOff = () => {
+    if (!place()) return;
+    staked.current = total;
+    crash.current = flightCrash(rand);
+    cashedAt.current = null;
+    now.current = 1;
+    setCashed(null);
+    setM(1);
+    setPhase("fly");
+    setBusy(true);
+    say("Take off!", "Cất cánh!");
+    const target = auto;
+    t0.current = performance.now();
+    const tick = (t: number) => {
+      const at = flightAt(Math.max(0, t - t0.current));
+      if (at >= crash.current) return flewAway();
+      if (target && at >= target) cashOut(target);
+      now.current = at;
+      setM(at);
+      frame.current = requestAnimationFrame(tick);
+    };
+    frame.current = requestAnimationFrame(tick);
+  };
+
+  // the sky: the time flown, the axes stretched ahead of the plane, the curve behind it
+  const s = Math.log(m) / FLIGHT.growth;
+  const sMax = Math.max(8, s * 1.15);
+  const mMax = Math.max(2, m * 1.2);
+  const points = Array.from({ length: 33 }, (_, k) => skyAt((s * k) / 32, sMax, mMax));
+  const tip = points[points.length - 1];
+  const line = points.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+  const flying = phase === "fly";
+  const gone = phase === "gone";
+  // the chips stay put through a flight: what is on the seat is what flies
+  const win = cashed !== null ? Math.floor(total * cashed) : 0;
+  return (
+    <>
+      {/* the last flights, in a row of its own height */}
+      <div className="mb-1 flex h-6 w-full items-center gap-1 overflow-hidden" aria-label="Các chuyến bay trước">
+        {past.length === 0 ? (
+          <span className="text-[0.6875rem] font-semibold text-[#f3e7b5]">Chưa có chuyến bay nào</span>
+        ) : (
+          past.map((p, k) => (
+            <span key={`${past.length}-${k}`} className={`shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-extrabold tabular-nums ${PAST_COLOUR(p)}`}>
+              {flightMark(p)}
+            </span>
+          ))
+        )}
+      </div>
+      <div className="relative h-56 w-full overflow-hidden rounded-[1.5rem] border-[8px] border-[#6b3a1f] bg-[#5aa6ec] bg-[url(/farm/casino-sky.webp)] bg-cover bg-bottom shadow-[0_6px_0_0_#3b1f10] outline outline-2 outline-ink sm:h-72 lg:h-80">
+        {/* clouds drift past while the plane is up */}
+        {[
+          ["top-[8%] h-[34px] w-[60px] sm:h-[51px] sm:w-[90px] bg-[url(/farm/casino-cloud-3.png)]", "0s"],
+          ["top-[34%] h-[18px] w-[36px] sm:h-[27px] sm:w-[54px] bg-[url(/farm/casino-cloud-1.png)]", "-4s"],
+          ["top-[52%] h-[27px] w-[48px] sm:h-[40px] sm:w-[72px] bg-[url(/farm/casino-cloud-2.png)]", "-7s"],
+        ].map(([look, delay], k) => (
+          <span
+            key={k}
+            aria-hidden
+            className={`flight-cloud absolute bg-contain bg-no-repeat [image-rendering:pixelated] ${look}`}
+            style={{ animationDelay: delay, animationPlayState: flying ? "running" : "paused" }}
+          />
+        ))}
+        {/* the curve the plane has drawn, and the stake growing under it */}
+        <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
+          {phase !== "idle" && (
+            <>
+              <polygon points={`${line} ${tip.x.toFixed(2)},88 7,88`} fill="rgba(255,138,40,0.28)" />
+              <polyline points={line} fill="none" stroke="#ff8a28" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            </>
+          )}
+        </svg>
+        {/* the plane at the head of the curve; gone, it flies off the top right */}
+        <span
+          aria-hidden
+          className={`absolute h-[57px] w-[96px] bg-[url(/farm/casino-plane.png)] bg-contain bg-no-repeat [image-rendering:pixelated] sm:h-[76px] sm:w-[128px] ${flying ? "flight-bob" : ""}`}
+          style={{
+            left: gone ? "115%" : `${tip.x}%`,
+            top: gone ? "-30%" : `${tip.y}%`,
+            transform: `translate(-55%, -70%) rotate(${phase === "idle" ? -4 : -14}deg)`,
+            transition: gone ? "left 900ms ease-in, top 900ms ease-in" : "none",
+          }}
+        />
+        {/* the multiplier, in the middle of the sky, at one width */}
+        <div className="pointer-events-none absolute inset-x-0 top-[18%] text-center">
+          <p className={`h-5 text-sm font-extrabold ${gone ? "text-[#ffe0dc]" : "text-white"}`} lang="en">
+            {gone ? "Flew away!" : flying ? (cashed !== null ? `✓ ${flightMark(cashed)} · +${win} xu` : "") : "Place your bet"}
+          </p>
+          <p
+            className={`font-display text-5xl font-extrabold tabular-nums drop-shadow-[0_3px_0_rgba(0,0,0,0.45)] sm:text-6xl ${gone ? "text-[#ff6b5e]" : "text-white"}`}
+            aria-live="off"
+          >
+            {flightMark(m)}
+          </p>
+        </div>
+      </div>
+      {seat}
+      {/* a cash-out set before take-off, paid there without a tap */}
+      <div className="mt-1 flex h-8 items-center gap-1" role="group" aria-label="Tự chốt ở hệ số">
+        <span className="mr-1 text-xs font-bold text-[#f3e7b5]" lang="en">
+          Auto
+        </span>
+        {FLIGHT.autos.map((a) => (
+          <button
+            key={a}
+            type="button"
+            disabled={busy}
+            aria-pressed={auto === a}
+            onClick={() => setAuto(a)}
+            className={`rounded-full border-2 px-2 py-0.5 text-xs font-extrabold disabled:opacity-60 ${auto === a ? "border-ink bg-sun text-ink" : "border-[#f3e7b5]/70 text-[#f3e7b5] enabled:hover:bg-white/10"}`}
+          >
+            {a ? `${a}×` : "Off"}
+          </button>
+        ))}
+      </div>
+      {flying ? (
+        <button
+          type="button"
+          disabled={cashed !== null}
+          onClick={() => cashOut(now.current)}
+          className="mt-2 w-full max-w-md rounded-2xl border-2 border-ink bg-[#3fbf5f] px-4 py-2.5 font-display text-lg font-extrabold shadow-[0_3px_0_0_var(--color-ink)] disabled:opacity-60"
+        >
+          {cashed !== null ? (
+            <>
+              ✓ Đã chốt {flightMark(cashed)} · {win} xu
+            </>
+          ) : (
+            <>
+              💰 <span lang="en">Cash out</span> · Chốt {Math.floor(total * m)} xu
+            </>
+          )}
+        </button>
+      ) : (
+        <PlayButton disabled={busy || !canPlay} onClick={takeOff}>
+          ✈️ <span lang="en">Take off</span> · Bay {total} xu
+        </PlayButton>
+      )}
     </>
   );
 }

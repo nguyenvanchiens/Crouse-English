@@ -1,12 +1,12 @@
 /**
- * The casino by the road, past the race track: one house, seven tables inside (roulette, higher or lower, slots,
- * dice, blackjack, the cups and ball and sic bo), more to come as tables, not houses. The coins are the learning points, played freely: no
+ * The casino by the road, past the race track: one house, eight tables inside (roulette, higher or lower, slots,
+ * dice, blackjack, the cups and ball, sic bo and the flight game), more to come as tables, not houses. The coins are the learning points, played freely: no
  * table limit and no cap on winning or losing, so a learner who loses them all has to study to earn more (and the
  * house keeps a small share of every game, so in the long run it does not pay more than it takes). Every table
  * speaks English (the dealer calls numbers, cards, dice) and a lucky phrase before a round (a gambling idiom that is also work English) pays a little more when right.
  */
 
-export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack" | "cups" | "sicbo";
+export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack" | "cups" | "sicbo" | "flight";
 
 export interface CasinoGame {
   id: GameId;
@@ -26,6 +26,7 @@ export const CASINO_GAMES: CasinoGame[] = [
   { id: "blackjack", emoji: "♠️", en: "Blackjack", vi: "Xì dách", how: "Rút bài gần 21 hơn nhà cái, quá 21 là quắc. Đủ 16 mới được dằn." },
   { id: "cups", emoji: "🥤", en: "Cups and Ball", vi: "Đoán bi", how: "Nhìn theo viên bi khi nhà cái đảo ba cái cốc, rồi chọn cốc có bi. Đúng ăn ×2,5." },
   { id: "sicbo", emoji: "🏮", en: "Sic Bo", vi: "Tài xỉu", how: "Ba viên xúc xắc trong bát: đặt Tài/Xỉu, chẵn/lẻ, tổng điểm, đôi, bộ ba, cặp số hay từng mặt, đặt bao nhiêu cửa cũng được." },
+  { id: "flight", emoji: "✈️", en: "Fly High", vi: "Máy bay", how: "Đặt cược, máy bay cất cánh, hệ số nhân tăng dần. Chốt trước khi máy bay bay mất, chậm là mất cược." },
 ];
 
 export const CASINO = {
@@ -95,6 +96,22 @@ export const SICBO = {
   /** how long the dealer shakes, and how long the lid takes to come off (ms) */
   shake: 1300,
   lift: 500,
+} as const;
+
+/* ---- the flight game: a plane climbs and the stake grows with it, until it flies away at a point drawn before
+   take-off. A round cashed out at 2× pays twice the stake; one still flying when the plane goes pays nothing */
+
+export const FLIGHT = {
+  /** what the house keeps of every stake in the long run, whatever the cash-out: here 3% */
+  edge: 0.03,
+  /** how fast the multiplier grows: e to the growth times the seconds flown (2× at 5.8 s, 10× at 19 s) */
+  growth: 0.12,
+  /** the cash-outs the learner can set before take-off, to be paid there without a tap (0: none) */
+  autos: [0, 1.5, 2, 3, 5, 10],
+  /** the flights shown in the strip above the sky */
+  history: 8,
+  /** no flight goes higher than this */
+  top: 10000,
 } as const;
 
 /* ---- blackjack, played as xì dách: two cards each, closest to 21 without going over */
