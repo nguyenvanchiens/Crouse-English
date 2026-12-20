@@ -3,6 +3,7 @@
  * Points are not kept here: the caller charges or pays them through the progress store, and only calls these
  * once the learner can afford the action.
  */
+import { emptyLog, parseLog, type PracticeLog } from "./farm-log";
 import {
   ANIMALS,
   CROPS,
@@ -136,6 +137,8 @@ export interface FarmState {
   office: OfficeDay | null;
   /** the office's tasks ever answered right, so new ones come first */
   officeKnown: string[];
+  /** what was practised in English on the farm (lib/farm-log.ts) */
+  log: PracticeLog;
 }
 
 /**
@@ -207,6 +210,7 @@ export function emptyFarm(): FarmState {
     petOut: -1,
     office: null,
     officeKnown: [],
+    log: emptyLog(),
   };
 }
 
@@ -716,6 +720,7 @@ export function parseFarm(raw: string | null): FarmState {
     debrisAt: num(v.debrisAt),
     ...parsePets(v.pets, v.petOut),
     office: parseOffice(v.office),
+    log: parseLog(v.log),
     officeKnown: Array.isArray(v.officeKnown) ? [...new Set(v.officeKnown.filter((x): x is string => typeof x === "string" && !!officeTask(x)))] : [],
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };

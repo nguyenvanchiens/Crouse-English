@@ -11,10 +11,11 @@ const FLUSH_EVERY = 30;
 /**
  * Counts active study time on a page where the learner studies (a lesson, a game, the review) for the daily
  * goal and the week report. Only while the page is visible and the learner has done something in the last
- * minute, so a tab left open does not fill the goal.
+ * minute, so a tab left open does not fill the goal. `on` false stops it (the farm counts only its English).
  */
-export function useStudyTimer() {
+export function useStudyTimer(on = true) {
   useEffect(() => {
+    if (!on) return;
     let lastActive = Date.now();
     let pending = 0;
     const active = () => (lastActive = Date.now());
@@ -39,5 +40,5 @@ export function useStudyTimer() {
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", flush);
     };
-  }, []);
+  }, [on]);
 }

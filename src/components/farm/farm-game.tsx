@@ -103,7 +103,9 @@ import {
 import { makeEarnRound, type EarnQuestion } from "@/lib/farm-earn";
 import { emitFx, type FxEvent } from "@/lib/farm-fx";
 import { nextStep } from "@/lib/farm-hint";
-import { chestReady, claimQuest, landFish, liveStreak, makeCast, openChest, questTick, rollFish, withQuests } from "@/lib/farm-quests";
+import { chestReady, claimQuest, landFish, makeCast, openChest, questTick, rollFish, withQuests } from "@/lib/farm-quests";
+import { claimMilestone, milestonesReady, practiced, type Skill } from "@/lib/farm-log";
+import { useStudyTimer } from "@/lib/use-study-timer";
 import { CAST_MS, FIGHT_MS, HOOK_MS, REEL_MS, fishSize, planCast, type FishTrip } from "@/lib/farm-fishing";
 import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
@@ -113,13 +115,14 @@ import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nex
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance, raceDay } from "@/lib/points";
-import { farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
 import { RACE } from "@/content/race";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
 import { FishCard, FishingPanel, QuestPanel } from "./farm-fun";
+import { StatsPanel } from "./farm-stats";
 import { BattleWorld, type BattleResult } from "../battle/battle-world";
 import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
@@ -129,7 +132,7 @@ import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
 import { PetShopPanel, PetTalkPanel } from "./pet-shop";
 import { OfficePanel } from "./farm-office";
-import { answerListen, answerOffice, answerSpeak, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
+import { answerListen, answerOffice, answerSpeak, listenItems, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
 import { PETS, petById, PET_LOVE, type PetTrick } from "@/content/pets";
 import { buyPet, canBuyPet, doTrick, setPetOut } from "@/lib/farm-pets";
@@ -161,6 +164,8 @@ const LOOK_PARTS: [keyof Look, string][] = [
   ["shirt", "Áo"],
   ["pants", "Quần"],
 ];
+/** the dialogs where the learner works in English: their time counts towards the day's study goal */
+const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet"]);
 type ShopTab = "sell" | "animals" | "land" | "decor";
 interface Quiz { word: QuizWord; options: string[]; picked: string | null }
 
@@ -199,6 +204,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const { state, ready } = useProgress();
   const now = useNow();
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [questTab, setQuestTab] = useState<"quests" | "stats">("quests");
   /** the office's tasks with a wrong reply tried today: they pay the lower rate */
   const [officeMissed, setOfficeMissed] = useState<{ day: string; ids: string[] }>({ day: "", ids: [] });
   const [tab, setTab] = useState<ShopTab>("animals");
@@ -425,6 +431,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     return next;
   };
 
+  /** an answer given in English: counted in the day's practice, and a right one keeps the streak of study days */
+  const practice = (skill: Skill, right: boolean, word?: string) => {
+    updateFarm((f) => practiced(f, skill, right, todayKey(), word));
+    if (right) progress.practice();
+  };
+
   /** "Kiếm xu nhanh": a round of words, opened over what the learner was doing and back to it after */
   const openEarn = (need?: number) => {
     const qs = makeEarnRound(pool, EARN_ROUND, rand);
@@ -522,6 +534,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const i = dialog.plot;
     change((f) => (right ? water(f, i, clock()) : waterMissed(f, i, clock())));
     setAsks((a) => a.filter((x) => x.plot !== i));
+    practice("words", right, quiz.word.w);
     if (right) {
       play("right");
       fx({ kind: "water", at: { kind: "plot", i } }, "water");
@@ -631,6 +644,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     let answer = pickOne(NPC_CONFUSED);
     let done = false;
     play(c.ok ? "right" : "wrong");
+    practice("work", c.ok);
     if (c.ok && still && c.act === "give") {
       tick("talk");
       sendOrder(talk.slot, true);
@@ -861,6 +875,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
   /* ---- a trip to the jetty on the map: cast, wait, strike, then the word lands the fish */
   const [trip, setTrip] = useState<FishTrip | null>(null);
+  // the clock of study runs while English is on screen (a word to water, a customer, the office, a fish on the
+  // line...), not while farming
+  useStudyTimer((!!dialog && ENGLISH_DIALOGS.has(dialog.kind)) || trip?.phase === "hooked");
   const tripRef = useRef<FishTrip | null>(null);
   const tripTimers = useRef<number[]>([]);
   const tripId = useRef(0);
@@ -930,6 +947,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const best = farm.fishBest[fish.id] ?? 0;
       putTrip({ ...tr, phase: "reel", since: t0, fish, size, record: best > 0 && size > best, first: !farm.fish[fish.id] });
       play("right");
+      practice("listen", true, tr.cast.word);
       landCatch(fish, size);
       later(REEL_MS, () => {
         fx({ kind: "fish", at: { kind: "lake", i: 0 }, amount: 1, xp: fish.xp });
@@ -937,6 +955,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       });
     } else {
       play("wrong");
+      practice("listen", false, tr.cast.word);
       speak(tr.cast.word);
       putTrip({ ...tr, phase: "lost", why: "wrong", picked: o, since: t0 });
       fx({ kind: "miss", at: { kind: "lake", i: 0 } });
@@ -954,6 +973,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const answerOfficeNow = (id: string, first: boolean) => {
     const r = answerOffice(farm, todayKey(), id, first);
     if (!r) return;
+    practice("work", true);
     play("right");
     change(() => r.farm);
     const paid = progress.officeEarn(r.coins);
@@ -977,7 +997,18 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const paid = progress.farmEarn(r.points);
     play("level");
     emitFx({ kind: "level" });
-    toast(`🎁 Mở rương: ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP · 🔥 chuỗi ${r.streak} ngày!`);
+    toast(`🎁 Mở rương: ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP`);
+  };
+
+  /** a milestone claimed: its coins once, or a streak freeze (coins when the learner holds the most freezes) */
+  const claimGoal = (id: string) => {
+    const r = claimMilestone(farm, id);
+    if (!r) return;
+    updateFarm(() => r.farm);
+    const freeze = progress.farmPrize(`milestone:${id}`, r.m.reward.coins, `Thành tích: ${r.m.en}`, r.m.reward.freeze);
+    play("level");
+    emitFx({ kind: "level" });
+    toast(freeze ? `${r.m.emoji} ${r.m.en}: +1 🧊 thẻ giữ chuỗi` : `${r.m.emoji} ${r.m.en}: +${r.m.reward.coins} xu`);
   };
 
   /** what using a thing on the map does */
@@ -1174,6 +1205,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const shed = nextHouse(farm, "garden");
   const building = dialog?.kind === "house" ? houseOffer(farm, dialog.i) : null;
   const q = farm.quests?.day === today ? farm.quests : null;
+  const questsReady = q ? q.list.filter((x) => x.n >= x.goal && !x.claimed).length + (chestReady(farm, today) ? 1 : 0) : 0;
   const hud = (
     <FarmHud
       level={lp.level}
@@ -1187,7 +1219,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       quests={{
         done: q ? q.list.filter((x) => x.n >= x.goal).length : 0,
         total: q ? q.list.length : 3,
-        claimable: q ? q.list.filter((x) => x.n >= x.goal && !x.claimed).length + (chestReady(farm, today) ? 1 : 0) : 0,
+        claimable: questsReady + milestonesReady(farm),
       }}
       onQuests={() => setDialog({ kind: "quests" })}
       words={`${Object.keys(farm.words).length}/${NOTEBOOK.length}`}
@@ -1246,6 +1278,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   onBet={(n) => progress.raceBet(n)}
                   onPay={(n) => progress.racePay(n)}
                   onLeave={leaveRace}
+                  onQuiz={(right) => practice("work", right)}
                 />
               ) : place === "wood" ? (
                 <BattleWorld coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
@@ -1572,18 +1605,24 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             missed={officeMissed.day === farm.office.day ? officeMissed.ids : []}
             onMiss={(id) => {
               play("wrong");
+              practice("work", false);
               const day = farm.office!.day;
               setOfficeMissed((m) => ({ day, ids: m.day === day ? [...new Set([...m.ids, id])] : [id] }));
             }}
             onAnswer={answerOfficeNow}
             onListen={(key, first) => {
               const r = answerListen(farm, todayKey(), key, first);
-              if (r) payMeeting(r, first ? "🎧 Nghe chuẩn!" : "🎧 Đúng rồi.");
+              if (!r) return;
+              practice("listen", true, listenItems(todayKey()).find((x) => x.key === key)?.answer);
+              payMeeting(r, first ? "🎧 Nghe chuẩn!" : "🎧 Đúng rồi.");
             }}
             onSpeak={(key, self) => {
               const r = answerSpeak(farm, todayKey(), key, self);
-              if (r) payMeeting(r, self ? "🎤 Đã đọc to." : "🎤 Nói rõ lắm!");
+              if (!r) return;
+              practice("speak", true);
+              payMeeting(r, self ? "🎤 Đã đọc to." : "🎤 Nói rõ lắm!");
             }}
+            onMeetMiss={(skill) => practice(skill, false)}
           />
         )}
       </Modal>
@@ -1611,8 +1650,14 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             pet={farm.pets[dialog.i]}
             today={todayKey()}
             rand={rand}
-            onRight={(trick) => petRight(dialog.i, trick)}
-            onWrong={petWrong}
+            onRight={(trick) => {
+              practice("listen", true, trick.en);
+              petRight(dialog.i, trick);
+            }}
+            onWrong={() => {
+              practice("listen", false);
+              petWrong();
+            }}
           />
         )}
       </Modal>
@@ -1659,7 +1704,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             need={dialog.need}
             gameLeft={gameLeft}
             cap={POINTS.gameDailyCap}
-            onRight={() => progress.gameEarn(EARN_PER_RIGHT)}
+            onRight={(word) => {
+              practice("words", true, word);
+              return progress.gameEarn(EARN_PER_RIGHT);
+            }}
+            onWrong={(word) => practice("words", false, word)}
             onBack={leaveEarn}
             backLabel={
               dialog.back?.kind === "seed" ? "Quay lại chọn hạt" : dialog.back?.kind === "animal" ? "Quay lại chọn vật nuôi" : dialog.back?.kind === "shop" ? "Quay lại cửa hàng" : "Xong"
@@ -1674,13 +1723,50 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the day's tasks */}
-      <Modal open={dialog?.kind === "quests"} onClose={() => setDialog(null)} title="📜 Today's quests · Nhiệm vụ hôm nay">
-        {q && <QuestPanel quests={q} streak={liveStreak(farm, today)} chestReady={chestReady(farm, today)} onClaim={claim} onChest={chest} />}
+      <Modal open={dialog?.kind === "quests"} onClose={() => setDialog(null)} title="📜 Today · Hôm nay">
+        <div className="mb-4 flex gap-2 border-b-2 border-ink/15 pb-3" role="group" aria-label="Hôm nay">
+          {(
+            [
+              ["quests", "📜 Quests", "Nhiệm vụ", questsReady],
+              ["stats", "📊 Stats", "Thống kê", milestonesReady(farm)],
+            ] as const
+          ).map(([id, label, vi, n]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={questTab === id}
+              onClick={() => setQuestTab(id)}
+              className={`min-h-11 flex-1 rounded-full border-2 border-ink px-3 text-sm font-bold ${questTab === id ? "bg-ink text-card" : "bg-card hover:bg-sun-soft"}`}
+            >
+              {label}
+              <span className="hidden sm:inline"> · {vi}</span>
+              {n > 0 && (
+                <span className="ml-1.5 inline-grid min-w-5 place-items-center rounded-full bg-tangerine px-1 text-xs text-ink">
+                  {n}
+                  <span className="sr-only"> phần thưởng chờ nhận</span>
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+        {questTab === "stats" ? (
+          <StatsPanel farm={farm} state={state} today={today} onClaim={claimGoal} />
+        ) : (
+          q && <QuestPanel quests={q} streak={displayStreak(state.streak, today, state.rewards.freezes)} chestReady={chestReady(farm, today)} onClaim={claim} onChest={chest} />
+        )}
       </Modal>
 
       {/* fishing at the lake */}
       <Modal open={dialog?.kind === "fish"} onClose={() => setDialog(null)} title="🎣 Fishing by ear · Câu cá bằng tai">
-        <FishingPanel pool={pool} caught={farm.fish} best={farm.fishBest} onCatch={catchFish} onMiss={() => fx({ kind: "miss", at: { kind: "lake", i: 0 } })} />
+        <FishingPanel pool={pool} caught={farm.fish} best={farm.fishBest} onCatch={(fish, word) => {
+            practice("listen", true, word);
+            catchFish(fish);
+          }}
+          onMiss={(word) => {
+            practice("listen", false, word);
+            fx({ kind: "miss", at: { kind: "lake", i: 0 } });
+          }}
+        />
       </Modal>
 
       {/* the notebook */}

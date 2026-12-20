@@ -16,9 +16,11 @@ export function OfficePanel({
   onAnswer,
   onListen,
   onSpeak,
+  onMeetMiss,
 }: Parameters<typeof InboxPanel>[0] & {
   onListen: (key: string, first: boolean) => void;
   onSpeak: (key: string, self: boolean) => void;
+  onMeetMiss?: (skill: "listen" | "speak") => void;
 }) {
   const inboxLeft = office.picks.filter((id) => !office.done[id]).length;
   const meetLeft = MEETING.listen + MEETING.speak - Object.keys(office.heard).length - office.spoke.length;
@@ -53,7 +55,7 @@ export function OfficePanel({
       {room === "inbox" ? (
         <InboxPanel office={office} missed={missed} onMiss={onMiss} onAnswer={onAnswer} />
       ) : (
-        <MeetingPanel office={office} onListen={onListen} onSpeak={onSpeak} />
+        <MeetingPanel office={office} onListen={onListen} onSpeak={onSpeak} onMiss={onMeetMiss} />
       )}
     </div>
   );

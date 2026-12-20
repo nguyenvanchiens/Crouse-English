@@ -14,6 +14,7 @@ import {
   emptyPoints,
   emptyRewards,
   equip,
+  MAX_FREEZES,
   parsePoints,
   parseRewards,
   raceBet,
@@ -56,7 +57,7 @@ export interface ProgressState {
 }
 
 /** the daily goals to choose from, in minutes */
-export const DAILY_GOALS = [5, 10, 15, 20, 30] as const;
+export const DAILY_GOALS = [5, 10, 15, 20, 30, 60, 120] as const;
 export const DEFAULT_DAILY_GOAL = 10;
 const STUDY_KEEP_DAYS = 120;
 export interface CustomWord { word: string; meaning: string; example: string; ipa: string; addedAt: string }
@@ -466,6 +467,20 @@ export function applyRaceBet(state: ProgressState, stake: number, now: Date): Pr
 export function applyRacePay(state: ProgressState, amount: number, now: Date): ProgressState {
   const points = racePay(state.points, amount, todayKey(now), now);
   return points === state.points ? state : { ...state, points };
+}
+
+/** A right answer in English in a game: a day of study, as a game round is (the streak, the day's first points). */
+export const applyPractice = (state: ProgressState, now: Date): ProgressState => recordActivity(state, now);
+
+/** A one-off reward from the farm (a milestone), under its own key: paid once, outside the daily caps. */
+export function applyFarmPrize(state: ProgressState, key: string, amount: number, reason: string, now: Date): ProgressState {
+  const points = award(state.points, key, amount, reason, now);
+  return points === state.points ? state : { ...state, points };
+}
+
+/** A streak freeze given as a reward; unchanged when the learner already holds the most. */
+export function applyGiftFreeze(state: ProgressState): ProgressState {
+  return state.rewards.freezes >= MAX_FREEZES ? state : { ...state, rewards: { ...state.rewards, freezes: state.rewards.freezes + 1 } };
 }
 
 /** The farm's one-off welcome gift. */

@@ -26,6 +26,7 @@ export function EarnPanel({
   gameLeft,
   cap,
   onRight,
+  onWrong,
   onBack,
   backLabel,
 }: {
@@ -38,8 +39,10 @@ export function EarnPanel({
   /** game points still payable today */
   gameLeft: number;
   cap: number;
-  /** pays a right answer; returns the points actually paid */
-  onRight: () => number;
+  /** pays a right answer (the word asked); returns the points actually paid */
+  onRight: (word: string) => number;
+  /** a wrong answer: only counted */
+  onWrong?: (word: string) => void;
   onBack: () => void;
   backLabel: string;
 }) {
@@ -54,7 +57,8 @@ export function EarnPanel({
     if (round.picked) return;
     const q = round.qs[round.k];
     const ok = o === q.meaning;
-    const paid = ok ? onRight() : 0;
+    const paid = ok ? onRight(q.word) : 0;
+    if (!ok) onWrong?.(q.word);
     setRound({ ...round, picked: o, right: round.right + (ok ? 1 : 0), earned: round.earned + paid, paid: ok ? paid : null });
     if (!ok) speak(q.word);
   };

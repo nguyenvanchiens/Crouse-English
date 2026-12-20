@@ -21,6 +21,9 @@ import {
   applyOfficeEarn,
   applyFarmSpend,
   applyFarmWelcome,
+  applyPractice,
+  applyFarmPrize,
+  applyGiftFreeze,
   applyRaceBet,
   applyRacePay,
   applyEquipReward,
@@ -162,6 +165,26 @@ export const progress = {
     const state = read();
     const next = applyRacePay(state, amount, new Date());
     if (next !== state) write(next);
+  },
+  /** a right answer in English in the farm: counts as a day of study */
+  practice() {
+    const state = read();
+    const next = applyPractice(state, new Date());
+    if (next !== state) write(next);
+  },
+  /** a milestone's reward: a streak freeze when asked for and the learner has room, else points once under its key; true when a freeze was given */
+  farmPrize(key: string, amount: number, reason: string, freeze = false): boolean {
+    const state = read();
+    if (freeze) {
+      const next = applyGiftFreeze(state);
+      if (next !== state) {
+        write(next);
+        return true;
+      }
+    }
+    const next = applyFarmPrize(state, key, amount, reason, new Date());
+    if (next !== state) write(next);
+    return false;
   },
   farmWelcome(amount: number) {
     const state = read();

@@ -22,6 +22,8 @@ const HOW: Record<string, string> = {
   water: "Tới cây đang lớn, bấm tưới và chọn đúng nghĩa của từ.",
   talk: "Tới gặp khách đứng trên đường và chọn câu trả lời đúng.",
   fish: "Ra cầu gỗ ở hồ phía dưới, nghe từ rồi chọn đúng chữ.",
+  office: "Vào Dev Office ở phía bắc, mở Inbox và chọn câu trả lời đúng.",
+  meeting: "Vào Dev Office, mở Meeting: nghe chọn từ còn thiếu, hoặc đọc to câu trả lời.",
 };
 
 /** The day's three tasks, their rewards, the chest for all three, and the streak of days. */
@@ -43,8 +45,8 @@ export function QuestPanel({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-ink-soft">Mỗi ngày 3 việc mới, luôn có ít nhất một việc luyện tiếng Anh.</p>
-        <p className="rounded-full border-2 border-ink bg-sun-soft px-3 py-1 text-sm font-bold" title="Số ngày liên tiếp làm xong cả 3 việc">
-          🔥 Chuỗi {streak} ngày
+        <p className="rounded-full border-2 border-ink bg-sun-soft px-3 py-1 text-sm font-bold" title="Mỗi ngày có 1 câu tiếng Anh đúng là giữ chuỗi">
+          🔥 {streak} ngày học
         </p>
       </div>
       <ul className="space-y-2">
@@ -91,7 +93,7 @@ export function QuestPanel({
           <p className="font-bold">Rương hằng ngày</p>
           <p className="text-sm">
             {quests.chest
-              ? "Đã mở hôm nay. Mai quay lại có 3 việc mới và giữ chuỗi ngày nhé!"
+              ? "Đã mở hôm nay. Mai có 3 việc mới nhé!"
               : `Xong cả 3 việc (${done}/3) và nhận thưởng để mở: +${QUEST_CHEST.points} xu, +${QUEST_CHEST.xp} XP.`}
           </p>
         </div>
@@ -112,7 +114,7 @@ type Phase = { kind: "ready" } | { kind: "wait" } | { kind: "bite"; cast: Cast }
  * A right pick lands a fish, a wrong one lets it go and shows the word that was said. Every kind landed goes
  * into the notebook, so the collection below fills up over the days.
  */
-export function FishingPanel({ pool, caught, best = {}, onCatch, onMiss }: { pool: { w: string; m: string }[]; caught: Record<string, number>; best?: Record<string, number>; onCatch: (fish: Fish) => void; onMiss: () => void }) {
+export function FishingPanel({ pool, caught, best = {}, onCatch, onMiss }: { pool: { w: string; m: string }[]; caught: Record<string, number>; best?: Record<string, number>; onCatch: (fish: Fish, word: string) => void; onMiss: (word: string) => void }) {
   const [phase, setPhase] = useState<Phase>({ kind: "ready" });
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -135,12 +137,12 @@ export function FishingPanel({ pool, caught, best = {}, onCatch, onMiss }: { poo
       const fish = rollFish(rand);
       play("right");
       setPhase({ kind: "caught", cast: phase.cast, fish, first: !caught[fish.id] });
-      onCatch(fish);
+      onCatch(fish, phase.cast.word);
     } else {
       play("wrong");
       setPhase({ kind: "lost", cast: phase.cast, picked: o });
       speak(phase.cast.word);
-      onMiss();
+      onMiss(phase.cast.word);
     }
   };
 

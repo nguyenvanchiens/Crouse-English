@@ -71,7 +71,10 @@ export function RaceHall({
   onBet,
   onPay,
   onLeave,
+  onQuiz,
 }: {
+  /** the lucky question answered (counted in the day's practice) */
+  onQuiz?: (right: boolean, phrase: string) => void;
   full: boolean;
   onFull?: () => void;
   /** the learner's coins */
@@ -290,6 +293,7 @@ export function RaceHall({
     if (answer !== null) return;
     setAnswer(k);
     play(k === quiz.answer ? "right" : "wrong");
+    onQuiz?.(k === quiz.answer, quiz.phrase.en);
     if (sound) speak(quiz.phrase.example.en);
   };
 

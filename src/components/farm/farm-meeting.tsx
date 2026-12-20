@@ -24,10 +24,13 @@ export function MeetingPanel({
   office,
   onListen,
   onSpeak,
+  onMiss,
 }: {
   office: OfficeDay;
   onListen: (key: string, first: boolean) => void;
   onSpeak: (key: string, self: boolean) => void;
+  /** a word picked wrong, or a reply not heard well enough: only counted, it costs nothing */
+  onMiss?: (skill: "listen" | "speak") => void;
 }) {
   const listens = listenItems(office.day);
   const speaks = speakItems(office.day);
@@ -57,15 +60,15 @@ export function MeetingPanel({
         ))}
       </div>
       {open === "listen" ? (
-        <ListenPart office={office} items={listens} onListen={onListen} />
+        <ListenPart office={office} items={listens} onListen={onListen} onMiss={() => onMiss?.("listen")} />
       ) : (
-        <SpeakPart office={office} items={speaks} onSpeak={onSpeak} />
+        <SpeakPart office={office} items={speaks} onSpeak={onSpeak} onMiss={() => onMiss?.("speak")} />
       )}
     </div>
   );
 }
 
-function ListenPart({ office, items, onListen }: { office: OfficeDay; items: ReturnType<typeof listenItems>; onListen: (key: string, first: boolean) => void }) {
+function ListenPart({ office, items, onListen, onMiss }: { office: OfficeDay; items: ReturnType<typeof listenItems>; onListen: (key: string, first: boolean) => void; onMiss: () => void }) {
   const firstOpen = items.findIndex((x) => !office.heard[x.key]);
   const [k, setK] = useState(firstOpen < 0 ? 0 : firstOpen);
   const [tried, setTried] = useState<Record<string, string[]>>({});
@@ -78,6 +81,7 @@ function ListenPart({ office, items, onListen }: { office: OfficeDay; items: Ret
     if (done || mine.includes(w)) return;
     setTried({ ...tried, [item.key]: [...mine, w] });
     if (w === item.answer) onListen(item.key, mine.length === 0);
+    else onMiss();
   };
   const nextOpen = items.findIndex((x, i) => i !== k && !office.heard[x.key]);
 
@@ -149,7 +153,7 @@ function ListenPart({ office, items, onListen }: { office: OfficeDay; items: Ret
   );
 }
 
-function SpeakPart({ office, items, onSpeak }: { office: OfficeDay; items: ReturnType<typeof speakItems>; onSpeak: (key: string, self: boolean) => void }) {
+function SpeakPart({ office, items, onSpeak, onMiss }: { office: OfficeDay; items: ReturnType<typeof speakItems>; onSpeak: (key: string, self: boolean) => void; onMiss: () => void }) {
   const { stt } = useSpeechSupport();
   const firstOpen = items.findIndex((x) => !office.spoke.includes(x.key));
   const [k, setK] = useState(firstOpen < 0 ? 0 : firstOpen);
@@ -172,7 +176,9 @@ function SpeakPart({ office, items, onSpeak }: { office: OfficeDay; items: Retur
     listenOnce({
       onResult: (text) => {
         setHeard(text);
-        if (!done && matchSpeech(item.line.en, text).percent >= MEETING.pass) onSpeak(item.key, false);
+        if (done) return;
+        if (matchSpeech(item.line.en, text).percent >= MEETING.pass) onSpeak(item.key, false);
+        else onMiss();
       },
       onError: (code) => setErr(MIC_ERRORS[code] ?? "Chưa nghe được, thử lại nhé."),
       onEnd: () => setBusy(false),

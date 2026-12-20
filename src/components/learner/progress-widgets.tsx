@@ -61,7 +61,7 @@ export function DailyGoal({ state, today }: { state: ProgressState; today: strin
               onClick={() => progress.setDailyGoal(g)}
               className="min-h-11 min-w-14 rounded-full border-2 border-ink px-3 font-semibold aria-pressed:bg-ink aria-pressed:text-card hover:bg-sun-soft aria-pressed:hover:bg-ink"
             >
-              {g} phút
+              {g >= 60 ? `${g / 60} giờ` : `${g} phút`}
             </button>
           ))}
         </div>
