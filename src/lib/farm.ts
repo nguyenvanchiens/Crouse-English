@@ -49,6 +49,7 @@ import { notebookWord } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
 import { PET_LOVE, PET_TIME, petById } from "@/content/pets";
 import { officeTask } from "@/content/office";
+import { STAND_PARTS, type StandPart } from "@/content/standup";
 import { shuffled, type Rng } from "./test-draw";
 
 const MIN = 60_000;
@@ -156,6 +157,9 @@ export interface OfficeDay {
   done: Record<string, "first" | "later">;
   heard: Record<string, "first" | "later">;
   spoke: string[];
+  /** the stand-up: its parts (y, t, b) answered, right at once or after a miss, and those then said out loud */
+  stand: Record<string, "first" | "later">;
+  standSaid: string[];
 }
 
 /** a pet of the farm: its kind, its name, how much it likes its owner, and the tricks that counted on its last day */
@@ -709,6 +713,8 @@ function parseLook(v: unknown): Look {
   return { skin: pick("skin"), hair: pick("hair"), shirt: pick("shirt"), pants: pick("pants") };
 }
 
+const isStandPart = (k: string): k is StandPart => (STAND_PARTS as string[]).includes(k);
+
 function parseOffice(v: unknown): OfficeDay | null {
   if (!isRecord(v) || typeof v.day !== "string" || !Array.isArray(v.picks)) return null;
   const picks = v.picks.filter((x): x is string => typeof x === "string" && !!officeTask(x));
@@ -717,7 +723,10 @@ function parseOffice(v: unknown): OfficeDay | null {
   const heard: Record<string, "first" | "later"> = {};
   if (isRecord(v.heard)) for (const [k, r] of Object.entries(v.heard)) if (r === "first" || r === "later") heard[k] = r;
   const spoke = Array.isArray(v.spoke) ? [...new Set(v.spoke.filter((x): x is string => typeof x === "string"))] : [];
-  return { day: v.day, picks, done, heard, spoke };
+  const stand: Record<string, "first" | "later"> = {};
+  if (isRecord(v.stand)) for (const [k, r] of Object.entries(v.stand)) if (isStandPart(k) && (r === "first" || r === "later")) stand[k] = r;
+  const standSaid = Array.isArray(v.standSaid) ? [...new Set(v.standSaid.filter((x): x is string => typeof x === "string" && isStandPart(x) && !!stand[x]))] : [];
+  return { day: v.day, picks, done, heard, spoke, stand, standSaid };
 }
 
 /** Reads a saved farm, keeping what is valid; the counts of plots and pens stay within what can be bought. */

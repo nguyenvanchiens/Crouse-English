@@ -1936,7 +1936,8 @@ export function BattleWorld({
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const card = "pointer-events-auto w-full max-w-lg rounded-2xl border-[2.5px] border-ink bg-card p-4 shadow-[0_5px_0_0_var(--color-ink)]";
+  // my-auto: centred in the screen when there is room, from the top when there is not (nothing cut off above)
+  const card = "pointer-events-auto my-auto w-full max-w-lg rounded-2xl border-[2.5px] border-ink bg-card p-4 shadow-[0_5px_0_0_var(--color-ink)]";
   return (
     <div ref={wrapRef} className={`relative h-full overflow-hidden bg-[#2f5e2b] ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"}`}>
       <canvas
@@ -2098,9 +2099,10 @@ export function BattleWorld({
 
       {/* the screens over the wood */}
       {ui && (
-        <div className="absolute inset-0 z-20 grid place-items-center overflow-y-auto bg-ink/45 p-3 pt-28">
+        <div className="absolute inset-0 z-20 flex flex-col items-center overflow-y-auto bg-ink/45 p-3 pt-28">
+          {/* the camp: its name and tabs stay at the top and Fight! at the bottom; what is between scrolls */}
           {ui.kind === "intro" && (
-            <section aria-labelledby="battle-intro" className={card}>
+            <section aria-labelledby="battle-intro" className={`${card} flex max-h-full min-h-0 flex-col`}>
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
                 ⚔️ <span lang="en">Monster Wood</span> <span className="text-base font-semibold text-ink-soft">· Rừng Quái Vật</span>
               </h2>
@@ -2122,6 +2124,7 @@ export function BattleWorld({
                   </button>
                 ))}
               </div>
+              <div className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-1">
               {camp === "forge" ? (
                 <ForgePanel kit={armory.kit} coins={coins} onBuy={buyWeapon} onMerge={forgeWeapon} onPotion={buyPotion} />
               ) : camp === "gear" ? (
@@ -2255,7 +2258,8 @@ export function BattleWorld({
               </p>
               </>
               )}
-              <button type="button" onClick={begin} className="btn btn-primary mt-4 w-full">
+              </div>
+              <button type="button" onClick={begin} className="btn btn-primary mt-3 w-full shrink-0">
                 ⚔️ <span lang="en">Fight!</span> · Vào trận
               </button>
             </section>

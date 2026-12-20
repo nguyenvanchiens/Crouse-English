@@ -45,6 +45,16 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
+  // while open the page behind stays still, so a scroll that runs past the dialog's end does not move it
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const was = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = was;
+    };
+  }, [open]);
   return (
     <dialog
       ref={ref}
@@ -58,11 +68,12 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
         if (e.target === ref.current) onClose();
       }}
       aria-label={title}
-      className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded-[1.5rem] border-[2.5px] border-ink bg-card p-0 text-ink shadow-[0_6px_0_0_var(--color-ink)] backdrop:bg-ink/45"
+      className="m-auto max-h-[90dvh] w-[min(34rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] border-[2.5px] border-ink bg-card p-0 text-ink shadow-[0_6px_0_0_var(--color-ink)] backdrop:bg-ink/45"
     >
+      {/* the title and the close button stay put at the top; only what is under them scrolls */}
       {open && (
-        <div className="max-h-[85dvh] overflow-y-auto p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-4">
+        <div className="flex max-h-[calc(90dvh-5px)] flex-col">
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-ink/10 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
             {/* "English · Tiếng Việt": the Vietnamese smaller after it */}
             <h2 className="font-display text-2xl font-bold">
               {title.split(" · ")[0]}
@@ -72,7 +83,7 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
               <X className="size-5" aria-hidden />
             </button>
           </div>
-          <div className="mt-4">{children}</div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4 sm:px-6 sm:pb-6">{children}</div>
         </div>
       )}
     </dialog>

@@ -5,6 +5,7 @@
  * answered again for less.
  */
 import { MEETING, OFFICE_PAY, OFFICE_PER_DAY, OFFICE_TASKS, officeTask, type OfficeTask } from "@/content/office";
+import { STAND_PARTS, STAND_PAY, STAND_QUESTIONS, STANDUPS, type StandPart, type Standup } from "@/content/standup";
 import type { TalkLine } from "@/content/farm-talk";
 import type { FarmState, OfficeDay } from "./farm";
 import { seedOf } from "./farm-quests";
@@ -22,7 +23,7 @@ export function makeOfficeDay(f: FarmState, day: string): OfficeDay {
     for (const x of pool) if (picks.length < OFFICE_PER_DAY && !picks.some((p) => p.kind === x.kind)) picks.push(x);
     for (const x of pool) if (picks.length < OFFICE_PER_DAY && !picks.includes(x)) picks.push(x);
   }
-  return { day, picks: picks.map((x) => x.id), done: {}, heard: {}, spoke: [] };
+  return { day, picks: picks.map((x) => x.id), done: {}, heard: {}, spoke: [], stand: {}, standSaid: [] };
 }
 
 /** The farm with today's office day in place (made now if it is another day's). */
@@ -132,3 +133,50 @@ export const meetingLeft = (f: FarmState, day: string) =>
 
 /** how many of today's tasks are still to answer */
 export const officeLeft = (f: FarmState, day: string) => (f.office?.day === day ? f.office.picks.filter((id) => !f.office!.done[id]).length : OFFICE_PER_DAY);
+
+/* ---- the daily stand-up */
+
+/** days since 1970 of a "YYYY-MM-DD" day: the stand-ups go round in turn, none again before all have come */
+const dayNumber = (day: string) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000) || 0;
+
+/** the day's stand-up */
+export const standupOf = (day: string): Standup => STANDUPS[((dayNumber(day) % STANDUPS.length) + STANDUPS.length) % STANDUPS.length];
+
+/** what the team lead asks for a part, the same all day */
+export const standQuestion = (day: string, part: StandPart) => {
+  const qs = STAND_QUESTIONS[part];
+  return qs[dayNumber(day) % qs.length];
+};
+
+export interface StandChoice {
+  en: string;
+  ok: boolean;
+  why?: string;
+}
+
+/** a part's three lines to pick from, in an order of their own (the same each time it is opened that day) */
+export function standChoices(day: string, part: StandPart): StandChoice[] {
+  const s = standupOf(day)[part];
+  return shuffled<StandChoice>([{ en: s.right.en, ok: true }, ...s.wrong.map((w) => ({ en: w.en, ok: false, why: w.why }))], seedOf(`stand:${day}:${part}`));
+}
+
+/** a part answered right: on the first pick or after a miss. Null when answered already. */
+export function answerStand(f: FarmState, day: string, part: StandPart, first: boolean): { farm: FarmState; coins: number; xp: number } | null {
+  const g = withOffice(f, day);
+  const o = g.office!;
+  if (o.stand[part] || !STAND_PARTS.includes(part)) return null;
+  const pay = first ? STAND_PAY.pickFirst : STAND_PAY.pickLater;
+  return { farm: { ...g, xp: g.xp + pay.xp, office: { ...o, stand: { ...o.stand, [part]: first ? "first" : "later" } } }, coins: pay.coins, xp: pay.xp };
+}
+
+/** a part's line said out loud: heard by the browser, or said where it cannot listen (self), for less. Only once answered. */
+export function sayStand(f: FarmState, day: string, part: StandPart, self: boolean): { farm: FarmState; coins: number; xp: number } | null {
+  const g = withOffice(f, day);
+  const o = g.office!;
+  if (!o.stand[part] || o.standSaid.includes(part)) return null;
+  const pay = self ? STAND_PAY.saySelf : STAND_PAY.say;
+  return { farm: { ...g, xp: g.xp + pay.xp, office: { ...o, standSaid: [...o.standSaid, part] } }, coins: pay.coins, xp: pay.xp };
+}
+
+/** how many of the stand-up's parts are still to answer today */
+export const standLeft = (f: FarmState, day: string) => (f.office?.day === day ? STAND_PARTS.filter((p) => !f.office!.stand[p]).length : STAND_PARTS.length);

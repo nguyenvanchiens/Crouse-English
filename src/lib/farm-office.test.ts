@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { MEETING, OFFICE_KINDS, OFFICE_PAY, OFFICE_PER_DAY, OFFICE_TASKS } from "@/content/office";
 import { emptyFarm, parseFarm } from "./farm";
-import { answerListen, answerOffice, answerSpeak, listenItems, makeOfficeDay, meetingLeft, officeLeft, repliesOf, speakItems, withOffice } from "./farm-office";
+import { answerListen, answerOffice, answerSpeak, answerStand, listenItems, makeOfficeDay, meetingLeft, officeLeft, repliesOf, sayStand, speakItems, standChoices, standLeft, standQuestion, standupOf, withOffice } from "./farm-office";
+import { STAND_PARTS, STAND_PAY, STANDUPS } from "@/content/standup";
+import { matchSpeech } from "./scoring";
 import { makeQuests } from "./farm-quests";
 
 const DAY = "2026-12-20";
@@ -70,7 +72,7 @@ describe("the office's tasks", () => {
     expect(back.office).toEqual(f.office);
     expect(back.officeKnown).toEqual(f.officeKnown);
     const bad = parseFarm(JSON.stringify({ ...f, office: { day: DAY, picks: ["nope", f.office!.picks[1]], done: { nope: "first", [f.office!.picks[1]]: "weird" } }, officeKnown: ["nope"] }));
-    expect(bad.office).toEqual({ day: DAY, picks: [f.office!.picks[1]], done: {}, heard: {}, spoke: [] });
+    expect(bad.office).toEqual({ day: DAY, picks: [f.office!.picks[1]], done: {}, heard: {}, spoke: [], stand: {}, standSaid: [] });
     expect(bad.officeKnown).toEqual([]);
   });
 
@@ -124,6 +126,55 @@ describe("the meeting room", () => {
 
   it("reads an office day saved before the meeting room as having done nothing there", () => {
     const old = { ...emptyFarm(), office: { day: DAY, picks: [], done: {} } };
-    expect(parseFarm(JSON.stringify(old)).office).toEqual({ day: DAY, picks: [], done: {}, heard: {}, spoke: [] });
+    expect(parseFarm(JSON.stringify(old)).office).toEqual({ day: DAY, picks: [], done: {}, heard: {}, spoke: [], stand: {}, standSaid: [] });
+  });
+});
+
+describe("the daily stand-up", () => {
+  it("is written whole: three short lines to say, two wrong ones with why, a reply", () => {
+    expect(new Set(STANDUPS.map((x) => x.id)).size).toBe(STANDUPS.length);
+    for (const s of STANDUPS) {
+      for (const p of STAND_PARTS) {
+        const l = s[p];
+        expect(l.right.en.split(/\s+/).length).toBeLessThanOrEqual(12);
+        expect(l.right.vi.trim().length).toBeGreaterThan(0);
+        for (const w of l.wrong) expect(w.why.length).toBeGreaterThan(10);
+        expect(new Set([l.right.en, ...l.wrong.map((w) => w.en)]).size).toBe(3);
+        // a right line said word for word is heard whole
+        expect(matchSpeech(l.right.en, l.right.en).percent).toBe(100);
+      }
+      expect(s.reply.en.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("comes round in turn, a different one each day, the same all day", () => {
+    const days = Array.from({ length: STANDUPS.length }, (_, i) => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10));
+    expect(new Set(days.map((d) => standupOf(d).id)).size).toBe(STANDUPS.length);
+    expect(standupOf(DAY).id).toBe(standupOf(DAY).id);
+    expect(standQuestion(DAY, "y").en).toBe(standQuestion(DAY, "y").en);
+    const c = standChoices(DAY, "t");
+    expect(c.filter((x) => x.ok)).toHaveLength(1);
+    expect(c.map((x) => x.en)).toEqual(standChoices(DAY, "t").map((x) => x.en));
+  });
+
+  it("pays a part once, then its line said once, and counts what is left", () => {
+    const f = withOffice(emptyFarm(), DAY);
+    expect(standLeft(f, DAY)).toBe(3);
+    expect(sayStand(f, DAY, "y", false)).toBeNull(); // not answered yet
+    const one = answerStand(f, DAY, "y", true)!;
+    expect(one.coins).toBe(STAND_PAY.pickFirst.coins);
+    expect(one.farm.xp).toBe(STAND_PAY.pickFirst.xp);
+    expect(answerStand(one.farm, DAY, "y", true)).toBeNull();
+    expect(answerStand(one.farm, DAY, "t", false)!.coins).toBe(STAND_PAY.pickLater.coins);
+    expect(standLeft(one.farm, DAY)).toBe(2);
+    const said = sayStand(one.farm, DAY, "y", false)!;
+    expect(said.coins).toBe(STAND_PAY.say.coins);
+    expect(sayStand(said.farm, DAY, "y", false)).toBeNull();
+    expect(sayStand(one.farm, DAY, "y", true)!.coins).toBe(STAND_PAY.saySelf.coins);
+    // kept through a save, and a new day starts again
+    const back = parseFarm(JSON.stringify(said.farm));
+    expect(back.office!.stand).toEqual({ y: "first" });
+    expect(back.office!.standSaid).toEqual(["y"]);
+    expect(standLeft(said.farm, "2026-12-21")).toBe(3);
   });
 });

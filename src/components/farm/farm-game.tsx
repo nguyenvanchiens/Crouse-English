@@ -139,7 +139,7 @@ import { PetShopPanel, PetTalkPanel, TimeBar, TimeQuiz } from "./pet-shop";
 import { WeedPanel } from "./farm-weeds-panel";
 import { WEEDS, dueWeeds, missWord, pullWeed } from "@/lib/farm-weeds";
 import { OfficePanel } from "./farm-office";
-import { answerListen, answerOffice, answerSpeak, listenItems, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
+import { answerListen, answerOffice, answerSpeak, answerStand, listenItems, meetingLeft, officeLeft, sayStand, standLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
 import { PETS, petById, PET_LOVE, PET_TIME, type PetTrick } from "@/content/pets";
 import { addPetTime, bringBack, buyPet, canBringBack, canBuyPet, doTrick, heartsOf, petTimeLeft, setPetOut, tickPets } from "@/lib/farm-pets";
@@ -1267,8 +1267,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       return { title: `🐾 Pet shop · Thú cưng: choose, name and walk a pet${out ? ` · ${out.name} is with you` : ""}`, action: "Go in · Vào" };
     }
     if (t.kind === "office") {
-      const n = officeLeft(farm, todayKey()) + meetingLeft(farm, todayKey());
-      return { title: `💼 Dev Office · Văn phòng: messages, listening and speaking${n ? ` · ${n} to do` : " · all done today"}`, action: "Go in · Vào" };
+      const n = standLeft(farm, todayKey()) + officeLeft(farm, todayKey()) + meetingLeft(farm, todayKey());
+      return { title: `💼 Dev Office · Văn phòng: stand-up, messages, listening and speaking${n ? ` · ${n} to do` : " · all done today"}`, action: "Go in · Vào" };
     }
     if (t.kind === "gate") return { title: "⚔️ Monster Wood · Rừng Quái Vật: fight with skills, win coins", action: "Enter · Vào rừng" };
     if (t.kind === "lake") {
@@ -1777,6 +1777,28 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               payMeeting(r, self ? "🎤 Đã đọc to." : "🎤 Nói rõ lắm!");
             }}
             onMeetMiss={(skill) => practice(skill, false)}
+            onStandPick={(part, first) => {
+              const r = answerStand(farm, todayKey(), part, first);
+              if (!r) return;
+              practice("work", true);
+              play("right");
+              change(() => r.farm);
+              const paid = progress.officeEarn(r.coins);
+              tick("office");
+              emitFx({ kind: "buy", xp: r.xp });
+              toast(`🧍 ${first ? "Chuẩn!" : "Đúng rồi."} ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP`);
+            }}
+            onStandMiss={() => {
+              play("wrong");
+              practice("work", false);
+            }}
+            onStandSay={(part, self) => {
+              const r = sayStand(farm, todayKey(), part, self);
+              if (!r) return;
+              practice("speak", true);
+              payMeeting(r, self ? "🎤 Đã đọc to." : "🎤 Nói rõ lắm!");
+            }}
+            onStandSayMiss={() => practice("speak", false)}
           />
         )}
       </Modal>

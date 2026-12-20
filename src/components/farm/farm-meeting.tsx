@@ -9,7 +9,7 @@ import { matchSpeech } from "@/lib/scoring";
 import { listenOnce, speak, useSpeechSupport } from "@/lib/speech";
 import { SayButton } from "./farm-parts";
 
-const MIC_ERRORS: Record<string, string> = {
+export const MIC_ERRORS: Record<string, string> = {
   "not-allowed": "Hãy cho phép trang dùng micro rồi thử lại.",
   "no-speech": "Chưa nghe thấy gì, thử nói to hơn nhé.",
   "audio-capture": "Không tìm thấy micro.",

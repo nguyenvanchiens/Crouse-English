@@ -7,8 +7,13 @@ import type { OfficeDay } from "@/lib/farm";
 import { repliesOf } from "@/lib/farm-office";
 import { SayButton } from "./farm-parts";
 import { MeetingPanel } from "./farm-meeting";
+import { StandupPanel } from "./farm-standup";
+import { STAND_PARTS, type StandPart } from "@/content/standup";
 
-/** The office: its inbox (work messages to answer) and its meeting room (lines to hear and to say). */
+/**
+ * The office: the morning stand-up (three answers to give and say), its inbox (work messages to answer) and
+ * its meeting room (lines to hear and to say). It opens on the first of them with something left to do.
+ */
 export function OfficePanel({
   office,
   missed,
@@ -17,34 +22,50 @@ export function OfficePanel({
   onListen,
   onSpeak,
   onMeetMiss,
+  onStandPick,
+  onStandMiss,
+  onStandSay,
+  onStandSayMiss,
 }: Parameters<typeof InboxPanel>[0] & {
   onListen: (key: string, first: boolean) => void;
   onSpeak: (key: string, self: boolean) => void;
   onMeetMiss?: (skill: "listen" | "speak") => void;
+  onStandPick: (part: StandPart, first: boolean) => void;
+  onStandMiss: () => void;
+  onStandSay: (part: StandPart, self: boolean) => void;
+  onStandSayMiss: () => void;
 }) {
+  const standLeft = STAND_PARTS.filter((p) => !office.stand[p]).length;
   const inboxLeft = office.picks.filter((id) => !office.done[id]).length;
   const meetLeft = MEETING.listen + MEETING.speak - Object.keys(office.heard).length - office.spoke.length;
-  const [room, setRoom] = useState<"inbox" | "meeting">(inboxLeft || !meetLeft ? "inbox" : "meeting");
+  const [room, setRoom] = useState<"standup" | "inbox" | "meeting">(standLeft ? "standup" : inboxLeft || !meetLeft ? "inbox" : "meeting");
   return (
     <div className="space-y-4">
       <div className="flex gap-2 border-b-2 border-ink/15 pb-3" role="group" aria-label="Văn phòng">
         {(
           [
-            ["inbox", "📨 Inbox", "Hộp thư", inboxLeft],
-            ["meeting", "📞 Meeting", "Phòng họp", Math.max(0, meetLeft)],
+            ["standup", "🧍", "Stand-up", "Họp sáng", standLeft],
+            ["inbox", "📨", "Inbox", "Hộp thư", inboxLeft],
+            ["meeting", "📞", "Meeting", "Phòng họp", Math.max(0, meetLeft)],
           ] as const
-        ).map(([id, label, vi, n]) => (
+        ).map(([id, emoji, label, vi, n]) => (
           <button
             key={id}
             type="button"
             aria-pressed={room === id}
             onClick={() => setRoom(id)}
-            className={`relative min-h-11 flex-1 rounded-full border-2 border-ink px-3 text-sm font-bold ${room === id ? "bg-ink text-card" : "bg-card hover:bg-sun-soft"}`}
+            className={`relative min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-ink px-2 py-1 text-sm font-bold leading-tight ${room === id ? "bg-ink text-card" : "bg-card hover:bg-sun-soft"}`}
           >
-            {label}
-            <span className="hidden sm:inline"> · {vi}</span>
+            {/* three rooms side by side: the English on top, the Vietnamese under it, small */}
+            <span className="block whitespace-nowrap" lang="en">
+              <span aria-hidden className="hidden sm:inline">
+                {emoji}{" "}
+              </span>
+              {label}
+            </span>
+            <span className={`block whitespace-nowrap text-xs font-semibold ${room === id ? "text-card/80" : "text-ink-soft"}`}>{vi}</span>
             {n > 0 && (
-              <span className="ml-1.5 inline-grid min-w-5 place-items-center rounded-full bg-tangerine px-1 text-xs text-ink">
+              <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full border-2 border-ink bg-tangerine px-1 text-xs text-ink">
                 {n}
                 <span className="sr-only"> việc còn lại</span>
               </span>
@@ -52,7 +73,9 @@ export function OfficePanel({
           </button>
         ))}
       </div>
-      {room === "inbox" ? (
+      {room === "standup" ? (
+        <StandupPanel office={office} onPick={onStandPick} onMiss={onStandMiss} onSay={onStandSay} onSayMiss={onStandSayMiss} />
+      ) : room === "inbox" ? (
         <InboxPanel office={office} missed={missed} onMiss={onMiss} onAnswer={onAnswer} />
       ) : (
         <MeetingPanel office={office} onListen={onListen} onSpeak={onSpeak} onMiss={onMeetMiss} />
