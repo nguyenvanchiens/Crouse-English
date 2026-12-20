@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* a short screen: a phone held sideways, where every row over the map counts */
+@custom-variant short (@media (max-height: 520px));
+
 /* Crouse English — bright, toy-like "clay" system.
    Chunky ink outlines + solid drop shadows that compress on press. */
 @theme {

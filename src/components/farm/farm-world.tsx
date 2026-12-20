@@ -2312,7 +2312,8 @@ export function FarmWorld({
       </div>
       <div className="pointer-events-none absolute left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] z-20 flex flex-col items-center gap-1.5" style={{ top: `calc(${hudH + 16}px + var(--st))` }}>
         {overlay}
-        {toasts}
+        {/* on a short screen only the latest news, so the map stays in view */}
+        <div className="contents short:[&>*:not(:last-child)]:hidden">{toasts}</div>
       </div>
       {/* zoom in and out (also the mouse wheel and + / −); out of the way while fishing */}
       {!indoors && !fishing && (
@@ -2329,11 +2330,12 @@ export function FarmWorld({
           hint's row is kept when there is no hint, the bar is one fixed size): the camera keeps the farmer clear of
           it, so a bar that grew or shrank as the farmer walked would jolt the whole map */}
       {/* on a touch screen, a stick to walk with under the left thumb (a tap on the map still walks there too);
-          above the bar and the hint's row, which never change height. Not while a fish is on the line */}
+          above the bar and the hint's row, which never change height (on a short screen they share one row, lower down).
+          Not while a fish is on the line */}
       {touch && !(fishing && !inBarn && (fishing.phase === "hooked" || fishing.phase === "reel")) && (
         <div
           aria-hidden
-          className="absolute bottom-[calc(7.25rem+var(--sb))] left-[calc(0.75rem+var(--sl))] z-20 grid size-28 touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
+          className="absolute bottom-[calc(7.25rem+var(--sb))] left-[calc(0.75rem+var(--sl))] z-20 grid size-28 short:bottom-[calc(3.75rem+var(--sb))] touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             moveStick(e);
@@ -2348,9 +2350,10 @@ export function FarmWorld({
           <span ref={knobRef} className="pointer-events-none block size-12 rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)]" />
         </div>
       )}
-      <div ref={barRef} className="pointer-events-none absolute bottom-[calc(0.5rem+var(--sb))] left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] z-10">
-        {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
-        <div className="mb-1.5 flex h-9 justify-center">
+      <div ref={barRef} className="pointer-events-none absolute bottom-[calc(0.5rem+var(--sb))] left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] z-10 short:flex short:items-center short:gap-2">
+        {/* the next thing worth doing, whenever it is somewhere else: one tap walks there (on a short screen, at the end
+            of the bar's row rather than a row of its own) */}
+        <div className="mb-1.5 flex h-9 justify-center short:order-last short:mb-0 short:max-w-[45%] short:shrink-0">
           {hint && !indoors && !fishing && !same(near, hint.target) && (
             <button
               type="button"
@@ -2368,27 +2371,27 @@ export function FarmWorld({
             </button>
           )}
         </div>
-        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-2 rounded-2xl border-2 border-ink bg-card/95 px-2.5 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:gap-x-3 sm:px-3" role="status" aria-live="polite">
+        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-2 rounded-2xl border-2 border-ink bg-card/95 px-2.5 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:gap-x-3 sm:px-3 short:h-11 short:min-w-0 short:flex-1 short:rounded-xl short:py-1" role="status" aria-live="polite">
           {info ? (
             <>
-              <p className="line-clamp-2 min-w-0 flex-1 text-[0.8125rem] font-semibold leading-tight sm:text-base sm:leading-snug">
+              <p className="line-clamp-2 min-w-0 flex-1 text-[0.8125rem] font-semibold leading-tight sm:text-base sm:leading-snug short:line-clamp-1 short:text-sm">
                 <InfoTitle text={info.title} />
               </p>
               {info.action && near && (
-                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-3 py-1.5 text-sm sm:px-4">
+                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-3 py-1.5 text-sm sm:px-4 short:min-h-8 short:py-1">
                   <ActionLabel text={info.action} />
                   <kbd className={`ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink ${touch ? "" : "sm:inline"}`}>E</kbd>
                 </button>
               )}
             </>
           ) : inBarn ? (
-            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft short:line-clamp-1">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
           ) : scene === "casino" ? (
-            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft short:line-clamp-1">
               🎰 <span lang="en">Casino</span>: đi tới một bàn để chơi.
             </p>
           ) : (
-            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft short:line-clamp-1">
               {touch ? (
                 <span>Kéo nút tròn để đi, hoặc chạm vào nơi muốn đến. </span>
               ) : (
@@ -2407,7 +2410,7 @@ export function FarmWorld({
             </button>
             )
           ) : (
-            <span className="hidden shrink-0 items-center gap-1 rounded-full border-2 border-ink/20 px-2 py-0.5 text-xs font-bold sm:flex" title={`${weather.vi}, ${phase.vi}`}>
+            <span className="hidden shrink-0 items-center gap-1 rounded-full border-2 border-ink/20 px-2 py-0.5 text-xs font-bold sm:flex short:hidden!" title={`${weather.vi}, ${phase.vi}`}>
               <span aria-hidden>{weather.emoji}</span>
               <span lang="en" className="hidden md:inline">
                 {weather.en} · {phase.en}
