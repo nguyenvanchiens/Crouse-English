@@ -11,6 +11,7 @@ import type { Look } from "@/lib/farm";
 import { play, type Sound } from "@/lib/farm-sfx";
 import { POINTS } from "@/lib/points";
 import { speak } from "@/lib/speech";
+import { safeInsets } from "@/lib/safe-area";
 import { framesFor } from "../farm/farm-world";
 import { INK, drawShadow } from "../farm/pixel-art";
 import { inLook, onSheetArt, sheetArt, sizeOf, type Facing } from "../farm/sheet-art";
@@ -309,7 +310,11 @@ const SKILL_KEYS: Record<string, number | "dash"> = { "1": 0, "2": 1, "3": 2, "4
  * player sees where to put a thumb. A thumb down anywhere on the left still makes the stick there.
  */
 const STICK = { x: 76, up: 100, rim: 44, reach: 36, knob: 18 };
-const stickHome = (cssH: number) => ({ x: STICK.x, y: cssH - STICK.up });
+/** where the stick rests, under the left thumb: on the full screen of a phone, clear of the notch and the home bar */
+const stickHome = (cssH: number, full: boolean) => {
+  const s = full ? safeInsets() : null;
+  return { x: STICK.x + (s?.left ?? 0), y: cssH - STICK.up - (s?.bottom ?? 0) };
+};
 const coarseNow = () => window.matchMedia("(pointer: coarse)").matches;
 
 /** screen pixels per map pixel: wide enough to see what comes, never so close the ground goes soft */
@@ -546,6 +551,10 @@ export function BattleWorld({
   const chestQ = useRef<{ weapon: WeaponId; coins: number }[]>([]);
   const battle = useRef<Battle | null>(null);
   const uiRef = useRef<Ui>(ui);
+  const fullRef = useRef(full);
+  useEffect(() => {
+    fullRef.current = full;
+  }, [full]);
   const keys = useRef(new Set<string>());
   const castQ = useRef<SkillId | null>(null);
   const joy = useRef<{ id: number; ox: number; oy: number; x: number; y: number } | null>(null);
@@ -1118,7 +1127,7 @@ export function BattleWorld({
       ctx.globalAlpha = 1;
       ctx.textAlign = "start";
       // the stick, where the thumb went down; on a touch screen, waiting at home (fainter) while no thumb is on it
-      const home = stickHome(view.cssH);
+      const home = stickHome(view.cssH, fullRef.current);
       const st = j ?? (touch && !uiRef.current ? { ox: home.x, oy: home.y, x: home.x, y: home.y } : null);
       if (st) {
         ctx.globalAlpha = j ? 0.5 : 0.3;
@@ -1939,7 +1948,7 @@ export function BattleWorld({
   // my-auto: centred in the screen when there is room, from the top when there is not (nothing cut off above)
   const card = "pointer-events-auto my-auto w-full max-w-lg rounded-2xl border-[2.5px] border-ink bg-card p-4 shadow-[0_5px_0_0_var(--color-ink)]";
   return (
-    <div ref={wrapRef} className={`relative h-full overflow-hidden bg-[#2f5e2b] ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"}`}>
+    <div ref={wrapRef} className={`relative h-full overflow-hidden bg-[#2f5e2b] ${full ? "safe-full" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"}`}>
       <canvas
         ref={canvasRef}
         tabIndex={0}
@@ -1954,7 +1963,7 @@ export function BattleWorld({
           const y = e.clientY - r.top;
           if (x < r.width * 0.65) {
             // a thumb on the stick at home moves it from its middle; anywhere else on the left, a stick is made there
-            const home = stickHome(r.height);
+            const home = stickHome(r.height, full);
             const atHome = Math.hypot(x - home.x, y - home.y) <= STICK.rim + 12;
             joy.current = atHome ? { id: e.pointerId, ox: home.x, oy: home.y, x, y } : { id: e.pointerId, ox: x, oy: y, x, y };
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -1974,7 +1983,7 @@ export function BattleWorld({
       />
 
       {/* the display: health, mana, coins and the wave; leave, pause and full screen */}
-      <div className="pointer-events-none absolute inset-x-2 top-2 z-30 flex items-start justify-between gap-2">
+      <div className="pointer-events-none absolute left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] top-[calc(0.5rem+var(--st))] z-30 flex items-start justify-between gap-2">
         <div className="pointer-events-auto w-48 rounded-2xl border-2 border-ink bg-card/95 p-2 shadow-[0_3px_0_0_var(--color-ink)] sm:w-60">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>
@@ -2026,7 +2035,7 @@ export function BattleWorld({
       </div>
 
       {/* the skills: keys on a keyboard, buttons for a thumb */}
-      <div className="pointer-events-none absolute bottom-3 right-3 z-10 grid grid-cols-3 gap-2 sm:flex sm:items-end">
+      <div className="pointer-events-none absolute bottom-[calc(0.75rem+var(--sb))] right-[calc(0.75rem+var(--sr))] z-10 grid grid-cols-3 gap-2 sm:flex sm:items-end">
         {[...KITS[weapon], "dash" as SkillId].map((id, slot) => {
           const sk = skillById(id);
           const key = id === "dash" ? "Space" : String(slot + 1);

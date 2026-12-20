@@ -48,6 +48,24 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
+  /* the page runs edge to edge (viewport-fit: cover): on a phone held sideways its words keep clear of the notch */
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* a screen that covers the whole phone (the farm or the forest on the full screen, a casino table): its controls
+   are placed by these, the notch and the home bar kept clear; anywhere else they are nothing */
+:root {
+  --sl: 0px;
+  --sr: 0px;
+  --st: 0px;
+  --sb: 0px;
+}
+.safe-full {
+  --sl: env(safe-area-inset-left, 0px);
+  --sr: env(safe-area-inset-right, 0px);
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
 }
 
 @layer components {

@@ -147,24 +147,40 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
     if (!b || !c) return;
     // the screen's size sets the zoom; the table changing in play (a card dealt, a result shown) only ever makes it
     // smaller, and only when the table would no longer fit: else the whole table would jump at each card
+    // the first moment after sitting down, while the pictures and the letters load, the table settles freely
+    const born = performance.now();
     const measure = (resized: boolean) => {
       const W = b.clientWidth;
       const H = b.clientHeight;
       let z = 1;
-      if (W >= 1100 && H >= 620) {
-        // the table's own height, at the zoom it is drawn at now
-        const tall = c.getBoundingClientRect().height / zoomNow.current;
+      // a laptop or a big screen (not a phone or a tablet held upright, which scroll): the table drawn to fill it, or a
+      // little smaller on a short laptop screen so that it fits without scrolling
+      if (W >= 900 && H >= 480) {
+        // the table's own height, and the zoom it is drawn at on the screen now (not the one last asked for, which
+        // may not be drawn yet: measuring against that sent the zoom back and forth)
+        const tall = c.offsetHeight;
+        if (!tall) return;
+        const drawn = c.getBoundingClientRect().height / tall;
         // in play, only a table that no longer fits makes it smaller
-        if (!resized && tall * zoomNow.current <= H) return;
+        if (!resized && performance.now() - born > 1200 && tall * drawn <= H) return;
         // room to spare for what a round adds (a result, a line under the stake)
-        z = Math.max(1, Math.min(2.6, (H * 0.93) / tall, W / 960));
+        z = Math.max(0.8, Math.min(2.6, (H * 0.93) / tall, W / 960));
       }
       if (Math.abs(z - zoomNow.current) < 0.02) return;
       zoomNow.current = z;
-      setFit(z > 1 ? { zoom: z, width: Math.min(W / z, 1500), height: Math.floor(H / z) - 1 } : { zoom: 1, width: 0, height: 0 });
+      setFit(z !== 1 ? { zoom: z, width: Math.min(W / z, 1500), height: Math.floor(H / z) - 1 } : { zoom: 1, width: 0, height: 0 });
     };
     measure(true);
-    const screen = new ResizeObserver(() => measure(true));
+    // a new screen size sets the zoom again; the bar above growing a few pixels with the zoom does not (else the
+    // table would change size once more a moment after sitting down)
+    let seen = { w: b.clientWidth, h: b.clientHeight };
+    const screen = new ResizeObserver(() => {
+      const w = b.clientWidth;
+      const h = b.clientHeight;
+      const moved = w !== seen.w || Math.abs(h - seen.h) >= 40;
+      if (moved) seen = { w, h };
+      measure(moved);
+    });
     const table = new ResizeObserver(() => measure(false));
     screen.observe(b);
     table.observe(c);
@@ -326,7 +342,7 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
           onLeave();
         }
       }}
-      className="table-in fixed inset-0 z-[70] flex flex-col overflow-hidden bg-[#1c0c0e] outline-none"
+      className="table-in safe-full fixed inset-0 z-[70] flex flex-col overflow-hidden bg-[#1c0c0e] pl-[var(--sl)] pr-[var(--sr)] outline-none"
     >
       <div aria-hidden className="absolute inset-0 scale-110 bg-[url(/farm/casino-room.webp)] bg-cover bg-center opacity-20 blur-[10px]" />
       {/* a light over this one table, the room dark round it */}
@@ -399,10 +415,10 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
       )}
 
       {/* the table: the dealer across it, the game on the felt, the learner's seat in front */}
-      <div ref={box} className={`relative z-10 min-h-0 flex-1 overflow-x-hidden overscroll-contain ${fit.zoom > 1 ? "overflow-y-hidden" : "overflow-y-auto"}`}>
+      <div ref={box} className={`relative z-10 min-h-0 flex-1 overflow-x-hidden overscroll-contain overflow-y-auto ${fit.zoom !== 1 ? "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}>
         <div
           className="mx-auto flex min-h-full w-full max-w-5xl flex-col items-center justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-          style={fit.zoom > 1 ? { zoom: fit.zoom, width: fit.width, maxWidth: "none", minHeight: fit.height } : undefined}
+          style={fit.zoom !== 1 ? { zoom: fit.zoom, width: fit.width, maxWidth: "none", minHeight: fit.height } : undefined}
         >
           <div ref={content} className="flex w-full flex-col items-center">
             <Dealer line={line} />
@@ -445,8 +461,8 @@ function Sprite({ get, scale, label }: { get: () => HTMLCanvasElement | null; sc
 /** the dealer behind the table, and what they last said */
 function Dealer({ line }: { line: { en: string; vi?: string } }) {
   return (
-    // a fixed height: a longer line grows the bubble upward, the table under it stays where it is
-    <div className="relative z-0 -mb-4 flex h-[8.5rem] shrink-0 items-end justify-center gap-2 self-stretch">
+    // a fixed height and a fixed place: a longer line grows the bubble upward and to the right, the dealer and the table stay put
+    <div className="relative z-0 -mb-4 flex h-[8.5rem] shrink-0 items-end justify-start gap-2 self-stretch pl-[max(0.5rem,calc(50%-9rem))]">
       <Sprite get={() => personFrames("suit")?.down[0] ?? null} scale={2.2} label="Người chia bài" />
       <div className="relative mb-10 max-w-[13rem] rounded-2xl border-2 border-ink bg-white px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:max-w-xs">
         <span aria-hidden className="absolute -left-2 bottom-3 size-3 rotate-45 border-b-2 border-l-2 border-ink bg-white" />
@@ -1341,14 +1357,15 @@ function Cups({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameP
                 className="absolute bottom-4 flex flex-col items-center"
                 style={{ left: `${CUP_X[at[c]]}%`, transform: "translate(-50%, 0)", transition: dur ? `left ${dur}ms ease-in-out` : "none", zIndex: picked === c ? 2 : 1 }}
               >
-                {/* the ball lies under its cup, seen when the cup is lifted */}
+                {/* the ball lies under its cup, seen only when the cup is lifted: a cup at rest never moves up, not even on hover (it glows and
+                    grows from its rim instead, which stays on the felt) */}
                 {c === ball && <span className="absolute bottom-1 size-8 bg-[url(/farm/casino-ball.png)] bg-contain bg-no-repeat [image-rendering:pixelated] sm:size-12" aria-hidden />}
                 <button
                   type="button"
                   disabled={!picking}
                   onClick={() => choose(c)}
                   aria-label={`Cốc ${cupPlace(at[c]).vi}`}
-                  className={`relative block transition-transform duration-300 ease-out ${lifted ? "-translate-y-16 sm:-translate-y-28" : picking ? "enabled:hover:-translate-y-2" : ""} ${picking ? "cursor-pointer" : "cursor-default"}`}
+                  className={`relative block transition-transform duration-300 ease-out ${lifted ? "-translate-y-16 sm:-translate-y-28" : picking ? "origin-bottom enabled:hover:scale-105 enabled:hover:brightness-110 enabled:hover:drop-shadow-[0_0_10px_rgba(255,210,63,0.85)] focus-visible:drop-shadow-[0_0_10px_rgba(255,210,63,0.85)]" : ""} ${picking ? "cursor-pointer" : "cursor-default"}`}
                 >
                   <CupShape />
                 </button>

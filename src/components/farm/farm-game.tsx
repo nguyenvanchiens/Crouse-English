@@ -277,6 +277,26 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       window.removeEventListener("keydown", onKey);
     };
   }, [full]);
+  // a phone turned sideways is too short for the page round the map (the map would be cut off, the stick under the
+  // fold): the map takes the whole screen by itself, as a game held sideways does, and gives it back when the phone
+  // is turned upright again (unless the learner chose the full screen themselves)
+  const sideways = useRef(false);
+  useEffect(() => {
+    if (mode !== "world") return;
+    const q = window.matchMedia("(orientation: landscape) and (max-height: 520px) and (pointer: coarse)");
+    const turn = () => {
+      if (q.matches) {
+        sideways.current = true;
+        setFull(true);
+      } else if (sideways.current) {
+        sideways.current = false;
+        setFull(false);
+      }
+    };
+    turn();
+    q.addEventListener("change", turn);
+    return () => q.removeEventListener("change", turn);
+  }, [mode]);
 
   const coins = balance(state.points);
   const today = todayKey();

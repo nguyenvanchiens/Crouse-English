@@ -656,7 +656,11 @@ export function FarmWorld({
       };
       // the same size keeps the same object, so the drawing loop is not set up again
       setView((v) => (v.cssW === next.cssW && v.cssH === next.cssH && v.dpr === next.dpr && v.devW === next.devW && v.devH === next.devH ? v : next));
-      insets.current = { top: (hudRef.current?.offsetHeight ?? 0) + 8, bottom: (barRef.current?.offsetHeight ?? 0) + 8 };
+      // what the display and the bar cover, from the edges (with the notch and the home bar on a full screen phone)
+      const hud = hudRef.current;
+      const bar = barRef.current;
+      const wrap = wrapRef.current;
+      insets.current = { top: hud ? hud.offsetTop + hud.offsetHeight : 8, bottom: bar && wrap ? wrap.clientHeight - bar.offsetTop : 8 };
       setHudH(hudRef.current?.offsetHeight ?? 56);
     };
     fit();
@@ -2244,7 +2248,7 @@ export function FarmWorld({
   };
 
   return (
-    <div ref={wrapRef} className={`relative h-full overflow-hidden ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"} ${inBarn ? "bg-[#3b2a20]" : scene === "casino" ? "bg-[#2a1214]" : "bg-[#86cf62]"}`}>
+    <div ref={wrapRef} className={`relative h-full overflow-hidden ${full ? "safe-full" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"} ${inBarn ? "bg-[#3b2a20]" : scene === "casino" ? "bg-[#2a1214]" : "bg-[#86cf62]"}`}>
       <canvas
         ref={canvasRef}
         tabIndex={0}
@@ -2302,16 +2306,16 @@ export function FarmWorld({
         onBlur={() => keys.current.clear()}
       />
       {/* the game's display, over the top of the map */}
-      <div ref={hudRef} className="pointer-events-none absolute inset-x-2 top-2 z-10">
+      <div ref={hudRef} className="pointer-events-none absolute left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] top-[calc(0.5rem+var(--st))] z-10">
         {hud}
       </div>
-      <div className="pointer-events-none absolute inset-x-2 z-20 flex flex-col items-center gap-1.5" style={{ top: hudH + 16 }}>
+      <div className="pointer-events-none absolute left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] z-20 flex flex-col items-center gap-1.5" style={{ top: `calc(${hudH + 16}px + var(--st))` }}>
         {overlay}
         {toasts}
       </div>
       {/* zoom in and out (also the mouse wheel and + / −); out of the way while fishing */}
       {!indoors && !fishing && (
-        <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+        <div className="absolute right-[calc(0.5rem+var(--sr))] top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
           <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
             <Plus className="size-5" aria-hidden />
           </button>
@@ -2328,7 +2332,7 @@ export function FarmWorld({
       {touch && !(fishing && !inBarn && (fishing.phase === "hooked" || fishing.phase === "reel")) && (
         <div
           aria-hidden
-          className="absolute bottom-[7.25rem] left-3 z-20 grid size-28 touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
+          className="absolute bottom-[calc(7.25rem+var(--sb))] left-[calc(0.75rem+var(--sl))] z-20 grid size-28 touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             moveStick(e);
@@ -2343,7 +2347,7 @@ export function FarmWorld({
           <span ref={knobRef} className="pointer-events-none block size-12 rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)]" />
         </div>
       )}
-      <div ref={barRef} className="pointer-events-none absolute inset-x-2 bottom-2 z-10">
+      <div ref={barRef} className="pointer-events-none absolute bottom-[calc(0.5rem+var(--sb))] left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] z-10">
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
         <div className="mb-1.5 flex h-9 justify-center">
           {hint && !indoors && !fishing && !same(near, hint.target) && (
