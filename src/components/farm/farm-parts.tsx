@@ -34,7 +34,8 @@ export function SayButton({ text, label, className = "" }: { text: string; label
 }
 
 /** A modal on the native <dialog>: Esc and a click on the backdrop close it, focus stays inside. */
-export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+/** a dialog; wide ones (long lists, shown two to a row on a big screen) take more of a wide screen */
+export function Modal({ open, onClose, title, wide, children }: { open: boolean; onClose: () => void; title: string; wide?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   /** whether the page wants it open, for telling its own closing from the browser's */
   const wanted = useRef(open);
@@ -68,7 +69,7 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
         if (e.target === ref.current) onClose();
       }}
       aria-label={title}
-      className="m-auto max-h-[90dvh] w-[min(34rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] border-[2.5px] border-ink bg-card p-0 text-ink shadow-[0_6px_0_0_var(--color-ink)] backdrop:bg-ink/45"
+      className={`m-auto max-h-[90dvh] ${wide ? "w-[min(48rem,calc(100vw-2rem))]" : "w-[min(34rem,calc(100vw-2rem))]"} overflow-hidden rounded-[1.5rem] border-[2.5px] border-ink bg-card p-0 text-ink shadow-[0_6px_0_0_var(--color-ink)] backdrop:bg-ink/45`}
     >
       {/* the title and the close button stay put at the top; only what is under them scrolls */}
       {open && (
@@ -234,7 +235,7 @@ export function OrderCard({ slot, now, barn, onDeliver, onDiscard }: { slot: Ord
   return (
     <li className="rounded-2xl border-[2.5px] border-ink bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-        <p className="min-w-0 text-sm font-bold text-ink-soft">✉️ {t.from}</p>
+        <p className="min-w-0 text-sm font-bold text-ink-soft">{t.from}</p>
         <p className="whitespace-nowrap rounded-full bg-sun-soft px-2 py-0.5 text-sm font-extrabold">
           +{o.coins} xu · +{o.xp} XP
         </p>
@@ -301,34 +302,34 @@ export function ShopRow({
   onEarn?: () => void;
 }) {
   return (
-    <li className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl border-2 border-ink bg-card p-3">
-      {/* names first; on a narrow screen the button drops to its own line */}
-      <span className="flex min-w-0 flex-1 basis-56 items-center gap-3">
-        <span className={`text-3xl ${locked ? "grayscale" : ""}`} aria-hidden>{emoji}</span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-bold">
-            <span lang="en">{en}</span> <span className="font-semibold text-ink-soft">· {vi}</span>
-          </span>
-          {detail && <span className="block text-sm text-ink-soft">{detail}</span>}
+    <li className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-2xl border-2 border-ink bg-card p-3">
+      {/* the picture; the names with their sound across the top; under them what it does, and the button */}
+      <span className={`row-span-2 self-start text-3xl leading-none ${locked ? "grayscale" : ""}`} aria-hidden>
+        {emoji}
+      </span>
+      <span className="col-span-2 flex min-w-0 items-center gap-1.5">
+        <span className="min-w-0 font-bold leading-tight">
+          <span lang="en">{en}</span> <span className="font-semibold text-ink-soft">· {vi}</span>
         </span>
-        {!locked && <SayButton text={en} />}
+        {!locked && <SayButton text={en} className="size-8" />}
       </span>
       {locked ? (
-        <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink/30 px-2.5 py-1 text-sm font-semibold text-ink-soft">
+        <span className="col-start-3 row-start-2 flex shrink-0 items-center gap-1 rounded-full border-2 border-ink/30 px-2.5 py-1 text-sm font-semibold text-ink-soft">
           <Lock className="size-3.5" aria-hidden /> Cấp {locked}
         </span>
       ) : short > 0 && onEarn ? (
-        <span className="flex shrink-0 items-center gap-2">
-          <span className="text-sm font-semibold text-ink-soft">{cost} xu</span>
+        <span className="col-start-3 row-start-2 flex shrink-0 items-center gap-2">
+          <span className="hidden text-sm font-semibold text-ink-soft sm:inline">{cost} xu</span>
           <button type="button" onClick={onEarn} aria-label={`Còn thiếu ${short} xu để ${action.toLowerCase()} ${en}. Kiếm xu ngay`} className="btn btn-ghost min-h-10 bg-sun px-3 py-1.5 text-sm">
             <Coins className="size-4" aria-hidden /> Kiếm {short} xu
           </button>
         </span>
       ) : (
-        <button type="button" onClick={onBuy} disabled={disabled} className="btn btn-primary min-h-10 shrink-0 px-3 py-1.5 text-sm disabled:opacity-50">
+        <button type="button" onClick={onBuy} disabled={disabled} className="btn btn-primary col-start-3 row-start-2 min-h-10 shrink-0 px-3 py-1.5 text-sm disabled:opacity-50">
           {action} · {cost} xu
         </button>
       )}
+      <span className="col-start-2 row-start-2 text-sm leading-snug text-ink-soft">{detail}</span>
     </li>
   );
 }

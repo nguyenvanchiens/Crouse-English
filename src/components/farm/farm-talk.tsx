@@ -41,7 +41,7 @@ export interface Talk {
  */
 export function TalkPanel({ talk, barn, onPick, onClose }: { talk: Talk; barn: Record<string, number>; onPick: (k: number) => void; onClose: () => void }) {
   const [showVi, setShowVi] = useState(false);
-  const said = `${talk.greeting.en} ${talk.order.en}`;
+  const said = `${talk.greeting.en} ${talk.order.en}`.trim();
   return (
     <div className="space-y-4">
       <div className="rounded-2xl border-2 border-ink bg-sun-soft p-4">
@@ -51,7 +51,7 @@ export function TalkPanel({ talk, barn, onPick, onClose }: { talk: Talk; barn: R
           </p>
           <SayButton text={said} label={`Nghe ${talk.from} nói`} />
         </div>
-        {showVi && <p className="mt-2 text-ink-soft">{`${talk.greeting.vi} ${talk.order.vi}`}</p>}
+        {showVi && <p className="mt-2 text-ink-soft">{`${talk.greeting.vi} ${talk.order.vi}`.trim()}</p>}
         <button type="button" onClick={() => setShowVi((v) => !v)} className="mt-2 min-h-9 text-sm font-semibold underline underline-offset-4">
           {showVi ? "Ẩn nghĩa" : "Xem nghĩa"}
         </button>
@@ -234,9 +234,9 @@ export function NotebookPanel({ words }: { words: Record<string, number> }) {
               </span>
             </h3>
             {have < list.length && <p className="text-xs text-ink-soft">{g.hint}</p>}
+            {/* the words found, as cards to hear; those still to find, small and faded after them */}
             <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {list.map((w) =>
-                w.id in words ? (
+              {list.filter((w) => w.id in words).map((w) => (
                   <li key={w.id}>
                     <button
                       type="button"
@@ -248,21 +248,25 @@ export function NotebookPanel({ words }: { words: Record<string, number> }) {
                         {w.emoji}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span lang="en" className="block break-words font-bold leading-tight">
+                        <span lang="en" className="block font-bold leading-tight [overflow-wrap:anywhere]">
                           {w.en}
                         </span>
                         <span className="block break-words text-xs leading-tight text-ink-soft">{w.vi}</span>
                       </span>
-                      <Volume2 className="size-4 shrink-0 text-ink-soft" aria-hidden />
+                      <Volume2 className="hidden size-4 shrink-0 text-ink-soft sm:block" aria-hidden />
                     </button>
                   </li>
-                ) : (
-                  <li key={w.id} className="flex min-h-14 items-center gap-2 rounded-2xl border-2 border-dashed border-ink/40 p-2 text-ink-soft">
-                    <span aria-hidden>🔒</span> <span>Chưa mở</span>
-                  </li>
-                ),
-              )}
+              ))}
             </ul>
+            {have < list.length && (
+              <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`${list.length - have} từ chưa mở`}>
+                {list.filter((w) => !(w.id in words)).map((w) => (
+                  <li key={w.id} title="Chưa mở" className="grid size-10 place-items-center rounded-xl border-2 border-dashed border-ink/30 text-xl opacity-50 grayscale">
+                    <span aria-hidden>{w.emoji}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         );
       })}

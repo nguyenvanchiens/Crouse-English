@@ -41,7 +41,7 @@ export function OfficePanel({
   const [room, setRoom] = useState<"standup" | "inbox" | "meeting">(standLeft ? "standup" : inboxLeft || !meetLeft ? "inbox" : "meeting");
   return (
     <div className="space-y-4">
-      <div className="flex gap-2 border-b-2 border-ink/15 pb-3" role="group" aria-label="Văn phòng">
+      <div className="flex gap-2 border-b-2 border-ink/15 pb-3 pr-1.5 pt-1.5" role="group" aria-label="Văn phòng">
         {(
           [
             ["standup", "🧍", "Stand-up", "Họp sáng", standLeft],

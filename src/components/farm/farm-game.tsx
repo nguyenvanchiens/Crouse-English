@@ -192,6 +192,7 @@ function unlocksAt(level: number): string[] {
 
 /** what each row of houses is called */
 const ROW_NAME = { street: "nhà dân", orchard: "nhà vườn", garden: "nhà người làm vườn" } as const;
+const ROW_EN = { street: "Build a house", orchard: "Build an orchard house", garden: "Build a gardener's house" } as const;
 
 function useNow(ms = 1000) {
   const [now, setNow] = useState(() => clock());
@@ -673,10 +674,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       ],
       rand,
     );
-    const greeting = pickOne(GREETINGS);
+    // a greeting first, unless the order already starts with one ("Hello! We're planning…")
+    const greeting = /^(hi|hello|hey|good (morning|afternoon|evening))\b/i.test(text.en) ? { en: "", vi: "" } : pickOne(GREETINGS);
     setTalk({ slot, orderId: o.id, from: text.from, greeting, order: { en: text.en, vi: text.vi }, lines: o.lines, choices, tried: [], answer: null, done: false });
     setDialog({ kind: "talk" });
-    speak(`${greeting.en} ${text.en}`);
+    speak(`${greeting.en} ${text.en}`.trim());
   };
 
   const pickReply = (k: number) => {
@@ -1603,8 +1605,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </details>
 
       {/* seed packets for an empty plot */}
-      <Modal open={dialog?.kind === "seed"} onClose={() => setDialog(null)} title="🌱 Choose seeds · Chọn hạt giống">
-        <ul className="space-y-2">
+      <Modal wide open={dialog?.kind === "seed"} onClose={() => setDialog(null)} title="🌱 Choose seeds · Chọn hạt giống">
+        <ul className="grid gap-2 md:grid-cols-2">
           {CROPS.map((c) => (
             <ShopRow
               key={c.id}
@@ -1660,8 +1662,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           );
         })()}
       </Modal>
-      <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "🐟 Choose fish · Chọn cá giống" : "🐄 Choose animals · Chọn vật nuôi"}>
-        <ul className="space-y-2">
+      <Modal wide open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "🐟 Choose fish · Chọn cá giống" : "🐄 Choose animals · Chọn vật nuôi"}>
+        <ul className="grid gap-2 md:grid-cols-2">
           {ANIMALS.filter((a) => !!a.water === choosingFish).map((a) => (
             <ShopRow
               key={a.id}
@@ -1687,7 +1689,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           setDialog(null);
           setQuiz(null);
         }}
-        title="💧 Tưới cây"
+        title="💧 Water · Tưới cây"
       >
         {quiz && (
           <div>
@@ -1744,7 +1746,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the next house in the village */}
-      <Modal open={dialog?.kind === "house"} onClose={() => setDialog(null)} title={`🏡 Xây ${ROW_NAME[building?.row ?? "street"]}`}>
+      <Modal open={dialog?.kind === "house"} onClose={() => setDialog(null)} title={`🏡 ${ROW_EN[building?.row ?? "street"]} · Xây ${ROW_NAME[building?.row ?? "street"]}`}>
         {building ? (
           <BuildPanel i={building.i} level={lp.level} coins={coins} onBuild={() => build(building.i)} onEarn={() => openEarn(building.price)} />
         ) : (
@@ -1804,7 +1806,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the race track's lot */}
-      <Modal open={dialog?.kind === "petshop"} onClose={() => setDialog(null)} title="🐾 Pet shop · Cửa hàng thú cưng">
+      <Modal wide open={dialog?.kind === "petshop"} onClose={() => setDialog(null)} title="🐾 Pet shop · Cửa hàng thú cưng">
         <PetShopPanel
           farm={farm}
           coins={coins}
@@ -1820,7 +1822,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       <Modal
         open={dialog?.kind === "pet" && !!farm.pets[dialog.i]}
         onClose={() => setDialog(null)}
-        title={dialog?.kind === "pet" && farm.pets[dialog.i] ? `${petById(farm.pets[dialog.i].kind)?.emoji ?? "🐾"} Chơi với ${farm.pets[dialog.i].name}` : "Thú cưng"}
+        title={dialog?.kind === "pet" && farm.pets[dialog.i] ? `${petById(farm.pets[dialog.i].kind)?.emoji ?? "🐾"} Play with ${farm.pets[dialog.i].name} · Chơi cùng thú cưng` : "Thú cưng"}
       >
         {dialog?.kind === "pet" && farm.pets[dialog.i] && (
           <PetTalkPanel
@@ -1951,7 +1953,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the notebook */}
-      <Modal open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Word notebook · Sổ tay từ vựng">
+      <Modal wide open={dialog?.kind === "notebook"} onClose={() => setDialog(null)} title="📖 Word notebook · Sổ tay từ vựng">
         <NotebookPanel words={farm.words} />
       </Modal>
 
@@ -1993,7 +1995,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the shop */}
-      <Modal open={dialog?.kind === "shop"} onClose={() => setDialog(null)} title="🏪 Farm shop · Cửa hàng">
+      <Modal wide open={dialog?.kind === "shop"} onClose={() => setDialog(null)} title="🏪 Farm shop · Cửa hàng">
         <p className="flex items-center gap-2 font-semibold">
           <Coins className="size-5 text-tangerine-deep" aria-hidden /> Bạn có {coins.toLocaleString("vi-VN")} xu
         </p>
@@ -2032,7 +2034,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   Ghé cửa hàng thú cưng 🐾
                 </button>
               </p>
-              <ul className="space-y-2">
+              <ul className="grid gap-2 md:grid-cols-2">
                 {ANIMALS.filter((a) => !a.water).map((a) => (
                   <ShopRow
                     key={a.id}
@@ -2053,7 +2055,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               {emptyPond < 0 && (
                 <p className="mb-2 text-sm font-semibold text-ink-soft">{pondCount(farm) ? "Hết ao trống: đào thêm ao ở mục Đất & chuồng." : "Chưa có ao: đào ao nuôi cá ở mục Đất & chuồng."}</p>
               )}
-              <ul className="space-y-2">
+              <ul className="grid gap-2 md:grid-cols-2">
                 {ANIMALS.filter((a) => a.water).map((a) => (
                   <ShopRow
                     key={a.id}
@@ -2073,7 +2075,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             </>
           )}
           {tab === "land" && (
-            <ul className="space-y-2">
+            <ul className="grid gap-2 md:grid-cols-2">
               <ShopRow
                 emoji="🟫"
                 en="field"
@@ -2146,7 +2148,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             </ul>
           )}
           {tab === "decor" && (
-            <ul className="space-y-2">
+            <ul className="grid gap-2 md:grid-cols-2">
               {DECOR.map((d) => (
                 <ShopRow
                   key={d.id}

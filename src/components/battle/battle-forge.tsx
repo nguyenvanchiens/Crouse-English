@@ -70,7 +70,7 @@ export function ForgePanel({
           <span lang="en">{weaponName(open, 1).en}</span> <span className="font-semibold text-ink-soft">· {weaponName(open, 1).vi}</span>
           <span className="block text-xs font-normal text-ink-soft" lang="en">{w.does}</span>
         </p>
-        <div className="mt-2 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-start gap-1">
+        <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-1">
           {TIERS.map((t) => {
             const n = countOf(kit.gear, open, t);
             const step = (t === 1 ? null : ((t - 1) as 1 | 2));
@@ -87,8 +87,9 @@ export function ForgePanel({
                     aria-label={`Rèn 2 ${weaponName(open, step).en} thành 1 ${weaponName(open, t).en}, ${FORGE.merge[step]} xu`}
                     className="mt-3 flex min-h-11 flex-col items-center justify-center rounded-xl border-2 border-ink bg-sun px-1.5 text-[11px] font-extrabold leading-tight hover:brightness-105 disabled:border-ink/30 disabled:bg-ink/5 disabled:opacity-60"
                   >
-                    <span aria-hidden>🔨→</span>
-                    {FORGE.merge[step]} xu
+                    <span aria-hidden>🔨</span>
+                    {FORGE.merge[step]}
+                    <span className="hidden sm:inline"> xu</span>
                   </button>
                 )}
                 <div className={`flex min-w-0 flex-col items-center rounded-xl border-2 px-1 py-1.5 text-center ${n ? "border-ink bg-sun-soft" : "border-ink/15"}`}>

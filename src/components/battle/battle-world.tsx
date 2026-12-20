@@ -2104,7 +2104,7 @@ export function BattleWorld({
           {ui.kind === "intro" && (
             <section aria-labelledby="battle-intro" className={`${card} flex max-h-full min-h-0 flex-col`}>
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
-                ⚔️ <span lang="en">Monster Wood</span> <span className="text-base font-semibold text-ink-soft">· Rừng Quái Vật</span>
+                ⚔️ <span lang="en">Monster Wood</span> <span className="block text-sm font-semibold text-ink-soft sm:inline sm:text-base"><span className="hidden sm:inline">· </span>Rừng Quái Vật</span>
               </h2>
               <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-4 gap-1.5">
                 {([["fight", "⚔️", "Fight", "Vào trận"], ["forge", "🔨", "Forge", "Lò rèn"], ["gear", "🛡️", "Gear", "Trang bị"], ["skills", "🌀", "Skills", "Chiêu"]] as const).map(([id, icon, en, vi]) => (

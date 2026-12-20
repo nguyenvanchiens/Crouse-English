@@ -37,10 +37,10 @@ export function BuildPanel({
     <div className="space-y-4">
       <p className="text-ink-soft">
         {house.row === "garden"
-          ? "Xây nhà cho người làm vườn ở bãi cỏ phía bắc nông trại. Cỏ dại, cành khô, đá và cây non tự mọc khắp nơi, cây non để lâu thành cây to. Người làm vườn sẽ tự đi nhổ cỏ, dọn đá, chặt cây và xếp gỗ, đá cạnh nhà để bạn bán ở sạp."
+          ? "Người làm vườn sẽ tự nhổ cỏ, dọn đá, chặt cây non, rồi xếp gỗ và đá cạnh nhà để bạn bán ở sạp."
           : house.row === "orchard"
-          ? "Xây một ngôi nhà vườn ở cuối vườn cây ăn quả, sẽ có người dọn đến ở và tự đi hái quả chín: táo, cam, chanh vàng, đào. Quả vào nhà kho để giao cho khách."
-          : "Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và tự làm mọi việc ở nông trại: thu hoạch, gieo đủ loại cây, cho vật nuôi ăn, mua thêm vật nuôi khi dư xu. Câu hỏi từ vựng khi tưới cây thì người dân mang về để bạn trả lời."}
+          ? "Người dọn đến sẽ tự hái quả chín (táo, cam, chanh, đào) và cất vào kho để giao cho khách."
+          : "Người dọn đến sẽ tự thu hoạch, gieo hạt và cho vật nuôi ăn. Khi cây cần tưới, họ mang câu hỏi từ vựng về cho bạn."}
       </p>
       <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-ink bg-[#86cf62] p-3 sm:flex-row sm:gap-4">
         <FarmerPreview look={who.look} who={who.id} label={who.name} />
