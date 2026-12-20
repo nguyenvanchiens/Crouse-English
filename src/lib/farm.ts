@@ -46,7 +46,7 @@ import {
 } from "@/content/farm";
 import { notebookWord } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
-import { PET_LOVE, petById } from "@/content/pets";
+import { PET_LOVE, PET_TIME, petById } from "@/content/pets";
 import { officeTask } from "@/content/office";
 import { shuffled, type Rng } from "./test-draw";
 
@@ -66,6 +66,8 @@ export interface Pen {
   water?: boolean;
   /** null: hungry, waiting for a meal; otherwise when its product is ready */
   readyAt: number | null;
+  /** when the animal leaves the farm, its day over: 0 or missing until its clock starts */
+  until?: number;
 }
 export interface OrderLine { item: string; qty: number }
 export interface Order {
@@ -160,6 +162,10 @@ export interface OwnedPet {
   love: number;
   day: string;
   n: number;
+  /** when its time with the farmer runs out (ms; 0 until its clock is started) */
+  until: number;
+  /** its time ran out: it is back at the pet shop, to be brought home again for its price */
+  gone: boolean;
 }
 
 /** a weed, branch, rock, sapling or a felled tree's stump on its spot: when it came up, and the chops it has had so far */
@@ -305,9 +311,57 @@ export function canBuyAnimal(f: FarmState, i: number, animalId: string): boolean
   return !!a && !!f.pens[i] && !f.pens[i].animal && fitsPen(f.pens[i], animalId) && levelOf(f.xp) >= a.unlock;
 }
 
-export function placeAnimal(f: FarmState, i: number, animalId: string): FarmState {
+/** an animal stays one day, like a pet: right answers in English keep it longer */
+export const ANIMAL_TIME = PET_TIME;
+
+export function placeAnimal(f: FarmState, i: number, animalId: string, now = 0): FarmState {
   if (!canBuyAnimal(f, i, animalId)) return f;
-  return { ...f, pens: setAt(f.pens, i, { ...f.pens[i], animal: animalId, readyAt: null }) };
+  return { ...f, pens: setAt(f.pens, i, { ...f.pens[i], animal: animalId, readyAt: null, until: now ? now + ANIMAL_TIME.start : 0 }) };
+}
+
+/** how long the animal in a pen has left; a day for one whose clock has not started */
+export function penTimeLeft(p: Pen, now: number): number {
+  if (!p.animal) return 0;
+  return p.until ? Math.max(0, p.until - now) : ANIMAL_TIME.start;
+}
+
+export function canAddPenTime(p: Pen, now: number): boolean {
+  return !!p.animal && penTimeLeft(p, now) > 0 && penTimeLeft(p, now) < ANIMAL_TIME.max;
+}
+
+/** ten more minutes for each right answer, never more than three days ahead */
+export function addPenTime(f: FarmState, i: number, now: number, n = 1): FarmState {
+  const p = f.pens[i];
+  if (!p || !canAddPenTime(p, now)) return f;
+  const until = Math.min(now + ANIMAL_TIME.max, Math.max(p.until || now + ANIMAL_TIME.start, now) + n * ANIMAL_TIME.add);
+  return { ...f, pens: setAt(f.pens, i, { ...p, until }) };
+}
+
+export interface AnimalGone { pen: number; animal: string; item: string | null }
+
+/**
+ * The animals' clocks: one placed before the clock existed starts its day now, and one whose day is over
+ * leaves the pen empty. A product it had ready by then is kept in the barn, never lost.
+ */
+export function tickPens(f: FarmState, now: number): { farm: FarmState; gone: AnimalGone[] } {
+  const gone: AnimalGone[] = [];
+  let changed = false;
+  const barn = { ...f.barn };
+  const pens = f.pens.map((p, i) => {
+    if (!p.animal) return p;
+    if (!p.until) {
+      changed = true;
+      return { ...p, until: now + ANIMAL_TIME.start };
+    }
+    if (now < p.until) return p;
+    changed = true;
+    const a = animalById(p.animal);
+    const ready = !!a && p.readyAt !== null && p.readyAt <= p.until;
+    if (ready) barn[a.gives] = (barn[a.gives] ?? 0) + 1;
+    gone.push({ pen: i, animal: p.animal, item: ready ? a.gives : null });
+    return p.water ? emptyPond() : emptyPen();
+  });
+  return changed ? { farm: { ...f, pens, barn }, gone } : { farm: f, gone };
 }
 
 export function canFeed(f: FarmState, i: number, now: number): boolean {
@@ -582,9 +636,12 @@ function parsePets(v: unknown, out: unknown): { pets: OwnedPet[]; petOut: number
       love: Math.min(PET_LOVE.max, nonNeg(o.love)),
       day: typeof o.day === "string" ? o.day : "",
       n: Math.min(PET_LOVE.perDay, nonNeg(o.n)),
+      // before pets had a time, none: their clock starts on the next visit
+      until: nonNeg(o.until),
+      gone: o.gone === true,
     });
   }
-  const i = typeof out === "number" && Number.isInteger(out) && out >= 0 && out < pets.length ? out : -1;
+  const i = typeof out === "number" && Number.isInteger(out) && out >= 0 && out < pets.length && !pets[out].gone ? out : -1;
   return { pets, petOut: i };
 }
 
@@ -613,7 +670,7 @@ function parsePen(v: unknown): Pen {
   const water = isRecord(v) && v.water === true;
   const empty = water ? emptyPond() : emptyPen();
   if (!isRecord(v) || typeof v.animal !== "string" || !animalById(v.animal) || !fitsPen(empty, v.animal)) return empty;
-  return { ...empty, animal: v.animal, readyAt: typeof v.readyAt === "number" && Number.isFinite(v.readyAt) ? v.readyAt : null };
+  return { ...empty, animal: v.animal, readyAt: typeof v.readyAt === "number" && Number.isFinite(v.readyAt) ? v.readyAt : null, until: nonNeg(v.until) };
 }
 
 function parseOrder(v: unknown): Order | null {

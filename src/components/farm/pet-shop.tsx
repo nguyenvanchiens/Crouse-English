@@ -6,9 +6,11 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Coins, Heart, Lock } from "lucide-react";
-import { PETS, PET_LOVE, petById, type PetKind, type PetTrick } from "@/content/pets";
+import { PETS, PET_LOVE, PET_TIME, petById, type PetKind, type PetTrick } from "@/content/pets";
 import type { FarmState, OwnedPet } from "@/lib/farm";
-import { heartsOf, tricksLeft } from "@/lib/farm-pets";
+import { canAddTime, heartsOf, petTimeLeft, tricksLeft } from "@/lib/farm-pets";
+import { makeEarnRound, type EarnQuestion } from "@/lib/farm-earn";
+import { speak } from "@/lib/speech";
 import { SayButton } from "./farm-parts";
 import { petStill } from "./pet-art";
 import { onSheetArt, sheetArt } from "./sheet-art";
@@ -32,6 +34,33 @@ function PetPic({ kind, className = "" }: { kind: string; className?: string }) 
   return <canvas ref={ref} width={40} height={34} aria-hidden className={`object-contain object-bottom [image-rendering:pixelated] ${className}`} />;
 }
 
+/** a span of time, said shortly: "23 giờ 10 phút", "8 phút" */
+export function leftText(ms: number): string {
+  const m = Math.max(0, Math.ceil(ms / 60_000));
+  const h = Math.floor(m / 60);
+  return h ? `${h} giờ${m % 60 ? ` ${m % 60} phút` : ""}` : `${m} phút`;
+}
+
+/** how long a pet has left with the farmer, as a bar that turns orange, then red, as it runs low */
+export function PetTime({ pet, now }: { pet: OwnedPet; now: number }) {
+  return <TimeBar left={petTimeLeft(pet, now)} name={pet.name} />;
+}
+
+/** the time an animal has left with the farmer, red in its last two hours */
+export function TimeBar({ left, name }: { left: number; name: string }) {
+  const low = left < PET_TIME.warn;
+  return (
+    <span className="mt-1 block">
+      <span className={`text-sm font-bold ${low ? "text-[#c0392b]" : ""}`}>
+        ⏳ <span lang="en">Time left</span> · còn {leftText(left)}
+      </span>
+      <span className="mt-0.5 block h-2 overflow-hidden rounded-full border border-ink bg-card" role="progressbar" aria-label={`Thời gian còn lại của ${name}`} aria-valuenow={Math.round(left / 60_000)} aria-valuemin={0} aria-valuemax={PET_TIME.max / 60_000}>
+        <span className={`block h-full ${low ? "bg-[#e0453a]" : left < PET_TIME.start / 2 ? "bg-tangerine" : "bg-leaf"}`} style={{ width: `${Math.min(100, (left / PET_TIME.max) * 100)}%` }} />
+      </span>
+    </span>
+  );
+}
+
 /** a pet's hearts, out of five */
 export function Hearts({ pet }: { pet: OwnedPet }) {
   const n = heartsOf(pet);
@@ -53,7 +82,12 @@ export function PetShopPanel({
   onWalk,
   onPlay,
   onEarn,
+  onBringBack,
+  now,
 }: {
+  now: number;
+  /** a pet whose time ran out, brought home again for its price */
+  onBringBack: (i: number) => void;
   farm: FarmState;
   coins: number;
   level: number;
@@ -135,8 +169,7 @@ export function PetShopPanel({
   return (
     <div className="space-y-3">
       <p className="text-ink-soft">
-        Chọn một bạn nhỏ, đặt tên, và bạn ấy sẽ đi theo bạn khắp trang trại. Bấm vào thú cưng trên bản đồ để ra lệnh bằng tiếng Anh: chọn đúng câu thì nó làm trò, thân với
-        bạn hơn và trang trại được thêm XP.
+        Chọn một bạn nhỏ, đặt tên, bạn ấy đi theo bạn khắp trại. ⏳ Ở <strong>1 ngày</strong>, mỗi câu tiếng Anh đúng <strong>+{PET_TIME.add / 60_000} phút</strong>; hết giờ phải đón về lại.
       </p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {PETS.map((p) => {
@@ -153,6 +186,8 @@ export function PetShopPanel({
                     <span className="font-semibold text-ink-soft">· {own ? `${p.en}, ${p.vi}` : p.vi}</span>
                   </p>
                   {own ? <Hearts pet={own} /> : <p className="text-sm text-ink-soft">{p.price} xu</p>}
+                  {own && !own.gone && <PetTime pet={own} now={now} />}
+                  {own?.gone && <p className="mt-1 text-sm font-bold text-[#c0392b]">🏠 Back at the shop · Hết giờ</p>}
                 </div>
                 {!locked && <SayButton text={own ? own.name : `a ${p.en}`} label={`Nghe: ${own ? own.name : p.en}`} />}
               </div>
@@ -161,7 +196,17 @@ export function PetShopPanel({
                 <span className="block text-ink-soft">{p.about.vi}</span>
               </p>
               <div className="mt-auto flex flex-wrap gap-2">
-                {own ? (
+                {own?.gone ? (
+                  coins < p.price ? (
+                    <button type="button" onClick={() => onEarn(p.price)} className="btn btn-ghost min-h-10 flex-1 bg-sun px-3 py-1.5 text-sm">
+                      <Coins className="size-4" aria-hidden /> Kiếm {p.price - coins} xu để đón {own.name}
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => onBringBack(i)} className="btn btn-primary min-h-10 flex-1 px-3 py-1.5 text-sm">
+                      🏡 Đón {own.name} về · {p.price} xu
+                    </button>
+                  )
+                ) : own ? (
                   <>
                     <button
                       type="button"
@@ -226,7 +271,15 @@ export function PetTalkPanel({
   rand,
   onRight,
   onWrong,
+  now,
+  pool,
+  onTime,
 }: {
+  now: number;
+  /** the learner's words, for the questions that give the pet more time */
+  pool: { w: string; m: string }[];
+  /** a word answered, right or not (a right one gives the pet more time) */
+  onTime: (word: string, right: boolean) => void;
   pet: OwnedPet;
   today: string;
   rand: () => number;
@@ -242,6 +295,7 @@ export function PetTalkPanel({
   const [missed, setMissed] = useState<PetTrick | null>(null);
   const left = tricksLeft(pet, today);
   const ask = lesson.trick.vi.replace("{name}", pet.name);
+  const [tab, setTab] = useState<"time" | "tricks">(() => (petTimeLeft(pet, now) < PET_TIME.warn ? "time" : "tricks"));
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-[#d9f2fa] p-3">
@@ -251,9 +305,32 @@ export function PetTalkPanel({
             <span lang="en">{pet.name}</span> <span className="font-semibold text-ink-soft">· {kind.emoji} {kind.vi}</span>
           </p>
           <Hearts pet={pet} />
-          <p className="text-sm text-ink-soft">{left > 0 ? `Hôm nay còn ${left} lần làm trò được thưởng (+${PET_LOVE.trick} thân thiết, +${PET_LOVE.xp} XP)` : "Hôm nay đã thưởng đủ, vẫn chơi tiếp được"}</p>
+          <PetTime pet={pet} now={now} />
         </div>
       </div>
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label={`Chơi với ${pet.name}`}>
+        {(
+          [
+            ["time", "⏳ More time", "Thêm giờ"],
+            ["tricks", "🎓 Tricks", "Dạy trò"],
+          ] as const
+        ).map(([id, en, vi]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={tab === id}
+            onClick={() => setTab(id)}
+            className={`min-h-11 rounded-full border-2 border-ink px-3 text-sm font-bold ${tab === id ? "bg-ink text-card" : "bg-card hover:bg-sun-soft"}`}
+          >
+            {en} <span className="hidden sm:inline">· {vi}</span>
+          </button>
+        ))}
+      </div>
+      {tab === "time" ? (
+        <TimeQuiz name={pet.name} full={!canAddTime(pet, now)} pool={pool} rand={rand} onTime={onTime} />
+      ) : (
+      <>
+      <p className="text-sm text-ink-soft">{left > 0 ? `Hôm nay còn ${left} lần làm trò được thưởng (+${PET_LOVE.trick} thân thiết, +${PET_LOVE.xp} XP). Đúng cũng +${PET_TIME.add / 60_000} phút.` : `Hôm nay đã thưởng đủ thân thiết; mỗi câu đúng vẫn +${PET_TIME.add / 60_000} phút.`}</p>
       <p className="text-lg font-semibold">{ask}. Bạn nói gì?</p>
       <div className="grid gap-2">
         {lesson.options.map((o) => {
@@ -305,6 +382,85 @@ export function PetTalkPanel({
             Ra lệnh khác
           </button>
         </div>
+      )}
+      </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * More time with a pet: a word of the learner's level, heard and shown, and four meanings to pick from; each right
+ * pick gives the pet ten more minutes, and the next word comes. A wrong pick shows the meaning and costs nothing.
+ */
+/** a word to hear and its meaning to pick: each right one gives an animal ten more minutes */
+export function TimeQuiz({ name, full, pool, rand, onTime }: { name: string; full: boolean; pool: { w: string; m: string }[]; rand: () => number; onTime: (word: string, right: boolean) => void }) {
+  const make = () => makeEarnRound(pool, 1, rand)[0] ?? null;
+  const [q, setQ] = useState<EarnQuestion | null>(make);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [got, setGot] = useState(0);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (q) speak(q.word);
+  }, [q]);
+  const next = () => {
+    setPicked(null);
+    setQ(make());
+  };
+  if (!q) return <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2">Cần học thêm vài từ để có câu hỏi. Học một bài rồi quay lại nhé.</p>;
+  const right = picked === q.meaning;
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-ink-soft">
+        Mỗi câu đúng: <strong>+{PET_TIME.add / 60_000} phút</strong> với {name} (tối đa {PET_TIME.max / 3600_000 / 24} ngày).
+        {got > 0 && <span className="font-bold text-ink"> Đã thêm {leftText(got * PET_TIME.add)}.</span>}
+      </p>
+      {full ? (
+        <p className="rounded-xl border-2 border-ink bg-[#bfe9c8] px-4 py-2 font-semibold">⏳ {name} đã đủ {PET_TIME.max / 3600_000 / 24} ngày, chưa cần thêm giờ.</p>
+      ) : (
+        <>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-ink bg-sun-soft px-4 py-3">
+            <p lang="en" className="font-display text-2xl font-extrabold">{q.word}</p>
+            <SayButton text={q.word} />
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {q.options.map((o) => {
+              const isRight = o === q.meaning;
+              return (
+                <button
+                  key={o}
+                  type="button"
+                  disabled={!!picked}
+                  onClick={() => {
+                    setPicked(o);
+                    onTime(q.word, isRight);
+                    if (isRight) {
+                      setGot((n) => n + 1);
+                      timer.current = window.setTimeout(next, 700);
+                    }
+                  }}
+                  className={`min-h-12 rounded-xl border-2 border-ink px-3 text-left font-bold disabled:cursor-default ${
+                    picked && isRight ? "bg-[#bfe9c8]" : picked === o ? "bg-[#ffd0d0]" : "bg-card enabled:hover:bg-sun-soft"
+                  }`}
+                >
+                  {o}
+                </button>
+              );
+            })}
+          </div>
+          {picked && !right && (
+            <div className="space-y-2">
+              <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2">
+                <span lang="en" className="font-bold">{q.word}</span> nghĩa là <strong>{q.meaning}</strong>. Không sao, thử từ khác nhé.
+              </p>
+              <button type="button" onClick={next} className="btn btn-primary min-h-11 w-full">
+                Từ khác
+              </button>
+            </div>
+          )}
+          {picked && right && <p className="text-center font-bold text-[#2f7d32]">✓ +{PET_TIME.add / 60_000} phút ⏳</p>}
+        </>
       )}
     </div>
   );

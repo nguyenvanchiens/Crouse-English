@@ -28,7 +28,7 @@ describe("the pets", () => {
     expect(canBuyPet(f, "dog")).toBe(false); // level 2
     expect(canBuyPet(f, "nope")).toBe(false);
     const a = buyPet(f, "hamster", "  Peanut ");
-    expect(a.pets).toEqual([{ kind: "hamster", name: "Peanut", love: 0, day: "", n: 0 }]);
+    expect(a.pets).toEqual([{ kind: "hamster", name: "Peanut", love: 0, day: "", n: 0, until: 0, gone: false }]);
     expect(petOut(a)?.name).toBe("Peanut");
     expect(buyPet(a, "hamster", "Again")).toBe(a);
     const b = buyPet({ ...a, xp: xpFor(2) }, "dog", "");
@@ -70,7 +70,7 @@ describe("the pets", () => {
     expect(back.pets).toEqual(f.pets);
     expect(back.petOut).toBe(1);
     const odd = parseFarm(JSON.stringify({ ...f, pets: [{ kind: "dragon" }, { kind: "dog", name: "", love: 999, n: 50 }, { kind: "dog", name: "Twice" }], petOut: 4 }));
-    expect(odd.pets).toEqual([{ kind: "dog", name: "Buddy", love: PET_LOVE.max, day: "", n: PET_LOVE.perDay }]);
+    expect(odd.pets).toEqual([{ kind: "dog", name: "Buddy", love: PET_LOVE.max, day: "", n: PET_LOVE.perDay, until: 0, gone: false }]);
     expect(odd.petOut).toBe(-1);
     expect(parseFarm(JSON.stringify({ version: 1 })).pets).toEqual([]);
   });

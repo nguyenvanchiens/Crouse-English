@@ -127,3 +127,10 @@ export const petById = (id: string) => PETS.find((p) => p.id === id);
 
 /** how a pet's friendship grows: points for each trick, its most in a day, and the points to each heart */
 export const PET_LOVE = { trick: 5, perDay: 3, heart: 20, max: 100, xp: 2 };
+
+/**
+ * A pet's time with the farmer: a day when it comes home, ten more minutes for each English answer given right
+ * while playing with it (up to three days ahead); when its time runs out it goes back to the pet shop, and is
+ * brought home again for its price (its name and hearts kept). Said once when less than `warn` is left.
+ */
+export const PET_TIME = { start: 24 * 3600_000, add: 10 * 60_000, max: 72 * 3600_000, warn: 2 * 3600_000 };

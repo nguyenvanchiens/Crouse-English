@@ -87,6 +87,11 @@ import {
   pondCount,
   nextPlotPrice,
   penStage,
+  penTimeLeft,
+  canAddPenTime,
+  addPenTime,
+  tickPens,
+  ANIMAL_TIME,
   pickTree,
   placeAnimal,
   sellGoods,
@@ -130,12 +135,12 @@ import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./
 import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
-import { PetShopPanel, PetTalkPanel } from "./pet-shop";
+import { PetShopPanel, PetTalkPanel, TimeBar, TimeQuiz } from "./pet-shop";
 import { OfficePanel } from "./farm-office";
 import { answerListen, answerOffice, answerSpeak, listenItems, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
-import { PETS, petById, PET_LOVE, type PetTrick } from "@/content/pets";
-import { buyPet, canBuyPet, doTrick, heartsOf, setPetOut } from "@/lib/farm-pets";
+import { PETS, petById, PET_LOVE, PET_TIME, type PetTrick } from "@/content/pets";
+import { addPetTime, bringBack, buyPet, canBringBack, canBuyPet, doTrick, heartsOf, petTimeLeft, setPetOut, tickPets } from "@/lib/farm-pets";
 
 export interface QuizWord { w: string; m: string }
 
@@ -157,6 +162,7 @@ type Dialog =
   | { kind: "petshop" }
   | { kind: "office" }
   | { kind: "pet"; i: number }
+  | { kind: "pen"; i: number }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -165,7 +171,8 @@ const LOOK_PARTS: [keyof Look, string][] = [
   ["pants", "Quần"],
 ];
 /** the dialogs where the learner works in English: their time counts towards the day's study goal */
-const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet"]);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet", "pen"]);
 type ShopTab = "sell" | "animals" | "land" | "decor";
 interface Quiz { word: QuizWord; options: string[]; picked: string | null }
 
@@ -546,6 +553,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const p = farm.pens[i];
     const stage = penStage(p, clock());
     if (stage === "empty") setDialog({ kind: "animal", pen: i });
+    if (stage === "producing" || (stage === "hungry" && !canFeed(farm, i, clock()))) setDialog({ kind: "pen", i });
     if (stage === "hungry" && canFeed(farm, i, clock())) {
       change((f) => feed(f, i, clock()));
       fx({ kind: "feed", at: { kind: "pen", i } }, "plant");
@@ -565,12 +573,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const target = pen ?? farm.pens.findIndex((p) => !p.animal && !!p.water === !!a.water);
     if (target < 0) return toast(a.water ? "Hết ao trống. Đào thêm ao ở mục Đất & chuồng." : "Hết chuồng trống. Mở thêm chuồng ở mục Đất & chuồng.");
     if (!canBuyAnimal(farm, target, id) || !pay(a.cost)) return;
-    change((f) => placeAnimal(f, target, id));
+    change((f) => placeAnimal(f, target, id, clock()));
     fx({ kind: "buy", at: { kind: "pen", i: target } }, "buy");
     toast(
       a.water
-        ? `${a.emoji} Đã thả ${a.en} (${a.vi}) xuống ao! Nhớ cho ăn ${ITEMS[a.eats].vi}.`
-        : `${a.emoji} Chào mừng ${a.en} (${a.vi}) đến nông trại! Nhớ cho ăn ${ITEMS[a.eats].vi}.`,
+        ? `${a.emoji} Đã thả ${a.en} (${a.vi}) xuống ao! Nhớ cho ăn ${ITEMS[a.eats].vi}. Cá ở 1 ngày: bấm vào ao, trả lời tiếng Anh để thêm giờ.`
+        : `${a.emoji} Chào mừng ${a.en} (${a.vi}) đến nông trại! Nhớ cho ăn ${ITEMS[a.eats].vi}. ${a.en} ở 1 ngày: bấm vào chuồng, trả lời tiếng Anh để thêm giờ.`,
     );
     setDialog(null);
   };
@@ -822,14 +830,68 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const buyPetNow = (kind: string, name: string) => {
     const p = petById(kind);
     if (!p || !canBuyPet(farm, kind) || !pay(p.price)) return;
-    change((f) => buyPet(f, kind, name));
+    change((f) => buyPet(f, kind, name, clock()));
     fx({ kind: "buy" }, "buy");
     setDialog(null);
     speak(`Hello, ${name}!`);
     const said = learn([`pet:${kind}`]);
-    toast(`${p.emoji} Chào mừng ${name} về nhà! ${name} sẽ đi theo bạn, bấm vào ${name} để ra lệnh bằng tiếng Anh.`);
+    toast(`${p.emoji} Chào mừng ${name} về nhà! ${name} ở với bạn 1 ngày: bấm vào ${name} và trả lời tiếng Anh, mỗi câu đúng thêm ${PET_TIME.add / 60_000} phút.`);
     if (said) window.setTimeout(() => toast(said), 400);
   };
+  /** a pet whose time ran out, brought home again for its price, its name and hearts kept */
+  const bringBackNow = (i: number) => {
+    const pet = farm.pets[i];
+    const p = pet && petById(pet.kind);
+    if (!p || !canBringBack(farm, i) || !pay(p.price)) return;
+    change((f) => bringBack(f, i, clock()));
+    fx({ kind: "buy" }, "buy");
+    setDialog(null);
+    speak(`Welcome back, ${pet.name}!`);
+    toast(`${p.emoji} ${pet.name} đã về nhà! Thêm 1 ngày bên bạn, nhớ trả lời tiếng Anh để ${pet.name} ở lâu hơn.`);
+  };
+  /** an English answer while playing with a pet: a right one gives it ten more minutes */
+  const petTime = (i: number, word: string, right: boolean) => {
+    practice("words", right, word);
+    if (!right) return play("wrong");
+    updateFarm((f) => addPetTime(f, i, clock()));
+    play("right");
+  };
+  /** an English answer at a pen: a right one keeps the animal ten more minutes */
+  const penTime = (i: number, word: string, right: boolean) => {
+    practice("words", right, word);
+    if (!right) return play("wrong");
+    updateFarm((f) => addPenTime(f, i, clock()));
+    play("right");
+  };
+  // the animals' and pets' clocks: started for those from before; one whose day is over leaves
+  const petWarned = useRef(new Set<string>());
+  useEffect(() => {
+    if (!ready) return;
+    const r = tickPets(farm, now);
+    const pens = tickPens(r.farm, now);
+    if (pens.farm !== farm) updateFarm((f) => tickPens(tickPets(f, now).farm, now).farm);
+    // at most two lines, after the welcome back: who has left, and who is in their last two hours
+    const left: string[] = [];
+    if (pens.gone.length) {
+      const names = pens.gone.map((g) => { const a = animalById(g.animal); return a ? `${a.emoji} ${a.en}` : g.animal; }).join(", ");
+      const kept = pens.gone.filter((g) => g.item).map((g) => ITEMS[g.item!]?.emoji ?? "").join("");
+      left.push(`👋 ${names} hết 1 ngày, đã rời trang trại: mua con mới ở Cửa hàng › Vật nuôi.${kept ? ` Sản phẩm còn lại vào kho: ${kept}.` : ""}`);
+    }
+    for (const p of r.gone) left.push(`😢 ${p.name} hết giờ, đã về Pet shop: đón về ${petById(p.kind)?.price ?? 0} xu.`);
+    const low: string[] = [];
+    const out = r.farm.pets[r.farm.petOut];
+    if (out && !petWarned.current.has(`pet:${out.kind}:${out.until}`) && petTimeLeft(out, now) < PET_TIME.warn) {
+      petWarned.current.add(`pet:${out.kind}:${out.until}`);
+      low.push(out.name);
+    }
+    const lowPens = pens.farm.pens.map((p, i) => ({ p, i })).filter(({ p, i }) => p.animal && !petWarned.current.has(`pen:${i}:${p.until}`) && penTimeLeft(p, now) < ANIMAL_TIME.warn);
+    for (const { p, i } of lowPens) petWarned.current.add(`pen:${i}:${p.until}`);
+    if (lowPens.length === 1) low.push(`${animalById(lowPens[0].p.animal!)?.emoji ?? ""} ${animalById(lowPens[0].p.animal!)?.en ?? ""}`);
+    else if (lowPens.length) low.push(`${lowPens.length} vật nuôi`);
+    const lines = [left.join(" "), low.length ? `⏳ ${low.join(", ")} còn dưới ${PET_TIME.warn / 3600_000} giờ: bấm vào và trả lời tiếng Anh, mỗi câu đúng +${PET_TIME.add / 60_000} phút.` : ""].filter(Boolean);
+    lines.forEach((line, k) => window.setTimeout(() => toast(line), 1500 + k * 400));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- on the clock, not on every change of the farm
+  }, [ready, now]);
   /** a pet to play with: it comes out for a walk, so the trick is seen on the map */
   const playPet = (i: number) => {
     if (!farm.pets[i]) return;
@@ -841,12 +903,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const kind = pet && petById(pet.kind);
     if (!kind) return;
     const r = doTrick(farm, i, todayKey());
-    change(() => r.farm);
+    change(() => addPetTime(r.farm, i, clock()));
     setDialog(null);
     setPetShow({ at: performance.now(), move: trick.move, hearts: r.rewarded });
     play("right");
     speak(`${trick.en} ... ${kind.praise}`);
-    toast(`${kind.emoji} "${trick.en}" ${pet.name} làm ngay! ${kind.praise}${r.rewarded ? ` +${PET_LOVE.trick} ❤️ · +${r.xp} XP` : ""}`);
+    toast(`${kind.emoji} "${trick.en}" ${pet.name} làm ngay! ${kind.praise}${r.rewarded ? ` +${PET_LOVE.trick} ❤️ · +${r.xp} XP` : ""} · +${PET_TIME.add / 60_000} phút ⏳`);
   };
   const petWrong = () => {
     play("wrong");
@@ -1074,11 +1136,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const a = animalById(p.animal!)!;
       const food = ITEMS[a.eats];
       const product = ITEMS[a.gives];
+      const life = penTimeLeft(p, at);
+      const lowLife = life < ANIMAL_TIME.warn ? ` · leaves 👋 ${timeLeft(life)}` : "";
       if (stage === "hungry")
         return (farm.barn[a.eats] ?? 0) > 0
-          ? { title: `${a.emoji} ${a.en} · ${a.vi}: hungry · đói`, action: `Feed 1 ${food.emoji} · Cho ăn` }
-          : { title: `${a.emoji} ${a.en} is hungry: grow ${food.emoji} ${food.en} · cần ${food.vi}`, action: null };
-      if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} ⏳ ${timeLeft(p.readyAt! - at)}`, action: null };
+          ? { title: `${a.emoji} ${a.en} · ${a.vi}: hungry · đói${lowLife}`, action: `Feed 1 ${food.emoji} · Cho ăn` }
+          : { title: `${a.emoji} ${a.en} is hungry: grow ${food.emoji} ${food.en} · cần ${food.vi}${lowLife}`, action: "More time ⌛ · Thêm giờ" };
+      if (stage === "producing") return { title: `${a.emoji} ${a.en}: ${product.emoji} ⏳ ${timeLeft(p.readyAt! - at)}${lowLife}`, action: "More time ⌛ · Thêm giờ" };
       return p.water
         ? { title: `${product.emoji} ${product.en} · ${product.vi}: grown!`, action: "Pull the net · Kéo lưới" }
         : { title: `${product.emoji} ${product.en} · ${product.vi}: ready!`, action: "Collect · Thu" };
@@ -1508,6 +1572,28 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* an animal for an empty pen */}
+      <Modal
+        open={dialog?.kind === "pen" && !!farm.pens[dialog.i]?.animal}
+        onClose={() => setDialog(null)}
+        title={(() => {
+          const a = dialog?.kind === "pen" ? animalById(farm.pens[dialog.i]?.animal ?? "") : undefined;
+          return a ? `${a.emoji} ${cap(a.en)} · ${a.vi}` : "Vật nuôi";
+        })()}
+      >
+        {dialog?.kind === "pen" && farm.pens[dialog.i]?.animal && (() => {
+          const p = farm.pens[dialog.i];
+          const a = animalById(p.animal!)!;
+          return (
+            <div className="space-y-4">
+              <div className="rounded-2xl border-2 border-ink bg-card px-4 py-3">
+                <TimeBar left={penTimeLeft(p, now)} name={cap(a.en)} />
+                <p className="mt-1 text-sm text-ink-soft">Vật nuôi ở 1 ngày rồi rời trang trại, hết giờ phải mua con mới.</p>
+              </div>
+              <TimeQuiz key={dialog.i} full={!canAddPenTime(p, now)} pool={pool} rand={rand} onTime={(word, right) => penTime(dialog.i, word, right)} name={cap(a.en)} />
+            </div>
+          );
+        })()}
+      </Modal>
       <Modal open={dialog?.kind === "animal"} onClose={() => setDialog(null)} title={choosingFish ? "🐟 Choose fish · Chọn cá giống" : "🐄 Choose animals · Chọn vật nuôi"}>
         <ul className="space-y-2">
           {ANIMALS.filter((a) => !!a.water === choosingFish).map((a) => (
@@ -1636,6 +1722,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           coins={coins}
           level={lp.level}
           onBuy={buyPetNow}
+          onBringBack={bringBackNow}
+          now={now}
           onWalk={(i) => change((f) => setPetOut(f, i))}
           onPlay={playPet}
           onEarn={(need) => openEarn(need)}
@@ -1652,6 +1740,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             pet={farm.pets[dialog.i]}
             today={todayKey()}
             rand={rand}
+            now={now}
+            pool={pool}
+            onTime={(word, right) => petTime(dialog.i, word, right)}
             onRight={(trick) => {
               practice("listen", true, trick.en);
               petRight(dialog.i, trick);
@@ -1844,6 +1935,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           {tab === "animals" && (
             <>
               {emptyPen < 0 && <p className="mb-2 text-sm font-semibold text-ink-soft">Hết chuồng trống: dựng thêm chuồng ở mục Đất & chuồng.</p>}
+              <p className="mb-2 text-sm text-ink-soft">
+                ⏳ Mỗi con ở <strong>1 ngày</strong> rồi rời trại. Bấm vào chuồng, mỗi câu tiếng Anh đúng <strong>+{ANIMAL_TIME.add / 60_000} phút</strong>.
+              </p>
               <p className="mb-2 text-sm text-ink-soft">
                 Muốn nuôi chó, mèo hay thỏ đi theo mình?{" "}
                 <button type="button" onClick={() => setDialog({ kind: "petshop" })} className="font-semibold text-ink underline underline-offset-4">
