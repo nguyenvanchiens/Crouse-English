@@ -135,7 +135,7 @@ import { OfficePanel } from "./farm-office";
 import { answerListen, answerOffice, answerSpeak, listenItems, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
 import { PETS, petById, PET_LOVE, type PetTrick } from "@/content/pets";
-import { buyPet, canBuyPet, doTrick, setPetOut } from "@/lib/farm-pets";
+import { buyPet, canBuyPet, doTrick, heartsOf, setPetOut } from "@/lib/farm-pets";
 
 export interface QuizWord { w: string; m: string }
 
@@ -1281,7 +1281,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   onQuiz={(right) => practice("work", right)}
                 />
               ) : place === "wood" ? (
-                <BattleWorld coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
+                <BattleWorld
+                  pet={farm.pets[farm.petOut] ? { kind: farm.pets[farm.petOut].kind, name: farm.pets[farm.petOut].name, hearts: heartsOf(farm.pets[farm.petOut]) } : null}
+                  coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
               ) : (
               <FarmWorld
                 back={back}

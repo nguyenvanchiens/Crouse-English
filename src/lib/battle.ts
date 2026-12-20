@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId } from "@/content/battle";
+import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 960, h: 640 };
@@ -92,6 +92,22 @@ export interface Hero extends Vec {
   charge2: { t: number; dir: Vec; struck: number[] } | null;
   stats: Stats;
   runes: Partial<Record<RuneId, number>>;
+}
+
+/** the pet that came along: it runs at the monsters near the farmer and bites, and fetches coins */
+export interface Pal extends Vec {
+  kind: string;
+  /** a bite, as a share of the farmer's blow (its hearts counted in) */
+  dmg: number;
+  every: number;
+  speed: number;
+  fetch: number;
+  slows: boolean;
+  flies: boolean;
+  cd: number;
+  left: boolean;
+  moving: boolean;
+  walk: number;
 }
 
 export type MobMode = "walk" | "wind" | "charge" | "slam" | "leap";
@@ -217,6 +233,7 @@ export type BattleEvent =
   | { type: "upgrade"; skill: SkillId; level: number }
   | { type: "drink"; potion: PotionId; x: number; y: number }
   | { type: "strike"; kind: "rain" | "meteor" | "sword" | "chop" | "thrust" | "spike" | "blizzard" | "flysword"; x: number; y: number; r: number; ang?: number; len?: number }
+  | { type: "bite"; x: number; y: number }
   | { type: "over" };
 
 export interface Battle {
@@ -245,6 +262,10 @@ export interface Battle {
   chestWave: boolean;
   /** the potions carried, drunk one at a time */
   potions: Record<PotionId, number>;
+  /** the pet that came along, if any */
+  pal: Pal | null;
+  /** endless mode: the waves never stop */
+  endless: boolean;
 }
 
 export interface Input {
@@ -289,6 +310,11 @@ export interface Start {
   owned?: WeaponId[];
   skills?: Partial<Record<SkillId, number>>;
   potions?: Record<PotionId, number>;
+  armor?: ArmorId | null;
+  ring?: RingId | null;
+  /** the pet walking with the farmer, and its hearts */
+  pet?: { kind: string; hearts: number } | null;
+  endless?: boolean;
 }
 
 export function newBattle(rng: Rng, start: Start = {}): Battle {
@@ -336,10 +362,64 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     nextId: 1,
     events: [],
     potions: { hp: start.potions?.hp ?? 0, mp: start.potions?.mp ?? 0 },
+    pal: null,
+    endless: !!start.endless,
   };
   equip(b, start.weapon ?? "sword", start.tier ?? 1);
+  wearGear(b, start.armor ?? null, start.ring ?? null);
+  const pf = start.pet ? PET_FIGHT[start.pet.kind] : undefined;
+  if (start.pet && pf) {
+    b.pal = {
+      kind: start.pet.kind,
+      x: HERO_START.x - 16,
+      y: HERO_START.y + 6,
+      dmg: pf.dmg * (1 + PET_HEART * Math.max(0, start.pet.hearts)),
+      every: pf.every,
+      speed: pf.speed,
+      fetch: pf.fetch,
+      slows: !!pf.slows,
+      flies: start.pet.kind === "parrot",
+      cd: 0.6,
+      left: false,
+      moving: false,
+      walk: 0,
+    };
+  }
   startWave(b, rng);
   return b;
+}
+
+/** armour and a ring put on for the run: more health and less damage, and the ring's strength */
+function wearGear(b: Battle, armor: ArmorId | null, ring: RingId | null) {
+  const h = b.hero;
+  const s = h.stats;
+  if (armor) {
+    const a = armorById(armor);
+    h.maxHp += a.hp;
+    h.hp += a.hp;
+    s.armor *= a.guard;
+  }
+  if (ring === "power") s.dmgMul += RING_POWER.dmg;
+  else if (ring === "wisdom") {
+    h.maxMp += RING_POWER.mp;
+    h.mp += RING_POWER.mp;
+    s.mpRegen *= RING_POWER.regen;
+  } else if (ring === "fortune") {
+    s.crit += RING_POWER.crit;
+    s.coinMul += RING_POWER.coins;
+  }
+}
+
+/** who comes in an endless wave: every kind of the stage, more each wave, and a boss every few waves (two later on) */
+export function endlessKinds(n: number, stage: StageId): MonsterId[] {
+  const st = stageById(stage);
+  const count = Math.min(ENDLESS.maxCount, Math.round(8 + n * 2));
+  const pool = st.pool;
+  const mobs = Array.from({ length: count }, (_, k) => pool[(k + n) % pool.length]);
+  if (n % ENDLESS.bossEvery !== 0) return mobs;
+  const turn = (n / ENDLESS.bossEvery) % 2;
+  const bosses = n >= ENDLESS.twoBossesFrom ? [st.bosses[0], st.bosses[1]] : [st.bosses[turn === 1 ? 0 : 1]];
+  return [...bosses, ...mobs.slice(0, Math.round(count * 0.6))];
 }
 
 /** the waves at which each of a stage's monsters first comes */
@@ -372,12 +452,12 @@ export function startWave(b: Battle, rng: Rng) {
   b.wave += 1;
   b.phase = "fight";
   b.chestWave = false;
-  const kinds = waveKinds(b.wave, b.stage);
+  const kinds = b.endless ? endlessKinds(b.wave, b.stage) : waveKinds(b.wave, b.stage);
   const gap = Math.max(0.3, 1.05 - b.wave * 0.08);
   const elites = eliteChance(b.wave, b.stage);
   b.queue = kinds.map((kind, k) => {
     const boss = MONSTERS[kind].boss;
-    const at = boss ? { x: ARENA.w / 2, y: BOUNDS.y0 + 30 } : edgePoint(rng);
+    const at = boss ? { x: ARENA.w / 2 + (k === 1 ? 120 : 0), y: BOUNDS.y0 + 30 } : edgePoint(rng);
     return { kind, at: b.t + 1 + (boss ? 0.5 : k * gap), ...at, elite: !boss && rng() < elites };
   });
 }
@@ -1210,6 +1290,9 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     if (dist(h, mk) < mk.r) hurtHero(b, mk.dmg);
   }
 
+  // ---- the pet
+  if (b.pal) movePal(b, b.pal, dt);
+
   // ---- the fallen drop their coins
   for (let k = b.mobs.length - 1; k >= 0; k--) {
     const m = b.mobs[k];
@@ -1246,9 +1329,11 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
       }
       continue;
     }
-    if (p.age > 0.35 && d < h.stats.pickup) {
+    // within the farmer's reach, or brought by the pet
+    const fetched = !!b.pal && p.kind === "coin" && dist(p, b.pal) < b.pal.fetch;
+    if (p.age > 0.35 && (d < h.stats.pickup || fetched)) {
       const dir = norm({ x: h.x - p.x, y: h.y - 4 - p.y });
-      const v = 120 + (h.stats.pickup - d) * 6;
+      const v = 120 + Math.max(0, h.stats.pickup - d) * 6 + (fetched ? 60 : 0);
       p.x += dir.x * v * dt;
       p.y += dir.y * v * dt;
     }
@@ -1281,8 +1366,51 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
       h.dragonLv = 2;
       b.events.push({ type: "upgrade", skill: "dragon", level: 2 });
     }
-    b.phase = b.wave >= WAVES ? "won" : "rune";
+    b.phase = b.wave >= WAVES && !b.endless ? "won" : "rune";
+    if (b.pal) {
+      b.pal.x = h.x - 16;
+      b.pal.y = h.y + 6;
+    }
     h.hp = Math.min(h.maxHp, h.hp + h.maxHp * 0.25);
+  }
+}
+
+/** where the pet waits: a little behind the farmer */
+const heel = (h: Hero): Vec => ({ x: h.x - h.face.x * 14 - (h.face.x === 0 ? 12 : 0), y: h.y - h.face.y * 10 + 6 });
+
+/**
+ * The pet's moment: at the monster nearest it among those close to the farmer, biting when it is there and its
+ * bite is ready (a share of the farmer's blow; the hedgehog's spikes slow too); else back at the farmer's heels.
+ * Never hurt; left far behind, it catches up at once.
+ */
+function movePal(b: Battle, p: Pal, dt: number) {
+  const h = b.hero;
+  p.cd -= dt;
+  const prey = nearestMob(b, p, 110);
+  const hunt = prey && dist(prey, h) < 150 ? prey : null;
+  const goal = hunt ?? heel(h);
+  const reach = hunt ? MONSTERS[hunt.kind].r + 5 : 4;
+  const d = dist(p, goal);
+  if (d > 220) {
+    Object.assign(p, heel(h));
+  } else if (d > reach) {
+    const dir = norm({ x: goal.x - p.x, y: goal.y - p.y });
+    const v = Math.min(d / dt, p.speed * (d > 60 ? 1.7 : 1));
+    p.x += dir.x * v * dt;
+    p.y += dir.y * v * dt;
+    if (Math.abs(dir.x) > 0.15) p.left = dir.x < 0;
+    p.moving = true;
+    p.walk += dt;
+  } else p.moving = false;
+  keepOut(p, 3, !p.flies);
+  if (hunt && dist(p, hunt) <= reach + 3 && p.cd <= 0 && !faded(b, hunt)) {
+    p.cd = p.every;
+    const n = Math.max(1, Math.round(h.stats.atk * p.dmg * h.stats.dmgMul));
+    hunt.hp -= n;
+    hunt.hitAt = b.t;
+    if (p.slows) hunt.slowUntil = Math.max(hunt.slowUntil, b.t + 0.8);
+    b.events.push({ type: "hit", x: hunt.x, y: hunt.y - 8, dmg: n, crit: false });
+    b.events.push({ type: "bite", x: hunt.x, y: hunt.y - 4 });
   }
 }
 

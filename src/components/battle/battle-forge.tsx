@@ -6,7 +6,7 @@
  */
 import { Coins } from "lucide-react";
 import { Fragment, useState } from "react";
-import { FORGE, POTIONS, POTION_MAX, TIERS, WEAPONS, tierStars, weaponById, weaponName, type PotionId, type Tier, type WeaponId } from "@/content/battle";
+import { ARMORS, FORGE, POTIONS, POTION_MAX, RINGS, TIERS, WEAPONS, tierStars, weaponById, weaponName, type ArmorId, type PotionId, type RingId, type Tier, type WeaponId } from "@/content/battle";
 import { canAddPotion, canMerge, countOf, hasWeapon, type Kit } from "@/lib/battle-gear";
 import { speak } from "@/lib/speech";
 
@@ -144,6 +144,80 @@ export function ForgePanel({
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Armour and rings: bought once, kept, and one of each worn into the wood (tap again to take it off). Each is named
+ * in English, said aloud when bought.
+ */
+export function GearPanel({
+  kit,
+  coins,
+  onBuyArmor,
+  onBuyRing,
+  onWearArmor,
+  onWearRing,
+}: {
+  kit: Kit;
+  coins: number;
+  onBuyArmor: (id: ArmorId) => void;
+  onBuyRing: (id: RingId) => void;
+  onWearArmor: (id: ArmorId | null) => void;
+  onWearRing: (id: RingId | null) => void;
+}) {
+  const row = (
+    item: { id: string; en: string; vi: string; emoji: string; price: number; does: string },
+    pic: string,
+    owned: boolean,
+    worn: boolean,
+    buy: () => void,
+    wear: () => void,
+  ) => (
+    <li key={item.id} className={`flex items-center gap-2 rounded-xl border-2 px-2 py-1.5 ${worn ? "border-ink bg-sun-soft" : "border-ink/25 bg-card"}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a 32-pixel sprite, nothing to optimise */}
+      <img src={pic} alt="" width={32} height={32} className="size-8 shrink-0 [image-rendering:pixelated]" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-bold leading-tight">
+          <span lang="en">{item.en}</span> <span className="font-semibold text-ink-soft">· {item.vi}</span>
+        </span>
+        <span lang="en" className="block text-xs leading-tight text-ink-soft">{item.does}</span>
+      </span>
+      {owned ? (
+        <button type="button" aria-pressed={worn} onClick={wear} className={`${chip} ${worn ? "bg-sun" : "bg-card"}`}>
+          {worn ? "✓ Worn" : "Wear"}
+          <span className="hidden sm:inline">{worn ? " · Đang đeo" : " · Đeo"}</span>
+        </button>
+      ) : (
+        <button type="button" disabled={coins < item.price} onClick={buy} className={`${chip} bg-sun`}>
+          <Coins className="size-3.5" aria-hidden /> {item.price}
+        </button>
+      )}
+    </li>
+  );
+  return (
+    <div className="mt-2 space-y-3">
+      <p className="text-sm">
+        🛡️ <span lang="en">Armor and a ring for the fight.</span> <span className="text-ink-soft">(mua một lần, giữ mãi)</span>
+        <span className="block">
+          <span lang="en">You have</span> <strong>{coins} xu</strong>
+        </span>
+      </p>
+      <section aria-label="Giáp">
+        <p className="text-sm font-bold"><span lang="en">Armor</span> <span className="font-semibold text-ink-soft">· Giáp</span></p>
+        <ul className="mt-1 grid gap-1.5">
+          {ARMORS.map((a) =>
+            row(a, `/battle/armor-${a.id}.png`, kit.armors.includes(a.id), kit.armor === a.id, () => onBuyArmor(a.id), () => onWearArmor(kit.armor === a.id ? null : a.id)),
+          )}
+        </ul>
+      </section>
+      <section aria-label="Nhẫn">
+        <p className="text-sm font-bold"><span lang="en">Rings</span> <span className="font-semibold text-ink-soft">· Nhẫn</span></p>
+        <ul className="mt-1 grid gap-1.5">
+          {RINGS.map((r) => row(r, `/battle/ring-${r.id}.png`, kit.rings.includes(r.id), kit.ring === r.id, () => onBuyRing(r.id), () => onWearRing(kit.ring === r.id ? null : r.id)))}
+        </ul>
+      </section>
     </div>
   );
 }

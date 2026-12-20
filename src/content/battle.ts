@@ -409,3 +409,60 @@ export const ART = {
   storm: { dmg: 90, max: 12 },
   fireball: { dmg: 40 },
 } as const;
+
+/**
+ * The pet walking with the farmer comes into the wood too: it runs at the monsters near the farmer and bites (a
+ * share of the farmer's blow, `every` seconds), and brings back coins lying within `fetch` of it. Each kind has
+ * its way; a pet's hearts (from tricks on the farm) make its bites harder.
+ */
+export interface PetFight {
+  /** a bite, as a share of the farmer's plain blow */
+  dmg: number;
+  every: number;
+  speed: number;
+  fetch: number;
+  /** what it bites is slowed for a moment */
+  slows?: boolean;
+  /** what it does, in plain English, with its gloss */
+  does: string;
+  vi: string;
+}
+export const PET_FIGHT: Record<string, PetFight> = {
+  hamster: { dmg: 0.35, every: 0.8, speed: 82, fetch: 48, does: "Fetches coins from far away", vi: "nhặt xu ở xa" },
+  rabbit: { dmg: 0.3, every: 0.42, speed: 108, fetch: 22, does: "Quick little bites", vi: "cắn nhanh liên tục" },
+  cat: { dmg: 0.55, every: 0.65, speed: 92, fetch: 22, does: "Sharp claws", vi: "vuốt sắc" },
+  dog: { dmg: 0.8, every: 0.8, speed: 96, fetch: 26, does: "Strong, brave bites", vi: "cắn mạnh, dũng cảm" },
+  parrot: { dmg: 0.5, every: 0.6, speed: 112, fetch: 34, does: "Flies over rocks and pecks", vi: "bay qua đá để mổ" },
+  hedgehog: { dmg: 0.55, every: 0.85, speed: 72, fetch: 22, slows: true, does: "Spikes slow monsters down", vi: "gai làm quái chậm lại" },
+};
+/** each heart a pet has makes its bites this much harder */
+export const PET_HEART = 0.1;
+
+/**
+ * Armour and rings, bought at the forge and kept: one of each worn into the wood. Armour gives health and takes
+ * a share off every blow; a ring adds one strength of its own.
+ */
+export type ArmorId = "leather" | "chain" | "dragon";
+export interface Armor { id: ArmorId; en: string; vi: string; emoji: string; price: number; hp: number; guard: number; does: string }
+export const ARMORS: Armor[] = [
+  { id: "leather", en: "leather armor", vi: "giáp da", emoji: "🦺", price: 60, hp: 30, guard: 0.92, does: "+30 health, 8% less damage" },
+  { id: "chain", en: "chain mail", vi: "giáp lưới thép", emoji: "⛓️", price: 160, hp: 60, guard: 0.84, does: "+60 health, 16% less damage" },
+  { id: "dragon", en: "dragon scale armor", vi: "giáp vảy rồng", emoji: "🐉", price: 400, hp: 100, guard: 0.75, does: "+100 health, 25% less damage" },
+];
+export const armorById = (id: ArmorId) => ARMORS.find((a) => a.id === id)!;
+
+export type RingId = "power" | "wisdom" | "fortune";
+export interface Ring { id: RingId; en: string; vi: string; emoji: string; price: number; does: string }
+export const RINGS: Ring[] = [
+  { id: "power", en: "ring of power", vi: "nhẫn sức mạnh", emoji: "💍", price: 120, does: "Hit 15% harder" },
+  { id: "wisdom", en: "ring of wisdom", vi: "nhẫn trí tuệ", emoji: "🔮", price: 120, does: "+20 mana, mana comes back faster" },
+  { id: "fortune", en: "ring of fortune", vi: "nhẫn may mắn", emoji: "🍀", price: 150, does: "More critical hits and coins" },
+];
+export const ringById = (id: RingId) => RINGS.find((r) => r.id === id)!;
+export const RING_POWER = { dmg: 0.15, mp: 20, regen: 1.3, crit: 0.08, coins: 0.25 };
+
+/**
+ * Endless mode, on a stage already won: the waves never stop, each harder than the last, with a boss every
+ * `bossEvery` waves (two at a time from `twoBossesFrom`); the runes between them go on until all are taken.
+ */
+export const ENDLESS = { bossEvery: 5, twoBossesFrom: 20, maxCount: 40 };

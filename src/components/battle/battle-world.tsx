@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
-import { addPotion, addWeapon, bestTier, choose, countOf, hasWeapon, levelUp, merge, parseKit, skillLevel, withPotions, type Kit } from "@/lib/battle-gear";
-import { ForgePanel, WeaponIcon } from "./battle-forge";
+import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, PET_FIGHT, armorById, ringById, type ArmorId, type RingId, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { addArmor, addPotion, addRing, addWeapon, bestTier, choose, countOf, hasWeapon, levelUp, merge, parseKit, skillLevel, wearArmor, wearRing, withPotions, type Kit } from "@/lib/battle-gear";
+import { ForgePanel, GearPanel, WeaponIcon } from "./battle-forge";
 import { SkillsPanel, canRaiseAny, nextCost } from "./battle-skills";
 import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
@@ -13,7 +13,9 @@ import { POINTS } from "@/lib/points";
 import { speak } from "@/lib/speech";
 import { framesFor } from "../farm/farm-world";
 import { INK, drawShadow } from "../farm/pixel-art";
-import { inLook, onSheetArt, sizeOf, type Facing } from "../farm/sheet-art";
+import { inLook, onSheetArt, sheetArt, sizeOf, type Facing } from "../farm/sheet-art";
+import { drawPet } from "../farm/pet-art";
+import { petById } from "@/content/pets";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
 import { BLOW_MS, TRAIL, drawHeld, heldBehind, weaponPic } from "./held-weapon";
 import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow, hasSkill, loadSkillArt, putSkill, shockwave, type SkillFx } from "./skill-art";
@@ -29,7 +31,7 @@ type Ui =
   | { kind: "rune"; offers: RuneId[]; have: number[] }
   | { kind: "quiz"; rune: RuneId; choices: string[] }
   | { kind: "answer"; rune: RuneId; right: boolean; picked: string }
-  | { kind: "end"; won: boolean; wave: number; coins: number; paid: number; kills: number; best: number; record: boolean; stage: StageId; unlocked: StageId | null }
+  | { kind: "end"; won: boolean; wave: number; coins: number; paid: number; kills: number; best: number; record: boolean; stage: StageId; unlocked: StageId | null; endless: boolean }
   | { kind: "chest"; weapon: WeaponId; coins: number; then: Ui };
 
 export interface BattleResult {
@@ -50,7 +52,7 @@ const KEY = "ce:battle:v1";
  * the best run (in the wood), all monsters felled, runs played; the gear (weapons at their tiers, the one taken,
  * potions), kept from run to run; the best run on each stage, the stages won, and the one last picked
  */
-interface Record0 { best: number; kills: number; runs: number; kit: Kit; bests: Record<StageId, number>; cleared: StageId[]; stage: StageId }
+interface Record0 { best: number; kills: number; runs: number; kit: Kit; bests: Record<StageId, number>; cleared: StageId[]; stage: StageId; endless: Record<StageId, number> }
 const isStage = (x: unknown): x is StageId => STAGES.some((s) => s.id === x);
 /** whether a stage may be fought: the wood always, each after it the last one won */
 const stageOpen = (r: Pick<Record0, "cleared">, id: StageId) => {
@@ -74,11 +76,13 @@ function readRecord(): Record0 {
       bests,
       cleared,
       stage: "wood" as StageId,
+      // the most waves cleared in endless mode, on each stage
+      endless: Object.fromEntries(STAGES.map((st) => [st.id, Math.max(0, Math.min(999, Math.floor(Number(v?.endless?.[st.id]) || 0)))])) as Record<StageId, number>,
     };
     if (isStage(v?.stage) && stageOpen(rec, v.stage)) rec.stage = v.stage;
     return rec;
   } catch {
-    return { best: 0, kills: 0, runs: 0, kit: parseKit(null), bests: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number>, cleared: [], stage: "wood" };
+    return { best: 0, kills: 0, runs: 0, kit: parseKit(null), bests: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number>, cleared: [], stage: "wood", endless: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number> };
   }
 }
 function writeRecord(change: Partial<Record0>): Record0 {
@@ -441,7 +445,10 @@ export function BattleWorld({
   onLeave,
   coins = 0,
   spend = () => false,
+  pet = null,
 }: {
+  /** the pet walking with the farmer, which comes into the wood: its kind, name and hearts */
+  pet?: { kind: string; name: string; hearts: number } | null;
   /** the farm's coins, and paying the forge out of them */
   coins?: number;
   spend?: (n: number) => boolean;
@@ -468,7 +475,11 @@ export function BattleWorld({
     weaponRef.current = weapon;
   }, [weapon]);
   /** the intro's two faces: into the fight, or the forge */
-  const [camp, setCamp] = useState<"fight" | "forge" | "skills">("fight");
+  const [camp, setCamp] = useState<"fight" | "forge" | "gear" | "skills">("fight");
+  /** endless mode picked, on a stage already won */
+  const [endless, setEndless] = useState(false);
+  /** the run under way is endless (for the wave counter) */
+  const [runEndless, setRunEndless] = useState(false);
   /** the potions left in this run, for the buttons */
   const [pots, setPots] = useState<Record<PotionId, number>>(armory.kit.potions);
   /** the stage picked, and for the drawing before a run starts */
@@ -505,6 +516,19 @@ export function BattleWorld({
     if (cost === null || !spend(cost)) return;
     updateKit((k) => levelUp(k, id));
     play("level");
+  };
+  /* ---- armour and rings */
+  const buyArmor = (id: ArmorId) => {
+    if (readRecord().kit.armors.includes(id) || !spend(armorById(id).price)) return;
+    updateKit((k) => addArmor(k, id));
+    play("buy");
+    speak(armorById(id).en);
+  };
+  const buyRing = (id: RingId) => {
+    if (readRecord().kit.rings.includes(id) || !spend(ringById(id).price)) return;
+    updateKit((k) => addRing(k, id));
+    play("buy");
+    speak(ringById(id).en);
   };
   const buyPotion = (id: PotionId) => {
     if (readRecord().kit.potions[id] >= 5 || !spend(POTIONS[id].price)) return;
@@ -575,7 +599,20 @@ export function BattleWorld({
   const begin = () => {
     const kit = updateKit((k) => choose(k, weapon, tier));
     setArmory(writeRecord({ stage }));
-    battle.current = newBattle(rand, { stage, weapon: kit.weapon, tier: kit.tier, owned: WEAPONS.filter((w) => hasWeapon(kit.gear, w.id)).map((w) => w.id), potions: kit.potions, skills: kit.skills });
+    const endlessOn = endless && armory.cleared.includes(stage);
+    battle.current = newBattle(rand, {
+      stage,
+      weapon: kit.weapon,
+      tier: kit.tier,
+      owned: WEAPONS.filter((w) => hasWeapon(kit.gear, w.id)).map((w) => w.id),
+      potions: kit.potions,
+      skills: kit.skills,
+      armor: kit.armor,
+      ring: kit.ring,
+      pet: pet && PET_FIGHT[pet.kind] ? { kind: pet.kind, hearts: pet.hearts } : null,
+      endless: endlessOn,
+    });
+    setRunEndless(endlessOn);
     setPots(kit.potions);
     chestQ.current = [];
     paidRef.current = false;
@@ -593,6 +630,12 @@ export function BattleWorld({
     paidSum.current = paid;
     const cleared = won ? WAVES : clearedOf(b);
     const rec = readRecord();
+    if (b.endless) {
+      const was = rec.endless[b.stage];
+      const saved = writeRecord({ endless: { ...rec.endless, [b.stage]: Math.max(was, cleared) }, kills: rec.kills + b.kills, runs: rec.runs + 1 });
+      setArmory(saved);
+      return { paid, cleared, record: cleared > was, best: saved.endless[b.stage], unlocked: null };
+    }
     const was = rec.bests[b.stage];
     const record = cleared > was;
     const bests = { ...rec.bests, [b.stage]: Math.max(was, cleared) };
@@ -797,6 +840,8 @@ export function BattleWorld({
             const h = b.hero;
             floats.push({ x: h.x, y: h.y - 22, age: 0, text: `-${e.dmg}`, color: "#ff6b5e", big: false });
             sound("wrong", 200);
+          } else if (e.type === "bite") {
+            burst(e.x, e.y, ["#ffffff", "#ffd23f"], 5, 40);
           } else if (e.type === "pick") {
             sound(e.kind === "coin" ? "coin" : "quest", 60);
             if (e.kind !== "coin") floats.push({ x: b.hero.x, y: b.hero.y - 22, age: 0, text: e.kind === "heart" ? "+18 ❤" : "+25 MP", color: e.kind === "heart" ? "#ff8fb1" : "#8fc1ff", big: false });
@@ -925,11 +970,16 @@ export function BattleWorld({
         let next: Ui = null;
         if (was === "fight" && now === "rune") {
           const offers = offerRunes(b, rand);
-          next = { kind: "rune", offers, have: offers.map((id) => b.hero.runes[id] ?? 0) };
+          // every rune taken (a long endless run): straight on to the next wave
+          if (offers.length) next = { kind: "rune", offers, have: offers.map((id) => b.hero.runes[id] ?? 0) };
+          else {
+            startWave(b, rand);
+            setWave(b.wave);
+          }
         }
         if (now === "over" || now === "won") {
           const r = settle(now === "won");
-          if (r) next = { kind: "end", won: now === "won", wave: b.wave, coins: b.coins, paid: r.paid, kills: b.kills, best: r.best, record: r.record, stage: b.stage, unlocked: r.unlocked };
+          if (r) next = { kind: "end", won: now === "won", wave: b.wave, coins: b.coins, paid: r.paid, kills: b.kills, best: r.best, record: r.record, stage: b.stage, unlocked: r.unlocked, endless: b.endless };
         }
         // a chest opened comes first; what was to follow waits behind it
         const box = chestQ.current.shift();
@@ -1324,6 +1374,13 @@ export function BattleWorld({
               ctx.fillRect(bx, by, Math.max(0, (w * m.hp) / m.maxHp), 1);
             }
           },
+        });
+      }
+      const pal = b.pal;
+      if (pal) {
+        items.push({
+          y: pal.y,
+          draw: () => drawPet(ctx, pal.kind, Math.round(pal.x), Math.round(pal.y), { left: pal.left, moving: pal.moving, walk: pal.walk, trick: null }, sheetArt()?.pets ?? null),
         });
       }
       items.push({
@@ -1906,7 +1963,7 @@ export function BattleWorld({
         <div className="pointer-events-auto w-48 rounded-2xl border-2 border-ink bg-card/95 p-2 shadow-[0_3px_0_0_var(--color-ink)] sm:w-60">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>
-              Đợt {wave}/{WAVES}
+              Đợt {wave}{runEndless ? " ♾️" : `/${WAVES}`}
             </span>
             <span className="flex items-center gap-1">
               <span aria-hidden>🪙</span> <span ref={coinText}>0</span> xu
@@ -2033,8 +2090,8 @@ export function BattleWorld({
               <h2 id="battle-intro" className="font-display text-2xl font-bold">
                 ⚔️ <span lang="en">Monster Wood</span> <span className="text-base font-semibold text-ink-soft">· Rừng Quái Vật</span>
               </h2>
-              <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-3 gap-1.5">
-                {([["fight", "⚔️", "Fight", "Vào trận"], ["forge", "🔨", "Forge", "Lò rèn"], ["skills", "🌀", "Skills", "Chiêu"]] as const).map(([id, icon, en, vi]) => (
+              <div role="tablist" aria-label="Trại ở bìa rừng" className="mt-2 grid grid-cols-4 gap-1.5">
+                {([["fight", "⚔️", "Fight", "Vào trận"], ["forge", "🔨", "Forge", "Lò rèn"], ["gear", "🛡️", "Gear", "Trang bị"], ["skills", "🌀", "Skills", "Chiêu"]] as const).map(([id, icon, en, vi]) => (
                   <button
                     key={id}
                     type="button"
@@ -2053,6 +2110,15 @@ export function BattleWorld({
               </div>
               {camp === "forge" ? (
                 <ForgePanel kit={armory.kit} coins={coins} onBuy={buyWeapon} onMerge={forgeWeapon} onPotion={buyPotion} />
+              ) : camp === "gear" ? (
+                <GearPanel
+                  kit={armory.kit}
+                  coins={coins}
+                  onBuyArmor={buyArmor}
+                  onBuyRing={buyRing}
+                  onWearArmor={(id) => updateKit((k) => wearArmor(k, id))}
+                  onWearRing={(id) => updateKit((k) => wearRing(k, id))}
+                />
               ) : camp === "skills" ? (
                 <SkillsPanel kit={armory.kit} coins={coins} weapon={weapon} onLevel={levelSkill} />
               ) : (
@@ -2078,13 +2144,39 @@ export function BattleWorld({
                         </span>
                         <span className="text-xs leading-tight text-ink-soft">{st.vi}</span>
                         <span lang="en" className="text-[11px] font-bold leading-tight text-ink-soft">
-                          {!open ? "Locked" : won ? "🏆 Cleared" : `Best ${armory.bests[st.id]}/${WAVES}`}
+                          {!open ? "Locked" : won ? (armory.endless[st.id] ? `🏆 ♾️ ${armory.endless[st.id]}` : "🏆 Cleared") : `Best ${armory.bests[st.id]}/${WAVES}`}
                         </span>
                       </button>
                     );
                   })}
                 </div>
               </fieldset>
+              {armory.cleared.includes(stage) ? (
+                <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-ink/25 bg-card px-3 py-1.5 has-[:checked]:border-ink has-[:checked]:bg-sun-soft">
+                  <input type="checkbox" checked={endless} onChange={(e) => setEndless(e.target.checked)} className="size-5 accent-[#7c4dff]" />
+                  <span className="text-sm">
+                    <span className="font-bold">♾️ <span lang="en">Endless mode</span></span> <span className="text-ink-soft">· Vô tận: quái đến mãi, mỗi 5 đợt một trùm.</span>
+                    <span lang="en" className="block text-xs font-semibold text-ink-soft">Best {armory.endless[stage]} waves</span>
+                  </span>
+                </label>
+              ) : (
+                <p className="mt-2 text-xs text-ink-soft">♾️ <span lang="en">Endless mode</span> mở khi bạn thắng màn này.</p>
+              )}
+              <p className="mt-2 rounded-xl border-2 border-ink/25 bg-card px-3 py-1.5 text-sm">
+                {pet && PET_FIGHT[pet.kind] ? (
+                  <>
+                    {petById(pet.kind)?.emoji} <strong>{pet.name}</strong> <span lang="en">comes along: {PET_FIGHT[pet.kind].does}</span>
+                    <span className="text-ink-soft"> · đi cùng: {PET_FIGHT[pet.kind].vi}{pet.hearts ? ` (+${pet.hearts * 10}% nhờ ${pet.hearts} tim)` : ""}</span>
+                  </>
+                ) : (
+                  <span className="text-ink-soft">🐾 Mua thú cưng ở Pet shop rồi dắt nó đi dạo: nó sẽ theo vào rừng đánh cùng bạn.</span>
+                )}
+              </p>
+              {(armory.kit.armor || armory.kit.ring) && (
+                <p className="mt-1.5 text-xs text-ink-soft">
+                  <span lang="en">Wearing</span>: {[armory.kit.armor && `${armorById(armory.kit.armor).emoji} ${armorById(armory.kit.armor).en}`, armory.kit.ring && `${ringById(armory.kit.ring).emoji} ${ringById(armory.kit.ring).en}`].filter(Boolean).join(" · ")}
+                </p>
+              )}
               <fieldset className="mt-3">
                 <legend className="text-sm font-bold"><span lang="en">Weapons</span> <span className="font-semibold text-ink-soft">· Vũ khí</span></legend>
                 <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
@@ -2277,7 +2369,7 @@ export function BattleWorld({
           {ui.kind === "end" && (
             <section aria-labelledby="battle-end" className={card}>
               <h2 id="battle-end" className="font-display text-2xl font-bold">
-                {ui.won ? `🏆 Bạn đã dọn sạch ${stageById(ui.stage).vi}!` : `💀 Bạn đã gục ở đợt ${ui.wave} · ${stageById(ui.stage).vi}`}
+                {ui.won ? `🏆 Bạn đã dọn sạch ${stageById(ui.stage).vi}!` : `💀 Bạn đã gục ở đợt ${ui.wave} · ${ui.endless ? "♾️ Vô tận · " : ""}${stageById(ui.stage).vi}`}
               </h2>
               {ui.unlocked && (
                 <p className="mt-2 rounded-xl border-2 border-ink bg-sun-soft px-3 py-2 font-semibold">
@@ -2293,7 +2385,7 @@ export function BattleWorld({
                 </li>
                 <li>⚔️ Hạ {ui.kills} quái · qua {ui.won ? WAVES : ui.wave - 1} đợt</li>
                 <li>
-                  🏅 Kỷ lục: {ui.best} đợt {ui.record && <span className="ml-1 rounded-full bg-sun px-2 py-0.5 text-xs font-bold">Kỷ lục mới!</span>}
+                  🏅 Kỷ lục{ui.endless ? " Vô tận" : ""}: {ui.best} đợt {ui.record && <span className="ml-1 rounded-full bg-sun px-2 py-0.5 text-xs font-bold">Kỷ lục mới!</span>}
                 </li>
               </ul>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">

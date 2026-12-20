@@ -3,7 +3,7 @@
  * into the wood, and the potions carried. Two of a weapon at one tier forge into one of the next. Pure: the caller
  * pays the forge's prices.
  */
-import { KITS, POTION_MAX, SKILL_MAX, TIERS, WEAPONS, type PotionId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { ARMORS, KITS, POTION_MAX, RINGS, SKILL_MAX, TIERS, WEAPONS, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 
 /** per weapon, how many at the first, second and third tier */
 export type Gear = Record<WeaponId, [number, number, number]>;
@@ -15,13 +15,18 @@ export interface Kit {
   potions: Record<PotionId, number>;
   /** each skill's level (1 when never raised) */
   skills: Partial<Record<SkillId, number>>;
+  /** armour and rings bought, and the one of each worn (null for none) */
+  armors: ArmorId[];
+  armor: ArmorId | null;
+  rings: RingId[];
+  ring: RingId | null;
 }
 
 export const emptyGear = (): Gear => Object.fromEntries(WEAPONS.map((w) => [w.id, [0, 0, 0]])) as unknown as Gear;
 export const startKit = (): Kit => {
   const gear = emptyGear();
   gear.sword[0] = 1;
-  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {} };
+  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {}, armors: [], armor: null, rings: [], ring: null };
 };
 
 export const countOf = (g: Gear, id: WeaponId, tier: Tier) => g[id][tier - 1];
@@ -68,6 +73,20 @@ export const canLevel = (k: Kit, id: SkillId) => skillLevel(k, id) < SKILL_MAX;
 export function levelUp(k: Kit, id: SkillId): Kit {
   return canLevel(k, id) ? { ...k, skills: { ...k.skills, [id]: skillLevel(k, id) + 1 } } : k;
 }
+/** armour or a ring bought: kept, and worn at once */
+export function addArmor(k: Kit, id: ArmorId): Kit {
+  return k.armors.includes(id) ? k : { ...k, armors: [...k.armors, id], armor: id };
+}
+export function addRing(k: Kit, id: RingId): Kit {
+  return k.rings.includes(id) ? k : { ...k, rings: [...k.rings, id], ring: id };
+}
+/** armour or a ring worn (one that is owned), or taken off (null) */
+export function wearArmor(k: Kit, id: ArmorId | null): Kit {
+  return id === null || k.armors.includes(id) ? { ...k, armor: id } : k;
+}
+export function wearRing(k: Kit, id: RingId | null): Kit {
+  return id === null || k.rings.includes(id) ? { ...k, ring: id } : k;
+}
 /** the potions left after a run */
 export const withPotions = (k: Kit, potions: Record<PotionId, number>): Kit => ({ ...k, potions: { hp: Math.max(0, potions.hp), mp: Math.max(0, potions.mp) } });
 
@@ -107,6 +126,12 @@ export function parseKit(v: unknown): Kit {
       if (lv > 1) k.skills[id] = lv;
     }
   }
+  const armors = Array.isArray(o.armors) ? ARMORS.filter((a) => (o.armors as unknown[]).includes(a.id)).map((a) => a.id) : [];
+  const rings = Array.isArray(o.rings) ? RINGS.filter((r) => (o.rings as unknown[]).includes(r.id)).map((r) => r.id) : [];
+  k.armors = armors;
+  k.rings = rings;
+  k.armor = armors.includes(o.armor as ArmorId) ? (o.armor as ArmorId) : null;
+  k.ring = rings.includes(o.ring as RingId) ? (o.ring as RingId) : null;
   if (typeof o.potions === "object" && o.potions !== null) {
     const p = o.potions as Record<string, unknown>;
     k.potions = { hp: Math.min(POTION_MAX, n(p.hp)), mp: Math.min(POTION_MAX, n(p.mp)) };
