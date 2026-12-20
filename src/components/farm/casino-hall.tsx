@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import { Check, DoorOpen, X } from "lucide-react";
-import { BLACKJACK, CASINO, CASINO_GAMES, CUPS, DICE_PAYS, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO, CASINO_GAMES, CUPS, DICE_PAYS, SICBO, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
 import type { Look } from "@/lib/farm";
 import {
   blackjackEnd,
@@ -29,6 +29,10 @@ import {
   numberWord,
   payOfBets,
   rollDice,
+  rollSicbo,
+  sicboCall,
+  sicboReturn,
+  type SicboDice,
   rouletteCall,
   rouletteReturn,
   slotsCall,
@@ -96,7 +100,7 @@ interface GameProps {
 }
 
 /** games whose chips go on spots of the felt, as many spots as the learner likes */
-const MANY_SPOTS = new Set(["roulette", "dice"]);
+const MANY_SPOTS = new Set(["roulette", "dice", "sicbo"]);
 const sum = (b: Bets) => Object.values(b).reduce((s, n) => s + n, 0);
 
 /**
@@ -428,6 +432,7 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
             {g.id === "dice" && <Dice {...props} />}
             {g.id === "blackjack" && <Blackjack {...props} />}
             {g.id === "cups" && <Cups {...props} />}
+            {g.id === "sicbo" && <SicBo {...props} />}
           </div>
         </div>
       </div>
@@ -932,11 +937,13 @@ function Slots({ busy, setBusy, canPlay, total, place, settle, say, seat }: Game
 /* ---- dice: thrown across the felt, onto under seven, seven or over seven */
 
 const PIPS: Record<number, number[]> = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-function Die({ face }: { face: number }) {
+/** a die: its size given by the table; at sic bo the one and the four are red, as on the dice of the east */
+function Die({ face, sic, className = "size-14 gap-0.5 rounded-xl border-2 p-1.5 shadow-[0_3px_0_0_rgba(0,0,0,0.5)]", pip = "size-2.5" }: { face: number; sic?: boolean; className?: string; pip?: string }) {
+  const red = sic && (face === 1 || face === 4);
   return (
-    <span className="grid size-14 grid-cols-3 grid-rows-3 gap-0.5 rounded-xl border-2 border-ink bg-white p-1.5 shadow-[0_3px_0_0_rgba(0,0,0,0.5)]" aria-hidden>
+    <span className={`grid grid-cols-3 grid-rows-3 border-ink bg-white ${className}`} aria-hidden>
       {Array.from({ length: 9 }, (_, k) => (
-        <span key={k} className={`place-self-center rounded-full ${PIPS[face].includes(k) ? "size-2.5 bg-ink" : ""}`} />
+        <span key={k} className={`place-self-center rounded-full ${PIPS[face].includes(k) ? `${pip} ${red ? "bg-[#c62828]" : "bg-ink"}` : ""}`} />
       ))}
     </span>
   );
@@ -1398,6 +1405,220 @@ function Cups({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameP
         ) : (
           <>
             🥤 <span lang="en">Play</span> · Chơi · {total} xu
+          </>
+        )}
+      </PlayButton>
+    </>
+  );
+}
+
+/* ---- sic bo: three dice shaken under a golden lid on a plate, chips on as many spots of the board as the learner likes */
+
+/** the dice on the plate: the lid comes down, the plate is shaken, the lid comes off */
+function Shaker({ dice, open, shaking }: { dice: SicboDice; open: boolean; shaking: boolean }) {
+  return (
+    <div className="relative h-44 w-44 shrink-0 sm:h-52 sm:w-48 lg:h-[17rem] lg:w-60" aria-hidden>
+      <div className={`absolute inset-0 ${shaking ? "sicbo-shake" : ""}`}>
+        <span className="absolute bottom-0 left-1/2 h-[68px] w-[125px] -translate-x-1/2 bg-[url(/farm/casino-plate.png)] bg-contain bg-no-repeat drop-shadow-[0_3px_0_rgba(0,0,0,0.4)] [image-rendering:pixelated] sm:h-[81px] sm:w-[150px] lg:h-[108px] lg:w-[200px]" />
+        {/* under the lid the dice are not seen at all; they show as it comes off */}
+        <span className={`absolute bottom-[20px] left-1/2 flex -translate-x-1/2 items-end gap-1 transition-opacity duration-200 sm:bottom-[24px] lg:bottom-[34px] lg:gap-1.5 ${open ? "opacity-100" : "opacity-0"}`}>
+          {dice.map((f, k) => (
+            <span key={k} style={{ transform: `translateY(${[0, -6, 1][k]}px) rotate(${[-9, 4, 12][k]}deg)` }}>
+              <Die face={f} sic className="size-7 gap-px rounded-md border-2 p-1 shadow-[0_2px_0_0_rgba(0,0,0,0.5)] sm:size-8 lg:size-11 lg:gap-0.5 lg:p-1.5" pip="size-1 lg:size-1.5" />
+            </span>
+          ))}
+        </span>
+        <span
+          className="absolute bottom-[14px] left-1/2 h-[105px] w-[120px] bg-[url(/farm/casino-lid.png)] bg-contain bg-no-repeat drop-shadow-[0_3px_0_rgba(0,0,0,0.4)] [image-rendering:pixelated] sm:bottom-[17px] sm:h-[126px] sm:w-[144px] lg:bottom-[23px] lg:h-[168px] lg:w-[192px]"
+          style={{ transform: open ? "translate(-50%, -36%) rotate(-10deg)" : "translate(-50%, 0)", transition: "transform 380ms ease-in-out" }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** a small die drawn on a spot of the board */
+const MiniDie = ({ face }: { face: number }) => (
+  <Die face={face} sic className="size-4 rounded-[3px] border p-px lg:size-5" pip="size-[3px] lg:size-1" />
+);
+const pays = (n: number) => `×${n}`;
+const SICBO_OUTSIDE: { spot: string; en: string; vi: string }[] = [
+  { spot: "small", en: "SMALL", vi: "Xỉu 4–10" },
+  { spot: "odd", en: "ODD", vi: "Lẻ" },
+  { spot: "any", en: "ANY TRIPLE", vi: "Bộ ba" },
+  { spot: "even", en: "EVEN", vi: "Chẵn" },
+  { spot: "big", en: "BIG", vi: "Tài 11–17" },
+];
+const FACES = [1, 2, 3, 4, 5, 6];
+const PAIRS = FACES.flatMap((a) => FACES.filter((b) => b > a).map((b) => [a, b] as const));
+
+function SicBo({ busy, setBusy, canPlay, bets, total, addTo, place, settle, say, seat }: GameProps) {
+  const [dice, setDice] = useState<SicboDice>([1, 2, 3]);
+  const [open, setOpen] = useState(false);
+  const [shaking, setShaking] = useState(false);
+  const [last, setLast] = useState<SicboDice | null>(null);
+  const later = useTimers();
+  const roll = () => {
+    if (!place()) return;
+    const d = rollSicbo(rand);
+    const chosen = Object.entries(bets);
+    const anim = moving();
+    setBusy(true);
+    setLast(null);
+    setOpen(false);
+    say("No more bets!");
+    // the lid comes down first, then the plate is shaken with the new throw under it, then the lid comes off
+    const down = anim && open ? 400 : 0;
+    const off = down + (anim ? SICBO.shake : 0);
+    later(() => {
+      setDice(d);
+      setShaking(anim);
+    }, down);
+    later(() => {
+      setShaking(false);
+      setOpen(true);
+    }, off);
+    later(() => {
+      setBusy(false);
+      setLast(d);
+      const c = sicboCall(d);
+      settle(
+        c.en,
+        chosen.map(([spot, stake]) => ({ stake, returns: sicboReturn(spot, d) })),
+        c.vi,
+      );
+    }, off + (anim ? SICBO.lift : 60) + 100);
+  };
+  const cell = (spot: string, body: ReactNode, aria: string, extra = "") => {
+    const on = bets[spot] ?? 0;
+    const hit = last !== null && sicboReturn(spot, last) > 0;
+    return (
+      <button
+        key={spot}
+        type="button"
+        aria-label={on ? `${aria}, đã đặt ${on} xu` : aria}
+        disabled={busy}
+        onClick={() => addTo(spot)}
+        className={`relative flex min-h-9 flex-col items-center justify-center gap-0.5 rounded-md border px-0.5 py-1 leading-none text-[#f3e7b5] enabled:hover:bg-white/20 ${on ? "border-[#f3e7b5] bg-white/15" : "border-[#f3e7b5]/50 bg-black/20"} ${hit ? "ring-2 ring-[#ffd23f]" : ""} ${extra}`}
+      >
+        {body}
+        {on > 0 && <SpotChip amount={on} className="absolute -right-1.5 -top-1.5 z-10 size-[1.15rem] text-[0.5rem] sm:size-6 sm:text-[0.625rem]" />}
+      </button>
+    );
+  };
+  const pay = (n: number | string) => <span className="text-[0.625rem] font-bold">{typeof n === "number" ? pays(n) : n}</span>;
+  return (
+    <>
+      <Felt>
+        <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center">
+          <div className="relative">
+            <Shaker dice={dice} open={open} shaking={shaking} />
+            {/* the total, in a space kept for it */}
+            <p className="absolute inset-x-0 top-0 h-7 text-center font-display text-xl font-extrabold text-[#f3e7b5]" aria-hidden>
+              {last && `= ${last[0] + last[1] + last[2]}`}
+            </p>
+          </div>
+          <div className="w-full min-w-0 flex-1 space-y-1">
+            <div className="grid grid-cols-5 gap-1">
+              {SICBO_OUTSIDE.map((o) =>
+                cell(
+                  o.spot,
+                  <>
+                    <span lang="en" className="text-center font-display text-[0.6875rem] font-extrabold sm:text-sm">
+                      {o.en}
+                    </span>
+                    <span className="text-center text-[0.625rem] font-semibold">
+                      {o.vi} · {pays(o.spot === "any" ? SICBO.anyTriple : SICBO.even)}
+                    </span>
+                  </>,
+                  `${o.en} · ${o.vi} · ăn gấp ${o.spot === "any" ? SICBO.anyTriple : SICBO.even}`,
+                  "min-h-11",
+                ),
+              )}
+            </div>
+            <div className="grid grid-cols-6 gap-1 md:grid-cols-12">
+              {FACES.map((n) =>
+                cell(
+                  `d${n}`,
+                  <>
+                    <span className="flex gap-0.5">
+                      <MiniDie face={n} />
+                      <MiniDie face={n} />
+                    </span>
+                    {pay(SICBO.double)}
+                  </>,
+                  `Đôi ${n} · ăn gấp ${SICBO.double}`,
+                ),
+              )}
+              {FACES.map((n) =>
+                cell(
+                  `t${n}`,
+                  <>
+                    <span className="flex flex-col items-center gap-px">
+                      <MiniDie face={n} />
+                      <span className="flex gap-0.5">
+                        <MiniDie face={n} />
+                        <MiniDie face={n} />
+                      </span>
+                    </span>
+                    {pay(SICBO.triple)}
+                  </>,
+                  `Bộ ba ${n} · ăn gấp ${SICBO.triple}`,
+                ),
+              )}
+            </div>
+            <div className="grid grid-cols-7 gap-1 md:grid-cols-14">
+              {Array.from({ length: 14 }, (_, k) => k + 4).map((s) =>
+                cell(
+                  `s${s}`,
+                  <>
+                    <span className="font-display text-sm font-extrabold">{s}</span>
+                    {pay(SICBO.total[s])}
+                  </>,
+                  `Tổng ${s} · ăn gấp ${SICBO.total[s]}`,
+                ),
+              )}
+            </div>
+            <div className="grid grid-cols-5 gap-1 md:grid-cols-15">
+              {PAIRS.map(([a, b]) =>
+                cell(
+                  `c${a}${b}`,
+                  <>
+                    <span className="flex gap-0.5 md:flex-col">
+                      <MiniDie face={a} />
+                      <MiniDie face={b} />
+                    </span>
+                    {pay(SICBO.combo)}
+                  </>,
+                  `Cặp ${a} và ${b} · ăn gấp ${SICBO.combo}`,
+                ),
+              )}
+            </div>
+            <div className="grid grid-cols-6 gap-1">
+              {FACES.map((n) =>
+                cell(
+                  `n${n}`,
+                  <>
+                    <MiniDie face={n} />
+                    {pay(`×${SICBO.single[0]}–${SICBO.single[2]}`)}
+                  </>,
+                  `Mặt ${n} · ra 1, 2, 3 viên ăn gấp ${SICBO.single.join(", ")}`,
+                ),
+              )}
+            </div>
+            <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">Đặt bao nhiêu ô cũng được · ra bộ ba thì Tài/Xỉu, Chẵn/Lẻ thua</p>
+          </div>
+        </div>
+      </Felt>
+      {seat}
+      <PlayButton disabled={busy || !canPlay} onClick={roll}>
+        {total > 0 ? (
+          <>
+            🎲 <span lang="en">Shake</span> · Lắc {total} xu
+          </>
+        ) : (
+          <>
+            <span lang="en">Place a chip</span> · Đặt chip lên ô
           </>
         )}
       </PlayButton>

@@ -11,7 +11,9 @@
  * casino-blackjack.png: the half-moon blackjack table set in the middle of that room, at two pixels each too;
  * casino-cups.png: the round table of the three cups, beside it;
  * casino-cup.png, casino-ball.png: the cup and the ball played with at that table, at their own pixel size (drawn
- * bigger, their pixels kept square).
+ * bigger, their pixels kept square);
+ * casino-sicbo.png: the round sic bo table, on the other side of the blackjack table;
+ * casino-lid.png, casino-plate.png: the sic bo shaker's golden lid and the plate the dice lie on, at their own size.
  */
 import sharp from "sharp";
 import { blobs, outline, quantize, report, save, shrink } from "./sprite-kit.mjs";
@@ -87,6 +89,30 @@ async function keyed(file) {
   const r = quantize(await shrink(img, ball, 16, (ball.h * 16) / ball.w), 12);
   await save(r, `${OUT}/casino-ball.png`);
   console.log("casino-cup", c.w, c.h, "casino-ball", r.w, r.h);
+}
+
+// the sic bo table: 38 map pixels across, as the cups table
+{
+  const img = await keyed(`${SRC}/casino-sicbo-raw-1.webp`);
+  const b = blobs(img, 30, 5000).sort((p, q) => q.w * q.h - p.w * p.h)[0];
+  report("casino-sicbo", [[b]]);
+  const W = 76;
+  const s = outline(quantize(await shrink(img, b, W, (b.h * W) / b.w), 40));
+  await save(s, `${OUT}/casino-sicbo.png`);
+  console.log("casino-sicbo", s.w, s.h);
+}
+
+// the shaker: the lid (the taller of the two) and the plate
+{
+  const img = await keyed(`${SRC}/casino-shaker-raw-1.webp`);
+  const [a, b] = blobs(img, 30, 5000).sort((p, q) => q.w * q.h - p.w * p.h);
+  const [lid, plate] = a.h >= b.h ? [a, b] : [b, a];
+  report("casino-shaker", [[lid, plate]]);
+  const l = quantize(await shrink(img, lid, 48, (lid.h * 48) / lid.w), 24);
+  await save(l, `${OUT}/casino-lid.png`);
+  const p = quantize(await shrink(img, plate, 50, (plate.h * 50) / plate.w), 20);
+  await save(p, `${OUT}/casino-plate.png`);
+  console.log("casino-lid", l.w, l.h, "casino-plate", p.w, p.h);
 }
 
 // the room: the mark in the bottom right (pale, grey pixels over the palm's pot) filled in from round it

@@ -592,6 +592,8 @@ export const CASINO_VIEW = { w: 240, h: 160 };
 export const BLACKJACK_TABLE: Rect = { x: 139, y: 92, w: 42, h: 34.5 };
 /** the round table of the three cups, beside it to the right */
 export const CUPS_TABLE: Rect = { x: 196, y: 104, w: 36, h: 35.5 };
+/** the round sic bo table, on the other side of it, to the left */
+export const SICBO_TABLE: Rect = { x: 87, y: 108, w: 38, h: 31.5 };
 /**
  * The tables, in the order of CASINO_GAMES: what of each the farmer bumps into (all of it, chairs too, as drawn:
  * nothing is drawn over the farmer, so the farmer never stands behind one), the table itself, and where the
@@ -604,6 +606,7 @@ export const CASINO_TABLES: { rect: Rect; focus: Rect; spot: { x: number; y: num
   { rect: { x: 232, y: 149, w: 59, h: 50 }, focus: { x: 244, y: 155, w: 34, h: 27 }, spot: { x: 222, y: 174 } },
   { rect: { x: 139, y: 92, w: 42, h: 34 }, focus: { x: 143, y: 94, w: 34, h: 17 }, spot: { x: 160, y: 134 } },
   { rect: { x: 196, y: 104, w: 36, h: 35 }, focus: { x: 200, y: 106, w: 28, h: 18 }, spot: { x: 210, y: 146 } },
+  { rect: { x: 87, y: 108, w: 38, h: 31 }, focus: { x: 91, y: 110, w: 30, h: 16 }, spot: { x: 110, y: 146 } },
 ];
 const CASINO_DOOR: Rect = { x: 151, y: 178, w: 17, h: 22 };
 /** where the farmer stands on coming in: just inside the door */

@@ -2,7 +2,7 @@
  * The casino's tables, worked out: what a bet pays, the dealer's English call for each result, and the lucky
  * phrase before a round. Pure: the dice come in as `rand`, so the tables can be tested.
  */
-import { BLACKJACK, CASINO_PHRASES, CUP_PLACES, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO_PHRASES, CUP_PLACES, SICBO, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
 
 type Rand = () => number;
 const pick = (rand: Rand, n: number) => Math.min(n - 1, Math.floor(rand() * n));
@@ -103,6 +103,46 @@ export function diceCall(d: readonly [number, number]): string {
   const sum = d[0] + d[1];
   const head = numberWord(d[0]);
   return `${head[0].toUpperCase()}${head.slice(1)} and ${numberWord(d[1])}: ${DICE_NAMES[sum] ?? numberWord(sum)}!`;
+}
+
+/* ---- sic bo: three dice. A bet is a spot on the board, named by a key: big, small, odd, even, any (any triple),
+   t4 (a triple of fours), d4 (a double), s12 (a total), c25 (a two and a five), n4 (one number) */
+
+export type SicboDice = readonly [number, number, number];
+export const rollSicbo = (rand: Rand): [number, number, number] => [1 + pick(rand, 6), 1 + pick(rand, 6), 1 + pick(rand, 6)];
+/** every spot on the board */
+export const SICBO_SPOTS: string[] = [
+  "small", "big", "odd", "even", "any",
+  ...[1, 2, 3, 4, 5, 6].flatMap((n) => [`t${n}`, `d${n}`, `n${n}`]),
+  ...Array.from({ length: 14 }, (_, k) => `s${k + 4}`),
+  ...[1, 2, 3, 4, 5].flatMap((a) => Array.from({ length: 6 - a }, (_, k) => `c${a}${a + k + 1}`)),
+];
+/** what a spot returns, in stakes (0 when it lost) */
+export function sicboReturn(spot: string, d: SicboDice): number {
+  const sum = d[0] + d[1] + d[2];
+  const triple = d[0] === d[1] && d[1] === d[2];
+  const count = (n: number) => d.filter((x) => x === n).length;
+  if (spot === "big") return !triple && sum >= 11 ? SICBO.even : 0;
+  if (spot === "small") return !triple && sum <= 10 ? SICBO.even : 0;
+  if (spot === "odd") return !triple && sum % 2 === 1 ? SICBO.even : 0;
+  if (spot === "even") return !triple && sum % 2 === 0 ? SICBO.even : 0;
+  if (spot === "any") return triple ? SICBO.anyTriple : 0;
+  const n = Number(spot.slice(1));
+  if (spot[0] === "t") return triple && d[0] === n ? SICBO.triple : 0;
+  if (spot[0] === "d") return count(n) >= 2 ? SICBO.double : 0;
+  if (spot[0] === "s") return sum === n ? (SICBO.total[n] ?? 0) : 0;
+  if (spot[0] === "c") return count(Math.floor(n / 10)) > 0 && count(n % 10) > 0 ? SICBO.combo : 0;
+  if (spot[0] === "n") return count(n) ? SICBO.single[count(n) - 1] : 0;
+  return 0;
+}
+const PLURAL: Record<number, string> = { 1: "ones", 2: "twos", 3: "threes", 4: "fours", 5: "fives", 6: "sixes" };
+/** the dealer's call, the dice from low to high: "Two, five and six: thirteen. Big!" or "Triple fours! Twelve." */
+export function sicboCall(d: SicboDice): { en: string; vi: string } {
+  const [a, b, c] = [...d].sort((x, y) => x - y);
+  const sum = a + b + c;
+  if (a === c) return { en: `Triple ${PLURAL[a]}! ${cap(numberWord(sum))}. The house takes big and small.`, vi: `Bộ ba ${a}, ${sum} điểm: Tài Xỉu đều thua` };
+  const side = sum >= 11 ? "Big" : "Small";
+  return { en: `${cap(numberWord(a))}, ${numberWord(b)} and ${numberWord(c)}: ${numberWord(sum)}. ${side}!`, vi: `${sum} điểm · ${sum >= 11 ? "Tài" : "Xỉu"}, ${sum % 2 ? "lẻ" : "chẵn"}` };
 }
 
 /* ---- cups and ball */

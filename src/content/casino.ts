@@ -1,12 +1,12 @@
 /**
- * The casino by the road, past the race track: one house, six tables inside (roulette, higher or lower, slots,
- * dice, blackjack and the cups and ball), more to come as tables, not houses. The coins are the learning points, played freely: no
+ * The casino by the road, past the race track: one house, seven tables inside (roulette, higher or lower, slots,
+ * dice, blackjack, the cups and ball and sic bo), more to come as tables, not houses. The coins are the learning points, played freely: no
  * table limit and no cap on winning or losing, so a learner who loses them all has to study to earn more (and the
  * house keeps a small share of every game, so in the long run it does not pay more than it takes). Every table
  * speaks English (the dealer calls numbers, cards, dice) and a lucky phrase before a round (a gambling idiom that is also work English) pays a little more when right.
  */
 
-export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack" | "cups";
+export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack" | "cups" | "sicbo";
 
 export interface CasinoGame {
   id: GameId;
@@ -25,6 +25,7 @@ export const CASINO_GAMES: CasinoGame[] = [
   { id: "dice", emoji: "🎲", en: "Dice", vi: "Xúc xắc", how: "Hai viên xúc xắc: tổng trên 7 (Over) hay dưới 7 (Under) ăn ×2,3, đúng 7 ăn ×5,5." },
   { id: "blackjack", emoji: "♠️", en: "Blackjack", vi: "Xì dách", how: "Rút bài gần 21 hơn nhà cái, quá 21 là quắc. Đủ 16 mới được dằn." },
   { id: "cups", emoji: "🥤", en: "Cups and Ball", vi: "Đoán bi", how: "Nhìn theo viên bi khi nhà cái đảo ba cái cốc, rồi chọn cốc có bi. Đúng ăn ×2,5." },
+  { id: "sicbo", emoji: "🏮", en: "Sic Bo", vi: "Tài xỉu", how: "Ba viên xúc xắc trong bát: đặt Tài/Xỉu, chẵn/lẻ, tổng điểm, đôi, bộ ba, cặp số hay từng mặt, đặt bao nhiêu cửa cũng được." },
 ];
 
 export const CASINO = {
@@ -72,6 +73,29 @@ export const CUP_PLACES = [
   { en: "middle", vi: "ở giữa" },
   { en: "right", vi: "bên phải" },
 ] as const;
+
+/* ---- sic bo: three dice shaken under a lid; what each bet returns, in stakes (the stake back included). Each pays a
+   little under a fair price, so the house keeps its share: big and small, odd and even lose on a triple */
+
+export const SICBO = {
+  /** big (11 to 17), small (4 to 10), odd, even: not on a triple */
+  even: 2,
+  /** a triple of any number */
+  anyTriple: 31,
+  /** a triple of one number */
+  triple: 181,
+  /** two dice (or three) of one number */
+  double: 11,
+  /** two given numbers both showing */
+  combo: 6,
+  /** one number: on one, two or three of the dice */
+  single: [2, 3, 4],
+  /** the total of the three, 4 to 17 */
+  total: { 4: 61, 5: 31, 6: 18, 7: 13, 8: 9, 9: 7, 10: 7, 11: 7, 12: 7, 13: 9, 14: 13, 15: 18, 16: 31, 17: 61 } as Record<number, number>,
+  /** how long the dealer shakes, and how long the lid takes to come off (ms) */
+  shake: 1300,
+  lift: 500,
+} as const;
 
 /* ---- blackjack, played as xì dách: two cards each, closest to 21 without going over */
 

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { CASINO_PHRASES, CUPS, DICE_PAYS, SLOT_SYMBOLS } from "@/content/casino";
 import {
+  SICBO_SPOTS,
+  sicboCall,
+  sicboReturn,
   cardName,
   casinoLucky,
   colourOf,
@@ -193,5 +196,52 @@ describe("casino tables", () => {
       expect(q.choices[q.answer]).toBe(q.phrase.vi);
       expect(CASINO_PHRASES).toContain(q.phrase);
     }
+  });
+});
+
+describe("sic bo", () => {
+  const all: [number, number, number][] = [];
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) all.push([a, b, c]);
+
+  it("pays every spot a little under a fair price, over all 216 throws", () => {
+    expect(SICBO_SPOTS).toHaveLength(5 + 18 + 14 + 15);
+    expect(new Set(SICBO_SPOTS).size).toBe(SICBO_SPOTS.length);
+    for (const spot of SICBO_SPOTS) {
+      const back = all.reduce((s, d) => s + sicboReturn(spot, d), 0) / all.length;
+      expect(back, spot).toBeGreaterThan(0.8);
+      expect(back, spot).toBeLessThan(1);
+    }
+  });
+
+  it("reads a throw as a real table does", () => {
+    // big and small, odd and even, lose on a triple
+    expect(sicboReturn("big", [2, 5, 6])).toBe(2);
+    expect(sicboReturn("small", [2, 5, 6])).toBe(0);
+    expect(sicboReturn("odd", [2, 5, 6])).toBe(2);
+    expect(sicboReturn("big", [4, 4, 4])).toBe(0);
+    expect(sicboReturn("small", [1, 1, 1])).toBe(0);
+    expect(sicboReturn("any", [4, 4, 4])).toBe(31);
+    expect(sicboReturn("t4", [4, 4, 4])).toBe(181);
+    expect(sicboReturn("t4", [4, 4, 5])).toBe(0);
+    // a double counts in a triple too
+    expect(sicboReturn("d4", [4, 4, 5])).toBe(11);
+    expect(sicboReturn("d4", [4, 4, 4])).toBe(11);
+    expect(sicboReturn("d4", [4, 5, 6])).toBe(0);
+    expect(sicboReturn("s13", [2, 5, 6])).toBe(9);
+    expect(sicboReturn("s4", [1, 1, 2])).toBe(61);
+    expect(sicboReturn("c25", [2, 5, 6])).toBe(6);
+    expect(sicboReturn("c25", [2, 2, 6])).toBe(0);
+    // one number pays by how many dice show it
+    expect(sicboReturn("n4", [4, 1, 2])).toBe(2);
+    expect(sicboReturn("n4", [4, 4, 2])).toBe(3);
+    expect(sicboReturn("n4", [4, 4, 4])).toBe(4);
+    expect(sicboReturn("n4", [1, 2, 3])).toBe(0);
+  });
+
+  it("calls the throw in English, low to high", () => {
+    expect(sicboCall([6, 2, 5]).en).toBe("Two, five and six: thirteen. Big!");
+    expect(sicboCall([1, 1, 3]).en).toBe("One, one and three: five. Small!");
+    expect(sicboCall([4, 4, 4]).en).toBe("Triple fours! Twelve. The house takes big and small.");
+    expect(sicboCall([6, 2, 5]).vi).toBe("13 điểm · Tài, lẻ");
   });
 });
