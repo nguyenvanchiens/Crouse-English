@@ -525,6 +525,76 @@ body {
   animation: farm-nudge 2.2s ease-in-out infinite;
 }
 
+/* The casino (components/farm/casino-hall.tsx): sitting down at a table, cards dealt, dice thrown, the lever. */
+@keyframes table-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.table-in {
+  animation: table-in 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: translate(140px, -90px) rotate(25deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+}
+.card-deal {
+  animation: card-deal 380ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes dice-throw {
+  0% {
+    transform: translate(120px, 80px) rotate(0);
+  }
+  60% {
+    transform: translate(-6px, -10px) rotate(520deg);
+  }
+  80% {
+    transform: translate(4px, 0) rotate(680deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(720deg);
+  }
+}
+.dice-throw {
+  animation: dice-throw 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes lever-pull {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(150deg);
+  }
+}
+.lever-pull {
+  animation: lever-pull 600ms ease-in-out;
+}
+@keyframes chip-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.2);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.chip-drop {
+  animation: chip-drop 220ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

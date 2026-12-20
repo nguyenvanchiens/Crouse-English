@@ -138,7 +138,7 @@ import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./
 import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
-import { CasinoTable } from "./casino-table";
+import { CasinoHall } from "./casino-hall";
 import { PetShopPanel, PetTalkPanel, TimeBar, TimeQuiz } from "./pet-shop";
 import { WeedPanel } from "./farm-weeds-panel";
 import { WEEDS, dueWeeds, missWord, pullWeed } from "@/lib/farm-weeds";
@@ -1414,7 +1414,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       <div className={`grid gap-5 ${mode === "world" ? "xl:grid-cols-[1fr_22rem]" : "lg:grid-cols-[1fr_20rem]"}`}>
         <div className="min-w-0 space-y-5">
           {mode === "world" && (
-            <div ref={mapBox} className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
+            <div ref={mapBox} className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "relative h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
               {place === "race" ? (
                 <RaceHall
                   full={full}
@@ -1467,6 +1467,27 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   if (said) toast(said);
                 }}
               />
+              )}
+              {/* sitting at a casino table: over the room, the farmer still standing by the table behind it */}
+              {dialog?.kind === "game" && place === "farm" && (
+                <CasinoHall
+                  game={dialog.i}
+                  onGame={(i) => setDialog({ kind: "game", i })}
+                  coins={coins}
+                  net={casinoToday.paid - casinoToday.staked}
+                  winCap={casinoCap}
+                  boosted={boosted}
+                  look={farm.look}
+                  full={full}
+                  onBet={(n) => progress.casinoBet(n)}
+                  onPay={(n) => progress.casinoPay(n)}
+                  onQuiz={(right) => practice("work", right)}
+                  onEarn={() => openEarn()}
+                  onLeave={() => {
+                    setDialog(null);
+                    requestAnimationFrame(() => mapBox.current?.querySelector("canvas")?.focus({ preventScroll: true }));
+                  }}
+                />
               )}
             </div>
           )}
@@ -1899,27 +1920,6 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             🎰 Xây casino · {CASINO.price} xu
           </button>
         </div>
-      </Modal>
-      <Modal
-        open={dialog?.kind === "game"}
-        onClose={() => setDialog(null)}
-        wide
-        title={dialog?.kind === "game" ? `${CASINO_GAMES[dialog.i].emoji} ${CASINO_GAMES[dialog.i].en} · ${CASINO_GAMES[dialog.i].vi}` : "Casino"}
-      >
-        {dialog?.kind === "game" && (
-          <CasinoTable
-            game={dialog.i}
-            onGame={(i) => setDialog({ kind: "game", i })}
-            coins={coins}
-            net={casinoToday.paid - casinoToday.staked}
-            winCap={casinoCap}
-            boosted={boosted}
-            onBet={(n) => progress.casinoBet(n)}
-            onPay={(n) => progress.casinoPay(n)}
-            onQuiz={(right) => practice("work", right)}
-            onEarn={() => openEarn()}
-          />
-        )}
       </Modal>
       <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Build a race track · Xây trường đua">
         <div className="space-y-4">
