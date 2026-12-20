@@ -519,13 +519,14 @@ export const BASKETS = [{ x: 44, y: 106 }, { x: 136, y: 106 }];
 /** a basket's size, and how many goods each holds */
 export const BASKET = { w: 30, h: 16, holds: 2 };
 /**
- * the ice box for the fish, in the corner right of the door: its body, three places. The doorway's side and the
- * basket close it off in front, so the farmer comes round behind the crate and takes the fish from behind it.
+ * the ice box for the fish, in the corner right of the door: its body, three places. The basket and the front wall
+ * keep it apart in front, so the farmer comes round behind the crate and takes the fish from behind it.
  */
 export const ICEBOX = { x: 168, y: 104, w: 30, h: 24, holds: 3 };
 /** the first good kept in the ice box */
 export const ICE_FROM = 12 + BASKETS.length * BASKET.holds;
-export const ROOM_DOOR: Rect = { x: 86, y: ROOM.h - 10, w: 36, h: 10 };
+/** a small door in the front wall, in the middle */
+export const ROOM_DOOR: Rect = { x: 96, y: ROOM.h - 10, w: 16, h: 10 };
 /** where the farmer stands on coming in */
 export const ROOM_START = { x: ROOM_DOOR.x + ROOM_DOOR.w / 2, y: ROOM.h - 14 };
 /** the floor starts at the foot of the back wall */
@@ -565,7 +566,7 @@ export function roomObjects(): WorldObject[] {
   ];
 }
 
-/** the back wall and the side walls, the crates, the hay and barrel in the corners, and the doorway's sides */
+/** the back wall and the side walls, the crates, the hay and barrel in the corners, and the front wall either side of the door */
 export function roomWalls(): Rect[] {
   return [
     { x: 0, y: 0, w: ROOM.w, h: FLOOR_Y },
@@ -576,8 +577,8 @@ export function roomWalls(): Rect[] {
     ...BASKETS.map((b) => ({ x: b.x + 1, y: b.y + 4, w: BASKET.w - 2, h: BASKET.h - 6 })),
     { x: 0, y: 82, w: 42, h: 42 },
     { x: ICEBOX.x, y: ICEBOX.y, w: ROOM.w - ICEBOX.x, h: ICEBOX.h },
-    { x: 74, y: 101, w: 10, h: ROOM.h - 101 },
-    { x: 124, y: 101, w: 10, h: ROOM.h - 101 },
+    { x: 0, y: ROOM.h - 5, w: ROOM_DOOR.x, h: 5 },
+    { x: ROOM_DOOR.x + ROOM_DOOR.w, y: ROOM.h - 5, w: ROOM.w - ROOM_DOOR.x - ROOM_DOOR.w, h: 5 },
   ];
 }
 
