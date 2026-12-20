@@ -304,6 +304,14 @@ function drawDragon(ctx: CanvasRenderingContext2D, body: Vec[], lift: number, t:
 /** keys to skills: 1 to 4 the weapon's own (j, k, l the first three too), Space the dash */
 const SKILL_KEYS: Record<string, number | "dash"> = { "1": 0, "2": 1, "3": 2, "4": 3, " ": "dash", j: 0, k: 1, l: 2 };
 
+/**
+ * The thumb stick at rest on a touch screen: low on the left, clear of the skill buttons on the right, so a
+ * player sees where to put a thumb. A thumb down anywhere on the left still makes the stick there.
+ */
+const STICK = { x: 76, up: 100, rim: 44, reach: 36, knob: 18 };
+const stickHome = (cssH: number) => ({ x: STICK.x, y: cssH - STICK.up });
+const coarseNow = () => window.matchMedia("(pointer: coarse)").matches;
+
 /** screen pixels per map pixel: wide enough to see what comes, never so close the ground goes soft */
 function zoomFor(cssW: number, cssH: number, dpr: number) {
   // an even number of device pixels to a map pixel: the ground and the sprites are drawn two pixels to a map pixel,
@@ -705,6 +713,7 @@ export function BattleWorld({
     const dpr = view.dpr;
     const zoom = zoomFor(view.cssW, view.cssH, dpr);
     const s = zoom * dpr;
+    const touch = coarseNow();
     const viewW = view.cssW / zoom;
     const viewH = view.cssH / zoom;
     // the drawn art once it has loaded; until then the code-drawn clearing and monsters
@@ -778,8 +787,8 @@ export function BattleWorld({
       }
       const j = joy.current;
       if (j) {
-        const dx = (j.x - j.ox) / 36;
-        const dy = (j.y - j.oy) / 36;
+        const dx = (j.x - j.ox) / STICK.reach;
+        const dy = (j.y - j.oy) / STICK.reach;
         const l = Math.hypot(dx, dy);
         mx = l > 1 ? dx / l : dx;
         my = l > 1 ? dy / l : dy;
@@ -1108,19 +1117,24 @@ export function BattleWorld({
       }
       ctx.globalAlpha = 1;
       ctx.textAlign = "start";
-      // the stick, where the thumb went down
-      if (j) {
-        ctx.globalAlpha = 0.5;
+      // the stick, where the thumb went down; on a touch screen, waiting at home (fainter) while no thumb is on it
+      const home = stickHome(view.cssH);
+      const st = j ?? (touch && !uiRef.current ? { ox: home.x, oy: home.y, x: home.x, y: home.y } : null);
+      if (st) {
+        ctx.globalAlpha = j ? 0.5 : 0.3;
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(j.ox * dpr, j.oy * dpr, 40 * dpr, 0, Math.PI * 2);
+        ctx.arc(st.ox * dpr, st.oy * dpr, STICK.rim * dpr, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2 * dpr;
+        ctx.stroke();
+        ctx.globalAlpha = j ? 0.85 : 0.55;
         ctx.fillStyle = INK;
-        const l = Math.min(36, Math.hypot(j.x - j.ox, j.y - j.oy));
-        const a = Math.atan2(j.y - j.oy, j.x - j.ox);
+        const l = Math.min(STICK.reach, Math.hypot(st.x - st.ox, st.y - st.oy));
+        const a = Math.atan2(st.y - st.oy, st.x - st.ox);
         ctx.beginPath();
-        ctx.arc((j.ox + Math.cos(a) * l) * dpr, (j.oy + Math.sin(a) * l) * dpr, 18 * dpr, 0, Math.PI * 2);
+        ctx.arc((st.ox + Math.cos(a) * l) * dpr, (st.oy + Math.sin(a) * l) * dpr, STICK.knob * dpr, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
       }
@@ -1929,7 +1943,7 @@ export function BattleWorld({
         ref={canvasRef}
         tabIndex={0}
         role="application"
-        aria-label="Rừng quái vật. Phím mũi tên hoặc W A S D để đi, đánh thường là tự động, phím 1 2 3 4 dùng kỹ năng, phím cách để lướt, Esc để tạm dừng. Trên màn hình cảm ứng: kéo ngón tay ở nửa trái để đi, bấm các nút kỹ năng bên phải."
+        aria-label="Rừng quái vật. Phím mũi tên hoặc W A S D để đi, đánh thường là tự động, phím 1 2 3 4 dùng kỹ năng, phím cách để lướt, Esc để tạm dừng. Trên màn hình cảm ứng: kéo nút tròn ở góc trái dưới (hoặc kéo ngón tay ở bất cứ đâu bên trái) để đi, bấm các nút kỹ năng bên phải."
         className="block h-full w-full touch-none outline-none"
         style={{ imageRendering: "pixelated" }}
         onPointerDown={(e) => {
@@ -1938,7 +1952,10 @@ export function BattleWorld({
           const x = e.clientX - r.left;
           const y = e.clientY - r.top;
           if (x < r.width * 0.65) {
-            joy.current = { id: e.pointerId, ox: x, oy: y, x, y };
+            // a thumb on the stick at home moves it from its middle; anywhere else on the left, a stick is made there
+            const home = stickHome(r.height);
+            const atHome = Math.hypot(x - home.x, y - home.y) <= STICK.rim + 12;
+            joy.current = atHome ? { id: e.pointerId, ox: home.x, oy: home.y, x, y } : { id: e.pointerId, ox: x, oy: y, x, y };
             e.currentTarget.setPointerCapture(e.pointerId);
           }
         }}

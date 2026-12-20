@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
@@ -194,6 +194,16 @@ interface Townie { x: number; y: number; facing: Facing; walk: number; moving: b
 const NO_ASKS: number[] = [];
 /** villagers walk a little slower than the farmer */
 const VILLAGER_SPEED = 46;
+/** the middle of the thumb stick that does nothing, so a resting thumb does not creep */
+const STICK_DEAD = 0.18;
+/** a phone or a tablet: a finger, not a mouse, is the main way to point */
+const COARSE = "(pointer: coarse)";
+const isCoarse = () => window.matchMedia(COARSE).matches;
+const onCoarseChange = (done: () => void) => {
+  const m = window.matchMedia(COARSE);
+  m.addEventListener("change", done);
+  return () => m.removeEventListener("change", done);
+};
 /** a trick shown by the walking pet: since when (performance.now), the move (null: puzzled) and whether it pleased it */
 export interface PetShow { at: number; move: TrickMove | null; hearts: boolean }
 const TRICK_MS = 1400;
@@ -662,6 +672,10 @@ export function FarmWorld({
   /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
   const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
+  /** the thumb stick on a touch screen: where it is pushed, each way from -1 to 1 (null when let go) */
+  const stick = useRef<{ x: number; y: number } | null>(null);
+  const knobRef = useRef<HTMLSpanElement>(null);
+  const touch = useSyncExternalStore(onCoarseChange, isCoarse, () => false);
   /** a tap's walk: the corners of the way there, and the thing to use on arrival */
   const goal = useRef<{ way: { x: number; y: number }[]; obj: WorldObject | null; stuck: number } | null>(null);
   const tapMark = useRef<{ x: number; y: number; t: number } | null>(null);
@@ -965,6 +979,15 @@ export function FarmWorld({
           dy += v[1];
         }
       }
+      // the stick, when pushed past its dead middle: the way it points, and as fast as it is pushed
+      let pace = 1;
+      const st = stick.current;
+      const push = st ? Math.hypot(st.x, st.y) : 0;
+      if (st && push > STICK_DEAD) {
+        dx = st.x;
+        dy = st.y;
+        pace = Math.min(1, 0.35 + push * 0.75);
+      }
       if (dx || dy) goal.current = null;
       else if (goal.current) {
         const g = goal.current;
@@ -1002,7 +1025,7 @@ export function FarmWorld({
       p.moving = len > 0;
       if (len > 0) {
         // keys walk at full speed (diagonals too); a goal is never overshot
-        const dist = goal.current ? Math.min(SPEED * dt, len) : SPEED * dt;
+        const dist = goal.current ? Math.min(SPEED * dt, len) : SPEED * dt * pace;
         const sx = (dx / len) * dist;
         const sy = (dy / len) * dist;
         const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : walls, size);
@@ -2101,6 +2124,25 @@ export function FarmWorld({
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 
+  /** the stick pushed towards the thumb, as far as its rim: the knob follows, the walk reads it each frame */
+  const moveStick = (e: React.PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const reach = r.width / 2 - 12;
+    let x = (e.clientX - (r.left + r.width / 2)) / reach;
+    let y = (e.clientY - (r.top + r.height / 2)) / reach;
+    const l = Math.hypot(x, y);
+    if (l > 1) {
+      x /= l;
+      y /= l;
+    }
+    stick.current = { x, y };
+    if (knobRef.current) knobRef.current.style.transform = `translate(${x * reach}px, ${y * reach}px)`;
+  };
+  const dropStick = () => {
+    stick.current = null;
+    if (knobRef.current) knobRef.current.style.transform = "";
+  };
+
   const info = near ? describe(near) : null;
   const inBarn = scene === "barn";
   const phaseId = phaseAt(new Date(now));
@@ -2191,6 +2233,26 @@ export function FarmWorld({
       {/* what is in reach, or what to do next: the same action as E, as a button. Its height never changes (the
           hint's row is kept when there is no hint, the bar is one fixed size): the camera keeps the farmer clear of
           it, so a bar that grew or shrank as the farmer walked would jolt the whole map */}
+      {/* on a touch screen, a stick to walk with under the left thumb (a tap on the map still walks there too);
+          above the bar and the hint's row, which never change height. Not while a fish is on the line */}
+      {touch && !(fishing && !inBarn && (fishing.phase === "hooked" || fishing.phase === "reel")) && (
+        <div
+          aria-hidden
+          className="absolute bottom-[7.25rem] left-3 z-20 grid size-28 touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            moveStick(e);
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) moveStick(e);
+          }}
+          onPointerUp={dropStick}
+          onPointerCancel={dropStick}
+          onLostPointerCapture={dropStick}
+        >
+          <span ref={knobRef} className="pointer-events-none block size-12 rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)]" />
+        </div>
+      )}
       <div ref={barRef} className="pointer-events-none absolute inset-x-2 bottom-2 z-10">
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
         <div className="mb-1.5 flex h-9 justify-center">
@@ -2220,7 +2282,7 @@ export function FarmWorld({
               {info.action && near && (
                 <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-3 py-1.5 text-sm sm:px-4">
                   <ActionLabel text={info.action} />
-                  <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
+                  <kbd className={`ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink ${touch ? "" : "sm:inline"}`}>E</kbd>
                 </button>
               )}
             </>
@@ -2228,8 +2290,14 @@ export function FarmWorld({
             <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
           ) : (
             <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
-              <span className="hidden sm:inline">Bấm vào bản đồ rồi dùng phím mũi tên hoặc WASD, phím E để làm việc. </span>
-              <span className="sm:hidden">Chạm vào nơi muốn đến. </span>
+              {touch ? (
+                <span>Kéo nút tròn để đi, hoặc chạm vào nơi muốn đến. </span>
+              ) : (
+                <>
+                  <span className="hidden sm:inline">Bấm vào bản đồ rồi dùng phím mũi tên hoặc WASD, phím E để làm việc. </span>
+                  <span className="sm:hidden">Chạm vào nơi muốn đến. </span>
+                </>
+              )}
               Ra hồ phía dưới để câu cá.
             </p>
           )}
