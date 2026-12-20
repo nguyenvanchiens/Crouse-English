@@ -196,23 +196,23 @@ describe("reach", () => {
 describe("the signposts", () => {
   it("names each building in English, a villager's house with whose it is, once it stands", () => {
     const bare = signposts(emptyFarm()).map((s) => s.title);
-    expect(bare).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.office]);
-    const full = { ...emptyFarm(), track: true, village: [{ job: "auto" as const }], grove: 1, groveRest: [false], garden: 1 };
+    expect(bare).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.office, SIGNS.track, SIGNS.casino]);
+    const full = { ...emptyFarm(), village: [{ job: "auto" as const }], grove: 1, groveRest: [false], garden: 1 };
     const signs = signposts(full);
-    expect(signs.map((s) => s.title)).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.office, SIGNS.track, SIGNS.street, SIGNS.orchard, SIGNS.garden]);
+    expect(signs.map((s) => s.title)).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.office, SIGNS.track, SIGNS.casino, SIGNS.street, SIGNS.orchard, SIGNS.garden]);
     expect(signs.find((s) => s.title === SIGNS.garden)?.sub).toBe("Tom's house");
   });
 
   it("stands each one in front of its building, on open ground off the road, clear of the door", () => {
-    const full = { ...emptyFarm(), track: true, village: [{ job: "auto" as const }, { job: "auto" as const }, { job: "auto" as const }], grove: 2, groveRest: [false, false], garden: 1 };
-    const walls = solids([0, 1, 2, 3, 4, 5], true);
+    const full = { ...emptyFarm(), village: [{ job: "auto" as const }, { job: "auto" as const }, { job: "auto" as const }], grove: 2, groveRest: [false, false], garden: 1 };
+    const walls = solids([0, 1, 2, 3, 4, 5], true, true);
     for (const s of signposts(full)) {
       expect(moveFeet(s.x, s.y, 0, 0, walls)).toEqual({ x: s.x, y: s.y });
       expect(s.y < ROAD.y0 || s.y > ROAD.y1 + 8).toBe(true);
     }
     for (let i = 0; i < HOUSE_LOTS.length; i++) {
       const d = houseDoor(i);
-      const s = signposts(full)[5 + i];
+      const s = signposts(full)[7 + i];
       expect(Math.abs(s.x - d.x)).toBeGreaterThan(12);
     }
   });

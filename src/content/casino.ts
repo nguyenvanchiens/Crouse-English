@@ -30,9 +30,6 @@ export const CASINO_GAMES: CasinoGame[] = [
 ];
 
 export const CASINO = {
-  /** building the casino: its price and the farm level it opens at */
-  price: 300,
-  unlock: 5,
   /** the least a round is played for, in coins: the most is all the learner has, and there is no cap on a day's winnings */
   minStake: 5,
   /** the lucky phrase answered right: the round pays this much more */

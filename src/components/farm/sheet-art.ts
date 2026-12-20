@@ -112,12 +112,27 @@ export const BUILDING = {
   home: { dy: 6, windows: [[19, 45, 7, 8], [61, 47, 5, 8]] as const, chimney: [20, 10] as const, lights: [[23, 49], [63, 51]] as const },
   raceHouse: { dy: 3 },
   casino: { dy: 4, lights: [[34, 44], [100, 44], [68, 96]] as const },
-  gardenHouse: { dy: 5 },
+  gardenHouse: { dy: 5, windows: [[12.5, 34.5, 8, 4.5]] as const, lantern: [36, 29] as const },
   petShop: { dy: 4 },
   office: { dy: 4, lights: [[37, 100], [110, 100], [79, 82]] as const },
   barn: { doorX: 28, dy: 0, windows: [[25, 25, 6, 7], [63, 45, 4, 4]] as const, lights: [[28, 29], [65, 47]] as const },
   shop: { dy: 2 },
   board: { dy: 2 },
+  /** the villagers' cottages: the glass of their two front windows, in map pixels from the drawn cottage's corner. The
+      first three drawn cottages (and the ones recoloured from the first) have one shape, the last two another */
+  cottage: {
+    windows: [
+      [
+        [9.5, 30.5, 4.5, 5],
+        [32, 34, 4.5, 3.5],
+      ],
+      [
+        [11, 33, 6, 5.5],
+        [41, 33, 6, 5.5],
+      ],
+    ] as const,
+    second: 3,
+  },
 };
 
 let art: SheetArt | null = null;

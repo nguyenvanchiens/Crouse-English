@@ -371,7 +371,7 @@ const SIGN_AT = {
   barn: { x: BARN.x + BARN.w - 7, y: BARN.y + BARN.h + 7 },
   shop: { x: SHOP.x + SHOP.w - 4, y: SHOP.y + SHOP.h + 7 },
   track: { x: TRACK.x + 10, y: TRACK.y + TRACK.h + 2 },
-  casino: { x: CASINO.x + CASINO.w - 6, y: CASINO.y + CASINO.h + 4 },
+  casino: { x: CASINO.x + CASINO.w - 6, y: CASINO.y + CASINO.h + 3 },
   petshop: { x: PET_SHOP.x + PET_SHOP.w - 6, y: PET_SHOP.y + PET_SHOP.h + 2 },
   office: { x: OFFICE.x + 6, y: OFFICE.y + OFFICE.h + 4 },
   lots: HOUSE_LOTS.map((r) => ({ x: r.x + 8, y: r.y + r.h + 4 })),

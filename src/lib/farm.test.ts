@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { RACE } from "@/content/race";
 import { ITEMS, LEVEL_XP, MAX_LEVEL, ORDER_BONUS, titleOf, ORDER_SLOTS, PEN_PRICES, POND_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
 import {
   addDecor,
@@ -14,8 +13,6 @@ import {
   deliver,
   discardOrder,
   emptyFarm,
-  buildTrack,
-  canBuildTrack,
   feed,
   growth,
   harvest,
@@ -308,17 +305,9 @@ describe("fish ponds", () => {
   });
 });
 
-describe("race track", () => {
-  it("is built once, from its level", () => {
-    const young = emptyFarm();
-    expect(canBuildTrack(young)).toBe(false);
-    expect(buildTrack(young)).toBe(young);
-    const f = { ...young, xp: LEVEL_XP[RACE.unlock - 1] };
-    expect(canBuildTrack(f)).toBe(true);
-    const built = buildTrack(f);
-    expect(built.track).toBe(true);
-    expect(canBuildTrack(built)).toBe(false);
-    expect(parseFarm(JSON.stringify(built)).track).toBe(true);
-    expect(parseFarm(JSON.stringify({ ...built, track: "yes" })).track).toBe(false);
+describe("race track and casino", () => {
+  it("stand by the road from the first day, on a farm saved before they were free too", () => {
+    expect(emptyFarm()).toMatchObject({ track: true, casino: true });
+    expect(parseFarm(JSON.stringify({ ...emptyFarm(), track: false, casino: false }))).toMatchObject({ track: true, casino: true });
   });
 });

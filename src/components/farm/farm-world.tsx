@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
-import { RACE } from "@/content/race";
-import { CASINO as CASINO_RULES } from "@/content/casino";
 import { canDeliver, debrisKind, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
@@ -1638,33 +1636,6 @@ export function FarmWorld({
           drawForSale(ctx, houseLot, price);
         }
       }
-      // the race track's lot, staked out with its price until it is built
-      if (!f.track) {
-        if (land) {
-          const lot = land.lot[0];
-          const top = TRACK.y + TRACK.h + 2 - lot.h;
-          const left = Math.round(TRACK.x + TRACK.w / 2 - lot.w / 2);
-          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
-          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, RACE.price);
-        } else {
-          drawLot(ctx, TRACK);
-          drawForSale(ctx, TRACK, RACE.price);
-        }
-      }
-      // and the casino's, past it
-      if (!f.casino) {
-        if (land) {
-          const lot = land.lot[0];
-          const top = CASINO.y + CASINO.h + 2 - lot.h;
-          const left = Math.round(CASINO.x + CASINO.w / 2 - lot.w / 2);
-          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
-          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, CASINO_RULES.price);
-        } else {
-          drawLot(ctx, CASINO);
-          drawForSale(ctx, CASINO, CASINO_RULES.price);
-        }
-      }
-
       const bob = Math.round(Math.sin(t / 220) * 1.5);
       const sheet = sheetArt();
 
@@ -1996,7 +1967,9 @@ export function FarmWorld({
         const look = fruitTree(land, stage === "ready" ? fruitOfTree(i).colour : null, i + 1);
         items.push({ y: tr.y, draw: () => putScenic(ctx, look, tr.x, tr.y) });
       });
-      // ---- the village: the houses built, and their villagers at home or at work
+      // ---- the village: the houses built, and their villagers at home or at work; their lit windows, for the night
+      const homeGlass: [number, number, number, number][] = [];
+      const homeLamps: [number, number][] = [];
       builtHouses(f).forEach((i) => {
         const r = HOUSE_LOTS[i];
         const who = VILLAGERS[i];
@@ -2004,6 +1977,16 @@ export function FarmWorld({
         // the drawn cottage in the villager's colour, its foot just below the lot (the step and the grass round it)
         const drawn = land ? (land.cottage[i] ?? tintedCottage(land, who.roof[0])) : null;
         const shed = r === GARDEN_LOT && sheet ? sheet.garden.house : null;
+        if (shed) {
+          const at = placeOn(shed, r, BUILDING.gardenHouse.dy);
+          for (const [x, y, w, h] of BUILDING.gardenHouse.windows) homeGlass.push([at.x + x, at.y + y, w, h]);
+          homeLamps.push([at.x + BUILDING.gardenHouse.lantern[0], at.y + BUILDING.gardenHouse.lantern[1]]);
+        } else if (drawn) {
+          const x0 = Math.round((r.x + r.w / 2 - drawn.ax) * 2) / 2;
+          const y0 = Math.round((r.y + r.h + 3 - drawn.ay) * 2) / 2;
+          const shape = land?.cottage[i] && i >= BUILDING.cottage.second ? 1 : 0;
+          for (const [x, y, w, h] of BUILDING.cottage.windows[shape]) homeGlass.push([x0 + x, y0 + y, w, h]);
+        }
         items.push({
           y: r.y + r.h,
           draw: () => {
@@ -2042,8 +2025,14 @@ export function FarmWorld({
             icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));
           }
         }
-        // at home and idle: told to stay there, or gone to bed for the night
+        // at home and idle: told to stay there, or gone to bed for the night; back at the door, they are inside, and only
+        // their sleep shows, over the roof of the house whose door they can still be knocked on at
         const resting = (job === "rest" || !onDuty(f, i, clock)) && !v.task && !v.way.length;
+        const door = houseDoor(i);
+        if (resting && Math.hypot(v.x - door.x, v.y - door.y) < 3) {
+          items.push({ y: r.y + r.h + 1, draw: () => drawBubble(ctx, Math.round(door.x), Math.round(door.y - 44 + bob), art.icons.sleep) });
+          return;
+        }
         items.push({
           y: v.y,
           draw: () => {
@@ -2100,6 +2089,7 @@ export function FarmWorld({
                     [HOME.x + HOME.w - 13, HOME.y + 37, 3, 5],
                     [BARN.x + BARN.w / 2 - 5, BARN.y + 13, 10, 8],
                   ];
+            windows.push(...homeGlass);
             for (const [x, y, w, h] of windows)
               fillPx(ctx, "#ffd76a", x, y, w, h);
             ctx.globalAlpha = 1;
@@ -2169,6 +2159,9 @@ export function FarmWorld({
             : [light(OFFICE.x + OFFICE.w / 2, OFFICE.y + 40, 20)]),
           light(JETTY.x + JETTY.w / 2, JETTY.y + 4, 22),
           ...[...walkers.values()].map((c) => light(c.x, c.y - 10, 22)),
+          // the villagers' windows and the gardener's lantern
+          ...homeGlass.map(([x, y, w, h]) => light(x + w / 2, y + h / 2, 14)),
+          ...homeLamps.map(([x, y]) => light(x, y, 16)),
         ];
         drawDarkness(ctx, shade, dark, lights);
       }

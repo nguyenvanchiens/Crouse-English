@@ -40,9 +40,6 @@ export const RUNNERS: Runner[] = [
 export const runnerById = (id: string) => RUNNERS.find((r) => r.id === id);
 
 export const RACE = {
-  /** building the track: its price and the farm level it opens at */
-  price: 200,
-  unlock: 4,
   /** a bet, in coins */
   minStake: 5,
   maxStake: 50,

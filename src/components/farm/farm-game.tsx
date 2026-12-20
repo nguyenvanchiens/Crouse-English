@@ -60,10 +60,6 @@ import {
 import type { Level } from "@/content/types";
 import {
   addDecor,
-  buildTrack,
-  canBuildTrack,
-  buildCasino,
-  canBuildCasino,
   addTalkXp,
   askToWait,
   addPens,
@@ -128,7 +124,7 @@ import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance, raceDay } from "@/lib/points";
 import { displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
 import { RACE } from "@/content/race";
-import { CASINO, CASINO_GAMES } from "@/content/casino";
+import { CASINO_GAMES } from "@/content/casino";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
@@ -168,8 +164,6 @@ type Dialog =
   | { kind: "fish" }
   | { kind: "house"; i: number }
   | { kind: "villager" }
-  | { kind: "track" }
-  | { kind: "casino" }
   | { kind: "game"; i: number }
   | { kind: "petshop" }
   | { kind: "office" }
@@ -1004,21 +998,6 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setPetShow({ at: performance.now(), move: null, hearts: false });
   };
 
-  const buildRace = () => {
-    if (!canBuildTrack(farm) || !pay(RACE.price)) return;
-    change(buildTrack);
-    fx({ kind: "buy" }, "buy");
-    setDialog(null);
-    toast("🏁 Đã xây trường đua! Vào trong để đặt xu đoán con thú về nhất.");
-  };
-
-  const buildCasinoNow = () => {
-    if (!canBuildCasino(farm) || !pay(CASINO.price)) return;
-    change(buildCasino);
-    fx({ kind: "buy" }, "buy");
-    setDialog(null);
-    toast("🎰 Đã xây casino! Vào trong, đi tới một bàn để chơi.");
-  };
 
   /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
   const landCatch = (fish: Fish, size?: number) => {
@@ -1199,11 +1178,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       setPlace("wood");
     } else if (t.kind === "track") {
       stopTrip();
-      if (farm.track) setPlace("race");
-      else setDialog({ kind: "track" });
-    } else if (t.kind === "casino") {
-      // once built, the map walks in by itself
-      if (!farm.casino) setDialog({ kind: "casino" });
+      setPlace("race");
     } else if (t.kind === "game") {
       setDialog({ kind: "game", i: t.i });
     } else if (t.kind === "lake") {
@@ -1261,9 +1236,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       return { title: g ? `${g.emoji} ${g.en} · ${g.vi}` : "Casino", action: "Play · Chơi" };
     }
     if (t.kind === "casino") {
-      if (farm.casino) return { title: "🎰 Casino: roulette, cards, slots, dice", action: "Go in · Vào" };
-      const why = lp.level < CASINO.unlock ? ` · needs level ${CASINO.unlock}` : coins < CASINO.price ? ` (${CASINO.price - coins} xu short)` : "";
-      return { title: `🪧 Build a casino · ${CASINO.price} xu${why}`, action: "See · Xem" };
+      return { title: "🎰 Casino: cards, dice, slots, a plane and more", action: "Go in · Vào" };
     }
     if (t.kind === "npc") {
       const o = farm.slots[t.i]?.order;
@@ -1330,9 +1303,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     if (t.kind === "shop") return { title: "🏪 Market · Sạp chợ: sell crops, buy animals, land and decor", action: "Go in · Vào sạp" };
     if (t.kind === "track") {
-      if (farm.track) return { title: "🏁 Race track · Trường đua: bet on the winner, 20 s a race", action: "Go in · Vào" };
-      const why = lp.level < RACE.unlock ? ` · needs level ${RACE.unlock}` : coins < RACE.price ? ` (${RACE.price - coins} xu short)` : "";
-      return { title: `🪧 Build a race track · Trường đua · ${RACE.price} xu${why}`, action: "See · Xem" };
+      return { title: "🏁 Race track · Trường đua: bet on the winner, 20 s a race", action: "Go in · Vào" };
     }
     if (t.kind === "petshop") {
       const out = farm.pets[farm.petOut];
@@ -1660,7 +1631,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           </p>
           <p><strong>Rừng Quái Vật:</strong> đi hết con đường về phía đông tới tấm biển ⚔️. Đánh quái qua 10 đợt bằng kỹ năng (phím 1–4, phím cách để lướt), nhặt xu chúng rơi ra; giữa các đợt chọn ngọc là một tính từ tiếng Anh và đoán nghĩa của nó.</p>
           <p>
-            <strong>Trường đua thú:</strong> từ cấp {RACE.unlock}, xây trường đua ({RACE.price} xu) trên lô đất bên đường, giữa nông trại và cổng rừng. Mỗi ván sáu con thú chạy trong
+            <strong>Trường đua thú:</strong> có sẵn bên đường, giữa nông trại và cổng rừng. Mỗi ván sáu con thú chạy trong
             {" "}{RACE.durations[0]} giây (hoặc lâu hơn nếu bạn chọn); đặt {RACE.minStake}–{RACE.maxStake} xu vào con bạn đoán về nhất, thắng thì nhận lại xu cược nhân tỉ lệ. Trả lời
             đúng câu hỏi may mắn (một cụm từ tiếng Anh) thì ván đó trả thêm 10%. Tỉ lệ đã trừ phần của nhà cái nên về lâu dài cược sẽ hụt một chút; mỗi ngày thắng tối đa {RACE.winCap} xu
             (học đủ mục tiêu thì gấp đôi) và thua tối đa {RACE.lossCap} xu.
@@ -1932,59 +1903,6 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           />
         )}
       </Modal>
-      <Modal open={dialog?.kind === "casino"} onClose={() => setDialog(null)} title="🎰 Build a casino · Xây casino">
-        <div className="space-y-4">
-          <p className="text-ink-soft">Một nhà, tám bàn: vòng quay, bài cao thấp, máy xèng, xúc xắc, xì dách, đoán bi, tài xỉu, máy bay. Nhà cái đọc kết quả bằng tiếng Anh.</p>
-          <p className="rounded-2xl border-2 border-ink bg-[#7a1d22] p-3 text-center text-3xl" aria-hidden>
-            🎡 🃏 🎰 🎲 ♠️ 🥤 🏮 ✈️
-          </p>
-          <p className="rounded-xl border-2 border-ink bg-card px-4 py-2 text-sm">
-            ⚠️ Thắng thua không giới hạn: hết xu thì phải học để có xu.
-          </p>
-          {lp.level < CASINO.unlock ? (
-            <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">🔒 Cần nông trại cấp {CASINO.unlock} (bạn đang cấp {lp.level}).</p>
-          ) : (
-            coins < CASINO.price && (
-              <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">
-                Còn thiếu {CASINO.price - coins} xu.{" "}
-                <button type="button" onClick={() => openEarn(CASINO.price)} className="underline underline-offset-4">
-                  Kiếm xu nhanh
-                </button>
-              </p>
-            )
-          )}
-          <button type="button" disabled={!canBuildCasino(farm) || coins < CASINO.price} onClick={buildCasinoNow} className="btn btn-primary w-full disabled:opacity-60">
-            🎰 Xây casino · {CASINO.price} xu
-          </button>
-        </div>
-      </Modal>
-      <Modal open={dialog?.kind === "track"} onClose={() => setDialog(null)} title="🏁 Build a race track · Xây trường đua">
-        <div className="space-y-4">
-          <p className="text-ink-soft">
-            Một trường đua nhỏ bên đường: sáu con thú chạy mỗi ván {RACE.durations[0]} giây trở lên, bạn đặt xu vào con đoán sẽ về nhất. Bình luận viên đọc cuộc đua bằng
-            tiếng Anh, và trước mỗi ván có một câu hỏi may mắn về cụm từ tiếng Anh dùng được cả ở chỗ làm.
-          </p>
-          <p className="rounded-2xl border-2 border-ink bg-[#86cf62] p-3 text-center text-3xl" aria-hidden>
-            🐇 🐕 🐐 🐖 🦆 🐢
-          </p>
-          {lp.level < RACE.unlock ? (
-            <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">🔒 Cần nông trại cấp {RACE.unlock} để xây trường đua (bạn đang cấp {lp.level}).</p>
-          ) : (
-            coins < RACE.price && (
-              <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">
-                Còn thiếu {RACE.price - coins} xu.{" "}
-                <button type="button" onClick={() => openEarn(RACE.price)} className="underline underline-offset-4">
-                  Kiếm xu nhanh
-                </button>
-              </p>
-            )
-          )}
-          <button type="button" disabled={!canBuildTrack(farm) || coins < RACE.price} onClick={buildRace} className="btn btn-primary w-full disabled:opacity-60">
-            🏁 Xây trường đua · {RACE.price} xu
-          </button>
-        </div>
-      </Modal>
-
       {/* telling a villager their job */}
       <Modal open={dialog?.kind === "villager"} onClose={() => setDialog(null)} title={vtalk ? `🧑‍🌾 ${VILLAGERS[vtalk.i].name}` : "Người dân"}>
         {vtalk && <VillagerPanel key={`${vtalk.i}-${vtalk.line.en}`} talk={vtalk} job={jobOf(farm, vtalk.i)} duty={dutyOf(vtalk.i)} onPick={pickJob} onClose={() => setDialog(null)} />}
