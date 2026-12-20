@@ -4,7 +4,7 @@
  * order of their own, and what an answer pays. A wrong reply costs nothing: it says why, and the task can be
  * answered again for less.
  */
-import { OFFICE_PAY, OFFICE_PER_DAY, OFFICE_TASKS, officeTask, type OfficeTask } from "@/content/office";
+import { MEETING, OFFICE_PAY, OFFICE_PER_DAY, OFFICE_TASKS, officeTask, type OfficeTask } from "@/content/office";
 import type { TalkLine } from "@/content/farm-talk";
 import type { FarmState, OfficeDay } from "./farm";
 import { seedOf } from "./farm-quests";
@@ -22,7 +22,7 @@ export function makeOfficeDay(f: FarmState, day: string): OfficeDay {
     for (const x of pool) if (picks.length < OFFICE_PER_DAY && !picks.some((p) => p.kind === x.kind)) picks.push(x);
     for (const x of pool) if (picks.length < OFFICE_PER_DAY && !picks.includes(x)) picks.push(x);
   }
-  return { day, picks: picks.map((x) => x.id), done: {} };
+  return { day, picks: picks.map((x) => x.id), done: {}, heard: {}, spoke: [] };
 }
 
 /** The farm with today's office day in place (made now if it is another day's). */
@@ -60,6 +60,75 @@ export function answerOffice(f: FarmState, day: string, id: string, first: boole
     xp: pay.xp,
   };
 }
+
+/* ---- the meeting room */
+
+/** a line of the office's English, by a key that names it: a task's message or its right reply */
+const LINES: { key: string; line: TalkLine }[] = OFFICE_TASKS.flatMap((t) => [
+  { key: `${t.id}:msg`, line: t.msg },
+  { key: `${t.id}:right`, line: t.right },
+]);
+/** small words not worth a blank: hearing them right says little */
+const SMALL = new Set("the a an and or but to of in on at for with this that it is are was be can could would will you your i we our my me us its it's i'm i'll we'll let's just".split(" "));
+const bare = (w: string) => w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+/** the words of a line worth hearing: four letters or more, not a small word, not a name in code */
+const keyWords = (en: string) => en.split(/\s+/).map((w, i) => ({ i, w: bare(w) })).filter(({ w }) => w.length >= 4 && !SMALL.has(w) && /^[a-z']+$/.test(w));
+
+export interface ListenItem {
+  key: string;
+  line: TalkLine;
+  /** the line's words, as written */
+  words: string[];
+  /** which word is hidden */
+  blank: number;
+  answer: string;
+  /** four words to pick from, the answer among them */
+  options: string[];
+}
+
+/** today's lines to hear: each with one word hidden, and four to pick from (the others from the office's lines) */
+export function listenItems(day: string): ListenItem[] {
+  const rng = seedOf(`listen:${day}`);
+  const pool = [...new Set(LINES.flatMap((l) => keyWords(l.line.en).map((k) => k.w)))];
+  return shuffled(LINES.filter((l) => keyWords(l.line.en).length > 0), rng)
+    .slice(0, MEETING.listen)
+    .map(({ key, line }) => {
+      const words = line.en.split(/\s+/);
+      const keys = keyWords(line.en);
+      const pick = keys[Math.floor(rng() * keys.length)];
+      const near = shuffled(pool.filter((w) => w !== pick.w && Math.abs(w.length - pick.w.length) <= 2), rng).slice(0, 3);
+      return { key, line, words, blank: pick.i, answer: pick.w, options: shuffled([pick.w, ...near], rng) };
+    });
+}
+
+/** today's replies to say out loud: short right replies, twelve words at most */
+export function speakItems(day: string): { key: string; line: TalkLine }[] {
+  const pool = LINES.filter((l) => l.key.endsWith(":right") && l.line.en.split(/\s+/).length <= 12);
+  return shuffled(pool, seedOf(`speak:${day}`)).slice(0, MEETING.speak);
+}
+
+/** a line heard right: on the first pick or after a miss. Null when it is not one of today's or was done. */
+export function answerListen(f: FarmState, day: string, key: string, first: boolean): { farm: FarmState; coins: number; xp: number } | null {
+  const g = withOffice(f, day);
+  const o = g.office!;
+  if (o.heard[key] || !listenItems(day).some((x) => x.key === key)) return null;
+  const pay = first ? MEETING.pay.listenFirst : MEETING.pay.listenLater;
+  return { farm: { ...g, xp: g.xp + pay.xp, office: { ...o, heard: { ...o.heard, [key]: first ? "first" : "later" } } }, coins: pay.coins, xp: pay.xp };
+}
+
+/** a reply said: heard by the browser, or said where it cannot listen (self) and marked done, for less */
+export function answerSpeak(f: FarmState, day: string, key: string, self: boolean): { farm: FarmState; coins: number; xp: number } | null {
+  const g = withOffice(f, day);
+  const o = g.office!;
+  if (o.spoke.includes(key) || !speakItems(day).some((x) => x.key === key)) return null;
+  const pay = self ? MEETING.pay.speakSelf : MEETING.pay.speak;
+  return { farm: { ...g, xp: g.xp + pay.xp, office: { ...o, spoke: [...o.spoke, key] } }, coins: pay.coins, xp: pay.xp };
+}
+
+/** how many of the meeting room's lines are still to do today */
+export const meetingLeft = (f: FarmState, day: string) =>
+  f.office?.day === day ? MEETING.listen - Object.keys(f.office.heard).length + MEETING.speak - f.office.spoke.length : MEETING.listen + MEETING.speak;
+
 
 /** how many of today's tasks are still to answer */
 export const officeLeft = (f: FarmState, day: string) => (f.office?.day === day ? f.office.picks.filter((id) => !f.office!.done[id]).length : OFFICE_PER_DAY);

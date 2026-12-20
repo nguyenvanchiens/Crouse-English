@@ -138,11 +138,16 @@ export interface FarmState {
   officeKnown: string[];
 }
 
-/** a day at the office: the tasks picked for it, and those answered (right the first time, or after a miss) */
+/**
+ * a day at the office: the tasks picked for it, and those answered (right the first time, or after a miss); in
+ * the meeting room, the lines heard right (by key) and the replies said
+ */
 export interface OfficeDay {
   day: string;
   picks: string[];
   done: Record<string, "first" | "later">;
+  heard: Record<string, "first" | "later">;
+  spoke: string[];
 }
 
 /** a pet of the farm: its kind, its name, how much it likes its owner, and the tricks that counted on its last day */
@@ -644,7 +649,10 @@ function parseOffice(v: unknown): OfficeDay | null {
   const picks = v.picks.filter((x): x is string => typeof x === "string" && !!officeTask(x));
   const done: Record<string, "first" | "later"> = {};
   if (isRecord(v.done)) for (const [k, r] of Object.entries(v.done)) if (picks.includes(k) && (r === "first" || r === "later")) done[k] = r;
-  return { day: v.day, picks, done };
+  const heard: Record<string, "first" | "later"> = {};
+  if (isRecord(v.heard)) for (const [k, r] of Object.entries(v.heard)) if (r === "first" || r === "later") heard[k] = r;
+  const spoke = Array.isArray(v.spoke) ? [...new Set(v.spoke.filter((x): x is string => typeof x === "string"))] : [];
+  return { day: v.day, picks, done, heard, spoke };
 }
 
 /** Reads a saved farm, keeping what is valid; the counts of plots and pens stay within what can be bought. */

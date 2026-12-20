@@ -573,3 +573,19 @@ export const officeTask = (id: string) => OFFICE_TASKS.find((x) => x.id === id);
 /** how many tasks the office has a day, and what each pays: right the first time, or after a wrong reply */
 export const OFFICE_PER_DAY = 4;
 export const OFFICE_PAY = { first: { coins: 15, xp: 8 }, later: { coins: 5, xp: 3 } };
+/**
+ * The meeting room: each day a few lines to hear and fill in the missing word, and a few replies to say out
+ * loud (the browser listens where it can; elsewhere the learner says it and marks it done, for less).
+ */
+export const MEETING = {
+  listen: 5,
+  speak: 3,
+  pay: {
+    listenFirst: { coins: 4, xp: 2 },
+    listenLater: { coins: 1, xp: 1 },
+    speak: { coins: 6, xp: 3 },
+    speakSelf: { coins: 2, xp: 2 },
+  },
+  /** the share of a reply's words the browser must hear to count it said */
+  pass: 70,
+};

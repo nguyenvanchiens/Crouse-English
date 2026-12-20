@@ -2,16 +2,68 @@
 
 import { useState } from "react";
 import { ArrowLeft, Check, X } from "lucide-react";
-import { COLLEAGUES, OFFICE_KINDS, OFFICE_PAY, officeTask } from "@/content/office";
+import { COLLEAGUES, MEETING, OFFICE_KINDS, OFFICE_PAY, officeTask } from "@/content/office";
 import type { OfficeDay } from "@/lib/farm";
 import { repliesOf } from "@/lib/farm-office";
 import { SayButton } from "./farm-parts";
+import { MeetingPanel } from "./farm-meeting";
+
+/** The office: its inbox (work messages to answer) and its meeting room (lines to hear and to say). */
+export function OfficePanel({
+  office,
+  missed,
+  onMiss,
+  onAnswer,
+  onListen,
+  onSpeak,
+}: Parameters<typeof InboxPanel>[0] & {
+  onListen: (key: string, first: boolean) => void;
+  onSpeak: (key: string, self: boolean) => void;
+}) {
+  const inboxLeft = office.picks.filter((id) => !office.done[id]).length;
+  const meetLeft = MEETING.listen + MEETING.speak - Object.keys(office.heard).length - office.spoke.length;
+  const [room, setRoom] = useState<"inbox" | "meeting">(inboxLeft || !meetLeft ? "inbox" : "meeting");
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2 border-b-2 border-ink/15 pb-3" role="group" aria-label="Văn phòng">
+        {(
+          [
+            ["inbox", "📨 Inbox", "Hộp thư", inboxLeft],
+            ["meeting", "📞 Meeting", "Phòng họp", Math.max(0, meetLeft)],
+          ] as const
+        ).map(([id, label, vi, n]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={room === id}
+            onClick={() => setRoom(id)}
+            className={`relative min-h-11 flex-1 rounded-full border-2 border-ink px-3 text-sm font-bold ${room === id ? "bg-ink text-card" : "bg-card hover:bg-sun-soft"}`}
+          >
+            {label}
+            <span className="hidden sm:inline"> · {vi}</span>
+            {n > 0 && (
+              <span className="ml-1.5 inline-grid min-w-5 place-items-center rounded-full bg-tangerine px-1 text-xs text-ink">
+                {n}
+                <span className="sr-only"> việc còn lại</span>
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+      {room === "inbox" ? (
+        <InboxPanel office={office} missed={missed} onMiss={onMiss} onAnswer={onAnswer} />
+      ) : (
+        <MeetingPanel office={office} onListen={onListen} onSpeak={onSpeak} />
+      )}
+    </div>
+  );
+}
 
 /**
  * The office: today's work messages as an inbox, and one opened to answer. A wrong reply says why and costs
  * nothing; the task can be answered again for less. Answered, it shows a phrase worth keeping.
  */
-export function OfficePanel({
+function InboxPanel({
   office,
   missed,
   onMiss,

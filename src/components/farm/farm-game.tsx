@@ -129,7 +129,7 @@ import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
 import { PetShopPanel, PetTalkPanel } from "./pet-shop";
 import { OfficePanel } from "./farm-office";
-import { answerOffice, officeLeft, withOffice } from "@/lib/farm-office";
+import { answerListen, answerOffice, answerSpeak, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
 import { PETS, petById, PET_LOVE, type PetTrick } from "@/content/pets";
 import { buyPet, canBuyPet, doTrick, setPetOut } from "@/lib/farm-pets";
@@ -961,6 +961,15 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     emitFx({ kind: "buy", xp: r.xp });
     toast(`💼 ${first ? "Trả lời chuẩn!" : "Đã xong việc."} ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP`);
   };
+  /** a line heard or said in the meeting room: like an office answer, counted towards the day's meeting task */
+  const payMeeting = (r: { farm: FarmState; coins: number; xp: number }, say: string) => {
+    play("right");
+    change(() => r.farm);
+    const paid = progress.officeEarn(r.coins);
+    tick("meeting");
+    emitFx({ kind: "buy", xp: r.xp });
+    toast(`${say} ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP`);
+  };
   const chest = () => {
     const r = openChest(farm, todayKey());
     if (!r) return;
@@ -1113,8 +1122,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       return { title: `🐾 Pet shop · Thú cưng: choose, name and walk a pet${out ? ` · ${out.name} is with you` : ""}`, action: "Go in · Vào" };
     }
     if (t.kind === "office") {
-      const n = officeLeft(farm, todayKey());
-      return { title: `💼 Dev Office · Văn phòng: answer work messages in English${n ? ` · ${n} new` : " · all done today"}`, action: "Go in · Vào" };
+      const n = officeLeft(farm, todayKey()) + meetingLeft(farm, todayKey());
+      return { title: `💼 Dev Office · Văn phòng: messages, listening and speaking${n ? ` · ${n} to do` : " · all done today"}`, action: "Go in · Vào" };
     }
     if (t.kind === "gate") return { title: "⚔️ Monster Wood · Rừng Quái Vật: fight with skills, win coins", action: "Enter · Vào rừng" };
     if (t.kind === "lake") {
@@ -1567,6 +1576,14 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               setOfficeMissed((m) => ({ day, ids: m.day === day ? [...new Set([...m.ids, id])] : [id] }));
             }}
             onAnswer={answerOfficeNow}
+            onListen={(key, first) => {
+              const r = answerListen(farm, todayKey(), key, first);
+              if (r) payMeeting(r, first ? "🎧 Nghe chuẩn!" : "🎧 Đúng rồi.");
+            }}
+            onSpeak={(key, self) => {
+              const r = answerSpeak(farm, todayKey(), key, self);
+              if (r) payMeeting(r, self ? "🎤 Đã đọc to." : "🎤 Nói rõ lắm!");
+            }}
           />
         )}
       </Modal>

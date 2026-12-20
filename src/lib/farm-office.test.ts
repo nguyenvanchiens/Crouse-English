@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { OFFICE_KINDS, OFFICE_PAY, OFFICE_PER_DAY, OFFICE_TASKS } from "@/content/office";
+import { MEETING, OFFICE_KINDS, OFFICE_PAY, OFFICE_PER_DAY, OFFICE_TASKS } from "@/content/office";
 import { emptyFarm, parseFarm } from "./farm";
-import { answerOffice, makeOfficeDay, officeLeft, repliesOf, withOffice } from "./farm-office";
+import { answerListen, answerOffice, answerSpeak, listenItems, makeOfficeDay, meetingLeft, officeLeft, repliesOf, speakItems, withOffice } from "./farm-office";
 import { makeQuests } from "./farm-quests";
 
 const DAY = "2026-12-20";
@@ -70,12 +70,60 @@ describe("the office's tasks", () => {
     expect(back.office).toEqual(f.office);
     expect(back.officeKnown).toEqual(f.officeKnown);
     const bad = parseFarm(JSON.stringify({ ...f, office: { day: DAY, picks: ["nope", f.office!.picks[1]], done: { nope: "first", [f.office!.picks[1]]: "weird" } }, officeKnown: ["nope"] }));
-    expect(bad.office).toEqual({ day: DAY, picks: [f.office!.picks[1]], done: {} });
+    expect(bad.office).toEqual({ day: DAY, picks: [f.office!.picks[1]], done: {}, heard: {}, spoke: [] });
     expect(bad.officeKnown).toEqual([]);
   });
 
   it("can be one of the day's English tasks", () => {
     const days = Array.from({ length: 40 }, (_, k) => `2027-01-${String((k % 28) + 1).padStart(2, "0")}-${k}`);
     expect(days.some((d) => makeQuests(emptyFarm(), d).list.some((q) => q.kind === "office"))).toBe(true);
+  });
+});
+
+describe("the meeting room", () => {
+  it("gives lines to hear with one real word hidden, four distinct words to pick, the answer among them", () => {
+    for (const day of [DAY, "2026-12-21", "2027-03-02"]) {
+      const items = listenItems(day);
+      expect(items).toHaveLength(MEETING.listen);
+      expect(listenItems(day)).toEqual(items);
+      for (const x of items) {
+        expect(x.answer.length).toBeGreaterThanOrEqual(4);
+        expect(x.words[x.blank].toLowerCase()).toContain(x.answer);
+        expect(x.options).toHaveLength(4);
+        expect(new Set(x.options).size).toBe(4);
+        expect(x.options).toContain(x.answer);
+      }
+    }
+  });
+
+  it("gives short replies to say", () => {
+    const items = speakItems(DAY);
+    expect(items).toHaveLength(MEETING.speak);
+    for (const x of items) expect(x.line.en.split(/\s+/).length).toBeLessThanOrEqual(12);
+  });
+
+  it("pays once for each line heard (more the first time) and each reply said (less when not heard by the browser)", () => {
+    const f = withOffice(emptyFarm(), DAY);
+    const [a, b] = listenItems(DAY);
+    const one = answerListen(f, DAY, a.key, true)!;
+    expect(one.coins).toBe(MEETING.pay.listenFirst.coins);
+    expect(answerListen(one.farm, DAY, a.key, true)).toBeNull();
+    expect(answerListen(one.farm, DAY, b.key, false)!.coins).toBe(MEETING.pay.listenLater.coins);
+    expect(answerListen(f, DAY, "nope:msg", true)).toBeNull();
+    const [s] = speakItems(DAY);
+    const said = answerSpeak(one.farm, DAY, s.key, false)!;
+    expect(said.coins).toBe(MEETING.pay.speak.coins);
+    expect(answerSpeak(said.farm, DAY, s.key, false)).toBeNull();
+    expect(answerSpeak(one.farm, DAY, s.key, true)!.coins).toBe(MEETING.pay.speakSelf.coins);
+    expect(meetingLeft(said.farm, DAY)).toBe(MEETING.listen + MEETING.speak - 2);
+    // kept when saved
+    const back = parseFarm(JSON.stringify(said.farm));
+    expect(back.office?.heard).toEqual({ [a.key]: "first" });
+    expect(back.office?.spoke).toEqual([s.key]);
+  });
+
+  it("reads an office day saved before the meeting room as having done nothing there", () => {
+    const old = { ...emptyFarm(), office: { day: DAY, picks: [], done: {} } };
+    expect(parseFarm(JSON.stringify(old)).office).toEqual({ day: DAY, picks: [], done: {}, heard: {}, spoke: [] });
   });
 });

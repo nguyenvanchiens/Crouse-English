@@ -28,7 +28,7 @@ export function seedOf(day: string): Rng {
 export function makeQuests(f: FarmState, day: string): QuestDay {
   const rng = seedOf(day);
   const hasAnimal = f.pens.some((p) => p.animal);
-  const learn: QuestKind[] = ["water", "talk", "fish", "office"];
+  const learn: QuestKind[] = ["water", "talk", "fish", "office", "meeting"];
   const farmWork: QuestKind[] = hasAnimal ? ["plant", "harvest", "feed"] : ["plant", "harvest"];
   const first = learn[Math.floor(rng() * learn.length)];
   const second = farmWork[Math.floor(rng() * farmWork.length)];

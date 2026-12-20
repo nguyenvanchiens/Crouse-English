@@ -26,7 +26,7 @@ export const POINTS = {
   /** points a day from the coins picked up in the Monster Wood, kept apart so fighting never eats into the rest */
   woodDailyCap: 40,
   /** points a day from the office by the farm (its work messages): English practice, so its own pot */
-  officeDailyCap: 60,
+  officeDailyCap: 100,
   /** the farm's and the wood's caps are this many times higher on a day the study goal is met: play follows study */
   studyBoost: 2,
   /** first placement test */
