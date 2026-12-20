@@ -96,7 +96,7 @@ export interface Milestone {
   goal: number;
   /** coins, or a streak freeze (coins instead when the learner holds the most freezes) */
   reward: { coins: number; freeze?: boolean };
-  value: (log: PracticeLog) => number;
+  value: (log: PracticeLog, f: FarmState) => number;
 }
 
 export const MILESTONES: Milestone[] = [
@@ -107,6 +107,7 @@ export const MILESTONES: Milestone[] = [
   { id: "work", en: "Office pro", vi: "30 câu giao tiếp", emoji: "💼", goal: 30, reward: { coins: 50 }, value: (l) => l.total.work[0] },
   { id: "busy", en: "Busy day", vi: "30 câu đúng một ngày", emoji: "☀️", goal: 30, reward: { coins: 40 }, value: (l) => Math.max(0, ...Object.values(l.days).map((d) => rights(d.tally))) },
   { id: "week", en: "Seven days", vi: "7 ngày có học", emoji: "🧊", goal: 7, reward: { coins: 50, freeze: true }, value: (l) => l.active },
+  { id: "weeds", en: "Green thumb", vi: "Nhổ 20 cỏ từ vựng", emoji: "🌿", goal: 20, reward: { coins: 40 }, value: (_, f) => f.weeds?.pulled ?? 0 },
   { id: "century", en: "Three hundred", vi: "300 câu đúng", emoji: "🏆", goal: 300, reward: { coins: 150 }, value: (l) => rights(l.total) },
 ];
 
@@ -114,7 +115,7 @@ export const milestoneById = (id: string) => MILESTONES.find((m) => m.id === id)
 
 export function milestones(f: FarmState) {
   return MILESTONES.map((m) => {
-    const value = Math.min(m.goal, m.value(f.log));
+    const value = Math.min(m.goal, m.value(f.log, f));
     return { m, value, done: value >= m.goal, got: f.log.got.includes(m.id) };
   });
 }

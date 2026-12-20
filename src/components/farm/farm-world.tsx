@@ -24,6 +24,7 @@ import {
   GARDEN_LOT,
   WOODPILE,
   liveDebris,
+  weedSpots,
   BARN,
   BARN_DOOR_OUT,
   BASKET,
@@ -1836,6 +1837,16 @@ export function FarmWorld({
         const shake = since < 260 || chopping ? Math.round(Math.sin(t / 22) * 1.5) : 0;
         const look = debrisLook(debrisKind(d, clock), d.spot + 1, land, sheet?.garden ?? null);
         items.push({ y: at.y, draw: () => putScenic(ctx, look, at.x + shake, at.y) });
+      }
+      // ---- the word weeds: a word got wrong, back to be remembered, swaying a little so the eye finds it
+      for (const ww of weedSpots(f, clock)) {
+        const at = DEBRIS_SPOTS[ww.spot];
+        if (at.x < cam.x - 30 || at.x > cam.x + viewW + 30 || at.y < cam.y - 4 || at.y > cam.y + viewH + 50) continue;
+        const kinds = sheet?.garden.words;
+        const seed = [...ww.word].reduce((h, c) => h + c.charCodeAt(0), 0);
+        const sway = Math.round(Math.sin(t / 420 + ww.spot) * 0.6);
+        const look = kinds?.length ? { img: kinds[seed % kinds.length].img, w: kinds[seed % kinds.length].w, h: kinds[seed % kinds.length].h, ax: kinds[seed % kinds.length].ax, ay: kinds[seed % kinds.length].ay, shadow: 0 } : debrisLook("weed", seed, land, null);
+        items.push({ y: at.y, draw: () => putScenic(ctx, look, at.x + sway, at.y) });
       }
       // the garden's logs and stones, stacked by the gardener's shed
       const logs = f.barn.log ?? 0;

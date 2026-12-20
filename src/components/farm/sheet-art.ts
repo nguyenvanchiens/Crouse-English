@@ -8,6 +8,7 @@ import type { Look } from "@/lib/farm";
 import { LAND, SHEETS } from "./farm-sheets";
 import { POND_SHEETS } from "./pond-sheets";
 import { GARDEN_SHEET } from "./garden-sheets";
+import { WORD_WEED_SHEET } from "./word-weed-sheet";
 import { SIGN_SHEET } from "./sign-sheet";
 import { PET_SHEET } from "./pet-sheet";
 import { PEOPLE_SHEET } from "./people-sheet";
@@ -16,7 +17,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -80,7 +81,7 @@ export interface SheetArt {
    * the garden: its pieces (the weeds, a dandelion gone to seed, a thistle, the fallen branch, the sapling, the
    * stump) standing on their foot's middle, the woodpile in three sizes, and the gardener's cottage
    */
-  garden: { pieces: Record<keyof typeof GARDEN_SHEET.pieces, LandSprite>; house: HTMLImageElement };
+  garden: { pieces: Record<keyof typeof GARDEN_SHEET.pieces, LandSprite>; house: HTMLImageElement; words: LandSprite[] };
   /** a signpost's board in pieces (its ends and a stretch of its middle, with the planks' seam and without) and a post */
   sign: Record<keyof typeof SIGN_SHEET.pieces, HTMLCanvasElement>;
   /** each pet's walk (four steps) and its sit, facing right; and the pet shop by the road */
@@ -248,7 +249,12 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
         return [id, { down: row(0).map(half), up: row(1).map(half), left: left.map(half), right: left.map((f) => half(cut(f, 0, 0, f.width, f.height, true))) }];
       }),
     ),
-    garden: { pieces, house: half(img["garden-house"]) },
+    garden: {
+      pieces,
+      house: half(img["garden-house"]),
+      // the word weeds, standing on their foot's middle like the garden's pieces
+      words: WORD_WEED_SHEET.map(([x, y, w, h]) => ({ img: half(cut(img["word-weeds"], x, y, w, h)), w: w / 2, h: h / 2, ax: w / 4, ay: h / 2 - 1 })),
+    },
     sign: Object.fromEntries(Object.entries(SIGN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, half(cut(img.signpost, x, y, w, h))])) as SheetArt["sign"],
   };
 }

@@ -3,6 +3,7 @@
  * World units are pixels of the pixel art (drawn 2× or more); pure functions, so they can be tested.
  */
 import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, SIGNS, TREE_COUNT, VILLAGERS } from "@/content/farm";
+import { dueWeeds } from "./farm-weeds";
 import { debrisKind, landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
 import { builtHouses, nextHouse } from "./farm-village";
 
@@ -27,7 +28,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris" | "petshop" | "pet" | "office";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris" | "petshop" | "pet" | "office" | "weed";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -343,6 +344,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     ...houseLots(f).map((i) => ({ kind: "house" as const, i, rect: HOUSE_LOTS[i], spot: houseDoor(i) })),
     ...ORCHARD_TREES.map((_, i) => treeObject(i)),
     ...liveDebris(f).map((d) => debrisObject(d.spot, debrisKind(d, now) === "tree")),
+    ...weedSpots(f, now).map((w) => weedObject(w.spot)),
   ];
 }
 
@@ -454,6 +456,41 @@ export function debrisObject(spot: number, tree = false): WorldObject {
   const p = DEBRIS_SPOTS[spot];
   const hit = tree ? { x: p.x - 16, y: p.y - 44, w: 32, h: 46 } : { x: p.x - 10, y: p.y - 14, w: 20, h: 16 };
   return { kind: "debris", i: spot, rect: debrisFoot(p.x, p.y), hit, focus: hit, spot: { x: p.x, y: p.y + 7 } };
+}
+
+/* ---- the word weeds: a word got wrong, come back on the farm's own lawns to be remembered */
+
+const hashWord = (w: string) => [...w].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+/** the spots in the farm itself (not the village nor the orchard): where a word weed is seen, near the work */
+const FARM_SPOTS = DEBRIS_SPOTS.map((p, i) => ({ p, i }))
+  .filter(({ p }) => p.x > FX && p.x < FX + FARM_W && p.y > FY && p.y < FY + FARM_H)
+  .map(({ i }) => i);
+
+/**
+ * Where each weed standing now grows: each word on a spot of its own, the same each visit while nothing grows
+ * there, never on the garden's debris, a plot or a pen.
+ */
+export function weedSpots(f: FarmState, now: number): { word: string; spot: number }[] {
+  const taken = new Set(liveDebris(f).map((d) => d.spot));
+  const open = FARM_SPOTS.filter((s) => !taken.has(s) && debrisSpotFree(f, s));
+  const out: { word: string; spot: number }[] = [];
+  for (const word of dueWeeds(f, now)) {
+    if (out.length >= open.length) break;
+    const start = hashWord(word) % open.length;
+    for (let k = 0; k < open.length; k++) {
+      const spot = open[(start + k) % open.length];
+      if (out.some((o) => o.spot === spot)) continue;
+      out.push({ word, spot });
+      break;
+    }
+  }
+  return out;
+}
+/** a word weed: tapped on its leaves, reached from below */
+export function weedObject(spot: number): WorldObject {
+  const p = DEBRIS_SPOTS[spot];
+  const hit = { x: p.x - 12, y: p.y - 26, w: 24, h: 28 };
+  return { kind: "weed", i: spot, rect: debrisFoot(p.x, p.y), hit, focus: hit, spot: { x: p.x, y: p.y + 7 } };
 }
 
 /* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */

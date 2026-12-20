@@ -4,6 +4,7 @@
  * once the learner can afford the action.
  */
 import { emptyLog, parseLog, type PracticeLog } from "./farm-log";
+import { emptyWeeds, parseWeeds, type WeedState } from "./farm-weeds";
 import {
   ANIMALS,
   CROPS,
@@ -141,6 +142,8 @@ export interface FarmState {
   officeKnown: string[];
   /** what was practised in English on the farm (lib/farm-log.ts) */
   log: PracticeLog;
+  /** the words got wrong, coming back as weeds to pull by remembering them */
+  weeds: WeedState;
 }
 
 /**
@@ -217,6 +220,7 @@ export function emptyFarm(): FarmState {
     office: null,
     officeKnown: [],
     log: emptyLog(),
+    weeds: emptyWeeds(),
   };
 }
 
@@ -778,6 +782,7 @@ export function parseFarm(raw: string | null): FarmState {
     ...parsePets(v.pets, v.petOut),
     office: parseOffice(v.office),
     log: parseLog(v.log),
+    weeds: parseWeeds(v.weeds),
     officeKnown: Array.isArray(v.officeKnown) ? [...new Set(v.officeKnown.filter((x): x is string => typeof x === "string" && !!officeTask(x)))] : [],
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };

@@ -111,6 +111,17 @@ export function StatsPanel({ farm, state, today, onClaim }: { farm: FarmState; s
         </ul>
       </section>
 
+      <section aria-labelledby="stats-weeds" className="rounded-2xl border-2 border-ink bg-card p-3">
+        <h3 id="stats-weeds" className="font-bold">
+          🌿 <span lang="en">Word weeds</span> <span className="text-sm font-semibold text-ink-soft">· Cỏ từ vựng</span>
+        </h3>
+        <p className="mt-1 text-sm">
+          <strong className="tabular-nums">{Object.keys(farm.weeds.cards).length}</strong> từ đang chờ ôn ·{" "}
+          <strong className="tabular-nums">{farm.weeds.pulled}</strong> lần nhổ · <strong className="tabular-nums">{farm.weeds.known}</strong> từ đã thuộc hẳn
+        </p>
+        <p className="mt-0.5 text-xs text-ink-soft">Từ trả lời sai sẽ mọc lại thành cỏ sau vài giờ, rồi thưa dần: 1, 3, 7, 16 ngày.</p>
+      </section>
+
       <section aria-labelledby="stats-week">
         <h3 id="stats-week" className="font-bold">
           <span lang="en">This week</span> <span className="text-sm font-semibold text-ink-soft">· Câu đúng 7 ngày qua</span>

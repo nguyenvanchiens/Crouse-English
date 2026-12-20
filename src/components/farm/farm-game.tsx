@@ -114,7 +114,7 @@ import { useStudyTimer } from "@/lib/use-study-timer";
 import { CAST_MS, FIGHT_MS, HOOK_MS, REEL_MS, fishSize, planCast, type FishTrip } from "@/lib/farm-fishing";
 import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@/lib/farm-sfx";
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
-import { DEBRIS_SPOTS, ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, type Target } from "@/lib/farm-world";
+import { DEBRIS_SPOTS, ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, weedSpots, type Target } from "@/lib/farm-world";
 import { growGarden } from "@/lib/farm-garden";
 import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
@@ -136,6 +136,8 @@ import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } 
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
 import { PetShopPanel, PetTalkPanel, TimeBar, TimeQuiz } from "./pet-shop";
+import { WeedPanel } from "./farm-weeds-panel";
+import { WEEDS, dueWeeds, missWord, pullWeed } from "@/lib/farm-weeds";
 import { OfficePanel } from "./farm-office";
 import { answerListen, answerOffice, answerSpeak, listenItems, meetingLeft, officeLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
@@ -163,6 +165,7 @@ type Dialog =
   | { kind: "office" }
   | { kind: "pet"; i: number }
   | { kind: "pen"; i: number }
+  | { kind: "weed"; word: string; spot: number; box: number }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -172,7 +175,7 @@ const LOOK_PARTS: [keyof Look, string][] = [
 ];
 /** the dialogs where the learner works in English: their time counts towards the day's study goal */
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet", "pen"]);
+const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet", "pen", "weed"]);
 type ShopTab = "sell" | "animals" | "land" | "decor";
 interface Quiz { word: QuizWord; options: string[]; picked: string | null }
 
@@ -283,6 +286,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   // quiz words of the learner's level: the placement result, else A1
   const quizLevel: Level = ready && state.placement && LEVELS.includes(state.placement.startLevel) ? state.placement.startLevel : "A1";
   const pool = useMemo(() => words[quizLevel] ?? words.A1 ?? [], [words, quizLevel]);
+  // every word with its meaning, whatever its level: a word got wrong comes back as a weed only when its meaning is known
+  const meanings = useMemo(() => new Map(Object.values(words).flatMap((list) => (list ?? []).map((q) => [q.w.trim().toLowerCase(), q] as const))), [words]);
 
   const toast = useCallback((text: string) => {
     const id = clock() + rand();
@@ -440,7 +445,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
   /** an answer given in English: counted in the day's practice, and a right one keeps the streak of study days */
   const practice = (skill: Skill, right: boolean, word?: string) => {
-    updateFarm((f) => practiced(f, skill, right, todayKey(), word));
+    // a word got wrong comes back later as a weed on the farm, to be remembered
+    const miss = !right && word && meanings.has(word.trim().toLowerCase());
+    updateFarm((f) => {
+      const g = practiced(f, skill, right, todayKey(), word);
+      return miss ? missWord(g, word, clock()) : g;
+    });
     if (right) progress.practice();
   };
 
@@ -505,6 +515,19 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     speak(info.done.en);
     const news = learn([`garden:${r.kind}`]);
     if (news) window.setTimeout(() => toast(news), 600);
+  };
+
+  /** a word weed answered: remembered, it is pulled for a few coins and XP; forgotten, it grows back in a few hours */
+  const weedAnswer = (word: string, spot: number, right: boolean) => {
+    const r = pullWeed(farm, word, right, clock());
+    if (r.farm === farm) return;
+    updateFarm((f) => practiced(pullWeed(f, word, right, clock()).farm, "words", right, todayKey(), word));
+    if (right) progress.practice();
+    if (!right) return play("wrong");
+    const paid = progress.gameEarn(WEEDS.coins);
+    fx({ kind: "chop", at: { kind: "weed", i: spot }, amount: paid || undefined, icon: paid ? "coin" : undefined, xp: WEEDS.xp }, "chop");
+    play("right");
+    speak(word);
   };
 
   const sow = (i: number, cropId: string) => {
@@ -888,6 +911,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     for (const { p, i } of lowPens) petWarned.current.add(`pen:${i}:${p.until}`);
     if (lowPens.length === 1) low.push(`${animalById(lowPens[0].p.animal!)?.emoji ?? ""} ${animalById(lowPens[0].p.animal!)?.en ?? ""}`);
     else if (lowPens.length) low.push(`${lowPens.length} vật nuôi`);
+    // the weeds come up: said once a visit, when there are some
+    const weeds = dueWeeds(farm, now).length;
+    if (weeds && !petWarned.current.has("weeds")) {
+      petWarned.current.add("weeds");
+      left.push(`🌿 ${weeds} cỏ từ vựng mọc lên: những từ bạn từng trả lời sai. Bấm vào cỏ, nhớ đúng nghĩa để nhổ (+${WEEDS.coins} xu).`);
+    }
     const lines = [left.join(" "), low.length ? `⏳ ${low.join(", ")} còn dưới ${PET_TIME.warn / 3600_000} giờ: bấm vào và trả lời tiếng Anh, mỗi câu đúng +${PET_TIME.add / 60_000} phút.` : ""].filter(Boolean);
     lines.forEach((line, k) => window.setTimeout(() => toast(line), 1500 + k * 400));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- on the clock, not on every change of the farm
@@ -1088,6 +1117,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     else if (t.kind === "tree") tapTree(t.i);
     else if (t.kind === "debris") tapDebris(t.i);
+    else if (t.kind === "weed") {
+      const w = weedSpots(farm, clock()).find((x) => x.spot === t.i);
+      if (w && meanings.has(w.word)) setDialog({ kind: "weed", word: w.word, spot: t.i, box: farm.weeds.cards[w.word]?.box ?? 0 });
+    }
     else if (t.kind === "petshop") setDialog({ kind: "petshop" });
     else if (t.kind === "office") {
       change((f) => withOffice(f, todayKey()));
@@ -1178,6 +1211,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       if (stage === "locked") return { title: `${name}: fruit from level ${fruit.unlock} · từ cấp ${fruit.unlock}`, action: null };
       if (stage === "growing") return { title: `${name}: still green · ⏳ ${timeLeft(farm.trees[t.i] - at)}`, action: null };
       return { title: `${name}: ripe!`, action: `Pick ${fruit.yield} · Hái quả` };
+    }
+    if (t.kind === "weed") {
+      const w = weedSpots(farm, at).find((x) => x.spot === t.i);
+      return w ? { title: `🌿 Word weed · Cỏ từ vựng: "${w.word}"`, action: "Remember · Nhớ nghĩa" } : { title: "All clear · Đã dọn sạch", action: null };
     }
     if (t.kind === "debris") {
       const d = debrisOn(farm, t.i);
@@ -1572,6 +1609,20 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* an animal for an empty pen */}
+      <Modal open={dialog?.kind === "weed"} onClose={() => setDialog(null)} title="🌿 Word weed · Cỏ từ vựng">
+        {dialog?.kind === "weed" && meanings.get(dialog.word) && (
+          <WeedPanel
+            key={dialog.word}
+            word={meanings.get(dialog.word)!.w}
+            meaning={meanings.get(dialog.word)!.m}
+            box={dialog.box}
+            pool={pool.length >= 4 ? pool : [...meanings.values()]}
+            rand={rand}
+            onAnswer={(right) => weedAnswer(dialog.word, dialog.spot, right)}
+            onClose={() => setDialog(null)}
+          />
+        )}
+      </Modal>
       <Modal
         open={dialog?.kind === "pen" && !!farm.pens[dialog.i]?.animal}
         onClose={() => setDialog(null)}
