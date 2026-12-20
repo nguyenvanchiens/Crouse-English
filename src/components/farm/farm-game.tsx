@@ -1891,9 +1891,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
       <Modal open={dialog?.kind === "casino"} onClose={() => setDialog(null)} title="🎰 Build a casino · Xây casino">
         <div className="space-y-4">
-          <p className="text-ink-soft">Một nhà, năm bàn: vòng quay, bài cao thấp, máy xèng, xúc xắc, xì dách. Nhà cái đọc kết quả bằng tiếng Anh.</p>
+          <p className="text-ink-soft">Một nhà, sáu bàn: vòng quay, bài cao thấp, máy xèng, xúc xắc, xì dách, đoán bi. Nhà cái đọc kết quả bằng tiếng Anh.</p>
           <p className="rounded-2xl border-2 border-ink bg-[#7a1d22] p-3 text-center text-3xl" aria-hidden>
-            🎡 🃏 🎰 🎲 ♠️
+            🎡 🃏 🎰 🎲 ♠️ 🥤
           </p>
           <p className="rounded-xl border-2 border-ink bg-card px-4 py-2 text-sm">
             ⚠️ Thắng thua không giới hạn: hết xu thì phải học để có xu.

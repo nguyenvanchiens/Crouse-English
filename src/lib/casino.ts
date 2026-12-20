@@ -2,7 +2,7 @@
  * The casino's tables, worked out: what a bet pays, the dealer's English call for each result, and the lucky
  * phrase before a round. Pure: the dice come in as `rand`, so the tables can be tested.
  */
-import { BLACKJACK, CASINO_PHRASES, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO_PHRASES, CUP_PLACES, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
 
 type Rand = () => number;
 const pick = (rand: Rand, n: number) => Math.min(n - 1, Math.floor(rand() * n));
@@ -104,6 +104,22 @@ export function diceCall(d: readonly [number, number]): string {
   const head = numberWord(d[0]);
   return `${head[0].toUpperCase()}${head.slice(1)} and ${numberWord(d[1])}: ${DICE_NAMES[sum] ?? numberWord(sum)}!`;
 }
+
+/* ---- cups and ball */
+
+/** the swaps of a round: two of the three places each time */
+export function cupsShuffle(rand: Rand, n: number): [number, number][] {
+  const pairs: [number, number][] = [
+    [0, 1],
+    [1, 2],
+    [0, 2],
+  ];
+  return Array.from({ length: n }, () => pairs[pick(rand, 3)]);
+}
+/** where a place is, and the dealer's call when the cup there is lifted */
+export const cupPlace = (place: number) => CUP_PLACES[place] ?? CUP_PLACES[1];
+export const cupsCall = (won: boolean, place: number) =>
+  won ? `It's under the ${cupPlace(place).en} cup. You win!` : `Not there! It was under the ${cupPlace(place).en} cup.`;
 
 /* ---- blackjack, played as xì dách */
 

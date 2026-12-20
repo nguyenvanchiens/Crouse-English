@@ -8,7 +8,10 @@
  * flooded away from the picture's edge, so the reds and pinks inside stay);
  * casino-room.webp: the room inside, wide and roomy, with its four tables drawn in, 320 × 213 map pixels at two pixels each (the
  * generator's mark painted out);
- * casino-blackjack.png: the half-moon blackjack table set in the middle of that room, at two pixels each too.
+ * casino-blackjack.png: the half-moon blackjack table set in the middle of that room, at two pixels each too;
+ * casino-cups.png: the round table of the three cups, beside it;
+ * casino-cup.png, casino-ball.png: the cup and the ball played with at that table, at their own pixel size (drawn
+ * bigger, their pixels kept square).
  */
 import sharp from "sharp";
 import { blobs, outline, quantize, report, save, shrink } from "./sprite-kit.mjs";
@@ -60,6 +63,30 @@ async function keyed(file) {
   const s = outline(quantize(await shrink(img, b, W, (b.h * W) / b.w), 40));
   await save(s, `${OUT}/casino-blackjack.png`);
   console.log("casino-blackjack", s.w, s.h);
+}
+
+// the cups table: 36 map pixels across, its two stools in front
+{
+  const img = await keyed(`${SRC}/casino-cups-raw-1.webp`);
+  const b = blobs(img, 30, 5000).sort((p, q) => q.w * q.h - p.w * p.h)[0];
+  report("casino-cups", [[b]]);
+  const W = 72;
+  const s = outline(quantize(await shrink(img, b, W, (b.h * W) / b.w), 40));
+  await save(s, `${OUT}/casino-cups.png`);
+  console.log("casino-cups", s.w, s.h);
+}
+
+// the cup and the ball: the two biggest things in the picture, the cup the wider (the generator's mark is smaller)
+{
+  const img = await keyed(`${SRC}/casino-cup-raw-1.webp`);
+  const [a, b] = blobs(img, 30, 5000).sort((p, q) => q.w * q.h - p.w * p.h);
+  const [cup, ball] = a.w >= b.w ? [a, b] : [b, a];
+  report("casino-cup", [[cup, ball]]);
+  const c = quantize(await shrink(img, cup, 44, (cup.h * 44) / cup.w), 24);
+  await save(c, `${OUT}/casino-cup.png`);
+  const r = quantize(await shrink(img, ball, 16, (ball.h * 16) / ball.w), 12);
+  await save(r, `${OUT}/casino-ball.png`);
+  console.log("casino-cup", c.w, c.h, "casino-ball", r.w, r.h);
 }
 
 // the room: the mark in the bottom right (pale, grey pixels over the palm's pot) filled in from round it

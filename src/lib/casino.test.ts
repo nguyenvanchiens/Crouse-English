@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CASINO_PHRASES, DICE_PAYS, SLOT_SYMBOLS } from "@/content/casino";
+import { CASINO_PHRASES, CUPS, DICE_PAYS, SLOT_SYMBOLS } from "@/content/casino";
 import {
   cardName,
   casinoLucky,
@@ -11,6 +11,8 @@ import {
   numberWord,
   payOfBets,
   blackjackEnd,
+  cupsCall,
+  cupsShuffle,
   canStand,
   dealerDraws,
   drawCard,
@@ -164,6 +166,22 @@ describe("casino tables", () => {
     }
     expect(back / N).toBeGreaterThan(0.85);
     expect(back / N).toBeLessThan(1);
+  });
+
+  it("swaps two of the three cups each time, and a blind guess loses in the long run", () => {
+    const rand = seeded(5);
+    const swaps = cupsShuffle(rand, 300);
+    expect(swaps).toHaveLength(300);
+    for (const [a, b] of swaps) {
+      expect(a).not.toBe(b);
+      expect([0, 1, 2]).toContain(a);
+      expect([0, 1, 2]).toContain(b);
+    }
+    // all three kinds of swap come up
+    expect(new Set(swaps.map((s) => s.join()))).toHaveProperty("size", 3);
+    expect(CUPS.pays / 3).toBeLessThan(1);
+    expect(cupsCall(true, 0)).toBe("It's under the left cup. You win!");
+    expect(cupsCall(false, 2)).toBe("Not there! It was under the right cup.");
   });
 
   it("asks a lucky phrase with its meaning among three", () => {

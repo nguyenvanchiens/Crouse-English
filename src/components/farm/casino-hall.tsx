@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import { Check, DoorOpen, X } from "lucide-react";
-import { BLACKJACK, CASINO, CASINO_GAMES, DICE_PAYS, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO, CASINO_GAMES, CUPS, DICE_PAYS, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
 import type { Look } from "@/lib/farm";
 import {
   blackjackEnd,
@@ -12,6 +12,9 @@ import {
   cardName,
   casinoLucky,
   colourOf,
+  cupPlace,
+  cupsCall,
+  cupsShuffle,
   dealerDraws,
   diceCall,
   diceReturn,
@@ -408,6 +411,7 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
             {g.id === "slots" && <Slots {...props} />}
             {g.id === "dice" && <Dice {...props} />}
             {g.id === "blackjack" && <Blackjack {...props} />}
+            {g.id === "cups" && <Cups {...props} />}
           </div>
         </div>
       </div>
@@ -1226,6 +1230,160 @@ function Blackjack({ busy, setBusy, canPlay, total, place, settle, say, seat }: 
           ♠️ <span lang="en">Deal</span> · Chia bài · {total} xu
         </PlayButton>
       )}
+    </>
+  );
+}
+
+/* ---- cups and ball: the ball shown under a cup, the cups swapped faster and faster, one of them picked */
+
+const CUP_X = [17, 50, 83];
+/** the wooden cup, drawn: its pixels kept square, two and a half times its size on a bigger screen */
+const CupShape = () => <span aria-hidden className="block h-[5.75rem] w-[5.5rem] bg-[url(/farm/casino-cup.png)] bg-contain bg-no-repeat drop-shadow-[0_3px_0_rgba(0,0,0,0.45)] [image-rendering:pixelated] sm:h-[8.6rem] sm:w-[8.2rem]" />;
+
+function Cups({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameProps) {
+  /** the place each cup stands in, and how long its move there takes */
+  const [at, setAt] = useState([0, 1, 2]);
+  const [dur, setDur] = useState(0);
+  const [ball, setBall] = useState(1);
+  const [up, setUp] = useState<number[]>([]);
+  const [phase, setPhase] = useState<"idle" | "show" | "shuffle" | "pick" | "reveal">("idle");
+  const [picked, setPicked] = useState<number | null>(null);
+  const [won, setWon] = useState<boolean | null>(null);
+  const cups = useRef<(HTMLDivElement | null)[]>([]);
+  const atNow = useRef([0, 1, 2]);
+  const staked = useRef(0);
+  const later = useTimers();
+  const anim = moving();
+
+  /** one cup arcs over, the other ducks under, as hands move them */
+  const arc = (c: number, lift: number, d: number) =>
+    cups.current[c]?.animate(
+      [
+        { transform: "translate(-50%, 0) scale(1)" },
+        { transform: `translate(-50%, ${lift}px) scale(${lift < 0 ? 1.06 : 0.95})` },
+        { transform: "translate(-50%, 0) scale(1)" },
+      ],
+      { duration: d, easing: "ease-in-out" },
+    );
+  const swap = (p: number, q: number, d: number) => {
+    const a = atNow.current;
+    const c1 = a.indexOf(p);
+    const c2 = a.indexOf(q);
+    const next = [...a];
+    next[c1] = q;
+    next[c2] = p;
+    atNow.current = next;
+    setDur(d);
+    setAt(next);
+    if (d) {
+      arc(c1, -28, d);
+      arc(c2, 12, d);
+    }
+  };
+  const deal = () => {
+    if (!place()) return;
+    staked.current = total;
+    const b = Math.min(2, Math.floor(rand() * 3));
+    setBall(b);
+    setPicked(null);
+    setWon(null);
+    setBusy(true);
+    setPhase("show");
+    setUp([b]);
+    say("Keep your eye on the ball!");
+    speak("Keep your eye on the ball!");
+    let t = anim ? 1300 : 30;
+    later(() => setUp([]), t);
+    t += anim ? 450 : 10;
+    later(() => setPhase("shuffle"), t);
+    const swaps = cupsShuffle(rand, CUPS.swaps);
+    swaps.forEach(([p, q], k) => {
+      const d = anim ? Math.round(CUPS.slow - ((CUPS.slow - CUPS.fast) * k) / (swaps.length - 1)) : 0;
+      later(() => swap(p, q, d), t);
+      t += d + (anim ? 40 : 1);
+    });
+    later(() => {
+      setPhase("pick");
+      say("Which cup is the ball under?");
+      speak("Which cup is the ball under?");
+    }, t + 120);
+  };
+  const choose = (c: number) => {
+    if (phase !== "pick") return;
+    const right = c === ball;
+    setPicked(c);
+    setPhase("reveal");
+    setUp([c]);
+    play("pop");
+    if (!right) later(() => setUp([c, ball]), anim ? 650 : 10);
+    later(() => {
+      setWon(right);
+      setPhase("idle");
+      setBusy(false);
+      const where = atNow.current[ball];
+      settle(cupsCall(right, where), [{ stake: staked.current, returns: right ? CUPS.pays : 0 }], right ? "Đúng cốc có bi!" : `Bi ở cốc ${cupPlace(where).vi}`);
+    }, anim ? 1250 : 20);
+  };
+
+  const picking = phase === "pick";
+  return (
+    <>
+      <Felt>
+        <div className="relative mx-auto h-48 w-full max-w-3xl sm:h-[17rem]">
+          {[0, 1, 2].map((c) => {
+            const lifted = up.includes(c);
+            return (
+              <div
+                key={c}
+                ref={(el) => {
+                  cups.current[c] = el;
+                }}
+                className="absolute bottom-4 flex flex-col items-center"
+                style={{ left: `${CUP_X[at[c]]}%`, transform: "translate(-50%, 0)", transition: dur ? `left ${dur}ms ease-in-out` : "none", zIndex: picked === c ? 2 : 1 }}
+              >
+                {/* the ball lies under its cup, seen when the cup is lifted */}
+                {c === ball && <span className="absolute bottom-1 size-8 bg-[url(/farm/casino-ball.png)] bg-contain bg-no-repeat [image-rendering:pixelated] sm:size-12" aria-hidden />}
+                <button
+                  type="button"
+                  disabled={!picking}
+                  onClick={() => choose(c)}
+                  aria-label={`Cốc ${cupPlace(at[c]).vi}`}
+                  className={`relative block transition-transform duration-300 ease-out ${lifted ? "-translate-y-16 sm:-translate-y-28" : picking ? "enabled:hover:-translate-y-2" : ""} ${picking ? "cursor-pointer" : "cursor-default"}`}
+                >
+                  <CupShape />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        <p className="min-h-8 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
+          {won === true ? (
+            <span className="font-display text-base font-extrabold">✓ Đúng cốc!</span>
+          ) : won === false ? (
+            <span className="font-display text-base font-extrabold">✗ Trượt rồi</span>
+          ) : (
+            <>
+              <span lang="en">Keep your eye on the ball</span> · nhìn theo viên bi · đúng ăn ×{String(CUPS.pays).replace(".", ",")}
+            </>
+          )}
+        </p>
+      </Felt>
+      {seat}
+      <PlayButton disabled={busy || !canPlay} onClick={deal}>
+        {picking ? (
+          <>
+            👆 <span lang="en">Pick a cup</span> · Chọn một cốc
+          </>
+        ) : busy ? (
+          <>
+            👀 <span lang="en">Watch the ball</span> · Nhìn bi
+          </>
+        ) : (
+          <>
+            🥤 <span lang="en">Play</span> · Chơi · {total} xu
+          </>
+        )}
+      </PlayButton>
     </>
   );
 }

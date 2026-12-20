@@ -57,6 +57,7 @@ import {
   CASINO_DOOR_OUT,
   CASINO_TABLES,
   BLACKJACK_TABLE,
+  CUPS_TABLE,
   CASINO_VIEW,
   atCasinoDoor,
   casinoObjects,
@@ -1474,6 +1475,8 @@ export function FarmWorld({
         const bj = sheetArt()?.casinoBlackjack;
         if (room) ctx.drawImage(room, 0, 0, CASINO_ROOM.w, CASINO_ROOM.h);
         if (room && bj) ctx.drawImage(bj, BLACKJACK_TABLE.x, BLACKJACK_TABLE.y, BLACKJACK_TABLE.w, BLACKJACK_TABLE.h);
+        const cups = sheetArt()?.casinoCups;
+        if (room && cups) ctx.drawImage(cups, CUPS_TABLE.x, CUPS_TABLE.y, CUPS_TABLE.w, CUPS_TABLE.h);
         if (!room) {
           ctx.fillStyle = "#7a1d22";
           ctx.fillRect(0, 0, CASINO_ROOM.w, CASINO_ROOM.h);

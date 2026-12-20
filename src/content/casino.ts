@@ -1,12 +1,12 @@
 /**
- * The casino by the road, past the race track: one house, five tables inside (roulette, higher or lower, slots,
- * dice and blackjack), more to come as tables, not houses. The coins are the learning points, played freely: no
+ * The casino by the road, past the race track: one house, six tables inside (roulette, higher or lower, slots,
+ * dice, blackjack and the cups and ball), more to come as tables, not houses. The coins are the learning points, played freely: no
  * table limit and no cap on winning or losing, so a learner who loses them all has to study to earn more (and the
  * house keeps a small share of every game, so in the long run it does not pay more than it takes). Every table
  * speaks English (the dealer calls numbers, cards, dice) and a lucky phrase before a round (a gambling idiom that is also work English) pays a little more when right.
  */
 
-export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack";
+export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack" | "cups";
 
 export interface CasinoGame {
   id: GameId;
@@ -24,6 +24,7 @@ export const CASINO_GAMES: CasinoGame[] = [
   { id: "slots", emoji: "🎰", en: "Slots", vi: "Máy xèng", how: "Kéo cần: ba hình giống nhau là trúng, hai quả anh đào cũng ăn." },
   { id: "dice", emoji: "🎲", en: "Dice", vi: "Xúc xắc", how: "Hai viên xúc xắc: tổng trên 7 (Over) hay dưới 7 (Under) ăn ×2,3, đúng 7 ăn ×5,5." },
   { id: "blackjack", emoji: "♠️", en: "Blackjack", vi: "Xì dách", how: "Rút bài gần 21 hơn nhà cái, quá 21 là quắc. Đủ 16 mới được dằn." },
+  { id: "cups", emoji: "🥤", en: "Cups and Ball", vi: "Đoán bi", how: "Nhìn theo viên bi khi nhà cái đảo ba cái cốc, rồi chọn cốc có bi. Đúng ăn ×2,5." },
 ];
 
 export const CASINO = {
@@ -54,6 +55,23 @@ export const SUITS = [
 export const HILO_PAYS = 0.95;
 /** a run of right guesses stops here (the table pays out) */
 export const HILO_MAX_STEPS = 8;
+
+/* ---- cups and ball: the ball under one of three cups, the cups swapped faster and faster */
+
+export const CUPS = {
+  /** what a right guess returns, in stakes: a blind guess is one in three, so the house keeps its share */
+  pays: 2.5,
+  /** swaps in a round, the first this slow and the last this fast (ms) */
+  swaps: 14,
+  slow: 420,
+  fast: 130,
+} as const;
+/** the three places on the felt, as said aloud */
+export const CUP_PLACES = [
+  { en: "left", vi: "bên trái" },
+  { en: "middle", vi: "ở giữa" },
+  { en: "right", vi: "bên phải" },
+] as const;
 
 /* ---- blackjack, played as xì dách: two cards each, closest to 21 without going over */
 
