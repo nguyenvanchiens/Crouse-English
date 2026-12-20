@@ -37,6 +37,7 @@ function HudButton({ icon, label, vi, extra, badge, nudge, onClick, pressed, ico
  */
 export function FarmHud({
   level,
+  title,
   into,
   need,
   coins,
@@ -56,6 +57,8 @@ export function FarmHud({
   onFull,
 }: {
   level: number;
+  /** the farmer's work title at this level */
+  title: { en: string; vi: string };
   into: number;
   need: number;
   coins: number;
@@ -81,11 +84,13 @@ export function FarmHud({
   return (
     <div className="flex items-start justify-between gap-2">
       <div className="pointer-events-auto flex shrink-0 flex-col gap-1.5 sm:flex-row sm:items-center">
-        <div className="flex min-h-10 items-center gap-2 rounded-full border-2 border-ink bg-card py-1 pl-1.5 pr-3 shadow-[0_2px_0_0_var(--color-ink)]" title={need ? `${into}/${need} XP tới cấp sau` : "Cấp cao nhất"}>
+        <div className="flex min-h-10 items-center gap-2 rounded-full border-2 border-ink bg-card py-1 pl-1.5 pr-3 shadow-[0_2px_0_0_var(--color-ink)]" title={`${title.en} · ${title.vi} · ${need ? `${into}/${need} XP tới cấp sau` : "Cấp cao nhất"}`}>
           <span className="grid size-7 place-items-center rounded-full border-2 border-ink bg-grape font-display text-sm font-extrabold text-white">{level}</span>
           <span className="flex flex-col">
             <span className="flex items-center gap-1 text-xs font-bold leading-none">
               <Sparkles className="size-3 text-grape" aria-hidden /> <span lang="en">Level {level}</span>
+              {/* the title too where there is room, read out everywhere */}
+              <span lang="en" className="sr-only lg:not-sr-only lg:whitespace-nowrap lg:font-semibold lg:text-ink-soft">· {title.en}</span>
             </span>
             <span className="mt-1 block h-2 w-16 overflow-hidden rounded-full border border-ink bg-card sm:w-20" role="progressbar" aria-label="Kinh nghiệm nông trại" aria-valuenow={into} aria-valuemin={0} aria-valuemax={need || into}>
               <span className="block h-full bg-grape transition-[width] duration-500" style={{ width: `${pct}%` }} />

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CROPS, FRUITS, GARDEN_HOUSES, HOUSES, LEVEL_XP, ORCHARD_COLS, ORCHARD_HOUSES, STREET_HOUSES, TREE_COUNT, VILLAGERS, VILLAGE_SPARE, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { emptyFarm, harvest, orderableItems, parseFarm, pickTree, placeAnimal, plant, treeStage, type FarmState } from "./farm";
-import { animalToBuy, buildHouse, builtHouses, canWork, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, outOfSeedMoney, setJob, sowable, workKey } from "./farm-village";
+import { animalToBuy, askLate, buildHouse, builtHouses, canAskLate, canWork, dayTime, doWork, houseOffer, isBuilt, jobOf, nextHouse, nextWork, nightOf, onDuty, outOfSeedMoney, setJob, sowable, workKey } from "./farm-village";
 import { HOUSE_LOTS, ORCHARD_TREES, START, findPath, houseBase, houseDoor, moveFeet, solids, worldObjects } from "./farm-world";
 
 const T = 1_000_000;
@@ -258,12 +258,54 @@ describe("a villager's work", () => {
     const at = T + 3 * MIN;
     const r = doWork(f, { kind: "harvest", plot: 0 }, at, 0)!;
     expect(r.farm.barn.wheat).toBe(2);
-    expect(r.xp).toBe(cropById("wheat")!.xp);
+    // the goods, not the farmer's XP
+    expect(r.farm.xp).toBe(f.xp);
+    expect(cropById("wheat")!.xp).toBeGreaterThan(0);
     expect(doWork(r.farm, { kind: "harvest", plot: 0 }, at, 0)).toBeNull();
     const sown = doWork(r.farm, { kind: "plant", plot: 0, crop: "wheat" }, at, 5)!;
     expect(sown.cost).toBe(1);
     expect(sown.farm.plots[0].crop).toBe("wheat");
     expect(canWork(r.farm, { kind: "plant", plot: 0, crop: "wheat" }, at, 0)).toBe(false);
     expect(doWork(sown.farm, { kind: "water", plot: 0 }, at, 5)).toBeNull();
+  });
+});
+
+describe("the villagers' working day", () => {
+  // by the learner's own clock
+  const at = (h: number, m = 0) => new Date(2026, 11, 20, h, m).getTime();
+  const built = () => buildHouse(atLevel(HOUSES[0].unlock), 0);
+
+  it("works from six in the morning to ten at night, and sleeps the rest", () => {
+    expect(dayTime(at(6))).toBe(true);
+    expect(dayTime(at(21, 59))).toBe(true);
+    expect(dayTime(at(22))).toBe(false);
+    expect(dayTime(at(3))).toBe(false);
+    expect(dayTime(at(5, 59))).toBe(false);
+    expect(onDuty(built(), 0, at(12))).toBe(true);
+    expect(onDuty(built(), 0, at(23))).toBe(false);
+  });
+
+  it("counts the small hours with the night before", () => {
+    expect(nightOf(at(23))).toBe("2026-12-20");
+    expect(nightOf(at(2))).toBe("2026-12-19");
+    expect(nightOf(at(7))).toBe("2026-12-20");
+  });
+
+  it("works one more hour at night when asked, once a night", () => {
+    const f = built();
+    expect(canAskLate(f, 0, at(12))).toBe(false);
+    expect(canAskLate(f, 0, at(22, 30))).toBe(true);
+    const late = askLate(f, 0, at(22, 30));
+    expect(onDuty(late, 0, at(23, 29))).toBe(true);
+    expect(onDuty(late, 0, at(23, 31))).toBe(false);
+    expect(canAskLate(late, 0, at(23, 40))).toBe(false);
+    expect(askLate(late, 0, at(23, 40))).toBe(late);
+    // after midnight it is still the same night
+    expect(canAskLate(late, 0, at(1) + 86_400_000)).toBe(false);
+    // the next night it can be asked again, and the farm keeps it through a reload
+    expect(canAskLate(late, 0, at(22, 30) + 86_400_000)).toBe(true);
+    expect(parseFarm(JSON.stringify(late)).late).toEqual(late.late);
+    // a house not built has no villager to ask
+    expect(canAskLate(atLevel(1), 0, at(23))).toBe(false);
   });
 });

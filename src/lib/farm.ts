@@ -148,6 +148,8 @@ export interface FarmState {
   log: PracticeLog;
   /** the words got wrong, coming back as weeds to pull by remembering them */
   weeds: WeedState;
+  /** the villagers asked to work one more hour tonight: the night (its evening's date) and, by house, until when */
+  late?: { night: string; until: Record<string, number> };
 }
 
 /**
@@ -804,6 +806,9 @@ export function parseFarm(raw: string | null): FarmState {
     office: parseOffice(v.office),
     log: parseLog(v.log),
     weeds: parseWeeds(v.weeds),
+    ...(isRecord(v.late) && typeof v.late.night === "string" && isRecord(v.late.until)
+      ? { late: { night: v.late.night, until: Object.fromEntries(Object.entries(v.late.until).filter((e): e is [string, number] => typeof e[1] === "number" && e[1] > 0)) } }
+      : {}),
     officeKnown: Array.isArray(v.officeKnown) ? [...new Set(v.officeKnown.filter((x): x is string => typeof x === "string" && !!officeTask(x)))] : [],
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };

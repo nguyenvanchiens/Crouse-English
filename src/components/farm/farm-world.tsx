@@ -10,7 +10,7 @@ import { canDeliver, debrisKind, growth, nextPenPrice, nextPlotPrice, nextPondPr
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
 import type { Hint } from "@/lib/farm-hint";
-import { builtHouses, isBuilt, jobOf, nextHouse, workKey, type Work } from "@/lib/farm-village";
+import { builtHouses, isBuilt, jobOf, nextHouse, onDuty, workKey, type Work } from "@/lib/farm-village";
 import { NIGHT, darkness, phaseAt, skyWord, weatherAt } from "@/lib/farm-sky";
 import { petOut } from "@/lib/farm-pets";
 import type { TrickMove } from "@/content/pets";
@@ -2036,7 +2036,8 @@ export function FarmWorld({
             icon = iconFor(a && (w.kind === "collect" ? a.gives : a.eats));
           }
         }
-        const resting = job === "rest" && !v.task && !v.way.length;
+        // at home and idle: told to stay there, or gone to bed for the night
+        const resting = (job === "rest" || !onDuty(f, i, clock)) && !v.task && !v.way.length;
         items.push({
           y: v.y,
           draw: () => {

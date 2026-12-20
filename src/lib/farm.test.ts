@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RACE } from "@/content/race";
-import { ITEMS, LEVEL_XP, ORDER_BONUS, ORDER_SLOTS, PEN_PRICES, POND_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
+import { ITEMS, LEVEL_XP, MAX_LEVEL, ORDER_BONUS, titleOf, ORDER_SLOTS, PEN_PRICES, POND_PRICES, PLOT_PRICES, PLOT_ROW, START_PENS, START_PLOTS, cropById, sellPrice } from "@/content/farm";
 import {
   addDecor,
   addPens,
@@ -56,6 +56,21 @@ describe("levels", () => {
     expect(levelOf(LEVEL_XP[1] - 1)).toBe(1);
     expect(levelOf(LEVEL_XP[1])).toBe(2);
     expect(levelOf(999_999)).toBe(LEVEL_XP.length);
+  });
+  it("climbs to level 30, each level past 10 asking 50 XP more than the one before", () => {
+    expect(LEVEL_XP.length).toBe(MAX_LEVEL);
+    expect(MAX_LEVEL).toBe(30);
+    expect(LEVEL_XP.slice(0, 10)).toEqual([0, 20, 60, 130, 230, 370, 560, 800, 1100, 1500]);
+    expect(LEVEL_XP[10]).toBe(1950);
+    expect(LEVEL_XP[29]).toBe(20_000);
+    for (let k = 11; k < 30; k++) expect(LEVEL_XP[k] - LEVEL_XP[k - 1] - (LEVEL_XP[k - 1] - LEVEL_XP[k - 2])).toBe(50);
+    expect(levelOf(LEVEL_XP[29])).toBe(30);
+  });
+  it("names each level with a work title", () => {
+    expect(titleOf(1).en).toBe("Newcomer");
+    expect(titleOf(12).en).toBe("Senior Farmer");
+    expect(titleOf(13).en).toBe("Team Leader");
+    expect(titleOf(30).en).toBe("Farm Tycoon");
   });
   it("gives the XP inside the level, and 0 needed at the top", () => {
     expect(levelProgress(LEVEL_XP[1] + 5)).toEqual({ level: 2, into: 5, need: LEVEL_XP[2] - LEVEL_XP[1] });

@@ -25,7 +25,11 @@ import {
   GARDEN,
   GARDENER_LINES,
   JOB_LINES,
+  LEVEL_TITLES,
+  NIGHT_LINES,
+  NIGHT_WORDS,
   NUMBERS_EN,
+  titleOf,
   PICKER_LINES,
   VILLAGE_SPARE,
   sellPrice,
@@ -118,7 +122,7 @@ import { play, setMuted, startMusic, stopMusic, useSoundOn, type Sound } from "@
 import { NIGHT, darkness, phaseAt, rainWater, skyWord, weatherAt } from "@/lib/farm-sky";
 import { DEBRIS_SPOTS, ORCHARD_TREES, SHELF_ITEMS, penRect, plotRect, weedSpots, type Target } from "@/lib/farm-world";
 import { growGarden } from "@/lib/farm-garden";
-import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
+import { askLate, buildHouse, canAskLate, dayTime, doWork, houseOffer, isBuilt, jobOf, jobsFor, lateUntil, nextHouse, nextWork, onDuty, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance, raceDay } from "@/lib/points";
@@ -135,7 +139,7 @@ import { BattleWorld, type BattleResult } from "../battle/battle-world";
 import { FarmHud } from "./farm-hud";
 import { NotebookPanel, TalkPanel, type Choice, type Talk } from "./farm-talk";
 import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./farm-world";
-import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
+import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, wordsOf, type Duty, type JobOption, type VillagerTalk } from "./farm-village";
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
 import { CasinoHall } from "./casino-hall";
@@ -193,6 +197,8 @@ function unlocksAt(level: number): string[] {
     ...DECOR.filter((d) => d.unlock === level).map((d) => d.vi),
     ...FRUITS.filter((x) => x.unlock === level && x.unlock > 1).map((x) => x.vi),
     ...HOUSES.flatMap((h, i) => (h.unlock === level ? [`${ROW_NAME[h.row]} cho ${VILLAGERS[i].name}`] : [])),
+    // a new title on the ladder of work titles
+    ...LEVEL_TITLES.filter((t) => t.from === level && level > 1).map((t) => `danh hiệu ${t.en} (${t.vi})`),
   ];
 }
 
@@ -770,7 +776,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const orchard = row === "orchard";
     const ripe = Array.from({ length: TREE_COUNT }, (_, k) => treeStage(farm, k, clock())).includes("ready");
     const home = jobOf(farm, i) === "rest";
-    const line = hello
+    const at = clock();
+    // at night a villager at work has gone to bed: asked kindly, they work one more hour
+    const night = !hello && !home && !dayTime(at);
+    const ask = night && canAskLate(farm, i, at);
+    const line = night
+      ? NIGHT_LINES[ask ? "asleep" : lateUntil(farm, i, at) > at ? "late" : "tired"]
+      : hello
       ? who.hello
       : home
         ? pickOne(VILLAGER_ASK.rest)
@@ -780,21 +792,27 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
             ? GARDENER_LINES[farm.debris.length ? "busy" : "wait"]
             : pickOne(VILLAGER_ASK.work);
     // work and home, each said one way or another: the learner reads which is which
-    const options = shuffled(
-      jobsFor(i).map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
+    const options = shuffled<JobOption>(
+      ask
+        ? (["overtime", "night"] as const).map((job) => ({ job, ...pickOne(NIGHT_WORDS[job].say) }))
+        : jobsFor(i).map((job) => ({ job, ...pickOne(JOB_LINES[job].say) })),
       rand,
     );
     setVtalk({ i, line, options, picked: null });
     setDialog({ kind: "villager" });
     speak(line.en);
   };
+  /** where villager i is in their day, now */
+  const dutyOf = (i: number): Duty => (dayTime(now) ? "day" : onDuty(farm, i, now) ? "late" : "asleep");
   const pickJob = (k: number) => {
     if (!vtalk) return;
     const o = vtalk.options[k];
-    change((f) => setJob(f, vtalk.i, o.job));
+    const job = o.job;
+    if (job === "overtime") change((f) => askLate(f, vtalk.i, clock()));
+    else if (job !== "night") change((f) => setJob(f, vtalk.i, job));
     setVtalk({ ...vtalk, picked: k });
     play("right");
-    speak(JOB_LINES[o.job].reply.en);
+    speak(wordsOf(job).reply.en);
   };
   const build = (i: number) => {
     const h = houseOffer(farm, i);
@@ -826,7 +844,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     villageRef.current = {
       plan: (i, taken, at) => {
         const job = jobOf(farm, i);
-        if (!isBuilt(farm, i) || job === "rest") return null;
+        // at home when told, and at night (unless asked for an hour more)
+        if (!isBuilt(farm, i) || job === "rest" || !onDuty(farm, i, clock())) return null;
         const spot = (w: Work) => {
           if (w.kind === "pick") return Math.hypot(ORCHARD_TREES[w.tree].x - at.x, ORCHARD_TREES[w.tree].y - at.y);
           if (w.kind === "clear") return Math.hypot((DEBRIS_SPOTS[w.spot]?.x ?? 0) - at.x, (DEBRIS_SPOTS[w.spot]?.y ?? 0) - at.y);
@@ -846,11 +865,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         if (!r) return;
         if (r.cost && !progress.farmSpend(r.cost)) return;
         change((f) => doWork(f, w, at, Infinity)?.farm ?? f);
-        if (w.kind === "harvest") fx({ kind: "harvest", at: { kind: "plot", i: w.plot }, amount: r.qty, icon: r.item, xp: r.xp });
+        if (w.kind === "harvest") fx({ kind: "harvest", at: { kind: "plot", i: w.plot }, amount: r.qty, icon: r.item });
         else if (w.kind === "plant") fx({ kind: "plant", at: { kind: "plot", i: w.plot } });
-        else if (w.kind === "pick") fx({ kind: "harvest", at: { kind: "tree", i: w.tree }, amount: r.qty, icon: r.item, xp: r.xp });
-        else if (w.kind === "clear") fx({ kind: "chop", at: { kind: "debris", i: w.spot }, amount: r.qty || undefined, icon: r.item, xp: r.xp });
-        else if (w.kind === "collect") fx({ kind: "collect", at: { kind: "pen", i: w.pen }, amount: 1, icon: r.item, xp: r.xp });
+        else if (w.kind === "pick") fx({ kind: "harvest", at: { kind: "tree", i: w.tree }, amount: r.qty, icon: r.item });
+        else if (w.kind === "clear") fx({ kind: "chop", at: { kind: "debris", i: w.spot }, amount: r.qty || undefined, icon: r.item });
+        else if (w.kind === "collect") fx({ kind: "collect", at: { kind: "pen", i: w.pen }, amount: 1, icon: r.item });
         else if (w.kind === "buy") {
           const a = animalById(w.animal)!;
           const name = VILLAGERS[i].name;
@@ -1290,9 +1309,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     if (t.kind === "villager" || (t.kind === "house" && isBuilt(farm, t.i))) {
       const who = VILLAGERS[t.i];
-      const job = JOB_LINES[jobOf(farm, t.i)];
+      const told = jobOf(farm, t.i);
+      const job = JOB_LINES[told];
       const ask = liveAsks.find((a) => a.who === t.i);
-      return { title: `${t.kind === "house" ? "🏡 Home of" : "🧑‍🌾"} ${who.name} · ${job.emoji} ${job.label}${ask ? " · waiting for your word · chờ bạn trả lời" : ""}`, action: "Talk · Nói chuyện" };
+      const at = clock();
+      const state = told === "rest" ? `${job.emoji} ${job.label}` : !dayTime(at) ? (onDuty(farm, t.i, at) ? "⏰ working late · làm thêm giờ" : "💤 asleep · đang ngủ") : `${job.emoji} ${job.label}`;
+      return { title: `${t.kind === "house" ? "🏡 Home of" : "🧑‍🌾"} ${who.name} · ${state}${ask ? " · waiting for your word · chờ bạn trả lời" : ""}`, action: "Talk · Nói chuyện" };
     }
     if (t.kind === "house") {
       const h = houseOffer(farm, t.i);
@@ -1374,6 +1396,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const hud = (
     <FarmHud
       level={lp.level}
+      title={titleOf(lp.level)}
       into={lp.into}
       need={lp.need}
       coins={coins}
@@ -1964,7 +1987,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
       {/* telling a villager their job */}
       <Modal open={dialog?.kind === "villager"} onClose={() => setDialog(null)} title={vtalk ? `🧑‍🌾 ${VILLAGERS[vtalk.i].name}` : "Người dân"}>
-        {vtalk && <VillagerPanel key={`${vtalk.i}-${vtalk.line.en}`} talk={vtalk} job={jobOf(farm, vtalk.i)} onPick={pickJob} onClose={() => setDialog(null)} />}
+        {vtalk && <VillagerPanel key={`${vtalk.i}-${vtalk.line.en}`} talk={vtalk} job={jobOf(farm, vtalk.i)} duty={dutyOf(vtalk.i)} onPick={pickJob} onClose={() => setDialog(null)} />}
       </Modal>
 
       {/* "Kiếm xu nhanh" */}

@@ -5,12 +5,16 @@
  * English, the call for help when a villager brings a watering word to the learner, and the word that the
  * villagers have no coins left for seeds.
  */
-import { HOUSES, JOB_LINES, VILLAGE_SPARE, VILLAGERS, type VillagerJob } from "@/content/farm";
+import { HOUSES, JOB_LINES, NIGHT_WORDS, VILLAGE_SPARE, VILLAGERS, WORKDAY, type NightWord, type VillagerJob } from "@/content/farm";
 import { SayButton } from "./farm-parts";
 import { FarmerPreview } from "./farm-world";
 
-/** one of the sentences offered for telling a villager what to do */
-export interface JobOption { job: VillagerJob; en: string; vi: string }
+/** one of the sentences offered for telling a villager what to do: a job, or at night one more hour or good night */
+export interface JobOption { job: VillagerJob | NightWord; en: string; vi: string }
+/** what is said for a job or a word of the night, and the answer to it */
+export const wordsOf = (job: VillagerJob | NightWord) => (job === "overtime" || job === "night" ? NIGHT_WORDS[job] : JOB_LINES[job]);
+/** where a villager is in their day */
+export type Duty = "day" | "asleep" | "late";
 /** a talk with a villager: what they asked, the sentences offered, and the one picked */
 export interface VillagerTalk { i: number; line: { en: string; vi: string }; options: JobOption[]; picked: number | null }
 
@@ -75,10 +79,11 @@ export function BuildPanel({
 }
 
 /** a villager asks what to do; the learner picks the English sentence that says it, and hears it understood */
-export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTalk; job: VillagerJob; onPick: (k: number) => void; onClose: () => void }) {
+export function VillagerPanel({ talk, job, duty, onPick, onClose }: { talk: VillagerTalk; job: VillagerJob; duty: Duty; onPick: (k: number) => void; onClose: () => void }) {
   const who = VILLAGERS[talk.i];
   const picked = talk.picked === null ? null : talk.options[talk.picked];
   const now = JOB_LINES[job];
+  const night = talk.options.some((o) => o.job === "overtime" || o.job === "night");
   return (
     <div className="space-y-4">
       <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-ink bg-[#86cf62] p-3 sm:flex-row sm:gap-4">
@@ -86,21 +91,30 @@ export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTa
         <div className="w-full min-w-0 flex-1 rounded-xl border-2 border-ink bg-card p-3">
           <div className="flex items-start gap-2">
             <p lang="en" className="min-w-0 flex-1 font-semibold">
-              {picked ? JOB_LINES[picked.job].reply.en : talk.line.en}
+              {picked ? wordsOf(picked.job).reply.en : talk.line.en}
             </p>
-            <SayButton text={picked ? JOB_LINES[picked.job].reply.en : talk.line.en} />
+            <SayButton text={picked ? wordsOf(picked.job).reply.en : talk.line.en} />
           </div>
-          <p className="mt-1 text-sm text-ink-soft">{picked ? JOB_LINES[picked.job].reply.vi : talk.line.vi}</p>
+          <p className="mt-1 text-sm text-ink-soft">{picked ? wordsOf(picked.job).reply.vi : talk.line.vi}</p>
         </div>
       </div>
       <p className="text-sm font-semibold">
-        Bây giờ: {now.emoji} {job === "rest" ? "đang nghỉ ở nhà" : "đang đi làm"}
+        Bây giờ:{" "}
+        {job === "rest"
+          ? `${now.emoji} đang nghỉ ở nhà`
+          : duty === "asleep"
+            ? `💤 đang ngủ · làm từ ${WORKDAY.wake}h đến ${WORKDAY.sleep}h`
+            : duty === "late"
+              ? "⏰ đang làm thêm giờ"
+              : `${now.emoji} đang đi làm`}
       </p>
       {talk.options.length > 0 && (
         <div>
-          <p className="font-display text-lg font-bold">Bảo đi làm hay nghỉ: chọn câu tiếng Anh</p>
+          <p className="font-display text-lg font-bold">{night ? "Nhờ làm thêm hay chúc ngủ ngon: chọn câu tiếng Anh" : "Bảo đi làm hay nghỉ: chọn câu tiếng Anh"}</p>
           <p className="text-sm text-ink-soft">
-            {HOUSES[talk.i].row === "garden"
+            {night
+              ? `Dân làng làm từ ${WORKDAY.wake}h sáng đến ${WORKDAY.sleep}h đêm, rồi đi ngủ. Nhờ làm thêm thì ${who.name} làm thêm ${WORKDAY.overtimeMinutes} phút nữa (mỗi đêm một lần).`
+              : HOUSES[talk.i].row === "garden"
               ? `Đi làm thì ${who.name} đi dọn chỗ gần nhất: nhổ cỏ dại, nhặt cành, đập đá, chặt cây mọc hoang. Gỗ và đá xếp cạnh nhà. Nghỉ thì ở nhà, cỏ cứ thế mọc.`
               : HOUSES[talk.i].row === "orchard"
               ? `Đi làm thì ${who.name} hái hết quả chín trong vườn. Nghỉ thì ở nhà, không làm gì.`
@@ -130,7 +144,8 @@ export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTa
       <div role="status" aria-live="polite">
         {picked && (
           <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2">
-            Bạn vừa nói: <span className="font-semibold">“{picked.vi}”</span> → {JOB_LINES[picked.job].emoji} {who.name} chuyển sang {JOB_LINES[picked.job].label.toLowerCase()}.
+            Bạn vừa nói: <span className="font-semibold">“{picked.vi}”</span> → {wordsOf(picked.job).emoji}{" "}
+            {picked.job === "overtime" ? `${who.name} làm thêm ${WORKDAY.overtimeMinutes} phút.` : picked.job === "night" ? `${who.name} đi ngủ, sáng mai làm tiếp.` : `${who.name} chuyển sang ${wordsOf(picked.job).label.toLowerCase()}.`}
           </p>
         )}
       </div>

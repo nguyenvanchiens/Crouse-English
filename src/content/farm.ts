@@ -153,8 +153,32 @@ export const DECOR: Decor[] = [
   { id: "rainbow", en: "rainbow", vi: "cầu vồng", emoji: "🌈", cost: 300, unlock: 8 },
 ];
 
-/** total XP to reach each farm level: index 0 is level 1 */
-export const LEVEL_XP = [0, 20, 60, 130, 230, 370, 560, 800, 1100, 1500];
+/**
+ * total XP to reach each farm level: index 0 is level 1. The first ten as they always were; past level 10 each level
+ * asks 50 XP more than the one before (11 at 1,950, 20 at 8,750, 30 at 20,000), a goal of months: the XP is the
+ * farmer's own (their work, their English), the villagers' work brings goods, not XP
+ */
+export const MAX_LEVEL = 30;
+export const LEVEL_XP: number[] = [0, 20, 60, 130, 230, 370, 560, 800, 1100, 1500];
+for (let level = LEVEL_XP.length + 1; level <= MAX_LEVEL; level++) LEVEL_XP.push(LEVEL_XP[level - 2] + 400 + 50 * (level - 10));
+
+/** what the farmer is called as the farm grows: a ladder of work titles, in English, from the level each begins */
+export const LEVEL_TITLES: { from: number; en: string; vi: string }[] = [
+  { from: 1, en: "Newcomer", vi: "người mới" },
+  { from: 3, en: "Farmhand", vi: "người phụ việc" },
+  { from: 5, en: "Grower", vi: "người trồng trọt" },
+  { from: 8, en: "Farmer", vi: "nông dân" },
+  { from: 10, en: "Senior Farmer", vi: "nông dân lâu năm" },
+  { from: 13, en: "Team Leader", vi: "trưởng nhóm" },
+  { from: 16, en: "Supervisor", vi: "giám sát viên" },
+  { from: 19, en: "Farm Manager", vi: "quản lý trang trại" },
+  { from: 22, en: "Operations Director", vi: "giám đốc vận hành" },
+  { from: 25, en: "Vice President", vi: "phó chủ tịch" },
+  { from: 28, en: "Chief Executive", vi: "tổng giám đốc" },
+  { from: 30, en: "Farm Tycoon", vi: "ông trùm nông trại" },
+];
+/** the title of a level */
+export const titleOf = (level: number) => [...LEVEL_TITLES].reverse().find((t) => level >= t.from) ?? LEVEL_TITLES[0];
 
 /** plots at the start, and the price of each extra row of three */
 export const START_PLOTS = 6;
@@ -276,6 +300,11 @@ export const GROVE_JOBS: VillagerJob[] = ["fruit", "rest"];
 export const GARDEN_JOBS: VillagerJob[] = ["tidy", "rest"];
 /** coins the villagers always leave in the purse when they buy an animal: the seeds come first */
 export const VILLAGE_SPARE = 50;
+/**
+ * the villagers' working day, by the learner's own clock: at work from six in the morning, home to bed at ten at
+ * night. Asked kindly in English, one of them works one more hour at night, once a night
+ */
+export const WORKDAY = { wake: 6, sleep: 22, overtimeMinutes: 60 };
 export interface Villager {
   id: string;
   name: string;
@@ -430,6 +459,35 @@ export const JOB_LINES: Record<VillagerJob, { say: { en: string; vi: string }[];
     reply: { en: "On my way! I'll keep the garden neat and stack the logs and stones by my shed.", vi: "Tôi đi ngay! Tôi sẽ giữ khu vườn gọn gàng và xếp gỗ, đá cạnh nhà kho nhỏ của tôi." },
     label: "Đi dọn vườn",
     emoji: "🪓",
+  },
+};
+/** at night: what a villager says when woken, and what the learner can say to them (in place of the jobs) */
+export const NIGHT_LINES = {
+  asleep: { en: "It's late, so I've finished work for today. I'll start again at six in the morning.", vi: "Muộn rồi nên hôm nay tôi nghỉ làm. Sáu giờ sáng tôi làm tiếp." },
+  late: { en: "I'm working one more hour tonight, as you asked. Then I'm off to bed!", vi: "Tối nay tôi làm thêm một tiếng như bạn nhờ. Xong là đi ngủ!" },
+  tired: { en: "I already worked late tonight. I really need some sleep now!", vi: "Tối nay tôi làm thêm rồi. Giờ tôi phải đi ngủ thật đây!" },
+};
+export type NightWord = "overtime" | "night";
+export const NIGHT_WORDS: Record<NightWord, { say: { en: string; vi: string }[]; reply: { en: string; vi: string }; label: string; emoji: string }> = {
+  overtime: {
+    say: [
+      { en: "Could you work one more hour tonight, please?", vi: "Tối nay bạn làm thêm một tiếng nữa giúp tôi nhé?" },
+      { en: "Would you mind working overtime tonight?", vi: "Tối nay bạn làm thêm giờ giúp tôi được không?" },
+      { en: "Can you stay up and work a little longer?", vi: "Bạn thức làm thêm một chút được không?" },
+    ],
+    reply: { en: "Sure, I can work one more hour. Then I'm going to bed!", vi: "Được thôi, tôi làm thêm một tiếng. Xong là đi ngủ đấy!" },
+    label: "Làm thêm 1 tiếng",
+    emoji: "⏰",
+  },
+  night: {
+    say: [
+      { en: "Good night! See you in the morning.", vi: "Chúc ngủ ngon! Sáng mai gặp lại." },
+      { en: "Sleep well. See you tomorrow.", vi: "Ngủ ngon nhé. Mai gặp lại." },
+      { en: "Have a good rest. Good night!", vi: "Nghỉ ngơi cho khỏe nhé. Chúc ngủ ngon!" },
+    ],
+    reply: { en: "Good night, boss!", vi: "Chúc sếp ngủ ngon!" },
+    label: "Đi ngủ",
+    emoji: "💤",
   },
 };
 

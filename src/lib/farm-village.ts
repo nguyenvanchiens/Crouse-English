@@ -3,7 +3,9 @@
  * whose villagers pick its fruit. A villager at work does whatever needs doing on their own (harvests, sows a mix of
  * crops, feeds, collects, buys animals for empty pens with the coins to spare; picks the ripe fruit), until the
  * learner tells them in English to stay at home, and brings the work's English questions back to the learner: a crop
- * to water waits for the learner to answer its word.
+ * to water waits for the learner to answer its word. They keep a working day by the learner's clock (six in the
+ * morning to ten at night, an hour more at night when asked in English), and their work brings goods, not the
+ * farmer's XP: the level is the learner's own.
  * Pure functions, like the farm's own rules: seeds are paid by the caller, which says what it can afford.
  */
 import {
@@ -19,6 +21,7 @@ import {
   TREE_COUNT,
   VILLAGERS,
   VILLAGE_SPARE,
+  WORKDAY,
   animalById,
   cropById,
   type VillagerJob,
@@ -49,6 +52,38 @@ export interface HouseOffer { i: number; row: HouseRow; price: number; unlock: n
 
 const rowOf = (row: HouseRow) => (row === "street" ? STREET_HOUSES : row === "orchard" ? ORCHARD_HOUSES : GARDEN_HOUSES);
 const builtIn = (f: FarmState, row: HouseRow) => (row === "street" ? f.village.length : row === "orchard" ? f.grove : f.garden);
+
+/* ---- the working day */
+
+const pad = (n: number) => String(n).padStart(2, "0");
+/** the night a moment belongs to: the date of its evening (the small hours count with the night before) */
+export function nightOf(now: number): string {
+  const d = new Date(now);
+  if (d.getHours() < WORKDAY.wake) d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+/** whether it is the villagers' working day (from six in the morning to ten at night, by the learner's clock) */
+export function dayTime(now: number): boolean {
+  const h = new Date(now).getHours();
+  return h >= WORKDAY.wake && h < WORKDAY.sleep;
+}
+/** until when villager i works late tonight (0: not asked tonight) */
+export function lateUntil(f: FarmState, i: number, now: number): number {
+  return f.late && f.late.night === nightOf(now) ? (f.late.until[i] ?? 0) : 0;
+}
+/** whether villager i is working now: in the day, or in the hour more they were asked for tonight */
+export function onDuty(f: FarmState, i: number, now: number): boolean {
+  return dayTime(now) || lateUntil(f, i, now) > now;
+}
+/** whether villager i can be asked to work late now: at night, not asked yet tonight */
+export const canAskLate = (f: FarmState, i: number, now: number): boolean => !dayTime(now) && isBuilt(f, i) && lateUntil(f, i, now) === 0;
+/** villager i works one more hour from now, tonight */
+export function askLate(f: FarmState, i: number, now: number): FarmState {
+  if (!canAskLate(f, i, now)) return f;
+  const night = nightOf(now);
+  const until = f.late?.night === night ? f.late.until : {};
+  return { ...f, late: { night, until: { ...until, [i]: now + WORKDAY.overtimeMinutes * 60_000 } } };
+}
 
 /** whether house i (index into HOUSES) has been built */
 export function isBuilt(f: FarmState, i: number): boolean {
@@ -252,8 +287,8 @@ export function canWork(f: FarmState, w: Work, now: number, coins: number): bool
 }
 
 /**
- * Does a villager's work: the farm after it, what came of it (goods into the barn, XP as the farmer's own work
- * gives) and the seeds to pay. Watering is not done here: it waits for the learner's answer. Null when it can no
+ * Does a villager's work: the farm after it, what came of it (goods into the barn; no XP, which is the farmer's
+ * own) and the seeds to pay. Watering is not done here: it waits for the learner's answer. Null when it can no
  * longer be done.
  */
 export function doWork(
@@ -261,24 +296,29 @@ export function doWork(
   w: Work,
   now: number,
   coins: number,
-): { farm: FarmState; item?: string; qty?: number; xp?: number; cost?: number } | null {
+): { farm: FarmState; item?: string; qty?: number; cost?: number } | null {
+  const r = work(f, w, now, coins);
+  // the farm's own rules give the XP to whoever does the work: here it is not the farmer
+  return r && { ...r, farm: { ...r.farm, xp: f.xp } };
+}
+function work(f: FarmState, w: Work, now: number, coins: number): { farm: FarmState; item?: string; qty?: number; cost?: number } | null {
   if (!canWork(f, w, now, coins)) return null;
   if (w.kind === "harvest") {
     const r = harvest(f, w.plot, now);
-    return r && { farm: r.farm, item: r.item, qty: r.qty, xp: r.xp };
+    return r && { farm: r.farm, item: r.item, qty: r.qty };
   }
   if (w.kind === "plant") return { farm: plant(f, w.plot, w.crop, now), cost: cropById(w.crop)!.seedCost };
   if (w.kind === "collect") {
     const r = collect(f, w.pen, now);
-    return r && { farm: r.farm, item: r.item, qty: 1, xp: r.xp };
+    return r && { farm: r.farm, item: r.item, qty: 1 };
   }
   if (w.kind === "pick") {
     const r = pickTree(f, w.tree, now);
-    return r && { farm: r.farm, item: r.item, qty: r.qty, xp: r.xp };
+    return r && { farm: r.farm, item: r.item, qty: r.qty };
   }
   if (w.kind === "clear") {
     const r = clearDebris(f, w.spot, now);
-    return r && { farm: r.farm, item: r.item, qty: r.qty, xp: r.xp };
+    return r && { farm: r.farm, item: r.item, qty: r.qty };
   }
   if (w.kind === "feed") return { farm: feed(f, w.pen, now), item: animalById(f.pens[w.pen].animal!)!.eats };
   if (w.kind === "buy") return { farm: placeAnimal(f, w.pen, w.animal), cost: animalById(w.animal)!.cost };

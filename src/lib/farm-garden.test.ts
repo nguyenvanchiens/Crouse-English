@@ -194,7 +194,9 @@ describe("the gardener", () => {
     // two never go for the same one
     expect(nextWork(f, "tidy", T, { taken: new Set([`debris:${b}`]), coins: 0 })).toEqual({ kind: "clear", spot: a });
     const r = doWork(f, w, T, 0)!;
-    expect(r).toMatchObject({ item: "log", qty: DEBRIS.tree.qty, xp: DEBRIS.tree.xp });
+    // the logs, not the farmer's XP
+    expect(r).toMatchObject({ item: "log", qty: DEBRIS.tree.qty });
+    expect(r.farm.xp).toBe(f.xp);
     // the tree's stump is left, the next thing to clear there
     expect(r.farm.debris.map((d) => `${d.spot}:${d.kind}`)).toEqual([`${a}:weed`, `${b}:stump`]);
     expect(canWork(r.farm, w, T, 0)).toBe(true);
