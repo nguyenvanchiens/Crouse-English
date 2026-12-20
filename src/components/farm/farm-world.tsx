@@ -133,7 +133,7 @@ import {
   type Sprites,
 } from "./pixel-art";
 import { SIGN_SHEET } from "./sign-sheet";
-import { BUILDING, farmerFrames, onSheetArt, sheetArt, sizeOf, type Land, type SheetArt } from "./sheet-art";
+import { BUILDING, farmerFrames, onSheetArt, personFrames, sheetArt, sizeOf, type Land, type SheetArt } from "./sheet-art";
 
 export interface TargetInfo { title: string; action: string | null }
 
@@ -222,9 +222,20 @@ function workSpot(w: Work, pens: readonly Pen[]): { x: number; y: number } {
 }
 
 /** a customer on the map, for the order with this id */
-interface Walker { slot: number; x: number; y: number; look: Look; leaving: boolean; facing: Facing; walk: number; moving: boolean }
+interface Walker { slot: number; x: number; y: number; look: Look; who: string | null; leaving: boolean; facing: Facing; walk: number; moving: boolean }
 /** each customer dresses their own way, the same every visit */
 const lookFor = (template: number): Look => ({ skin: template % 4, hair: (template * 5 + 1) % 6, shirt: (template * 3 + 2) % 8, pants: (template + 1) % 5 });
+/** the customers drawn on their own; the rest come as a farmer in their own colours */
+const CUSTOMERS = ["elder", "lady", "teen", "suit", null, null] as const;
+/** a customer's look by their order, but never one already standing on the farm */
+const customerOf = (template: number, taken: Iterable<string | null>): string | null => {
+  const busy = new Set(taken);
+  for (let k = 0; k < CUSTOMERS.length; k++) {
+    const who = CUSTOMERS[(template + k) % CUSTOMERS.length];
+    if (who === null || !busy.has(who)) return who;
+  }
+  return null;
+};
 const FADE_MS = 360;
 
 /** the farmer's frames in a look, standing then four walking: the drawn ones once loaded, else drawn in code */
@@ -837,7 +848,7 @@ export function FarmWorld({
         if (!s.order || walkers.has(s.order.id)) return;
         // the customers already waiting when the page opens are standing in their places
         const at = seeded ? NPC_ENTRY[slot] : NPC_SPOTS[slot];
-        walkers.set(s.order.id, { slot, x: at.x, y: at.y, look: lookFor(s.order.template), leaving: false, facing: "down", walk: 0, moving: false });
+        walkers.set(s.order.id, { slot, x: at.x, y: at.y, look: lookFor(s.order.template), who: customerOf(s.order.template, [...walkers.values()].map((w) => w.who)), leaving: false, facing: "down", walk: 0, moving: false });
       });
       seeded = true;
       for (const [id, c] of walkers) {
@@ -1866,7 +1877,7 @@ export function FarmWorld({
         const v = people.get(i);
         if (!v) return;
         const key = lookKey(who.look);
-        let frames = walkerArt.get(key);
+        let frames = personFrames(who.id) ?? walkerArt.get(key);
         if (!frames) {
           frames = framesFor(who.look);
           walkerArt.set(key, frames);
@@ -1909,7 +1920,7 @@ export function FarmWorld({
       }
       for (const c of walkers.values()) {
         const key = lookKey(c.look);
-        let frames = walkerArt.get(key);
+        let frames = personFrames(c.who) ?? walkerArt.get(key);
         if (!frames) {
           frames = framesFor(c.look);
           walkerArt.set(key, frames);
@@ -2216,7 +2227,7 @@ export function FarmWorld({
  * The farmer in a look, walking on the spot and turning round, four times as big: in the clothes dialog, so a
  * change shows at once. Standing still for anyone who asked for less motion.
  */
-export function FarmerPreview({ look }: { look: Look }) {
+export function FarmerPreview({ look, who, label = "Nhân vật của bạn" }: { look: Look; who?: string; label?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [artReady, setArtReady] = useState(() => sheetArt() !== null);
   useEffect(() => onSheetArt(() => setArtReady(true)), []);
@@ -2224,7 +2235,7 @@ export function FarmerPreview({ look }: { look: Look }) {
     const c = ref.current;
     if (!c) return;
     const ctx = c.getContext("2d")!;
-    const frames = framesFor(look);
+    const frames = personFrames(who) ?? framesFor(look);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const turn: Facing[] = ["down", "left", "up", "right"];
     let raf = 0;
@@ -2237,6 +2248,6 @@ export function FarmerPreview({ look }: { look: Look }) {
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [look, artReady]);
-  return <canvas ref={ref} width={28} height={42} className="h-[126px] w-[84px] [image-rendering:pixelated]" role="img" aria-label="Nhân vật của bạn" />;
+  }, [look, who, artReady]);
+  return <canvas ref={ref} width={36} height={42} className="h-[126px] w-[108px] [image-rendering:pixelated]" role="img" aria-label={label} />;
 }

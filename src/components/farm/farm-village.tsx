@@ -43,7 +43,7 @@ export function BuildPanel({
           : "Xây một ngôi nhà bên đường, sẽ có người dọn đến ở và tự làm mọi việc ở nông trại: thu hoạch, gieo đủ loại cây, cho vật nuôi ăn, mua thêm vật nuôi khi dư xu. Câu hỏi từ vựng khi tưới cây thì người dân mang về để bạn trả lời."}
       </p>
       <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-ink bg-[#86cf62] p-3 sm:flex-row sm:gap-4">
-        <FarmerPreview look={who.look} />
+        <FarmerPreview look={who.look} who={who.id} label={who.name} />
         <div className="w-full min-w-0 flex-1 rounded-xl border-2 border-ink bg-card p-3">
           <p className="font-display text-lg font-bold">{who.name}</p>
           <div className="mt-1 flex items-start gap-2">
@@ -82,7 +82,7 @@ export function VillagerPanel({ talk, job, onPick, onClose }: { talk: VillagerTa
   return (
     <div className="space-y-4">
       <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-ink bg-[#86cf62] p-3 sm:flex-row sm:gap-4">
-        <FarmerPreview look={who.look} />
+        <FarmerPreview look={who.look} who={who.id} label={who.name} />
         <div className="w-full min-w-0 flex-1 rounded-xl border-2 border-ink bg-card p-3">
           <div className="flex items-start gap-2">
             <p lang="en" className="min-w-0 flex-1 font-semibold">

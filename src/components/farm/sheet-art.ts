@@ -10,12 +10,13 @@ import { POND_SHEETS } from "./pond-sheets";
 import { GARDEN_SHEET } from "./garden-sheets";
 import { SIGN_SHEET } from "./sign-sheet";
 import { PET_SHEET } from "./pet-sheet";
+import { PEOPLE_SHEET } from "./people-sheet";
 import type { PetSprites } from "./pet-art";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -87,6 +88,8 @@ export interface SheetArt {
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
+  /** each of the farm's people drawn on their own (the villagers by id, then the customers): per facing, standing then four steps */
+  people: Record<string, Frames>;
 }
 
 /**
@@ -236,6 +239,15 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     ),
     petShop: half(img["pet-shop"]),
     office: half(img.office),
+    people: Object.fromEntries(
+      PEOPLE_SHEET.ids.map((id, k) => {
+        const { cw, ch } = PEOPLE_SHEET;
+        const row = (r: number) => [0, 1, 2, 3, 4].map((c) => cut(img.people, c * cw, (k * 3 + r) * ch, cw, ch));
+        const left = row(2);
+        // the sheet has no right-facing row: it is the left one mirrored
+        return [id, { down: row(0).map(half), up: row(1).map(half), left: left.map(half), right: left.map((f) => half(cut(f, 0, 0, f.width, f.height, true))) }];
+      }),
+    ),
     garden: { pieces, house: half(img["garden-house"]) },
     sign: Object.fromEntries(Object.entries(SIGN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, half(cut(img.signpost, x, y, w, h))])) as SheetArt["sign"],
   };
@@ -297,6 +309,11 @@ function toneMap(base: Frames): Map<string, number> {
 }
 
 const looks = new WeakMap<Frames, Map<string, Frames>>();
+
+/** a person of the farm drawn on their own (a villager by id, or a customer), once the sheet is in */
+export function personFrames(id: string | null | undefined): Frames | null {
+  return (id && art?.people[id]) || null;
+}
 
 /** the farmer's frames in a look: per facing, standing then four walking frames */
 export function farmerFrames(look: Look): Frames | null {
