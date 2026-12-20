@@ -328,7 +328,8 @@ export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, on
               <span lang="en">Clear</span> · Xóa
             </button>
           </div>
-          <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
+          {/* a hint for a big screen: on a phone, upright or sideways, the table keeps the room */}
+          <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5] max-sm:hidden short:hidden">
             {many ? `Chạm ô để đặt chip ${chip}, chạm nữa là thêm · đặt bao nhiêu tùy bạn` : "Chạm chip để cộng thêm · đặt bao nhiêu tùy bạn"}
           </p>
         </>
@@ -709,7 +710,7 @@ function Roulette({ busy, setBusy, canPlay, bets, total, addTo, place, settle, s
                 </span>
               ))}
             </div>
-            <p className="mt-1 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">Đặt bao nhiêu ô cũng được · ô ngoài ×2 · một số ×36</p>
+            <p className="mt-1 text-center text-[0.6875rem] font-semibold text-[#f3e7b5] max-sm:hidden short:hidden">Đặt bao nhiêu ô cũng được · ô ngoài ×2 · một số ×36</p>
           </div>
         </div>
       </Felt>
@@ -1612,7 +1613,7 @@ function SicBo({ busy, setBusy, canPlay, bets, total, addTo, place, settle, say,
                 ),
               )}
             </div>
-            <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">Đặt bao nhiêu ô cũng được · ra bộ ba thì Tài/Xỉu, Chẵn/Lẻ thua</p>
+            <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5] max-sm:hidden short:hidden">Đặt bao nhiêu ô cũng được · ra bộ ba thì Tài/Xỉu, Chẵn/Lẻ thua</p>
           </div>
         </div>
       </Felt>
@@ -1714,7 +1715,7 @@ function Flight({ busy, setBusy, canPlay, total, place, settle, say, seat }: Gam
       {/* the last flights, in a row of its own height */}
       <div className="mb-1 flex h-6 w-full items-center gap-1 overflow-hidden" aria-label="Các chuyến bay trước">
         {past.length === 0 ? (
-          <span className="text-[0.6875rem] font-semibold text-[#f3e7b5]">Chưa có chuyến bay nào</span>
+          <span className="text-[0.6875rem] font-semibold text-[#f3e7b5] max-sm:hidden short:hidden">Chưa có chuyến bay nào</span>
         ) : (
           past.map((p, k) => (
             <span key={`${past.length}-${k}`} className={`shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-extrabold tabular-nums ${PAST_COLOUR(p)}`}>
