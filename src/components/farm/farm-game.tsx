@@ -292,7 +292,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const toast = useCallback((text: string) => {
     const id = clock() + rand();
     setToasts((t) => [...t.slice(-2), { id, text }]);
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3500);
+    // a short line goes quickly, a longer one stays long enough to be read
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), Math.min(6000, 3000 + text.length * 25));
   }, []);
 
   /** what just happened, seen on the map and heard */
@@ -330,7 +331,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     // the first visit of the day: a greeting, and the day's tasks
     if (before !== next.quests?.day && farm.welcomed) {
       const hello = { morning: "🌅 Chào buổi sáng!", afternoon: "🌤️ Chào buổi chiều!", evening: "🌇 Chào buổi tối!", night: "🌙 Khuya rồi, chăm chỉ quá!" }[phaseAt(new Date())];
-      window.setTimeout(() => toast(`${hello} Hôm nay có 3 nhiệm vụ mới, xong cả 3 để mở rương 🎁`), 600);
+      window.setTimeout(() => toast(`${hello} 3 nhiệm vụ mới hôm nay 🎁`), 600);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once a day, not on every change of the farm
   }, [ready, today]);
@@ -345,7 +346,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     });
     if (done.length) {
       play("quest");
-      toast(`✅ Xong nhiệm vụ: ${QUEST_TEXT[kind].say(done[0].goal)}. Mở Nhiệm vụ để nhận thưởng!`);
+      toast(`✅ ${QUEST_TEXT[kind].say(done[0].goal)} · nhận thưởng ở Quests`);
     }
   };
 
@@ -858,7 +859,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setDialog(null);
     speak(`Hello, ${name}!`);
     const said = learn([`pet:${kind}`]);
-    toast(`${p.emoji} Chào mừng ${name} về nhà! ${name} ở với bạn 1 ngày: bấm vào ${name} và trả lời tiếng Anh, mỗi câu đúng thêm ${PET_TIME.add / 60_000} phút.`);
+    toast(`${p.emoji} Chào mừng ${name}! Ở với bạn 1 ngày · mỗi câu tiếng Anh đúng +${PET_TIME.add / 60_000} phút`);
     if (said) window.setTimeout(() => toast(said), 400);
   };
   /** a pet whose time ran out, brought home again for its price, its name and hearts kept */
@@ -870,7 +871,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     fx({ kind: "buy" }, "buy");
     setDialog(null);
     speak(`Welcome back, ${pet.name}!`);
-    toast(`${p.emoji} ${pet.name} đã về nhà! Thêm 1 ngày bên bạn, nhớ trả lời tiếng Anh để ${pet.name} ở lâu hơn.`);
+    toast(`${p.emoji} ${pet.name} đã về nhà! +1 ngày bên bạn`);
   };
   /** an English answer while playing with a pet: a right one gives it ten more minutes */
   const petTime = (i: number, word: string, right: boolean) => {
@@ -898,9 +899,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (pens.gone.length) {
       const names = pens.gone.map((g) => { const a = animalById(g.animal); return a ? `${a.emoji} ${a.en}` : g.animal; }).join(", ");
       const kept = pens.gone.filter((g) => g.item).map((g) => ITEMS[g.item!]?.emoji ?? "").join("");
-      left.push(`👋 ${names} hết 1 ngày, đã rời trang trại: mua con mới ở Cửa hàng › Vật nuôi.${kept ? ` Sản phẩm còn lại vào kho: ${kept}.` : ""}`);
+      left.push(`👋 ${names} đã rời trại (hết 1 ngày) · mua lại ở Shop${kept ? ` · ${kept} vào kho` : ""}`);
     }
-    for (const p of r.gone) left.push(`😢 ${p.name} hết giờ, đã về Pet shop: đón về ${petById(p.kind)?.price ?? 0} xu.`);
+    for (const p of r.gone) left.push(`😢 ${p.name} đã về Pet shop · đón về ${petById(p.kind)?.price ?? 0} xu`);
     const low: string[] = [];
     const out = r.farm.pets[r.farm.petOut];
     if (out && !petWarned.current.has(`pet:${out.kind}:${out.until}`) && petTimeLeft(out, now) < PET_TIME.warn) {
@@ -915,9 +916,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     const weeds = dueWeeds(farm, now).length;
     if (weeds && !petWarned.current.has("weeds")) {
       petWarned.current.add("weeds");
-      left.push(`🌿 ${weeds} cỏ từ vựng mọc lên: những từ bạn từng trả lời sai. Bấm vào cỏ, nhớ đúng nghĩa để nhổ (+${WEEDS.coins} xu).`);
+      left.push(`🌿 ${weeds} cỏ từ vựng mọc lên · nhớ đúng nghĩa để nhổ (+${WEEDS.coins} xu)`);
     }
-    const lines = [left.join(" "), low.length ? `⏳ ${low.join(", ")} còn dưới ${PET_TIME.warn / 3600_000} giờ: bấm vào và trả lời tiếng Anh, mỗi câu đúng +${PET_TIME.add / 60_000} phút.` : ""].filter(Boolean);
+    const lines = [left.join(" · "), low.length ? `⏳ ${low.join(", ")} sắp đi (dưới ${PET_TIME.warn / 3600_000} giờ) · bấm vào, trả lời đúng +${PET_TIME.add / 60_000} phút` : ""].filter(Boolean);
     lines.forEach((line, k) => window.setTimeout(() => toast(line), 1500 + k * 400));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- on the clock, not on every change of the farm
   }, [ready, now]);
@@ -1285,8 +1286,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
 
   if (!ready) return <div className="clay h-[32rem] animate-pulse bg-card" aria-hidden />;
 
-  const orderList = (
-    <ul className="mt-4 space-y-3">
+  // under the map (a screen too narrow for the side column) the orders sit side by side; in a column or a dialog, one under another
+  const orderList = (wide = false) => (
+    <ul className={`mt-4 grid gap-3 ${wide ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-1" : ""}`}>
       {farm.slots.map((s, i) => (
         <OrderCard
           key={s.order?.id ?? `empty-${i}`}
@@ -1334,7 +1336,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     />
   );
   const toastList = toasts.map((t) => (
-    <p key={t.id} className="card-in max-w-md rounded-2xl border-2 border-ink bg-card px-4 py-2 text-center text-sm font-semibold shadow-[0_3px_0_0_var(--color-ink)] sm:text-base">
+    <p key={t.id} className="card-in max-w-md rounded-xl border-2 border-ink bg-card/95 px-3 py-1.5 text-center text-[0.8125rem] font-semibold leading-snug shadow-[0_2px_0_0_var(--color-ink)] sm:text-sm">
       {t.text}
     </p>
   ));
@@ -1364,7 +1366,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
+      {/* on the map the side column waits for a wide screen (the map needs the room first); the tiles take it sooner */}
+      <div className={`grid gap-5 ${mode === "world" ? "xl:grid-cols-[1fr_22rem]" : "lg:grid-cols-[1fr_20rem]"}`}>
         <div className="min-w-0 space-y-5">
           {mode === "world" && (
             <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
@@ -1502,11 +1505,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           )}
         </div>
 
-        <div tabIndex={mode === "world" ? 0 : undefined} role={mode === "world" ? "region" : undefined} aria-label={mode === "world" ? "Đơn hàng và nhật ký nông trại" : undefined} className={`space-y-5 outline-offset-2 ${mode === "world" ? "lg:h-[calc(100dvh-10.5rem)] lg:max-h-[56rem] lg:min-h-[26rem] lg:overflow-y-auto lg:pr-1" : ""}`}>
+        <div tabIndex={mode === "world" ? 0 : undefined} role={mode === "world" ? "region" : undefined} aria-label={mode === "world" ? "Đơn hàng và nhật ký nông trại" : undefined} className={`space-y-5 outline-offset-2 ${mode === "world" ? "xl:h-[calc(100dvh-10.5rem)] xl:max-h-[56rem] xl:min-h-[26rem] xl:overflow-y-auto xl:pr-1" : ""}`}>
           <section aria-labelledby="farm-orders" className="rounded-[1.5rem] border-[2.5px] border-ink bg-sun-soft p-4 sm:p-5">
             <h2 id="farm-orders" className="font-display text-2xl font-bold">📋 Đơn hàng</h2>
             <p className="mt-1 text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
-            {orderList}
+            {orderList(mode === "world")}
           </section>
 
           <section aria-labelledby="farm-barn" className="clay p-4 sm:p-5">
@@ -1514,7 +1517,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               <Warehouse className="size-6" aria-hidden /> Kho
             </h2>
             {barnItems.length ? (
-              <ul className="mt-3 grid grid-cols-2 gap-2">
+              <ul className={`mt-3 grid grid-cols-2 gap-2 ${mode === "world" ? "md:grid-cols-4 xl:grid-cols-2" : ""}`}>
                 {barnItems.map(([id, n]) => (
                   <li key={id} className="flex items-center gap-2 rounded-xl border-2 border-ink bg-card px-2.5 py-1.5">
                     <span className="text-xl" aria-hidden>{ITEMS[id].emoji}</span>
@@ -1921,7 +1924,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       {/* the order board, read where it stands */}
       <Modal open={dialog?.kind === "orders"} onClose={() => setDialog(null)} title="📋 Order board · Bảng đơn hàng">
         <p className="text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
-        {orderList}
+        {orderList()}
       </Modal>
 
       {/* the farmer's clothes */}

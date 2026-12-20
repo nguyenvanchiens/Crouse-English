@@ -222,9 +222,9 @@ export function OrderCard({ slot, now, barn, onDeliver, onDiscard }: { slot: Ord
   const ready = o.lines.every((l) => (barn[l.item] ?? 0) >= l.qty);
   return (
     <li className="rounded-2xl border-[2.5px] border-ink bg-card p-4">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-bold text-ink-soft">✉️ {t.from}</p>
-        <p className="text-sm font-extrabold">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <p className="min-w-0 text-sm font-bold text-ink-soft">✉️ {t.from}</p>
+        <p className="whitespace-nowrap rounded-full bg-sun-soft px-2 py-0.5 text-sm font-extrabold">
           +{o.coins} xu · +{o.xp} XP
         </p>
       </div>
