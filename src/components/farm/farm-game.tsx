@@ -58,6 +58,8 @@ import {
   addDecor,
   buildTrack,
   canBuildTrack,
+  buildCasino,
+  canBuildCasino,
   addTalkXp,
   askToWait,
   addPens,
@@ -119,9 +121,10 @@ import { growGarden } from "@/lib/farm-garden";
 import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
-import { POINTS, balance, raceDay } from "@/lib/points";
-import { displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { POINTS, balance, casinoDay, raceDay } from "@/lib/points";
+import { casinoCapOf, displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
 import { RACE } from "@/content/race";
+import { CASINO, CASINO_GAMES } from "@/content/casino";
 import { progress, useProgress } from "@/lib/progress";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
@@ -135,6 +138,7 @@ import { FarmerPreview, FarmWorld, type TargetInfo, type VillageHooks } from "./
 import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } from "./farm-village";
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
+import { CasinoTable } from "./casino-table";
 import { PetShopPanel, PetTalkPanel, TimeBar, TimeQuiz } from "./pet-shop";
 import { WeedPanel } from "./farm-weeds-panel";
 import { WEEDS, dueWeeds, missWord, pullWeed } from "@/lib/farm-weeds";
@@ -161,6 +165,8 @@ type Dialog =
   | { kind: "house"; i: number }
   | { kind: "villager" }
   | { kind: "track" }
+  | { kind: "casino" }
+  | { kind: "game"; i: number }
   | { kind: "petshop" }
   | { kind: "office" }
   | { kind: "pet"; i: number }
@@ -282,6 +288,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const woodLeft = Math.max(0, woodCap - (state.points.woodToday.day === today ? state.points.woodToday.n : 0));
   const raceCap = raceCapOf(state);
   const raceToday = raceDay(state.points, today);
+  const casinoCap = casinoCapOf(state);
+  const casinoToday = casinoDay(state.points, today);
   const gameLeft = Math.max(0, POINTS.gameDailyCap - (state.points.gameToday.day === today ? state.points.gameToday.n : 0));
   const lp = levelProgress(farm.xp);
   // quiz words of the learner's level: the placement result, else A1
@@ -967,6 +975,14 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     toast("🏁 Đã xây trường đua! Vào trong để đặt xu đoán con thú về nhất.");
   };
 
+  const buildCasinoNow = () => {
+    if (!canBuildCasino(farm) || !pay(CASINO.price)) return;
+    change(buildCasino);
+    fx({ kind: "buy" }, "buy");
+    setDialog(null);
+    toast("🎰 Đã xây casino! Vào trong, đi tới một bàn để chơi.");
+  };
+
   /** a fish landed at the lake: counted, into the notebook, towards the day's tasks */
   const landCatch = (fish: Fish, size?: number) => {
     change((f) => landFish(f, fish, size));
@@ -1148,6 +1164,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       stopTrip();
       if (farm.track) setPlace("race");
       else setDialog({ kind: "track" });
+    } else if (t.kind === "casino") {
+      // once built, the map walks in by itself
+      if (!farm.casino) setDialog({ kind: "casino" });
+    } else if (t.kind === "game") {
+      setDialog({ kind: "game", i: t.i });
     } else if (t.kind === "lake") {
       // on the map: cast, or strike when the float goes under
       const tr = tripRef.current;
@@ -1197,7 +1218,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     if (t.kind === "board") return { title: `📋 Order board · Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} waiting`, action: "Orders · Xem đơn" };
     if (t.kind === "barn") return { title: "🏚️ Barn · Nhà kho", action: "Go in · Vào kho" };
-    if (t.kind === "door") return { title: "🚪 Barn door · Cửa kho", action: "Go out · Ra ngoài" };
+    if (t.kind === "door") return { title: "🚪 Door · Cửa ra", action: "Go out · Ra ngoài" };
+    if (t.kind === "game") {
+      const g = CASINO_GAMES[t.i];
+      return { title: g ? `${g.emoji} ${g.en} · ${g.vi}` : "Casino", action: "Play · Chơi" };
+    }
+    if (t.kind === "casino") {
+      if (farm.casino) return { title: "🎰 Casino: roulette, cards, slots, dice", action: "Go in · Vào" };
+      const why = lp.level < CASINO.unlock ? ` · needs level ${CASINO.unlock}` : coins < CASINO.price ? ` (${CASINO.price - coins} xu short)` : "";
+      return { title: `🪧 Build a casino · ${CASINO.price} xu${why}`, action: "See · Xem" };
+    }
     if (t.kind === "npc") {
       const o = farm.slots[t.i]?.order;
       if (!o) return { title: "Customer leaving · Khách đang đi", action: null };
@@ -1841,6 +1871,53 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               practice("listen", false);
               petWrong();
             }}
+          />
+        )}
+      </Modal>
+      <Modal open={dialog?.kind === "casino"} onClose={() => setDialog(null)} title="🎰 Build a casino · Xây casino">
+        <div className="space-y-4">
+          <p className="text-ink-soft">Một nhà, bốn bàn: vòng quay, bài cao thấp, máy xèng, xúc xắc. Nhà cái đọc kết quả bằng tiếng Anh.</p>
+          <p className="rounded-2xl border-2 border-ink bg-[#7a1d22] p-3 text-center text-3xl" aria-hidden>
+            🎡 🃏 🎰 🎲
+          </p>
+          <p className="rounded-xl border-2 border-ink bg-card px-4 py-2 text-sm">
+            ⚠️ Thua không giới hạn: hết xu thì phải học để có xu. Thắng tối đa {CASINO.winCap} xu mỗi ngày (×2 khi học đủ mục tiêu).
+          </p>
+          {lp.level < CASINO.unlock ? (
+            <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">🔒 Cần nông trại cấp {CASINO.unlock} (bạn đang cấp {lp.level}).</p>
+          ) : (
+            coins < CASINO.price && (
+              <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">
+                Còn thiếu {CASINO.price - coins} xu.{" "}
+                <button type="button" onClick={() => openEarn(CASINO.price)} className="underline underline-offset-4">
+                  Kiếm xu nhanh
+                </button>
+              </p>
+            )
+          )}
+          <button type="button" disabled={!canBuildCasino(farm) || coins < CASINO.price} onClick={buildCasinoNow} className="btn btn-primary w-full disabled:opacity-60">
+            🎰 Xây casino · {CASINO.price} xu
+          </button>
+        </div>
+      </Modal>
+      <Modal
+        open={dialog?.kind === "game"}
+        onClose={() => setDialog(null)}
+        wide
+        title={dialog?.kind === "game" ? `${CASINO_GAMES[dialog.i].emoji} ${CASINO_GAMES[dialog.i].en} · ${CASINO_GAMES[dialog.i].vi}` : "Casino"}
+      >
+        {dialog?.kind === "game" && (
+          <CasinoTable
+            game={dialog.i}
+            onGame={(i) => setDialog({ kind: "game", i })}
+            coins={coins}
+            net={casinoToday.paid - casinoToday.staked}
+            winCap={casinoCap}
+            boosted={boosted}
+            onBet={(n) => progress.casinoBet(n)}
+            onPay={(n) => progress.casinoPay(n)}
+            onQuiz={(right) => practice("work", right)}
+            onEarn={() => openEarn()}
           />
         )}
       </Modal>

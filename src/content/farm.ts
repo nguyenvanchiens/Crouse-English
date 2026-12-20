@@ -374,6 +374,7 @@ export const SIGNS = {
   barn: "Barn",
   shop: "Market",
   track: "Race Track",
+  casino: "Casino",
   petshop: "Pet Shop",
   office: "Dev Office",
   street: "Farmhand",

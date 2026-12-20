@@ -26,6 +26,8 @@ import {
   applyGiftFreeze,
   applyRaceBet,
   applyRacePay,
+  applyCasinoBet,
+  applyCasinoPay,
   applyEquipReward,
   applyAddCustomWord,
   applyRemoveCustomWord,
@@ -164,6 +166,20 @@ export const progress = {
   racePay(amount: number) {
     const state = read();
     const next = applyRacePay(state, amount, new Date());
+    if (next !== state) write(next);
+  },
+  /** a bet at the casino; false (and nothing staked) when the balance is too low */
+  casinoBet(stake: number): boolean {
+    const state = read();
+    const next = applyCasinoBet(state, stake, new Date());
+    if (next === state) return false;
+    write(next);
+    return true;
+  },
+  /** a win paid at the casino */
+  casinoPay(amount: number) {
+    const state = read();
+    const next = applyCasinoPay(state, amount, new Date());
     if (next !== state) write(next);
   },
   /** a right answer in English in the farm: counts as a day of study */

@@ -28,7 +28,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris" | "petshop" | "pet" | "office" | "weed";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -88,6 +88,13 @@ export const TRACK: Rect = { x: FX + FARM_W + 36, y: ROAD.y0 - 64, w: 80, h: 60 
 export const TRACK_SPOT = { x: TRACK.x + TRACK.w / 2, y: TRACK.y + TRACK.h + 8 };
 /** the cleared ground round it, where no wild tree grows */
 const TRACK_GROUND: Rect = { x: TRACK.x - 26, y: TRACK.y - 70, w: TRACK.w + 52, h: 134 };
+/**
+ * The casino, by the road between the race track and the gate (a lot for sale until built): one house, its
+ * tables inside (more games come as tables, not houses). No wild tree grows round it.
+ */
+export const CASINO: Rect = { x: TRACK.x + TRACK.w + 20, y: ROAD.y0 - 60, w: 60, h: 56 };
+export const CASINO_SPOT = { x: CASINO.x + CASINO.w / 2, y: CASINO.y + CASINO.h + 8 };
+const CASINO_GROUND: Rect = { x: CASINO.x - 10, y: CASINO.y - 50, w: CASINO.w + 20, h: 106 };
 /** the pet shop, by the road between the stall's end of the farm and the race track; its door on the road */
 export const PET_SHOP: Rect = { x: FX + 424, y: ROAD.y0 - 62, w: 64, h: 58 };
 export const PET_SHOP_SPOT = { x: PET_SHOP.x + PET_SHOP.w / 2, y: PET_SHOP.y + PET_SHOP.h + 8 };
@@ -202,7 +209,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, OFFICE_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, CASINO_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, OFFICE_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -330,6 +337,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
     { kind: "track", i: 0, rect: TRACK, spot: TRACK_SPOT },
+    { kind: "casino", i: 0, rect: CASINO, spot: CASINO_SPOT },
     { kind: "petshop", i: 0, rect: PET_SHOP, spot: PET_SHOP_SPOT },
     { kind: "office", i: 0, rect: OFFICE, spot: OFFICE_SPOT },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
@@ -363,6 +371,7 @@ const SIGN_AT = {
   barn: { x: BARN.x + BARN.w - 7, y: BARN.y + BARN.h + 7 },
   shop: { x: SHOP.x + SHOP.w - 4, y: SHOP.y + SHOP.h + 7 },
   track: { x: TRACK.x + 10, y: TRACK.y + TRACK.h + 2 },
+  casino: { x: CASINO.x + CASINO.w - 6, y: CASINO.y + CASINO.h + 4 },
   petshop: { x: PET_SHOP.x + PET_SHOP.w - 6, y: PET_SHOP.y + PET_SHOP.h + 2 },
   office: { x: OFFICE.x + 6, y: OFFICE.y + OFFICE.h + 4 },
   lots: HOUSE_LOTS.map((r) => ({ x: r.x + 8, y: r.y + r.h + 4 })),
@@ -376,6 +385,7 @@ export function signposts(f: FarmState): Signpost[] {
     { ...SIGN_AT.petshop, title: SIGNS.petshop },
     { ...SIGN_AT.office, title: SIGNS.office },
     ...(f.track ? [{ ...SIGN_AT.track, title: SIGNS.track }] : []),
+    ...(f.casino ? [{ ...SIGN_AT.casino, title: SIGNS.casino }] : []),
     ...builtHouses(f).map((i) => ({ ...SIGN_AT.lots[i], title: SIGNS[HOUSES[i].row], sub: `${VILLAGERS[i].name}'s house` })),
   ];
 }
@@ -571,6 +581,52 @@ export function roomWalls(): Rect[] {
   ];
 }
 
+/* ---- inside the casino: a room with its tables drawn in, a small door in the front wall */
+
+/** the room, 240 × 160 map pixels (its picture at two pixels each) */
+export const CASINO_ROOM = { w: 240, h: 160 };
+/**
+ * The tables, in the order of CASINO_GAMES: what of each the farmer bumps into (all of it, chairs too, as drawn:
+ * nothing is drawn over the farmer, so the farmer never stands behind one), the table itself, and where the
+ * farmer stands to play, in the aisle up the middle from the door.
+ */
+export const CASINO_TABLES: { rect: Rect; focus: Rect; spot: { x: number; y: number } }[] = [
+  { rect: { x: 27, y: 41, w: 64, h: 55 }, focus: { x: 40, y: 48, w: 39, h: 38 }, spot: { x: 97, y: 70 } },
+  { rect: { x: 146, y: 42, w: 68, h: 53 }, focus: { x: 158, y: 48, w: 44, h: 38 }, spot: { x: 140, y: 70 } },
+  { rect: { x: 26, y: 96, w: 62, h: 56 }, focus: { x: 30, y: 96, w: 54, h: 42 }, spot: { x: 94, y: 124 } },
+  { rect: { x: 152, y: 99, w: 59, h: 46 }, focus: { x: 165, y: 106, w: 34, h: 31 }, spot: { x: 146, y: 124 } },
+];
+const CASINO_DOOR: Rect = { x: 108, y: 128, w: 22, h: 20 };
+/** where the farmer stands on coming in: just inside the door */
+export const CASINO_START = { x: CASINO_DOOR.x + CASINO_DOOR.w / 2, y: 110 };
+/** where the farmer comes out: in front of the casino's door */
+export const CASINO_DOOR_OUT = CASINO_SPOT;
+
+export function casinoObjects(): WorldObject[] {
+  return [
+    ...CASINO_TABLES.map((t, i) => ({ kind: "game" as const, i, rect: t.rect, focus: t.focus, spot: t.spot })),
+    { kind: "door", i: 0, rect: CASINO_DOOR, spot: { x: CASINO_START.x, y: CASINO_DOOR.y + 4 } },
+  ];
+}
+/** the walls, the potted palms in the corners, the tables, and the front wall either side of the door */
+export function casinoWalls(): Rect[] {
+  const { w, h } = CASINO_ROOM;
+  return [
+    { x: 0, y: 0, w, h: 54 },
+    { x: 0, y: 0, w: 12, h },
+    { x: w - 10, y: 0, w: 10, h },
+    { x: 0, y: 143, w: CASINO_DOOR.x, h: h - 143 },
+    { x: CASINO_DOOR.x + CASINO_DOOR.w, y: 143, w: w - CASINO_DOOR.x - CASINO_DOOR.w, h: h - 143 },
+    { x: 7, y: 36, w: 23, h: 34 },
+    { x: 6, y: 117, w: 23, h: 35 },
+    { x: 211, y: 36, w: 23, h: 34 },
+    { x: 211, y: 117, w: 23, h: 35 },
+    ...CASINO_TABLES.map((t) => t.rect),
+  ];
+}
+/** walking down into the door goes out */
+export const atCasinoDoor = (x: number, y: number) => y >= CASINO_DOOR.y && x >= CASINO_DOOR.x && x <= CASINO_DOOR.x + CASINO_DOOR.w;
+
 /** stepping onto the door mat walks out */
 export const atRoomDoor = (x: number, y: number) => y >= ROOM.h - 3 && x >= ROOM_DOOR.x && x <= ROOM_DOOR.x + ROOM_DOOR.w;
 
@@ -583,10 +639,10 @@ export const houseBase = (r: Rect): Rect => ({ x: r.x + 6, y: r.y + 28, w: r.w -
 /** What the farmer cannot walk through: the lower part of each building (the roof can overlap them), the trees'
  * trunks, with the village houses built so far (by index into HOUSE_LOTS) and the race track once built. */
 const solidLists = new Map<string, Rect[]>();
-export function solids(houses: readonly number[] = [], track = false): Rect[] {
+export function solids(houses: readonly number[] = [], track = false, casino = false): Rect[] {
   // the same list every time for the same farm (so the way-finding grid made for it is kept)
   const built = houses.filter((i) => !!HOUSE_LOTS[i]);
-  const key = `${built.join(",")}${track ? ":track" : ""}`;
+  const key = `${built.join(",")}${track ? ":track" : ""}${casino ? ":casino" : ""}`;
   const known = solidLists.get(key);
   if (known) return known;
   const base = (r: Rect, roof: number): Rect => ({ x: r.x + 2, y: r.y + roof, w: r.w - 4, h: r.h - roof });
@@ -605,6 +661,7 @@ export function solids(houses: readonly number[] = [], track = false): Rect[] {
     base(PET_SHOP, 28),
     base(OFFICE, 30),
     ...(track ? [base(TRACK, 30)] : []),
+    ...(casino ? [base(CASINO, 30)] : []),
   ];
   solidLists.set(key, list);
   return list;

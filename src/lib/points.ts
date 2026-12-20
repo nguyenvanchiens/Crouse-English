@@ -56,6 +56,8 @@ export interface PointsState {
   officeToday: { day: string; n: number };
   /** the race track today: coins staked and coins paid back (for the day's win and loss limits) */
   raceToday: { day: string; staked: number; paid: number };
+  /** the casino today: coins staked and coins paid back (for the day's win limit; there is no loss limit) */
+  casinoToday: { day: string; staked: number; paid: number };
 }
 
 export interface RewardsState {
@@ -71,7 +73,7 @@ export const MAX_FREEZES = 3;
 const LOG_SIZE = 50;
 
 export function emptyPoints(): PointsState {
-  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 }, woodToday: { day: "", n: 0 }, officeToday: { day: "", n: 0 }, raceToday: { day: "", staked: 0, paid: 0 } };
+  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 }, woodToday: { day: "", n: 0 }, officeToday: { day: "", n: 0 }, raceToday: { day: "", staked: 0, paid: 0 }, casinoToday: { day: "", staked: 0, paid: 0 } };
 }
 
 export function emptyRewards(): RewardsState {
@@ -171,6 +173,28 @@ export function racePay(p: PointsState, amount: number, today: string, now: Date
   return { ...p, earned: p.earned + n, log: mergeLog(p, n, "Thắng cược ở trường đua", now), raceToday: { day: today, staked: d.staked, paid: d.paid + n } };
 }
 
+/** the casino's day so far: what was staked and paid back today */
+export function casinoDay(p: PointsState, today: string): { staked: number; paid: number } {
+  const c = p.casinoToday;
+  return c.day === today ? { staked: c.staked, paid: c.paid } : { staked: 0, paid: 0 };
+}
+
+/** A bet at the casino: the stake is spent (unchanged when the balance is too low). */
+export function casinoBet(p: PointsState, stake: number, today: string, now: Date): PointsState {
+  const n = Math.floor(stake);
+  if (n <= 0 || balance(p) < n) return p;
+  const d = casinoDay(p, today);
+  return { ...p, spent: p.spent + n, log: mergeLog(p, -n, "Cược ở casino", now), casinoToday: { day: today, staked: d.staked + n, paid: d.paid } };
+}
+
+/** A win paid at the casino (its limit was kept when it was worked out). */
+export function casinoPay(p: PointsState, amount: number, today: string, now: Date): PointsState {
+  const n = Math.floor(amount);
+  if (n <= 0) return p;
+  const d = casinoDay(p, today);
+  return { ...p, earned: p.earned + n, log: mergeLog(p, n, "Thắng ở casino", now), casinoToday: { day: today, staked: d.staked, paid: d.paid + n } };
+}
+
 /** One point per remembered word, at most POINTS.vocabDailyCap a day. */
 export function awardVocab(p: PointsState, today: string, now: Date): PointsState {
   const n = p.vocabToday.day === today ? p.vocabToday.n : 0;
@@ -233,6 +257,7 @@ export function parsePoints(v: unknown): PointsState {
   const wt = isRecord(v.woodToday) ? v.woodToday : {};
   const ot = isRecord(v.officeToday) ? v.officeToday : {};
   const rt = isRecord(v.raceToday) ? v.raceToday : {};
+  const ct = isRecord(v.casinoToday) ? v.casinoToday : {};
   return {
     earned: nonNeg(v.earned),
     spent: Math.min(nonNeg(v.spent), nonNeg(v.earned)),
@@ -248,6 +273,7 @@ export function parsePoints(v: unknown): PointsState {
     woodToday: { day: typeof wt.day === "string" ? wt.day : "", n: nonNeg(wt.n) },
     officeToday: { day: typeof ot.day === "string" ? ot.day : "", n: nonNeg(ot.n) },
     raceToday: { day: typeof rt.day === "string" ? rt.day : "", staked: nonNeg(rt.staked), paid: nonNeg(rt.paid) },
+    casinoToday: { day: typeof ct.day === "string" ? ct.day : "", staked: nonNeg(ct.staked), paid: nonNeg(ct.paid) },
   };
 }
 

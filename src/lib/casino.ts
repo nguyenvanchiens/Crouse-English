@@ -1,0 +1,138 @@
+/**
+ * The casino's tables, worked out: what a bet pays, the dealer's English call for each result, and the lucky
+ * phrase before a round. Pure: the dice come in as `rand`, so the tables can be tested.
+ */
+import { CASINO_PHRASES, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
+
+type Rand = () => number;
+const pick = (rand: Rand, n: number) => Math.min(n - 1, Math.floor(rand() * n));
+
+/* ---- numbers said aloud */
+
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+/** 0 to 99 in words, hyphenated as written: "twenty-three" */
+export function numberWord(n: number): string {
+  if (n < 20) return ONES[n];
+  const t = TENS[Math.floor(n / 10)];
+  return n % 10 ? `${t}-${ONES[n % 10]}` : t;
+}
+
+/* ---- roulette */
+
+export type RouletteBet = { kind: "red" | "black" | "odd" | "even" | "low" | "high" } | { kind: "number"; n: number };
+export const isRed = (n: number) => (RED_NUMBERS as readonly number[]).includes(n);
+export const colourOf = (n: number): "red" | "black" | "green" => (n === 0 ? "green" : isRed(n) ? "red" : "black");
+export const spinWheel = (rand: Rand) => pick(rand, 37);
+/** what a bet returns, stake included: 2 stakes on an even-money bet, 36 on its number, 0 when it lost */
+export function rouletteReturn(bet: RouletteBet, n: number): number {
+  if (bet.kind === "number") return bet.n === n ? 36 : 0;
+  if (n === 0) return 0;
+  const won =
+    bet.kind === "red" ? isRed(n) : bet.kind === "black" ? !isRed(n) : bet.kind === "odd" ? n % 2 === 1 : bet.kind === "even" ? n % 2 === 0 : bet.kind === "low" ? n <= 18 : n >= 19;
+  return won ? 2 : 0;
+}
+/** the dealer's call: "Twenty-three, red, odd." (zero is only zero) */
+export function rouletteCall(n: number): string {
+  const word = numberWord(n);
+  const head = word[0].toUpperCase() + word.slice(1);
+  if (n === 0) return "Zero, green. The house wins.";
+  return `${head}, ${colourOf(n)}, ${n % 2 ? "odd" : "even"}.`;
+}
+
+/* ---- higher or lower */
+
+export interface Card {
+  rank: number;
+  suit: number;
+}
+export const drawCard = (rand: Rand): Card => ({ rank: pick(rand, RANKS.length), suit: pick(rand, SUITS.length) });
+/** "the queen of hearts" */
+export const cardName = (c: Card) => `the ${RANKS[c.rank]} of ${SUITS[c.suit].en}`;
+export const cardMark = (c: Card) => `${RANK_MARKS[c.rank]}${SUITS[c.suit].mark}`;
+/** the chance the next card is strictly higher or lower (a tie loses), from a fresh deck each draw */
+export const hiloChance = (rank: number, up: boolean) => (up ? RANKS.length - 1 - rank : rank) / RANKS.length;
+/** what one right guess multiplies the pot by: the fair price less the house's share, to two decimals; 0 when it cannot win */
+export function hiloStep(rank: number, up: boolean): number {
+  const p = hiloChance(rank, up);
+  return p <= 0 ? 0 : Math.floor((HILO_PAYS / p) * 100) / 100;
+}
+export const hiloWon = (from: Card, to: Card, up: boolean) => (up ? to.rank > from.rank : to.rank < from.rank);
+export const hiloDone = (steps: number) => steps >= HILO_MAX_STEPS;
+
+/* ---- slots */
+
+const REEL: SlotSymbol[] = SLOT_SYMBOLS.flatMap((s) => Array.from({ length: s.weight }, () => s));
+export const spinReel = (rand: Rand): SlotSymbol => REEL[pick(rand, REEL.length)];
+export const spinSlots = (rand: Rand): [SlotSymbol, SlotSymbol, SlotSymbol] => [spinReel(rand), spinReel(rand), spinReel(rand)];
+/** what a spin returns, in stakes: three alike pay the symbol's price, two cherries first give two stakes */
+export function slotsReturn(r: readonly SlotSymbol[]): number {
+  if (r[0].id === r[1].id && r[1].id === r[2].id) return r[0].pays;
+  if (r[0].id === "cherry" && r[1].id === "cherry") return SLOT_TWO_CHERRIES;
+  return 0;
+}
+/** "Three bells!" or "Two cherries!", else what came up: "A lemon, a star and a bell." */
+export function slotsCall(r: readonly SlotSymbol[]): string {
+  if (r[0].id === r[1].id && r[1].id === r[2].id) return `Three ${r[0].plural}!${r[0].id === "seven" ? " Jackpot!" : ""}`;
+  if (r[0].id === "cherry" && r[1].id === "cherry") return "Two cherries!";
+  const a = (s: SlotSymbol) => `${/^[aeiou]/.test(s.en) ? "an" : "a"} ${s.en}`;
+  const first = a(r[0]);
+  return `${first[0].toUpperCase()}${first.slice(1)}, ${a(r[1])} and ${a(r[2])}.`;
+}
+/** the slots' long-run return, as a share of the stake */
+export function slotsRtp(): number {
+  const total = REEL.length;
+  const three = SLOT_SYMBOLS.reduce((s, k) => s + (k.weight / total) ** 3 * k.pays, 0);
+  const cherry = SLOT_SYMBOLS.find((k) => k.id === "cherry")!.weight / total;
+  return three + cherry * cherry * (1 - cherry) * SLOT_TWO_CHERRIES;
+}
+
+/* ---- dice */
+
+export type DiceBet = keyof typeof DICE_PAYS;
+export const rollDice = (rand: Rand): [number, number] => [1 + pick(rand, 6), 1 + pick(rand, 6)];
+/** what a bet returns, in stakes (0 when it lost) */
+export function diceReturn(bet: DiceBet, d: readonly [number, number]): number {
+  const sum = d[0] + d[1];
+  const won = bet === "over" ? sum > 7 : bet === "under" ? sum < 7 : sum === 7;
+  return won ? DICE_PAYS[bet] : 0;
+}
+/** "Five and two: seven!" or "One and one: snake eyes!" */
+export function diceCall(d: readonly [number, number]): string {
+  const sum = d[0] + d[1];
+  const head = numberWord(d[0]);
+  return `${head[0].toUpperCase()}${head.slice(1)} and ${numberWord(d[1])}: ${DICE_NAMES[sum] ?? numberWord(sum)}!`;
+}
+
+/* ---- paying out */
+
+/**
+ * What a win pays, in coins: the stake times what it returns, a tenth more after a right lucky phrase, and never
+ * past what is left of the day's winnings (net of the stake just put down). 0 when it lost.
+ */
+export function payOf(stake: number, returns: number, lucky: boolean, winLeft: number): number {
+  if (returns <= 0) return 0;
+  const gross = Math.floor(stake * returns * (lucky ? 1.1 : 1));
+  return Math.max(0, Math.min(gross, stake + Math.max(0, winLeft)));
+}
+/** the most a learner may stake now: their balance and the table's limit */
+export const stakeTop = (balance: number, max: number) => Math.max(0, Math.min(balance, max));
+
+/* ---- the lucky phrase */
+
+export interface CasinoLucky {
+  phrase: CasinoPhrase;
+  choices: string[];
+  answer: number;
+}
+export function casinoLucky(rand: Rand): CasinoLucky {
+  const k = pick(rand, CASINO_PHRASES.length);
+  const phrase = CASINO_PHRASES[k];
+  const others = CASINO_PHRASES.filter((_, j) => j !== k);
+  const wrong: string[] = [];
+  while (wrong.length < 2) wrong.push(others.splice(pick(rand, others.length), 1)[0].vi);
+  const answer = pick(rand, 3);
+  const choices = [...wrong];
+  choices.splice(answer, 0, phrase.vi);
+  return { phrase, choices, answer };
+}

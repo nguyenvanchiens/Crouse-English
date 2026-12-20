@@ -1,0 +1,92 @@
+/**
+ * The casino's drawn art, from art/farm-src into public/farm. Kept apart from the other sprite scripts so the
+ * rest of the farm's sprites are not made again.
+ *
+ *   node scripts/casino-sprites.mjs
+ *
+ * casino.png: the casino on the map, at twice the map's resolution like the other buildings (its magenta ground
+ * flooded away from the picture's edge, so the reds and pinks inside stay);
+ * casino-room.webp: the room inside with its four tables drawn in, 240 × 160 map pixels at two pixels each (the
+ * generator's mark painted out).
+ */
+import sharp from "sharp";
+import { blobs, outline, quantize, report, save, shrink } from "./sprite-kit.mjs";
+
+const SRC = "art/farm-src";
+const OUT = "public/farm";
+
+/** the picture with its ground (the colour at its corner) cleared, flooding in from the edge */
+async function keyed(file) {
+  const { data, info } = await sharp(file).removeAlpha().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const bg = [data[0], data[1], data[2]];
+  const near = (i) => Math.abs(data[i * 4] - bg[0]) + Math.abs(data[i * 4 + 1] - bg[1]) + Math.abs(data[i * 4 + 2] - bg[2]) < 90;
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+  for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+  while (stack.length) {
+    const i = stack.pop();
+    if (seen[i] || !near(i)) continue;
+    seen[i] = 1;
+    data[i * 4 + 3] = 0;
+    const x = i % w;
+    if (x > 0) stack.push(i - 1);
+    if (x < w - 1) stack.push(i + 1);
+    if (i >= w) stack.push(i - w);
+    if (i < w * (h - 1)) stack.push(i + w);
+  }
+  return { data, w, h };
+}
+
+// the house: 68 map pixels across (its lot is 60), standing on the lot's foot
+{
+  const img = await keyed(`${SRC}/casino-raw-2.webp`);
+  const b = blobs(img, 30, 5000).sort((p, q) => q.w * q.h - p.w * p.h)[0];
+  report("casino", [[b]]);
+  const W = 136;
+  const s = outline(quantize(await shrink(img, b, W, (b.h * W) / b.w), 48));
+  await save(s, `${OUT}/casino.png`);
+  console.log("casino", s.w, s.h);
+}
+
+// the room: the mark in the bottom right (pale, grey pixels over the palm's pot) filled in from round it
+{
+  const src = `${SRC}/casino-room-raw-2.webp`;
+  const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  const box = { x0: 1595, y0: 1150, x1: 1860, y1: 1215 };
+  const mark = new Uint8Array(w * info.height);
+  for (let y = box.y0; y <= box.y1; y++)
+    for (let x = box.x0; x <= box.x1; x++) {
+      const i = (y * w + x) * 3;
+      const mx = Math.max(data[i], data[i + 1], data[i + 2]);
+      const mn = Math.min(data[i], data[i + 1], data[i + 2]);
+      if (mx > 150 && (mx - mn) / mx < 0.35) mark[y * w + x] = 1;
+    }
+  const grown = mark.slice();
+  for (let y = box.y0; y <= box.y1; y++)
+    for (let x = box.x0; x <= box.x1; x++)
+      if (mark[y * w + x]) for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) grown[(y + dy) * w + x + dx] = 1;
+  let left = grown.reduce((a, v) => a + v, 0);
+  while (left) {
+    const fill = [];
+    for (let y = box.y0 - 4; y <= box.y1 + 4; y++)
+      for (let x = box.x0 - 4; x <= box.x1 + 4; x++) {
+        const q = y * w + x;
+        if (!grown[q]) continue;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (const o of [q - 1, q + 1, q - w, q + w]) if (!grown[o]) { r += data[o * 3]; g += data[o * 3 + 1]; b += data[o * 3 + 2]; n++; }
+        if (n) fill.push([q, r / n, g / n, b / n]);
+      }
+    for (const [q, r, g, b] of fill) { data[q * 3] = r; data[q * 3 + 1] = g; data[q * 3 + 2] = b; grown[q] = 0; }
+    left -= fill.length;
+    if (!fill.length) break;
+  }
+  await sharp(data, { raw: { width: w, height: info.height, channels: 3 } })
+    .resize(480, 320, { kernel: "lanczos3" })
+    .sharpen({ sigma: 0.6 })
+    .webp({ quality: 90 })
+    .toFile(`${OUT}/casino-room.webp`);
+  console.log("casino-room 480x320");
+}

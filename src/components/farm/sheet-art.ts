@@ -17,7 +17,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -77,6 +77,9 @@ export interface SheetArt {
   };
   /** the race track's house by the road */
   raceHouse: HTMLImageElement;
+  /** the casino by the road, and its room inside (tables drawn in) at two pixels a map pixel */
+  casino: HTMLImageElement;
+  casinoRoom: HTMLImageElement;
   /**
    * the garden: its pieces (the weeds, a dandelion gone to seed, a thistle, the fallen branch, the sapling, the
    * stump) standing on their foot's middle, the woodpile in three sizes, and the gardener's cottage
@@ -100,6 +103,7 @@ export interface SheetArt {
 export const BUILDING = {
   home: { dy: 6, windows: [[19, 45, 7, 8], [61, 47, 5, 8]] as const, chimney: [20, 10] as const, lights: [[23, 49], [63, 51]] as const },
   raceHouse: { dy: 3 },
+  casino: { dy: 4, lights: [[34, 44], [100, 44], [68, 96]] as const },
   gardenHouse: { dy: 5 },
   petShop: { dy: 4 },
   office: { dy: 4, lights: [[37, 100], [110, 100], [79, 82]] as const },
@@ -141,7 +145,7 @@ function loadImage(name: FileName): Promise<HTMLImageElement> {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = reject;
-    img.src = `/farm/${name}.${name === "barn-room" ? "webp" : "png"}`;
+    img.src = `/farm/${name}.${name === "barn-room" || name === "casino-room" ? "webp" : "png"}`;
   });
 }
 
@@ -232,6 +236,8 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     barnRoom: half(img["barn-room"]),
     ponds: { pond: half(cut(img.ponds, px, py, pw, ph)), lot: half(cut(img.ponds, lx, ly, lw, lh)), fish, ice: half(img["ice-box"]) },
     raceHouse: half(img["race-house"]),
+    casino: half(img.casino),
+    casinoRoom: half(img["casino-room"]),
     pets: Object.fromEntries(
       Object.entries(PET_SHEET.pets).map(([id, p]) => [
         id,

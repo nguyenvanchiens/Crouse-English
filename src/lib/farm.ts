@@ -47,6 +47,7 @@ import {
 } from "@/content/farm";
 import { notebookWord } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
+import { CASINO } from "@/content/casino";
 import { PET_LOVE, PET_TIME, petById } from "@/content/pets";
 import { officeTask } from "@/content/office";
 import { STAND_PARTS, type StandPart } from "@/content/standup";
@@ -127,6 +128,8 @@ export interface FarmState {
   trees: number[];
   /** whether the race track by the road has been built */
   track: boolean;
+  /** whether the casino by the road, past the race track, has been built */
+  casino: boolean;
   /** the gardener's shed (0 or 1 built), and whether the gardener was told to stay at home */
   garden: number;
   gardenRest: boolean;
@@ -215,6 +218,7 @@ export function emptyFarm(): FarmState {
     groveRest: [],
     trees: Array.from({ length: TREE_COUNT }, () => 0),
     track: false,
+    casino: false,
     garden: 0,
     gardenRest: false,
     debris: [],
@@ -463,6 +467,13 @@ export const canBuildTrack = (f: FarmState): boolean => !f.track && levelOf(f.xp
 
 export function buildTrack(f: FarmState): FarmState {
   return canBuildTrack(f) ? { ...f, track: true } : f;
+}
+
+/** whether the casino can be built now: not yet built, and the farm is up to its level */
+export const canBuildCasino = (f: FarmState): boolean => !f.casino && levelOf(f.xp) >= CASINO.unlock;
+
+export function buildCasino(f: FarmState): FarmState {
+  return canBuildCasino(f) ? { ...f, casino: true } : f;
 }
 
 export function canBuyDecor(f: FarmState, id: string): boolean {
@@ -784,6 +795,7 @@ export function parseFarm(raw: string | null): FarmState {
     groveRest: Array.from({ length: Math.min(ORCHARD_HOUSES.length, nonNeg(v.grove)) }, (_, k) => Array.isArray(v.groveRest) && v.groveRest[k] === true),
     trees: Array.from({ length: TREE_COUNT }, (_, k) => (Array.isArray(v.trees) ? Math.max(0, num(v.trees[k])) : 0)),
     track: v.track === true,
+    casino: v.casino === true,
     garden: Math.min(GARDEN_HOUSES.length, nonNeg(v.garden)),
     gardenRest: nonNeg(v.garden) > 0 && v.gardenRest === true,
     debris: parseDebris(v.debris),

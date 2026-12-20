@@ -5,6 +5,7 @@ import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
+import { CASINO as CASINO_RULES } from "@/content/casino";
 import { canDeliver, debrisKind, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
 import { onFx, type FxEvent } from "@/lib/farm-fx";
 import { CAST_MS, REEL_MS, SHADOW_MS, type FishTrip } from "@/lib/farm-fishing";
@@ -50,6 +51,14 @@ import {
   PEN,
   PLOT,
   ROOM,
+  CASINO,
+  CASINO_ROOM,
+  CASINO_START,
+  CASINO_DOOR_OUT,
+  CASINO_TABLES,
+  atCasinoDoor,
+  casinoObjects,
+  casinoWalls,
   ROOM_DOOR,
   ROOM_START,
   SCENERY,
@@ -149,7 +158,9 @@ const KEYS: Record<string, [number, number]> = {
   d: [1, 0],
 };
 const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i === b?.i;
-type Scene = "farm" | "barn";
+type Scene = "farm" | "barn" | "casino";
+/** a room's size, or null outdoors */
+const roomOf = (s: Scene): { w: number; h: number } | null => (s === "barn" ? ROOM : s === "casino" ? CASINO_ROOM : null);
 /** the view in CSS pixels, the screen's pixel ratio, and the canvas's exact size in screen pixels */
 interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: number }
 /**
@@ -167,12 +178,12 @@ const WILD = 200;
  * it fills the rest of a wide screen), or on the full screen all of it with the land round it, then `step`
  * notches in or out as the player likes. In the barn: as big as the room fits.
  */
-function zoomFor(inBarn: boolean, v: View, covered = 0, step = 0, full = false): number {
+function zoomFor(room: { w: number; h: number } | null, v: View, covered = 0, step = 0, full = false): number {
   const up = (x: number) => Math.max(2, Math.ceil(x / 2 - 0.005) * 2);
   const down = (x: number) => Math.max(2, Math.floor(x / 2 + 0.005) * 2);
   const least = up(v.dpr);
   // the room fits in what the display and the bar leave uncovered
-  if (inBarn) return Math.max(least, down(Math.min(4, v.cssW / ROOM.w, (v.cssH - covered) / ROOM.h) * v.dpr)) / v.dpr;
+  if (room) return Math.max(least, down(Math.min(4, v.cssW / room.w, (v.cssH - covered) / room.h) * v.dpr)) / v.dpr;
   // the farm itself (not the whole world round it) is what the view is fitted to
   // (on the full screen, the farm with the orchard, the village and the wood round it, all of it in view)
   const fit = (full ? Math.min(v.cssW / (FARM_W + FULL_MARGIN.x * 2), (v.cssH - covered) / (FARM_H + FULL_MARGIN.y * 2)) : Math.min(v.cssW / FARM_W, v.cssH / FARM_H)) * v.dpr;
@@ -703,14 +714,14 @@ export function FarmWorld({
   /** a notch in or out, when there is one to go */
   const zoomBy = (d: number) => {
     const covered = insets.current.top + insets.current.bottom;
-    const now = zoomFor(false, view, covered, zoomStep.current, fullRef.current);
+    const now = zoomFor(null, view, covered, zoomStep.current, fullRef.current);
     let next = zoomStep.current + d;
     // the notches past either end are dropped, so one press back always does something
-    while (zoomFor(false, view, covered, next, fullRef.current) === now && Math.abs(next - zoomStep.current) < 6) next += d;
-    if (zoomFor(false, view, covered, next, fullRef.current) === now) return;
-    const start = zoomFor(false, view, covered, 0, fullRef.current);
+    while (zoomFor(null, view, covered, next, fullRef.current) === now && Math.abs(next - zoomStep.current) < 6) next += d;
+    if (zoomFor(null, view, covered, next, fullRef.current) === now) return;
+    const start = zoomFor(null, view, covered, 0, fullRef.current);
     // stored as how far from the farm-sized zoom it really is
-    zoomStep.current = Math.round(((zoomFor(false, view, covered, next, fullRef.current) - start) * view.dpr) / 2);
+    zoomStep.current = Math.round(((zoomFor(null, view, covered, next, fullRef.current) - start) * view.dpr) / 2);
     localStorage.setItem("ce:farm:zoom", String(zoomStep.current));
   };
   const zoomByRef = useRef(zoomBy);
@@ -723,7 +734,7 @@ export function FarmWorld({
     if (!c) return;
     let acc = 0;
     const onWheel = (e: WheelEvent) => {
-      if (sceneRef.current === "barn" || e.ctrlKey) return;
+      if (sceneRef.current !== "farm" || e.ctrlKey) return;
       e.preventDefault();
       acc += e.deltaY;
       if (Math.abs(acc) < 60) return;
@@ -735,29 +746,32 @@ export function FarmWorld({
   }, []);
   const moveTo = (to: Scene) => {
     const p = player.current;
+    const from = sceneRef.current;
     sceneRef.current = to;
     setScene(to);
     goal.current = null;
-    const at = to === "barn" ? ROOM_START : BARN_DOOR_OUT;
+    const at = to === "barn" ? ROOM_START : to === "casino" ? CASINO_START : from === "casino" ? CASINO_DOOR_OUT : BARN_DOOR_OUT;
     p.x = at.x;
     p.y = at.y;
-    p.facing = to === "barn" ? "up" : "down";
+    p.facing = to === "farm" ? "down" : "up";
     p.moving = false;
     fade.current = performance.now();
     nearRef.current = null;
     setNear(null);
   };
-  /** using something: the barn and its door move between the scenes, the rest is the game's */
+  /** using something: the barn, the casino once built, and their doors move between the scenes; the rest is the game's */
   const use = (t: Target) => {
     player.current.hop = performance.now();
     if (t.kind === "barn") moveTo("barn");
+    else if (t.kind === "casino" && live.current.farm.casino) moveTo("casino");
     else if (t.kind === "door") moveTo("farm");
     else onAct(t);
   };
   /** walks to a thing on the map (by a tap, or the hint's button) and uses it on arrival */
   const walkTo = (obj: WorldObject | null, to: { x: number; y: number }) => {
-    const inside = sceneRef.current === "barn";
-    const way = findPath(player.current, to, inside ? roomWalls() : solids(builtHouses(live.current.farm), live.current.farm.track), inside ? ROOM : { w: WORLD_W, h: WORLD_H });
+    const s = sceneRef.current;
+    const f = live.current.farm;
+    const way = findPath(player.current, to, s === "barn" ? roomWalls() : s === "casino" ? casinoWalls() : solids(builtHouses(f), f.track, f.casino), roomOf(s) ?? { w: WORLD_W, h: WORLD_H });
     goal.current = { way: way ?? [to], obj, stuck: 0 };
   };
 
@@ -783,7 +797,7 @@ export function FarmWorld({
   /** the villagers on the map, by their house */
   const town = useRef(new Map<number, Townie>());
   /** the zoom notches in use: the player's, and one more in while fishing, to see the float */
-  const stepNow = () => zoomStep.current + (live.current.fishing && sceneRef.current !== "barn" ? 1 : 0);
+  const stepNow = () => zoomStep.current + (live.current.fishing && sceneRef.current === "farm" ? 1 : 0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -798,6 +812,8 @@ export function FarmWorld({
     let stat = staticArt(sheetArt());
     const roomObjs = roomObjects();
     const roomWallList = roomWalls();
+    const casinoObjs = casinoObjects();
+    const casinoWallList = casinoWalls();
     let lookNow = live.current.farm.look;
     let farmer = framesFor(lookNow);
     const walkerArt = new Map<string, ReturnType<typeof framesFor>>();
@@ -825,7 +841,7 @@ export function FarmWorld({
     // ---- what happened, where: bits flying off it and a label floating up
     const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
     const stopFx = onFx((e: FxEvent) => {
-      const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+      const zoom = zoomFor(roomOf(sceneRef.current), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       let x: number;
       let y: number;
       const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
@@ -870,9 +886,12 @@ export function FarmWorld({
         lookNow = f.look;
         farmer = framesFor(f.look);
       }
-      const inBarn = sceneRef.current === "barn";
-      const size = inBarn ? ROOM : { w: WORLD_W, h: WORLD_H };
-      const zoom = zoomFor(inBarn, view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+      const scene = sceneRef.current;
+      const inBarn = scene === "barn";
+      const inCasino = scene === "casino";
+      const indoors = scene !== "farm";
+      const size = roomOf(scene) ?? { w: WORLD_W, h: WORLD_H };
+      const zoom = zoomFor(roomOf(scene), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
       const p = player.current;
@@ -901,11 +920,11 @@ export function FarmWorld({
           c.facing = Math.abs(wx) > Math.abs(wy) ? (wx > 0 ? "right" : "left") : wy > 0 ? "down" : "up";
         } else if (c.leaving) walkers.delete(id);
         // waiting: turn to the farmer when they come close
-        else c.facing = !inBarn && Math.hypot(p.x - c.x, p.y - c.y) < 40 ? (p.x < c.x ? "left" : "right") : "down";
+        else c.facing = !indoors && Math.hypot(p.x - c.x, p.y - c.y) < 40 ? (p.x < c.x ? "left" : "right") : "down";
       }
       // ---- villagers: each plans their next piece of work, walks to it, does it, and goes home when there is none
       const built = builtHouses(f);
-      const walls = solids(built, f.track);
+      const walls = solids(built, f.track, f.casino);
       const hooks = live.current.village;
       const people = town.current;
       for (const i of built) {
@@ -959,14 +978,16 @@ export function FarmWorld({
               v.until = 0;
               v.next = t + 250;
             }
-          } else v.facing = !inBarn && Math.hypot(p.x - v.x, p.y - v.y) < 40 ? (p.x < v.x ? "left" : "right") : "down";
+          } else v.facing = !indoors && Math.hypot(p.x - v.x, p.y - v.y) < 40 ? (p.x < v.x ? "left" : "right") : "down";
         }
       }
       // at home and free, a villager can be talked to
       const idle = [...people.entries()].filter(([i, v]) => isBuilt(f, i) && !v.task && !v.way.length).map(([i, v]) => villagerObject(i, v.x, v.y));
       const objects = inBarn
         ? roomObjs
-        : [...worldObjects(f, clock), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
+        : inCasino
+          ? casinoObjs
+          : [...worldObjects(f, clock), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
       objectsRef.current = objects;
 
       // ---- move: keys first, else towards a tapped goal
@@ -1000,7 +1021,7 @@ export function FarmWorld({
           goal.current = null;
           if (g.obj) live.current.use({ kind: g.obj.kind, i: g.obj.i });
           // walking into or out of the barn: start the next frame in the new scene
-          if (sceneRef.current !== (inBarn ? "barn" : "farm")) {
+          if (sceneRef.current !== scene) {
             raf = requestAnimationFrame(frame);
             return;
           }
@@ -1010,7 +1031,7 @@ export function FarmWorld({
         }
       }
       // fishing: held still with a fish on, else walking off reels in
-      const trip = inBarn ? null : live.current.fishing;
+      const trip = indoors ? null : live.current.fishing;
       if (trip) {
         if (trip.phase === "hooked" || trip.phase === "reel") {
           dx = 0;
@@ -1028,7 +1049,7 @@ export function FarmWorld({
         const dist = goal.current ? Math.min(SPEED * dt, len) : SPEED * dt * pace;
         const sx = (dx / len) * dist;
         const sy = (dy / len) * dist;
-        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : walls, size);
+        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : inCasino ? casinoWallList : walls, size);
         if (goal.current) {
           // walking into a wall for a while gives up the goal
           goal.current.stuck = moved.x === p.x && moved.y === p.y ? goal.current.stuck + dt : 0;
@@ -1039,12 +1060,12 @@ export function FarmWorld({
         p.walk += dt;
         p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
         // little puffs of dust behind the feet
-        if ((dust -= dt) <= 0 && !inBarn) {
+        if ((dust -= dt) <= 0 && !indoors) {
           dust = 0.22;
           bits.push({ x: p.x - (dx / len) * 4 + (Math.random() - 0.5) * 4, y: p.y - 1, vx: (-dx / len) * 6, vy: -6 - Math.random() * 4, g: 10, life: 0.45, age: 0, color: "#efe2c4", size: 2 });
         }
         // stepping onto the barn's door mat walks out
-        if (inBarn && dy > 0 && atRoomDoor(p.x, p.y)) {
+        if (dy > 0 && ((inBarn && atRoomDoor(p.x, p.y)) || (inCasino && atCasinoDoor(p.x, p.y)))) {
           live.current.use({ kind: "door", i: 0 });
           raf = requestAnimationFrame(frame);
           return;
@@ -1060,7 +1081,7 @@ export function FarmWorld({
 
       // ---- the walking pet roams round the farmer by itself: it picks a spot near them, trots there, sits a
       // while, and goes off again; left behind, it runs after them along their steps (round the walls they went round)
-      const own = inBarn ? null : petOut(f);
+      const own = indoors ? null : petOut(f);
       const pet = petRef.current;
       const show = live.current.petShow;
       const showing = !!show && t - show.at < TRICK_MS;
@@ -1157,7 +1178,7 @@ export function FarmWorld({
       const cam = camera.current;
       const axis = (want: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(Math.max(lo, want), hi));
       // and, outdoors, clear of the zoom buttons on the right: the wild land beyond the map's edge shows under them
-      const rightW = inBarn ? 0 : 56 / zoom;
+      const rightW = indoors ? 0 : 56 / zoom;
       const wantX = axis(p.x - viewW / 2, 0, size.w - viewW + rightW);
       const wantY = axis(p.y - 10 - topW - (viewH - topW - botW) / 2, -topW, size.h - viewH + botW);
       // the camera is held to the farmer (as pixel-art games do: any lag makes the farmer judder against the
@@ -1168,7 +1189,7 @@ export function FarmWorld({
       const sinceFade = t - fade.current;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = inBarn ? "#3b2a20" : "#86cf62";
+      ctx.fillStyle = inBarn ? "#3b2a20" : inCasino ? "#2a1214" : "#86cf62";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const world = () => ctx.setTransform(s, 0, 0, s, Math.round(-cam.x * s), Math.round(-cam.y * s));
       world();
@@ -1443,6 +1464,26 @@ export function FarmWorld({
         ctx.globalAlpha = 1;
       };
 
+      // ---- inside the casino: the room with its tables drawn in, and the farmer (never behind a table)
+      if (inCasino) {
+        const room = sheetArt()?.casinoRoom;
+        if (room) ctx.drawImage(room, 0, 0, CASINO_ROOM.w, CASINO_ROOM.h);
+        else {
+          ctx.fillStyle = "#7a1d22";
+          ctx.fillRect(0, 0, CASINO_ROOM.w, CASINO_ROOM.h);
+          ctx.fillStyle = "#4a1a14";
+          ctx.fillRect(0, 0, CASINO_ROOM.w, 54);
+          ctx.fillStyle = "#1f6b3a";
+          for (const tb of CASINO_TABLES) ctx.fillRect(tb.focus.x, tb.focus.y, tb.focus.w, tb.focus.h);
+        }
+        drawFarmer();
+        highlight();
+        drawFx();
+        fadeOver();
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+
       if (inBarn) {
         const drawn = stat.land ? sheetArt() : null;
         ctx.drawImage(stat.room, 0, 0, ROOM.w, ROOM.h);
@@ -1589,6 +1630,19 @@ export function FarmWorld({
         } else {
           drawLot(ctx, TRACK);
           drawForSale(ctx, TRACK, RACE.price);
+        }
+      }
+      // and the casino's, past it
+      if (!f.casino) {
+        if (land) {
+          const lot = land.lot[0];
+          const top = CASINO.y + CASINO.h + 2 - lot.h;
+          const left = Math.round(CASINO.x + CASINO.w / 2 - lot.w / 2);
+          ctx.drawImage(lot.img, left, top, lot.w, lot.h);
+          drawPriceSign(ctx, land, { x: left, y: top - 2, w: lot.w, h: lot.h }, CASINO_RULES.price);
+        } else {
+          drawLot(ctx, CASINO);
+          drawForSale(ctx, CASINO, CASINO_RULES.price);
         }
       }
 
@@ -1799,6 +1853,21 @@ export function FarmWorld({
             if (!sheet) return drawRaceHouse(ctx, TRACK, t);
             const at = placeOn(sheet.raceHouse, TRACK, BUILDING.raceHouse.dy);
             ctx.drawImage(sheet.raceHouse, at.x, at.y, at.w, at.h);
+          },
+        });
+      if (f.casino)
+        items.push({
+          y: CASINO.y + CASINO.h,
+          draw: () => {
+            if (!sheet) {
+              ctx.fillStyle = "#9a3b2c";
+              ctx.fillRect(CASINO.x + 2, CASINO.y + 22, CASINO.w - 4, CASINO.h - 22);
+              ctx.fillStyle = "#3b4a63";
+              ctx.fillRect(CASINO.x - 2, CASINO.y + 4, CASINO.w + 4, 20);
+              return;
+            }
+            const at = placeOn(sheet.casino, CASINO, BUILDING.casino.dy);
+            ctx.drawImage(sheet.casino, at.x, at.y, at.w, at.h);
           },
         });
       // the gate of logs over the road's end, the trail running on under it into the wood
@@ -2060,6 +2129,15 @@ export function FarmWorld({
             : [light(HOME.x + 15, HOME.y + 40, 20), light(HOME.x + HOME.w - 15, HOME.y + 40, 20), light(BARN.x + BARN.w / 2, BARN.y + 17, 18)]),
           light(SHOP.x + SHOP.w / 2, SHOP.y + 28, 30),
           ...(f.track ? [light(TRACK.x + TRACK.w / 2, TRACK.y + TRACK.h - 8, 26)] : []),
+          // the casino's sign and windows stay lit all night
+          ...(f.casino
+            ? sheet
+              ? BUILDING.casino.lights.map(([x, y]) => {
+                  const at = placeOn(sheet.casino, CASINO, BUILDING.casino.dy);
+                  return light(at.x + x / 2, at.y + y / 2, 18);
+                })
+              : [light(CASINO.x + CASINO.w / 2, CASINO.y + 30, 22)]
+            : []),
           light(PET_SHOP.x + 15, PET_SHOP.y + 46, 18),
           light(PET_SHOP.x + PET_SHOP.w - 14, PET_SHOP.y + 46, 16),
           // the office's windows: its screens are still on at night
@@ -2120,7 +2198,7 @@ export function FarmWorld({
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const zoom = zoomFor(sceneRef.current === "barn", view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+    const zoom = zoomFor(roomOf(sceneRef.current), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 
@@ -2145,6 +2223,7 @@ export function FarmWorld({
 
   const info = near ? describe(near) : null;
   const inBarn = scene === "barn";
+  const indoors = scene !== "farm";
   const phaseId = phaseAt(new Date(now));
   const weather = SKY_WORDS[skyWord(weatherAt(now), phaseId)];
   const phase = SKY_WORDS[phaseId];
@@ -2156,7 +2235,7 @@ export function FarmWorld({
   };
 
   return (
-    <div ref={wrapRef} className={`relative h-full overflow-hidden ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"} ${inBarn ? "bg-[#3b2a20]" : "bg-[#86cf62]"}`}>
+    <div ref={wrapRef} className={`relative h-full overflow-hidden ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink shadow-[0_6px_0_0_var(--color-ink)]"} ${inBarn ? "bg-[#3b2a20]" : scene === "casino" ? "bg-[#2a1214]" : "bg-[#86cf62]"}`}>
       <canvas
         ref={canvasRef}
         tabIndex={0}
@@ -2164,14 +2243,16 @@ export function FarmWorld({
         aria-label={
           inBarn
             ? "Bên trong nhà kho. Phím mũi tên hoặc W A S D để đi tới từng kệ hàng, E để nghe tên món hàng, Esc hoặc đi ra cửa để về nông trại."
-            : "Bản đồ nông trại. Phím mũi tên hoặc W A S D để đi, E hoặc phím cách để làm việc với thứ ở gần. Thanh dưới cùng cho biết bạn đang đứng gần gì và nên làm gì tiếp."
+            : scene === "casino"
+              ? "Bên trong casino. Phím mũi tên hoặc W A S D để đi tới từng bàn chơi, E để ngồi chơi, Esc hoặc đi ra cửa để về nông trại."
+              : "Bản đồ nông trại. Phím mũi tên hoặc W A S D để đi, E hoặc phím cách để làm việc với thứ ở gần. Thanh dưới cùng cho biết bạn đang đứng gần gì và nên làm gì tiếp."
         }
         style={{ width: "100%", height: "100%", imageRendering: "pixelated", touchAction: "manipulation" }}
         className="block cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-sun"
         onPointerDown={(e) => {
           canvasRef.current?.focus({ preventScroll: true });
           // fishing: a tap anywhere strikes when it bites; with a fish on, the map waits
-          if (fishing && !inBarn) {
+          if (fishing && !indoors) {
             if (fishing.phase === "bite") return use({ kind: "lake", i: 0 });
             if (fishing.phase === "hooked" || fishing.phase === "reel") return;
           }
@@ -2197,13 +2278,13 @@ export function FarmWorld({
           } else if (k === "e" || k === " " || k === "Enter") {
             e.preventDefault();
             if (nearRef.current && !e.repeat) use(nearRef.current);
-          } else if ((k === "+" || k === "=" || k === "-") && !inBarn) {
+          } else if ((k === "+" || k === "=" || k === "-") && !indoors) {
             e.preventDefault();
             zoomBy(k === "-" ? -1 : 1);
           } else if (k === "Escape" && fishing && fishing.phase !== "hooked" && fishing.phase !== "reel") {
             e.preventDefault();
             onFishStop?.();
-          } else if (k === "Escape" && sceneRef.current === "barn") {
+          } else if (k === "Escape" && sceneRef.current !== "farm") {
             e.preventDefault();
             moveTo("farm");
           }
@@ -2220,7 +2301,7 @@ export function FarmWorld({
         {toasts}
       </div>
       {/* zoom in and out (also the mouse wheel and + / −); out of the way while fishing */}
-      {!inBarn && !fishing && (
+      {!indoors && !fishing && (
         <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
           <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
             <Plus className="size-5" aria-hidden />
@@ -2256,7 +2337,7 @@ export function FarmWorld({
       <div ref={barRef} className="pointer-events-none absolute inset-x-2 bottom-2 z-10">
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there */}
         <div className="mb-1.5 flex h-9 justify-center">
-          {hint && !inBarn && !fishing && !same(near, hint.target) && (
+          {hint && !indoors && !fishing && !same(near, hint.target) && (
             <button
               type="button"
               onClick={goHint}
@@ -2288,6 +2369,10 @@ export function FarmWorld({
             </>
           ) : inBarn ? (
             <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
+          ) : scene === "casino" ? (
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
+              🎰 <span lang="en">Casino</span>: đi tới một bàn để chơi.
+            </p>
           ) : (
             <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft">
               {touch ? (
@@ -2301,7 +2386,7 @@ export function FarmWorld({
               Ra hồ phía dưới để câu cá.
             </p>
           )}
-          {inBarn ? (
+          {indoors ? (
             near?.kind !== "door" && (
             <button type="button" onClick={() => moveTo("farm")} className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
               <DoorOpen className="size-4" aria-hidden /> Ra ngoài
