@@ -584,22 +584,27 @@ export function roomWalls(): Rect[] {
 
 /* ---- inside the casino: a room with its tables drawn in, a small door in the front wall */
 
-/** the room, 240 × 160 map pixels (its picture at two pixels each) */
-export const CASINO_ROOM = { w: 240, h: 160 };
+/** the room, 320 × 213 map pixels (its picture at two pixels each): roomy, the camera following the farmer round it */
+export const CASINO_ROOM = { w: 320, h: 213 };
+/** how much of the room the view is fitted to: the rest comes into view as the farmer walks */
+export const CASINO_VIEW = { w: 240, h: 160 };
+/** the half-moon blackjack table drawn over the room, in the middle of it (its picture is this size) */
+export const BLACKJACK_TABLE: Rect = { x: 139, y: 92, w: 42, h: 34.5 };
 /**
  * The tables, in the order of CASINO_GAMES: what of each the farmer bumps into (all of it, chairs too, as drawn:
  * nothing is drawn over the farmer, so the farmer never stands behind one), the table itself, and where the
- * farmer stands to play, in the aisle up the middle from the door.
+ * farmer stands to play, on the open carpet beside it.
  */
 export const CASINO_TABLES: { rect: Rect; focus: Rect; spot: { x: number; y: number } }[] = [
-  { rect: { x: 27, y: 41, w: 64, h: 55 }, focus: { x: 40, y: 48, w: 39, h: 38 }, spot: { x: 97, y: 70 } },
-  { rect: { x: 146, y: 42, w: 68, h: 53 }, focus: { x: 158, y: 48, w: 44, h: 38 }, spot: { x: 140, y: 70 } },
-  { rect: { x: 26, y: 96, w: 62, h: 56 }, focus: { x: 30, y: 96, w: 54, h: 42 }, spot: { x: 94, y: 124 } },
-  { rect: { x: 152, y: 99, w: 59, h: 46 }, focus: { x: 165, y: 106, w: 34, h: 31 }, spot: { x: 146, y: 124 } },
+  { rect: { x: 31, y: 52, w: 61, h: 49 }, focus: { x: 42, y: 58, w: 41, h: 28 }, spot: { x: 61, y: 108 } },
+  { rect: { x: 224, y: 52, w: 64, h: 47 }, focus: { x: 237, y: 60, w: 39, h: 28 }, spot: { x: 256, y: 106 } },
+  { rect: { x: 30, y: 149, w: 63, h: 50 }, focus: { x: 31, y: 149, w: 58, h: 30 }, spot: { x: 100, y: 174 } },
+  { rect: { x: 232, y: 149, w: 59, h: 50 }, focus: { x: 244, y: 155, w: 34, h: 27 }, spot: { x: 222, y: 174 } },
+  { rect: { x: 139, y: 92, w: 42, h: 34 }, focus: { x: 143, y: 94, w: 34, h: 17 }, spot: { x: 160, y: 134 } },
 ];
-const CASINO_DOOR: Rect = { x: 108, y: 128, w: 22, h: 20 };
+const CASINO_DOOR: Rect = { x: 151, y: 178, w: 17, h: 22 };
 /** where the farmer stands on coming in: just inside the door */
-export const CASINO_START = { x: CASINO_DOOR.x + CASINO_DOOR.w / 2, y: 110 };
+export const CASINO_START = { x: CASINO_DOOR.x + CASINO_DOOR.w / 2, y: 168 };
 /** where the farmer comes out: in front of the casino's door */
 export const CASINO_DOOR_OUT = CASINO_SPOT;
 
@@ -612,16 +617,17 @@ export function casinoObjects(): WorldObject[] {
 /** the walls, the potted palms in the corners, the tables, and the front wall either side of the door */
 export function casinoWalls(): Rect[] {
   const { w, h } = CASINO_ROOM;
+  const front = 199;
   return [
     { x: 0, y: 0, w, h: 54 },
     { x: 0, y: 0, w: 12, h },
-    { x: w - 10, y: 0, w: 10, h },
-    { x: 0, y: 143, w: CASINO_DOOR.x, h: h - 143 },
-    { x: CASINO_DOOR.x + CASINO_DOOR.w, y: 143, w: w - CASINO_DOOR.x - CASINO_DOOR.w, h: h - 143 },
-    { x: 7, y: 36, w: 23, h: 34 },
-    { x: 6, y: 117, w: 23, h: 35 },
-    { x: 211, y: 36, w: 23, h: 34 },
-    { x: 211, y: 117, w: 23, h: 35 },
+    { x: w - 12, y: 0, w: 12, h },
+    { x: 0, y: front, w: CASINO_DOOR.x, h: h - front },
+    { x: CASINO_DOOR.x + CASINO_DOOR.w, y: front, w: w - CASINO_DOOR.x - CASINO_DOOR.w, h: h - front },
+    { x: 13, y: 52, w: 16, h: 15 },
+    { x: 293, y: 52, w: 15, h: 15 },
+    { x: 13, y: 188, w: 13, h: 11 },
+    { x: 294, y: 188, w: 13, h: 11 },
     ...CASINO_TABLES.map((t) => t.rect),
   ];
 }

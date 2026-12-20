@@ -1,21 +1,29 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import { Check, DoorOpen, X } from "lucide-react";
-import { CASINO, CASINO_GAMES, DICE_PAYS, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO, CASINO_GAMES, DICE_PAYS, HILO_MAX_STEPS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type SlotSymbol } from "@/content/casino";
 import type { Look } from "@/lib/farm";
 import {
+  blackjackEnd,
+  canStand,
   cardMark,
   cardName,
   casinoLucky,
   colourOf,
+  dealerDraws,
   diceCall,
   diceReturn,
   drawCard,
+  handTotal,
   hiloDone,
   hiloStep,
   hiloWon,
+  isBust,
+  isCharlie,
+  natural,
+  numberWord,
   payOfBets,
   rollDice,
   rouletteCall,
@@ -24,7 +32,7 @@ import {
   slotsReturn,
   spinSlots,
   spinWheel,
-  stakeTop,
+  type BlackjackEnd,
   type Card,
   type CasinoLucky,
   type DiceBet,
@@ -38,8 +46,8 @@ import { farmerFrames, onSheetArt, personFrames, sheetArt } from "./sheet-art";
 
 const rand = () => Math.random();
 const moving = () => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const CHIPS = [5, 10, 25, 50, 100] as const;
-const CHIP_COLOUR: Record<number, string> = { 5: "#c62828", 10: "#1e5bb8", 25: "#2e7d32", 50: "#2a2433", 100: "#6a1b9a" };
+const CHIPS = [5, 10, 25, 50, 100, 500] as const;
+const CHIP_COLOUR: Record<number, string> = { 5: "#c62828", 10: "#1e5bb8", 25: "#2e7d32", 50: "#2a2433", 100: "#6a1b9a", 500: "#b2440b" };
 const RED = "#b52f2f";
 const BLACK = "#22202b";
 const GREEN = "#1f6e3a";
@@ -48,10 +56,6 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 export interface HallProps {
   game: number;
   coins: number;
-  /** today's winnings so far, net of what was staked */
-  net: number;
-  winCap: number;
-  boosted: boolean;
   look: Look;
   onBet: (stake: number) => boolean;
   onPay: (amount: number) => void;
@@ -63,7 +67,6 @@ export interface HallProps {
 interface Outcome {
   paid: number;
   stake: number;
-  capped: boolean;
   lucky: boolean;
 }
 
@@ -99,7 +102,7 @@ const sum = (b: Bets) => Object.values(b).reduce((s, n) => s + n, 0);
  * the lever pulled), every result called in English. The chip in hand goes down on a spot with each tap, on as many
  * spots as the learner likes. Out of coins, the seat sends the learner to study: the casino has no loss limit.
  */
-export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onPay, onQuiz, onEarn, onLeave }: HallProps) {
+export function CasinoHall({ game, coins, look, onBet, onPay, onQuiz, onEarn, onLeave }: HallProps) {
   const g = CASINO_GAMES[game] ?? CASINO_GAMES[0];
   const many = MANY_SPOTS.has(g.id);
   const [chip, setChip] = useState(10);
@@ -112,12 +115,11 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
   const [out, setOut] = useState<Outcome | null>(null);
   const [line, setLine] = useState<{ en: string; vi?: string }>({ en: "Place your bets, please." });
   const lucky = answer !== null && answer === quiz.answer;
-  const winLeft = Math.max(0, winCap - net);
-  const dayFull = winLeft <= 0;
-  const top = stakeTop(coins, CASINO.maxStake);
+  // no table limit and no cap on winning: a round is played for as much as the learner has
+  const top = coins;
   const broke = coins < CASINO.minStake;
   const total = sum(bets);
-  const atBet = useRef({ left: 0, lucky: false, after: 0 });
+  const atBet = useRef({ lucky: false, after: 0 });
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => root.current?.focus({ preventScroll: true }), []);
   // the table fills the screen; the page behind stays still
@@ -140,24 +142,33 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
     const b = box.current;
     const c = content.current;
     if (!b || !c) return;
-    const measure = () => {
+    // the screen's size sets the zoom; the table changing in play (a card dealt, a result shown) only ever makes it
+    // smaller, and only when the table would no longer fit: else the whole table would jump at each card
+    const measure = (resized: boolean) => {
       const W = b.clientWidth;
       const H = b.clientHeight;
       let z = 1;
       if (W >= 1100 && H >= 620) {
         // the table's own height, at the zoom it is drawn at now
         const tall = c.getBoundingClientRect().height / zoomNow.current;
-        z = Math.max(1, Math.min(2.6, (H * 0.97) / tall, W / 960));
+        // in play, only a table that no longer fits makes it smaller
+        if (!resized && tall * zoomNow.current <= H) return;
+        // room to spare for what a round adds (a result, a line under the stake)
+        z = Math.max(1, Math.min(2.6, (H * 0.93) / tall, W / 960));
       }
       if (Math.abs(z - zoomNow.current) < 0.02) return;
       zoomNow.current = z;
       setFit(z > 1 ? { zoom: z, width: Math.min(W / z, 1500), height: Math.floor(H / z) - 1 } : { zoom: 1, width: 0, height: 0 });
     };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(b);
-    ro.observe(c);
-    return () => ro.disconnect();
+    measure(true);
+    const screen = new ResizeObserver(() => measure(true));
+    const table = new ResizeObserver(() => measure(false));
+    screen.observe(b);
+    table.observe(c);
+    return () => {
+      screen.disconnect();
+      table.disconnect();
+    };
   }, []);
 
   const say = (en: string, vi?: string) => setLine({ en, vi });
@@ -166,10 +177,10 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
     setPlaced([]);
   };
   const addTo = (spot: string, n = chip) => {
-    if (busy || broke || dayFull) return;
+    if (busy || broke) return;
     if (total + n > top) {
       play("wrong");
-      say(top < CASINO.maxStake ? "That's all your coins." : "That's the table limit.", `Tối đa ${top} xu mỗi ván`);
+      say("That's all your coins.", `Bạn chỉ còn ${top} xu`);
       return;
     }
     play("tap");
@@ -191,25 +202,23 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
     });
   };
   const place = (): boolean => {
-    if (busy || dayFull || broke || total < CASINO.minStake || total > coins) return false;
+    if (busy || broke || total < CASINO.minStake || total > coins) return false;
     if (!onBet(total)) return false;
-    atBet.current = { left: winCap - net, lucky, after: coins - total };
+    atBet.current = { lucky, after: coins - total };
     play("coin");
     setOut(null);
     setLuckyOpen(false);
     return true;
   };
   const settle = (call: string, parts: StakeOn[], vi?: string) => {
-    const { left, lucky: luck, after } = atBet.current;
+    const { lucky: luck, after } = atBet.current;
     const staked = parts.reduce((s, p) => s + p.stake, 0);
-    const back = parts.reduce((s, p) => s + p.stake * Math.max(0, p.returns), 0);
-    const paid = payOfBets(parts, luck, left);
+    const paid = payOfBets(parts, luck);
     if (paid > 0) {
       onPay(paid);
       play(paid >= staked ? "right" : "pop");
     } else play("wrong");
-    const capped = back > 0 && paid < Math.floor(back * (luck ? CASINO.lucky : 1) + 1e-9);
-    setOut({ paid, stake: staked, capped, lucky: luck && paid > 0 });
+    setOut({ paid, stake: staked, lucky: luck && paid > 0 });
     setLine({ en: call, vi });
     speak(call);
     setQuiz(casinoLucky(rand));
@@ -236,7 +245,8 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
   const result = out ? out.paid - out.stake : 0;
   const seat = (
     <div className="relative z-10 -mt-7 flex w-full flex-col items-center gap-2">
-      <div className="flex items-end gap-3">
+      {/* a fixed height, so a taller stack of chips or a line under the result does not move the table */}
+      <div className="flex h-24 items-end gap-3">
         <BetStack stake={total} />
         <Sprite get={() => farmerFrames(look)?.up[0] ?? null} scale={2} label="Bạn đang ngồi ở bàn" />
         <div className="min-w-16 text-left text-sm font-bold text-[#f3e7b5]">
@@ -248,7 +258,6 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
             <span lang="en">Your bet</span>
           )}
           {out && out.paid > 0 && result <= 0 && <span className="mt-0.5 block text-[0.6875rem] font-semibold">nhận lại {out.paid} xu</span>}
-          {out?.capped && <span className="mt-0.5 block text-[0.6875rem] font-semibold">chạm mức thắng hôm nay</span>}
         </div>
       </div>
       {broke ? (
@@ -266,10 +275,6 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
             </button>
           </div>
         </div>
-      ) : dayFull ? (
-        <p className="rounded-full border-2 border-ink bg-sun-soft px-3 py-1 text-sm font-bold">
-          <span lang="en">Today&apos;s winnings are full</span> · mai chơi tiếp nhé
-        </p>
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label={many ? "Chọn chip để đặt lên bàn" : "Thêm chip vào tiền cược"}>
@@ -286,19 +291,24 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
             <button type="button" disabled={busy || placed.length === 0} onClick={undo} className="ml-1 rounded-full border-2 border-ink bg-card px-2.5 py-1 text-xs font-bold disabled:opacity-40">
               <span lang="en">Undo</span> · Bỏ
             </button>
+            {!many && (
+              <button type="button" disabled={busy || total >= top} onClick={() => addTo("main", top - total)} className="rounded-full border-2 border-ink bg-sun px-2.5 py-1 text-xs font-bold disabled:opacity-40">
+                <span lang="en">All in</span> · Tất tay
+              </button>
+            )}
             <button type="button" disabled={busy || total === 0} onClick={clear} className="rounded-full border-2 border-ink bg-card px-2.5 py-1 text-xs font-bold disabled:opacity-40">
               <span lang="en">Clear</span> · Xóa
             </button>
           </div>
           <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
-            {many ? `Chạm ô để đặt chip ${chip}, chạm nữa là thêm · tối đa ${top}/ván` : `Chạm chip để cộng thêm · tối đa ${top}/ván`}
+            {many ? `Chạm ô để đặt chip ${chip}, chạm nữa là thêm · đặt bao nhiêu tùy bạn` : "Chạm chip để cộng thêm · đặt bao nhiêu tùy bạn"}
           </p>
         </>
       )}
     </div>
   );
 
-  const props: GameProps = { busy, setBusy, canPlay: !broke && !dayFull && total >= CASINO.minStake && total <= coins, bets, total, addTo, place, settle, say, seat };
+  const props: GameProps = { busy, setBusy, canPlay: !broke && total >= CASINO.minStake && total <= coins, bets, total, addTo, place, settle, say, seat };
 
   return (
     <div
@@ -325,19 +335,8 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
           <span aria-hidden>{g.emoji}</span> <span lang="en">{g.en}</span>
           <span className="hidden text-sm font-semibold sm:inline">· {g.vi}</span>
         </h2>
-        {!broke && (
-          <span className="hidden rounded-full bg-black/40 px-2.5 py-1 text-xs font-semibold text-[#f3e7b5] md:inline">
-            {dayFull ? (
-              <span lang="en">Winnings full today</span>
-            ) : (
-              <>
-                <span lang="en">Can win</span> {winLeft} xu{boosted ? "" : " · học đủ để ×2"}
-              </>
-            )}
-          </span>
-        )}
         <div className="ml-auto flex items-center gap-1.5">
-          {!broke && !dayFull && (
+          {!broke && (
             <button
               type="button"
               aria-expanded={luckyOpen}
@@ -397,7 +396,7 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
       )}
 
       {/* the table: the dealer across it, the game on the felt, the learner's seat in front */}
-      <div ref={box} className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+      <div ref={box} className={`relative z-10 min-h-0 flex-1 overflow-x-hidden overscroll-contain ${fit.zoom > 1 ? "overflow-y-hidden" : "overflow-y-auto"}`}>
         <div
           className="mx-auto flex min-h-full w-full max-w-5xl flex-col items-center justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           style={fit.zoom > 1 ? { zoom: fit.zoom, width: fit.width, maxWidth: "none", minHeight: fit.height } : undefined}
@@ -408,6 +407,7 @@ export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onP
             {g.id === "hilo" && <HiLo {...props} />}
             {g.id === "slots" && <Slots {...props} />}
             {g.id === "dice" && <Dice {...props} />}
+            {g.id === "blackjack" && <Blackjack {...props} />}
           </div>
         </div>
       </div>
@@ -441,7 +441,8 @@ function Sprite({ get, scale, label }: { get: () => HTMLCanvasElement | null; sc
 /** the dealer behind the table, and what they last said */
 function Dealer({ line }: { line: { en: string; vi?: string } }) {
   return (
-    <div className="relative z-0 -mb-4 flex items-end justify-center gap-2 self-stretch">
+    // a fixed height: a longer line grows the bubble upward, the table under it stays where it is
+    <div className="relative z-0 -mb-4 flex h-[8.5rem] shrink-0 items-end justify-center gap-2 self-stretch">
       <Sprite get={() => personFrames("suit")?.down[0] ?? null} scale={2.2} label="Người chia bài" />
       <div className="relative mb-10 max-w-[13rem] rounded-2xl border-2 border-ink bg-white px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:max-w-xs">
         <span aria-hidden className="absolute -left-2 bottom-3 size-3 rotate-45 border-b-2 border-l-2 border-ink bg-white" />
@@ -451,7 +452,7 @@ function Dealer({ line }: { line: { en: string; vi?: string } }) {
           </span>
           <SayButton text={line.en} className="size-7 shrink-0" />
         </p>
-        {line.vi && <p className="text-xs text-ink-soft">{line.vi}</p>}
+        {line.vi && <p className="line-clamp-2 text-xs text-ink-soft">{line.vi}</p>}
       </div>
     </div>
   );
@@ -699,16 +700,17 @@ function Roulette({ busy, setBusy, canPlay, bets, total, addTo, place, settle, s
 
 /* ---- higher or lower: cards dealt from the shoe onto the felt */
 
-function CardFace({ card, small }: { card: Card | null; small?: boolean }) {
+function CardFace({ card, small, big }: { card: Card | null; small?: boolean; big?: boolean }) {
+  const size = small ? "h-14 w-10" : big ? "h-28 w-20 sm:h-32 sm:w-[5.5rem]" : "h-24 w-16";
   const red = card ? SUITS[card.suit].red : false;
   if (!card)
     return (
-      <span className={`grid place-items-center rounded-lg border-2 border-ink bg-[repeating-linear-gradient(45deg,#b52f2f_0_4px,#8e1f22_4px_8px)] shadow-[0_2px_0_0_rgba(0,0,0,0.5)] ${small ? "h-14 w-10" : "h-24 w-16"}`} aria-hidden>
+      <span className={`grid place-items-center rounded-lg border-2 border-ink bg-[repeating-linear-gradient(45deg,#b52f2f_0_4px,#8e1f22_4px_8px)] shadow-[0_2px_0_0_rgba(0,0,0,0.5)] ${size}`} aria-hidden>
         <span className="size-5 rounded-full border-2 border-white/70" />
       </span>
     );
   return (
-    <span className={`relative grid place-items-center rounded-lg border-2 border-ink bg-white font-display font-extrabold shadow-[0_2px_0_0_rgba(0,0,0,0.5)] ${small ? "h-14 w-10 text-base" : "h-24 w-16 text-2xl"} ${red ? "text-[#c62828]" : "text-ink"}`} aria-hidden>
+    <span className={`relative grid place-items-center rounded-lg border-2 border-ink bg-white font-display font-extrabold shadow-[0_2px_0_0_rgba(0,0,0,0.5)] ${size} ${small ? "text-base" : big ? "text-3xl sm:text-4xl" : "text-2xl"} ${red ? "text-[#c62828]" : "text-ink"}`} aria-hidden>
       {cardMark(card)}
     </span>
   );
@@ -784,12 +786,15 @@ function HiLo({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameP
             ))}
           </span>
         </div>
-        {card && (
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm font-bold text-[#f3e7b5]">
-            <span lang="en">{cap(cardName(card))}</span>
-            <SayButton text={cardName(card)} className="size-7" />
-          </p>
-        )}
+        {/* always its line's height, with or without a card, so the table does not move when one is dealt */}
+        <p className="mt-2 flex min-h-9 items-center justify-center gap-1.5 text-sm font-bold text-[#f3e7b5]">
+          {card && (
+            <>
+              <span lang="en">{cap(cardName(card))}</span>
+              <SayButton text={cardName(card)} className="size-7" />
+            </>
+          )}
+        </p>
         <div className="mt-2 flex gap-2">
           <button type="button" disabled={!run || !up} onClick={() => guess(true)} className={zone}>
             ▲ <span lang="en">HIGHER</span> <span className="text-sm">×{up ? up.toFixed(2) : "—"}</span>
@@ -798,7 +803,7 @@ function HiLo({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameP
             ▼ <span lang="en">LOWER</span> <span className="text-sm">×{down ? down.toFixed(2) : "—"}</span>
           </button>
         </div>
-        <p className="mt-1 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
+        <p className="mt-1 min-h-8 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
           {run ? (
             <>
               <span lang="en">Pot</span> {Math.floor(run.staked * run.mult)} xu · {run.steps}/{HILO_MAX_STEPS}
@@ -996,6 +1001,231 @@ function Dice({ busy, setBusy, canPlay, bets, total, addTo, place, settle, say, 
           </>
         )}
       </PlayButton>
+    </>
+  );
+}
+
+/* ---- blackjack, played as xì dách: the dealer deals from the shoe, each card flying to its place */
+
+const FLY = 460;
+/** a card dealt onto the felt: it flies in from the shoe, and turns over when a face-down card is shown */
+function DealtCard({ card, down, shoe }: { card: Card; down: boolean; shoe: RefObject<HTMLElement | null> }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const face = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const from = shoe.current;
+    if (!el || !from || !moving()) return;
+    // measured where it lies, not where a flight already begun has it
+    el.getAnimations().forEach((x) => x.cancel());
+    const a = el.getBoundingClientRect();
+    const b = from.getBoundingClientRect();
+    // the table may be drawn bigger than its own size: the move is in the card's own pixels
+    const k = el.offsetWidth ? a.width / el.offsetWidth : 1;
+    const dx = (b.left + b.width / 2 - (a.left + a.width / 2)) / k;
+    const dy = (b.top + b.height / 2 - (a.top + a.height / 2)) / k;
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(-35deg) scale(0.55)` }, { transform: "translate(0, 0) rotate(0deg) scale(1)" }], {
+      duration: FLY,
+      easing: "cubic-bezier(0.2, 0.75, 0.3, 1)",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const was = useRef(down);
+  useEffect(() => {
+    if (was.current && !down && moving()) face.current?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 280, easing: "ease-out" });
+    was.current = down;
+  }, [down]);
+  return (
+    <span ref={ref} className="inline-block [&:not(:first-child)]:-ml-4 sm:[&:not(:first-child)]:ml-1.5">
+      <span ref={face} className="inline-block">
+        <CardFace card={down ? null : card} big />
+      </span>
+    </span>
+  );
+}
+
+const BJ_END: Record<BlackjackEnd, { en: string; vi: string; win: boolean | null }> = {
+  aces: { en: "Two aces", vi: "Xì bàn", win: true },
+  blackjack: { en: "Blackjack", vi: "Xì dách", win: true },
+  charlie: { en: "Five-card Charlie", vi: "Ngũ linh", win: true },
+  "dealer-bust": { en: "Dealer busts", vi: "Nhà cái quắc", win: true },
+  higher: { en: "You win", vi: "Bạn cao hơn", win: true },
+  push: { en: "Push", vi: "Hòa", win: null },
+  "both-natural": { en: "Push", vi: "Hòa", win: null },
+  bust: { en: "Bust", vi: "Quắc, quá 21", win: false },
+  lower: { en: "Dealer wins", vi: "Nhà cái cao hơn", win: false },
+  "dealer-aces": { en: "Dealer: two aces", vi: "Nhà cái xì bàn", win: false },
+  "dealer-blackjack": { en: "Dealer: blackjack", vi: "Nhà cái xì dách", win: false },
+};
+
+function HandBadge({ who, total, hidden }: { who: string; total: number | null; hidden?: boolean }) {
+  return (
+    <span className="flex min-h-7 items-center gap-1.5 text-sm font-bold text-[#f3e7b5]">
+      <span lang="en">{who}</span>
+      {total !== null && (
+        <span key={`${total}${hidden ? "?" : ""}`} className="card-in rounded-full bg-black/45 px-2 font-display text-base font-extrabold">
+          {total}
+          {hidden ? " + ?" : ""}
+        </span>
+      )}
+    </span>
+  );
+}
+
+function Blackjack({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameProps) {
+  const [mine, setMine] = useState<Card[]>([]);
+  const [theirs, setTheirs] = useState<Card[]>([]);
+  const [seen, setSeen] = useState({ p: 0, d: 0 });
+  const [hole, setHole] = useState(true);
+  const [phase, setPhase] = useState<"idle" | "deal" | "you" | "dealer">("idle");
+  const [end, setEnd] = useState<BlackjackEnd | null>(null);
+  const hand = useRef<{ p: Card[]; d: Card[] }>({ p: [], d: [] });
+  const staked = useRef(0);
+  const shoe = useRef<HTMLSpanElement>(null);
+  const later = useTimers();
+  const anim = moving();
+  const fly = anim ? FLY : 0;
+  const gap = anim ? 560 : 30;
+
+  /** one card from the shoe to a hand: on the felt at once, its points counted when it lands */
+  const give = (who: "p" | "d", c: Card, at: number) => {
+    later(() => {
+      (who === "p" ? setMine : setTheirs)((h) => [...h, c]);
+      play("tap");
+    }, at);
+    later(() => setSeen((s) => ({ ...s, [who]: s[who] + 1 })), at + fly);
+  };
+  /** the dealer's card turned over, then the hand called */
+  const finish = (p: Card[], d: Card[]) => {
+    setHole(false);
+    later(() => {
+      const r = blackjackEnd(p, d);
+      setEnd(r.end);
+      setPhase("idle");
+      setBusy(false);
+      settle(r.call, [{ stake: staked.current, returns: r.returns }], `${BJ_END[r.end].vi} · bạn ${handTotal(p)}, nhà cái ${handTotal(d)}`);
+    }, anim ? 650 : 40);
+  };
+  const deal = () => {
+    if (!place()) return;
+    staked.current = total;
+    const p = [drawCard(rand), drawCard(rand)];
+    const d = [drawCard(rand), drawCard(rand)];
+    hand.current = { p, d };
+    setMine([]);
+    setTheirs([]);
+    setSeen({ p: 0, d: 0 });
+    setHole(true);
+    setEnd(null);
+    setPhase("deal");
+    setBusy(true);
+    say("Cards are coming!");
+    give("p", p[0], 0);
+    give("d", d[0], gap);
+    give("p", p[1], gap * 2);
+    give("d", d[1], gap * 3);
+    later(() => {
+      if (natural(p) || natural(d)) return finish(p, d);
+      setPhase("you");
+      const line = `You have ${numberWord(handTotal(p))}. Hit or stand?`;
+      say(line);
+      speak(line);
+    }, gap * 3 + fly + 150);
+  };
+  const hit = () => {
+    if (phase !== "you") return;
+    const c = drawCard(rand);
+    const p = [...hand.current.p, c];
+    hand.current.p = p;
+    setPhase("deal");
+    give("p", c, 0);
+    later(() => {
+      if (isBust(p) || isCharlie(p)) return finish(p, hand.current.d);
+      setPhase("you");
+      const line = `${cap(cardName(c))}. ${cap(numberWord(handTotal(p)))}.`;
+      say(`${line} Hit or stand?`);
+      speak(line);
+    }, fly + 150);
+  };
+  const stand = () => {
+    if (phase !== "you" || !canStand(hand.current.p)) return;
+    setPhase("dealer");
+    setHole(false);
+    say("Dealer's turn.");
+    const d = [...hand.current.d];
+    const drawn: Card[] = [];
+    while (dealerDraws(d)) {
+      const c = drawCard(rand);
+      d.push(c);
+      drawn.push(c);
+    }
+    hand.current.d = d;
+    drawn.forEach((c, k) => give("d", c, (anim ? 700 : 30) + k * gap));
+    later(() => finish(hand.current.p, d), (anim ? 700 : 30) + drawn.length * gap + fly + 150);
+  };
+
+  const mineSeen = mine.slice(0, seen.p);
+  const theirsSeen = theirs.slice(0, seen.d);
+  const myTotal = mineSeen.length ? handTotal(mineSeen) : null;
+  const theirTotal = theirsSeen.length ? handTotal(hole ? theirsSeen.slice(0, 1) : theirsSeen) : null;
+  const result = end ? BJ_END[end] : null;
+  const can = canStand(mine);
+  return (
+    <>
+      <Felt>
+        <div className="relative flex flex-col items-center gap-2">
+          {/* the shoe the cards come from */}
+          <span ref={shoe} className="absolute right-1 top-0 h-16 w-12" aria-hidden>
+            {[0, 1, 2].map((k) => (
+              <span key={k} className="absolute" style={{ top: k * 2, left: k * 2 }}>
+                <CardFace card={null} small />
+              </span>
+            ))}
+          </span>
+          <HandBadge who="Dealer" total={theirTotal} hidden={hole && theirsSeen.length > 1} />
+          <div role="group" className="flex min-h-28 items-center justify-center sm:min-h-32" aria-label={theirs.length ? `Bài nhà cái: ${theirs.map((c, k) => (k === 1 && hole ? "một lá úp" : cardName(c))).join(", ")}` : undefined}>
+            {theirs.map((c, k) => (
+              <DealtCard key={k} card={c} down={k === 1 && hole} shoe={shoe} />
+            ))}
+          </div>
+          <p className="my-1 rounded-full border border-[#f3e7b5]/50 px-3 py-0.5 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
+            <span lang="en">Dealer stands on {BLACKJACK.dealer}</span> · đủ {BLACKJACK.stand} mới dằn · xì bàn ×{BLACKJACK.pays.aces} · xì dách, ngũ linh ×
+            {String(BLACKJACK.pays.blackjack).replace(".", ",")}
+          </p>
+          <div role="group" className="flex min-h-28 items-center justify-center sm:min-h-32" aria-label={mine.length ? `Bài của bạn: ${mine.map(cardName).join(", ")}` : undefined}>
+            {mine.map((c, k) => (
+              <DealtCard key={k} card={c} down={false} shoe={shoe} />
+            ))}
+          </div>
+          <div className="flex min-h-7 items-center gap-2">
+            <HandBadge who="You" total={myTotal} />
+            {result && (
+              <span className={`card-in rounded-full px-2.5 py-0.5 text-sm font-extrabold text-ink ${result.win ? "bg-leaf-soft" : result.win === false ? "bg-[#ffd9d4]" : "bg-card"}`}>
+                <span lang="en">{result.en}</span> · {result.vi}
+              </span>
+            )}
+          </div>
+        </div>
+      </Felt>
+      {seat}
+      {phase === "you" || phase === "deal" || phase === "dealer" ? (
+        <div className="mt-2 grid w-full max-w-md grid-cols-2 gap-2">
+          <button type="button" disabled={phase !== "you"} onClick={hit} className="rounded-2xl border-2 border-ink bg-sun px-4 py-2.5 font-display text-lg font-extrabold shadow-[0_3px_0_0_var(--color-ink)] disabled:opacity-50">
+            <span lang="en">Hit</span> · Rút
+          </button>
+          <button type="button" disabled={phase !== "you" || !can} onClick={stand} className="relative rounded-2xl border-2 border-ink bg-card px-4 py-2.5 font-display text-lg font-extrabold shadow-[0_3px_0_0_var(--color-ink)] disabled:opacity-50">
+            <span lang="en">Stand</span> · Dằn
+            {/* a tag on its corner, not a line under it: the buttons keep the height of the deal button */}
+            {phase === "you" && !can && (
+              <span className="absolute -top-2.5 right-2 rounded-full border-2 border-ink bg-sun-soft px-1.5 text-[0.6875rem] font-bold leading-4">chưa đủ {BLACKJACK.stand}</span>
+            )}
+          </button>
+        </div>
+      ) : (
+        <PlayButton disabled={busy || !canPlay} onClick={deal}>
+          ♠️ <span lang="en">Deal</span> · Chia bài · {total} xu
+        </PlayButton>
+      )}
     </>
   );
 }

@@ -1,12 +1,12 @@
 /**
- * The casino by the road, past the race track: one house, four tables inside (roulette, higher or lower, slots
- * and dice), more to come as tables, not houses. The coins are the learning points: there is no loss limit, so a
- * learner can lose them all and has to study to earn more, and a day's winnings stop at a cap, so the casino is
- * never a way to earn instead of studying. Every table speaks English (the dealer calls numbers, cards, dice)
- * and a lucky phrase before a round (a gambling idiom that is also work English) pays a little more when right.
+ * The casino by the road, past the race track: one house, five tables inside (roulette, higher or lower, slots,
+ * dice and blackjack), more to come as tables, not houses. The coins are the learning points, played freely: no
+ * table limit and no cap on winning or losing, so a learner who loses them all has to study to earn more (and the
+ * house keeps a small share of every game, so in the long run it does not pay more than it takes). Every table
+ * speaks English (the dealer calls numbers, cards, dice) and a lucky phrase before a round (a gambling idiom that is also work English) pays a little more when right.
  */
 
-export type GameId = "roulette" | "hilo" | "slots" | "dice";
+export type GameId = "roulette" | "hilo" | "slots" | "dice" | "blackjack";
 
 export interface CasinoGame {
   id: GameId;
@@ -23,17 +23,15 @@ export const CASINO_GAMES: CasinoGame[] = [
   { id: "hilo", emoji: "🃏", en: "Higher or Lower", vi: "Cao hay thấp", how: "Đoán lá sau cao hay thấp hơn. Đúng liền thì nhân tiếp, dừng lúc nào cũng được." },
   { id: "slots", emoji: "🎰", en: "Slots", vi: "Máy xèng", how: "Kéo cần: ba hình giống nhau là trúng, hai quả anh đào cũng ăn." },
   { id: "dice", emoji: "🎲", en: "Dice", vi: "Xúc xắc", how: "Hai viên xúc xắc: tổng trên 7 (Over) hay dưới 7 (Under) ăn ×2,3, đúng 7 ăn ×5,5." },
+  { id: "blackjack", emoji: "♠️", en: "Blackjack", vi: "Xì dách", how: "Rút bài gần 21 hơn nhà cái, quá 21 là quắc. Đủ 16 mới được dằn." },
 ];
 
 export const CASINO = {
   /** building the casino: its price and the farm level it opens at */
   price: 300,
   unlock: 5,
-  /** a bet, in coins */
+  /** the least a round is played for, in coins: the most is all the learner has, and there is no cap on a day's winnings */
   minStake: 5,
-  maxStake: 100,
-  /** what the learner may win a day, net of what was staked (doubled on a day of study, as the farm's pay) */
-  winCap: 150,
   /** the lucky phrase answered right: the round pays this much more */
   lucky: 1.1,
 } as const;
@@ -56,6 +54,19 @@ export const SUITS = [
 export const HILO_PAYS = 0.95;
 /** a run of right guesses stops here (the table pays out) */
 export const HILO_MAX_STEPS = 8;
+
+/* ---- blackjack, played as xì dách: two cards each, closest to 21 without going over */
+
+export const BLACKJACK = {
+  /** the learner may stand from here ("đủ tuổi"); under it they must draw */
+  stand: 16,
+  /** the dealer draws until this */
+  dealer: 17,
+  /** five cards without going over win at once ("ngũ linh") */
+  charlie: 5,
+  /** what each end returns, in stakes */
+  pays: { aces: 3, blackjack: 2.5, charlie: 2.5, win: 2, push: 1 },
+} as const;
 
 /* ---- slots: farm things on the reels, each an English word; more of the cheap ones on a reel */
 

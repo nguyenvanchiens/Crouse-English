@@ -6,8 +6,9 @@
  *
  * casino.png: the casino on the map, at twice the map's resolution like the other buildings (its magenta ground
  * flooded away from the picture's edge, so the reds and pinks inside stay);
- * casino-room.webp: the room inside with its four tables drawn in, 240 × 160 map pixels at two pixels each (the
- * generator's mark painted out).
+ * casino-room.webp: the room inside, wide and roomy, with its four tables drawn in, 320 × 213 map pixels at two pixels each (the
+ * generator's mark painted out);
+ * casino-blackjack.png: the half-moon blackjack table set in the middle of that room, at two pixels each too.
  */
 import sharp from "sharp";
 import { blobs, outline, quantize, report, save, shrink } from "./sprite-kit.mjs";
@@ -50,12 +51,23 @@ async function keyed(file) {
   console.log("casino", s.w, s.h);
 }
 
+// the blackjack table: 42 map pixels across, its stools along the round side
+{
+  const img = await keyed(`${SRC}/casino-blackjack-raw-1.webp`);
+  const b = blobs(img, 30, 5000).sort((p, q) => q.w * q.h - p.w * p.h)[0];
+  report("casino-blackjack", [[b]]);
+  const W = 84;
+  const s = outline(quantize(await shrink(img, b, W, (b.h * W) / b.w), 40));
+  await save(s, `${OUT}/casino-blackjack.png`);
+  console.log("casino-blackjack", s.w, s.h);
+}
+
 // the room: the mark in the bottom right (pale, grey pixels over the palm's pot) filled in from round it
 {
-  const src = `${SRC}/casino-room-raw-2.webp`;
+  const src = `${SRC}/casino-room-raw-3.webp`;
   const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width;
-  const box = { x0: 1595, y0: 1150, x1: 1860, y1: 1215 };
+  const box = { x0: 1590, y0: 1150, x1: 1865, y1: 1222 };
   const mark = new Uint8Array(w * info.height);
   for (let y = box.y0; y <= box.y1; y++)
     for (let x = box.x0; x <= box.x1; x++) {
@@ -84,9 +96,9 @@ async function keyed(file) {
     if (!fill.length) break;
   }
   await sharp(data, { raw: { width: w, height: info.height, channels: 3 } })
-    .resize(480, 320, { kernel: "lanczos3" })
+    .resize(640, 426, { kernel: "lanczos3" })
     .sharpen({ sigma: 0.6 })
     .webp({ quality: 90 })
     .toFile(`${OUT}/casino-room.webp`);
-  console.log("casino-room 480x320");
+  console.log("casino-room 640x426");
 }

@@ -56,6 +56,8 @@ import {
   CASINO_START,
   CASINO_DOOR_OUT,
   CASINO_TABLES,
+  BLACKJACK_TABLE,
+  CASINO_VIEW,
   atCasinoDoor,
   casinoObjects,
   casinoWalls,
@@ -161,6 +163,8 @@ const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i
 type Scene = "farm" | "barn" | "casino";
 /** a room's size, or null outdoors */
 const roomOf = (s: Scene): { w: number; h: number } | null => (s === "barn" ? ROOM : s === "casino" ? CASINO_ROOM : null);
+/** what of a room the view is fitted to: all of the barn, a part of the roomy casino (the camera follows the farmer) */
+const fitOf = (s: Scene): { w: number; h: number } | null => (s === "casino" ? CASINO_VIEW : roomOf(s));
 /** the view in CSS pixels, the screen's pixel ratio, and the canvas's exact size in screen pixels */
 interface View { cssW: number; cssH: number; dpr: number; devW: number; devH: number }
 /**
@@ -841,7 +845,7 @@ export function FarmWorld({
     // ---- what happened, where: bits flying off it and a label floating up
     const iconFor = (id?: string) => (!id ? undefined : id === "coin" ? coin : (art.crops[id] ?? art.icons[id]));
     const stopFx = onFx((e: FxEvent) => {
-      const zoom = zoomFor(roomOf(sceneRef.current), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+      const zoom = zoomFor(fitOf(sceneRef.current), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       let x: number;
       let y: number;
       const o = e.at && objectsRef.current.find((k) => k.kind === e.at!.kind && k.i === e.at!.i);
@@ -891,7 +895,7 @@ export function FarmWorld({
       const inCasino = scene === "casino";
       const indoors = scene !== "farm";
       const size = roomOf(scene) ?? { w: WORLD_W, h: WORLD_H };
-      const zoom = zoomFor(roomOf(scene), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+      const zoom = zoomFor(fitOf(scene), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
       const p = player.current;
@@ -1467,8 +1471,10 @@ export function FarmWorld({
       // ---- inside the casino: the room with its tables drawn in, and the farmer (never behind a table)
       if (inCasino) {
         const room = sheetArt()?.casinoRoom;
+        const bj = sheetArt()?.casinoBlackjack;
         if (room) ctx.drawImage(room, 0, 0, CASINO_ROOM.w, CASINO_ROOM.h);
-        else {
+        if (room && bj) ctx.drawImage(bj, BLACKJACK_TABLE.x, BLACKJACK_TABLE.y, BLACKJACK_TABLE.w, BLACKJACK_TABLE.h);
+        if (!room) {
           ctx.fillStyle = "#7a1d22";
           ctx.fillRect(0, 0, CASINO_ROOM.w, CASINO_ROOM.h);
           ctx.fillStyle = "#4a1a14";
@@ -2198,7 +2204,7 @@ export function FarmWorld({
 
   const toWorld = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const zoom = zoomFor(roomOf(sceneRef.current), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
+    const zoom = zoomFor(fitOf(sceneRef.current), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
     return { x: (clientX - rect.left) / zoom + camera.current.x, y: (clientY - rect.top) / zoom + camera.current.y };
   };
 

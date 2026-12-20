@@ -1,7 +1,6 @@
 import type { Course, Lesson, Level } from "@/content/types";
 import { FINAL_PASS } from "@/content/review";
 import { isLevel } from "./course-utils";
-import { CASINO } from "@/content/casino";
 import { RACE } from "@/content/race";
 import {
   POINTS,
@@ -473,7 +472,6 @@ export function applyRacePay(state: ProgressState, amount: number, now: Date): P
 }
 
 /** what the casino lets the learner win a day, net: more on a day of study. It has no loss limit. */
-export const casinoCapOf = (state: ProgressState, now: Date = new Date()): number => CASINO.winCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
 
 /** A bet at the casino: its stake spent; unchanged when the balance is too low. Not study: the streak stays. */
 export function applyCasinoBet(state: ProgressState, stake: number, now: Date): ProgressState {

@@ -2,10 +2,11 @@
  * The casino's tables, worked out: what a bet pays, the dealer's English call for each result, and the lucky
  * phrase before a round. Pure: the dice come in as `rand`, so the tables can be tested.
  */
-import { CASINO_PHRASES, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
+import { BLACKJACK, CASINO_PHRASES, DICE_NAMES, DICE_PAYS, HILO_MAX_STEPS, HILO_PAYS, RANKS, RANK_MARKS, RED_NUMBERS, SLOT_SYMBOLS, SLOT_TWO_CHERRIES, SUITS, type CasinoPhrase, type SlotSymbol } from "@/content/casino";
 
 type Rand = () => number;
 const pick = (rand: Rand, n: number) => Math.min(n - 1, Math.floor(rand() * n));
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /* ---- numbers said aloud */
 
@@ -104,35 +105,64 @@ export function diceCall(d: readonly [number, number]): string {
   return `${head[0].toUpperCase()}${head.slice(1)} and ${numberWord(d[1])}: ${DICE_NAMES[sum] ?? numberWord(sum)}!`;
 }
 
+/* ---- blackjack, played as xì dách */
+
+/** a card's points: two to ten as they are, a face card ten, an ace eleven (one when eleven would bust) */
+export const cardPoints = (c: Card) => (c.rank === 12 ? 11 : Math.min(10, c.rank + 2));
+export function handTotal(cards: Card[]): number {
+  let total = cards.reduce((s, c) => s + cardPoints(c), 0);
+  let aces = cards.filter((c) => c.rank === 12).length;
+  while (total > 21 && aces > 0) {
+    total -= 10;
+    aces--;
+  }
+  return total;
+}
+/** a hand of two dealt cards that wins at once: 2 for two aces ("xì bàn"), 1 for an ace and a ten ("xì dách") */
+export function natural(cards: Card[]): 0 | 1 | 2 {
+  if (cards.length !== 2) return 0;
+  const aces = cards.filter((c) => c.rank === 12).length;
+  if (aces === 2) return 2;
+  return aces === 1 && cards.some((c) => c.rank >= 8 && c.rank <= 11) ? 1 : 0;
+}
+export const canStand = (cards: Card[]) => handTotal(cards) >= BLACKJACK.stand;
+export const dealerDraws = (cards: Card[]) => handTotal(cards) < BLACKJACK.dealer;
+export const isBust = (cards: Card[]) => handTotal(cards) > 21;
+export const isCharlie = (cards: Card[]) => cards.length >= BLACKJACK.charlie && !isBust(cards);
+
+export type BlackjackEnd = "aces" | "blackjack" | "dealer-aces" | "dealer-blackjack" | "both-natural" | "bust" | "charlie" | "dealer-bust" | "higher" | "lower" | "push";
+/** how a hand ends, what it returns in stakes and the dealer's call */
+export function blackjackEnd(player: Card[], dealer: Card[]): { end: BlackjackEnd; returns: number; call: string } {
+  const P = BLACKJACK.pays;
+  const p = handTotal(player);
+  const d = handTotal(dealer);
+  const np = natural(player);
+  const nd = natural(dealer);
+  if (np || nd) {
+    if (np === nd) return { end: "both-natural", returns: P.push, call: np === 2 ? "Two aces each. It's a push." : "Blackjack each. It's a push." };
+    if (np > nd) return np === 2 ? { end: "aces", returns: P.aces, call: "Two aces! You win triple." } : { end: "blackjack", returns: P.blackjack, call: "Blackjack! You win." };
+    return nd === 2 ? { end: "dealer-aces", returns: 0, call: "Dealer has two aces." } : { end: "dealer-blackjack", returns: 0, call: "Dealer has blackjack." };
+  }
+  if (p > 21) return { end: "bust", returns: 0, call: `${cap(numberWord(p))}. Bust!` };
+  if (isCharlie(player)) return { end: "charlie", returns: P.charlie, call: "Five cards under twenty-one: five-card Charlie!" };
+  if (d > 21) return { end: "dealer-bust", returns: P.win, call: `Dealer busts with ${numberWord(d)}. You win!` };
+  if (p > d) return { end: "higher", returns: P.win, call: `${cap(numberWord(p))} beats ${numberWord(d)}. You win!` };
+  if (p < d) return { end: "lower", returns: 0, call: `Dealer's ${numberWord(d)} beats your ${numberWord(p)}.` };
+  return { end: "push", returns: P.push, call: `${cap(numberWord(p))} each. It's a push.` };
+}
+
 /* ---- paying out */
 
-/**
- * What a win pays, in coins: the stake times what it returns, a tenth more after a right lucky phrase, and never
- * past what is left of the day's winnings (net of the stake just put down). 0 when it lost.
- */
-export function payOf(stake: number, returns: number, lucky: boolean, winLeft: number): number {
-  if (returns <= 0) return 0;
-  const gross = Math.floor(stake * returns * (lucky ? 1.1 : 1));
-  return Math.max(0, Math.min(gross, stake + Math.max(0, winLeft)));
-}
 /** a stake on one spot of the table and what that spot returns, in stakes */
 export interface StakeOn {
   stake: number;
   returns: number;
 }
-/**
- * What several stakes on one round pay back: each spot's return added up, a tenth more when lucky, never more than
- * all that was staked and what is left to win today.
- */
-export function payOfBets(parts: StakeOn[], lucky: boolean, winLeft: number): number {
-  const staked = parts.reduce((s, p) => s + p.stake, 0);
+/** What several stakes on one round pay back, in coins: each spot's return added up, a tenth more when lucky. */
+export function payOfBets(parts: StakeOn[], lucky: boolean): number {
   const back = parts.reduce((s, p) => s + p.stake * Math.max(0, p.returns), 0);
-  if (back <= 0) return 0;
-  const gross = Math.floor(back * (lucky ? 1.1 : 1) + 1e-9);
-  return Math.max(0, Math.min(gross, staked + Math.max(0, winLeft)));
+  return back <= 0 ? 0 : Math.floor(back * (lucky ? 1.1 : 1) + 1e-9);
 }
-/** the most a learner may stake now: their balance and the table's limit */
-export const stakeTop = (balance: number, max: number) => Math.max(0, Math.min(balance, max));
 
 /* ---- the lucky phrase */
 

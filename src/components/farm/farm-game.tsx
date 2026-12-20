@@ -121,8 +121,8 @@ import { growGarden } from "@/lib/farm-garden";
 import { buildHouse, doWork, houseOffer, isBuilt, jobOf, jobsFor, nextHouse, nextWork, outOfSeedMoney, setJob, type Work } from "@/lib/farm-village";
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
-import { POINTS, balance, casinoDay, raceDay } from "@/lib/points";
-import { casinoCapOf, displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { POINTS, balance, raceDay } from "@/lib/points";
+import { displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
 import { RACE } from "@/content/race";
 import { CASINO, CASINO_GAMES } from "@/content/casino";
 import { progress, useProgress } from "@/lib/progress";
@@ -288,8 +288,6 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const woodLeft = Math.max(0, woodCap - (state.points.woodToday.day === today ? state.points.woodToday.n : 0));
   const raceCap = raceCapOf(state);
   const raceToday = raceDay(state.points, today);
-  const casinoCap = casinoCapOf(state);
-  const casinoToday = casinoDay(state.points, today);
   const gameLeft = Math.max(0, POINTS.gameDailyCap - (state.points.gameToday.day === today ? state.points.gameToday.n : 0));
   const lp = levelProgress(farm.xp);
   // quiz words of the learner's level: the placement result, else A1
@@ -1474,9 +1472,6 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   key={dialog.i}
                   game={dialog.i}
                   coins={coins}
-                  net={casinoToday.paid - casinoToday.staked}
-                  winCap={casinoCap}
-                  boosted={boosted}
                   look={farm.look}
                   onBet={(n) => progress.casinoBet(n)}
                   onPay={(n) => progress.casinoPay(n)}
@@ -1896,12 +1891,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
       <Modal open={dialog?.kind === "casino"} onClose={() => setDialog(null)} title="🎰 Build a casino · Xây casino">
         <div className="space-y-4">
-          <p className="text-ink-soft">Một nhà, bốn bàn: vòng quay, bài cao thấp, máy xèng, xúc xắc. Nhà cái đọc kết quả bằng tiếng Anh.</p>
+          <p className="text-ink-soft">Một nhà, năm bàn: vòng quay, bài cao thấp, máy xèng, xúc xắc, xì dách. Nhà cái đọc kết quả bằng tiếng Anh.</p>
           <p className="rounded-2xl border-2 border-ink bg-[#7a1d22] p-3 text-center text-3xl" aria-hidden>
-            🎡 🃏 🎰 🎲
+            🎡 🃏 🎰 🎲 ♠️
           </p>
           <p className="rounded-xl border-2 border-ink bg-card px-4 py-2 text-sm">
-            ⚠️ Thua không giới hạn: hết xu thì phải học để có xu. Thắng tối đa {CASINO.winCap} xu mỗi ngày (×2 khi học đủ mục tiêu).
+            ⚠️ Thắng thua không giới hạn: hết xu thì phải học để có xu.
           </p>
           {lp.level < CASINO.unlock ? (
             <p className="rounded-xl border-2 border-ink bg-sun-soft px-4 py-2 font-semibold">🔒 Cần nông trại cấp {CASINO.unlock} (bạn đang cấp {lp.level}).</p>

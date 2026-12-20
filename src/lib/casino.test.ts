@@ -9,8 +9,15 @@ import {
   hiloStep,
   hiloWon,
   numberWord,
-  payOf,
   payOfBets,
+  blackjackEnd,
+  canStand,
+  dealerDraws,
+  drawCard,
+  handTotal,
+  isBust,
+  isCharlie,
+  natural,
   rouletteCall,
   rouletteReturn,
   slotsCall,
@@ -95,25 +102,68 @@ describe("casino tables", () => {
     expect(seven / 36).toBeLessThan(1);
   });
 
-  it("pays a win up to what is left of the day", () => {
-    expect(payOf(10, 0, true, 100)).toBe(0);
-    expect(payOf(10, 2, false, 100)).toBe(20);
-    expect(payOf(10, 2, true, 100)).toBe(22);
-    // only 5 left to win today: the stake back and 5
-    expect(payOf(10, 36, false, 5)).toBe(15);
-    expect(payOf(10, 36, false, -20)).toBe(10);
-  });
-
   it("pays several stakes on one round together", () => {
     // red and 17: 17 is black, so only the number pays
-    expect(payOfBets([{ stake: 10, returns: 0 }, { stake: 5, returns: 36 }], false, 1000)).toBe(180);
+    expect(payOfBets([{ stake: 10, returns: 0 }, { stake: 5, returns: 36 }], false)).toBe(180);
     // red and black on a red number: 20 staked, 20 back
-    expect(payOfBets([{ stake: 10, returns: 2 }, { stake: 10, returns: 0 }], false, 0)).toBe(20);
-    expect(payOfBets([{ stake: 10, returns: 2 }, { stake: 10, returns: 2.3 }], true, 1000)).toBe(47);
-    // the day's cap counts all that was staked
-    expect(payOfBets([{ stake: 10, returns: 36 }, { stake: 10, returns: 0 }], false, 5)).toBe(25);
-    expect(payOfBets([{ stake: 10, returns: 0 }], true, 100)).toBe(0);
-    expect(payOfBets([], false, 100)).toBe(0);
+    expect(payOfBets([{ stake: 10, returns: 2 }, { stake: 10, returns: 0 }], false)).toBe(20);
+    // a right lucky phrase: a tenth more, rounded down
+    expect(payOfBets([{ stake: 10, returns: 2 }, { stake: 10, returns: 2.3 }], true)).toBe(47);
+    // no cap on a day's winnings: a big number pays in full
+    expect(payOfBets([{ stake: 500, returns: 36 }], false)).toBe(18000);
+    expect(payOfBets([{ stake: 10, returns: 0 }], true)).toBe(0);
+    expect(payOfBets([], false)).toBe(0);
+  });
+
+  it("counts a blackjack hand, aces as eleven or one", () => {
+    const c = (rank: number) => ({ rank, suit: 0 });
+    const A = 12, K = 11, TEN = 8;
+    expect(handTotal([c(A), c(K)])).toBe(21);
+    expect(handTotal([c(A), c(A)])).toBe(12);
+    expect(handTotal([c(A), c(4), c(K)])).toBe(17);
+    expect(natural([c(A), c(A)])).toBe(2);
+    expect(natural([c(A), c(TEN)])).toBe(1);
+    expect(natural([c(A), c(5)])).toBe(0);
+    expect(natural([c(A), c(K), c(0)])).toBe(0);
+    // a card of rank index n is worth n + 2: c(3) a five, c(4) a six
+    expect(canStand([c(K), c(3)])).toBe(false);
+    expect(canStand([c(K), c(4)])).toBe(true);
+    expect(dealerDraws([c(K), c(4)])).toBe(true);
+    expect(dealerDraws([c(K), c(5)])).toBe(false);
+    expect(isCharlie([c(0), c(0), c(0), c(1), c(2)])).toBe(true);
+    expect(isBust([c(K), c(K), c(0)])).toBe(true);
+  });
+
+  it("ends a blackjack hand as xì dách does", () => {
+    const c = (rank: number) => ({ rank, suit: 1 });
+    expect(blackjackEnd([c(12), c(12)], [c(12), c(11)])).toMatchObject({ end: "aces", returns: 3 });
+    expect(blackjackEnd([c(12), c(11)], [c(8), c(9)])).toMatchObject({ end: "blackjack", returns: 2.5 });
+    expect(blackjackEnd([c(8), c(9)], [c(12), c(9)])).toMatchObject({ end: "dealer-blackjack", returns: 0 });
+    expect(blackjackEnd([c(12), c(9)], [c(12), c(10)])).toMatchObject({ end: "both-natural", returns: 1 });
+    expect(blackjackEnd([c(11), c(11), c(2)], [c(8), c(9)])).toMatchObject({ end: "bust", returns: 0, call: "Twenty-four. Bust!" });
+    expect(blackjackEnd([c(0), c(0), c(0), c(1), c(2)], [c(11), c(9)])).toMatchObject({ end: "charlie", returns: 2.5 });
+    expect(blackjackEnd([c(11), c(7)], [c(11), c(4), c(9)])).toMatchObject({ end: "dealer-bust", returns: 2 });
+    expect(blackjackEnd([c(11), c(7)], [c(11), c(6)])).toMatchObject({ end: "higher", returns: 2, call: "Nineteen beats eighteen. You win!" });
+    expect(blackjackEnd([c(11), c(6)], [c(11), c(8)])).toMatchObject({ end: "lower", returns: 0 });
+    expect(blackjackEnd([c(11), c(7)], [c(9), c(7)])).toMatchObject({ end: "push", returns: 1, call: "Nineteen each. It's a push." });
+  });
+
+  it("keeps blackjack's return under the stake for a sensible player", () => {
+    const rand = seeded(21);
+    let back = 0;
+    const N = 60000;
+    for (let k = 0; k < N; k++) {
+      const p = [drawCard(rand), drawCard(rand)];
+      const d = [drawCard(rand), drawCard(rand)];
+      if (!natural(p) && !natural(d)) {
+        // draw to seventeen, or to five cards
+        while (handTotal(p) < 17 && p.length < 5) p.push(drawCard(rand));
+        if (!isBust(p) && !isCharlie(p)) while (dealerDraws(d)) d.push(drawCard(rand));
+      }
+      back += blackjackEnd(p, d).returns;
+    }
+    expect(back / N).toBeGreaterThan(0.85);
+    expect(back / N).toBeLessThan(1);
   });
 
   it("asks a lucky phrase with its meaning among three", () => {
