@@ -16,7 +16,7 @@ import {
   hiloDone,
   hiloStep,
   hiloWon,
-  payOf,
+  payOfBets,
   rollDice,
   rouletteCall,
   rouletteReturn,
@@ -29,6 +29,7 @@ import {
   type CasinoLucky,
   type DiceBet,
   type RouletteBet,
+  type StakeOn,
 } from "@/lib/casino";
 import { play } from "@/lib/farm-sfx";
 import { speak } from "@/lib/speech";
@@ -46,14 +47,12 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export interface HallProps {
   game: number;
-  onGame: (i: number) => void;
   coins: number;
   /** today's winnings so far, net of what was staked */
   net: number;
   winCap: number;
   boosted: boolean;
   look: Look;
-  full: boolean;
   onBet: (stake: number) => boolean;
   onPay: (amount: number) => void;
   onQuiz?: (right: boolean) => void;
@@ -68,29 +67,44 @@ interface Outcome {
   lucky: boolean;
 }
 
+/** chips on the table, by the spot they lie on */
+type Bets = Record<string, number>;
+
 /** what a table's game needs from the table round it */
 interface GameProps {
   busy: boolean;
   setBusy: (b: boolean) => void;
   canPlay: boolean;
-  stake: number;
-  /** puts the stake down; false when it could not be */
+  /** the chips on the table, by spot; a game of one stake keeps them on "main" */
+  bets: Bets;
+  total: number;
+  /** puts the chip in hand down on a spot */
+  addTo: (spot: string) => void;
+  /** puts the stakes down; false when they could not be */
   place: () => boolean;
-  /** a round ended: the dealer's call, what it returns in stakes, the stake it was for, a gloss */
-  settle: (call: string, returns: number, staked: number, vi?: string) => void;
+  /** a round ended: the dealer's call, each stake with what it returns, a gloss */
+  settle: (call: string, parts: StakeOn[], vi?: string) => void;
   say: (line: string) => void;
   /** the learner's seat and chips, between the felt and the button */
   seat: ReactNode;
 }
 
+/** games whose chips go on spots of the felt, as many spots as the learner likes */
+const MANY_SPOTS = new Set(["roulette", "dice"]);
+const sum = (b: Bets) => Object.values(b).reduce((s, n) => s + n, 0);
+
 /**
- * Sitting at a casino table: the dealer across the felt, the learner's seat and chips in front, the game played on
- * the table itself (the wheel turns and the ball drops, cards are dealt, dice thrown, the lever pulled), every
- * result called in English. Out of coins, the seat sends the learner to study: the casino has no loss limit.
+ * Sitting at a casino table: the whole screen is the table, the dealer across the felt, the learner's seat and chips
+ * in front, the game played on the table itself (the wheel turns and the ball drops, cards are dealt, dice thrown,
+ * the lever pulled), every result called in English. The chip in hand goes down on a spot with each tap, on as many
+ * spots as the learner likes. Out of coins, the seat sends the learner to study: the casino has no loss limit.
  */
-export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, full, onBet, onPay, onQuiz, onEarn, onLeave }: HallProps) {
+export function CasinoHall({ game, coins, net, winCap, boosted, look, onBet, onPay, onQuiz, onEarn, onLeave }: HallProps) {
   const g = CASINO_GAMES[game] ?? CASINO_GAMES[0];
-  const [stake, setStake] = useState(10);
+  const many = MANY_SPOTS.has(g.id);
+  const [chip, setChip] = useState(10);
+  const [bets, setBets] = useState<Bets>(() => (many ? ({} as Bets) : { main: 10 }));
+  const [placed, setPlaced] = useState<{ spot: string; n: number }[]>(() => (many ? [] : [{ spot: "main", n: 10 }]));
   const [quiz, setQuiz] = useState<CasinoLucky>(() => casinoLucky(rand));
   const [answer, setAnswer] = useState<number | null>(null);
   const [luckyOpen, setLuckyOpen] = useState(false);
@@ -102,34 +116,76 @@ export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, fu
   const dayFull = winLeft <= 0;
   const top = stakeTop(coins, CASINO.maxStake);
   const broke = coins < CASINO.minStake;
-  const bet = Math.max(CASINO.minStake, Math.min(stake, top));
-  const atBet = useRef({ left: 0, lucky: false });
+  const total = sum(bets);
+  const atBet = useRef({ left: 0, lucky: false, after: 0 });
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => root.current?.focus({ preventScroll: true }), []);
+  // the table fills the screen; the page behind stays still
+  useEffect(() => {
+    const doc = document.documentElement;
+    const was = doc.style.overflow;
+    doc.style.overflow = "hidden";
+    return () => {
+      doc.style.overflow = was;
+    };
+  }, []);
 
-  const say = (en: string) => setLine({ en });
+  const say = (en: string, vi?: string) => setLine({ en, vi });
+  const clear = () => {
+    setBets({});
+    setPlaced([]);
+  };
+  const addTo = (spot: string, n = chip) => {
+    if (busy || broke || dayFull) return;
+    if (total + n > top) {
+      play("wrong");
+      say(top < CASINO.maxStake ? "That's all your coins." : "That's the table limit.", `Tối đa ${top} xu mỗi ván`);
+      return;
+    }
+    play("tap");
+    setOut(null);
+    setBets((b) => ({ ...b, [spot]: (b[spot] ?? 0) + n }));
+    setPlaced((p) => [...p, { spot, n }]);
+  };
+  const undo = () => {
+    const last = placed[placed.length - 1];
+    if (busy || !last) return;
+    play("tap");
+    setPlaced((p) => p.slice(0, -1));
+    setBets((b) => {
+      const left = (b[last.spot] ?? 0) - last.n;
+      const next = { ...b };
+      if (left > 0) next[last.spot] = left;
+      else delete next[last.spot];
+      return next;
+    });
+  };
   const place = (): boolean => {
-    if (busy || dayFull || broke || bet > coins) return false;
-    if (!onBet(bet)) return false;
-    atBet.current = { left: winCap - net, lucky };
+    if (busy || dayFull || broke || total < CASINO.minStake || total > coins) return false;
+    if (!onBet(total)) return false;
+    atBet.current = { left: winCap - net, lucky, after: coins - total };
     play("coin");
     setOut(null);
     setLuckyOpen(false);
     return true;
   };
-  const settle = (call: string, returns: number, staked: number, vi?: string) => {
-    const { left, lucky: luck } = atBet.current;
-    const paid = payOf(staked, returns, luck, left);
+  const settle = (call: string, parts: StakeOn[], vi?: string) => {
+    const { left, lucky: luck, after } = atBet.current;
+    const staked = parts.reduce((s, p) => s + p.stake, 0);
+    const back = parts.reduce((s, p) => s + p.stake * Math.max(0, p.returns), 0);
+    const paid = payOfBets(parts, luck, left);
     if (paid > 0) {
       onPay(paid);
-      play("right");
+      play(paid >= staked ? "right" : "pop");
     } else play("wrong");
-    const capped = returns > 0 && paid < Math.floor(staked * returns * (luck ? CASINO.lucky : 1));
+    const capped = back > 0 && paid < Math.floor(back * (luck ? CASINO.lucky : 1) + 1e-9);
     setOut({ paid, stake: staked, capped, lucky: luck && paid > 0 });
     setLine({ en: call, vi });
     speak(call);
     setQuiz(casinoLucky(rand));
     setAnswer(null);
+    // the same chips stay down for the next round, unless what is left cannot cover them
+    if (after + paid < staked) clear();
   };
   const pickAnswer = (k: number) => {
     if (answer !== null) return;
@@ -139,29 +195,29 @@ export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, fu
     onQuiz?.(right);
     speak(quiz.phrase.example.en);
   };
-  const addChip = (n: number) => {
+  const pickChip = (n: number) => {
     if (busy) return;
-    play("tap");
-    setStake((s) => Math.min(top, Math.max(CASINO.minStake, Math.min(s, top)) + n));
+    if (many) {
+      play("tap");
+      setChip(n);
+    } else addTo("main", n);
   };
 
+  const result = out ? out.paid - out.stake : 0;
   const seat = (
     <div className="relative z-10 -mt-7 flex w-full flex-col items-center gap-2">
       <div className="flex items-end gap-3">
-        <BetStack stake={bet} />
+        <BetStack stake={total} />
         <Sprite get={() => farmerFrames(look)?.up[0] ?? null} scale={2} label="Bạn đang ngồi ở bàn" />
         <div className="min-w-16 text-left text-sm font-bold text-[#f3e7b5]">
           {out ? (
-            out.paid > 0 ? (
-              <span className="card-in block rounded-full bg-leaf-soft px-2.5 py-0.5 text-ink">
-                +{out.paid} xu{out.lucky ? " 🍀" : ""}
-              </span>
-            ) : (
-              <span className="card-in block rounded-full bg-[#ffd9d4] px-2.5 py-0.5 text-ink">−{out.stake} xu</span>
-            )
+            <span className={`card-in block rounded-full px-2.5 py-0.5 text-ink ${result > 0 ? "bg-leaf-soft" : result < 0 ? "bg-[#ffd9d4]" : "bg-card"}`}>
+              {result > 0 ? `+${result}` : result < 0 ? `−${-result}` : "±0"} xu{out.lucky ? " 🍀" : ""}
+            </span>
           ) : (
             <span lang="en">Your bet</span>
           )}
+          {out && out.paid > 0 && result <= 0 && <span className="mt-0.5 block text-[0.6875rem] font-semibold">nhận lại {out.paid} xu</span>}
           {out?.capped && <span className="mt-0.5 block text-[0.6875rem] font-semibold">chạm mức thắng hôm nay</span>}
         </div>
       </div>
@@ -185,25 +241,41 @@ export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, fu
           <span lang="en">Today&apos;s winnings are full</span> · mai chơi tiếp nhé
         </p>
       ) : (
-        <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Chọn chip để cược">
-          {CHIPS.map((n) => (
-            <Chip key={n} value={n} disabled={busy || bet + n > top} onClick={() => addChip(n)} />
-          ))}
-          <button type="button" disabled={busy || bet <= CASINO.minStake} onClick={() => setStake(CASINO.minStake)} className="ml-1 rounded-full border-2 border-ink bg-card px-2.5 py-1 text-xs font-bold disabled:opacity-40">
-            <span lang="en">Clear</span> · Xóa
-          </button>
-        </div>
+        <>
+          <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label={many ? "Chọn chip để đặt lên bàn" : "Thêm chip vào tiền cược"}>
+            {CHIPS.map((n) => (
+              <Chip
+                key={n}
+                value={n}
+                label={many ? `Cầm chip ${n} xu` : `Thêm chip ${n} xu`}
+                pressed={many ? chip === n : undefined}
+                disabled={busy || n > top || (!many && total + n > top)}
+                onClick={() => pickChip(n)}
+              />
+            ))}
+            <button type="button" disabled={busy || placed.length === 0} onClick={undo} className="ml-1 rounded-full border-2 border-ink bg-card px-2.5 py-1 text-xs font-bold disabled:opacity-40">
+              <span lang="en">Undo</span> · Bỏ
+            </button>
+            <button type="button" disabled={busy || total === 0} onClick={clear} className="rounded-full border-2 border-ink bg-card px-2.5 py-1 text-xs font-bold disabled:opacity-40">
+              <span lang="en">Clear</span> · Xóa
+            </button>
+          </div>
+          <p className="text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">
+            {many ? `Chạm ô để đặt chip ${chip}, chạm nữa là thêm · tối đa ${top}/ván` : `Chạm chip để cộng thêm · tối đa ${top}/ván`}
+          </p>
+        </>
       )}
     </div>
   );
 
-  const props: GameProps = { busy, setBusy, canPlay: !broke && !dayFull, stake: bet, place, settle, say, seat };
+  const props: GameProps = { busy, setBusy, canPlay: !broke && !dayFull && total >= CASINO.minStake && total <= coins, bets, total, addTo, place, settle, say, seat };
 
   return (
     <div
       ref={root}
       tabIndex={-1}
-      role="region"
+      role="dialog"
+      aria-modal="true"
       aria-label={`Bàn ${g.en} trong casino`}
       onKeyDown={(e) => {
         if (e.key === "Escape" && !busy) {
@@ -211,14 +283,20 @@ export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, fu
           onLeave();
         }
       }}
-      className={`table-in absolute inset-0 z-30 flex flex-col overflow-hidden bg-[#1c0c0e] outline-none ${full ? "" : "rounded-[1.25rem] border-[2.5px] border-ink"}`}
+      className="table-in fixed inset-0 z-[70] flex flex-col overflow-hidden bg-[#1c0c0e] outline-none"
     >
-      <div aria-hidden className="absolute inset-0 bg-[url(/farm/casino-room.webp)] bg-cover bg-center opacity-30 blur-[3px]" />
-      {/* the bar: coins, what is left today, the lucky phrase, other tables, standing up */}
-      <div className="relative z-20 flex flex-wrap items-center gap-1.5 p-2">
+      <div aria-hidden className="absolute inset-0 scale-110 bg-[url(/farm/casino-room.webp)] bg-cover bg-center opacity-20 blur-[10px]" />
+      {/* a light over this one table, the room dark round it */}
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,214,140,0.16)_0%,rgba(28,12,14,0)_45%,rgba(10,4,6,0.85)_100%)]" />
+      {/* the bar: coins, the table's name, what is left today, the lucky phrase, standing up */}
+      <div className="relative z-20 flex flex-wrap items-center gap-1.5 p-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
         <span className="rounded-full border-2 border-ink bg-card px-2.5 py-1 text-sm font-extrabold">🪙 {coins}</span>
+        <h2 className="flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1 font-display text-base font-extrabold text-[#f3e7b5]">
+          <span aria-hidden>{g.emoji}</span> <span lang="en">{g.en}</span>
+          <span className="hidden text-sm font-semibold sm:inline">· {g.vi}</span>
+        </h2>
         {!broke && (
-          <span className="hidden rounded-full bg-black/40 px-2.5 py-1 text-xs font-semibold text-[#f3e7b5] sm:inline">
+          <span className="hidden rounded-full bg-black/40 px-2.5 py-1 text-xs font-semibold text-[#f3e7b5] md:inline">
             {dayFull ? (
               <span lang="en">Winnings full today</span>
             ) : (
@@ -229,27 +307,6 @@ export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, fu
           </span>
         )}
         <div className="ml-auto flex items-center gap-1.5">
-          <div role="tablist" aria-label="Bàn chơi" className="flex gap-1 rounded-full bg-black/40 p-1">
-            {CASINO_GAMES.map((t, k) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={k === game}
-                aria-label={`${t.en} · ${t.vi}`}
-                title={`${t.en} · ${t.vi}`}
-                disabled={busy}
-                onClick={() => {
-                  onGame(k);
-                  setOut(null);
-                  setLine({ en: "Place your bets, please." });
-                }}
-                className="grid size-9 place-items-center rounded-full text-lg aria-selected:bg-sun disabled:opacity-50"
-              >
-                <span aria-hidden>{t.emoji}</span>
-              </button>
-            ))}
-          </div>
           {!broke && !dayFull && (
             <button
               type="button"
@@ -311,12 +368,12 @@ export function CasinoHall({ game, onGame, coins, net, winCap, boosted, look, fu
 
       {/* the table: the dealer across it, the game on the felt, the learner's seat in front */}
       <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col items-center justify-center gap-0 px-3 pb-3">
+        <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col items-center justify-center gap-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <Dealer line={line} />
-          {g.id === "roulette" && <Roulette key="roulette" {...props} />}
-          {g.id === "hilo" && <HiLo key="hilo" {...props} />}
-          {g.id === "slots" && <Slots key="slots" {...props} />}
-          {g.id === "dice" && <Dice key="dice" {...props} />}
+          {g.id === "roulette" && <Roulette {...props} />}
+          {g.id === "hilo" && <HiLo {...props} />}
+          {g.id === "slots" && <Slots {...props} />}
+          {g.id === "dice" && <Dice {...props} />}
         </div>
       </div>
     </div>
@@ -365,7 +422,7 @@ function Dealer({ line }: { line: { en: string; vi?: string } }) {
   );
 }
 
-function Chip({ value, disabled, onClick, small }: { value: number; disabled?: boolean; onClick?: () => void; small?: boolean }) {
+function Chip({ value, disabled, onClick, small, label, pressed }: { value: number; disabled?: boolean; onClick?: () => void; small?: boolean; label?: string; pressed?: boolean }) {
   const face = (
     <span
       className={`grid place-items-center rounded-full border-[3px] border-dashed border-white/85 font-extrabold text-white shadow-[0_2px_0_0_rgba(0,0,0,0.55)] ring-2 ring-ink ${small ? "size-8 text-[0.625rem]" : "size-11 text-xs"}`}
@@ -376,7 +433,14 @@ function Chip({ value, disabled, onClick, small }: { value: number; disabled?: b
   );
   if (!onClick) return face;
   return (
-    <button type="button" aria-label={`Thêm chip ${value} xu`} disabled={disabled} onClick={onClick} className="rounded-full transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-40">
+    <button
+      type="button"
+      aria-label={label ?? `Thêm chip ${value} xu`}
+      aria-pressed={pressed}
+      disabled={disabled}
+      onClick={onClick}
+      className="rounded-full transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-40 aria-pressed:-translate-y-1.5 aria-pressed:outline aria-pressed:outline-[3px] aria-pressed:outline-offset-2 aria-pressed:outline-[#ffd23f]"
+    >
       {face}
     </button>
   );
@@ -396,7 +460,8 @@ function BetStack({ stake, compact }: { stake: number; compact?: boolean }) {
   const chips = chipsOf(stake);
   return (
     <span className="relative flex flex-col items-center" aria-label={`Cược ${stake} xu`}>
-      <span className="relative" style={{ height: (compact ? 32 : 44) + (chips.length - 1) * 4, width: compact ? 32 : 44 }}>
+      <span className="relative" style={{ height: (compact ? 32 : 44) + Math.max(0, chips.length - 1) * 4, width: compact ? 32 : 44 }}>
+        {chips.length === 0 && <span className="absolute inset-0 rounded-full border-2 border-dashed border-[#f3e7b5]/60" />}
         {chips.map((c, k) => (
           <span key={k} className="chip-drop absolute left-0" style={{ bottom: k * 4, animationDelay: `${k * 30}ms` }}>
             <Chip value={c} small={compact} />
@@ -404,6 +469,21 @@ function BetStack({ stake, compact }: { stake: number; compact?: boolean }) {
         ))}
       </span>
       {!compact && <span className="mt-0.5 rounded-full bg-black/50 px-2 text-xs font-extrabold text-[#f3e7b5]">{stake} xu</span>}
+    </span>
+  );
+}
+
+/** the chips lying on one spot of the felt: one chip with the sum on it */
+function SpotChip({ amount, className = "" }: { amount: number; className?: string }) {
+  const c = chipsOf(amount)[0] ?? 5;
+  return (
+    <span
+      key={amount}
+      className={`chip-drop pointer-events-none grid place-items-center rounded-full border-2 border-dashed border-white/85 font-extrabold leading-none text-white shadow-[0_1px_0_0_rgba(0,0,0,0.6)] ring-1 ring-ink ${className}`}
+      style={{ background: CHIP_COLOUR[c] }}
+      aria-hidden
+    >
+      {amount}
     </span>
   );
 }
@@ -454,7 +534,7 @@ function wedge(k: number, r0: number, r1: number) {
 function Wheel({ rot, ball, dur }: { rot: number; ball: number; dur: number }) {
   const ease = "cubic-bezier(0.12, 0.6, 0.12, 1)";
   return (
-    <svg viewBox="-104 -104 208 208" className="size-36 shrink-0 drop-shadow-[0_4px_0_rgba(0,0,0,0.5)] sm:size-48" aria-hidden>
+    <svg viewBox="-104 -104 208 208" className="size-36 shrink-0 drop-shadow-[0_4px_0_rgba(0,0,0,0.5)] sm:size-48 lg:size-64" aria-hidden>
       <circle r="103" fill="#5a2f17" stroke="#1f1b2e" strokeWidth="3" />
       <circle r="97" fill="#8a4b22" />
       <g style={{ transform: `rotate(${rot}deg)`, transformOrigin: "0px 0px", transition: `transform ${dur}ms ${ease}` }}>
@@ -490,10 +570,10 @@ const OUTSIDE: { bet: RouletteBet; en: string; vi: string; bg?: string }[] = [
   { bet: { kind: "odd" }, en: "ODD", vi: "Lẻ" },
   { bet: { kind: "high" }, en: "19–36", vi: "Lớn" },
 ];
-const sameBet = (a: RouletteBet, b: RouletteBet) => a.kind === b.kind && (a.kind !== "number" || (b.kind === "number" && a.n === b.n));
+const spotOf = (b: RouletteBet) => (b.kind === "number" ? `n${b.n}` : b.kind);
+const betOf = (spot: string): RouletteBet => (spot.startsWith("n") ? { kind: "number", n: Number(spot.slice(1)) } : ({ kind: spot } as RouletteBet));
 
-function Roulette({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameProps) {
-  const [bet, setBet] = useState<RouletteBet>({ kind: "red" });
+function Roulette({ busy, setBusy, canPlay, bets, total, addTo, place, settle, say, seat }: GameProps) {
   const [rot, setRot] = useState(0);
   const [ball, setBall] = useState(0);
   const [dur, setDur] = useState(0);
@@ -502,7 +582,7 @@ function Roulette({ busy, setBusy, canPlay, stake, place, settle, say, seat }: G
   const spin = () => {
     if (!place()) return;
     const n = spinWheel(rand);
-    const chosen = bet;
+    const chosen = Object.entries(bets);
     const k = WHEEL.indexOf(n);
     const ms = moving() ? 4200 : 60;
     // forward, five turns and more, to the angle that brings the pocket under the marker
@@ -516,27 +596,30 @@ function Roulette({ busy, setBusy, canPlay, stake, place, settle, say, seat }: G
     later(() => {
       setBusy(false);
       setLast(n);
-      settle(rouletteCall(n), rouletteReturn(chosen, n), stake);
+      settle(
+        rouletteCall(n),
+        chosen.map(([spot, stake]) => ({ stake, returns: rouletteReturn(betOf(spot), n) })),
+      );
     }, ms + 150);
   };
-  const cell = (b: RouletteBet, label: ReactNode, bg: string, extra = "", aria = "") => (
-    <button
-      type="button"
-      aria-pressed={sameBet(bet, b)}
-      aria-label={aria}
-      disabled={busy}
-      onClick={() => setBet(b)}
-      className={`relative grid min-h-7 place-items-center border border-[#f3e7b5]/60 text-[0.625rem] font-extrabold text-white sm:min-h-8 sm:text-xs ${extra} ${b.kind === "number" && last === b.n ? "ring-2 ring-inset ring-[#ffd23f]" : ""}`}
-      style={{ background: bg }}
-    >
-      {label}
-      {sameBet(bet, b) && (
-        <span className="chip-drop pointer-events-none absolute right-0 top-0 z-10 origin-top-right scale-[0.45]">
-          <Chip value={chipsOf(stake)[0] ?? 5} small />
-        </span>
-      )}
-    </button>
-  );
+  const cell = (b: RouletteBet, label: ReactNode, bg: string, extra = "", aria = "") => {
+    const spot = spotOf(b);
+    const on = bets[spot] ?? 0;
+    const won = last !== null && on > 0 && rouletteReturn(b, last) > 0;
+    return (
+      <button
+        type="button"
+        aria-label={on ? `${aria}, đã đặt ${on} xu` : aria}
+        disabled={busy}
+        onClick={() => addTo(spot)}
+        className={`relative grid min-h-7 place-items-center border border-[#f3e7b5]/60 text-[0.625rem] font-extrabold text-white enabled:hover:brightness-125 sm:min-h-9 sm:text-xs lg:min-h-11 lg:text-sm ${extra} ${(b.kind === "number" && last === b.n) || won ? "ring-2 ring-inset ring-[#ffd23f]" : ""}`}
+        style={{ background: bg }}
+      >
+        {label}
+        {on > 0 && <SpotChip amount={on} className="absolute -right-0.5 -top-0.5 z-10 size-[1.15rem] text-[0.5rem] sm:size-6 sm:text-[0.625rem]" />}
+      </button>
+    );
+  };
   return (
     <>
       <Felt>
@@ -559,13 +642,21 @@ function Roulette({ busy, setBusy, canPlay, stake, place, settle, say, seat }: G
                 </span>
               ))}
             </div>
-            <p className="mt-1 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">Chạm một ô để đặt chip · ô ngoài ×2 · một số ×36</p>
+            <p className="mt-1 text-center text-[0.6875rem] font-semibold text-[#f3e7b5]">Đặt bao nhiêu ô cũng được · ô ngoài ×2 · một số ×36</p>
           </div>
         </div>
       </Felt>
       {seat}
       <PlayButton disabled={busy || !canPlay} onClick={spin}>
-        🎡 <span lang="en">Spin</span> · Quay
+        {total > 0 ? (
+          <>
+            🎡 <span lang="en">Spin</span> · Quay {total} xu
+          </>
+        ) : (
+          <>
+            <span lang="en">Place a chip</span> · Đặt chip lên bàn
+          </>
+        )}
       </PlayButton>
     </>
   );
@@ -588,7 +679,7 @@ function CardFace({ card, small }: { card: Card | null; small?: boolean }) {
   );
 }
 
-function HiLo({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameProps) {
+function HiLo({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameProps) {
   const [cards, setCards] = useState<Card[]>([]);
   const [run, setRun] = useState<{ staked: number; mult: number; steps: number } | null>(null);
   const card = cards[cards.length - 1] ?? null;
@@ -596,7 +687,7 @@ function HiLo({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
     if (!place()) return;
     const c = drawCard(rand);
     setCards([c]);
-    setRun({ staked: stake, mult: 1, steps: 0 });
+    setRun({ staked: total, mult: 1, steps: 0 });
     setBusy(true);
     say(`${cap(cardName(c))}. Higher or lower?`);
     speak(cardName(c));
@@ -610,7 +701,7 @@ function HiLo({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
     if (!won) {
       setRun(null);
       setBusy(false);
-      settle(`${cap(cardName(next))}. ${up ? "Not higher" : "Not lower"}!`, 0, run.staked);
+      settle(`${cap(cardName(next))}. ${up ? "Not higher" : "Not lower"}!`, [{ stake: run.staked, returns: 0 }]);
       return;
     }
     play("pop");
@@ -619,7 +710,7 @@ function HiLo({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
     if (hiloDone(steps)) {
       setRun(null);
       setBusy(false);
-      settle(`${cap(cardName(next))}. ${steps} in a row!`, mult, run.staked);
+      settle(`${cap(cardName(next))}. ${steps} in a row!`, [{ stake: run.staked, returns: mult }]);
       return;
     }
     setRun({ ...run, mult, steps });
@@ -630,7 +721,7 @@ function HiLo({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
     if (!run || !card) return;
     setRun(null);
     setBusy(false);
-    settle(`Cash out on ${cardName(card)}!`, run.mult, run.staked);
+    settle(`Cash out on ${cardName(card)}!`, [{ stake: run.staked, returns: run.mult }]);
   };
   const up = card ? hiloStep(card.rank, true) : 0;
   const down = card ? hiloStep(card.rank, false) : 0;
@@ -689,7 +780,7 @@ function HiLo({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
         </PlayButton>
       ) : (
         <PlayButton disabled={busy || !canPlay} onClick={deal}>
-          🃏 <span lang="en">Deal</span> · Chia bài
+          🃏 <span lang="en">Deal</span> · Chia bài · {total} xu
         </PlayButton>
       )}
     </>
@@ -702,7 +793,7 @@ const LOOPS = 9;
 const CELL = 64;
 const STRIP = Array.from({ length: LOOPS }, () => SLOT_SYMBOLS).flat();
 
-function Slots({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameProps) {
+function Slots({ busy, setBusy, canPlay, total, place, settle, say, seat }: GameProps) {
   const [reels, setReels] = useState(() => [5, 5, 5].map((i) => ({ pos: i, dur: 0 })));
   const [pulls, setPulls] = useState(0);
   const later = useTimers();
@@ -723,7 +814,7 @@ function Slots({ busy, setBusy, canPlay, stake, place, settle, say, seat }: Game
     ms.forEach((m) => later(() => play("tap"), m));
     later(() => {
       setBusy(false);
-      settle(slotsCall(result), slotsReturn(result), stake, result.map((s: SlotSymbol) => `${s.en} · ${s.vi}`).join(", "));
+      settle(slotsCall(result), [{ stake: total, returns: slotsReturn(result) }], result.map((s: SlotSymbol) => `${s.en} · ${s.vi}`).join(", "));
     }, ms[2] + 150);
   };
   return (
@@ -772,7 +863,7 @@ function Slots({ busy, setBusy, canPlay, stake, place, settle, say, seat }: Game
       </div>
       {seat}
       <PlayButton disabled={busy || !canPlay} onClick={pull}>
-        🎰 <span lang="en">Pull</span> · Kéo cần
+        🎰 <span lang="en">Pull</span> · Kéo cần · {total} xu
       </PlayButton>
     </>
   );
@@ -796,15 +887,14 @@ const DICE_ZONES: { bet: DiceBet; en: string; vi: string }[] = [
   { bet: "over", en: "OVER 7", vi: "Trên 7" },
 ];
 
-function Dice({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameProps) {
-  const [bet, setBet] = useState<DiceBet>("over");
+function Dice({ busy, setBusy, canPlay, bets, total, addTo, place, settle, say, seat }: GameProps) {
   const [dice, setDice] = useState<[number, number]>([6, 1]);
   const [throws, setThrows] = useState(0);
   const later = useTimers();
   const roll = () => {
     if (!place()) return;
     const d = rollDice(rand);
-    const chosen = bet;
+    const chosen = Object.entries(bets);
     const anim = moving();
     setThrows((n) => n + 1);
     setBusy(true);
@@ -813,7 +903,10 @@ function Dice({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
     for (let k = 0; k < ticks; k++) later(() => setDice(k === ticks - 1 ? d : rollDice(rand)), k * 105);
     later(() => {
       setBusy(false);
-      settle(diceCall(d), diceReturn(chosen, d), stake);
+      settle(
+        diceCall(d),
+        chosen.map(([spot, stake]) => ({ stake, returns: diceReturn(spot as DiceBet, d) })),
+      );
     }, (anim ? 900 : 40) + 150);
   };
   return (
@@ -829,14 +922,16 @@ function Dice({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
           {!busy && throws > 0 && <span className="font-display text-2xl font-extrabold text-[#f3e7b5]">= {dice[0] + dice[1]}</span>}
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2">
-          {DICE_ZONES.map((z) => (
+          {DICE_ZONES.map((z) => {
+            const on = bets[z.bet] ?? 0;
+            return (
             <button
               key={z.bet}
               type="button"
-              aria-pressed={bet === z.bet}
+              aria-label={`${z.en} · ${z.vi} · ăn gấp ${String(DICE_PAYS[z.bet]).replace(".", ",")}${on ? `, đã đặt ${on} xu` : ""}`}
               disabled={busy}
-              onClick={() => setBet(z.bet)}
-              className="relative rounded-xl border-2 border-dashed border-[#f3e7b5]/70 px-1 py-2 text-[#f3e7b5] aria-pressed:border-solid aria-pressed:bg-white/15"
+              onClick={() => addTo(z.bet)}
+              className={`relative rounded-xl border-2 px-1 py-2 text-[#f3e7b5] enabled:hover:bg-white/10 sm:py-4 ${on ? "border-solid bg-white/15" : "border-dashed"} border-[#f3e7b5]/70`}
             >
               <span lang="en" className="block font-display text-sm font-extrabold sm:text-base">
                 {z.en}
@@ -844,18 +939,27 @@ function Dice({ busy, setBusy, canPlay, stake, place, settle, say, seat }: GameP
               <span className="block text-[0.6875rem] font-semibold">
                 {z.vi} · ×{String(DICE_PAYS[z.bet]).replace(".", ",")}
               </span>
-              {bet === z.bet && (
+              {on > 0 && (
                 <span className="absolute -right-2 -top-3">
-                  <BetStack stake={stake} compact />
+                  <BetStack stake={on} compact />
                 </span>
               )}
             </button>
-          ))}
+            );
+          })}
         </div>
       </Felt>
       {seat}
       <PlayButton disabled={busy || !canPlay} onClick={roll}>
-        🎲 <span lang="en">Roll</span> · Lắc
+        {total > 0 ? (
+          <>
+            🎲 <span lang="en">Roll</span> · Lắc {total} xu
+          </>
+        ) : (
+          <>
+            <span lang="en">Place a chip</span> · Đặt chip lên ô
+          </>
+        )}
       </PlayButton>
     </>
   );

@@ -1468,17 +1468,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 }}
               />
               )}
-              {/* sitting at a casino table: over the room, the farmer still standing by the table behind it */}
+              {/* sitting at a casino table: the table fills the screen, the farmer still standing by it in the room behind */}
               {dialog?.kind === "game" && place === "farm" && (
                 <CasinoHall
+                  key={dialog.i}
                   game={dialog.i}
-                  onGame={(i) => setDialog({ kind: "game", i })}
                   coins={coins}
                   net={casinoToday.paid - casinoToday.staked}
                   winCap={casinoCap}
                   boosted={boosted}
                   look={farm.look}
-                  full={full}
                   onBet={(n) => progress.casinoBet(n)}
                   onPay={(n) => progress.casinoPay(n)}
                   onQuiz={(right) => practice("work", right)}

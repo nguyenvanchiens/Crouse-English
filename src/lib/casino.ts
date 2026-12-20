@@ -115,6 +115,22 @@ export function payOf(stake: number, returns: number, lucky: boolean, winLeft: n
   const gross = Math.floor(stake * returns * (lucky ? 1.1 : 1));
   return Math.max(0, Math.min(gross, stake + Math.max(0, winLeft)));
 }
+/** a stake on one spot of the table and what that spot returns, in stakes */
+export interface StakeOn {
+  stake: number;
+  returns: number;
+}
+/**
+ * What several stakes on one round pay back: each spot's return added up, a tenth more when lucky, never more than
+ * all that was staked and what is left to win today.
+ */
+export function payOfBets(parts: StakeOn[], lucky: boolean, winLeft: number): number {
+  const staked = parts.reduce((s, p) => s + p.stake, 0);
+  const back = parts.reduce((s, p) => s + p.stake * Math.max(0, p.returns), 0);
+  if (back <= 0) return 0;
+  const gross = Math.floor(back * (lucky ? 1.1 : 1) + 1e-9);
+  return Math.max(0, Math.min(gross, staked + Math.max(0, winLeft)));
+}
 /** the most a learner may stake now: their balance and the table's limit */
 export const stakeTop = (balance: number, max: number) => Math.max(0, Math.min(balance, max));
 

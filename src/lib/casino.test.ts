@@ -10,6 +10,7 @@ import {
   hiloWon,
   numberWord,
   payOf,
+  payOfBets,
   rouletteCall,
   rouletteReturn,
   slotsCall,
@@ -101,6 +102,18 @@ describe("casino tables", () => {
     // only 5 left to win today: the stake back and 5
     expect(payOf(10, 36, false, 5)).toBe(15);
     expect(payOf(10, 36, false, -20)).toBe(10);
+  });
+
+  it("pays several stakes on one round together", () => {
+    // red and 17: 17 is black, so only the number pays
+    expect(payOfBets([{ stake: 10, returns: 0 }, { stake: 5, returns: 36 }], false, 1000)).toBe(180);
+    // red and black on a red number: 20 staked, 20 back
+    expect(payOfBets([{ stake: 10, returns: 2 }, { stake: 10, returns: 0 }], false, 0)).toBe(20);
+    expect(payOfBets([{ stake: 10, returns: 2 }, { stake: 10, returns: 2.3 }], true, 1000)).toBe(47);
+    // the day's cap counts all that was staked
+    expect(payOfBets([{ stake: 10, returns: 36 }, { stake: 10, returns: 0 }], false, 5)).toBe(25);
+    expect(payOfBets([{ stake: 10, returns: 0 }], true, 100)).toBe(0);
+    expect(payOfBets([], false, 100)).toBe(0);
   });
 
   it("asks a lucky phrase with its meaning among three", () => {
