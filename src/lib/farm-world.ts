@@ -27,7 +27,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris" | "petshop" | "pet";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "debris" | "petshop" | "pet" | "office";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -97,6 +97,13 @@ export const PET_SHOP_SPOT = { x: PET_SHOP.x + PET_SHOP.w / 2, y: PET_SHOP.y + P
 export const GARDEN_LOT: Rect = { x: FX + 198, y: 100, w: 56, h: 52 };
 export const WOODPILE: Rect = { x: GARDEN_LOT.x + GARDEN_LOT.w + 6, y: GARDEN_LOT.y + 26, w: 44, h: 24 };
 const GARDEN_GROUND: Rect = { x: GARDEN_LOT.x - 30, y: GARDEN_LOT.y - 34, w: GARDEN_LOT.w + 90, h: FY - GARDEN_LOT.y + 34 };
+/**
+ * The dev office, in the north clearing west of the gardener's shed, above the farmhouse and the barn: work
+ * messages in English to answer. No wild tree grows round it.
+ */
+export const OFFICE: Rect = { x: FX + 112, y: 100, w: 64, h: 56 };
+export const OFFICE_SPOT = { x: OFFICE.x + OFFICE.w / 2, y: OFFICE.y + OFFICE.h + 8 };
+const OFFICE_GROUND: Rect = { x: OFFICE.x - 26, y: OFFICE.y - 46, w: OFFICE.w + 52, h: FY - OFFICE.y + 46 };
 
 export const FISH_SPOT = { x: JETTY.x + JETTY.w / 2, y: JETTY.y + JETTY.h - 2 };
 
@@ -194,7 +201,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, OFFICE_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
@@ -323,6 +330,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
     { kind: "track", i: 0, rect: TRACK, spot: TRACK_SPOT },
     { kind: "petshop", i: 0, rect: PET_SHOP, spot: PET_SHOP_SPOT },
+    { kind: "office", i: 0, rect: OFFICE, spot: OFFICE_SPOT },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
     ...f.pens.map((_, i) => {
       const r = penRect(f.pens, i);
@@ -354,6 +362,7 @@ const SIGN_AT = {
   shop: { x: SHOP.x + SHOP.w - 4, y: SHOP.y + SHOP.h + 7 },
   track: { x: TRACK.x + 10, y: TRACK.y + TRACK.h + 2 },
   petshop: { x: PET_SHOP.x + PET_SHOP.w - 6, y: PET_SHOP.y + PET_SHOP.h + 2 },
+  office: { x: OFFICE.x + 6, y: OFFICE.y + OFFICE.h + 4 },
   lots: HOUSE_LOTS.map((r) => ({ x: r.x + 8, y: r.y + r.h + 4 })),
 };
 /** the signposts of the farm as it stands: the buildings', the race track's once built, and each house's built */
@@ -363,6 +372,7 @@ export function signposts(f: FarmState): Signpost[] {
     { ...SIGN_AT.barn, title: SIGNS.barn },
     { ...SIGN_AT.shop, title: SIGNS.shop },
     { ...SIGN_AT.petshop, title: SIGNS.petshop },
+    { ...SIGN_AT.office, title: SIGNS.office },
     ...(f.track ? [{ ...SIGN_AT.track, title: SIGNS.track }] : []),
     ...builtHouses(f).map((i) => ({ ...SIGN_AT.lots[i], title: SIGNS[HOUSES[i].row], sub: `${VILLAGERS[i].name}'s house` })),
   ];
@@ -399,7 +409,8 @@ export const DEBRIS_SPOTS: { x: number; y: number }[] = (() => {
     ...ORCHARD_TREES.map((t) => ({ x: t.x - 19, y: t.y - 46, w: 38, h: 54 })),
     ...HOUSE_LOTS.map((r) => ({ x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 22 })),
     grow(WOODPILE, 4),
-    ...[SIGN_AT.home, SIGN_AT.barn, SIGN_AT.shop, SIGN_AT.track, SIGN_AT.petshop, ...SIGN_AT.lots].map(signGround),
+    ...[SIGN_AT.home, SIGN_AT.barn, SIGN_AT.shop, SIGN_AT.track, SIGN_AT.petshop, SIGN_AT.office, ...SIGN_AT.lots].map(signGround),
+    { x: OFFICE.x - 6, y: OFFICE.y - 30, w: OFFICE.w + 12, h: OFFICE.h + 46 },
     { x: PET_SHOP.x - 6, y: PET_SHOP.y - 30, w: PET_SHOP.w + 12, h: PET_SHOP.h + 46 },
     ...NPC_SPOTS.map((p) => ({ x: p.x - 12, y: p.y - 24, w: 24, h: 30 })),
   ];
@@ -555,6 +566,7 @@ export function solids(houses: readonly number[] = [], track = false): Rect[] {
     ...ORCHARD_TREES.map((t) => sceneryBase({ kind: "apple", ...t })),
     ...built.map((i) => houseBase(HOUSE_LOTS[i])),
     base(PET_SHOP, 28),
+    base(OFFICE, 30),
     ...(track ? [base(TRACK, 30)] : []),
   ];
   solidLists.set(key, list);

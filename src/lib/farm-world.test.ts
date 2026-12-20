@@ -196,10 +196,10 @@ describe("reach", () => {
 describe("the signposts", () => {
   it("names each building in English, a villager's house with whose it is, once it stands", () => {
     const bare = signposts(emptyFarm()).map((s) => s.title);
-    expect(bare).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop]);
+    expect(bare).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.office]);
     const full = { ...emptyFarm(), track: true, village: [{ job: "auto" as const }], grove: 1, groveRest: [false], garden: 1 };
     const signs = signposts(full);
-    expect(signs.map((s) => s.title)).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.track, SIGNS.street, SIGNS.orchard, SIGNS.garden]);
+    expect(signs.map((s) => s.title)).toEqual([SIGNS.home, SIGNS.barn, SIGNS.shop, SIGNS.petshop, SIGNS.office, SIGNS.track, SIGNS.street, SIGNS.orchard, SIGNS.garden]);
     expect(signs.find((s) => s.title === SIGNS.garden)?.sub).toBe("Tom's house");
   });
 

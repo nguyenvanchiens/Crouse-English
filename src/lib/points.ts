@@ -25,6 +25,8 @@ export const POINTS = {
   farmDailyCap: 60,
   /** points a day from the coins picked up in the Monster Wood, kept apart so fighting never eats into the rest */
   woodDailyCap: 40,
+  /** points a day from the office by the farm (its work messages): English practice, so its own pot */
+  officeDailyCap: 60,
   /** the farm's and the wood's caps are this many times higher on a day the study goal is met: play follows study */
   studyBoost: 2,
   /** first placement test */
@@ -50,6 +52,8 @@ export interface PointsState {
   farmToday: { day: string; n: number };
   /** points from the Monster Wood today (for the daily cap) */
   woodToday: { day: string; n: number };
+  /** points from the office today (for the daily cap) */
+  officeToday: { day: string; n: number };
   /** the race track today: coins staked and coins paid back (for the day's win and loss limits) */
   raceToday: { day: string; staked: number; paid: number };
 }
@@ -67,7 +71,7 @@ export const MAX_FREEZES = 3;
 const LOG_SIZE = 50;
 
 export function emptyPoints(): PointsState {
-  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 }, woodToday: { day: "", n: 0 }, raceToday: { day: "", staked: 0, paid: 0 } };
+  return { earned: 0, spent: 0, awarded: [], log: [], vocabToday: { day: "", n: 0 }, gameToday: { day: "", n: 0 }, farmToday: { day: "", n: 0 }, woodToday: { day: "", n: 0 }, officeToday: { day: "", n: 0 }, raceToday: { day: "", staked: 0, paid: 0 } };
 }
 
 export function emptyRewards(): RewardsState {
@@ -136,6 +140,14 @@ export function awardWood(p: PointsState, amount: number, today: string, now: Da
   const paid = Math.max(0, Math.min(Math.floor(amount), cap - n));
   if (paid === 0) return { points: p, paid };
   return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Nhặt xu ở Rừng Quái Vật", now), woodToday: { day: today, n: n + paid } }, paid };
+}
+
+/** Work messages answered at the office, as points, up to POINTS.officeDailyCap a day; returns those paid too. */
+export function awardOffice(p: PointsState, amount: number, today: string, now: Date): { points: PointsState; paid: number } {
+  const n = p.officeToday.day === today ? p.officeToday.n : 0;
+  const paid = Math.max(0, Math.min(Math.floor(amount), POINTS.officeDailyCap - n));
+  if (paid === 0) return { points: p, paid };
+  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Trả lời việc ở văn phòng", now), officeToday: { day: today, n: n + paid } }, paid };
 }
 
 /** the race track's day so far: what was staked and paid back today */
@@ -219,6 +231,7 @@ export function parsePoints(v: unknown): PointsState {
   const gt = isRecord(v.gameToday) ? v.gameToday : {};
   const ft = isRecord(v.farmToday) ? v.farmToday : {};
   const wt = isRecord(v.woodToday) ? v.woodToday : {};
+  const ot = isRecord(v.officeToday) ? v.officeToday : {};
   const rt = isRecord(v.raceToday) ? v.raceToday : {};
   return {
     earned: nonNeg(v.earned),
@@ -233,6 +246,7 @@ export function parsePoints(v: unknown): PointsState {
     gameToday: { day: typeof gt.day === "string" ? gt.day : "", n: nonNeg(gt.n) },
     farmToday: { day: typeof ft.day === "string" ? ft.day : "", n: nonNeg(ft.n) },
     woodToday: { day: typeof wt.day === "string" ? wt.day : "", n: nonNeg(wt.n) },
+    officeToday: { day: typeof ot.day === "string" ? ot.day : "", n: nonNeg(ot.n) },
     raceToday: { day: typeof rt.day === "string" ? rt.day : "", staked: nonNeg(rt.staked), paid: nonNeg(rt.paid) },
   };
 }

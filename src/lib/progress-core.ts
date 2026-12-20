@@ -7,6 +7,7 @@ import {
   award,
   awardFarm,
   awardWood,
+  awardOffice,
   awardGame,
   awardVocab,
   buy,
@@ -443,6 +444,12 @@ export function applyFarmEarn(state: ProgressState, amount: number, now: Date, r
 
 export function applyWoodEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
   const { points, paid } = awardWood(state.points, amount, todayKey(now), now, woodCapOf(state, now));
+  return { state: paid ? { ...state, points } : state, paid };
+}
+
+/** a work message answered at the office: its points, up to the office's daily cap */
+export function applyOfficeEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
+  const { points, paid } = awardOffice(state.points, amount, todayKey(now), now);
   return { state: paid ? { ...state, points } : state, paid };
 }
 

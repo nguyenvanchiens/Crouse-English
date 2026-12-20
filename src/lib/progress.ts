@@ -18,6 +18,7 @@ import {
   applyBuyReward,
   applyFarmEarn,
   applyWoodEarn,
+  applyOfficeEarn,
   applyFarmSpend,
   applyFarmWelcome,
   applyRaceBet,
@@ -139,6 +140,12 @@ export const progress = {
   /** coins brought back from the Monster Wood; returns the points actually paid (there is a daily cap) */
   woodEarn(amount: number): number {
     const { state, paid } = applyWoodEarn(read(), amount, new Date());
+    if (paid) write(state);
+    return paid;
+  },
+  /** a work message answered at the office; returns the points actually paid (there is a daily cap) */
+  officeEarn(amount: number): number {
+    const { state, paid } = applyOfficeEarn(read(), amount, new Date());
     if (paid) write(state);
     return paid;
   },

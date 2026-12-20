@@ -15,7 +15,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -85,6 +85,8 @@ export interface SheetArt {
   /** each pet's walk (four steps) and its sit, facing right; and the pet shop by the road */
   pets: PetSprites;
   petShop: HTMLImageElement;
+  /** the dev office in the north clearing */
+  office: HTMLImageElement;
 }
 
 /**
@@ -96,6 +98,7 @@ export const BUILDING = {
   raceHouse: { dy: 3 },
   gardenHouse: { dy: 5 },
   petShop: { dy: 4 },
+  office: { dy: 4, lights: [[37, 100], [110, 100], [79, 82]] as const },
   barn: { doorX: 28, dy: 0, windows: [[25, 25, 6, 7], [63, 45, 4, 4]] as const, lights: [[28, 29], [65, 47]] as const },
   shop: { dy: 2 },
   board: { dy: 2 },
@@ -232,6 +235,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
       ]),
     ),
     petShop: half(img["pet-shop"]),
+    office: half(img.office),
     garden: { pieces, house: half(img["garden-house"]) },
     sign: Object.fromEntries(Object.entries(SIGN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, half(cut(img.signpost, x, y, w, h))])) as SheetArt["sign"],
   };

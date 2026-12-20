@@ -16,6 +16,7 @@ import type { TrickMove } from "@/content/pets";
 import { drawPet, drawPetShop, drawPuzzled } from "./pet-art";
 import {
   PET_SHOP,
+  OFFICE,
   petObject,
   DEBRIS_SPOTS,
   signposts,
@@ -1774,6 +1775,21 @@ export function FarmWorld({
         }
       }
       items.push({ y: p.y, draw: drawFarmer });
+      // ---- the dev office in the north clearing (a plain house until its picture is in)
+      items.push({
+        y: OFFICE.y + OFFICE.h,
+        draw: () => {
+          if (!sheet) {
+            ctx.fillStyle = "#b8763e";
+            ctx.fillRect(OFFICE.x + 2, OFFICE.y + 22, OFFICE.w - 4, OFFICE.h - 22);
+            ctx.fillStyle = "#3b4a63";
+            ctx.fillRect(OFFICE.x - 2, OFFICE.y + 4, OFFICE.w + 4, 20);
+            return;
+          }
+          const at = placeOn(sheet.office, OFFICE, BUILDING.office.dy);
+          ctx.drawImage(sheet.office, at.x, at.y, at.w, at.h);
+        },
+      });
       // ---- the pet shop by the road, and the pet at the farmer's heels
       items.push({
         y: PET_SHOP.y + PET_SHOP.h,
@@ -1981,6 +1997,13 @@ export function FarmWorld({
           ...(f.track ? [light(TRACK.x + TRACK.w / 2, TRACK.y + TRACK.h - 8, 26)] : []),
           light(PET_SHOP.x + 15, PET_SHOP.y + 46, 18),
           light(PET_SHOP.x + PET_SHOP.w - 14, PET_SHOP.y + 46, 16),
+          // the office's windows: its screens are still on at night
+          ...(sheet
+            ? BUILDING.office.lights.map(([x, y]) => {
+                const at = placeOn(sheet.office, OFFICE, BUILDING.office.dy);
+                return light(at.x + x / 2, at.y + y / 2, 18);
+              })
+            : [light(OFFICE.x + OFFICE.w / 2, OFFICE.y + 40, 20)]),
           light(JETTY.x + JETTY.w / 2, JETTY.y + 4, 22),
           ...[...walkers.values()].map((c) => light(c.x, c.y - 10, 22)),
         ];

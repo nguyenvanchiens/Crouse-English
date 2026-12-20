@@ -46,6 +46,7 @@ import {
 import { notebookWord } from "@/content/farm-talk";
 import { RACE } from "@/content/race";
 import { PET_LOVE, petById } from "@/content/pets";
+import { officeTask } from "@/content/office";
 import { shuffled, type Rng } from "./test-draw";
 
 const MIN = 60_000;
@@ -131,6 +132,17 @@ export interface FarmState {
   /** the pets bought, and the one walking with the farmer (-1: none) */
   pets: OwnedPet[];
   petOut: number;
+  /** the office's day: its tasks, made on the first visit of the day, and how each was answered */
+  office: OfficeDay | null;
+  /** the office's tasks ever answered right, so new ones come first */
+  officeKnown: string[];
+}
+
+/** a day at the office: the tasks picked for it, and those answered (right the first time, or after a miss) */
+export interface OfficeDay {
+  day: string;
+  picks: string[];
+  done: Record<string, "first" | "later">;
 }
 
 /** a pet of the farm: its kind, its name, how much it likes its owner, and the tricks that counted on its last day */
@@ -188,6 +200,8 @@ export function emptyFarm(): FarmState {
     debrisAt: 0,
     pets: [],
     petOut: -1,
+    office: null,
+    officeKnown: [],
   };
 }
 
@@ -625,6 +639,14 @@ function parseLook(v: unknown): Look {
   return { skin: pick("skin"), hair: pick("hair"), shirt: pick("shirt"), pants: pick("pants") };
 }
 
+function parseOffice(v: unknown): OfficeDay | null {
+  if (!isRecord(v) || typeof v.day !== "string" || !Array.isArray(v.picks)) return null;
+  const picks = v.picks.filter((x): x is string => typeof x === "string" && !!officeTask(x));
+  const done: Record<string, "first" | "later"> = {};
+  if (isRecord(v.done)) for (const [k, r] of Object.entries(v.done)) if (picks.includes(k) && (r === "first" || r === "later")) done[k] = r;
+  return { day: v.day, picks, done };
+}
+
 /** Reads a saved farm, keeping what is valid; the counts of plots and pens stay within what can be bought. */
 export function parseFarm(raw: string | null): FarmState {
   const base = emptyFarm();
@@ -685,6 +707,8 @@ export function parseFarm(raw: string | null): FarmState {
     debris: parseDebris(v.debris),
     debrisAt: num(v.debrisAt),
     ...parsePets(v.pets, v.petOut),
+    office: parseOffice(v.office),
+    officeKnown: Array.isArray(v.officeKnown) ? [...new Set(v.officeKnown.filter((x): x is string => typeof x === "string" && !!officeTask(x)))] : [],
     words: isRecord(v.words) ? Object.fromEntries(Object.entries(v.words).filter((e): e is [string, number] => !!notebookWord(e[0]) && typeof e[1] === "number")) : {},
   };
 }

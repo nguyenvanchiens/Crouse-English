@@ -245,7 +245,7 @@ export const fishById = (id: string) => FISH.find((x) => x.id === id);
 
 /* ---- daily tasks: three a day, one of them always practice with English; all three open a chest */
 
-export type QuestKind = "plant" | "harvest" | "feed" | "deliver" | "water" | "talk" | "fish";
+export type QuestKind = "plant" | "harvest" | "feed" | "deliver" | "water" | "talk" | "fish" | "office";
 export const QUEST_TEXT: Record<QuestKind, { say: (n: number) => string; emoji: string; xp: number; goals: number[]; learn: boolean }> = {
   plant: { say: (n) => `Gieo hạt ${n} lần`, emoji: "🌱", xp: 3, goals: [3, 4], learn: false },
   harvest: { say: (n) => `Thu hoạch ${n} lần`, emoji: "🧺", xp: 4, goals: [3, 4], learn: false },
@@ -254,6 +254,7 @@ export const QUEST_TEXT: Record<QuestKind, { say: (n: number) => string; emoji: 
   water: { say: (n) => `Tưới cây đúng ${n} từ`, emoji: "💧", xp: 5, goals: [2, 3], learn: true },
   talk: { say: (n) => `Trả lời khách bằng tiếng Anh ${n} lần`, emoji: "💬", xp: 5, goals: [1, 2], learn: true },
   fish: { say: (n) => `Nghe và câu được ${n} con cá`, emoji: "🎣", xp: 5, goals: [2, 3], learn: true },
+  office: { say: (n) => `Trả lời ${n} việc ở văn phòng`, emoji: "💼", xp: 5, goals: [1, 2], learn: true },
 };
 /** the chest for finishing all three of a day's tasks */
 export const QUEST_CHEST = { points: 10, xp: 10 };
@@ -373,6 +374,7 @@ export const SIGNS = {
   shop: "Market",
   track: "Race Track",
   petshop: "Pet Shop",
+  office: "Dev Office",
   street: "Farmhand",
   orchard: "Fruit Picker",
   garden: "Gardener",

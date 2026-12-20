@@ -128,6 +128,8 @@ import { AskChip, BuildPanel, SeedMoneyChip, VillagerPanel, type VillagerTalk } 
 import { SellPanel } from "./farm-sell";
 import { RaceHall, takeTicket } from "./race-hall";
 import { PetShopPanel, PetTalkPanel } from "./pet-shop";
+import { OfficePanel } from "./farm-office";
+import { answerOffice, officeLeft, withOffice } from "@/lib/farm-office";
 import type { PetShow } from "./farm-world";
 import { PETS, petById, PET_LOVE, type PetTrick } from "@/content/pets";
 import { buyPet, canBuyPet, doTrick, setPetOut } from "@/lib/farm-pets";
@@ -150,6 +152,7 @@ type Dialog =
   | { kind: "villager" }
   | { kind: "track" }
   | { kind: "petshop" }
+  | { kind: "office" }
   | { kind: "pet"; i: number }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
@@ -196,6 +199,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const { state, ready } = useProgress();
   const now = useNow();
   const [dialog, setDialog] = useState<Dialog>(null);
+  /** the office's tasks with a wrong reply tried today: they pay the lower rate */
+  const [officeMissed, setOfficeMissed] = useState<{ day: string; ids: string[] }>({ day: "", ids: [] });
   const [tab, setTab] = useState<ShopTab>("animals");
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
@@ -945,6 +950,17 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     play("coin");
     emitFx({ kind: "buy", xp: r.xp });
   };
+  /** an office message answered right: farm XP, coins as points (within the office's daily pot), the day's task */
+  const answerOfficeNow = (id: string, first: boolean) => {
+    const r = answerOffice(farm, todayKey(), id, first);
+    if (!r) return;
+    play("right");
+    change(() => r.farm);
+    const paid = progress.officeEarn(r.coins);
+    tick("office");
+    emitFx({ kind: "buy", xp: r.xp });
+    toast(`💼 ${first ? "Trả lời chuẩn!" : "Đã xong việc."} ${paid ? `+${paid} xu · ` : ""}+${r.xp} XP`);
+  };
   const chest = () => {
     const r = openChest(farm, todayKey());
     if (!r) return;
@@ -971,6 +987,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "tree") tapTree(t.i);
     else if (t.kind === "debris") tapDebris(t.i);
     else if (t.kind === "petshop") setDialog({ kind: "petshop" });
+    else if (t.kind === "office") {
+      change((f) => withOffice(f, todayKey()));
+      setDialog({ kind: "office" });
+    }
     else if (t.kind === "gate") {
       stopTrip();
       setPlace("wood");
@@ -1091,6 +1111,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (t.kind === "petshop") {
       const out = farm.pets[farm.petOut];
       return { title: `🐾 Pet shop · Thú cưng: choose, name and walk a pet${out ? ` · ${out.name} is with you` : ""}`, action: "Go in · Vào" };
+    }
+    if (t.kind === "office") {
+      const n = officeLeft(farm, todayKey());
+      return { title: `💼 Dev Office · Văn phòng: answer work messages in English${n ? ` · ${n} new` : " · all done today"}`, action: "Go in · Vào" };
     }
     if (t.kind === "gate") return { title: "⚔️ Monster Wood · Rừng Quái Vật: fight with skills, win coins", action: "Enter · Vào rừng" };
     if (t.kind === "lake") {
@@ -1529,6 +1553,21 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <BuildPanel i={building.i} level={lp.level} coins={coins} onBuild={() => build(building.i)} onEarn={() => openEarn(building.price)} />
         ) : (
           <p>Đã xây hết nhà ở đây.</p>
+        )}
+      </Modal>
+
+      <Modal open={dialog?.kind === "office" && !!farm.office} onClose={() => setDialog(null)} title="💼 Dev Office · Văn phòng">
+        {farm.office && (
+          <OfficePanel
+            office={farm.office}
+            missed={officeMissed.day === farm.office.day ? officeMissed.ids : []}
+            onMiss={(id) => {
+              play("wrong");
+              const day = farm.office!.day;
+              setOfficeMissed((m) => ({ day, ids: m.day === day ? [...new Set([...m.ids, id])] : [id] }));
+            }}
+            onAnswer={answerOfficeNow}
+          />
         )}
       </Modal>
 

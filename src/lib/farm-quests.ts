@@ -13,7 +13,7 @@ import { levelOf, type FarmState, type Quest, type QuestDay } from "./farm";
 import { shuffled, type Rng } from "./test-draw";
 
 /** a steady number from a day's key, so a day's tasks are the same however often they are made */
-function seedOf(day: string): Rng {
+export function seedOf(day: string): Rng {
   let h = 2166136261;
   for (const ch of day) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return () => {
@@ -28,7 +28,7 @@ function seedOf(day: string): Rng {
 export function makeQuests(f: FarmState, day: string): QuestDay {
   const rng = seedOf(day);
   const hasAnimal = f.pens.some((p) => p.animal);
-  const learn: QuestKind[] = ["water", "talk", "fish"];
+  const learn: QuestKind[] = ["water", "talk", "fish", "office"];
   const farmWork: QuestKind[] = hasAnimal ? ["plant", "harvest", "feed"] : ["plant", "harvest"];
   const first = learn[Math.floor(rng() * learn.length)];
   const second = farmWork[Math.floor(rng() * farmWork.length)];

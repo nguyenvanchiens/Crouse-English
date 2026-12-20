@@ -95,6 +95,7 @@ export const PLACE_WORDS: Record<string, { en: string; vi: string; emoji: string
   lake: { en: "lake", vi: "cái hồ", emoji: "🎣" },
   land: { en: "land for sale", vi: "đất đang bán", emoji: "🪧" },
   gate: { en: "signpost", vi: "biển chỉ đường", emoji: "🪧" },
+  office: { en: "office", vi: "văn phòng", emoji: "💼" },
   petshop: { en: "pet shop", vi: "cửa hàng thú cưng", emoji: "🐾" },
 };
 
