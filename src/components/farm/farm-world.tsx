@@ -513,6 +513,26 @@ const BITS: Record<string, string[]> = {
 };
 
 /** an action written "English · Tiếng Việt": the English on the button, the Vietnamese after it where there is room */
+/**
+ * What is in reach, its Vietnamese gloss softer than the English round it ("📋 Order board · Bảng đơn hàng: 3
+ * waiting"), so a line that wraps on a phone still reads English first. Left as it is when no gloss is found.
+ */
+function InfoTitle({ text }: { text: string }) {
+  const m = /^(.+?) · ([^:·]+?)(:.*)?$/.exec(text);
+  if (!m || !/[à-ỹđ]/i.test(m[2])) return <>{text}</>;
+  // a short gloss and a short tail (": 3 waiting") wrap as one piece, never "3" on one line and "waiting" on the next
+  const short = m[2].length + (m[3]?.length ?? 0) <= 30;
+  return (
+    <>
+      {m[1]}{" "}
+      <span className={short ? "whitespace-nowrap" : undefined}>
+        <span className="font-normal text-ink-soft">· {m[2]}</span>
+        {m[3]}
+      </span>
+    </>
+  );
+}
+
 function ActionLabel({ text }: { text: string }) {
   const [en, vi] = text.split(" · ");
   return (
@@ -2178,24 +2198,27 @@ export function FarmWorld({
             <button
               type="button"
               onClick={goHint}
-              className="pointer-events-auto flex h-9 max-w-full items-center gap-2 rounded-full border-2 border-ink bg-sun py-1 pl-3 pr-1 text-left text-sm font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
+              className="pointer-events-auto flex h-9 max-w-full items-center gap-1.5 rounded-full border-2 border-ink bg-sun py-1 pl-3 pr-1 text-left text-[0.8125rem] font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft sm:gap-2 sm:text-sm"
             >
               <span className="min-w-0 truncate">
-                <span aria-hidden>👉 </span>
+                <span aria-hidden className="hidden sm:inline">👉 </span>
                 {hint.say}
               </span>
-              <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink bg-card px-2 py-0.5 text-xs">
-                <Footprints className="size-3.5" aria-hidden /> <span lang="en">Go</span>
+              {/* on a phone the footprints alone, so the hint keeps its words */}
+              <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink bg-card px-1.5 py-0.5 text-xs sm:px-2">
+                <Footprints className="size-3.5" aria-hidden /> <span lang="en" className="sr-only sm:not-sr-only">Go</span>
               </span>
             </button>
           )}
         </div>
-        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-3 rounded-2xl border-2 border-ink bg-card/95 px-3 py-1.5 shadow-[0_3px_0_0_var(--color-ink)]" role="status" aria-live="polite">
+        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-2 rounded-2xl border-2 border-ink bg-card/95 px-2.5 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:gap-x-3 sm:px-3" role="status" aria-live="polite">
           {info ? (
             <>
-              <p className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-base sm:leading-snug">{info.title}</p>
+              <p className="line-clamp-2 min-w-0 flex-1 text-[0.8125rem] font-semibold leading-tight sm:text-base sm:leading-snug">
+                <InfoTitle text={info.title} />
+              </p>
               {info.action && near && (
-                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-4 py-1.5 text-sm">
+                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-3 py-1.5 text-sm sm:px-4">
                   <ActionLabel text={info.action} />
                   <kbd className="ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink sm:inline">E</kbd>
                 </button>

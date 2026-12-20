@@ -351,6 +351,18 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   };
 
   // back on the farm: what grew and what can be done while the learner was away, said once a visit
+  // on a phone the map fills the room between the site's header and its tab bar: the page comes to rest on it once,
+  // when it opens at the top (the title and the view switch are a short scroll up)
+  const mapBox = useRef<HTMLDivElement>(null);
+  const settled = useRef(false);
+  useEffect(() => {
+    const el = mapBox.current;
+    if (!ready || mode !== "world" || full || settled.current || !el) return;
+    settled.current = true;
+    if (!window.matchMedia("(max-width: 767px)").matches || window.scrollY > 8) return;
+    const head = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - head - 8, behavior: "instant" });
+  }, [ready, mode, full]);
   const greeted = useRef(false);
   useEffect(() => {
     if (!ready || greeted.current || !farm.welcomed) return;
@@ -1370,7 +1382,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       <div className={`grid gap-5 ${mode === "world" ? "xl:grid-cols-[1fr_22rem]" : "lg:grid-cols-[1fr_20rem]"}`}>
         <div className="min-w-0 space-y-5">
           {mode === "world" && (
-            <div className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-15rem)] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
+            <div ref={mapBox} className={full ? "fixed inset-0 z-[60] bg-[#86cf62]" : "h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] max-h-[56rem] min-h-[24rem] md:h-[calc(100dvh-10.5rem)]"}>
               {place === "race" ? (
                 <RaceHall
                   full={full}
