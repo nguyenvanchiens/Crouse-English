@@ -32,16 +32,16 @@ export function MonsterPic({ kind, size, hidden = false }: { kind: MonsterId; si
   const { file, r } = picOf(kind);
   const scale = Math.min(size / r[2], size / r[3], 2.4);
   return (
-    <span aria-hidden className="grid shrink-0 place-items-center overflow-hidden" style={{ width: size, height: size }}>
+    <span aria-hidden className="relative block shrink-0 overflow-hidden" style={{ width: size, height: size }}>
       <span
-        className="block shrink-0"
+        className="absolute left-1/2 top-1/2 block"
         style={{
           width: r[2],
           height: r[3],
           backgroundImage: `url(/battle/${file})`,
           backgroundPosition: `-${r[0]}px -${r[1]}px`,
           backgroundRepeat: "no-repeat",
-          transform: `scale(${scale})`,
+          transform: `translate(-50%, -50%) scale(${scale})`,
           imageRendering: "pixelated",
           filter: hidden ? "brightness(0)" : undefined,
           opacity: hidden ? 0.32 : 1,

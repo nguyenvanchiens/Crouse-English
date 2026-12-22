@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId } from "@/content/battle";
+import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId, DAILY } from "@/content/battle";
 import type { Rng } from "./test-draw";
 import { masteryMul, type Book } from "./bestiary";
 
@@ -277,6 +277,9 @@ export interface Battle {
   endless: boolean;
   /** the Boss Tower: each wave is a floor (the wave number is the floor's), climbing until the farmer falls */
   tower: boolean;
+  /** the Daily Boss: one floor of the tower, won when its boss falls; and whether its chest is still to come today */
+  daily: boolean;
+  dailyChest: boolean;
   /** the highest floor won before this climb, so only a floor won the first time pays its coins */
   towerBest: number;
   /** the traits of this floor's bosses */
@@ -335,6 +338,9 @@ export interface Start {
   towerBest?: number;
   /** the Monster Book's stars by kind */
   mastery?: Partial<Record<MonsterId, number>>;
+  /** the Daily Boss (with tower: its floor), and whether today's chest is still to come */
+  daily?: boolean;
+  dailyChest?: boolean;
 }
 
 export function newBattle(rng: Rng, start: Start = {}): Battle {
@@ -387,7 +393,9 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     pal: null,
     endless: !start.tower && !!start.endless,
     tower: !!start.tower,
-    towerBest: Math.max(0, start.towerBest ?? 0),
+    daily: !!start.tower && !!start.daily,
+    dailyChest: !!start.tower && !!start.daily && !!start.dailyChest,
+    towerBest: start.daily ? Infinity : Math.max(0, start.towerBest ?? 0),
     traits: [],
   };
   // a climb from a floor above the first: the waves before it count as won
@@ -450,6 +458,42 @@ export function endlessKinds(n: number, stage: StageId): MonsterId[] {
 }
 
 /* ---- the Boss Tower */
+
+/** a day's number from its key (YYYY-MM-DD), spread out so that days in a row differ */
+function dayHash(day: string): number {
+  let x = 2166136261;
+  for (let i = 0; i < day.length; i++) x = Math.imul(x ^ day.charCodeAt(i), 16777619);
+  return x >>> 0;
+}
+
+/** the Daily Boss of a day (YYYY-MM-DD): never the same two days running */
+export function dailyBoss(day: string): MonsterId {
+  const k = dayHash(day) % TOWER_BOSSES.length;
+  const d = new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  const before = dayHash(d.toISOString().slice(0, 10)) % TOWER_BOSSES.length;
+  return TOWER_BOSSES[k === before ? (k + 1) % TOWER_BOSSES.length : k];
+}
+
+/** the tower floor the Daily Boss is fought as: its own boss's floor, a little below the best floor won (alone, never a tenth floor's pair) */
+export function dailyFloor(day: string, best: number): number {
+  const base = Math.max(DAILY.min, Math.round(Math.max(0, best) * DAILY.ease));
+  const k = TOWER_BOSSES.indexOf(dailyBoss(day));
+  let f = base + ((((k + 1 - base) % TOWER_BOSSES.length) + TOWER_BOSSES.length) % TOWER_BOSSES.length);
+  while (f % 10 === 0) f += TOWER_BOSSES.length;
+  return f;
+}
+
+/** the Daily Boss's coins: more on a higher floor and for each day running it was beaten (up to a week) */
+export const dailyCoins = (floor: number, streak: number) => DAILY.coins + floor + DAILY.streak * Math.min(Math.max(0, streak), DAILY.streakMax);
+
+/** the days running the Daily Boss has been beaten, counting today: one more than before if the last was yesterday */
+export function dailyStreak(last: string, streak: number, today: string): number {
+  if (last === today) return streak;
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return last === d.toISOString().slice(0, 10) ? streak + 1 : 1;
+}
 
 /** the tower's bosses in their order: each stage's two, stage after stage, and round again */
 export const TOWER_BOSSES: MonsterId[] = STAGES.flatMap((s) => s.bosses);
@@ -1463,9 +1507,11 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
       h.dragonLv = 2;
       b.events.push({ type: "upgrade", skill: "dragon", level: 2 });
     }
-    b.phase = b.wave >= WAVES && !b.endless && !b.tower ? "won" : "rune";
+    b.phase = (b.wave >= WAVES && !b.endless && !b.tower) || b.daily ? "won" : "rune";
+    // the Daily Boss beaten: today's chest, the first time
+    if (b.daily && b.dailyChest) openChest(b, rng, h);
     // a floor of the tower: its coins and chest the first time, and a fuller rest before the next
-    if (b.tower) {
+    if (b.tower && !b.daily) {
       const first = b.wave > b.towerBest;
       const bonus = first ? towerBonus(b.wave) : 0;
       const chest = first && towerChest(b.wave);

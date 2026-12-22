@@ -474,6 +474,13 @@ export const ENDLESS = { bossEvery: 5, twoBossesFrom: 20, maxCount: 40 };
  * heals a little and offers a rune; the first time a floor is won it pays its coins, and every fifth floor a chest
  * too. A climb starts from the bottom or from any fifth floor already passed.
  */
+/**
+ * The Daily Boss: one of the tower's bosses each day, as strong as a floor a little below the best floor won (never
+ * below the third). Beaten the first time in a day it pays coins (more on a floor higher up, and more for each day
+ * in a row it was beaten, up to a week) and opens a weapon chest; fought again the same day it pays nothing more.
+ */
+export const DAILY = { coins: 25, streak: 5, streakMax: 7, ease: 0.8, min: 3 } as const;
+
 export const TOWER = {
   /** a boss's health on floor 1, and how it grows: by `grow` a floor, and by `curve` times the floors squared */
   hp: 1500,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MONSTERS, STAGES, TOWER } from "@/content/battle";
-import { TOWER_BOSSES, newBattle, power, step, towerBonus, towerBosses, towerChest, towerHp, towerKinds, towerStage, towerStarts, towerTraits, type Battle } from "./battle";
+import { DAILY, MONSTERS, STAGES, TOWER } from "@/content/battle";
+import { TOWER_BOSSES, dailyBoss, dailyCoins, dailyFloor, dailyStreak, newBattle, power, step, towerBonus, towerBosses, towerChest, towerHp, towerKinds, towerStage, towerStarts, towerTraits, type Battle } from "./battle";
 
 const dice = (seed = 1) => {
   let s = seed;
@@ -109,5 +109,63 @@ describe("the tower's English", () => {
     expect(ten.en).toMatch(/^Floor 10: an? .+ and an? .+!$/);
     expect(towerCall(6).en).toMatch(/^Floor 6: an? (swift|armored|furious|crowded) /);
     expect(towerCall(1).vi).toBe("Tầng 1: người đá");
+  });
+});
+
+describe("the Daily Boss", () => {
+  const days = Array.from({ length: 60 }, (_, k) => {
+    const d = new Date(Date.UTC(2026, 11, 1 + k, 12));
+    return d.toISOString().slice(0, 10);
+  });
+
+  it("brings one of the tower's bosses each day, never the same two days running, and most of them in two months", () => {
+    const seen = new Set<string>();
+    for (let k = 0; k < days.length; k++) {
+      const boss = dailyBoss(days[k]);
+      expect(TOWER_BOSSES).toContain(boss);
+      expect(dailyBoss(days[k])).toBe(boss);
+      if (k) expect(boss).not.toBe(dailyBoss(days[k - 1]));
+      seen.add(boss);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(10);
+  });
+
+  it("is fought as its own boss's floor a little below the best floor won, alone", () => {
+    for (const day of days.slice(0, 20)) {
+      for (const best of [0, 3, 12, 40, 100]) {
+        const f = dailyFloor(day, best);
+        expect(towerBosses(f)).toEqual([dailyBoss(day)]);
+        expect(f).toBeGreaterThanOrEqual(Math.max(DAILY.min, Math.round(best * DAILY.ease)));
+        expect(f).toBeLessThan(Math.max(DAILY.min, Math.round(best * DAILY.ease)) + TOWER_BOSSES.length * 2);
+      }
+    }
+  });
+
+  it("pays more for a higher floor and a longer run of days, up to a week", () => {
+    expect(dailyCoins(10, 1)).toBe(DAILY.coins + 10 + DAILY.streak);
+    expect(dailyCoins(10, 30)).toBe(dailyCoins(10, DAILY.streakMax));
+    expect(dailyStreak("2026-12-21", 4, "2026-12-22")).toBe(5);
+    expect(dailyStreak("2026-12-20", 4, "2026-12-22")).toBe(1);
+    expect(dailyStreak("2026-12-22", 4, "2026-12-22")).toBe(4);
+    expect(dailyStreak("", 0, "2027-01-01")).toBe(1);
+    expect(dailyStreak("2026-12-31", 2, "2027-01-01")).toBe(3);
+  });
+
+  it("is won when its boss falls, with today's chest only the first time", () => {
+    for (const chest of [true, false]) {
+      const rng = dice(5);
+      const f = dailyFloor("2026-12-22", 12);
+      const b = newBattle(rng, { stage: "wood", tower: f, towerBest: 12, daily: true, dailyChest: chest });
+      expect(b.daily).toBe(true);
+      expect(b.wave).toBe(f);
+      expect(b.queue.some((q) => q.kind === dailyBoss("2026-12-22"))).toBe(true);
+      const coins = b.coins;
+      winFloor(b, rng);
+      expect(b.phase).toBe("won");
+      // no tower coins for it; a chest's coins (and its weapon) only with today's chest
+      expect(b.events.some((e) => e.type === "floor")).toBe(false);
+      expect(b.events.some((e) => e.type === "chest")).toBe(chest);
+      if (!chest) expect(b.coins).toBe(coins);
+    }
   });
 });
