@@ -108,7 +108,7 @@ import { dishesReady } from "@/lib/farm-kitchen";
 import { flyingNow, ridingNow } from "@/lib/farm-mounts";
 import { exitObjects, exitsOf, exitAt, findObjects, findsLeft, isRegion, regionMap, regionWalls, sizeOf as placeSize, type Exit } from "@/lib/farm-regions";
 import { PLACES, placeOf, type Place, type RegionId } from "@/content/regions";
-import { drawFind, drawRegionLife, regionArt } from "./region-art";
+import { drawDecks, drawFind, drawRegionGround, drawRegionLife, regionArt } from "./region-art";
 import { mountById } from "@/content/mounts";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
 import { bottleWaiting } from "@/lib/farm-treasure";
@@ -1930,15 +1930,9 @@ export function FarmWorld({
       // things stood up with the farmer among them, its signposts home, and its night
       if (inRegion) {
         const ra = regionArt(scene, sheet);
-        const g = ra.ground;
-        const gk = g.width / size.w;
-        // past the map's edge its ground runs on: its edge rows and columns drawn out to fill the view
-        const R = 400;
-        ctx.drawImage(g, 0, 0, 1, g.height, -R, 0, R, size.h);
-        ctx.drawImage(g, g.width - 1, 0, 1, g.height, size.w, 0, R, size.h);
-        ctx.drawImage(g, 0, 0, g.width, 1, -R, -R, size.w + R * 2, R);
-        ctx.drawImage(g, 0, g.height - 1, g.width, 1, -R, size.h, size.w + R * 2, R);
-        ctx.drawImage(g, 0, 0, g.width, g.height, 0, 0, g.width / gk, g.height / gk);
+        // the ground in view (it runs on past the map's edge, its wood and its sea), and the bridge
+        drawRegionGround(ctx, scene, ra, { x: cam.x, y: cam.y, w: viewW, h: viewH });
+        drawDecks(ctx, scene, sheet);
         const night = dark > NIGHT * 0.6;
         drawRegionLife(ctx, scene, t, { x: cam.x, y: cam.y, w: viewW, h: viewH }, night);
         const m = regionMap(scene);

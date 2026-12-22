@@ -30,7 +30,7 @@ export const REGIONS: Record<RegionId, RegionKind> = {
       { item: "pinecone", weight: 5 },
       { item: "truffle", weight: 1 },
     ],
-    perDay: 8,
+    perDay: 14,
   },
   beach: {
     id: "beach",
@@ -43,7 +43,7 @@ export const REGIONS: Record<RegionId, RegionKind> = {
       { item: "coral", weight: 3 },
       { item: "pearl", weight: 1 },
     ],
-    perDay: 8,
+    perDay: 14,
   },
 };
 

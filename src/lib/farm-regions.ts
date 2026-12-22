@@ -6,7 +6,7 @@
 import { ITEMS } from "@/content/farm";
 import { REGIONS, type Place, type RegionId } from "@/content/regions";
 import type { FarmState } from "./farm";
-import { ROAD, SOUTH_TRAIL, WORLD_H, WORLD_W, sceneryBase, type Rect, type SceneryKind, type WorldObject } from "./farm-world";
+import { ROAD, SOUTH_TRAIL, WEST_SIGN, WORLD_H, WORLD_W, sceneryBase, type Rect, type SceneryKind, type WorldObject } from "./farm-world";
 import { PLACES } from "@/content/regions";
 
 /** a piece of a land's scenery: the farm's trees and rocks, or one of the lands' own things */
@@ -64,141 +64,258 @@ function fromLine(x: number, y: number, pts: [number, number][]): number {
 
 /* ---- the Pine Forest: in at its east edge from the road's west end */
 
-const FW = 760;
-const FH = 560;
+/** how far past a land's edge its ground and scenery are drawn (it is never walked on) */
+export const RIM = 240;
+const FW = 1700;
+const FH = 1300;
+/** where the trail comes in at the east edge */
+const EY = 640;
 /** the stream runs down the forest, winding; the trail crosses it by a bridge */
-export const streamAt = (y: number) => 350 + Math.sin(y / 70) * 16;
-const STREAM_W = 30;
-const FOREST_TRAIL: [number, number][] = [
-  [FW, 302],
-  [640, 302],
-  [560, 290],
-  [470, 284],
-  [streamAt(283) + 22, 283],
-  [streamAt(283) - 22, 283],
-  [300, 282],
-  [240, 284],
-  [206, 258],
-  [200, 150],
+export const streamAt = (y: number) => 1080 + Math.sin(y / 110) * 34 + Math.sin(y / 47) * 8;
+const STREAM_W = 34;
+const BRIDGE: Rect = { x: Math.round(streamAt(EY)) - 30, y: EY - 12, w: 60, h: 24 };
+const POND: Rect = { x: 170, y: 900, w: 250, h: 130 };
+/** the cabin in its clearing, the fairy ring of stumps, the old oaks, the boulders */
+const CABIN = { x: 540, y: 420 };
+const GLADE = { x: 1390, y: 240 };
+const OLD_OAKS = { x: 250, y: 190 };
+const STONES = { x: 1250, y: 1100 };
+const FOREST_TRAILS: { points: [number, number][]; w: number }[] = [
+  {
+    points: [
+      [FW + RIM, EY],
+      [FW, EY],
+      [1520, EY - 6],
+      [1320, EY + 8],
+      [BRIDGE.x + BRIDGE.w + 6, EY],
+      [BRIDGE.x - 6, EY],
+      [900, EY - 8],
+      [720, EY - 40],
+      [620, 520],
+      [CABIN.x + 10, CABIN.y + 30],
+    ],
+    w: 16,
+  },
+  // to the pond in the south-west
+  {
+    points: [
+      [720, EY - 40],
+      [600, 760],
+      [470, 860],
+      [POND.x + POND.w + 16, POND.y + 60],
+    ],
+    w: 12,
+  },
+  // up to the fairy ring in the north-east
+  {
+    points: [
+      [1450, EY - 2],
+      [1440, 470],
+      [1400, 330],
+      [GLADE.x, GLADE.y + 40],
+    ],
+    w: 12,
+  },
+  // down to the boulders in the south-east
+  {
+    points: [
+      [1320, EY + 8],
+      [1330, 850],
+      [1270, STONES.y - 50],
+    ],
+    w: 12,
+  },
+  // from the cabin to the old oaks in the north-west
+  {
+    points: [
+      [CABIN.x - 30, CABIN.y + 30],
+      [400, 360],
+      [OLD_OAKS.x + 40, OLD_OAKS.y + 60],
+    ],
+    w: 10,
+  },
 ];
-const FOREST_BRANCH: [number, number][] = [
-  [240, 284],
-  [190, 340],
-  [150, 420],
+const FOREST_FIXED: Prop[] = [
+  { kind: "cabin", ...CABIN },
+  { kind: "campfire", x: CABIN.x + 72, y: CABIN.y + 44 },
+  // two logs to sit on by the fire, off the trail
+  { kind: "log", x: CABIN.x + 72, y: CABIN.y + 18 },
+  { kind: "log", x: CABIN.x + 124, y: CABIN.y + 50 },
+  { kind: "oak", x: OLD_OAKS.x - 40, y: OLD_OAKS.y },
+  { kind: "oak", x: OLD_OAKS.x + 40, y: OLD_OAKS.y - 30 },
+  { kind: "oak", x: OLD_OAKS.x - 10, y: OLD_OAKS.y + 76 },
+  { kind: "oak", x: 830, y: 300 },
+  { kind: "oak", x: 1530, y: 980 },
+  { kind: "oak", x: 900, y: 1160 },
+  { kind: "oak", x: 620, y: 1060 },
+  ...[0, 1, 2, 3, 4, 5, 6].map((k): Prop => ({ kind: "mushstump", x: Math.round(GLADE.x + Math.cos((k / 7) * Math.PI * 2) * 62), y: Math.round(GLADE.y + Math.sin((k / 7) * Math.PI * 2) * 40) })),
+  { kind: "boulder", x: STONES.x - 50, y: STONES.y },
+  { kind: "boulder", x: STONES.x + 10, y: STONES.y + 30 },
+  { kind: "boulder", x: STONES.x + 60, y: STONES.y - 20 },
+  { kind: "boulder", x: STONES.x - 20, y: STONES.y + 70 },
+  { kind: "boulder", x: 760, y: 220 },
+  { kind: "log", x: 980, y: 830 },
+  { kind: "log", x: 760, y: 1000 },
+  { kind: "log", x: 1500, y: 420 },
+  { kind: "log", x: 1180, y: 320 },
+  { kind: "mushstump", x: 880, y: 760 },
+  { kind: "mushstump", x: 300, y: 620 },
 ];
-const BRIDGE: Rect = { x: streamAt(283) - 26, y: 272, w: 52, h: 22 };
-const POND: Rect = { x: 50, y: 60, w: 120, h: 64 };
-const FOREST_FINDS = [
-  [600, 252],
-  [664, 350],
-  [704, 236],
-  [524, 352],
-  [486, 226],
-  [432, 344],
-  [282, 334],
-  [226, 364],
-  [158, 300],
-  [266, 228],
-  [306, 150],
-  [116, 186],
-  [86, 286],
-  [204, 432],
-  [566, 452],
-  [430, 470],
-].map(([x, y]) => ({ x, y }));
-
+const inMap = (x: number, y: number, w: number, h: number, pad: number) => x > pad && y > pad && x < w - pad && y < h - pad;
+/** the cabin's yard, the fairy ring, the pond and its shore: no tree grows there */
+const forestOpen = (x: number, y: number, r: number) =>
+  Math.abs(x - streamAt(y)) > STREAM_W / 2 + 14 + r &&
+  FOREST_TRAILS.every((t) => fromLine(x, y, t.points) > t.w / 2 + 10 + r) &&
+  !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: POND.x - 18, y: POND.y - 14, w: POND.w + 36, h: POND.h + 30 }) &&
+  !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: CABIN.x - 80, y: CABIN.y - 70, w: 220, h: 170 }) &&
+  Math.hypot(x - GLADE.x, (y - GLADE.y) * 1.4) > 90 + r;
+/** where something may lie in the forest: on a loose grid over the open ground */
+const FOREST_SPOTS = (() => {
+  const out: { x: number; y: number }[] = [];
+  for (let gy = 60; gy < FH - 40; gy += 105)
+    for (let gx = 60; gx < FW - 40; gx += 105) {
+      const x = Math.round(gx + (hash(gx, gy + 1) - 0.5) * 60);
+      const y = Math.round(gy + (hash(gy + 2, gx) - 0.5) * 60);
+      if (!inMap(x, y, FW, FH, 40) || Math.abs(x - streamAt(y)) < STREAM_W / 2 + 18) continue;
+      if (overlaps({ x: x - 8, y: y - 8, w: 16, h: 16 }, { x: POND.x - 12, y: POND.y - 10, w: POND.w + 24, h: POND.h + 20 })) continue;
+      if (FOREST_FIXED.some((p) => Math.hypot(p.x - x, p.y - y) < (p.kind === "cabin" ? 60 : p.kind === "oak" ? 30 : 20))) continue;
+      out.push({ x, y });
+    }
+  return out;
+})();
 function forestProps(): Prop[] {
-  const fixed: Prop[] = [
-    { kind: "cabin", x: 200, y: 140 },
-    { kind: "campfire", x: 262, y: 196 },
-    { kind: "oak", x: 572, y: 160 },
-    { kind: "oak", x: 104, y: 486 },
-    { kind: "log", x: 478, y: 418 },
-    { kind: "log", x: 640, y: 196 },
-    { kind: "boulder", x: 300, y: 476 },
-    { kind: "boulder", x: 664, y: 470 },
-    { kind: "mushstump", x: 412, y: 388 },
-    { kind: "fern", x: 452, y: 250 },
-    { kind: "fern", x: 300, y: 380 },
-    { kind: "fern", x: 140, y: 250 },
-    { kind: "fern", x: 600, y: 390 },
-    { kind: "fern", x: 520, y: 470 },
-  ];
-  const clear = (x: number, y: number, r: number) =>
-    fromLine(x, y, FOREST_TRAIL) > 18 + r &&
-    fromLine(x, y, FOREST_BRANCH) > 16 + r &&
-    Math.abs(x - streamAt(y)) > STREAM_W / 2 + 12 + r &&
-    !overlaps({ x: x - 8, y: y - 8, w: 16, h: 16 }, { x: POND.x - 10, y: POND.y - 6, w: POND.w + 20, h: POND.h + 16 }) &&
-    !overlaps({ x: x - 6, y: y - 6, w: 12, h: 12 }, { x: 150, y: 70, w: 140, h: 150 }) &&
-    FOREST_FINDS.every((s) => Math.hypot(s.x - x, s.y - y) > 20 + r) &&
-    fixed.every((p) => Math.hypot(p.x - x, p.y - y) > (p.kind === "oak" ? 40 : 24) + r);
   const trees: Prop[] = [];
-  // a thick wood round the edges, thinner inside; never on the trail, the stream, the pond or the cabin's ground
-  for (let gy = 10; gy < FH + 10; gy += 22)
-    for (let gx = 8; gx < FW + 8; gx += 22) {
+  const step = 22;
+  for (let gy = -RIM + 8; gy < FH + RIM; gy += step)
+    for (let gx = -RIM + 8; gx < FW + RIM; gx += step) {
       const x = Math.round(gx + (hash(gx, gy) - 0.5) * 14);
       const y = Math.round(gy + (hash(gy, gx) - 0.5) * 14);
       const edge = Math.min(x, y, FW - x, FH - y);
-      const want = edge < 34 ? 0.92 : edge < 70 ? 0.45 : 0.16;
-      if (hash(gx + 3, gy + 7) > want || !clear(x, y, edge < 34 ? -6 : 0)) continue;
+      // past the edge: a thick wood but for the stream and the road going on
+      if (edge < 0) {
+        if (Math.abs(x - streamAt(y)) < STREAM_W / 2 + 10 || (x > FW && Math.abs(y - EY) < 26) || hash(gx + 3, gy + 7) > 0.9) continue;
+      } else {
+        const want = edge < 40 ? 0.86 : edge < 100 ? 0.42 : 0.17;
+        if (hash(gx + 3, gy + 7) > want || !forestOpen(x, y, edge < 40 ? -4 : 2)) continue;
+        if (FOREST_SPOTS.some((s) => Math.hypot(s.x - x, s.y - y) < 18) || FOREST_FIXED.some((p) => Math.hypot(p.x - x, p.y - y) < (p.kind === "oak" ? 42 : p.kind === "cabin" ? 70 : 24))) continue;
+      }
       const r = hash(gx + 11, gy + 5);
       trees.push({ kind: r < 0.55 ? "pine" : r < 0.85 ? "tree" : r < 0.95 ? "bush" : "rock", x, y });
     }
-  return [...fixed, ...trees];
+  // ferns in the open, which nothing bumps into
+  const ferns: Prop[] = [];
+  for (let k = 0; k < 90; k++) {
+    const x = Math.round(40 + hash(k, 71) * (FW - 80));
+    const y = Math.round(40 + hash(71, k) * (FH - 80));
+    if (forestOpen(x, y, 4) && FOREST_SPOTS.every((s) => Math.hypot(s.x - x, s.y - y) > 14)) ferns.push({ kind: "fern", x, y });
+  }
+  return [...FOREST_FIXED, ...ferns, ...trees];
 }
 
 /* ---- Sunny Beach: in at its north edge from the trail south of the farm */
 
-const BW = 800;
-const BH = 540;
-/** where the sand ends and the sea begins */
-export const SHORE = 412;
-const PIER: Rect = { x: 580, y: 372, w: 24, h: 150 };
-const TIDE_POOL: Rect = { x: 640, y: 292, w: 44, h: 18 };
-const BEACH_FINDS = [
-  [120, 250],
-  [190, 300],
-  [260, 350],
-  [330, 390],
-  [420, 380],
-  [470, 300],
-  [540, 250],
-  [620, 360],
-  [700, 270],
-  [740, 380],
-  [80, 380],
-  [250, 200],
-  [380, 210],
-  [600, 190],
-  [690, 330],
-  [520, 392],
-].map(([x, y]) => ({ x, y }));
+const BW = 2000;
+const BH = 1000;
+/** where the trail comes in at the top */
+const BX = 1000;
+/** where the sand ends and the sea begins, along the beach */
+export const shoreAt = (x: number) => Math.round(760 + Math.sin(x / 170) * 22 + Math.sin(x / 61) * 6);
+/** where the grass along the top ends and the sand begins */
+export const dunesAt = (x: number) => Math.round(84 + Math.sin(x / 23) * 6 + hash(x, 2) * 6);
+const PIERS: Rect[] = [
+  { x: 1380, y: shoreAt(1393) - 40, w: 26, h: BH - shoreAt(1393) + 10 },
+  { x: 420, y: shoreAt(431) - 30, w: 22, h: 130 },
+];
+const POOLS: Rect[] = [
+  { x: 280, y: 664, w: 54, h: 22 },
+  { x: 900, y: 676, w: 46, h: 20 },
+  { x: 1740, y: 668, w: 60, h: 24 },
+];
+const LAGOON: Rect = { x: 1620, y: 300, w: 250, h: 120 };
+/** the umbrellas and the hut's things, the rocks of the point in the west */
+const HUTS = { x: 720, y: 400 };
+const POINT = { x: 150, y: 620 };
+const BEACH_FIXED: Prop[] = [
+  { kind: "umbrella", x: HUTS.x - 70, y: HUTS.y - 20 },
+  { kind: "umbrella", x: HUTS.x + 40, y: HUTS.y + 20 },
+  { kind: "umbrella", x: HUTS.x + 110, y: HUTS.y - 40 },
+  { kind: "crate", x: HUTS.x - 10, y: HUTS.y - 70 },
+  { kind: "crate", x: HUTS.x + 10, y: HUTS.y - 64 },
+  { kind: "sandcastle", x: 560, y: 540 },
+  { kind: "sandcastle", x: 1180, y: 580 },
+  { kind: "sandcastle", x: 1560, y: 520 },
+  { kind: "rowboat", x: 520, y: 660 },
+  { kind: "rowboat", x: 1300, y: 650 },
+  { kind: "rowboat", x: 1900, y: 600 },
+  { kind: "driftwood", x: 1100, y: 690 },
+  { kind: "driftwood", x: 1620, y: 620 },
+  { kind: "driftwood", x: 360, y: 460 },
+  { kind: "driftwood", x: 860, y: 600 },
+  { kind: "barnacles", x: POINT.x - 60, y: POINT.y + 40 },
+  { kind: "barnacles", x: POINT.x + 30, y: POINT.y + 80 },
+  { kind: "barnacles", x: POINT.x + 90, y: POINT.y + 20 },
+  { kind: "boulder", x: POINT.x - 20, y: POINT.y - 20 },
+  { kind: "boulder", x: POINT.x + 60, y: POINT.y - 60 },
+  { kind: "boulder", x: POINT.x - 90, y: POINT.y - 40 },
+  { kind: "barnacles", x: 1960, y: 720 },
+  { kind: "crate", x: 1420, y: shoreAt(1420) - 60 },
+];
+const beachOpen = (x: number, y: number, r: number) =>
+  y > dunesAt(x) + 10 &&
+  y < shoreAt(x) - 22 - r &&
+  Math.abs(x - BX) > 30 + r &&
+  [...POOLS, LAGOON].every((p) => !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: p.x - 14, y: p.y - 12, w: p.w + 28, h: p.h + 24 })) &&
+  PIERS.every((p) => Math.abs(x - p.x - p.w / 2) > 30 + r || y < p.y - 30);
+const BEACH_SPOTS = (() => {
+  const out: { x: number; y: number }[] = [];
+  for (let gy = 150; gy < BH; gy += 95)
+    for (let gx = 50; gx < BW - 40; gx += 105) {
+      const x = Math.round(gx + (hash(gx, gy + 3) - 0.5) * 60);
+      const y = Math.round(gy + (hash(gy + 4, gx) - 0.5) * 50);
+      if (!inMap(x, y, BW, BH, 40) || !beachOpen(x, y, 4)) continue;
+      if (BEACH_FIXED.some((p) => Math.hypot(p.x - x, p.y - y) < 26)) continue;
+      out.push({ x, y });
+    }
+  return out;
+})();
 function beachProps(): Prop[] {
-  const fixed: Prop[] = [
-    { kind: "palm", x: 120, y: 176 },
-    { kind: "palm2", x: 206, y: 140 },
-    { kind: "palm", x: 524, y: 150 },
-    { kind: "palm2", x: 708, y: 196 },
-    { kind: "palm", x: 762, y: 318 },
-    { kind: "palm2", x: 52, y: 322 },
-    { kind: "palm", x: 640, y: 116 },
-    { kind: "umbrella", x: 300, y: 262 },
-    { kind: "sandcastle", x: 366, y: 302 },
-    { kind: "rowboat", x: 176, y: 380 },
-    { kind: "driftwood", x: 466, y: 352 },
-    { kind: "barnacles", x: 724, y: 404 },
-    { kind: "barnacles", x: 32, y: 404 },
-    { kind: "crate", x: 520, y: 326 },
-  ];
-  // the grass along the top: bushes and trees, the trail left clear
-  const top: Prop[] = [];
-  for (let x = 10; x < BW; x += 26) {
-    if (Math.abs(x - 400) < 40) continue;
-    const y = Math.round(28 + hash(x, 3) * 26);
-    const r = hash(x, 9);
-    top.push({ kind: r < 0.4 ? "tree" : r < 0.75 ? "bush" : "pine", x: Math.round(x + (hash(3, x) - 0.5) * 10), y });
+  const out: Prop[] = [...BEACH_FIXED];
+  // along the top, past the edges too: the woods' edge, thick above the map
+  for (let gy = -RIM + 6; gy < 76; gy += 22)
+    for (let gx = -RIM + 6; gx < BW + RIM; gx += 24) {
+      const x = Math.round(gx + (hash(gx, gy + 9) - 0.5) * 12);
+      const y = Math.round(gy + (hash(gy + 9, gx) - 0.5) * 10);
+      if (Math.abs(x - BX) < (y < 0 ? 26 : 44) || y > dunesAt(x) - 8) continue;
+      if (hash(gx + 1, gy + 2) > (y < 0 ? 0.9 : 0.5)) continue;
+      const r = hash(x, 9);
+      out.push({ kind: r < 0.4 ? "tree" : r < 0.7 ? "pine" : "bush", x, y });
+    }
+  // palm groves on the dunes, out past the sides too
+  for (let gx = -RIM + 20; gx < BW + RIM; gx += 64) {
+    for (let j = 0; j < 3; j++) {
+      const x = Math.round(gx + (hash(gx, j) - 0.5) * 40);
+      const y = Math.round(150 + j * 90 + hash(j, gx) * 60);
+      if (hash(gx + j, 41) > 0.42) continue;
+      if (inMap(x, y, BW, BH, -1) && (!beachOpen(x, y, 6) || BEACH_SPOTS.some((s) => Math.hypot(s.x - x, s.y - y) < 20) || Math.hypot(x - HUTS.x, y - HUTS.y) < 150)) continue;
+      if (BEACH_FIXED.some((p) => Math.hypot(p.x - x, p.y - y) < 30)) continue;
+      out.push({ kind: hash(x, y) > 0.5 ? "palm" : "palm2", x, y });
+    }
   }
-  return [...fixed, ...top];
+  // and over the sand, clumps of palms, rocks and washed-up wood here and there
+  for (let k = 0; k < 70; k++) {
+    const x = Math.round(60 + hash(k, 91) * (BW - 120));
+    const y = Math.round(200 + hash(91, k) * 520);
+    if (!beachOpen(x, y, 10) || Math.hypot(x - HUTS.x, y - HUTS.y) < 140) continue;
+    if (BEACH_SPOTS.some((s) => Math.hypot(s.x - x, s.y - y) < 30) || out.some((p) => Math.hypot(p.x - x, p.y - y) < 40)) continue;
+    const r = hash(k, 93);
+    if (r < 0.5) {
+      // a clump of two or three palms
+      out.push({ kind: "palm", x, y });
+      out.push({ kind: "palm2", x: x + 22, y: y + 8 });
+      if (r < 0.25) out.push({ kind: "palm", x: x - 12, y: y + 20 });
+    } else out.push({ kind: r < 0.7 ? "driftwood" : r < 0.85 ? "barnacles" : "boulder", x, y });
+  }
+  return out;
 }
 
 /* ---- the maps */
@@ -208,20 +325,19 @@ export function regionMap(id: RegionId): RegionMap {
   if (!maps) {
     const stream: Rect[] = [];
     for (let y = 0; y < FH; y += 6) stream.push({ x: streamAt(y + 3) - STREAM_W / 2, y, w: STREAM_W, h: 6 });
+    const sea: Rect[] = [];
+    for (let x = 0; x < BW; x += 8) sea.push({ x, y: shoreAt(x + 4), w: 8, h: BH - shoreAt(x + 4) });
     maps = {
       forest: {
         id: "forest",
         w: FW,
         h: FH,
-        trails: [
-          { points: FOREST_TRAIL, w: 14 },
-          { points: FOREST_BRANCH, w: 10 },
-        ],
+        trails: FOREST_TRAILS,
         water: [...stream, POND],
         decks: [BRIDGE],
         props: forestProps(),
-        exits: [{ to: "farm", rect: { x: FW - 8, y: 288, w: 8, h: 28 }, at: { x: 18, y: ROAD.y1 - 2 }, facing: "right", sign: { x: FW - 34, y: 288 } }],
-        finds: FOREST_FINDS,
+        exits: [{ to: "farm", rect: { x: FW - 8, y: EY - 14, w: 8, h: 28 }, at: { x: 18, y: ROAD.y1 - 2 }, facing: "right", sign: { x: FW - 40, y: EY - 16 } }],
+        finds: FOREST_SPOTS,
       },
       beach: {
         id: "beach",
@@ -230,20 +346,26 @@ export function regionMap(id: RegionId): RegionMap {
         trails: [
           {
             points: [
-              [400, 0],
-              [402, 60],
-              [396, 110],
+              [BX, -RIM],
+              [BX, 0],
+              [BX + 2, 70],
+              [BX - 4, 150],
             ],
             w: 14,
           },
         ],
-        water: [{ x: 0, y: SHORE, w: BW, h: BH - SHORE }, TIDE_POOL],
-        decks: [PIER],
+        water: [...sea, ...POOLS, LAGOON],
+        decks: PIERS,
         props: beachProps(),
-        exits: [{ to: "farm", rect: { x: 386, y: 0, w: 28, h: 24 }, at: { x: SOUTH_TRAIL.x + SOUTH_TRAIL.w / 2, y: WORLD_H - 20 }, facing: "up", sign: { x: 432, y: 44 } }],
-        finds: BEACH_FINDS,
+        exits: [{ to: "farm", rect: { x: BX - 14, y: 0, w: 28, h: 24 }, at: { x: SOUTH_TRAIL.x + SOUTH_TRAIL.w / 2, y: WORLD_H - 20 }, facing: "up", sign: { x: BX + 34, y: 46 } }],
+        finds: BEACH_SPOTS,
       },
     };
+    // a spot under a piece of scenery's feet is no spot
+    for (const m of Object.values(maps)) {
+      const feet = m.props.map(propBase).filter((r): r is Rect => !!r);
+      m.finds = m.finds.filter((s) => feet.every((r) => !overlaps({ x: s.x - 7, y: s.y - 7, w: 14, h: 14 }, r)));
+    }
   }
   return maps[id];
 }
@@ -251,8 +373,8 @@ export const isRegion = (s: string): s is RegionId => s in REGIONS;
 
 /** the farm's ways out: the road's west end into the forest, the trail south of the lake to the beach */
 export const FARM_EXITS: Exit[] = [
-  { to: "forest", rect: { x: 0, y: ROAD.y0 - 6, w: 8, h: ROAD.y1 - ROAD.y0 + 12 }, at: { x: FW - 20, y: 304 }, facing: "left", sign: { x: 22, y: ROAD.y0 - 4 } },
-  { to: "beach", rect: { x: SOUTH_TRAIL.x - 4, y: WORLD_H - 8, w: SOUTH_TRAIL.w + 8, h: 8 }, at: { x: 400, y: 46 }, facing: "down", sign: { x: SOUTH_TRAIL.x + SOUTH_TRAIL.w + 16, y: WORLD_H - 26 } },
+  { to: "forest", rect: { x: 0, y: ROAD.y0 - 6, w: 8, h: ROAD.y1 - ROAD.y0 + 12 }, at: { x: FW - 20, y: EY }, facing: "left", sign: WEST_SIGN },
+  { to: "beach", rect: { x: SOUTH_TRAIL.x - 4, y: WORLD_H - 8, w: SOUTH_TRAIL.w + 8, h: 8 }, at: { x: BX, y: 46 }, facing: "down", sign: { x: SOUTH_TRAIL.x + SOUTH_TRAIL.w + 16, y: WORLD_H - 26 } },
 ];
 export const exitsOf = (p: Place): Exit[] => (p === "farm" ? FARM_EXITS : regionMap(p).exits);
 export const sizeOf = (p: Place) => (p === "farm" ? { w: WORLD_W, h: WORLD_H } : { w: regionMap(p).w, h: regionMap(p).h });
@@ -288,7 +410,7 @@ export function regionWalls(id: RegionId): Rect[] {
   if (known) return known;
   const m = regionMap(id);
   const water = m.water.flatMap((w) => cutOut(w, m.decks));
-  const list = [...water, ...m.props.map(propBase).filter((r): r is Rect => !!r)];
+  const list = [...water, ...m.props.filter((p) => p.x >= -10 && p.y >= -10 && p.x <= m.w + 10 && p.y <= m.h + 20).map(propBase).filter((r): r is Rect => !!r)];
   wallLists.set(id, list);
   return list;
 }
@@ -392,6 +514,6 @@ export function pickFind(f: FarmState, id: RegionId, spot: number, day: string):
     farm: { ...f, xp: f.xp + 1, barn: { ...f.barn, [find.item]: (f.barn[find.item] ?? 0) + 1 }, wild: { day, taken: [...taken, `${id}:${spot}`] } },
   };
 }
-/** a find as a target: the land and its spot in one number (a land's hundred) */
-export const findTarget = (id: RegionId, spot: number) => (id === "beach" ? 100 : 0) + spot;
-export const fromFindTarget = (i: number): { id: RegionId; spot: number } => (i >= 100 ? { id: "beach", spot: i - 100 } : { id: "forest", spot: i });
+/** a find as a target: the land and its spot in one number (a land's thousand) */
+export const findTarget = (id: RegionId, spot: number) => (id === "beach" ? 1000 : 0) + spot;
+export const fromFindTarget = (i: number): { id: RegionId; spot: number } => (i >= 1000 ? { id: "beach", spot: i - 1000 } : { id: "forest", spot: i });

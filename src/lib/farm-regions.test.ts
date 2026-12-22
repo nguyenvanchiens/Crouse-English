@@ -3,7 +3,7 @@ import { ITEMS } from "@/content/farm";
 import { REGIONS } from "@/content/regions";
 import { emptyFarm, parseFarm } from "./farm";
 import { FARM_EXITS, exitAt, exitsOf, findTarget, findsLeft, findsOn, fromFindTarget, pickFind, regionMap, regionWalls, sizeOf } from "./farm-regions";
-import { freeSpot, moveFeet, solids } from "./farm-world";
+import { HOUSE_LOTS, findPath, freeSpot, moveFeet, signposts, solids } from "./farm-world";
 
 const DAY = "2026-06-10";
 const wallsOf = (p: "farm" | "forest" | "beach") => (p === "farm" ? solids() : regionWalls(p));
@@ -75,6 +75,34 @@ describe("the lands beyond the farm", () => {
     expect(parseFarm(JSON.stringify(f)).wild).toEqual(f.wild);
     expect(fromFindTarget(findTarget("beach", 3))).toEqual({ id: "beach", spot: 3 });
     expect(fromFindTarget(findTarget("forest", 12))).toEqual({ id: "forest", spot: 12 });
+  });
+
+  it("puts the farm's signposts to the lands clear of every other signpost, all houses built", () => {
+    // the buildings' signs, and each house lot's (where its sign stands once built)
+    const others = [...signposts({ ...emptyFarm(), track: true, casino: true }), ...HOUSE_LOTS.map((r) => ({ x: r.x + 8, y: r.y + r.h + 4, title: "a house" }))];
+    for (const e of FARM_EXITS) for (const s of others) expect(Math.hypot(e.sign.x - s.x, (e.sign.y - s.y) * 2), `${e.to} by ${s.title}`).toBeGreaterThan(56);
+  });
+
+  it("lets the farmer walk from where they come in to the end of every trail, and to every spot", () => {
+    for (const id of ["forest", "beach"] as const) {
+      const m = regionMap(id);
+      const from = m.exits[0].sign;
+      const start = freeSpot(from.x, from.y + 10, regionWalls(id), sizeOf(id));
+      const ends = [...m.trails.map((t) => t.points[t.points.length - 1]).filter(([x, y]) => x > 0 && y > 0 && x < m.w && y < m.h).map(([x, y]) => ({ x, y })), ...m.finds];
+      for (const e of ends) {
+        const way = findPath(start, e, regionWalls(id), sizeOf(id));
+        expect(way, `${id} to ${e.x},${e.y}`).toBeTruthy();
+        expect(Math.hypot(way!.at(-1)!.x - e.x, way!.at(-1)!.y - e.y), `${id} to ${e.x},${e.y}`).toBeLessThan(16);
+      }
+    }
+  });
+
+  it("is a big land, with plenty of spots to find things in", () => {
+    for (const id of ["forest", "beach"] as const) {
+      const m = regionMap(id);
+      expect(m.w * m.h).toBeGreaterThan(1600 * 1000);
+      expect(m.finds.length).toBeGreaterThan(REGIONS[id].perDay * 3);
+    }
   });
 
   it("leaves the farm's road and south trail open to their ways out", () => {

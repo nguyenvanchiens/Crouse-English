@@ -80,6 +80,8 @@ export const LAKE: Rect = box({ x: 196, y: 350, w: 124, h: 46 });
 export const JETTY: Rect = box({ x: 246, y: 342, w: 22, h: 28 });
 /** the trail south from below the lake to the meadow's edge, on to Sunny Beach */
 export const SOUTH_TRAIL = { x: LAKE.x + LAKE.w / 2 - 7, y: LAKE.y + LAKE.h + 6, w: 14 };
+/** the signpost to the forest: below the road's west end, clear of the street's houses and their signs */
+export const WEST_SIGN = { x: 26, y: ROAD.y1 + 22 };
 /** the sign at the east end of the road, where the way into the Monster Wood starts */
 export const GATE = { x: WORLD_W - 64, y: ROAD.y1 + 8 };
 /** the road ends at the gate; past it a trail runs on into the Monster Wood */
@@ -220,6 +222,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       // the trail south to the beach, and its signpost, left clear
       if (y > SOUTH_TRAIL.y - 10 && Math.abs(x - SOUTH_TRAIL.x - SOUTH_TRAIL.w / 2) < 30) continue;
+      if (Math.hypot(x - WEST_SIGN.x, y - WEST_SIGN.y) < 30) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
       const east = x > FX + FARM_W ? (x - FX - FARM_W) / (WORLD_W - FX - FARM_W) : 0;

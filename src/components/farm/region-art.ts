@@ -4,7 +4,7 @@
  * the sea, birds over the beach, crabs on the sand, leaves drifting down in the wood.
  */
 import type { RegionId } from "@/content/regions";
-import { regionMap, SHORE, streamAt, type Prop, type PropKind } from "@/lib/farm-regions";
+import { dunesAt, regionMap, RIM, shoreAt, streamAt, type Prop, type PropKind } from "@/lib/farm-regions";
 import type { SceneryKind } from "@/lib/farm-world";
 import { drawShadow, fillPx, INK, sceneryOf, type Scenic } from "./pixel-art";
 import type { SheetArt } from "./sheet-art";
@@ -16,7 +16,9 @@ const hash = (x: number, y: number) => {
 
 export interface RegionArt {
   key: unknown;
+  /** the ground, a map pixel a pixel, from RIM past the map's top-left edge to RIM past its bottom-right */
   ground: HTMLCanvasElement;
+  /** the scenery, from the top of the map down */
   props: (Prop & { art: Scenic })[];
 }
 
@@ -41,22 +43,23 @@ export function regionArt(id: RegionId, sheet: SheetArt | null): RegionArt {
     const art = isScenery(p.kind) ? sceneryOf(p.kind, i + 3, land) : sheet ? propArt(p.kind, sheet) : null;
     if (art) props.push({ ...p, art });
   });
-  const art: RegionArt = { key: sheet, ground: id === "forest" ? forestGround(sheet) : beachGround(), props };
+  props.sort((a, b) => a.y - b.y);
+  const art: RegionArt = { key: sheet, ground: id === "forest" ? forestGround() : beachGround(), props };
   cache.set(id, art);
   return art;
 }
 const SCENERY_KINDS = new Set(["tree", "pine", "apple", "bush", "rock", "stump", "hay"]);
 const isScenery = (k: Prop["kind"]): k is SceneryKind => SCENERY_KINDS.has(k);
 
-/** a canvas for a land's ground at two pixels a map pixel, drawn on in map pixels */
+/** a canvas for a land's ground and its rim, a map pixel a pixel, drawn on in map pixels (0, 0 the map's corner) */
 function canvasFor(w: number, h: number) {
   const c = document.createElement("canvas");
-  c.width = w * 2;
-  c.height = h * 2;
+  c.width = w + RIM * 2;
+  c.height = h + RIM * 2;
   const ctx = c.getContext("2d")!;
-  ctx.scale(2, 2);
+  ctx.translate(RIM, RIM);
   ctx.imageSmoothingEnabled = false;
-  return { c, ctx };
+  return { c, ctx, x0: -RIM, y0: -RIM, x1: w + RIM, y1: h + RIM };
 }
 /** a trail along a line of points: its darker edge, then the dirt, then pebbles */
 function trail(ctx: CanvasRenderingContext2D, pts: [number, number][], w: number, edge: string, dirt: string, pebble: string) {
@@ -65,11 +68,15 @@ function trail(ctx: CanvasRenderingContext2D, pts: [number, number][], w: number
     for (let k = 1; k < pts.length; k++) {
       const [ax, ay] = pts[k - 1];
       const [bx, by] = pts[k];
-      const n = Math.ceil(Math.hypot(bx - ax, by - ay));
+      const n = Math.ceil(Math.hypot(bx - ax, by - ay) / 2);
       for (let s = 0; s <= n; s++) {
         const x = ax + ((bx - ax) * s) / n;
         const y = ay + ((by - ay) * s) / n;
-        ctx.fillRect(Math.round(x - r), Math.round(y - r * 0.8), Math.round(r * 2), Math.round(r * 1.6));
+        // a round stamp, row by row, so the trail's edges and bends are smooth
+        for (let dy = -Math.ceil(r * 0.8); dy <= Math.ceil(r * 0.8); dy++) {
+          const half = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy / (r * 0.8 + 0.5)) ** 2)));
+          ctx.fillRect(Math.round(x) - half, Math.round(y) + dy, half * 2, 1);
+        }
       }
     }
   };
@@ -133,19 +140,27 @@ function pond(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h:
   }
 }
 
-function forestGround(sheet: SheetArt | null): HTMLCanvasElement {
+function forestGround(): HTMLCanvasElement {
   const m = regionMap("forest");
-  const { c, ctx } = canvasFor(m.w, m.h);
-  grass(ctx, 0, 0, m.w, m.h, "#62ad49", ["#4f9a3e", "#55a043", "#73bd57"], "#9ad977");
+  const { c, ctx, x0, y0, x1, y1 } = canvasFor(m.w, m.h);
+  const W = x1 - x0;
+  const H = y1 - y0;
+  grass(ctx, x0, y0, W, H, "#62ad49", ["#4f9a3e", "#55a043", "#73bd57"], "#9ad977");
+  // past the edge, the deep wood's shade on the ground
+  ctx.fillStyle = "rgba(20,60,20,0.18)";
+  ctx.fillRect(x0, y0, W, -y0);
+  ctx.fillRect(x0, m.h, W, y1 - m.h);
+  ctx.fillRect(x0, 0, -x0, m.h);
+  ctx.fillRect(m.w, 0, x1 - m.w, m.h);
   // fallen needles and leaves
-  for (let k = 0; k < 900; k++) {
-    const x = Math.round(hash(k, 1) * m.w);
-    const y = Math.round(hash(1, k) * m.h);
+  for (let k = 0; k < 9000; k++) {
+    const x = Math.round(x0 + hash(k, 1) * W);
+    const y = Math.round(y0 + hash(1, k) * H);
     ctx.fillStyle = ["#8a6a3a", "#a5823f", "#6e8f3a"][k % 3];
     ctx.fillRect(x, y, hash(k, 2) > 0.5 ? 2 : 1, 1);
   }
   // wild flowers in clumps
-  for (let k = 0; k < 70; k++) {
+  for (let k = 0; k < 420; k++) {
     const x = Math.round(hash(k, 13) * m.w);
     const y = Math.round(hash(13, k) * m.h);
     const col = ["#ffffff", "#ffd23f", "#b48cff", "#ff8fb1"][k % 4];
@@ -158,55 +173,88 @@ function forestGround(sheet: SheetArt | null): HTMLCanvasElement {
   }
   for (const t of m.trails) trail(ctx, t.points, t.w, "#a88552", "#c9a46a", "#b08a55");
   // the stream: a muddy bank, the water darker at its edges, light running down its middle
-  for (let y = 0; y < m.h; y++) {
+  for (let y = y0; y < y1; y++) {
     const cx = streamAt(y);
     ctx.fillStyle = "#8c7448";
-    ctx.fillRect(Math.round(cx - 18), y, 36, 1);
+    ctx.fillRect(Math.round(cx - 20), y, 40, 1);
     ctx.fillStyle = "#2f6fa8";
-    ctx.fillRect(Math.round(cx - 15), y, 30, 1);
+    ctx.fillRect(Math.round(cx - 17), y, 34, 1);
     ctx.fillStyle = "#3f8fd0";
-    ctx.fillRect(Math.round(cx - 13), y, 26, 1);
+    ctx.fillRect(Math.round(cx - 15), y, 30, 1);
     ctx.fillStyle = "#4a9ddc";
-    ctx.fillRect(Math.round(cx - 7), y, 14, 1);
+    ctx.fillRect(Math.round(cx - 8), y, 16, 1);
   }
   // stones along the banks
-  for (let y = 4; y < m.h; y += 9) {
+  for (let y = y0 + 4; y < y1; y += 9) {
     const cx = streamAt(y);
     const side = hash(y, 5) > 0.5 ? 1 : -1;
     ctx.fillStyle = "#7d8a8f";
-    ctx.fillRect(Math.round(cx + side * (16 + hash(5, y) * 3)), y, 3, 2);
+    ctx.fillRect(Math.round(cx + side * (18 + hash(5, y) * 3)), y, 3, 2);
     ctx.fillStyle = "#a9b5ba";
-    ctx.fillRect(Math.round(cx + side * (16 + hash(5, y) * 3)), y, 2, 1);
+    ctx.fillRect(Math.round(cx + side * (18 + hash(5, y) * 3)), y, 2, 1);
   }
   const [pondBox] = m.water.slice(-1);
   pond(ctx, pondBox.x, pondBox.y, pondBox.w, pondBox.h);
-  // the bridge over the stream, under everything that walks
+  return c;
+}
+
+/** the decks over the water, drawn over the ground each frame (the drawn bridge is finer than a map pixel) */
+export function drawDecks(ctx: CanvasRenderingContext2D, id: RegionId, sheet: SheetArt | null) {
+  const m = regionMap(id);
+  if (id === "beach") return;
   const bridge = m.decks[0];
   const img = sheet?.regions.things.bridge;
   if (img) {
-    const w = img.width / 2;
-    const h = img.height / 2;
-    ctx.drawImage(img, Math.round(bridge.x + bridge.w / 2 - w / 2), Math.round(bridge.y + bridge.h - h + 4), w, h);
+    const w = bridge.w + 6;
+    const h = Math.round((img.height / img.width) * w);
+    ctx.drawImage(img, Math.round(bridge.x + bridge.w / 2 - w / 2), Math.round(bridge.y + bridge.h - h + 6), w, h);
   } else {
     fillPx(ctx, INK, bridge.x, bridge.y, bridge.w, bridge.h);
     fillPx(ctx, "#9c6a3a", bridge.x + 1, bridge.y + 1, bridge.w - 2, bridge.h - 2);
   }
-  return c;
+}
+
+/** the ground in view, and past the rim (on a very big screen zoomed out) the land's colours on */
+export function drawRegionGround(ctx: CanvasRenderingContext2D, id: RegionId, art: RegionArt, view: { x: number; y: number; w: number; h: number }) {
+  const m = regionMap(id);
+  const vx0 = Math.floor(view.x) - 1;
+  const vy0 = Math.floor(view.y) - 1;
+  const vx1 = Math.ceil(view.x + view.w) + 1;
+  const vy1 = Math.ceil(view.y + view.h) + 1;
+  if (vx0 < -RIM || vy0 < -RIM || vx1 > m.w + RIM || vy1 > m.h + RIM) {
+    if (id === "forest") {
+      ctx.fillStyle = "#4f8f3c";
+      ctx.fillRect(vx0, vy0, vx1 - vx0, vy1 - vy0);
+    } else {
+      ctx.fillStyle = "#5f9e45";
+      ctx.fillRect(vx0, vy0, vx1 - vx0, 60 - vy0);
+      ctx.fillStyle = "#f2d79b";
+      ctx.fillRect(vx0, 60, vx1 - vx0, 700);
+      ctx.fillStyle = "#2a72b8";
+      ctx.fillRect(vx0, 760, vx1 - vx0, vy1 - 760);
+    }
+  }
+  const x0 = Math.max(-RIM, vx0);
+  const y0 = Math.max(-RIM, vy0);
+  const x1 = Math.min(m.w + RIM, vx1);
+  const y1 = Math.min(m.h + RIM, vy1);
+  if (x1 > x0 && y1 > y0) ctx.drawImage(art.ground, x0 + RIM, y0 + RIM, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
 }
 
 function beachGround(): HTMLCanvasElement {
   const m = regionMap("beach");
-  const { c, ctx } = canvasFor(m.w, m.h);
+  const { c, ctx, x0, y0, x1, y1 } = canvasFor(m.w, m.h);
+  const W = x1 - x0;
   // sand all over, then the grass along the top, ragged where it meets the dunes
-  grass(ctx, 0, 0, m.w, m.h, "#f2d79b", ["#e3c27f", "#e8c98a"], "#fbe8bd");
-  for (let x = 0; x < m.w; x++) {
-    const edge = Math.round(70 + Math.sin(x / 23) * 6 + hash(x, 2) * 6);
-    grass(ctx, x, 0, 1, edge, "#7cc459", ["#6fbd4f", "#5aa83f"], "#9ad977");
+  grass(ctx, x0, 0, W, y1, "#f2d79b", ["#e3c27f", "#e8c98a"], "#fbe8bd");
+  for (let x = x0; x < x1; x++) {
+    const edge = dunesAt(x);
+    grass(ctx, x, y0, 1, edge - y0, "#7cc459", ["#6fbd4f", "#5aa83f"], "#9ad977");
     ctx.fillStyle = "#5aa83f";
     ctx.fillRect(x, edge, 1, 1);
     // tufts of beach grass on the dunes below
     if (hash(x, 7) > 0.93) {
-      const y = edge + 6 + Math.round(hash(7, x) * 30);
+      const y = edge + 6 + Math.round(hash(7, x) * 40);
       ctx.fillStyle = "#8fbf5a";
       ctx.fillRect(x, y - 3, 1, 3);
       ctx.fillRect(x + 2, y - 2, 1, 2);
@@ -214,52 +262,61 @@ function beachGround(): HTMLCanvasElement {
       ctx.fillRect(x + 1, y - 4, 1, 4);
     }
   }
+  // above the map, the wood's shade
+  ctx.fillStyle = "rgba(20,60,20,0.18)";
+  ctx.fillRect(x0, y0, W, -y0);
   for (const t of m.trails) trail(ctx, t.points, t.w, "#d8b57a", "#e6c88e", "#cfab70");
-  // the wet sand along the water, then the sea: shallow and light near the shore, deeper further out
-  for (let x = 0; x < m.w; x++) {
-    const wet = Math.round(SHORE - 14 + Math.sin(x / 31) * 3);
-    ctx.fillStyle = "#dcbc7c";
-    ctx.fillRect(x, wet, 1, SHORE - wet);
-  }
-  const bands = ["#7fd3ee", "#5cc3e8", "#45b0e0", "#3a9bd6", "#2f86c8", "#2a72b8"];
-  for (let y = SHORE; y < m.h; y++) {
-    const k = Math.min(bands.length - 1, Math.floor(((y - SHORE) / (m.h - SHORE)) * bands.length * 1.1));
-    ctx.fillStyle = bands[k];
-    ctx.fillRect(0, y, m.w, 1);
-  }
-  ctx.fillStyle = "rgba(255,255,255,0.35)";
-  for (let k = 0; k < 160; k++) ctx.fillRect(Math.round(hash(k, 21) * m.w), Math.round(SHORE + 10 + hash(21, k) * (m.h - SHORE - 12)), 3, 1);
-  // the tide pool
-  const pool = m.water[1];
-  pond(ctx, pool.x, pool.y, pool.w, pool.h);
   // shells and pebbles strewn on the sand
-  for (let k = 0; k < 120; k++) {
-    const x = Math.round(hash(k, 31) * m.w);
-    const y = Math.round(100 + hash(31, k) * (SHORE - 120));
+  for (let k = 0; k < 900; k++) {
+    const x = Math.round(x0 + hash(k, 31) * W);
+    const y = Math.round(110 + hash(31, k) * 620);
+    if (y > shoreAt(x) - 16) continue;
     ctx.fillStyle = ["#ffffff", "#f7b7a3", "#c9b28a", "#e9e2d0"][k % 4];
     ctx.fillRect(x, y, 2, 1);
   }
-  // the pier: planks across, darker seams, posts down each side into the water
-  const p = m.decks[0];
-  fillPx(ctx, INK, p.x - 1, p.y - 1, p.w + 2, p.h + 2);
-  for (let y = p.y; y < p.y + p.h; y += 4) {
-    fillPx(ctx, hash(y, 3) > 0.5 ? "#b07a44" : "#a06c3a", p.x, y, p.w, 3);
-    fillPx(ctx, "#6b4424", p.x, y + 3, p.w, 1);
+  // the wet sand along the water, then the sea: shallow and light near the shore, deeper further out
+  const bands = ["#7fd3ee", "#5cc3e8", "#45b0e0", "#3a9bd6", "#2f86c8", "#2a72b8"];
+  for (let x = x0; x < x1; x++) {
+    const shore = shoreAt(x);
+    ctx.fillStyle = "#dcbc7c";
+    ctx.fillRect(x, shore - 14, 1, 14);
+    bands.forEach((col, k) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(x, shore + k * 34, 1, k === bands.length - 1 ? y1 - shore - k * 34 : 34);
+    });
   }
-  for (let y = p.y + 6; y < p.y + p.h; y += 22)
-    for (const x of [p.x - 3, p.x + p.w]) {
-      fillPx(ctx, INK, x - 1, y - 1, 5, 6);
-      fillPx(ctx, "#7a4f2a", x, y, 3, 4);
+  ctx.fillStyle = "rgba(255,255,255,0.35)";
+  for (let k = 0; k < 900; k++) {
+    const x = Math.round(x0 + hash(k, 21) * W);
+    const y = Math.round(shoreAt(x) + 10 + hash(21, k) * (y1 - shoreAt(x) - 12));
+    ctx.fillRect(x, y, 3, 1);
+  }
+  // the tide pools and the lagoon
+  for (const pool of m.water.filter((r) => r.w > 8)) pond(ctx, pool.x, pool.y, pool.w, pool.h);
+  // the piers: planks across, darker seams, posts down each side into the water
+  for (const p of m.decks) {
+    fillPx(ctx, INK, p.x - 1, p.y - 1, p.w + 2, p.h + 2);
+    for (let y = p.y; y < p.y + p.h; y += 4) {
+      fillPx(ctx, hash(y, p.x) > 0.5 ? "#b07a44" : "#a06c3a", p.x, y, p.w, 3);
+      fillPx(ctx, "#6b4424", p.x, y + 3, p.w, 1);
     }
+    for (let y = p.y + 6; y < p.y + p.h; y += 22)
+      for (const x of [p.x - 3, p.x + p.w]) {
+        fillPx(ctx, INK, x - 1, y - 1, 5, 6);
+        fillPx(ctx, "#7a4f2a", x, y, 3, 4);
+      }
+  }
   return c;
 }
 
 /** what moves in a land each frame: the stream's light running down, the sea's foam rolling in, birds and crabs */
 export function drawRegionLife(ctx: CanvasRenderingContext2D, id: RegionId, t: number, view: { x: number; y: number; w: number; h: number }, night: boolean) {
+  const m0 = regionMap(id);
   if (id === "forest") {
     // glints running down the stream
-    for (let k = 0; k < 40; k++) {
-      const y = (((k * 37 + t / 30) % 560) + 560) % 560;
+    const span = m0.h + RIM * 2;
+    for (let k = 0; k < 120; k++) {
+      const y = (((k * 37 + t / 30) % span) + span) % span - RIM;
       if (y < view.y - 4 || y > view.y + view.h + 4) continue;
       const x = streamAt(y) + Math.sin(k * 1.7) * 9;
       fillPx(ctx, "#cfeaff", Math.round(x), Math.round(y), k % 3 === 0 ? 3 : 2, 1);
@@ -274,25 +331,25 @@ export function drawRegionLife(ctx: CanvasRenderingContext2D, id: RegionId, t: n
     return;
   }
   // the sea: foam rolling up the sand and back, glints on the water, gulls overhead, crabs scuttling sideways
-  const m = regionMap("beach");
-  for (let x = Math.max(0, Math.floor(view.x)); x < Math.min(m.w, view.x + view.w); x += 2) {
+  const m = m0;
+  for (let x = Math.floor(view.x / 2) * 2; x < view.x + view.w; x += 2) {
     const reach = Math.sin(t / 900 + x / 40) * 3 + Math.sin(t / 1300 + x / 17) * 1.5;
-    const y = Math.round(SHORE - 2 + reach);
+    const y = Math.round(shoreAt(x) - 2 + reach);
     ctx.globalAlpha = 0.85;
     fillPx(ctx, "#ffffff", x, y, 2, 2);
     ctx.globalAlpha = 0.4;
     fillPx(ctx, "#ffffff", x, y + 4 + Math.round(Math.sin(t / 500 + x / 9)), 2, 1);
   }
   ctx.globalAlpha = 1;
-  for (let k = 0; k < 30; k++) {
+  for (let k = 0; k < 90; k++) {
     const x = (k * 113 + t / 80) % m.w;
-    const y = SHORE + 14 + ((k * 47) % (m.h - SHORE - 18));
+    const y = shoreAt(x) + 14 + ((k * 47) % (m.h + RIM - shoreAt(x) - 18));
     if (Math.floor(t / 300 + k) % 3) fillPx(ctx, "#e8f7ff", Math.round(x), Math.round(y), 3, 1);
   }
   if (!night) {
-    for (let k = 0; k < 3; k++) {
-      const gx = ((t / (40 + k * 9) + k * 300) % (m.w + 80)) - 40;
-      const gy = 150 + k * 70 + Math.sin(t / 900 + k) * 20;
+    for (let k = 0; k < 8; k++) {
+      const gx = ((t / (40 + (k % 3) * 9) + k * 300) % (m.w + 80)) - 40;
+      const gy = 150 + (k % 4) * 140 + Math.sin(t / 900 + k) * 20;
       const up = Math.floor(t / 180 + k) % 2 === 0;
       fillPx(ctx, "#ffffff", Math.round(gx), Math.round(gy), 2, 1);
       fillPx(ctx, "#ffffff", Math.round(gx - 3), Math.round(gy - (up ? 1 : 0)), 3, 1);
@@ -300,8 +357,9 @@ export function drawRegionLife(ctx: CanvasRenderingContext2D, id: RegionId, t: n
       fillPx(ctx, "#6b6b6b", Math.round(gx - 4), Math.round(gy - (up ? 2 : 0)), 1, 1);
       fillPx(ctx, "#6b6b6b", Math.round(gx + 5), Math.round(gy - (up ? 2 : 0)), 1, 1);
     }
-    for (let k = 0; k < 4; k++) {
-      const home = [120 + k * 170, SHORE - 22 - (k % 2) * 30];
+    for (let k = 0; k < 10; k++) {
+      const hx = 120 + k * 190;
+      const home = [hx, shoreAt(hx) - 24 - (k % 2) * 30];
       const cx = Math.round(home[0] + Math.sin(t / 1100 + k * 2) * 26);
       const cy = Math.round(home[1] + Math.sin(t / 2300 + k) * 3);
       const step = Math.floor(t / 120) % 2;
