@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MONSTERS, STAGES, type MonsterId } from "@/content/battle";
+import { LANDS_ONLY, MONSTERS, STAGES, type MonsterId } from "@/content/battle";
 import { LORE, MASTERY } from "@/content/bestiary";
 import { addToBook, bookCount, masteryMul, masteryOf, nextStar, pageDone, pageOf, parseBook, starCoins, starKey, starsOf, stageOfMonster, unpaid } from "./bestiary";
 import { newBattle, step, type Battle } from "./battle";
@@ -20,7 +20,8 @@ describe("the Monster Book", () => {
     }
     // every monster is on one stage's page
     const all = STAGES.flatMap((s) => pageOf(s.id));
-    expect(new Set(all).size).toBe(Object.keys(MONSTERS).length);
+    expect(new Set(all).size).toBe(Object.keys(MONSTERS).length - LANDS_ONLY.length);
+    for (const k of LANDS_ONLY) expect(all).not.toContain(k);
     expect(stageOfMonster("yeti")).toBe("ice");
     expect(stageOfMonster("slime")).toBe("wood");
   });

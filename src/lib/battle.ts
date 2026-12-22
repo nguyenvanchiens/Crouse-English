@@ -5,6 +5,7 @@
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
 import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId, DAILY, RAGE, RAGE_LINES } from "@/content/battle";
+import { plusMul } from "./forge-plus";
 import type { Rng } from "./test-draw";
 import { masteryMul, type Book } from "./bestiary";
 
@@ -64,9 +65,10 @@ export interface Stats {
 }
 
 export interface Hero extends Vec {
-  /** what it fights with, and its tier */
+  /** what it fights with, its tier, and its level from the anvil */
   weapon: WeaponId;
   tier: Tier;
+  plus: number;
   hp: number;
   maxHp: number;
   mp: number;
@@ -248,6 +250,8 @@ export type BattleEvent =
 export interface Battle {
   /** where the fight is */
   stage: StageId;
+  /** the weapons' levels from the anvil, by "<weapon>-<tier>" */
+  plus: Partial<Record<string, number>>;
   t: number;
   wave: number;
   phase: "fight" | "rune" | "over" | "won";
@@ -329,6 +333,8 @@ export interface Start {
   stage?: StageId;
   weapon?: WeaponId;
   tier?: Tier;
+  /** the weapons' levels from the anvil */
+  plus?: Partial<Record<string, number>>;
   owned?: WeaponId[];
   skills?: Partial<Record<SkillId, number>>;
   potions?: Record<PotionId, number>;
@@ -376,6 +382,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
       runes: {},
       weapon: "sword",
       tier: 1,
+      plus: 0,
     },
     mobs: [],
     shots: [],
@@ -401,6 +408,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     dailyChest: !!start.tower && !!start.daily && !!start.dailyChest,
     towerBest: start.daily ? Infinity : Math.max(0, start.towerBest ?? 0),
     traits: [],
+    plus: { ...(start.plus ?? {}) },
   };
   // a climb from a floor above the first: the waves before it count as won
   if (start.tower) b.wave = Math.max(0, Math.floor(start.tower) - 1);
@@ -748,7 +756,7 @@ function cast(b: Battle, id: SkillId, move: Vec, rng: Rng) {
   if (s.ult && h.charge < 100) return;
   if (id === "charge" && h.charge2) return;
   const lv = h.skillLv[id] ?? 1;
-  const mul = TIER_ART[h.tier - 1] * skillPower(lv) * (s.element === "fire" ? h.stats.fireMul : 1);
+  const mul = TIER_ART[h.tier - 1] * plusMul(h.plus) * skillPower(lv) * (s.element === "fire" ? h.stats.fireMul : 1);
   // the weapon's tier and the skill's level each grow it a step
   const grow = h.tier - 1 + skillSteps(lv);
   const shot = (kind: Shot["kind"], dir: Vec, speed: number, life: number, r: number, dmg: number, pierce = true): Shot => ({
@@ -1178,7 +1186,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
       if (c.struck.includes(m.id) || dist(m, h) > ART.charge.reach + MONSTERS[m.kind].r) continue;
       c.struck.push(m.id);
       const side = (m.x - h.x) * -c.dir.y + (m.y - h.y) * c.dir.x >= 0 ? 1 : -1;
-      hitMob(b, m, ART.charge.dmg * TIER_ART[h.tier - 1], rng, { x: -c.dir.y * side * 130 + c.dir.x * 40, y: c.dir.x * side * 130 + c.dir.y * 40 });
+      hitMob(b, m, ART.charge.dmg * TIER_ART[h.tier - 1] * plusMul(h.plus), rng, { x: -c.dir.y * side * 130 + c.dir.x * 40, y: c.dir.x * side * 130 + c.dir.y * 40 });
     }
     if (c.t <= 0) h.charge2 = null;
   } else if (h.dashT > 0) {
@@ -1604,7 +1612,8 @@ export function equip(b: Battle, id: WeaponId, tier: Tier = 1) {
   const s = b.hero.stats;
   b.hero.weapon = id;
   b.hero.tier = tier;
-  s.atk = Math.round(w.atk * TIER_ATK[tier - 1]);
+  b.hero.plus = b.plus[`${id}-${tier}`] ?? 0;
+  s.atk = Math.round(w.atk * TIER_ATK[tier - 1] * plusMul(b.hero.plus));
   s.atkEvery = w.every * TIER_EVERY[tier - 1] * s.haste;
   s.atkRange = w.reach;
   s.cleave = w.cleave;

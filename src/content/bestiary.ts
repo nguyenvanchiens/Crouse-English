@@ -69,6 +69,14 @@ export const LORE: Record<MonsterId, Lore> = {
   archer: { en: "The skeleton archer never misses twice.", vi: "Xương cung thủ không bao giờ bắn trượt hai lần." },
   demonlord: { en: "The demon lord rules the castle and is the strongest of all monsters.", vi: "Chúa quỷ cai trị lâu đài và mạnh nhất trong tất cả quái vật." },
   blackdragon: { en: "The black dragon sleeps on a mountain of gold and breathes dark fire.", vi: "Rồng đen ngủ trên núi vàng và phun lửa đen." },
+  // the beach's own
+  crab: { en: "A crab walks sideways and pinches with its big claws.", vi: "Con cua bò ngang và kẹp bằng đôi càng to." },
+  jellyfish: { en: "A jellyfish floats near the water and shoots tiny sparks.", vi: "Con sứa trôi gần mặt nước và bắn ra tia điện nhỏ." },
+  seagull: { en: "A seagull dives from the sky to steal your lunch.", vi: "Chim hải âu lao từ trên trời xuống để giật bữa trưa của bạn." },
+  seaturtle: { en: "The spiky turtle is slow, but its shell is very hard.", vi: "Rùa gai chậm chạp, nhưng mai của nó rất cứng." },
+  pirate: { en: "A skeleton pirate still looks for gold on the beach.", vi: "Cướp biển xương vẫn đi tìm vàng trên bãi biển." },
+  kingcrab: { en: "The king crab hides in its golden shell when it is hurt.", vi: "Cua hoàng đế thu mình vào chiếc mai vàng khi bị thương." },
+  kraken: { en: "The kraken rises from the sea and smashes the sand with its arms.", vi: "Bạch tuộc khổng lồ trồi lên từ biển và đập xúc tu xuống cát." },
 };
 
 /**

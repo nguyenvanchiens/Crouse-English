@@ -11,7 +11,7 @@ import type { Shot as WoodShot } from "@/lib/battle";
 import type { Tier, WeaponId } from "@/content/battle";
 import { battleArt, type BattleArt, type Sprite } from "../battle/battle-sheet-art";
 import { drawCoin, drawPickup } from "../battle/battle-art";
-import { TRAIL, crisp, weaponPic } from "../battle/held-weapon";
+import { TRAIL, crisp, drawPlusGlow, weaponPic } from "../battle/held-weapon";
 import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow as glowRgb, loadSkillArt, putSkill, shockwave } from "../battle/skill-art";
 
 type Ctx = CanvasRenderingContext2D;
@@ -123,10 +123,44 @@ export function drawHuntGround(ctx: Ctx, h: Hunt, t: number, casts: Cast[]) {
     glow(ctx, c.x, c.y - 4, 22, cc.rgb, 0.35 * (1 - u), 0.6);
   }
   for (const z of h.zones) drawZoneGround(ctx, z, h.t, t, art);
+  // a boss's blows on their way (the kraken's arms): dark water welling up in the sand, a red ring round it that
+  // pulses faster as the blow comes
+  for (const th of h.threats) {
+    const k = Math.max(0, Math.min(1, (h.t - th.from) / Math.max(0.1, th.at - th.from)));
+    ctx.save();
+    ctx.fillStyle = `rgba(16,58,66,${0.25 + 0.4 * k})`;
+    ctx.beginPath();
+    ctx.ellipse(th.x, th.y, th.r * (0.35 + 0.65 * k), th.r * 0.7 * (0.35 + 0.65 * k), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = `rgba(255,70,50,${0.55 + 0.45 * Math.sin(t / (90 - 60 * k))})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(th.x, th.y, th.r, th.r * 0.7, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // bubbles coming up
+    for (let b = 0; b < 3; b++) {
+      const ph = (t / 500 + b / 3 + th.x * 0.01) % 1;
+      disc(ctx, th.x + Math.sin(b * 2.1 + th.y) * th.r * 0.4, th.y - ph * 5, 0.8 + ph, "#bff3ff", 0.8 * (1 - ph), 1);
+    }
+    ctx.restore();
+  }
   for (const mk of h.marks) {
     const age = h.t - mk.at;
     const u = Math.min(1, age / 0.6);
-    if (mk.kind === "slam" || mk.kind === "call") {
+    if (mk.kind === "splash") {
+      // the sand wet where an arm came up
+      ctx.save();
+      ctx.globalAlpha = 0.5 * (1 - Math.min(1, age / 1.2));
+      ctx.fillStyle = "#2a5560";
+      ctx.beginPath();
+      ctx.ellipse(mk.x, mk.y, mk.r, mk.r * 0.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      if (age < 0.5) shockwave(ctx, mk.x, mk.y, mk.r * 1.3, age / 0.5, [190, 240, 255]);
+    } else if (mk.kind === "shell") {
+      // the king crab drawing in: a golden ring going out
+      if (age < 0.6) shockwave(ctx, mk.x, mk.y - 8, mk.r * 1.6, u, [255, 210, 80]);
+    } else if (mk.kind === "slam" || mk.kind === "call") {
       ctx.save();
       ctx.globalAlpha = 1 - u;
       if (mk.kind === "slam" && putSkill(ctx, "crack", mk.x, mk.y, mk.r * 2, 0, 0.55)) {
@@ -274,6 +308,12 @@ export function drawHuntDrops(ctx: Ctx, h: Hunt, t: number, inView: (x: number, 
       glow(ctx, x, top - 4, 8, d.kind === "hp" ? [255, 90, 80] : [90, 150, 255], 0.35 + 0.15 * Math.sin(t / 200));
       if (sp) ctx.drawImage(sp.img, sn(x - sp.w / 2), top - sp.h, sp.w, sp.h);
       else drawPickup(ctx, d.kind === "hp" ? "heart" : "mana", sn(x) - 2, top - 6);
+    } else if (d.kind === "stone" || d.kind === "blessed") {
+      // enhance stones for the anvil: blue crystals (a heap for many), a blessed stone gold, each glinting
+      const gold = d.kind === "blessed";
+      glow(ctx, sn(x), top - 4, gold ? 11 : 8, gold ? [255, 210, 80] : [90, 170, 255], (gold ? 0.5 : 0.35) + 0.15 * Math.sin(t / 180 + d.id));
+      const many = gold ? 1 : Math.min(3, d.n);
+      for (let k = 0; k < many; k++) drawCrystal(ctx, sn(x) + (k - (many - 1) / 2) * 4, top - (k === 1 ? 1 : 0), gold, t + d.id * 200 + k * 150);
     } else if (d.weapon) {
       // a weapon: a beam of light over it, so it is seen from afar
       const pic = weaponPic(d.weapon, d.tier ?? 1);
@@ -291,6 +331,42 @@ export function drawHuntDrops(ctx: Ctx, h: Hunt, t: number, inView: (x: number, 
   }
 }
 /** where a drop is drawn: popping out in an arc from where it fell, then lying, then drawn in */
+/** an enhance stone standing on (x, y): a cut crystal, lit on one side, a glint now and then */
+function drawCrystal(ctx: Ctx, x: number, y: number, gold: boolean, t: number) {
+  const [dark, mid, light] = gold ? ["#8a5a10", "#f0b830", "#fff2a8"] : ["#1d3f8a", "#3f8cff", "#bfe2ff"];
+  ctx.save();
+  ctx.fillStyle = "#1d1a24";
+  ctx.beginPath();
+  ctx.moveTo(x, y - 8.5);
+  ctx.lineTo(x + 3.8, y - 4);
+  ctx.lineTo(x + 2.3, y + 0.5);
+  ctx.lineTo(x - 2.3, y + 0.5);
+  ctx.lineTo(x - 3.8, y - 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = mid;
+  ctx.beginPath();
+  ctx.moveTo(x, y - 7.5);
+  ctx.lineTo(x + 3, y - 4);
+  ctx.lineTo(x + 1.8, y - 0.3);
+  ctx.lineTo(x - 1.8, y - 0.3);
+  ctx.lineTo(x - 3, y - 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = dark;
+  ctx.beginPath();
+  ctx.moveTo(x, y - 7.5);
+  ctx.lineTo(x + 3, y - 4);
+  ctx.lineTo(x + 1.8, y - 0.3);
+  ctx.lineTo(x, y - 0.3);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = light;
+  ctx.fillRect(x - 2, y - 5, 1, 2);
+  if (Math.floor(t / 110) % 19 === 0) glow(ctx, x - 1, y - 6, 4, [255, 255, 255], 0.9);
+  ctx.restore();
+}
+
 function dropAt(d: Drop, ht: number) {
   const age = ht - d.born;
   const pop = 0.45;
@@ -298,6 +374,43 @@ function dropAt(d: Drop, ht: number) {
   const k = age / pop;
   const e = 1 - (1 - k) * (1 - k);
   return { x: d.ox + (d.x - d.ox) * e, y: (d.oy ?? d.y) + (d.y - (d.oy ?? d.y)) * e, lift: Math.sin(k * Math.PI) * 16 * (1 - k * 0.3) };
+}
+
+/** a kraken's arm coming up out of the sand and going back, with its spray */
+function drawArm(ctx: Ctx, x: number, y: number, age: number) {
+  const up = age < 0.16 ? age / 0.16 : Math.max(0, 1 - (age - 0.16) / 0.5);
+  const tall = 34 * up;
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const path = () => {
+    ctx.beginPath();
+    ctx.moveTo(x - 2, y);
+    ctx.quadraticCurveTo(x + 9, y - tall * 0.55, x + 3, y - tall);
+    ctx.quadraticCurveTo(x - 2, y - tall - 7 * up, x - 8, y - tall + 1);
+  };
+  for (const [w, c] of [[8, "#0b2f2b"], [6, "#1f7a6e"], [2.2, "#46b8a4"]] as const) {
+    ctx.strokeStyle = c;
+    ctx.lineWidth = w * (0.55 + 0.45 * up);
+    path();
+    ctx.stroke();
+  }
+  // its suckers, on the inside of the curve
+  for (let k = 1; k < 5; k++) {
+    const q = k / 5;
+    const sx = x - 2 + (11 * q - 8 * q * q) - 3;
+    const sy = y - tall * q;
+    disc(ctx, sx, sy, 0.9, "#e9dca8", up, 1);
+  }
+  // the spray, flying out and falling
+  for (let k = 0; k < 12; k++) {
+    const a = Math.PI * (0.12 + 0.76 * (k / 11));
+    const v = 40 + ((k * 37) % 23);
+    const dx = Math.cos(a) * v * age;
+    const dy = -Math.sin(a) * v * age + 110 * age * age;
+    disc(ctx, x + dx, y + dy - 2, 1.1, k % 3 ? "#ffffff" : "#9fe3ff", Math.max(0, 1 - age / 0.75), 1);
+  }
+  ctx.restore();
 }
 
 /* ---- the shots */
@@ -502,6 +615,7 @@ export function drawHuntOver(ctx: Ctx, h: Hunt, t: number, hits: { x: number; y:
   for (const mk of h.marks) {
     const age = h.t - mk.at;
     const u = Math.min(1, age / 0.6);
+    if (mk.kind === "splash" && age < 0.75) drawArm(ctx, mk.x, mk.y, age);
     if (mk.kind === "boom" || mk.kind === "burst") {
       const w = mk.r * (mk.kind === "boom" ? 2.8 : 2.4);
       if (!fxPut(ctx, art?.fx.boom, u * 1.3, mk.x, mk.y - 4, w)) disc(ctx, mk.x, mk.y, mk.r * (0.5 + u), "#ff8a2a", 0.7 * (1 - u));
@@ -589,7 +703,7 @@ export function drawHuntOver(ctx: Ctx, h: Hunt, t: number, hits: { x: number; y:
  * The bow in the farmer's hand, held out before them toward its aim: limbs across the aim, the string drawn back
  * to the hand with an arrow on it as the shot is loosed.
  */
-export function drawBowHeld(ctx: Ctx, tier: Tier, x: number, y: number, aim: number, draw: number, behind: boolean) {
+export function drawBowHeld(ctx: Ctx, tier: Tier, x: number, y: number, aim: number, draw: number, behind: boolean, plus = 0, t = 0) {
   const pic = weaponPic("bow", tier);
   if (!pic) return;
   // held at chest height, a little out from the body; behind it when facing away
@@ -648,4 +762,6 @@ export function drawBowHeld(ctx: Ctx, tier: Tier, x: number, y: number, aim: num
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(crisp(pic), -7, -7, 14, 14);
   ctx.restore();
+  // struck high at the anvil: the bow's limbs glowing
+  drawPlusGlow(ctx, hx - nx * 7, hy - ny * 7, Math.atan2(ny, nx), 14, plus, t);
 }

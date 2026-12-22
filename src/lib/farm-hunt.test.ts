@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MONSTERS } from "@/content/battle";
-import { BOSS_CAMPS, CAMPS } from "@/content/hunt";
+import { ARMS, BOSS_CAMPS, CAMPS, SHELL } from "@/content/hunt";
 import { addArmor, addWeapon, choose, startKit } from "./battle-gear";
 import { attack, drink, fighterOf, shopLevel, shopPrice, skillReady, hunterLevel, mobStats, revive, spawnMobs, startHunt, stepHunt, threat, fireSkill, xpNeed, type HuntEvent, type Me } from "./farm-hunt";
 import { regionWalls, sizeOf } from "./farm-regions";
@@ -194,5 +194,86 @@ describe("hunting in the lands", () => {
     expect(slime.mode).toBe("idle");
     expect(slime.hp).toBe(slime.max);
     expect(boss.mode).toBe("dead");
+  });
+
+  it("fills the beach with its own monsters and two bosses of its own", () => {
+    const kinds = new Set(CAMPS.beach.map((c) => c.monster));
+    for (const k of ["crab", "jellyfish", "seagull", "seaturtle", "pirate"] as const) expect(kinds.has(k)).toBe(true);
+    expect(BOSS_CAMPS.beach.map((b) => b.monster)).toEqual(expect.arrayContaining(["kingcrab", "kraken"]));
+  });
+
+  it("has the king crab draw into its shell when hurt, a blow then doing a quarter of its harm", () => {
+    const walls = regionWalls("beach");
+    const size = sizeOf("beach");
+    const f = fighterOf(startKit(), 12);
+    const mobs = spawnMobs("beach", [], walls, size);
+    const crab = mobs.find((m) => m.kind === "kingcrab")!;
+    const h = startHunt("beach", [crab], f);
+    const p = me(crab.x + 30, crab.y);
+    crab.hp = crab.max * 0.6;
+    crab.mode = "chase";
+    crab.powerT = 0;
+    crab.slamT = 99;
+    stepHunt(h, f, p, 1 / 30, walls, size, rngOf());
+    expect(crab.shellUntil).toBeGreaterThan(h.t);
+    expect(h.marks.some((m) => m.kind === "shell")).toBe(true);
+    const before = crab.hp;
+    h.atkT = 0;
+    p.x = crab.x + 10;
+    attack(h, { ...f, crit: 0 }, { ...p, dir: { x: -1, y: 0 } }, rngOf());
+    const shelled = before - crab.hp;
+    expect(shelled).toBeGreaterThan(0);
+    expect(shelled).toBeLessThanOrEqual(Math.ceil(f.atk * SHELL.harm) + 1);
+  });
+
+  it("has the kraken's arms come up where the farmer stands, after a warning", () => {
+    const walls = regionWalls("beach");
+    const size = sizeOf("beach");
+    const f = fighterOf(startKit(), 15);
+    const kraken = spawnMobs("beach", [], walls, size).find((m) => m.kind === "kraken")!;
+    const h = startHunt("beach", [kraken], f);
+    const p = me(kraken.x + 90, kraken.y - 40);
+    kraken.mode = "chase";
+    kraken.powerT = 0;
+    kraken.speed = 0;
+    stepHunt(h, f, p, 1 / 30, walls, size, rngOf());
+    expect(h.threats.length).toBe(ARMS.n);
+    expect(h.threats[0].at - h.t).toBeGreaterThan(1);
+    const hp = h.hp;
+    // nothing lands before the warning is up
+    run(0.9, (dt) => stepHunt(h, f, p, dt, walls, size, rngOf()));
+    expect(h.hp).toBe(hp);
+    const later = run(1.2, (dt) => stepHunt(h, f, p, dt, walls, size, rngOf()));
+    expect(h.hp).toBeLessThan(hp);
+    expect(later.some((e) => e.kind === "hit" && !e.mob)).toBe(true);
+    expect(h.threats.length).toBe(0);
+    // stepped out of the ring in time: unhurt
+    const h2 = startHunt("beach", [{ ...kraken, powerT: 0 }], f);
+    const q = me(kraken.x + 90, kraken.y - 40);
+    stepHunt(h2, f, q, 1 / 30, walls, size, rngOf());
+    q.x += 200;
+    const hp2 = h2.hp;
+    run(2, (dt) => stepHunt(h2, f, q, dt, walls, size, rngOf()));
+    expect(h2.hp).toBe(hp2);
+  });
+
+  it("drops a boss's heap of enhance stones, and hits harder with a weapon struck up at the anvil", () => {
+    const walls = regionWalls("beach");
+    const size = sizeOf("beach");
+    const f = fighterOf(startKit(), 15);
+    const crab = spawnMobs("beach", [], walls, size).find((m) => m.kind === "kingcrab")!;
+    const h = startHunt("beach", [crab], f);
+    crab.hp = 1;
+    crab.mode = "chase";
+    h.atkT = 0;
+    attack(h, f, { ...me(crab.x + 10, crab.y), dir: { x: -1, y: 0 } }, rngOf());
+    const stones = h.drops.filter((d) => d.kind === "stone");
+    expect(stones.length).toBe(1);
+    expect(stones[0].n).toBeGreaterThanOrEqual(3);
+    const plain = fighterOf(startKit(), 5);
+    const struck = fighterOf({ ...startKit(), plus: { "sword-1": 7 } }, 5);
+    expect(struck.plus).toBe(7);
+    expect(struck.atk).toBeGreaterThan(plain.atk * 1.4);
+    expect(struck.skillDmg[0]).toBeGreaterThan(plain.skillDmg[0] * 1.4);
   });
 });

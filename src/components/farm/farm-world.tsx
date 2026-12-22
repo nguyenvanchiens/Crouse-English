@@ -117,6 +117,7 @@ import { STYLE } from "@/content/hunt";
 import { WeaponIcon } from "../battle/battle-forge";
 import { startKit, type Kit } from "@/lib/battle-gear";
 import { play } from "@/lib/farm-sfx";
+import { plusOf } from "@/lib/forge-plus";
 import { attack, attackReady, drink, fighterOf, skillOpen, skillWait as skillWaitOf, SKILL_LEVEL, hunterLevel, revive, skillReady, spawnMobs, startHunt, stepHunt, threat, fireSkill, type Drop, type Fighter, type Hunt, type HuntEvent } from "@/lib/farm-hunt";
 import { FARM_EXITS, campObjects } from "@/lib/farm-regions";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type MobSet } from "../battle/battle-sheet-art";
@@ -735,7 +736,11 @@ function SkillButton({
   );
 }
 /** the stage whose drawn art each monster is in (the wood's are in the wood's own sheet) */
-const STAGE_OF: Partial<Record<MonsterId, string>> = Object.fromEntries(STAGES.filter((s) => s.id !== "wood").flatMap((s) => [...s.pool, ...s.bosses].map((id) => [id, s.id])));
+const STAGE_OF: Partial<Record<MonsterId, string>> = {
+  ...Object.fromEntries(STAGES.filter((s) => s.id !== "wood").flatMap((s) => [...s.pool, ...s.bosses].map((id) => [id, s.id]))),
+  // the beach's own, drawn on a sheet of their own
+  ...Object.fromEntries((["crab", "jellyfish", "seagull", "seaturtle", "pirate", "kingcrab", "kraken"] as const).map((id) => [id, "coast"])),
+};
 let codeSets: Record<MonsterId, MobSet> | null = null;
 /** a monster's frames: its stage's drawing, the wood's, the wood's monster it moves like, or drawn in code */
 function mobFrames(kind: MonsterId): MobSet {
@@ -1090,7 +1095,7 @@ export function FarmWorld({
    * the mount, the farmer got off by a fight (to get back on once it is over), when they last struck, and where the
    * blows landed (for their flash)
    */
-  const fightIn = useRef({ held: false, tap: false, skill: -1, autoOff: false, offAt: -1e9, lastAt: -1e9, lastBlow: -1, hits: [] as { x: number; y: number; at: number; crit: boolean; ang: number; melee: boolean }[], casts: [] as Cast[], coin: 0, coinAt: 0, coinDrop: null as Drop | null, coinFloat: null as Float | null, chinkAt: 0 });
+  const fightIn = useRef({ held: false, tap: false, skill: -1, autoOff: false, offAt: -1e9, lastAt: -1e9, lastBlow: -1, hits: [] as { x: number; y: number; at: number; crit: boolean; ang: number; melee: boolean }[], casts: [] as Cast[], coin: 0, coinAt: 0, coinDrop: null as Drop | null, coinFloat: null as Float | null, chinkAt: 0, stone: 0, stoneDrop: null as Drop | null, stoneFloat: null as Float | null });
   /** the bars of the fight, changed in place each frame (no rendering for them) */
   const hpBar = useRef<HTMLDivElement>(null);
   const hpText = useRef<HTMLSpanElement>(null);
@@ -1234,18 +1239,22 @@ export function FarmWorld({
       if (lines.length) floats.push({ x, y: y - 6, age: 0, lines });
     });
 
-    /** the coins counted since the last payment, paid now */
+    /** the coins and enhance stones counted since the last payment, paid now */
     const payCoins = () => {
       const FI = fightIn.current;
       if (FI.coin > 0 && FI.coinDrop) live.current.onHunt?.({ kind: "pick", drop: { ...FI.coinDrop, n: FI.coin } });
+      if (FI.stone > 0 && FI.stoneDrop) live.current.onHunt?.({ kind: "pick", drop: { ...FI.stoneDrop, n: FI.stone } });
       FI.coin = 0;
       FI.coinDrop = null;
       FI.coinFloat = null;
+      FI.stone = 0;
+      FI.stoneDrop = null;
+      FI.stoneFloat = null;
     };
     const frame = (t: number) => {
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
-      if (fightIn.current.coin > 0 && t - fightIn.current.coinAt > 450) payCoins();
+      if ((fightIn.current.coin > 0 || fightIn.current.stone > 0) && t - fightIn.current.coinAt > 450) payCoins();
       const { farm: f, now: clock, hint } = live.current;
       if (f.look !== lookNow) {
         lookNow = f.look;
@@ -2243,7 +2252,23 @@ export function FarmWorld({
               }
             }
             for (let k = 0; k < 6; k++) bits.push({ x: p.x + (Math.random() - 0.5) * 8, y: p.y - 10, vx: (Math.random() - 0.5) * 30, vy: -20 - Math.random() * 20, g: 60, life: 0.4, age: 0, color: e.drop.kind === "coin" ? ["#ffe27a", "#ffffff", "#ffb02e"][k % 3] : e.drop.kind === "hp" ? "#ff8a80" : "#8fc7ff", size: 1 });
-            if (e.drop.kind !== "coin") live.current.onHunt?.(e);
+            if (e.drop.kind === "stone") {
+              // enhance stones, like coins, are counted together and kept in one go a moment after the last
+              FI.stone += e.drop.n;
+              FI.coinAt = t;
+              FI.stoneDrop = e.drop;
+              const sum = FI.stoneFloat && FI.stoneFloat.age < 0.7 ? FI.stoneFloat : null;
+              if (sum) {
+                sum.lines[0].text = `+${FI.stone} 💎`;
+                sum.age = Math.min(sum.age, 0.25);
+              } else {
+                FI.stoneFloat = { x: p.x, y: p.y - 34, age: 0, small: true, lines: [{ text: `+${FI.stone} 💎`, color: "#8fc7ff" }] };
+                floats.push(FI.stoneFloat);
+              }
+              play("pop");
+            }
+            if (e.drop.kind === "blessed") floats.push({ x: p.x, y: p.y - 34, age: 0, small: true, lines: [{ text: "+1 ✨ Blessed Stone", color: "#ffd23f" }] });
+            if (e.drop.kind !== "coin" && e.drop.kind !== "stone") live.current.onHunt?.(e);
           }
           else if (e.kind === "down") {
             HR.downAt = t;
@@ -2331,6 +2356,25 @@ export function FarmWorld({
               // on whole pixels of the screen, as the farmer is, so a monster glides as it walks and its shadow and bar keep with it
               drawShadow(ctx, snap(mb.x), snap(mb.y), Math.max(6, Math.round(sp.w * 0.7)));
               ctx.drawImage(sp.img, snap(x - sp.ax), snap(mb.y - lift - sp.ay), sp.w, sp.h);
+              // the king crab in its shell: a golden dome over it, shimmering, blows glancing off
+              if (H.t < mb.shellUntil) {
+                const left = mb.shellUntil - H.t;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, left * 3) * (0.75 + 0.25 * Math.sin(t / 70));
+                const cy = mb.y - sp.ay * 0.45;
+                const g = ctx.createRadialGradient(mb.x, cy, sp.w * 0.2, mb.x, cy, sp.w * 0.62);
+                g.addColorStop(0, "rgba(255,220,110,0)");
+                g.addColorStop(0.8, "rgba(255,210,80,0.22)");
+                g.addColorStop(1, "rgba(255,240,170,0.55)");
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.ellipse(mb.x, cy, sp.w * 0.62, sp.ay * 0.62, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "rgba(255,236,150,0.9)";
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+                ctx.restore();
+              }
               // its health over it, coloured by how hard it is for this hunter, with its level when it is hurt or close
               const top = snap(mb.y - lift - sp.ay - 4);
               const near2 = Math.hypot(mb.x - p.x, mb.y - p.y) < 90;
@@ -2373,8 +2417,8 @@ export function FarmWorld({
           const aimNow = blow ? blow.ang : Math.atan2(FACE_DIR[p.facing].y, FACE_DIR[p.facing].x);
           const hand = () =>
             fit.weapon === "bow"
-              ? drawBowHeld(ctx, fit.tier, snap(p.x), snap(p.y) + hopY, aimNow, blow ? Math.max(0, 1 - blow.p * 1.6) : 0, p.facing === "up")
-              : drawHeld(ctx, fit.weapon, fit.tier, snap(p.x), snap(p.y) + hopY, p.facing, t, p.moving, blow);
+              ? drawBowHeld(ctx, fit.tier, snap(p.x), snap(p.y) + hopY, aimNow, blow ? Math.max(0, 1 - blow.p * 1.6) : 0, p.facing === "up", fit.plus, t)
+              : drawHeld(ctx, fit.weapon, fit.tier, snap(p.x), snap(p.y) + hopY, p.facing, t, p.moving, blow, fit.plus);
           if (mountOn) drawFarmer();
           else if (heldBehind(p.facing)) {
             hand();
@@ -3259,7 +3303,7 @@ export function FarmWorld({
             </div>
             <div ref={bossBox} style={{ visibility: "hidden" }} className="min-w-0 flex-1 rounded-xl border-2 border-ink bg-[#2b1d2e]/90 px-2 py-1 text-white shadow-[0_2px_0_0_var(--color-ink)]">
               <p className="truncate text-[11px] font-bold leading-none">
-                👑 <span ref={bossName} lang="en" />
+                👑 <span ref={bossName} lang="en" className="capitalize" />
               </p>
               <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-white/20">
                 <div ref={bossBar} className="h-full rounded-full bg-[#ff3b30]" style={{ width: "100%" }} />
@@ -3378,6 +3422,11 @@ export function FarmWorld({
             className="pointer-events-auto absolute grid size-[76px] touch-none place-items-center rounded-full border-[3px] border-[#f5c542] bg-[radial-gradient(circle_at_50%_38%,#6a3b2c,#2a1519_70%)] shadow-[0_4px_0_0_#0d0f18,inset_0_0_0_3px_#c23b2a,inset_0_0_14px_2px_rgba(255,120,60,0.35)] active:translate-y-0.5 active:shadow-[0_2px_0_0_#0d0f18,inset_0_0_0_3px_#c23b2a,inset_0_0_18px_4px_rgba(255,150,70,0.55)]"
           >
             <WeaponIcon id={kit.weapon} tier={kit.tier} size={44} className="drop-shadow-[0_2px_0_rgba(0,0,0,0.5)] [image-rendering:pixelated]" />
+            {plusOf(kit, kit.weapon, kit.tier) > 0 && (
+              <span aria-hidden className="absolute -right-1 top-0 rounded-full border border-[#0d0f18] bg-[#1d1a24] px-1 text-[11px] font-black leading-4 text-[#c9a8ff]">
+                +{plusOf(kit, kit.weapon, kit.tier)}
+              </span>
+            )}
             <span aria-hidden className="absolute -bottom-2 rounded-full border border-[#0d0f18] bg-[#f5c542] px-1.5 text-[10px] font-extrabold leading-4 text-[#161927]">
               {STYLE[kit.weapon].ranged ? "🏹" : "⚔️"} Space
             </span>

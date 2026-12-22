@@ -3,18 +3,21 @@
 /**
  * The weapon shop (in the farm's smithy and the hunters' camps in the lands): the hunter as they stand, then the
  * weapons, up close or from afar, each sold at every tier outright: a tap buys it and puts it in hand, a tap on one
- * owned takes it up. Then armour and rings, potions, and the skills. All on the one kit the Monster Wood keeps, paid
- * in the farm's coins.
+ * owned takes it up. Then armour and rings, potions, the skills, and the anvil (weapons struck up to +10). All on the
+ * one kit the Monster Wood keeps, paid in the farm's coins.
  */
 import { useState } from "react";
 import { FORGE, KITS, POTIONS, POTION_MAX, TIERS, WEAPONS, skillById, tierStars, weaponName, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 import { STYLE } from "@/content/hunt";
+import type { MatId } from "@/content/forge";
 import { countOf, type Kit } from "@/lib/battle-gear";
+import { plusOf, type Strike, type StrikeWith } from "@/lib/forge-plus";
 import { SKILL_LEVEL, fighterOf, hunterLevel, shopLevel, shopPrice } from "@/lib/farm-hunt";
 import { GearPanel, WeaponIcon } from "../battle/battle-forge";
 import { SkillsPanel } from "../battle/battle-skills";
+import { AnvilPanel } from "./farm-anvil";
 
-type Tab = "weapons" | "gear" | "potions" | "skills";
+export type ArmoryTab = "weapons" | "gear" | "potions" | "skills" | "anvil";
 
 export function ArmoryPanel({
   kit,
@@ -28,6 +31,10 @@ export function ArmoryPanel({
   onWearArmor,
   onWearRing,
   onLevel,
+  onStrike,
+  onBuyMat,
+  onSalvage,
+  start = "weapons",
 }: {
   kit: Kit;
   coins: number;
@@ -40,8 +47,13 @@ export function ArmoryPanel({
   onWearArmor: (id: ArmorId | null) => void;
   onWearRing: (id: RingId | null) => void;
   onLevel: (id: SkillId) => void;
+  onStrike: (id: WeaponId, tier: Tier, w: StrikeWith) => Strike | null;
+  onBuyMat: (id: MatId, n: number) => void;
+  onSalvage: (id: WeaponId, tier: Tier) => void;
+  /** the tab to open on (the anvil, from the smithy's anvil) */
+  start?: ArmoryTab;
 }) {
-  const [tab, setTab] = useState<Tab>("weapons");
+  const [tab, setTab] = useState<ArmoryTab>(start);
   const lv = hunterLevel(xp);
   const f = fighterOf(kit, lv.lv);
   return (
@@ -53,6 +65,7 @@ export function ArmoryPanel({
           <p className="truncate text-sm font-bold leading-tight">
             ⚔️ <span lang="en">Hunter Lv {lv.lv}</span> · <span lang="en">{weaponName(kit.weapon, kit.tier).en}</span>
             {kit.tier > 1 && <span className="text-[#a86f00]"> {tierStars(kit.tier)}</span>}
+            {f.plus > 0 && <span className="text-[#5b3fd6]"> +{f.plus}</span>}
           </p>
           <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-ink/15" role="progressbar" aria-label="Kinh nghiệm thợ săn" aria-valuemin={0} aria-valuemax={lv.need} aria-valuenow={lv.into}>
             <div className="h-full bg-[#7c5cff]" style={{ width: `${(lv.into / lv.need) * 100}%` }} />
@@ -62,13 +75,14 @@ export function ArmoryPanel({
           </p>
         </div>
       </div>
-      <div role="tablist" aria-label="Cửa hàng vũ khí" className="mt-2 grid grid-cols-4 gap-1">
+      <div role="tablist" aria-label="Cửa hàng vũ khí" className="mt-2 grid grid-cols-5 gap-1">
         {(
           [
             ["weapons", "⚔️", "Weapons", "Vũ khí"],
             ["gear", "🛡️", "Gear", "Giáp, nhẫn"],
             ["potions", "🧪", "Potions", "Thuốc"],
             ["skills", "🌀", "Skills", "Chiêu"],
+            ["anvil", "🔨", "Anvil", "Đập đồ"],
           ] as const
         ).map(([id, icon, en, vi]) => (
           <button
@@ -138,8 +152,10 @@ export function ArmoryPanel({
               );
             })}
           </ul>
-        ) : (
+        ) : tab === "skills" ? (
           <SkillsPanel kit={kit} coins={coins} weapon={kit.weapon} onLevel={onLevel} />
+        ) : (
+          <AnvilPanel kit={kit} coins={coins} onStrike={onStrike} onBuyMat={onBuyMat} onSalvage={onSalvage} />
         )}
       </div>
     </div>
@@ -209,7 +225,10 @@ function WeaponRow({ id, kit, coins, hunter, onChoose, onBuyTier }: { id: Weapon
                         : "border-ink bg-sun shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
               }`}
             >
-              <span className="text-[#a86f00]">{tierStars(t)}</span>
+              <span className="text-[#a86f00]">
+                {tierStars(t)}
+                {have && plusOf(kit, id, t) > 0 && <span className="text-[#5b3fd6]"> +{plusOf(kit, id, t)}</span>}
+              </span>
               <span>{inHand ? "✓ Đang cầm" : have ? "Cầm · Hold" : locked ? `🔒 Lv ${need}` : `🪙 ${price}`}</span>
             </button>
           );

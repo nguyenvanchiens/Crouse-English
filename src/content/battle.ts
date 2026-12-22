@@ -11,7 +11,8 @@ export type MonsterId =
   | "sandslime" | "vulture" | "sandgolem" | "cactus" | "fennec" | "sphinx" | "djinn"
   | "scarab" | "falcon" | "guardian" | "mummy" | "jackal" | "pharaoh" | "anubis"
   | "bogslime" | "mosquito" | "zombie" | "shaman" | "croc" | "hydra" | "witch"
-  | "shadowslime" | "vampire" | "darkknight" | "wraith" | "archer" | "demonlord" | "blackdragon";
+  | "shadowslime" | "vampire" | "darkknight" | "wraith" | "archer" | "demonlord" | "blackdragon"
+  | "crab" | "jellyfish" | "seagull" | "seaturtle" | "pirate" | "kingcrab" | "kraken";
 
 /**
  * How a monster moves and attacks: hops; weaves in flying; walks straight at the farmer; fades in and out; keeps
@@ -101,11 +102,21 @@ export const MONSTERS: Record<MonsterId, Monster> = {
   archer: { id: "archer", en: "skeleton archer", vi: "xương cung thủ", hp: 210, speed: 26, dmg: 20, coins: 1.4, r: 6, act: "throw", base: "skeleton", shot: "curse" },
   demonlord: { id: "demonlord", en: "demon lord", vi: "chúa quỷ", hp: 5600, speed: 17, dmg: 40, coins: 22, r: 16, boss: true, act: "giant", base: "golem", spawn: "shadowslime" },
   blackdragon: { id: "blackdragon", en: "black dragon", vi: "rồng đen", hp: 6000, speed: 50, dmg: 34, coins: 30, r: 14, boss: true, act: "flyer", base: "kingslime", spawn: "vampire" },
+  // the beach's own, out in the lands only (not a stage of the wood's)
+  crab: { id: "crab", en: "crab", vi: "con cua", hp: 140, speed: 40, dmg: 18, coins: 1, r: 6, act: "charge", base: "wolf" },
+  jellyfish: { id: "jellyfish", en: "jellyfish", vi: "con sứa", hp: 110, speed: 28, dmg: 19, coins: 1.1, r: 6, act: "throw", base: "ghost", shot: "snow" },
+  seagull: { id: "seagull", en: "seagull", vi: "chim hải âu", hp: 70, speed: 72, dmg: 15, coins: 1, r: 5, act: "weave", base: "bat" },
+  seaturtle: { id: "seaturtle", en: "spiky turtle", vi: "rùa gai", hp: 300, speed: 16, dmg: 22, coins: 1.4, r: 7, act: "walk", base: "mushroom" },
+  pirate: { id: "pirate", en: "skeleton pirate", vi: "cướp biển xương", hp: 210, speed: 30, dmg: 26, coins: 1.6, r: 6, act: "walk", base: "skeleton" },
+  kingcrab: { id: "kingcrab", en: "king crab", vi: "cua hoàng đế", hp: 5000, speed: 26, dmg: 34, coins: 20, r: 16, boss: true, act: "charge", base: "golem", spawn: "crab" },
+  kraken: { id: "kraken", en: "kraken", vi: "bạch tuộc khổng lồ", hp: 5600, speed: 14, dmg: 38, coins: 24, r: 18, boss: true, act: "slam", base: "golem", spawn: "jellyfish" },
 };
 
 /** whether a monster flies, over the rocks */
 export const flies = (id: MonsterId) => ["weave", "fade", "flyer"].includes(MONSTERS[id].act);
 
+/** monsters met only in the farm's lands (the beach), on no Monster Wood stage: the Monster Book leaves them out */
+export const LANDS_ONLY: readonly MonsterId[] = ["crab", "jellyfish", "seagull", "seaturtle", "pirate", "kingcrab", "kraken"];
 export type StageId = "wood" | "ice" | "lava" | "desert" | "tomb" | "swamp" | "castle";
 /** a patch of the ground that does something: ice to slide on, lava that burns, quicksand that holds you, cursed sand that drains your mana, a poison bog, dark fire that does both (an ellipse, in map pixels) */
 export interface Patch { x: number; y: number; rx: number; ry: number }

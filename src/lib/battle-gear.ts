@@ -4,6 +4,7 @@
  * pays the forge's prices.
  */
 import { ARMORS, KITS, POTION_MAX, RINGS, SKILL_MAX, TIERS, WEAPONS, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { FAIL_STACK, MAT_IDS, MAT_MAX, PLUS_MAX, type MatId } from "@/content/forge";
 
 /** per weapon, how many at the first, second and third tier */
 export type Gear = Record<WeaponId, [number, number, number]>;
@@ -20,13 +21,19 @@ export interface Kit {
   armor: ArmorId | null;
   rings: RingId[];
   ring: RingId | null;
+  /** each weapon's level from the anvil (+1 to +10), by "<weapon>-<tier>"; none when plain */
+  plus: Partial<Record<string, number>>;
+  /** the anvil's materials kept */
+  mats: Record<MatId, number>;
+  /** failures at the anvil in a row (each makes the next strike surer) */
+  stack: number;
 }
 
 export const emptyGear = (): Gear => Object.fromEntries(WEAPONS.map((w) => [w.id, [0, 0, 0]])) as unknown as Gear;
 export const startKit = (): Kit => {
   const gear = emptyGear();
   gear.sword[0] = 1;
-  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {}, armors: [], armor: null, rings: [], ring: null };
+  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {}, armors: [], armor: null, rings: [], ring: null, plus: {}, mats: { stone: 0, charm: 0, ward: 0, blessed: 0 }, stack: 0 };
 };
 
 export const countOf = (g: Gear, id: WeaponId, tier: Tier) => g[id][tier - 1];
@@ -136,5 +143,18 @@ export function parseKit(v: unknown): Kit {
     const p = o.potions as Record<string, unknown>;
     k.potions = { hp: Math.min(POTION_MAX, n(p.hp)), mp: Math.min(POTION_MAX, n(p.mp)) };
   }
+  // the anvil's: levels of weapons there are, the materials, the failures in a row
+  if (typeof o.plus === "object" && o.plus !== null) {
+    for (const [key, v] of Object.entries(o.plus as Record<string, unknown>)) {
+      const [id, t] = key.split("-");
+      const lv = Math.min(PLUS_MAX, n(v));
+      if (isId(id) && TIERS.includes(Number(t) as Tier) && countOf(k.gear, id, Number(t) as Tier) > 0 && lv > 0) k.plus[key] = lv;
+    }
+  }
+  if (typeof o.mats === "object" && o.mats !== null) {
+    const m = o.mats as Record<string, unknown>;
+    for (const id of MAT_IDS) k.mats[id] = Math.min(MAT_MAX, typeof m[id] === "number" && Number.isFinite(m[id]) ? Math.max(0, Math.floor(m[id] as number)) : 0);
+  }
+  k.stack = Math.min(FAIL_STACK.max, n(o.stack));
   return k;
 }

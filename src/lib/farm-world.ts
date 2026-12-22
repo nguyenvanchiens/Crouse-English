@@ -373,6 +373,8 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     { kind: "office", i: 0, rect: OFFICE, spot: OFFICE_SPOT },
     // the smithy's tent: the weapon shop (1: the farm's own; a hunters' camp out in a land is 0)
     { kind: "armory", i: 1, rect: { x: SMITHY.x - 27, y: SMITHY.y - 18, w: 54, h: 18 }, hit: { x: SMITHY.x - 30, y: SMITHY.y - 54, w: 60, h: 58 }, focus: { x: SMITHY.x - 30, y: SMITHY.y - 54, w: 60, h: 56 }, spot: { x: SMITHY.x, y: SMITHY.y + 10 } },
+    // the smithy's anvil: weapons struck up a level there
+    { kind: "armory", i: 2, rect: { x: SMITHY.x + 34, y: SMITHY.y - 2, w: 20, h: 10 }, hit: { x: SMITHY.x + 28, y: SMITHY.y - 20, w: 32, h: 30 }, focus: { x: SMITHY.x + 30, y: SMITHY.y - 18, w: 28, h: 28 }, spot: { x: SMITHY.x + 44, y: SMITHY.y + 22 } },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
     ...f.pens.map((_, i) => {
       const r = penRect(f.pens, i);

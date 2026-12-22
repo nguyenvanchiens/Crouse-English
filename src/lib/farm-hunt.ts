@@ -6,9 +6,11 @@
  * for the random numbers it is handed, so it can be tested; the page draws it and pays for what is picked up.
  */
 import { ARMORS, ART, KITS, MONSTERS, RING_POWER, TIER_ART, TIER_ATK, TIER_EVERY, WEAPONS, flies, skillById, skillPower, weaponById, type MonsterId, type PotionId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
-import { AIM, BOSS_CAMPS, CAMPS, HUNT, LEVEL, STYLE, WEAPON_SHOP } from "@/content/hunt";
+import { STONE_DROP } from "@/content/forge";
+import { AIM, ARMS, BOSS_CAMPS, BOSS_POWER, CAMPS, HUNT, LEVEL, SHELL, STYLE, WEAPON_SHOP } from "@/content/hunt";
 import type { RegionId } from "@/content/regions";
 import { skillLevel, type Kit } from "./battle-gear";
+import { plusMul, plusOf } from "./forge-plus";
 import { freeSpot, moveFeet, type Rect } from "./farm-world";
 
 /* ---- the hunter's level */
@@ -28,6 +30,8 @@ export function hunterLevel(xp: number): { lv: number; into: number; need: numbe
 export interface Fighter {
   weapon: WeaponId;
   tier: Tier;
+  /** its level from the anvil (+1 to +10), 0 when plain */
+  plus: number;
   /** shoots (a bow, a staff) rather than strikes up close */
   ranged: boolean;
   maxHp: number;
@@ -65,14 +69,18 @@ export function fighterOf(kit: Kit, hunter: number): Fighter {
   const wise = kit.ring === "wisdom";
   const skills = [...KITS[w.id]];
   const style = STYLE[w.id];
+  // struck up at the anvil: every blow and skill harder
+  const plus = plusOf(kit, w.id, kit.tier);
+  const forged = plusMul(plus);
   return {
     weapon: w.id,
     tier: kit.tier,
+    plus,
     ranged: style.ranged,
     maxHp: HUNT.hp + HUNT.hpLevel * (hunter - 1) + (armor?.hp ?? 0),
     maxMp: HUNT.mp + (wise ? RING_POWER.mp : 0),
     mpRegen: HUNT.mpRegen * (wise ? RING_POWER.regen : 1),
-    atk: w.atk * TIER_ATK[k] * level * power,
+    atk: w.atk * TIER_ATK[k] * level * power * forged,
     every: w.every * TIER_EVERY[k],
     reach: w.reach,
     cleave: w.cleave,
@@ -85,7 +93,7 @@ export function fighterOf(kit: Kit, hunter: number): Fighter {
     crit: HUNT.crit + (kit.ring === "fortune" ? RING_POWER.crit : 0),
     coins: kit.ring === "fortune" ? 1 + RING_POWER.coins : 1,
     skills,
-    skillDmg: skills.map((id) => TIER_ART[k] * skillPower(skillLevel(kit, id)) * level * power),
+    skillDmg: skills.map((id) => TIER_ART[k] * skillPower(skillLevel(kit, id)) * level * power * forged),
     hunter,
   };
 }
@@ -128,6 +136,9 @@ export interface Mob {
   /** held still (frozen, stunned) until, and slowed until */
   frozen: number;
   slow: number;
+  /** a boss's own power: the wait for the next, and (the king crab) in its shell until */
+  powerT: number;
+  shellUntil: number;
 }
 
 /** a monster's numbers at a level out here */
@@ -170,6 +181,8 @@ function makeMob(key: string, kind: MonsterId, lv: number, x: number, y: number,
     seed,
     frozen: -9,
     slow: -9,
+    powerT: 5,
+    shellUntil: -9,
   };
 }
 
@@ -256,7 +269,7 @@ export interface Zone {
   freeze?: number;
   slow?: number;
 }
-export type DropKind = "coin" | "hp" | "mp" | "weapon";
+export type DropKind = "coin" | "hp" | "mp" | "weapon" | "stone" | "blessed";
 export interface Drop {
   id: number;
   kind: DropKind;
@@ -290,7 +303,9 @@ export interface Hunt {
   /** the last blow, for drawing the weapon's swing */
   blow: { at: number; ang: number } | null;
   /** a skill's line or ring just now, for drawing */
-  marks: { kind: "thrust" | "slam" | "burst" | "call" | "boom" | "ice" | "spike" | "bolt" | "dash" | "chop"; x: number; y: number; ang: number; r: number; at: number }[];
+  marks: { kind: "thrust" | "slam" | "burst" | "call" | "boom" | "ice" | "spike" | "bolt" | "dash" | "chop" | "shell" | "splash"; x: number; y: number; ang: number; r: number; at: number }[];
+  /** a boss's blows that land where they were aimed after a warning (the kraken's arms): from when, what they do */
+  threats: { x: number; y: number; r: number; from: number; at: number; dmg: number }[];
   next: number;
 }
 export type HuntEvent =
@@ -304,7 +319,7 @@ export type HuntEvent =
   | { kind: "skill"; id: SkillId };
 
 export function startHunt(region: RegionId, mobs: Mob[], f: Fighter): Hunt {
-  return { region, t: 0, mobs, shots: [], drops: [], hp: f.maxHp, mp: f.maxMp, hurtAt: -99, fightAt: -99, atkT: 0, cds: {}, rage: 0, zones: [], blow: null, marks: [], next: 1 };
+  return { region, t: 0, mobs, shots: [], drops: [], hp: f.maxHp, mp: f.maxMp, hurtAt: -99, fightAt: -99, atkT: 0, cds: {}, rage: 0, zones: [], blow: null, marks: [], threats: [], next: 1 };
 }
 
 export interface Me {
@@ -339,7 +354,9 @@ function strike(h: Hunt, f: Fighter, m: Mob, dmg: number, rng: () => number, ev:
   if (m.mode === "dead") return;
   h.rage = Math.min(100, h.rage + rage);
   const crit = rng() < f.crit;
-  const d = Math.max(1, Math.round(dmg * (crit ? 2 : 1)));
+  // the king crab in its shell: a blow does a quarter of its harm
+  const shelled = h.t < m.shellUntil;
+  const d = Math.max(1, Math.round(dmg * (crit ? 2 : 1) * (shelled ? SHELL.harm : 1)));
   m.hp -= d;
   m.hitAt = h.t;
   h.fightAt = h.t;
@@ -363,6 +380,14 @@ function strike(h: Hunt, f: Fighter, m: Mob, dmg: number, rng: () => number, ev:
       const w = WEAPONS[Math.floor(rng() * WEAPONS.length)];
       const tier: Tier = m.boss && m.lv >= 9 && rng() < 0.35 ? 2 : 1;
       h.drops.push({ id: h.next++, kind: "weapon", x: m.x, y: m.y + 10, n: 1, weapon: w.id, tier, born: h.t, ox: m.x, oy: m.y - 6 });
+    }
+    // enhance stones for the anvil: now and then (the higher the monster, the likelier), a boss's heap in one pile,
+    // and sometimes its blessed stone
+    if (m.boss) {
+      h.drops.push({ id: h.next++, kind: "stone", x: m.x - 14, y: m.y + 6, n: STONE_DROP.boss + Math.floor(m.lv * STONE_DROP.bossLv), born: h.t, ox: m.x, oy: m.y - 6 });
+      if (rng() < STONE_DROP.blessed) h.drops.push({ id: h.next++, kind: "blessed", x: m.x + 14, y: m.y + 6, n: 1, born: h.t, ox: m.x, oy: m.y - 6 });
+    } else if (!m.add && rng() < STONE_DROP.chance + STONE_DROP.chanceLv * m.lv) {
+      h.drops.push({ id: h.next++, kind: "stone", x: m.x - 10, y: m.y + 2, n: 1, born: h.t, ox: m.x, oy: m.y - 6 });
     }
   }
 }
@@ -523,6 +548,24 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
         m.mode = "slam";
         m.modeT = 0.8;
       }
+      // its own power
+      const power = BOSS_POWER[m.kind];
+      if (power && (m.powerT -= dt) <= 0) {
+        if (power === "shell" && m.hp < m.max * 0.85) {
+          m.powerT = SHELL.every;
+          m.shellUntil = h.t + SHELL.lasts;
+          h.marks.push({ kind: "shell", x: m.x, y: m.y, ang: 0, r: m.r + 10, at: h.t });
+        } else if (power === "arms" && dMe < ARMS.reach) {
+          m.powerT = ARMS.every;
+          // one arm where the farmer stands, the others round them
+          for (let k = 0; k < ARMS.n; k++) {
+            const a = rng() * Math.PI * 2;
+            const off = k === 0 ? 0 : 26 + rng() * 18;
+            const at = h.t + ARMS.warn + k * 0.25;
+            h.threats.push({ x: me.x + Math.cos(a) * off, y: me.y + Math.sin(a) * off * 0.7, r: ARMS.r, from: h.t, at, dmg: m.dmg * ARMS.dmg });
+          }
+        }
+      }
       if (def.spawn && (m.callT -= dt) <= 0) {
         m.callT = 9 + rng() * 3;
         const adds = h.mobs.filter((o) => o.add && o.mode !== "dead" && o.key.startsWith(m.key)).length;
@@ -541,6 +584,14 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
   }
   // the little ones felled are dropped from the list after a while
   h.mobs = h.mobs.filter((m) => !(m.add && m.mode === "dead" && h.t - m.deadAt > 2));
+
+  // ---- a boss's blows that land after their warning
+  for (const th of h.threats) {
+    if (h.t < th.at) continue;
+    h.marks.push({ kind: "splash", x: th.x, y: th.y, ang: 0, r: th.r, at: h.t });
+    if (!me.flying && !down && Math.hypot(me.x - th.x, (me.y - th.y) / 0.7) < th.r + 4) hurt(h, f, me, th.dmg, null, ev);
+  }
+  h.threats = h.threats.filter((th) => h.t < th.at);
 
   // ---- the skills' ground: each strikes when its wait is up
   for (const z of h.zones) {
@@ -882,6 +933,7 @@ export function revive(h: Hunt, f: Fighter) {
   h.mp = f.maxMp;
   h.shots = [];
   h.zones = [];
+  h.threats = [];
   h.hurtAt = -99;
   for (const m of h.mobs) {
     if (m.mode === "dead") continue;

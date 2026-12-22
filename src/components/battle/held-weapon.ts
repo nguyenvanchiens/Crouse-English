@@ -5,6 +5,7 @@
  * own drawn frames and is not drawn here.
  */
 import type { WeaponId } from "@/content/battle";
+import { plusGlow } from "@/content/forge";
 
 type Facing = "down" | "up" | "left" | "right";
 type Rgb = readonly [number, number, number];
@@ -164,6 +165,7 @@ export function drawHeld(
   t: number,
   walking: boolean,
   blow: { p: number; ang: number } | null,
+  plus = 0,
 ) {
   const img = pic(id, tier);
   if (!img || id === "bow") return;
@@ -234,6 +236,7 @@ export function drawHeld(
   // the staff's tip shining as it is raised and pointed; every tier's weapon gleams a little
   const tipX = hx + Math.cos(a) * len * 0.95;
   const tipY = hy + Math.sin(a) * len * 0.95;
+  drawPlusGlow(ctx, hx, hy, a, len, plus, t);
   if (id === "staff" || tier === 3) {
     const strong = id === "staff" ? (blow ? 0.5 + 0.5 * Math.sin(blow.p * Math.PI) : 0.35 + 0.1 * Math.sin(t / 200)) : 0.25 + 0.1 * Math.sin(t / 150);
     ctx.save();
@@ -263,6 +266,43 @@ export function drawHeld(
     }
     ctx.restore();
   }
+}
+
+/**
+ * A weapon struck high at the anvil glowing along its blade, more the higher (blue from +4, violet from +7, gold at
+ * +10), with motes rising off it.
+ */
+export function drawPlusGlow(ctx: CanvasRenderingContext2D, hx: number, hy: number, a: number, len: number, plus: number, t: number) {
+  const rgb = plusGlow(plus);
+  if (!rgb) return;
+  const strong = Math.min(1, 0.35 + (plus - 3) * 0.08) * (0.8 + 0.2 * Math.sin(t / 220));
+  ctx.save();
+  // the colour laid over as it is, so it reads on bright sand too (added light washes out to white there);
+  // then a small bright core added on top, for the shine on dark ground
+  for (const [mode, k, grow] of [["source-over", 0.62, 1], ["lighter", 0.3, 0.45]] as const) {
+    ctx.globalCompositeOperation = mode;
+    for (const [at, r] of [[0.45, 6], [0.8, 7]] as const) {
+      const x = hx + Math.cos(a) * len * at;
+      const y = hy + Math.sin(a) * len * at;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, (r + plus * 0.4) * grow);
+      g.addColorStop(0, `rgba(${rgb.join(",")},${k * strong})`);
+      g.addColorStop(1, `rgba(${rgb.join(",")},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(x - 14, y - 14, 28, 28);
+    }
+  }
+  ctx.globalCompositeOperation = "source-over";
+  // motes drifting up off the blade
+  const motes = plus >= 10 ? 5 : plus >= 7 ? 3 : 2;
+  for (let k = 0; k < motes; k++) {
+    const ph = (t / 900 + k / motes) % 1;
+    const q = 0.3 + ((k * 0.37) % 0.6);
+    const x = hx + Math.cos(a) * len * q + Math.sin(t / 300 + k) * 1.5;
+    const y = hy + Math.sin(a) * len * q - ph * 9;
+    ctx.fillStyle = `rgba(${rgb.join(",")},${(1 - ph) * 0.9})`;
+    ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, 1, 1);
+  }
+  ctx.restore();
 }
 
 /** a weapon's picture, for the shots that are the weapon itself (the thrown spear, the spinning axe) */

@@ -178,7 +178,8 @@ function build(img: Record<FileName, HTMLImageElement>): BattleArt {
 /** a later stage's drawn monsters and ground, loaded the first time the stage is picked */
 export interface StageArt {
   mobs: Partial<Record<MonsterId, MobSet>>;
-  arena: { img: HTMLImageElement; x: number; y: number; w: number; h: number };
+  /** the stage's clearing (none for monsters that live only out in the lands, as the beach's) */
+  arena: { img: HTMLImageElement; x: number; y: number; w: number; h: number } | null;
 }
 type ArtStage = keyof typeof STAGE_SHEETS;
 const stages: Partial<Record<ArtStage, StageArt>> = {};
@@ -194,12 +195,13 @@ export function loadStageArt(id: string, ready: () => void = () => {}) {
   if (stages[s]) return ready();
   if (stageStarted.has(s)) return;
   stageStarted.add(s);
-  Promise.all([loadImage(`stage-${s}.png`), loadImage(`arena-${s}.webp`)])
+  const S = STAGE_SHEETS[s];
+  const place = "arena" in S ? S.arena : null;
+  Promise.all([loadImage(`stage-${s}.png`), place ? loadImage(`arena-${s}.webp`) : null])
     .then(([sheet, arena]) => {
-      const S = STAGE_SHEETS[s];
       const mobs: Partial<Record<MonsterId, MobSet>> = {};
       for (const [mid, rects] of Object.entries(S.mobs)) mobs[mid as MonsterId] = mobSet(sheet, rects as readonly Rect[]);
-      stages[s] = { mobs, arena: { img: arena, ...S.arena } };
+      stages[s] = { mobs, arena: arena && place ? { img: arena, ...place } : null };
       ready();
     })
     .catch(() => stageStarted.delete(s));

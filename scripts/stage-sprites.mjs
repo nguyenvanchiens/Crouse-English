@@ -43,6 +43,11 @@ const STAGES = {
     monsters: [["bogslime", 22], ["mosquito", 32], ["zombie", 36], ["croc", 22], ["shaman", 34]],
     "bosses-dark": [["hydra", 100], ["witch", 100], null, null],
   },
+  // the beach's own, out in the lands only (no arena: not a stage of the wood's)
+  coast: {
+    monsters: [["crab", 22], ["jellyfish", 32], ["seagull", 30], ["seaturtle", 28], ["pirate", 36]],
+    bosses: [["kingcrab", 92], ["kraken", 100]],
+  },
   castle: {
     monsters: [["shadowslime", 22], ["vampire", 32], ["darkknight", 40], ["wraith", 38], ["archer", 34]],
     "bosses-dark": [null, null, ["demonlord", 108], ["blackdragon", 104]],

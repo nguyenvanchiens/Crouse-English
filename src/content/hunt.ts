@@ -68,6 +68,18 @@ export const CAMPS: Record<RegionId, Camp[]> = {
     // crocodiles by the lagoon
     { id: "b-croc-1", monster: "croc", x: 1600, y: 470, n: 3, lv: 9, roam: 60 },
     { id: "b-croc-2", monster: "croc", x: 1880, y: 470, n: 2, lv: 10, roam: 50 },
+    // the beach's own: seagulls over the dunes, crabs along the water's edge, jellyfish washed up by the tide pools,
+    // spiky turtles by the sandcastles, skeleton pirates by the piers (the fiercest)
+    { id: "b-gull-1", monster: "seagull", x: 620, y: 190, n: 3, lv: 9, roam: 90 },
+    { id: "b-gull-2", monster: "seagull", x: 1700, y: 200, n: 3, lv: 10, roam: 90 },
+    { id: "b-crab-1", monster: "crab", x: 1160, y: 700, n: 4, lv: 9, roam: 60 },
+    { id: "b-crab-2", monster: "crab", x: 1540, y: 690, n: 3, lv: 10, roam: 60 },
+    { id: "b-jelly-1", monster: "jellyfish", x: 880, y: 600, n: 3, lv: 10, roam: 50 },
+    { id: "b-jelly-2", monster: "jellyfish", x: 1320, y: 500, n: 3, lv: 11, roam: 50 },
+    { id: "b-turtle-1", monster: "seaturtle", x: 600, y: 500, n: 2, lv: 11, roam: 40 },
+    { id: "b-turtle-2", monster: "seaturtle", x: 1460, y: 380, n: 2, lv: 12, roam: 40 },
+    { id: "b-pirate-1", monster: "pirate", x: 1300, y: 640, n: 3, lv: 12, roam: 50 },
+    { id: "b-pirate-2", monster: "pirate", x: 470, y: 560, n: 3, lv: 13, roam: 50 },
   ],
 };
 
@@ -76,8 +88,21 @@ export const BOSS_CAMPS: Record<RegionId, BossCamp[]> = {
     { id: "kingslime", monster: "kingslime", x: 1390, y: 250, lv: 6, prize: 40 },
     { id: "golem", monster: "golem", x: 1180, y: 1180, lv: 9, prize: 60 },
   ],
-  beach: [{ id: "hydra", monster: "hydra", x: 280, y: 520, lv: 12, prize: 120 }],
+  beach: [
+    { id: "hydra", monster: "hydra", x: 280, y: 520, lv: 12, prize: 120 },
+    { id: "kingcrab", monster: "kingcrab", x: 1840, y: 690, lv: 13, prize: 150 },
+    { id: "kraken", monster: "kraken", x: 720, y: 690, lv: 15, prize: 200 },
+  ],
 };
+
+/**
+ * What some bosses do beyond the slam and calling their little ones: the king crab draws into its shell (a blow does
+ * a quarter of its harm for a while); the kraken's arms come up out of the sand where the farmer stands, a ring
+ * warning of each first.
+ */
+export const BOSS_POWER: Partial<Record<MonsterId, "shell" | "arms">> = { kingcrab: "shell", kraken: "arms" };
+export const SHELL = { every: 9, lasts: 2.6, harm: 0.25 } as const;
+export const ARMS = { every: 6, n: 3, warn: 1.1, r: 20, dmg: 1.15, reach: 170 } as const;
 
 /** the numbers of a fight in the open */
 export const HUNT = {

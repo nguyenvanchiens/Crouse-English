@@ -449,6 +449,13 @@ const DEATH_COLORS: Record<MonsterId, string[]> = {
   archer: ["#ece7da", "#b4ad9a", "#c77dff"],
   demonlord: ["#8a1a1a", "#2a1a1a", "#f28a2e"],
   blackdragon: ["#2a2a3a", "#c77dff", "#e0453a"],
+  crab: ["#e0553a", "#ffb08a", "#ffffff"],
+  jellyfish: ["#5ec8ff", "#c8f0ff", "#ffffff"],
+  seagull: ["#ffffff", "#b8c0cc", "#ffcf3a"],
+  seaturtle: ["#6aa83a", "#8a5a2a", "#d8c890"],
+  pirate: ["#f3e3c3", "#c0392b", "#2a3550"],
+  kingcrab: ["#c0392b", "#ffcf3a", "#ffb08a"],
+  kraken: ["#1f7a6e", "#ffb02e", "#c8f0ff"],
 };
 
 /**
@@ -728,6 +735,7 @@ export function BattleWorld({
       stage,
       weapon: kit.weapon,
       tier: kit.tier,
+      plus: kit.plus,
       owned: WEAPONS.filter((w) => hasWeapon(kit.gear, w.id)).map((w) => w.id),
       potions: kit.potions,
       skills: kit.skills,
@@ -1570,7 +1578,7 @@ export function BattleWorld({
           // the weapon in hand (not the bow, which is in the drawing): behind the farmer when they face away
           const facing = facingOf(h.face.x, h.face.y);
           const blowP = swung ? (t - swung.t) / BLOW_MS[h.weapon] : 1;
-          const held = () => drawHeld(ctx, h.weapon, h.tier, h.x, h.y, facing, t, h.moving, swung && blowP < 1 ? { p: blowP, ang: swung.ang } : null);
+          const held = () => drawHeld(ctx, h.weapon, h.tier, h.x, h.y, facing, t, h.moving, swung && blowP < 1 ? { p: blowP, ang: swung.ang } : null, h.plus);
           if (h.invuln > 0 && h.dashT <= 0 && Math.floor(t / 70) % 2) ctx.globalAlpha = 0.35;
           if (heldBehind(facing)) held();
           put(sp, h.x, h.y);
