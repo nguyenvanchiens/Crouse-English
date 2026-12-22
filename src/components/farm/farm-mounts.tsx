@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * The pet shop's mounts: each with its picture, what it is like in English (read aloud on a tap), how much faster
+ * The pet shop's mounts, the flying ones last: each with its picture, what it is like in English (read aloud on a tap), how much faster
  * than walking, its price, and once bought a button to ride it; with the words of riding under them.
  */
 import { useEffect, useRef, useState } from "react";
-import { MOUNTS, RIDE } from "@/content/mounts";
+import { FLY, MOUNTS, RIDE, mountById } from "@/content/mounts";
 import type { FarmState } from "@/lib/farm";
 import { speak } from "@/lib/speech";
 import { onSheetArt, sheetArt } from "./sheet-art";
@@ -17,7 +17,8 @@ function MountPic({ id }: { id: string }) {
   useEffect(() => onSheetArt(() => setReady(true)), []);
   useEffect(() => {
     const c = ref.current;
-    const img = sheetArt()?.mounts[id]?.right[4];
+    const art = sheetArt();
+    const img = mountById(id)?.fly ? art?.flyers[id]?.right.frames[1] : art?.mounts[id]?.right[4];
     if (!c || !img) return;
     c.width = img.width;
     c.height = img.height;
@@ -65,7 +66,9 @@ export function MountShop({
                     {m.en}
                   </button>
                   <span className="truncate text-sm text-ink-soft">· {m.vi}</span>
-                  <span className="ml-auto shrink-0 rounded-md bg-ink/5 px-1.5 text-xs font-bold tabular-nums">⚡ x{m.speed}</span>
+                  <span className="ml-auto shrink-0 rounded-md bg-ink/5 px-1.5 text-xs font-bold tabular-nums" title={m.fly ? "Bay qua hồ, hàng rào và mái nhà" : undefined}>
+                    {m.fly ? "🪽" : "⚡"} x{m.speed}
+                  </span>
                 </p>
                 <button type="button" onClick={() => speak(m.about.en)} title={m.about.vi} className="line-clamp-3 text-left text-xs leading-4 text-ink-soft" lang="en">
                   🔊 {m.about.en}
@@ -92,7 +95,7 @@ export function MountShop({
                   ) : locked ? (
                     <p className="flex min-h-9 items-center justify-center rounded-xl bg-ink/5 text-sm font-semibold text-ink-soft">🔒 Mở ở cấp {m.unlock}</p>
                   ) : (
-                    <button type="button" onClick={() => onBuy(m.id)} title={coins < m.price ? `Thiếu ${m.price - coins} xu` : undefined} className={`btn btn-primary min-h-9 w-full whitespace-nowrap py-1 text-sm ${coins < m.price ? "opacity-75" : ""}`}>
+                    <button type="button" onClick={() => onBuy(m.id)} title={coins < m.price ? `Thiếu ${m.price - coins} xu` : undefined} className={`btn ${coins < m.price ? "btn-ghost" : "btn-primary"} min-h-9 w-full whitespace-nowrap py-1 text-sm`}>
                       <span lang="en">Buy</span> · Mua {m.price} xu
                     </button>
                   )}
@@ -102,9 +105,9 @@ export function MountShop({
           );
         })}
       </ul>
-      {/* the words of riding */}
-      <ul aria-label="Từ về cưỡi ngựa" className="mt-3 flex flex-wrap gap-1.5 text-sm">
-        {[RIDE.on, RIDE.off, ...RIDE.words].map((w) => (
+      {/* the words of riding and of flying */}
+      <ul aria-label="Từ về cưỡi và bay" className="mt-3 flex flex-wrap gap-1.5 text-sm">
+        {[RIDE.on, RIDE.off, ...RIDE.words, FLY.on, FLY.off, ...FLY.words].map((w) => (
           <li key={w.en}>
             <button type="button" onClick={() => speak(w.en)} className="rounded-lg border-2 border-ink/15 bg-white px-2 py-0.5">
               <span lang="en" className="font-bold">
@@ -115,7 +118,7 @@ export function MountShop({
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs text-ink-soft">Bấm nút thú cưỡi cạnh nút phóng to trên bản đồ (hoặc phím R) để lên hay xuống.</p>
+      <p className="mt-2 text-xs text-ink-soft">Bấm nút thú cưỡi cạnh nút phóng to trên bản đồ (hoặc phím R) để lên hay xuống. Thú bay (🪽) bay qua được hồ, hàng rào và mái nhà.</p>
     </section>
   );
 }

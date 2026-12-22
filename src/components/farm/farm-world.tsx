@@ -88,6 +88,7 @@ import {
   houseDoor,
   landForSale,
   moveFeet,
+  freeSpot,
   nearest,
   npcObject,
   objectAt,
@@ -104,7 +105,7 @@ import {
   type WorldObject,
 } from "@/lib/farm-world";
 import { dishesReady } from "@/lib/farm-kitchen";
-import { ridingNow } from "@/lib/farm-mounts";
+import { flyingNow, ridingNow } from "@/lib/farm-mounts";
 import { mountById } from "@/content/mounts";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
 import { bottleWaiting } from "@/lib/farm-treasure";
@@ -712,7 +713,7 @@ export function FarmWorld({
     };
   }, []);
 
-  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity, side: (back === "wood" ? "left" : "right") as "left" | "right", stride: 0 });
+  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity, side: (back === "wood" ? "left" : "right") as "left" | "right", stride: 0, flew: false });
   /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
   const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
@@ -804,7 +805,11 @@ export function FarmWorld({
   const walkTo = (obj: WorldObject | null, to: { x: number; y: number }) => {
     const s = sceneRef.current;
     const f = live.current.farm;
-    const way = findPath(player.current, to, s === "barn" ? roomWalls() : s === "casino" ? casinoWalls() : solids(builtHouses(f), f.track, f.casino), roomOf(s) ?? { w: WORLD_W, h: WORLD_H });
+    // on the wing, straight there over whatever is in the way
+    const way =
+      s === "farm" && flyingNow(f)
+        ? [to]
+        : findPath(player.current, to, s === "barn" ? roomWalls() : s === "casino" ? casinoWalls() : solids(builtHouses(f), f.track, f.casino), roomOf(s) ?? { w: WORLD_W, h: WORLD_H });
     goal.current = { way: way ?? [to], obj, stuck: 0 };
   };
 
@@ -1075,6 +1080,16 @@ export function FarmWorld({
           live.current.onFishStop?.();
         }
       }
+      // a flying mount flies over the walls; landing (or getting off) where nobody can stand puts the farmer down
+      // on the nearest open ground
+      const flying = !indoors && !trip && flyingNow(f);
+      if (p.flew && !flying && !indoors) {
+        const down = freeSpot(p.x, p.y, walls);
+        p.x = down.x;
+        p.y = down.y;
+        goal.current = null;
+      }
+      p.flew = flying;
       const len = Math.hypot(dx, dy);
       p.moving = len > 0;
       if (len > 0) {
@@ -1085,7 +1100,7 @@ export function FarmWorld({
         const dist = goal.current ? Math.min(SPEED * fast * dt, len) : SPEED * fast * dt * pace;
         const sx = (dx / len) * dist;
         const sy = (dy / len) * dist;
-        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : inCasino ? casinoWallList : walls, size);
+        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : inCasino ? casinoWallList : flying ? [] : walls, size);
         if (goal.current) {
           // walking into a wall for a while gives up the goal
           goal.current.stuck = moved.x === p.x && moved.y === p.y ? goal.current.stuck + dt : 0;
@@ -1101,8 +1116,13 @@ export function FarmWorld({
         // a unicorn leaves sparkles behind it
         if (mount?.id === "unicorn" && Math.random() < dt * 30)
           bits.push({ x: p.x - (dx / len) * 12 + (Math.random() - 0.5) * 8, y: p.y - 6 - Math.random() * 10, vx: (-dx / len) * 8, vy: -4, g: 2, life: 0.6, age: 0, color: ["#ff8fe0", "#ffd23f", "#8fd3ff", "#ffffff"][Math.floor(Math.random() * 4)], size: 1 });
-        // little puffs of dust behind the feet
-        if ((dust -= dt) <= 0 && !indoors) {
+        // a dragon breathes little sparks, a pegasus leaves a glint
+        if (mount?.id === "dragon" && Math.random() < dt * 14)
+          bits.push({ x: p.x + (dx / len) * 14, y: p.y - (mount.fly ?? 0) - 14, vx: (dx / len) * 22 + (Math.random() - 0.5) * 6, vy: -2 - Math.random() * 4, g: -1, life: 0.45, age: 0, color: ["#ffb02e", "#ff6a2a", "#ffe27a"][Math.floor(Math.random() * 3)], size: 1 });
+        if (mount?.id === "pegasus" && Math.random() < dt * 12)
+          bits.push({ x: p.x - (dx / len) * 12 + (Math.random() - 0.5) * 10, y: p.y - (mount.fly ?? 0) - 6 - Math.random() * 8, vx: (-dx / len) * 6, vy: 2, g: 4, life: 0.7, age: 0, color: "#ffffff", size: 1 });
+        // little puffs of dust behind the feet (none on the wing)
+        if ((dust -= dt) <= 0 && !indoors && !flying) {
           dust = mount ? 0.12 : 0.22;
           bits.push({ x: p.x - (dx / len) * 4 + (Math.random() - 0.5) * 4, y: p.y - 1, vx: (-dx / len) * 6, vy: -6 - Math.random() * 4, g: 10, life: 0.45, age: 0, color: "#efe2c4", size: 2 });
         }
@@ -1253,6 +1273,33 @@ export function FarmWorld({
       const drawFarmer = () => {
         // on a mount: the mount side on, walking or standing, and the farmer sat in its saddle, the legs hidden
         const mount = !indoors && !live.current.fishing ? ridingNow(f) : null;
+        // a flying mount: high over its shadow, rising and sinking a little, its wings beating (quicker on the move);
+        // the farmer in the saddle seen from the side, from behind riding up, and from the front, behind its head,
+        // riding down
+        const wings = mount?.fly ? sheet?.flyers[mount.id] : undefined;
+        if (mount?.fly && wings) {
+          const near = (v: number) => Math.round(v * 2) / 2;
+          const way = p.facing === "up" || p.facing === "down" ? p.facing : p.side;
+          const { frames, foot } = wings[way];
+          const beat = p.moving ? p.stride / (Math.PI * 2) * 0.7 : t / 1000 * 1.4;
+          const order = frames.length >= 3 ? [0, 1, 2, 1] : [0, 1];
+          const img = frames[order[Math.floor(beat * order.length) % order.length]];
+          const m = sizeOf(img);
+          const alt = near(mount.fly + Math.sin(t / 450) * 1.5);
+          drawShadow(ctx, snap(p.x), snap(p.y) - 1, Math.round(m.w * 0.5));
+          const top = snap(p.y) + 1 + hopY - alt - foot * scaleOf(img);
+          const mx = snap(p.x) - m.w / 2;
+          const rider = farmer[way][0];
+          const r = sizeOf(rider);
+          const seatX = way === "up" || way === "down" ? snap(p.x) : mx + m.w * (way === "right" ? mount.seat.x : 1 - mount.seat.x);
+          const seatY = top + m.h * (way === "down" ? mount.view.front : way === "up" ? mount.view.back : mount.seat.y);
+          const keep = way === "up" || way === "down" ? 0.74 : 0.86;
+          const sit = () => ctx.drawImage(rider, 0, 0, rider.width, rider.height * keep, seatX - r.w / 2, seatY - r.h * 0.66 + 1, r.w, r.h * keep);
+          if (way === "down") sit();
+          ctx.drawImage(img, mx, top, m.w, m.h);
+          if (way !== "down") sit();
+          return;
+        }
         const look = mount && sheet?.mounts[mount.id];
         if (mount && look) {
           // riding up or down the map: the mount from behind or from the front, its legs lifted left and right in
@@ -2053,7 +2100,8 @@ export function FarmWorld({
           items.push({ y: spot.y + img.height, draw: () => ctx.drawImage(img, spot.x, spot.y - wag) });
         }
       }
-      items.push({ y: p.y, draw: drawFarmer });
+      // on the wing, over everything
+      items.push({ y: !indoors && !live.current.fishing && flyingNow(f) ? Infinity : p.y, draw: drawFarmer });
       // ---- the dev office in the north clearing (a plain house until its picture is in)
       items.push({
         y: OFFICE.y + OFFICE.h,

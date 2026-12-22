@@ -41,6 +41,9 @@ export function toggleRide(f: FarmState): FarmState {
 /** the mount ridden now, if any */
 export const ridingNow = (f: FarmState) => (f.stable.riding && f.stable.pick ? mountById(f.stable.pick) ?? null : null);
 
+/** on a flying mount now: over the lake, the fences and the roofs */
+export const flyingNow = (f: FarmState) => !!ridingNow(f)?.fly;
+
 export function parseStable(v: unknown): Stable {
   if (typeof v !== "object" || v === null || Array.isArray(v)) return emptyStable();
   const r = v as Record<string, unknown>;

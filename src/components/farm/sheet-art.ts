@@ -13,6 +13,7 @@ import { SIGN_SHEET } from "./sign-sheet";
 import { PET_SHEET } from "./pet-sheet";
 import { MOUNT_SHEET } from "./mount-sheet";
 import { MOUNT_VIEW_SHEET } from "./mount-view-sheet";
+import { FLYER_SHEET } from "./flyer-sheet";
 import { mountLegs, type MountLegs } from "./mount-legs";
 import { PEOPLE_SHEET } from "./people-sheet";
 import type { PetSprites } from "./pet-art";
@@ -20,7 +21,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts", "mount-views"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts", "mount-views", "flyers"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -104,6 +105,8 @@ export interface SheetArt {
   mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[]; legs: Record<"right" | "left", MountLegs> }>;
   /** each mount seen from the front (riding down) and from behind (riding up), with the row its legs begin at */
   mountViews: Record<string, Record<"down" | "up", { img: HTMLCanvasElement; legs: number }>>;
+  /** the flying mounts' wing beats: side on both ways, from the front (flying down) and from behind (flying up) */
+  flyers: Record<string, Record<"right" | "left" | "down" | "up", { frames: HTMLCanvasElement[]; foot: number }>>;
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
@@ -298,6 +301,24 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
           return { img: c, legs: legsOf(c, true).top };
         };
         return [id, { down: view(v.front), up: view(v.back) }];
+      }),
+    ),
+    flyers: Object.fromEntries(
+      Object.entries(FLYER_SHEET).map(([id, v]) => {
+        // each way's frames, and the lowest row of its body (in the first frame the wings are up, out of the way)
+        const of = (cells: readonly (readonly number[])[], flip = false) => {
+          const frames = cells.map(([x, y, w, h]) => half(cut(img.flyers, x, y, w, h, flip)));
+          const f = frames[0];
+          const d = f.getContext("2d")!.getImageData(0, 0, f.width, f.height).data;
+          let foot = f.height;
+          for (let i = d.length - 1; i >= 0; i -= 4)
+            if (d[i] > 0) {
+              foot = Math.floor((i >> 2) / f.width) + 1;
+              break;
+            }
+          return { frames, foot };
+        };
+        return [id, { right: of(v.side), left: of(v.side, true), down: of(v.front), up: of(v.back) }];
       }),
     ),
     petShop: half(img["pet-shop"]),

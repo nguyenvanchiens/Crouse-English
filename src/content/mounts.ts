@@ -19,6 +19,8 @@ export interface MountKind {
   /** riding down the map (the mount seen from the front) and up it (from behind): the rider's hips, as shares of
    * the sprite's height from its top */
   view: { front: number; back: number };
+  /** a flying mount: it flies over the lake, the fences and the roofs, this high above its shadow (map pixels) */
+  fly?: number;
 }
 
 export const MOUNTS: MountKind[] = [
@@ -82,6 +84,45 @@ export const MOUNTS: MountKind[] = [
     seat: { x: 0.4, y: 0.27 },
     view: { front: 0.1, back: 0.32 },
   },
+  {
+    id: "eagle",
+    en: "eagle",
+    vi: "đại bàng",
+    emoji: "🦅",
+    price: 2000,
+    unlock: 9,
+    speed: 2.3,
+    about: { en: "A giant eagle that soars high above the farm.", vi: "Đại bàng khổng lồ bay vút cao trên nông trại." },
+    seat: { x: 0.5, y: 0.53 },
+    view: { front: 0.47, back: 0.59 },
+    fly: 12,
+  },
+  {
+    id: "pegasus",
+    en: "pegasus",
+    vi: "ngựa có cánh",
+    emoji: "🪽",
+    price: 3000,
+    unlock: 10,
+    speed: 2.5,
+    about: { en: "A winged horse that flies over the lake and the trees.", vi: "Ngựa có cánh bay qua hồ và những hàng cây." },
+    seat: { x: 0.45, y: 0.5 },
+    view: { front: 0.34, back: 0.56 },
+    fly: 14,
+  },
+  {
+    id: "dragon",
+    en: "dragon",
+    vi: "rồng",
+    emoji: "🐉",
+    price: 5000,
+    unlock: 10,
+    speed: 2.8,
+    about: { en: "A friendly dragon. It flies fast and breathes little sparks.", vi: "Chú rồng thân thiện. Bay rất nhanh và thở ra những tia lửa nhỏ." },
+    seat: { x: 0.43, y: 0.5 },
+    view: { front: 0.42, back: 0.58 },
+    fly: 14,
+  },
 ];
 
 export const mountById = (id: string) => MOUNTS.find((m) => m.id === id);
@@ -95,5 +136,17 @@ export const RIDE = {
     { en: "get off", vi: "xuống (ngựa, xe)" },
     { en: "ride", vi: "cưỡi" },
     { en: "saddle", vi: "yên ngựa" },
+  ],
+} as const;
+
+/** what is said taking off and landing on a flying mount, and the words of flying */
+export const FLY = {
+  on: { en: "Up we go!", vi: "Bay lên nào!" },
+  off: { en: "Let's land.", vi: "Hạ cánh thôi." },
+  words: [
+    { en: "fly", vi: "bay" },
+    { en: "wings", vi: "đôi cánh" },
+    { en: "take off", vi: "cất cánh" },
+    { en: "land", vi: "hạ cánh" },
   ],
 } as const;

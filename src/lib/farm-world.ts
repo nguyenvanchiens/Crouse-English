@@ -779,6 +779,28 @@ export function moveFeet(
   return { x: nx, y: ny };
 }
 
+/**
+ * where the feet can be put down nearest to (x, y): there if nothing is in the way, else the nearest open spot in rings
+ * going out (a flying mount landing over the lake or a roof); there anyway if nothing opens up nearby
+ */
+export function freeSpot(x: number, y: number, walls: Rect[] = solids(), size: { w: number; h: number } = { w: WORLD_W, h: WORLD_H }): { x: number; y: number } {
+  const ok = (px: number, py: number) =>
+    px >= FEET.w / 2 && px <= size.w - FEET.w / 2 && py >= FEET.h + 14 && py <= size.h - 1 && !walls.some((w) => overlaps(feetAt(px, py), w));
+  if (ok(x, y)) return { x, y };
+  for (let r = 4; r <= 240; r += 4) {
+    let best: { x: number; y: number } | null = null;
+    const n = Math.max(8, Math.round((r * Math.PI * 2) / 4));
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2;
+      const px = Math.round(x + Math.cos(a) * r);
+      const py = Math.round(y + Math.sin(a) * r);
+      if (ok(px, py) && (!best || Math.hypot(px - x, py - y) < Math.hypot(best.x - x, best.y - y))) best = { x: px, y: py };
+    }
+    if (best) return best;
+  }
+  return { x, y };
+}
+
 const CELL = 4;
 const MIN_Y = FEET.h + 14;
 const standable = (x: number, y: number, walls: Rect[], size: { w: number; h: number }) =>

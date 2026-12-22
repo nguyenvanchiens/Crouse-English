@@ -1,0 +1,3 @@
+/** made by scripts/flyer-sprites.mjs: where each flying mount is on public/farm/flyers.png ([x, y, w, h], twice the
+ * map's resolution): side on facing right (wings up, level, down), from the front and from behind (wings up, down) */
+export const FLYER_SHEET = {"eagle":{"side":[[0,0,70,90],[72,0,70,90],[144,0,70,90]],"front":[[216,0,76,80],[294,0,76,80]],"back":[[372,0,76,72],[450,0,76,72]]},"pegasus":{"side":[[0,92,76,82],[78,92,76,82],[156,92,76,82]],"front":[[234,92,76,74],[312,92,76,74]],"back":[[390,92,76,83],[468,92,76,83]]},"dragon":{"side":[[0,177,76,78],[78,177,76,78],[156,177,76,78]],"front":[[234,177,74,68],[310,177,74,68]],"back":[[386,177,74,72],[462,177,74,72]]}} as const;
