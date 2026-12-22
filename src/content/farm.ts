@@ -19,6 +19,8 @@ export interface FarmItem {
   yard?: boolean;
   /** a dish cooked in the farmhouse kitchen (content/kitchen.ts), and its word for the notebook ("bread", "bánh mì") */
   dish?: { en: string; vi: string };
+  /** found in the wild, in the woods or on the beach away from the farm: kept in the barn, not on its shelves */
+  wild?: "forest" | "beach";
 }
 
 export interface Crop {
@@ -100,6 +102,15 @@ export const ITEMS: Record<string, FarmItem> = {
   lemonade: { id: "lemonade", en: "glass of lemonade", plural: "glasses of lemonade", vi: "cốc nước chanh mật ong", emoji: "🍹", value: 75, dish: { en: "lemonade", vi: "nước chanh" } },
   jam: { id: "jam", en: "jar of jam", plural: "jars of jam", vi: "hũ mứt dâu", emoji: "🫙", value: 104, dish: { en: "jam", vi: "mứt" } },
   pumpkinsoup: { id: "pumpkinsoup", en: "bowl of pumpkin soup", plural: "bowls of pumpkin soup", vi: "bát súp bí đỏ", emoji: "🍲", value: 80, dish: { en: "pumpkin soup", vi: "súp bí đỏ" } },
+  // found in the Pine Forest and on Sunny Beach, a new handful each day
+  mushroom: { id: "mushroom", en: "mushroom", plural: "mushrooms", vi: "cây nấm", emoji: "🍄", value: 8, wild: "forest" },
+  blackberry: { id: "blackberry", en: "bunch of blackberries", plural: "bunches of blackberries", vi: "chùm mâm xôi đen", emoji: "🫐", value: 10, wild: "forest" },
+  pinecone: { id: "pinecone", en: "pine cone", plural: "pine cones", vi: "quả thông", emoji: "🌰", value: 4, wild: "forest" },
+  truffle: { id: "truffle", en: "truffle", plural: "truffles", vi: "nấm truffle", emoji: "🟤", value: 45, wild: "forest" },
+  seashell: { id: "seashell", en: "seashell", plural: "seashells", vi: "vỏ sò", emoji: "🐚", value: 5, wild: "beach" },
+  starfish: { id: "starfish", en: "starfish", plural: "starfish", vi: "con sao biển", emoji: "⭐", value: 12, wild: "beach" },
+  coral: { id: "coral", en: "piece of coral", plural: "pieces of coral", vi: "nhánh san hô", emoji: "🪸", value: 20, wild: "beach" },
+  pearl: { id: "pearl", en: "pearl", plural: "pearls", vi: "viên ngọc trai", emoji: "🦪", value: 60, wild: "beach" },
 };
 
 /**

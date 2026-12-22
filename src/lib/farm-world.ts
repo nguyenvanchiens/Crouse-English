@@ -31,7 +31,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail" | "gift" | "bottle" | "dig";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail" | "gift" | "bottle" | "dig" | "forage" | "exit";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -78,6 +78,8 @@ export const START = at(120, 88);
 /** the lake, below the pens; the jetty runs into it from the end of the path */
 export const LAKE: Rect = box({ x: 196, y: 350, w: 124, h: 46 });
 export const JETTY: Rect = box({ x: 246, y: 342, w: 22, h: 28 });
+/** the trail south from below the lake to the meadow's edge, on to Sunny Beach */
+export const SOUTH_TRAIL = { x: LAKE.x + LAKE.w / 2 - 7, y: LAKE.y + LAKE.h + 6, w: 14 };
 /** the sign at the east end of the road, where the way into the Monster Wood starts */
 export const GATE = { x: WORLD_W - 64, y: ROAD.y1 + 8 };
 /** the road ends at the gate; past it a trail runs on into the Monster Wood */
@@ -216,6 +218,8 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
       if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, CASINO_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, OFFICE_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
+      // the trail south to the beach, and its signpost, left clear
+      if (y > SOUTH_TRAIL.y - 10 && Math.abs(x - SOUTH_TRAIL.x - SOUTH_TRAIL.w / 2) < 30) continue;
       const pastGate = x > ROAD_END;
       const edge = Math.min(x, y, WORLD_W - x, WORLD_H - y);
       const east = x > FX + FARM_W ? (x - FX - FARM_W) / (WORLD_W - FX - FARM_W) : 0;
@@ -241,7 +245,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
 export const SCENERY: { kind: SceneryKind; x: number; y: number }[] = [...FARM_SCENERY.map((k) => ({ ...k, ...at(k.x, k.y) })), ...wildScenery()];
 
 /** what of a piece of scenery the farmer bumps into: a trunk, or the whole of a low thing */
-function sceneryBase(k: { kind: SceneryKind; x: number; y: number }): Rect {
+export function sceneryBase(k: { kind: SceneryKind; x: number; y: number }): Rect {
   const w = k.kind === "bush" ? 12 : k.kind === "rock" || k.kind === "hay" ? 9 : k.kind === "apple" ? 7 : 6;
   return { x: k.x - w / 2, y: k.y - 4, w, h: 4 };
 }
@@ -583,7 +587,7 @@ export const ROOM = { w: 208, h: 144 };
  * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door,
  * the orchard's fruit in two baskets either side of the door, and the ponds' fish in an ice box in the corner
  */
-export const SHELF_ITEMS = Object.keys(ITEMS).filter((id) => !ITEMS[id].yard && !ITEMS[id].dish);
+export const SHELF_ITEMS = Object.keys(ITEMS).filter((id) => !ITEMS[id].yard && !ITEMS[id].dish && !ITEMS[id].wild);
 /** the shelves on the wall and the crates on the floor, as drawn (their top left, in the room) */
 export const WALL_SHELVES = [{ x: 16, y: 31 }, { x: 146, y: 31 }];
 export const CRATES = [{ x: 42, y: 70 }, { x: 112, y: 70 }];

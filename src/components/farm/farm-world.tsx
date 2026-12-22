@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DoorOpen, Footprints, Minus, Plus } from "lucide-react";
+import { DoorOpen, Footprints, Map as MapIcon, Minus, Plus, X } from "lucide-react";
 import { VILLAGERS, animalById, cropById, fruitOfTree } from "@/content/farm";
 import { SKY_WORDS } from "@/content/farm-talk";
 import { canDeliver, debrisKind, growth, nextPenPrice, nextPlotPrice, nextPondPrice, penStage, plotStage, treeStage, type FarmState, type Look, type Pen } from "@/lib/farm";
@@ -106,6 +106,9 @@ import {
 } from "@/lib/farm-world";
 import { dishesReady } from "@/lib/farm-kitchen";
 import { flyingNow, ridingNow } from "@/lib/farm-mounts";
+import { exitObjects, exitsOf, exitAt, findObjects, findsLeft, isRegion, regionMap, regionWalls, sizeOf as placeSize, type Exit } from "@/lib/farm-regions";
+import { PLACES, placeOf, type Place, type RegionId } from "@/content/regions";
+import { drawFind, drawRegionLife, regionArt } from "./region-art";
 import { mountById } from "@/content/mounts";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
 import { bottleWaiting } from "@/lib/farm-treasure";
@@ -180,7 +183,93 @@ const KEYS: Record<string, [number, number]> = {
   d: [1, 0],
 };
 const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i === b?.i;
-type Scene = "farm" | "barn" | "casino";
+type Scene = "farm" | "barn" | "casino" | RegionId;
+
+/** where each place sits on the world map (in % of its width and height), and the roads between them */
+const MAP_AT: Record<Place, { x: number; y: number }> = { forest: { x: 20, y: 36 }, farm: { x: 62, y: 36 }, beach: { x: 66, y: 80 } };
+/**
+ * The world map: the farm with the pine forest to the west and the beach to the south, roads between them; each
+ * place a button that goes straight there, with what is left to find there today. Where the farmer is, a pin.
+ */
+function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: RegionId) => number; onGo: (p: Place) => void; onClose: () => void }) {
+  const first = useRef<HTMLButtonElement>(null);
+  useEffect(() => first.current?.focus(), []);
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="world-map-title"
+      className="absolute inset-0 z-40 grid place-items-center bg-ink/45 p-[calc(0.75rem+var(--st))_calc(0.75rem+var(--sr))_calc(0.75rem+var(--sb))_calc(0.75rem+var(--sl))]"
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" || e.key === "m" || e.key === "M") {
+          e.preventDefault();
+          e.stopPropagation();
+          onClose();
+        }
+      }}
+    >
+      <div className="flex max-h-full w-full max-w-xl flex-col rounded-[1.25rem] border-[2.5px] border-ink bg-[#f6e7c1] p-3 shadow-[0_6px_0_0_var(--color-ink)]">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <h2 id="world-map-title" className="font-display text-lg font-extrabold leading-tight">
+            🗺️ World map <span className="text-sm font-semibold text-ink-soft">· Bản đồ</span>
+          </h2>
+          <button type="button" onClick={onClose} aria-label="Close · Đóng" className="grid size-9 place-items-center rounded-full border-2 border-ink bg-card hover:bg-sun-soft">
+            <X className="size-5" aria-hidden />
+          </button>
+        </div>
+        <div className="relative aspect-[16/9] min-h-0 w-full overflow-hidden rounded-xl border-2 border-ink/70 bg-[#8fcf6a]">
+          {/* the land: the forest's dark green to the west, the sea along the bottom, sand above it */}
+          <div aria-hidden className="absolute inset-y-0 left-0 w-[38%] bg-[radial-gradient(circle_at_30%_40%,#3f8a3c,#2f6e31)]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[24%] bg-[#e9d39a]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[11%] bg-[#3b9bd0]" />
+          {/* a few trees in the wood and on the farm, waves on the sea */}
+          {[[6, 14], [14, 64], [28, 12], [9, 40], [31, 70], [24, 52], [86, 14], [92, 52], [44, 60]].map(([x, y], k) => (
+            <span key={k} aria-hidden className="absolute -translate-x-1/2 -translate-y-1/2 text-lg opacity-90 sm:text-xl" style={{ left: `${x}%`, top: `${y}%` }}>
+              {x < 36 ? "🌲" : "🌳"}
+            </span>
+          ))}
+          {[12, 34, 88].map((x) => (
+            <span key={x} aria-hidden className="absolute bottom-[3%] -translate-x-1/2 text-xs font-black text-white/80" style={{ left: `${x}%` }}>
+              〰
+            </span>
+          ))}
+          <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
+            <path d={`M${MAP_AT.forest.x} ${MAP_AT.forest.y} L${MAP_AT.farm.x} ${MAP_AT.farm.y} L${MAP_AT.beach.x} ${MAP_AT.beach.y}`} fill="none" stroke="#c9a46a" strokeWidth="2.4" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+          </svg>
+          {PLACES.map((pl, k) => {
+            const at = MAP_AT[pl.id];
+            const n = pl.id === "farm" ? null : left(pl.id);
+            const me = pl.id === here;
+            return (
+              <button
+                key={pl.id}
+                ref={k === 0 ? first : undefined}
+                type="button"
+                onClick={() => onGo(pl.id)}
+                aria-current={me ? "location" : undefined}
+                className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl border-2 border-ink px-2 py-1 text-center shadow-[0_2px_0_0_var(--color-ink)] ${me ? "bg-sun" : "bg-card hover:bg-sun-soft"}`}
+                style={{ left: `${at.x}%`, top: `${at.y}%` }}
+              >
+                {me && <span className="absolute -top-5 text-lg" aria-hidden>📍</span>}
+                <span className="text-2xl leading-none" aria-hidden>{pl.emoji}</span>
+                <span className="text-xs font-extrabold leading-tight sm:text-sm">{pl.en}</span>
+                <span className="text-[0.6875rem] font-semibold leading-tight text-ink-soft">
+                  {me ? "You are here · Bạn ở đây" : n === null ? pl.vi : n ? `${pl.vi} · ✨${n}` : `${pl.vi} · hết đồ`}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-center text-xs font-semibold text-ink-soft">Tap a place to go · Chạm để đến. Or walk: the road west, the trail south of the lake.</p>
+      </div>
+    </div>
+  );
+}
+/** inside a building (the barn, the casino), not out on the farm or in one of the lands beyond it */
+const isIndoors = (s: Scene) => s === "barn" || s === "casino";
 /** a room's size, or null outdoors */
 const roomOf = (s: Scene): { w: number; h: number } | null => (s === "barn" ? ROOM : s === "casino" ? CASINO_ROOM : null);
 /** what of a room the view is fitted to: all of the barn, a part of the roomy casino (the camera follows the farmer) */
@@ -768,7 +857,7 @@ export function FarmWorld({
     if (!c) return;
     let acc = 0;
     const onWheel = (e: WheelEvent) => {
-      if (sceneRef.current !== "farm" || e.ctrlKey) return;
+      if (isIndoors(sceneRef.current) || e.ctrlKey) return;
       e.preventDefault();
       acc += e.deltaY;
       if (Math.abs(acc) < 60) return;
@@ -793,10 +882,49 @@ export function FarmWorld({
     nearRef.current = null;
     setNear(null);
   };
+  /** the land just come into, its name shown for a moment */
+  const [arrived, setArrived] = useState<{ place: Place; at: number } | null>(null);
+  useEffect(() => {
+    if (!arrived) return;
+    const id = window.setTimeout(() => setArrived(null), 2600);
+    return () => window.clearTimeout(id);
+  }, [arrived]);
+  /** going out of one place into another, by a way out (or the map): in at its arrival spot, facing on */
+  const travel = (to: Place, at: { x: number; y: number }, facing: Facing) => {
+    const p = player.current;
+    sceneRef.current = to;
+    setScene(to);
+    goal.current = null;
+    p.x = at.x;
+    p.y = at.y;
+    p.facing = facing;
+    if (facing === "left" || facing === "right") p.side = facing;
+    p.moving = false;
+    fade.current = performance.now();
+    nearRef.current = null;
+    setNear(null);
+    setArrived({ place: to, at: performance.now() });
+  };
+  const takeExit = (e: Exit) => travel(e.to, e.at, e.facing);
+  /** the map open, to go straight to another place */
+  const [mapOpen, setMapOpen] = useState(false);
+  /** straight to a place from the map: in where its road from here comes in */
+  const goPlace = (to: Place) => {
+    const here = sceneRef.current;
+    setMapOpen(false);
+    if (here === to || isIndoors(here)) return;
+    const e = to === "farm" ? exitsOf(here as Place).find((x) => x.to === "farm") : exitsOf("farm").find((x) => x.to === to);
+    if (e) takeExit(e);
+    window.setTimeout(() => canvasRef.current?.focus({ preventScroll: true }), 0);
+  };
   /** using something: the barn, the casino once built, and their doors move between the scenes; the rest is the game's */
   const use = (t: Target) => {
     player.current.hop = performance.now();
-    if (t.kind === "barn") moveTo("barn");
+    const here = sceneRef.current;
+    if (t.kind === "exit" && !isIndoors(here)) {
+      const e = exitsOf(here as Place).find((x) => x.to === PLACES[t.i]?.id);
+      if (e) takeExit(e);
+    } else if (t.kind === "barn") moveTo("barn");
     else if (t.kind === "casino" && live.current.farm.casino) moveTo("casino");
     else if (t.kind === "door") moveTo("farm");
     else onAct(t);
@@ -807,9 +935,14 @@ export function FarmWorld({
     const f = live.current.farm;
     // on the wing, straight there over whatever is in the way
     const way =
-      s === "farm" && flyingNow(f)
+      !isIndoors(s) && flyingNow(f)
         ? [to]
-        : findPath(player.current, to, s === "barn" ? roomWalls() : s === "casino" ? casinoWalls() : solids(builtHouses(f), f.track, f.casino), roomOf(s) ?? { w: WORLD_W, h: WORLD_H });
+        : findPath(
+            player.current,
+            to,
+            s === "barn" ? roomWalls() : s === "casino" ? casinoWalls() : isRegion(s) ? regionWalls(s) : solids(builtHouses(f), f.track, f.casino),
+            roomOf(s) ?? (isRegion(s) ? placeSize(s) : { w: WORLD_W, h: WORLD_H }),
+          );
     goal.current = { way: way ?? [to], obj, stuck: 0 };
   };
 
@@ -927,8 +1060,9 @@ export function FarmWorld({
       const scene = sceneRef.current;
       const inBarn = scene === "barn";
       const inCasino = scene === "casino";
-      const indoors = scene !== "farm";
-      const size = roomOf(scene) ?? { w: WORLD_W, h: WORLD_H };
+      const indoors = isIndoors(scene);
+      const inRegion = isRegion(scene);
+      const size = roomOf(scene) ?? (inRegion ? placeSize(scene) : { w: WORLD_W, h: WORLD_H });
       const zoom = zoomFor(fitOf(scene), view, insets.current.top + insets.current.bottom, stepNow(), fullRef.current);
       const viewW = view.cssW / zoom;
       const viewH = view.cssH / zoom;
@@ -1025,7 +1159,9 @@ export function FarmWorld({
         ? roomObjs
         : inCasino
           ? casinoObjs
-          : [...worldObjects(f, clock), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle];
+          : inRegion
+            ? [...findObjects(f, scene, dayOf(clock)), ...exitObjects(scene)]
+            : [...worldObjects(f, clock), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle, ...exitObjects("farm")];
       objectsRef.current = objects;
 
       // ---- move: keys first, else towards a tapped goal
@@ -1069,7 +1205,7 @@ export function FarmWorld({
         }
       }
       // fishing: held still with a fish on, else walking off reels in
-      const trip = indoors ? null : live.current.fishing;
+      const trip = indoors || inRegion ? null : live.current.fishing;
       if (trip) {
         if (trip.phase === "hooked" || trip.phase === "reel") {
           dx = 0;
@@ -1083,8 +1219,10 @@ export function FarmWorld({
       // a flying mount flies over the walls; landing (or getting off) where nobody can stand puts the farmer down
       // on the nearest open ground
       const flying = !indoors && !trip && flyingNow(f);
+      /** what the feet bump into out here: the farm's walls, or the land's */
+      const here = inRegion ? regionWalls(scene) : walls;
       if (p.flew && !flying && !indoors) {
-        const down = freeSpot(p.x, p.y, walls);
+        const down = freeSpot(p.x, p.y, here, size);
         p.x = down.x;
         p.y = down.y;
         goal.current = null;
@@ -1100,7 +1238,7 @@ export function FarmWorld({
         const dist = goal.current ? Math.min(SPEED * fast * dt, len) : SPEED * fast * dt * pace;
         const sx = (dx / len) * dist;
         const sy = (dy / len) * dist;
-        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : inCasino ? casinoWallList : flying ? [] : walls, size);
+        const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : inCasino ? casinoWallList : flying ? [] : here, size);
         if (goal.current) {
           // walking into a wall for a while gives up the goal
           goal.current.stuck = moved.x === p.x && moved.y === p.y ? goal.current.stuck + dt : 0;
@@ -1126,6 +1264,13 @@ export function FarmWorld({
           dust = mount ? 0.12 : 0.22;
           bits.push({ x: p.x - (dx / len) * 4 + (Math.random() - 0.5) * 4, y: p.y - 1, vx: (-dx / len) * 6, vy: -6 - Math.random() * 4, g: 10, life: 0.45, age: 0, color: "#efe2c4", size: 2 });
         }
+        // walking off the map's edge where a way out is: on into the next place
+        const out = !indoors ? exitAt(scene as Place, p.x, p.y) : null;
+        if (out) {
+          live.current.use({ kind: "exit", i: PLACES.findIndex((q) => q.id === out.to) });
+          raf = requestAnimationFrame(frame);
+          return;
+        }
         // stepping onto the barn's door mat walks out
         if (dy > 0 && ((inBarn && atRoomDoor(p.x, p.y)) || (inCasino && atCasinoDoor(p.x, p.y)))) {
           live.current.use({ kind: "door", i: 0 });
@@ -1143,7 +1288,7 @@ export function FarmWorld({
 
       // ---- the walking pet roams round the farmer by itself: it picks a spot near them, trots there, sits a
       // while, and goes off again; left behind, it runs after them along their steps (round the walls they went round)
-      const own = indoors ? null : petOut(f);
+      const own = indoors || inRegion ? null : petOut(f);
       const pet = petRef.current;
       const show = live.current.petShow;
       const showing = !!show && t - show.at < TRICK_MS;
@@ -1779,6 +1924,65 @@ export function FarmWorld({
         return;
       }
 
+      // ---- out in one of the lands beyond the farm: its ground, what lies about to be found, its trees and
+      // things stood up with the farmer among them, its signposts home, and its night
+      if (inRegion) {
+        const sheet = sheetArt();
+        const ra = regionArt(scene, sheet);
+        const g = ra.ground;
+        const gk = g.width / size.w;
+        // past the map's edge its ground runs on: its edge rows and columns drawn out to fill the view
+        const R = 400;
+        ctx.drawImage(g, 0, 0, 1, g.height, -R, 0, R, size.h);
+        ctx.drawImage(g, g.width - 1, 0, 1, g.height, size.w, 0, R, size.h);
+        ctx.drawImage(g, 0, 0, g.width, 1, -R, -R, size.w + R * 2, R);
+        ctx.drawImage(g, 0, g.height - 1, g.width, 1, -R, size.h, size.w + R * 2, R);
+        ctx.drawImage(g, 0, 0, g.width, g.height, 0, 0, g.width / gk, g.height / gk);
+        const night = dark > NIGHT * 0.6;
+        drawRegionLife(ctx, scene, t, { x: cam.x, y: cam.y, w: viewW, h: viewH }, night);
+        const m = regionMap(scene);
+        const day = dayOf(clock);
+        const finds = findsLeft(f, scene, day);
+        finds.forEach((x) => {
+          const s0 = m.finds[x.spot];
+          drawFind(ctx, art.icons[x.item], s0.x, s0.y, t, x.spot);
+        });
+        const items: { y: number; draw: () => void }[] = [];
+        for (const k of ra.props)
+          if (k.x > cam.x - 40 && k.x < cam.x + viewW + 40 && k.y > cam.y - 4 && k.y < cam.y + viewH + 70) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
+        for (const e of m.exits) {
+          const to = placeOf(e.to);
+          items.push({ y: e.sign.y, draw: () => drawSignpost(ctx, { x: e.sign.x, y: e.sign.y, title: `${to.emoji} ${to.en}`, sub: to.vi }, font, sheet?.sign ?? null) });
+        }
+        items.push({ y: flyingNow(f) ? Infinity : p.y, draw: drawFarmer });
+        items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+        // a campfire's flicker by the cabin
+        for (const k of ra.props)
+          if (k.kind === "campfire" && Math.random() < 0.5)
+            bits.push({ x: k.x + (Math.random() - 0.5) * 4, y: k.y - 6, vx: (Math.random() - 0.5) * 4, vy: -10 - Math.random() * 6, g: -2, life: 0.5, age: 0, color: ["#ffb02e", "#ff6a2a", "#ffe27a"][Math.floor(Math.random() * 3)], size: 1 });
+        ctx.setTransform(s, 0, 0, s, 0, 0);
+        if (festive) drawSnow(ctx, viewW, viewH, t, weather === "rainy");
+        else if (weather === "rainy") drawRain(ctx, viewW, viewH, t);
+        if (weather === "foggy") drawFog(ctx, viewW, viewH, t);
+        if (dark > 0 && dark < NIGHT) {
+          ctx.fillStyle = `rgba(255,130,60,${0.14 * (1 - Math.abs(dark / NIGHT - 0.5) * 2)})`;
+          ctx.fillRect(0, 0, viewW, viewH);
+        }
+        if (dark > 0)
+          drawDarkness(ctx, shade, dark, [
+            light(p.x, p.y - 10, 46),
+            ...ra.props.filter((k) => k.kind === "campfire").map((k) => light(k.x, k.y - 6, 40)),
+            ...ra.props.filter((k) => k.kind === "cabin").map((k) => light(k.x, k.y - 14, 22)),
+            ...finds.map((x) => light(m.finds[x.spot].x, m.finds[x.spot].y - 4, 8)),
+          ]);
+        world();
+        highlight();
+        drawFx();
+        fadeOver();
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+
       const land = stat.land;
       ctx.drawImage(stat.wilds, -WILD, -WILD, WORLD_W + WILD * 2, WORLD_H + WILD * 2);
       ctx.drawImage(stat.ground, 0, 0, WORLD_W, WORLD_H);
@@ -2140,6 +2344,11 @@ export function FarmWorld({
       // ---- a signpost in front of each building
       for (const s of signposts(f))
         if (s.x > cam.x - 30 && s.x < cam.x + viewW + 30 && s.y > cam.y - 4 && s.y < cam.y + viewH + 20) items.push({ y: s.y, draw: () => drawSignpost(ctx, s, font, sheet?.sign ?? null) });
+      // and one at each way out of the farm, to the lands beyond
+      for (const e of exitsOf("farm")) {
+        const to = placeOf(e.to);
+        items.push({ y: e.sign.y, draw: () => drawSignpost(ctx, { x: e.sign.x, y: e.sign.y, title: `${to.emoji} ${to.en}`, sub: to.vi }, font, sheet?.sign ?? null) });
+      }
       // ---- the garden: what has come up on the grass, shaking under each chop (the farmer's or the gardener's)
       const choppers = new Set([...people.values()].filter((v) => v.task?.kind === "clear" && v.until && !v.moving).map((v) => (v.task as { spot: number }).spot));
       for (const d of liveDebris(f)) {
@@ -2466,7 +2675,9 @@ export function FarmWorld({
 
   const info = near ? describe(near) : null;
   const inBarn = scene === "barn";
-  const indoors = scene !== "farm";
+  const indoors = isIndoors(scene);
+  const inRegion = isRegion(scene);
+  const today = dayOf(now);
   const phaseId = phaseAt(new Date(now));
   const weather = SKY_WORDS[skyWord(weatherAt(now), phaseId, festivalOn(dayOf(now)))];
   const phase = SKY_WORDS[phaseId];
@@ -2530,7 +2741,10 @@ export function FarmWorld({
           } else if (k === "Escape" && fishing && fishing.phase !== "hooked" && fishing.phase !== "reel") {
             e.preventDefault();
             onFishStop?.();
-          } else if (k === "Escape" && sceneRef.current !== "farm") {
+          } else if (k === "m" && !indoors && !fishing && !e.repeat) {
+            e.preventDefault();
+            setMapOpen((o) => !o);
+          } else if (k === "Escape" && isIndoors(sceneRef.current)) {
             e.preventDefault();
             moveTo("farm");
           }
@@ -2538,6 +2752,21 @@ export function FarmWorld({
         onKeyUp={(e) => keys.current.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key)}
         onBlur={() => keys.current.clear()}
       />
+      {/* the land just come into: its name across the view for a moment */}
+      <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-[calc(9.5rem+var(--sb))] z-20 flex justify-center short:bottom-[calc(4.25rem+var(--sb))]">
+        {arrived && (
+          <div key={arrived.at} className="arrive rounded-2xl border-[2.5px] border-ink bg-card px-5 py-2 text-center shadow-[0_4px_0_0_var(--color-ink)]">
+            <p className="font-display text-xl font-extrabold leading-tight sm:text-2xl">
+              <span aria-hidden>{placeOf(arrived.place).emoji}</span> {placeOf(arrived.place).en}
+            </p>
+            <p className="text-sm font-semibold text-ink-soft">{placeOf(arrived.place).vi}</p>
+          </div>
+        )}
+      </div>
+      {mapOpen && !indoors && <WorldMap here={scene as Place} left={(id) => findsLeft(farm, id, today).length} onGo={goPlace} onClose={() => {
+        setMapOpen(false);
+        canvasRef.current?.focus({ preventScroll: true });
+      }} />}
       {/* the game's display, over the top of the map */}
       <div ref={hudRef} className="pointer-events-none absolute left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] top-[calc(0.5rem+var(--st))] z-10">
         {hud}
@@ -2562,6 +2791,15 @@ export function FarmWorld({
               <span aria-hidden>{mountById(farm.stable.pick)?.emoji ?? "🐴"}</span>
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => setMapOpen(true)}
+            aria-label="World map · Bản đồ thế giới (phím M)"
+            title="World map · Bản đồ (M)"
+            className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
+          >
+            <MapIcon className="size-5" aria-hidden />
+          </button>
           <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
             <Plus className="size-5" aria-hidden />
           </button>
@@ -2598,7 +2836,7 @@ export function FarmWorld({
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there (on a short screen, at the end
             of the bar's row rather than a row of its own) */}
         <div className="mb-1.5 flex h-9 justify-center short:order-last short:mb-0 short:max-w-[45%] short:shrink-0">
-          {hint && !indoors && !fishing && !same(near, hint.target) && (
+          {hint && !indoors && !inRegion && !fishing && !same(near, hint.target) && (
             <button
               type="button"
               onClick={goHint}
@@ -2644,7 +2882,7 @@ export function FarmWorld({
                   <span className="sm:hidden">Chạm vào nơi muốn đến. </span>
                 </>
               )}
-              Ra hồ phía dưới để câu cá.
+              {inRegion ? "Nhặt đồ lấp lánh ✨ mang về kho · biển gỗ dẫn về nông trại (phím M: bản đồ)." : "Ra hồ phía dưới để câu cá."}
             </p>
           )}
           {indoors ? (

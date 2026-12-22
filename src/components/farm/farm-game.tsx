@@ -139,6 +139,8 @@ import { TreasureChip, TreasureMap } from "./farm-treasure";
 import { clueOf, digTreasure, huntOn, openBottle, seeMapVi } from "@/lib/farm-treasure";
 import { clueById } from "@/content/treasure";
 import { placeClear } from "@/lib/farm-world";
+import { fromFindTarget, findsLeft, pickFind } from "@/lib/farm-regions";
+import { PLACES, placeOf } from "@/content/regions";
 import { MountShop } from "./farm-mounts";
 import { buyMount, pickMount, toggleRide } from "@/lib/farm-mounts";
 import { FLY, RIDE, mountById } from "@/content/mounts";
@@ -1287,6 +1289,20 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setDialog({ kind: "treasure" });
   };
 
+  /** a find picked up in one of the lands: into the barn, a little XP */
+  const forageNow = (i: number) => {
+    const { id, spot } = fromFindTarget(i);
+    const day = dayOf(clock());
+    const r = pickFind(farm, id, spot, day);
+    if (!r) return;
+    change(() => r.farm);
+    const it = ITEMS[r.item];
+    fx({ kind: "collect", at: { kind: "forage", i }, amount: 1, icon: r.item, xp: 1 }, "pop");
+    speak(`A ${it.en}!`);
+    const left = findsLeft(r.farm, id, day).length;
+    toast(`${it.emoji} ${it.en} · ${it.vi} → kho${left ? ` · còn ${left} món ở ${placeOf(id).vi}` : ` · đã nhặt hết hôm nay ở ${placeOf(id).vi}, mai quay lại nhé`}`);
+  };
+
   /** a mount bought at the pet shop: the farmer gets on at once */
   const buyMountNow = (id: string) => {
     const m = mountById(id);
@@ -1325,6 +1341,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "gift") openGiftNow(t.i);
     else if (t.kind === "bottle") openBottleNow();
     else if (t.kind === "dig") digNow();
+    else if (t.kind === "forage") forageNow(t.i);
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "mail") openLetter();
     else if (t.kind === "npc") startTalk(t.i);
@@ -1401,6 +1418,16 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     if (t.kind === "bottle") return { title: "🍾 A bottle on the shore · Chai thư dạt vào bờ", action: "Open · Mở chai" };
     if (t.kind === "dig") return { title: "⛏️ The ground looks soft here · Đất ở đây hơi xốp", action: "Dig · Đào" };
+    if (t.kind === "forage") {
+      const { id, spot } = fromFindTarget(t.i);
+      const x = findsLeft(farm, id, dayOf(clock())).find((k) => k.spot === spot);
+      const it = x && ITEMS[x.item];
+      return { title: it ? `${it.emoji} ${it.en} · ${it.vi}` : "✨ Something here · Có gì đó", action: "Pick up · Nhặt" };
+    }
+    if (t.kind === "exit") {
+      const to = PLACES[t.i] ?? placeOf("farm");
+      return { title: `${to.emoji} To ${to.en} · Đến ${to.vi}`, action: "Go · Đi" };
+    }
     if (t.kind === "gift") return { title: "🎁 A gift · Một hộp quà Giáng sinh", action: "Open · Mở quà" };
     if (t.kind === "mail") return mailWaiting(mail, today) ? { title: "📬 Mailbox · Hộp thư: a new letter!", action: "Open · Mở thư" } : { title: "📭 Mailbox · Hộp thư: read today", action: "Read again · Đọc lại" };
     if (t.kind === "board") return { title: `📋 Order board · Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} waiting`, action: "Orders · Xem đơn" };

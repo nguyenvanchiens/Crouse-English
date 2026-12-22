@@ -14,6 +14,7 @@ import { PET_SHEET } from "./pet-sheet";
 import { MOUNT_SHEET } from "./mount-sheet";
 import { MOUNT_VIEW_SHEET } from "./mount-view-sheet";
 import { FLYER_SHEET } from "./flyer-sheet";
+import { REGION_SHEET } from "./region-sheet";
 import { mountLegs, type MountLegs } from "./mount-legs";
 import { PEOPLE_SHEET } from "./people-sheet";
 import type { PetSprites } from "./pet-art";
@@ -21,7 +22,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts", "mount-views", "flyers"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts", "mount-views", "flyers", "regions"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -107,6 +108,8 @@ export interface SheetArt {
   mountViews: Record<string, Record<"down" | "up", { img: HTMLCanvasElement; legs: number }>>;
   /** the flying mounts' wing beats: side on both ways, from the front (flying down) and from behind (flying up) */
   flyers: Record<string, Record<"right" | "left" | "down" | "up", { frames: HTMLCanvasElement[]; foot: number }>>;
+  /** the lands' scenery and finds (twice the map's resolution) */
+  regions: { things: Record<string, HTMLCanvasElement> };
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
@@ -256,6 +259,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
   ) as Land;
   const goods = Object.fromEntries(SHEETS.goods.ids.map((id, r) => [id, cut(img.goods, 0, r * SHEETS.goods.icon, SHEETS.goods.icon, SHEETS.goods.icon)]));
   for (const [id, [x, y, w, h]] of Object.entries(GARDEN_SHEET.icons)) goods[id] = cut(img.garden, x, y, w, h);
+  for (const [id, [x, y, w, h]] of Object.entries(REGION_SHEET.icons)) goods[id] = cut(img.regions, x, y, w, h);
   const pieces = Object.fromEntries(
     Object.entries(GARDEN_SHEET.pieces).map(([id, [x, y, w, h]]) => [id, { img: half(cut(img.garden, x, y, w, h)), w: w / 2, h: h / 2, ax: w / 4, ay: h / 2 - 1 }]),
   ) as SheetArt["garden"]["pieces"];
@@ -329,6 +333,7 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
         return [id, { right: of(v.side), left: of(v.side, true), down: of(v.front), up: of(v.back) }];
       }),
     ),
+    regions: { things: Object.fromEntries(Object.entries(REGION_SHEET.things).map(([id, [x, y, w, h]]) => [id, half(cut(img.regions, x, y, w, h))])) },
     petShop: half(img["pet-shop"]),
     office: half(img.office),
     people: Object.fromEntries(

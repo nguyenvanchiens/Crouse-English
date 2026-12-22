@@ -659,6 +659,26 @@ body {
   animation: chip-drop 220ms ease-out both;
 }
 
+/* a land's name as the farmer walks into it: pops up, stays, and is taken away by the page */
+@keyframes arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  22%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.arrive {
+  animation: arrive 2.6s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

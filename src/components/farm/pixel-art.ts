@@ -4,7 +4,7 @@
  */
 import { LOOK_OPTIONS } from "@/content/farm";
 import type { Look } from "@/lib/farm";
-import { CLEARING, FARM_H, FARM_W, FIELD_MAX, FX, FY, GROVE_PATH, JETTY, LAKE, MEADOW, ORCHARD, ORCHARD_LANE, PENS_MAX, ROAD, ROAD_END } from "@/lib/farm-world";
+import { CLEARING, FARM_H, FARM_W, FIELD_MAX, FX, FY, GROVE_PATH, JETTY, LAKE, MEADOW, ORCHARD, ORCHARD_LANE, PENS_MAX, ROAD, ROAD_END, SOUTH_TRAIL } from "@/lib/farm-world";
 import type { Land, LandSprite, SheetArt } from "./sheet-art";
 
 export const INK = "#1f1b2e";
@@ -336,6 +336,13 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
   ctx.fillRect(0, m + ROAD.y0 - 1, m + ROAD_END + 1, 16);
   ctx.fillStyle = "#e3c58f";
   ctx.fillRect(0, m + ROAD.y0, m + ROAD_END, 14);
+  // and the sandy trail runs on south, to the beach
+  ctx.fillStyle = "#d8bf8a";
+  ctx.fillRect(m + SOUTH_TRAIL.x - 1, m + h - 1, SOUTH_TRAIL.w + 2, m + 1);
+  ctx.fillStyle = "#efdcae";
+  ctx.fillRect(m + SOUTH_TRAIL.x, m + h - 1, SOUTH_TRAIL.w, m + 1);
+  /** on the trail south, or close by it */
+  const southward = (x: number, y: number, pad: number) => y > h - 20 && x > SOUTH_TRAIL.x - pad && x < SOUTH_TRAIL.x + SOUTH_TRAIL.w + pad;
   // woods: a tree here and there near the farm, closer together further out; none on the road
   const trees: { x: number; y: number; art: Scenic }[] = [];
   const step = 18;
@@ -344,7 +351,7 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
       const x = gx + (hash(gx, gy + 5) - 0.5) * step;
       const y = gy + (hash(gx + 9, gy) - 0.5) * step;
       const o = out(x, y);
-      if (o < 0.02 || (x < ROAD_END && y > ROAD.y0 - 14 && y < ROAD.y1 + 50) || hash(gx + 3, gy + 1) > 0.45 + o) continue;
+      if (o < 0.02 || (x < ROAD_END && y > ROAD.y0 - 14 && y < ROAD.y1 + 50) || southward(x, y, 22) || hash(gx + 3, gy + 1) > 0.45 + o) continue;
       const r = hash(gx + 7, gy + 7);
       const kind = r < 0.5 ? "pine" : r < 0.85 ? "tree" : "bush";
       trees.push({ x, y, art: sceneryOf(kind, 40 + (((gx * 31 + gy * 17) >>> 0) % 23), land) });
@@ -354,7 +361,7 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
     for (let k2 = 0; k2 < 260; k2++) {
       const x = hash(k2, 31) * (w + m * 2) - m;
       const y = hash(31, k2) * (h + m * 2) - m;
-      if (out(x, y) < 0.04 || (x < ROAD_END && y > ROAD.y0 - 10 && y < ROAD.y1 + 6)) continue;
+      if (out(x, y) < 0.04 || (x < ROAD_END && y > ROAD.y0 - 10 && y < ROAD.y1 + 6) || southward(x, y, 4)) continue;
       const kind = hash(k2, 5) > 0.8 ? land.flowers : land.grass;
       trees.push({ x, y, art: scenic(kind[k2 % kind.length], 0) });
     }
@@ -567,6 +574,11 @@ export function drawGround(w: number, h: number, land: Land | null = null): HTML
   // the lane runs on past the orchard to the path along the orchard houses' doors
   path(lane.x, ROAD.y1, lane.w, GROVE_PATH.y - ROAD.y1);
   path(GROVE_PATH.x, GROVE_PATH.y, GROVE_PATH.w, GROVE_PATH.h);
+  // a sandy trail from the lake's south shore off the map, down to the beach
+  ctx.fillStyle = "#d8bf8a";
+  ctx.fillRect(SOUTH_TRAIL.x - 1, SOUTH_TRAIL.y - 1, SOUTH_TRAIL.w + 2, h - SOUTH_TRAIL.y + 1);
+  ctx.fillStyle = "#efdcae";
+  ctx.fillRect(SOUTH_TRAIL.x, SOUTH_TRAIL.y, SOUTH_TRAIL.w, h - SOUTH_TRAIL.y);
   ctx.fillStyle = "#e3c58f";
   ctx.fillRect(jx, ROAD.y0, 14, 14);
   ctx.fillRect(lane.x, ROAD.y0, lane.w, 14);
