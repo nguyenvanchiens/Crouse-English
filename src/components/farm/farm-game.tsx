@@ -139,6 +139,9 @@ import { TreasureChip, TreasureMap } from "./farm-treasure";
 import { clueOf, digTreasure, huntOn, openBottle, seeMapVi } from "@/lib/farm-treasure";
 import { clueById } from "@/content/treasure";
 import { placeClear } from "@/lib/farm-world";
+import { MountShop } from "./farm-mounts";
+import { buyMount, pickMount, toggleRide } from "@/lib/farm-mounts";
+import { RIDE, mountById } from "@/content/mounts";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
@@ -1284,6 +1287,30 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     setDialog({ kind: "treasure" });
   };
 
+  /** a mount bought at the pet shop: the farmer gets on at once */
+  const buyMountNow = (id: string) => {
+    const m = mountById(id);
+    if (!m || !buyMount(farm, id, lp.level) || !pay(m.price)) return;
+    change((f) => buyMount(f, id, lp.level) ?? f);
+    fx({ kind: "buy" }, "buy");
+    speak(`A ${m.en}! ${RIDE.on.en}`);
+    toast(`${m.emoji} Bạn có ${m.en} · ${m.vi}! Đi nhanh x${m.speed} · nút ${m.emoji} cạnh bản đồ (phím R) để lên/xuống`);
+  };
+  /** on or off the mount: "Giddy up!" and "Whoa!" */
+  const rideNow = () => {
+    if (!farm.stable.pick) return;
+    const on = !farm.stable.riding;
+    updateFarm(toggleRide);
+    play(on ? "pop" : "tap");
+    speak(on ? RIDE.on.en : RIDE.off.en);
+  };
+  const pickMountNow = (id: string) => {
+    const next = pickMount(farm, id);
+    if (!next) return;
+    updateFarm(() => next);
+    speak(RIDE.on.en);
+  };
+
   /** what using a thing on the map does */
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
@@ -1594,6 +1621,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               ) : (
               <FarmWorld
                 mail={mailWaiting(mail, today)}
+                onRide={rideNow}
                 back={back}
                 petShow={petShow}
                 onPet={() => farm.petOut >= 0 && playPet(farm.petOut)}
@@ -2058,6 +2086,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           onPlay={playPet}
           onEarn={(need) => openEarn(need)}
         />
+        <MountShop farm={farm} coins={coins} level={lp.level} onBuy={buyMountNow} onPick={pickMountNow} onRide={rideNow} />
       </Modal>
       <Modal
         open={dialog?.kind === "pet" && !!farm.pets[dialog.i]}

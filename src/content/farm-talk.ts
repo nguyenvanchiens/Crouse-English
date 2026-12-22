@@ -5,6 +5,7 @@
  */
 import { ANIMALS, CROPS, DEBRIS, DECOR, FISH, ITEMS } from "./farm";
 import { PETS } from "./pets";
+import { MOUNTS } from "./mounts";
 
 export interface TalkLine { en: string; vi: string }
 export interface WrongLine extends TalkLine { why: string }
@@ -78,7 +79,7 @@ export const WORD_GROUPS: { group: WordGroup; title: string; hint: string }[] = 
   { group: "sky", title: "Thời tiết và thời gian", hint: "Gặp thời tiết hoặc buổi này để mở" },
   { group: "decor", title: "Trang trí", hint: "Mua món này ở cửa hàng để mở" },
   { group: "garden", title: "Dọn vườn", hint: "Dọn thứ này trong vườn (hoặc có nó trong đống gỗ) để mở" },
-  { group: "pet", title: "Thú cưng", hint: "Mua con này ở cửa hàng thú cưng để mở" },
+  { group: "pet", title: "Thú cưng và thú cưỡi", hint: "Mua con này ở cửa hàng thú cưng để mở" },
 ];
 
 /** the farm's places, by the kind of thing they are on the map */
@@ -133,5 +134,6 @@ export const NOTEBOOK: NotebookWord[] = [
     .filter((it) => it.yard)
     .map((it) => ({ id: `garden:${it.id}`, group: "garden" as const, en: it.en, vi: it.vi.replace(/^(khúc|hòn) /, ""), emoji: it.emoji })),
   ...PETS.map((p) => ({ id: `pet:${p.id}`, group: "pet" as const, en: p.en, vi: p.vi.replace(/^con /, ""), emoji: p.emoji })),
+  ...MOUNTS.map((m) => ({ id: `pet:${m.id}`, group: "pet" as const, en: m.en, vi: m.vi, emoji: m.emoji })),
 ];
 export const notebookWord = (id: string) => NOTEBOOK.find((w) => w.id === id);

@@ -104,6 +104,8 @@ import {
   type WorldObject,
 } from "@/lib/farm-world";
 import { dishesReady } from "@/lib/farm-kitchen";
+import { ridingNow } from "@/lib/farm-mounts";
+import { mountById } from "@/content/mounts";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
 import { bottleWaiting } from "@/lib/farm-treasure";
 import { clueById } from "@/content/treasure";
@@ -610,7 +612,10 @@ export function FarmWorld({
   petShow = null,
   onPet,
   mail = false,
+  onRide,
 }: {
+  /** on or off the mount (the farm's stable says which, and whether the farmer is on it) */
+  onRide?: () => void;
   /** a letter waits in the mailbox today: its flag up (a dish done in the kitchen shows over the farmhouse by itself) */
   mail?: boolean;
   /** the walking pet showing a trick (a move), or puzzled by a wrong command (no move), since a moment of performance.now */
@@ -706,7 +711,7 @@ export function FarmWorld({
     };
   }, []);
 
-  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity });
+  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity, side: (back === "wood" ? "left" : "right") as "left" | "right" });
   /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
   const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
@@ -1073,7 +1078,10 @@ export function FarmWorld({
       p.moving = len > 0;
       if (len > 0) {
         // keys walk at full speed (diagonals too); a goal is never overshot
-        const dist = goal.current ? Math.min(SPEED * dt, len) : SPEED * dt * pace;
+        // on a mount, faster (not indoors, nor while fishing)
+        const mount = !indoors && !trip ? ridingNow(f) : null;
+        const fast = mount?.speed ?? 1;
+        const dist = goal.current ? Math.min(SPEED * fast * dt, len) : SPEED * fast * dt * pace;
         const sx = (dx / len) * dist;
         const sy = (dy / len) * dist;
         const moved = moveFeet(p.x, p.y, sx, sy, inBarn ? roomWallList : inCasino ? casinoWallList : walls, size);
@@ -1086,9 +1094,13 @@ export function FarmWorld({
         p.y = moved.y;
         p.walk += dt;
         p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
+        if (Math.abs(dx) > 0.01) p.side = dx > 0 ? "right" : "left";
+        // a unicorn leaves sparkles behind it
+        if (mount?.id === "unicorn" && Math.random() < dt * 30)
+          bits.push({ x: p.x - (dx / len) * 12 + (Math.random() - 0.5) * 8, y: p.y - 6 - Math.random() * 10, vx: (-dx / len) * 8, vy: -4, g: 2, life: 0.6, age: 0, color: ["#ff8fe0", "#ffd23f", "#8fd3ff", "#ffffff"][Math.floor(Math.random() * 4)], size: 1 });
         // little puffs of dust behind the feet
         if ((dust -= dt) <= 0 && !indoors) {
-          dust = 0.22;
+          dust = mount ? 0.12 : 0.22;
           bits.push({ x: p.x - (dx / len) * 4 + (Math.random() - 0.5) * 4, y: p.y - 1, vx: (-dx / len) * 6, vy: -6 - Math.random() * 4, g: 10, life: 0.45, age: 0, color: "#efe2c4", size: 2 });
         }
         // stepping onto the barn's door mat walks out
@@ -1236,6 +1248,27 @@ export function FarmWorld({
       const light = (x: number, y: number, r: number) => ({ x: (x - cam.x) * s, y: (y - cam.y) * s, r: r * s });
       const hopY = t - p.hop < 220 ? -Math.round(Math.sin(((t - p.hop) / 220) * Math.PI) * 3) : 0;
       const drawFarmer = () => {
+        // on a mount: the mount side on, walking or standing, and the farmer sat in its saddle, the legs hidden
+        const mount = !indoors && !live.current.fishing ? ridingNow(f) : null;
+        const look = mount && sheet?.mounts[mount.id];
+        if (mount && look) {
+          const cells = look[p.side];
+          const mimg = p.moving ? cells[Math.floor(p.walk * 7) % 4] : cells[4];
+          const m = sizeOf(mimg);
+          const mx = snap(p.x) - m.w / 2;
+          const my = snap(p.y) - m.h + 1 + hopY;
+          drawShadow(ctx, snap(p.x), snap(p.y) - 1, Math.round(m.w * 0.7));
+          ctx.drawImage(mimg, mx, my, m.w, m.h);
+          const rider = farmer[p.side][0];
+          const r = sizeOf(rider);
+          const seatX = mx + m.w * (p.side === "right" ? mount.seat.x : 1 - mount.seat.x);
+          const seatY = my + m.h * mount.seat.y;
+          // the head and body, down to the hips, on the saddle; a bob in step with the walk
+          const keep = 0.68;
+          const bob = p.moving && Math.floor(p.walk * 7) % 2 ? 1 : 0;
+          ctx.drawImage(rider, 0, 0, rider.width, rider.height * keep, seatX - r.w / 2, seatY - r.h * keep + 2 + bob, r.w, r.h * keep);
+          return;
+        }
         const frames = farmer[p.facing];
         const fimg = p.moving ? frames[1 + (Math.floor(p.walk * 9) % 4)] : frames[0];
         const { w, h } = sizeOf(fimg);
@@ -2336,6 +2369,9 @@ export function FarmWorld({
           } else if (k === "e" || k === " " || k === "Enter") {
             e.preventDefault();
             if (nearRef.current && !e.repeat) use(nearRef.current);
+          } else if (k === "r" && onRide && !indoors && !e.repeat) {
+            e.preventDefault();
+            onRide();
           } else if ((k === "+" || k === "=" || k === "-") && !indoors) {
             e.preventDefault();
             zoomBy(k === "-" ? -1 : 1);
@@ -2362,6 +2398,18 @@ export function FarmWorld({
       {/* zoom in and out (also the mouse wheel and + / −); out of the way while fishing */}
       {!indoors && !fishing && (
         <div className="absolute right-[calc(0.5rem+var(--sr))] top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+          {onRide && farm.stable.pick && (
+            <button
+              type="button"
+              onClick={onRide}
+              aria-pressed={farm.stable.riding}
+              aria-label={farm.stable.riding ? "Get off · Xuống (phím R)" : "Ride · Cưỡi (phím R)"}
+              title={farm.stable.riding ? "Get off · Xuống (R)" : "Ride · Cưỡi (R)"}
+              className={`grid size-10 place-items-center rounded-full border-2 border-ink text-xl shadow-[0_2px_0_0_var(--color-ink)] ${farm.stable.riding ? "bg-sun" : "bg-card hover:bg-sun-soft"}`}
+            >
+              <span aria-hidden>{mountById(farm.stable.pick)?.emoji ?? "🐴"}</span>
+            </button>
+          )}
           <button type="button" onClick={() => zoomBy(1)} aria-label="Phóng to bản đồ" title="Phóng to (+)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
             <Plus className="size-5" aria-hidden />
           </button>

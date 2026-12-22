@@ -8,6 +8,7 @@ import { emptyWeeds, parseWeeds, type WeedState } from "./farm-weeds";
 import { emptyKitchen, knownDishes, parseKitchen, type Kitchen } from "./farm-kitchen";
 import { emptyGifts, parseGifts, type GiftDay } from "./farm-festival";
 import { parseTreasure, type TreasureDay } from "./farm-treasure";
+import { emptyStable, parseStable, type Stable } from "./farm-mounts";
 import {
   ANIMALS,
   CROPS,
@@ -155,6 +156,8 @@ export interface FarmState {
   gifts: GiftDay;
   /** the day's treasure hunt: the map found in the bottle, and whether its treasure was dug up */
   treasure: TreasureDay | null;
+  /** the mounts bought at the pet shop, the one ridden, and whether the farmer is on it */
+  stable: Stable;
   /** the villagers asked to work one more hour tonight: the night (its evening's date) and, by house, until when */
   late?: { night: string; until: Record<string, number> };
 }
@@ -241,6 +244,7 @@ export function emptyFarm(): FarmState {
     kitchen: emptyKitchen(),
     gifts: emptyGifts(),
     treasure: null,
+    stable: emptyStable(),
   };
 }
 
@@ -625,6 +629,7 @@ export function ownedWords(f: FarmState): string[] {
     ...f.pens.filter((p) => p.animal).map((p) => `animal:${p.animal}`),
     ...f.decor.map((d) => `decor:${d}`),
     ...f.pets.map((p) => `pet:${p.kind}`),
+    ...f.stable.owned.map((m) => `pet:${m}`),
   ];
 }
 
@@ -807,6 +812,7 @@ export function parseFarm(raw: string | null): FarmState {
     kitchen: parseKitchen(v.kitchen),
     gifts: parseGifts(v.gifts),
     treasure: parseTreasure(v.treasure),
+    stable: parseStable(v.stable),
     ...(isRecord(v.late) && typeof v.late.night === "string" && isRecord(v.late.until)
       ? { late: { night: v.late.night, until: Object.fromEntries(Object.entries(v.late.until).filter((e): e is [string, number] => typeof e[1] === "number" && e[1] > 0)) } }
       : {}),

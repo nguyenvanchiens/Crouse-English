@@ -1,0 +1,3 @@
+/** made by scripts/mount-sprites.mjs: where each mount's sprites are on public/farm/mounts.png ([x, y, w, h], twice
+ * the map's resolution, facing right): its walk's four steps and its stand, all of one size */
+export const MOUNT_SHEET = {"pony":{"walk":[[0,0,40,36],[42,0,40,36],[84,0,40,36],[126,0,40,36]],"stand":[168,0,40,36]},"horse":{"walk":[[0,38,46,42],[48,38,46,42],[96,38,46,42],[144,38,46,42]],"stand":[192,38,46,42]},"reindeer":{"walk":[[0,82,45,48],[47,82,45,48],[94,82,45,48],[141,82,45,48]],"stand":[188,82,45,48]},"camel":{"walk":[[0,132,49,44],[51,132,49,44],[102,132,49,44],[153,132,49,44]],"stand":[204,132,49,44]},"unicorn":{"walk":[[0,178,50,44],[52,178,50,44],[104,178,50,44],[156,178,50,44]],"stand":[208,178,50,44]}} as const;

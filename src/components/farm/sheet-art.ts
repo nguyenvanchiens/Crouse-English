@@ -11,13 +11,14 @@ import { GARDEN_SHEET } from "./garden-sheets";
 import { WORD_WEED_SHEET } from "./word-weed-sheet";
 import { SIGN_SHEET } from "./sign-sheet";
 import { PET_SHEET } from "./pet-sheet";
+import { MOUNT_SHEET } from "./mount-sheet";
 import { PEOPLE_SHEET } from "./people-sheet";
 import type { PetSprites } from "./pet-art";
 
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -97,6 +98,8 @@ export interface SheetArt {
   sign: Record<keyof typeof SIGN_SHEET.pieces, HTMLCanvasElement>;
   /** each pet's walk (four steps) and its sit, facing right; and the pet shop by the road */
   pets: PetSprites;
+  /** each mount's walk (four steps) and its stand, facing each way */
+  mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[] }>;
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
@@ -270,6 +273,12 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
         id,
         { walk: p.walk.map(([x, y, w, h]) => half(cut(img.pets, x, y, w, h))), sit: half(cut(img.pets, p.sit[0], p.sit[1], p.sit[2], p.sit[3])) },
       ]),
+    ),
+    mounts: Object.fromEntries(
+      Object.entries(MOUNT_SHEET).map(([id, m]) => {
+        const cells = [...m.walk, m.stand];
+        return [id, { right: cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h))), left: cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h, true))) }];
+      }),
     ),
     petShop: half(img["pet-shop"]),
     office: half(img.office),
