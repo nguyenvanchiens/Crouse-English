@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId, DAILY } from "@/content/battle";
+import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId, DAILY, RAGE, RAGE_LINES } from "@/content/battle";
 import type { Rng } from "./test-draw";
 import { masteryMul, type Book } from "./bestiary";
 
@@ -139,6 +139,8 @@ export interface Mob extends Vec {
   elite?: boolean;
   /** a tower boss's traits at work: its blows and its pace, against its kind's */
   boost?: { dmg: number; spd: number };
+  /** a boss below half its health, in a rage: faster and harder-hitting */
+  rage?: boolean;
 }
 
 /** a dragon in flight: where it set out and which way, how long it has flown, its side of the weave */
@@ -222,6 +224,8 @@ export interface Mark extends Vec {
 export type BattleEvent =
   | { type: "hit"; x: number; y: number; dmg: number; crit: boolean }
   | { type: "die"; x: number; y: number; kind: MonsterId }
+  /** a boss flies into a rage, shouting one of RAGE_LINES */
+  | { type: "rage"; x: number; y: number; kind: MonsterId; line: number }
   | { type: "cast"; skill: SkillId; x: number; y: number; lv: number }
   | { type: "hurt"; dmg: number }
   | { type: "pick"; kind: Drop["kind"] }
@@ -459,6 +463,9 @@ export function endlessKinds(n: number, stage: StageId): MonsterId[] {
 
 /* ---- the Boss Tower */
 
+/** the line a boss shouts in its rage: its own, by the wave */
+export const rageLine = (kind: MonsterId, wave: number) => (Object.keys(MONSTERS).indexOf(kind) + wave) % RAGE_LINES.length;
+
 /** a day's number from its key (YYYY-MM-DD), spread out so that days in a row differ */
 function dayHash(day: string): number {
   let x = 2166136261;
@@ -607,9 +614,10 @@ export function eliteChance(wave: number, stage: StageId): number {
 export const ELITE = { hp: 2.2, dmg: 1.4, coins: 3 };
 
 /** how hard a monster hits: harder each wave, and an elite harder still */
-export function power(b: Pick<Battle, "wave" | "stage"> & Partial<Pick<Battle, "tower" | "traits">>, m: Pick<Mob, "kind" | "elite">): number {
-  if (b.tower) return Math.round(MONSTERS[m.kind].dmg * (MONSTERS[m.kind].boss ? 1 : stageById(b.stage).tough) * towerGrowth({ wave: b.wave, traits: b.traits ?? [] }, m.kind).dmg);
-  return Math.round(MONSTERS[m.kind].dmg * stageById(b.stage).tough * (1 + 0.06 * (b.wave - 1)) * (m.elite ? ELITE.dmg : 1));
+export function power(b: Pick<Battle, "wave" | "stage"> & Partial<Pick<Battle, "tower" | "traits">>, m: Pick<Mob, "kind" | "elite" | "rage">): number {
+  const rage = m.rage ? RAGE.dmg : 1;
+  if (b.tower) return Math.round(MONSTERS[m.kind].dmg * (MONSTERS[m.kind].boss ? 1 : stageById(b.stage).tough) * towerGrowth({ wave: b.wave, traits: b.traits ?? [] }, m.kind).dmg * rage);
+  return Math.round(MONSTERS[m.kind].dmg * stageById(b.stage).tough * (1 + 0.06 * (b.wave - 1)) * (m.elite ? ELITE.dmg : 1) * rage);
 }
 
 function makeMob(b: Battle, kind: MonsterId, x: number, y: number, rng: Rng, elite = false): Mob {
@@ -961,7 +969,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
   const dir = norm(to);
   const slow = m.slowUntil > b.t ? 0.45 : 1;
   // quicker each wave, so running round them gets harder
-  const sp = def.speed * slow * (m.boost ? m.boost.spd : (1 + 0.03 * (b.wave - 1)) * (m.elite ? 1.1 : 1));
+  const sp = def.speed * slow * (m.boost ? m.boost.spd : (1 + 0.03 * (b.wave - 1)) * (m.elite ? 1.1 : 1)) * (m.rage ? RAGE.spd : 1);
   let mx = 0;
   let my = 0;
   m.modeT -= dt;
@@ -1432,6 +1440,13 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
 
   // ---- the pet
   if (b.pal) movePal(b, b.pal, dt);
+
+  // ---- a boss hurt past half its health flies into a rage
+  for (const m of b.mobs) {
+    if (m.rage || m.hp <= 0 || !MONSTERS[m.kind].boss || m.hp >= m.maxHp * RAGE.at) continue;
+    m.rage = true;
+    b.events.push({ type: "rage", x: m.x, y: m.y, kind: m.kind, line: rageLine(m.kind, b.wave) });
+  }
 
   // ---- the fallen drop their coins
   for (let k = b.mobs.length - 1; k >= 0; k--) {

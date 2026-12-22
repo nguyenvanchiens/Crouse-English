@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, PET_FIGHT, armorById, ringById, type ArmorId, type RingId, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId, TOWER, traitById, DAILY } from "@/content/battle";
+import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, PET_FIGHT, armorById, ringById, type ArmorId, type RingId, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId, TOWER, traitById, DAILY, RAGE_LINES } from "@/content/battle";
 import { todayKey } from "@/lib/progress-core";
 import { addArmor, addPotion, addRing, addWeapon, bestTier, choose, countOf, hasWeapon, levelUp, merge, parseKit, skillLevel, wearArmor, wearRing, withPotions, type Kit } from "@/lib/battle-gear";
 import { ForgePanel, GearPanel, WeaponIcon } from "./battle-forge";
@@ -560,6 +560,13 @@ export function BattleWorld({
   const [runTower, setRunTower] = useState(false);
   /** the tower opens once the Monster Wood is won */
   const towerOpen = armory.cleared.includes("wood");
+  /** a boss's shout in its rage, shown for a moment */
+  const [rage, setRage] = useState<{ kind: MonsterId; line: number; at: number } | null>(null);
+  useEffect(() => {
+    if (!rage) return;
+    const id = window.setTimeout(() => setRage(null), 3000);
+    return () => window.clearTimeout(id);
+  }, [rage]);
   /** the floor just begun, shown big for a moment */
   const [banner, setBanner] = useState<{ floor: number; at: number; daily?: boolean } | null>(null);
   useEffect(() => {
@@ -1033,6 +1040,13 @@ export function BattleWorld({
             speak(MONSTERS[e.kind].en);
           } else if (e.type === "clear") sound("level", 0);
           else if (e.type === "upgrade") speak("Level up! Two dragons.");
+          else if (e.type === "rage") {
+            // the boss's shout, over the wood for a moment, and said aloud
+            setRage({ kind: e.kind, line: e.line, at: Date.now() });
+            speak(RAGE_LINES[e.line].en);
+            sound("chop", 0);
+            burst(e.x, e.y - 20, ["#ff3b2f", "#ff9b3d", "#ffd23f"], 34, 110);
+          }
           else if (e.type === "strike") {
             if (e.kind === "thrust") {
               fx.push({ kind: "thrust", x: e.x, y: e.y, age: 0, life: 0.22, r: e.r, ang: e.ang });
@@ -1494,6 +1508,12 @@ export function BattleWorld({
             if (act === "slam" && m.mode === "slam") lift = 3;
             if (act === "king" && m.mode === "leap") lift = Math.round(Math.sin(Math.min(1, 1 - m.modeT / 1.1) * Math.PI) * 34);
             const big = m.elite ? 1.3 : 1;
+            // a boss in its rage: a red glow beating fast round it
+            if (m.rage) {
+              const beat = 0.5 + 0.5 * Math.sin(b.t * 11 + m.seed);
+              const cy = m.y - lift - sp.ay * 0.5;
+              glow(ctx, m.x, cy, sp.w * 0.8, [255, 50, 30], 0.35 + 0.25 * beat);
+            }
             drawShadow(ctx, Math.round(m.x), Math.round(m.y), Math.max(6, Math.round(sp.w * 0.7 * big)));
             // an elite: a red glow pulsing round it, and drawn a size up
             if (m.elite) {
@@ -2008,7 +2028,7 @@ export function BattleWorld({
         // in the tower, with its traits: "Swift, furious frost giant"
         const traits = b?.tower ? b.traits : [];
         const en = towerName(boss.kind, traits);
-        bossName.current.textContent = `${en[0].toUpperCase()}${en.slice(1)} · ${towerNameVi(boss.kind, traits)}`;
+        bossName.current.textContent = `${boss.rage ? "😡 " : ""}${en[0].toUpperCase()}${en.slice(1)} · ${towerNameVi(boss.kind, traits)}`;
       }
     };
 
@@ -2262,6 +2282,21 @@ export function BattleWorld({
             </p>
             <p lang="en" className="text-sm font-bold">{towerCall(banner.floor).en.replace(/^Floor \d+: /, "")}</p>
             <p className="text-xs text-[#d8cff5]">{banner.daily ? towerCall(banner.floor).vi.replace(/^Tầng \d+: /, "Trùm hôm nay: ") : towerCall(banner.floor).vi}</p>
+          </div>
+        </div>
+      )}
+
+      {/* a boss's shout in its rage */}
+      {rage && !ui && (
+        <div key={rage.at} className="card-in pointer-events-none absolute inset-x-0 top-[24%] z-20 flex justify-center px-4" role="status">
+          <div className="flex max-w-md items-center gap-2 rounded-2xl border-[3px] border-ink bg-[#3a0d0d]/95 px-4 py-2 text-white shadow-[0_4px_0_0_var(--color-ink)]">
+            <MonsterPic kind={rage.kind} size={44} />
+            <span className="min-w-0">
+              <span lang="en" className="block font-display text-xl font-extrabold leading-tight text-[#ffb3a7]">“{RAGE_LINES[rage.line].en}”</span>
+              <span className="block text-xs text-[#ffd8d2]">
+                😡 <span lang="en" className="capitalize">{MONSTERS[rage.kind].en}</span>: {RAGE_LINES[rage.line].vi}
+              </span>
+            </span>
           </div>
         </div>
       )}

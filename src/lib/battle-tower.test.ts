@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DAILY, MONSTERS, STAGES, TOWER } from "@/content/battle";
-import { TOWER_BOSSES, dailyBoss, dailyCoins, dailyFloor, dailyStreak, newBattle, power, step, towerBonus, towerBosses, towerChest, towerHp, towerKinds, towerStage, towerStarts, towerTraits, type Battle } from "./battle";
+import { DAILY, MONSTERS, RAGE, RAGE_LINES, STAGES, TOWER } from "@/content/battle";
+import { TOWER_BOSSES, rageLine, dailyBoss, dailyCoins, dailyFloor, dailyStreak, newBattle, power, step, towerBonus, towerBosses, towerChest, towerHp, towerKinds, towerStage, towerStarts, towerTraits, type Battle } from "./battle";
 
 const dice = (seed = 1) => {
   let s = seed;
@@ -167,5 +167,34 @@ describe("the Daily Boss", () => {
       expect(b.events.some((e) => e.type === "chest")).toBe(chest);
       if (!chest) expect(b.coins).toBe(coins);
     }
+  });
+});
+
+describe("a boss's rage", () => {
+  it("comes once, below half its health: faster, harder blows, and a line in English", () => {
+    const rng = dice(9);
+    const b = newBattle(rng, { stage: "wood", tower: 1 });
+    // bring the boss in now
+    for (let k = 0; k < 60 * 8 && !b.mobs.some((m) => MONSTERS[m.kind].boss); k++) step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, rng);
+    const boss = b.mobs.find((m) => MONSTERS[m.kind].boss)!;
+    expect(boss).toBeTruthy();
+    const calm = power(b, boss);
+    boss.hp = boss.maxHp * (RAGE.at + 0.01);
+    b.events = [];
+    step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, rng);
+    expect(b.events.some((e) => e.type === "rage")).toBe(false);
+    boss.hp = boss.maxHp * (RAGE.at - 0.01);
+    b.events = [];
+    step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, rng);
+    const e = b.events.find((x) => x.type === "rage");
+    expect(e && e.type === "rage" && e.kind).toBe(boss.kind);
+    expect(e && e.type === "rage" && RAGE_LINES[e.line].en.length).toBeGreaterThan(5);
+    expect(e && e.type === "rage" && e.line).toBe(rageLine(boss.kind, b.wave));
+    expect(boss.rage).toBe(true);
+    expect(power(b, boss)).toBeGreaterThan(calm);
+    // only once
+    b.events = [];
+    step(b, { move: { x: 0, y: 0 }, cast: null }, 1 / 60, rng);
+    expect(b.events.some((x) => x.type === "rage")).toBe(false);
   });
 });

@@ -479,6 +479,26 @@ export const ENDLESS = { bossEvery: 5, twoBossesFrom: 20, maxCount: 40 };
  * below the third). Beaten the first time in a day it pays coins (more on a floor higher up, and more for each day
  * in a row it was beaten, up to a week) and opens a weapon chest; fought again the same day it pays nothing more.
  */
+/**
+ * A boss below half its health flies into a rage: it glows red, moves faster and hits harder, and shouts one line
+ * in English (with its Vietnamese), said aloud. The line is the boss's own: its place in the list, by the wave.
+ */
+export const RAGE = { at: 0.5, spd: 1.2, dmg: 1.2 } as const;
+export const RAGE_LINES: { en: string; vi: string }[] = [
+  { en: "You will regret this!", vi: "Ngươi sẽ phải hối hận!" },
+  { en: "Now I'm really angry!", vi: "Giờ thì ta giận thật rồi!" },
+  { en: "Is that all you've got?", vi: "Ngươi chỉ có thế thôi sao?" },
+  { en: "Enough games!", vi: "Đùa thế đủ rồi!" },
+  { en: "You can't stop me!", vi: "Ngươi không cản được ta đâu!" },
+  { en: "I'm just getting started!", vi: "Ta mới chỉ bắt đầu thôi!" },
+  { en: "Get out of my home!", vi: "Cút khỏi nhà của ta!" },
+  { en: "You're stronger than you look.", vi: "Ngươi mạnh hơn vẻ ngoài đấy." },
+  { en: "This ends now!", vi: "Mọi chuyện kết thúc tại đây!" },
+  { en: "I won't lose to a farmer!", vi: "Ta không thua một nông dân đâu!" },
+  { en: "You made a big mistake.", vi: "Ngươi đã phạm sai lầm lớn rồi." },
+  { en: "Feel my power!", vi: "Hãy nếm sức mạnh của ta!" },
+];
+
 export const DAILY = { coins: 25, streak: 5, streakMax: 7, ease: 0.8, min: 3 } as const;
 
 export const TOWER = {
