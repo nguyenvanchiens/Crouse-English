@@ -7,6 +7,7 @@ import {
   award,
   awardFarm,
   awardWood,
+  awardHunt,
   awardOffice,
   awardGame,
   awardVocab,
@@ -445,6 +446,12 @@ export function applyFarmEarn(state: ProgressState, amount: number, now: Date, r
   return { state: paid ? { ...state, points } : state, paid };
 }
 
+export const huntCapOf = (state: ProgressState, now: Date = new Date()): number => POINTS.huntDailyCap * (goalMet(state, now) ? POINTS.studyBoost : 1);
+/** coins from a monster hunted in the lands, up to the hunt's daily cap */
+export function applyHuntEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
+  const { points, paid } = awardHunt(state.points, amount, todayKey(now), now, huntCapOf(state, now));
+  return { state: paid ? { ...state, points } : state, paid };
+}
 export function applyWoodEarn(state: ProgressState, amount: number, now: Date): { state: ProgressState; paid: number } {
   const { points, paid } = awardWood(state.points, amount, todayKey(now), now, woodCapOf(state, now));
   return { state: paid ? { ...state, points } : state, paid };

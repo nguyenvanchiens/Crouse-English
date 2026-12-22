@@ -1,0 +1,121 @@
+/**
+ * Hunting in the lands beyond the farm: where each pack of monsters lives (the Monster Wood's own kinds, at a level
+ * for the place: gentle by the way in, fiercer deeper in, and fiercer on the beach than in the forest), the boss of
+ * each wild corner, and the numbers of a fight out in the open. The monsters and the gear are the Monster Wood's,
+ * so a sword bought or forged for one is the sword for the other.
+ */
+import type { MonsterId } from "./battle";
+import type { RegionId } from "./regions";
+
+/** a pack: so many of a kind, at a level, wandering round a spot */
+export interface Camp {
+  id: string;
+  monster: MonsterId;
+  x: number;
+  y: number;
+  n: number;
+  lv: number;
+  /** how far they wander from their spot */
+  roam: number;
+}
+/** a wild corner's boss: one a day, with its prize the first time it falls that day */
+export interface BossCamp {
+  id: string;
+  monster: MonsterId;
+  x: number;
+  y: number;
+  lv: number;
+  /** coins the first time it falls in a day, outside the hunt's daily pot */
+  prize: number;
+}
+
+export const CAMPS: Record<RegionId, Camp[]> = {
+  forest: [
+    // by the way in from the farm, east of the stream: slimes, gentle
+    { id: "f-slime-1", monster: "slime", x: 1440, y: 830, n: 4, lv: 1, roam: 60 },
+    { id: "f-slime-2", monster: "slime", x: 1330, y: 470, n: 3, lv: 1, roam: 50 },
+    { id: "f-slime-3", monster: "slime", x: 1580, y: 960, n: 3, lv: 2, roam: 60 },
+    // bats over the stream
+    { id: "f-bat-1", monster: "bat", x: 1190, y: 900, n: 3, lv: 2, roam: 70 },
+    { id: "f-bat-2", monster: "bat", x: 1160, y: 380, n: 3, lv: 3, roam: 70 },
+    // over the bridge: mushrooms round the cabin's wood
+    { id: "f-mush-1", monster: "mushroom", x: 860, y: 820, n: 3, lv: 3, roam: 50 },
+    { id: "f-mush-2", monster: "mushroom", x: 720, y: 300, n: 3, lv: 3, roam: 50 },
+    // skeletons in the south, by the old logs
+    { id: "f-skel-1", monster: "skeleton", x: 900, y: 1060, n: 3, lv: 4, roam: 50 },
+    // wolves on the way to the fairy ring, and in the west
+    { id: "f-wolf-1", monster: "wolf", x: 1440, y: 400, n: 3, lv: 4, roam: 60 },
+    { id: "f-wolf-2", monster: "wolf", x: 300, y: 560, n: 3, lv: 5, roam: 70 },
+    // skeletons under the old oaks
+    { id: "f-skel-2", monster: "skeleton", x: 420, y: 260, n: 3, lv: 5, roam: 50 },
+    // ghosts by the pond
+    { id: "f-ghost-1", monster: "ghost", x: 560, y: 960, n: 3, lv: 6, roam: 60 },
+    { id: "f-ghost-2", monster: "ghost", x: 160, y: 1160, n: 2, lv: 7, roam: 50 },
+  ],
+  beach: [
+    // sand slimes by the way down from the farm
+    { id: "b-sand-1", monster: "sandslime", x: 1160, y: 300, n: 4, lv: 6, roam: 60 },
+    { id: "b-sand-2", monster: "sandslime", x: 820, y: 260, n: 3, lv: 6, roam: 60 },
+    // vultures over the dunes
+    { id: "b-vult-1", monster: "vulture", x: 1420, y: 230, n: 3, lv: 7, roam: 80 },
+    { id: "b-vult-2", monster: "vulture", x: 480, y: 300, n: 3, lv: 7, roam: 80 },
+    // scarabs on the wet sand
+    { id: "b-scar-1", monster: "scarab", x: 1240, y: 620, n: 4, lv: 7, roam: 70 },
+    { id: "b-scar-2", monster: "scarab", x: 680, y: 640, n: 3, lv: 8, roam: 70 },
+    // bog slimes round the tide pools
+    { id: "b-bog-1", monster: "bogslime", x: 340, y: 610, n: 3, lv: 8, roam: 50 },
+    { id: "b-bog-2", monster: "bogslime", x: 1760, y: 620, n: 3, lv: 9, roam: 50 },
+    // crocodiles by the lagoon
+    { id: "b-croc-1", monster: "croc", x: 1600, y: 470, n: 3, lv: 9, roam: 60 },
+    { id: "b-croc-2", monster: "croc", x: 1880, y: 470, n: 2, lv: 10, roam: 50 },
+  ],
+};
+
+export const BOSS_CAMPS: Record<RegionId, BossCamp[]> = {
+  forest: [
+    { id: "kingslime", monster: "kingslime", x: 1390, y: 250, lv: 6, prize: 40 },
+    { id: "golem", monster: "golem", x: 1180, y: 1180, lv: 9, prize: 60 },
+  ],
+  beach: [{ id: "hydra", monster: "hydra", x: 280, y: 520, lv: 12, prize: 120 }],
+};
+
+/** the numbers of a fight in the open */
+export const HUNT = {
+  /** how near the farmer comes before a monster notices (a boss sooner), and how far from home it chases */
+  aggro: 64,
+  bossAggro: 100,
+  leash: 230,
+  /** seconds a felled monster takes to come back (while the farmer is not too near its spot) */
+  respawn: 40,
+  /** the farmer's health: to start, and more each hunter level */
+  hp: 100,
+  hpLevel: 12,
+  /** each hunter level hits this much harder */
+  dmgLevel: 0.08,
+  /** health back a second (a share of full) once out of the fight this long */
+  regen: 0.05,
+  regenWait: 5,
+  /** mana, and mana back a second */
+  mp: 50,
+  mpRegen: 5,
+  /** a monster's touch: the wait between, and how far it knocks the farmer back */
+  touchEvery: 0.9,
+  knock: 20,
+  /** a critical hit's chance, doubling the blow */
+  crit: 0.08,
+  /** what drops: a potion now and then, a weapon rarely (a boss always), and the reach of picking up */
+  potion: 0.06,
+  weapon: 0.006,
+  pick: 12,
+  magnet: 44,
+} as const;
+
+/** a monster's level: what it hits and how much health it has, against the Monster Wood's numbers */
+export const LEVEL = {
+  hp: 0.25,
+  dmg0: 0.7,
+  dmg: 0.11,
+  /** a boss out here is lighter than in the wood's arena */
+  bossHp: 0.25,
+  bossHpLv: 0.15,
+} as const;

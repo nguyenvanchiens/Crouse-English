@@ -1,5 +1,5 @@
 /**
- * The lands' art: from art/farm-src/forest-props-1.webp, beach-props-1.webp (eight things each on magenta, four to a
+ * The lands' art: from art/farm-src/forest-props-1.webp, beach-props-1.webp, hunt-camp-2.webp (eight things each on magenta, four to a
  * row) and wild-items-1.webp (the eight things found there) into public/farm/regions.png at twice the map's
  * resolution, with the finds also as 12-pixel icons at the map's own, and the place of each in
  * src/components/farm/region-sheet.ts.
@@ -36,6 +36,19 @@ const SHEETS = [
       ["barnacles", { w: 24 }],
       ["rowboat", { w: 38 }],
       ["crate", { w: 18 }],
+    ],
+  },
+  {
+    src: "art/farm-src/hunt-camp-2.webp",
+    things: [
+      ["tent", { w: 60 }],
+      ["rack", { w: 36 }],
+      ["anvil", { w: 24 }],
+      ["dummy", { h: 30 }],
+      ["armorstand", { h: 32 }],
+      ["potionstall", { w: 30 }],
+      ["banner", { h: 40 }],
+      ["barrels", { w: 26 }],
     ],
   },
   {

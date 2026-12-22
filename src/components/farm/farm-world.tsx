@@ -109,6 +109,13 @@ import { flyingNow, ridingNow } from "@/lib/farm-mounts";
 import { exitObjects, exitsOf, exitAt, findObjects, findsLeft, isRegion, regionMap, regionWalls, sizeOf as placeSize, type Exit } from "@/lib/farm-regions";
 import { PLACES, placeOf, type Place, type RegionId } from "@/content/regions";
 import { drawDecks, drawFind, drawRegionGround, drawRegionLife, regionArt } from "./region-art";
+import { MONSTERS, POTIONS, STAGES, skillById, type MonsterId, type PotionId } from "@/content/battle";
+import { startKit, type Kit } from "@/lib/battle-gear";
+import { drink, fighterOf, hunterLevel, revive, skillReady, spawnMobs, startHunt, stepHunt, threat, useSkill as fireSkill, type Fighter, type Hunt, type HuntEvent } from "@/lib/farm-hunt";
+import { FARM_EXITS, campObjects } from "@/lib/farm-regions";
+import { battleArt, loadStageArt, onBattleArt, stageArt, type MobSet } from "../battle/battle-sheet-art";
+import { codeMobs, drawCoin, drawPickup } from "../battle/battle-art";
+import { BLOW_MS, drawHeld, heldBehind, weaponPic } from "../battle/held-weapon";
 import { mountById } from "@/content/mounts";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
 import { bottleWaiting } from "@/lib/farm-treasure";
@@ -316,6 +323,7 @@ export interface VillageHooks {
 /** a villager on the map: where they are going, and the work they are on */
 interface Townie { x: number; y: number; facing: Facing; walk: number; moving: boolean; way: { x: number; y: number }[]; task: Work | null; until: number; next: number }
 const NO_ASKS: number[] = [];
+const NO_BOSSES: string[] = [];
 /** villagers walk a little slower than the farmer */
 const VILLAGER_SPEED = 46;
 /** the middle of the thumb stick that does nothing, so a resting thumb does not creep */
@@ -628,7 +636,26 @@ function penAt(img: { w: number; h: number }, r: { x: number; y: number; w: numb
 /** a bit flying off something that happened: a leaf, a clod, a drop, a coin's glint, confetti */
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; life: number; age: number; color: string; size: number }
 /** a label floating up: "+2" and an icon, "+3XP" */
-interface Float { x: number; y: number; age: number; lines: { text: string; color: string; icon?: HTMLCanvasElement }[] }
+interface Float { x: number; y: number; age: number; lines: { text: string; color: string; icon?: HTMLCanvasElement }[]; small?: boolean }
+
+/** what the hunt tells the game: a monster felled, something picked up, the farmer knocked out, a potion drunk */
+export type HuntNews = Extract<HuntEvent, { kind: "kill" | "pick" | "down" }> | { kind: "potion"; id: PotionId };
+const NO_KIT = startKit();
+/** the stage whose drawn art each monster is in (the wood's are in the wood's own sheet) */
+const STAGE_OF: Partial<Record<MonsterId, string>> = Object.fromEntries(STAGES.filter((s) => s.id !== "wood").flatMap((s) => [...s.pool, ...s.bosses].map((id) => [id, s.id])));
+let codeSets: Record<MonsterId, MobSet> | null = null;
+/** a monster's frames: its stage's drawing, the wood's, the wood's monster it moves like, or drawn in code */
+function mobFrames(kind: MonsterId): MobSet {
+  const st = STAGE_OF[kind];
+  const own = st ? stageArt(st)?.mobs[kind] : battleArt()?.mobs[kind];
+  if (own) return own;
+  const base = MONSTERS[kind].base;
+  if (battleArt()?.mobs[base]) return battleArt()!.mobs[base];
+  codeSets ??= codeMobs();
+  return codeSets[kind] ?? codeSets[base];
+}
+const THREAT_COLOR = { easy: "#9aa3ad", fair: "#4fc04a", hard: "#ffb21f", deadly: "#ff3b30" } as const;
+const FACE_DIR: Record<Facing, { x: number; y: number }> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 /** where an animal is in its pen, and where it is going */
 interface Roam { x: number; to: number; wait: number; facing: "left" | "right" }
 
@@ -704,7 +731,19 @@ export function FarmWorld({
   onPet,
   mail = false,
   onRide,
+  kit = NO_KIT,
+  hunterXp = 0,
+  bossesDown = NO_BOSSES,
+  onHunt,
 }: {
+  /** the gear the farmer fights with in the lands (the Monster Wood's kit) */
+  kit?: Kit;
+  /** the hunter's experience, for their level */
+  hunterXp?: number;
+  /** the bosses felled today, not met again until tomorrow */
+  bossesDown?: string[];
+  /** what happens in a fight, for the game to pay and count */
+  onHunt?: (e: HuntNews) => void;
   /** on or off the mount (the farm's stable says which, and whether the farmer is on it) */
   onRide?: () => void;
   /** a letter waits in the mailbox today: its flag up (a dish done in the kitchen shows over the farmhouse by itself) */
@@ -947,10 +986,40 @@ export function FarmWorld({
   };
 
   // what the drawing loop reads each frame, without restarting it
-  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow, mail });
+  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow, mail, kit, hunterXp, bossesDown, onHunt });
   useEffect(() => {
-    live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow, mail };
+    live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow, mail, kit, hunterXp, bossesDown, onHunt };
   });
+  /** the fight in the land the farmer is in: its monsters, shots and drops; when they were knocked out; what a button did */
+  const huntRef = useRef<{ h: Hunt | null; downAt: number; queue: HuntEvent[] }>({ h: null, downAt: -1, queue: [] });
+  /** the bars of the fight, changed in place each frame (no rendering for them) */
+  const hpBar = useRef<HTMLDivElement>(null);
+  const hpText = useRef<HTMLSpanElement>(null);
+  const mpBar = useRef<HTMLDivElement>(null);
+  const bossBox = useRef<HTMLDivElement>(null);
+  const bossBar = useRef<HTMLDivElement>(null);
+  const bossName = useRef<HTMLSpanElement>(null);
+  const skillWait = useRef<HTMLSpanElement>(null);
+  /** the hunter's level and blow, as the gear and experience stand */
+  const fighterNow = (): Fighter => fighterOf(live.current.kit, hunterLevel(live.current.hunterXp).lv);
+  /** the weapon's skill, from its key or button */
+  const castSkill = () => {
+    const H = huntRef.current.h;
+    if (!H || !isRegion(sceneRef.current)) return;
+    const p = player.current;
+    const flying = flyingNow(live.current.farm);
+    huntRef.current.queue.push(...fireSkill(H, fighterNow(), { x: p.x, y: p.y, flying, dir: FACE_DIR[p.facing] }));
+  };
+  /** a potion drunk, from its key or button: only one carried, and only when it helps */
+  const drinkPotion = (id: PotionId) => {
+    const H = huntRef.current.h;
+    if (!H || !isRegion(sceneRef.current) || live.current.kit.potions[id] <= 0) return;
+    if (drink(H, fighterNow(), id, POTIONS[id].gives)) {
+      live.current.onHunt?.({ kind: "potion", id });
+      const p = player.current;
+      fxRef.current.floats.push({ x: p.x, y: p.y - 22, age: 0, small: true, lines: [{ text: id === "hp" ? "+❤️" : "+💧", color: id === "hp" ? "#ff8a80" : "#8fc7ff" }] });
+    }
+  };
   /** the walking pet: where it is, which way it faces, and the farmer's steps it is following */
   const petRef = useRef({
     kind: "",
@@ -1160,7 +1229,7 @@ export function FarmWorld({
         : inCasino
           ? casinoObjs
           : inRegion
-            ? [...findObjects(f, scene, dayOf(clock)), ...exitObjects(scene)]
+            ? [...findObjects(f, scene, dayOf(clock)), ...exitObjects(scene), ...campObjects(scene)]
             : [...worldObjects(f, clock), ...[...walkers.values()].filter((c) => !c.leaving && !c.moving).map((c) => npcObject(c.slot, c.x, c.y)), ...idle, ...exitObjects("farm")];
       objectsRef.current = objects;
 
@@ -1215,6 +1284,12 @@ export function FarmWorld({
           stopped = trip.id;
           live.current.onFishStop?.();
         }
+      }
+      // knocked out in a fight: still until brought round
+      if (inRegion && huntRef.current.downAt >= 0) {
+        dx = 0;
+        dy = 0;
+        goal.current = null;
       }
       // a flying mount flies over the walls; landing (or getting off) where nobody can stand puts the farmer down
       // on the nearest open ground
@@ -1608,11 +1683,11 @@ export function FarmWorld({
             continue;
           }
           if (fl.age < 0) continue;
-          const rise = (Math.min(1, fl.age / 0.45) * 16 + fl.age * 5) * zoom * dpr;
+          const rise = (Math.min(1, fl.age / 0.45) * (fl.small ? 10 : 16) + fl.age * 5) * zoom * dpr;
           const pop = fl.age < 0.18 ? 0.6 + (fl.age / 0.18) * 0.6 : fl.age < 0.3 ? 1.2 - ((fl.age - 0.18) / 0.12) * 0.2 : 1;
           ctx.globalAlpha = fl.age > 1.15 ? (1.6 - fl.age) / 0.45 : 1;
           fl.lines.forEach((ln, j) => {
-            const size = (j === 0 ? 24 : 16) * px1 * pop;
+            const size = (fl.small ? 14 : j === 0 ? 24 : 16) * px1 * pop;
             ctx.font = `800 ${size}px ${font}, sans-serif`;
             const tw = ln.text ? ctx.measureText(ln.text).width : 0;
             const iz = ln.icon ? Math.max(2, Math.round((j === 0 ? 2.5 : 2) * px1 * Math.max(1, zoom / 2))) : 0;
@@ -1928,8 +2003,67 @@ export function FarmWorld({
 
       // ---- out in one of the lands beyond the farm: its ground, what lies about to be found, its trees and
       // things stood up with the farmer among them, its signposts home, and its night
+      if (!inRegion) huntRef.current.h = null;
       if (inRegion) {
         const ra = regionArt(scene, sheet);
+        // ---- the fight: the land's monsters met on coming in, then moved, fought and drawn each frame
+        const HR = huntRef.current;
+        const fit = fighterNow();
+        const rWalls = regionWalls(scene);
+        if (!HR.h || HR.h.region !== scene) {
+          HR.h = startHunt(scene, spawnMobs(scene, live.current.bossesDown, rWalls, size), fit);
+          HR.downAt = -1;
+          HR.queue = [];
+          onBattleArt(() => {});
+          for (const st of new Set(HR.h.mobs.map((mb) => STAGE_OF[mb.kind]).filter(Boolean))) loadStageArt(st!);
+        }
+        const H = HR.h;
+        const flyNow = flyingNow(f);
+        const evs = HR.queue.splice(0);
+        if (HR.downAt < 0) evs.push(...stepHunt(H, fit, { x: p.x, y: p.y, flying: flyNow, dir: FACE_DIR[p.facing] }, dt, rWalls, size));
+        else if (t - HR.downAt > 2400) {
+          // brought round where the road from the farm comes in, the monsters gone home
+          revive(H, fit);
+          HR.downAt = -1;
+          const back = FARM_EXITS.find((e) => e.to === scene)?.at ?? { x: size.w / 2, y: size.h / 2 };
+          p.x = back.x;
+          p.y = back.y;
+          goal.current = null;
+          fade.current = performance.now();
+        }
+        for (const e of evs) {
+          if (e.kind === "hit")
+            floats.push({ x: e.x + (Math.random() - 0.5) * 6, y: e.y, age: 0, small: !e.crit, lines: [{ text: e.crit ? `${e.dmg}!` : String(e.dmg), color: !e.mob ? "#ff5a4a" : e.crit ? "#ffd23f" : "#ffffff" }] });
+          else if (e.kind === "knock") {
+            const moved = moveFeet(p.x, p.y, e.dx, e.dy, flyNow ? [] : rWalls, size);
+            p.x = moved.x;
+            p.y = moved.y;
+          } else if (e.kind === "kill") {
+            for (let k = 0; k < (e.mob.boss ? 40 : 12); k++) {
+              const a = Math.random() * Math.PI * 2;
+              const v = 20 + Math.random() * 40;
+              bits.push({ x: e.mob.x, y: e.mob.y - 6, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, g: 90, life: 0.5 + Math.random() * 0.4, age: 0, color: ["#ffffff", "#ffe27a", "#c7b8ff"][k % 3], size: e.mob.boss ? 2 : 1 });
+            }
+            live.current.onHunt?.(e);
+          } else if (e.kind === "pick") live.current.onHunt?.(e);
+          else if (e.kind === "down") {
+            HR.downAt = t;
+            goal.current = null;
+            live.current.onHunt?.(e);
+          }
+        }
+        // the bars over the map, written in place
+        if (hpBar.current) hpBar.current.style.width = `${(Math.max(0, H.hp) / fit.maxHp) * 100}%`;
+        if (hpText.current) hpText.current.textContent = `${Math.ceil(Math.max(0, H.hp))}/${fit.maxHp}`;
+        if (mpBar.current) mpBar.current.style.width = `${(H.mp / fit.maxMp) * 100}%`;
+        if (skillWait.current) {
+          const ready = skillReady(H, fit);
+          skillWait.current.style.height = `${ready ? 0 : H.skillT > 0 ? Math.min(100, (H.skillT / skillById(fit.skill).cd) * 100) : 100}%`;
+        }
+        const boss = H.mobs.find((mb) => mb.boss && mb.mode !== "dead" && mb.mode !== "idle" && mb.mode !== "home");
+        if (bossBox.current) bossBox.current.style.visibility = boss ? "visible" : "hidden";
+        if (boss && bossBar.current) bossBar.current.style.width = `${(boss.hp / boss.max) * 100}%`;
+        if (boss && bossName.current) bossName.current.textContent = `${MONSTERS[boss.kind].en} · Lv ${boss.lv}`;
         // the ground in view (it runs on past the map's edge, its wood and its sea), and the bridge
         drawRegionGround(ctx, scene, ra, { x: cam.x, y: cam.y, w: viewW, h: viewH });
         drawDecks(ctx, scene, sheet);
@@ -1949,8 +2083,165 @@ export function FarmWorld({
           const to = placeOf(e.to);
           items.push({ y: e.sign.y, draw: () => drawSignpost(ctx, { x: e.sign.x, y: e.sign.y, title: `${to.emoji} ${to.en}`, sub: to.vi }, font, sheet?.sign ?? null) });
         }
-        items.push({ y: flyingNow(f) ? Infinity : p.y, draw: drawFarmer });
+        const hunterLv = hunterLevel(live.current.hunterXp).lv;
+        const inView = (x: number, y: number) => x > cam.x - 40 && x < cam.x + viewW + 40 && y > cam.y - 10 && y < cam.y + viewH + 60;
+        // the warnings on the ground under everyone: a boss's slam about to land, a thrust's line, a burst
+        for (const mk of H.marks) {
+          const age = H.t - mk.at;
+          ctx.save();
+          if (mk.kind === "slam" || mk.kind === "call") {
+            ctx.globalAlpha = 0.5 * (1 - age / 0.6);
+            ctx.strokeStyle = mk.kind === "slam" ? "#ff3b30" : "#b388ff";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(mk.x, mk.y, mk.r * (0.6 + age), mk.r * 0.55 * (0.6 + age), 0, 0, Math.PI * 2);
+            ctx.stroke();
+          } else if (mk.kind === "burst") {
+            ctx.globalAlpha = 0.7 * (1 - age / 0.6);
+            ctx.fillStyle = "#ff8a2a";
+            ctx.beginPath();
+            ctx.arc(mk.x, mk.y, mk.r * (0.5 + age), 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.globalAlpha = 0.8 * (1 - age / 0.6);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(mk.x, mk.y - 6);
+            ctx.lineTo(mk.x + Math.cos(mk.ang) * mk.r, mk.y - 6 + Math.sin(mk.ang) * mk.r);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        for (const mb of H.mobs) {
+          // a slam on its way: the ground it will hit glows red
+          if (mb.mode === "slam") {
+            ctx.save();
+            ctx.globalAlpha = 0.18 + 0.18 * Math.sin(H.t * 20);
+            ctx.fillStyle = "#ff3b30";
+            ctx.beginPath();
+            ctx.ellipse(mb.x, mb.y, 46, 26, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        // what fell, bobbing (a coin spins)
+        for (const d of H.drops) {
+          if (!inView(d.x, d.y)) continue;
+          const bob = Math.round(Math.sin((H.t + d.id) * 4) * 1.5) - 3;
+          drawShadow(ctx, Math.round(d.x), Math.round(d.y), 5);
+          if (d.kind === "coin") drawCoin(ctx, Math.round(d.x) - 3, Math.round(d.y) - 7 + bob, t + d.id * 70);
+          else if (d.kind === "hp" || d.kind === "mp") drawPickup(ctx, d.kind === "hp" ? "heart" : "mana", Math.round(d.x) - 2, Math.round(d.y) - 7 + bob);
+          else if (d.weapon) {
+            const pic = weaponPic(d.weapon, d.tier ?? 1);
+            ctx.save();
+            ctx.globalAlpha = 0.45 + 0.25 * Math.sin(H.t * 6);
+            ctx.fillStyle = "#ffe27a";
+            ctx.beginPath();
+            ctx.arc(d.x, d.y - 6 + bob, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            if (pic) ctx.drawImage(pic, Math.round(d.x) - 8, Math.round(d.y) - 14 + bob, 16, 16);
+          }
+        }
+        for (const mb of H.mobs) {
+          if (mb.mode === "dead" || !inView(mb.x, mb.y)) continue;
+          const def = MONSTERS[mb.kind];
+          items.push({
+            y: mb.y,
+            draw: () => {
+              const art2 = mobFrames(mb.kind);
+              const set = H.t - mb.hitAt < 0.09 ? art2.flash : art2;
+              const frames = mb.face > 0 ? set.right : set.left;
+              const sp = frames[Math.floor(H.t * (mb.moving ? 6 : 2.5) + mb.seed) % frames.length];
+              let x = mb.x;
+              let lift = def.act === "weave" ? 8 + Math.round(Math.sin(H.t * 6 + mb.seed) * 2) : def.act === "flyer" ? 16 + Math.round(Math.sin(H.t * 3 + mb.seed) * 3) : 0;
+              if (mb.moving && def.act !== "weave" && def.act !== "flyer") lift += def.act === "hop" ? Math.round(Math.abs(Math.sin((H.t + mb.seed) * 7)) * 3) : Math.round(Math.abs(Math.sin((H.t + mb.seed) * 9)));
+              if (mb.mode === "wind") x += Math.round(Math.sin(t / 25));
+              drawShadow(ctx, Math.round(mb.x), Math.round(mb.y), Math.max(6, Math.round(sp.w * 0.7)));
+              ctx.drawImage(sp.img, Math.round((x - sp.ax) * 2) / 2, Math.round((mb.y - lift - sp.ay) * 2) / 2, sp.w, sp.h);
+              // its health over it, coloured by how hard it is for this hunter, with its level when it is hurt or close
+              const top = mb.y - lift - sp.ay - 4;
+              const near2 = Math.hypot(mb.x - p.x, mb.y - p.y) < 90;
+              if (mb.hp < mb.max || near2 || mb.boss) {
+                const bw = mb.boss ? 30 : 16;
+                const bx = Math.round(mb.x - bw / 2);
+                ctx.fillStyle = "#1d1a24";
+                ctx.fillRect(bx - 1, Math.round(top) - 1, bw + 2, 4);
+                ctx.fillStyle = THREAT_COLOR[threat(mb.lv, hunterLv)];
+                ctx.fillRect(bx, Math.round(top), Math.max(1, Math.round((bw * mb.hp) / mb.max)), 2);
+                ctx.font = `700 5px ${font}, sans-serif`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "#1d1a24";
+                ctx.strokeText(`${mb.boss ? "👑 " : ""}${mb.lv}`, mb.x, Math.round(top) - 1);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText(`${mb.boss ? "👑 " : ""}${mb.lv}`, mb.x, Math.round(top) - 1);
+              }
+            },
+          });
+        }
+        const mountOn = ridingNow(f);
+        const blowAge = H.blow ? (H.t - H.blow.at) * 1000 : Infinity;
+        const blowMs = BLOW_MS[fit.weapon];
+        const blow = H.blow && blowAge < blowMs ? { p: blowAge / blowMs, ang: H.blow.ang } : null;
+        const hurt = H.t - H.hurtAt < 0.5 && Math.floor(H.t * 16) % 2 === 0;
+        const knocked = HR.downAt >= 0;
+        const withWeapon = () => {
+          if (knocked) ctx.globalAlpha = 0.45;
+          else if (hurt) ctx.globalAlpha = 0.55;
+          const hand = () => drawHeld(ctx, fit.weapon, fit.tier, snap(p.x), snap(p.y) + hopY, p.facing, t, p.moving, blow);
+          if (mountOn) drawFarmer();
+          else if (heldBehind(p.facing)) {
+            hand();
+            drawFarmer();
+          } else {
+            drawFarmer();
+            hand();
+          }
+          ctx.globalAlpha = 1;
+          if (knocked) {
+            ctx.font = `700 9px ${font}, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "bottom";
+            ctx.fillText("💫", p.x, p.y - 26 + Math.sin(t / 120) * 1.5);
+          }
+        };
+        items.push({ y: flyNow ? Infinity : p.y, draw: withWeapon });
         items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+        // the shots, over everything on the ground
+        const shotArt = battleArt()?.shots;
+        for (const sh of H.shots) {
+          if (!inView(sh.x, sh.y)) continue;
+          const ang = Math.atan2(sh.vy, sh.vx);
+          const sp = shotArt && (sh.kind === "arrow" || sh.kind === "dart" || sh.kind === "orb" || sh.kind === "bone") ? shotArt[sh.kind] : null;
+          ctx.save();
+          ctx.translate(Math.round(sh.x), Math.round(sh.y) - 8);
+          if (sp) {
+            ctx.rotate(sh.kind === "orb" ? 0 : ang);
+            ctx.drawImage(sp.img, -sp.ax, -sp.ay, sp.w, sp.h);
+          } else if (sh.kind === "axe" && sh.mine) {
+            const pic = weaponPic("axe", fit.tier);
+            ctx.rotate(H.t * 18);
+            if (pic) ctx.drawImage(pic, -7, -7, 14, 14);
+          } else {
+            const col = { wave: "#e8f4ff", fire: "#ff7a1a", snow: "#bfe6ff", poison: "#7bd94a", curse: "#b388ff" } as Record<string, string>;
+            ctx.fillStyle = col[sh.kind] ?? "#ffffff";
+            ctx.globalAlpha = 0.9;
+            if (sh.kind === "wave") {
+              ctx.rotate(ang);
+              ctx.fillRect(-2, -6, 4, 12);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, Math.max(2, sh.r * 0.6), 0, Math.PI * 2);
+              ctx.fill();
+              if (sh.kind === "fire" && Math.random() < 0.6)
+                bits.push({ x: sh.x, y: sh.y - 8, vx: (Math.random() - 0.5) * 10, vy: -8, g: -4, life: 0.35, age: 0, color: ["#ffb02e", "#ff6a2a"][Math.floor(Math.random() * 2)], size: 1 });
+            }
+          }
+          ctx.restore();
+        }
         // a campfire's flicker by the cabin
         for (const k of ra.props)
           if (k.kind === "campfire" && Math.random() < 0.5)
@@ -2735,6 +3026,12 @@ export function FarmWorld({
           } else if (k === "Escape" && fishing && fishing.phase !== "hooked" && fishing.phase !== "reel") {
             e.preventDefault();
             onFishStop?.();
+          } else if (k === "f" && inRegion && !e.repeat) {
+            e.preventDefault();
+            castSkill();
+          } else if ((k === "q" || k === "x") && inRegion && !e.repeat) {
+            e.preventDefault();
+            drinkPotion(k === "q" ? "hp" : "mp");
           } else if (k === "m" && !indoors && !fishing && !e.repeat) {
             e.preventDefault();
             setMapOpen((o) => !o);
@@ -2766,6 +3063,33 @@ export function FarmWorld({
         {hud}
       </div>
       <div className="pointer-events-none absolute left-[calc(0.5rem+var(--sl))] right-[calc(0.5rem+var(--sr))] z-20 flex flex-col items-center gap-1.5" style={{ top: `calc(${hudH + 16}px + var(--st))` }}>
+        {/* in a land: the hunter's health and mana, and a boss's health while it fights (its room kept, so nothing moves) */}
+        {inRegion && (
+          <div className="flex w-full max-w-md items-start gap-2">
+            <div className="w-44 shrink-0 rounded-xl border-2 border-ink bg-card/90 px-2 py-1 shadow-[0_2px_0_0_var(--color-ink)] sm:w-52">
+              <div className="flex items-center justify-between text-[11px] font-bold leading-none">
+                <span>
+                  ⚔️ <span lang="en">Lv</span> {hunterLevel(hunterXp).lv}
+                </span>
+                <span ref={hpText} className="tabular-nums" />
+              </div>
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-ink/15" role="img" aria-label="Máu của bạn">
+                <div ref={hpBar} className="h-full rounded-full bg-[#e0453a] transition-[width] duration-150" style={{ width: "100%" }} />
+              </div>
+              <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-ink/15" role="img" aria-label="Mana">
+                <div ref={mpBar} className="h-full rounded-full bg-[#4a90ff]" style={{ width: "100%" }} />
+              </div>
+            </div>
+            <div ref={bossBox} style={{ visibility: "hidden" }} className="min-w-0 flex-1 rounded-xl border-2 border-ink bg-[#2b1d2e]/90 px-2 py-1 text-white shadow-[0_2px_0_0_var(--color-ink)]">
+              <p className="truncate text-[11px] font-bold leading-none">
+                👑 <span ref={bossName} lang="en" />
+              </p>
+              <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-white/20">
+                <div ref={bossBar} className="h-full rounded-full bg-[#ff3b30]" style={{ width: "100%" }} />
+              </div>
+            </div>
+          </div>
+        )}
         {overlay}
         {/* on a short screen only the latest news, so the map stays in view */}
         <div className="contents short:[&>*:not(:last-child)]:hidden">{toasts}</div>
@@ -2799,6 +3123,46 @@ export function FarmWorld({
           </button>
           <button type="button" onClick={() => zoomBy(-1)} aria-label="Thu nhỏ bản đồ" title="Thu nhỏ (−)" className="grid size-10 place-items-center rounded-full border-2 border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft">
             <Minus className="size-5" aria-hidden />
+          </button>
+        </div>
+      )}
+      {/* in a land: the weapon's skill (F) and the two potions (Q, X), under the right thumb */}
+      {inRegion && (
+        <div className="absolute bottom-[calc(7.25rem+var(--sb))] right-[calc(0.75rem+var(--sr))] z-20 flex items-end gap-2 short:bottom-[calc(3.75rem+var(--sb))]">
+          <div className="flex flex-col gap-1.5">
+            {(["hp", "mp"] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  drinkPotion(id);
+                  canvasRef.current?.focus({ preventScroll: true });
+                }}
+                disabled={kit.potions[id] <= 0}
+                aria-label={`${POTIONS[id].en} · ${POTIONS[id].vi} (phím ${id === "hp" ? "Q" : "X"}), còn ${kit.potions[id]}`}
+                title={`${POTIONS[id].en} (${id === "hp" ? "Q" : "X"})`}
+                className="relative grid size-11 place-items-center rounded-full border-2 border-ink bg-card text-lg shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft disabled:bg-card/60 disabled:text-ink/40"
+              >
+                <span aria-hidden>{id === "hp" ? "❤️" : "💧"}</span>
+                <span aria-hidden className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full border-2 border-ink bg-sun px-1 text-[11px] font-extrabold leading-4">
+                  {kit.potions[id]}
+                </span>
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              castSkill();
+              canvasRef.current?.focus({ preventScroll: true });
+            }}
+            aria-label={`${skillById(fighterOf(kit, 1).skill).en} · ${skillById(fighterOf(kit, 1).skill).vi} (phím F), ${skillById(fighterOf(kit, 1).skill).mp} mana`}
+            title={`${skillById(fighterOf(kit, 1).skill).en} (F)`}
+            className="relative grid size-16 place-items-center overflow-hidden rounded-full border-2 border-ink bg-[#ffd23f] text-3xl shadow-[0_3px_0_0_var(--color-ink)] active:translate-y-0.5"
+          >
+            <span aria-hidden>{skillById(fighterOf(kit, 1).skill).emoji}</span>
+            <span ref={skillWait} aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 bg-ink/45" style={{ height: "0%" }} />
+            <span aria-hidden className="absolute bottom-0.5 text-[10px] font-extrabold leading-none text-ink">F</span>
           </button>
         </div>
       )}

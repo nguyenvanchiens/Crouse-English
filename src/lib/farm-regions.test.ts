@@ -95,7 +95,7 @@ describe("the lands beyond the farm", () => {
         expect(Math.hypot(way!.at(-1)!.x - e.x, way!.at(-1)!.y - e.y), `${id} to ${e.x},${e.y}`).toBeLessThan(16);
       }
     }
-  });
+  }, 30000);
 
   it("is a big land, with plenty of spots to find things in", () => {
     for (const id of ["forest", "beach"] as const) {

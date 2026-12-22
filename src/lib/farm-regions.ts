@@ -10,7 +10,10 @@ import { ROAD, SOUTH_TRAIL, WEST_SIGN, WORLD_H, WORLD_W, sceneryBase, type Rect,
 import { PLACES } from "@/content/regions";
 
 /** a piece of a land's scenery: the farm's trees and rocks, or one of the lands' own things */
-export type PropKind = "palm" | "palm2" | "umbrella" | "sandcastle" | "driftwood" | "barnacles" | "rowboat" | "crate" | "oak" | "log" | "fern" | "cabin" | "campfire" | "boulder" | "mushstump";
+export type PropKind =
+  | "palm" | "palm2" | "umbrella" | "sandcastle" | "driftwood" | "barnacles" | "rowboat" | "crate"
+  | "oak" | "log" | "fern" | "cabin" | "campfire" | "boulder" | "mushstump"
+  | "tent" | "rack" | "anvil" | "dummy" | "armorstand" | "potionstall" | "banner" | "barrels";
 export interface Prop {
   kind: SceneryKind | PropKind;
   x: number;
@@ -79,6 +82,25 @@ const POND: Rect = { x: 170, y: 900, w: 250, h: 130 };
 const CABIN = { x: 540, y: 420 };
 const GLADE = { x: 1390, y: 240 };
 const OLD_OAKS = { x: 250, y: 190 };
+/** the hunters' camp by the way in: the armourer's tent, its weapons and potions, a dummy to try a blade on */
+export const FOREST_CAMP = { x: 1560, y: 590 };
+const CAMP_PROPS = (c: { x: number; y: number }, big: boolean): Prop[] =>
+  big
+    ? [
+        { kind: "tent", x: c.x, y: c.y },
+        { kind: "rack", x: c.x - 62, y: c.y + 10 },
+        { kind: "potionstall", x: c.x + 60, y: c.y + 8 },
+        { kind: "banner", x: c.x - 104, y: c.y + 16 },
+        { kind: "armorstand", x: c.x + 32, y: c.y + 12 },
+        { kind: "dummy", x: c.x - 20, y: c.y + 108 },
+        { kind: "anvil", x: c.x + 40, y: c.y + 104 },
+        { kind: "barrels", x: c.x + 92, y: c.y + 100 },
+      ]
+    : [
+        { kind: "tent", x: c.x, y: c.y },
+        { kind: "potionstall", x: c.x + 56, y: c.y + 8 },
+        { kind: "banner", x: c.x - 46, y: c.y + 12 },
+      ];
 const STONES = { x: 1250, y: 1100 };
 const FOREST_TRAILS: { points: [number, number][]; w: number }[] = [
   {
@@ -136,6 +158,7 @@ const FOREST_TRAILS: { points: [number, number][]; w: number }[] = [
   },
 ];
 const FOREST_FIXED: Prop[] = [
+  ...CAMP_PROPS(FOREST_CAMP, true),
   { kind: "cabin", ...CABIN },
   { kind: "campfire", x: CABIN.x + 72, y: CABIN.y + 44 },
   // two logs to sit on by the fire, off the trail
@@ -168,6 +191,7 @@ const forestOpen = (x: number, y: number, r: number) =>
   FOREST_TRAILS.every((t) => fromLine(x, y, t.points) > t.w / 2 + 10 + r) &&
   !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: POND.x - 18, y: POND.y - 14, w: POND.w + 36, h: POND.h + 30 }) &&
   !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: CABIN.x - 80, y: CABIN.y - 70, w: 220, h: 170 }) &&
+  !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: FOREST_CAMP.x - 140, y: FOREST_CAMP.y - 70, w: 280, h: 200 }) &&
   Math.hypot(x - GLADE.x, (y - GLADE.y) * 1.4) > 90 + r;
 /** where something may lie in the forest: on a loose grid over the open ground */
 const FOREST_SPOTS = (() => {
@@ -234,8 +258,11 @@ const POOLS: Rect[] = [
 const LAGOON: Rect = { x: 1620, y: 300, w: 250, h: 120 };
 /** the umbrellas and the hut's things, the rocks of the point in the west */
 const HUTS = { x: 720, y: 400 };
+/** a stall of the hunters' by the way down from the farm */
+export const BEACH_CAMP = { x: 1110, y: 150 };
 const POINT = { x: 150, y: 620 };
 const BEACH_FIXED: Prop[] = [
+  ...CAMP_PROPS(BEACH_CAMP, false),
   { kind: "umbrella", x: HUTS.x - 70, y: HUTS.y - 20 },
   { kind: "umbrella", x: HUTS.x + 40, y: HUTS.y + 20 },
   { kind: "umbrella", x: HUTS.x + 110, y: HUTS.y - 40 },
@@ -264,6 +291,7 @@ const beachOpen = (x: number, y: number, r: number) =>
   y > dunesAt(x) + 10 &&
   y < shoreAt(x) - 22 - r &&
   Math.abs(x - BX) > 30 + r &&
+  !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: BEACH_CAMP.x - 80, y: BEACH_CAMP.y - 60, w: 170, h: 90 }) &&
   [...POOLS, LAGOON].every((p) => !overlaps({ x: x - r, y: y - r, w: r * 2, h: r * 2 }, { x: p.x - 14, y: p.y - 12, w: p.w + 28, h: p.h + 24 })) &&
   PIERS.every((p) => Math.abs(x - p.x - p.w / 2) > 30 + r || y < p.y - 30);
 const BEACH_SPOTS = (() => {
@@ -389,6 +417,12 @@ export function exitObjects(p: Place): WorldObject[] {
     spot: { x: e.sign.x, y: e.sign.y + 8 },
   }));
 }
+/** the hunters' tent in a land: the armoury, its weapons, armour and potions for sale */
+export function campObjects(id: RegionId): WorldObject[] {
+  const c = id === "forest" ? FOREST_CAMP : BEACH_CAMP;
+  return [{ kind: "armory", i: 0, rect: { x: c.x - 27, y: c.y - 18, w: 54, h: 18 }, hit: { x: c.x - 30, y: c.y - 54, w: 60, h: 58 }, focus: { x: c.x - 30, y: c.y - 54, w: 60, h: 56 }, spot: { x: c.x, y: c.y + 10 } }];
+}
+
 /** the day's finds in a land as things to pick up */
 export function findObjects(f: FarmState, id: RegionId, day: string): WorldObject[] {
   const m = regionMap(id);
@@ -452,6 +486,18 @@ export function propBase(p: Prop): Rect | null {
     case "boulder":
     case "barnacles":
       return box(20, 7);
+    case "tent":
+      return box(54, 18);
+    case "rack":
+    case "potionstall":
+      return box(30, 7);
+    case "anvil":
+    case "barrels":
+      return box(20, 7);
+    case "dummy":
+    case "armorstand":
+    case "banner":
+      return box(8, 4);
     case "campfire":
     case "sandcastle":
     case "crate":

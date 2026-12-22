@@ -25,6 +25,8 @@ export const POINTS = {
   farmDailyCap: 60,
   /** points a day from the coins picked up in the Monster Wood, kept apart so fighting never eats into the rest */
   woodDailyCap: 40,
+  /** points a day from hunting monsters in the lands beyond the farm, its own pot as the wood's */
+  huntDailyCap: 200,
   /** points a day from the office by the farm (its work messages): English practice, so its own pot */
   officeDailyCap: 100,
   /** the farm's and the wood's caps are this many times higher on a day the study goal is met: play follows study */
@@ -52,6 +54,8 @@ export interface PointsState {
   farmToday: { day: string; n: number };
   /** points from the Monster Wood today (for the daily cap) */
   woodToday: { day: string; n: number };
+  /** points from hunting in the lands today (for the daily cap) */
+  huntToday?: { day: string; n: number };
   /** points from the office today (for the daily cap) */
   officeToday: { day: string; n: number };
   /** the race track today: coins staked and coins paid back (for the day's win and loss limits) */
@@ -137,6 +141,14 @@ export function awardFarm(
 }
 
 /** Coins brought back from the Monster Wood as points, up to POINTS.woodDailyCap a day; returns those paid too. */
+/** Coins from the monsters hunted in the lands beyond the farm, up to the hunt's daily cap; returns those paid too. */
+export function awardHunt(p: PointsState, amount: number, today: string, now: Date, cap: number = POINTS.huntDailyCap): { points: PointsState; paid: number } {
+  const n = p.huntToday?.day === today ? p.huntToday.n : 0;
+  const paid = Math.max(0, Math.min(Math.floor(amount), cap - n));
+  if (paid === 0) return { points: p, paid };
+  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Săn quái ngoài bản đồ", now), huntToday: { day: today, n: n + paid } }, paid };
+}
+
 export function awardWood(p: PointsState, amount: number, today: string, now: Date, cap: number = POINTS.woodDailyCap): { points: PointsState; paid: number } {
   const n = p.woodToday.day === today ? p.woodToday.n : 0;
   const paid = Math.max(0, Math.min(Math.floor(amount), cap - n));
@@ -255,6 +267,7 @@ export function parsePoints(v: unknown): PointsState {
   const gt = isRecord(v.gameToday) ? v.gameToday : {};
   const ft = isRecord(v.farmToday) ? v.farmToday : {};
   const wt = isRecord(v.woodToday) ? v.woodToday : {};
+  const ht = isRecord(v.huntToday) ? v.huntToday : {};
   const ot = isRecord(v.officeToday) ? v.officeToday : {};
   const rt = isRecord(v.raceToday) ? v.raceToday : {};
   const ct = isRecord(v.casinoToday) ? v.casinoToday : {};
@@ -271,6 +284,8 @@ export function parsePoints(v: unknown): PointsState {
     gameToday: { day: typeof gt.day === "string" ? gt.day : "", n: nonNeg(gt.n) },
     farmToday: { day: typeof ft.day === "string" ? ft.day : "", n: nonNeg(ft.n) },
     woodToday: { day: typeof wt.day === "string" ? wt.day : "", n: nonNeg(wt.n) },
+    // only once there has been a hunt, so an older record reads back as it was
+    ...(isRecord(v.huntToday) ? { huntToday: { day: typeof ht.day === "string" ? ht.day : "", n: nonNeg(ht.n) } } : {}),
     officeToday: { day: typeof ot.day === "string" ? ot.day : "", n: nonNeg(ot.n) },
     raceToday: { day: typeof rt.day === "string" ? rt.day : "", staked: nonNeg(rt.staked), paid: nonNeg(rt.paid) },
     casinoToday: { day: typeof ct.day === "string" ? ct.day : "", staked: nonNeg(ct.staked), paid: nonNeg(ct.paid) },

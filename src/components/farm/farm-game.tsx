@@ -122,7 +122,16 @@ import { askLate, buildHouse, canAskLate, dayTime, doWork, houseOffer, isBuilt, 
 import { speak } from "@/lib/speech";
 import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance, raceDay } from "@/lib/points";
-import { displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { displayStreak, farmCapOf, goalMet, huntCapOf, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
+import { BOSS_CAMPS } from "@/content/hunt";
+import { FORGE, MONSTERS, POTIONS, armorById, ringById, weaponName, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { addArmor, addPotion, addRing, addWeapon, canAddPotion, choose, countOf, levelUp as raiseSkill, merge, startKit, wearArmor, wearRing, type Kit } from "@/lib/battle-gear";
+import { countKill, readKit, saveKit } from "@/lib/battle-store";
+import { hunterLevel, mobXp } from "@/lib/farm-hunt";
+import { bossesDown } from "@/lib/farm-wild";
+import { nextCost } from "../battle/battle-skills";
+import { ArmoryPanel } from "./farm-armory";
+import type { HuntNews } from "./farm-world";
 import { RACE } from "@/content/race";
 import { CASINO_GAMES } from "@/content/casino";
 import { progress, useProgress } from "@/lib/progress";
@@ -192,6 +201,7 @@ type Dialog =
   | { kind: "pet"; i: number }
   | { kind: "pen"; i: number }
   | { kind: "weed"; word: string; spot: number; box: number }
+  | { kind: "armory" }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -534,6 +544,124 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     if (progress.farmSpend(cost)) return true;
     toast(`Chưa đủ xu: cần ${cost} xu, bạn có ${coins}. Học thêm một bài để kiếm xu nhé!`);
     return false;
+  };
+
+  /* ---- the hunt in the lands: the gear (the Monster Wood's kit), its shop in the hunters' tent, and what a fight brings */
+  // read on the device (what shows it, the camp and the fight, is only ever drawn there); again after the wood, which changes it too
+  const [kit, setKit] = useState<Kit>(() => (typeof window === "undefined" ? startKit() : readKit()));
+  const updateKit = (fn: (k: Kit) => Kit) => {
+    const k = fn(readKit());
+    saveKit(k);
+    setKit(k);
+    return k;
+  };
+  const huntCap = huntCapOf(state);
+  /** the coins picked up today out hunting were all the day allows: said once */
+  const huntFull = useRef("");
+  const armory = {
+    onChoose: (id: WeaponId, tier: Tier) => {
+      updateKit((k) => choose(k, id, tier));
+      play("tap");
+      speak(weaponName(id, tier).en);
+    },
+    onBuy: (id: WeaponId) => {
+      if (!pay(FORGE.buy[id])) return;
+      updateKit((k) => choose(addWeapon(k, id), id, 1));
+      fx({ kind: "buy" }, "buy");
+      speak(`A ${weaponName(id, 1).en}!`);
+    },
+    onMerge: (id: WeaponId, t: 1 | 2) => {
+      if (countOf(readKit().gear, id, t) < 2 || !pay(FORGE.merge[t])) return;
+      updateKit((k1) => choose(merge(k1, id, t), id, (t + 1) as Tier));
+      play("level");
+      toast(`🔨 ${weaponName(id, (t + 1) as Tier).en} · rèn xong!`);
+    },
+    onPotion: (id: PotionId) => {
+      if (!canAddPotion(readKit(), id) || !pay(POTIONS[id].price)) return;
+      updateKit((k) => addPotion(k, id));
+      play("buy");
+    },
+    onBuyArmor: (id: ArmorId) => {
+      if (readKit().armors.includes(id) || !pay(armorById(id).price)) return;
+      updateKit((k) => wearArmor(addArmor(k, id), id));
+      fx({ kind: "buy" }, "buy");
+      speak(armorById(id).en);
+    },
+    onBuyRing: (id: RingId) => {
+      if (readKit().rings.includes(id) || !pay(ringById(id).price)) return;
+      updateKit((k) => wearRing(addRing(k, id), id));
+      fx({ kind: "buy" }, "buy");
+      speak(ringById(id).en);
+    },
+    onWearArmor: (id: ArmorId | null) => updateKit((k) => wearArmor(k, id)),
+    onWearRing: (id: RingId | null) => updateKit((k) => wearRing(k, id)),
+    onLevel: (id: SkillId) => {
+      const cost = nextCost(readKit(), id);
+      if (cost === null || !pay(cost)) return;
+      updateKit((k) => raiseSkill(k, id));
+      play("level");
+    },
+  };
+  /** what happened in a fight: experience and the book for a monster felled, a boss's prize, what was picked up */
+  const onHunt = (e: HuntNews) => {
+    const day = dayOf(clock());
+    if (e.kind === "kill") {
+      const m = e.mob;
+      const gain = mobXp(m);
+      const before = hunterLevel(farm.hunt.xp).lv;
+      const next = updateFarm((f) => {
+        const h = f.hunt.day === day ? f.hunt : { xp: f.hunt.xp, day, bosses: [] };
+        const id = m.boss ? m.key.replace(/^boss:/, "") : "";
+        return { ...f, hunt: { xp: h.xp + gain, day, bosses: id && !h.bosses.includes(id) ? [...h.bosses, id] : h.bosses } };
+      });
+      if (!m.add) countKill(m.kind);
+      const after = hunterLevel(next.hunt.xp).lv;
+      play(m.boss ? "level" : "pop");
+      if (m.boss) {
+        const id = m.key.replace(/^boss:/, "");
+        const camp = Object.values(BOSS_CAMPS).flat().find((b) => b.id === id);
+        const prize = camp?.prize ?? 30;
+        progress.farmPrize(`hunt:boss:${id}:${day}`, prize, `Hạ trùm ${MONSTERS[m.kind].en}`);
+        fx({ kind: "level" }, "coin");
+        speak(`You beat the ${MONSTERS[m.kind].en}!`);
+        toast(`👑 Hạ trùm ${MONSTERS[m.kind].en} · ${MONSTERS[m.kind].vi}! +${prize} xu · +${gain} XP · mai nó quay lại`);
+      }
+      if (after > before) {
+        window.setTimeout(() => play("quest"), 200);
+        speak("Level up!");
+        toast(`⚔️ Hunter level ${after} · Lên cấp thợ săn ${after}! Máu và sát thương tăng`);
+      }
+    } else if (e.kind === "pick") {
+      const d = e.drop;
+      if (d.kind === "coin") {
+        const paid = progress.huntEarn(d.n);
+        if (paid > 0) play("coin");
+        else if (huntFull.current !== day) {
+          huntFull.current = day;
+          toast(`🪙 Hôm nay đã nhặt đủ ${huntCap} xu khi săn quái${boosted ? "" : ` · học đủ mục tiêu để nâng lên ${huntCap * POINTS.studyBoost}`}. Vẫn được XP và đồ rơi!`);
+        }
+      } else if (d.kind === "hp" || d.kind === "mp") {
+        const id: PotionId = d.kind;
+        if (canAddPotion(readKit(), id)) {
+          updateKit((k) => addPotion(k, id));
+          play("pop");
+        }
+      } else if (d.weapon) {
+        const w = d.weapon;
+        const t = d.tier ?? 1;
+        updateKit((k) => addWeapon(k, w, t));
+        fx({ kind: "level" }, "quest");
+        speak(`A ${weaponName(w, t).en}!`);
+        toast(`🎁 Nhặt được ${weaponName(w, t).en} · ${weaponName(w, t).vi}! Đổi vũ khí ở lều thợ săn ⛺`);
+      }
+    } else if (e.kind === "potion") {
+      updateKit((k) => ({ ...k, potions: { ...k.potions, [e.id]: Math.max(0, k.potions[e.id] - 1) } }));
+      play("water");
+    } else if (e.kind === "down") {
+      play("wrong");
+      speak("Ouch!");
+      toast("💫 Bạn bị hạ gục! Về lối vào để hồi sức. Mua giáp, bình máu ở lều ⛺ hoặc săn quái dễ hơn trước nhé");
+    }
   };
 
   /* ---- actions */
@@ -913,6 +1041,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   /** back from the Monster Wood: farm XP for the waves cleared, and a word on the coins */
   const leaveWood = (r: BattleResult) => {
     setPlace("farm");
+    setKit(readKit());
     setBack("wood");
     if (r.waves > 0) change((f) => ({ ...f, xp: f.xp + r.waves * 2 }));
     const short = r.picked > r.coins ? ` (hôm nay đã nhận đủ ${woodCap} xu từ rừng${boosted ? "" : `, học đủ mục tiêu để nâng lên ${woodCap * POINTS.studyBoost}`})` : "";
@@ -1342,6 +1471,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "bottle") openBottleNow();
     else if (t.kind === "dig") digNow();
     else if (t.kind === "forage") forageNow(t.i);
+    else if (t.kind === "armory") {
+      setKit(readKit());
+      setDialog({ kind: "armory" });
+      speak("Welcome, hunter!");
+    }
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "mail") openLetter();
     else if (t.kind === "npc") startTalk(t.i);
@@ -1424,6 +1558,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const it = x && ITEMS[x.item];
       return { title: it ? `${it.emoji} ${it.en} · ${it.vi}` : "✨ Something here · Có gì đó", action: "Pick up · Nhặt" };
     }
+    if (t.kind === "armory") return { title: "⛺ Hunters' camp · Trại thợ săn", action: "Gear up · Mua trang bị" };
     if (t.kind === "exit") {
       const to = PLACES[t.i] ?? placeOf("farm");
       return { title: `${to.emoji} To ${to.en} · Đến ${to.vi}`, action: "Go · Đi" };
@@ -1669,6 +1804,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 toasts={toastList}
                 fishing={trip}
                 onFishStop={stopTrip}
+                kit={kit}
+                hunterXp={farm.hunt.xp}
+                bossesDown={bossesDown(farm.hunt, today)}
+                onHunt={onHunt}
                 overlay={
                   trip ? (
                     <FishCard trip={trip} kinds={Object.keys(farm.fish).length} onPick={pickWord} onAgain={startCast} onClose={stopTrip} />
@@ -2254,6 +2393,12 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         {dialog?.kind === "gift" && (
           <GiftCard key={`${dialog.day}:${dialog.k}`} day={dialog.day} k={dialog.k} gifts={giftsOn(farm, dialog.day)} onAnswer={(pick) => answerGiftNow(dialog.k, dialog.day, pick)} />
         )}
+      </Modal>
+      <Modal open={dialog?.kind === "armory"} onClose={() => setDialog(null)} title="⛺ Hunters' camp · Trại thợ săn" wide>
+        <p className="mb-2 text-sm text-ink-soft">
+          🪙 {coins} xu · <span lang="en">Monsters drop coins</span> (tối đa {huntCap} xu/ngày), bình thuốc và đôi khi vũ khí. Đồ dùng chung với Rừng Quái Vật.
+        </p>
+        <ArmoryPanel kit={kit} coins={coins} xp={farm.hunt.xp} {...armory} />
       </Modal>
       <Modal open={dialog?.kind === "mail"} onClose={() => setDialog(null)} title="📬 Mailbox · Hộp thư">
         <MailLetter key={mailOn(mail, today).day} mail={mailOn(mail, today)} onAnswer={answerLetter} />
