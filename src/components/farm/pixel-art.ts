@@ -367,6 +367,10 @@ export function drawWilds(w: number, h: number, m: number, land: Land | null = n
     }
   trees.sort((p, q) => p.y - q.y);
   for (const t of trees) {
+    // the farm's ground is drawn over this canvas: a tree whose crown (or shadow) reached in over the farm would be cut
+    // off along its edge in a straight line, so only those clear of it are drawn
+    const a = t.art;
+    if (t.x - a.ax < w + 1 && t.x - a.ax + a.w > -1 && t.y - a.ay < h + 1 && t.y + Math.max(2, a.h - a.ay) > -1) continue;
     const x = Math.round(t.x + m), y = Math.round(t.y + m);
     putScenic(ctx, t.art, x, y);
   }
