@@ -163,6 +163,7 @@ import {
   type Sprites,
 } from "./pixel-art";
 import { SIGN_SHEET } from "./sign-sheet";
+import { hoofAt, kneeOf } from "./mount-legs";
 import { BUILDING, farmerFrames, onSheetArt, personFrames, sheetArt, scaleOf, sizeOf, type Land, type SheetArt } from "./sheet-art";
 
 export interface TargetInfo { title: string; action: string | null }
@@ -1096,7 +1097,7 @@ export function FarmWorld({
         p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
         if (Math.abs(dx) > 0.01) p.side = dx > 0 ? "right" : "left";
         // a mount's stride: quicker for a quicker mount
-        if (mount) p.stride += dt * Math.PI * 2 * (1.3 + fast * 0.8);
+        if (mount) p.stride += dt * Math.PI * 2 * (0.9 + fast * 0.9);
         // a unicorn leaves sparkles behind it
         if (mount?.id === "unicorn" && Math.random() < dt * 30)
           bits.push({ x: p.x - (dx / len) * 12 + (Math.random() - 0.5) * 8, y: p.y - 6 - Math.random() * 10, vx: (-dx / len) * 8, vy: -4, g: 2, life: 0.6, age: 0, color: ["#ff8fe0", "#ffd23f", "#8fd3ff", "#ffffff"][Math.floor(Math.random() * 4)], size: 1 });
@@ -1254,41 +1255,72 @@ export function FarmWorld({
         const mount = !indoors && !live.current.fishing ? ridingNow(f) : null;
         const look = mount && sheet?.mounts[mount.id];
         if (mount && look) {
-          // drawn from its standing picture: each leg on its own in a four-beat walk, the hind legs half a stride apart
-          // and the front ones a quarter behind them; a leg swung forward is lifted, its hoof drawn up under the knee,
-          // and a leg on the ground pushes back; the body dips a little with each step; standing, it breathes
+          // standing, its own picture, breathing; on the move its legs are drawn again, each of two bones from the hip
+          // to the hoof, in a trot: one hind leg and the front one across from it together, the other two half a
+          // stride later; a hoof on the ground pushes back under the body and is then lifted, its knee (or hock)
+          // folding, and brought forward; the far legs darker; the body rises a little twice a stride
           const img = look[p.side][4];
           const sc = scaleOf(img);
           const W = img.width;
           const H = img.height;
           const m = sizeOf(img);
           const half2 = (v: number) => Math.round(v * 2) / 2;
-          const ph = p.stride;
-          const lift = half2(p.moving ? Math.abs(Math.sin(ph * 2)) * 0.6 : Math.sin(t / 700) > 0.7 ? 0.5 : 0);
+          const u = p.stride / (Math.PI * 2);
+          const bob = (k: number) => (1 - Math.cos((u * 2 - k) * Math.PI * 2)) / 2;
+          const lift = half2(p.moving ? bob(0) : Math.sin(t / 700) > 0.7 ? 0.5 : 0);
           const mx = snap(p.x) - m.w / 2;
           const top = snap(p.y) + 1 + hopY - m.h;
           drawShadow(ctx, snap(p.x), snap(p.y) - 1, Math.round(m.w * 0.7));
           const legs = look.legs[p.side];
-          const L = legs.top;
-          const dir = p.side === "right" ? 1 : -1;
-          const n = legs.strips.length;
-          legs.strips.forEach(([x0, x1], i) => {
-            // from the tail: the hind legs, then the front ones a quarter of a stride behind
-            const phase = ph + (i % 2) * Math.PI + (i >= n / 2 ? Math.PI / 2 : 0);
-            const swing = p.moving ? Math.sin(phase) * 3 : 0;
-            const up = p.moving ? Math.max(0, Math.cos(phase)) * 3 : 0;
-            const sw = x1 - x0;
-            for (let y = L; y < H; y++) {
-              const k = (y - L) / Math.max(1, H - 1 - L);
-              const dy = half2(top + y * sc - lift * (1 - k) - up * k * k);
-              ctx.drawImage(img, x0, y, sw, 1, mx + x0 * sc + half2(swing * dir * k), dy, sw * sc, y === H - 1 ? sc : sc + 0.5);
-            }
-          });
-          ctx.drawImage(img, 0, 0, W, L, mx, top - lift, m.w, L * sc);
+          if (!p.moving) ctx.drawImage(img, 0, 0, W, H, mx, top - lift, m.w, m.h);
+          else {
+            const dir = p.side === "right" ? 1 : -1;
+            const body = top - lift;
+            const hipY = body + legs.top * sc - 1;
+            const ground = top + m.h;
+            const len = ground - (top + legs.top * sc - 1);
+            const bone = len * 0.53;
+            const reach = len * 0.34;
+            const rise = len * 0.4;
+            const lw = Math.max(1, half2(legs.width * sc) - 0.5);
+            const thigh = lw + 0.5;
+            const stamp = (x0: number, y0: number, x1: number, y1: number, w: number) => {
+              const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.5));
+              for (let i = 0; i <= steps; i++) {
+                const x = x0 + ((x1 - x0) * i) / steps;
+                const y = y0 + ((y1 - y0) * i) / steps;
+                ctx.fillRect(half2(x - w / 2), half2(y - w / 2), w, w);
+              }
+            };
+            const leg = (at: number, phase: number, front: boolean, colour: string) => {
+              const foot = hoofAt(u + phase, reach, rise);
+              const footY = ground + foot.y - lw / 2;
+              const knee = kneeOf(0, hipY, foot.x, footY, bone, bone, front);
+              const hx = mx + at * sc;
+              const kx = hx + knee.x * dir;
+              const fx = hx + foot.x * dir;
+              ctx.fillStyle = legs.outline;
+              stamp(hx, hipY, kx, knee.y, thigh + 1);
+              stamp(kx, knee.y, fx, footY, lw + 1);
+              ctx.fillStyle = colour;
+              stamp(hx, hipY, kx, knee.y, thigh);
+              stamp(kx, knee.y, fx, footY, lw);
+              ctx.fillStyle = legs.hoof;
+              ctx.fillRect(half2(fx - lw / 2), half2(footY), lw, half2(lw / 2));
+            };
+            // the far pair a little apart from the near one, behind it
+            leg(legs.hind + 2 * dir, 0.5, false, legs.far);
+            leg(legs.front + 2 * dir, 0, true, legs.far);
+            leg(legs.hind, 0, false, legs.fill);
+            leg(legs.front, 0.5, true, legs.fill);
+            ctx.drawImage(img, 0, 0, W, legs.top, mx, body, m.w, legs.top * sc);
+            const [k0, k1] = legs.keep;
+            if (k1 > k0) ctx.drawImage(img, k0, legs.top, k1 - k0, H - legs.top, mx + k0 * sc, body + legs.top * sc, (k1 - k0) * sc, (H - legs.top) * sc);
+          }
           // the farmer astride, a beat behind the mount, the legs down its side to the knee
           const rider = farmer[p.side][0];
           const r = sizeOf(rider);
-          const ride = half2(p.moving ? Math.abs(Math.sin(ph * 2 - 0.7)) * 0.8 : lift);
+          const ride = half2(p.moving ? bob(0.12) : lift);
           const seatX = mx + m.w * (p.side === "right" ? mount.seat.x : 1 - mount.seat.x);
           const seatY = top + m.h * mount.seat.y - ride;
           const hip = 0.66;
