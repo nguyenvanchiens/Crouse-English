@@ -1255,6 +1255,51 @@ export function FarmWorld({
         const mount = !indoors && !live.current.fishing ? ridingNow(f) : null;
         const look = mount && sheet?.mounts[mount.id];
         if (mount && look) {
+          // riding up or down the map: the mount from behind or from the front, its legs lifted left and right in
+          // turn, the body rising a little twice a stride; the farmer from behind sits on its back, and from the front
+          // behind its head, over which the farmer's own head shows
+          const view = p.facing === "up" || p.facing === "down" ? sheet?.mountViews[mount.id]?.[p.facing] : undefined;
+          if (view) {
+            const vimg = view.img;
+            const vs = scaleOf(vimg);
+            const vm = sizeOf(vimg);
+            const VW = vimg.width;
+            const VH = vimg.height;
+            const L = view.legs;
+            const near = (v: number) => Math.round(v * 2) / 2;
+            const u = p.stride / (Math.PI * 2);
+            const rise = (k: number) => (1 - Math.cos((u * 2 - k) * Math.PI * 2)) / 2;
+            const lift = near(p.moving ? rise(0) : Math.sin(t / 700) > 0.7 ? 0.5 : 0);
+            const vx = snap(p.x) - vm.w / 2;
+            const vtop = snap(p.y) + 1 + hopY - vm.h;
+            drawShadow(ctx, snap(p.x), snap(p.y) - 1, Math.round(vm.w * 0.9));
+            const step = Math.sin(u * Math.PI * 2);
+            const mid = Math.floor(VW / 2);
+            const body = () => {
+              ctx.drawImage(vimg, 0, 0, VW, L, vx, vtop - lift, vm.w, L * vs);
+              for (const [x0, x1, up] of [[0, mid, Math.max(0, step) * 2.5], [mid, VW, Math.max(0, -step) * 2.5]]) {
+                for (let y = L; y < VH; y++) {
+                  const k = (y - L) / Math.max(1, VH - 1 - L);
+                  const dy = near(vtop + y * vs - lift * (1 - k) - (p.moving ? up : 0) * k * k);
+                  ctx.drawImage(vimg, x0, y, x1 - x0, 1, vx + x0 * vs, dy, (x1 - x0) * vs, y === VH - 1 ? vs : vs + 1);
+                }
+              }
+            };
+            const rider = farmer[p.facing][0];
+            const r = sizeOf(rider);
+            const ride = near(p.moving ? rise(0.12) : lift);
+            const seatY = vtop + vm.h * mount.view[p.facing === "down" ? "front" : "back"] - ride;
+            const keep = 0.74;
+            const sit = () => ctx.drawImage(rider, 0, 0, rider.width, rider.height * keep, snap(p.x) - r.w / 2, seatY - r.h * 0.66 + 1, r.w, r.h * keep);
+            if (p.facing === "down") {
+              sit();
+              body();
+            } else {
+              body();
+              sit();
+            }
+            return;
+          }
           // standing, its own picture, breathing; on the move its legs are drawn again, each of two bones from the hip
           // to the hoof, in a trot: one hind leg and the front one across from it together, the other two half a
           // stride later; a hoof on the ground pushes back under the body and is then lifted, its knee (or hock)

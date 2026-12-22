@@ -16,6 +16,9 @@ export interface MountKind {
   about: { en: string; vi: string };
   /** where the rider sits: the saddle's middle and its top, as shares of the sprite's box (facing right) */
   seat: { x: number; y: number };
+  /** riding down the map (the mount seen from the front) and up it (from behind): the rider's hips, as shares of
+   * the sprite's height from its top */
+  view: { front: number; back: number };
 }
 
 export const MOUNTS: MountKind[] = [
@@ -29,6 +32,7 @@ export const MOUNTS: MountKind[] = [
     speed: 1.35,
     about: { en: "A pony is small, friendly and easy to ride.", vi: "Ngựa con nhỏ, thân thiện và dễ cưỡi." },
     seat: { x: 0.36, y: 0.36 },
+    view: { front: 0.14, back: 0.32 },
   },
   {
     id: "horse",
@@ -40,6 +44,7 @@ export const MOUNTS: MountKind[] = [
     speed: 1.6,
     about: { en: "A strong white horse that gallops across the fields.", vi: "Con ngựa trắng khỏe phi nước đại khắp cánh đồng." },
     seat: { x: 0.4, y: 0.3 },
+    view: { front: 0.1, back: 0.32 },
   },
   {
     id: "reindeer",
@@ -51,6 +56,7 @@ export const MOUNTS: MountKind[] = [
     speed: 1.75,
     about: { en: "Santa's reindeer loves the snow and never gets lost.", vi: "Tuần lộc của ông già Noel thích tuyết và không bao giờ lạc đường." },
     seat: { x: 0.36, y: 0.4 },
+    view: { front: 0.14, back: 0.42 },
   },
   {
     id: "camel",
@@ -62,6 +68,7 @@ export const MOUNTS: MountKind[] = [
     speed: 1.85,
     about: { en: "A camel can walk for days without drinking water.", vi: "Lạc đà có thể đi nhiều ngày liền mà không cần uống nước." },
     seat: { x: 0.38, y: 0.15 },
+    view: { front: 0.14, back: 0.3 },
   },
   {
     id: "unicorn",
@@ -73,6 +80,7 @@ export const MOUNTS: MountKind[] = [
     speed: 2.1,
     about: { en: "A magical unicorn, faster than the wind, leaving sparkles behind.", vi: "Kỳ lân thần kỳ, nhanh hơn gió, để lại vệt lấp lánh phía sau." },
     seat: { x: 0.4, y: 0.27 },
+    view: { front: 0.1, back: 0.32 },
   },
 ];
 

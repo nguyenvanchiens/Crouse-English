@@ -12,6 +12,7 @@ import { WORD_WEED_SHEET } from "./word-weed-sheet";
 import { SIGN_SHEET } from "./sign-sheet";
 import { PET_SHEET } from "./pet-sheet";
 import { MOUNT_SHEET } from "./mount-sheet";
+import { MOUNT_VIEW_SHEET } from "./mount-view-sheet";
 import { mountLegs, type MountLegs } from "./mount-legs";
 import { PEOPLE_SHEET } from "./people-sheet";
 import type { PetSprites } from "./pet-art";
@@ -19,7 +20,7 @@ import type { PetSprites } from "./pet-art";
 export type Facing = "down" | "up" | "left" | "right";
 export type Frames = Record<Facing, HTMLCanvasElement[]>;
 
-const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts"] as const;
+const FILES = ["farmer", "crops", "crop-icons", "animals", "home", "barn", "shop", "board", "land", "goods", "barn-room", "ponds", "pond-fish", "ice-box", "race-house", "garden", "garden-house", "signpost", "pets", "pet-shop", "office", "people", "word-weeds", "casino", "casino-room", "casino-blackjack", "casino-cups", "casino-sicbo", "casino-flight", "mounts", "mount-views"] as const;
 type FileName = (typeof FILES)[number];
 const CROP_ROWS = ["wheat", "carrot", "corn", "tomato", "potato", "sunflower", "strawberry", "pumpkin"];
 const ANIMAL_ROWS = ["chicken", "sheep", "cow", "bee"];
@@ -101,6 +102,8 @@ export interface SheetArt {
   pets: PetSprites;
   /** each mount's walk (four steps) and its stand, facing each way, and the row of its stand where its legs begin */
   mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[]; legs: Record<"right" | "left", MountLegs> }>;
+  /** each mount seen from the front (riding down) and from behind (riding up), with the row its legs begin at */
+  mountViews: Record<string, Record<"down" | "up", { img: HTMLCanvasElement; legs: number }>>;
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
@@ -286,6 +289,15 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
         const right = cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h)));
         const left = cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h, true)));
         return [id, { right, left, legs: { right: legsOf(right[4], true), left: legsOf(left[4], false) } }];
+      }),
+    ),
+    mountViews: Object.fromEntries(
+      Object.entries(MOUNT_VIEW_SHEET).map(([id, v]) => {
+        const view = ([x, y, w, h]: readonly number[]) => {
+          const c = half(cut(img["mount-views"], x, y, w, h));
+          return { img: c, legs: legsOf(c, true).top };
+        };
+        return [id, { down: view(v.front), up: view(v.back) }];
       }),
     ),
     petShop: half(img["pet-shop"]),
