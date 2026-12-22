@@ -6,6 +6,7 @@
  */
 import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId } from "@/content/battle";
 import type { Rng } from "./test-draw";
+import { masteryMul, type Book } from "./bestiary";
 
 export const ARENA = { w: 960, h: 640 };
 /** where anyone can stand: inside the ring of trees */
@@ -257,6 +258,10 @@ export interface Battle {
   queue: { kind: MonsterId; at: number; x: number; y: number; elite?: boolean }[];
   coins: number;
   kills: number;
+  /** this run's beaten monsters by kind, for the Monster Book */
+  killsBy: Book;
+  /** the Monster Book's stars by kind: each a little more damage against that kind */
+  mastery: Partial<Record<MonsterId, number>>;
   seen: MonsterId[];
   nextId: number;
   events: BattleEvent[];
@@ -328,6 +333,8 @@ export interface Start {
   /** the Boss Tower, from this floor; and the highest floor won before */
   tower?: number;
   towerBest?: number;
+  /** the Monster Book's stars by kind */
+  mastery?: Partial<Record<MonsterId, number>>;
 }
 
 export function newBattle(rng: Rng, start: Start = {}): Battle {
@@ -369,6 +376,8 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     queue: [],
     coins: 0,
     kills: 0,
+    killsBy: {},
+    mastery: { ...start.mastery },
     seen: [],
     owned: [...new Set<WeaponId>(["sword", ...(start.owned ?? [])])],
     chestWave: false,
@@ -621,7 +630,7 @@ function hitMob(b: Battle, m: Mob, dmg: number, rng: Rng, push?: Vec) {
   if (faded(b, m) || m.hp <= 0) return;
   const h = b.hero;
   const crit = rng() < h.stats.crit;
-  const n = Math.max(1, Math.round(dmg * h.stats.dmgMul * (crit ? 2 : 1)));
+  const n = Math.max(1, Math.round(dmg * h.stats.dmgMul * masteryMul(b.mastery[m.kind]) * (crit ? 2 : 1)));
   m.hp -= n;
   m.hitAt = b.t;
   if (push && !MONSTERS[m.kind].boss) {
@@ -1386,6 +1395,7 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     if (m.hp > 0) continue;
     b.mobs.splice(k, 1);
     b.kills += 1;
+    b.killsBy[m.kind] = (b.killsBy[m.kind] ?? 0) + 1;
     h.charge = Math.min(100, h.charge + (MONSTERS[m.kind].boss ? 50 : 12));
     spawnDrops(b, m, rng);
     // a chest: always from a boss, now and then (one a wave) from the rest after the first wave

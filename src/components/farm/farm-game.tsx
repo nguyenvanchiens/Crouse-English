@@ -1443,7 +1443,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               ) : place === "wood" ? (
                 <BattleWorld
                   pet={farm.pets[farm.petOut] ? { kind: farm.pets[farm.petOut].kind, name: farm.pets[farm.petOut].name, hearts: heartsOf(farm.pets[farm.petOut]) } : null}
-                  coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} onLeave={leaveWood} />
+                  coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} prize={(key, n, reason) => progress.farmPrize(key, n, reason)} onLeave={leaveWood} />
               ) : (
               <FarmWorld
                 back={back}
