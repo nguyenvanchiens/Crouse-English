@@ -237,9 +237,17 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     const right = trim([0, 1, 2].map((c) => cut(img.animals, c * animals.cw, r * animals.ch, animals.cw, animals.ch)));
     beasts[id] = { right: right.map(half), left: right.map((f) => half(cut(f, 0, 0, f.width, f.height, true))) };
   });
-  const frames = Object.fromEntries(
-    FACING_ROWS.map((facing, r) => [facing, [0, 1, 2, 3, 4].map((c) => half(cut(img.farmer, c * farmer.cw, r * farmer.ch, farmer.cw, farmer.ch)))]),
+  const rows = Object.fromEntries(
+    FACING_ROWS.map((facing, r) => [facing, [0, 1, 2, 3, 4].map((c) => cut(img.farmer, c * farmer.cw, r * farmer.ch, farmer.cw, farmer.ch))]),
   ) as Frames;
+  // side on, a walk that steps: a stride, the legs passing, the other stride, passing again; the sheet's walk to the
+  // right has no passing step (its legs stay apart), so it is the walk to the left turned round
+  const side = [rows.left[0], rows.left[2], rows.left[1], rows.left[3], rows.left[1]];
+  const frames = {
+    ...Object.fromEntries(Object.entries(rows).map(([k, list]) => [k, list.map(half)])),
+    left: side.map(half),
+    right: side.map((f) => half(cut(f, 0, 0, f.width, f.height, true))),
+  } as Frames;
   const land = Object.fromEntries(
     Object.entries(LAND).map(([id, list]) => [
       id,
