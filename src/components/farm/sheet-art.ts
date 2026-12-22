@@ -98,8 +98,8 @@ export interface SheetArt {
   sign: Record<keyof typeof SIGN_SHEET.pieces, HTMLCanvasElement>;
   /** each pet's walk (four steps) and its sit, facing right; and the pet shop by the road */
   pets: PetSprites;
-  /** each mount's walk (four steps) and its stand, facing each way */
-  mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[] }>;
+  /** each mount's walk (four steps) and its stand, facing each way, and the row of its stand where its legs begin */
+  mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[]; legs: number }>;
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
@@ -194,6 +194,23 @@ function cut(img: CanvasImageSource, x: number, y: number, w: number, h: number,
   return c;
 }
 
+/**
+ * where an animal's legs begin, side on: going up from its feet, the first row as wide as half its widest row (its
+ * belly); below it only the legs, which are drawn swinging
+ */
+function legsFrom(img: HTMLCanvasElement): number {
+  const { width: w, height: h } = img;
+  const data = img.getContext("2d")!.getImageData(0, 0, w, h).data;
+  const rows = Array.from({ length: h }, (_, y) => {
+    let n = 0;
+    for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 0) n++;
+    return n;
+  });
+  const widest = Math.max(...rows);
+  for (let y = h - 1; y > 0; y--) if (rows[y] >= widest * 0.5) return y + 1;
+  return Math.round(h * 0.62);
+}
+
 /** frames cut down to the box round all of them, so they stay lined up with one another */
 function trim(frames: HTMLCanvasElement[]): HTMLCanvasElement[] {
   let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
@@ -277,7 +294,8 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
     mounts: Object.fromEntries(
       Object.entries(MOUNT_SHEET).map(([id, m]) => {
         const cells = [...m.walk, m.stand];
-        return [id, { right: cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h))), left: cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h, true))) }];
+        const right = cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h)));
+        return [id, { right, left: cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h, true))), legs: legsFrom(right[4]) }];
       }),
     ),
     petShop: half(img["pet-shop"]),

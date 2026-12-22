@@ -28,7 +28,7 @@ export const MOUNTS: MountKind[] = [
     unlock: 2,
     speed: 1.35,
     about: { en: "A pony is small, friendly and easy to ride.", vi: "Ngựa con nhỏ, thân thiện và dễ cưỡi." },
-    seat: { x: 0.46, y: 0.34 },
+    seat: { x: 0.36, y: 0.36 },
   },
   {
     id: "horse",
@@ -39,7 +39,7 @@ export const MOUNTS: MountKind[] = [
     unlock: 4,
     speed: 1.6,
     about: { en: "A strong white horse that gallops across the fields.", vi: "Con ngựa trắng khỏe phi nước đại khắp cánh đồng." },
-    seat: { x: 0.46, y: 0.3 },
+    seat: { x: 0.4, y: 0.3 },
   },
   {
     id: "reindeer",

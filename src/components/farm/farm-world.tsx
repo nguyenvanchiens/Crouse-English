@@ -163,7 +163,7 @@ import {
   type Sprites,
 } from "./pixel-art";
 import { SIGN_SHEET } from "./sign-sheet";
-import { BUILDING, farmerFrames, onSheetArt, personFrames, sheetArt, sizeOf, type Land, type SheetArt } from "./sheet-art";
+import { BUILDING, farmerFrames, onSheetArt, personFrames, sheetArt, scaleOf, sizeOf, type Land, type SheetArt } from "./sheet-art";
 
 export interface TargetInfo { title: string; action: string | null }
 
@@ -711,7 +711,7 @@ export function FarmWorld({
     };
   }, []);
 
-  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity, side: (back === "wood" ? "left" : "right") as "left" | "right" });
+  const player = useRef({ ...(back === "wood" ? GATE_SPOT : back === "race" ? TRACK_SPOT : START), facing: (back === "wood" ? "left" : "down") as Facing, walk: 0, moving: false, hop: -Infinity, side: (back === "wood" ? "left" : "right") as "left" | "right", stride: 0 });
   /** the bits and labels flying, and where each animal is in its pen: kept if the canvas is set up again */
   const fxRef = useRef<{ bits: Bit[]; floats: Float[]; roam: Map<number, Roam> }>({ bits: [], floats: [], roam: new Map() });
   const keys = useRef(new Set<string>());
@@ -1095,6 +1095,8 @@ export function FarmWorld({
         p.walk += dt;
         p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
         if (Math.abs(dx) > 0.01) p.side = dx > 0 ? "right" : "left";
+        // a mount's stride: quicker for a quicker mount
+        if (mount) p.stride += dt * Math.PI * 2 * (1.3 + fast * 0.8);
         // a unicorn leaves sparkles behind it
         if (mount?.id === "unicorn" && Math.random() < dt * 30)
           bits.push({ x: p.x - (dx / len) * 12 + (Math.random() - 0.5) * 8, y: p.y - 6 - Math.random() * 10, vx: (-dx / len) * 8, vy: -4, g: 2, life: 0.6, age: 0, color: ["#ff8fe0", "#ffd23f", "#8fd3ff", "#ffffff"][Math.floor(Math.random() * 4)], size: 1 });
@@ -1252,21 +1254,42 @@ export function FarmWorld({
         const mount = !indoors && !live.current.fishing ? ridingNow(f) : null;
         const look = mount && sheet?.mounts[mount.id];
         if (mount && look) {
-          const cells = look[p.side];
-          const mimg = p.moving ? cells[Math.floor(p.walk * 7) % 4] : cells[4];
-          const m = sizeOf(mimg);
+          // drawn from its standing picture: the body rising and falling with the stride, the legs below it swinging,
+          // the front pair one way and the back pair the other, most at the hooves; standing, it breathes
+          const img = look[p.side][4];
+          const sc = scaleOf(img);
+          const W = img.width;
+          const H = img.height;
+          const m = sizeOf(img);
+          const half2 = (v: number) => Math.round(v * 2) / 2;
+          const ph = p.stride;
+          const swing = p.moving ? Math.sin(ph) : 0;
+          const lift = half2(p.moving ? Math.abs(Math.cos(ph)) * 1.5 : Math.sin(t / 700) > 0.7 ? 0.5 : 0);
           const mx = snap(p.x) - m.w / 2;
-          const my = snap(p.y) - m.h + 1 + hopY;
+          const top = snap(p.y) + 1 + hopY - m.h;
           drawShadow(ctx, snap(p.x), snap(p.y) - 1, Math.round(m.w * 0.7));
-          ctx.drawImage(mimg, mx, my, m.w, m.h);
+          const L = Math.min(H - 2, look.legs);
+          ctx.drawImage(img, 0, 0, W, L, mx, top - lift, m.w, L * sc);
+          const dir = p.side === "right" ? 1 : -1;
+          const halves: [number, number, number][] = p.side === "right" ? [[0, W / 2, -1], [W / 2, W, 1]] : [[0, W / 2, 1], [W / 2, W, -1]];
+          for (let y = L; y < H; y++) {
+            const k = (y - L) / Math.max(1, H - 1 - L);
+            const dy = half2(top + y * sc - lift * (1 - k));
+            for (const [x0, x1, way] of halves) {
+              const sx = Math.floor(x0);
+              const sw = Math.ceil(x1) - sx;
+              ctx.drawImage(img, sx, y, sw, 1, mx + sx * sc + half2(swing * way * dir * 3 * k), dy, sw * sc, y === H - 1 ? sc : sc + 0.5);
+            }
+          }
+          // the farmer astride, a beat behind the mount, the legs down its side to the knee
           const rider = farmer[p.side][0];
           const r = sizeOf(rider);
+          const ride = half2(p.moving ? Math.abs(Math.cos(ph - 0.7)) * 1.5 : lift);
           const seatX = mx + m.w * (p.side === "right" ? mount.seat.x : 1 - mount.seat.x);
-          const seatY = my + m.h * mount.seat.y;
-          // the head and body, down to the hips, on the saddle; a bob in step with the walk
-          const keep = 0.68;
-          const bob = p.moving && Math.floor(p.walk * 7) % 2 ? 1 : 0;
-          ctx.drawImage(rider, 0, 0, rider.width, rider.height * keep, seatX - r.w / 2, seatY - r.h * keep + 2 + bob, r.w, r.h * keep);
+          const seatY = top + m.h * mount.seat.y - ride;
+          const hip = 0.66;
+          const keep = 0.86;
+          ctx.drawImage(rider, 0, 0, rider.width, rider.height * keep, seatX - r.w / 2, seatY - r.h * hip + 1, r.w, r.h * keep);
           return;
         }
         const frames = farmer[p.facing];
