@@ -1254,8 +1254,9 @@ export function FarmWorld({
         const mount = !indoors && !live.current.fishing ? ridingNow(f) : null;
         const look = mount && sheet?.mounts[mount.id];
         if (mount && look) {
-          // drawn from its standing picture: the body rising and falling with the stride, the legs below it swinging,
-          // the front pair one way and the back pair the other, most at the hooves; standing, it breathes
+          // drawn from its standing picture: each leg on its own in a four-beat walk, the hind legs half a stride apart
+          // and the front ones a quarter behind them; a leg swung forward is lifted, its hoof drawn up under the knee,
+          // and a leg on the ground pushes back; the body dips a little with each step; standing, it breathes
           const img = look[p.side][4];
           const sc = scaleOf(img);
           const W = img.width;
@@ -1263,28 +1264,31 @@ export function FarmWorld({
           const m = sizeOf(img);
           const half2 = (v: number) => Math.round(v * 2) / 2;
           const ph = p.stride;
-          const swing = p.moving ? Math.sin(ph) : 0;
-          const lift = half2(p.moving ? Math.abs(Math.cos(ph)) * 1.5 : Math.sin(t / 700) > 0.7 ? 0.5 : 0);
+          const lift = half2(p.moving ? Math.abs(Math.sin(ph * 2)) * 0.6 : Math.sin(t / 700) > 0.7 ? 0.5 : 0);
           const mx = snap(p.x) - m.w / 2;
           const top = snap(p.y) + 1 + hopY - m.h;
           drawShadow(ctx, snap(p.x), snap(p.y) - 1, Math.round(m.w * 0.7));
-          const L = Math.min(H - 2, look.legs);
-          ctx.drawImage(img, 0, 0, W, L, mx, top - lift, m.w, L * sc);
+          const legs = look.legs[p.side];
+          const L = legs.top;
           const dir = p.side === "right" ? 1 : -1;
-          const halves: [number, number, number][] = p.side === "right" ? [[0, W / 2, -1], [W / 2, W, 1]] : [[0, W / 2, 1], [W / 2, W, -1]];
-          for (let y = L; y < H; y++) {
-            const k = (y - L) / Math.max(1, H - 1 - L);
-            const dy = half2(top + y * sc - lift * (1 - k));
-            for (const [x0, x1, way] of halves) {
-              const sx = Math.floor(x0);
-              const sw = Math.ceil(x1) - sx;
-              ctx.drawImage(img, sx, y, sw, 1, mx + sx * sc + half2(swing * way * dir * 3 * k), dy, sw * sc, y === H - 1 ? sc : sc + 0.5);
+          const n = legs.strips.length;
+          legs.strips.forEach(([x0, x1], i) => {
+            // from the tail: the hind legs, then the front ones a quarter of a stride behind
+            const phase = ph + (i % 2) * Math.PI + (i >= n / 2 ? Math.PI / 2 : 0);
+            const swing = p.moving ? Math.sin(phase) * 3 : 0;
+            const up = p.moving ? Math.max(0, Math.cos(phase)) * 3 : 0;
+            const sw = x1 - x0;
+            for (let y = L; y < H; y++) {
+              const k = (y - L) / Math.max(1, H - 1 - L);
+              const dy = half2(top + y * sc - lift * (1 - k) - up * k * k);
+              ctx.drawImage(img, x0, y, sw, 1, mx + x0 * sc + half2(swing * dir * k), dy, sw * sc, y === H - 1 ? sc : sc + 0.5);
             }
-          }
+          });
+          ctx.drawImage(img, 0, 0, W, L, mx, top - lift, m.w, L * sc);
           // the farmer astride, a beat behind the mount, the legs down its side to the knee
           const rider = farmer[p.side][0];
           const r = sizeOf(rider);
-          const ride = half2(p.moving ? Math.abs(Math.cos(ph - 0.7)) * 1.5 : lift);
+          const ride = half2(p.moving ? Math.abs(Math.sin(ph * 2 - 0.7)) * 0.8 : lift);
           const seatX = mx + m.w * (p.side === "right" ? mount.seat.x : 1 - mount.seat.x);
           const seatY = top + m.h * mount.seat.y - ride;
           const hip = 0.66;

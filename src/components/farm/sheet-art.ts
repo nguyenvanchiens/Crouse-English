@@ -99,7 +99,7 @@ export interface SheetArt {
   /** each pet's walk (four steps) and its sit, facing right; and the pet shop by the road */
   pets: PetSprites;
   /** each mount's walk (four steps) and its stand, facing each way, and the row of its stand where its legs begin */
-  mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[]; legs: number }>;
+  mounts: Record<string, { right: HTMLCanvasElement[]; left: HTMLCanvasElement[]; legs: Record<"right" | "left", Legs> }>;
   petShop: HTMLImageElement;
   /** the dev office in the north clearing */
   office: HTMLImageElement;
@@ -194,21 +194,46 @@ function cut(img: CanvasImageSource, x: number, y: number, w: number, h: number,
   return c;
 }
 
+/** an animal's legs, side on: the row they begin at and, from tail to head, the columns of each leg */
+export type Legs = { top: number; strips: [number, number][] };
+
 /**
- * where an animal's legs begin, side on: going up from its feet, the first row as wide as half its widest row (its
- * belly); below it only the legs, which are drawn swinging
+ * where an animal's legs are, side on: going up from its feet, the first row as wide as half its widest row is its
+ * belly, below which are only legs; each hoof is a run of filled columns in the bottom rows, and the columns between
+ * two hooves are split halfway. Facing right the tail is on the left
  */
-function legsFrom(img: HTMLCanvasElement): number {
+function legsFrom(img: HTMLCanvasElement, right: boolean): Legs {
   const { width: w, height: h } = img;
   const data = img.getContext("2d")!.getImageData(0, 0, w, h).data;
+  const on = (x: number, y: number) => data[(y * w + x) * 4 + 3] > 0;
   const rows = Array.from({ length: h }, (_, y) => {
     let n = 0;
-    for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 0) n++;
+    for (let x = 0; x < w; x++) if (on(x, y)) n++;
     return n;
   });
   const widest = Math.max(...rows);
-  for (let y = h - 1; y > 0; y--) if (rows[y] >= widest * 0.5) return y + 1;
-  return Math.round(h * 0.62);
+  let top = Math.round(h * 0.62);
+  for (let y = h - 1; y > 0; y--)
+    if (rows[y] >= widest * 0.5) {
+      top = y + 1;
+      break;
+    }
+  top = Math.min(top, h - 3);
+  const foot = Math.max(top, h - 1 - Math.max(2, Math.round((h - top) * 0.3)));
+  const runs: [number, number][] = [];
+  for (let x = 0; x < w; x++) {
+    let hit = false;
+    for (let y = foot; y < h; y++) if (on(x, y)) hit = true;
+    if (!hit) continue;
+    const last = runs[runs.length - 1];
+    if (last && x - last[1] <= 1) last[1] = x + 1;
+    else runs.push([x, x + 1]);
+  }
+  const hooves = runs.filter(([a, b]) => b - a >= 2);
+  if (hooves.length < 2) return { top, strips: right ? [[0, w / 2], [w / 2, w]] : [[w / 2, w], [0, w / 2]] };
+  const cuts = hooves.slice(1).map(([a], i) => Math.round((hooves[i][1] + a) / 2));
+  const strips = [0, ...cuts].map((x0, i): [number, number] => [x0, i < cuts.length ? cuts[i] : w]);
+  return { top, strips: right ? strips : strips.reverse() };
 }
 
 /** frames cut down to the box round all of them, so they stay lined up with one another */
@@ -295,7 +320,8 @@ function build(img: Record<FileName, HTMLImageElement>): SheetArt {
       Object.entries(MOUNT_SHEET).map(([id, m]) => {
         const cells = [...m.walk, m.stand];
         const right = cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h)));
-        return [id, { right, left: cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h, true))), legs: legsFrom(right[4]) }];
+        const left = cells.map(([x, y, w, h]) => half(cut(img.mounts, x, y, w, h, true)));
+        return [id, { right, left, legs: { right: legsFrom(right[4], true), left: legsFrom(left[4], false) } }];
       }),
     ),
     petShop: half(img["pet-shop"]),
