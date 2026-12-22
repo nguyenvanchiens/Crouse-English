@@ -17,6 +17,8 @@ export interface FarmItem {
   value: number;
   /** from clearing the garden: kept in the woodpile by the gardener's shed, not on the barn's shelves (and never ordered) */
   yard?: boolean;
+  /** a dish cooked in the farmhouse kitchen (content/kitchen.ts), and its word for the notebook ("bread", "bánh mì") */
+  dish?: { en: string; vi: string };
 }
 
 export interface Crop {
@@ -86,6 +88,18 @@ export const ITEMS: Record<string, FarmItem> = {
   // from clearing the garden: the wild trees and branches give logs, the rocks stones
   log: { id: "log", en: "log", plural: "logs", vi: "khúc gỗ", emoji: "🪵", value: 6, yard: true },
   stone: { id: "stone", en: "stone", plural: "stones", vi: "hòn đá", emoji: "🪨", value: 4, yard: true },
+  // cooked in the farmhouse kitchen, each worth about half as much again as what goes into it
+  bread: { id: "bread", en: "loaf of bread", plural: "loaves of bread", vi: "ổ bánh mì", emoji: "🍞", value: 13, dish: { en: "bread", vi: "bánh mì" } },
+  soup: { id: "soup", en: "bowl of carrot soup", plural: "bowls of carrot soup", vi: "bát súp cà rốt", emoji: "🥣", value: 26, dish: { en: "soup", vi: "súp" } },
+  popcorn: { id: "popcorn", en: "bag of popcorn", plural: "bags of popcorn", vi: "túi bỏng ngô", emoji: "🍿", value: 26, dish: { en: "popcorn", vi: "bỏng ngô" } },
+  pie: { id: "pie", en: "apple pie", plural: "apple pies", vi: "chiếc bánh táo", emoji: "🥧", value: 38, dish: { en: "pie", vi: "bánh nướng có nhân" } },
+  omelette: { id: "omelette", en: "omelette", plural: "omelettes", vi: "đĩa trứng tráng", emoji: "🍳", value: 40, dish: { en: "omelette", vi: "trứng tráng" } },
+  fries: { id: "fries", en: "portion of fries", plural: "portions of fries", vi: "phần khoai tây chiên", emoji: "🍟", value: 46, dish: { en: "fries", vi: "khoai tây chiên" } },
+  pancakes: { id: "pancakes", en: "stack of pancakes", plural: "stacks of pancakes", vi: "chồng bánh kếp", emoji: "🥞", value: 64, dish: { en: "pancake", vi: "bánh kếp" } },
+  salad: { id: "salad", en: "salmon salad", plural: "salmon salads", vi: "đĩa salad cá hồi", emoji: "🥗", value: 72, dish: { en: "salad", vi: "món rau trộn (salad)" } },
+  lemonade: { id: "lemonade", en: "glass of lemonade", plural: "glasses of lemonade", vi: "cốc nước chanh mật ong", emoji: "🍹", value: 75, dish: { en: "lemonade", vi: "nước chanh" } },
+  jam: { id: "jam", en: "jar of jam", plural: "jars of jam", vi: "hũ mứt dâu", emoji: "🫙", value: 104, dish: { en: "jam", vi: "mứt" } },
+  pumpkinsoup: { id: "pumpkinsoup", en: "bowl of pumpkin soup", plural: "bowls of pumpkin soup", vi: "bát súp bí đỏ", emoji: "🍲", value: 80, dish: { en: "pumpkin soup", vi: "súp bí đỏ" } },
 };
 
 /**

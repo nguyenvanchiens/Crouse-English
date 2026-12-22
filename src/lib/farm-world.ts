@@ -514,7 +514,7 @@ export const ROOM = { w: 208, h: 144 };
  * the window, between the posts), six in two crates on the floor, with an aisle between them up from the door,
  * the orchard's fruit in two baskets either side of the door, and the ponds' fish in an ice box in the corner
  */
-export const SHELF_ITEMS = Object.keys(ITEMS).filter((id) => !ITEMS[id].yard);
+export const SHELF_ITEMS = Object.keys(ITEMS).filter((id) => !ITEMS[id].yard && !ITEMS[id].dish);
 /** the shelves on the wall and the crates on the floor, as drawn (their top left, in the room) */
 export const WALL_SHELVES = [{ x: 16, y: 31 }, { x: 146, y: 31 }];
 export const CRATES = [{ x: 42, y: 70 }, { x: 112, y: 70 }];

@@ -1872,6 +1872,32 @@ export function drawWoodpile(ctx: CanvasRenderingContext2D, r: { x: number; y: n
  * The mailbox by the farmhouse, standing on (x, y): a blue box on a wooden post with its red flag up while a letter
  * waits (and a white envelope bobbing over it), down once it is read. About 12 by 20 map pixels.
  */
+/** a dish done in the kitchen: a bubble bobbing over the farmhouse with a steaming bowl in it (x, y: its foot's middle) */
+export function drawDishBubble(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
+  const bob = Math.round(Math.sin(t / 360) * 1.5);
+  const px = (c: string, a: number, b: number, w: number, h: number) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x + a), Math.round(y + bob + b), w, h);
+  };
+  // the bubble, its tail pointing down at the house
+  px(INK, -9, -19, 18, 15);
+  px(INK, -10, -18, 20, 13);
+  px("#ffffff", -9, -18, 18, 13);
+  px(INK, -2, -4, 4, 2);
+  px(INK, -1, -2, 2, 2);
+  px("#ffffff", -1, -5, 2, 2);
+  // the bowl, and the steam over it rising
+  px(INK, -6, -11, 12, 1);
+  px("#e8453c", -6, -10, 12, 3);
+  px("#ff7a6e", -5, -10, 10, 1);
+  px(INK, -5, -7, 10, 1);
+  px("#ffd23f", -5, -12, 10, 1);
+  const up = Math.floor(t / 300) % 2;
+  px("#9aa5b1", -3, -16 + up, 1, 3);
+  px("#9aa5b1", 0, -17 + (1 - up), 1, 4);
+  px("#9aa5b1", 3, -16 + up, 1, 3);
+}
+
 export function drawMailbox(ctx: CanvasRenderingContext2D, x: number, y: number, waiting: boolean, t: number) {
   const px = (c: string, a: number, b: number, w: number, h: number) => {
     ctx.fillStyle = c;

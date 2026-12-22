@@ -100,6 +100,7 @@ import {
   type Target,
   type WorldObject,
 } from "@/lib/farm-world";
+import { dishesReady } from "@/lib/farm-kitchen";
 import {
   INK,
   debrisLook,
@@ -109,6 +110,7 @@ import {
   drawBarnRoom,
   drawBoard,
   drawMailbox,
+  drawDishBubble,
   drawBubble,
   drawCloudShadows,
   drawCottage,
@@ -598,7 +600,7 @@ export function FarmWorld({
   onPet,
   mail = false,
 }: {
-  /** a letter waits in the mailbox today: its flag up */
+  /** a letter waits in the mailbox today: its flag up (a dish done in the kitchen shows over the farmhouse by itself) */
   mail?: boolean;
   /** the walking pet showing a trick (a move), or puzzled by a wrong command (no move), since a moment of performance.now */
   petShow?: PetShow | null;
@@ -2114,6 +2116,8 @@ export function FarmWorld({
         fillPx(ctx, "#ffffff", sx, sy, 2 + Math.round(age * 3), 2 + Math.round(age * 2));
       }
       ctx.globalAlpha = 1;
+      // a dish done in the kitchen: a bubble over the farmhouse
+      if (dishesReady(f, live.current.now) > 0) drawDishBubble(ctx, homeAt ? homeAt.x + homeAt.w / 2 : HOME.x + HOME.w / 2, (homeAt ? homeAt.y : HOME.y) + 4, t);
       if (dark < 0.2 && weather !== "rainy" && weather !== "foggy")
         for (let k = 0; k < 5; k++) {
           const bx = Math.round(60 + k * 80 + Math.sin(t / 1700 + k * 2) * 30 + Math.sin(t / 530 + k) * 6);

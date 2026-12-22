@@ -118,8 +118,9 @@ export const NOTEBOOK: NotebookWord[] = [
     .map((it) => {
     const crop = CROPS.find((c) => c.item === it.id);
     // a crop by its plant's name ("wheat"), an animal's product by its own ("egg", "wool")
-    const en = crop ? crop.en : it.id;
-    return { id: `item:${it.id}`, group: "item" as const, en, vi: crop ? crop.vi : it.vi.replace(/^(quả|cuộn|chai|hũ) /, ""), emoji: it.emoji };
+    const en = crop ? crop.en : it.dish ? it.dish.en : it.id;
+    const vi = crop ? crop.vi : it.dish ? it.dish.vi : it.vi.replace(/^(quả|cuộn|chai|hũ) /, "");
+    return { id: `item:${it.id}`, group: "item" as const, en, vi, emoji: it.emoji };
   }),
   ...ANIMALS.map((a) => ({ id: `animal:${a.id}`, group: "animal" as const, en: a.en, vi: a.vi, emoji: a.emoji })),
   ...FISH.map((x) => ({ id: `fish:${x.id}`, group: "fish" as const, en: x.en, vi: x.vi, emoji: x.emoji })),

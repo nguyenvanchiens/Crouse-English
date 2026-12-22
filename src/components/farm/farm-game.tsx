@@ -129,6 +129,9 @@ import { progress, useProgress } from "@/lib/progress";
 import { MailLetter, useMail } from "./farm-mail";
 import { answerMail, mailOn, mailWaiting, openMail } from "@/lib/farm-mail";
 import { MAIL } from "@/content/mail";
+import { KitchenPanel } from "./farm-kitchen";
+import { addPot, answerPot, cook, dishesReady, potPrice, takeDish } from "@/lib/farm-kitchen";
+import { recipeById } from "@/content/kitchen";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
@@ -162,6 +165,7 @@ type Dialog =
   | { kind: "look" }
   | { kind: "orders" }
   | { kind: "mail" }
+  | { kind: "kitchen" }
   | { kind: "talk" }
   | { kind: "notebook" }
   | { kind: "quests" }
@@ -183,7 +187,7 @@ const LOOK_PARTS: [keyof Look, string][] = [
 ];
 /** the dialogs where the learner works in English: their time counts towards the day's study goal */
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet", "pen", "weed"]);
+const ENGLISH_DIALOGS = new Set<string>(["earn", "water", "talk", "fish", "office", "pet", "pen", "weed", "kitchen"]);
 type ShopTab = "sell" | "animals" | "land" | "decor";
 interface Quiz { word: QuizWord; options: string[]; picked: string | null }
 
@@ -1178,12 +1182,54 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     } else play("wrong");
   };
 
+  /** a dish put on the stove, its goods taken from the barn */
+  const cookNow = (id: string) => {
+    const r = recipeById(id);
+    const next = r && cook(farm, id, lp.level, clock());
+    if (!r || !next) return;
+    change(() => next);
+    play("plant");
+    const w = ITEMS[r.dish].dish!;
+    speak(`Let's make ${w.en}!`);
+    toast(`🍳 ${ITEMS[r.dish].emoji} ${cap(w.en)} đang nấu · xong sau ${r.minutes} phút`);
+  };
+  /** the cook's helper answered: a right verb, the dish done sooner */
+  const answerPotNow = (i: number, word: string) => {
+    const p = farm.kitchen.pots[i];
+    const r = p && recipeById(p.recipe);
+    if (!r) return;
+    const right = word === r.gap.word;
+    const next = answerPot(farm, i, right, clock());
+    if (!next) return;
+    updateFarm(() => next);
+    practice("words", right, right ? undefined : r.gap.word.toLowerCase());
+    play(right ? "right" : "wrong");
+    speak(r.steps[r.gap.step].en);
+  };
+  /** a done dish taken off the stove into the barn */
+  const takeDishNow = (i: number) => {
+    const r = takeDish(farm, i, clock());
+    if (!r) return;
+    change(() => r.farm);
+    fx({ kind: "level" }, "pop");
+    const d = ITEMS[r.dish];
+    speak(d.dish!.en);
+    toast(`${d.emoji} +1 ${cap(d.dish!.en)} vào kho · +${r.xp} XP · bán hoặc giao đơn được ${d.value} xu`);
+  };
+  const buyPotNow = () => {
+    const price = potPrice(farm);
+    if (price === null || !pay(price)) return;
+    change((f) => addPot(f) ?? f);
+    fx({ kind: "buy" }, "buy");
+    toast("🍲 Thêm một nồi trên bếp!");
+  };
+
   /** what using a thing on the map does */
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
     else if (t.kind === "pen") tapPen(t.i);
     else if (t.kind === "shop") openStall();
-    else if (t.kind === "home") setDialog({ kind: "look" });
+    else if (t.kind === "home") setDialog({ kind: "kitchen" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "mail") openLetter();
     else if (t.kind === "npc") startTalk(t.i);
@@ -1367,7 +1413,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const price = nextPondPrice(farm) ?? 0;
       return { title: `🪧 Room for ponds · Chỗ đào ao: 2 fish ponds · ${price} xu${coins < price ? ` (${price - coins} xu short)` : ""}`, action: "See · Xem" };
     }
-    return { title: "🏠 Your house · Nhà của bạn", action: "Outfit · Thay đồ" };
+    const cooked = dishesReady(farm, at);
+    return {
+      title: cooked ? `🏠 Your house · Nhà của bạn: 🍳 ${cooked} dish${cooked > 1 ? "es" : ""} ready!` : "🏠 Your house · Nhà của bạn: kitchen",
+      action: cooked ? "Take · Lấy món" : "Kitchen · Vào bếp",
+    };
   };
 
   if (!ready) return <div className="clay h-[32rem] animate-pulse bg-card" aria-hidden />;
@@ -1534,6 +1584,15 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           {mode === "grid" && (
             <>
             {hud}
+            <button type="button" onClick={() => setDialog({ kind: "kitchen" })} className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 border-ink bg-card px-4 py-2 text-left font-semibold shadow-[0_3px_0_0_var(--color-ink)]">
+              <span aria-hidden className="text-2xl">🍳</span>
+              <span className="flex-1">
+                <span lang="en">Kitchen</span> · Bếp{" "}
+                <span className="text-sm text-ink-soft">
+                  {dishesReady(farm, now) > 0 ? <>: <span lang="en">dish ready!</span> · có món xong</> : farm.kitchen.pots.some(Boolean) ? ": đang nấu" : ": nấu nông sản thành món ăn"}
+                </span>
+              </span>
+            </button>
             <button type="button" onClick={openLetter} className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 border-ink bg-card px-4 py-2 text-left font-semibold shadow-[0_3px_0_0_var(--color-ink)]">
               <span aria-hidden className="text-2xl">{mailWaiting(mail, today) ? "📬" : "📭"}</span>
               <span className="flex-1">
@@ -2029,6 +2088,19 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the order board, read where it stands */}
+      <Modal wide open={dialog?.kind === "kitchen"} onClose={() => setDialog(null)} title="🍳 Kitchen · Bếp">
+        <KitchenPanel
+          farm={farm}
+          now={now}
+          level={lp.level}
+          coins={coins}
+          onCook={cookNow}
+          onAnswer={answerPotNow}
+          onTake={takeDishNow}
+          onBuyPot={buyPotNow}
+          onOutfit={() => setDialog({ kind: "look" })}
+        />
+      </Modal>
       <Modal open={dialog?.kind === "mail"} onClose={() => setDialog(null)} title="📬 Mailbox · Hộp thư">
         <MailLetter key={mailOn(mail, today).day} mail={mailOn(mail, today)} onAnswer={answerLetter} />
       </Modal>

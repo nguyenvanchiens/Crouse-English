@@ -5,6 +5,7 @@
  */
 import { emptyLog, parseLog, type PracticeLog } from "./farm-log";
 import { emptyWeeds, parseWeeds, type WeedState } from "./farm-weeds";
+import { emptyKitchen, knownDishes, parseKitchen, type Kitchen } from "./farm-kitchen";
 import {
   ANIMALS,
   CROPS,
@@ -146,6 +147,8 @@ export interface FarmState {
   log: PracticeLog;
   /** the words got wrong, coming back as weeds to pull by remembering them */
   weeds: WeedState;
+  /** the farmhouse kitchen: its pots on the stove, and the dishes cooked so far */
+  kitchen: Kitchen;
   /** the villagers asked to work one more hour tonight: the night (its evening's date) and, by house, until when */
   late?: { night: string; until: Record<string, number> };
 }
@@ -229,6 +232,7 @@ export function emptyFarm(): FarmState {
     officeKnown: [],
     log: emptyLog(),
     weeds: emptyWeeds(),
+    kitchen: emptyKitchen(),
   };
 }
 
@@ -520,14 +524,14 @@ export const clearDebris = (f: FarmState, spot: number, now: number) => hitDebri
 
 /* ---- orders */
 
-/** Items an order may ask for: unlocked crops and fruit, and the products of animals the farm keeps. */
+/** Items an order may ask for: unlocked crops and fruit, the products of animals the farm keeps, and dishes cooked before. */
 export function orderableItems(f: FarmState): string[] {
   const level = levelOf(f.xp);
   const crops = CROPS.filter((c) => c.unlock <= level).map((c) => c.item);
   const kept = new Set(f.pens.map((p) => p.animal).filter((a): a is string => !!a));
   const products = ANIMALS.filter((a) => kept.has(a.id)).map((a) => a.gives);
   const fruit = FRUITS.filter((x) => x.unlock <= level).map((x) => x.item);
-  return [...crops, ...products, ...fruit];
+  return [...crops, ...products, ...fruit, ...knownDishes(f, level)];
 }
 
 export function makeOrder(f: FarmState, rng: Rng): Order {
@@ -792,6 +796,7 @@ export function parseFarm(raw: string | null): FarmState {
     office: parseOffice(v.office),
     log: parseLog(v.log),
     weeds: parseWeeds(v.weeds),
+    kitchen: parseKitchen(v.kitchen),
     ...(isRecord(v.late) && typeof v.late.night === "string" && isRecord(v.late.until)
       ? { late: { night: v.late.night, until: Object.fromEntries(Object.entries(v.late.until).filter((e): e is [string, number] => typeof e[1] === "number" && e[1] > 0)) } }
       : {}),
