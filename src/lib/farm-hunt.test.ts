@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MONSTERS } from "@/content/battle";
 import { BOSS_CAMPS, CAMPS } from "@/content/hunt";
 import { addArmor, addWeapon, choose, startKit } from "./battle-gear";
-import { drink, fighterOf, hunterLevel, mobStats, revive, spawnMobs, startHunt, stepHunt, threat, useSkill, xpNeed, type HuntEvent, type Me } from "./farm-hunt";
+import { attack, drink, fighterOf, shopLevel, shopPrice, skillReady, hunterLevel, mobStats, revive, spawnMobs, startHunt, stepHunt, threat, fireSkill, xpNeed, type HuntEvent, type Me } from "./farm-hunt";
 import { regionWalls, sizeOf } from "./farm-regions";
 import { freeSpot } from "./farm-world";
 
@@ -38,7 +38,7 @@ describe("hunting in the lands", () => {
     const forged = fighterOf(choose(addWeapon(startKit(), "sword", 2), "sword", 2), 1);
     expect(forged.atk).toBeGreaterThan(base.atk);
     expect(fighterOf(startKit(), 5).atk).toBeGreaterThan(base.atk);
-    expect(fighterOf(choose(addWeapon(startKit(), "bow"), "bow", 1), 1).skill).toBe("multishot");
+    expect(fighterOf(choose(addWeapon(startKit(), "bow"), "bow", 1), 1).skills[0]).toBe("multishot");
   });
 
   it("puts every pack on open ground in its land, and leaves out a boss felled today", () => {
@@ -62,9 +62,14 @@ describe("hunting in the lands", () => {
     const slime = spawnMobs("forest", [], walls, size).find((m) => m.kind === "slime")!;
     const f = fighterOf(startKit(), 1);
     const h = startHunt("forest", [slime], f);
-    const p = me(slime.x + 30, slime.y);
+    const p = { ...me(slime.x + 30, slime.y), dir: { x: -1, y: 0 } };
     const rng = rngOf();
-    const events = run(8, (dt) => stepHunt(h, f, p, dt, walls, size, rng));
+    // nothing is struck by itself: the slime comes and bites, and is not hurt
+    const idle = run(3, (dt) => stepHunt(h, f, p, dt, walls, size, rng));
+    expect(idle.some((e) => e.kind === "hit" && e.mob)).toBe(false);
+    expect(slime.hp).toBe(slime.max);
+    // the farmer strikes, on the key held
+    const events = run(8, (dt) => [...attack(h, f, p, rng), ...stepHunt(h, f, p, dt, walls, size, rng)]);
     expect(events.some((e) => e.kind === "kill")).toBe(true);
     expect(events.some((e) => e.kind === "hit" && e.mob)).toBe(true);
     expect(slime.mode).toBe("dead");
@@ -92,6 +97,32 @@ describe("hunting in the lands", () => {
     expect(croc.x).toBe(croc.home.x);
   });
 
+  it("strikes up close with a sword and shoots with a bow, aimed the way the farmer faces", () => {
+    const walls = regionWalls("forest");
+    const size = sizeOf("forest");
+    const slime = spawnMobs("forest", [], walls, size).find((m) => m.kind === "slime")!;
+    const sword = fighterOf(startKit(), 1);
+    expect(sword.ranged).toBe(false);
+    const h = startHunt("forest", [slime], sword);
+    // too far for a blow: a swing at the air, and no shot
+    const far = { ...me(slime.x - 80, slime.y), dir: { x: 1, y: 0 } };
+    expect(attack(h, sword, far, rngOf())).toEqual([]);
+    expect(h.shots).toHaveLength(0);
+    expect(h.blow).not.toBeNull();
+    // the bow shoots, at the slime ahead
+    const bow = fighterOf({ ...startKit(), weapon: "bow", tier: 1 }, 1);
+    expect(bow.ranged).toBe(true);
+    const h2 = startHunt("forest", [slime], bow);
+    expect(attack(h2, bow, far, rngOf()).some((e) => e.kind === "shot")).toBe(true);
+    expect(h2.shots[0].vx).toBeGreaterThan(0);
+    // and not again before the last is done
+    expect(attack(h2, bow, far, rngOf())).toEqual([]);
+    // the shop: dearer and for a higher level as the tier goes up
+    expect(shopPrice(30, 1)).toBe(30);
+    expect(shopPrice(30, 3)).toBeGreaterThan(shopPrice(30, 2));
+    expect(shopLevel(3)).toBeGreaterThan(shopLevel(1));
+  });
+
   it("gives up the chase far from home, and leaves the farmer on the wing alone", () => {
     const walls = regionWalls("forest");
     const size = sizeOf("forest");
@@ -115,11 +146,35 @@ describe("hunting in the lands", () => {
     const f = fighterOf(startKit(), 1);
     const h = startHunt("forest", mobs, f);
     const p = me(mobs[0].x - 40, mobs[0].y);
-    const first = useSkill(h, f, p, rngOf());
+    const first = fireSkill(h, f, p, 0, rngOf());
     expect(first.some((e) => e.kind === "shot")).toBe(true);
     expect(h.mp).toBeLessThan(f.maxMp);
-    expect(useSkill(h, f, p, rngOf())).toHaveLength(0);
+    expect(fireSkill(h, f, p, 0, rngOf())).toHaveLength(0);
     expect(h.shots.some((s) => s.kind === "wave")).toBe(true);
+    // the second skill opens at a higher level, the finisher wants a full rage
+    expect(skillReady(h, f, 1)).toBe(false);
+    const f6 = fighterOf(startKit(), 6);
+    const h6 = startHunt("forest", mobs, f6);
+    expect(fireSkill(h6, f6, p, 1, rngOf()).some((e) => e.kind === "skill")).toBe(true);
+    expect(h6.shots.some((s) => s.kind === "tornado")).toBe(true);
+    expect(skillReady(h6, f6, 3)).toBe(false);
+    h6.rage = 100;
+    expect(fireSkill(h6, f6, p, 3, rngOf()).some((e) => e.kind === "skill")).toBe(true);
+    expect(h6.rage).toBe(0);
+    // every weapon's every skill does something
+    for (const w of ["sword", "axe", "spear", "bow", "staff"] as const) {
+      const fw = fighterOf({ ...startKit(), weapon: w, tier: 1 }, 10);
+      for (let slot = 0; slot < 4; slot++) {
+        const hw = startHunt("forest", spawnMobs("forest", [], walls, size).filter((m) => m.key.startsWith("f-slime-1")), fw);
+        hw.rage = 100;
+        const ev = fireSkill(hw, fw, me(hw.mobs[0].x - 40, hw.mobs[0].y), slot, rngOf());
+        const did = hw.shots.length + hw.zones.length + hw.marks.length + ev.filter((e) => e.kind === "hit").length;
+        expect(did, `${w} ${slot}`).toBeGreaterThan(0);
+        // and lands: a few seconds on, something is struck
+        const after = run(3, (dt) => stepHunt(hw, fw, me(hw.mobs[0].x - 40, hw.mobs[0].y, true), dt, walls, size, rngOf()));
+        expect([...ev, ...after].some((e) => e.kind === "hit" && e.mob), `${w} ${slot} lands`).toBe(true);
+      }
+    }
     expect(drink(h, f, "hp", 0.45)).toBe(false);
     h.hp = 10;
     expect(drink(h, f, "hp", 0.45)).toBe(true);

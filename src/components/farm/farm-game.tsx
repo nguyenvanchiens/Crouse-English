@@ -124,10 +124,11 @@ import { updateFarm, useFarm } from "@/lib/farm-store";
 import { POINTS, balance, raceDay } from "@/lib/points";
 import { displayStreak, farmCapOf, goalMet, huntCapOf, raceCapOf, todayKey, woodCapOf } from "@/lib/progress-core";
 import { BOSS_CAMPS } from "@/content/hunt";
-import { FORGE, MONSTERS, POTIONS, armorById, ringById, weaponName, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
-import { addArmor, addPotion, addRing, addWeapon, canAddPotion, choose, countOf, levelUp as raiseSkill, merge, startKit, wearArmor, wearRing, type Kit } from "@/lib/battle-gear";
+import { FORGE, MONSTERS, POTIONS, armorById, ringById, tierStars, weaponName, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { addArmor, addPotion, addRing, addWeapon, canAddPotion, choose, levelUp as raiseSkill, startKit, wearArmor, wearRing, type Kit } from "@/lib/battle-gear";
 import { countKill, readKit, saveKit } from "@/lib/battle-store";
-import { hunterLevel, mobXp } from "@/lib/farm-hunt";
+import { hunterLevel, mobXp, shopLevel, shopPrice } from "@/lib/farm-hunt";
+import { STYLE } from "@/content/hunt";
 import { bossesDown } from "@/lib/farm-wild";
 import { nextCost } from "../battle/battle-skills";
 import { ArmoryPanel } from "./farm-armory";
@@ -201,7 +202,7 @@ type Dialog =
   | { kind: "pet"; i: number }
   | { kind: "pen"; i: number }
   | { kind: "weed"; word: string; spot: number; box: number }
-  | { kind: "armory" }
+  | { kind: "armory"; smithy: boolean }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -564,17 +565,18 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       play("tap");
       speak(weaponName(id, tier).en);
     },
-    onBuy: (id: WeaponId) => {
-      if (!pay(FORGE.buy[id])) return;
-      updateKit((k) => choose(addWeapon(k, id), id, 1));
+    onBuyTier: (id: WeaponId, tier: Tier) => {
+      const lv = hunterLevel(farm.hunt.xp).lv;
+      const need = shopLevel(tier);
+      if (lv < need) {
+        toast(`🔒 ${weaponName(id, tier).en} ${tierStars(tier)} mở ở cấp thợ săn ${need} (bạn đang cấp ${lv}). Săn quái để lên cấp!`);
+        return;
+      }
+      if (!pay(shopPrice(FORGE.buy[id], tier))) return;
+      updateKit((k) => choose(addWeapon(k, id, tier), id, tier));
       fx({ kind: "buy" }, "buy");
-      speak(`A ${weaponName(id, 1).en}!`);
-    },
-    onMerge: (id: WeaponId, t: 1 | 2) => {
-      if (countOf(readKit().gear, id, t) < 2 || !pay(FORGE.merge[t])) return;
-      updateKit((k1) => choose(merge(k1, id, t), id, (t + 1) as Tier));
-      play("level");
-      toast(`🔨 ${weaponName(id, (t + 1) as Tier).en} · rèn xong!`);
+      speak(`A ${weaponName(id, tier).en}!`);
+      toast(`${STYLE[id].ranged ? "🏹" : "⚔️"} Đã mua và cầm ${weaponName(id, tier).en} · ${weaponName(id, tier).vi} ${tierStars(tier)} · ${STYLE[id].vi}`);
     },
     onPotion: (id: PotionId) => {
       if (!canAddPotion(readKit(), id) || !pay(POTIONS[id].price)) return;
@@ -634,9 +636,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     } else if (e.kind === "pick") {
       const d = e.drop;
       if (d.kind === "coin") {
+        // the map has already chinked for each pile; the piles of one pick-up come here added up
         const paid = progress.huntEarn(d.n);
-        if (paid > 0) play("coin");
-        else if (huntFull.current !== day) {
+        if (paid <= 0 && huntFull.current !== day) {
           huntFull.current = day;
           toast(`🪙 Hôm nay đã nhặt đủ ${huntCap} xu khi săn quái${boosted ? "" : ` · học đủ mục tiêu để nâng lên ${huntCap * POINTS.studyBoost}`}. Vẫn được XP và đồ rơi!`);
         }
@@ -1473,8 +1475,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "forage") forageNow(t.i);
     else if (t.kind === "armory") {
       setKit(readKit());
-      setDialog({ kind: "armory" });
-      speak("Welcome, hunter!");
+      setDialog({ kind: "armory", smithy: t.i === 1 });
+      speak(t.i === 1 ? "Welcome to the smithy!" : "Welcome, hunter!");
     }
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "mail") openLetter();
@@ -1558,7 +1560,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       const it = x && ITEMS[x.item];
       return { title: it ? `${it.emoji} ${it.en} · ${it.vi}` : "✨ Something here · Có gì đó", action: "Pick up · Nhặt" };
     }
-    if (t.kind === "armory") return { title: "⛺ Hunters' camp · Trại thợ săn", action: "Gear up · Mua trang bị" };
+    if (t.kind === "armory") return t.i === 1 ? { title: "⚔️ Smithy · Tiệm vũ khí", action: "Buy weapons · Mua vũ khí" } : { title: "⛺ Hunters' camp · Trại thợ săn", action: "Gear up · Mua trang bị" };
     if (t.kind === "exit") {
       const to = PLACES[t.i] ?? placeOf("farm");
       return { title: `${to.emoji} To ${to.en} · Đến ${to.vi}`, action: "Go · Đi" };
@@ -2394,7 +2396,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           <GiftCard key={`${dialog.day}:${dialog.k}`} day={dialog.day} k={dialog.k} gifts={giftsOn(farm, dialog.day)} onAnswer={(pick) => answerGiftNow(dialog.k, dialog.day, pick)} />
         )}
       </Modal>
-      <Modal open={dialog?.kind === "armory"} onClose={() => setDialog(null)} title="⛺ Hunters' camp · Trại thợ săn" wide>
+      <Modal open={dialog?.kind === "armory"} onClose={() => setDialog(null)} title={dialog?.kind === "armory" && dialog.smithy ? "⚔️ Smithy · Tiệm vũ khí" : "⛺ Hunters' camp · Trại thợ săn"} wide>
         <p className="mb-2 text-sm text-ink-soft">
           🪙 {coins} xu · <span lang="en">Monsters drop coins</span> (tối đa {huntCap} xu/ngày), bình thuốc và đôi khi vũ khí. Đồ dùng chung với Rừng Quái Vật.
         </p>

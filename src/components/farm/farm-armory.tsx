@@ -1,38 +1,27 @@
 "use client";
 
 /**
- * The hunters' tent in the lands beyond the farm: the hunter as they stand (level, health, blow, guard), the weapon
- * taken out (any owned, at any tier), and the Monster Wood's own forge, armour and rings, and skills, all on the one
- * kit the wood keeps, paid in the farm's coins.
+ * The weapon shop (in the farm's smithy and the hunters' camps in the lands): the hunter as they stand, then the
+ * weapons, up close or from afar, each sold at every tier outright: a tap buys it and puts it in hand, a tap on one
+ * owned takes it up. Then armour and rings, potions, and the skills. All on the one kit the Monster Wood keeps, paid
+ * in the farm's coins.
  */
 import { useState } from "react";
-import {
-  WEAPONS,
-  TIERS,
-  skillById,
-  tierStars,
-  weaponName,
-  type ArmorId,
-  type PotionId,
-  type RingId,
-  type SkillId,
-  type Tier,
-  type WeaponId,
-} from "@/content/battle";
+import { FORGE, KITS, POTIONS, POTION_MAX, TIERS, WEAPONS, skillById, tierStars, weaponName, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { STYLE } from "@/content/hunt";
 import { countOf, type Kit } from "@/lib/battle-gear";
-import { fighterOf, hunterLevel } from "@/lib/farm-hunt";
-import { ForgePanel, GearPanel, WeaponIcon } from "../battle/battle-forge";
+import { SKILL_LEVEL, fighterOf, hunterLevel, shopLevel, shopPrice } from "@/lib/farm-hunt";
+import { GearPanel, WeaponIcon } from "../battle/battle-forge";
 import { SkillsPanel } from "../battle/battle-skills";
 
-type Tab = "hunter" | "forge" | "gear" | "skills";
+type Tab = "weapons" | "gear" | "potions" | "skills";
 
 export function ArmoryPanel({
   kit,
   coins,
   xp,
   onChoose,
-  onBuy,
-  onMerge,
+  onBuyTier,
   onPotion,
   onBuyArmor,
   onBuyRing,
@@ -44,8 +33,7 @@ export function ArmoryPanel({
   coins: number;
   xp: number;
   onChoose: (id: WeaponId, tier: Tier) => void;
-  onBuy: (id: WeaponId) => void;
-  onMerge: (id: WeaponId, tier: 1 | 2) => void;
+  onBuyTier: (id: WeaponId, tier: Tier) => void;
   onPotion: (id: PotionId) => void;
   onBuyArmor: (id: ArmorId) => void;
   onBuyRing: (id: RingId) => void;
@@ -53,30 +41,33 @@ export function ArmoryPanel({
   onWearRing: (id: RingId | null) => void;
   onLevel: (id: SkillId) => void;
 }) {
-  const [tab, setTab] = useState<Tab>("hunter");
+  const [tab, setTab] = useState<Tab>("weapons");
   const lv = hunterLevel(xp);
   const f = fighterOf(kit, lv.lv);
-  const skill = skillById(f.skill);
-  const stat = (icon: string, en: string, vi: string, v: string) => (
-    <div className="rounded-xl border-2 border-ink/20 bg-card px-2 py-1.5">
-      <p className="text-xs font-semibold text-ink-soft">
-        {icon} <span lang="en">{en}</span> · {vi}
-      </p>
-      <p className="font-display text-lg font-extrabold leading-tight">{v}</p>
-    </div>
-  );
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Trại thợ săn"
-        className="grid grid-cols-4 gap-1"
-      >
+      {/* the hunter: level, health, blow, guard, and the weapon in hand */}
+      <div className="flex items-center gap-2 rounded-xl border-2 border-ink/20 bg-card px-2 py-1.5">
+        <WeaponIcon id={kit.weapon} tier={kit.tier} size={36} className="shrink-0 [image-rendering:pixelated]" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold leading-tight">
+            ⚔️ <span lang="en">Hunter Lv {lv.lv}</span> · <span lang="en">{weaponName(kit.weapon, kit.tier).en}</span>
+            {kit.tier > 1 && <span className="text-[#a86f00]"> {tierStars(kit.tier)}</span>}
+          </p>
+          <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-ink/15" role="progressbar" aria-label="Kinh nghiệm thợ săn" aria-valuemin={0} aria-valuemax={lv.need} aria-valuenow={lv.into}>
+            <div className="h-full bg-[#7c5cff]" style={{ width: `${(lv.into / lv.need) * 100}%` }} />
+          </div>
+          <p className="mt-0.5 text-xs text-ink-soft">
+            ❤️ {f.maxHp} · 🗡️ {Math.round(f.atk)} · 🛡️ {Math.max(0, Math.round((1 - f.guard) * 100))}% · {lv.into}/{lv.need} XP
+          </p>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Cửa hàng vũ khí" className="mt-2 grid grid-cols-4 gap-1">
         {(
           [
-            ["hunter", "🧝", "Hunter", "Thợ săn"],
-            ["forge", "🔨", "Forge", "Lò rèn"],
+            ["weapons", "⚔️", "Weapons", "Vũ khí"],
             ["gear", "🛡️", "Gear", "Giáp, nhẫn"],
+            ["potions", "🧪", "Potions", "Thuốc"],
             ["skills", "🌀", "Skills", "Chiêu"],
           ] as const
         ).map(([id, icon, en, vi]) => (
@@ -89,126 +80,141 @@ export function ArmoryPanel({
             className="min-h-11 rounded-xl border-2 border-ink/30 bg-card px-0.5 text-[13px] font-bold leading-tight aria-selected:border-ink aria-selected:bg-sun sm:text-sm"
           >
             {icon} <span lang="en">{en}</span>
-            <span className="block text-xs font-semibold text-ink-soft">
-              {vi}
-            </span>
+            <span className="block text-xs font-semibold text-ink-soft">{vi}</span>
           </button>
         ))}
       </div>
       {/* every tab keeps the room of the tallest, so the window never jumps */}
-      <div className="min-h-[min(62vh,27rem)]">
-        {tab === "hunter" ? (
-          <div className="mt-3 space-y-3">
-            <div>
-              <p className="text-sm font-bold">
-                ⚔️ <span lang="en">Hunter level</span> {lv.lv}{" "}
-                <span className="font-semibold text-ink-soft">
-                  · cấp thợ săn
-                </span>
-              </p>
-              <div
-                className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-ink bg-card"
-                role="progressbar"
-                aria-label="Kinh nghiệm thợ săn"
-                aria-valuemin={0}
-                aria-valuemax={lv.need}
-                aria-valuenow={lv.into}
-              >
-                <div
-                  className="h-full bg-[#7c5cff]"
-                  style={{ width: `${(lv.into / lv.need) * 100}%` }}
-                />
-              </div>
-              <p className="mt-0.5 text-xs text-ink-soft">
-                {lv.into}/{lv.need} XP ·{" "}
-                <span lang="en">
-                  Beat monsters in the forest and on the beach to level up.
-                </span>
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-              {stat("❤️", "Health", "máu", String(f.maxHp))}
-              {stat("🗡️", "Attack", "sát thương", String(Math.round(f.atk)))}
-              {stat(
-                "🛡️",
-                "Guard",
-                "giảm sát thương",
-                `${Math.max(0, Math.round((1 - f.guard) * 100))}%`,
-              )}
-              {stat(skill.emoji, skill.en, "chiêu (phím F)", `${skill.mp} 💧`)}
-            </div>
-            <div>
-              <p className="text-sm font-bold">
-                <span lang="en">Weapon in hand</span>{" "}
-                <span className="font-semibold text-ink-soft">
-                  · chọn vũ khí mang theo
-                </span>
-              </p>
-              <div
-                role="radiogroup"
-                aria-label="Vũ khí"
-                className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5"
-              >
-                {WEAPONS.flatMap((w) =>
-                  TIERS.filter((t) => countOf(kit.gear, w.id, t) > 0).map(
-                    (t) => {
-                      const on = kit.weapon === w.id && kit.tier === t;
-                      return (
-                        <button
-                          key={`${w.id}${t}`}
-                          type="button"
-                          role="radio"
-                          aria-checked={on}
-                          onClick={() => onChoose(w.id, t)}
-                          className="flex min-h-16 flex-col items-center justify-center rounded-xl border-2 border-ink/25 bg-card p-1 text-center text-xs font-bold leading-tight aria-checked:border-ink aria-checked:bg-sun-soft"
-                        >
-                          <WeaponIcon id={w.id} tier={t} />
-                          <span lang="en">{weaponName(w.id, t).en}</span>
-                          {t > 1 && (
-                            <span className="text-[#a86f00]">
-                              {tierStars(t)}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    },
-                  ),
-                )}
-              </div>
-              <p className="mt-1.5 text-xs text-ink-soft">
-                <span lang="en">
-                  You strike by yourself when a monster is near.{" "}
-                </span>
-                F: {skill.en} · Q: ❤️ · X: 💧
-              </p>
-            </div>
+      <div className="mt-2 min-h-[min(58vh,28rem)]">
+        {tab === "weapons" ? (
+          <div className="space-y-3">
+            {([false, true] as const).map((ranged) => (
+              <section key={String(ranged)} aria-label={ranged ? "Đánh xa" : "Cận chiến"}>
+                <h3 className="text-sm font-bold">
+                  {ranged ? "🏹" : "⚔️"} <span lang="en">{ranged ? "Ranged" : "Melee"}</span>{" "}
+                  <span className="font-semibold text-ink-soft">· {ranged ? "đánh xa: bắn từ xa, an toàn hơn" : "cận chiến: phải lại gần, đánh mạnh hơn"}</span>
+                </h3>
+                <ul className="mt-1.5 space-y-1.5">
+                  {WEAPONS.filter((w) => STYLE[w.id].ranged === ranged).map((w) => (
+                    <WeaponRow key={w.id} id={w.id} kit={kit} coins={coins} hunter={lv.lv} onChoose={onChoose} onBuyTier={onBuyTier} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <p className="text-xs text-ink-soft">
+              <span lang="en">Tap to buy and hold it at once.</span> Bấm để mua và cầm ngay; vũ khí đã có thì bấm để cầm. Đánh: Space/J hoặc nút ⚔️ · Chiêu: 1, 2, 3 · Tuyệt chiêu: 4 khi đầy nộ.
+            </p>
           </div>
-        ) : tab === "forge" ? (
-          <ForgePanel
-            kit={kit}
-            coins={coins}
-            onBuy={onBuy}
-            onMerge={onMerge}
-            onPotion={onPotion}
-          />
         ) : tab === "gear" ? (
-          <GearPanel
-            kit={kit}
-            coins={coins}
-            onBuyArmor={onBuyArmor}
-            onBuyRing={onBuyRing}
-            onWearArmor={onWearArmor}
-            onWearRing={onWearRing}
-          />
+          <GearPanel kit={kit} coins={coins} onBuyArmor={onBuyArmor} onBuyRing={onBuyRing} onWearArmor={onWearArmor} onWearRing={onWearRing} />
+        ) : tab === "potions" ? (
+          <ul className="space-y-1.5">
+            {(["hp", "mp"] as const).map((id) => {
+              const p = POTIONS[id];
+              const full = kit.potions[id] >= POTION_MAX;
+              const short = coins < p.price;
+              return (
+                <li key={id} className="flex items-center gap-2 rounded-xl border-2 border-ink/25 bg-card px-2 py-2">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center text-2xl">
+                    {p.emoji}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold leading-tight">
+                      <span lang="en">{p.en}</span> <span className="font-semibold text-ink-soft">· {p.vi}</span>
+                    </span>
+                    <span className="block text-xs text-ink-soft">
+                      <span lang="en">{p.does}</span> · phím {id === "hp" ? "Q" : "X"} · có {kit.potions[id]}/{POTION_MAX}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onPotion(id)}
+                    disabled={full}
+                    className={`min-h-10 shrink-0 rounded-full border-2 border-ink px-3 text-sm font-extrabold disabled:border-ink/30 disabled:bg-card disabled:text-ink-soft ${short ? "bg-card" : "bg-sun shadow-[0_2px_0_0_var(--color-ink)]"}`}
+                  >
+                    {full ? "Đầy" : `🪙 ${p.price}`}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <SkillsPanel
-            kit={kit}
-            coins={coins}
-            weapon={kit.weapon}
-            onLevel={onLevel}
-          />
+          <SkillsPanel kit={kit} coins={coins} weapon={kit.weapon} onLevel={onLevel} />
         )}
       </div>
     </div>
+  );
+}
+
+/** how fast a weapon strikes, in words */
+const pace = (every: number) => (every <= 0.5 ? "nhanh" : every <= 0.62 ? "vừa" : "chậm");
+
+/** a weapon in the shop: what it is and does, its skills, and each of its tiers to buy (and hold) or take up */
+function WeaponRow({ id, kit, coins, hunter, onChoose, onBuyTier }: { id: WeaponId; kit: Kit; coins: number; hunter: number; onChoose: (id: WeaponId, tier: Tier) => void; onBuyTier: (id: WeaponId, tier: Tier) => void }) {
+  const style = STYLE[id];
+  const owned = (t: Tier) => countOf(kit.gear, id, t) > 0;
+  const best = ([3, 2, 1] as Tier[]).find(owned) ?? 1;
+  const holding = kit.weapon === id;
+  const f = fighterOf({ ...kit, weapon: id, tier: best }, hunter);
+  const skills = KITS[id].map(skillById);
+  return (
+    <li className={`rounded-xl border-2 px-2 py-1.5 ${holding ? "border-ink bg-sun-soft" : "border-ink/25 bg-card"}`}>
+      <div className="flex items-center gap-2">
+        <WeaponIcon id={id} tier={best} size={40} className="shrink-0 [image-rendering:pixelated]" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold leading-tight">
+            <span lang="en">{weaponName(id, 1).en}</span> <span className="font-semibold text-ink-soft">· {weaponName(id, 1).vi}</span>
+          </p>
+          <p className="text-xs leading-snug text-ink-soft">
+            {style.vi} · 🗡️ {Math.round(f.atk * (style.ranged ? style.dmg : 1))} · {pace(f.every * (style.ranged ? f.pace : 1))} · tầm {style.ranged ? style.range : f.reach}
+          </p>
+          <p className="text-xs leading-snug" title={skills.map((s) => `${s.en}: ${s.say}`).join("\n")}>
+            {skills.map((s, k) => (
+              <span key={s.id} className={hunter >= SKILL_LEVEL[k] ? "" : "opacity-40"}>
+                {s.emoji}
+                <span lang="en" className="sr-only">
+                  {s.en}
+                </span>{" "}
+              </span>
+            ))}
+            <span className="text-ink-soft">chiêu</span>
+          </p>
+        </div>
+      </div>
+      <div className="mt-1.5 grid grid-cols-3 gap-1">
+        {TIERS.map((t) => {
+          const have = owned(t);
+          const inHand = holding && kit.tier === t;
+          const need = shopLevel(t);
+          const locked = !have && hunter < need;
+          const price = shopPrice(FORGE.buy[id], t);
+          const short = !have && coins < price;
+          const name = weaponName(id, t).en;
+          return (
+            <button
+              key={t}
+              type="button"
+              disabled={inHand || locked}
+              onClick={() => (have ? onChoose(id, t) : onBuyTier(id, t))}
+              aria-label={`${name} ${tierStars(t)}: ${inHand ? "đang cầm" : have ? "cầm" : locked ? `mở ở cấp thợ săn ${need}` : `mua và cầm, ${price} xu`}`}
+              className={`flex min-h-10 flex-col items-center justify-center rounded-lg border-2 px-1 text-xs font-extrabold leading-tight ${
+                inHand
+                  ? "border-ink bg-[#7bd94a]"
+                  : locked
+                    ? "border-ink/20 bg-card text-ink-soft"
+                    : have
+                      ? "border-ink bg-card shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
+                      : short
+                        ? "border-ink/60 bg-card"
+                        : "border-ink bg-sun shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft"
+              }`}
+            >
+              <span className="text-[#a86f00]">{tierStars(t)}</span>
+              <span>{inHand ? "✓ Đang cầm" : have ? "Cầm · Hold" : locked ? `🔒 Lv ${need}` : `🪙 ${price}`}</span>
+            </button>
+          );
+        })}
+      </div>
+    </li>
   );
 }

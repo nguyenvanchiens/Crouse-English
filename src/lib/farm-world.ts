@@ -90,6 +90,24 @@ export const ROAD_END = GATE.x + 16;
 export const GATE_FOOT = { x: GATE.x + 8, y: GATE.y + 2 };
 /** where the farmer stands to use the gate, and comes back out of the wood */
 export const GATE_SPOT = { x: GATE.x - 12, y: ROAD.y1 - 2 };
+/**
+ * The smithy: the farm's weapon shop, an open forge east of the farm just below the road to the Monster Wood. Its
+ * tent (the shop's door), a weapon rack, an anvil, barrels, a dummy to try a blade on, an armour stand and a potion
+ * stall, each standing on its feet (so wide), and its signpost.
+ */
+export const SMITHY = { x: FX + FARM_W + 112, y: ROAD.y1 + 72 };
+export const SMITHY_PROPS = [
+  { kind: "banner", dx: -96, dy: 8, w: 4 },
+  { kind: "rack", dx: -58, dy: 8, w: 30 },
+  { kind: "tent", dx: 0, dy: 0, w: 50 },
+  { kind: "anvil", dx: 44, dy: 8, w: 16 },
+  { kind: "barrels", dx: 80, dy: 12, w: 22 },
+  { kind: "dummy", dx: -82, dy: 48, w: 8 },
+  { kind: "armorstand", dx: 44, dy: 46, w: 8 },
+  { kind: "potionstall", dx: 84, dy: 50, w: 26 },
+] as const;
+export const SMITHY_SIGN = { x: SMITHY.x - 40, y: SMITHY.y + 48 };
+const SMITHY_GROUND: Rect = { x: SMITHY.x - 122, y: ROAD.y1 + 2, w: 244, h: 140 };
 /** where the farmer stands to fish: the end of the jetty */
 /** the race track's house, by the road between the farm and the gate to the Monster Wood (a lot for sale until built) */
 export const TRACK: Rect = { x: FX + FARM_W + 36, y: ROAD.y0 - 64, w: 80, h: 60 };
@@ -218,7 +236,7 @@ function wildScenery(): { kind: SceneryKind; x: number; y: number }[] {
     for (let gx = 10; gx < WORLD_W; gx += step) {
       const x = Math.round(gx + (noise(gx, gy) - 0.5) * 16);
       const y = Math.round(gy + (noise(gy, gx) - 0.5) * 16);
-      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, CASINO_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, OFFICE_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
+      if (inBox(x, y, FARM_AREA) || inBox(x, y, VILLAGE) || inBox(x, y, GROVE) || inBox(x, y, TRACK_GROUND) || inBox(x, y, CASINO_GROUND) || inBox(x, y, GARDEN_GROUND) || inBox(x, y, OFFICE_GROUND) || inBox(x, y, SMITHY_GROUND) || inBox(x, y, { x: PET_SHOP.x - 18, y: PET_SHOP.y - 54, w: PET_SHOP.w + 36, h: 60 }) || inBox(x, y, { x: ORCHARD.x - 16, y: ORCHARD.y - 10, w: ORCHARD.w + 32, h: ORCHARD.h + 20 })) continue;
       if (Math.hypot(x - GATE.x, y - GATE.y) < (x < GATE.x + 8 ? 36 : 46)) continue;
       // the trail south to the beach, and its signpost, left clear
       if (y > SOUTH_TRAIL.y - 10 && Math.abs(x - SOUTH_TRAIL.x - SOUTH_TRAIL.w / 2) < 30) continue;
@@ -353,6 +371,8 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     { kind: "casino", i: 0, rect: CASINO, spot: CASINO_SPOT },
     { kind: "petshop", i: 0, rect: PET_SHOP, spot: PET_SHOP_SPOT },
     { kind: "office", i: 0, rect: OFFICE, spot: OFFICE_SPOT },
+    // the smithy's tent: the weapon shop (1: the farm's own; a hunters' camp out in a land is 0)
+    { kind: "armory", i: 1, rect: { x: SMITHY.x - 27, y: SMITHY.y - 18, w: 54, h: 18 }, hit: { x: SMITHY.x - 30, y: SMITHY.y - 54, w: 60, h: 58 }, focus: { x: SMITHY.x - 30, y: SMITHY.y - 54, w: 60, h: 56 }, spot: { x: SMITHY.x, y: SMITHY.y + 10 } },
     ...f.plots.map((_, i) => ({ kind: "plot" as const, i, rect: plotRect(i), spot: center(plotRect(i)) })),
     ...f.pens.map((_, i) => {
       const r = penRect(f.pens, i);
@@ -755,6 +775,7 @@ export function solids(houses: readonly number[] = [], track = false, casino = f
     ...built.map((i) => houseBase(HOUSE_LOTS[i])),
     base(PET_SHOP, 28),
     base(OFFICE, 30),
+    ...SMITHY_PROPS.map((k) => ({ x: SMITHY.x + k.dx - k.w / 2, y: SMITHY.y + k.dy - 5, w: k.w, h: 5 })),
     ...(track ? [base(TRACK, 30)] : []),
     ...(casino ? [base(CASINO, 30)] : []),
   ];

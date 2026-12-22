@@ -23,6 +23,76 @@ function pic(id: WeaponId, tier: number): HTMLImageElement | null {
   return img.complete && img.naturalWidth ? img : null;
 }
 
+const crisps = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+/**
+ * A pixel picture blown up eight times, each of its pixels a sharp block. Turned and drawn smoothly it keeps its
+ * pixels and loses the broken, stepped look a small pixel picture gets when it is turned (a thin shaft of one pixel
+ * turned flat falls apart into a row of beads).
+ */
+export function crisp(img: HTMLImageElement): CanvasImageSource {
+  let c = crisps.get(img);
+  if (!c) {
+    c = document.createElement("canvas");
+    c.width = img.naturalWidth * 8;
+    c.height = img.naturalHeight * 8;
+    const g = c.getContext("2d");
+    if (!g) return img;
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, 0, 0, c.width, c.height);
+    crisps.set(img, c);
+  }
+  return c;
+}
+const straights = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+/** how many rows the straightened strip has (the diagonals and the rows between them) */
+const STRIP = 13;
+/**
+ * A long weapon drawn corner to corner (the spear) laid out straight: each of its diagonals read off as a row, so the
+ * shaft is a clean line along the strip, not a staircase. Every pixel near the middle diagonal lands on the strip:
+ * the rows on the diagonals and the rows between them. The strip's pixels are half as tall as they are long; it is
+ * blown up like crisp() so it can be turned.
+ */
+function straight(img: HTMLImageElement): CanvasImageSource {
+  let c = straights.get(img);
+  if (!c) {
+    const n = img.naturalWidth;
+    const src = document.createElement("canvas");
+    src.width = n;
+    src.height = n;
+    const g0 = src.getContext("2d", { willReadFrequently: true });
+    const strip = document.createElement("canvas");
+    strip.width = n;
+    strip.height = STRIP;
+    const g1 = strip.getContext("2d");
+    c = document.createElement("canvas");
+    c.width = n * 8;
+    c.height = STRIP * 8;
+    const g = c.getContext("2d");
+    if (!g0 || !g1 || !g) return crisp(img);
+    g0.drawImage(img, 0, 0);
+    const from = g0.getImageData(0, 0, n, n).data;
+    const row = g1.createImageData(n, STRIP);
+    const half = (STRIP - 1) / 2;
+    for (let k = 0; k < n; k++)
+      for (let r = -half; r <= half; r++) {
+        const even = r % 2 === 0;
+        const x = even ? k + r / 2 : k + (r + 1) / 2;
+        const y = even ? n - 1 - k + r / 2 : n - 1 - k + (r - 1) / 2;
+        if (x < 0 || y < 0 || x >= n || y >= n) continue;
+        const i = (y * n + x) * 4;
+        const o = ((r + half) * n + k) * 4;
+        for (let q = 0; q < 4; q++) row.data[o + q] = from[i + q];
+      }
+    g1.putImageData(row, 0, 0);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(strip, 0, 0, c.width, c.height);
+    straights.set(img, c);
+  }
+  return c;
+}
+/** an angle brought within half a turn either way */
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+
 /** how long each weapon's blow takes, in milliseconds */
 export const BLOW_MS: Record<WeaponId, number> = { sword: 230, axe: 330, spear: 250, staff: 300, bow: 330 };
 /** how big each weapon's picture is drawn (its square, in map pixels) */
@@ -44,27 +114,36 @@ const HAND: Record<Facing, { x: number; y: number; rest: number; behind: boolean
 };
 const ease = (p: number) => 1 - (1 - p) * (1 - p);
 
-/** the weapon's angle and the hand's push at p (0 to 1) of a blow aimed at ang, and the light it leaves */
+/**
+ * The weapon's angle and the hand's push at p (0 to 1) of a blow aimed at ang, and the light it leaves. A blow to the
+ * left is the mirror of one to the right, so a blade always comes down over the top and across.
+ */
 function pose(id: WeaponId, p: number, ang: number, rest: number) {
+  const side = Math.cos(ang) < -0.3 ? -1 : 1;
+  const up = Math.sin(ang) < -0.7;
   if (id === "sword") {
-    // a sweep across the aim, fast at first
-    const a = ang - 1.9 + 3.3 * ease(p);
-    return { a, push: 3 * Math.sin(p * Math.PI), from: ang - 1.9 + 3.3 * ease(Math.max(0, p - 0.35)), trail: p > 0.05 && p < 0.85 };
+    // a sweep across the aim, over the top first, fast at first
+    const at = (q: number) => ang + side * (-1.9 + 3.3 * ease(q));
+    return { a: at(p), push: 3 * Math.sin(p * Math.PI), from: at(Math.max(0, p - 0.35)), trail: p > 0.05 && p < 0.85 };
   }
   if (id === "axe") {
-    // raised far back, then brought down hard past the aim
-    if (p < 0.38) return { a: rest + (ang - 2.5 - rest) * ease(p / 0.38), push: -2 * (p / 0.38), from: 0, trail: false };
+    // raised far back over the head, then brought down hard past the aim (facing away: swung over the head)
+    const top = rest + wrap(ang - side * (up ? 1.7 : 2.5) - rest);
+    const swing = side * (up ? 3 : 3.2);
+    if (p < 0.38) return { a: rest + (top - rest) * ease(p / 0.38), push: -2 * (p / 0.38), from: 0, trail: false };
     const q = (p - 0.38) / 0.62;
-    const a = ang - 2.5 + 3.2 * ease(Math.min(1, q * 1.6));
-    return { a, push: 4 * Math.sin(Math.min(1, q * 1.6) * Math.PI * 0.5) * (1 - q * 0.5), from: ang - 2.5 + 3.2 * ease(Math.max(0, q * 1.6 - 0.45)), trail: q < 0.75 };
+    const at = (k: number) => top + swing * ease(Math.max(0, Math.min(1, k)));
+    return { a: at(q * 1.6), push: 4 * Math.sin(Math.min(1, q * 1.6) * Math.PI * 0.5) * (1 - q * 0.5), from: at(q * 1.6 - 0.45), trail: q < 0.75 };
   }
   if (id === "spear") {
-    // drawn back, then thrust far along the aim, then back
-    const push = p < 0.25 ? -4 * (p / 0.25) : p < 0.55 ? -4 + 18 * ease((p - 0.25) / 0.3) : 14 * (1 - (p - 0.55) / 0.45);
+    // drawn back, then thrust along the aim, then back
+    const push = p < 0.25 ? -3 * (p / 0.25) : p < 0.55 ? -3 + 11 * ease((p - 0.25) / 0.3) : 8 * (1 - (p - 0.55) / 0.45);
     return { a: ang, push, from: ang, trail: p > 0.3 && p < 0.7 };
   }
   // the staff: lifted high, then pointed at the aim
-  const a = p < 0.4 ? rest + (-Math.PI / 2 - rest) * ease(p / 0.4) : -Math.PI / 2 + (ang - -Math.PI / 2) * ease((p - 0.4) / 0.6);
+  const high = -Math.PI / 2;
+  const aim = high + wrap(ang - high);
+  const a = p < 0.4 ? rest + (high - rest) * ease(p / 0.4) : high + (aim - high) * ease((p - 0.4) / 0.6);
   return { a, push: p < 0.4 ? 0 : 4 * ease((p - 0.4) / 0.6), from: a, trail: false };
 }
 
@@ -139,8 +218,18 @@ export function drawHeld(
   // the picture: its blade points up and right, its grip low on the left
   ctx.save();
   ctx.translate(Math.round(hx * 2) / 2, Math.round(hy * 2) / 2);
-  ctx.rotate(a + Math.PI / 4);
-  ctx.drawImage(img, -size * 0.24, -size * 0.76, size, size);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  if (id === "spear") {
+    // the spear laid straight along its aim: its length is the picture's side times the root of two
+    const long = size * Math.SQRT2;
+    const wide = ((STRIP * Math.SQRT1_2) / img.naturalWidth) * size;
+    ctx.rotate(a);
+    ctx.drawImage(straight(img), -long * 0.32, -wide / 2, long, wide);
+  } else {
+    ctx.rotate(a + Math.PI / 4);
+    ctx.drawImage(crisp(img), -size * 0.24, -size * 0.76, size, size);
+  }
   ctx.restore();
   // the staff's tip shining as it is raised and pointed; every tier's weapon gleams a little
   const tipX = hx + Math.cos(a) * len * 0.95;
@@ -155,6 +244,23 @@ export function drawHeld(
     g.addColorStop(1, `rgba(${rgb.join(",")},0)`);
     ctx.fillStyle = g;
     ctx.fillRect(tipX - r, tipY - r, r * 2, r * 2);
+    // pointed, the staff's tip flashes: a white heart and four short rays turning
+    if (id === "staff" && blow && blow.p > 0.4) {
+      const f = Math.sin(((blow.p - 0.4) / 0.6) * Math.PI);
+      ctx.fillStyle = `rgba(255,255,255,${0.9 * f})`;
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 1.2 + 1.3 * f, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${rgb.join(",")},${f})`;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for (let k = 0; k < 4; k++) {
+        const ra = blow.p * 3 + (k * Math.PI) / 2;
+        ctx.moveTo(tipX + Math.cos(ra) * 2.5, tipY + Math.sin(ra) * 2.5);
+        ctx.lineTo(tipX + Math.cos(ra) * (3 + 5 * f), tipY + Math.sin(ra) * (3 + 5 * f));
+      }
+      ctx.stroke();
+    }
     ctx.restore();
   }
 }

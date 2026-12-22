@@ -4,7 +4,7 @@
  * each wild corner, and the numbers of a fight out in the open. The monsters and the gear are the Monster Wood's,
  * so a sword bought or forged for one is the sword for the other.
  */
-import type { MonsterId } from "./battle";
+import type { MonsterId, WeaponId } from "./battle";
 import type { RegionId } from "./regions";
 
 /** a pack: so many of a kind, at a level, wandering round a spot */
@@ -119,3 +119,26 @@ export const LEVEL = {
   bossHp: 0.25,
   bossHpLv: 0.15,
 } as const;
+
+/**
+ * How each weapon fights out in the lands: up close (a blow in front, at its reach) or from afar (a shot, at its
+ * range). Its skill may reach further; its plain blow is one or the other. A shot's damage is the weapon's blow
+ * times `dmg`.
+ */
+export const STYLE: Record<WeaponId, { ranged: boolean; range: number; dmg: number; en: string; vi: string }> = {
+  sword: { ranged: false, range: 0, dmg: 1, en: "Quick blows up close", vi: "Chém nhanh ở gần" },
+  axe: { ranged: false, range: 0, dmg: 1, en: "Heavy blows that hit all around", vi: "Bổ mạnh, trúng cả đám quanh mình" },
+  spear: { ranged: false, range: 0, dmg: 1, en: "Long thrusts, safer up close", vi: "Đâm xa nhất trong đồ cận chiến" },
+  bow: { ranged: true, range: 190, dmg: 1.5, en: "Arrows from far off", vi: "Bắn tên từ xa" },
+  staff: { ranged: true, range: 160, dmg: 1.45, en: "Bolts through every monster", vi: "Tia phép xuyên qua mọi quái" },
+};
+
+/** the weapon shop: each tier sold outright, dearer and for a higher hunter level as it goes up */
+export const WEAPON_SHOP = {
+  /** a tier's price, times the weapon's own (the forge's) */
+  times: [1, 5, 15] as const,
+  /** the hunter level a tier asks */
+  level: [1, 4, 8] as const,
+};
+/** how wide the farmer's blow or aim reaches round the way they face (radians either side) */
+export const AIM = { melee: 1.25, ranged: 0.7 } as const;

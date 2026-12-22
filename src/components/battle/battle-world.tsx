@@ -21,9 +21,15 @@ import { inLook, onSheetArt, sheetArt, sizeOf, type Facing } from "../farm/sheet
 import { drawPet } from "../farm/pet-art";
 import { petById } from "@/content/pets";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
-import { BLOW_MS, TRAIL, drawHeld, heldBehind, weaponPic } from "./held-weapon";
+import { BLOW_MS, TRAIL, crisp, drawHeld, heldBehind, weaponPic } from "./held-weapon";
 import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow, hasSkill, loadSkillArt, putSkill, shockwave, awakeCtx, type SkillFx } from "./skill-art";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type BattleArt, type Sprite } from "./battle-sheet-art";
+
+/** a weapon's picture made ready to be turned without breaking up */
+const crispPic = (id: Parameters<typeof weaponPic>[0], tier: number) => {
+  const pic = weaponPic(id, tier);
+  return pic && crisp(pic);
+};
 
 /** the dice of the handlers and the loop (never called while rendering) */
 const rand = () => Math.random();
@@ -1674,7 +1680,7 @@ export function BattleWorld({
         }
         if (sh.kind === "arrow" && sh.from === "hero" && sh.style && sh.style !== "bow") {
           const tier = b.hero.tier;
-          if (drawBasicShot(ctx, sh, t, TRAIL[sh.style][tier - 1], weaponPic(sh.style, tier), spark)) return;
+          if (drawBasicShot(ctx, sh, t, TRAIL[sh.style][tier - 1], crispPic(sh.style, tier), spark)) return;
         }
         if (sh.kind === "wave" || sh.kind === "axe" || sh.kind === "ice" || sh.kind === "phoenix") {
           drawSkillShot(ctx, sh, t, (x, y, color, vx = 0, vy = 0) => bits.push({ x, y, vx, vy, g: 0, life: 0.3, age: 0, color, size: 1 }));

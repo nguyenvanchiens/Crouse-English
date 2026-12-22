@@ -6,7 +6,7 @@
  * for the random numbers it is handed, so it can be tested; the page draws it and pays for what is picked up.
  */
 import { ARMORS, ART, KITS, MONSTERS, RING_POWER, TIER_ART, TIER_ATK, TIER_EVERY, WEAPONS, flies, skillById, skillPower, weaponById, type MonsterId, type PotionId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
-import { BOSS_CAMPS, CAMPS, HUNT, LEVEL } from "@/content/hunt";
+import { AIM, BOSS_CAMPS, CAMPS, HUNT, LEVEL, STYLE, WEAPON_SHOP } from "@/content/hunt";
 import type { RegionId } from "@/content/regions";
 import { skillLevel, type Kit } from "./battle-gear";
 import { freeSpot, moveFeet, type Rect } from "./farm-world";
@@ -28,6 +28,8 @@ export function hunterLevel(xp: number): { lv: number; into: number; need: numbe
 export interface Fighter {
   weapon: WeaponId;
   tier: Tier;
+  /** shoots (a bow, a staff) rather than strikes up close */
+  ranged: boolean;
   maxHp: number;
   maxMp: number;
   mpRegen: number;
@@ -47,8 +49,11 @@ export interface Fighter {
   crit: number;
   coins: number;
   /** the weapon's first skill, and how hard it hits */
-  skill: SkillId;
-  skillDmg: number;
+  /** the weapon's four skills (the last its finisher, on rage), and each one's strength */
+  skills: SkillId[];
+  skillDmg: number[];
+  /** the hunter's level, which opens the skills one by one */
+  hunter: number;
 }
 
 export function fighterOf(kit: Kit, hunter: number): Fighter {
@@ -58,10 +63,12 @@ export function fighterOf(kit: Kit, hunter: number): Fighter {
   const level = 1 + HUNT.dmgLevel * (hunter - 1);
   const power = kit.ring === "power" ? 1 + RING_POWER.dmg : 1;
   const wise = kit.ring === "wisdom";
-  const skill = KITS[w.id][0];
+  const skills = [...KITS[w.id]];
+  const style = STYLE[w.id];
   return {
     weapon: w.id,
     tier: kit.tier,
+    ranged: style.ranged,
     maxHp: HUNT.hp + HUNT.hpLevel * (hunter - 1) + (armor?.hp ?? 0),
     maxMp: HUNT.mp + (wise ? RING_POWER.mp : 0),
     mpRegen: HUNT.mpRegen * (wise ? RING_POWER.regen : 1),
@@ -69,16 +76,17 @@ export function fighterOf(kit: Kit, hunter: number): Fighter {
     every: w.every * TIER_EVERY[k],
     reach: w.reach,
     cleave: w.cleave,
-    shot: w.shot,
-    share: w.share,
+    shot: style.ranged ? style.range : 0,
+    share: style.dmg,
     pace: w.pace,
     speed: w.speed,
     pierces: w.pierces,
     guard: w.guard * (armor?.guard ?? 1),
     crit: HUNT.crit + (kit.ring === "fortune" ? RING_POWER.crit : 0),
     coins: kit.ring === "fortune" ? 1 + RING_POWER.coins : 1,
-    skill,
-    skillDmg: TIER_ART[k] * skillPower(skillLevel(kit, skill)) * level * power,
+    skills,
+    skillDmg: skills.map((id) => TIER_ART[k] * skillPower(skillLevel(kit, id)) * level * power),
+    hunter,
   };
 }
 
@@ -117,6 +125,9 @@ export interface Mob {
   hitAt: number;
   deadAt: number;
   seed: number;
+  /** held still (frozen, stunned) until, and slowed until */
+  frozen: number;
+  slow: number;
 }
 
 /** a monster's numbers at a level out here */
@@ -157,6 +168,8 @@ function makeMob(key: string, kind: MonsterId, lv: number, x: number, y: number,
     hitAt: -9,
     deadAt: -9,
     seed,
+    frozen: -9,
+    slow: -9,
   };
 }
 
@@ -191,7 +204,7 @@ export const mobCoins = (m: Pick<Mob, "lv" | "boss" | "add">, roll: number) => (
 
 /* ---- the fight */
 
-export type ShotKind = "dart" | "arrow" | "orb" | "axe" | "wave" | "fire" | "bone" | "snow" | "poison" | "curse";
+export type ShotKind = "dart" | "arrow" | "orb" | "axe" | "wave" | "fire" | "bone" | "snow" | "poison" | "curse" | "tornado" | "sword" | "fireaxe" | "dragon" | "ice" | "phoenix";
 export interface Shot {
   kind: ShotKind;
   mine: boolean;
@@ -208,6 +221,40 @@ export interface Shot {
   /** the axe: turning back after so long */
   back: number;
   hit: string[];
+  /** turning toward the nearest monster, so fast (the flying swords) */
+  seek?: number;
+  /** striking the same monster again after so long (the whirlwind, the dragon) */
+  again?: number;
+  tick?: number;
+  /** freezing what it strikes for so long (the ice arrow) */
+  freeze?: number;
+  /** bursting this wide when it runs out (the fire axes) */
+  blast?: number;
+  /** when it was let fly, for its look */
+  born?: number;
+}
+/**
+ * A skill's ground: a spot (or a line) struck after a wait, once or every so often: the rain of arrows, the
+ * blizzard, the meteor, the earth spikes, a falling sword, a bolt, the titan's chop.
+ */
+export type ZoneKind = "rain" | "frost" | "meteor" | "spike" | "sword" | "bolt" | "chop";
+export interface Zone {
+  kind: ZoneKind;
+  x: number;
+  y: number;
+  r: number;
+  /** a line: its angle and length from (x, y) */
+  ang?: number;
+  len?: number;
+  /** when it was made, and when it next strikes */
+  from: number;
+  at: number;
+  every: number;
+  /** strikes left */
+  n: number;
+  dmg: number;
+  freeze?: number;
+  slow?: number;
 }
 export type DropKind = "coin" | "hp" | "mp" | "weapon";
 export interface Drop {
@@ -219,6 +266,9 @@ export interface Drop {
   weapon?: WeaponId;
   tier?: Tier;
   born: number;
+  /** where it fell from (it pops out of the monster to where it lies) */
+  ox?: number;
+  oy?: number;
 }
 export interface Hunt {
   region: RegionId;
@@ -231,13 +281,16 @@ export interface Hunt {
   /** when the farmer was last hurt, and last struck at something */
   hurtAt: number;
   fightAt: number;
-  /** waits: the next plain blow, the skill */
+  /** waits: the next plain blow, and each skill's */
   atkT: number;
-  skillT: number;
+  cds: Partial<Record<SkillId, number>>;
+  /** the rage for the finisher, 0 to 100, filled by blows that land */
+  rage: number;
+  zones: Zone[];
   /** the last blow, for drawing the weapon's swing */
   blow: { at: number; ang: number } | null;
   /** a skill's line or ring just now, for drawing */
-  marks: { kind: "thrust" | "slam" | "burst" | "call"; x: number; y: number; ang: number; r: number; at: number }[];
+  marks: { kind: "thrust" | "slam" | "burst" | "call" | "boom" | "ice" | "spike" | "bolt" | "dash" | "chop"; x: number; y: number; ang: number; r: number; at: number }[];
   next: number;
 }
 export type HuntEvent =
@@ -246,10 +299,12 @@ export type HuntEvent =
   | { kind: "pick"; drop: Drop }
   | { kind: "knock"; dx: number; dy: number }
   | { kind: "down" }
-  | { kind: "shot"; weapon: boolean };
+  | { kind: "shot"; weapon: boolean }
+  | { kind: "dash"; dx: number; dy: number }
+  | { kind: "skill"; id: SkillId };
 
 export function startHunt(region: RegionId, mobs: Mob[], f: Fighter): Hunt {
-  return { region, t: 0, mobs, shots: [], drops: [], hp: f.maxHp, mp: f.maxMp, hurtAt: -99, fightAt: -99, atkT: 0, skillT: 0, blow: null, marks: [], next: 1 };
+  return { region, t: 0, mobs, shots: [], drops: [], hp: f.maxHp, mp: f.maxMp, hurtAt: -99, fightAt: -99, atkT: 0, cds: {}, rage: 0, zones: [], blow: null, marks: [], next: 1 };
 }
 
 export interface Me {
@@ -280,8 +335,9 @@ function hurt(h: Hunt, f: Fighter, me: Me, dmg: number, from: { x: number; y: nu
 }
 
 /** a monster struck: it turns on the farmer, and its pack with it; felled, it drops what it carries */
-function strike(h: Hunt, f: Fighter, m: Mob, dmg: number, rng: () => number, ev: HuntEvent[]) {
+function strike(h: Hunt, f: Fighter, m: Mob, dmg: number, rng: () => number, ev: HuntEvent[], rage = 0) {
   if (m.mode === "dead") return;
+  h.rage = Math.min(100, h.rage + rage);
   const crit = rng() < f.crit;
   const d = Math.max(1, Math.round(dmg * (crit ? 2 : 1)));
   m.hp -= d;
@@ -301,12 +357,12 @@ function strike(h: Hunt, f: Fighter, m: Mob, dmg: number, rng: () => number, ev:
     const coins = Math.round(mobCoins(m, rng()) * f.coins);
     // coins in up to three piles, a little apart
     const piles = Math.min(3, coins);
-    for (let k = 0; k < piles; k++) h.drops.push({ id: h.next++, kind: "coin", x: m.x + (k - (piles - 1) / 2) * 7, y: m.y + (k % 2) * 3, n: Math.floor(coins / piles) + (k < coins % piles ? 1 : 0), born: h.t });
-    if (!m.add && rng() < HUNT.potion) h.drops.push({ id: h.next++, kind: rng() < 0.6 ? "hp" : "mp", x: m.x + 6, y: m.y - 4, n: 1, born: h.t });
+    for (let k = 0; k < piles; k++) h.drops.push({ id: h.next++, kind: "coin", x: m.x + (k - (piles - 1) / 2) * 11 + (rng() - 0.5) * 6, y: m.y + 4 + (rng() - 0.5) * 8, n: Math.floor(coins / piles) + (k < coins % piles ? 1 : 0), born: h.t, ox: m.x, oy: m.y - 6 });
+    if (!m.add && rng() < HUNT.potion) h.drops.push({ id: h.next++, kind: rng() < 0.6 ? "hp" : "mp", x: m.x + 12, y: m.y - 2, n: 1, born: h.t, ox: m.x, oy: m.y - 6 });
     if (m.boss || (!m.add && rng() < HUNT.weapon)) {
       const w = WEAPONS[Math.floor(rng() * WEAPONS.length)];
       const tier: Tier = m.boss && m.lv >= 9 && rng() < 0.35 ? 2 : 1;
-      h.drops.push({ id: h.next++, kind: "weapon", x: m.x, y: m.y + 8, n: 1, weapon: w.id, tier, born: h.t });
+      h.drops.push({ id: h.next++, kind: "weapon", x: m.x, y: m.y + 10, n: 1, weapon: w.id, tier, born: h.t, ox: m.x, oy: m.y - 6 });
     }
   }
 }
@@ -343,27 +399,8 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
   // health and mana back: mana always, health once out of the fight a while
   h.mp = Math.min(f.maxMp, h.mp + f.mpRegen * dt);
   if (!down && h.t - h.hurtAt > HUNT.regenWait && h.t - h.fightAt > HUNT.regenWait) h.hp = Math.min(f.maxHp, h.hp + f.maxHp * HUNT.regen * dt);
-  h.skillT = Math.max(0, h.skillT - dt);
+  coolDown(h, dt);
   h.atkT = Math.max(0, h.atkT - dt);
-
-  // ---- the farmer's plain blow, struck by itself at what is in reach (none on the wing, none when down)
-  if (!down && !me.flying && h.atkT <= 0) {
-    const near = nearestMob(h, me, Math.max(f.reach, f.shot));
-    if (near) {
-      const ang = Math.atan2(near.y - 6 - (me.y - 8), near.x - me.x);
-      if (dist(near, me) - near.r <= f.reach) {
-        h.atkT = f.every;
-        h.blow = { at: h.t, ang };
-        strike(h, f, near, f.atk, rng, ev);
-        if (f.cleave > 0) for (const o of h.mobs) if (o !== near && o.mode !== "dead" && dist(o, near) < f.cleave + o.r) strike(h, f, o, f.atk * 0.6, rng, ev);
-      } else {
-        h.atkT = f.every * f.pace;
-        h.blow = { at: h.t, ang };
-        shoot(h, { x: me.x, y: me.y - 8 }, { x: near.x, y: near.y - 6 }, { kind: WEAPON_SHOT[f.weapon], mine: true, life: f.shot / f.speed + 0.1, r: 5, dmg: f.atk * f.share, pierce: f.pierces, burst: 0, back: 0 }, f.speed);
-        ev.push({ kind: "shot", weapon: true });
-      }
-    }
-  }
 
   // ---- the monsters
   const add = (m: Mob, kind: MonsterId) => {
@@ -385,6 +422,8 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
     const dMe = dist(m, me);
     if (dMe > AWAKE && m.mode !== "home") continue;
     m.touch = Math.max(0, m.touch - dt);
+    // frozen or stunned: still, and no bite
+    if (h.t < m.frozen) continue;
     const def = MONSTERS[m.kind];
     const flier = flies(m.kind);
     const go = (tx: number, ty: number, speed: number) => {
@@ -392,7 +431,7 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
       const dy = ty - m.y;
       const len = Math.hypot(dx, dy);
       if (len < 1) return;
-      const step = Math.min(len, speed * dt);
+      const step = Math.min(len, speed * (h.t < m.slow ? 0.45 : 1) * dt);
       const next = moveFeet(m.x, m.y, (dx / len) * step, (dy / len) * step, flier ? [] : walls, size);
       if (Math.abs(next.x - m.x) > 0.01 || Math.abs(next.y - m.y) > 0.01) m.moving = true;
       if (Math.abs(dx) > 0.5) m.face = dx > 0 ? 1 : -1;
@@ -503,9 +542,55 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
   // the little ones felled are dropped from the list after a while
   h.mobs = h.mobs.filter((m) => !(m.add && m.mode === "dead" && h.t - m.deadAt > 2));
 
+  // ---- the skills' ground: each strikes when its wait is up
+  for (const z of h.zones) {
+    if (h.t < z.at || z.n <= 0) continue;
+    z.n--;
+    z.at += z.every;
+    const last = z.n === 0;
+    if (z.kind === "meteor" || z.kind === "sword" || z.kind === "bolt") h.marks.push({ kind: z.kind === "meteor" ? "boom" : z.kind === "bolt" ? "bolt" : "spike", x: z.x, y: z.y, ang: 0, r: z.r, at: h.t });
+    else if (z.kind === "spike") h.marks.push({ kind: "spike", x: z.x, y: z.y, ang: 0, r: z.r, at: h.t });
+    else if (z.kind === "chop") h.marks.push({ kind: "chop", x: z.x, y: z.y, ang: z.ang ?? 0, r: z.len ?? 0, at: h.t });
+    for (const m of h.mobs) {
+      if (m.mode === "dead") continue;
+      let inside: boolean;
+      if (z.len) {
+        const px = m.x - z.x;
+        const py = m.y - z.y;
+        const along = px * Math.cos(z.ang ?? 0) + py * Math.sin(z.ang ?? 0);
+        const across = Math.abs(-px * Math.sin(z.ang ?? 0) + py * Math.cos(z.ang ?? 0));
+        inside = along > -6 && along < z.len + m.r && across < z.r + m.r;
+      } else inside = Math.hypot(m.x - z.x, (m.y - z.y) * 1.3) < z.r + m.r;
+      if (!inside) continue;
+      strike(h, f, m, z.dmg, rng, ev);
+      if (z.slow) m.slow = Math.max(m.slow, h.t + z.slow);
+      if (z.freeze && (last || z.kind !== "frost")) m.frozen = Math.max(m.frozen, h.t + z.freeze);
+    }
+  }
+  h.zones = h.zones.filter((z) => z.n > 0);
+
   // ---- the shots
   for (const s of h.shots) {
     s.life -= dt;
+    if (s.mine && s.seek) {
+      // the flying swords: turned toward the nearest monster
+      const near = nearestMob(h, s, 160);
+      if (near) {
+        const sp = Math.hypot(s.vx, s.vy);
+        const want = Math.atan2(near.y - 6 - s.y, near.x - s.x);
+        const now = Math.atan2(s.vy, s.vx);
+        let d = want - now;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        const a = now + Math.max(-s.seek * dt, Math.min(s.seek * dt, d));
+        s.vx = Math.cos(a) * sp;
+        s.vy = Math.sin(a) * sp;
+      }
+    }
+    if (s.again && (s.tick = (s.tick ?? 0) + dt) >= s.again) {
+      s.tick = 0;
+      s.hit = [];
+    }
     if (s.back > 0 && (s.back -= dt) <= 0) {
       s.vx = -s.vx;
       s.vy = -s.vy;
@@ -521,7 +606,8 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
           s.life = 0;
           break;
         }
-        strike(h, f, m, s.dmg, rng, ev);
+        strike(h, f, m, s.dmg, rng, ev, s.kind === "arrow" || s.kind === "orb" ? HUNT_RAGE.blow : 1);
+        if (s.freeze) m.frozen = Math.max(m.frozen, h.t + s.freeze);
         if (!s.pierce) {
           s.life = 0;
           break;
@@ -530,6 +616,11 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
       if (s.burst && s.life <= 0) {
         h.marks.push({ kind: "burst", x: s.x, y: s.y, ang: 0, r: s.burst, at: h.t });
         for (const m of h.mobs) if (m.mode !== "dead" && Math.hypot(m.x - s.x, m.y - 6 - s.y) < s.burst + m.r) strike(h, f, m, s.dmg, rng, ev);
+      }
+      if (s.blast && s.life <= 0) {
+        h.marks.push({ kind: "burst", x: s.x, y: s.y, ang: 0, r: s.blast, at: h.t });
+        for (const m of h.mobs) if (m.mode !== "dead" && Math.hypot(m.x - s.x, m.y - 6 - s.y) < s.blast + m.r) strike(h, f, m, s.dmg * 0.8, rng, ev);
+        s.blast = 0;
       }
     } else if (!me.flying && !down && Math.hypot(me.x - s.x, me.y - 8 - s.y) < 6 + s.r) {
       s.life = 0;
@@ -540,10 +631,11 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
 
   // ---- what lies about: drawn in when near, picked up on touch
   for (const d of h.drops) {
-    if (h.t - d.born < 0.35 || down) continue;
+    if (h.t - d.born < 0.6 || down) continue;
     const dd = dist(d, me);
     if (dd < HUNT.magnet) {
-      const pull = Math.min(dd, 140 * dt);
+      // drawn in faster the nearer it comes, as if pulled
+      const pull = Math.min(dd, (100 + 170 * (1 - dd / HUNT.magnet)) * dt);
       d.x += ((me.x - d.x) / (dd || 1)) * pull;
       d.y += ((me.y - d.y) / (dd || 1)) * pull;
     }
@@ -556,48 +648,218 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
   return ev;
 }
 
-/** whether the skill can be used: off its wait, with the mana for it */
-export const skillReady = (h: Hunt, f: Fighter) => h.skillT <= 0 && h.mp >= skillById(f.skill).mp && h.hp > 0;
+/** the monster the farmer means: the nearest within so far and round the way they face, else (for a blow) the nearest in reach */
+function aimAt(h: Hunt, me: Me, within: number, cone: number, anyWithin: number): Mob | null {
+  const face = Math.atan2(me.dir.y, me.dir.x);
+  let best: Mob | null = null;
+  let bd = Infinity;
+  for (const m of h.mobs) {
+    if (m.mode === "dead") continue;
+    const d = dist(m, me) - m.r;
+    if (d > within) continue;
+    let off = Math.abs(Math.atan2(m.y - me.y, m.x - me.x) - face);
+    if (off > Math.PI) off = Math.PI * 2 - off;
+    // round the way they face counts first; one off to the side only when close
+    const score = off <= cone ? d : d <= anyWithin ? d + 1000 : Infinity;
+    if (score < bd) [best, bd] = [m, score];
+  }
+  return best;
+}
+
+/** whether a blow can be struck now */
+export const attackReady = (h: Hunt) => h.atkT <= 0 && h.hp > 0;
 
 /**
- * The weapon's skill, aimed at the nearest monster (or the way the farmer faces): the sword's wave, the axe thrown
- * out and back, the spear's long thrust, the bow's five arrows, the staff's fireball.
+ * The farmer's plain blow, on the key or the button: up close, a blow before them at their reach that also catches
+ * those round the one struck (the axe more); from afar, a shot. Aimed at the monster round the way they face, else
+ * straight on. Nothing on the wing, nothing when down or before the last blow is done.
  */
-export function useSkill(h: Hunt, f: Fighter, me: Me, rng: () => number = Math.random): HuntEvent[] {
+export function attack(h: Hunt, f: Fighter, me: Me, rng: () => number = Math.random): HuntEvent[] {
   const ev: HuntEvent[] = [];
-  if (!skillReady(h, f) || me.flying) return ev;
-  const sk = skillById(f.skill);
-  h.mp -= sk.mp;
-  h.skillT = sk.cd;
-  h.fightAt = h.t;
-  const target = nearestMob(h, me, 220);
+  if (!attackReady(h) || me.flying) return ev;
   const from = { x: me.x, y: me.y - 8 };
-  const aim = target ? { x: target.x, y: target.y - 6 } : { x: me.x + me.dir.x * 100, y: me.y - 8 + me.dir.y * 100 };
-  const ang = Math.atan2(aim.y - from.y, aim.x - from.x);
+  if (f.ranged) {
+    const target = aimAt(h, me, f.shot, AIM.ranged, f.shot * 0.5);
+    const aim = target ? { x: target.x, y: target.y - 6 } : { x: from.x + me.dir.x * 100, y: from.y + me.dir.y * 100 };
+    h.atkT = f.every * f.pace;
+    h.blow = { at: h.t, ang: Math.atan2(aim.y - from.y, aim.x - from.x) };
+    shoot(h, from, aim, { kind: WEAPON_SHOT[f.weapon], mine: true, life: f.shot / f.speed + 0.1, r: 5, dmg: f.atk * f.share, pierce: f.pierces, burst: 0, back: 0 }, f.speed);
+    ev.push({ kind: "shot", weapon: true });
+    return ev;
+  }
+  h.atkT = f.every;
+  const target = aimAt(h, me, f.reach, AIM.melee, f.reach);
+  const ang = target ? Math.atan2(target.y - 6 - from.y, target.x - from.x) : Math.atan2(me.dir.y, me.dir.x);
   h.blow = { at: h.t, ang };
-  const base = { mine: true, burst: 0, back: 0 } as const;
-  if (f.skill === "slashwave") shoot(h, from, aim, { ...base, kind: "wave", life: ART.wave.life, r: ART.wave.r, dmg: ART.wave.dmg * f.skillDmg, pierce: true }, ART.wave.speed);
-  else if (f.skill === "axethrow") shoot(h, from, aim, { ...base, kind: "axe", life: ART.axe.out * 2, r: ART.axe.r, dmg: ART.axe.dmg * f.skillDmg, pierce: true, back: ART.axe.out }, ART.axe.speed);
-  else if (f.skill === "multishot")
-    for (let k = 0; k < ART.multi.n; k++) {
-      const a = ang + (k - (ART.multi.n - 1) / 2) * (ART.multi.fan / 2);
-      shoot(h, from, { x: from.x + Math.cos(a) * 10, y: from.y + Math.sin(a) * 10 }, { ...base, kind: "arrow", life: ART.multi.life, r: 4, dmg: ART.multi.dmg * f.skillDmg, pierce: false }, ART.multi.speed);
-    }
-  else if (f.skill === "fireball") shoot(h, from, aim, { ...base, kind: "fire", life: 1, r: 6, dmg: ART.fireball.dmg * f.skillDmg, pierce: false, burst: 28 }, 200);
+  if (!target) return ev;
+  strike(h, f, target, f.atk, rng, ev, HUNT_RAGE.blow);
+  if (f.cleave > 0)
+    for (const o of h.mobs) if (o !== target && o.mode !== "dead" && dist(o, target) < f.cleave + o.r && dist(o, me) - o.r < f.reach + f.cleave) strike(h, f, o, f.atk * 0.6, rng, ev, 1);
+  return ev;
+}
+
+/** a weapon tier in the shop: its price and the hunter level it asks */
+export const shopPrice = (base: number, tier: Tier) => base * WEAPON_SHOP.times[tier - 1];
+export const shopLevel = (tier: Tier) => WEAPON_SHOP.level[tier - 1];
+
+/** the hunter level each of the four skills opens at (the last, the finisher, also wants a full rage) */
+export const SKILL_LEVEL = [1, 2, 4, 6] as const;
+/** the rage a blow that lands brings */
+const HUNT_RAGE = { blow: 5 } as const;
+
+/** whether a skill slot is open to this hunter */
+export const skillOpen = (f: Fighter, slot: number) => f.hunter >= SKILL_LEVEL[slot];
+/** whether the skill in a slot can be used now: open, off its wait, with the mana (or, the finisher, the rage) */
+export function skillReady(h: Hunt, f: Fighter, slot: number) {
+  const id = f.skills[slot];
+  if (!id || h.hp <= 0 || !skillOpen(f, slot)) return false;
+  if (slot === 3) return h.rage >= 100;
+  return (h.cds[id] ?? 0) <= 0 && h.mp >= skillById(id).mp;
+}
+/** how much of a skill's wait is left, 0 to 1 */
+export function skillWait(h: Hunt, f: Fighter, slot: number) {
+  const id = f.skills[slot];
+  if (slot === 3) return 1 - h.rage / 100;
+  const cd = skillById(id).cd || 1;
+  return Math.max(0, Math.min(1, (h.cds[id] ?? 0) / cd));
+}
+/** the waits run down (called each frame by stepHunt) */
+function coolDown(h: Hunt, dt: number) {
+  for (const k of Object.keys(h.cds) as SkillId[]) h.cds[k] = Math.max(0, (h.cds[k] ?? 0) - dt);
+}
+
+/** the standing monsters nearest a point, nearest first, at most n, within so far */
+function nearestN(h: Hunt, p: { x: number; y: number }, within: number, n: number): Mob[] {
+  return h.mobs
+    .filter((m) => m.mode !== "dead" && dist(m, p) < within)
+    .sort((a, b) => dist(a, p) - dist(b, p))
+    .slice(0, n);
+}
+
+/**
+ * A skill used: aimed at the monster the farmer means (round the way they face) or straight on. The sword's wave,
+ * whirlwind and flying swords; the axe thrown, the earth spikes and the fire axes; the spear's thrust, charge and
+ * dragon; the bow's fan of arrows, rain of arrows and ice arrow; the staff's fireball, blizzard and meteor; and each
+ * weapon's finisher on a full rage.
+ */
+export function fireSkill(h: Hunt, f: Fighter, me: Me, slot = 0, rng: () => number = Math.random): HuntEvent[] {
+  const ev: HuntEvent[] = [];
+  if (!skillReady(h, f, slot) || me.flying) return ev;
+  const id = f.skills[slot];
+  const sk = skillById(id);
+  const power = f.skillDmg[slot];
+  if (slot === 3) h.rage = 0;
   else {
-    // the thrust: everything along a line before the farmer
-    const len = ART.thrust.len;
-    h.marks.push({ kind: "thrust", x: from.x, y: from.y, ang, r: len, at: h.t });
+    h.mp -= sk.mp;
+    h.cds[id] = sk.cd;
+  }
+  h.fightAt = h.t;
+  const from = { x: me.x, y: me.y - 8 };
+  const target = aimAt(h, me, 230, 0.9, 120);
+  const aim = target ? { x: target.x, y: target.y - 6 } : { x: from.x + me.dir.x * 100, y: from.y + me.dir.y * 100 };
+  const ang = Math.atan2(aim.y - from.y, aim.x - from.x);
+  /** a spot on the ground the skill falls on: the monster meant, else straight on */
+  const spot = target ? { x: target.x, y: target.y } : { x: me.x + me.dir.x * 90, y: me.y + me.dir.y * 90 };
+  h.blow = { at: h.t, ang };
+  const base = { mine: true, burst: 0, back: 0, born: h.t } as const;
+  const fan = (n: number, spread: number, s: Omit<Shot, "x" | "y" | "vx" | "vy" | "hit">, speed: number) => {
+    for (let k = 0; k < n; k++) {
+      const a = ang + (k - (n - 1) / 2) * spread;
+      shoot(h, from, { x: from.x + Math.cos(a) * 10, y: from.y + Math.sin(a) * 10 }, s, speed);
+    }
+  };
+  const zone = (z: Omit<Zone, "from">) => h.zones.push({ ...z, from: h.t });
+  const lineHit = (len: number, r: number, dmg: number) => {
     for (const m of h.mobs) {
       if (m.mode === "dead") continue;
       const px = m.x - from.x;
       const py = m.y - 6 - from.y;
       const along = px * Math.cos(ang) + py * Math.sin(ang);
       const across = Math.abs(-px * Math.sin(ang) + py * Math.cos(ang));
-      if (along > -4 && along < len + m.r && across < ART.thrust.r + m.r) strike(h, f, m, ART.thrust.dmg * f.skillDmg, rng, ev);
+      if (along > -4 && along < len + m.r && across < r + m.r) strike(h, f, m, dmg, rng, ev);
     }
+  };
+  switch (id) {
+    // ---- the sword
+    case "slashwave":
+      shoot(h, from, aim, { ...base, kind: "wave", life: ART.wave.life, r: ART.wave.r, dmg: ART.wave.dmg * power, pierce: true }, ART.wave.speed);
+      break;
+    case "whirlwind":
+      shoot(h, from, aim, { ...base, kind: "tornado", life: ART.tornado.life, r: ART.tornado.r, dmg: ART.tornado.dmg * power, pierce: true, again: ART.tornado.every * 2 }, ART.tornado.speed);
+      break;
+    case "flyswords":
+      fan(ART.fly.n + f.tier - 1, 0.5, { ...base, kind: "sword", life: ART.fly.life, r: ART.fly.r, dmg: ART.fly.dmg * power * 0.6, pierce: false, seek: ART.fly.turn }, ART.fly.speed);
+      break;
+    case "swordrain":
+      nearestN(h, me, 230, ART.swords.max).forEach((m, k) => zone({ kind: "sword", x: m.x, y: m.y, r: ART.swords.r, at: h.t + ART.swords.wait + k * ART.swords.gap, every: 1, n: 1, dmg: ART.swords.dmg * power }));
+      break;
+    // ---- the axe
+    case "axethrow":
+      shoot(h, from, aim, { ...base, kind: "axe", life: ART.axe.out * 2, r: ART.axe.r, dmg: ART.axe.dmg * power, pierce: true, back: ART.axe.out }, ART.axe.speed);
+      break;
+    case "quake":
+      for (let k = 0; k < ART.spikes.n; k++) {
+        const d = ART.spikes.from + k * ART.spikes.step;
+        zone({ kind: "spike", x: me.x + Math.cos(ang) * d, y: me.y + Math.sin(ang) * d, r: ART.spikes.r, at: h.t + ART.spikes.wait + k * ART.spikes.gap, every: 1, n: 1, dmg: ART.spikes.dmg * power, freeze: ART.spikes.stun });
+      }
+      break;
+    case "fireaxes":
+      fan(ART.fireaxe.n, ART.fireaxe.fan, { ...base, kind: "fireaxe", life: ART.fireaxe.life, r: ART.fireaxe.r, dmg: ART.fireaxe.dmg * power, pierce: true, blast: ART.fireaxe.blast }, ART.fireaxe.speed);
+      break;
+    case "titanchop":
+      zone({ kind: "chop", x: me.x, y: me.y, r: ART.chop.r, ang, len: ART.chop.len, at: h.t + ART.chop.wait, every: 1, n: 1, dmg: ART.chop.dmg * power, freeze: ART.chop.stun });
+      break;
+    // ---- the spear
+    case "thrust":
+      h.marks.push({ kind: "thrust", x: from.x, y: from.y, ang, r: ART.thrust.len, at: h.t });
+      lineHit(ART.thrust.len, ART.thrust.r, ART.thrust.dmg * power);
+      break;
+    case "charge": {
+      const len = 110;
+      h.marks.push({ kind: "dash", x: me.x, y: me.y, ang, r: len, at: h.t });
+      lineHit(len, ART.charge.reach + 4, ART.charge.dmg * power);
+      ev.push({ kind: "dash", dx: Math.cos(ang) * len, dy: Math.sin(ang) * len });
+      break;
+    }
+    case "dragon":
+      shoot(h, from, aim, { ...base, kind: "dragon", life: 1.5, r: 12, dmg: 34 * power, pierce: true, again: 0.4 }, 170);
+      break;
+    case "dragonfury":
+      for (let k = 0; k < ART.fury.dragons; k++) {
+        const a = ang + (k / ART.fury.dragons) * Math.PI * 2;
+        shoot(h, from, { x: from.x + Math.cos(a) * 10, y: from.y + Math.sin(a) * 10 }, { ...base, kind: "dragon", life: 1.6, r: 12, dmg: 40 * power, pierce: true, again: 0.4 }, 170);
+      }
+      break;
+    // ---- the bow
+    case "multishot":
+      fan(ART.multi.n, ART.multi.fan / 2, { ...base, kind: "arrow", life: ART.multi.life, r: 4, dmg: ART.multi.dmg * power, pierce: false }, ART.multi.speed);
+      break;
+    case "arrowrain":
+      zone({ kind: "rain", x: spot.x, y: spot.y, r: ART.rain.r, at: h.t + ART.rain.wait, every: ART.rain.every, n: 7, dmg: ART.rain.dmg * power });
+      break;
+    case "icearrow":
+      shoot(h, from, aim, { ...base, kind: "ice", life: ART.ice.life, r: 5, dmg: ART.ice.dmg * power, pierce: true, freeze: ART.ice.freeze }, ART.ice.speed);
+      break;
+    case "phoenix":
+      shoot(h, from, aim, { ...base, kind: "phoenix", life: ART.phoenix.life, r: ART.phoenix.r, dmg: ART.phoenix.dmg * power, pierce: true }, ART.phoenix.speed);
+      break;
+    // ---- the staff
+    case "fireball":
+      shoot(h, from, aim, { ...base, kind: "fire", life: 1, r: 6, dmg: ART.fireball.dmg * power, pierce: false, burst: 28 }, 200);
+      break;
+    case "frost":
+      zone({ kind: "frost", x: spot.x, y: spot.y, r: ART.blizzard.r, at: h.t + ART.blizzard.wait, every: ART.blizzard.every, n: ART.blizzard.falls, dmg: ART.blizzard.dmg * power, slow: 1, freeze: ART.blizzard.freeze });
+      break;
+    case "meteor":
+      zone({ kind: "meteor", x: spot.x, y: spot.y, r: ART.meteor.r, at: h.t + ART.meteor.wait, every: 1, n: 1, dmg: ART.meteor.dmg * power });
+      break;
+    case "storm":
+      nearestN(h, me, 240, ART.storm.max).forEach((m, k) => zone({ kind: "bolt", x: m.x, y: m.y, r: 14, at: h.t + 0.2 + k * 0.1, every: 1, n: 1, dmg: ART.storm.dmg * power }));
+      break;
+    default:
+      break;
   }
-  ev.push({ kind: "shot", weapon: false });
+  ev.push({ kind: "shot", weapon: false }, { kind: "skill", id });
   return ev;
 }
 
@@ -619,6 +881,7 @@ export function revive(h: Hunt, f: Fighter) {
   h.hp = f.maxHp;
   h.mp = f.maxMp;
   h.shots = [];
+  h.zones = [];
   h.hurtAt = -99;
   for (const m of h.mobs) {
     if (m.mode === "dead") continue;

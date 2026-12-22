@@ -24,7 +24,7 @@ export interface RegionArt {
 
 const PROP_SHADOW: Partial<Record<PropKind, number>> = { oak: 34, cabin: 52, palm: 12, palm2: 12, boulder: 20, barnacles: 18, log: 26, driftwood: 22, rowboat: 30, campfire: 0, umbrella: 0, sandcastle: 18, crate: 14, mushstump: 16, fern: 0, tent: 0, rack: 30, anvil: 18, dummy: 10, armorstand: 10, potionstall: 26, banner: 8, barrels: 22 };
 /** a land's own thing as drawn: its picture at half size, standing on its bottom row */
-function propArt(kind: PropKind, sheet: SheetArt): Scenic | null {
+export function propArt(kind: PropKind, sheet: SheetArt): Scenic | null {
   const img = sheet.regions.things[kind];
   if (!img) return null;
   const w = img.width / 2;

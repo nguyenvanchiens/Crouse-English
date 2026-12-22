@@ -377,7 +377,7 @@ export function drawFireAxe(ctx: CanvasRenderingContext2D, sh: Shot, t: number, 
  * A weapon's own shot at a monster out of its reach: the sword's little wave of light, the axe itself spinning, the
  * spear itself thrown, the staff's orb of light (each in its tier's colour). The bow's arrow is drawn elsewhere.
  */
-export function drawBasicShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number, rgb: readonly [number, number, number], pic: HTMLImageElement | null, spark: Spark) {
+export function drawBasicShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number, rgb: readonly [number, number, number], pic: CanvasImageSource | null, spark: Spark) {
   const ang = Math.atan2(sh.vy, sh.vx);
   const color = `rgb(${rgb.join(",")})`;
   if (sh.style === "sword") {
@@ -394,6 +394,8 @@ export function drawBasicShot(ctx: CanvasRenderingContext2D, sh: Shot, t: number
     ctx.save();
     ctx.translate(sh.x, sh.y);
     ctx.rotate(spear ? ang + Math.PI / 4 : t / 30);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     // the spear flies point first, its tip on the shot; the axe turns about its middle
     if (spear) ctx.drawImage(pic, -size * 0.9, -size * 0.1, size, size);
     else ctx.drawImage(pic, -size / 2, -size / 2, size, size);
