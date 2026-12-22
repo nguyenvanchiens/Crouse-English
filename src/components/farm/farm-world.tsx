@@ -29,6 +29,7 @@ import {
   BASKET,
   BASKETS,
   BOARD,
+  MAILBOX,
   ORCHARD_TREES,
   DECOR_SPOTS,
   FARM_H,
@@ -107,6 +108,7 @@ import {
   drawBarn,
   drawBarnRoom,
   drawBoard,
+  drawMailbox,
   drawBubble,
   drawCloudShadows,
   drawCottage,
@@ -594,7 +596,10 @@ export function FarmWorld({
   asks = NO_ASKS,
   petShow = null,
   onPet,
+  mail = false,
 }: {
+  /** a letter waits in the mailbox today: its flag up */
+  mail?: boolean;
   /** the walking pet showing a trick (a move), or puzzled by a wrong command (no move), since a moment of performance.now */
   petShow?: PetShow | null;
   /** the walking pet tapped */
@@ -785,9 +790,9 @@ export function FarmWorld({
   };
 
   // what the drawing loop reads each frame, without restarting it
-  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow });
+  const live = useRef({ farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow, mail });
   useEffect(() => {
-    live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow };
+    live.current = { farm, now, use, onNear, hint, fishing, onFishStop, village, asks, petShow, mail };
   });
   /** the walking pet: where it is, which way it faces, and the farmer's steps it is following */
   const petRef = useRef({
@@ -1835,6 +1840,7 @@ export function FarmWorld({
             ctx.drawImage(sheet.board, at.x, at.y, at.w, at.h);
           },
         },
+        { y: MAILBOX.y + MAILBOX.h, draw: () => drawMailbox(ctx, MAILBOX.x, MAILBOX.y + MAILBOX.h, live.current.mail, t) },
       ];
       if (f.track)
         items.push({

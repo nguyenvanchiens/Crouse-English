@@ -13,13 +13,15 @@ export interface Hint {
   say: string;
 }
 
-export function nextStep(f: FarmState, now: number, coins: number): Hint | null {
+/** `mail`: a letter waits unopened in the mailbox today */
+export function nextStep(f: FarmState, now: number, coins: number, mail = false): Hint | null {
   const ripe = f.plots.findIndex((p) => plotStage(p, now) === "ready");
   if (ripe >= 0) return { target: { kind: "plot", i: ripe }, say: "Crops ready: harvest · thu hoạch" };
   const product = f.pens.findIndex((p) => penStage(p, now) === "ready");
   if (product >= 0) return { target: { kind: "pen", i: product }, say: f.pens[product].water ? "Fish grown: pull the net · kéo lưới" : "Animal goods ready: collect · thu" };
   const ready = f.slots.findIndex((_, i) => canDeliver(f, i));
   if (ready >= 0) return { target: { kind: "npc", i: ready }, say: `Order ready: talk to ${orderText(f.slots[ready].order!).from} · giao hàng` };
+  if (mail) return { target: { kind: "mail", i: 0 }, say: "📬 A letter came: open the mailbox · đọc thư" };
   const hungry = f.pens.findIndex((_, i) => canFeed(f, i, now));
   if (hungry >= 0) return { target: { kind: "pen", i: hungry }, say: f.pens[hungry].water ? "Fish hungry: feed them · cho ăn" : "Animals hungry: feed them · cho ăn" };
   const dry = f.plots.findIndex((_, i) => canWater(f, i, now));

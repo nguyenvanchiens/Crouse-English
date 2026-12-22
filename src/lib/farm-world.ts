@@ -28,7 +28,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -51,6 +51,8 @@ export const POND = { x0: FX + 268, y0: FY + 262, w: 52, h: 34, gap: 6, rows: 2 
 
 export const HOME: Rect = box({ x: 12, y: 8, w: 66, h: 62 });
 export const BOARD: Rect = box({ x: 100, y: 34, w: 34, h: 34 });
+/** the mailbox, by the road on the farmhouse's west side, out of the garden's ground and the customers' way: what is reached (it stands on its bottom) */
+export const MAILBOX: Rect = box({ x: -17, y: 50, w: 12, h: 20 });
 export const BARN: Rect = box({ x: 150, y: 6, w: 66, h: 64 });
 export const SHOP: Rect = box({ x: 234, y: 18, w: 62, h: 52 });
 
@@ -334,6 +336,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     { kind: "home", i: 0, rect: HOME, spot: front(HOME) },
     { kind: "gate", i: 0, rect: { x: GATE.x - 11, y: GATE.y - 22, w: 22, h: 23 }, hit: { x: GATE_FOOT.x - 32, y: GATE_FOOT.y - 56, w: 64, h: 56 }, focus: { x: GATE_FOOT.x - 32, y: GATE_FOOT.y - 56, w: 64, h: 56 }, spot: GATE_SPOT },
     { kind: "board", i: 0, rect: BOARD, spot: front(BOARD) },
+    { kind: "mail", i: 0, rect: MAILBOX, spot: front(MAILBOX) },
     { kind: "barn", i: 0, rect: BARN, spot: front(BARN) },
     { kind: "shop", i: 0, rect: SHOP, spot: front(SHOP) },
     { kind: "track", i: 0, rect: TRACK, spot: TRACK_SPOT },

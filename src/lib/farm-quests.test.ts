@@ -120,6 +120,9 @@ describe("the next step", () => {
     const f = emptyFarm();
     expect(nextStep(f, now, 5)).toMatchObject({ target: { kind: "plot", i: 0 } });
     expect(nextStep(f, now, 0)).toBeNull();
+    // a letter in the mailbox comes before sowing, after what pays now
+    expect(nextStep(f, now, 5, true)).toMatchObject({ target: { kind: "mail", i: 0 } });
+    expect(nextStep(f, now, 0, true)).toMatchObject({ target: { kind: "mail", i: 0 } });
     const sown = plant(f, 2, "wheat", now);
     expect(nextStep(sown, now + 1, 0)).toMatchObject({ target: { kind: "plot", i: 2 }, say: expect.stringContaining("Water") });
     expect(nextStep(sown, now + 3 * MIN, 0)).toMatchObject({ target: { kind: "plot", i: 2 }, say: expect.stringContaining("harvest") });

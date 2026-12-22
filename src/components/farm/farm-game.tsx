@@ -126,6 +126,9 @@ import { displayStreak, farmCapOf, goalMet, raceCapOf, todayKey, woodCapOf } fro
 import { RACE } from "@/content/race";
 import { CASINO_GAMES } from "@/content/casino";
 import { progress, useProgress } from "@/lib/progress";
+import { MailLetter, useMail } from "./farm-mail";
+import { answerMail, mailOn, mailWaiting, openMail } from "@/lib/farm-mail";
+import { MAIL } from "@/content/mail";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
@@ -158,6 +161,7 @@ type Dialog =
   | { kind: "shop" }
   | { kind: "look" }
   | { kind: "orders" }
+  | { kind: "mail" }
   | { kind: "talk" }
   | { kind: "notebook" }
   | { kind: "quests" }
@@ -221,6 +225,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
   const { state, ready } = useProgress();
   const now = useNow();
   const [dialog, setDialog] = useState<Dialog>(null);
+  /** the mailbox by the farmhouse: one letter a day */
+  const [mail, setMail] = useMail();
   const [questTab, setQuestTab] = useState<"quests" | "stats">("quests");
   /** the office's tasks with a wrong reply tried today: they pay the lower rate */
   const [officeMissed, setOfficeMissed] = useState<{ day: string; ids: string[] }>({ day: "", ids: [] });
@@ -1149,6 +1155,29 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     toast(freeze ? `${r.m.emoji} ${r.m.en}: +1 🧊 thẻ giữ chuỗi` : `${r.m.emoji} ${r.m.en}: +${r.m.reward.coins} xu`);
   };
 
+  /** the day's letter opened: its gift paid the first time */
+  const openLetter = () => {
+    const day = todayKey();
+    const next = openMail(mail, day);
+    if (next !== mail) setMail(next);
+    if (!mailOn(mail, day).opened) {
+      progress.farmPrize(`mail:${day}`, MAIL.gift, "Mailbox letter");
+      play("coin");
+    }
+    setDialog({ kind: "mail" });
+  };
+  /** the letter's question answered: a right first answer pays a little more */
+  const answerLetter = (pick: number) => {
+    const day = todayKey();
+    const next = answerMail(mail, day, pick);
+    if (next === mail || next.answered === null) return;
+    setMail(next);
+    if (next.answered) {
+      progress.farmPrize(`mail:${day}:a`, MAIL.answer, "Mailbox question");
+      play("right");
+    } else play("wrong");
+  };
+
   /** what using a thing on the map does */
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
@@ -1156,6 +1185,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "shop") openStall();
     else if (t.kind === "home") setDialog({ kind: "look" });
     else if (t.kind === "board") setDialog({ kind: "orders" });
+    else if (t.kind === "mail") openLetter();
     else if (t.kind === "npc") startTalk(t.i);
     else if (t.kind === "villager") openVillager(t.i);
     else if (t.kind === "house") {
@@ -1228,6 +1258,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         ? { title: `${product.emoji} ${product.en} · ${product.vi}: grown!`, action: "Pull the net · Kéo lưới" }
         : { title: `${product.emoji} ${product.en} · ${product.vi}: ready!`, action: "Collect · Thu" };
     }
+    if (t.kind === "mail") return mailWaiting(mail, today) ? { title: "📬 Mailbox · Hộp thư: a new letter!", action: "Open · Mở thư" } : { title: "📭 Mailbox · Hộp thư: read today", action: "Read again · Đọc lại" };
     if (t.kind === "board") return { title: `📋 Order board · Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} waiting`, action: "Orders · Xem đơn" };
     if (t.kind === "barn") return { title: "🏚️ Barn · Nhà kho", action: "Go in · Vào kho" };
     if (t.kind === "door") return { title: "🚪 Door · Cửa ra", action: "Go out · Ra ngoài" };
@@ -1357,7 +1388,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     </ul>
   );
 
-  const hint = nextStep(farm, now, coins);
+  const hint = nextStep(farm, now, coins, mailWaiting(mail, today));
   const house = nextHouse(farm, "street");
   const grove = nextHouse(farm, "orchard");
   const shed = nextHouse(farm, "garden");
@@ -1446,6 +1477,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                   coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} prize={(key, n, reason) => progress.farmPrize(key, n, reason)} onLeave={leaveWood} />
               ) : (
               <FarmWorld
+                mail={mailWaiting(mail, today)}
                 back={back}
                 petShow={petShow}
                 onPet={() => farm.petOut >= 0 && playPet(farm.petOut)}
@@ -1502,6 +1534,13 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           {mode === "grid" && (
             <>
             {hud}
+            <button type="button" onClick={openLetter} className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 border-ink bg-card px-4 py-2 text-left font-semibold shadow-[0_3px_0_0_var(--color-ink)]">
+              <span aria-hidden className="text-2xl">{mailWaiting(mail, today) ? "📬" : "📭"}</span>
+              <span className="flex-1">
+                <span lang="en">Mailbox</span> · Hộp thư{" "}
+                <span className="text-sm text-ink-soft">{mailWaiting(mail, today) ? <>: <span lang="en">a new letter!</span> (+{MAIL.gift} xu)</> : ": đã đọc hôm nay"}</span>
+              </span>
+            </button>
             {farm.decor.length > 0 && (
               <ul className="flex flex-wrap gap-2" aria-label="Đồ trang trí">
                 {farm.decor.map((id) => {
@@ -1990,6 +2029,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       </Modal>
 
       {/* the order board, read where it stands */}
+      <Modal open={dialog?.kind === "mail"} onClose={() => setDialog(null)} title="📬 Mailbox · Hộp thư">
+        <MailLetter key={mailOn(mail, today).day} mail={mailOn(mail, today)} onAnswer={answerLetter} />
+      </Modal>
       <Modal open={dialog?.kind === "orders"} onClose={() => setDialog(null)} title="📋 Order board · Bảng đơn hàng">
         <p className="text-sm text-ink-soft">Đọc đơn bằng tiếng Anh, gom đủ hàng rồi giao. Bỏ đơn thì {ORDER_WAIT_MINUTES} phút sau có đơn mới.</p>
         {orderList()}

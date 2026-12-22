@@ -1867,3 +1867,53 @@ export function drawWoodpile(ctx: CanvasRenderingContext2D, r: { x: number; y: n
   drawShadow(ctx, r.x + r.w / 2, r.y + r.h - 1, r.w + 2);
   ctx.drawImage(img, r.x - 2, r.y + r.h - 20, 30, 20);
 }
+
+/**
+ * The mailbox by the farmhouse, standing on (x, y): a blue box on a wooden post with its red flag up while a letter
+ * waits (and a white envelope bobbing over it), down once it is read. About 12 by 20 map pixels.
+ */
+export function drawMailbox(ctx: CanvasRenderingContext2D, x: number, y: number, waiting: boolean, t: number) {
+  const px = (c: string, a: number, b: number, w: number, h: number) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(x + a, y + b, w, h);
+  };
+  drawShadow(ctx, x + 6, y, 10);
+  // the post
+  px(INK, 4, -11, 4, 11);
+  px("#a0673a", 5, -11, 2, 11);
+  px("#7a4a28", 6, -11, 1, 11);
+  // the box: an arched top, ink round it
+  px(INK, 0, -19, 12, 9);
+  px(INK, 1, -20, 10, 1);
+  px("#3e7cc9", 1, -19, 10, 8);
+  px("#6aa6ea", 2, -19, 8, 1);
+  px("#6aa6ea", 1, -18, 1, 6);
+  px("#2a5590", 1, -12, 10, 1);
+  // its door at the front, with a little handle
+  px("#2a5590", 2, -17, 3, 5);
+  px("#9cc6f5", 3, -16, 1, 1);
+  // the flag on its side
+  if (waiting) {
+    px(INK, 11, -24, 2, 12);
+    px("#c9302c", 12, -24, 1, 11);
+    px(INK, 12, -25, 6, 5);
+    px("#e8453c", 13, -24, 4, 3);
+    px("#ff7a6e", 13, -24, 4, 1);
+    // an envelope bobbing over it
+    const bob = Math.round(Math.sin(t / 380) * 1.5);
+    const ey = -34 + bob;
+    px(INK, 1, ey - 1, 11, 8);
+    px("#ffffff", 2, ey, 9, 6);
+    px("#d9d4e8", 2, ey + 5, 9, 1);
+    px("#c9302c", 3, ey + 1, 1, 1);
+    px("#c9302c", 9, ey + 1, 1, 1);
+    px("#c9302c", 4, ey + 2, 1, 1);
+    px("#c9302c", 8, ey + 2, 1, 1);
+    px("#c9302c", 5, ey + 3, 3, 1);
+  } else {
+    px(INK, 11, -14, 2, 3);
+    px("#c9302c", 12, -13, 5, 1);
+    px(INK, 12, -14, 6, 3);
+    px("#e8453c", 13, -13, 4, 1);
+  }
+}
