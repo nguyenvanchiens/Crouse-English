@@ -120,7 +120,9 @@ describe("the next step", () => {
   it("points a new farm to sowing, a ripe crop to the harvest, and nothing it cannot pay for", () => {
     const f = emptyFarm();
     expect(nextStep(f, now, 5)).toMatchObject({ target: { kind: "plot", i: 0 } });
-    expect(nextStep(f, now, 0)).toBeNull();
+    // nothing it can pay for: only the day's bottle on the shore, and once it is opened nothing at all
+    expect(nextStep(f, now, 0)).toMatchObject({ target: { kind: "bottle", i: 0 } });
+    expect(nextStep({ ...f, treasure: { day: "2026-06-10", clue: "barn", vi: false, found: false } }, now, 0)).toBeNull();
     // a letter in the mailbox comes before sowing, after what pays now
     expect(nextStep(f, now, 5, true)).toMatchObject({ target: { kind: "mail", i: 0 } });
     expect(nextStep(f, now, 0, true)).toMatchObject({ target: { kind: "mail", i: 0 } });

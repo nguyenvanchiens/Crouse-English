@@ -25,6 +25,8 @@ import {
   liveDebris,
   weedSpots,
   giftSpots,
+  BOTTLE,
+  TREASURE_PLACES,
   BARN,
   BARN_DOOR_OUT,
   BASKET,
@@ -103,6 +105,8 @@ import {
 } from "@/lib/farm-world";
 import { dishesReady } from "@/lib/farm-kitchen";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
+import { bottleWaiting } from "@/lib/farm-treasure";
+import { clueById } from "@/content/treasure";
 import {
   INK,
   debrisLook,
@@ -114,6 +118,8 @@ import {
   drawMailbox,
   drawDishBubble,
   drawGiftBox,
+  drawBottle,
+  drawDugTreasure,
   drawPineLights,
   drawSnow,
   drawBubble,
@@ -1971,6 +1977,12 @@ export function FarmWorld({
         const sway = Math.round(Math.sin(t / 420 + ww.spot) * 0.6);
         const look = kinds?.length ? { img: kinds[seed % kinds.length].img, w: kinds[seed % kinds.length].w, h: kinds[seed % kinds.length].h, ax: kinds[seed % kinds.length].ax, ay: kinds[seed % kinds.length].ay, shadow: 0 } : debrisLook("weed", seed, land, null);
         items.push({ y: at.y, draw: () => putScenic(ctx, look, at.x + sway, at.y) });
+      }
+      // ---- the treasure hunt: the bottle on the shore, and the hole where today's treasure was dug up
+      if (bottleWaiting(f, dayOf(clock))) items.push({ y: BOTTLE.y + 2, draw: () => drawBottle(ctx, BOTTLE.x, BOTTLE.y, t) });
+      if (f.treasure?.found && f.treasure.day === dayOf(clock)) {
+        const dug = TREASURE_PLACES[clueById(f.treasure.clue)?.place ?? ""];
+        if (dug) items.push({ y: dug.y, draw: () => drawDugTreasure(ctx, dug.x, dug.y, t) });
       }
       // ---- the festival's gifts, hopping now and then
       for (const g of giftSpots(f, clock)) {

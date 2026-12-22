@@ -135,6 +135,10 @@ import { recipeById } from "@/content/kitchen";
 import { GiftCard } from "./farm-festival";
 import { answerGift, dayOf, festivalOn, giftWord, giftsOn, giftsOpened, openGift } from "@/lib/farm-festival";
 import { FESTIVAL } from "@/content/festival";
+import { TreasureChip, TreasureMap } from "./farm-treasure";
+import { clueOf, digTreasure, huntOn, openBottle, seeMapVi } from "@/lib/farm-treasure";
+import { clueById } from "@/content/treasure";
+import { placeClear } from "@/lib/farm-world";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
@@ -170,6 +174,7 @@ type Dialog =
   | { kind: "mail" }
   | { kind: "kitchen" }
   | { kind: "gift"; k: number; day: string }
+  | { kind: "treasure" }
   | { kind: "talk" }
   | { kind: "notebook" }
   | { kind: "quests" }
@@ -1255,6 +1260,30 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     } else play("wrong");
   };
 
+  /** the bottle on the shore opened: the day's treasure map, its clue on a place that can be dug today */
+  const openBottleNow = () => {
+    const day = dayOf(clock());
+    const clue = clueOf(day, (c) => placeClear(farm, c.place));
+    const next = openBottle(farm, day, clue.id);
+    if (!next) return;
+    updateFarm(() => next);
+    play("splash");
+    setDialog({ kind: "treasure" });
+  };
+  /** the treasure dug up where the map said */
+  const digNow = () => {
+    const day = dayOf(clock());
+    const r = digTreasure(farm, day);
+    if (!r) return;
+    change(() => r.farm);
+    progress.farmPrize(`treasure:${day}`, r.coins, "Treasure hunt");
+    fx({ kind: "level" }, "chop");
+    window.setTimeout(() => play("coin"), 250);
+    speak("You found the treasure!");
+    toast(`💰 Treasure! +${r.coins} xu · +${r.xp} XP${r.english ? " · đọc bản đồ bằng tiếng Anh 👏" : ""}`);
+    setDialog({ kind: "treasure" });
+  };
+
   /** what using a thing on the map does */
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
@@ -1262,6 +1291,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     else if (t.kind === "shop") openStall();
     else if (t.kind === "home") setDialog({ kind: "kitchen" });
     else if (t.kind === "gift") openGiftNow(t.i);
+    else if (t.kind === "bottle") openBottleNow();
+    else if (t.kind === "dig") digNow();
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "mail") openLetter();
     else if (t.kind === "npc") startTalk(t.i);
@@ -1336,6 +1367,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         ? { title: `${product.emoji} ${product.en} · ${product.vi}: grown!`, action: "Pull the net · Kéo lưới" }
         : { title: `${product.emoji} ${product.en} · ${product.vi}: ready!`, action: "Collect · Thu" };
     }
+    if (t.kind === "bottle") return { title: "🍾 A bottle on the shore · Chai thư dạt vào bờ", action: "Open · Mở chai" };
+    if (t.kind === "dig") return { title: "⛏️ The ground looks soft here · Đất ở đây hơi xốp", action: "Dig · Đào" };
     if (t.kind === "gift") return { title: "🎁 A gift · Một hộp quà Giáng sinh", action: "Open · Mở quà" };
     if (t.kind === "mail") return mailWaiting(mail, today) ? { title: "📬 Mailbox · Hộp thư: a new letter!", action: "Open · Mở thư" } : { title: "📭 Mailbox · Hộp thư: read today", action: "Read again · Đọc lại" };
     if (t.kind === "board") return { title: `📋 Order board · Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} waiting`, action: "Orders · Xem đơn" };
@@ -1581,8 +1614,9 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                     <FishCard trip={trip} kinds={Object.keys(farm.fish).length} onPick={pickWord} onAgain={startCast} onClose={stopTrip} />
                   ) : (
                     dialog === null &&
-                    (liveAsks.length > 0 || seedBroke) && (
+                    (liveAsks.length > 0 || seedBroke || huntOn(farm, today)) && (
                       <div className="flex flex-col items-center gap-2">
+                        {huntOn(farm, today) && <TreasureChip onOpen={() => setDialog({ kind: "treasure" })} />}
                         {liveAsks.length > 0 && <AskChip who={liveAsks[0].who} count={liveAsks.length} onAnswer={answerAsk} />}
                         {seedBroke && <SeedMoneyChip onEarn={() => openEarn()} onSell={Object.values(farm.barn).some((n) => n > 0) ? openStall : undefined} />}
                       </div>
@@ -2149,6 +2183,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           onBuyPot={buyPotNow}
           onOutfit={() => setDialog({ kind: "look" })}
         />
+      </Modal>
+      <Modal open={dialog?.kind === "treasure" && !!farm.treasure} onClose={() => setDialog(null)} title="🍾 Message in a bottle · Thư trong chai">
+        {farm.treasure && clueById(farm.treasure.clue) && (
+          <TreasureMap key={farm.treasure.day} clue={clueById(farm.treasure.clue)!} day={farm.treasure} onVi={() => updateFarm(seeMapVi)} />
+        )}
       </Modal>
       <Modal open={dialog?.kind === "gift"} onClose={() => setDialog(null)} title="🎁 Winter Festival · Quà lễ hội">
         {dialog?.kind === "gift" && (

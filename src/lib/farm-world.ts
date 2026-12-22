@@ -5,6 +5,8 @@
 import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, SIGNS, TREE_COUNT, VILLAGERS } from "@/content/farm";
 import { dueWeeds } from "./farm-weeds";
 import { dayOf, festivalOn, giftsOn, pickSpots } from "./farm-festival";
+import { bottleWaiting, huntOn } from "./farm-treasure";
+import { clueById } from "@/content/treasure";
 import { debrisKind, landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
 import { builtHouses, nextHouse } from "./farm-village";
 
@@ -29,7 +31,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail" | "gift";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail" | "gift" | "bottle" | "dig";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -358,6 +360,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     ...liveDebris(f).map((d) => debrisObject(d.spot, debrisKind(d, now) === "tree")),
     ...weedSpots(f, now).map((w) => weedObject(w.spot)),
     ...giftSpots(f, now).map((g) => giftObject(g.k, g.spot)),
+    ...treasureObjects(f, now),
   ];
 }
 
@@ -526,6 +529,50 @@ export function giftObject(k: number, spot: number): WorldObject {
   const p = DEBRIS_SPOTS[spot];
   const hit = { x: p.x - 11, y: p.y - 20, w: 22, h: 22 };
   return { kind: "gift", i: k, rect: debrisFoot(p.x, p.y), hit, focus: hit, spot: { x: p.x, y: p.y + 7 } };
+}
+
+/* ---- the treasure hunt: a bottle on the lake's shore, and the spot its map tells of, to dig */
+
+/**
+ * where each clue's treasure lies (content/treasure.ts): on open ground by the thing the clue names, never where
+ * a building or a tree stands, nor on the spot where something else is used
+ */
+export const TREASURE_PLACES: Record<string, { x: number; y: number }> = {
+  "barn-behind": { x: BARN.x + BARN.w / 2, y: BARN.y + 16 },
+  "home-behind": { x: HOME.x + HOME.w / 2, y: HOME.y + 16 },
+  "barn-market": { x: (BARN.x + BARN.w + SHOP.x) / 2, y: SHOP.y + SHOP.h - 4 },
+  "home-board": { x: (HOME.x + HOME.w + BOARD.x) / 2, y: BOARD.y + 18 },
+  "mailbox-left": { x: MAILBOX.x - 14, y: MAILBOX.y + MAILBOX.h - 2 },
+  "lake-west": { x: LAKE.x - 12, y: LAKE.y + LAKE.h / 2 },
+  "lane-road": { x: ORCHARD_LANE.x + ORCHARD_LANE.w / 2, y: ROAD.y1 + 4 },
+  "petshop-behind": { x: PET_SHOP.x + PET_SHOP.w / 2, y: PET_SHOP.y + 16 },
+  "petshop-track": { x: (PET_SHOP.x + PET_SHOP.w + TRACK.x) / 2, y: TRACK.y + TRACK.h - 4 },
+  "office-left": { x: OFFICE.x - 14, y: OFFICE.y + OFFICE.h - 4 },
+  "casino-right": { x: CASINO.x + CASINO.w + 14, y: CASINO.y + CASINO.h - 4 },
+  "stump-right": { x: FX + 186 + 16, y: FY + 336 },
+};
+/** the bottle, washed up at the water's edge west of the jetty */
+export const BOTTLE = { x: LAKE.x + 22, y: LAKE.y + 1 };
+/** whether a place is clear today: nothing of the garden has come up on it */
+export const placeClear = (f: FarmState, place: string): boolean => {
+  const p = TREASURE_PLACES[place];
+  return !!p && !liveDebris(f).some((d) => Math.abs(DEBRIS_SPOTS[d.spot].x - p.x) < 16 && Math.abs(DEBRIS_SPOTS[d.spot].y - p.y) < 14);
+};
+/** the day's treasure place, while the hunt is on */
+export function treasurePlace(f: FarmState, now: number): { x: number; y: number } | null {
+  if (!huntOn(f, dayOf(now))) return null;
+  return TREASURE_PLACES[clueById(f.treasure!.clue)?.place ?? ""] ?? null;
+}
+function treasureObjects(f: FarmState, now: number): WorldObject[] {
+  const out: WorldObject[] = [];
+  if (bottleWaiting(f, dayOf(now))) {
+    const hit = { x: BOTTLE.x - 9, y: BOTTLE.y - 10, w: 18, h: 12 };
+    out.push({ kind: "bottle", i: 0, rect: { x: BOTTLE.x - 6, y: BOTTLE.y - 6, w: 12, h: 6 }, hit, focus: hit, spot: { x: BOTTLE.x, y: BOTTLE.y - 4 } });
+  }
+  const p = treasurePlace(f, now);
+  // nothing shows where it lies: only the frame round it once the farmer stands on it
+  if (p) out.push({ kind: "dig", i: 0, rect: { x: p.x - 6, y: p.y - 4, w: 12, h: 6 }, hit: { x: p.x - 2, y: p.y - 2, w: 4, h: 4 }, spot: p });
+  return out;
 }
 
 /* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */

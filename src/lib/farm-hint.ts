@@ -7,6 +7,8 @@ import { ANIMALS, CROPS, ITEMS } from "@/content/farm";
 import { canDeliver, canFeed, canWater, levelOf, nextPenPrice, nextPlotPrice, nextPondPrice, orderText, penStage, plotStage, type FarmState } from "./farm";
 import { giftSpots, type Target } from "./farm-world";
 import { canCook, dishesReady } from "./farm-kitchen";
+import { bottleWaiting } from "./farm-treasure";
+import { dayOf } from "./farm-festival";
 import { RECIPES } from "@/content/kitchen";
 
 export interface Hint {
@@ -52,5 +54,7 @@ export function nextStep(f: FarmState, now: number, coins: number, mail = false)
   if (pens !== null && coins >= pens && level >= 2) return { target: { kind: "pens", i: 0 }, say: `Build more pens · dựng chuồng (${pens} xu)` };
   const ponds = nextPondPrice(f);
   if (ponds !== null && coins >= ponds && level >= 3) return { target: { kind: "ponds", i: 0 }, say: `Dig fish ponds · đào ao (${ponds} xu)` };
+  // nothing else to do: the day's bottle on the shore, with a treasure map in it
+  if (bottleWaiting(f, dayOf(now))) return { target: { kind: "bottle", i: 0 }, say: "🍾 A bottle on the shore: open it · nhặt chai thư" };
   return null;
 }

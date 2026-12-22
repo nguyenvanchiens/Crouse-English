@@ -1612,6 +1612,49 @@ export function drawPineLights(ctx: CanvasRenderingContext2D, x: number, y: numb
   ctx.fillRect(x, sy - 2, 1, 5);
 }
 
+/** a bottle with a rolled map in it, washed up at the water's edge and rocking in the ripples (x, y: its middle) */
+export function drawBottle(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
+  const rock = Math.round(Math.sin(t / 500) * 1);
+  const px = (c: string, a: number, b: number, w: number, h: number) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x + a), Math.round(y + b + rock), w, h);
+  };
+  // ripples round it
+  const r = (t / 900) % 1;
+  ctx.globalAlpha = 0.6 * (1 - r);
+  ctx.fillStyle = "#e6f6ff";
+  ctx.fillRect(Math.round(x - 7 - r * 4), Math.round(y + 3), Math.round(14 + r * 8), 1);
+  ctx.globalAlpha = 1;
+  // the bottle on its side: green glass, a cork, the paper inside
+  px(INK, -7, -3, 12, 6);
+  px(INK, 5, -2, 3, 4);
+  px("#3fae6a", -6, -2, 10, 4);
+  px("#8fe3ae", -5, -2, 7, 1);
+  px("#f3e2b3", -4, -1, 6, 2);
+  px("#c98a4a", 6, -1, 2, 2);
+  // a glint, now and then
+  if (Math.floor(t / 700) % 3 === 0) px("#ffffff", -3, -2, 2, 1);
+}
+
+/** where the treasure was dug up today: the hole, the earth thrown up beside it, and the chest open in it */
+export function drawDugTreasure(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
+  const px = (c: string, a: number, b: number, w: number, h: number) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x + a), Math.round(y + b), w, h);
+  };
+  px("#6b4a2e", -9, -3, 18, 5);
+  px("#3d2a1a", -7, -2, 14, 3);
+  px("#8a6240", 9, -2, 4, 3);
+  px("#8a6240", -13, -1, 4, 2);
+  // the chest, its lid thrown back, gold in it
+  px(INK, -5, -9, 10, 7);
+  px("#a0673a", -4, -8, 8, 5);
+  px("#ffd23f", -4, -8, 8, 2);
+  px(INK, -5, -13, 10, 4);
+  px("#7a4a28", -4, -12, 8, 2);
+  if (Math.floor(t / 600) % 2 === 0) px("#fff6b0", 2, -9, 1, 1);
+}
+
 /** Banks of fog drifting slowly across the view; in view units. */
 export function drawFog(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
   ctx.fillStyle = "rgba(235,240,245,0.16)";
