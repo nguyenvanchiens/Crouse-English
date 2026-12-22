@@ -1414,6 +1414,8 @@ export function FarmWorld({
       const festive = festivalOn(dayOf(clock));
       /** a light at a point of the scene, in device pixels for drawDarkness */
       const light = (x: number, y: number, r: number) => ({ x: (x - cam.x) * s, y: (y - cam.y) * s, r: r * s });
+      /** the drawn sprites, once loaded (the farmer on a mount needs them in every scene) */
+      const sheet = sheetArt();
       const hopY = t - p.hop < 220 ? -Math.round(Math.sin(((t - p.hop) / 220) * Math.PI) * 3) : 0;
       const drawFarmer = () => {
         // on a mount: the mount side on, walking or standing, and the farmer sat in its saddle, the legs hidden
@@ -1927,7 +1929,6 @@ export function FarmWorld({
       // ---- out in one of the lands beyond the farm: its ground, what lies about to be found, its trees and
       // things stood up with the farmer among them, its signposts home, and its night
       if (inRegion) {
-        const sheet = sheetArt();
         const ra = regionArt(scene, sheet);
         const g = ra.ground;
         const gk = g.width / size.w;
@@ -2045,7 +2046,6 @@ export function FarmWorld({
         }
       }
       const bob = Math.round(Math.sin(t / 220) * 1.5);
-      const sheet = sheetArt();
 
       // ---- plots and what grows in them, swaying a little in the wind
       f.plots.forEach((plot, i) => {
