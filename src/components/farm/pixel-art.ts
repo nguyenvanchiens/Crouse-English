@@ -1528,6 +1528,90 @@ export function drawRain(ctx: CanvasRenderingContext2D, w: number, h: number, t:
   }
 }
 
+/**
+ * Snow for the Winter Festival, in view units: heavy flakes drifting down and sideways when it snows (the
+ * festival's rain), a few slow ones otherwise.
+ */
+export function drawSnow(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, heavy: boolean) {
+  if (heavy) {
+    ctx.fillStyle = "rgba(200,215,240,0.14)";
+    ctx.fillRect(0, 0, w, h);
+  }
+  const n = Math.round((w * h) / (heavy ? 420 : 3600));
+  for (let k = 0; k < n; k++) {
+    const speed = 14 + hash(k, 2) * 22;
+    const y = ((t / 1000) * speed + hash(k, 3) * (h + 10)) % (h + 10) - 5;
+    const x = (hash(k, 1) * (w + 20) + Math.sin(t / 900 + k) * 6 + w) % (w + 20) - 10;
+    const big = hash(k, 4) > (heavy ? 0.5 : 0.7);
+    ctx.fillStyle = big ? "rgba(255,255,255,0.95)" : "rgba(240,246,255,0.8)";
+    ctx.fillRect(Math.round(x), Math.round(y), big ? 2 : 1, big ? 2 : 1);
+  }
+}
+
+/**
+ * A gift box of the festival (x, y: its foot's middle): wrapped in one of three papers with a ribbon across and
+ * a bow on top, hopping now and then, a sparkle twinkling over it so the eye finds it.
+ */
+export function drawGiftBox(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, t: number) {
+  const [paper, shade, ribbon] = ([["#e0453a", "#a82a22", "#ffd23f"], ["#3e8fe0", "#2a6cb0", "#ffffff"], ["#2f9e44", "#1f6e2f", "#ff5a7a"]] as const)[k % 3];
+  const hop = Math.max(0, Math.sin(t / 260 + k * 2) - 0.85) * 18;
+  const px = (c: string, a: number, b: number, w: number, h: number) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x + a), Math.round(y - hop + b), w, h);
+  };
+  drawShadow(ctx, x, y, 8);
+  // the box and its lid, ink round them
+  px(INK, -7, -11, 14, 11);
+  px(paper, -6, -10, 12, 9);
+  px(shade, -6, -3, 12, 2);
+  px(INK, -8, -14, 16, 4);
+  px(paper, -7, -13, 14, 2);
+  px("#ffffff", -6, -13, 3, 1);
+  // the ribbon down the middle, and the bow
+  px(ribbon, -1, -13, 2, 12);
+  px(INK, -5, -18, 4, 4);
+  px(INK, 1, -18, 4, 4);
+  px(ribbon, -4, -17, 2, 2);
+  px(ribbon, 2, -17, 2, 2);
+  px(ribbon, -1, -16, 2, 2);
+  // a sparkle over it, twinkling
+  const tw = (t / 500 + k) % 2;
+  if (tw < 1) {
+    const sx = x + 6;
+    const sy = Math.round(y - hop - 24);
+    ctx.fillStyle = "#fff6b0";
+    ctx.fillRect(sx, sy - 2, 1, 5);
+    ctx.fillRect(sx - 2, sy, 5, 1);
+  }
+}
+
+/** Lights on a pine for the festival, and a star at its top (x, y: its foot; w, h: the crown drawn over it) */
+export function drawPineLights(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t: number, seed: number) {
+  const colours = ["#ff5a5a", "#ffd23f", "#5ac8ff", "#ff8fe0", "#7dff8a"];
+  const top = y - h;
+  // rows of bulbs, wider down the tree, each blinking in turn
+  for (let row = 0; row < 4; row++) {
+    const fy = 0.3 + row * 0.17;
+    const half = (w / 2) * (0.25 + fy * 0.6);
+    const n = 2 + row;
+    for (let b = 0; b < n; b++) {
+      const bx = Math.round(x - half + ((b + 0.5) / n) * half * 2);
+      const by = Math.round(top + h * fy + (b % 2));
+      const on = (Math.floor(t / 450) + b + row + seed) % 3 !== 0;
+      ctx.fillStyle = on ? colours[(b + row + seed) % colours.length] : "#3a3550";
+      ctx.fillRect(bx, by, 2, 2);
+    }
+  }
+  // the star
+  const sy = Math.round(top + 2);
+  ctx.fillStyle = INK;
+  ctx.fillRect(x - 3, sy - 1, 7, 3);
+  ctx.fillRect(x - 1, sy - 3, 3, 7);
+  ctx.fillStyle = Math.floor(t / 700) % 2 ? "#ffe066" : "#fff6b0";
+  ctx.fillRect(x - 2, sy, 5, 1);
+  ctx.fillRect(x, sy - 2, 1, 5);
+}
+
 /** Banks of fog drifting slowly across the view; in view units. */
 export function drawFog(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
   ctx.fillStyle = "rgba(235,240,245,0.16)";

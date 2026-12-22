@@ -105,6 +105,7 @@ export const SKY_WORDS: Record<string, { en: string; vi: string; emoji: string }
   cloudy: { en: "cloudy", vi: "trời nhiều mây", emoji: "☁️" },
   rainy: { en: "rainy", vi: "trời mưa", emoji: "🌧️" },
   foggy: { en: "foggy", vi: "trời có sương mù", emoji: "🌫️" },
+  snowy: { en: "snowy", vi: "trời có tuyết", emoji: "🌨️" },
   morning: { en: "morning", vi: "buổi sáng", emoji: "🌅" },
   afternoon: { en: "afternoon", vi: "buổi chiều", emoji: "🌤️" },
   evening: { en: "evening", vi: "buổi tối (chập tối)", emoji: "🌇" },

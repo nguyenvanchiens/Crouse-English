@@ -132,6 +132,9 @@ import { MAIL } from "@/content/mail";
 import { KitchenPanel } from "./farm-kitchen";
 import { addPot, answerPot, cook, dishesReady, potPrice, takeDish } from "@/lib/farm-kitchen";
 import { recipeById } from "@/content/kitchen";
+import { GiftCard } from "./farm-festival";
+import { answerGift, dayOf, festivalOn, giftWord, giftsOn, giftsOpened, openGift } from "@/lib/farm-festival";
+import { FESTIVAL } from "@/content/festival";
 import { shuffled } from "@/lib/test-draw";
 import { Modal, OrderCard, PenTile, PlotTile, SayButton, ShopRow, timeLeft } from "./farm-parts";
 import { EarnPanel } from "./farm-earn";
@@ -166,6 +169,7 @@ type Dialog =
   | { kind: "orders" }
   | { kind: "mail" }
   | { kind: "kitchen" }
+  | { kind: "gift"; k: number; day: string }
   | { kind: "talk" }
   | { kind: "notebook" }
   | { kind: "quests" }
@@ -467,7 +471,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     }
     let added: string[] = [];
     updateFarm((f) => {
-      const r = learnWords(f, [...ownedWords(f), `sky:${skyWord(weather, phaseAt(new Date(now)))}`, `sky:${phaseAt(new Date(now))}`], now);
+      const r = learnWords(f, [...ownedWords(f), `sky:${skyWord(weather, phaseAt(new Date(now)), festivalOn(dayOf(now)))}`, `sky:${phaseAt(new Date(now))}`], now);
       added = r.added;
       return r.farm;
     });
@@ -1224,12 +1228,40 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     toast("🍲 Thêm một nồi trên bếp!");
   };
 
+  /** a festival gift opened: its coins, and the word in it said */
+  const openGiftNow = (k: number) => {
+    const day = dayOf(clock());
+    const next = openGift(farm, day, k);
+    if (!next) return;
+    updateFarm(() => next);
+    progress.farmPrize(`gift:${day}:${k}`, FESTIVAL.open, "Festival gift");
+    fx({ kind: "level" }, "coin");
+    speak(giftWord(day, k).en);
+    if (giftsOpened(next, day) === FESTIVAL.gifts) {
+      progress.farmPrize(`gift:${day}:all`, FESTIVAL.all, "Festival gifts: all found");
+      window.setTimeout(() => toast(`🎁 All gifts found! +${FESTIVAL.all} xu · Tìm đủ ${FESTIVAL.gifts} hộp quà hôm nay`), 300);
+    }
+    setDialog({ kind: "gift", k, day });
+  };
+  /** a gift's question answered: a right first answer pays a little more */
+  const answerGiftNow = (k: number, day: string, pick: string) => {
+    const r = answerGift(farm, day, k, pick);
+    if (!r) return;
+    updateFarm(() => r.farm);
+    practice("words", r.right);
+    if (r.right) {
+      progress.farmPrize(`gift:${day}:${k}:a`, FESTIVAL.right, "Festival gift question");
+      play("right");
+    } else play("wrong");
+  };
+
   /** what using a thing on the map does */
   const act = (t: Target) => {
     if (t.kind === "plot") tapPlot(t.i);
     else if (t.kind === "pen") tapPen(t.i);
     else if (t.kind === "shop") openStall();
     else if (t.kind === "home") setDialog({ kind: "kitchen" });
+    else if (t.kind === "gift") openGiftNow(t.i);
     else if (t.kind === "board") setDialog({ kind: "orders" });
     else if (t.kind === "mail") openLetter();
     else if (t.kind === "npc") startTalk(t.i);
@@ -1304,6 +1336,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         ? { title: `${product.emoji} ${product.en} · ${product.vi}: grown!`, action: "Pull the net · Kéo lưới" }
         : { title: `${product.emoji} ${product.en} · ${product.vi}: ready!`, action: "Collect · Thu" };
     }
+    if (t.kind === "gift") return { title: "🎁 A gift · Một hộp quà Giáng sinh", action: "Open · Mở quà" };
     if (t.kind === "mail") return mailWaiting(mail, today) ? { title: "📬 Mailbox · Hộp thư: a new letter!", action: "Open · Mở thư" } : { title: "📭 Mailbox · Hộp thư: read today", action: "Read again · Đọc lại" };
     if (t.kind === "board") return { title: `📋 Order board · Bảng đơn hàng: ${farm.slots.filter((s) => s.order).length} waiting`, action: "Orders · Xem đơn" };
     if (t.kind === "barn") return { title: "🏚️ Barn · Nhà kho", action: "Go in · Vào kho" };
@@ -1584,6 +1617,22 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           {mode === "grid" && (
             <>
             {hud}
+            {festivalOn(today) && (
+              <button
+                type="button"
+                disabled={giftsOpened(farm, today) >= FESTIVAL.gifts}
+                onClick={() => openGiftNow([0, 1, 2].find((k) => !giftsOn(farm, today).got[k]) ?? 0)}
+                className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 border-ink bg-[#e8f1ff] px-4 py-2 text-left font-semibold shadow-[0_3px_0_0_var(--color-ink)] disabled:opacity-70"
+              >
+                <span aria-hidden className="text-2xl">🎁</span>
+                <span className="flex-1">
+                  <span lang="en">Winter Festival</span> · Lễ hội mùa đông{" "}
+                  <span className="text-sm text-ink-soft">
+                    : {giftsOpened(farm, today)}/{FESTIVAL.gifts} <span lang="en">gifts</span> · quà hôm nay
+                  </span>
+                </span>
+              </button>
+            )}
             <button type="button" onClick={() => setDialog({ kind: "kitchen" })} className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 border-ink bg-card px-4 py-2 text-left font-semibold shadow-[0_3px_0_0_var(--color-ink)]">
               <span aria-hidden className="text-2xl">🍳</span>
               <span className="flex-1">
@@ -2100,6 +2149,11 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
           onBuyPot={buyPotNow}
           onOutfit={() => setDialog({ kind: "look" })}
         />
+      </Modal>
+      <Modal open={dialog?.kind === "gift"} onClose={() => setDialog(null)} title="🎁 Winter Festival · Quà lễ hội">
+        {dialog?.kind === "gift" && (
+          <GiftCard key={`${dialog.day}:${dialog.k}`} day={dialog.day} k={dialog.k} gifts={giftsOn(farm, dialog.day)} onAnswer={(pick) => answerGiftNow(dialog.k, dialog.day, pick)} />
+        )}
       </Modal>
       <Modal open={dialog?.kind === "mail"} onClose={() => setDialog(null)} title="📬 Mailbox · Hộp thư">
         <MailLetter key={mailOn(mail, today).day} mail={mailOn(mail, today)} onAnswer={answerLetter} />

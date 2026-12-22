@@ -5,7 +5,7 @@
  */
 import { ANIMALS, CROPS, ITEMS } from "@/content/farm";
 import { canDeliver, canFeed, canWater, levelOf, nextPenPrice, nextPlotPrice, nextPondPrice, orderText, penStage, plotStage, type FarmState } from "./farm";
-import type { Target } from "./farm-world";
+import { giftSpots, type Target } from "./farm-world";
 import { canCook, dishesReady } from "./farm-kitchen";
 import { RECIPES } from "@/content/kitchen";
 
@@ -25,6 +25,8 @@ export function nextStep(f: FarmState, now: number, coins: number, mail = false)
   if (ready >= 0) return { target: { kind: "npc", i: ready }, say: `Order ready: talk to ${orderText(f.slots[ready].order!).from} · giao hàng` };
   if (dishesReady(f, now) > 0) return { target: { kind: "home", i: 0 }, say: "🍳 Dish ready: take it off the stove · lấy món" };
   if (mail) return { target: { kind: "mail", i: 0 }, say: "📬 A letter came: open the mailbox · đọc thư" };
+  const gift = giftSpots(f, now)[0];
+  if (gift) return { target: { kind: "gift", i: gift.k }, say: "🎁 A festival gift: open it · mở quà" };
   const hungry = f.pens.findIndex((_, i) => canFeed(f, i, now));
   if (hungry >= 0) return { target: { kind: "pen", i: hungry }, say: f.pens[hungry].water ? "Fish hungry: feed them · cho ăn" : "Animals hungry: feed them · cho ăn" };
   const dry = f.plots.findIndex((_, i) => canWater(f, i, now));

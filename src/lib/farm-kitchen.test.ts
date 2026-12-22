@@ -21,7 +21,8 @@ import {
 } from "./farm-kitchen";
 
 const MIN = 60_000;
-const T = 1_000_000;
+// a day in June, out of the Winter Festival
+const T = Date.UTC(2026, 5, 10);
 const withBarn = (barn: Record<string, number>, xp = 0): FarmState => ({ ...emptyFarm(), barn, xp, welcomed: true });
 
 /** the level at which a good can first be had */

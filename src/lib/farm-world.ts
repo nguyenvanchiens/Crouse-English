@@ -4,6 +4,7 @@
  */
 import { HOUSES, ITEMS, ORCHARD_COLS, PEN_PAIR, PLOT_ROW, POND_PAIR, SIGNS, TREE_COUNT, VILLAGERS } from "@/content/farm";
 import { dueWeeds } from "./farm-weeds";
+import { dayOf, festivalOn, giftsOn, pickSpots } from "./farm-festival";
 import { debrisKind, landPens, nextPenPrice, nextPlotPrice, nextPondPrice, pondCount, type FarmState, type Pen } from "./farm";
 import { builtHouses, nextHouse } from "./farm-village";
 
@@ -28,7 +29,7 @@ export const FEET = { w: 10, h: 6 };
 export const SPEED = 72; // world px a second
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail";
+export type TargetKind = "plot" | "pen" | "board" | "barn" | "shop" | "home" | "shelf" | "door" | "npc" | "land" | "pens" | "ponds" | "lake" | "gate" | "house" | "villager" | "tree" | "track" | "casino" | "game" | "debris" | "petshop" | "pet" | "office" | "weed" | "mail" | "gift";
 export interface Target { kind: TargetKind; i: number }
 export interface WorldObject extends Target {
   rect: Rect;
@@ -356,6 +357,7 @@ export function worldObjects(f: FarmState, now = 0): WorldObject[] {
     ...ORCHARD_TREES.map((_, i) => treeObject(i)),
     ...liveDebris(f).map((d) => debrisObject(d.spot, debrisKind(d, now) === "tree")),
     ...weedSpots(f, now).map((w) => weedObject(w.spot)),
+    ...giftSpots(f, now).map((g) => giftObject(g.k, g.spot)),
   ];
 }
 
@@ -504,6 +506,26 @@ export function weedObject(spot: number): WorldObject {
   const p = DEBRIS_SPOTS[spot];
   const hit = { x: p.x - 12, y: p.y - 26, w: 24, h: 28 };
   return { kind: "weed", i: spot, rect: debrisFoot(p.x, p.y), hit, focus: hit, spot: { x: p.x, y: p.y + 7 } };
+}
+
+/* ---- the Winter Festival's gifts: three a day, on open ground about the farm, the village and the orchard */
+
+/** where the day's gifts not yet opened lie: never on the garden's debris, a word weed, a plot or a pen */
+export function giftSpots(f: FarmState, now: number): { k: number; spot: number }[] {
+  const day = dayOf(now);
+  if (!festivalOn(day)) return [];
+  const taken = new Set([...liveDebris(f).map((d) => d.spot), ...weedSpots(f, now).map((w) => w.spot)]);
+  const open = DEBRIS_SPOTS.map((_, i) => i).filter((s) => !taken.has(s) && debrisSpotFree(f, s));
+  const got = giftsOn(f, day).got;
+  return pickSpots(day, open)
+    .map((spot, k) => ({ k, spot }))
+    .filter((g) => !got[g.k]);
+}
+/** a gift box: tapped on it, reached from below */
+export function giftObject(k: number, spot: number): WorldObject {
+  const p = DEBRIS_SPOTS[spot];
+  const hit = { x: p.x - 11, y: p.y - 20, w: 22, h: 22 };
+  return { kind: "gift", i: k, rect: debrisFoot(p.x, p.y), hit, focus: hit, spot: { x: p.x, y: p.y + 7 } };
 }
 
 /* ---- inside the barn: a room with the barn's goods on shelves, and a door back out */

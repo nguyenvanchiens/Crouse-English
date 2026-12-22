@@ -6,6 +6,7 @@
 import { emptyLog, parseLog, type PracticeLog } from "./farm-log";
 import { emptyWeeds, parseWeeds, type WeedState } from "./farm-weeds";
 import { emptyKitchen, knownDishes, parseKitchen, type Kitchen } from "./farm-kitchen";
+import { emptyGifts, parseGifts, type GiftDay } from "./farm-festival";
 import {
   ANIMALS,
   CROPS,
@@ -149,6 +150,8 @@ export interface FarmState {
   weeds: WeedState;
   /** the farmhouse kitchen: its pots on the stove, and the dishes cooked so far */
   kitchen: Kitchen;
+  /** the Winter Festival's gifts of the day: those opened, and how each was answered */
+  gifts: GiftDay;
   /** the villagers asked to work one more hour tonight: the night (its evening's date) and, by house, until when */
   late?: { night: string; until: Record<string, number> };
 }
@@ -233,6 +236,7 @@ export function emptyFarm(): FarmState {
     log: emptyLog(),
     weeds: emptyWeeds(),
     kitchen: emptyKitchen(),
+    gifts: emptyGifts(),
   };
 }
 
@@ -797,6 +801,7 @@ export function parseFarm(raw: string | null): FarmState {
     log: parseLog(v.log),
     weeds: parseWeeds(v.weeds),
     kitchen: parseKitchen(v.kitchen),
+    gifts: parseGifts(v.gifts),
     ...(isRecord(v.late) && typeof v.late.night === "string" && isRecord(v.late.until)
       ? { late: { night: v.late.night, until: Object.fromEntries(Object.entries(v.late.until).filter((e): e is [string, number] => typeof e[1] === "number" && e[1] > 0)) } }
       : {}),

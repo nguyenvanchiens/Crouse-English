@@ -42,8 +42,8 @@ export function weatherAt(now: number): Weather {
   return phaseAt(d) === "morning" || phaseAt(d) === "night" ? "foggy" : "cloudy";
 }
 
-/** the weather's word for the sky as it looks: a sunny night is a clear one */
-export const skyWord = (w: Weather, p: Phase): string => (w === "sunny" && p === "night" ? "clear" : w);
+/** the weather's word for the sky as it looks: a sunny night is a clear one, and the festival's rain falls as snow */
+export const skyWord = (w: Weather, p: Phase, snow = false): string => (w === "sunny" && p === "night" ? "clear" : w === "rainy" && snow ? "snowy" : w);
 
 /** Rain waters every growing plot that has not been watered; the indexes it watered come back too. */
 export function rainWater(f: FarmState, now: number): { farm: FarmState; watered: number[] } {

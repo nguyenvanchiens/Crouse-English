@@ -115,7 +115,8 @@ describe("fishing", () => {
 });
 
 describe("the next step", () => {
-  const now = 1_000 * MIN;
+  // a day in June: no festival gifts about
+  const now = Date.UTC(2026, 5, 10);
   it("points a new farm to sowing, a ripe crop to the harvest, and nothing it cannot pay for", () => {
     const f = emptyFarm();
     expect(nextStep(f, now, 5)).toMatchObject({ target: { kind: "plot", i: 0 } });

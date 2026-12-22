@@ -24,6 +24,7 @@ import {
   WOODPILE,
   liveDebris,
   weedSpots,
+  giftSpots,
   BARN,
   BARN_DOOR_OUT,
   BASKET,
@@ -101,6 +102,7 @@ import {
   type WorldObject,
 } from "@/lib/farm-world";
 import { dishesReady } from "@/lib/farm-kitchen";
+import { dayOf, festivalOn } from "@/lib/farm-festival";
 import {
   INK,
   debrisLook,
@@ -111,6 +113,9 @@ import {
   drawBoard,
   drawMailbox,
   drawDishBubble,
+  drawGiftBox,
+  drawPineLights,
+  drawSnow,
   drawBubble,
   drawCloudShadows,
   drawCottage,
@@ -1219,6 +1224,8 @@ export function FarmWorld({
       }
       const dark = darkness(new Date(clock));
       const weather = weatherAt(clock);
+      // the Winter Festival: snow for rain, lights on the pines, gifts about the farm
+      const festive = festivalOn(dayOf(clock));
       /** a light at a point of the scene, in device pixels for drawDarkness */
       const light = (x: number, y: number, r: number) => ({ x: (x - cam.x) * s, y: (y - cam.y) * s, r: r * s });
       const hopY = t - p.hop < 220 ? -Math.round(Math.sin(((t - p.hop) / 220) * Math.PI) * 3) : 0;
@@ -1872,7 +1879,14 @@ export function FarmWorld({
       items.push({ y: GATE_FOOT.y, draw: () => (land ? putScenic(ctx, { ...land.gate[0], shadow: 0 }, GATE_FOOT.x, GATE_FOOT.y) : drawGateSign(ctx, GATE.x, GATE.y)) });
       // only what is in view (the world is wide): a crown reaches up and out from its foot
       for (const k of stat.scenery)
-        if (k.x > cam.x - 30 && k.x < cam.x + viewW + 30 && k.y > cam.y - 4 && k.y < cam.y + viewH + 56) items.push({ y: k.y, draw: () => putScenic(ctx, k.art, k.x, k.y) });
+        if (k.x > cam.x - 30 && k.x < cam.x + viewW + 30 && k.y > cam.y - 4 && k.y < cam.y + viewH + 56)
+          items.push({
+            y: k.y,
+            draw: () => {
+              putScenic(ctx, k.art, k.x, k.y);
+              if (festive && k.kind === "pine") drawPineLights(ctx, k.x - k.art.ax + k.art.w / 2, k.y, k.art.w, k.art.ay, t, Math.round(k.x));
+            },
+          });
       for (const id of f.decor) {
         const spot = DECOR_SPOTS[id];
         if (!spot) continue;
@@ -1957,6 +1971,12 @@ export function FarmWorld({
         const sway = Math.round(Math.sin(t / 420 + ww.spot) * 0.6);
         const look = kinds?.length ? { img: kinds[seed % kinds.length].img, w: kinds[seed % kinds.length].w, h: kinds[seed % kinds.length].h, ax: kinds[seed % kinds.length].ax, ay: kinds[seed % kinds.length].ay, shadow: 0 } : debrisLook("weed", seed, land, null);
         items.push({ y: at.y, draw: () => putScenic(ctx, look, at.x + sway, at.y) });
+      }
+      // ---- the festival's gifts, hopping now and then
+      for (const g of giftSpots(f, clock)) {
+        const at = DEBRIS_SPOTS[g.spot];
+        if (at.x < cam.x - 30 || at.x > cam.x + viewW + 30 || at.y < cam.y - 4 || at.y > cam.y + viewH + 40) continue;
+        items.push({ y: at.y, draw: () => drawGiftBox(ctx, at.x, at.y, g.k, t) });
       }
       // the garden's logs and stones, stacked by the gardener's shed
       const logs = f.barn.log ?? 0;
@@ -2132,7 +2152,8 @@ export function FarmWorld({
       // ---- the sky: cloud shadows, rain or fog, the evening's glow and the night
       if (weather === "cloudy" || weather === "rainy") drawCloudShadows(ctx, WORLD_W, WORLD_H, t, weather === "rainy" ? 0.12 : 0.08);
       ctx.setTransform(s, 0, 0, s, 0, 0);
-      if (weather === "rainy") drawRain(ctx, viewW, viewH, t);
+      if (festive) drawSnow(ctx, viewW, viewH, t, weather === "rainy");
+      else if (weather === "rainy") drawRain(ctx, viewW, viewH, t);
       if (weather === "foggy") drawFog(ctx, viewW, viewH, t);
       if (dark > 0 && dark < NIGHT) {
         ctx.fillStyle = `rgba(255,130,60,${0.14 * (1 - Math.abs(dark / NIGHT - 0.5) * 2)})`;
@@ -2141,6 +2162,8 @@ export function FarmWorld({
       if (dark > 0) {
         const lights = [
           light(p.x, p.y - 10, 46),
+          // the festival's pines, lit all night
+          ...(festive ? stat.scenery.filter((k) => k.kind === "pine").map((k) => light(k.x - k.art.ax + k.art.w / 2, k.y - k.art.ay * 0.5, 16)) : []),
           ...(homeAt && barnAt
             ? [
                 ...BUILDING.home.lights.map(([x, y]) => light(homeAt.x + x, homeAt.y + y, 20)),
@@ -2248,7 +2271,7 @@ export function FarmWorld({
   const inBarn = scene === "barn";
   const indoors = scene !== "farm";
   const phaseId = phaseAt(new Date(now));
-  const weather = SKY_WORDS[skyWord(weatherAt(now), phaseId)];
+  const weather = SKY_WORDS[skyWord(weatherAt(now), phaseId, festivalOn(dayOf(now)))];
   const phase = SKY_WORDS[phaseId];
   const goHint = () => {
     if (!hint) return;
