@@ -466,3 +466,63 @@ export const RING_POWER = { dmg: 0.15, mp: 20, regen: 1.3, crit: 0.08, coins: 0.
  * `bossEvery` waves (two at a time from `twoBossesFrom`); the runes between them go on until all are taken.
  */
 export const ENDLESS = { bossEvery: 5, twoBossesFrom: 20, maxCount: 40 };
+
+/**
+ * The Boss Tower: a climb, one floor at a time, each floor a boss (two on every tenth) with a few of its stage's
+ * monsters at its side, fought on its stage's ground. The bosses come in the order of the stages and round again,
+ * stronger each time; from floor 6 each boss has a trait, an English adjective (two from floor 21). A floor won
+ * heals a little and offers a rune; the first time a floor is won it pays its coins, and every fifth floor a chest
+ * too. A climb starts from the bottom or from any fifth floor already passed.
+ */
+export const TOWER = {
+  /** a boss's health on floor 1, and how it grows: by `grow` a floor, and by `curve` times the floors squared */
+  hp: 1500,
+  grow: 0.16,
+  curve: 0.004,
+  /** a boss's blows: its own, times `dmg0`, plus `dmgGrow` a floor */
+  dmg0: 0.9,
+  dmgGrow: 0.03,
+  /** how much faster a boss is each floor, and the most */
+  spdGrow: 0.01,
+  spdMax: 1.35,
+  /** each of the two bosses on a tenth floor, against one alone */
+  pair: 0.65,
+  /** the monsters at the boss's side: how many on floor 1, one more every `addEvery` floors, at most `addMax` */
+  adds: 2,
+  addEvery: 3,
+  addMax: 10,
+  /** their health and blows grow by this a floor */
+  addGrow: 0.05,
+  /** the floors a climb may start from: the first, and the one after each fifth passed */
+  checkpoint: 5,
+  /** the first win of a floor pays `bonus` coins plus `bonusGrow` a floor; every fifth floor brings a chest too */
+  bonus: 4,
+  bonusGrow: 1,
+  /** a floor won gives back this share of health and all the mana */
+  heal: 0.3,
+  /** the floor a trait first comes on, and the floor two come on */
+  traitFrom: 6,
+  twoTraitsFrom: 21,
+} as const;
+
+export type TraitId = "swift" | "armored" | "furious" | "crowded";
+export interface Trait {
+  id: TraitId;
+  /** the English adjective said before the boss's name, and its gloss */
+  en: string;
+  vi: string;
+  /** what it does, in a few words */
+  does: string;
+  hp: number;
+  dmg: number;
+  spd: number;
+  /** more of the boss's monsters at its side */
+  adds: number;
+}
+export const TRAITS: Trait[] = [
+  { id: "swift", en: "swift", vi: "nhanh nhẹn", does: "moves faster", hp: 1, dmg: 1, spd: 1.25, adds: 1 },
+  { id: "armored", en: "armored", vi: "bọc giáp", does: "more health", hp: 1.5, dmg: 1, spd: 1, adds: 1 },
+  { id: "furious", en: "furious", vi: "giận dữ", does: "hits harder", hp: 1, dmg: 1.3, spd: 1, adds: 1 },
+  { id: "crowded", en: "crowded", vi: "đông đúc", does: "more monsters", hp: 1, dmg: 1, spd: 1, adds: 2 },
+];
+export const traitById = (id: TraitId) => TRAITS.find((t) => t.id === id)!;

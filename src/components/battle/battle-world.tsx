@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DoorOpen, Maximize, Minimize, Pause, Play } from "lucide-react";
-import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, PET_FIGHT, armorById, ringById, type ArmorId, type RingId, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
+import { DRAGON, KITS, skillById, FORGE, MONSTERS, PATCHES, STAGES, stageById, type StageId, POTIONS, RUNE_COINS, SKILLS, WAVES, WEAPONS, runeById, tierStars, weaponById, weaponName, PET_FIGHT, armorById, ringById, type ArmorId, type RingId, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, type WeaponId, TOWER, traitById } from "@/content/battle";
 import { addArmor, addPotion, addRing, addWeapon, bestTier, choose, countOf, hasWeapon, levelUp, merge, parseKit, skillLevel, wearArmor, wearRing, withPotions, type Kit } from "@/lib/battle-gear";
 import { ForgePanel, GearPanel, WeaponIcon } from "./battle-forge";
 import { SkillsPanel, canRaiseAny, nextCost } from "./battle-skills";
-import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, type Battle, type Vec } from "@/lib/battle";
+import { BOUNDS, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, towerBonus, towerBosses, towerCall, towerChest, towerName, towerNameVi, towerStage, towerStarts, towerTraits, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
 import { play, type Sound } from "@/lib/farm-sfx";
 import { POINTS } from "@/lib/points";
@@ -29,10 +29,10 @@ type Ui =
   | null
   | { kind: "intro" }
   | { kind: "pause" }
-  | { kind: "rune"; offers: RuneId[]; have: number[] }
+  | { kind: "rune"; offers: RuneId[]; have: number[]; bonus?: number }
   | { kind: "quiz"; rune: RuneId; choices: string[] }
   | { kind: "answer"; rune: RuneId; right: boolean; picked: string }
-  | { kind: "end"; won: boolean; wave: number; coins: number; paid: number; kills: number; best: number; record: boolean; stage: StageId; unlocked: StageId | null; endless: boolean }
+  | { kind: "end"; won: boolean; wave: number; coins: number; paid: number; kills: number; best: number; record: boolean; stage: StageId; unlocked: StageId | null; endless: boolean; tower: boolean }
   | { kind: "chest"; weapon: WeaponId; coins: number; then: Ui };
 
 export interface BattleResult {
@@ -53,7 +53,7 @@ const KEY = "ce:battle:v1";
  * the best run (in the wood), all monsters felled, runs played; the gear (weapons at their tiers, the one taken,
  * potions), kept from run to run; the best run on each stage, the stages won, and the one last picked
  */
-interface Record0 { best: number; kills: number; runs: number; kit: Kit; bests: Record<StageId, number>; cleared: StageId[]; stage: StageId; endless: Record<StageId, number> }
+interface Record0 { best: number; kills: number; runs: number; kit: Kit; bests: Record<StageId, number>; cleared: StageId[]; stage: StageId; endless: Record<StageId, number>; tower: number }
 const isStage = (x: unknown): x is StageId => STAGES.some((s) => s.id === x);
 /** whether a stage may be fought: the wood always, each after it the last one won */
 const stageOpen = (r: Pick<Record0, "cleared">, id: StageId) => {
@@ -79,11 +79,13 @@ function readRecord(): Record0 {
       stage: "wood" as StageId,
       // the most waves cleared in endless mode, on each stage
       endless: Object.fromEntries(STAGES.map((st) => [st.id, Math.max(0, Math.min(999, Math.floor(Number(v?.endless?.[st.id]) || 0)))])) as Record<StageId, number>,
+      // the highest floor of the Boss Tower won
+      tower: Math.max(0, Math.min(9999, Math.floor(Number(v?.tower) || 0))),
     };
     if (isStage(v?.stage) && stageOpen(rec, v.stage)) rec.stage = v.stage;
     return rec;
   } catch {
-    return { best: 0, kills: 0, runs: 0, kit: parseKit(null), bests: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number>, cleared: [], stage: "wood", endless: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number> };
+    return { best: 0, kills: 0, runs: 0, kit: parseKit(null), bests: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number>, cleared: [], stage: "wood", endless: Object.fromEntries(STAGES.map((st) => [st.id, 0])) as Record<StageId, number>, tower: 0 };
   }
 }
 function writeRecord(change: Partial<Record0>): Record0 {
@@ -491,6 +493,25 @@ export function BattleWorld({
   const [endless, setEndless] = useState(false);
   /** the run under way is endless (for the wave counter) */
   const [runEndless, setRunEndless] = useState(false);
+  /** the stages, or the Boss Tower; the floor a climb starts from; whether the run under way is a climb */
+  const [mode, setMode] = useState<"stage" | "tower">("stage");
+  const [towerFrom, setTowerFrom] = useState(() => towerStarts(armory.tower).at(-1) ?? 1);
+  const [runTower, setRunTower] = useState(false);
+  /** the tower opens once the Monster Wood is won */
+  const towerOpen = armory.cleared.includes("wood");
+  /** the floor just begun, shown big for a moment */
+  const [banner, setBanner] = useState<{ floor: number; at: number } | null>(null);
+  useEffect(() => {
+    if (!banner) return;
+    const id = window.setTimeout(() => setBanner(null), 2600);
+    return () => window.clearTimeout(id);
+  }, [banner]);
+  /** a floor begins: its name said, shown over the wood, and the next floor's ground loaded ahead */
+  const floorBegins = (floor: number) => {
+    setBanner({ floor, at: Date.now() });
+    speak(towerCall(floor).en);
+    loadStageArt(towerStage(floor + 1));
+  };
   /** the potions left in this run, for the buttons */
   const [pots, setPots] = useState<Record<PotionId, number>>(armory.kit.potions);
   /** the stage picked, and for the drawing before a run starts */
@@ -615,6 +636,9 @@ export function BattleWorld({
     const kit = updateKit((k) => choose(k, weapon, tier));
     setArmory(writeRecord({ stage }));
     const endlessOn = endless && armory.cleared.includes(stage);
+    const climb = mode === "tower" && towerOpen;
+    const from = towerStarts(armory.tower).includes(towerFrom) ? towerFrom : 1;
+    if (climb) loadStageArt(towerStage(from));
     battle.current = newBattle(rand, {
       stage,
       weapon: kit.weapon,
@@ -626,13 +650,17 @@ export function BattleWorld({
       ring: kit.ring,
       pet: pet && PET_FIGHT[pet.kind] ? { kind: pet.kind, hearts: pet.hearts } : null,
       endless: endlessOn,
+      ...(climb ? { tower: from, towerBest: armory.tower } : {}),
     });
-    setRunEndless(endlessOn);
+    setRunEndless(endlessOn && !climb);
+    setRunTower(climb);
+    setBanner(null);
+    if (climb) floorBegins(from);
     setPots(kit.potions);
     chestQ.current = [];
     paidRef.current = false;
     paidSum.current = 0;
-    setWave(1);
+    setWave(Math.max(1, battle.current.wave));
     setUi(null);
     canvasRef.current?.focus({ preventScroll: true });
   };
@@ -645,6 +673,14 @@ export function BattleWorld({
     paidSum.current = paid;
     const cleared = won ? WAVES : clearedOf(b);
     const rec = readRecord();
+    if (b.tower) {
+      const was = rec.tower;
+      const saved = writeRecord({ tower: Math.max(was, cleared), kills: rec.kills + b.kills, runs: rec.runs + 1 });
+      setArmory(saved);
+      // the next climb starts from the highest floor it may
+      setTowerFrom(towerStarts(saved.tower).at(-1) ?? 1);
+      return { paid, cleared, record: cleared > was, best: saved.tower, unlocked: null };
+    }
     if (b.endless) {
       const was = rec.endless[b.stage];
       const saved = writeRecord({ endless: { ...rec.endless, [b.stage]: Math.max(was, cleared) }, kills: rec.kills + b.kills, runs: rec.runs + 1 });
@@ -988,16 +1024,20 @@ export function BattleWorld({
         let next: Ui = null;
         if (was === "fight" && now === "rune") {
           const offers = offerRunes(b, rand);
-          // every rune taken (a long endless run): straight on to the next wave
-          if (offers.length) next = { kind: "rune", offers, have: offers.map((id) => b.hero.runes[id] ?? 0) };
+          const won = b.events.find((e) => e.type === "floor");
+          const bonus = won?.type === "floor" ? won.bonus : 0;
+          if (won) sound("level", 0);
+          // every rune taken (a long endless run or climb): straight on to the next wave
+          if (offers.length) next = { kind: "rune", offers, have: offers.map((id) => b.hero.runes[id] ?? 0), bonus };
           else {
             startWave(b, rand);
             setWave(b.wave);
+            if (b.tower) floorBegins(b.wave);
           }
         }
         if (now === "over" || now === "won") {
           const r = settle(now === "won");
-          if (r) next = { kind: "end", won: now === "won", wave: b.wave, coins: b.coins, paid: r.paid, kills: b.kills, best: r.best, record: r.record, stage: b.stage, unlocked: r.unlocked, endless: b.endless };
+          if (r) next = { kind: "end", won: now === "won", wave: b.wave, coins: b.coins, paid: r.paid, kills: b.kills, best: r.best, record: r.record, stage: b.stage, unlocked: r.unlocked, endless: b.endless, tower: b.tower };
         }
         // a chest opened comes first; what was to follow waits behind it
         const box = chestQ.current.shift();
@@ -1874,7 +1914,12 @@ export function BattleWorld({
       const boss = b.mobs.find((m) => MONSTERS[m.kind].boss);
       if (bossBox.current) bossBox.current.style.display = boss ? "" : "none";
       if (boss && bossBar.current) bossBar.current.style.width = `${(100 * boss.hp) / boss.maxHp}%`;
-      if (boss && bossName.current) bossName.current.textContent = `${MONSTERS[boss.kind].en} · ${MONSTERS[boss.kind].vi}`;
+      if (boss && bossName.current) {
+        // in the tower, with its traits: "Swift, furious frost giant"
+        const traits = b?.tower ? b.traits : [];
+        const en = towerName(boss.kind, traits);
+        bossName.current.textContent = `${en[0].toUpperCase()}${en.slice(1)} · ${towerNameVi(boss.kind, traits)}`;
+      }
     };
 
     raf = requestAnimationFrame(frame);
@@ -1926,6 +1971,7 @@ export function BattleWorld({
     startWave(b, rand);
     setWave(b.wave);
     setUi(null);
+    if (b.tower) floorBegins(b.wave);
     canvasRef.current?.focus({ preventScroll: true });
   };
   // number keys pick on the rune screens
@@ -1987,7 +2033,7 @@ export function BattleWorld({
         <div className="pointer-events-auto w-48 rounded-2xl border-2 border-ink bg-card/95 p-2 shadow-[0_3px_0_0_var(--color-ink)] sm:w-60">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>
-              Đợt {wave}{runEndless ? " ♾️" : `/${WAVES}`}
+              {runTower ? `🗼 Tầng ${wave}` : `Đợt ${wave}${runEndless ? " ♾️" : `/${WAVES}`}`}
             </span>
             <span className="flex items-center gap-1">
               <span aria-hidden>🪙</span> <span ref={coinText}>0</span> xu
@@ -2106,6 +2152,22 @@ export function BattleWorld({
         ))}
       </div>
 
+      {/* a floor of the tower begins: its number and its bosses, big for a moment */}
+      {banner && runTower && (
+        <div key={banner.at} className="card-in pointer-events-none absolute inset-x-0 top-[22%] z-20 flex justify-center px-4" role="status">
+          <div
+            className="rounded-2xl border-[3px] border-ink bg-[#231a3a] bg-cover bg-[center_30%] px-6 py-3 text-center text-white shadow-[0_4px_0_0_var(--color-ink)]"
+            style={{ backgroundImage: "linear-gradient(rgb(35 26 58 / 0.5), rgb(35 26 58 / 0.9)), url(/battle/tower.webp)" }}
+          >
+            <p className="font-display text-3xl font-extrabold tracking-wide text-[#ffd23f]">
+              🗼 <span lang="en">Floor {banner.floor}</span>
+            </p>
+            <p lang="en" className="text-sm font-bold">{towerCall(banner.floor).en.replace(/^Floor \d+: /, "")}</p>
+            <p className="text-xs text-[#d8cff5]">{towerCall(banner.floor).vi}</p>
+          </div>
+        </div>
+      )}
+
       {/* the screens over the wood */}
       {ui && (
         <div className="absolute inset-0 z-20 flex flex-col items-center overflow-y-auto bg-ink/45 p-3 pt-28">
@@ -2149,6 +2211,24 @@ export function BattleWorld({
                 <SkillsPanel kit={armory.kit} coins={coins} weapon={weapon} onLevel={levelSkill} />
               ) : (
               <>
+              {/* the stages one after another, or the Boss Tower */}
+              <div role="radiogroup" aria-label="Chế độ" className="mt-3 grid grid-cols-2 gap-1.5">
+                {([["stage", "🗺️", "Stages", "Các màn"], ["tower", "🗼", "Boss Tower", "Tháp Boss"]] as const).map(([id, icon, en, vi]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={mode === id}
+                    onClick={() => setMode(id)}
+                    className="min-h-11 rounded-xl border-2 border-ink/30 bg-card px-2 text-sm font-bold leading-tight aria-checked:border-ink aria-checked:bg-sun-soft"
+                  >
+                    {icon} <span lang="en">{en}</span> <span className="font-semibold text-ink-soft">· {vi}</span>
+                    {id === "tower" && armory.tower > 0 && <span lang="en" className="block text-[11px] font-extrabold text-[#5a2fd0]">Best: floor {armory.tower}</span>}
+                  </button>
+                ))}
+              </div>
+              {mode === "stage" ? (
+              <>
               <fieldset className="mt-3">
                 <legend className="text-sm font-bold"><span lang="en">Choose a stage</span> <span className="font-semibold text-ink-soft">· Chọn màn</span></legend>
                 <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
@@ -2187,6 +2267,78 @@ export function BattleWorld({
                 </label>
               ) : (
                 <p className="mt-2 text-xs text-ink-soft">♾️ <span lang="en">Endless mode</span> mở khi bạn thắng màn này.</p>
+              )}
+              </>
+              ) : !towerOpen ? (
+                <p className="mt-2 rounded-xl border-2 border-ink/25 bg-card px-3 py-2 text-sm">
+                  🔒 Thắng <strong>{stageById("wood").vi}</strong> (<span lang="en">{stageById("wood").en}</span>) để mở Tháp Boss: mỗi tầng một trùm, leo càng cao thưởng càng lớn.
+                </p>
+              ) : (
+                <div className="mt-2 overflow-hidden rounded-2xl border-2 border-ink bg-[#231a3a] p-3 text-white shadow-[0_3px_0_0_var(--color-ink)]">
+                  {/* the tower itself, over the misty wood at night */}
+                  <div
+                    role="img"
+                    aria-label="Tháp Boss: tòa tháp đá cao trong đêm, lửa tím trên đỉnh"
+                    className="relative -mx-3 -mt-3 mb-2 h-28 bg-cover bg-[center_42%] sm:h-36 short:h-20"
+                    style={{ backgroundImage: "url(/battle/tower.webp)" }}
+                  >
+                    <div aria-hidden className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#231a3a] to-transparent" />
+                    <p aria-hidden className="absolute bottom-1 left-3 font-display text-xl font-extrabold text-[#ffd23f] [text-shadow:0_2px_0_#231a3a]">
+                      🗼 <span lang="en">Boss Tower</span>
+                    </p>
+                  </div>
+                  <p className="text-sm">
+                    Mỗi tầng một trùm, càng lên càng mạnh. Qua tầng lần đầu được xu, cứ 5 tầng có 🎁 rương vũ khí. Từ tầng {TOWER.traitFrom} trùm có <span lang="en">trait</span> (đặc tính).
+                  </p>
+                  <p className="mt-2 text-xs font-bold text-[#c7b6ff]">
+                    <span lang="en">Start from</span> · Bắt đầu từ tầng
+                  </p>
+                  <div role="radiogroup" aria-label="Bắt đầu từ tầng" className="mt-1 flex flex-wrap gap-1.5">
+                    {towerStarts(armory.tower).map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        role="radio"
+                        aria-checked={towerFrom === f}
+                        onClick={() => setTowerFrom(f)}
+                        className="min-h-9 min-w-11 rounded-full border-2 border-white/40 px-2.5 text-sm font-extrabold aria-checked:border-[#ffd23f] aria-checked:bg-[#ffd23f] aria-checked:text-ink"
+                      >
+                        {f}
+                      </button>
+                    ))}
+                  </div>
+                  {/* the floors ahead, the highest at the top as in a tower */}
+                  <ol aria-label="Các tầng phía trước" className="mt-3 flex flex-col-reverse gap-1">
+                    {Array.from({ length: 5 }, (_, k) => towerFrom + k).map((f) => {
+                      const traits = towerTraits(f);
+                      const done = f <= armory.tower;
+                      return (
+                        <li key={f} className={`flex items-center gap-2 rounded-xl border px-2 py-1 ${f === towerFrom ? "border-[#ffd23f] bg-white/15" : "border-white/20 bg-white/5"}`}>
+                          <span className="w-9 shrink-0 text-center font-display text-lg font-extrabold text-[#ffd23f]">{f}</span>
+                          <span aria-hidden className="shrink-0">{stageById(towerStage(f)).emoji}</span>
+                          <span className="min-w-0 flex-1 leading-tight">
+                            <span lang="en" className="block truncate text-sm font-bold">
+                              {towerBosses(f).map((k) => MONSTERS[k].en).join(" + ")}
+                            </span>
+                            <span className="block truncate text-[11px] text-[#d8cff5]">
+                              {towerBosses(f).map((k) => MONSTERS[k].vi).join(" + ")}
+                              {traits.length > 0 && <> · <span lang="en" className="font-bold text-[#ffb3a7]">{traits.map((t) => traitById(t).en).join(", ")}</span></>}
+                            </span>
+                          </span>
+                          <span className="shrink-0 text-right text-xs font-extrabold">
+                            {done ? (
+                              <span className="text-[#9be3a9]">✓</span>
+                            ) : (
+                              <>
+                                +{towerBonus(f)} xu{towerChest(f) && " 🎁"}
+                              </>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
               )}
               <p className="mt-2 rounded-xl border-2 border-ink/25 bg-card px-3 py-1.5 text-sm">
                 {pet && PET_FIGHT[pet.kind] ? (
@@ -2268,8 +2420,16 @@ export function BattleWorld({
               </>
               )}
               </div>
-              <button type="button" onClick={begin} className="btn btn-primary mt-3 w-full shrink-0">
-                ⚔️ <span lang="en">Fight!</span> · Vào trận
+              <button type="button" onClick={begin} disabled={camp === "fight" && mode === "tower" && !towerOpen} className="btn btn-primary mt-3 w-full shrink-0 disabled:opacity-60">
+                {mode === "tower" && towerOpen ? (
+                  <>
+                    🗼 <span lang="en">Climb!</span> · Leo từ tầng {towerFrom}
+                  </>
+                ) : (
+                  <>
+                    ⚔️ <span lang="en">Fight!</span> · Vào trận
+                  </>
+                )}
               </button>
             </section>
           )}
@@ -2328,8 +2488,13 @@ export function BattleWorld({
           {ui.kind === "rune" && (
             <section aria-labelledby="battle-rune" className={`${card} max-w-2xl`}>
               <h2 id="battle-rune" className="font-display text-xl font-bold">
-                🎉 Qua đợt {wave}! Chọn một ngọc sức mạnh
+                🎉 Qua {runTower ? "tầng" : "đợt"} {wave}! Chọn một ngọc sức mạnh
               </h2>
+              {runTower && (
+                <p className="mt-1 text-sm font-semibold">
+                  {ui.bonus ? <>🪙 +{ui.bonus} xu thưởng lần đầu qua tầng {wave} · </> : null}❤️ hồi {Math.round(TOWER.heal * 100)}% máu, đầy mana
+                </p>
+              )}
               {wave === DRAGON.upgrade && KITS[weapon].includes("dragon") && (
                 <p className="mt-2 rounded-xl border-2 border-ink bg-sun-soft px-3 py-2 font-semibold">
                   🐉 Hạ được trùm! Kỹ năng Rồng thần lên cấp 2: từ giờ mỗi lần gọi ra <span lang="en">two dragons</span> (hai con rồng).
@@ -2389,14 +2554,14 @@ export function BattleWorld({
                 Đã nhận ngọc {runeById(ui.rune).emoji} <span lang="en">{runeById(ui.rune).does}</span>.
               </p>
               <button type="button" onClick={nextWave} className="btn btn-primary mt-3 w-full">
-                ⚔️ Đợt {wave + 1}
+                {runTower ? `🗼 Tầng ${wave + 1}` : `⚔️ Đợt ${wave + 1}`}
               </button>
             </section>
           )}
           {ui.kind === "end" && (
             <section aria-labelledby="battle-end" className={card}>
               <h2 id="battle-end" className="font-display text-2xl font-bold">
-                {ui.won ? `🏆 Bạn đã dọn sạch ${stageById(ui.stage).vi}!` : `💀 Bạn đã gục ở đợt ${ui.wave} · ${ui.endless ? "♾️ Vô tận · " : ""}${stageById(ui.stage).vi}`}
+                {ui.tower ? `🗼 Bạn đã gục ở tầng ${ui.wave} của Tháp Boss` : ui.won ? `🏆 Bạn đã dọn sạch ${stageById(ui.stage).vi}!` : `💀 Bạn đã gục ở đợt ${ui.wave} · ${ui.endless ? "♾️ Vô tận · " : ""}${stageById(ui.stage).vi}`}
               </h2>
               {ui.unlocked && (
                 <p className="mt-2 rounded-xl border-2 border-ink bg-sun-soft px-3 py-2 font-semibold">
@@ -2410,9 +2575,9 @@ export function BattleWorld({
                     ? ` · vào ví ${ui.paid} xu: đã nhận đủ ${pay.cap} xu từ rừng hôm nay${pay.boosted ? "" : `, học đủ mục tiêu để nâng lên ${pay.cap * POINTS.studyBoost}`}`
                     : " · đã vào ví"}
                 </li>
-                <li>⚔️ Hạ {ui.kills} quái · qua {ui.won ? WAVES : ui.wave - 1} đợt</li>
+                <li>⚔️ Hạ {ui.kills} quái · {ui.tower ? `tới tầng ${ui.wave}` : `qua ${ui.won ? WAVES : ui.wave - 1} đợt`}</li>
                 <li>
-                  🏅 Kỷ lục{ui.endless ? " Vô tận" : ""}: {ui.best} đợt {ui.record && <span className="ml-1 rounded-full bg-sun px-2 py-0.5 text-xs font-bold">Kỷ lục mới!</span>}
+                  🏅 {ui.tower ? <>Tầng cao nhất đã qua: {ui.best}</> : <>Kỷ lục{ui.endless ? " Vô tận" : ""}: {ui.best} đợt</>} {ui.record && <span className="ml-1 rounded-full bg-sun px-2 py-0.5 text-xs font-bold">Kỷ lục mới!</span>}
                 </li>
               </ul>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">

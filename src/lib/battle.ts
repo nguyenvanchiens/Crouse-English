@@ -4,7 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
-import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId } from "@/content/battle";
+import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId } from "@/content/battle";
 import type { Rng } from "./test-draw";
 
 export const ARENA = { w: 960, h: 640 };
@@ -136,6 +136,8 @@ export interface Mob extends Vec {
   face: number;
   /** a stronger one of its kind, glowing red: more health, harder blows, more coins */
   elite?: boolean;
+  /** a tower boss's traits at work: its blows and its pace, against its kind's */
+  boost?: { dmg: number; spd: number };
 }
 
 /** a dragon in flight: where it set out and which way, how long it has flown, its side of the weave */
@@ -234,7 +236,9 @@ export type BattleEvent =
   | { type: "drink"; potion: PotionId; x: number; y: number }
   | { type: "strike"; kind: "rain" | "meteor" | "sword" | "chop" | "thrust" | "spike" | "blizzard" | "flysword"; x: number; y: number; r: number; ang?: number; len?: number }
   | { type: "bite"; x: number; y: number }
-  | { type: "over" };
+  | { type: "over" }
+  /** a floor of the tower won: the coins of its first win (0 when won before), and whether a chest came with them */
+  | { type: "floor"; floor: number; bonus: number; chest: boolean };
 
 export interface Battle {
   /** where the fight is */
@@ -266,6 +270,12 @@ export interface Battle {
   pal: Pal | null;
   /** endless mode: the waves never stop */
   endless: boolean;
+  /** the Boss Tower: each wave is a floor (the wave number is the floor's), climbing until the farmer falls */
+  tower: boolean;
+  /** the highest floor won before this climb, so only a floor won the first time pays its coins */
+  towerBest: number;
+  /** the traits of this floor's bosses */
+  traits: TraitId[];
 }
 
 export interface Input {
@@ -315,6 +325,9 @@ export interface Start {
   /** the pet walking with the farmer, and its hearts */
   pet?: { kind: string; hearts: number } | null;
   endless?: boolean;
+  /** the Boss Tower, from this floor; and the highest floor won before */
+  tower?: number;
+  towerBest?: number;
 }
 
 export function newBattle(rng: Rng, start: Start = {}): Battle {
@@ -363,8 +376,13 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
     events: [],
     potions: { hp: start.potions?.hp ?? 0, mp: start.potions?.mp ?? 0 },
     pal: null,
-    endless: !!start.endless,
+    endless: !start.tower && !!start.endless,
+    tower: !!start.tower,
+    towerBest: Math.max(0, start.towerBest ?? 0),
+    traits: [],
   };
+  // a climb from a floor above the first: the waves before it count as won
+  if (start.tower) b.wave = Math.max(0, Math.floor(start.tower) - 1);
   equip(b, start.weapon ?? "sword", start.tier ?? 1);
   wearGear(b, start.armor ?? null, start.ring ?? null);
   const pf = start.pet ? PET_FIGHT[start.pet.kind] : undefined;
@@ -422,6 +440,67 @@ export function endlessKinds(n: number, stage: StageId): MonsterId[] {
   return [...bosses, ...mobs.slice(0, Math.round(count * 0.6))];
 }
 
+/* ---- the Boss Tower */
+
+/** the tower's bosses in their order: each stage's two, stage after stage, and round again */
+export const TOWER_BOSSES: MonsterId[] = STAGES.flatMap((s) => s.bosses);
+const bossAt = (k: number) => TOWER_BOSSES[(((k - 1) % TOWER_BOSSES.length) + TOWER_BOSSES.length) % TOWER_BOSSES.length];
+/** a floor's bosses: one, or two on every tenth floor (its own and the next) */
+export const towerBosses = (floor: number): MonsterId[] => (floor % 10 === 0 ? [bossAt(floor), bossAt(floor + 1)] : [bossAt(floor)]);
+/** the stage a floor is fought on: its boss's */
+export const towerStage = (floor: number): StageId => STAGES.find((s) => s.bosses.includes(bossAt(floor)))!.id;
+/** a floor's traits: none at first, one from floor 6, two from floor 21, turning from floor to floor */
+export function towerTraits(floor: number): TraitId[] {
+  if (floor < TOWER.traitFrom) return [];
+  const n = TRAITS.length;
+  const a = TRAITS[(floor * 3) % n].id;
+  if (floor < TOWER.twoTraitsFrom) return [a];
+  return [a, TRAITS[(floor * 3 + 1 + (floor % 3 === 0 ? 1 : 0)) % n].id];
+}
+/** who is on a floor: its bosses first, then their stage's monsters at their side */
+export function towerKinds(floor: number): MonsterId[] {
+  const pool = stageById(towerStage(floor)).pool;
+  const crowd = towerTraits(floor).reduce((k, t) => k * traitById(t).adds, 1);
+  const count = Math.min(TOWER.addMax, TOWER.adds + Math.floor((floor - 1) / TOWER.addEvery)) * crowd;
+  return [...towerBosses(floor), ...Array.from({ length: count }, (_, k) => pool[(k + floor) % pool.length])];
+}
+/** a tower boss's health on a floor (each of a pair has less), before its traits */
+export function towerHp(floor: number, pair = false): number {
+  const f = floor - 1;
+  return Math.round(TOWER.hp * (1 + TOWER.grow * f + TOWER.curve * f * f) * (pair ? TOWER.pair : 1));
+}
+/** the coins a floor pays the first time it is won */
+export const towerBonus = (floor: number) => TOWER.bonus + TOWER.bonusGrow * floor;
+/** whether a floor brings a chest the first time it is won */
+export const towerChest = (floor: number) => floor % TOWER.checkpoint === 0;
+/** the floors a climb may start from, with the highest floor won so far: the first, and the one after each fifth passed */
+export const towerStarts = (best: number): number[] => Array.from({ length: Math.floor(Math.max(0, best) / TOWER.checkpoint) + 1 }, (_, k) => k * TOWER.checkpoint + 1);
+const article = (w: string) => (/^[aeiou]/i.test(w) ? "an" : "a");
+/** a tower boss's name with its traits, as English puts them: "swift, furious frost giant" */
+export const towerName = (kind: MonsterId, traits: TraitId[]) => [traits.map((t) => traitById(t).en).join(", "), MONSTERS[kind].en].filter(Boolean).join(" ");
+/** its Vietnamese: the name, then the traits */
+export const towerNameVi = (kind: MonsterId, traits: TraitId[]) => [MONSTERS[kind].vi, traits.map((t) => traitById(t).vi).join(", ")].filter(Boolean).join(" ");
+/** what is said as a floor begins: "Floor 7: a swift frost giant!", with its Vietnamese */
+export function towerCall(floor: number): { en: string; vi: string } {
+  const traits = towerTraits(floor);
+  const names = towerBosses(floor).map((k) => towerName(k, traits));
+  return {
+    en: `Floor ${floor}: ${names.map((n) => `${article(n)} ${n}`).join(" and ")}!`,
+    vi: `Tầng ${floor}: ${towerBosses(floor).map((k) => towerNameVi(k, traits)).join(" và ")}`,
+  };
+}
+/** how a monster is grown in the tower: health, blows and pace against its kind's, by the floor (a boss by its traits too) */
+function towerGrowth(b: Pick<Battle, "wave" | "traits">, kind: MonsterId) {
+  const f = b.wave - 1;
+  if (!MONSTERS[kind].boss) return { hp: 1 + TOWER.addGrow * f, dmg: 1 + TOWER.dmgGrow * f, spd: Math.min(TOWER.spdMax, 1 + TOWER.spdGrow * f) };
+  const t = b.traits.map(traitById);
+  return {
+    hp: t.reduce((k, x) => k * x.hp, 1),
+    dmg: (TOWER.dmg0 + TOWER.dmgGrow * f) * t.reduce((k, x) => k * x.dmg, 1),
+    spd: Math.min(TOWER.spdMax, 1 + TOWER.spdGrow * f) * t.reduce((k, x) => k * x.spd, 1),
+  };
+}
+
 /** the waves at which each of a stage's monsters first comes */
 const COMES = [1, 2, 3, 4, 6, 7];
 
@@ -452,9 +531,13 @@ export function startWave(b: Battle, rng: Rng) {
   b.wave += 1;
   b.phase = "fight";
   b.chestWave = false;
-  const kinds = b.endless ? endlessKinds(b.wave, b.stage) : waveKinds(b.wave, b.stage);
+  if (b.tower) {
+    b.stage = towerStage(b.wave);
+    b.traits = towerTraits(b.wave);
+  }
+  const kinds = b.tower ? towerKinds(b.wave) : b.endless ? endlessKinds(b.wave, b.stage) : waveKinds(b.wave, b.stage);
   const gap = Math.max(0.3, 1.05 - b.wave * 0.08);
-  const elites = eliteChance(b.wave, b.stage);
+  const elites = b.tower ? 0 : eliteChance(b.wave, b.stage);
   b.queue = kinds.map((kind, k) => {
     const boss = MONSTERS[kind].boss;
     const at = boss ? { x: ARENA.w / 2 + (k === 1 ? 120 : 0), y: BOUNDS.y0 + 30 } : edgePoint(rng);
@@ -471,14 +554,18 @@ export function eliteChance(wave: number, stage: StageId): number {
 export const ELITE = { hp: 2.2, dmg: 1.4, coins: 3 };
 
 /** how hard a monster hits: harder each wave, and an elite harder still */
-export function power(b: Pick<Battle, "wave" | "stage">, m: Pick<Mob, "kind" | "elite">): number {
+export function power(b: Pick<Battle, "wave" | "stage"> & Partial<Pick<Battle, "tower" | "traits">>, m: Pick<Mob, "kind" | "elite">): number {
+  if (b.tower) return Math.round(MONSTERS[m.kind].dmg * (MONSTERS[m.kind].boss ? 1 : stageById(b.stage).tough) * towerGrowth({ wave: b.wave, traits: b.traits ?? [] }, m.kind).dmg);
   return Math.round(MONSTERS[m.kind].dmg * stageById(b.stage).tough * (1 + 0.06 * (b.wave - 1)) * (m.elite ? ELITE.dmg : 1));
 }
 
 function makeMob(b: Battle, kind: MonsterId, x: number, y: number, rng: Rng, elite = false): Mob {
   const m = MONSTERS[kind];
-  const hp = Math.round(m.hp * stageById(b.stage).tough * (1 + 0.12 * (b.wave - 1)) * (elite ? ELITE.hp : 1));
-  return { elite, id: b.nextId++, kind, x, y, hp, maxHp: hp, vx: 0, vy: 0, hitAt: -9, touchCd: 0.6, slowUntil: 0, frozenUntil: 0, mode: "walk", modeT: 1 + rng() * 2, aim: { x, y }, seed: rng() * 10, shootCd: 1 + rng() * 1.5, splits: 0, face: 1 };
+  const grown = b.tower ? towerGrowth(b, kind) : null;
+  const hp = grown
+    ? Math.round((m.boss ? towerHp(b.wave, b.wave % 10 === 0) : m.hp * stageById(b.stage).tough) * grown.hp)
+    : Math.round(m.hp * stageById(b.stage).tough * (1 + 0.12 * (b.wave - 1)) * (elite ? ELITE.hp : 1));
+  return { ...(grown ? { boost: { dmg: grown.dmg, spd: grown.spd } } : {}), elite, id: b.nextId++, kind, x, y, hp, maxHp: hp, vx: 0, vy: 0, hitAt: -9, touchCd: 0.6, slowUntil: 0, frozenUntil: 0, mode: "walk", modeT: 1 + rng() * 2, aim: { x, y }, seed: rng() * 10, shootCd: 1 + rng() * 1.5, splits: 0, face: 1 };
 }
 
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -821,7 +908,7 @@ function think(b: Battle, m: Mob, dt: number, rng: Rng) {
   const dir = norm(to);
   const slow = m.slowUntil > b.t ? 0.45 : 1;
   // quicker each wave, so running round them gets harder
-  const sp = def.speed * slow * (1 + 0.03 * (b.wave - 1)) * (m.elite ? 1.1 : 1);
+  const sp = def.speed * slow * (m.boost ? m.boost.spd : (1 + 0.03 * (b.wave - 1)) * (m.elite ? 1.1 : 1));
   let mx = 0;
   let my = 0;
   m.modeT -= dt;
@@ -1362,11 +1449,22 @@ export function step(b: Battle, input: Input, dt: number, rng: Rng) {
     h.charge2 = null;
     b.events.push({ type: "clear", wave: b.wave });
     // the first boss beaten: the dragon skill sends two
-    if (b.wave === DRAGON.upgrade && h.dragonLv < 2 && KITS[h.weapon].includes("dragon")) {
+    if (b.wave >= DRAGON.upgrade && h.dragonLv < 2 && KITS[h.weapon].includes("dragon")) {
       h.dragonLv = 2;
       b.events.push({ type: "upgrade", skill: "dragon", level: 2 });
     }
-    b.phase = b.wave >= WAVES && !b.endless ? "won" : "rune";
+    b.phase = b.wave >= WAVES && !b.endless && !b.tower ? "won" : "rune";
+    // a floor of the tower: its coins and chest the first time, and a fuller rest before the next
+    if (b.tower) {
+      const first = b.wave > b.towerBest;
+      const bonus = first ? towerBonus(b.wave) : 0;
+      const chest = first && towerChest(b.wave);
+      b.coins += bonus;
+      if (chest) openChest(b, rng, h);
+      b.events.push({ type: "floor", floor: b.wave, bonus, chest });
+      h.hp = Math.min(h.maxHp, h.hp + h.maxHp * (TOWER.heal - 0.25));
+      h.mp = h.maxMp;
+    }
     if (b.pal) {
       b.pal.x = h.x - 16;
       b.pal.y = h.y + 6;
