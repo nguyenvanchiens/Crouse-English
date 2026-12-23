@@ -6,7 +6,7 @@ import type { Quest } from "@/lib/quests";
 
 const QUEST_ICON: Record<string, ReactNode> = {
   goal: <Target className="size-6 text-tangerine-deep" aria-hidden />,
-  sessions: <Zap className="size-6 text-grape" aria-hidden />,
+  session: <Zap className="size-6 text-tangerine-deep" aria-hidden />,
   correct: <Check className="size-6 text-leaf" strokeWidth={3} aria-hidden />,
   perfect: <Trophy className="size-6 text-sun drop-shadow-[0_1px_0_var(--color-ink)]" aria-hidden />,
   combo: <Flame className="size-6 text-tangerine-deep" aria-hidden />,

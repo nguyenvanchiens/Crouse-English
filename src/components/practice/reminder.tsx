@@ -16,7 +16,7 @@ function googleUrl(hour: string): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: "Học tiếng Anh 5 phút 🔥",
-    details: "Mở Crouse English và luyện nhanh 3 phút để giữ chuỗi ngày học.",
+    details: `Luyện nhanh 3 phút để giữ chuỗi ngày học: ${window.location.origin}/luyen`,
     dates: `${day}T${hour}0000/${day}T${hour}1000`,
     recur: "RRULE:FREQ=DAILY",
     ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,

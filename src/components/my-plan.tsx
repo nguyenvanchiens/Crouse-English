@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, BookOpen, Check, Circle, Clock, ExternalLink, Lock } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Circle, Clock, ExternalLink } from "lucide-react";
 import {
   AFTER_SAMPLES,
   CONVERSION_PDF,
@@ -15,6 +15,7 @@ import {
   writingPrompt,
   type OfficialCheck,
 } from "@/content/my-plan";
+import { LockedPage } from "@/components/locked-page";
 import { ALL_DRILLS } from "@/content/drills";
 import type { Level } from "@/content/types";
 import { useAuth } from "@/lib/auth";
@@ -71,17 +72,7 @@ export function MyPlan({ input }: { input: PlanInput }) {
   if (!ready || !progressReady) return <div className="clay h-96 animate-pulse bg-card" aria-hidden />;
 
   if (!session) {
-    return (
-      <div className="clay mx-auto max-w-xl p-8 text-center">
-        <Lock className="mx-auto size-10 text-ink-soft" aria-hidden />
-        <h1 className="mt-4 font-display text-4xl font-extrabold">Trang riêng</h1>
-        <p className="mt-3 text-lg text-ink-soft">Trang này chỉ hiện sau khi đăng nhập.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/dang-nhap" className="btn btn-primary">Đăng nhập</Link>
-          <Link href="/khoa-hoc" className="btn btn-ghost">Xem các khóa học</Link>
-        </div>
-      </div>
-    );
+    return <LockedPage />;
   }
 
   const { grammarDone, ipaDone, drillsDone, baseDone, statuses, current: currentLevel, allDone, levelsPassed } = planStage(input, state, data);

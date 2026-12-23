@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Baloo_2, Be_Vietnam_Pro } from "next/font/google";
 import { ServiceWorker } from "@/components/service-worker";
 import { GoalToast } from "@/components/learner/goal-toast";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const baloo = Baloo_2({
@@ -23,6 +24,16 @@ export const metadata: Metadata = {
   // installed to the home screen (see app/manifest.ts): the iPhone reads these instead of the manifest
   appleWebApp: { capable: true, title: "Crouse", statusBarStyle: "default" },
   icons: { apple: "/icons/apple-touch-icon.png" },
+  // the card shown when a link is shared on Facebook, Zalo…: each page's own title and description, and a picture
+  // once the site's address is known (it needs a full one)
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
+  openGraph: {
+    type: "website",
+    siteName: "Crouse English",
+    locale: "vi_VN",
+    ...(SITE_URL ? { images: [{ url: "/og.png", width: 1200, height: 630, alt: "Crouse English: mỗi ngày 5 phút, tiếng Anh tiến bộ thật" }] } : {}),
+  },
+  twitter: { card: SITE_URL ? "summary_large_image" : "summary" },
 };
 
 /**

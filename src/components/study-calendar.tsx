@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { LockedPage } from "@/components/locked-page";
 import { PLAN_START } from "@/content/my-plan";
 import { WEEKDAY_VI } from "@/content/today";
 import { useAuth } from "@/lib/auth";
@@ -36,16 +37,7 @@ export function StudyCalendar({ input }: { input: PlanInput }) {
   if (!ready || !progressReady) return <div className="clay h-96 animate-pulse bg-card" aria-hidden />;
 
   if (!session) {
-    return (
-      <div className="clay mx-auto max-w-xl p-8 text-center">
-        <Lock className="mx-auto size-10 text-ink-soft" aria-hidden />
-        <h1 className="mt-4 font-display text-4xl font-extrabold">Trang riêng</h1>
-        <p className="mt-3 text-lg text-ink-soft">Trang này chỉ hiện sau khi đăng nhập.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/dang-nhap" className="btn btn-primary">Đăng nhập</Link>
-        </div>
-      </div>
-    );
+    return <LockedPage />;
   }
 
   const today = todayKey();

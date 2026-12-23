@@ -7,6 +7,7 @@ import { getCourses, summarizeCourse } from "@/lib/content";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
 import { firstPractice, levelStarts, LevelStart } from "@/components/learner/level-start";
 import { FaqItem } from "@/components/ui/faq-item";
+import { Mascot } from "@/components/ui/mascot";
 
 const PROMISES = ["Không cần tài khoản", "Chấm ngay từng câu", "Nhắc học mỗi ngày"];
 
@@ -79,9 +80,13 @@ export default async function Home() {
               <span className="size-2.5 rounded-full bg-leaf" aria-hidden />
               Miễn phí trọn lộ trình A1–C1
             </p>
-            <h1 className="mt-5 text-balance font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-              Mỗi ngày 5 phút, tiếng Anh tiến bộ thật.
-            </h1>
+            {/* on a phone the calf waves beside the two short lines of the title; on a computer it stands on the level card */}
+            <div className="relative mt-5">
+              <h1 className="max-w-[19rem] text-balance font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:max-w-none sm:pr-36 sm:text-6xl lg:pr-0 lg:text-[4.25rem]">
+                Mỗi ngày 5&nbsp;phút, tiếng Anh tiến bộ thật.
+              </h1>
+              <Mascot pose="wave" className="absolute bottom-0 right-0 h-[4.75rem] min-[380px]:h-24 sm:h-32 lg:hidden" />
+            </div>
             <p className="mt-5 max-w-xl text-lg text-ink-soft">
               Học như chơi game: chọn nghĩa, ghép câu, nghe và đọc to, chấm ngay từng câu. Lộ trình từ mất gốc đến đi làm,
               giảng bằng tiếng Việt.
@@ -105,7 +110,8 @@ export default async function Home() {
             </ul>
           </div>
 
-          <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none lg:pt-24">
+            <Mascot pose="wave" className="absolute right-8 top-0 hidden h-[6.375rem] lg:block" />
             <LevelStart options={levelStarts(courses)} />
           </div>
         </section>

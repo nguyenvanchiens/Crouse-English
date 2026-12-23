@@ -3,24 +3,8 @@
 import { Check, GraduationCap, Lightbulb, ListChecks, TriangleAlert, Volume2 } from "lucide-react";
 import type { LectureBlock, LectureStep, LessonMedia } from "@/content/types";
 import { LessonMediaCard } from "./lesson-media";
-import { parseBold } from "@/lib/rich-text";
+import { Rich } from "@/components/ui/rich";
 import { isEnglish, speak, useSpeechSupport } from "@/lib/speech";
-
-function Rich({ text }: { text: string }) {
-  return (
-    <>
-      {parseBold(text).map((r, i) =>
-        r.bold ? (
-          <strong key={i} className="font-bold text-ink">
-            {r.text}
-          </strong>
-        ) : (
-          <span key={i}>{r.text}</span>
-        ),
-      )}
-    </>
-  );
-}
 
 /** English inside a table or a correction: tap it to hear it. Vietnamese and IPA stay plain text. */
 function Hear({ text, tts }: { text: string; tts: boolean }) {

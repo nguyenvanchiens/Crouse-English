@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Briefcase, Check, ChevronDown, Circle, Flag, Lock, MapPin, RotateCcw, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, Briefcase, Check, ChevronDown, Circle, Flag, MapPin, RotateCcw, Sparkles, Trophy } from "lucide-react";
+import { LockedPage } from "@/components/locked-page";
 import { OFFICIAL_CHECKS, OFFICIAL_EXAMS, PLAN_START } from "@/content/my-plan";
 import { DESTINATION, STAGE_USE, type StageUse } from "@/content/plan-map";
 import { useAuth } from "@/lib/auth";
@@ -50,16 +51,7 @@ export function PlanMap({ input, goals }: { input: PlanInput; goals: Record<stri
   if (!ready || !progressReady) return <div className="clay h-96 animate-pulse bg-card" aria-hidden />;
 
   if (!session) {
-    return (
-      <div className="clay mx-auto max-w-xl p-8 text-center">
-        <Lock className="mx-auto size-10 text-ink-soft" aria-hidden />
-        <h1 className="mt-4 font-display text-4xl font-extrabold">Trang riêng</h1>
-        <p className="mt-3 text-lg text-ink-soft">Trang này chỉ hiện sau khi đăng nhập.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/dang-nhap" className="btn btn-primary">Đăng nhập</Link>
-        </div>
-      </div>
-    );
+    return <LockedPage />;
   }
 
   const { grammar, ipa, levels, baseCourse, ipaCourse } = input;

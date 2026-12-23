@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Flame, Volume2, VolumeX, X, XCircle } from "lucide-react";
+import { CheckCircle2, Flame, Lightbulb, Volume2, VolumeX, X, XCircle } from "lucide-react";
 import { play, setMuted, useSoundOn } from "@/lib/farm-sfx";
-import { buildSession, grade, itemAudio, retryOf, sessionXp, summarize, type Answer, type Graded, type Item, type Outcome, type PracticePack } from "@/lib/practice";
+import { buildSession, grade, isScored, itemAudio, retryOf, sessionsBefore, sessionXp, summarize, type Answer, type Graded, type Item, type Outcome, type PracticePack } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
 import { todayKey, type ProgressState } from "@/lib/progress-core";
 import { addSeen, getSeen } from "@/lib/seen";
 import { setDefaultAccent, speak, stopSpeaking, useSpeechSupport } from "@/lib/speech";
 import { useStudyTimer } from "@/lib/use-study-timer";
-import { ItemView } from "./practice-items";
+import { ItemView, TipCard } from "./practice-items";
 import { SessionDone, type DoneInfo } from "./session-done";
 
 const seenKey = (pack: PracticePack) => `practice:${pack.course}/${pack.lesson}`;
@@ -54,7 +54,7 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
   const { state } = useProgress();
   const { tts, stt } = useSpeechSupport();
   const soundOn = useSoundOn();
-  const [plan] = useState(() => buildSession(pack, { srs: initial.srs, today: todayKey(), seen: getSeen(seenKey(pack)), tts, stt, rng: Math.random }));
+  const [plan] = useState(() => buildSession(pack, { srs: initial.srs, today: todayKey(), seen: getSeen(seenKey(pack)), tts, stt, sessions: sessionsBefore(initial, pack.course, pack.lesson), rng: Math.random }));
   const [queue, setQueue] = useState<Item[]>(plan);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -70,6 +70,8 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
   const itemRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
   const quitRef = useRef<HTMLDialogElement>(null);
+  const tipRef = useRef<HTMLDialogElement>(null);
+  const tipCloseRef = useRef<HTMLButtonElement>(null);
   const item = queue[index];
 
   useEffect(() => {
@@ -98,7 +100,7 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
       if (e.key !== "Enter" || e.repeat || e.isComposing) return;
       const t = e.target;
       if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLButtonElement || t instanceof HTMLAnchorElement || t instanceof HTMLSelectElement) return;
-      if (quitRef.current?.open) return;
+      if (quitRef.current?.open || tipRef.current?.open) return;
       e.preventDefault();
       primaryRef.current?.click();
     };
@@ -170,12 +172,18 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
 
   function onPrimary() {
     if (!item) return;
-    if (item.kind === "teach") {
+    if (!isScored(item)) {
       setResolved((r) => r + 1);
       return advance(queue, outcomes);
     }
     if (graded) return advance(queue, outcomes);
     check();
+  }
+
+  /** The grammar point over the question; Enter goes back to it (the dialog would focus its first button, the example). */
+  function openTip() {
+    tipRef.current?.showModal();
+    tipCloseRef.current?.focus({ preventScroll: true });
   }
 
   /** Can't listen or speak right now: this question is put aside uncounted, and later ones of its kind too. */
@@ -202,8 +210,9 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
 
   const happy = graded !== null && (graded.ok || item.kind === "pairs");
   const sheet = graded === null ? "border-ink/15 bg-card" : happy ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft";
-  const primaryLabel = item.kind === "teach" || graded ? "Tiếp tục" : "Kiểm tra";
-  const primaryOff = item.kind !== "teach" && graded === null && (answer === null || item.kind === "pairs" || item.kind === "speak");
+  const card = !isScored(item);
+  const primaryLabel = card || graded ? "Tiếp tục" : "Kiểm tra";
+  const primaryOff = !card && graded === null && (answer === null || item.kind === "pairs" || item.kind === "speak");
   const word = "word" in item ? item.word : null;
 
   return (
@@ -253,7 +262,17 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
 
       <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className="practice-in focus-quiet mx-auto w-full max-w-4xl px-4 pb-8 pt-4 sm:px-6 sm:pt-10 short:pb-4 short:pt-2">
-          {isRetry(item) && <p className="mb-3 inline-flex rounded-full border-2 border-tangerine-deep bg-tangerine-soft px-3 py-0.5 text-sm font-bold">Làm lại câu sai</p>}
+          {(isRetry(item) || (pack.tip && item.kind === "exercise")) && (
+            <div className="mx-auto mb-3 flex w-full max-w-xl items-center justify-between gap-3 short:mb-1">
+              {isRetry(item) ? <p className="inline-flex rounded-full border-2 border-tangerine-deep bg-tangerine-soft px-3 py-0.5 text-sm font-bold">Làm lại câu sai</p> : <span />}
+              {pack.tip && item.kind === "exercise" && (
+                <button type="button" onClick={openTip} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-leaf-soft px-4 font-semibold hover:bg-sun-soft short:min-h-9">
+                  <Lightbulb className="size-5" aria-hidden />
+                  Xem mẹo
+                </button>
+              )}
+            </div>
+          )}
           <ItemView item={item} answer={answer} graded={graded} onAnswer={onAnswer} onEnter={() => primaryRef.current?.click()} tts={tts} />
         </div>
       </main>
@@ -289,7 +308,7 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
             )}
           </div>
           <div className="flex shrink-0 items-center gap-3">
-            {graded === null && item.kind !== "teach" && item.kind !== "pairs" && (
+            {graded === null && !card && item.kind !== "pairs" && (
               <button type="button" onClick={item.kind === "speak" || hearing(item) ? setAside : giveUp} className="btn btn-ghost min-h-14 shrink-0 px-4 text-base short:min-h-11">
                 {item.kind === "speak" ? "Không nói được lúc này" : hearing(item) ? "Không nghe được" : "Bỏ qua"}
               </button>
@@ -308,6 +327,26 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
           </div>
         </div>
       </footer>
+
+      {pack.tip && (
+        <dialog
+          ref={tipRef}
+          aria-label="Mẹo của bài"
+          className="m-auto w-[min(34rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] border-[2.5px] border-ink bg-card p-0 text-ink shadow-[0_6px_0_0_var(--color-ink)] backdrop:bg-ink/50"
+        >
+          {/* the points scroll; the way back stays in sight under them */}
+          <div className="flex max-h-[85dvh] flex-col">
+            <div className="min-h-0 overflow-y-auto px-5 pb-4 pt-5 sm:px-6">
+              <TipCard tip={pack.tip} all />
+            </div>
+            <div className="shrink-0 border-t-2 border-ink/15 px-5 pb-4 pt-3 sm:px-6">
+              <button ref={tipCloseRef} type="button" onClick={() => tipRef.current?.close()} className="btn btn-primary w-full">
+                Quay lại câu hỏi
+              </button>
+            </div>
+          </div>
+        </dialog>
+      )}
 
       <dialog
         ref={quitRef}

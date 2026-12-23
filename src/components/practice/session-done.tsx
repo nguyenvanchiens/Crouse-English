@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock, Flame, PartyPopper, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import { Check, Clock, Flame, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import { Mascot } from "@/components/ui/mascot";
 import { lessonHref, practiceHref, PRACTICE_COVERS } from "@/lib/learn-path";
+import { resultPose } from "@/lib/mascot";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
-import { displayStreak, lastDays, lessonKey, studySeconds, todayKey, type ProgressState } from "@/lib/progress-core";
+import { displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
+import { tomorrowOf } from "@/lib/tomorrow";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
 import { Reminder } from "./reminder";
@@ -65,8 +68,14 @@ function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   return (
     <div className="mx-auto w-full max-w-md text-center">
       <Confetti />
-      <div className="practice-pop mx-auto grid size-24 place-items-center rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] short:size-16">
-        {perfect ? <Trophy className="size-12 short:size-8" aria-hidden /> : <PartyPopper className="size-12 short:size-8" aria-hidden />}
+      <div className="practice-pop relative mx-auto w-fit">
+        <span aria-hidden className="absolute inset-x-1/2 bottom-0 size-32 -translate-x-1/2 rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] short:size-16" />
+        <Mascot pose={resultPose(info.summary)} className="relative h-40 pb-3 short:h-24 short:pb-2" />
+        {perfect && (
+          <span aria-hidden className="absolute -right-4 bottom-0 grid size-12 place-items-center rounded-full border-[2.5px] border-ink bg-card short:size-9">
+            <Trophy className="size-6 fill-sun short:size-5" />
+          </span>
+        )}
       </div>
       <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight short:mt-3 short:text-3xl">{perfect ? "Không sai câu nào!" : "Hoàn thành!"}</h1>
       <p className="mt-1 text-lg text-ink-soft">{pack.title}</p>
@@ -95,7 +104,26 @@ function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
 
 const WEEKDAY = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
-function StreakStep({ info }: { info: DoneInfo }) {
+/** What waits tomorrow, by name: a reason to come back that is about the words, not only the number of days. */
+function TomorrowCard({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
+  const { again, fresh } = tomorrowOf(pack, info.after.srs, todayKey());
+  if (again.length === 0 && fresh.length === 0) return null;
+  const list = (words: string[]) => (
+    <strong lang="en" className="font-bold">{words.join(", ")}</strong>
+  );
+  return (
+    <div className="mt-6 flex items-center gap-3 rounded-2xl border-[2.5px] border-ink bg-card p-4 text-left short:mt-3 short:p-3">
+      <Mascot pose="book" className="h-24 shrink-0 short:h-16" />
+      <div className="min-w-0">
+        <p className="font-display text-lg font-extrabold leading-tight">Mai có gì?</p>
+        {again.length > 0 && <p className="mt-1">Xem bạn còn nhớ {list(again)} không.</p>}
+        {fresh.length > 0 && <p className="mt-1">Học thêm từ mới: {list(fresh)}.</p>}
+      </div>
+    </div>
+  );
+}
+
+function StreakStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   const today = todayKey();
   const streak = displayStreak(info.after.streak, today, info.after.rewards.freezes);
   const shown = useCountUp(streak, 700);
@@ -129,6 +157,7 @@ function StreakStep({ info }: { info: DoneInfo }) {
           );
         })}
       </ol>
+      <TomorrowCard pack={pack} info={info} />
     </div>
   );
 }
@@ -202,7 +231,7 @@ export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info:
   // the quests come last: they show the goal just picked, and their screen has the way out
   const [steps] = useState<Step[]>(() => ["result", ...(streakGrew ? (["streak"] as const) : []), ...(!info.before.goalChosen ? (["goal"] as const) : []), "quests"]);
   const [at, setAt] = useState(0);
-  const [goal, setGoal] = useState(info.after.dailyGoal <= 20 ? info.after.dailyGoal : 10);
+  const [goal, setGoal] = useState(() => suggestedGoal(info.after));
   const step = steps[at];
   const last = at === steps.length - 1;
   const headingRef = useRef<HTMLDivElement>(null);
@@ -222,7 +251,7 @@ export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info:
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
           {step === "result" && <ResultStep pack={pack} info={info} />}
-          {step === "streak" && <StreakStep info={info} />}
+          {step === "streak" && <StreakStep pack={pack} info={info} />}
           {step === "quests" && <QuestStep info={info} />}
           {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
         </div>
