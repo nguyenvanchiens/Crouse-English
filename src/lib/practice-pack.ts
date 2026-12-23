@@ -1,8 +1,9 @@
 import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
 import type { Course, Lesson, VocabWord } from "@/content/types";
+import { WORD_PICS } from "@/content/word-pics";
 import { flattenLessons } from "./course-utils";
 import { canPractice } from "./learn-path";
-import { buildable, type PackSentence, type PackWord, type PracticePack } from "./practice";
+import { buildable, type PackSentence, type PackTip, type PackWord, type PracticePack } from "./practice";
 
 /*
  * Builds a lesson's practice pack at build time (it reads the sentence meanings, which stay on the server): its
@@ -12,7 +13,27 @@ import { buildable, type PackSentence, type PackWord, type PracticePack } from "
 
 const vocabOf = (l: Lesson): VocabWord[] => l.steps.flatMap((s) => (s.type === "vocab" ? s.words : []));
 
-function packWord(w: VocabWord, withExample: boolean): PackWord {
+/** The longest a mistake may be to be read at a glance on the grammar card. */
+const MISTAKE_MAX = 60;
+
+/** The lesson's grammar point, from its lecture: the key points, an example and a common mistake short enough. */
+function tipOf(lesson: Lesson): PackTip | undefined {
+  const lecture = lesson.steps.find((s) => s.type === "lecture");
+  if (!lecture) return undefined;
+  const points = lecture.blocks.flatMap((b) => (b.kind === "summary" ? b.points : []));
+  if (points.length === 0) return undefined;
+  const example = lecture.blocks.find((b) => b.kind === "example");
+  const mistake = lecture.blocks.find((b) => b.kind === "mistake" && Math.max(b.wrong.length, b.right.length) <= MISTAKE_MAX);
+  return {
+    title: lecture.title,
+    points,
+    ...(example?.kind === "example" ? { example: { en: example.en, vi: example.vi } } : {}),
+    ...(mistake?.kind === "mistake" ? { mistake: { wrong: mistake.wrong, right: mistake.right } } : {}),
+  };
+}
+
+function packWord(w: VocabWord, withExample: boolean, pics = false): PackWord {
+  const pic = pics ? WORD_PICS[w.word.toLowerCase()] : undefined;
   const exVi = withExample && w.example ? exampleMeaning(w.example) : undefined;
   return {
     w: w.word,
@@ -21,6 +42,7 @@ function packWord(w: VocabWord, withExample: boolean): PackWord {
     ...(withExample && w.example ? { ex: w.example } : {}),
     ...(exVi ? { exVi } : {}),
     ...(withExample && w.syllables?.length > 1 ? { syl: w.syllables, st: w.stress } : {}),
+    ...(pic ? { pic } : {}),
   };
 }
 
@@ -141,6 +163,8 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
   const firstOf = (en: string) => en.trim().split(/\s+/)[0].replace(/^[^\p{L}]+|[^\p{L}'’]+$/gu, "").replace(/['’]s$/, "").toLowerCase();
   const names = [...new Set(sentences.map((s) => firstOf(s.en)))].filter((w) => known.has(w));
 
+  const tip = lesson.review ? undefined : tipOf(lesson);
+  const pics = course.goal === "lo-trinh" && course.level === "A1";
   const next = flat[i + 1] && !flat[i + 1].lesson.final ? { slug: flat[i + 1].lesson.slug, title: flat[i + 1].lesson.title } : null;
   return {
     course: course.slug,
@@ -151,12 +175,13 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
     minutes: lesson.minutes,
     review: lesson.review === true,
     british: course.goal === "phat-am",
-    words: own.map((w) => packWord(w, true)),
+    words: own.map((w) => packWord(w, true, pics)),
     earlier,
     sentences,
     ...(names.length > 0 ? { names } : {}),
     speak,
     exercises,
+    ...(tip ? { tip } : {}),
     next,
   };
 }

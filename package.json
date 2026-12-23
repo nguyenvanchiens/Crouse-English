@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/flatten-export-segments.mjs out",
+    "build": "next build && node scripts/flatten-export-segments.mjs out && node scripts/reminder-links.mjs out",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",

@@ -300,6 +300,12 @@ export function applyDailyGoal(state: ProgressState, minutes: number): ProgressS
   return (DAILY_GOALS as readonly number[]).includes(minutes) ? { ...state, dailyGoal: minutes, goalChosen: true } : state;
 }
 
+/**
+ * The goal to offer when it is asked for: five minutes, as the home page promises, to a learner still on the
+ * default; the one already set otherwise, up to the twenty minutes the question offers.
+ */
+export const suggestedGoal = (state: ProgressState): number => (state.dailyGoal === DEFAULT_DAILY_GOAL ? 5 : Math.min(state.dailyGoal, 20));
+
 /** Today's counts (fresh ones on a new day). */
 export const dailyOf = (state: ProgressState, today: string): DailyStats => (state.daily.day === today ? state.daily : emptyDaily(today));
 
@@ -461,7 +467,7 @@ export function vocabKey(courseSlug: string, word: string): string {
   return `${courseSlug}/${word.toLowerCase()}`;
 }
 
-function addDays(day: string, n: number): string {
+export function addDays(day: string, n: number): string {
   const [y, m, d] = day.split("-").map(Number);
   return todayKey(new Date(y, m - 1, d + n));
 }

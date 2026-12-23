@@ -24,8 +24,8 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     // long-press the app icon (Android) to jump straight to these
     shortcuts: [
-      { name: "Hôm nay học gì", short_name: "Hôm nay", url: "/hom-nay", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Tổng quan lộ trình", short_name: "Tổng quan", url: "/tong-quan", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Luyện nhanh 3 phút", short_name: "Luyện", url: "/luyen", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Các khóa học", short_name: "Khóa học", url: "/khoa-hoc", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Ôn từ vựng", short_name: "Ôn từ", url: "/on-tap-tu-vung", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };

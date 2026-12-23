@@ -15,6 +15,9 @@ npm run deploy   # build rồi đẩy lên Cloudflare (cần đăng nhập wrang
 
 Next.js 16 (App Router) với `output: "export"`: mọi trang được dựng sẵn thành HTML tĩnh, không có máy chủ. Tiến độ học lưu trong `localStorage` của trình duyệt (không có tài khoản).
 
+Trước khi deploy, điền địa chỉ công khai của trang vào `src/site.json` (ví dụ `{ "url": "https://hoc.example.com" }`).
+Còn để trống thì link chia sẻ lên Facebook, Zalo không có ảnh, và lời nhắc học trong lịch điện thoại không có link để bấm vào học.
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |

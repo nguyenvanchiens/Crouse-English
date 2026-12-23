@@ -1,5 +1,5 @@
 import type { Exercise, Level } from "@/content/types";
-import { vocabKey, type SrsCard } from "./progress-core";
+import { lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { checkChoice, checkCorrection, checkFillBlank, checkReorder, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
 import { freshFirst, shuffled, type Rng } from "./test-draw";
 
@@ -20,6 +20,17 @@ export interface PackWord {
   /** syllables and the stressed one, to show how it is said (the lesson's own words) */
   syl?: string[];
   st?: number;
+  /** a picture of it (A1's words that can be seen) */
+  pic?: string;
+}
+/** The lesson's grammar point in a few lines, from its lecture: read before its exercises are asked. */
+export interface PackTip {
+  title: string;
+  /** the lecture's key points; may contain **bold** */
+  points: string[];
+  example?: PackSentence;
+  /** a mistake Vietnamese learners often make, and the right way */
+  mistake?: { wrong: string; right: string };
 }
 /** An English sentence and its Vietnamese meaning. */
 export interface PackSentence {
@@ -51,6 +62,8 @@ export interface PracticePack {
   speak: PackSentence[];
   /** the lesson's exercises, with their meanings */
   exercises: Exercise[];
+  /** the grammar point the exercises ask about (a chapter review has none) */
+  tip?: PackTip;
   /** the lesson after this one in the course */
   next: { slug: string; title: string } | null;
 }
@@ -58,6 +71,8 @@ export interface PracticePack {
 export type Item =
   /** a new word: seen and heard before it is asked */
   | { id: string; kind: "teach"; word: PackWord; key: string }
+  /** the lesson's grammar point: read before the first exercise */
+  | { id: string; kind: "tip"; tip: PackTip }
   /** the English word: pick its meaning */
   | { id: string; kind: "meaning"; word: PackWord; key: string; options: string[]; answer: number }
   /** the meaning: pick the English word */
@@ -105,6 +120,8 @@ export const NEW_PER_SESSION = 4;
 export const FOCUS_WORDS = 4;
 /** Words of earlier lessons brought back when due. */
 export const REVIEW_WORDS = 2;
+/** Exercises in the first session of a lesson: one fewer than later, for the grammar point read before them. */
+export const FIRST_EXERCISES = 3;
 /** A spoken sentence passes with this share of its words heard. */
 export const SPEAK_PASS = 70;
 
@@ -116,8 +133,19 @@ export interface SessionContext {
   /** the device can read aloud / hear speech */
   tts: boolean;
   stt: boolean;
+  /** sessions of this lesson before this one (see sessionsBefore) */
+  sessions: number;
   rng: Rng;
 }
+
+/** How often a lesson was practised before; done in full, its grammar has been read too. */
+export const sessionsBefore = (state: ProgressState, course: string, lesson: string): number => {
+  const key = lessonKey(course, lesson);
+  return Math.max(state.practiced[key]?.n ?? 0, state.lessons[key]?.done ? 1 : 0);
+};
+
+/** An exercise answered by picking or ordering what is on the screen; the others are typed from memory. */
+const isPicked = (x: Exercise) => x.kind === "multiple-choice" || x.kind === "listen-choose" || x.kind === "reorder";
 
 const wordsOf = (s: string) => s.trim().split(/\s+/).filter(Boolean);
 
@@ -167,6 +195,9 @@ function choice(right: string, wrong: string[], rng: Rng): { options: string[]; 
  * A session for one lesson: new words taught and asked, words due brought back, the lesson's exercises
  * (ones not met before first), a sentence to build, a word to spell and a sentence to say. Never empty for
  * a lesson with words or exercises.
+ *
+ * The first session of a lesson teaches before it tests: its grammar point comes before the exercises, which
+ * are then only picked or put in order. Typing them from memory starts with the second session.
  */
 export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const { rng } = ctx;
@@ -218,8 +249,11 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   if (pairWords.length >= 3) items.push({ id: id("pairs"), kind: "pairs", pairs: pairWords.map((w) => ({ key: keyOf(w), en: w.w, vi: w.vi })) });
 
   // the lesson's exercises: unseen first; listening only with a voice; at most one sentence to correct
-  const usable = pack.exercises.filter((x) => ctx.tts || x.kind !== "listen-choose");
-  const want = Math.max(2, Math.min(4, 9 - items.filter((x) => x.kind !== "teach").length));
+  const first = ctx.sessions === 0 && !pack.review;
+  const heard = pack.exercises.filter((x) => ctx.tts || x.kind !== "listen-choose");
+  const picked = first ? heard.filter(isPicked) : [];
+  const usable = picked.length > 0 ? picked : heard;
+  const want = first ? FIRST_EXERCISES : Math.max(2, Math.min(4, 9 - items.filter((x) => x.kind !== "teach").length));
   const exercises: Exercise[] = [];
   for (const x of freshFirst(usable, ctx.seen, rng)) {
     if (exercises.length === want) break;
@@ -249,6 +283,7 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const spellWord = focus.find((w) => !isNew(w) && /^[a-z'-]{2,12}$/i.test(w.w)) ?? focus.find((w) => /^[a-z'-]{2,10}$/i.test(w.w));
   const speakLine = ctx.stt && pack.speak.length > 0 ? pack.speak[Math.floor(rng() * pack.speak.length)] : null;
 
+  if (first && pack.tip && exercises.length > 0) items.push({ id: id("tip"), kind: "tip", tip: pack.tip });
   if (exercises[0]) items.push({ id: id("exercise"), kind: "exercise", exercise: exercises[0] });
   if (build) items.push(build);
   if (exercises[1]) items.push({ id: id("exercise"), kind: "exercise", exercise: exercises[1] });
@@ -271,14 +306,16 @@ export function itemAudio(item: Item): string | null {
   }
 }
 
-/** Whether an item is answered (and counted): every kind but the teaching card. */
-export const isScored = (item: Item): boolean => item.kind !== "teach";
+/** Whether an item is answered (and counted): every kind but the cards to read. */
+export const isScored = (item: Item): boolean => item.kind !== "teach" && item.kind !== "tip";
 
 /** Checks an answer. */
 export function grade(item: Item, a: Answer): Graded {
   switch (item.kind) {
     case "teach":
       return { ok: true, answer: item.word.w };
+    case "tip":
+      return { ok: true, answer: "" };
     case "meaning":
     case "recall":
     case "listen": {

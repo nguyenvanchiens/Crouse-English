@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { Check, Mic, Snail, Volume2, X } from "lucide-react";
+import { Check, Lightbulb, Mic, Snail, Volume2, X } from "lucide-react";
 import type { Exercise } from "@/content/types";
 import { play } from "@/lib/farm-sfx";
-import type { Answer, Graded, Item, PackSentence, PackWord } from "@/lib/practice";
+import type { Answer, Graded, Item, PackSentence, PackTip, PackWord } from "@/lib/practice";
 import { chipText, shuffleAvoidingAnswer } from "@/lib/scoring";
 import { listenOnce, speak, speakIfEnglish, stopSpeaking } from "@/lib/speech";
 import { fillGap } from "@/components/ui/blank-sentence";
+import { Rich } from "@/components/ui/rich";
 
 /*
  * The questions of a quick-practice session, one component per kind. Each reports the learner's answer so far
@@ -68,7 +69,10 @@ export function TeachView({ word }: { word: PackWord }) {
     <div className="mx-auto w-full max-w-md">
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
       <div className="clay mt-3 flex flex-col items-center p-6 text-center sm:p-8 short:flex-row short:gap-5 short:p-4 short:text-left">
-        <Speaker text={word.w} label={`Nghe từ ${word.w}`} big />
+        <div className="flex items-center gap-5 short:gap-3">
+          {word.pic && <span aria-hidden className="practice-pop text-7xl leading-none short:text-5xl">{word.pic}</span>}
+          <Speaker text={word.w} label={`Nghe từ ${word.w}`} big />
+        </div>
         <div className="mt-4 short:mt-0">
           <p lang="en" className="font-display text-5xl font-extrabold leading-none short:text-4xl">{word.w}</p>
           <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-3 short:justify-start">
@@ -92,6 +96,63 @@ export function TeachView({ word }: { word: PackWord }) {
           </span>
         </button>
       )}
+    </div>
+  );
+}
+
+/** Key points on the card itself; the rest are in the lesson, and behind "Xem mẹo". */
+const CARD_POINTS = 3;
+
+/** The lesson's grammar point: its key points, an example to hear and a common mistake. */
+export function TipCard({ tip, all = false }: { tip: PackTip; all?: boolean }) {
+  return (
+    <>
+      <h2 className="font-display text-2xl font-extrabold leading-tight short:text-xl">{tip.title}</h2>
+      <ul className="mt-3 space-y-2.5 short:mt-2 short:space-y-1">
+        {(all ? tip.points : tip.points.slice(0, CARD_POINTS)).map((p) => (
+          <li key={p} className="flex gap-2.5">
+            <span aria-hidden className="mt-2 size-2.5 shrink-0 rounded-full bg-tangerine" />
+            <span className="min-w-0"><Rich text={p} /></span>
+          </li>
+        ))}
+      </ul>
+      {tip.example && (
+        <button type="button" onClick={() => speak(tip.example!.en)} className="mt-4 flex w-full items-start gap-3 rounded-2xl border-2 border-ink/15 bg-card p-3 text-left hover:bg-sky short:mt-2 short:p-2">
+          <Volume2 className="mt-1 size-5 shrink-0 text-tangerine-deep" aria-hidden />
+          <span>
+            <span className="sr-only">Nghe câu ví dụ: </span>
+            <span lang="en" className="block font-semibold">{tip.example.en}</span>
+            <span className="block text-ink-soft">{tip.example.vi}</span>
+          </span>
+        </button>
+      )}
+      {tip.mistake && (
+        <dl className="mt-3 space-y-1 rounded-2xl bg-sky px-4 py-3 short:mt-2 short:py-2">
+          <div className="flex gap-2">
+            <dt><X className="mt-0.5 size-5 text-tangerine-deep" strokeWidth={3} aria-label="Câu sai:" /></dt>
+            <dd className="text-ink-soft line-through decoration-tangerine-deep">{tip.mistake.wrong}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt><Check className="mt-0.5 size-5 text-leaf" strokeWidth={3} aria-label="Câu đúng:" /></dt>
+            <dd className="font-semibold">{tip.mistake.right}</dd>
+          </div>
+        </dl>
+      )}
+    </>
+  );
+}
+
+/** The grammar point before the first exercise asks about it. */
+export function TipView({ tip }: { tip: PackTip }) {
+  return (
+    <div className="mx-auto w-full max-w-xl">
+      <p className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-leaf-soft px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">
+        <Lightbulb className="size-4" aria-hidden />
+        Mẹo của bài
+      </p>
+      <div className="clay mt-3 p-5 sm:p-7 short:p-4">
+        <TipCard tip={tip} />
+      </div>
     </div>
   );
 }
@@ -217,7 +278,9 @@ export function WordChoiceView({ item, answer, graded, onAnswer, tts }: ItemView
       {item.kind === "recall" && (
         <>
           <ItemTitle>Từ tiếng Anh nào nghĩa là</ItemTitle>
-          <Bubble>“{w.vi}”</Bubble>
+          <Bubble>
+            {w.pic && <span aria-hidden className="mr-3 text-4xl align-middle short:text-2xl">{w.pic}</span>}“{w.vi}”
+          </Bubble>
           <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={pick} speakText={(o) => o} grid lang="en" />
         </>
       )}
@@ -681,6 +744,8 @@ export function ItemView(props: ItemViewProps) {
   switch (props.item.kind) {
     case "teach":
       return <TeachView word={props.item.word} />;
+    case "tip":
+      return <TipView tip={props.item.tip} />;
     case "meaning":
     case "recall":
     case "listen":

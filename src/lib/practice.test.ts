@@ -85,6 +85,8 @@ const ctx = (over: Partial<SessionContext> = {}): SessionContext => ({
   seen: [],
   tts: true,
   stt: true,
+  // the lesson has been practised before: what its first session does is in first-session.test.ts
+  sessions: 1,
   rng: seeded(7),
   ...over,
 });
@@ -481,11 +483,11 @@ describe("the day's quests", () => {
     expect(s.points.earned - before).toBe(POINTS.quest);
   });
 
-  it("always ask for the goal, plus two others that change with the day", () => {
+  it("always ask for one session and the goal, plus another that changes with the day", () => {
     const days = ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"];
     const sets = days.map((d) => questsFor(d, { day: d, sessions: 0, correct: 0, perfect: 0, combo: 0, words: 0 }, 0, 10).map((q) => q.id));
     for (const ids of sets) {
-      expect(ids[0]).toBe("goal");
+      expect(ids.slice(0, 2)).toEqual(["session", "goal"]);
       expect(new Set(ids).size).toBe(3);
     }
     expect(new Set(sets.map((s) => s.join())).size).toBeGreaterThan(1);

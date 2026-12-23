@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Flame, Lock, Sparkles } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Flame, Sparkles } from "lucide-react";
+import { LockedPage } from "@/components/locked-page";
 import { ALL_DRILLS } from "@/content/drills";
 import { PLAN_START } from "@/content/my-plan";
 import { WEEKDAY_VI } from "@/content/today";
@@ -141,17 +142,7 @@ export function TodayPlan({ input }: { input: PlanInput }) {
   if (!loaded) return <div className="clay h-96 animate-pulse bg-card" aria-hidden />;
 
   if (!session) {
-    return (
-      <div className="clay mx-auto max-w-xl p-8 text-center">
-        <Lock className="mx-auto size-10 text-ink-soft" aria-hidden />
-        <h1 className="mt-4 font-display text-4xl font-extrabold">Trang riêng</h1>
-        <p className="mt-3 text-lg text-ink-soft">Trang này chỉ hiện sau khi đăng nhập.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/dang-nhap" className="btn btn-primary">Đăng nhập</Link>
-          <Link href="/khoa-hoc" className="btn btn-ghost">Xem các khóa học</Link>
-        </div>
-      </div>
-    );
+    return <LockedPage />;
   }
 
   // every day from the first one is read off the same calendar, recomputed from progress
