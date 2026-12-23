@@ -3354,7 +3354,7 @@ export function FarmWorld({
           potions (Q, X). Kept clear of the column of round buttons on the right; on a short screen it sits in the corner and
           the bar below stops short of it */}
       {inRegion && (
-        <div className="pointer-events-none absolute bottom-[calc(7.25rem+var(--sb))] right-[calc(0.75rem+var(--sr))] z-20 h-[150px] w-[290px] select-none short:bottom-[calc(0.75rem+var(--sb))]">
+        <div className="pointer-events-none absolute bottom-[calc(7.25rem+var(--sb))] right-[calc(0.75rem+var(--sr))] z-20 h-[150px] w-[290px] select-none max-sm:bottom-[calc(3.75rem+var(--sb))] short:bottom-[calc(0.75rem+var(--sb))]">
           {fightSkills.map((sk, slot) => (
             <SkillButton
               key={sk.id}
@@ -3448,7 +3448,7 @@ export function FarmWorld({
       {touch && !(fishing && !inBarn && (fishing.phase === "hooked" || fishing.phase === "reel")) && (
         <div
           aria-hidden
-          className="absolute bottom-[calc(7.25rem+var(--sb))] left-[calc(0.75rem+var(--sl))] z-20 grid size-28 short:bottom-[calc(3.75rem+var(--sb))] touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
+          className="absolute bottom-[calc(7.25rem+var(--sb))] left-[calc(0.75rem+var(--sl))] z-20 grid size-28 max-sm:bottom-[calc(3.75rem+var(--sb))] short:bottom-[calc(3.75rem+var(--sb))] touch-none select-none place-items-center rounded-full border-2 border-ink/50 bg-card/35 shadow-[0_2px_0_0_rgb(0_0_0/0.15)] backdrop-blur-[1px]"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             moveStick(e);
@@ -3469,7 +3469,7 @@ export function FarmWorld({
       >
         {/* the next thing worth doing, whenever it is somewhere else: one tap walks there (on a short screen, at the end
             of the bar's row rather than a row of its own) */}
-        <div className="mb-1.5 flex h-9 justify-center short:order-last short:mb-0 short:max-w-[45%] short:shrink-0">
+        <div className="mb-1.5 flex h-9 justify-center max-sm:hidden short:hidden">
           {hint && !indoors && !inRegion && !fishing && !same(near, hint.target) && (
             <button
               type="button"
@@ -3487,27 +3487,33 @@ export function FarmWorld({
             </button>
           )}
         </div>
-        <div className="pointer-events-auto flex h-[3.75rem] items-center gap-x-2 rounded-2xl border-2 border-ink bg-card/95 px-2.5 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:gap-x-3 sm:px-3 short:h-11 short:min-w-0 short:flex-1 short:rounded-xl short:py-1" role="status" aria-live="polite">
+        {/* on a phone (narrow, or held sideways) the bar keeps no words, only its button, on a clear strip of the same
+            fixed height that lets taps through to the map; the words are still read out to a screen reader */}
+        <div
+          className="pointer-events-auto flex h-[3.75rem] items-center gap-x-2 rounded-2xl border-2 border-ink bg-card/95 px-2.5 py-1.5 shadow-[0_3px_0_0_var(--color-ink)] sm:gap-x-3 sm:px-3 max-sm:pointer-events-none max-sm:h-10 max-sm:justify-center max-sm:border-0 max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none short:pointer-events-none short:h-10 short:min-w-0 short:flex-1 short:justify-center short:border-0 short:bg-transparent short:p-0 short:shadow-none"
+          role="status"
+          aria-live="polite"
+        >
           {info ? (
             <>
-              <p className="line-clamp-2 min-w-0 flex-1 text-[0.8125rem] font-semibold leading-tight sm:text-base sm:leading-snug short:line-clamp-1 short:text-sm">
+              <p className="line-clamp-2 min-w-0 flex-1 text-[0.8125rem] font-semibold leading-tight sm:text-base sm:leading-snug max-sm:sr-only short:sr-only">
                 <InfoTitle text={info.title} />
               </p>
               {info.action && near && (
-                <button type="button" onClick={() => use(near)} className="btn btn-primary ml-auto min-h-10 shrink-0 px-3 py-1.5 text-sm sm:px-4 short:min-h-8 short:py-1">
+                <button type="button" onClick={() => use(near)} className="btn btn-primary pointer-events-auto ml-auto min-h-10 shrink-0 px-3 py-1.5 text-sm sm:px-4 max-sm:mx-auto short:mx-auto">
                   <ActionLabel text={info.action} />
                   <kbd className={`ml-1 hidden rounded border border-ink/40 bg-card/60 px-1 text-xs font-bold text-ink ${touch ? "" : "sm:inline"}`}>E</kbd>
                 </button>
               )}
             </>
           ) : inBarn ? (
-            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft short:line-clamp-1">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft max-sm:sr-only short:sr-only">🏚️ Trong nhà kho: đi tới từng kệ để nghe tên món hàng.</p>
           ) : scene === "casino" ? (
-            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft short:line-clamp-1">
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft max-sm:sr-only short:sr-only">
               🎰 <span lang="en">Casino</span>: đi tới một bàn để chơi.
             </p>
           ) : (
-            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft short:line-clamp-1">
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-ink-soft max-sm:sr-only short:sr-only">
               {touch ? (
                 <span>Kéo nút tròn để đi, hoặc chạm vào nơi muốn đến. </span>
               ) : (
@@ -3521,7 +3527,7 @@ export function FarmWorld({
           )}
           {indoors ? (
             near?.kind !== "door" && (
-            <button type="button" onClick={() => moveTo("farm")} className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold">
+            <button type="button" onClick={() => moveTo("farm")} className="pointer-events-auto flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 text-sm font-bold max-sm:ml-auto short:ml-auto">
               <DoorOpen className="size-4" aria-hidden /> Ra ngoài
             </button>
             )
