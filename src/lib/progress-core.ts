@@ -32,6 +32,8 @@ import {
 } from "./points";
 
 export const STORAGE_KEY = "ce:progress:v1";
+/** Where the review's own records are kept a second time (see reviewCopy). */
+export const REVIEW_KEY = "ce:review:v1";
 
 export interface LessonRecord { done: boolean; score: number | null; completedAt: string }
 export interface Streak { current: number; lastDay: string | null }
@@ -65,10 +67,27 @@ export interface ProgressState {
   daily: DailyStats;
   /** the learner has picked a daily goal (asked once, at the end of the first session) */
   goalChosen: boolean;
+  /** exercises done wrong, by exerciseKey(): when each is asked again (see MISTAKE_DAYS) */
+  mistakes: Record<string, SrsCard>;
+  /** review sessions of everything learned (/luyen/on-tap) */
+  reviews: ReviewRecord;
+  /** the last level test taken in each course, by course slug; the best score is in `lessons` */
+  tests: Record<string, TestRecord>;
 }
 
-/** Quick practice on one lesson: sessions finished, the best share right the first time, when last. */
-export interface PracticeRecord { n: number; best: number; at: string }
+/**
+ * Quick practice on one lesson: sessions finished, the best share right the first time, when first (not known of a
+ * lesson last practised before that was kept) and last, and whether the lesson is behind the learner (decided when a
+ * session ends, see applyFinishSession).
+ */
+export interface PracticeRecord { n: number; best: number; first?: string; at: string; covered: boolean }
+/** Review sessions: how many, the best share right, when last, and how many in a row with no lesson between. */
+export interface ReviewRecord { n: number; best: number; at: string; run: number }
+/**
+ * A level test taken: when, its score, and the chapters to go over before the next, as the slugs of their reviews;
+ * `revised` are those practised since.
+ */
+export interface TestRecord { at: string; score: number; weak: string[]; revised: string[] }
 /** What was done on one day, for its quests. */
 export interface DailyStats { day: string; sessions: number; correct: number; perfect: number; combo: number; words: number }
 
@@ -99,8 +118,13 @@ export function emptyState(): ProgressState {
     practiced: {},
     daily: emptyDaily(""),
     goalChosen: false,
+    mistakes: {},
+    reviews: emptyReviews(),
+    tests: {},
   };
 }
+
+const emptyReviews = (): ReviewRecord => ({ n: 0, best: 0, at: "", run: 0 });
 
 /** Lessons whose slug changed: progress saved under the old key carries over to the new one. */
 export const RENAMED_LESSONS: Record<string, string> = {
@@ -113,15 +137,26 @@ function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-export function parseState(raw: string | null): ProgressState {
-  if (!raw) return emptyState();
-  let data: unknown;
+function savedRecord(raw: string | null): Record<string, unknown> | null {
   try {
-    data = JSON.parse(raw);
+    const data: unknown = raw === null ? null : JSON.parse(raw);
+    return isRecord(data) ? data : null;
   } catch {
-    return emptyState();
+    return null;
   }
-  if (!isRecord(data) || data.version !== 1) return emptyState();
+}
+
+/**
+ * The mistakes, the reviews and the tests, kept apart as well: a page opened before the site knew of them (a tab left
+ * open, the copy an installed app shows offline) saves the progress without them.
+ */
+export const reviewCopy = ({ mistakes, reviews, tests }: ProgressState): Pick<ProgressState, "mistakes" | "reviews" | "tests"> => ({ mistakes, reviews, tests });
+
+/** The progress saved; `copy` is what was kept of the review, used when the progress was saved without it. */
+export function parseState(raw: string | null, copy: string | null = null): ProgressState {
+  const data = savedRecord(raw);
+  if (data?.version !== 1) return emptyState();
+  const review = data.mistakes === undefined ? (savedRecord(copy) ?? {}) : data;
   const base = emptyState();
   const streak = data.streak;
   const placement = data.placement;
@@ -136,9 +171,7 @@ export function parseState(raw: string | null): ProgressState {
             .map(([k, v]) => [RENAMED_LESSONS[k] ?? k, v]),
         )
       : {},
-    srs: isRecord(data.srs)
-      ? Object.fromEntries(Object.entries(data.srs).filter((e): e is [string, SrsCard] => isSrsCard(e[1])))
-      : {},
+    srs: parseCards(data.srs),
     topics: Array.isArray(data.topics) ? [...new Set(data.topics.filter((t): t is string => typeof t === "string"))] : [],
     points: parsePoints(data.points),
     rewards: parseRewards(data.rewards),
@@ -151,10 +184,15 @@ export function parseState(raw: string | null): ProgressState {
     dailyGoal: (DAILY_GOALS as readonly unknown[]).includes(data.dailyGoal) ? (data.dailyGoal as number) : DEFAULT_DAILY_GOAL,
     bestStreak: Number.isInteger(data.bestStreak) && (data.bestStreak as number) >= 0 ? (data.bestStreak as number) : 0,
     practiced: isRecord(data.practiced)
-      ? Object.fromEntries(Object.entries(data.practiced).filter((e): e is [string, PracticeRecord] => isPracticeRecord(e[1])))
+      ? Object.fromEntries(Object.entries(data.practiced).flatMap(([k, v]) => (isPracticeRecord(v) ? [[k, parsePractice(v)]] : [])))
       : {},
     daily: parseDaily(data.daily),
     goalChosen: data.goalChosen === true,
+    mistakes: parseCards(review.mistakes),
+    reviews: parseReviews(review.reviews),
+    tests: isRecord(review.tests)
+      ? Object.fromEntries(Object.entries(review.tests).flatMap(([k, v]) => (isTestRecord(v) ? [[k, { at: v.at, score: v.score, weak: strings(v.weak), revised: strings(v.revised) }]] : [])))
+      : {},
     streak:
       isRecord(streak) && Number.isInteger(streak.current) && (streak.current as number) >= 0
         ? { current: streak.current as number, lastDay: typeof streak.lastDay === "string" ? streak.lastDay : null }
@@ -188,8 +226,31 @@ function isIsoDate(v: unknown): v is string {
   return typeof v === "string" && !Number.isNaN(Date.parse(v));
 }
 
-function isPracticeRecord(v: unknown): v is PracticeRecord {
+type SavedPractice = Omit<PracticeRecord, "first" | "covered"> & { first?: unknown; covered?: unknown };
+
+function isPracticeRecord(v: unknown): v is SavedPractice {
   return isRecord(v) && Number.isInteger(v.n) && (v.n as number) > 0 && typeof v.best === "number" && v.best >= 0 && v.best <= 100 && isIsoDate(v.at);
+}
+
+/** Before `covered` was kept, two sessions put a lesson behind the learner: those stay there. */
+function parsePractice(v: SavedPractice): PracticeRecord {
+  return { n: v.n, best: v.best, ...(isIsoDate(v.first) ? { first: v.first } : {}), at: v.at, covered: v.covered === undefined ? v.n >= COVER_AFTER : v.covered === true };
+}
+
+function parseReviews(v: unknown): ReviewRecord {
+  const count = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0;
+  if (!isRecord(v) || !count(v.n) || v.n === 0 || !isIsoDate(v.at)) return emptyReviews();
+  return { n: v.n, best: typeof v.best === "number" ? Math.max(0, Math.min(100, v.best)) : 0, at: v.at, run: count(v.run) ? v.run : 0 };
+}
+
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+
+function isTestRecord(v: unknown): v is TestRecord {
+  return isRecord(v) && isIsoDate(v.at) && typeof v.score === "number" && Array.isArray(v.weak);
+}
+
+function parseCards(v: unknown): Record<string, SrsCard> {
+  return isRecord(v) ? Object.fromEntries(Object.entries(v).filter((e): e is [string, SrsCard] => isSrsCard(e[1]))) : {};
 }
 
 function parseDaily(v: unknown): DailyStats {
@@ -223,7 +284,8 @@ export function todayKey(d: Date = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function dayNumber(key: string): number {
+/** A day's number, one more than the day before it. */
+export function dayNumber(key: string): number {
   const [y, m, d] = key.split("-").map(Number);
   return Date.UTC(y, m - 1, d) / 86_400_000;
 }
@@ -319,41 +381,6 @@ export function applyQuestAwards(state: ProgressState, now: Date): ProgressState
   return points === state.points ? state : { ...state, points };
 }
 
-/** At most this many never-seen words join a day's review, so a finished course doesn't flood it. */
-export const NEW_PER_DAY = 15;
-/** The most words in one day's review. */
-export const SESSION_MAX = 30;
-
-/**
- * How many words today's review holds, as the review page builds it (lib/review-queue): every met word whose
- * day has come, then at most NEW_PER_DAY never-seen ones, at most SESSION_MAX in all. Met: in a lesson done in
- * full or met in a quick practice (it has its card), in an added topic, or the learner's own.
- */
-export function dueWordCount(courses: Course[], state: ProgressState, today: string): number {
-  const met = new Set<string>(state.custom.map((c) => customWordKey(c.word)));
-  for (const c of courses) {
-    for (const l of c.modules.flatMap((m) => m.lessons)) {
-      const done = state.lessons[lessonKey(c.slug, l.slug)]?.done === true;
-      for (const s of l.steps) {
-        if (s.type !== "vocab") continue;
-        for (const w of s.words) {
-          const key = vocabKey(c.slug, w.word);
-          if (done || state.srs[key] !== undefined) met.add(key);
-        }
-      }
-    }
-    for (const t of c.wordBank ?? []) if (state.topics.includes(topicKey(c.slug, t.id))) for (const w of t.words) met.add(vocabKey(c.slug, w.word));
-  }
-  let due = 0;
-  let fresh = 0;
-  for (const key of met) {
-    const card = state.srs[key];
-    if (!card) fresh++;
-    else if (isDue(card, today)) due++;
-  }
-  return Math.min(due + Math.min(fresh, NEW_PER_DAY), SESSION_MAX);
-}
-
 /** Words the learner has remembered at least twice in a row in the review (box 2 and up). */
 export const wordsRemembered = (state: ProgressState): number => Object.values(state.srs).filter((c) => c.box >= 2).length;
 
@@ -406,6 +433,21 @@ export function applyEnroll(state: ProgressState, courseSlug: string): ProgressS
   return { ...state, enrolled: [...state.enrolled, courseSlug] };
 }
 
+/** What a finished lesson leaves for the review. */
+export interface LessonOutcome {
+  /** its exercises, by exerciseKey(), right or wrong the first time */
+  exercises?: Asked[];
+  /** a level test: the chapters to go over again, as the slugs of their reviews */
+  weak?: string[];
+}
+
+/** A chapter that went badly in a level test is ticked off once its review is practised, or done again in full. */
+function tickChapter(tests: Record<string, TestRecord>, courseSlug: string, lessonSlug: string): Record<string, TestRecord> {
+  const t = tests[courseSlug];
+  if (!t || !t.weak.includes(lessonSlug) || t.revised.includes(lessonSlug)) return tests;
+  return { ...tests, [courseSlug]: { ...t, revised: [...t.revised, lessonSlug] } };
+}
+
 export function applyCompleteLesson(
   state: ProgressState,
   courseSlug: string,
@@ -413,17 +455,33 @@ export function applyCompleteLesson(
   score: number | null,
   now: Date,
   kind: "lesson" | "review" | "final" = "lesson",
+  outcome: LessonOutcome = {},
 ): ProgressState {
   const key = lessonKey(courseSlug, lessonSlug);
   const prev = state.lessons[key];
   const best =
     score === null ? (prev?.score ?? null) : prev?.score != null ? Math.max(prev.score, score) : score;
+  // a level test counts from the day it is first passed, whatever came before
+  const passes = kind === "final" && (best ?? 0) >= FINAL_PASS && (prev?.score ?? 0) < FINAL_PASS;
+  // its words get no day of their own here: the sessions ask them for the first time, a few at once (see neverAsked)
+  let mistakes = state.mistakes;
+  let filed = 0;
+  for (const x of kind === "final" ? [] : (outcome.exercises ?? [])) {
+    if (!x.ok && !(x.key in mistakes) && filed++ >= MISTAKES_A_LESSON) continue;
+    mistakes = mistakeCard(mistakes, x.key, x.ok, todayKey(now));
+  }
   const next = recordActivity(
     {
       ...applyEnroll(state, courseSlug),
+      mistakes,
+      reviews: { ...state.reviews, run: 0 },
+      tests:
+        kind === "final"
+          ? { ...state.tests, [courseSlug]: { at: now.toISOString(), score: score ?? 0, weak: outcome.weak ?? [], revised: [] } }
+          : tickChapter(state.tests, courseSlug, lessonSlug),
       lessons: {
         ...state.lessons,
-        [key]: { done: true, score: best, completedAt: prev?.done ? prev.completedAt : now.toISOString() },
+        [key]: { done: true, score: best, completedAt: prev?.done && !passes ? prev.completedAt : now.toISOString() },
       },
     },
     now,
@@ -460,8 +518,16 @@ export function applyPlacement(
 
 // ---- spaced repetition (Leitner boxes) for vocabulary ----
 
-/** Days until the next review after a correct answer, by the box the card moves into. */
-export const SRS_INTERVALS = [1, 2, 4, 7, 15, 30];
+/**
+ * Days until the next review after a correct answer, by the box the card moves into. The last two let a word
+ * known for a month out of the way of the ones still being learned.
+ */
+export const SRS_INTERVALS = [1, 2, 4, 7, 15, 30, 60, 120];
+
+/** Days until an exercise done wrong is asked again: after the mistake, then after a right answer. */
+export const MISTAKE_DAYS = [2, 7];
+/** New mistakes a full lesson files, at most, its first ones: its fourteen exercises turn around the same few points. */
+export const MISTAKES_A_LESSON = 3;
 
 export function vocabKey(courseSlug: string, word: string): string {
   return `${courseSlug}/${word.toLowerCase()}`;
@@ -500,30 +566,77 @@ export function practiceCard(srs: Record<string, SrsCard>, key: string, ok: bool
   return { ...srs, [key]: { box, due: addDays(today, SRS_INTERVALS[box - 1]) } };
 }
 
+/** The key an exercise is filed under when it is done wrong; its copy in a chapter review ("…-r") is the same one. */
+export const exerciseKey = (courseSlug: string, exerciseId: string): string => `${courseSlug}/${exerciseId.replace(/-r$/, "")}`;
+
+/**
+ * An exercise answered: wrong files it (or starts it again) for MISTAKE_DAYS[0] days on; right, once its day has
+ * come, moves it on, and after the last of MISTAKE_DAYS lets it go. A right answer before its day changes nothing.
+ */
+export function mistakeCard(mistakes: Record<string, SrsCard>, key: string, ok: boolean, today: string): Record<string, SrsCard> {
+  if (!ok) return { ...mistakes, [key]: { box: 0, due: addDays(today, MISTAKE_DAYS[0]) } };
+  const prev = mistakes[key];
+  if (!prev || prev.due > today) return mistakes;
+  const box = prev.box + 1;
+  if (box < MISTAKE_DAYS.length) return { ...mistakes, [key]: { box, due: addDays(today, MISTAKE_DAYS[box]) } };
+  const rest = { ...mistakes };
+  delete rest[key];
+  return rest;
+}
+
+/** Something asked, by its key, and whether it was right the first time. */
+export interface Asked { key: string; ok: boolean }
+
 /** What a finished quick-practice session reports. */
 export interface SessionInput {
-  course: string;
-  lesson: string;
+  /** the lesson practised; both null for a review of everything learned */
+  course: string | null;
+  lesson: string | null;
   /** percent right the first time */
   accuracy: number;
   /** right answers, second tries included */
   correct: number;
   bestCombo: number;
-  words: { key: string; ok: boolean }[];
+  words: Asked[];
+  /** exercises asked, by exerciseKey() */
+  exercises?: Asked[];
+  /** every word the lesson teaches: it is behind the learner only once all have been met */
+  lessonWords?: string[];
   xp: number;
 }
 
+/** A lesson is behind the learner after this many sessions, its words all met and one session this good… */
+export const COVER_AFTER = 2;
+export const COVER_BEST = 60;
+/** …or after this many whatever they were like: practice is never a wall. */
+export const COVER_ANYWAY = 4;
+
 /**
- * A finished quick-practice session: a day of study (the streak), the lesson's practice record, its words'
- * spaced review, today's counts and quests, and its points (capped a day). Puts the course in "my courses".
+ * A finished quick-practice session, on a lesson or a review: a day of study (the streak), its words and
+ * exercises filed for their next day, today's counts and quests, and its points (capped a day). A lesson's
+ * also keeps the lesson's practice record and puts the course in "my courses".
  */
 export function applyFinishSession(state: ProgressState, s: SessionInput, now: Date): ProgressState {
   const today = todayKey(now);
-  const key = lessonKey(s.course, s.lesson);
-  const prev = state.practiced[key];
-  const next = recordActivity(applyEnroll(state, s.course), now);
+  const next = recordActivity(s.course === null ? state : applyEnroll(state, s.course), now);
   let srs = next.srs;
   for (const w of s.words) srs = practiceCard(srs, w.key, w.ok, today);
+  let mistakes = next.mistakes;
+  for (const x of s.exercises ?? []) mistakes = mistakeCard(mistakes, x.key, x.ok, today);
+  let { practiced, reviews, tests } = next;
+  if (s.course !== null && s.lesson !== null) {
+    const key = lessonKey(s.course, s.lesson);
+    const prev = practiced[key];
+    const n = (prev?.n ?? 0) + 1;
+    const best = Math.max(prev?.best ?? 0, Math.round(s.accuracy));
+    const met = (s.lessonWords ?? []).every((k) => srs[k] !== undefined);
+    const covered = prev?.covered === true || n >= COVER_ANYWAY || (n >= COVER_AFTER && best >= COVER_BEST && met);
+    practiced = { ...practiced, [key]: { n, best, first: prev?.first ?? prev?.at ?? now.toISOString(), at: now.toISOString(), covered } };
+    reviews = { ...reviews, run: 0 };
+    tests = tickChapter(tests, s.course, s.lesson);
+  } else {
+    reviews = { n: reviews.n + 1, best: Math.max(reviews.best, Math.round(s.accuracy)), at: now.toISOString(), run: reviews.run + 1 };
+  }
   const d = dailyOf(next, today);
   const remembered = s.words.filter((w) => w.ok).length;
   const { points } = awardSession(next.points, s.xp, today, now);
@@ -531,8 +644,11 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
     {
       ...next,
       srs,
+      mistakes,
       points,
-      practiced: { ...next.practiced, [key]: { n: (prev?.n ?? 0) + 1, best: Math.max(prev?.best ?? 0, Math.round(s.accuracy)), at: now.toISOString() } },
+      practiced,
+      reviews,
+      tests,
       daily: {
         day: today,
         sessions: d.sessions + 1,

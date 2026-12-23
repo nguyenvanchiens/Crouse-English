@@ -1,5 +1,5 @@
 import type { VocabWord } from "@/content/types";
-import { customWordKey, isDue, NEW_PER_DAY, SESSION_MAX, type CustomWord, type ProgressState } from "./progress-core";
+import { customWordKey, isDue, type CustomWord, type ProgressState } from "./progress-core";
 
 export interface ReviewWord {
   /** vocabKey(course, word), or customWordKey(word) for the learner's own words */
@@ -13,7 +13,10 @@ export interface ReviewWord {
   word: VocabWord;
 }
 
-export { NEW_PER_DAY, SESSION_MAX };
+/** At most this many never-seen words join a day's review, so a finished course doesn't flood it. */
+export const NEW_PER_DAY = 15;
+/** The most words in one day's review. */
+export const SESSION_MAX = 30;
 
 /** Shown where a course name would be, for the learner's own words. */
 export const CUSTOM_LABEL = "Từ của tôi";

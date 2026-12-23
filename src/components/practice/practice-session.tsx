@@ -4,57 +4,103 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Flame, Lightbulb, Volume2, VolumeX, X, XCircle } from "lucide-react";
+import type { Course } from "@/content/types";
 import { play, setMuted, useSoundOn } from "@/lib/farm-sfx";
-import { buildSession, grade, isScored, itemAudio, retryOf, sessionsBefore, sessionXp, summarize, type Answer, type Graded, type Item, type Outcome, type PracticePack } from "@/lib/practice";
+import { grade, isRetry, isScored, itemAudio, itemVoice, questionId, retriesOf, sessionXp, silent, summarize, type Answer, type Graded, type Item, type Outcome, type PracticePack } from "@/lib/practice";
+import { REVIEW_HREF } from "@/lib/learn-path";
+import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
 import { progress, useProgress } from "@/lib/progress";
-import { todayKey, type ProgressState } from "@/lib/progress-core";
+import { todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
+import { sessionData, warmReview, type SessionData } from "@/lib/review-data";
+import type { ReviewIndex } from "@/lib/review-source";
 import { addSeen, getSeen } from "@/lib/seen";
 import { setDefaultAccent, speak, stopSpeaking, useSpeechSupport } from "@/lib/speech";
 import { useStudyTimer } from "@/lib/use-study-timer";
+import { NothingToReview } from "./nothing-to-review";
 import { ItemView, TipCard } from "./practice-items";
 import { SessionDone, type DoneInfo } from "./session-done";
 
 const seenKey = (pack: PracticePack) => `practice:${pack.course}/${pack.lesson}`;
-const baseId = (item: Item) => item.id.replace(/-again$/, "");
-const isRetry = (item: Item) => item.id.endsWith("-again");
-const hearing = (item: Item) => item.kind === "listen" || (item.kind === "exercise" && item.exercise.kind === "listen-choose");
+/** The words a lesson teaches, by their cards; a chapter review has none of its own. */
+const ownWordKeys = (pack: PracticePack) => (pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w)));
+const hearing = (item: Item) => silent(item) !== item;
+
+/** Over a question that comes back: from this session, from another lesson, or a word learned before. */
+function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } | null {
+  if (isRetry(item)) return { text: "Làm lại câu sai", tone: "border-tangerine-deep bg-tangerine-soft" };
+  if (item.kind === "exercise" && item.from !== undefined) return { text: `Thử lại câu hôm trước · ${item.from}`, tone: "border-grape bg-grape-soft" };
+  // in a review every word is one learned before
+  if (inLesson && "old" in item && item.old) return { text: "Từ đã học", tone: "border-ink/25 bg-card" };
+  return null;
+}
 
 const PRAISE = ["Chính xác!", "Tuyệt vời!", "Giỏi lắm!", "Chuẩn rồi!", "Quá đỉnh!"];
 
-/**
- * The quick practice of one lesson, the whole screen: progress along the top, the question, and the button
- * under the thumb that checks and then moves on; the answer rises from the bottom, green or orange, with its
- * meaning and why. A wrong answer comes back once at the end. Built in the browser (it reads the learner's
- * words and what was met before); the server sends the pack.
- */
-export function PracticeSession({ pack }: { pack: PracticePack }) {
-  const { state, ready } = useProgress();
-  const [run, setRun] = useState(0);
-  useEffect(() => {
-    setDefaultAccent(pack.british ? "GB" : "US");
-    return () => setDefaultAccent("US");
-  }, [pack.british]);
-  if (!ready) {
-    return (
-      <div className="flex h-dvh flex-col bg-sky" aria-busy="true">
-        <div className="mx-auto flex w-full max-w-4xl items-center gap-4 px-4 pt-4 sm:px-6">
-          <span className="size-11 rounded-full bg-card" />
-          <span className="h-4 flex-1 rounded-full bg-card" />
-        </div>
-        <p className="sr-only">Đang chuẩn bị bài luyện…</p>
-      </div>
-    );
-  }
-  return <SessionRun key={run} pack={pack} initial={state} onAgain={() => setRun((r) => r + 1)} />;
+export interface PracticeProps {
+  /** the lesson practised; null for a review of everything learned */
+  pack: PracticePack | null;
+  /** where the words and exercises of the other courses are (see lib/review-data) */
+  files: ReviewIndex;
+  /** the open courses' outlines, to say what comes next */
+  courses: Course[];
 }
 
-function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: ProgressState; onAgain: () => void }) {
+/**
+ * A quick practice, of one lesson or of everything learned, the whole screen: progress along the top, the question,
+ * and the button under the thumb that checks and then moves on; the answer rises from the bottom, green or orange,
+ * with its meaning and why. A wrong answer comes back once at the end. Built in the browser (it reads the learner's
+ * words and what was met before); the server sends the lesson's pack, and old words are fetched when some are due.
+ */
+export function PracticeSession(props: PracticeProps) {
+  const { state, ready } = useProgress();
+  const [run, setRun] = useState(0);
+  useEffect(() => () => setDefaultAccent("US"), []);
+  if (!ready) return <Preparing />;
+  return <SessionLoader key={run} {...props} state={state} onAgain={() => setRun((r) => r + 1)} />;
+}
+
+function Preparing() {
+  return (
+    <div className="flex h-dvh flex-col bg-sky" aria-busy="true">
+      <div className="mx-auto flex w-full max-w-4xl items-center gap-4 px-4 pt-4 sm:px-6">
+        <span className="size-11 rounded-full bg-card" />
+        <span className="h-4 flex-1 rounded-full bg-card" />
+      </div>
+      {/* read aloud at once, seen only when it takes a while */}
+      <p className="practice-late m-auto pb-24 font-display text-xl font-bold text-ink-soft">Đang chuẩn bị bài luyện…</p>
+    </div>
+  );
+}
+
+type RunProps = PracticeProps & { onAgain: () => void };
+
+/** Fetches what the session brings back from other lessons, for the progress as it is when it starts. */
+function SessionLoader({ state, ...props }: RunProps & { state: ProgressState }) {
+  const { pack, files } = props;
+  const [initial] = useState(state);
+  const [data, setData] = useState<SessionData | null>(null);
+  useEffect(() => {
+    let live = true;
+    void sessionData(files, initial, todayKey(), pack ?? undefined).then((d) => {
+      if (live) setData(d);
+    });
+    return () => {
+      live = false;
+    };
+  }, [files, initial, pack]);
+  return data ? <SessionRun {...props} data={data} initial={initial} /> : <Preparing />;
+}
+
+function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps & { data: SessionData; initial: ProgressState }) {
   useStudyTimer();
   const router = useRouter();
   const { state } = useProgress();
   const { tts, stt } = useSpeechSupport();
   const soundOn = useSoundOn();
-  const [plan] = useState(() => buildSession(pack, { srs: initial.srs, today: todayKey(), seen: getSeen(seenKey(pack)), tts, stt, sessions: sessionsBefore(initial, pack.course, pack.lesson), rng: Math.random }));
+  const [plan] = useState(() => {
+    const old = { srs: initial.srs, today: todayKey(), tts, rng: Math.random, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(initial) };
+    return pack ? buildSession(pack, { ...old, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson) }) : buildReview(old);
+  });
   const [queue, setQueue] = useState<Item[]>(plan);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -73,17 +119,23 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
   const tipRef = useRef<HTMLDialogElement>(null);
   const tipCloseRef = useRef<HTMLButtonElement>(null);
   const item = queue[index];
+  const british = pack?.british ?? false;
 
   useEffect(() => {
+    if (!plan[0]) return;
     startedAt.current = Date.now();
     // the first question's sound (a phone may wait for a tap: the speaker button is there)
     const audio = itemAudio(plan[0]);
-    if (audio && tts) speak(audio);
+    if (audio && tts) speak(audio, { accent: itemVoice(plan[0], british) });
     return () => {
       clearTimeout(sayTimer.current);
       stopSpeaking();
     };
-  }, [plan, tts]);
+  }, [plan, tts, british]);
+  // the speaker buttons on the question read it in its own voice
+  useEffect(() => {
+    if (item) setDefaultAccent(itemVoice(item, british));
+  }, [item, british]);
 
   // a new question: from its top, focus on it for screen readers; checked: focus on the way on
   useEffect(() => {
@@ -108,10 +160,10 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  if (done) return <SessionDone pack={pack} info={done} onAgain={onAgain} />;
-  if (!item) return null;
+  if (done) return <SessionDone pack={pack} courses={courses} book={data.book} waiting={data.waiting(done.after)} missing={data.missing} info={done} onAgain={onAgain} />;
+  if (!item) return <NothingToReview missing={data.missing} courses={courses} state={state} onRetry={onAgain} />;
 
-  const pending = new Set(queue.slice(graded ? index + 1 : index).map(baseId));
+  const pending = new Set(queue.slice(graded ? index + 1 : index).map(questionId));
   const percent = Math.round((100 * resolved) / Math.max(1, resolved + pending.size));
   const answered = outcomes.length > 0 || index > 0;
 
@@ -119,15 +171,22 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
     const summary = summarize(final);
     const before = state;
     const after = progress.finishSession({
-      course: pack.course,
-      lesson: pack.lesson,
+      course: pack?.course ?? null,
+      lesson: pack?.lesson ?? null,
       accuracy: summary.accuracy,
       correct: final.filter((o) => o.ok).length,
       bestCombo: summary.bestCombo,
       words: summary.words,
+      // a mistake that can no longer be asked counts as right: after its last date it is gone from the list
+      exercises: [...summary.exercises, ...data.gone.map((key) => ({ key, ok: true }))],
+      lessonWords: pack ? ownWordKeys(pack) : [],
       xp: sessionXp(summary),
     });
-    addSeen(seenKey(pack), summary.exerciseIds);
+    if (pack) addSeen(seenKey(pack), summary.exerciseIds);
+    // tomorrow opens at once, without a network too: what is asked for through the service worker it keeps (see public/sw.js)
+    void warmReview(files, after, todayKey()).then((needed) => {
+      if (navigator.serviceWorker?.controller) for (const url of ["/", REVIEW_HREF, ...needed]) void fetch(url).catch(() => undefined);
+    });
     play("level");
     setDone({ summary, before, after, seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)) });
   }
@@ -141,7 +200,7 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
     setAnswer(null);
     setGraded(null);
     const audio = itemAudio(q[n]);
-    if (audio && tts) speak(audio);
+    if (audio && tts) speak(audio, { accent: itemVoice(q[n], british) });
     else stopSpeaking();
   }
 
@@ -151,16 +210,18 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
     // pairs are matched to the end either way: a happy finish, counted right only without a mistake
     const happy = g.ok || item.kind === "pairs";
     setGraded(g);
-    setOutcomes((o) => [...o, { item, ok: g.ok, retry: isRetry(item) }]);
-    if (g.ok || isRetry(item) || item.kind === "pairs" || item.kind === "speak") setResolved((r) => r + 1);
-    else setQueue((q) => [...q, retryOf(item, Math.random)]);
+    setOutcomes((o) => [...o, { item, ok: g.ok, retry: isRetry(item), missed: a.kind === "pairs" ? a.missed : undefined }]);
+    const again = g.ok || isRetry(item) ? [] : retriesOf(item, a, Math.random);
+    if (again.length > 0) setQueue((q) => [...q, ...again]);
+    // a board played to its end is behind the learner, whatever it brings back
+    if (again.length === 0 || item.kind === "pairs") setResolved((r) => r + 1);
     setCombo((c) => (g.ok ? c + 1 : 0));
     setPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
     play(happy ? "right" : "wrong");
     if (!happy) navigator.vibrate?.(70);
     if (g.say && tts) {
       const say = g.say;
-      sayTimer.current = setTimeout(() => speak(say), happy ? 450 : 250);
+      sayTimer.current = setTimeout(() => speak(say, { accent: itemVoice(item, british) }), happy ? 450 : 250);
     }
   }
 
@@ -186,11 +247,23 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
     tipCloseRef.current?.focus({ preventScroll: true });
   }
 
-  /** Can't listen or speak right now: this question is put aside uncounted, and later ones of its kind too. */
+  /**
+   * Can't listen or speak right now: from here on words are seen instead of heard; what is nothing without its sound,
+   * or a sentence to say, is put aside uncounted.
+   */
   function setAside() {
     if (!item) return;
-    const kind = hearing(item);
-    const q = queue.filter((x, i) => i <= index || (kind ? !hearing(x) : x.kind !== "speak"));
+    const quiet = (x: Item) => (hearing(item) ? silent(x) : x.kind === "speak" ? null : x);
+    const later = queue.slice(index + 1).flatMap((x) => quiet(x) ?? []);
+    const seen = quiet(item);
+    if (seen) {
+      stopSpeaking();
+      setQueue([...queue.slice(0, index), seen, ...later]);
+      setAnswer(null);
+      itemRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    const q = [...queue.slice(0, index + 1), ...later];
     setQueue(q);
     setResolved((r) => r + 1);
     advance(q, outcomes);
@@ -214,6 +287,9 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
   const primaryLabel = card || graded ? "Tiếp tục" : "Kiểm tra";
   const primaryOff = !card && graded === null && (answer === null || item.kind === "pairs" || item.kind === "speak");
   const word = "word" in item ? item.word : null;
+  const label = labelOf(item, pack !== null);
+  // the lesson's grammar point helps with its own exercises, not with one from another lesson
+  const tip = pack?.tip && item.kind === "exercise" && item.from === undefined ? pack.tip : null;
 
   return (
     <div className="flex h-dvh flex-col bg-sky">
@@ -262,10 +338,10 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
 
       <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className="practice-in focus-quiet mx-auto w-full max-w-4xl px-4 pb-8 pt-4 sm:px-6 sm:pt-10 short:pb-4 short:pt-2">
-          {(isRetry(item) || (pack.tip && item.kind === "exercise")) && (
+          {(label || tip) && (
             <div className="mx-auto mb-3 flex w-full max-w-xl items-center justify-between gap-3 short:mb-1">
-              {isRetry(item) ? <p className="inline-flex rounded-full border-2 border-tangerine-deep bg-tangerine-soft px-3 py-0.5 text-sm font-bold">Làm lại câu sai</p> : <span />}
-              {pack.tip && item.kind === "exercise" && (
+              {label ? <p className={`inline-flex rounded-full border-2 px-3 py-0.5 text-sm font-bold ${label.tone}`}>{label.text}</p> : <span />}
+              {tip && (
                 <button type="button" onClick={openTip} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-leaf-soft px-4 font-semibold hover:bg-sun-soft short:min-h-9">
                   <Lightbulb className="size-5" aria-hidden />
                   Xem mẹo
@@ -301,6 +377,17 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
                       </p>
                     )
                   )}
+                  {graded.missed && graded.missed.length > 0 && (
+                    <p>
+                      Lát nữa hỏi lại:{" "}
+                      {graded.missed.map((w, i) => (
+                        <span key={w.w}>
+                          {i > 0 && ", "}
+                          <strong lang="en">{w.w}</strong> <span className="text-ink-soft">({w.vi})</span>
+                        </span>
+                      ))}
+                    </p>
+                  )}
                   {!word && graded.meaning && <p className="text-ink-soft">{graded.meaning}</p>}
                   {!graded.ok && graded.explain && <p className="mt-1 text-sm leading-relaxed short:hidden">{graded.explain}</p>}
                 </div>
@@ -328,7 +415,7 @@ function SessionRun({ pack, initial, onAgain }: { pack: PracticePack; initial: P
         </div>
       </footer>
 
-      {pack.tip && (
+      {pack?.tip && (
         <dialog
           ref={tipRef}
           aria-label="Mẹo của bài"

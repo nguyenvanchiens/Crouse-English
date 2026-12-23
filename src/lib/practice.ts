@@ -1,13 +1,13 @@
 import type { Exercise, Level } from "@/content/types";
-import { lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
+import type { Asked } from "./progress-core";
 import { checkChoice, checkCorrection, checkFillBlank, checkReorder, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
-import { freshFirst, shuffled, type Rng } from "./test-draw";
+import { shuffled, type Rng } from "./test-draw";
 
 /*
- * "Luyện nhanh": a three-minute session built from one lesson, the daily habit next to the full lesson. New
- * words are taught on a card and asked back at once, then mixed: meaning, listening, pairs, a sentence built
- * from tiles, the lesson's own exercises, a word spelled, a sentence said aloud. A wrong answer comes back at
- * the end of the session once. Pure functions: the page builds the pack at build time, the session in the browser.
+ * "Luyện nhanh": a three-minute session, on one lesson or a review of everything learned, the daily habit next to
+ * the full lesson. What a session is made of and how its answers are checked and summed up; practice-build.ts puts
+ * one together. A wrong answer comes back at the end of the session once. Pure functions: the page builds the pack
+ * at build time, the session in the browser.
  */
 
 /** A word as a session needs it: spelling, IPA, meaning, an example sentence and what it means. */
@@ -22,6 +22,8 @@ export interface PackWord {
   st?: number;
   /** a picture of it (A1's words that can be seen) */
   pic?: string;
+  /** said in a British voice (the pronunciation course) */
+  gb?: boolean;
 }
 /** The lesson's grammar point in a few lines, from its lecture: read before its exercises are asked. */
 export interface PackTip {
@@ -52,7 +54,7 @@ export interface PracticePack {
   british: boolean;
   /** the lesson's own words */
   words: PackWord[];
-  /** words of the course's earlier lessons: spaced review, and wrong options */
+  /** words of the course's earlier lessons, for a device that cannot load the rest (see word-book.ts) */
   earlier: PackWord[];
   /** short sentences with their meaning, to build from tiles */
   sentences: PackSentence[];
@@ -68,25 +70,37 @@ export interface PracticePack {
   next: { slug: string; title: string } | null;
 }
 
+/** An exercise done wrong and asked again on its day: the key it is filed under, and the lesson it comes from. */
+export interface Mistake {
+  key: string;
+  exercise: Exercise;
+  from: string;
+  /** said in a British voice (the pronunciation course) */
+  gb?: boolean;
+}
+
+/** `old`: a word learned before, due again. */
 export type Item =
   /** a new word: seen and heard before it is asked */
   | { id: string; kind: "teach"; word: PackWord; key: string }
   /** the lesson's grammar point: read before the first exercise */
   | { id: string; kind: "tip"; tip: PackTip }
   /** the English word: pick its meaning */
-  | { id: string; kind: "meaning"; word: PackWord; key: string; options: string[]; answer: number }
+  | { id: string; kind: "meaning"; word: PackWord; key: string; options: string[]; answer: number; old?: boolean }
   /** the meaning: pick the English word */
-  | { id: string; kind: "recall"; word: PackWord; key: string; options: string[]; answer: number }
+  | { id: string; kind: "recall"; word: PackWord; key: string; options: string[]; answer: number; old?: boolean }
   /** the word is heard: pick how it is written */
-  | { id: string; kind: "listen"; word: PackWord; key: string; options: string[]; answer: number }
+  | { id: string; kind: "listen"; word: PackWord; key: string; options: string[]; answer: number; old?: boolean }
+  /** the word is heard: pick its meaning */
+  | { id: string; kind: "hear"; word: PackWord; key: string; options: string[]; answer: number; old?: boolean }
   /** words and meanings to match */
-  | { id: string; kind: "pairs"; pairs: { key: string; en: string; vi: string }[] }
+  | { id: string; kind: "pairs"; pairs: { key: string; word: PackWord }[] }
   /** the meaning (and the sound): type the word */
-  | { id: string; kind: "spell"; word: PackWord; key: string }
+  | { id: string; kind: "spell"; word: PackWord; key: string; old?: boolean }
   /** the meaning: build the English sentence from tiles, a few of them wrong */
   | { id: string; kind: "build"; sentence: PackSentence; tiles: string[] }
-  /** one of the lesson's own exercises */
-  | { id: string; kind: "exercise"; exercise: Exercise }
+  /** one of the lesson's own exercises, or one done wrong before in the lesson called `from` */
+  | { id: string; kind: "exercise"; exercise: Exercise; key: string; from?: string; gb?: boolean }
   /** a sentence to say aloud */
   | { id: string; kind: "speak"; sentence: PackSentence };
 
@@ -97,8 +111,8 @@ export type Answer =
   | { kind: "text"; value: string }
   | { kind: "tiles"; words: string[] }
   | { kind: "speech"; heard: string }
-  /** a pairs item is played out on the screen: how many wrong matches it took */
-  | { kind: "pairs"; mistakes: number };
+  /** a pairs item is played out on the screen: the keys of the words mixed up on the way */
+  | { kind: "pairs"; missed: string[] };
 
 export interface Graded {
   ok: boolean;
@@ -112,40 +126,12 @@ export interface Graded {
   say?: string;
   /** speech: the words heard right */
   heard?: { word: string; matched: boolean }[];
+  /** pairs: the words mixed up */
+  missed?: PackWord[];
 }
 
-/** New words taught in one session, at most: four is about what short memory holds. */
-export const NEW_PER_SESSION = 4;
-/** Words asked in one session. */
-export const FOCUS_WORDS = 4;
-/** Words of earlier lessons brought back when due. */
-export const REVIEW_WORDS = 2;
-/** Exercises in the first session of a lesson: one fewer than later, for the grammar point read before them. */
-export const FIRST_EXERCISES = 3;
 /** A spoken sentence passes with this share of its words heard. */
 export const SPEAK_PASS = 70;
-
-export interface SessionContext {
-  srs: Record<string, SrsCard>;
-  today: string;
-  /** exercise ids met in earlier sessions of this lesson, oldest first */
-  seen: readonly string[];
-  /** the device can read aloud / hear speech */
-  tts: boolean;
-  stt: boolean;
-  /** sessions of this lesson before this one (see sessionsBefore) */
-  sessions: number;
-  rng: Rng;
-}
-
-/** How often a lesson was practised before; done in full, its grammar has been read too. */
-export const sessionsBefore = (state: ProgressState, course: string, lesson: string): number => {
-  const key = lessonKey(course, lesson);
-  return Math.max(state.practiced[key]?.n ?? 0, state.lessons[key]?.done ? 1 : 0);
-};
-
-/** An exercise answered by picking or ordering what is on the screen; the others are typed from memory. */
-const isPicked = (x: Exercise) => x.kind === "multiple-choice" || x.kind === "listen-choose" || x.kind === "reorder";
 
 const wordsOf = (s: string) => s.trim().split(/\s+/).filter(Boolean);
 
@@ -158,7 +144,6 @@ export function buildable(en: string): boolean {
   return n >= 3 && n <= 8 && /^[A-Za-z' ,.?!’]+$/.test(en) && !/[.?!]\s+\S/.test(en.trim()) && !/\b[A-Z]-[A-Z]\b/.test(en);
 }
 
-/** Tiles of a sentence: its words as chips (no edge punctuation, first word not capitalised). */
 /**
  * A sentence's tiles: its words without punctuation, the first one lower-cased so the start isn't given away,
  * unless it keeps its capital anywhere (a name in `names`, "I", OK).
@@ -186,111 +171,9 @@ export function distractors(right: string, pool: readonly string[], n: number, r
 }
 
 /** The options shown (right one among the wrong, shuffled) and where the right one is. */
-function choice(right: string, wrong: string[], rng: Rng): { options: string[]; answer: number } {
+export function choice(right: string, wrong: string[], rng: Rng): { options: string[]; answer: number } {
   const options = shuffled([right, ...wrong], rng);
   return { options, answer: options.indexOf(right) };
-}
-
-/**
- * A session for one lesson: new words taught and asked, words due brought back, the lesson's exercises
- * (ones not met before first), a sentence to build, a word to spell and a sentence to say. Never empty for
- * a lesson with words or exercises.
- *
- * The first session of a lesson teaches before it tests: its grammar point comes before the exercises, which
- * are then only picked or put in order. Typing them from memory starts with the second session.
- */
-export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
-  const { rng } = ctx;
-  let n = 0;
-  const id = (k: string) => `${k}-${n++}`;
-  const keyOf = (w: PackWord) => vocabKey(pack.course, w.w);
-  const card = (w: PackWord) => ctx.srs[keyOf(w)];
-  const isNew = (w: PackWord) => card(w) === undefined;
-  const isDue = (w: PackWord) => {
-    const c = card(w);
-    return c !== undefined && c.due <= ctx.today;
-  };
-
-  // words asked: new ones first in the lesson's order, then those due, then the least known
-  const fresh = pack.words.filter(isNew).slice(0, NEW_PER_SESSION);
-  const known = shuffled(pack.words.filter((w) => !isNew(w)), rng).sort(
-    (a, b) => Number(isDue(b)) - Number(isDue(a)) || (card(a)?.box ?? 0) - (card(b)?.box ?? 0),
-  );
-  const focus = [...fresh, ...known].slice(0, FOCUS_WORDS);
-  const review = shuffled(pack.earlier.filter(isDue), rng).slice(0, REVIEW_WORDS);
-
-  const meanings = [...pack.words, ...pack.earlier].map((w) => w.vi);
-  const spellings = [...pack.words, ...pack.earlier].map((w) => w.w);
-  const sameLessonFirst = (all: string[], own: string[]) => [...own, ...all.filter((x) => !own.includes(x))];
-  const ownMeanings = pack.words.map((w) => w.vi);
-  const ownSpellings = pack.words.map((w) => w.w);
-
-  const quiz = (kind: "meaning" | "recall" | "listen", w: PackWord): Item => {
-    if (kind === "meaning") {
-      const wrong = distractors(w.vi, sameLessonFirst(meanings, ownMeanings).slice(0, 12), 3, rng);
-      return { id: id("meaning"), kind, word: w, key: keyOf(w), ...choice(w.vi, wrong, rng) };
-    }
-    const wrong = distractors(w.w, sameLessonFirst(spellings, ownSpellings).slice(0, 12), 3, rng);
-    return { id: id(kind), kind, word: w, key: keyOf(w), ...choice(w.w, wrong, rng) };
-  };
-
-  const items: Item[] = [];
-  const order: ("meaning" | "recall" | "listen")[] = ctx.tts ? ["meaning", "recall", "listen", "recall"] : ["meaning", "recall", "meaning", "recall"];
-  focus.forEach((w, i) => {
-    if (isNew(w)) items.push({ id: id("teach"), kind: "teach", word: w, key: keyOf(w) });
-    items.push(quiz(order[i % order.length], w));
-    if (i === 1 && review[0]) items.push(quiz(ctx.tts ? "listen" : "meaning", review[0]));
-  });
-  if (review[1]) items.push(quiz("recall", review[1]));
-
-  const pairWords = [...new Map([...focus, ...review, ...shuffled(pack.words, rng)].map((w) => [normalize(w.vi), w])).values()]
-    .filter((w, i, all) => all.findIndex((x) => normalize(x.w) === normalize(w.w)) === i)
-    .slice(0, 5);
-  if (pairWords.length >= 3) items.push({ id: id("pairs"), kind: "pairs", pairs: pairWords.map((w) => ({ key: keyOf(w), en: w.w, vi: w.vi })) });
-
-  // the lesson's exercises: unseen first; listening only with a voice; at most one sentence to correct
-  const first = ctx.sessions === 0 && !pack.review;
-  const heard = pack.exercises.filter((x) => ctx.tts || x.kind !== "listen-choose");
-  const picked = first ? heard.filter(isPicked) : [];
-  const usable = picked.length > 0 ? picked : heard;
-  const want = first ? FIRST_EXERCISES : Math.max(2, Math.min(4, 9 - items.filter((x) => x.kind !== "teach").length));
-  const exercises: Exercise[] = [];
-  for (const x of freshFirst(usable, ctx.seen, rng)) {
-    if (exercises.length === want) break;
-    if (x.kind === "correct" && exercises.some((e) => e.kind === "correct")) continue;
-    exercises.push(x);
-  }
-
-  // a sentence to build: one using a word of the session if there is one
-  const focusRe = focus.map((w) => new RegExp(`\\b${w.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
-  const candidates = shuffled(pack.sentences.filter((s) => buildable(s.en)), rng);
-  const sentence = candidates.find((s) => focusRe.some((re) => re.test(s.en))) ?? candidates[0];
-  let build: Item | null = null;
-  if (sentence) {
-    const names = new Set(pack.names ?? []);
-    const tiles = sentenceTiles(sentence.en, names);
-    const own = new Set(tiles.map((t) => t.toLowerCase()));
-    // wrong tiles: never a first word (a name there is lower-cased like any other) nor one with a capital
-    const extra = distractors(
-      "",
-      pack.sentences.flatMap((s) => sentenceTiles(s.en, names).slice(1)).filter((t) => !own.has(t.toLowerCase()) && !/^[A-Z]/.test(t)),
-      Math.min(3, Math.max(2, 10 - tiles.length)),
-      rng,
-    );
-    build = { id: id("build"), kind: "build", sentence, tiles: shuffled([...tiles, ...extra], rng) };
-  }
-
-  const spellWord = focus.find((w) => !isNew(w) && /^[a-z'-]{2,12}$/i.test(w.w)) ?? focus.find((w) => /^[a-z'-]{2,10}$/i.test(w.w));
-  const speakLine = ctx.stt && pack.speak.length > 0 ? pack.speak[Math.floor(rng() * pack.speak.length)] : null;
-
-  if (first && pack.tip && exercises.length > 0) items.push({ id: id("tip"), kind: "tip", tip: pack.tip });
-  if (exercises[0]) items.push({ id: id("exercise"), kind: "exercise", exercise: exercises[0] });
-  if (build) items.push(build);
-  if (exercises[1]) items.push({ id: id("exercise"), kind: "exercise", exercise: exercises[1] });
-  if (spellWord) items.push({ id: id("spell"), kind: "spell", word: spellWord, key: keyOf(spellWord) });
-  for (const x of exercises.slice(2)) items.push({ id: id("exercise"), kind: "exercise", exercise: x });
-  if (speakLine) items.push({ id: id("speak"), kind: "speak", sentence: speakLine });
-  return items;
 }
 
 /** The English an item is about, read aloud when it opens (listening) or once it is checked. */
@@ -298,12 +181,32 @@ export function itemAudio(item: Item): string | null {
   switch (item.kind) {
     case "teach":
     case "listen":
+    case "hear":
       return item.word.w;
     case "exercise":
       return item.exercise.kind === "listen-choose" ? item.exercise.audioText : null;
     default:
       return null;
   }
+}
+
+/**
+ * The same question without its sound, for who cannot listen right now: the word is seen instead, or its meaning.
+ * Null for an exercise that is nothing without it; any other item is itself.
+ */
+export function silent(item: Item): Item | null {
+  if (item.kind === "hear") return { ...item, kind: "meaning" };
+  if (item.kind === "listen") return { ...item, kind: "recall" };
+  return item.kind === "exercise" && item.exercise.kind === "listen-choose" ? null : item;
+}
+
+/**
+ * The voice an item is read in: British for what the pronunciation course taught, asked in any session, and for the
+ * sentences of a `british` lesson. Each word on a board of pairs has its own.
+ */
+export function itemVoice(item: Item, british: boolean): "GB" | "US" {
+  const gb = "word" in item ? item.word.gb : item.kind === "exercise" ? item.gb : british;
+  return gb ? "GB" : "US";
 }
 
 /** Whether an item is answered (and counted): every kind but the cards to read. */
@@ -318,13 +221,19 @@ export function grade(item: Item, a: Answer): Graded {
       return { ok: true, answer: "" };
     case "meaning":
     case "recall":
-    case "listen": {
+    case "listen":
+    case "hear": {
       const ok = a.kind === "choice" && checkChoice(item.answer, a.index);
       const w = item.word;
-      return { ok, answer: item.kind === "meaning" ? w.vi : w.w, meaning: item.kind === "meaning" ? undefined : w.vi, say: w.w };
+      const byMeaning = item.kind === "meaning" || item.kind === "hear";
+      return { ok, answer: byMeaning ? w.vi : w.w, meaning: byMeaning ? undefined : w.vi, say: w.w };
     }
     case "pairs":
-      return { ok: a.kind === "pairs" && a.mistakes === 0, answer: "" };
+      return {
+        ok: a.kind === "pairs" && a.missed.length === 0,
+        answer: "",
+        missed: item.pairs.filter((p) => a.kind !== "pairs" || a.missed.includes(p.key)).map((p) => p.word),
+      };
     case "spell": {
       const ok = a.kind === "text" && checkFillBlank([item.word.w], a.value);
       return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w };
@@ -350,20 +259,41 @@ export function grade(item: Item, a: Answer): Graded {
   }
 }
 
-/** A wrong item, asked again at the end of the session: a new id, its options in a new order. */
-export function retryOf(item: Item, rng: Rng): Item {
-  const id = `${item.id}-again`;
+const AGAIN = "-again";
+/** Whether an item is asked a second time, after a mistake. */
+export const isRetry = (item: Item): boolean => item.id.endsWith(AGAIN);
+/** The question an item asks, the same for its first and second time: one step of the progress bar. */
+export const questionId = (item: Item): string => (isRetry(item) ? item.id.slice(0, -AGAIN.length) : item.id);
+
+/**
+ * What a wrong answer brings back at the end of the session: the same question, its options in a new order. A
+ * board of pairs brings back only the words mixed up on it, each on its own; a sentence said aloud nothing.
+ */
+export function retriesOf(item: Item, a: Answer, rng: Rng): Item[] {
+  const id = item.id + AGAIN;
   switch (item.kind) {
+    case "teach":
+    case "tip":
+    case "speak":
+      return [];
     case "meaning":
     case "recall":
-    case "listen": {
+    case "listen":
+    case "hear": {
       const right = item.options[item.answer];
-      return { ...item, id, ...choice(right, item.options.filter((_, i) => i !== item.answer), rng) };
+      return [{ ...item, id, ...choice(right, item.options.filter((_, i) => i !== item.answer), rng) }];
+    }
+    case "pairs": {
+      const missed = a.kind === "pairs" ? a.missed : [];
+      const meanings = item.pairs.map((p) => p.word.vi);
+      return item.pairs
+        .filter((p) => missed.includes(p.key))
+        .map((p, i) => ({ id: `${item.id}-${i}${AGAIN}`, kind: "meaning", word: p.word, key: p.key, ...choice(p.word.vi, distractors(p.word.vi, meanings, 3, rng), rng) }));
     }
     case "build":
-      return { ...item, id, tiles: shuffled(item.tiles, rng) };
+      return [{ ...item, id, tiles: shuffled(item.tiles, rng) }];
     default:
-      return { ...item, id };
+      return [{ ...item, id }];
   }
 }
 
@@ -373,6 +303,7 @@ export function itemWords(item: Item): string[] {
     case "meaning":
     case "recall":
     case "listen":
+    case "hear":
     case "spell":
       return [item.key];
     case "pairs":
@@ -388,6 +319,8 @@ export interface Outcome {
   ok: boolean;
   /** an item asked again after a mistake */
   retry: boolean;
+  /** pairs: the keys of the words mixed up */
+  missed?: string[];
 }
 
 export interface SessionSummary {
@@ -400,8 +333,10 @@ export interface SessionSummary {
   /** the longest run of right answers */
   bestCombo: number;
   /** each word asked: remembered when every item on it was right the first time */
-  words: { key: string; ok: boolean }[];
-  /** the lesson's exercises met in this session */
+  words: Asked[];
+  /** each exercise asked, by the key it is filed under when wrong */
+  exercises: Asked[];
+  /** the lesson's own exercises met in this session */
   exerciseIds: string[];
 }
 
@@ -416,19 +351,27 @@ export function summarize(outcomes: readonly Outcome[]): SessionSummary {
     bestCombo = Math.max(bestCombo, combo);
   }
   const words = new Map<string, boolean>();
-  for (const o of first) for (const k of itemWords(o.item)) words.set(k, (words.get(k) ?? true) && o.ok);
+  for (const o of first) {
+    for (const k of itemWords(o.item)) {
+      // one slip on a board of pairs counts against the word mixed up, not the four beside it
+      const ok = o.missed ? !o.missed.includes(k) : o.ok;
+      words.set(k, (words.get(k) ?? true) && ok);
+    }
+  }
   return {
     scored: first.length,
     firstTry,
     accuracy: first.length === 0 ? 100 : Math.round((firstTry / first.length) * 100),
     bestCombo,
     words: [...words].map(([key, ok]) => ({ key, ok })),
-    exerciseIds: [...new Set(first.flatMap((o) => (o.item.kind === "exercise" ? [o.item.exercise.id] : [])))],
+    exercises: first.flatMap((o) => (o.item.kind === "exercise" ? [{ key: o.item.key, ok: o.ok }] : [])),
+    exerciseIds: [...new Set(first.flatMap((o) => (o.item.kind === "exercise" && o.item.from === undefined ? [o.item.exercise.id] : [])))],
   };
 }
 
-/** Points for a finished session: ten, five more without a mistake. */
-export const sessionXp = (s: SessionSummary): number => 10 + (s.scored > 0 && s.firstTry === s.scored ? 5 : 0);
+/** Points for a finished session, and those added when nothing was wrong. */
+export const SESSION_XP = { done: 10, perfect: 5 } as const;
+export const sessionXp = (s: SessionSummary): number => SESSION_XP.done + (s.scored > 0 && s.firstTry === s.scored ? SESSION_XP.perfect : 0);
 
 /** A small seeded random generator (mulberry32), so a session can be rebuilt the same in tests. */
 export function seeded(seed: number): Rng {

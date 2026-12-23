@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import type { Level } from "@/content/types";
 import type { Reward, RewardKind } from "./points";
 import {
+  REVIEW_KEY,
   STORAGE_KEY,
   applyCompleteLesson,
   applyEnroll,
@@ -37,8 +38,10 @@ import {
   checkCustomWord,
   emptyState,
   parseState,
+  reviewCopy,
   type CustomWordError,
   type CustomWordInput,
+  type LessonOutcome,
   type ProgressState,
   type SessionInput,
 } from "./progress-core";
@@ -51,7 +54,7 @@ const SERVER_STATE = emptyState();
 function read(): ProgressState {
   if (cache) return cache;
   try {
-    cache = parseState(window.localStorage.getItem(STORAGE_KEY));
+    cache = parseState(window.localStorage.getItem(STORAGE_KEY), window.localStorage.getItem(REVIEW_KEY));
   } catch {
     persistent = false;
     cache = emptyState();
@@ -60,9 +63,11 @@ function read(): ProgressState {
 }
 
 function write(next: ProgressState) {
+  const last = read();
   cache = next;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    if (next.mistakes !== last.mistakes || next.reviews !== last.reviews || next.tests !== last.tests) window.localStorage.setItem(REVIEW_KEY, JSON.stringify(reviewCopy(next)));
   } catch {
     persistent = false;
   }
@@ -99,8 +104,9 @@ export const progress = {
   enroll(courseSlug: string) {
     write(applyEnroll(read(), courseSlug));
   },
-  completeLesson(courseSlug: string, lessonSlug: string, score: number | null, kind: "lesson" | "review" | "final" = "lesson"): ProgressState {
-    const next = applyCompleteLesson(read(), courseSlug, lessonSlug, score, new Date(), kind);
+  /** `outcome`: what the lesson leaves for the review (its words, its exercises right or wrong, a test's weak chapters) */
+  completeLesson(courseSlug: string, lessonSlug: string, score: number | null, kind: "lesson" | "review" | "final" = "lesson", outcome: LessonOutcome = {}): ProgressState {
+    const next = applyCompleteLesson(read(), courseSlug, lessonSlug, score, new Date(), kind, outcome);
     write(next);
     return next;
   },

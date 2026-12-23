@@ -44,7 +44,7 @@ describe("points from learning", () => {
     expect(r.points.earned).toBe(POINTS.review + POINTS.firstOfDay);
     const failed = applyCompleteLesson(emptyState(), "c", "kiem-tra-cuoi-khoa", 60, day(1), "final");
     expect(failed.points.awarded).not.toContain("final:c");
-    const passed = applyCompleteLesson(failed, "c", "kiem-tra-cuoi-khoa", 75, day(1), "final");
+    const passed = applyCompleteLesson(failed, "c", "kiem-tra-cuoi-khoa", 70, day(1), "final");
     expect(passed.points.earned - failed.points.earned).toBe(POINTS.finalPass);
   });
   it("caps vocabulary points per day and merges them into one log line", () => {

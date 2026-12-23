@@ -26,7 +26,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: "Luyện nhanh 3 phút", short_name: "Luyện", url: "/luyen", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Các khóa học", short_name: "Khóa học", url: "/khoa-hoc", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Ôn từ vựng", short_name: "Ôn từ", url: "/on-tap-tu-vung", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Ôn từ đã học", short_name: "Ôn từ", url: "/luyen/on-tap", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };
 }

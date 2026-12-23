@@ -1,5 +1,24 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+/** A browser's storage: what is saved, every write to it, and what another tab's write makes the page hear. */
+function browser() {
+  const store = new Map<string, string>();
+  const writes: string[] = [];
+  let onStorage: ((e: { key: string | null }) => void) | null = null;
+  vi.stubGlobal("window", {
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        writes.push(k);
+        store.set(k, v);
+      },
+    },
+    addEventListener: (_: string, fn: (e: { key: string | null }) => void) => (onStorage = fn),
+    removeEventListener: () => {},
+  });
+  return { store, writes, hear: (key: string | null) => onStorage!({ key }) };
+}
+
 describe("progress store cross-tab sync", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -7,24 +26,43 @@ describe("progress store cross-tab sync", () => {
   });
 
   it("drops its cache when another tab clears storage (key === null)", async () => {
-    const store = new Map<string, string>();
-    let onStorage: ((e: { key: string | null }) => void) | null = null;
-    vi.stubGlobal("window", {
-      localStorage: {
-        getItem: (k: string) => store.get(k) ?? null,
-        setItem: (k: string, v: string) => void store.set(k, v),
-      },
-      addEventListener: (_: string, fn: (e: { key: string | null }) => void) => (onStorage = fn),
-      removeEventListener: () => {},
-    });
+    const { store, hear } = browser();
     const mod = await import("./progress");
     const { STORAGE_KEY } = await import("./progress-core");
     mod.progress.enroll("tieng-anh-a1");
     const unsubscribe = mod.__test.subscribe(() => {});
     expect(mod.__test.read().enrolled).toEqual(["tieng-anh-a1"]);
     store.delete(STORAGE_KEY); // another tab ran localStorage.clear()
-    onStorage!({ key: null });
+    hear(null);
     expect(mod.__test.read().enrolled).toEqual([]);
+    unsubscribe();
+  });
+
+  it("keeps the mistakes, the reviews and the tests when a tab still on the code before them writes", async () => {
+    const { store, writes, hear } = browser();
+    const mod = await import("./progress");
+    const { REVIEW_KEY, STORAGE_KEY } = await import("./progress-core");
+    const unsubscribe = mod.__test.subscribe(() => {});
+    mod.progress.completeLesson("a", "l1", 50, "lesson", { exercises: [{ key: "a/x1", ok: false }] });
+    mod.progress.completeLesson("a", "final", 55, "final", { weak: ["ch1"] });
+    const { mistakes, tests } = mod.__test.read();
+    expect([Object.keys(mistakes), Object.keys(tests)]).toEqual([["a/x1"], ["a"]]);
+    // the old tab reads the progress, drops what it does not know, and saves it with its own change
+    const old = JSON.parse(store.get(STORAGE_KEY)!);
+    for (const field of ["mistakes", "reviews", "tests"]) delete old[field];
+    store.set(STORAGE_KEY, JSON.stringify({ ...old, learnerName: "Lan" }));
+    hear(STORAGE_KEY);
+    expect(mod.__test.read()).toMatchObject({ learnerName: "Lan", mistakes, tests });
+    // what leaves them as they are (the games save often) does not write the copy again
+    writes.length = 0;
+    mod.progress.addStudyTime(30);
+    expect(writes).toEqual([STORAGE_KEY]);
+    expect(JSON.parse(store.get(STORAGE_KEY)!)).toMatchObject({ mistakes, tests });
+    mod.progress.completeLesson("a", "final", 85, "final", { weak: [] });
+    expect(writes).toContain(REVIEW_KEY);
+    // a review that leaves no mistake is kept there too: how many came in a row
+    mod.progress.finishSession({ course: null, lesson: null, accuracy: 100, correct: 8, bestCombo: 8, words: [], xp: 15 });
+    expect(JSON.parse(store.get(REVIEW_KEY)!).reviews).toMatchObject({ n: 1, run: 1 });
     unsubscribe();
   });
 });

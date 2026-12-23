@@ -6,8 +6,10 @@ import { Award, Printer } from "lucide-react";
 import type { Course } from "@/content/types";
 import { certificateCode, formatDateVi } from "@/lib/format";
 import { FINAL_PASS } from "@/content/review";
+import { courseStanding, stepHref, studyStep } from "@/lib/learn-path";
 import { certificateStatus, courseProgress, lastCompletedAt } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
+import { stepText } from "@/lib/step-text";
 import { EmptyState } from "@/components/ui/empty-state";
 import { rewardById } from "@/content/rewards";
 
@@ -27,11 +29,28 @@ export function CompletionView({ course }: { course: Course }) {
   if (!ready) return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-16"><div className="clay h-96 animate-pulse bg-card" aria-hidden /></main>;
 
   const p = courseProgress(course, state);
-  if (p.percent < 100) {
+  if (p.nextLesson?.final) {
     return (
       <main className="flex flex-1 items-center px-4 py-16 sm:px-6">
-        <EmptyState title="Bạn sắp về đích rồi" body={`Bạn đã học ${p.done}/${p.total} bài của khóa ${course.title}. Học hết các bài để nhận chứng chỉ.`}>
-          <div className="w-full max-w-sm"><ProgressBar value={p.percent} label={`Tiến độ ${p.percent}%`} /></div>
+        <EmptyState
+          title="Còn một bước: bài kiểm tra cuối khóa"
+          body={`Bạn đã học đầy đủ ${p.done} bài của khóa ${course.title}. Đạt từ ${FINAL_PASS}% bài kiểm tra là nhận chứng chỉ.`}
+        >
+          <Link href={`/hoc/${course.slug}/${p.nextLesson.slug}`} className="btn btn-primary">Làm bài kiểm tra</Link>
+          <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-ghost">Xem giáo trình</Link>
+        </EmptyState>
+      </main>
+    );
+  }
+  if (p.done < p.total) {
+    const { full, covered, total } = courseStanding(course, state);
+    return (
+      <main className="flex flex-1 items-center px-4 py-16 sm:px-6">
+        <EmptyState
+          title="Chứng chỉ cần học đầy đủ cả khóa"
+          body={`Bạn đã học đầy đủ ${full}/${total} bài của khóa ${course.title}.${covered > full ? ` ${covered - full} bài mới luyện nhanh, mở bài đầy đủ để học nốt các bước.` : ""}`}
+        >
+          <div className="w-full max-w-sm"><ProgressBar value={(100 * full) / total} label={`Đã học đầy đủ ${full}/${total} bài`} /></div>
           {p.nextLesson && (
             <Link href={`/hoc/${course.slug}/${p.nextLesson.slug}`} className="btn btn-primary">Học tiếp: {p.nextLesson.title}</Link>
           )}
@@ -42,6 +61,8 @@ export function CompletionView({ course }: { course: Course }) {
 
   const cert = certificateStatus(course, state);
   if (cert.status === "final-failed") {
+    const step = studyStep([course], state);
+    const chapter = step?.kind === "chapter" ? step : null;
     const finalLesson = course.modules.flatMap((m) => m.lessons).find((l) => l.final);
     return (
       <main className="flex flex-1 items-center px-4 py-16 sm:px-6">
@@ -49,8 +70,11 @@ export function CompletionView({ course }: { course: Course }) {
           title={`Còn một bước: đạt ${FINAL_PASS}% bài kiểm tra cuối khóa`}
           body={`Điểm tốt nhất của bạn hiện là ${cert.finalScore}%. Ôn lại các chương rồi làm lại bài kiểm tra để nhận chứng chỉ.`}
         >
+          {chapter && (
+            <Link href={stepHref(chapter)} className="btn btn-primary">{stepText(chapter).action}</Link>
+          )}
           {finalLesson && (
-            <Link href={`/hoc/${course.slug}/${finalLesson.slug}`} className="btn btn-primary">Làm lại bài kiểm tra</Link>
+            <Link href={`/hoc/${course.slug}/${finalLesson.slug}`} className={chapter ? "btn btn-ghost" : "btn btn-primary"}>Làm lại bài kiểm tra</Link>
           )}
           <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-ghost">Xem giáo trình</Link>
         </EmptyState>
@@ -59,13 +83,14 @@ export function CompletionView({ course }: { course: Course }) {
   }
 
   const completedAt = lastCompletedAt(course, state) ?? new Date().toISOString();
+  const lessons = courseStanding(course, state).total;
   const showForm = editing || !state.learnerName;
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6">
       <div className="print:hidden">
         <h1 className="font-display text-5xl font-extrabold leading-tight">Chúc mừng, bạn đã hoàn thành khóa học!</h1>
-        <p className="mt-3 text-lg text-ink-soft">Bạn đã học xong {p.total} bài của khóa {course.title}.</p>
+        <p className="mt-3 text-lg text-ink-soft">Bạn đã học đầy đủ {lessons} bài của khóa {course.title}.</p>
 
         {showForm && (
           <form

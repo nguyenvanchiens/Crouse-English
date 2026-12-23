@@ -844,6 +844,15 @@ body {
 .practice-in {
   animation: practice-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
+/* shown only once a wait has lasted: most sessions are ready at once */
+@keyframes practice-late {
+  from {
+    opacity: 0;
+  }
+}
+.practice-late {
+  animation: practice-late 200ms ease-out 700ms both;
+}
 @keyframes practice-shake {
   0%,
   100% {

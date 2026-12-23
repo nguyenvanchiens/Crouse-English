@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonShell } from "@/components/lesson/lesson-shell";
-import { getAllLessonParams, getLesson } from "@/lib/content";
+import { getAllLessonParams, getCourses, getLesson, openOutlines } from "@/lib/content";
 
 export async function generateStaticParams() {
   return getAllLessonParams();
@@ -17,5 +17,5 @@ export default async function LessonPage(props: PageProps<"/hoc/[course]/[lesson
   const { course, lesson } = await props.params;
   const ctx = await getLesson(course, lesson);
   if (!ctx) notFound();
-  return <LessonShell key={`${ctx.course.slug}/${ctx.lesson.slug}`} ctx={ctx} />;
+  return <LessonShell key={`${ctx.course.slug}/${ctx.lesson.slug}`} ctx={ctx} courses={ctx.lesson.final ? openOutlines(await getCourses()) : undefined} />;
 }

@@ -1,32 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { BookOpen, Check, ChevronDown, Crown, Dumbbell, Star, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { FINAL_PASS } from "@/content/review";
 import type { Course, Lesson } from "@/content/types";
-import { coursePath, lessonHref, practiceHref, PRACTICE_COVERS, type PathNode } from "@/lib/learn-path";
+import { coursePath, lessonHref, practiceHref, type PathNode } from "@/lib/learn-path";
 import type { ProgressState } from "@/lib/progress-core";
+import { lessonStatus } from "@/lib/step-text";
 
-/** How far each node sits from the middle, in turn: the path winds down the page. */
-const OFFSETS = [0, 48, 76, 48, 0, -48, -76, -48];
+/** How far each node sits from the middle, in turn, as a share of the farthest: the path winds down the page. */
+const WIND = [0, 0.63, 1, 0.63, 0, -0.63, -1, -0.63];
+/** The farthest: on a narrow phone, no more than leaves a title of 10rem inside the card. */
+const FAR = "min(76px, 50% - 5rem + 14px)";
 const CHAPTER_TONE = ["bg-sun", "bg-leaf-soft", "bg-grape-soft", "bg-sky-deep", "bg-tangerine-soft", "bg-sun-soft"];
 
-function look(n: PathNode): { tone: string; Icon: LucideIcon; status: string } {
-  if (n.kind === "final") return { tone: n.done ? "bg-sun" : "bg-grape-soft", Icon: Trophy, status: n.done ? "Đã làm bài kiểm tra" : "Bài kiểm tra cuối khóa" };
+function look(course: Course, state: ProgressState, n: PathNode): { tone: string; Icon: LucideIcon; status: string } {
+  if (n.kind === "final") {
+    return {
+      tone: n.covered ? "bg-sun" : n.current ? "bg-tangerine" : "bg-grape-soft",
+      Icon: Trophy,
+      status: n.best === null ? "Chưa làm" : n.covered ? `Đạt ${n.best}%` : `${n.best}%, cần ${FINAL_PASS}%`,
+    };
+  }
   const Kind = n.kind === "review" ? Dumbbell : null;
-  if (n.done) return { tone: "bg-sun", Icon: Kind ?? Crown, status: "Đã học xong cả bài" };
-  if (n.covered) return { tone: "bg-leaf text-card", Icon: Kind ?? Check, status: `Đã luyện ${n.practice} lượt` };
-  if (n.current) return { tone: "bg-tangerine", Icon: Kind ?? Star, status: n.practice > 0 ? `Đang luyện: ${n.practice}/${PRACTICE_COVERS} lượt` : "Bài hôm nay" };
-  if (n.practice > 0) return { tone: "bg-leaf-soft", Icon: Kind ?? Zap, status: `Đã luyện ${n.practice} lượt` };
-  return { tone: "bg-card text-ink-soft", Icon: Kind ?? BookOpen, status: "Chưa học" };
+  const status = lessonStatus(state, course, n.lesson);
+  // a weak chapter, already behind the learner, to go over before the test is taken again
+  if (n.current && n.covered) return { tone: "bg-tangerine", Icon: Kind ?? Star, status: "Ôn rồi làm lại bài kiểm tra" };
+  if (n.done) return { tone: "bg-sun", Icon: Kind ?? Crown, status };
+  if (n.covered) return { tone: "bg-leaf text-card", Icon: Kind ?? Check, status };
+  if (n.current) return { tone: "bg-tangerine", Icon: Kind ?? Star, status: n.practice > 0 ? status : "Bài hôm nay" };
+  if (n.practice > 0) return { tone: "bg-leaf-soft", Icon: Kind ?? Zap, status };
+  return { tone: "bg-card text-ink-soft", Icon: Kind ?? BookOpen, status };
 }
 
-function NodeItem({ course, n, offset, open, onToggle }: { course: Course; n: PathNode; offset: number; open: boolean; onToggle: () => void }) {
-  const { tone, Icon, status } = look(n);
+function NodeItem({ course, state, n, aside, open, onToggle }: { course: Course; state: ProgressState; n: PathNode; aside: number; open: boolean; onToggle: () => void }) {
+  const { tone, Icon, status } = look(course, state, n);
   const panel = `node-${n.lesson.slug}`;
   return (
     <li className={`w-full ${n.current ? "mt-8" : ""}`}>
-      <div className="flex flex-col items-center" style={{ transform: `translateX(${offset}px)` }}>
+      <div className="relative mx-auto flex w-40 flex-col items-center" style={{ left: `calc(${aside} * ${FAR})` }}>
         <div className="relative">
           {n.current && !open && (
             <span aria-hidden className="bubble-bob absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-ink bg-card px-3 py-1 font-display text-sm font-extrabold uppercase tracking-wide text-ink shadow-[0_3px_0_0_var(--color-ink)]">
@@ -46,18 +59,18 @@ function NodeItem({ course, n, offset, open, onToggle }: { course: Course; n: Pa
             </span>
           </button>
         </div>
-        <span aria-hidden className="mt-2 max-w-[10rem] text-center text-sm font-semibold leading-tight">{n.lesson.title}</span>
+        <span aria-hidden className="mt-2 text-center text-sm font-semibold leading-tight">{n.lesson.title}</span>
       </div>
       {open && (
         <div id={panel} className="practice-pop mx-auto mt-3 w-full max-w-sm rounded-2xl border-[2.5px] border-ink bg-card p-4 shadow-[0_4px_0_0_var(--color-ink)]">
           <p className="font-display text-lg font-extrabold leading-tight">{n.lesson.title}</p>
           <p className="mt-0.5 text-sm text-ink-soft">
-            {status} · bài đầy đủ {n.lesson.minutes} phút
+            {status} · {n.kind === "final" ? "khoảng" : "bài đầy đủ"} {n.lesson.minutes} phút
           </p>
           <div className="mt-3 grid gap-2">
             {n.kind === "final" ? (
               <Link href={lessonHref(course.slug, n.lesson.slug)} className="btn btn-primary w-full">
-                Làm bài kiểm tra
+                {n.best === null ? "Làm bài kiểm tra" : "Làm lại bài kiểm tra"}
               </Link>
             ) : (
               <>
@@ -82,9 +95,9 @@ function NodeItem({ course, n, offset, open, onToggle }: { course: Course; n: Pa
  * The course as a winding path of lessons, chapter by chapter: crowned once finished in full, green once
  * practised enough, today's lesson pulsing with its "Bắt đầu". A node opens its two ways in: the quick
  * practice and the full lesson. Nothing is locked. Only today's chapter is unfolded; the others open from
- * their banner.
+ * their banner. `children`: over the chapters, the levels.
  */
-export function LearnPathView({ course, state, current }: { course: Course; state: ProgressState; current: Lesson | null }) {
+export function LearnPathView({ course, state, current, children }: { course: Course; state: ProgressState; current: Lesson | null; children?: ReactNode }) {
   const chapters = coursePath(course, state, current);
   const [open, setOpen] = useState<string | null>(null);
   const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(() => {
@@ -106,6 +119,7 @@ export function LearnPathView({ course, state, current }: { course: Course; stat
           Xem giáo trình
         </Link>
       </div>
+      {children && <div className="mt-5">{children}</div>}
       <div className="mt-6 space-y-4">
         {chapters.map((ch, ci) => {
           const shown = unfolded.has(ch.module.id);
@@ -124,7 +138,7 @@ export function LearnPathView({ course, state, current }: { course: Course; stat
                   <span className="min-w-0">
                     <span className="block text-xs font-extrabold uppercase tracking-wide">
                       Chương {ci + 1}
-                      {done && " · Đã xong"}
+                      {done && " · Đã qua"}
                     </span>
                     <span className="block font-display text-lg font-extrabold leading-tight">{ch.module.title}</span>
                   </span>
@@ -144,8 +158,9 @@ export function LearnPathView({ course, state, current }: { course: Course; stat
                     <NodeItem
                       key={n.lesson.slug}
                       course={course}
+                      state={state}
                       n={n}
-                      offset={OFFSETS[(starts[ci] + i) % OFFSETS.length]}
+                      aside={WIND[(starts[ci] + i) % WIND.length]}
                       open={open === n.lesson.slug}
                       onToggle={() => setOpen((o) => (o === n.lesson.slug ? null : n.lesson.slug))}
                     />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PracticeStart } from "@/components/practice/practice-start";
-import { getCourses, outlineCourse } from "@/lib/content";
+import { getCourseSummaries } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Luyện nhanh 3 phút | Crouse English",
@@ -8,8 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** "Luyện nhanh": straight into today's lesson's practice, worked out from the learner's progress. */
+/**
+ * "Luyện nhanh": straight into what comes first, a review or today's lesson, worked out from the learner's progress.
+ * It takes the words' spelling as the home page does, so both count the same words due.
+ */
 export default async function PracticeIndex() {
-  const courses = (await getCourses()).map(outlineCourse);
-  return <PracticeStart courses={courses} />;
+  return <PracticeStart courses={await getCourseSummaries()} />;
 }

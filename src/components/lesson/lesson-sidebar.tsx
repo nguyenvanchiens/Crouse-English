@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { CheckCircle2, Circle, ClipboardCheck, PlayCircle, Video } from "lucide-react";
+import { Circle, ClipboardCheck, PlayCircle, Video } from "lucide-react";
 import type { Course } from "@/content/types";
-import { lessonKey, type ProgressState } from "@/lib/progress-core";
+import { lessonMark } from "@/components/course/lesson-mark";
+import type { ProgressState } from "@/lib/progress-core";
 
 export function LessonSidebar({
   course,
@@ -23,8 +24,8 @@ export function LessonSidebar({
           <ul className="mt-2 space-y-1">
             {m.lessons.map((l) => {
               const current = l.slug === currentSlug;
-              const done = state.lessons[lessonKey(course.slug, l.slug)]?.done;
-              const Icon = current ? PlayCircle : done ? CheckCircle2 : l.review ? ClipboardCheck : Circle;
+              const mark = lessonMark(state, course, l);
+              const Icon = current ? PlayCircle : (mark?.Icon ?? (l.review ? ClipboardCheck : Circle));
               return (
                 <li key={l.slug}>
                   <Link
@@ -35,7 +36,7 @@ export function LessonSidebar({
                       current ? "border-2 border-ink bg-sun font-semibold" : "hover:bg-sun-soft"
                     }`}
                   >
-                    <Icon className={`size-5 shrink-0 ${done && !current ? "text-leaf" : ""}`} aria-hidden />
+                    <Icon className={`size-5 shrink-0 ${current ? "" : (mark?.tone ?? "")}`} aria-hidden />
                     <span className="flex-1">{l.title}</span>
                     {l.media?.kind === "youtube" && (
                       <>
@@ -43,7 +44,7 @@ export function LessonSidebar({
                         <span className="sr-only">(có video)</span>
                       </>
                     )}
-                    {done && <span className="sr-only">(đã học)</span>}
+                    {mark && <span className="sr-only">({mark.note})</span>}
                   </Link>
                 </li>
               );

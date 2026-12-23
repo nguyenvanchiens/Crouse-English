@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Course } from "@/content/types";
-import { contentHours, formatHours, lessonCounts } from "@/lib/course-utils";
+import { contentHours, formatHours, lessonTotal } from "@/lib/course-utils";
 import { GOAL_META, LEVEL_LABEL, LEVEL_TONE } from "./goal-meta";
 
 export function CourseCard({ course }: { course: Course }) {
@@ -34,7 +34,7 @@ export function CourseCard({ course }: { course: Course }) {
         <p className="text-[0.9375rem] font-semibold">
           {open ? (
             <>
-              {lessonCounts(course).lessons} bài · {formatHours(contentHours(course))} giờ
+              {lessonTotal(course)} bài · {formatHours(contentHours(course))} giờ
               <span className="text-ink-soft"> · {LEVEL_LABEL[course.level]}</span>
             </>
           ) : (

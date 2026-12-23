@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import type { Course, PlacementQuestion } from "@/content/types";
 import { suggestCourseSlug } from "@/lib/course-utils";
-import { DONT_KNOW, PLACEMENT_LEVELS, scorePlacement, type PlacementResult } from "@/lib/placement";
+import { DONT_KNOW, PLACEMENT_LEVELS, placementSettled, scorePlacement, type PlacementResult } from "@/lib/placement";
 import { progress, useProgress } from "@/lib/progress";
 import { POINTS } from "@/lib/points";
 import { addSeen, getSeen } from "@/lib/seen";
@@ -25,7 +25,10 @@ const SKILL_LABEL: Record<PlacementQuestion["skill"], string> = {
 
 const PER_ATTEMPT = PLACEMENT_LEVELS.length * Object.values(PLACEMENT_MIX).reduce((a, b) => a + b, 0);
 
-/** `bank` holds every placement question; each attempt draws a fresh 8 per level from it. */
+/**
+ * `bank` holds every placement question; each attempt draws a fresh 8 per level from it, asked level by level
+ * until the level to start with is settled: a beginner is done in a few minutes, not after forty questions.
+ */
 export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; courses: Course[] }) {
   const { state, ready } = useProgress();
   const { tts } = useSpeechSupport();
@@ -35,6 +38,14 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
   const [result, setResult] = useState<PlacementResult | null>(null);
   const [firstTime, setFirstTime] = useState(false);
   const [questions, setQuestions] = useState<PlacementQuestion[]>([]);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  // each question from its top, and above all the result, which may come after any of them
+  useEffect(() => {
+    if (stage === "intro") return;
+    topRef.current?.focus({ preventScroll: true });
+    topRef.current?.scrollIntoView({ block: "start" });
+  }, [stage, i]);
 
   const q = questions[i];
   const choice = q ? (answers[q.id] ?? null) : null;
@@ -48,12 +59,13 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
   }
 
   function next(all = answers) {
-    if (i < questions.length - 1) {
+    if (!placementSettled(questions, all)) {
       setI(i + 1);
       return;
     }
     const r = scorePlacement(questions, all);
-    addSeen("placement", questions.map((x) => x.id));
+    // the questions never asked stay new for the next attempt
+    addSeen("placement", questions.filter((x) => all[x.id] !== undefined).map((x) => x.id));
     setFirstTime(!state.points.awarded.includes("placement"));
     progress.savePlacement(r.level, r.startLevel, r.score);
     setResult(r);
@@ -65,8 +77,9 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
       <div className="clay p-8 sm:p-10">
         <h1 className="font-display text-5xl font-extrabold leading-tight">Kiểm tra trình độ tiếng Anh</h1>
         <p className="mt-4 text-lg text-ink-soft">
-          {PER_ATTEMPT} câu, khoảng 20 phút, gồm từ vựng, ngữ pháp, nghe và đọc hiểu, từ A1 đến C1. Mỗi câu chỉ trả lời một lần, không quay lại câu trước. Mỗi lần làm là một bộ câu hỏi khác, nên làm lại không thể nhớ đáp án.
+          Từ vựng, ngữ pháp, nghe và đọc hiểu, đi từ A1 lên C1. Bài <strong>tự dừng khi đã chắc trình độ của bạn</strong>: người mới thường chỉ cần khoảng 8 câu, vài phút; người đã khá làm nhiều hơn, tối đa {PER_ATTEMPT} câu, khoảng 20 phút.
         </p>
+        <p className="mt-3 text-ink-soft">Mỗi câu chỉ trả lời một lần, không quay lại câu trước. Làm lại lần sau là bộ câu hỏi khác.</p>
         <p className="mt-3 rounded-2xl border-2 border-ink bg-sun-soft px-4 py-3">
           Câu nào không biết thì bấm <strong>Tôi không biết</strong>, đừng đoán. Đoán trúng làm kết quả cao hơn sức thật, và bạn sẽ được xếp vào khóa quá khó.
         </p>
@@ -84,9 +97,11 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
     const suggested = courses.find((c) => c.slug === suggestCourseSlug(result.startLevel));
     const passedAny = result.startLevel !== "A1";
     const pronunciation = courses.find((c) => c.goal === "phat-am");
+    const asked = PLACEMENT_LEVELS.reduce((n, l) => n + result.perLevel[l].asked, 0);
+    const right = PLACEMENT_LEVELS.reduce((n, l) => n + result.perLevel[l].correct, 0);
     return (
       <div className="space-y-8">
-        <div className="clay card-in p-8 text-center sm:p-10">
+        <div ref={topRef} tabIndex={-1} className="clay card-in focus-quiet scroll-mt-24 p-8 text-center sm:p-10">
           <p className="font-semibold text-ink-soft">Bạn nên bắt đầu từ cấp</p>
           <p className="mt-2 font-display text-7xl font-extrabold">{result.startLevel}</p>
           <p className="font-display text-2xl font-bold">{LEVEL_LABEL[result.startLevel]}</p>
@@ -96,8 +111,9 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
               : passedAny
                 ? `Bạn đã vững đến cấp ${result.level}. `
                 : "Bạn chưa vượt qua cấp nào, hãy bắt đầu từ nền tảng. "}
-            Đúng {result.score}% tổng số câu.
+            Bạn đúng {right}/{asked} câu.
             {result.dontKnow > 0 && ` Bạn chọn “Tôi không biết” ở ${result.dontKnow} câu, các câu này được tính là chưa đúng.`}
+            {asked < questions.length && ` Bài dừng sau câu ${asked} vì các câu còn lại không làm đổi kết quả.`}
           </p>
           {result.gaps.length > 0 && (
             <p className="mt-3 text-ink-soft">
@@ -108,12 +124,12 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
           {firstTime && <p className="mt-2 font-display text-lg font-bold">+{POINTS.placement} điểm học cho lần kiểm tra đầu tiên</p>}
           <dl className="mx-auto mt-8 grid max-w-md gap-3 text-left">
             {PLACEMENT_LEVELS.map((l) => {
-              const { correct, total } = result.perLevel[l];
+              const { correct, asked: n } = result.perLevel[l];
               return (
-                <div key={l} className="grid grid-cols-[3rem_1fr_3.5rem] items-center gap-3">
+                <div key={l} className="grid grid-cols-[3rem_1fr_5rem] items-center gap-3">
                   <dt className="font-display font-bold">{l}</dt>
-                  <dd><ProgressBar value={total ? (correct / total) * 100 : 0} label={`Cấp ${l}: đúng ${correct}/${total}`} /></dd>
-                  <dd className="text-right text-sm font-semibold">{correct}/{total}</dd>
+                  <dd><ProgressBar value={n ? (correct / n) * 100 : 0} label={n ? `Cấp ${l}: đúng ${correct}/${n} câu đã hỏi` : `Cấp ${l}: chưa hỏi`} /></dd>
+                  <dd className={`text-right text-sm ${n ? "font-semibold" : "text-ink-soft"}`}>{n ? `${correct}/${n}` : "Chưa hỏi"}</dd>
                 </div>
               );
             })}
@@ -140,10 +156,10 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
   }
 
   return (
-    <div className="clay p-6 sm:p-8">
-      <ProgressBar value={(i / questions.length) * 100} label={`Đã làm ${i}/${questions.length} câu`} />
+    <div ref={topRef} tabIndex={-1} className="clay focus-quiet scroll-mt-24 p-6 sm:p-8">
+      <LevelSteps questions={questions} at={i} />
       <p className="mt-5 text-sm font-semibold text-ink-soft">
-        Câu {i + 1}/{questions.length}, {SKILL_LABEL[q.skill].toLowerCase()}
+        Câu {i + 1} · cấp {q.level} · {SKILL_LABEL[q.skill].toLowerCase()}
       </p>
       {q.passage && (
         <p lang="en" className="mt-3 rounded-2xl border-2 border-ink bg-card px-5 py-4 text-lg leading-relaxed">{q.passage}</p>
@@ -170,6 +186,7 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <button type="button" className="btn btn-primary" disabled={choice === null || choice === DONT_KNOW} onClick={() => next()}>
+          {/* never "see the result" early: that would tell whether the picked answer is right */}
           {i < questions.length - 1 ? "Câu tiếp" : "Xem kết quả"}
         </button>
         <button
@@ -184,6 +201,27 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
           Tôi không biết
         </button>
       </div>
+    </div>
+  );
+}
+
+/** How far up the levels the test has come: one step a level, filling as its questions are answered. */
+function LevelSteps({ questions, at }: { questions: PlacementQuestion[]; at: number }) {
+  const level = questions[at].level;
+  return (
+    <div role="progressbar" aria-label={`Câu ${at + 1}, đang hỏi cấp ${level}`} aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={at} className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+      {PLACEMENT_LEVELS.map((l) => {
+        const mine = questions.filter((q) => q.level === l).length;
+        const done = questions.slice(0, at).filter((q) => q.level === l).length;
+        return (
+          <div key={l} aria-hidden>
+            <p className={`text-center font-display font-bold ${l === level ? "" : "text-ink-soft"}`}>{l}</p>
+            <div className={`mt-1 h-3.5 overflow-hidden rounded-full border-2 bg-card ${l === level || done > 0 ? "border-ink" : "border-ink/30"}`}>
+              <div className="h-full rounded-full bg-leaf transition-[width] duration-500" style={{ width: `${mine ? (done / mine) * 100 : 0}%` }} />
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

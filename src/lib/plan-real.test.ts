@@ -115,7 +115,7 @@ describe("the owner's calendar on the real content", async () => {
   it("splits sentences on every study day, from the bank or from the day's own text, and paces the bank over each stage", () => {
     for (const d of days) {
       if (d.main.kind === "week-review" || d.main.kind === "exam" || d.main.kind === "done") continue;
-      const tasks = buildToday({ date: parseDayKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dueWords: 0, dayStage: d.stage });
+      const tasks = buildToday({ date: parseDayKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dayStage: d.stage });
       expect(tasks.some((t) => t.id === "drills"), `${d.date} ${d.main.kind}`).toBe(true);
     }
     // the bank lasts into the last part of each stage, not just its first weeks
@@ -131,7 +131,7 @@ describe("the owner's calendar on the real content", async () => {
       if (d.main.kind !== "paper") continue;
       const level = input.levels.find((l) => l.slug === (d.main as { course: string }).course)!.level;
       const check = OFFICIAL_CHECKS[level];
-      const t = buildToday({ date: parseDayKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dueWords: 0, dayStage: d.stage }).find((x) => x.id === "paper")!;
+      const t = buildToday({ date: parseDayKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dayStage: d.stage }).find((x) => x.id === "paper")!;
       const text = t.steps.join(" ");
       for (const sample of check.samples) expect(text, d.date).not.toContain(sample.label);
       if (d.main.paper === "speaking") expect(text, d.date).toContain("Speak & Improve");
@@ -156,7 +156,7 @@ describe("the owner's calendar on the real content", async () => {
     // the session takes the self-study's place: a day has one or the other
     for (const p of places) {
       if (!p.s) continue;
-      const ids = buildToday({ date: parseDayKey(p.d.date), picks: { main: p.d.main }, ticked: [], input, stage, state, data, dueWords: 0, dayStage: p.d.stage, sprint: p.s }).map((t) => t.id);
+      const ids = buildToday({ date: parseDayKey(p.d.date), picks: { main: p.d.main }, ticked: [], input, stage, state, data, dayStage: p.d.stage, sprint: p.s }).map((t) => t.id);
       expect(ids.includes("sprint"), p.d.date).toBe(true);
       expect(ids.some((x) => x.startsWith("self:")), p.d.date).toBe(false);
     }
@@ -170,7 +170,7 @@ describe("the owner's calendar on the real content", async () => {
 
   it("builds a sensible day for every date, at that day's level, with links only to pages that exist", () => {
     for (const d of days) {
-      const tasks = buildToday({ date: parseDayKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dueWords: 0, dayStage: d.stage, recap: { date: d.date, done: false }, spaced: spacedDays(d.date, taughtAll.filter((x) => x < d.date)), sprint: sprintOn(days, d.date, data) });
+      const tasks = buildToday({ date: parseDayKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dayStage: d.stage, recap: { date: d.date, done: false }, spaced: spacedDays(d.date, taughtAll.filter((x) => x < d.date)), sprint: sprintOn(days, d.date, data) });
       expect(describeDay(d.main, input), d.date).not.toMatch(/undefined|tieng-anh-/);
       expect(tasks[0].id, d.date).toBe("vocab");
       expect(tasks.length, d.date).toBeGreaterThanOrEqual(2);
@@ -184,7 +184,7 @@ describe("the owner's calendar on the real content", async () => {
           if (l.external) expect(l.href, `${d.date} ${t.id}`).toMatch(/^https:\/\/(?!www\.bbc\.co\.uk)/);
           else if (l.href.startsWith("/hoc/")) expect(lessonPages.has(l.href), `${d.date} ${t.id} ${l.href}`).toBe(true);
           else if (l.href.startsWith("/ngu-phap/")) expect(grammarPages.has(l.href), `${d.date} ${l.href}`).toBe(true);
-          else expect(l.href, `${d.date} ${t.id}`).toMatch(/^\/(on-tap-tu-vung(#tu-cua-toi)?|tu-vung\/tieng-anh-(a1|a2|b1|b2|c1)|lo-trinh-cua-toi(#[A-Za-z0-9-]+)?|kiem-tra-trinh-do|khoa-hoc\/[a-z0-9-]+|on-lai\?ngay=\d{4}-\d{2}-\d{2})$/);
+          else expect(l.href, `${d.date} ${t.id}`).toMatch(/^\/(luyen\/on-tap|on-tap-tu-vung(#tu-cua-toi)?|tu-vung\/tieng-anh-(a1|a2|b1|b2|c1)|lo-trinh-cua-toi(#[A-Za-z0-9-]+)?|kiem-tra-trinh-do|khoa-hoc\/[a-z0-9-]+|on-lai\?ngay=\d{4}-\d{2}-\d{2})$/);
         }
       }
     }

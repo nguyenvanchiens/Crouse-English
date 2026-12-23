@@ -2,30 +2,28 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BookOpen, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import type { Course } from "@/content/types";
-import { GUIDED_HOURS, contentHours, flattenLessons, formatHours, lessonCounts } from "@/lib/course-utils";
-import { isCovered, lastActivity, lessonHref, nextUncovered, practiceHref } from "@/lib/learn-path";
-import { certificateStatus, courseProgress } from "@/lib/progress-core";
+import { GUIDED_HOURS, contentHours, flattenLessons, formatHours, lessonParts } from "@/lib/course-utils";
+import { courseStanding, hasBegun, lessonHref, practiceHref } from "@/lib/learn-path";
 import { useProgress } from "@/lib/progress";
+import { testLine } from "@/lib/step-text";
+import { CourseNext } from "@/components/learner/course-next";
 import { ProgressBar } from "@/components/ui/progress-bar";
 
 export function EnrollPanel({ course }: { course: Course }) {
   const { state, ready } = useProgress();
   const [notified, setNotified] = useState(false);
   const lessons = flattenLessons(course);
-  const counts = lessonCounts(course);
-  const p = courseProgress(course, state);
-  // a quick practice counts as a start too
-  const started = p.done > 0 || lastActivity(course, state) > 0;
-  const covered = lessons.filter((x) => !x.lesson.final && isCovered(state, course, x.lesson)).length;
-  const toPractise = nextUncovered(course, state);
+  const standing = courseStanding(course, state);
+  // a quick practice counts as a start too, and so does its test
+  const started = hasBegun(course, state) || standing.best !== null;
 
   const summary = (
     <>
       <p className="font-display text-3xl font-extrabold">Miễn phí</p>
       <p className="mt-1 text-ink-soft">
-        {counts.lessons} bài học{counts.reviews > 0 ? `, ${counts.reviews} bài ôn tập` : ""}
+        {lessonParts(lessons.map((x) => x.lesson)).join(", ")}
         {course.status === "open" ? `, khoảng ${formatHours(contentHours(course))} giờ bài học` : ""}. Không cần đăng ký tài khoản.
       </p>
       {course.status === "open" && course.goal === "lo-trinh" && (
@@ -55,34 +53,15 @@ export function EnrollPanel({ course }: { course: Course }) {
   if (started) {
     return (
       <div className="clay p-6">
-        <p className="font-display text-xl font-bold">Bạn đang học khóa này</p>
-        <ProgressBar value={p.percent} label={`Tiến độ ${p.percent}%`} className="mt-4" />
+        <p className="font-display text-xl font-bold">{standing.passed ? "Bạn đã qua khóa này" : "Bạn đang học khóa này"}</p>
+        <ProgressBar value={standing.percent} label={`Đã qua ${standing.covered}/${standing.total} bài`} className="mt-4" />
         <p className="mt-2 text-ink-soft">
-          Đã học đầy đủ {p.done}/{p.total} bài{covered > p.done ? `, đã qua ${covered} bài kể cả luyện nhanh` : ""}
+          Đã qua {standing.covered}/{standing.total} bài{standing.full > 0 && standing.full < standing.covered ? `, trong đó ${standing.full} bài học đầy đủ` : ""}.
         </p>
-        {toPractise ? (
-          // one lesson, two ways in: the next one not behind the learner yet
-          <>
-            <p className="mt-5 font-display text-lg font-bold leading-snug">Bài tiếp: {toPractise.title}</p>
-            <Link href={practiceHref(course.slug, toPractise.slug)} className="btn btn-primary mt-3 w-full">
-              <Zap className="size-5 shrink-0" aria-hidden />
-              Luyện nhanh · 3 phút
-            </Link>
-            <Link href={lessonHref(course.slug, toPractise.slug)} className="btn btn-ghost mt-3 w-full">
-              <BookOpen className="size-5 shrink-0" aria-hidden />
-              Học bài đầy đủ
-            </Link>
-          </>
-        ) : p.nextLesson ? (
-          <Link href={lessonHref(course.slug, p.nextLesson.slug)} className="btn btn-primary mt-6 w-full">
-            <BookOpen className="size-5 shrink-0" aria-hidden />
-            Học bài đầy đủ: {p.nextLesson.title}
-          </Link>
-        ) : (
-          <Link href={`/hoc/${course.slug}/hoan-thanh`} className="btn btn-primary mt-6 w-full">
-            {certificateStatus(course, state).status === "final-failed" ? "Làm lại bài kiểm tra" : "Xem chứng chỉ"}
-          </Link>
-        )}
+        {standing.test && <p className="text-ink-soft">{testLine(standing)}.</p>}
+        <div className="mt-5">
+          <CourseNext course={course} state={state} />
+        </div>
       </div>
     );
   }
@@ -91,9 +70,9 @@ export function EnrollPanel({ course }: { course: Course }) {
   return (
     <div className="clay p-6">
       {summary}
-      {toPractise ? (
+      {standing.next ? (
         <>
-          <Link href={practiceHref(course.slug, toPractise.slug)} className="btn btn-primary mt-6 w-full">
+          <Link href={practiceHref(course.slug, standing.next.slug)} className="btn btn-primary mt-6 w-full">
             <Zap className="size-5 shrink-0" aria-hidden />
             Học thử ngay · 3 phút
           </Link>

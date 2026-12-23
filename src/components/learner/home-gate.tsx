@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Course } from "@/content/types";
 import { useProgress } from "@/lib/progress";
+import type { ReviewIndex } from "@/lib/review-source";
 import { Dashboard, isReturning } from "./dashboard";
 
 /** The dashboard's outline, shown to a learner (marked before the first paint) while their progress is read. */
@@ -30,9 +31,9 @@ function DashboardSkeleton() {
  * or, for a learner who has started, their dashboard. Progress lives in the browser, so the switch happens
  * once it is read; until then a learner sees the dashboard's outline, not the pitch (see LEARNER_FLAG).
  */
-export function HomeGate({ courses, children }: { courses: Course[]; children: ReactNode }) {
+export function HomeGate({ courses, files, children }: { courses: Course[]; files: ReviewIndex; children: ReactNode }) {
   const { state, ready } = useProgress();
-  if (ready) return isReturning(state) ? <Dashboard courses={courses} state={state} /> : <>{children}</>;
+  if (ready) return isReturning(state) ? <Dashboard courses={courses} files={files} state={state} /> : <>{children}</>;
   return (
     <>
       <div className="learner:hidden">{children}</div>

@@ -8,10 +8,11 @@ import { COVERAGE, PARETO_RULES, PARETO_SOURCES } from "@/content/pareto";
 import { WEEKDAY_VI } from "@/content/today";
 import { SPRINT_HOURS, SPRINT_MINUTES, WORK_SPRINTS } from "@/content/work-sprints";
 import { useAuth } from "@/lib/auth";
+import { REVIEW_HREF } from "@/lib/learn-path";
 import { usePlan } from "@/lib/my-plan";
 import { weekKey } from "@/lib/my-plan-core";
 import { planStage, weekTarget, type PlanInput } from "@/lib/plan-stage";
-import { displayStreak, isDue, todayKey } from "@/lib/progress-core";
+import { displayStreak, todayKey } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { buildSchedule, type DayMain } from "@/lib/schedule";
 import { daysBetween, describeDay, parseDayKey } from "@/lib/schedule-describe";
@@ -54,6 +55,8 @@ export function PlanOverview({ input }: { input: PlanInput }) {
   const stages = [
     {
       name: "Chặng nền: ngữ pháp A1 và phát âm",
+      // a grammar topic ticked as known counts too
+      studied: "Đã xong",
       done: stage.grammarDone + stage.ipaDone,
       total: grammar.length + ipa.length,
       passed: stage.baseDone,
@@ -62,6 +65,7 @@ export function PlanOverview({ input }: { input: PlanInput }) {
     },
     ...levels.map((l, i) => ({
       name: `${l.level}: ${l.title}`,
+      studied: "Đã học đầy đủ",
       done: stage.statuses[i].done,
       total: stage.statuses[i].toStudy,
       passed: stage.statuses[i].passed,
@@ -78,7 +82,6 @@ export function PlanOverview({ input }: { input: PlanInput }) {
   const hoursThisWeek = data.hours[weekKey(new Date())] ?? 0;
   const target = weekTarget(stage.current, levels);
   const inReview = Object.keys(state.srs).length;
-  const due = Object.values(state.srs).filter((c) => isDue(c, today)).length;
 
   return (
     <div className="space-y-12">
@@ -133,7 +136,7 @@ export function PlanOverview({ input }: { input: PlanInput }) {
           <div className="clay p-5">
             <dt className="flex items-center gap-2 text-sm font-semibold text-ink-soft"><BookOpen className="size-5 text-tangerine-deep" aria-hidden />Từ trong lịch ôn</dt>
             <dd className="mt-1 font-display text-3xl font-extrabold">{inReview} từ</dd>
-            <dd className="mt-1 text-sm">{due > 0 ? `${due} từ đến hạn hôm nay` : "Không có từ đến hạn"}</dd>
+            <dd className="mt-1 text-sm"><Link href={REVIEW_HREF} className="underline underline-offset-4">Ôn một lượt</Link></dd>
           </div>
           <div className="clay p-5">
             <dt className="flex items-center gap-2 text-sm font-semibold text-ink-soft"><Target className="size-5 text-tangerine-deep" aria-hidden />Từ của tôi</dt>
@@ -155,8 +158,8 @@ export function PlanOverview({ input }: { input: PlanInput }) {
                   {s.range && !s.passed && (s.current ? ` · đến ${dmy(s.range.to)}` : ` · ${dm(s.range.from)} – ${dmy(s.range.to)}`)}
                 </p>
               </div>
-              <p className="mt-2 text-sm">Đã học {s.done}/{s.total} bài</p>
-              <ProgressBar className="mt-1.5" value={pct(s.done, s.total)} label={`${s.name}: đã học ${s.done}/${s.total} bài`} />
+              <p className="mt-2 text-sm">{s.studied} {s.done}/{s.total} bài</p>
+              <ProgressBar className="mt-1.5" value={pct(s.done, s.total)} label={`${s.name}: ${s.studied.toLowerCase()} ${s.done}/${s.total} bài`} />
             </li>
           ))}
         </ol>

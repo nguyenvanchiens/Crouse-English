@@ -31,8 +31,8 @@ export default async function VocabReviewPage() {
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <h1 className="font-display text-5xl font-extrabold leading-tight">Ôn từ vựng</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Từ bạn đã gặp trong bài học và lượt luyện nhanh sẽ quay lại đây đúng lúc sắp quên. Nhớ thì từ đó giãn ra 1, 2, 4, 7, 15 rồi 30 ngày
-        mới gặp lại; quên thì gặp lại ngay hôm sau. Mỗi ngày chỉ cần vài phút.
+        Từ bạn đã gặp trong bài học và lượt luyện nhanh sẽ quay lại đúng lúc sắp quên. Nhớ thì lâu dần mới gặp lại: 1, 2, 4, 7, 15, 30, 60
+        rồi 120 ngày; quên thì gặp lại ngay hôm sau. Mỗi ngày chỉ cần vài phút.
       </p>
       <VocabReview words={words} />
       <CustomWords />

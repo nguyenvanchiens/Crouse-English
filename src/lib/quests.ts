@@ -2,10 +2,10 @@ import type { DailyStats } from "./progress-core";
 import { POINTS } from "./points";
 
 /**
- * The day's three quests: always one quick practice, which the home page promises is enough for a day, and the
- * study goal; then one more drawn from the date, so each day asks a little something different (a run of
- * right answers, a session without a mistake...). Each pays POINTS.quest once it is done. Pure:
- * progress-core pays them, the pages show them.
+ * The day's three quests: always one session (a lesson's or a review), which the home page promises is enough
+ * for a day, and the study goal; then one more drawn from the date, so each day asks a little something
+ * different (a run of right answers, a session without a mistake...). Each pays POINTS.quest once it is done.
+ * Pure: progress-core pays them, the pages show them.
  */
 export interface Quest {
   id: string;
@@ -19,7 +19,7 @@ const POOL: { id: string; target: number; title: (n: number) => string; of: (d: 
   { id: "correct", target: 20, title: (n) => `Trả lời đúng ${n} câu`, of: (d) => d.correct },
   { id: "perfect", target: 1, title: () => "Một lượt luyện không sai câu nào", of: (d) => d.perfect },
   { id: "combo", target: 8, title: (n) => `Đúng ${n} câu liên tiếp`, of: (d) => d.combo },
-  { id: "words", target: 10, title: (n) => `Nhớ ${n} từ khi luyện hoặc ôn`, of: (d) => d.words },
+  { id: "words", target: 20, title: (n) => `Nhớ ${n} từ khi luyện hoặc ôn`, of: (d) => d.words },
 ];
 
 /** A day's number, the same all day: picks its quests. */
@@ -36,7 +36,7 @@ export function questsFor(day: string, daily: DailyStats, minutes: number, goal:
   const d = daily.day === day ? daily : emptyDaily(day);
   const q = POOL[dayHash(day) % POOL.length];
   return [
-    { id: "session", title: "Xong 1 lượt luyện nhanh", target: 1, progress: Math.min(1, d.sessions), reward: POINTS.quest },
+    { id: "session", title: "Xong 1 lượt luyện hoặc ôn 3 phút", target: 1, progress: Math.min(1, d.sessions), reward: POINTS.quest },
     { id: "goal", title: `Học đủ ${goal} phút`, target: goal, progress: Math.min(goal, Math.floor(minutes)), reward: POINTS.quest },
     { id: q.id, title: q.title(q.target), target: q.target, progress: Math.min(q.target, q.of(d)), reward: POINTS.quest },
   ];

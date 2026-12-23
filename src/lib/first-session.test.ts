@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { WORD_PICS } from "@/content/word-pics";
 import { getCourses } from "./content";
-import { buildSession, isScored, seeded, sessionsBefore, type Item, type PracticePack, type SessionContext } from "./practice";
+import { isScored, seeded, type Item, type PracticePack } from "./practice";
+import { buildSession, sessionsBefore, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
 import { emptyState, suggestedGoal } from "./progress-core";
 import { questsFor } from "./quests";
-import { tomorrowOf } from "./tomorrow";
 
 const TODAY = "2026-12-23";
 const ctx = (over: Partial<SessionContext> = {}): SessionContext => ({ srs: {}, today: TODAY, seen: [], tts: true, stt: true, sessions: 0, rng: seeded(7), ...over });
@@ -69,9 +69,9 @@ describe("how many sessions came before", () => {
   it("counts the lesson's sessions, and a lesson done in full as one", () => {
     const s = emptyState();
     expect(sessionsBefore(s, "a", "b")).toBe(0);
-    expect(sessionsBefore({ ...s, practiced: { "a/b": { n: 2, best: 90, at: "" } } }, "a", "b")).toBe(2);
+    expect(sessionsBefore({ ...s, practiced: { "a/b": { n: 2, best: 90, at: "", covered: false } } }, "a", "b")).toBe(2);
     expect(sessionsBefore({ ...s, lessons: { "a/b": { done: true, score: 90, completedAt: "" } } }, "a", "b")).toBe(1);
-    expect(sessionsBefore({ ...s, practiced: { "a/other": { n: 2, best: 90, at: "" } } }, "a", "b")).toBe(0);
+    expect(sessionsBefore({ ...s, practiced: { "a/other": { n: 2, best: 90, at: "", covered: false } } }, "a", "b")).toBe(0);
   });
 });
 
@@ -121,23 +121,8 @@ describe("a day that asks what it promises", () => {
       const one = questsFor(day, { ...stats(1), day }, 3, 5);
       expect(none.filter((q) => q.progress >= q.target).length).toBe(0);
       // one quest about sessions is enough: a second would read as the same task twice
-      expect(none.filter((q) => q.title.includes("lượt luyện nhanh")).length).toBe(1);
+      expect(none.filter((q) => q.title.startsWith("Xong 1 lượt")).map((q) => q.title)).toEqual(["Xong 1 lượt luyện hoặc ôn 3 phút"]);
       expect(one.filter((q) => q.progress >= q.target).map((q) => q.id)).toEqual(["session"]);
     }
-  });
-});
-
-describe("what waits tomorrow", () => {
-  const words = ["hello", "name", "student", "teacher", "country", "nice", "friend"].map((w) => ({ w, ipa: "", vi: w }));
-  const pack = { course: "c", words, earlier: [{ w: "book", ipa: "", vi: "sách" }] } as unknown as PracticePack;
-
-  it("names the words asked again and the new ones to come", () => {
-    const srs = { "c/hello": { box: 1, due: "2026-12-24" }, "c/name": { box: 0, due: "2026-12-24" }, "c/student": { box: 2, due: "2026-12-26" }, "c/book": { box: 1, due: "2026-12-22" } };
-    expect(tomorrowOf(pack, srs, TODAY)).toEqual({ again: ["hello", "name", "book"], fresh: ["teacher", "country", "nice", "friend"] });
-  });
-
-  it("promises no new word once the lesson's words are all met", () => {
-    const srs = Object.fromEntries(words.map((x) => [`c/${x.w}`, { box: 3, due: "2027-01-05" }]));
-    expect(tomorrowOf(pack, srs, TODAY)).toEqual({ again: [], fresh: [] });
   });
 });

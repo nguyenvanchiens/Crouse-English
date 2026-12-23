@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, ChevronDown, Circle, ClipboardCheck, Lock } from "lucide-react";
+import { ChevronDown, Circle, ClipboardCheck, Lock } from "lucide-react";
 import type { Course } from "@/content/types";
-import { formatHours } from "@/lib/course-utils";
-import { lessonKey } from "@/lib/progress-core";
+import { formatHours, lessonParts } from "@/lib/course-utils";
 import { useProgress } from "@/lib/progress";
+import { lessonMark } from "./lesson-mark";
 
 /** "25 phút" under an hour, otherwise hours to the half: "2 giờ", "1,5 giờ". */
 const chapterTime = (minutes: number) => (minutes < 60 ? `${minutes} phút` : `${formatHours(Math.round(minutes / 30) / 2)} giờ`);
@@ -23,8 +23,7 @@ export function Syllabus({ course }: { course: Course }) {
             <span className="min-w-0 flex-1">
               <span className="block font-display text-xl font-bold leading-snug">{m.title}</span>
               <span className="block text-sm font-semibold text-ink-soft">
-                {m.lessons.filter((l) => !l.review).length} bài học
-                {m.lessons.some((l) => l.review) ? " · 1 bài ôn tập" : ""}
+                {lessonParts(m.lessons).join(" · ")}
                 {" · "}
                 <span className="whitespace-nowrap">{chapterTime(m.lessons.reduce((n, l) => n + l.minutes, 0))}</span>
               </span>
@@ -33,15 +32,15 @@ export function Syllabus({ course }: { course: Course }) {
           </summary>
           <ul className="border-t-2 border-ink/10 px-2 py-2 sm:px-3">
             {m.lessons.map((l) => {
-              const done = state.lessons[lessonKey(course.slug, l.slug)]?.done;
+              const mark = lessonMark(state, course, l);
               const accessible = open;
-              const Icon = done ? CheckCircle2 : !accessible ? Lock : l.review ? ClipboardCheck : Circle;
+              const Icon = mark?.Icon ?? (!accessible ? Lock : l.review ? ClipboardCheck : Circle);
               const row = (
                 <>
-                  <Icon className={`size-5 shrink-0 ${done ? "text-leaf" : "text-ink-soft"}`} aria-hidden />
+                  <Icon className={`size-5 shrink-0 ${mark?.tone ?? "text-ink-soft"}`} aria-hidden />
                   <span className="flex-1 font-medium">{l.title}</span>
                   <span className="text-sm text-ink-soft">{l.minutes} phút</span>
-                  {done && <span className="sr-only">(đã học)</span>}
+                  {mark && <span className="sr-only">({mark.note})</span>}
                   {!accessible && <span className="sr-only">(sắp ra mắt)</span>}
                 </>
               );

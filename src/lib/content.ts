@@ -68,6 +68,9 @@ export function outlineCourse(course: Course): Course {
   };
 }
 
+/** The open courses' outlines: what a practice page needs to say what comes next. */
+export const openOutlines = (courses: readonly Course[]): Course[] => courses.filter((c) => c.status === "open").map(outlineCourse);
+
 export async function getCourseSummaries(filter: CourseFilter = {}): Promise<Course[]> {
   return (await getCourses(filter)).map(summarizeCourse);
 }

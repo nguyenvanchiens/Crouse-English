@@ -5,6 +5,7 @@ import { Check, Plus, Volume2 } from "lucide-react";
 import type { WordTopic } from "@/content/types";
 import { topicKey } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
+import { NEW_PER_DAY } from "@/lib/review-queue";
 import { speak, useSpeechSupport } from "@/lib/speech";
 
 /** The topics of one course's word bank; each topic can be added to (or taken out of) the spaced-repetition review. */
@@ -17,9 +18,9 @@ export function WordBank({ courseSlug, topics }: { courseSlug: string; topics: W
     <div className="mt-10 space-y-8">
       <p className="rounded-2xl border-2 border-ink bg-sky px-5 py-4" role="status">
         {ready ? `Bạn đã thêm ${added}/${topics.length} chủ đề vào lịch ôn. ` : ""}
-        Thêm một chủ đề rồi mở{" "}
-        <Link href="/on-tap-tu-vung" className="font-semibold underline underline-offset-4">Ôn từ vựng</Link> mỗi ngày: mỗi ngày
-        có tối đa 15 từ mới, từ đã nhớ sẽ giãn dần.
+        Thêm một chủ đề thì từ của chủ đề đó vào dần các lượt luyện 3 phút, mỗi lượt vài từ. Muốn nhanh hơn, mở{" "}
+        <Link href="/on-tap-tu-vung" className="font-semibold underline underline-offset-4">Ôn từ vựng</Link> và ôn bằng thẻ từ, mỗi ngày
+        tối đa {NEW_PER_DAY} từ mới.
       </p>
       {topics.map((t) => {
         const key = topicKey(courseSlug, t.id);

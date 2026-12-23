@@ -54,11 +54,15 @@ export function finalBank(base: Exercise[], extra: Exercise[][]): Exercise[] {
   return extra.flatMap((more, c) => [...base.slice(c * FINAL_PER_CHAPTER, (c + 1) * FINAL_PER_CHAPTER), ...more]);
 }
 
-function finalLesson(items: Exercise[]): Lesson {
+/** Every course's level test is the lesson of this name. */
+export const FINAL_SLUG = "kiem-tra-cuoi-khoa";
+
+/** `chapters`: how many it asks about, FINAL_PER_CHAPTER questions each, a little over a minute a question. */
+function finalLesson(items: Exercise[], chapters: number): Lesson {
   return {
-    slug: "kiem-tra-cuoi-khoa",
+    slug: FINAL_SLUG,
     title: "Kiểm tra cuối khóa",
-    minutes: 25,
+    minutes: 5 * Math.round((chapters * FINAL_PER_CHAPTER) / 4),
     final: true,
     steps: [{ type: "exercise", items }],
   };
@@ -89,7 +93,7 @@ export function buildFinalTest(chapters: Module[]): Lesson {
     }
     items.push(...picked.map((e) => ({ ...e, id: `${e.id}-f` })));
   });
-  return finalLesson(items);
+  return finalLesson(items, chapters.length);
 }
 
 /**
@@ -98,7 +102,7 @@ export function buildFinalTest(chapters: Module[]): Lesson {
  * of lesson answers; otherwise the test is drawn from the lessons.
  */
 export function withFinalTest(course: Course): Course {
-  const final = course.finalTest?.length ? finalLesson(course.finalTest) : buildFinalTest(course.modules);
+  const final = course.finalTest?.length ? finalLesson(course.finalTest, course.modules.length) : buildFinalTest(course.modules);
   return {
     ...course,
     modules: [...course.modules, { id: "m-final", title: "Kiểm tra cuối khóa", lessons: [final] }],

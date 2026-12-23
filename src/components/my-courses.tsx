@@ -7,11 +7,15 @@ import { balance } from "@/lib/points";
 import { Avatar } from "@/components/points";
 import type { Course } from "@/content/types";
 import { suggestCourseSlug } from "@/lib/course-utils";
-import { certificateStatus, courseProgress, displayStreak, dueWordCount, todayKey } from "@/lib/progress-core";
+import { asksAnything } from "@/lib/due";
+import { courseStanding, nextStep, REVIEW_HREF } from "@/lib/learn-path";
+import { displayStreak, todayKey } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
+import { reviewText, testLine } from "@/lib/step-text";
 import { GOAL_META } from "@/components/course/goal-meta";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PersistNotice } from "@/components/ui/persist-notice";
+import { CourseNext } from "@/components/learner/course-next";
 import { BadgeShelf, DailyGoal, WeekChart } from "@/components/learner/progress-widgets";
 import { ProgressBar } from "@/components/ui/progress-bar";
 
@@ -21,21 +25,21 @@ export function MyCourses({ courses }: { courses: Course[] }) {
 
   const mine = courses.filter((c) => state.enrolled.includes(c.slug));
   const streak = displayStreak(state.streak, todayKey(), state.rewards.freezes);
-  const lessonsDone = Object.values(state.lessons).filter((l) => l.done).length;
+  const lessonsBehind = courses.reduce((n, c) => n + courseStanding(c, state).covered, 0);
   const placement = state.placement;
   const suggested = placement ? courses.find((c) => c.slug === suggestCourseSlug(placement.startLevel)) : null;
   const today = todayKey();
-  const dueWords = dueWordCount(courses, state, today);
+  const review = nextStep(courses, state, today)?.review;
 
   return (
     <div className="mt-10 space-y-10">
       <PersistNotice />
-      {dueWords > 0 && (
-        <Link href="/on-tap-tu-vung" className="clay flex items-center gap-4 bg-sun-soft p-5 transition-transform duration-200 hover:-translate-y-0.5">
+      {review && asksAnything(review) && (
+        <Link href={REVIEW_HREF} className="clay flex items-center gap-4 bg-sun-soft p-5 transition-transform duration-200 hover:-translate-y-0.5">
           <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
           <span>
-            <span className="block font-display text-2xl font-extrabold">{dueWords} từ vựng đến lượt ôn</span>
-            <span className="block text-ink-soft">Vài phút ôn hôm nay giúp bạn nhớ lâu những từ đã học.</span>
+            <span className="block font-display text-2xl font-extrabold">{reviewText(review).title}</span>
+            <span className="block text-ink-soft">{reviewText(review).note ?? "Ba phút ôn hôm nay giúp bạn nhớ lâu những từ đã học."}</span>
           </span>
         </Link>
       )}
@@ -63,8 +67,8 @@ export function MyCourses({ courses }: { courses: Course[] }) {
         <div className="clay flex items-center gap-4 p-5">
           <NotebookPen className="size-9 text-grape" aria-hidden />
           <div>
-            <p className="font-display text-3xl font-extrabold">{lessonsDone} bài</p>
-            <p className="text-ink-soft">đã hoàn thành</p>
+            <p className="font-display text-3xl font-extrabold">{lessonsBehind} bài</p>
+            <p className="text-ink-soft">đã qua</p>
           </div>
         </div>
         <div className="clay flex items-center gap-4 p-5">
@@ -91,7 +95,7 @@ export function MyCourses({ courses }: { courses: Course[] }) {
       {mine.length === 0 ? (
         <EmptyState
           title="Bạn chưa đăng ký khóa học nào"
-          body="Làm bài kiểm tra 20 phút để biết nên bắt đầu từ đâu, hoặc bắt đầu ngay một bài miễn phí."
+          body="Làm bài kiểm tra 5–20 phút để biết nên bắt đầu từ đâu, hoặc bắt đầu ngay một bài miễn phí."
         >
           {suggested ? (
             <Link href={`/khoa-hoc/${suggested.slug}`} className="btn btn-primary">Xem khóa gợi ý: {suggested.title}</Link>
@@ -103,22 +107,16 @@ export function MyCourses({ courses }: { courses: Course[] }) {
       ) : (
         <div className="grid gap-6 md:grid-cols-2">
           {mine.map((c) => {
-            const p = courseProgress(c, state);
+            const standing = courseStanding(c, state);
             return (
               <article key={c.slug} className={`clay flex flex-col p-6 ${GOAL_META[c.goal].tone}`}>
                 <h2 className="font-display text-2xl font-extrabold">{c.title}</h2>
-                <ProgressBar value={p.percent} label={`Tiến độ ${c.title} ${p.percent}%`} className="mt-5" />
-                <p className="mt-2 font-medium">Đã học {p.done}/{p.total} bài ({p.percent}%)</p>
+                <ProgressBar value={standing.percent} label={`${c.title}: đã qua ${standing.covered}/${standing.total} bài`} className="mt-5" />
+                <p className="mt-2 font-medium">
+                  Đã qua {standing.covered}/{standing.total} bài. {standing.test && `${testLine(standing)}.`}
+                </p>
                 <div className="mt-6">
-                  {p.nextLesson ? (
-                    <Link href={`/hoc/${c.slug}/${p.nextLesson.slug}`} className="btn btn-primary">
-                      Học tiếp: {p.nextLesson.title}
-                    </Link>
-                  ) : (
-                    <Link href={`/hoc/${c.slug}/hoan-thanh`} className="btn btn-primary">
-            {certificateStatus(c, state).status === "final-failed" ? "Làm lại bài kiểm tra" : "Xem chứng chỉ"}
-          </Link>
-                  )}
+                  <CourseNext course={c} state={state} />
                 </div>
               </article>
             );

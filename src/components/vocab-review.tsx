@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
+import { dueMistakes } from "@/lib/due";
 import { todayKey } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PersistNotice } from "@/components/ui/persist-notice";
 import { PronounceCard } from "@/components/pronounce-card";
 import { ProgressBar } from "@/components/ui/progress-bar";
-import { NEW_PER_DAY, buildReviewPlan, type ReviewWord } from "@/lib/review-queue";
+import { REVIEW_HREF } from "@/lib/learn-path";
+import { buildReviewPlan, type ReviewWord } from "@/lib/review-queue";
 import { stopSpeaking } from "@/lib/speech";
 import { useStudyTimer } from "@/lib/use-study-timer";
 
@@ -28,7 +30,7 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
   if (!ready) return <div className="clay mt-10 h-72 animate-pulse bg-card" aria-hidden />;
 
   const today = todayKey();
-  const { learned, fresh, queue } = buildReviewPlan(words, state, today);
+  const { learned, queue } = buildReviewPlan(words, state, today);
 
   if (learned.length === 0) {
     return (
@@ -43,32 +45,37 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
   }
 
   if (session === null) {
-    const inBox = learned.filter((w) => state.srs[w.key]).length;
+    const mistakes = dueMistakes(state.mistakes, today).length;
+    const waits = queue.length > 0 || mistakes > 0;
     return (
       <div className="clay mt-10 p-8">
         <PersistNotice />
-        <p className="font-display text-2xl font-bold">
-          {queue.length > 0 ? `Hôm nay có ${queue.length} từ cần ôn` : "Hôm nay bạn đã ôn xong"}
-        </p>
+        <p className="font-display text-2xl font-bold">{queue.length > 0 ? "Hôm nay có từ cần ôn" : waits ? "Hôm nay có câu cần làm lại" : "Hôm nay bạn đã ôn xong"}</p>
         <p className="mt-2 text-ink-soft">
-          Có {learned.length} từ từ các bài đã học, lượt luyện nhanh, chủ đề đã thêm và từ của bạn; {inBox} từ trong số đó đã vào lịch ôn.
-          {fresh.length > NEW_PER_DAY && ` Còn ${fresh.length - NEW_PER_DAY} từ mới sẽ được thêm dần vào những ngày sau.`}
+          Sổ từ của bạn có {learned.length} từ, từ các bài đã học, lượt luyện nhanh, chủ đề đã thêm và từ bạn tự thêm.
+          {queue.length > 0 && " Một lượt ôn hỏi các từ sắp quên trước và cả những câu bạn từng làm sai."}
+          {queue.length === 0 && mistakes > 0 && ` Hôm nay không có từ nào tới lượt, còn ${mistakes} câu bạn từng làm sai chờ làm lại.`}
         </p>
-        {queue.length > 0 ? (
-          <button
-            type="button"
-            className="btn btn-primary mt-6"
-            onClick={() => {
-              setSession(queue);
-              setEarnedAtStart(state.points.earned);
-              setI(0);
-              setRemembered(0);
-            }}
-          >
-            Bắt đầu ôn
-          </button>
+        {waits ? (
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={REVIEW_HREF} className="btn btn-primary">Ôn ngay · 3 phút</Link>
+            {queue.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => {
+                  setSession(queue);
+                  setEarnedAtStart(state.points.earned);
+                  setI(0);
+                  setRemembered(0);
+                }}
+              >
+                Ôn bằng thẻ từ
+              </button>
+            )}
+          </div>
         ) : (
-          <Link href="/cua-toi" className="btn btn-ghost mt-6">Học tiếp bài mới</Link>
+          <Link href="/" className="btn btn-ghost mt-6">Học tiếp bài mới</Link>
         )}
       </div>
     );

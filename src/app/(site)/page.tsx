@@ -4,6 +4,7 @@ import { CourseCard, CourseSoonRow } from "@/components/course/course-card";
 import { LEVEL_TONE } from "@/components/course/goal-meta";
 import type { Level } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
+import { reviewFiles } from "@/lib/review-source";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
 import { firstPractice, levelStarts, LevelStart } from "@/components/learner/level-start";
 import { FaqItem } from "@/components/ui/faq-item";
@@ -48,7 +49,7 @@ const FAQS = [
   },
   {
     q: "Bài kiểm tra trình độ mất bao lâu, có mất phí không?",
-    a: "Khoảng 20 phút, miễn phí. Gồm 40 câu từ vựng, ngữ pháp, nghe và đọc hiểu từ A1 đến C1; kết quả có ngay kèm cấp nên bắt đầu.",
+    a: "Từ 5 đến 20 phút, miễn phí. Câu hỏi về từ vựng, ngữ pháp, nghe và đọc hiểu đi dần từ A1 lên C1, tối đa 40 câu; bài tự dừng khi đã chắc trình độ của bạn, nên người mới xong rất nhanh. Kết quả có ngay kèm cấp nên bắt đầu.",
   },
   {
     q: "Khóa học có mất phí không?",
@@ -73,7 +74,7 @@ export default async function Home() {
   return (
     <>
         {/* Hero: a returning learner sees their dashboard here instead */}
-        <HomeGate courses={summaries}>
+        <HomeGate courses={summaries} files={reviewFiles(courses).index}>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pb-20 lg:pt-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-card px-3.5 py-1 text-[0.9375rem] font-semibold">
@@ -181,7 +182,7 @@ export default async function Home() {
               </span>
               <span>
                 <span className="mt-5 block font-display text-2xl font-extrabold leading-tight">Chưa biết bắt đầu từ đâu?</span>
-                <span className="mt-2 block text-card/80">Làm bài kiểm tra 20 phút, hệ thống gợi ý cấp phù hợp.</span>
+                <span className="mt-2 block text-card/80">Làm bài kiểm tra 5–20 phút, hệ thống gợi ý cấp phù hợp.</span>
                 <span className="mt-5 inline-flex items-center gap-1.5 font-display text-lg font-bold text-sun">
                   Làm bài kiểm tra
                   <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -232,7 +233,7 @@ export default async function Home() {
               Chưa biết mình đang ở trình độ nào?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg">
-              Làm bài kiểm tra 20 phút, nhận kết quả ngay kèm lộ trình học phù hợp.
+              Làm bài kiểm tra 5–20 phút, nhận kết quả ngay kèm lộ trình học phù hợp.
               Miễn phí, không cần thẻ thanh toán.
             </p>
             <Link href="/kiem-tra-trinh-do" className="btn btn-ghost mt-8 text-lg">

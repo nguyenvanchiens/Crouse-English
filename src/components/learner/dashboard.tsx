@@ -1,19 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
-import { BookOpen, Flame, Gamepad2, Layers, Star, Zap } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Flame, Gamepad2, Layers, Star } from "lucide-react";
 import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
-import { lessonHref, lessonsOf, practiceCount, practiceHref, practiceTarget, PRACTICE_COVERS, type Target } from "@/lib/learn-path";
+import { asksAnything } from "@/lib/due";
+import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
 import { progress } from "@/lib/progress";
-import { draftStep } from "@/lib/lesson-draft";
 import { balance } from "@/lib/points";
-import { displayStreak, dueWordCount, studySeconds, todayKey, type ProgressState } from "@/lib/progress-core";
+import { displayStreak, studySeconds, todayKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
+import { warmReview } from "@/lib/review-data";
+import type { ReviewIndex } from "@/lib/review-source";
+import { reviewText } from "@/lib/step-text";
 import { LearnPathView } from "./learn-path-view";
+import { LevelStrip } from "./level-strip";
 import { BadgeShelf, DailyGoal, WeekChart } from "./progress-widgets";
+import { TodayCard } from "./today-card";
 
 /** Whether the learner has done anything yet: a returning learner gets the dashboard instead of the pitch. */
 export const isReturning = (s: ProgressState) =>
@@ -56,51 +61,6 @@ function StatPills({ state, today }: { state: ProgressState; today: string }) {
   );
 }
 
-/** Today's lesson: the quick practice first (three minutes), the full lesson beside it. */
-export function TodayCard({ target, state }: { target: Target; state: ProgressState }) {
-  const { course, lesson } = target;
-  const lessons = lessonsOf(course);
-  const at = lessons.findIndex((l) => l.slug === lesson.slug);
-  const chapter = course.modules.findIndex((m) => m.lessons.some((l) => l.slug === lesson.slug));
-  const times = practiceCount(state, course, lesson);
-  const draft = draftStep(course.slug, lesson.slug);
-  return (
-    <section aria-labelledby="today-title" className="clay relative overflow-hidden bg-sun p-6 sm:p-7">
-      <span aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-sun-soft/60" />
-      <p className="relative text-sm font-extrabold uppercase tracking-wide">
-        {target.nextLevel ? `Lên cấp ${course.level}!` : "Bài hôm nay"} · {course.level} · Chương {chapter + 1}
-      </p>
-      <h2 id="today-title" className="relative mt-1 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{lesson.title}</h2>
-      <div className="relative mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
-        <span>
-          Bài {at + 1}/{lessons.length}
-        </span>
-        <span className="flex items-center gap-1.5">
-          {Array.from({ length: PRACTICE_COVERS }, (_, i) => (
-            <span key={i} aria-hidden className={`size-3 rounded-full border-2 border-ink ${i < times ? "bg-leaf" : "bg-card"}`} />
-          ))}
-          Luyện {Math.min(times, PRACTICE_COVERS)}/{PRACTICE_COVERS} lượt
-        </span>
-      </div>
-      <div className="relative mt-5 grid gap-3 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <Link href={practiceHref(course.slug, lesson.slug)} className="btn btn-primary min-h-16 w-full text-xl">
-          <Zap className="size-6 fill-sun" aria-hidden />
-          Luyện nhanh · 3 phút
-        </Link>
-        {!lesson.final && (
-          <Link href={lessonHref(course.slug, lesson.slug)} className="btn btn-ghost min-h-16 w-full flex-col gap-0 text-lg leading-tight">
-            <span className="flex items-center gap-2">
-              <BookOpen className="size-5" aria-hidden />
-              {draft ? "Học tiếp bài đầy đủ" : "Học bài đầy đủ"}
-            </span>
-            <span className="text-sm font-semibold text-ink-soft">{draft ? `Đang ở bước ${draft.step}/${draft.total}` : `${lesson.minutes} phút, chia nhiều bước`}</span>
-          </Link>
-        )}
-      </div>
-    </section>
-  );
-}
-
 function QuestCard({ state, today }: { state: ProgressState; today: string }) {
   const quests = questsFor(today, state.daily, studySeconds(state, today) / 60, state.dailyGoal);
   const left = quests.filter((q) => q.progress < q.target).length;
@@ -119,17 +79,23 @@ function QuestCard({ state, today }: { state: ProgressState; today: string }) {
   );
 }
 
-function ShortTiles({ dueWords, level }: { dueWords: number; level: string }) {
+/** The review and a game, a tap away: the words due, unless the card above already offers them. */
+function ShortTiles({ next }: { next: NextStep }) {
+  const { course } = next.study;
+  const due = asksAnything(next.review);
+  const { title, note } = reviewText(next.review);
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-      <Link href="/on-tap-tu-vung" className="clay flex items-center gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5">
-        <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
-        <span>
-          <span className="block font-display text-xl font-extrabold">{dueWords > 0 ? `Ôn ${dueWords} từ` : "Ôn từ vựng"}</span>
-          <span className="block text-ink-soft">{dueWords > 0 ? `Khoảng ${Math.max(1, Math.ceil(dueWords / 6))} phút` : "Không có từ đến hạn hôm nay"}</span>
-        </span>
-      </Link>
-      <Link href={`/tro-choi/lo-trinh/${level}`} className="clay flex items-center gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5">
+      {!next.reviewFirst && (
+        <Link href={due ? REVIEW_HREF : topicsHref(course)} className="clay flex items-center gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5">
+          <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
+          <span>
+            <span className="block font-display text-xl font-extrabold">{due ? title : "Thêm chủ đề từ vựng"}</span>
+            <span className="block text-ink-soft">{due ? (note ?? "Một lượt 3 phút, gồm cả từ của các bài cũ") : "Hôm nay chưa có từ nào đến lượt ôn"}</span>
+          </span>
+        </Link>
+      )}
+      <Link href={`/tro-choi/lo-trinh/${course.level.toLowerCase()}`} className="clay flex items-center gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5">
         <Gamepad2 className="size-9 shrink-0 text-grape" aria-hidden />
         <span>
           <span className="block font-display text-xl font-extrabold">Chơi một lượt</span>
@@ -141,19 +107,23 @@ function ShortTiles({ dueWords, level }: { dueWords: number; level: string }) {
 }
 
 /**
- * The home page of a learner who has started, built like a learning app: today's lesson with its three-minute
- * practice up front, the day's quests, the course as a winding path, and around them the streak, points, goal,
- * reviews due and a daily reminder. Phones get one column in that order; wide screens put the path in the
- * middle and the rest beside it.
+ * The home page of a learner who has started, built like a learning app: the one thing to do now up front (old words
+ * first when enough wait, else today's lesson), the day's quests, the levels and the course as a winding path, and
+ * around them the streak, points, goal, the review and a daily reminder. Phones get one column in that order; wide
+ * screens put the path in the middle and the rest beside it.
  */
-export function Dashboard({ courses, state }: { courses: Course[]; state: ProgressState }) {
+export function Dashboard({ courses, files, state }: { courses: Course[]; files: ReviewIndex; state: ProgressState }) {
   const today = todayKey();
+  // the old words the next session asks, fetched before it is opened
+  const start = useRef(state);
+  useEffect(() => void warmReview(files, start.current, todayKey()), [files]);
   // a quest done but not paid (met another way than a session, a review or study time) pays when it shows
   useEffect(() => progress.payQuests(), []);
-  const target = practiceTarget(courses, state);
-  const dueWords = dueWordCount(courses, state, today);
+  const next = nextStep(courses, state, today);
   const note = streakNote(state, today);
-  const level = (target?.course.level ?? state.placement?.startLevel ?? "A1").toLowerCase();
+  if (!next) return null;
+  const { course } = next.study;
+  const tiles = <ShortTiles next={next} />;
 
   return (
     <section aria-labelledby="dash-title" className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:pt-10">
@@ -168,12 +138,14 @@ export function Dashboard({ courses, state }: { courses: Course[]; state: Progre
             </div>
           </div>
           <p role="status" className={`-mt-2 rounded-2xl border-2 border-ink px-4 py-3 font-semibold ${note.tone}`}>{note.text}</p>
-          {target && <TodayCard target={target} state={state} />}
+          <TodayCard courses={courses} next={next} state={state} />
           <div className="space-y-6 lg:hidden">
             <QuestCard state={state} today={today} />
-            <ShortTiles dueWords={dueWords} level={level} />
+            {tiles}
           </div>
-          {target && <LearnPathView course={target.course} state={state} current={target.lesson} />}
+          <LearnPathView key={course.slug} course={course} state={state} current={next.study.kind === "done" ? null : next.study.lesson}>
+            <LevelStrip courses={courses} state={state} />
+          </LearnPathView>
           <div className="grid gap-6 xl:grid-cols-2">
             <WeekChart state={state} today={today} />
             <BadgeShelf state={state} />
@@ -183,7 +155,7 @@ export function Dashboard({ courses, state }: { courses: Course[]; state: Progre
           <div className="hidden space-y-6 lg:block">
             <StatPills state={state} today={today} />
             <QuestCard state={state} today={today} />
-            <ShortTiles dueWords={dueWords} level={level} />
+            {tiles}
           </div>
           <DailyGoal state={state} today={today} />
           <Reminder />

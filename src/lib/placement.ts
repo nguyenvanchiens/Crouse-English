@@ -19,19 +19,21 @@ export interface PlacementResult {
   score: number;
   /** questions answered with "Tôi không biết" */
   dontKnow: number;
-  perLevel: Record<PlacementLevel, { correct: number; total: number }>;
+  /** asked: how many of the level's questions were answered (the test may stop before all of them) */
+  perLevel: Record<PlacementLevel, { correct: number; total: number; asked: number }>;
   /** lower levels failed but forgiven because the levels above them were passed: worth reviewing */
   gaps: PlacementLevel[];
 }
 
 export function scorePlacement(questions: PlacementQuestion[], answers: Record<string, number>): PlacementResult {
   const perLevel = Object.fromEntries(
-    PLACEMENT_LEVELS.map((l) => [l, { correct: 0, total: 0 }]),
+    PLACEMENT_LEVELS.map((l) => [l, { correct: 0, total: 0, asked: 0 }]),
   ) as PlacementResult["perLevel"];
   let correct = 0;
   let dontKnow = 0;
   for (const q of questions) {
     perLevel[q.level].total++;
+    if (answers[q.id] !== undefined) perLevel[q.level].asked++;
     if (answers[q.id] === DONT_KNOW) dontKnow++;
     if (answers[q.id] === q.answer) {
       perLevel[q.level].correct++;
@@ -70,6 +72,20 @@ export function scorePlacement(questions: PlacementQuestion[], answers: Record<s
     perLevel,
     gaps,
   };
+}
+
+/**
+ * Whether the answers so far already decide the level: the questions left, all answered right or all wrong, give
+ * the same one. A right answer more never places lower, so nothing between the two can differ and the rest of
+ * the test would tell nothing new.
+ */
+export function placementSettled(questions: PlacementQuestion[], answers: Record<string, number>): boolean {
+  const left = questions.filter((q) => answers[q.id] === undefined);
+  const withRest = (value: (q: PlacementQuestion) => number) =>
+    scorePlacement(questions, { ...answers, ...Object.fromEntries(left.map((q) => [q.id, value(q)])) });
+  const best = withRest((q) => q.answer);
+  const worst = withRest(() => DONT_KNOW);
+  return best.level === worst.level && best.startLevel === worst.startLevel;
 }
 
 const PASS = 0.6;
