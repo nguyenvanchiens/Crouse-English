@@ -21,7 +21,7 @@ import { inLook, onSheetArt, sheetArt, sizeOf, type Facing } from "../farm/sheet
 import { drawPet } from "../farm/pet-art";
 import { petById } from "@/content/pets";
 import { WOODS, codeMobs, drawArena, drawChest, drawCoin, drawPickup } from "./battle-art";
-import { BLOW_MS, TRAIL, crisp, drawHeld, heldBehind, weaponPic } from "./held-weapon";
+import { BLOW_MS, TRAIL, crisp, drawHeld, drawPlusAura, heldBehind, weaponPic } from "./held-weapon";
 import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow, hasSkill, loadSkillArt, putSkill, shockwave, awakeCtx, type SkillFx } from "./skill-art";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type BattleArt, type Sprite } from "./battle-sheet-art";
 
@@ -1575,6 +1575,7 @@ export function BattleWorld({
         draw: () => {
           const sp = heroSprite(b, t);
           drawShadow(ctx, Math.round(h.x), Math.round(h.y) - 1, 12);
+          drawPlusAura(ctx, Math.round(h.x), Math.round(h.y), h.plus, t);
           // the weapon in hand (not the bow, which is in the drawing): behind the farmer when they face away
           const facing = facingOf(h.face.x, h.face.y);
           const blowP = swung ? (t - swung.t) / BLOW_MS[h.weapon] : 1;

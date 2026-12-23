@@ -114,15 +114,15 @@ import { PLACES, placeOf, type Place, type RegionId } from "@/content/regions";
 import { drawDecks, drawFind, drawRegionGround, drawRegionLife, propArt, regionArt } from "./region-art";
 import { KITS, MONSTERS, POTIONS, STAGES, skillById, type MonsterId, type PotionId, type Skill } from "@/content/battle";
 import { STYLE } from "@/content/hunt";
-import { WeaponIcon } from "../battle/battle-forge";
 import { startKit, type Kit } from "@/lib/battle-gear";
 import { play } from "@/lib/farm-sfx";
 import { plusOf } from "@/lib/forge-plus";
+import { PlusWeaponIcon, plusLabel } from "./forge-icons";
 import { attack, attackReady, drink, fighterOf, skillOpen, skillWait as skillWaitOf, SKILL_LEVEL, hunterLevel, revive, skillReady, spawnMobs, startHunt, stepHunt, threat, fireSkill, type Drop, type Fighter, type Hunt, type HuntEvent } from "@/lib/farm-hunt";
 import { FARM_EXITS, campObjects } from "@/lib/farm-regions";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type MobSet } from "../battle/battle-sheet-art";
 import { codeMobs } from "../battle/battle-art";
-import { BLOW_MS, drawHeld, heldBehind } from "../battle/held-weapon";
+import { BLOW_MS, drawHeld, drawPlusAura, heldBehind } from "../battle/held-weapon";
 import { drawBowHeld, drawHuntDrops, drawHuntGround, drawHuntOver, drawHuntShots, loadHuntArt, type Cast } from "./hunt-draw";
 import { mountById } from "@/content/mounts";
 import { dayOf, festivalOn } from "@/lib/farm-festival";
@@ -2414,6 +2414,8 @@ export function FarmWorld({
             p.x += Math.cos(blow!.ang) * lean;
             p.y += Math.sin(blow!.ang) * lean * 0.6;
           }
+          // a weapon struck from +7 lights the ground at the farmer's feet
+          if (!mountOn) drawPlusAura(ctx, snap(p.x), snap(p.y) + 1, fit.plus, t);
           const aimNow = blow ? blow.ang : Math.atan2(FACE_DIR[p.facing].y, FACE_DIR[p.facing].x);
           const hand = () =>
             fit.weapon === "bow"
@@ -3421,9 +3423,13 @@ export function FarmWorld({
             style={{ right: 0, bottom: 0 }}
             className="pointer-events-auto absolute grid size-[76px] touch-none place-items-center rounded-full border-[3px] border-[#f5c542] bg-[radial-gradient(circle_at_50%_38%,#6a3b2c,#2a1519_70%)] shadow-[0_4px_0_0_#0d0f18,inset_0_0_0_3px_#c23b2a,inset_0_0_14px_2px_rgba(255,120,60,0.35)] active:translate-y-0.5 active:shadow-[0_2px_0_0_#0d0f18,inset_0_0_0_3px_#c23b2a,inset_0_0_18px_4px_rgba(255,150,70,0.55)]"
           >
-            <WeaponIcon id={kit.weapon} tier={kit.tier} size={44} className="drop-shadow-[0_2px_0_rgba(0,0,0,0.5)] [image-rendering:pixelated]" />
+            <PlusWeaponIcon id={kit.weapon} tier={kit.tier} plus={plusOf(kit, kit.weapon, kit.tier)} size={44} className="drop-shadow-[0_2px_0_rgba(0,0,0,0.5)]" />
             {plusOf(kit, kit.weapon, kit.tier) > 0 && (
-              <span aria-hidden className="absolute -right-1 top-0 rounded-full border border-[#0d0f18] bg-[#1d1a24] px-1 text-[11px] font-black leading-4 text-[#c9a8ff]">
+              <span
+                aria-hidden
+                className="absolute -right-1 top-0 rounded-full border border-[#0d0f18] bg-[#1d1a24] px-1 text-[11px] font-black leading-4"
+                style={{ color: plusLabel(plusOf(kit, kit.weapon, kit.tier)) }}
+              >
                 +{plusOf(kit, kit.weapon, kit.tier)}
               </span>
             )}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Coins, LayoutGrid, Map as MapIcon, Warehouse } from "lucide-react";
 import {
   ANIMALS,
@@ -134,6 +134,7 @@ import { nextCost } from "../battle/battle-skills";
 import { MATS, type MatId } from "@/content/forge";
 import { addMats, salvage, strike as strikeAnvil, type Strike, type StrikeWith } from "@/lib/forge-plus";
 import { ArmoryPanel, type ArmoryTab } from "./farm-armory";
+import { FORGE_T } from "./forge-scene";
 import type { HuntNews } from "./farm-world";
 import { RACE } from "@/content/race";
 import { CASINO_GAMES } from "@/content/casino";
@@ -565,11 +566,17 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
     /** a strike at the anvil: made and paid for, the outcome back for the anvil to show */
     onStrike: (id: WeaponId, tier: Tier, w: StrikeWith): Strike | null => {
       const r = strikeAnvil(readKit(), id, tier, w, coins, Math.random);
-      if (!r || (r.coins > 0 && !pay(r.coins))) return null;
-      saveKit(r.kit);
-      setKit(r.kit);
+      if (!r) return null;
+      // paid and kept as the first blow lands: the whole game redraws for it, and a frame it costs is lost in the
+      // blow's shake and flash, not seen as a stutter at the press (nothing else changes the kit meanwhile: the
+      // anvil's other buttons wait for the hammer)
+      window.setTimeout(() => {
+        if (r.coins > 0 && !pay(r.coins)) return;
+        saveKit(r.kit);
+        startTransition(() => setKit(r.kit));
+      }, FORGE_T.blows[0]);
       // a high level reached: the whole farm hears of it (after the hammer has fallen)
-      if (r.ok && r.to >= 7) window.setTimeout(() => toast(`🔥 ${weaponName(id, tier).en} +${r.to}! Vũ khí phát sáng rồi!`), 1200);
+      if (r.ok && r.to >= 7) window.setTimeout(() => toast(`🔥 ${weaponName(id, tier).en} +${r.to}! Vũ khí phát sáng rồi!`), FORGE_T.reveal + 300);
       return r;
     },
     onBuyMat: (id: MatId, n: number) => {

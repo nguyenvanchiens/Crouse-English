@@ -13,7 +13,8 @@ import type { MatId } from "@/content/forge";
 import { countOf, type Kit } from "@/lib/battle-gear";
 import { plusOf, type Strike, type StrikeWith } from "@/lib/forge-plus";
 import { SKILL_LEVEL, fighterOf, hunterLevel, shopLevel, shopPrice } from "@/lib/farm-hunt";
-import { GearPanel, WeaponIcon } from "../battle/battle-forge";
+import { GearPanel } from "../battle/battle-forge";
+import { PlusWeaponIcon } from "./forge-icons";
 import { SkillsPanel } from "../battle/battle-skills";
 import { AnvilPanel } from "./farm-anvil";
 
@@ -60,7 +61,7 @@ export function ArmoryPanel({
     <div>
       {/* the hunter: level, health, blow, guard, and the weapon in hand */}
       <div className="flex items-center gap-2 rounded-xl border-2 border-ink/20 bg-card px-2 py-1.5">
-        <WeaponIcon id={kit.weapon} tier={kit.tier} size={36} className="shrink-0 [image-rendering:pixelated]" />
+        <PlusWeaponIcon id={kit.weapon} tier={kit.tier} plus={f.plus} size={36} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold leading-tight">
             ⚔️ <span lang="en">Hunter Lv {lv.lv}</span> · <span lang="en">{weaponName(kit.weapon, kit.tier).en}</span>
@@ -176,7 +177,7 @@ function WeaponRow({ id, kit, coins, hunter, onChoose, onBuyTier }: { id: Weapon
   return (
     <li className={`rounded-xl border-2 px-2 py-1.5 ${holding ? "border-ink bg-sun-soft" : "border-ink/25 bg-card"}`}>
       <div className="flex items-center gap-2">
-        <WeaponIcon id={id} tier={best} size={40} className="shrink-0 [image-rendering:pixelated]" />
+        <PlusWeaponIcon id={id} tier={best} plus={plusOf(kit, id, best)} size={40} />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold leading-tight">
             <span lang="en">{weaponName(id, 1).en}</span> <span className="font-semibold text-ink-soft">· {weaponName(id, 1).vi}</span>

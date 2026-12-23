@@ -141,6 +141,149 @@ body {
   border-radius: 0.5rem;
 }
 
+/* a weapon struck high at the anvil: a glow breathing, a ring of light turning, a gleam crossing it, twinkles */
+@keyframes plus-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+.plus-pulse {
+  animation: plus-pulse 1.8s ease-in-out infinite;
+}
+@keyframes plus-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.plus-spin {
+  animation: plus-spin 4s linear infinite;
+}
+@keyframes plus-shine {
+  0% {
+    background-position: 140% 0;
+  }
+  45%,
+  100% {
+    background-position: -40% 0;
+  }
+}
+.plus-shine {
+  animation: plus-shine 2.4s ease-in-out infinite;
+}
+@keyframes plus-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+.plus-twinkle {
+  animation: plus-twinkle 1.6s ease-in-out infinite;
+}
+/* the anvil's outcome: its banner slammed down, the level's number and its star popping */
+@keyframes anvil-banner {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.anvil-banner {
+  animation:
+    anvil-banner 420ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both,
+    anvil-fade 500ms ease-in 2.2s forwards;
+}
+/* the weapon's name under the forge steps aside while the outcome's banner is up */
+@keyframes anvil-name {
+  0%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.anvil-name {
+  animation: anvil-name 2.9s linear both;
+}
+/* the outcome's banner goes after a while, so the weapon is seen clear */
+@keyframes anvil-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes anvil-sag {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px) rotate(-2deg);
+  }
+  70% {
+    transform: translateX(-4px) rotate(1deg);
+  }
+  85% {
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anvil-sag {
+  animation:
+    anvil-sag 520ms ease-out both,
+    anvil-fade 500ms ease-in 2.2s forwards;
+}
+@keyframes anvil-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anvil-pop {
+  animation: anvil-pop 480ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes anvil-next {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0);
+  }
+}
+.anvil-next {
+  animation: anvil-next 1.2s ease-out infinite;
+}
+
 @keyframes stress-pop {
   0%,
   100% {

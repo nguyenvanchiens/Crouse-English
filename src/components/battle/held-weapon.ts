@@ -181,7 +181,8 @@ export function drawHeld(
   const hy = y + hand.y + bob + Math.sin(aim) * push * 0.7;
   const size = SIZE[id];
   const len = size * 1.25;
-  const rgb = TRAIL[id][Math.max(0, Math.min(2, tier - 1))];
+  // a weapon struck from +7 leaves its blow's light in its level's colour
+  const rgb = (plus >= 7 ? plusGlow(plus) : null) ?? TRAIL[id][Math.max(0, Math.min(2, tier - 1))];
   // the light of the blow: a crescent between where the blade was and where it is (the sword, the axe), a streak (the spear)
   if (blow && trail) {
     ctx.save();
@@ -301,6 +302,104 @@ export function drawPlusGlow(ctx: CanvasRenderingContext2D, hx: number, hy: numb
     const y = hy + Math.sin(a) * len * q - ph * 9;
     ctx.fillStyle = `rgba(${rgb.join(",")},${(1 - ph) * 0.9})`;
     ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, 1, 1);
+  }
+  ctx.globalCompositeOperation = "lighter";
+  // a gleam running up the blade from the grip to the tip, now and then
+  const every = plus >= 10 ? 1600 : plus >= 7 ? 2100 : 2700;
+  const p = (t % every) / 450;
+  if (p < 1) {
+    const q = 0.3 + p * 0.75;
+    sparkle(ctx, hx + Math.cos(a) * len * q, hy + Math.sin(a) * len * q, 0.6 + 2 * Math.sin(p * Math.PI), [255, 255, 255], 0.95);
+  }
+  // from +7, sparkles going round the blade, dimmer behind it
+  if (plus >= 7) {
+    const n = plus >= 10 ? 3 : 2;
+    const mx = hx + Math.cos(a) * len * 0.6;
+    const my = hy + Math.sin(a) * len * 0.6;
+    for (let k = 0; k < n; k++) {
+      const o = t / 650 + (k / n) * Math.PI * 2;
+      const front = Math.sin(o) > 0;
+      sparkle(ctx, mx + Math.cos(o) * 6, my + Math.sin(o) * 2.4, front ? 1.5 : 1, rgb, front ? 0.95 : 0.4);
+    }
+  }
+  // at +10, twinkles coming and going along the blade
+  if (plus >= 10) {
+    for (let k = 0; k < 2; k++) {
+      const slot = Math.floor(t / 380) * 2 + k;
+      const ph = (t % 380) / 380;
+      const q = 0.35 + ((slot * 37) % 60) / 100;
+      const side = ((slot * 13) % 5) - 2;
+      sparkle(ctx, hx + Math.cos(a) * len * q - Math.sin(a) * side, hy + Math.sin(a) * len * q + Math.cos(a) * side, 1.8 * Math.sin(ph * Math.PI), [255, 240, 180], Math.sin(ph * Math.PI));
+    }
+  }
+  ctx.restore();
+}
+
+/** a small four-pointed sparkle with a white heart */
+function sparkle(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, c: Rgb, a: number) {
+  if (r <= 0.05 || a <= 0.02) return;
+  ctx.fillStyle = `rgba(${c.join(",")},${a})`;
+  ctx.beginPath();
+  ctx.moveTo(x, y - r);
+  ctx.lineTo(x + r * 0.3, y - r * 0.3);
+  ctx.lineTo(x + r, y);
+  ctx.lineTo(x + r * 0.3, y + r * 0.3);
+  ctx.lineTo(x, y + r);
+  ctx.lineTo(x - r * 0.3, y + r * 0.3);
+  ctx.lineTo(x - r, y);
+  ctx.lineTo(x - r * 0.3, y - r * 0.3);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = `rgba(255,255,255,${a})`;
+  ctx.fillRect(x - r * 0.2, y - r * 0.2, r * 0.4, r * 0.4);
+}
+
+/**
+ * The ground under a farmer whose weapon is struck from +7 lit in its colour: a glow and a ring beating slowly, motes
+ * going up off it; at +10 it is gold and brighter, more motes, a sparkle now and then on the ring. Drawn under the
+ * farmer, at their feet.
+ */
+export function drawPlusAura(ctx: CanvasRenderingContext2D, x: number, y: number, plus: number, t: number) {
+  const rgb = plus >= 7 ? plusGlow(plus) : null;
+  if (!rgb) return;
+  const top = plus >= 10;
+  const c = rgb.join(",");
+  const pulse = 0.75 + 0.25 * Math.sin(t / 350);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(1, 0.36);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 15);
+  g.addColorStop(0, `rgba(${c},${(top ? 0.5 : 0.32) * pulse})`);
+  g.addColorStop(1, `rgba(${c},0)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(-15, -15, 30, 30);
+  ctx.strokeStyle = `rgba(${c},${(top ? 0.95 : 0.6) * pulse})`;
+  ctx.lineWidth = top ? 1.6 : 1.1;
+  ctx.beginPath();
+  ctx.arc(0, 0, 10.5 + Math.sin(t / 500) * 0.6, 0, Math.PI * 2);
+  ctx.stroke();
+  if (top) {
+    ctx.strokeStyle = `rgba(255,250,220,${0.5 * pulse})`;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.arc(0, 0, 7, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const n = top ? 7 : 3;
+  for (let k = 0; k < n; k++) {
+    const p = (t / 1300 + k / n) % 1;
+    const px = x + Math.sin(k * 2.4) * 9 + Math.sin(t / 400 + k) * 0.8;
+    const py = y + Math.cos(k * 2.4) * 2.5 - p * (top ? 24 : 15);
+    ctx.fillStyle = `rgba(${k % 3 === 0 ? "255,255,255" : c},${(1 - p) * 0.9})`;
+    ctx.fillRect(Math.round(px * 2) / 2, Math.round(py * 2) / 2, 1, top ? 1.5 : 1);
+  }
+  if (top) {
+    const ph = (t % 900) / 900;
+    const o = Math.floor(t / 900) * 2.1;
+    sparkle(ctx, x + Math.cos(o) * 10.5, y + Math.sin(o) * 3.8, 2.2 * Math.sin(ph * Math.PI), [255, 236, 150], Math.sin(ph * Math.PI));
   }
   ctx.restore();
 }
