@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { levelStarts, LevelStart } from "@/components/learner/level-start";
 import { NextStep } from "@/components/next-step";
 import { FaqItem } from "@/components/ui/faq-item";
 import { GUIDED_HOURS, contentHours, formatHours } from "@/lib/course-utils";
@@ -26,13 +27,13 @@ const WEEK = [
   ["Thứ Tư", "Ôn từ vựng và làm lại những câu còn sai"],
   ["Thứ Năm, thứ Sáu", "Bài mới tiếp theo, chia hai buổi như trên"],
   ["Cuối tuần", "Tự học ngoài khóa: một bài nghe hoặc đọc thật ở đúng cấp (xem trang khóa học)"],
-  ["Mỗi ngày", "10 phút ở trang Ôn từ vựng"],
+  ["Mỗi ngày", "Một lượt Luyện nhanh 3–5 phút (giữ chuỗi ngày học) và vài phút ở trang Ôn từ vựng"],
 ];
 
 const FAQS = [
   ["Có nhất thiết học theo thứ tự không?", "Nên. Mỗi bài dùng ngữ pháp và từ của các bài trước. Bạn có thể mở bài bất kỳ để xem, nhưng hãy học lần lượt theo giáo trình."],
   ["Mình đã học tiếng Anh ở trường, có phải học lại từ A1?", "Không. Làm bài kiểm tra trình độ: hệ thống gợi ý cấp để bắt đầu. Nếu cấp đó quá dễ, làm thử bài kiểm tra cuối khóa của cấp đó; đạt từ 70% trở lên thì chuyển lên cấp trên."],
-  ["Một ngày nên học bao lâu?", "Đều đặn quan trọng hơn học dồn: 30–45 phút mỗi ngày, gồm bài học, ôn từ vựng và một chút nghe, đọc ngoài khóa. Chuỗi ngày học ở góc trên giúp bạn giữ thói quen."],
+  ["Một ngày nên học bao lâu?", "Đều đặn quan trọng hơn học dồn. Ngày bận, một lượt Luyện nhanh 3–5 phút là đủ để giữ chuỗi ngày học. Ngày rảnh, học thêm bài đầy đủ, ôn từ vựng và một chút nghe, đọc ngoài khóa: khoảng 30–45 phút."],
   ["Học trên điện thoại được không?", "Được. Tiến độ lưu trên trình duyệt, nên hãy học trên cùng một máy và một trình duyệt. Phần luyện nói cần Chrome hoặc Edge để nhận giọng nói."],
 ];
 
@@ -60,7 +61,7 @@ export default async function StartHerePage() {
     {
       title: "Học khóa đúng cấp, lần lượt từng bài",
       time: a1 ? `mỗi cấp khoảng ${formatHours(contentHours(a1))}–12 giờ bài học` : "",
-      body: "Mỗi bài khoảng 30 phút, gồm 7 bước (xem bên dưới). Mỗi tuần 2–3 bài là nhịp vừa sức cho người đi làm.",
+      body: "Mỗi bài có hai cách học: Luyện nhanh 3–5 phút (từ mới, nghe, ghép câu, đọc to) và bài đầy đủ khoảng 30 phút gồm 7 bước (xem bên dưới). Luyện nhanh đủ 2 lượt là bài được tính trên lộ trình. Mỗi tuần 2–3 bài là nhịp vừa sức cho người đi làm.",
       href: "/khoa-hoc",
       link: "Xem các khóa học",
     },
@@ -88,11 +89,16 @@ export default async function StartHerePage() {
       <header>
         <h1 className="font-display text-5xl font-extrabold leading-tight">Bắt đầu từ đâu?</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Lần đầu đến đây? Đây là thứ tự học nên theo, từ ngày đầu tiên cho đến khi xong C1, và cách học mỗi bài cho hiệu quả.
+          Cách nhanh nhất để bắt đầu: một lượt luyện 3 phút ngay bên dưới. Phần sau là thứ tự học nên theo, từ ngày đầu tiên cho đến khi
+          xong C1.
         </p>
       </header>
 
-      <NextStep courses={courses} />
+      <NextStep courses={courses}>
+        <div className="max-w-xl">
+          <LevelStart options={levelStarts(courses)} />
+        </div>
+      </NextStep>
 
       <section aria-labelledby="roadmap">
         <h2 id="roadmap" className="font-display text-3xl font-extrabold">Lộ trình từng bước</h2>

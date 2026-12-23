@@ -1,0 +1,263 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Check, Clock, Flame, PartyPopper, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import { lessonHref, practiceHref, PRACTICE_COVERS } from "@/lib/learn-path";
+import type { PracticePack, SessionSummary } from "@/lib/practice";
+import { progress, useProgress } from "@/lib/progress";
+import { displayStreak, lastDays, lessonKey, studySeconds, todayKey, type ProgressState } from "@/lib/progress-core";
+import { questsFor } from "@/lib/quests";
+import { QuestRow } from "./quest-row";
+import { Confetti } from "./confetti";
+import { Reminder } from "./reminder";
+
+export interface DoneInfo {
+  summary: SessionSummary;
+  before: ProgressState;
+  after: ProgressState;
+  seconds: number;
+}
+
+/** A number counting up to its value (at once for reduced motion). */
+function useCountUp(target: number, ms = 900): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const id = requestAnimationFrame(() => setN(target));
+      return () => cancelAnimationFrame(id);
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / ms);
+      setN(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return n;
+}
+
+function Stat({ label, tone, icon, children }: { label: string; tone: string; icon: ReactNode; children: ReactNode }) {
+  return (
+    <div className="practice-pop overflow-hidden rounded-2xl border-[2.5px] border-ink shadow-[0_4px_0_0_var(--color-ink)]">
+      <dt className={`px-2 py-1 text-center text-xs font-extrabold uppercase tracking-wide sm:text-sm ${tone}`}>{label}</dt>
+      <dd className="flex items-center justify-center gap-1.5 bg-card px-2 py-3 font-display text-2xl font-extrabold tabular-nums short:py-2 short:text-xl">
+        {icon}
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
+  const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
+  const points = useCountUp(gained);
+  const accuracy = useCountUp(info.summary.accuracy);
+  const perfect = info.summary.scored > 0 && info.summary.firstTry === info.summary.scored;
+  const words = info.summary.words
+    .map((w) => ({ ...w, word: [...pack.words, ...pack.earlier].find((x) => `${pack.course}/${x.w.toLowerCase()}` === w.key)?.w }))
+    .filter((w) => w.word);
+  return (
+    <div className="mx-auto w-full max-w-md text-center">
+      <Confetti />
+      <div className="practice-pop mx-auto grid size-24 place-items-center rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] short:size-16">
+        {perfect ? <Trophy className="size-12 short:size-8" aria-hidden /> : <PartyPopper className="size-12 short:size-8" aria-hidden />}
+      </div>
+      <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight short:mt-3 short:text-3xl">{perfect ? "Không sai câu nào!" : "Hoàn thành!"}</h1>
+      <p className="mt-1 text-lg text-ink-soft">{pack.title}</p>
+      <dl className="mt-6 grid grid-cols-3 gap-3 short:mt-4">
+        <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-5 fill-sun text-ink" aria-hidden />}>+{points}</Stat>
+        <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-5 text-leaf" aria-hidden />}>{accuracy}%</Stat>
+        <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-5 text-grape" aria-hidden />}>{clock(info.seconds)}</Stat>
+      </dl>
+      {words.length > 0 && (
+        <div className="mt-6 short:mt-4">
+          <p className="text-sm font-semibold text-ink-soft">Từ vừa luyện</p>
+          <ul className="mt-2 flex flex-wrap justify-center gap-2">
+            {words.map((w) => (
+              <li key={w.key} lang="en" className={`flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold ${w.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft"}`}>
+                {w.ok ? <Check className="size-4 text-leaf" strokeWidth={3} aria-label="nhớ" /> : <RotateCcw className="size-4 text-tangerine-deep" aria-label="ôn lại" />}
+                {w.word}
+              </li>
+            ))}
+          </ul>
+          {words.some((w) => !w.ok) && <p className="mt-2 text-sm text-ink-soft">Từ có dấu ↺ sẽ được hỏi lại vào ngày mai.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const WEEKDAY = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+
+function StreakStep({ info }: { info: DoneInfo }) {
+  const today = todayKey();
+  const streak = displayStreak(info.after.streak, today, info.after.rewards.freezes);
+  const shown = useCountUp(streak, 700);
+  const days = lastDays(today, 7);
+  const lit = Math.min(streak, 7);
+  return (
+    <div className="mx-auto w-full max-w-md text-center">
+      <div className="flame-rise relative mx-auto size-44 short:size-28">
+        <Flame className="flame-flicker size-full fill-tangerine text-tangerine-deep drop-shadow-[0_6px_0_var(--color-ink)]" strokeWidth={1.5} aria-hidden />
+        <span className="absolute inset-x-0 bottom-7 font-display text-6xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl">{shown}</span>
+      </div>
+      <h1 className="mt-2 font-display text-4xl font-extrabold short:text-3xl">{streak} ngày liên tiếp!</h1>
+      <p className="mt-2 text-lg">
+        {streak === 1 ? "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!" : `Giữ vững phong độ! Mai học tiếp để lên ${streak + 1} ngày.`}
+      </p>
+      <ol className="mx-auto mt-6 grid max-w-sm grid-cols-7 gap-2 short:mt-4" aria-label="Bảy ngày gần đây">
+        {days.map((d, i) => {
+          const on = i >= 7 - lit;
+          const isToday = d === today;
+          const [y, m, dd] = d.split("-").map(Number);
+          return (
+            <li key={d} className="flex flex-col items-center gap-1">
+              <span className="text-xs font-bold text-ink-soft">{WEEKDAY[new Date(y, m - 1, dd).getDay()]}</span>
+              <span
+                className={`grid size-9 place-items-center rounded-full border-2 ${on ? "border-ink bg-tangerine" : "border-ink/20 bg-card"} ${isToday ? "practice-pop [animation-delay:500ms]" : ""}`}
+                aria-label={on ? "đã học" : "chưa học"}
+              >
+                {on && <Check className="size-5 text-card" strokeWidth={3.5} aria-hidden />}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function QuestStep({ info }: { info: DoneInfo }) {
+  const today = todayKey();
+  // the live state: the goal may have just been picked
+  const { state } = useProgress();
+  const after = questsFor(today, state.daily, studySeconds(state, today) / 60, state.dailyGoal);
+  const before = questsFor(today, info.before.daily, studySeconds(info.before, today) / 60, info.before.dailyGoal);
+  const allDone = after.every((q) => q.progress >= q.target);
+  return (
+    <div className="mx-auto w-full max-w-md text-center">
+      <h1 className="font-display text-4xl font-extrabold short:text-3xl">Nhiệm vụ hôm nay</h1>
+      <p className="mt-2 text-lg text-ink-soft">{allDone ? "Xong hết rồi! Mai có nhiệm vụ mới." : "Mỗi nhiệm vụ xong được thưởng điểm."}</p>
+      <ul className="mt-6 space-y-3 short:mt-4 short:space-y-2">
+        {after.map((q) => (
+          <QuestRow key={q.id} q={q} from={before.find((b) => b.id === q.id)?.progress} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const GOALS: [number, string][] = [
+  [5, "Nhẹ nhàng"],
+  [10, "Vừa phải"],
+  [15, "Nghiêm túc"],
+  [20, "Quyết tâm"],
+];
+
+function GoalStep({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  return (
+    <div className="mx-auto w-full max-w-md">
+      <h1 className="text-center font-display text-3xl font-extrabold leading-tight short:text-2xl">Mỗi ngày bạn muốn học bao lâu?</h1>
+      <p className="mt-2 text-center text-ink-soft">Mục tiêu nhỏ mà đều đặn hiệu quả hơn học dồn. Đổi lúc nào cũng được.</p>
+      <div role="radiogroup" aria-label="Mục tiêu mỗi ngày" className="mt-5 grid gap-2.5 short:mt-3 short:grid-cols-4">
+        {GOALS.map(([g, label]) => (
+          <button
+            key={g}
+            type="button"
+            role="radio"
+            aria-checked={value === g}
+            onClick={() => onChange(g)}
+            className={`flex min-h-14 items-center justify-between rounded-2xl border-[2.5px] px-5 text-lg font-semibold transition-[transform,box-shadow] short:flex-col short:justify-center short:px-2 short:py-1.5 ${
+              value === g ? "translate-y-[2px] border-ink bg-sun shadow-[0_2px_0_0_var(--color-ink)]" : "border-ink bg-card shadow-[0_4px_0_0_var(--color-ink)] hover:bg-sky"
+            }`}
+          >
+            <span className="font-display text-xl font-extrabold">{g} phút</span>
+            <span className="text-ink-soft short:text-sm">{label}</span>
+          </button>
+        ))}
+      </div>
+      <div className="mt-5 short:mt-3">
+        <Reminder />
+      </div>
+    </div>
+  );
+}
+
+type Step = "result" | "streak" | "quests" | "goal";
+
+/**
+ * After a session, one screen at a time: the result (points, accuracy, time, the words), the streak when it
+ * grew today, the day's quests, and once ever the daily goal with a reminder. Each with its button in the
+ * same place as the session's, under the thumb.
+ */
+export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info: DoneInfo; onAgain: () => void }) {
+  const today = todayKey();
+  const streakGrew = info.after.streak.lastDay === today && info.before.streak.lastDay !== today;
+  // the quests come last: they show the goal just picked, and their screen has the way out
+  const [steps] = useState<Step[]>(() => ["result", ...(streakGrew ? (["streak"] as const) : []), ...(!info.before.goalChosen ? (["goal"] as const) : []), "quests"]);
+  const [at, setAt] = useState(0);
+  const [goal, setGoal] = useState(info.after.dailyGoal <= 20 ? info.after.dailyGoal : 10);
+  const step = steps[at];
+  const last = at === steps.length - 1;
+  const headingRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, [at]);
+
+  const times = info.after.practiced[lessonKey(pack.course, pack.lesson)]?.n ?? 1;
+  const covered = times >= PRACTICE_COVERS || info.after.lessons[lessonKey(pack.course, pack.lesson)]?.done;
+  const next = () => {
+    if (step === "goal") progress.setDailyGoal(goal);
+    setAt((a) => Math.min(a + 1, steps.length - 1));
+  };
+
+  return (
+    <div className="flex h-dvh flex-col bg-sky">
+      <main className="flex-1 overflow-y-auto">
+        <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
+          {step === "result" && <ResultStep pack={pack} info={info} />}
+          {step === "streak" && <StreakStep info={info} />}
+          {step === "quests" && <QuestStep info={info} />}
+          {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
+        </div>
+      </main>
+      <footer className="shrink-0 border-t-2 border-ink/15 bg-card pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 short:pb-2 short:pt-2">
+        <div className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
+          {last ? (
+            <>
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
+                <button type="button" onClick={onAgain} className="min-h-11 font-semibold underline underline-offset-4">
+                  Luyện thêm một lượt
+                </button>
+                {covered && pack.next ? (
+                  <Link href={practiceHref(pack.course, pack.next.slug)} className="min-h-11 py-2.5 font-semibold underline underline-offset-4">
+                    Bài tiếp: {pack.next.title}
+                  </Link>
+                ) : (
+                  !pack.review && (
+                    <Link href={lessonHref(pack.course, pack.lesson)} className="min-h-11 py-2.5 font-semibold underline underline-offset-4">
+                      Học bài đầy đủ
+                    </Link>
+                  )
+                )}
+              </div>
+              <Link href="/" className="btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto">
+                Về trang học
+              </Link>
+            </>
+          ) : (
+            <button type="button" onClick={next} className="btn btn-primary min-h-14 w-full text-lg sm:ml-auto sm:w-auto sm:min-w-56 short:ml-auto short:min-h-12 short:w-auto">
+              {step === "goal" ? "Đặt mục tiêu" : "Tiếp tục"}
+            </button>
+          )}
+        </div>
+      </footer>
+    </div>
+  );
+}

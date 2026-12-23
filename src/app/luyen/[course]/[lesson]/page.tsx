@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PracticeSession } from "@/components/practice/practice-session";
+import { flattenLessons } from "@/lib/course-utils";
+import { getCourse, getCourses } from "@/lib/content";
+import { buildPack, hasPractice, practiceParams } from "@/lib/practice-pack";
+
+export async function generateStaticParams() {
+  return practiceParams(await getCourses());
+}
+
+export async function generateMetadata(props: PageProps<"/luyen/[course]/[lesson]">): Promise<Metadata> {
+  const { course, lesson } = await props.params;
+  const c = await getCourse(course);
+  const l = c && flattenLessons(c).find((x) => x.lesson.slug === lesson)?.lesson;
+  // a practice screen repeats its lesson's content: the lesson page is the one to find
+  return c && l && hasPractice(c, l) ? { title: `Luyện nhanh: ${l.title} | ${c.title}`, robots: { index: false } } : {};
+}
+
+export default async function PracticePage(props: PageProps<"/luyen/[course]/[lesson]">) {
+  const { course, lesson } = await props.params;
+  const c = await getCourse(course);
+  const pack = c ? buildPack(c, lesson, await getCourses()) : null;
+  if (!pack) notFound();
+  return <PracticeSession pack={pack} />;
+}

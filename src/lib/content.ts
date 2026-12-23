@@ -48,6 +48,26 @@ export function summarizeCourse(course: Course): Course {
   };
 }
 
+/**
+ * Only a course's outline: chapters and lessons with their titles, nothing inside a lesson. Enough to work out
+ * the learner's path and today's lesson.
+ */
+export function outlineCourse(course: Course): Course {
+  return {
+    ...course,
+    outcomes: [],
+    audience: [],
+    faqs: [],
+    finalTest: undefined,
+    selfStudy: undefined,
+    wordBank: undefined,
+    modules: course.modules.map((m) => ({
+      ...m,
+      lessons: m.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, ...(l.review ? { review: true } : {}), ...(l.final ? { final: true } : {}), steps: [] })),
+    })),
+  };
+}
+
 export async function getCourseSummaries(filter: CourseFilter = {}): Promise<Course[]> {
   return (await getCourses(filter)).map(summarizeCourse);
 }

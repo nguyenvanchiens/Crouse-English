@@ -32,12 +32,15 @@ import {
   applyEquipReward,
   applyAddCustomWord,
   applyRemoveCustomWord,
+  applyFinishSession,
+  applyQuestAwards,
   checkCustomWord,
   emptyState,
   parseState,
   type CustomWordError,
   type CustomWordInput,
   type ProgressState,
+  type SessionInput,
 } from "./progress-core";
 
 let cache: ProgressState | null = null;
@@ -112,7 +115,8 @@ export const progress = {
     write(applyStudyTime(read(), seconds, new Date()));
   },
   setDailyGoal(minutes: number) {
-    write(applyDailyGoal(read(), minutes));
+    // a goal set below today's minutes is met at once: its quest pays now
+    write(applyQuestAwards(applyDailyGoal(read(), minutes), new Date()));
   },
   gameRound(xp: number) {
     write(applyGameRound(read(), xp, new Date()));
@@ -122,6 +126,18 @@ export const progress = {
     const { state, paid } = applyGameRoundPaid(read(), xp, new Date());
     write(state);
     return paid;
+  },
+  /** A finished quick-practice session; returns the state it leaves (for the end screens). */
+  finishSession(input: SessionInput): ProgressState {
+    const next = applyFinishSession(read(), input, new Date());
+    write(next);
+    return next;
+  },
+  /** Pays today's quests that are done (the study goal can be reached outside a session). */
+  payQuests() {
+    const state = read();
+    const next = applyQuestAwards(state, new Date());
+    if (next !== state) write(next);
   },
   reviewWord(key: string, remembered: boolean) {
     write(applyReviewWord(read(), key, remembered, new Date()));

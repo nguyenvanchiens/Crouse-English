@@ -29,9 +29,13 @@ export function HeaderCta() {
     );
   }
   return (
-    <Link href="/bat-dau" className="btn btn-primary min-h-11 whitespace-nowrap px-3 text-base sm:px-4">
-      <span className="sm:hidden">Bắt đầu</span>
-      <span className="hidden sm:inline">Bắt đầu học</span>
-    </Link>
+    <>
+      <Link href="/bat-dau" className={`btn btn-primary min-h-11 whitespace-nowrap px-3 text-base sm:px-4 ${ready ? "" : "learner:hidden"}`}>
+        <span className="sm:hidden">Bắt đầu</span>
+        <span className="hidden sm:inline">Bắt đầu học</span>
+      </Link>
+      {/* a learner's streak, before the progress is read */}
+      {!ready && <span aria-hidden className="hidden min-h-11 w-16 animate-pulse rounded-full border-2 border-ink/20 bg-card learner:inline-block" />}
+    </>
   );
 }

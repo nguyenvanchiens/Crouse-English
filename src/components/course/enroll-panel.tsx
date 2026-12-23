@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BookOpen, Zap } from "lucide-react";
 import type { Course } from "@/content/types";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours, lessonCounts } from "@/lib/course-utils";
+import { isCovered, lastActivity, lessonHref, nextUncovered, practiceHref } from "@/lib/learn-path";
 import { certificateStatus, courseProgress } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar } from "@/components/ui/progress-bar";
@@ -14,7 +16,10 @@ export function EnrollPanel({ course }: { course: Course }) {
   const lessons = flattenLessons(course);
   const counts = lessonCounts(course);
   const p = courseProgress(course, state);
-  const started = p.done > 0;
+  // a quick practice counts as a start too
+  const started = p.done > 0 || lastActivity(course, state) > 0;
+  const covered = lessons.filter((x) => !x.lesson.final && isCovered(state, course, x.lesson)).length;
+  const toPractise = nextUncovered(course, state);
 
   const summary = (
     <>
@@ -52,10 +57,26 @@ export function EnrollPanel({ course }: { course: Course }) {
       <div className="clay p-6">
         <p className="font-display text-xl font-bold">Bạn đang học khóa này</p>
         <ProgressBar value={p.percent} label={`Tiến độ ${p.percent}%`} className="mt-4" />
-        <p className="mt-2 text-ink-soft">Đã học {p.done}/{p.total} bài</p>
-        {p.nextLesson ? (
-          <Link href={`/hoc/${course.slug}/${p.nextLesson.slug}`} className="btn btn-primary mt-6 w-full">
-            Học tiếp: {p.nextLesson.title}
+        <p className="mt-2 text-ink-soft">
+          Đã học đầy đủ {p.done}/{p.total} bài{covered > p.done ? `, đã qua ${covered} bài kể cả luyện nhanh` : ""}
+        </p>
+        {toPractise ? (
+          // one lesson, two ways in: the next one not behind the learner yet
+          <>
+            <p className="mt-5 font-display text-lg font-bold leading-snug">Bài tiếp: {toPractise.title}</p>
+            <Link href={practiceHref(course.slug, toPractise.slug)} className="btn btn-primary mt-3 w-full">
+              <Zap className="size-5 shrink-0" aria-hidden />
+              Luyện nhanh · 3 phút
+            </Link>
+            <Link href={lessonHref(course.slug, toPractise.slug)} className="btn btn-ghost mt-3 w-full">
+              <BookOpen className="size-5 shrink-0" aria-hidden />
+              Học bài đầy đủ
+            </Link>
+          </>
+        ) : p.nextLesson ? (
+          <Link href={lessonHref(course.slug, p.nextLesson.slug)} className="btn btn-primary mt-6 w-full">
+            <BookOpen className="size-5 shrink-0" aria-hidden />
+            Học bài đầy đủ: {p.nextLesson.title}
           </Link>
         ) : (
           <Link href={`/hoc/${course.slug}/hoan-thanh`} className="btn btn-primary mt-6 w-full">
@@ -66,12 +87,25 @@ export function EnrollPanel({ course }: { course: Course }) {
     );
   }
 
+  const first = lessons[0].lesson;
   return (
     <div className="clay p-6">
       {summary}
-      <Link href={`/hoc/${course.slug}/${lessons[0].lesson.slug}`} className="btn btn-primary mt-6 w-full">
-        Bắt đầu học
-      </Link>
+      {toPractise ? (
+        <>
+          <Link href={practiceHref(course.slug, toPractise.slug)} className="btn btn-primary mt-6 w-full">
+            <Zap className="size-5 shrink-0" aria-hidden />
+            Học thử ngay · 3 phút
+          </Link>
+          <Link href={lessonHref(course.slug, first.slug)} className="btn btn-ghost mt-3 w-full">
+            Bắt đầu bài đầy đủ
+          </Link>
+        </>
+      ) : (
+        <Link href={lessonHref(course.slug, first.slug)} className="btn btn-primary mt-6 w-full">
+          Bắt đầu học
+        </Link>
+      )}
     </div>
   );
 }

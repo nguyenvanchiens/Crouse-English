@@ -25,6 +25,13 @@ export const metadata: Metadata = {
   icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
+/**
+ * Runs before the page paints: marks a learner who has started (as isReturning() in the dashboard reads it), so
+ * the home page shows the outline of their dashboard at once instead of flashing the pitch until the progress
+ * is read, and the header keeps the place of their streak.
+ */
+const LEARNER_FLAG = `try{var s=JSON.parse(localStorage.getItem("ce:progress:v1")||"null");if(s&&(Object.keys(s.lessons||{}).length||Object.keys(s.practiced||{}).length||(s.enrolled||[]).length||Object.keys(s.study||{}).length||s.placement||(s.points&&s.points.earned>0)))document.documentElement.setAttribute("data-learner","")}catch(e){}`;
+
 // cover: the phone tab bar pads itself by the home-indicator inset (env(safe-area-inset-bottom))
 export const viewport: Viewport = { themeColor: "#ff8a3d", viewportFit: "cover" };
 
@@ -34,8 +41,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="vi"
       data-scroll-behavior="smooth"
       className={`${baloo.variable} ${beVietnam.variable} h-full antialiased`}
+      // the learner flag below sets data-learner before React reads the page
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: LEARNER_FLAG }} />
         {children}
         <GoalToast />
         <ServiceWorker />

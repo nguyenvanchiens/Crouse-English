@@ -11,6 +11,7 @@ import {
   parseState,
   todayKey,
 } from "./progress-core";
+import { questsFor } from "./quests";
 
 const day = (d: number) => new Date(2026, 8, d, 10);
 const reward = (id: string) => REWARDS.find((r) => r.id === id)!;
@@ -49,8 +50,12 @@ describe("points from learning", () => {
   it("caps vocabulary points per day and merges them into one log line", () => {
     let s = emptyState();
     for (let i = 0; i < POINTS.vocabDailyCap + 5; i++) s = applyReviewWord(s, `c/w${i}`, true, day(1));
-    expect(s.points.earned).toBe(POINTS.vocabDailyCap + POINTS.firstOfDay);
-    expect(s.points.log.filter((e) => e.reason.startsWith("Nhớ từ"))).toHaveLength(1);
+    const vocab = s.points.log.filter((e) => e.reason.startsWith("Nhớ từ"));
+    expect(vocab).toHaveLength(1);
+    expect(vocab[0].amount).toBe(POINTS.vocabDailyCap);
+    // the words remembered also fill the day's "remember words" quest, when that day has it
+    const quest = questsFor(todayKey(day(1)), s.daily, 0, s.dailyGoal).some((q) => q.id === "words") ? POINTS.quest : 0;
+    expect(s.points.earned).toBe(POINTS.vocabDailyCap + POINTS.firstOfDay + quest);
     s = applyReviewWord(s, "c/w-next-day", true, day(2));
     expect(s.points.vocabToday).toEqual({ day: todayKey(day(2)), n: 1 });
   });

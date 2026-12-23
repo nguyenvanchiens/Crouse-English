@@ -1,0 +1,493 @@
+import { describe, expect, it } from "vitest";
+import { getCourses } from "./content";
+import { coursePath, currentCourse, isCovered, nextCourse, practiceTarget, PRACTICE_COVERS } from "./learn-path";
+import {
+  buildSession,
+  buildable,
+  distractors,
+  grade,
+  isScored,
+  retryOf,
+  seeded,
+  sentenceTiles,
+  sessionXp,
+  summarize,
+  NEW_PER_SESSION,
+  type Item,
+  type Outcome,
+  type PracticePack,
+  type SessionContext,
+} from "./practice";
+import { buildPack, practiceParams } from "./practice-pack";
+import {
+  applyDailyGoal,
+  applyFinishSession,
+  applyQuestAwards,
+  applyReviewWord,
+  applyStudyTime,
+  dueWordCount,
+  emptyState,
+  NEW_PER_DAY,
+  SESSION_MAX,
+  parseState,
+  practiceCard,
+  vocabKey,
+  type ProgressState,
+  type SessionInput,
+} from "./progress-core";
+import { POINTS } from "./points";
+import { questsFor } from "./quests";
+
+const at = (day: string, h = 10) => new Date(`${day}T${String(h).padStart(2, "0")}:00:00`);
+
+const PACK: PracticePack = {
+  course: "tieng-anh-a1",
+  courseTitle: "Tiếng Anh A1",
+  level: "A1",
+  lesson: "chao-hoi",
+  title: "Chào hỏi",
+  minutes: 25,
+  review: false,
+  british: false,
+  words: [
+    { w: "hello", ipa: "/heˈləʊ/", vi: "xin chào", ex: "Hello, I'm Lan.", exVi: "Xin chào, tôi là Lan." },
+    { w: "name", ipa: "/neɪm/", vi: "tên", ex: "My name is Minh." },
+    { w: "student", ipa: "/ˈstjuː.dənt/", vi: "sinh viên" },
+    { w: "teacher", ipa: "/ˈtiː.tʃə/", vi: "giáo viên" },
+    { w: "country", ipa: "/ˈkʌn.tri/", vi: "đất nước" },
+    { w: "nice", ipa: "/naɪs/", vi: "vui, dễ chịu" },
+    { w: "friend", ipa: "/frend/", vi: "bạn bè" },
+  ],
+  earlier: [
+    { w: "apple", ipa: "/ˈæp.əl/", vi: "quả táo" },
+    { w: "book", ipa: "/bʊk/", vi: "quyển sách" },
+  ],
+  sentences: [
+    { en: "Nice to meet you.", vi: "Rất vui được gặp bạn." },
+    { en: "Where are you from?", vi: "Bạn đến từ đâu?" },
+    { en: "This is my friend.", vi: "Đây là bạn tôi." },
+  ],
+  speak: [{ en: "Nice to meet you.", vi: "Rất vui được gặp bạn." }],
+  exercises: [
+    { kind: "multiple-choice", id: "e1", prompt: "I ___ from Vietnam.", options: ["is", "am", "are"], answer: 1 },
+    { kind: "fill-blank", id: "e2", prompt: "She ___ my teacher.", answers: ["is", "'s"] },
+    { kind: "reorder", id: "e3", prompt: "Sắp xếp", words: ["Where", "are", "you", "from?"] },
+    { kind: "listen-choose", id: "e4", audioText: "Are you a student?", options: ["Bạn là sinh viên?", "Bạn là giáo viên?"], answer: 0 },
+    { kind: "correct", id: "e5", wrong: "My sister a student.", answers: ["My sister is a student."] },
+    { kind: "correct", id: "e6", wrong: "Tom are my teacher.", answers: ["Tom is my teacher."] },
+  ],
+  next: null,
+};
+
+const ctx = (over: Partial<SessionContext> = {}): SessionContext => ({
+  srs: {},
+  today: "2026-12-23",
+  seen: [],
+  tts: true,
+  stt: true,
+  rng: seeded(7),
+  ...over,
+});
+
+const key = (w: string) => vocabKey("tieng-anh-a1", w);
+
+describe("a quick-practice session", () => {
+  it("teaches each new word on a card before asking it, at most four", () => {
+    const items = buildSession(PACK, ctx());
+    const taught = items.filter((x) => x.kind === "teach");
+    expect(taught.length).toBe(NEW_PER_SESSION);
+    for (const t of taught) {
+      if (t.kind !== "teach") continue;
+      const at = items.indexOf(t);
+      const asked = items.findIndex((x) => "key" in x && x.key === t.key && x.kind !== "teach");
+      expect(asked).toBeGreaterThan(at);
+    }
+  });
+
+  it("mixes the kinds: pairs, exercises, a sentence to build, a word to spell, a sentence to say", () => {
+    const kinds = new Set(buildSession(PACK, ctx()).map((x) => x.kind));
+    for (const k of ["teach", "meaning", "recall", "listen", "pairs", "exercise", "build", "spell", "speak"]) expect(kinds.has(k as Item["kind"])).toBe(true);
+  });
+
+  it("asks about 9 to 14 things", () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const n = buildSession(PACK, ctx({ rng: seeded(seed) })).filter(isScored).length;
+      expect(n).toBeGreaterThanOrEqual(9);
+      expect(n).toBeLessThanOrEqual(14);
+    }
+  });
+
+  it("needs no voice and no microphone when the device has neither", () => {
+    const items = buildSession(PACK, ctx({ tts: false, stt: false }));
+    expect(items.some((x) => x.kind === "listen" || x.kind === "speak")).toBe(false);
+    expect(items.some((x) => x.kind === "exercise" && x.exercise.kind === "listen-choose")).toBe(false);
+  });
+
+  it("teaches nothing once the words are known, and brings back earlier words that are due", () => {
+    const srs = Object.fromEntries(PACK.words.map((w) => [key(w.w), { box: 2, due: "2026-12-30" }]));
+    srs[key("apple")] = { box: 1, due: "2026-12-22" };
+    const items = buildSession(PACK, ctx({ srs }));
+    expect(items.some((x) => x.kind === "teach")).toBe(false);
+    expect(items.some((x) => "key" in x && x.key === key("apple"))).toBe(true);
+    // a word not due yet is not brought back from an earlier lesson
+    expect(items.some((x) => "key" in x && x.key === key("book"))).toBe(false);
+  });
+
+  it("puts exercises not met before first, and never two sentences to correct", () => {
+    for (let seed = 1; seed < 20; seed++) {
+      const items = buildSession(PACK, ctx({ rng: seeded(seed), seen: ["e1", "e2", "e3"] }));
+      const ex = items.flatMap((x) => (x.kind === "exercise" ? [x.exercise] : []));
+      expect(ex.filter((x) => x.kind === "correct").length).toBeLessThanOrEqual(1);
+      expect(ex[0] && ["e4", "e5", "e6"].includes(ex[0].id)).toBe(true);
+    }
+  });
+
+  it("gives every choice its right answer once, among different options", () => {
+    for (let seed = 1; seed < 30; seed++) {
+      for (const x of buildSession(PACK, ctx({ rng: seeded(seed) }))) {
+        if (x.kind !== "meaning" && x.kind !== "recall" && x.kind !== "listen") continue;
+        expect(new Set(x.options).size).toBe(x.options.length);
+        expect(x.options[x.answer]).toBe(x.kind === "meaning" ? x.word.vi : x.word.w);
+        expect(x.options.length).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("builds a sentence from all its words, with a few wrong tiles", () => {
+    const b = buildSession(PACK, ctx()).find((x) => x.kind === "build");
+    expect(b?.kind).toBe("build");
+    if (b?.kind !== "build") return;
+    const right = sentenceTiles(b.sentence.en);
+    for (const t of right) expect(b.tiles).toContain(t);
+    expect(b.tiles.length).toBeGreaterThan(right.length);
+    expect(grade(b, { kind: "tiles", words: right }).ok).toBe(true);
+    expect(grade(b, { kind: "tiles", words: [...right].reverse() }).ok).toBe(false);
+  });
+});
+
+describe("checking answers", () => {
+  const items = buildSession(PACK, ctx());
+  const pick = <K extends Item["kind"]>(k: K) => items.find((x) => x.kind === k) as Extract<Item, { kind: K }>;
+
+  it("choices", () => {
+    const m = pick("meaning");
+    expect(grade(m, { kind: "choice", index: m.answer }).ok).toBe(true);
+    expect(grade(m, { kind: "choice", index: (m.answer + 1) % m.options.length }).ok).toBe(false);
+    expect(grade(m, { kind: "choice", index: (m.answer + 1) % m.options.length }).answer).toBe(m.word.vi);
+  });
+
+  it("a typed word ignores case and spaces", () => {
+    const s = pick("spell");
+    expect(grade(s, { kind: "text", value: `  ${s.word.w.toUpperCase()} ` }).ok).toBe(true);
+    expect(grade(s, { kind: "text", value: "xyz" }).ok).toBe(false);
+  });
+
+  it("a spoken sentence passes with most of its words heard", () => {
+    const sp = pick("speak");
+    expect(grade(sp, { kind: "speech", heard: "nice to meet you" }).ok).toBe(true);
+    expect(grade(sp, { kind: "speech", heard: "nice" }).ok).toBe(false);
+  });
+
+  it("the lesson's exercises, each its own way", () => {
+    const ex = (id: string): Item => ({ id, kind: "exercise", exercise: PACK.exercises.find((x) => x.id === id)! });
+    expect(grade(ex("e1"), { kind: "choice", index: 1 }).ok).toBe(true);
+    expect(grade(ex("e2"), { kind: "text", value: "is" }).ok).toBe(true);
+    expect(grade(ex("e3"), { kind: "tiles", words: ["where", "are", "you", "from"] }).ok).toBe(true);
+    expect(grade(ex("e5"), { kind: "text", value: "My sister is a student" }).ok).toBe(true);
+    expect(grade(ex("e5"), { kind: "text", value: "My sister a student." }).ok).toBe(false);
+  });
+
+  it("a wrong item comes back with the same right answer", () => {
+    const r = pick("recall");
+    const again = retryOf(r, seeded(3));
+    expect(again.id).not.toBe(r.id);
+    if (again.kind !== "recall") throw new Error();
+    expect(again.options[again.answer]).toBe(r.options[r.answer]);
+  });
+
+  it("wrong options never repeat the right one", () => {
+    const d = distractors("xin chào", ["Xin chào!", "tên", "tên", "bạn bè"], 3, seeded(1));
+    expect(d).toEqual(expect.arrayContaining(["tên", "bạn bè"]));
+    expect(d.length).toBe(2);
+  });
+
+  it("only plain short sentences make tile puzzles", () => {
+    expect(buildable("Nice to meet you.")).toBe(true);
+    expect(buildable("H-U-O-N-G. Huong.")).toBe(false);
+    expect(buildable("Hi!")).toBe(false);
+    expect(buildable("I was born in 1998.")).toBe(false);
+    expect(buildable("Hello! Are you a new student?")).toBe(false);
+  });
+});
+
+describe("a session's summary", () => {
+  const word = (k: string, ok: boolean, retry = false): Outcome => ({
+    item: { id: k, kind: "spell", word: { w: k, ipa: "", vi: "" }, key: k },
+    ok,
+    retry,
+  });
+
+  it("counts first tries, the best run and each word's result", () => {
+    const s = summarize([word("a", true), word("b", false), word("c", true), word("d", true), word("b", true, true), word("a", true)]);
+    expect(s.scored).toBe(5);
+    expect(s.firstTry).toBe(4);
+    expect(s.accuracy).toBe(80);
+    expect(s.bestCombo).toBe(4);
+    expect(s.words).toEqual(expect.arrayContaining([{ key: "a", ok: true }, { key: "b", ok: false }]));
+    expect(sessionXp(s)).toBe(10);
+    expect(sessionXp(summarize([word("a", true)]))).toBe(15);
+  });
+});
+
+describe("the real lessons' packs", async () => {
+  const courses = await getCourses();
+  const a1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
+
+  it("every lesson but the final tests has a practice page", () => {
+    const params = practiceParams(courses);
+    expect(params.length).toBeGreaterThan(80);
+    for (const c of courses) {
+      for (const m of c.modules) for (const l of m.lessons) if (l.final) expect(params).not.toContainEqual({ course: c.slug, lesson: l.slug });
+      // every other lesson of an open course has one: the path and the course page link to it
+      if (c.status === "open") for (const m of c.modules) for (const l of m.lessons) if (!l.final) expect(params).toContainEqual({ course: c.slug, lesson: l.slug });
+    }
+  });
+
+  it("the first A1 lesson gives words with examples, sentences to build and its exercises", () => {
+    const p = buildPack(a1, "chao-hoi-va-gioi-thieu")!;
+    expect(p.words.map((w) => w.w)).toContain("hello");
+    expect(p.words.every((w) => w.vi && w.ipa)).toBe(true);
+    expect(p.sentences.length).toBeGreaterThan(5);
+    expect(p.sentences.every((s) => buildable(s.en) && s.vi)).toBe(true);
+    expect(p.exercises.length).toBeGreaterThan(8);
+    expect(p.earlier).toEqual([]);
+    expect(p.next?.slug).toBeTruthy();
+  });
+
+  it("a chapter review practises its chapter's words", () => {
+    const review = a1.modules[0].lessons.find((l) => l.review)!;
+    const p = buildPack(a1, review.slug)!;
+    expect(p.review).toBe(true);
+    expect(p.words.length).toBeGreaterThan(20);
+    expect(p.exercises.length).toBeGreaterThan(5);
+  });
+
+  it("every pack builds a full session, on any device", () => {
+    for (const { course, lesson } of practiceParams(courses)) {
+      const p = buildPack(courses.find((c) => c.slug === course)!, lesson)!;
+      for (const dev of [{ tts: true, stt: true }, { tts: false, stt: false }]) {
+        const items = buildSession(p, ctx({ ...dev, rng: seeded(lesson.length) }));
+        expect(items.filter(isScored).length, `${course}/${lesson}`).toBeGreaterThanOrEqual(6);
+      }
+    }
+  });
+
+  it("knows the names that start its sentences, and lets a name keep its capital on a tile", () => {
+    const names = new Set<string>();
+    for (const { course, lesson } of practiceParams(courses)) {
+      const p = buildPack(courses.find((c) => c.slug === course)!, lesson, courses)!;
+      for (const n of p.names ?? []) names.add(n);
+      // a build's wrong tiles are never a name written small
+      for (let seed = 1; seed <= 3; seed++) {
+        const build = buildSession(p, ctx({ rng: seeded(seed) })).find((x) => x.kind === "build");
+        if (build?.kind !== "build") continue;
+        const own = sentenceTiles(build.sentence.en, new Set(p.names ?? [])).map((t) => t.toLowerCase());
+        const extra = build.tiles.filter((t) => !own.includes(t.toLowerCase()));
+        expect(extra.filter((t) => names.has(t.toLowerCase()) || /^[A-Z]/.test(t)), `${course}/${lesson}`).toEqual([]);
+      }
+    }
+    expect([...names]).toEqual(expect.arrayContaining(["lan", "tom", "hanoi", "english"]));
+    for (const common of ["the", "we", "my", "she", "it", "do", "can", "you", "sorry", "this", "if"]) expect(names.has(common), common).toBe(false);
+    expect(sentenceTiles("Tom is my teacher.", new Set(["tom"]))).toEqual(["Tom", "is", "my", "teacher"]);
+    expect(sentenceTiles("Tom is my teacher.")).toEqual(["tom", "is", "my", "teacher"]);
+    expect(sentenceTiles("Kate's bag is red.", new Set(["kate"]))[0]).toBe("Kate's");
+    expect(sentenceTiles("OK, see you soon.")[0]).toBe("OK");
+    expect(sentenceTiles("I am a student.")[0]).toBe("I");
+  });
+
+  it("a later lesson carries earlier words, not its own twice", () => {
+    const p = buildPack(a1, "gia-dinh-cua-toi")!;
+    expect(p.earlier.length).toBeGreaterThan(0);
+    const own = new Set(p.words.map((w) => w.w.toLowerCase()));
+    expect(p.earlier.some((w) => own.has(w.w.toLowerCase()))).toBe(false);
+  });
+});
+
+describe("the path and today's lesson", async () => {
+  const courses = await getCourses();
+  const a1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
+  const first = a1.modules[0].lessons[0];
+  const second = a1.modules[0].lessons[1];
+  const finish = (s: ProgressState, course: string, lesson: string, day = "2026-12-23"): ProgressState =>
+    applyFinishSession(s, { course, lesson, accuracy: 90, correct: 10, bestCombo: 5, words: [], xp: 10 }, at(day));
+
+  it("starts a new learner on A1's first lesson", () => {
+    const t = practiceTarget(courses, emptyState())!;
+    expect(t.course.slug).toBe("tieng-anh-a1");
+    expect(t.lesson.slug).toBe(first.slug);
+  });
+
+  it("moves on after two sessions, or a lesson finished in full", () => {
+    let s = finish(emptyState(), a1.slug, first.slug);
+    expect(practiceTarget(courses, s)!.lesson.slug).toBe(first.slug);
+    s = finish(s, a1.slug, first.slug);
+    expect(isCovered(s, a1, first)).toBe(true);
+    expect(practiceTarget(courses, s)!.lesson.slug).toBe(second.slug);
+    expect(PRACTICE_COVERS).toBe(2);
+  });
+
+  it("follows the course worked in last, and the placement test before anything is done", () => {
+    const placed = { ...emptyState(), placement: { level: "A2" as const, startLevel: "B1" as const, score: 50, takenAt: "2026-12-01T00:00:00Z" } };
+    expect(currentCourse(courses, placed)!.level).toBe("B1");
+    // joining a course (here by a session on it) counts over the suggestion
+    const s = finish(placed, "tieng-anh-a2", "not-a-lesson");
+    expect(currentCourse(courses, s)!.level).toBe("A2");
+    const a2 = courses.find((c) => c.slug === "tieng-anh-a2")!;
+    const s2 = finish(placed, a2.slug, a2.modules[0].lessons[0].slug);
+    expect(currentCourse(courses, s2)!.slug).toBe(a2.slug);
+  });
+
+  it("goes on to the next level once a course is covered", () => {
+    let s = emptyState();
+    for (const m of a1.modules) for (const l of m.lessons) if (!l.final) s = finish(finish(s, a1.slug, l.slug), a1.slug, l.slug);
+    const t = practiceTarget(courses, s)!;
+    expect(t.nextLevel).toBe(true);
+    expect(t.course.level).toBe("A2");
+    expect(nextCourse(courses, courses.find((c) => c.goal === "phat-am")!)!.level).toBe("A1");
+  });
+
+  it("counts the words met in a quick practice as due for review on their day, each word once", () => {
+    const words = first.steps.flatMap((st) => (st.type === "vocab" ? st.words : []));
+    const [w1, w2] = words;
+    const s = { ...emptyState(), srs: { [vocabKey(a1.slug, w1.word)]: { box: 1, due: "2026-12-23" }, [vocabKey(a1.slug, w2.word)]: { box: 2, due: "2026-12-25" } } };
+    expect(dueWordCount(courses, s, "2026-12-23")).toBe(1);
+    expect(dueWordCount(courses, s, "2026-12-25")).toBe(2);
+    // the lesson done in full: its words not met yet join, at most NEW_PER_DAY of them
+    const done = { ...s, lessons: { [`${a1.slug}/${first.slug}`]: { done: true, score: 90, completedAt: "2026-12-20T00:00:00Z" } } };
+    const unseen = new Set(words.map((w) => w.word.toLowerCase())).size - 2;
+    expect(dueWordCount(courses, done, "2026-12-23")).toBe(1 + Math.min(unseen, NEW_PER_DAY));
+    // a whole course done: today's review is capped as the review page caps it
+    const all = { ...emptyState(), lessons: Object.fromEntries(a1.modules.flatMap((m) => m.lessons).map((l) => [`${a1.slug}/${l.slug}`, { done: true, score: 90, completedAt: "2026-12-20T00:00:00Z" }])) };
+    expect(dueWordCount(courses, all, "2026-12-23")).toBe(NEW_PER_DAY);
+    const due40 = { ...all, srs: Object.fromEntries(a1.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((st) => (st.type === "vocab" ? st.words : []))).slice(0, 40).map((w) => [vocabKey(a1.slug, w.word), { box: 1, due: "2026-12-22" }])) };
+    expect(dueWordCount(courses, due40, "2026-12-23")).toBe(SESSION_MAX);
+  });
+
+  it("draws the course as chapters, today's lesson marked", () => {
+    const s = finish(emptyState(), a1.slug, first.slug);
+    const path = coursePath(a1, s, practiceTarget(courses, s)!.lesson);
+    expect(path[0].nodes[0].current).toBe(true);
+    expect(path[0].nodes[0].practice).toBe(1);
+    expect(path.flatMap((c) => c.nodes).filter((n) => n.current).length).toBe(1);
+    expect(path.flatMap((c) => c.nodes).some((n) => n.kind === "review")).toBe(true);
+    expect(path.flatMap((c) => c.nodes).some((n) => n.kind === "final")).toBe(true);
+  });
+});
+
+describe("a finished session in the progress", () => {
+  const input = (over: Partial<SessionInput> = {}): SessionInput => ({
+    course: "tieng-anh-a1",
+    lesson: "chao-hoi",
+    accuracy: 100,
+    correct: 12,
+    bestCombo: 12,
+    words: [
+      { key: key("hello"), ok: true },
+      { key: key("name"), ok: false },
+    ],
+    xp: 15,
+    ...over,
+  });
+
+  it("is a day of study, joins the course and records the lesson's practice", () => {
+    const s = applyFinishSession(emptyState(), input(), at("2026-12-23"));
+    expect(s.streak).toEqual({ current: 1, lastDay: "2026-12-23" });
+    expect(s.enrolled).toContain("tieng-anh-a1");
+    expect(s.practiced["tieng-anh-a1/chao-hoi"]).toMatchObject({ n: 1, best: 100 });
+    const again = applyFinishSession(s, input({ accuracy: 80 }), at("2026-12-23", 11));
+    expect(again.practiced["tieng-anh-a1/chao-hoi"]).toMatchObject({ n: 2, best: 100 });
+  });
+
+  it("files each word in the spaced review", () => {
+    const s = applyFinishSession(emptyState(), input(), at("2026-12-23"));
+    expect(s.srs[key("hello")]).toEqual({ box: 1, due: "2026-12-24" });
+    expect(s.srs[key("name")]).toEqual({ box: 0, due: "2026-12-24" });
+  });
+
+  it("does not move a word on twice in a day", () => {
+    const srs = practiceCard({}, "w", true, "2026-12-23");
+    expect(practiceCard(srs, "w", true, "2026-12-23")).toBe(srs);
+    expect(practiceCard(srs, "w", true, "2026-12-24")).toEqual({ w: { box: 2, due: "2026-12-26" } });
+    expect(practiceCard(srs, "w", false, "2026-12-23")).toEqual({ w: { box: 0, due: "2026-12-24" } });
+  });
+
+  it("pays its points up to the day's cap", () => {
+    let s = emptyState();
+    for (let i = 0; i < 8; i++) s = applyFinishSession(s, input(), at("2026-12-23", 8 + i));
+    const fromSessions = s.points.log.filter((e) => e.reason === "Luyện nhanh").reduce((n, e) => n + e.amount, 0);
+    expect(fromSessions).toBe(POINTS.sessionDailyCap);
+    expect(s.daily).toMatchObject({ day: "2026-12-23", sessions: 8, correct: 96, perfect: 8, combo: 12 });
+  });
+
+  it("pays the day's quests once each", () => {
+    let s = applyDailyGoal(emptyState(), 5);
+    s = applyFinishSession(s, input(), at("2026-12-23"));
+    s = applyFinishSession(s, input(), at("2026-12-23", 11));
+    s = applyStudyTime(s, 300, at("2026-12-23", 12));
+    const quests = questsFor("2026-12-23", s.daily, 5, 5);
+    const done = quests.filter((q) => q.progress >= q.target);
+    expect(done.map((q) => q.id)).toContain("goal");
+    const paid = s.points.log.filter((e) => e.reason.startsWith("Nhiệm vụ")).length;
+    expect(paid).toBe(done.length);
+    const later = applyFinishSession(s, input(), at("2026-12-23", 13));
+    expect(later.points.log.filter((e) => e.reason.startsWith("Nhiệm vụ")).length).toBe(questsFor("2026-12-23", later.daily, 5, 5).filter((q) => q.progress >= q.target).length);
+  });
+
+  it("starts the day's counts afresh the next day", () => {
+    const s = applyFinishSession(emptyState(), input(), at("2026-12-23"));
+    const t = applyFinishSession(s, input({ bestCombo: 3 }), at("2026-12-24"));
+    expect(t.daily).toMatchObject({ day: "2026-12-24", sessions: 1, combo: 3 });
+    expect(t.streak.current).toBe(2);
+  });
+
+  it("counts words remembered in the flashcard review too", () => {
+    const s = applyReviewWord(emptyState(), key("hello"), true, at("2026-12-23"));
+    expect(s.daily.words).toBe(1);
+  });
+
+  it("survives a reload", () => {
+    const s = applyDailyGoal(applyFinishSession(emptyState(), input(), at("2026-12-23")), 15);
+    const back = parseState(JSON.stringify(s));
+    expect(back.practiced).toEqual(s.practiced);
+    expect(back.daily).toEqual(s.daily);
+    expect(back.goalChosen).toBe(true);
+    expect(back.points.sessionToday).toEqual(s.points.sessionToday);
+    const old = parseState(JSON.stringify({ version: 1, practiced: { x: { n: 0, best: 5, at: "bad" } }, daily: { day: "nope" } }));
+    expect(old.practiced).toEqual({});
+    expect(old.daily.sessions).toBe(0);
+    expect(old.goalChosen).toBe(false);
+  });
+});
+
+describe("the day's quests", () => {
+  it("pays the goal quest at once when the goal is set below today's minutes, once a day", () => {
+    const now = at("2026-12-23", 9);
+    // seven minutes (one report holds at most five)
+    let s = applyStudyTime(applyStudyTime({ ...emptyState(), dailyGoal: 10 }, 240, now), 180, now);
+    const before = s.points.earned;
+    s = applyQuestAwards(applyDailyGoal(s, 5), now);
+    expect(s.points.earned - before).toBe(POINTS.quest);
+    s = applyQuestAwards(applyDailyGoal(applyDailyGoal(s, 10), 5), now);
+    expect(s.points.earned - before).toBe(POINTS.quest);
+  });
+
+  it("always ask for the goal, plus two others that change with the day", () => {
+    const days = ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"];
+    const sets = days.map((d) => questsFor(d, { day: d, sessions: 0, correct: 0, perfect: 0, combo: 0, words: 0 }, 0, 10).map((q) => q.id));
+    for (const ids of sets) {
+      expect(ids[0]).toBe("goal");
+      expect(new Set(ids).size).toBe(3);
+    }
+    expect(new Set(sets.map((s) => s.join())).size).toBeGreaterThan(1);
+  });
+});

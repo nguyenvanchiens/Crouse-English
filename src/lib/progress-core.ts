@@ -2,9 +2,11 @@ import type { Course, Lesson, Level } from "@/content/types";
 import { FINAL_PASS } from "@/content/review";
 import { isLevel } from "./course-utils";
 import { RACE } from "@/content/race";
+import { emptyDaily, questKey, questsFor } from "./quests";
 import {
   POINTS,
   award,
+  awardSession,
   awardFarm,
   awardWood,
   awardHunt,
@@ -57,7 +59,18 @@ export interface ProgressState {
   dailyGoal: number;
   /** the longest streak so far (the current one breaks; badges keep this) */
   bestStreak: number;
+  /** quick-practice sessions (/luyen) finished, by lessonKey() */
+  practiced: Record<string, PracticeRecord>;
+  /** today's counts, for the day's quests */
+  daily: DailyStats;
+  /** the learner has picked a daily goal (asked once, at the end of the first session) */
+  goalChosen: boolean;
 }
+
+/** Quick practice on one lesson: sessions finished, the best share right the first time, when last. */
+export interface PracticeRecord { n: number; best: number; at: string }
+/** What was done on one day, for its quests. */
+export interface DailyStats { day: string; sessions: number; correct: number; perfect: number; combo: number; words: number }
 
 /** the daily goals to choose from, in minutes */
 export const DAILY_GOALS = [5, 10, 15, 20, 30, 60, 120] as const;
@@ -83,6 +96,9 @@ export function emptyState(): ProgressState {
     study: {},
     dailyGoal: DEFAULT_DAILY_GOAL,
     bestStreak: 0,
+    practiced: {},
+    daily: emptyDaily(""),
+    goalChosen: false,
   };
 }
 
@@ -134,6 +150,11 @@ export function parseState(raw: string | null): ProgressState {
       : {},
     dailyGoal: (DAILY_GOALS as readonly unknown[]).includes(data.dailyGoal) ? (data.dailyGoal as number) : DEFAULT_DAILY_GOAL,
     bestStreak: Number.isInteger(data.bestStreak) && (data.bestStreak as number) >= 0 ? (data.bestStreak as number) : 0,
+    practiced: isRecord(data.practiced)
+      ? Object.fromEntries(Object.entries(data.practiced).filter((e): e is [string, PracticeRecord] => isPracticeRecord(e[1])))
+      : {},
+    daily: parseDaily(data.daily),
+    goalChosen: data.goalChosen === true,
     streak:
       isRecord(streak) && Number.isInteger(streak.current) && (streak.current as number) >= 0
         ? { current: streak.current as number, lastDay: typeof streak.lastDay === "string" ? streak.lastDay : null }
@@ -165,6 +186,16 @@ function legacyStartLevel(level: Level): Level {
 
 function isIsoDate(v: unknown): v is string {
   return typeof v === "string" && !Number.isNaN(Date.parse(v));
+}
+
+function isPracticeRecord(v: unknown): v is PracticeRecord {
+  return isRecord(v) && Number.isInteger(v.n) && (v.n as number) > 0 && typeof v.best === "number" && v.best >= 0 && v.best <= 100 && isIsoDate(v.at);
+}
+
+function parseDaily(v: unknown): DailyStats {
+  if (!isRecord(v) || typeof v.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v.day)) return emptyDaily("");
+  const n = (x: unknown) => (Number.isInteger(x) && (x as number) >= 0 ? (x as number) : 0);
+  return { day: v.day, sessions: n(v.sessions), correct: n(v.correct), perfect: n(v.perfect), combo: n(v.combo), words: n(v.words) };
 }
 
 function isSrsCard(v: unknown): v is SrsCard {
@@ -262,26 +293,59 @@ export function applyStudyTime(state: ProgressState, seconds: number, now: Date)
   const study = Object.fromEntries([...Object.entries(state.study).filter(([d]) => d > oldest), [today, after]]);
   const next = { ...state, study };
   const goal = state.dailyGoal * 60;
-  return before < goal && after >= goal ? recordActivity(next, now) : next;
+  return before < goal && after >= goal ? applyQuestAwards(recordActivity(next, now), now) : next;
 }
 
 export function applyDailyGoal(state: ProgressState, minutes: number): ProgressState {
-  return (DAILY_GOALS as readonly number[]).includes(minutes) ? { ...state, dailyGoal: minutes } : state;
+  return (DAILY_GOALS as readonly number[]).includes(minutes) ? { ...state, dailyGoal: minutes, goalChosen: true } : state;
 }
 
-/** Vocabulary due for review today: words of finished lessons and of word-bank topics the learner added. */
+/** Today's counts (fresh ones on a new day). */
+export const dailyOf = (state: ProgressState, today: string): DailyStats => (state.daily.day === today ? state.daily : emptyDaily(today));
+
+/** Pays each of today's quests that is done and not paid yet. */
+export function applyQuestAwards(state: ProgressState, now: Date): ProgressState {
+  const today = todayKey(now);
+  let points = state.points;
+  for (const q of questsFor(today, dailyOf(state, today), studySeconds(state, today) / 60, state.dailyGoal)) {
+    if (q.progress >= q.target) points = award(points, questKey(today, q.id), q.reward, `Nhiệm vụ: ${q.title}`, now);
+  }
+  return points === state.points ? state : { ...state, points };
+}
+
+/** At most this many never-seen words join a day's review, so a finished course doesn't flood it. */
+export const NEW_PER_DAY = 15;
+/** The most words in one day's review. */
+export const SESSION_MAX = 30;
+
+/**
+ * How many words today's review holds, as the review page builds it (lib/review-queue): every met word whose
+ * day has come, then at most NEW_PER_DAY never-seen ones, at most SESSION_MAX in all. Met: in a lesson done in
+ * full or met in a quick practice (it has its card), in an added topic, or the learner's own.
+ */
 export function dueWordCount(courses: Course[], state: ProgressState, today: string): number {
-  return courses.reduce(
-    (n, c) =>
-      n +
-      c.modules
-        .flatMap((m) => m.lessons)
-        .filter((l) => state.lessons[lessonKey(c.slug, l.slug)]?.done)
-        .flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words : [])))
-        .concat((c.wordBank ?? []).filter((t) => state.topics.includes(topicKey(c.slug, t.id))).flatMap((t) => t.words))
-        .filter((w) => isDue(state.srs[vocabKey(c.slug, w.word)], today)).length,
-    0,
-  );
+  const met = new Set<string>(state.custom.map((c) => customWordKey(c.word)));
+  for (const c of courses) {
+    for (const l of c.modules.flatMap((m) => m.lessons)) {
+      const done = state.lessons[lessonKey(c.slug, l.slug)]?.done === true;
+      for (const s of l.steps) {
+        if (s.type !== "vocab") continue;
+        for (const w of s.words) {
+          const key = vocabKey(c.slug, w.word);
+          if (done || state.srs[key] !== undefined) met.add(key);
+        }
+      }
+    }
+    for (const t of c.wordBank ?? []) if (state.topics.includes(topicKey(c.slug, t.id))) for (const w of t.words) met.add(vocabKey(c.slug, w.word));
+  }
+  let due = 0;
+  let fresh = 0;
+  for (const key of met) {
+    const card = state.srs[key];
+    if (!card) fresh++;
+    else if (isDue(card, today)) due++;
+  }
+  return Math.min(due + Math.min(fresh, NEW_PER_DAY), SESSION_MAX);
 }
 
 /** Words the learner has remembered at least twice in a row in the review (box 2 and up). */
@@ -413,7 +477,67 @@ export function applyReviewWord(state: ProgressState, key: string, remembered: b
   const box = remembered ? Math.min((prev?.box ?? 0) + 1, SRS_INTERVALS.length) : 0;
   const due = addDays(today, remembered ? SRS_INTERVALS[box - 1] : 1);
   const next = recordActivity({ ...state, srs: { ...state.srs, [key]: { box, due } } }, now);
-  return remembered ? { ...next, points: awardVocab(next.points, today, now) } : next;
+  if (!remembered) return next;
+  const d = dailyOf(next, today);
+  return applyQuestAwards({ ...next, points: awardVocab(next.points, today, now), daily: { ...d, words: d.words + 1 } }, now);
+}
+
+/**
+ * A word met in a quick-practice session: right moves it to the next box when it is due (or new), and leaves
+ * it alone when it is not due yet, so two sessions in a day do not skip a box; wrong sends it back to the first.
+ */
+export function practiceCard(srs: Record<string, SrsCard>, key: string, ok: boolean, today: string): Record<string, SrsCard> {
+  const prev = srs[key];
+  if (!ok) return { ...srs, [key]: { box: 0, due: addDays(today, 1) } };
+  if (prev && prev.due > today) return srs;
+  const box = Math.min((prev?.box ?? 0) + 1, SRS_INTERVALS.length);
+  return { ...srs, [key]: { box, due: addDays(today, SRS_INTERVALS[box - 1]) } };
+}
+
+/** What a finished quick-practice session reports. */
+export interface SessionInput {
+  course: string;
+  lesson: string;
+  /** percent right the first time */
+  accuracy: number;
+  /** right answers, second tries included */
+  correct: number;
+  bestCombo: number;
+  words: { key: string; ok: boolean }[];
+  xp: number;
+}
+
+/**
+ * A finished quick-practice session: a day of study (the streak), the lesson's practice record, its words'
+ * spaced review, today's counts and quests, and its points (capped a day). Puts the course in "my courses".
+ */
+export function applyFinishSession(state: ProgressState, s: SessionInput, now: Date): ProgressState {
+  const today = todayKey(now);
+  const key = lessonKey(s.course, s.lesson);
+  const prev = state.practiced[key];
+  const next = recordActivity(applyEnroll(state, s.course), now);
+  let srs = next.srs;
+  for (const w of s.words) srs = practiceCard(srs, w.key, w.ok, today);
+  const d = dailyOf(next, today);
+  const remembered = s.words.filter((w) => w.ok).length;
+  const { points } = awardSession(next.points, s.xp, today, now);
+  return applyQuestAwards(
+    {
+      ...next,
+      srs,
+      points,
+      practiced: { ...next.practiced, [key]: { n: (prev?.n ?? 0) + 1, best: Math.max(prev?.best ?? 0, Math.round(s.accuracy)), at: now.toISOString() } },
+      daily: {
+        day: today,
+        sessions: d.sessions + 1,
+        correct: d.correct + s.correct,
+        perfect: d.perfect + (s.accuracy >= 100 ? 1 : 0),
+        combo: Math.max(d.combo, s.bestCombo),
+        words: d.words + remembered,
+      },
+    },
+    now,
+  );
 }
 
 /** A finished game round: counts as a day of study and pays its XP as points (capped a day). */

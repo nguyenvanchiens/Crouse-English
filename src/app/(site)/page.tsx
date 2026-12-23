@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Check, Gauge, Mic, PencilLine, Volume2 } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Check, Flame, Gauge, Zap } from "lucide-react";
 import { CourseCard, CourseSoonRow } from "@/components/course/course-card";
 import { LEVEL_TONE } from "@/components/course/goal-meta";
 import type { Level } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
-import { HomeGate } from "@/components/learner/home-gate";
+import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
+import { firstPractice, levelStarts, LevelStart } from "@/components/learner/level-start";
 import { FaqItem } from "@/components/ui/faq-item";
-import { WordCard } from "@/components/word-card";
 
-const PROMISES = ["Không cần tài khoản", "Chấm bài ngay", "Chứng chỉ từng cấp"];
+const PROMISES = ["Không cần tài khoản", "Chấm ngay từng câu", "Nhắc học mỗi ngày"];
 
 const LEVELS: { code: Level; name: string; can: string }[] = [
   { code: "A1", name: "Mất gốc", can: "Chào hỏi, giới thiệu bản thân, gọi món" },
@@ -20,23 +20,27 @@ const LEVELS: { code: Level; name: string; can: string }[] = [
 
 const STEPS = [
   {
+    icon: Zap,
+    title: "Luyện nhanh 3 phút",
+    body: "Mỗi ngày một lượt ngắn như chơi game: học từ mới có phát âm, chọn nghĩa, nghe, ghép câu, đọc to. Chấm ngay từng câu, câu sai được hỏi lại ở cuối lượt.",
+  },
+  {
     icon: BookOpenCheck,
-    title: "Học: bài giảng dễ hiểu",
-    body: "Ngữ pháp giải thích bằng tiếng Việt, bảng tóm tắt, ví dụ bấm để nghe, lỗi người Việt hay mắc, và phần Ghi nhớ để không bị nhầm.",
+    title: "Học sâu khi rảnh",
+    body: "Bài giảng ngữ pháp bằng tiếng Việt, hội thoại tình huống, bài đọc, luyện nói và viết. Chia thành nhiều bước ngắn, dừng giữa chừng vẫn được lưu.",
   },
   {
-    icon: PencilLine,
-    title: "Luyện: từ vựng, hội thoại, đọc hiểu, bài tập",
-    body: "Từ vựng có IPA và trọng âm, hội thoại tình huống có câu hỏi nghe hiểu, một bài đọc ngắn, và 10 câu bài tập đủ dạng kể cả sửa lỗi sai, chấm ngay từng câu.",
-  },
-  {
-    icon: Mic,
-    title: "Dùng: nói và viết thật",
-    body: "Nói to từng câu và được so từng từ, trả lời một câu hỏi bằng lời của mình, rồi làm nhiệm vụ viết: so với bài mẫu và tự chấm theo tiêu chí.",
+    icon: Flame,
+    title: "Quay lại mỗi ngày",
+    body: "Từ bạn hay quên được hỏi lại đúng lúc. Chuỗi ngày học, nhiệm vụ hằng ngày và lời nhắc trên lịch điện thoại giúp bạn giữ thói quen.",
   },
 ];
 
 const FAQS = [
+  {
+    q: "Mỗi ngày nên học bao lâu?",
+    a: "Bắt đầu với 5–10 phút: một lượt luyện nhanh là đủ để giữ chuỗi ngày học. Khi đã quen, thêm một bài học đầy đủ vào những ngày rảnh. Học đều mỗi ngày một chút nhớ lâu hơn học dồn cả buổi mỗi tuần.",
+  },
   {
     q: "Mình mất gốc hoàn toàn thì học được không?",
     a: "Được. Cấp A1 bắt đầu từ động từ to be và những câu chào hỏi đầu tiên. Bài kiểm tra trình độ sẽ gợi ý cấp phù hợp để bắt đầu.",
@@ -64,29 +68,31 @@ export default async function Home() {
   const summaries = courses.map(summarizeCourse);
   const pathCourses = courses.filter((c) => c.goal === "phat-am" || c.goal === "lo-trinh");
   const otherCourses = courses.filter((c) => c.goal !== "phat-am" && c.goal !== "lo-trinh");
+  const tryNow = firstPractice(courses, "A1") ?? "/khoa-hoc";
   return (
     <>
         {/* Hero: a returning learner sees their dashboard here instead */}
         <HomeGate courses={summaries}>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-20">
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pb-20 lg:pt-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-card px-3.5 py-1 text-[0.9375rem] font-semibold">
               <span className="size-2.5 rounded-full bg-leaf" aria-hidden />
               Miễn phí trọn lộ trình A1–C1
             </p>
             <h1 className="mt-5 text-balance font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-              Nói tiếng Anh tự tin, bắt đầu từ cách đọc đúng từng từ.
+              Mỗi ngày 5 phút, tiếng Anh tiến bộ thật.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-soft">
-              Hơn 80 bài từ A1 đến C1: bài giảng bằng tiếng Việt, bài tập chấm ngay
-              và luyện nói với nhận diện giọng nói.
+              Học như chơi game: chọn nghĩa, ghép câu, nghe và đọc to, chấm ngay từng câu. Lộ trình từ mất gốc đến đi làm,
+              giảng bằng tiếng Việt.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <Link href="/kiem-tra-trinh-do" className="btn btn-primary text-lg">
-                Kiểm tra trình độ trong 20 phút
+              <Link href={tryNow} className="btn btn-primary min-h-14 text-lg">
+                <Zap className="size-5 fill-sun" aria-hidden />
+                Học thử ngay · 3 phút
               </Link>
-              <Link href="/bat-dau" className="btn btn-ghost text-lg">
-                Người mới: bắt đầu từ đâu?
+              <Link href="/kiem-tra-trinh-do" className="btn btn-ghost min-h-14 text-lg">
+                Kiểm tra trình độ
               </Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] font-semibold text-ink-soft">
@@ -100,15 +106,12 @@ export default async function Home() {
           </div>
 
           <div className="mx-auto w-full max-w-md lg:max-w-none">
-            <p className="mb-4 flex items-center gap-2 font-display text-lg font-semibold text-ink-soft">
-              <Volume2 className="size-5" aria-hidden />
-              Thử ngay: bấm để nghe
-            </p>
-            <WordCard />
+            <LevelStart options={levelStarts(courses)} />
           </div>
         </section>
         </HomeGate>
 
+        <PitchOnly>
         {/* Level path */}
         <section id="lo-trinh" className="border-y-[2.5px] border-ink bg-card py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -190,11 +193,11 @@ export default async function Home() {
           )}
         </section>
 
-        {/* How it works — a real sequence, so numbered */}
+        {/* How a day of learning goes */}
         <section className="bg-ink py-24 text-card">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-              Một bài học diễn ra thế nào
+              Mỗi ngày một chút, nhớ lâu hơn
             </h2>
             <ol className="mt-12 grid gap-6 md:grid-cols-3">
               {STEPS.map((s, i) => {
@@ -243,6 +246,7 @@ export default async function Home() {
             ))}
           </div>
         </section>
+        </PitchOnly>
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { Exercise } from "@/content/types";
+import { play } from "@/lib/farm-sfx";
 import { correctAnswerText, percentScore } from "@/lib/scoring";
 import { CorrectSentence } from "@/components/exercises/correct-sentence";
 import { FillBlank } from "@/components/exercises/fill-blank";
@@ -77,6 +78,9 @@ export function StepExercise({
   }, [score]);
 
   function onAnswer(ok: boolean) {
+    // the same chime and buzz as the quick practice (off with the sound switch there)
+    play(ok ? "right" : "wrong");
+    if (!ok) navigator.vibrate?.(70);
     setResult(ok);
     if (ok) setCorrect((c) => c + 1);
     onProgress?.({ i, correct: correct + (ok ? 1 : 0), score: null, answered: ok });
@@ -85,6 +89,7 @@ export function StepExercise({
   function nextItem() {
     if (last) {
       const s = percentScore(correct, total) ?? 0;
+      if (s >= 70) play("level");
       setScore(s);
       onProgress?.({ i, correct, score: s });
       onComplete({ score: s, correct, total });

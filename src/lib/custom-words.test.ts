@@ -165,6 +165,17 @@ describe("own words in the review queue", () => {
     expect(plan.queue.map((w) => w.word.word)).toEqual(Array.from({ length: NEW_PER_DAY }, (_, i) => `own${i}`));
   });
 
+  it("reviews a word met in a quick practice before its lesson is done, and a word in two lessons once", () => {
+    const other: ReviewWord = { ...courseWord(1), source: { lesson: "khoa/on-tap" } };
+    const s = { ...emptyState(), srs: { "khoa/c1": { box: 1, due: today }, "khoa/c3": { box: 2, due: "2026-10-09" } } };
+    const plan = buildReviewPlan([courseWord(1), courseWord(2), courseWord(3), other], s, today);
+    expect(plan.learned.map((w) => w.key)).toEqual(["khoa/c1", "khoa/c3"]); // c2: lesson not done, never met
+    expect(plan.dueOld.map((w) => w.key)).toEqual(["khoa/c1"]);
+    expect(plan.queue.map((w) => w.key)).toEqual(["khoa/c1"]);
+    const both = buildReviewPlan([courseWord(1), other], done(emptyState()), today);
+    expect(both.learned.map((w) => w.key)).toEqual(["khoa/c1"]);
+  });
+
   it("never goes past SESSION_MAX", () => {
     let s = emptyState();
     for (let i = 0; i < 40; i++) s = add(s, `own${i}`, "m", i);

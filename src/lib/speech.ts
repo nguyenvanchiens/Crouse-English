@@ -130,10 +130,13 @@ const readVoices = () => {
   return voicesCache;
 };
 
+/** No voice chosen: one object, as React wants the same server snapshot each time. */
+const NO_PREFS: VoicePrefs = {};
+
 /** The device's voices and the chosen ones, kept up to date. */
 export function useVoices() {
   const voices = useSyncExternalStore(subscribeVoices, readVoices, () => EMPTY);
-  const prefs = useSyncExternalStore(subscribeVoices, getVoicePrefs, () => ({}) as VoicePrefs);
+  const prefs = useSyncExternalStore(subscribeVoices, getVoicePrefs, () => NO_PREFS);
   return { voices, prefs };
 }
 

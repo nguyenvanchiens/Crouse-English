@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Flame, List, Lock, PartyPopper, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Flame, List, Lock, PartyPopper, X, Zap } from "lucide-react";
 import type { Exercise, Lesson, Step } from "@/content/types";
 import type { LessonContext } from "@/lib/content";
 import { FINAL_PASS, FINAL_PER_CHAPTER } from "@/content/review";
 import { certificateStatus, courseProgress, displayStreak, todayKey, type CertificateStatus } from "@/lib/progress-core";
+import { play } from "@/lib/farm-sfx";
+import { canPractice, practiceHref } from "@/lib/learn-path";
 import { clearDraft, loadDraft, saveDraft, type LessonDraft } from "@/lib/lesson-draft";
+import { Confetti } from "@/components/practice/confetti";
 import { percentScore } from "@/lib/scoring";
 import { addSeen, getSeen } from "@/lib/seen";
 import { drawFinal, resolveDrawn, type Drawn } from "@/lib/test-draw";
@@ -162,6 +165,7 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
     if (drawn) addSeen(`final:${course.slug}`, drawn.map((d) => d.id));
     // entries added by this finish (older ones keep their identity in the log)
     const gained = nextState.points.log.filter((e) => !before.includes(e));
+    play("level");
     setFinished({ score, cert: certificateStatus(course, nextState), points: gained });
   }
 
@@ -272,6 +276,9 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
 
     if (finished) {
       return (
+        <>
+        {/* over the screen: inside the card, its transform would hold the pieces in */}
+        <Confetti />
         <div ref={finishRef} tabIndex={-1} className="clay card-in mx-auto max-w-2xl scroll-mt-28 px-6 py-12 text-center">
           <PartyPopper className="mx-auto size-12 text-tangerine-deep" aria-hidden />
           <h2 className="mt-4 font-display text-4xl font-extrabold">
@@ -295,11 +302,18 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
             ) : (
               <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-primary">Về trang khóa học</Link>
             )}
+            {canPractice(course, lesson) && (
+              <Link href={practiceHref(course.slug, lesson.slug)} className="btn btn-ghost">
+                <Zap className="size-5" aria-hidden />
+                Luyện nhanh để nhớ lâu
+              </Link>
+            )}
             <button type="button" className="btn btn-ghost" onClick={restart}>
               {lesson.final ? "Làm lại bài kiểm tra" : "Học lại bài này"}
             </button>
           </div>
         </div>
+        </>
       );
     }
 
@@ -423,7 +437,16 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
           <p className="mt-2 text-sm font-semibold text-ink-soft">
             {currentModule.title}, bài {index + 1}/{total}
           </p>
-          <h1 className="mb-6 mt-1 font-display text-4xl font-extrabold leading-tight">{lesson.title}</h1>
+          <h1 className="mb-4 mt-1 font-display text-4xl font-extrabold leading-tight">{lesson.title}</h1>
+          {canPractice(course, lesson) && (
+            <Link
+              href={practiceHref(course.slug, lesson.slug)}
+              className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-sun-soft px-4 font-semibold transition-colors hover:bg-sun"
+            >
+              <Zap className="size-4 shrink-0 fill-sun" aria-hidden />
+              Bận? Luyện nhanh 3 phút
+            </Link>
+          )}
           <VoiceSettings compact accents={[course.goal === "phat-am" ? "GB" : "US"]} />
           {body()}
         </main>

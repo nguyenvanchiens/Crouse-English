@@ -1,21 +1,19 @@
 import type { VocabWord } from "@/content/types";
-import { customWordKey, isDue, type CustomWord, type ProgressState } from "./progress-core";
+import { customWordKey, isDue, NEW_PER_DAY, SESSION_MAX, type CustomWord, type ProgressState } from "./progress-core";
 
 export interface ReviewWord {
   /** vocabKey(course, word), or customWordKey(word) for the learner's own words */
   key: string;
   /**
-   * where it comes from: a lesson (reviewed once the lesson is done), a word-bank topic (once added)
-   * or the learner's own list (always)
+   * where it comes from: a lesson (reviewed once the lesson is done, or the word met in a quick practice),
+   * a word-bank topic (once added) or the learner's own list (always)
    */
   source: { lesson: string } | { topic: string } | { custom: true };
   course: string;
   word: VocabWord;
 }
 
-/** At most this many never-seen words join a day's session, so a finished course doesn't flood it. */
-export const NEW_PER_DAY = 15;
-export const SESSION_MAX = 30;
+export { NEW_PER_DAY, SESSION_MAX };
 
 /** Shown where a course name would be, for the learner's own words. */
 export const CUSTOM_LABEL = "Từ của tôi";
@@ -41,7 +39,7 @@ function interleave<T>(a: T[], b: T[]): T[] {
 }
 
 export interface ReviewPlan {
-  /** every word the learner has met: from done lessons, added topics and their own list */
+  /** every word the learner has met: from done lessons, quick practice, added topics and their own list; once each */
   learned: ReviewWord[];
   /** words already in the box whose day has come */
   dueOld: ReviewWord[];
@@ -52,9 +50,15 @@ export interface ReviewPlan {
 }
 
 export function buildReviewPlan(words: ReviewWord[], state: ProgressState, today: string): ReviewPlan {
-  const courseLearned = words.filter((w) =>
-    "lesson" in w.source ? state.lessons[w.source.lesson]?.done : "topic" in w.source ? state.topics.includes(w.source.topic) : true,
-  );
+  const seen = new Set<string>();
+  // a word met in a quick practice has its card already, lesson done or not; a word in two lessons comes once
+  const courseLearned = words.filter((w) => {
+    const met =
+      "lesson" in w.source ? state.lessons[w.source.lesson]?.done || state.srs[w.key] !== undefined : "topic" in w.source ? state.topics.includes(w.source.topic) : true;
+    if (!met || seen.has(w.key)) return false;
+    seen.add(w.key);
+    return true;
+  });
   const own = state.custom.map(customReviewWord);
   const learned = [...courseLearned, ...own];
   const dueOld = learned.filter((w) => state.srs[w.key] && isDue(state.srs[w.key], today));

@@ -33,7 +33,7 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
   if (learned.length === 0) {
     return (
       <div className="mt-10">
-        <EmptyState title="Chưa có từ nào để ôn" body="Học xong một bài, thêm một chủ đề trong kho từ vựng, hoặc tự thêm từ của bạn ở mục bên dưới, từ sẽ xuất hiện ở đây.">
+        <EmptyState title="Chưa có từ nào để ôn" body="Làm một lượt luyện nhanh, học xong một bài, thêm một chủ đề trong kho từ vựng, hoặc tự thêm từ của bạn ở mục bên dưới, từ sẽ xuất hiện ở đây.">
           <Link href="/khoa-hoc" className="btn btn-primary">Chọn khóa học</Link>
           <Link href="/tu-vung" className="btn btn-ghost">Mở kho từ vựng</Link>
           <a href="#tu-cua-toi" className="btn btn-ghost">Thêm từ của bạn</a>
@@ -51,7 +51,7 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
           {queue.length > 0 ? `Hôm nay có ${queue.length} từ cần ôn` : "Hôm nay bạn đã ôn xong"}
         </p>
         <p className="mt-2 text-ink-soft">
-          Có {learned.length} từ từ các bài đã học, chủ đề đã thêm và từ của bạn; {inBox} từ trong số đó đã vào lịch ôn.
+          Có {learned.length} từ từ các bài đã học, lượt luyện nhanh, chủ đề đã thêm và từ của bạn; {inBox} từ trong số đó đã vào lịch ôn.
           {fresh.length > NEW_PER_DAY && ` Còn ${fresh.length - NEW_PER_DAY} từ mới sẽ được thêm dần vào những ngày sau.`}
         </p>
         {queue.length > 0 ? (

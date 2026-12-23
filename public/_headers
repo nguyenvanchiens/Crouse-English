@@ -7,3 +7,7 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: no-cache
+
+# daily reminders: a calendar file opens in the phone's calendar (Add to Calendar) instead of downloading
+/nhac-hoc/*
+  Content-Type: text/calendar; charset=utf-8

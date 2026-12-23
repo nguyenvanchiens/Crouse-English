@@ -6,7 +6,7 @@ import { BookOpen, Gamepad2, House, Languages, UserRound, type LucideIcon } from
 import { isActive } from "./site-menu";
 
 const TABS: { href: string; label: string; icon: LucideIcon }[] = [
-  { href: "/", label: "Trang chủ", icon: House },
+  { href: "/", label: "Học", icon: House },
   { href: "/khoa-hoc", label: "Khóa học", icon: BookOpen },
   { href: "/tro-choi", label: "Trò chơi", icon: Gamepad2 },
   { href: "/tu-vung", label: "Từ vựng", icon: Languages },

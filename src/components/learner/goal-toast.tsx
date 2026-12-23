@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PartyPopper, X } from "lucide-react";
 import { useProgress } from "@/lib/progress";
@@ -7,10 +8,12 @@ import { displayStreak, studySeconds, todayKey } from "@/lib/progress-core";
 
 /**
  * A small celebration the moment today's study time reaches the daily goal (while learning, on any page). Only
- * on the crossing itself: opening a page after the goal was met shows nothing.
+ * on the crossing itself: opening a page after the goal was met shows nothing. Not in a quick practice, where it
+ * would cover the question: its end screens show the goal with the day's quests.
  */
 export function GoalToast() {
   const { state, ready } = useProgress();
+  const inSession = usePathname().startsWith("/luyen/");
   const today = todayKey();
   const seconds = studySeconds(state, today);
   const goal = state.dailyGoal * 60;
@@ -21,12 +24,12 @@ export function GoalToast() {
     if (!ready) return;
     const before = seen.current;
     seen.current = seconds;
-    if (before !== null && before < goal && seconds >= goal) {
+    if (before !== null && before < goal && seconds >= goal && !inSession) {
       setShown(true);
       const t = setTimeout(() => setShown(false), 7000);
       return () => clearTimeout(t);
     }
-  }, [ready, seconds, goal]);
+  }, [ready, seconds, goal, inSession]);
 
   return (
     <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4">

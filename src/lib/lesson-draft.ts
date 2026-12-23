@@ -73,3 +73,16 @@ export function clearDraft(courseSlug: string, lessonSlug: string) {
     // nothing to clear
   }
 }
+
+/** Where a lesson in progress stands (step n of total), read without its steps: the home page has only its outline. */
+export function draftStep(courseSlug: string, lessonSlug: string): { step: number; total: number } | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const d: unknown = JSON.parse(window.localStorage.getItem(key(courseSlug, lessonSlug)) ?? "null");
+    if (!isRecord(d) || !Number.isInteger(d.stepIndex) || !Array.isArray(d.completed) || d.completed.length < 2) return null;
+    const step = d.stepIndex as number;
+    return step >= 0 && step < d.completed.length ? { step: step + 1, total: d.completed.length } : null;
+  } catch {
+    return null;
+  }
+}

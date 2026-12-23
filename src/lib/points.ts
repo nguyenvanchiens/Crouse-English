@@ -33,6 +33,10 @@ export const POINTS = {
   studyBoost: 2,
   /** first placement test */
   placement: 10,
+  /** points a day from quick-practice sessions (/luyen): each pays its XP until this cap */
+  sessionDailyCap: 60,
+  /** each of the day's quests, once done */
+  quest: 10,
   /** streak milestones in days */
   streak: { 7: 50, 30: 200, 100: 500 } as Record<number, number>,
 } as const;
@@ -58,6 +62,8 @@ export interface PointsState {
   huntToday?: { day: string; n: number };
   /** points from the office today (for the daily cap) */
   officeToday: { day: string; n: number };
+  /** points from quick-practice sessions today (for the daily cap) */
+  sessionToday?: { day: string; n: number };
   /** the race track today: coins staked and coins paid back (for the day's win and loss limits) */
   raceToday: { day: string; staked: number; paid: number };
   /** the casino today: coins staked and coins paid back (for the day's win limit; there is no loss limit) */
@@ -110,12 +116,16 @@ export function awardGame(p: PointsState, xp: number, today: string, now: Date):
   return { points: { ...p, earned: p.earned + paid, log, gameToday: { day: today, n: n + paid } }, paid };
 }
 
-/** Adds a log line, or adds to the newest one when it has the same reason and day (frequent small amounts). */
+/**
+ * Adds a log line, or adds to the day's line with the same reason (frequent small amounts), which moves up to
+ * the top: a quest paid in between does not split a day's vocabulary points in two.
+ */
 function mergeLog(p: PointsState, amount: number, reason: string, now: Date): PointEntry[] {
-  const [head, ...rest] = p.log;
-  return head && head.reason === reason && head.at.slice(0, 10) === now.toISOString().slice(0, 10)
-    ? [{ ...head, amount: head.amount + amount, at: now.toISOString() }, ...rest]
-    : addLog(p, amount, reason, now);
+  const day = now.toISOString().slice(0, 10);
+  const i = p.log.findIndex((e) => e.at.slice(0, 10) === day && e.reason === reason);
+  if (i === -1) return addLog(p, amount, reason, now);
+  const line = p.log[i];
+  return [{ ...line, amount: line.amount + amount, at: now.toISOString() }, ...p.log.slice(0, i), ...p.log.slice(i + 1)];
 }
 
 /** Spends points on something other than the rewards shop; unchanged when the balance is too low. */
@@ -207,17 +217,20 @@ export function casinoPay(p: PointsState, amount: number, today: string, now: Da
   return { ...p, earned: p.earned + n, log: mergeLog(p, n, "Thắng ở casino", now), casinoToday: { day: today, staked: d.staked, paid: d.paid + n } };
 }
 
+/** A finished quick-practice session's XP as points, up to POINTS.sessionDailyCap a day; returns those paid too. */
+export function awardSession(p: PointsState, xp: number, today: string, now: Date): { points: PointsState; paid: number } {
+  const n = p.sessionToday?.day === today ? p.sessionToday.n : 0;
+  const paid = Math.max(0, Math.min(Math.floor(xp), POINTS.sessionDailyCap - n));
+  if (paid === 0) return { points: p, paid };
+  return { points: { ...p, earned: p.earned + paid, log: mergeLog(p, paid, "Luyện nhanh", now), sessionToday: { day: today, n: n + paid } }, paid };
+}
+
 /** One point per remembered word, at most POINTS.vocabDailyCap a day. */
 export function awardVocab(p: PointsState, today: string, now: Date): PointsState {
   const n = p.vocabToday.day === today ? p.vocabToday.n : 0;
   if (n >= POINTS.vocabDailyCap) return p;
-  // merge consecutive vocab points of the same day into one log line
-  const [head, ...rest] = p.log;
-  const reason = "Nhớ từ khi ôn từ vựng";
-  const log =
-    head && head.reason === reason && head.at.slice(0, 10) === now.toISOString().slice(0, 10)
-      ? [{ ...head, amount: head.amount + POINTS.vocab, at: now.toISOString() }, ...rest]
-      : addLog(p, POINTS.vocab, reason, now);
+  // a day's vocabulary points make one log line
+  const log = mergeLog(p, POINTS.vocab, "Nhớ từ khi ôn từ vựng", now);
   return { ...p, earned: p.earned + POINTS.vocab, log, vocabToday: { day: today, n: n + 1 } };
 }
 
@@ -271,6 +284,7 @@ export function parsePoints(v: unknown): PointsState {
   const ot = isRecord(v.officeToday) ? v.officeToday : {};
   const rt = isRecord(v.raceToday) ? v.raceToday : {};
   const ct = isRecord(v.casinoToday) ? v.casinoToday : {};
+  const st = isRecord(v.sessionToday) ? v.sessionToday : {};
   return {
     earned: nonNeg(v.earned),
     spent: Math.min(nonNeg(v.spent), nonNeg(v.earned)),
@@ -289,6 +303,7 @@ export function parsePoints(v: unknown): PointsState {
     officeToday: { day: typeof ot.day === "string" ? ot.day : "", n: nonNeg(ot.n) },
     raceToday: { day: typeof rt.day === "string" ? rt.day : "", staked: nonNeg(rt.staked), paid: nonNeg(rt.paid) },
     casinoToday: { day: typeof ct.day === "string" ? ct.day : "", staked: nonNeg(ct.staked), paid: nonNeg(ct.paid) },
+    ...(isRecord(v.sessionToday) ? { sessionToday: { day: typeof st.day === "string" ? st.day : "", n: nonNeg(st.n) } } : {}),
   };
 }
 
