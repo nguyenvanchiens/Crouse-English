@@ -160,6 +160,18 @@ Ba mục đầu được giữ thêm một bản ở `ce:review:v1`. Một trang
 - `git diff` không có file nào của nông trại.
 - Mọi câu nói về số lượt của một bài, số ngày giãn cách và số từ mới mỗi ngày phải đúng luật mới: `/bat-dau`, `/on-tap-tu-vung`, kho từ, Từ của tôi, `/hom-nay`, `/doi-qua`.
 
+**So với cách cũ.** Cùng 20 người học giả lập, cùng một đường cong quên, mỗi ngày một lượt bấm từ nút chính, trong 90 ngày. "Cách cũ" là mã ở commit `321c505`.
+
+| Trí nhớ: từ mới gặp, sau bao lâu thì quên một nửa | Cách cũ: còn nhớ / đã gặp | Cách mới: còn nhớ / đã gặp |
+|---|---|---|
+| 0,9 ngày, làm bài tập đúng 65% | 5 / 288 | 77 / 94 |
+| 1,3 ngày (người học thường dùng trong mô phỏng) | 10 / 288 | 103 / 113 |
+| 5 ngày | 51 / 288 | 134 / 141 |
+| 14 ngày | 125 / 288 | 157 / 158 |
+| 45 ngày | 207 / 288 | 163 / 163 |
+
+Mỗi lượt dài gần như nhau: 12,4 câu trước đây, 13,6 câu bây giờ. Đổi lại là đi chậm hơn: 90 ngày qua 17 bài (người nhớ tốt 22–25 bài), trước đây 45. Chỉ người gần như không quên mới nhớ được nhiều từ hơn với cách cũ. Đây là mô phỏng: nó cho biết cách nào hơn, không cho biết một người thật nhớ đúng bao nhiêu từ.
+
 ## 12. Đã thử và không dùng
 
 Mỗi ý dưới đây đã chạy thử bằng mô phỏng, không tốt hơn hoặc làm hại chỗ khác.
@@ -176,6 +188,7 @@ Mỗi ý dưới đây đã chạy thử bằng mô phỏng, không tốt hơn h
 - Đống cũ 278 từ cần khoảng nửa năm, mỗi ngày một lượt, để còn dưới 50. Ôn thêm khi trang mời thì nhanh hơn.
 - Người bỏ một nửa số lượt ôn còn khoảng 60 từ đến hạn sau một năm; người bỏ hết còn khoảng 570.
 - Học nhiều bài đầy đủ mà mỗi ngày chỉ một lượt luyện thì từ mới học nhanh hơn chỗ hỏi. 2 bài đầy đủ một tuần: sau nửa năm còn 73 từ chưa hỏi lần nào, ôn thêm khi trang mời thì còn 13. Mỗi ngày một bài đầy đủ: còn khoảng 480 từ.
+- Lộ trình đi chậm lại: người học giả lập qua bài kiểm tra A1 vào khoảng ngày 119 nếu mỗi ngày một lượt, ngày 49 nếu hai lượt, ngày 29 nếu ba lượt; trước đây "Lên cấp A2!" hiện sau 44 lượt. Ai muốn nhanh hơn thì mở bài sau bất cứ lúc nào, không có gì bị khóa.
 - Lượt ôn đi trước nên bài đầy đủ đi chậm lại: mỗi ngày chỉ làm một việc trang mời thì được khoảng 1,5 bài đầy đủ một tuần, thay vì 2,5.
 - Đồng hồ của máy chạy sai về tương lai rồi chỉnh lại: các mốc đã ghi trong tương lai được coi là mới nhất cho tới khi qua ngày đó.
 - Tiến độ nằm trong trình duyệt của từng máy, như trước.
