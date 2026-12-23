@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Flame, List, Lock, PartyPopper, X, Zap } from "lucide-react";
-import type { Exercise, Lesson, Step } from "@/content/types";
+import type { Course, Exercise, Lesson, Level, Step } from "@/content/types";
 import type { LessonContext } from "@/lib/content";
-import { FINAL_PASS, FINAL_PER_CHAPTER } from "@/content/review";
-import { certificateStatus, courseProgress, displayStreak, todayKey, type CertificateStatus } from "@/lib/progress-core";
+import { FINAL_PER_CHAPTER } from "@/content/review";
+import { certificateStatus, displayStreak, todayKey, vocabKey } from "@/lib/progress-core";
 import { play } from "@/lib/farm-sfx";
-import { canPractice, practiceHref } from "@/lib/learn-path";
+import { finalQuestions } from "@/lib/final-test";
+import { canPractice, courseStanding, lessonHref, levelOpened, practiceHref, stepAfter, stepHref } from "@/lib/learn-path";
 import { clearDraft, loadDraft, saveDraft, type LessonDraft } from "@/lib/lesson-draft";
+import { lessonOutcome } from "@/lib/lesson-outcome";
+import { certificateLine, passLine, stepText } from "@/lib/step-text";
 import { Confetti } from "@/components/practice/confetti";
 import { percentScore } from "@/lib/scoring";
 import { addSeen, getSeen } from "@/lib/seen";
 import { drawFinal, resolveDrawn, type Drawn } from "@/lib/test-draw";
-import { setDefaultAccent } from "@/lib/speech";
+import { setDefaultAccent, useSpeechSupport } from "@/lib/speech";
 import { VoiceSettings } from "@/components/voice-settings";
 import type { PointEntry } from "@/lib/points";
 import { PointsEarned } from "@/components/points";
@@ -22,6 +25,7 @@ import { progress, useProgress } from "@/lib/progress";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PersistNotice } from "@/components/ui/persist-notice";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { FinalResult } from "./final-result";
 import { LessonSidebar } from "./lesson-sidebar";
 import { StepExercise, type ExerciseProgress, type ExerciseResult } from "./step-exercise";
 import { StepDialogue } from "./step-dialogue";
@@ -57,10 +61,27 @@ const STEP_HINT: Record<Step["type"], string> = {
 /** The final test's whole bank; each attempt shows a draw from it. */
 const bankOf = (lesson: Lesson): Exercise[] => (lesson.final ? lesson.steps.flatMap((s) => (s.type === "exercise" ? s.items : [])) : []);
 
-export function LessonShell({ ctx }: { ctx: LessonContext }) {
+/** What a finished lesson or test leaves on the screen. */
+interface Finished {
+  score: number | null;
+  /** a level test: the level its page said a pass brings, if any */
+  opens: Level | null;
+  points: PointEntry[];
+  /** how its questions went the first time, by their ids */
+  answers: Record<string, boolean>;
+  /** its words still to be asked a first time */
+  words: number;
+  /** its exercises done wrong, and how many of them are asked again */
+  wrong: number;
+  again: number;
+}
+
+/** `courses`: on a level test, the open courses' outlines, to say what a pass opens. */
+export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses?: Course[] }) {
   useStudyTimer();
-  const { course, module: currentModule, lesson, index, total, next } = ctx;
+  const { course, module: currentModule, lesson, index } = ctx;
   const { state, ready } = useProgress();
+  const { tts } = useSpeechSupport();
   // A saved draft is only read on the client; the step UI renders after `ready`, so it never hydrates against it.
   const [draft] = useState(() => {
     const d = loadDraft<ExerciseProgress, TaskProgress>(course.slug, lesson.slug, lesson.steps.length);
@@ -81,7 +102,7 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
   const [results, setResults] = useState<LessonDraft["results"]>(draft?.results ?? {});
   const [exerciseProgress, setExerciseProgress] = useState<Record<number, ExerciseProgress>>(draft?.exerciseProgress ?? {});
   const [taskProgress, setTaskProgress] = useState<Record<number, TaskProgress>>(draft?.taskProgress ?? {});
-  const [finished, setFinished] = useState<{ score: number | null; cert: CertificateStatus; points: PointEntry[] } | null>(null);
+  const [finished, setFinished] = useState<Finished | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const menuCloseRef = useRef<HTMLButtonElement>(null);
@@ -129,7 +150,9 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
 
   // The result card replaces the step, which was usually scrolled far down: bring it into view.
   useEffect(() => {
-    if (finished) finishRef.current?.focus();
+    if (!finished) return;
+    finishRef.current?.focus({ preventScroll: true });
+    finishRef.current?.scrollIntoView({ block: "start" });
   }, [finished]);
 
   // Keep the lesson in progress across reloads; nothing is saved before the first step is touched.
@@ -139,7 +162,7 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
     saveDraft(course.slug, lesson.slug, { stepIndex, completed, results, exerciseProgress, taskProgress, ...(drawn ? { drawn } : {}) });
   }, [course.slug, lesson.slug, finished, touched, stepIndex, completed, results, exerciseProgress, taskProgress, drawn]);
 
-  const cp = courseProgress(course, state);
+  const standing = courseStanding(course, state);
   const streak = displayStreak(state.streak, todayKey(), state.rewards.freezes);
 
   function markComplete(i: number, result?: ExerciseResult) {
@@ -156,17 +179,29 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
     );
   }
 
-  function finishLesson() {
-    const score = lessonScore();
+  function finishLesson(score: number | null) {
     const before = state.points.log;
-    const nextState = progress.completeLesson(course.slug, lesson.slug, score, lesson.final ? "final" : lesson.review ? "review" : "lesson");
+    const opens = lesson.final ? levelOpened(courses, course, state) : null;
+    const answers: Record<string, boolean> = Object.assign({}, ...Object.values(exerciseProgress).map((p) => p.answers));
+    const outcome = lessonOutcome(course, lesson, answers, tts);
+    const nextState = progress.completeLesson(course.slug, lesson.slug, score, lesson.final ? "final" : lesson.review ? "review" : "lesson", outcome);
     clearDraft(course.slug, lesson.slug);
     // the next attempt starts with questions this one did not use
     if (drawn) addSeen(`final:${course.slug}`, drawn.map((d) => d.id));
     // entries added by this finish (older ones keep their identity in the log)
     const gained = nextState.points.log.filter((e) => !before.includes(e));
     play("level");
-    setFinished({ score, cert: certificateStatus(course, nextState), points: gained });
+    const words = new Set(lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => vocabKey(course.slug, w.word)) : [])));
+    const wrong = (outcome.exercises ?? []).filter((x) => !x.ok);
+    setFinished({
+      score,
+      opens,
+      points: gained,
+      answers,
+      words: [...words].filter((k) => nextState.srs[k] === undefined).length,
+      wrong: wrong.length,
+      again: wrong.filter((x) => x.key in nextState.mistakes).length,
+    });
   }
 
   function restart() {
@@ -232,75 +267,49 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
       );
     }
 
-    const earned = finished?.cert.status === "earned";
-    const attempt = finished?.score ?? 0;
-
-    if (finished && lesson.final && !earned && attempt >= FINAL_PASS) {
-      // passed the test, but some lessons are still unfinished (lessons can be opened in any order)
-      const left = cp.total - cp.done;
+    if (finished && lesson.final) {
       return (
-        <div ref={finishRef} tabIndex={-1} className="clay card-in mx-auto max-w-2xl scroll-mt-28 px-6 py-12 text-center">
-          <h2 className="font-display text-4xl font-extrabold">Bạn đạt {attempt}%, đã qua bài kiểm tra!</h2>
-          <p className="mx-auto mt-3 max-w-md text-lg">
-            Còn {left} bài học chưa hoàn thành. Học nốt các bài đó là bạn nhận được chứng chỉ, không cần làm lại bài kiểm tra.
-          </p>
-          <PointsEarned entries={finished.points} />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {cp.nextLesson && (
-              <Link href={`/hoc/${course.slug}/${cp.nextLesson.slug}`} className="btn btn-primary">
-                Học tiếp: {cp.nextLesson.title}
-              </Link>
-            )}
-            <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-ghost">Xem giáo trình</Link>
-          </div>
-        </div>
-      );
-    }
-
-    if (finished && lesson.final && !earned) {
-      return (
-        <div ref={finishRef} tabIndex={-1} className="clay card-in mx-auto max-w-2xl scroll-mt-28 px-6 py-12 text-center">
-          <h2 className="font-display text-4xl font-extrabold">Bạn đạt {attempt}%</h2>
-          <p className="mx-auto mt-3 max-w-md text-lg">
-            Cần đạt ít nhất {FINAL_PASS}% để nhận chứng chỉ. Hãy xem lại những câu sai, ôn các bài ôn tập chương rồi làm lại.
-            Lần làm tốt nhất sẽ được tính.
-          </p>
-          <PointsEarned entries={finished.points} />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button type="button" className="btn btn-primary" onClick={restart}>Làm lại bài kiểm tra</button>
-            <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-ghost">Ôn lại theo giáo trình</Link>
-          </div>
+        <div ref={finishRef} tabIndex={-1} className="clay mx-auto max-w-2xl scroll-mt-28 px-5 py-10 text-center sm:px-8">
+          <FinalResult course={course} courses={courses} state={state} score={finished.score ?? 0} opens={finished.opens} answers={finished.answers} points={finished.points} onRetry={restart} />
         </div>
       );
     }
 
     if (finished) {
+      const on = stepAfter(course, lesson, state);
+      const earned = certificateStatus(course, state).status === "earned";
+      const missing = certificateLine(standing);
+      const { words, wrong, again } = finished;
       return (
         <>
         {/* over the screen: inside the card, its transform would hold the pieces in */}
         <Confetti />
         <div ref={finishRef} tabIndex={-1} className="clay card-in mx-auto max-w-2xl scroll-mt-28 px-6 py-12 text-center">
           <PartyPopper className="mx-auto size-12 text-tangerine-deep" aria-hidden />
-          <h2 className="mt-4 font-display text-4xl font-extrabold">
-            {lesson.final ? "Bạn đã vượt qua bài kiểm tra cuối khóa!" : `Xong bài ${lesson.title}!`}
-          </h2>
+          <h2 className="mt-4 font-display text-4xl font-extrabold">Xong bài {lesson.title}!</h2>
           {finished.score !== null && (
             <p className="mt-3 text-lg">
-              {lesson.final ? "Điểm lần này" : "Điểm cả bài"}: <strong>{finished.score}%</strong>
+              Điểm cả bài: <strong>{finished.score}%</strong>
             </p>
           )}
-          {lesson.final && finished.cert.status === "earned" && finished.cert.finalScore !== undefined && finished.cert.finalScore > attempt && (
-            <p className="mt-1 text-ink-soft">Điểm cao nhất của bạn ({finished.cert.finalScore}%) vẫn được tính.</p>
+          {(words > 0 || wrong > 0) && (
+            <p className="mx-auto mt-2 max-w-md font-medium">
+              {words > 0 && `${words} từ của bài sẽ được hỏi dần trong các lượt luyện 3 phút.`}{" "}
+              {wrong > 0 && `${again < wrong ? `${again} trong ${wrong}` : wrong} câu làm sai sẽ được hỏi lại trong vài ngày tới.`}
+            </p>
           )}
+          {missing && <p className="mx-auto mt-2 max-w-md font-medium">{missing}</p>}
           <p className="mt-1 text-ink-soft">Chuỗi ngày học: {displayStreak(state.streak, todayKey(), state.rewards.freezes)} ngày</p>
           <PointsEarned entries={finished.points} />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {earned ? (
+            {earned && (
               <Link href={`/hoc/${course.slug}/hoan-thanh`} className="btn btn-primary">Nhận chứng chỉ</Link>
-            ) : next ? (
-              <Link href={`/hoc/${course.slug}/${next.slug}`} className="btn btn-primary">Bài tiếp theo: {next.title}</Link>
-            ) : (
-              <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-primary">Về trang khóa học</Link>
+            )}
+            {on && on.kind !== "done" && (
+              // the next lesson the way this one was done, in full
+              <Link href={on.kind === "lesson" ? lessonHref(course.slug, on.lesson.slug) : stepHref(on)} className={`btn ${earned ? "btn-ghost" : "btn-primary"}`}>
+                {on.kind === "lesson" ? `Bài tiếp theo: ${on.lesson.title}` : stepText(on).action}
+              </Link>
             )}
             {canPractice(course, lesson) && (
               <Link href={practiceHref(course.slug, lesson.slug)} className="btn btn-ghost">
@@ -308,12 +317,24 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
                 Luyện nhanh để nhớ lâu
               </Link>
             )}
-            <button type="button" className="btn btn-ghost" onClick={restart}>
-              {lesson.final ? "Làm lại bài kiểm tra" : "Học lại bài này"}
-            </button>
+            <button type="button" className="btn btn-ghost" onClick={restart}>Học lại bài này</button>
+            <Link href="/" className="btn btn-ghost">Về trang học</Link>
           </div>
         </div>
         </>
+      );
+    }
+
+    // one run of questions from start to end: no steps to choose, and its last question leads to the result
+    if (lesson.final && steps[0].type === "exercise") {
+      return (
+        <StepExercise
+          items={steps[0].items}
+          test
+          saved={exerciseProgress[0]}
+          onProgress={(p) => setExerciseProgress({ 0: p })}
+          onComplete={(r) => finishLesson(r.score)}
+        />
       );
     }
 
@@ -374,7 +395,7 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
               type="button"
               className="btn btn-primary flex-1 sm:flex-none"
               disabled={!completed[stepIndex]}
-              onClick={() => (isLast ? finishLesson() : setStepIndex(stepIndex + 1))}
+              onClick={() => (isLast ? finishLesson(lessonScore()) : setStepIndex(stepIndex + 1))}
             >
               {!completed[stepIndex] && <Lock className="size-4" aria-hidden />}
               {isLast ? "Hoàn thành bài học" : "Tiếp tục"}
@@ -407,7 +428,7 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
           </button>
           <div className="min-w-0 flex-1">
             <p className="truncate font-display font-bold">{course.title}</p>
-            <ProgressBar value={cp.percent} label={`Tiến độ khóa học ${cp.percent}%`} className="mt-1 max-w-xs" />
+            <ProgressBar value={standing.percent} label={`Đã qua ${standing.covered}/${standing.total} bài`} className="mt-1 max-w-xs" />
           </div>
           <p className="flex items-center gap-1 font-display text-lg font-bold" title="Chuỗi ngày học">
             <Flame className="size-5 text-tangerine-deep" aria-hidden />
@@ -435,9 +456,14 @@ export function LessonShell({ ctx }: { ctx: LessonContext }) {
         <main className="min-w-0">
           <PersistNotice />
           <p className="mt-2 text-sm font-semibold text-ink-soft">
-            {currentModule.title}, bài {index + 1}/{total}
+            {lesson.final ? course.title : `${currentModule.title}, bài ${index + 1}/${standing.total}`}
           </p>
           <h1 className="mb-4 mt-1 font-display text-4xl font-extrabold leading-tight">{lesson.title}</h1>
+          {lesson.final && !finished && (
+            <p className="-mt-2 mb-4 max-w-2xl text-lg text-ink-soft">
+              {finalQuestions(course)} câu, khoảng {lesson.minutes} phút. {passLine(course, levelOpened(courses, course, state))}. Chưa đạt thì ôn chương còn yếu rồi làm lại với đề khác.
+            </p>
+          )}
           {canPractice(course, lesson) && (
             <Link
               href={practiceHref(course.slug, lesson.slug)}

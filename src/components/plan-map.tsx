@@ -126,8 +126,8 @@ export function PlanMap({ input, goals }: { input: PlanInput; goals: Record<stri
           }))
           .filter((c) => c.lessons.length > 0),
         gates: [
-          { label: "Học xong mọi bài", done: s.done === s.toStudy, note: `${s.done}/${s.toStudy}` },
-          { label: `Bài kiểm tra cuối khóa từ ${PLAN_FINAL_PASS}%`, done: s.finalScore != null && s.finalScore >= PLAN_FINAL_PASS, note: s.finalScore != null ? `lần gần nhất ${s.finalScore}%` : undefined },
+          { label: "Học đầy đủ mọi bài", done: s.done === s.toStudy, note: `${s.done}/${s.toStudy}` },
+          { label: `Bài kiểm tra cuối khóa từ ${PLAN_FINAL_PASS}%`, done: s.finalScore != null && s.finalScore >= PLAN_FINAL_PASS, note: s.finalScore != null ? `tốt nhất ${s.finalScore}%` : undefined },
           { label: `Đạt đề mẫu chính thức ${exam}`, done: s.examPassed },
         ],
         state: s.passed ? "passed" : current ? "current" : "next",
@@ -202,12 +202,12 @@ export function PlanMap({ input, goals }: { input: PlanInput; goals: Record<stri
         )}
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border-2 border-ink bg-card p-4">
-            <dt className="text-sm font-semibold text-ink-soft">Bài đã học</dt>
+            <dt className="text-sm font-semibold text-ink-soft">Bài học đầy đủ</dt>
             <dd className="mt-1 font-display text-3xl font-extrabold">
               {doneCount}
               <span className="text-lg font-bold text-ink-soft">/{all.length} bài</span>
             </dd>
-            <dd className="mt-2"><ProgressBar value={pct(doneCount, all.length)} label={`Đã học ${doneCount}/${all.length} bài`} /></dd>
+            <dd className="mt-2"><ProgressBar value={pct(doneCount, all.length)} label={`Học đầy đủ ${doneCount}/${all.length} bài`} /></dd>
           </div>
           <div className="rounded-2xl border-2 border-ink bg-card p-4">
             <dt className="text-sm font-semibold text-ink-soft">Chặng đã qua</dt>
@@ -286,8 +286,8 @@ export function PlanMap({ input, goals }: { input: PlanInput; goals: Record<stri
                       </p>
                     )}
                     <div>
-                      <p className="text-sm">Đã học {done}/{lessons.length} bài · {s.chapters.length} chương</p>
-                      <ProgressBar className="mt-1.5" value={pct(done, lessons.length)} label={`${s.name}: đã học ${done}/${lessons.length} bài`} />
+                      <p className="text-sm">Học đầy đủ {done}/{lessons.length} bài · {s.chapters.length} chương</p>
+                      <ProgressBar className="mt-1.5" value={pct(done, lessons.length)} label={`${s.name}: học đầy đủ ${done}/${lessons.length} bài`} />
                     </div>
                   </summary>
 

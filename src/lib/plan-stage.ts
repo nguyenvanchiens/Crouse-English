@@ -1,4 +1,5 @@
 import { OFFICIAL_CHECKS } from "@/content/my-plan";
+import { FINAL_PASS } from "@/content/review";
 import type { Level, SelfStudyPlan } from "@/content/types";
 import { judgeExam, type ExamRecord, type ExamVerdict, type PlanData } from "./my-plan-core";
 import { PLACEMENT_LEVELS } from "./placement";
@@ -46,6 +47,9 @@ export interface PlanInput {
 
 /** The plan asks more of the final test than the certificate does: the same 80% that marks a lesson as weak. */
 export const PLAN_FINAL_PASS = 80;
+/** The best score so far; between the two marks, the site has let the learner on and the plan has not. */
+export const bestSoFar = (score: number): string =>
+  `Điểm tốt nhất đến giờ là ${score}%${score >= FINAL_PASS && score < PLAN_FINAL_PASS ? `: đã lên cấp trên trang, còn lộ trình riêng cần ${PLAN_FINAL_PASS}%` : ""}`;
 
 export interface LevelStatus {
   lessons: PlanLesson[];
@@ -100,7 +104,8 @@ export function levelStatus(l: PlanLevel, state: ProgressState, exams: Record<st
     // the final test comes last, after every lesson
     nextLesson: study.find((x) => !rec(x.slug)?.done),
     finalScore,
-    finalAt: l.finalSlug ? (rec(l.finalSlug)?.completedAt ?? null) : null,
+    // the last attempt's: the lesson's own date stays at the first one, or at the one that passed
+    finalAt: l.finalSlug ? (state.tests[l.slug]?.at ?? rec(l.finalSlug)?.completedAt ?? null) : null,
     finalPassed,
     lessonsDoneAt,
     placementTaken,

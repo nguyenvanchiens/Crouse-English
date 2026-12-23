@@ -12,7 +12,7 @@ import {
 } from "@/content/today";
 import { SESSIONS_PER_SPRINT, SPRINT_END, SPRINT_HOURS, SPRINT_MINUTES, SPRINT_START, WORK_SPRINTS } from "@/content/work-sprints";
 import type { PlanData } from "./my-plan-core";
-import { PLAN_FINAL_PASS, grammarDoneOf, type PlanInput, type PlanLevel, type PlanStage } from "./plan-stage";
+import { PLAN_FINAL_PASS, bestSoFar, grammarDoneOf, type PlanInput, type PlanLevel, type PlanStage } from "./plan-stage";
 import { lessonKey, todayKey, topicKey, type ProgressState } from "./progress-core";
 import { buildSchedule, daySelfStudy, type DayMain } from "./schedule";
 import type { SprintPlace } from "./work-sprint";
@@ -60,8 +60,6 @@ export interface TodayInput {
   stage: PlanStage;
   state: ProgressState;
   data: PlanData;
-  /** vocabulary cards due on that day */
-  dueWords: number;
   /** the calendar stage of that day: -1 the base, 0… a level */
   dayStage: number;
   /** the last day studied before this one, to review first */
@@ -91,7 +89,7 @@ function selfStudyTask(s: SelfStudySession, id: string, ticked: string[], essent
 }
 
 export function buildToday(t: TodayInput): TodayTask[] {
-  const { date, picks, ticked, input, state, data, dueWords, recap, dayStage } = t;
+  const { date, picks, ticked, input, state, data, recap, dayStage } = t;
   const { levels, baseCourse, ipaCourse, grammar, ipa } = input;
   const today = todayKey(date);
   const tasks: TodayTask[] = [];
@@ -106,19 +104,22 @@ export function buildToday(t: TodayInput): TodayTask[] {
   const upper = !!level && LEVEL_ORDER.indexOf(level.level) >= 2;
 
   // 1. vocabulary, every day (more time from B1, when the deck is bigger)
-  const vocabDone = state.points.vocabToday.day === today && state.points.vocabToday.n > 0;
+  const vocabDone = (state.points.vocabToday.day === today && state.points.vocabToday.n > 0) || (state.reviews.n > 0 && todayKey(new Date(state.reviews.at)) === today);
   tasks.push({
     id: "vocab",
     minutes: upper ? 15 : 10,
-    title: dueWords > 0 ? `Ôn ${dueWords} từ đến hạn` : "Ôn từ vựng",
-    why: "Từ được nhắc lại đúng lúc sắp quên thì nhớ lâu. Trang ôn đưa tối đa 15 từ mới mỗi ngày, nên thêm chủ đề không làm ngợp.",
+    title: "Ôn từ vựng",
+    why: "Từ được nhắc lại đúng lúc sắp quên thì nhớ lâu. Từ mới chỉ vào mỗi lượt vài từ, nên thêm chủ đề không làm ngợp.",
     steps: [
-      "Mở trang Ôn từ vựng, bấm Bắt đầu ôn.",
-      "Nhìn từ, tự nói nghĩa và đặt nhanh một câu trong đầu rồi mới bấm Xem nghĩa.",
-      "Bấm nghe phát âm, đọc to theo một lần.",
-      "Chấm thật lòng: không nhớ chắc thì bấm Chưa nhớ, từ đó sẽ quay lại ngày mai.",
+      "Bấm Ôn ngay: mỗi lượt khoảng 3 phút, hỏi lại các từ đến hạn và vài câu bạn từng làm sai.",
+      "Gặp từ nào, đọc to theo tiếng máy một lần. Từ nào quên thì đặt nhanh một câu với từ đó.",
+      "Cuối lượt, trang còn mời Ôn thêm một lượt thì làm thêm lượt nữa.",
+      "Còn thời gian thì ôn bằng thẻ từ: tự nói nghĩa rồi mới bấm Xem nghĩa, không nhớ chắc thì bấm Chưa nhớ.",
     ],
-    links: [{ href: "/on-tap-tu-vung", label: "Mở Ôn từ vựng" }],
+    links: [
+      { href: "/luyen/on-tap", label: "Ôn ngay · 3 phút" },
+      { href: "/on-tap-tu-vung", label: "Ôn bằng thẻ từ" },
+    ],
     done: vocabDone || manual("vocab"),
     auto: vocabDone,
     essential: true,
@@ -260,7 +261,7 @@ export function buildToday(t: TodayInput): TodayTask[] {
         minutes: 30,
         title: left.length ? `Từ vựng: thêm một chủ đề ${cur.level}` : `Từ vựng: 15 từ mới cấp ${cur.level} theo Oxford 3000/5000`,
         why: left.length
-          ? `Mỗi chủ đề có khoảng 30 từ, vào lịch ôn dần 15 từ mỗi ngày. Kho ${cur.level} còn ${left.length} chủ đề chưa thêm.`
+          ? `Mỗi chủ đề có khoảng 30 từ, vào dần trong các lượt ôn, mỗi lượt vài từ. Kho ${cur.level} còn ${left.length} chủ đề chưa thêm.`
           : `Kho từ ${cur.level} đã thêm hết. C1 cần khoảng 6.000–8.000 từ, nên từ giờ học thêm theo danh sách Oxford 3000/5000 (có ghi cấp từng từ)${upper ? " và Academic Word List" : ""}, cộng với từ gặp khi đọc.`,
         steps: left.length
           ? [
@@ -272,7 +273,7 @@ export function buildToday(t: TodayInput): TodayTask[] {
               `Mở danh sách Oxford 3000/5000, lọc cấp ${cur.level}, lấy 10 từ tiếp theo bạn chưa biết (đánh dấu chỗ đã học đến).`,
               upper ? "Thêm 5 từ trong Academic Word List, học theo thứ tự danh sách." : "Thêm 5 từ hoặc cụm từ bạn gặp từ 2 lần trở lên khi đọc, nghe trong tuần.",
               "Tra từng từ trên Cambridge Dictionary: nghĩa, phát âm, câu ví dụ.",
-              "Thêm từng từ vào mục Từ của tôi trên trang Ôn từ vựng, kèm một câu ví dụ của chính bạn: từ sẽ vào lịch ôn cùng từ của khóa, tối đa 15 từ mới mỗi ngày.",
+              "Thêm từng từ vào mục Từ của tôi trên trang Ôn từ vựng, kèm một câu ví dụ của chính bạn: từ sẽ vào dần trong các lượt ôn, mỗi lượt vài từ.",
             ],
         links: left.length
           ? [{ href: `/tu-vung/${cur.slug}`, label: `Kho từ vựng ${cur.level}` }]
@@ -407,10 +408,10 @@ export function buildToday(t: TodayInput): TodayTask[] {
         id: "final",
         minutes: 25,
         title: `Bài kiểm tra cuối khóa ${cur.level} (lộ trình cần từ ${PLAN_FINAL_PASS}%)`,
-        why: st?.finalScore != null ? `Lần trước đạt ${st.finalScore}%, sau tuần học bù. Mỗi lần làm là một bộ đề khác.` : "Đã học hết bài, giờ kiểm tra cả khóa.",
+        why: st?.finalScore != null ? `${bestSoFar(st.finalScore)}. Đã học bù một tuần, giờ làm lại với một bộ đề khác.` : "Đã học hết bài, giờ kiểm tra cả khóa.",
         steps: ["Làm một mạch như đi thi, không mở lại bài giảng.", "Câu nào sai thì đọc giải thích và ghi vào sổ lỗi.", `Chưa đạt ${PLAN_FINAL_PASS}% thì lịch xếp một tuần học bù trước khi làm lại.`],
         links: [{ href: `/hoc/${cur.slug}/${cur.finalSlug}`, label: "Làm bài kiểm tra" }],
-        done: doneToday(cur.slug, cur.finalSlug),
+        done: st?.finalAt != null && todayKey(new Date(st.finalAt)) === today,
         auto: true,
         essential: true,
       });

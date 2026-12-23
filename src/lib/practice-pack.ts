@@ -4,6 +4,7 @@ import { WORD_PICS } from "@/content/word-pics";
 import { flattenLessons } from "./course-utils";
 import { canPractice } from "./learn-path";
 import { buildable, type PackSentence, type PackTip, type PackWord, type PracticePack } from "./practice";
+import { hasPics } from "./review-source";
 
 /*
  * Builds a lesson's practice pack at build time (it reads the sentence meanings, which stay on the server): its
@@ -32,8 +33,8 @@ function tipOf(lesson: Lesson): PackTip | undefined {
   };
 }
 
-function packWord(w: VocabWord, withExample: boolean, pics = false): PackWord {
-  const pic = pics ? WORD_PICS[w.word.toLowerCase()] : undefined;
+function packWord(course: Course, w: VocabWord, withExample: boolean): PackWord {
+  const pic = withExample && hasPics(course) ? WORD_PICS[w.word.toLowerCase()] : undefined;
   const exVi = withExample && w.example ? exampleMeaning(w.example) : undefined;
   return {
     w: w.word,
@@ -43,6 +44,7 @@ function packWord(w: VocabWord, withExample: boolean, pics = false): PackWord {
     ...(exVi ? { exVi } : {}),
     ...(withExample && w.syllables?.length > 1 ? { syl: w.syllables, st: w.stress } : {}),
     ...(pic ? { pic } : {}),
+    ...(course.goal === "phat-am" ? { gb: true } : {}),
   };
 }
 
@@ -141,7 +143,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
     (w) => w.word.toLowerCase(),
   )
     .slice(-EARLIER_MAX)
-    .map((w) => packWord(w, false));
+    .map((w) => packWord(course, w, false));
 
   const speak: PackSentence[] = sources.flatMap((l) => l.steps.flatMap((s) => (s.type === "speaking" ? s.sentences.map((x) => ({ en: x.text, vi: x.meaningVi })) : [])));
   const exercises = lesson.steps.flatMap((s) => (s.type === "exercise" ? s.items : []));
@@ -164,7 +166,6 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
   const names = [...new Set(sentences.map((s) => firstOf(s.en)))].filter((w) => known.has(w));
 
   const tip = lesson.review ? undefined : tipOf(lesson);
-  const pics = course.goal === "lo-trinh" && course.level === "A1";
   const next = flat[i + 1] && !flat[i + 1].lesson.final ? { slug: flat[i + 1].lesson.slug, title: flat[i + 1].lesson.title } : null;
   return {
     course: course.slug,
@@ -175,7 +176,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
     minutes: lesson.minutes,
     review: lesson.review === true,
     british: course.goal === "phat-am",
-    words: own.map((w) => packWord(w, true, pics)),
+    words: own.map((w) => packWord(course, w, true)),
     earlier,
     sentences,
     ...(names.length > 0 ? { names } : {}),

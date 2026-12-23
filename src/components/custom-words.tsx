@@ -95,8 +95,8 @@ export function CustomWords() {
     <section id="tu-cua-toi" aria-labelledby="tu-cua-toi-heading" className="clay mt-12 scroll-mt-24 p-6 sm:p-8">
       <h2 id="tu-cua-toi-heading" className="font-display text-3xl font-extrabold">Thêm từ của bạn</h2>
       <p className="mt-2 text-ink-soft">
-        Từ gặp khi đọc, hay từ trong Oxford 3000/5000, Academic Word List: thêm vào đây để ôn cùng lịch. Từ mới vào buổi ôn tối đa{" "}
-        {NEW_PER_DAY} từ mỗi ngày, tính chung với từ của khóa học.
+        Từ gặp khi đọc, hay từ trong Oxford 3000/5000, Academic Word List: thêm vào đây thì từ vào dần các lượt luyện 3 phút, mỗi lượt vài
+        từ. Ôn bằng thẻ từ thì mỗi ngày tối đa {NEW_PER_DAY} từ mới, tính chung với từ của khóa học.
       </p>
 
       {!ready ? (

@@ -19,11 +19,15 @@ export function flattenLessons(course: Course): LessonRef[] {
   return course.modules.flatMap((m) => m.lessons.map((lesson) => ({ module: m, lesson })));
 }
 
-/** "16 bài học, 4 bài ôn tập" style counts for a course. */
-export function lessonCounts(course: Course): { lessons: number; reviews: number } {
-  const all = course.modules.flatMap((m) => m.lessons);
-  const reviews = all.filter((l) => l.review).length;
-  return { lessons: all.length - reviews, reviews };
+/** Lessons and chapter reviews, all but the test: what a learner's progress is counted over. */
+export const lessonTotal = (course: Course): number => flattenLessons(course).filter(({ lesson }) => !lesson.final).length;
+
+/** What some lessons are, in words: "18 bài học", "4 bài ôn tập", "1 bài kiểm tra". */
+export function lessonParts(lessons: Lesson[]): string[] {
+  const reviews = lessons.filter((l) => l.review).length;
+  const tests = lessons.filter((l) => l.final).length;
+  const parts: [number, string][] = [[lessons.length - reviews - tests, "bài học"], [reviews, "bài ôn tập"], [tests, "bài kiểm tra"]];
+  return parts.flatMap(([n, name]) => (n > 0 ? [`${n} ${name}`] : []));
 }
 
 /** Hours of lesson content (lessons, reviews and test), rounded to the nearest half hour. */

@@ -34,17 +34,24 @@ export interface ExerciseProgress {
   score: number | null;
   /** result of item `i` if it was already checked; keeps a wrong answer from being retried by leaving */
   answered?: boolean | null;
+  /** how each item went the first time, by its id, whatever is redone since: what the review goes by (not in an old draft) */
+  answers?: Record<string, boolean>;
 }
 
 export interface ExerciseResult { score: number; correct: number; total: number }
 
-/** A run of exercise items, one at a time, scored at the end. Used by the exercise step and by reading and dialogue checks. */
+/**
+ * A run of exercise items, one at a time, scored at the end. Used by the exercise step and by reading and dialogue
+ * checks; and by a level test (`test`), whose result is the lesson's own screen: no score here, no second go at the
+ * same questions.
+ */
 export function StepExercise({
   items,
   saved,
   onProgress,
   onComplete,
   flat = false,
+  test = false,
 }: {
   items: Exercise[];
   saved?: ExerciseProgress;
@@ -52,12 +59,14 @@ export function StepExercise({
   onComplete: (r: ExerciseResult) => void;
   /** embedded in another card: no card frame of its own */
   flat?: boolean;
+  test?: boolean;
 }) {
   const [i, setI] = useState(saved?.i ?? 0);
   const [result, setResult] = useState<boolean | null>(saved?.answered ?? null);
   const [correct, setCorrect] = useState(saved?.correct ?? 0);
   const [attempt, setAttempt] = useState(0);
   const [score, setScore] = useState<number | null>(saved?.score ?? null);
+  const [answers, setAnswers] = useState<Record<string, boolean>>(saved?.answers ?? {});
   const nextRef = useRef<HTMLButtonElement>(null);
   const itemRef = useRef<HTMLDivElement>(null);
   const scoreRef = useRef<HTMLDivElement>(null);
@@ -83,20 +92,24 @@ export function StepExercise({
     if (!ok) navigator.vibrate?.(70);
     setResult(ok);
     if (ok) setCorrect((c) => c + 1);
-    onProgress?.({ i, correct: correct + (ok ? 1 : 0), score: null, answered: ok });
+    const known = { ...answers, [item.id]: answers[item.id] ?? ok };
+    setAnswers(known);
+    onProgress?.({ i, correct: correct + (ok ? 1 : 0), score: null, answered: ok, answers: known });
   }
 
   function nextItem() {
     if (last) {
       const s = percentScore(correct, total) ?? 0;
-      if (s >= 70) play("level");
-      setScore(s);
-      onProgress?.({ i, correct, score: s });
+      if (!test) {
+        if (s >= 70) play("level");
+        setScore(s);
+        onProgress?.({ i, correct, score: s, answers });
+      }
       onComplete({ score: s, correct, total });
     } else {
       setI(i + 1);
       setResult(null);
-      onProgress?.({ i: i + 1, correct, score: null });
+      onProgress?.({ i: i + 1, correct, score: null, answers });
     }
   }
 
@@ -106,7 +119,7 @@ export function StepExercise({
     setCorrect(0);
     setScore(null);
     setAttempt((a) => a + 1);
-    onProgress?.({ i: 0, correct: 0, score: null });
+    onProgress?.({ i: 0, correct: 0, score: null, answers });
   }
 
   if (score !== null) {
@@ -114,7 +127,12 @@ export function StepExercise({
       <div ref={scoreRef} tabIndex={-1} className={`card-in text-center ${flat ? "py-4" : "clay p-8"}`}>
         <p className="font-display text-5xl font-extrabold">{score}%</p>
         <p className="mt-2 text-lg">Bạn làm đúng {correct}/{total} câu.</p>
-        <button type="button" className="btn btn-ghost mt-6" onClick={retry}>Làm lại</button>
+        {test ? (
+          // a test answered to its end before its result was recorded at once
+          <button type="button" className="btn btn-primary mt-6" onClick={() => onComplete({ score, correct, total })}>Xem kết quả</button>
+        ) : (
+          <button type="button" className="btn btn-ghost mt-6" onClick={retry}>Làm lại</button>
+        )}
       </div>
     );
   }

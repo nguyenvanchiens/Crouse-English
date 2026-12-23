@@ -1,23 +1,27 @@
 import { describe, expect, it } from "vitest";
 import { getCourses } from "./content";
-import { coursePath, currentCourse, isCovered, nextCourse, practiceTarget, PRACTICE_COVERS } from "./learn-path";
+import { coursePath, isCovered, studyStep } from "./learn-path";
 import {
-  buildSession,
   buildable,
   distractors,
   grade,
+  isRetry,
   isScored,
-  retryOf,
+  itemAudio,
+  itemWords,
+  retriesOf,
   seeded,
   sentenceTiles,
   sessionXp,
+  silent,
   summarize,
-  NEW_PER_SESSION,
+  type Answer,
   type Item,
   type Outcome,
   type PracticePack,
-  type SessionContext,
 } from "./practice";
+import { NEW_PER_SESSION } from "./due";
+import { buildSession, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
 import {
   applyDailyGoal,
@@ -25,10 +29,7 @@ import {
   applyQuestAwards,
   applyReviewWord,
   applyStudyTime,
-  dueWordCount,
   emptyState,
-  NEW_PER_DAY,
-  SESSION_MAX,
   parseState,
   practiceCard,
   vocabKey,
@@ -191,7 +192,7 @@ describe("checking answers", () => {
   });
 
   it("the lesson's exercises, each its own way", () => {
-    const ex = (id: string): Item => ({ id, kind: "exercise", exercise: PACK.exercises.find((x) => x.id === id)! });
+    const ex = (id: string): Item => ({ id, kind: "exercise", exercise: PACK.exercises.find((x) => x.id === id)!, key: `tieng-anh-a1/${id}` });
     expect(grade(ex("e1"), { kind: "choice", index: 1 }).ok).toBe(true);
     expect(grade(ex("e2"), { kind: "text", value: "is" }).ok).toBe(true);
     expect(grade(ex("e3"), { kind: "tiles", words: ["where", "are", "you", "from"] }).ok).toBe(true);
@@ -201,10 +202,37 @@ describe("checking answers", () => {
 
   it("a wrong item comes back with the same right answer", () => {
     const r = pick("recall");
-    const again = retryOf(r, seeded(3));
+    const [again, ...more] = retriesOf(r, { kind: "choice", index: -1 }, seeded(3));
+    expect(more).toEqual([]);
     expect(again.id).not.toBe(r.id);
+    expect(isRetry(again) && !isRetry(r)).toBe(true);
     if (again.kind !== "recall") throw new Error();
     expect(again.options[again.answer]).toBe(r.options[r.answer]);
+  });
+
+  it("a word heard asks for its meaning once it is known a little, and both can be asked without the sound", () => {
+    const w = PACK.words[0];
+    const beside = PACK.words.slice(1, 4);
+    const hear: Item = { id: "hear-1", kind: "hear", word: w, key: key(w.w), options: [w.vi, ...beside.map((x) => x.vi)], answer: 0, old: true };
+    expect(itemAudio(hear)).toBe(w.w);
+    expect(itemWords(hear)).toEqual([key(w.w)]);
+    expect(grade(hear, { kind: "choice", index: 0 })).toMatchObject({ ok: true, answer: w.vi, say: w.w });
+    expect(grade(hear, { kind: "choice", index: 1 }).ok).toBe(false);
+    const [again] = retriesOf(hear, { kind: "choice", index: 1 }, seeded(3));
+    expect(again).toMatchObject({ kind: "hear", key: key(w.w) });
+
+    // the same question, read instead of heard: its options still hold the right answer
+    expect(silent(hear)).toEqual({ ...hear, kind: "meaning" });
+    const listen: Item = { id: "listen-1", kind: "listen", word: w, key: key(w.w), options: [w.w, ...beside.map((x) => x.w)], answer: 0 };
+    expect(silent(listen)).toEqual({ ...listen, kind: "recall" });
+    // an exercise that is nothing without its sound is put aside, the rest stay as they are
+    const ex = (id: string): Item => ({ id, kind: "exercise", exercise: PACK.exercises.find((x) => x.id === id)!, key: `tieng-anh-a1/${id}` });
+    expect(silent(ex("e4"))).toBeNull();
+    for (const x of [ex("e1"), pick("recall"), pick("spell"), pick("pairs")]) expect(silent(x)).toBe(x);
+  });
+
+  it("a sentence not said clearly is not asked again", () => {
+    expect(retriesOf(pick("speak"), { kind: "speech", heard: "" }, seeded(3))).toEqual([]);
   });
 
   it("wrong options never repeat the right one", () => {
@@ -219,6 +247,49 @@ describe("checking answers", () => {
     expect(buildable("Hi!")).toBe(false);
     expect(buildable("I was born in 1998.")).toBe(false);
     expect(buildable("Hello! Are you a new student?")).toBe(false);
+  });
+});
+
+describe("matching pairs", () => {
+  const words = PACK.words.slice(0, 5);
+  const board: Item = { id: "pairs-9", kind: "pairs", pairs: words.map((w) => ({ key: key(w.w), word: w })) };
+  const mixed: Answer = { kind: "pairs", missed: [key("name"), key("country")] };
+
+  it("one slip counts against the word mixed up, not the whole board", () => {
+    const g = grade(board, mixed);
+    expect(g.ok).toBe(false);
+    expect(g.missed?.map((w) => w.w)).toEqual(["name", "country"]);
+    const s = summarize([{ item: board, ok: false, retry: false, missed: [key("name")] }]);
+    expect(s.words).toEqual(words.map((w) => ({ key: key(w.w), ok: w.w !== "name" })));
+    expect(s.firstTry).toBe(0);
+  });
+
+  it("a clean board is right, and nothing on it comes back", () => {
+    const clean: Answer = { kind: "pairs", missed: [] };
+    expect(grade(board, clean)).toMatchObject({ ok: true });
+    expect(retriesOf(board, clean, seeded(1))).toEqual([]);
+  });
+
+  it("each word mixed up is asked once more at the end, among the board's own meanings", () => {
+    const again = retriesOf(board, mixed, seeded(4));
+    expect(again.map((x) => (x.kind === "meaning" ? x.word.w : x.kind))).toEqual(["name", "country"]);
+    expect(new Set(again.map((x) => x.id)).size).toBe(2);
+    for (const x of again) {
+      if (x.kind !== "meaning") throw new Error();
+      expect(isRetry(x)).toBe(true);
+      expect(x.options[x.answer]).toBe(x.word.vi);
+      expect(x.options.length).toBe(4);
+      expect(x.options.every((o) => words.some((w) => w.vi === o))).toBe(true);
+    }
+  });
+
+  it("the second try does not wipe out the first: the word still goes back to the start of the review", () => {
+    const [name] = retriesOf(board, mixed, seeded(4));
+    const s = summarize([
+      { item: board, ok: false, retry: false, missed: [key("name")] },
+      { item: name, ok: true, retry: true },
+    ]);
+    expect(s.words.find((w) => w.key === key("name"))).toEqual({ key: key("name"), ok: false });
   });
 });
 
@@ -315,69 +386,27 @@ describe("the real lessons' packs", async () => {
   });
 });
 
-describe("the path and today's lesson", async () => {
-  const courses = await getCourses();
+describe("the path of lessons", async () => {
+  const courses = (await getCourses()).filter((c) => c.status === "open");
   const a1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
   const first = a1.modules[0].lessons[0];
-  const second = a1.modules[0].lessons[1];
-  const finish = (s: ProgressState, course: string, lesson: string, day = "2026-12-23"): ProgressState =>
-    applyFinishSession(s, { course, lesson, accuracy: 90, correct: 10, bestCombo: 5, words: [], xp: 10 }, at(day));
-
-  it("starts a new learner on A1's first lesson", () => {
-    const t = practiceTarget(courses, emptyState())!;
-    expect(t.course.slug).toBe("tieng-anh-a1");
-    expect(t.lesson.slug).toBe(first.slug);
-  });
+  const finish = (s: ProgressState, lesson: string) =>
+    applyFinishSession(s, { course: a1.slug, lesson, accuracy: 90, correct: 9, bestCombo: 4, words: [], xp: 10 }, at("2026-12-23"));
 
   it("moves on after two sessions, or a lesson finished in full", () => {
-    let s = finish(emptyState(), a1.slug, first.slug);
-    expect(practiceTarget(courses, s)!.lesson.slug).toBe(first.slug);
-    s = finish(s, a1.slug, first.slug);
+    let s = finish(emptyState(), first.slug);
+    expect(isCovered(s, a1, first)).toBe(false);
+    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: first.slug } });
+    s = finish(s, first.slug);
     expect(isCovered(s, a1, first)).toBe(true);
-    expect(practiceTarget(courses, s)!.lesson.slug).toBe(second.slug);
-    expect(PRACTICE_COVERS).toBe(2);
-  });
-
-  it("follows the course worked in last, and the placement test before anything is done", () => {
-    const placed = { ...emptyState(), placement: { level: "A2" as const, startLevel: "B1" as const, score: 50, takenAt: "2026-12-01T00:00:00Z" } };
-    expect(currentCourse(courses, placed)!.level).toBe("B1");
-    // joining a course (here by a session on it) counts over the suggestion
-    const s = finish(placed, "tieng-anh-a2", "not-a-lesson");
-    expect(currentCourse(courses, s)!.level).toBe("A2");
-    const a2 = courses.find((c) => c.slug === "tieng-anh-a2")!;
-    const s2 = finish(placed, a2.slug, a2.modules[0].lessons[0].slug);
-    expect(currentCourse(courses, s2)!.slug).toBe(a2.slug);
-  });
-
-  it("goes on to the next level once a course is covered", () => {
-    let s = emptyState();
-    for (const m of a1.modules) for (const l of m.lessons) if (!l.final) s = finish(finish(s, a1.slug, l.slug), a1.slug, l.slug);
-    const t = practiceTarget(courses, s)!;
-    expect(t.nextLevel).toBe(true);
-    expect(t.course.level).toBe("A2");
-    expect(nextCourse(courses, courses.find((c) => c.goal === "phat-am")!)!.level).toBe("A1");
-  });
-
-  it("counts the words met in a quick practice as due for review on their day, each word once", () => {
-    const words = first.steps.flatMap((st) => (st.type === "vocab" ? st.words : []));
-    const [w1, w2] = words;
-    const s = { ...emptyState(), srs: { [vocabKey(a1.slug, w1.word)]: { box: 1, due: "2026-12-23" }, [vocabKey(a1.slug, w2.word)]: { box: 2, due: "2026-12-25" } } };
-    expect(dueWordCount(courses, s, "2026-12-23")).toBe(1);
-    expect(dueWordCount(courses, s, "2026-12-25")).toBe(2);
-    // the lesson done in full: its words not met yet join, at most NEW_PER_DAY of them
-    const done = { ...s, lessons: { [`${a1.slug}/${first.slug}`]: { done: true, score: 90, completedAt: "2026-12-20T00:00:00Z" } } };
-    const unseen = new Set(words.map((w) => w.word.toLowerCase())).size - 2;
-    expect(dueWordCount(courses, done, "2026-12-23")).toBe(1 + Math.min(unseen, NEW_PER_DAY));
-    // a whole course done: today's review is capped as the review page caps it
-    const all = { ...emptyState(), lessons: Object.fromEntries(a1.modules.flatMap((m) => m.lessons).map((l) => [`${a1.slug}/${l.slug}`, { done: true, score: 90, completedAt: "2026-12-20T00:00:00Z" }])) };
-    expect(dueWordCount(courses, all, "2026-12-23")).toBe(NEW_PER_DAY);
-    const due40 = { ...all, srs: Object.fromEntries(a1.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((st) => (st.type === "vocab" ? st.words : []))).slice(0, 40).map((w) => [vocabKey(a1.slug, w.word), { box: 1, due: "2026-12-22" }])) };
-    expect(dueWordCount(courses, due40, "2026-12-23")).toBe(SESSION_MAX);
+    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: a1.modules[0].lessons[1].slug } });
+    const full: ProgressState = { ...emptyState(), lessons: { [`${a1.slug}/${first.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
+    expect(isCovered(full, a1, first)).toBe(true);
   });
 
   it("draws the course as chapters, today's lesson marked", () => {
-    const s = finish(emptyState(), a1.slug, first.slug);
-    const path = coursePath(a1, s, practiceTarget(courses, s)!.lesson);
+    const s = finish(emptyState(), first.slug);
+    const path = coursePath(a1, s, first);
     expect(path[0].nodes[0].current).toBe(true);
     expect(path[0].nodes[0].practice).toBe(1);
     expect(path.flatMap((c) => c.nodes).filter((n) => n.current).length).toBe(1);
@@ -491,5 +520,12 @@ describe("the day's quests", () => {
       expect(new Set(ids).size).toBe(3);
     }
     expect(new Set(sets.map((s) => s.join())).size).toBeGreaterThan(1);
+  });
+
+  it("asks for twenty words, about as many as a review: ten would be done half way through one", () => {
+    const month = Array.from({ length: 28 }, (_, i) => `2027-02-${String(i + 1).padStart(2, "0")}`);
+    const words = month.flatMap((day) => questsFor(day, { day, sessions: 1, correct: 0, perfect: 0, combo: 0, words: 10 }, 0, 10)).filter((q) => q.id === "words");
+    expect(words.length).toBeGreaterThan(0);
+    for (const q of words) expect(q).toMatchObject({ title: "Nhớ 20 từ khi luyện hoặc ôn", target: 20, progress: 10 });
   });
 });

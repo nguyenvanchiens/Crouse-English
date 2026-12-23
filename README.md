@@ -27,10 +27,17 @@ Còn để trống thì link chia sẻ lên Facebook, Zalo không có ảnh, và
 | `src/content/courses/` | Mỗi file một khóa: thông tin khóa, chương, bài viết trực tiếp và đề cuối khóa `finalTest` |
 | `src/content/lessons/<cấp>/` | Mỗi file một bài học |
 | `src/content/review.ts` | Sinh bài ôn tập chương và bài kiểm tra cuối khóa |
-| `src/content/placement.ts` | 40 câu kiểm tra trình độ (A1 → C1) |
+| `src/content/placement.ts` | Ngân hàng câu hỏi kiểm tra trình độ (A1 → C1). Mỗi lần làm rút tối đa 40 câu và dừng khi đã chắc cấp (`src/lib/placement.ts`) |
 | `src/content/wordbanks/` | Kho từ vựng thêm theo chủ đề cho từng cấp (khoảng 450 từ mỗi cấp, IPA và cấp CEFR đối chiếu Cambridge Dictionary) |
 | `src/content/self-study.ts` | Kế hoạch tự học ngoài khóa và tài liệu miễn phí cho từng cấp |
-| `src/lib/` | Chấm điểm, tiến độ, lịch ôn từ vựng, giọng nói |
+| `src/lib/` | Chấm điểm, tiến độ, lịch ôn, giọng nói |
+| `src/lib/due.ts` | Luật ôn tập: từ và câu sai nào đến hạn, khi nào ôn trước bài mới, một lượt hỏi bao nhiêu |
+| `src/lib/practice-build.ts` | Ghép một lượt luyện 3 phút, của một bài hoặc của cả sổ ôn |
+| `src/lib/learn-path.ts` | Bước học tiếp theo: bài mới, bài kiểm tra cuối cấp, chương cần học lại, lên cấp |
+| `src/lib/step-text.ts` | Câu chữ của các bước đó, dùng chung cho mọi trang và mọi nút |
+| `src/app/du-lieu/on-tap/` | Từ và bài tập của từng khóa, xuất thành file JSON lúc build để lượt ôn tải về |
+| `tools/learner-sim/` | Người học giả lập, học nhiều tháng bằng chính mã của trang. Chạy lại khi sửa luật ôn: `npx vite-node --config vitest.config.ts tools/learner-sim/run.ts` |
+| `tools/browser-check/` | Kiểm tra bản vừa build bằng trình duyệt thật: thẻ chính của 21 người học ở nhiều cỡ màn hình, một lượt luyện, một bài kiểm tra, cập nhật từ bản đang chạy, mất mạng, nông trại. Cách dùng ở đầu file `make.mjs` |
 | `src/components/lesson/` | Giao diện từng bước của bài học |
 
 ## Viết nội dung

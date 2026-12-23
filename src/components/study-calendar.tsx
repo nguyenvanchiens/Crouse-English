@@ -74,7 +74,7 @@ export function StudyCalendar({ input }: { input: PlanInput }) {
   const sprints = new Map(days.map((d) => [d.date, sprintOn(days, d.date, data)]));
   const minutes = (d: ScheduleDay) =>
     buildToday({
-      date: parseKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dueWords: 0, dayStage: d.stage,
+      date: parseKey(d.date), picks: { main: d.main }, ticked: [], input, stage, state, data, dayStage: d.stage,
       recap: { date: d.date, done: false }, spaced: spacedDays(d.date, taught.filter((x) => x < d.date)), sprint: sprints.get(d.date),
     }).reduce((n, t) => n + t.minutes, 0);
 

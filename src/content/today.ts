@@ -12,7 +12,7 @@ export const LESSON_HOW: string[] = [
   "Từ vựng: bấm nghe từng từ, đọc to theo 2 lần, nhìn dấu trọng âm. Từ nào khó thì đặt một câu với nó.",
   "Hội thoại: nghe cả bài một lần không nhìn chữ, nghe lại có chữ, rồi đóng vai đọc to một vai. Trả lời các câu hỏi.",
   "Đọc hiểu: đọc một lượt không tra từ, đoán ý chính, rồi trả lời câu hỏi. Câu nào dài và khó, tách theo 4 bước (động từ chính, chủ ngữ, dạng động từ, từ nối).",
-  "Bài tập: làm hết 10 câu. Câu sai thì đọc kỹ giải thích và ghi lỗi đó vào sổ lỗi, kèm câu đúng.",
+  "Bài tập: làm hết 14 câu. Câu sai thì đọc kỹ giải thích và ghi lỗi đó vào sổ lỗi, kèm câu đúng.",
   "Luyện nói: nói to từng câu, ghi âm phần nói tự do bằng điện thoại và nghe lại một lần.",
   "Thực hành: viết bài theo đề, xem bài mẫu, tự chấm theo các tiêu chí. Muốn chắc hơn thì nhờ AI sửa bài và giải thích lỗi.",
 ];

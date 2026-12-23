@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fill, lesson, listen, mc, reorder } from "./builders";
-import { buildFinalTest, buildReviewLesson, chapter, withFinalTest } from "./review";
+import { buildFinalTest, buildReviewLesson, chapter, finalBank, withFinalTest } from "./review";
 import type { Exercise, Lesson } from "./types";
 
 const make = (n: number): Lesson =>
@@ -73,6 +73,14 @@ describe("buildFinalTest", () => {
     expect(reused.length).toBeLessThan(items.length / 2);
     expect(items.every((e) => e.id.endsWith("-f"))).toBe(true);
     expect(new Set(items.map((e) => e.id)).size).toBe(20);
+  });
+});
+
+describe("finalBank", () => {
+  it("puts each chapter's questions together, its five first ones then its extra ones: a chapter is judged on its own", () => {
+    const items = (chapter: string, n: number) => Array.from({ length: n }, (_, i) => fill(`${chapter}${i}`, "a ___ b", ["x"]));
+    const bank = finalBank([...items("a", 5), ...items("b", 5)], [items("a-more", 2), items("b-more", 2)]);
+    expect(bank.map((e) => e.id[0]).join("")).toBe("aaaaaaabbbbbbb");
   });
 });
 

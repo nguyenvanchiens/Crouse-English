@@ -62,7 +62,7 @@ export function LevelStart({ options }: { options: LevelOption[] }) {
       <p className="mt-4 text-[0.9375rem]">
         Không chắc?{" "}
         <Link href="/kiem-tra-trinh-do" className="font-semibold underline underline-offset-4">
-          Làm bài kiểm tra trình độ (20 phút)
+          Làm bài kiểm tra trình độ (5–20 phút)
         </Link>
       </p>
     </div>

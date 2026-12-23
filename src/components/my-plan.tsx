@@ -23,7 +23,7 @@ import { formatHours } from "@/lib/course-utils";
 import { formatDateVi } from "@/lib/format";
 import { plan, usePlan } from "@/lib/my-plan";
 import { MAX_WEEK_HOURS, speakingTotal, weekKey, type ExamRecord, type ExamVerdict } from "@/lib/my-plan-core";
-import { PLAN_FINAL_PASS, grammarDoneOf, planStage, weekTarget, type PlanGrammar, type PlanInput, type PlanLesson, type PlanLevel } from "@/lib/plan-stage";
+import { PLAN_FINAL_PASS, bestSoFar, grammarDoneOf, planStage, weekTarget, type PlanGrammar, type PlanInput, type PlanLesson, type PlanLevel } from "@/lib/plan-stage";
 import { lessonKey } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { ProgressBar } from "@/components/ui/progress-bar";
@@ -94,7 +94,10 @@ export function MyPlan({ input }: { input: PlanInput }) {
           ? {
               what: `Làm bài kiểm tra cuối khóa ${cur.level} (cần từ ${PLAN_FINAL_PASS}%)`,
               href: `/hoc/${cur.slug}/${cur.finalSlug}`,
-              why: curStatus.finalScore != null ? `Lần trước đạt ${curStatus.finalScore}%. Ôn các bài dưới 80% rồi làm lại.` : "Đã học hết bài, giờ kiểm tra cả khóa.",
+              why:
+                curStatus.finalScore != null
+                  ? `${bestSoFar(curStatus.finalScore)}. Ôn các bài dưới 80% rồi làm lại.`
+                  : "Đã học hết bài, giờ kiểm tra cả khóa.",
             }
           : {
               what: `Làm đề mẫu chính thức ${OFFICIAL_CHECKS[cur.level].exam} và nhập điểm`,
@@ -122,7 +125,7 @@ export function MyPlan({ input }: { input: PlanInput }) {
           </p>
           {state.placement && (
             <p className="mt-2 text-ink-soft">
-              Kết quả kiểm tra trình độ gần nhất ({formatDateVi(state.placement.takenAt)}): gợi ý học từ cấp {state.placement.startLevel}, đúng {state.placement.score}%.
+              Kết quả kiểm tra trình độ gần nhất ({formatDateVi(state.placement.takenAt)}): gợi ý học từ cấp {state.placement.startLevel}.
             </p>
           )}
           <p className="mt-3 text-lg">
@@ -371,10 +374,10 @@ export function MyPlan({ input }: { input: PlanInput }) {
                 <h3 className="font-display text-xl font-bold">Điều kiện để qua chặng</h3>
                 <ul className="mt-3 grid gap-2">
                   <Condition ok={s.done === s.toStudy}>
-                    Học hết các bài theo thứ tự ({s.done}/{s.toStudy})
+                    Học đầy đủ các bài theo thứ tự ({s.done}/{s.toStudy})
                   </Condition>
                   <Condition ok={s.finalPassed}>
-                    Đạt từ {PLAN_FINAL_PASS}% bài kiểm tra cuối khóa{s.finalScore != null ? ` (lần gần nhất: ${s.finalScore}%)` : ""}
+                    Đạt từ {PLAN_FINAL_PASS}% bài kiểm tra cuối khóa{s.finalScore != null ? ` (điểm tốt nhất: ${s.finalScore}%)` : ""}
                     {l.finalSlug && s.nextLesson === undefined && !s.finalPassed && (
                       <>
                         {" "}

@@ -256,7 +256,7 @@ function Bubble({ children, lang }: { children: ReactNode; lang?: string }) {
 }
 
 export function WordChoiceView({ item, answer, graded, onAnswer, tts }: ItemViewProps) {
-  if (item.kind !== "meaning" && item.kind !== "recall" && item.kind !== "listen") return null;
+  if (item.kind !== "meaning" && item.kind !== "recall" && item.kind !== "listen" && item.kind !== "hear") return null;
   const value = answer?.kind === "choice" ? answer.index : null;
   const w = item.word;
   const pick = (i: number) => onAnswer({ kind: "choice", index: i });
@@ -284,22 +284,25 @@ export function WordChoiceView({ item, answer, graded, onAnswer, tts }: ItemView
           <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={pick} speakText={(o) => o} grid lang="en" />
         </>
       )}
-      {item.kind === "listen" && (
+      {(item.kind === "listen" || item.kind === "hear") && (
         <>
-          <ItemTitle>Nghe rồi chọn từ bạn nghe thấy</ItemTitle>
+          <ItemTitle>{item.kind === "hear" ? "Nghe rồi chọn nghĩa của từ" : "Nghe rồi chọn từ bạn nghe thấy"}</ItemTitle>
           <div className="flex items-center justify-center gap-4 py-2 short:justify-start short:py-0">
             <Speaker text={w.w} label="Nghe lại" big />
             <Speaker text={w.w} label="Nghe chậm" slow />
           </div>
-          {!tts && <p className="text-center text-ink-soft">Máy chưa đọc to được: từ cần chọn là <strong lang="en">{w.w}</strong>.</p>}
-          <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={pick} grid lang="en" />
+          {!tts && <p className="text-center text-ink-soft">Máy chưa đọc to được: từ cần nghe là <strong lang="en">{w.w}</strong>.</p>}
+          <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={pick} grid lang={item.kind === "listen" ? "en" : undefined} />
         </>
       )}
     </div>
   );
 }
 
-/** Words and meanings to match: a right pair turns green and stays, a wrong one shakes. */
+/**
+ * Words and meanings to match: a right pair turns green and stays, a wrong one shakes. The side tapped first is
+ * the question, so its word is the one mixed up, and the only one that counts as wrong.
+ */
 export function PairsView({ item, graded, onAnswer }: ItemViewProps) {
   const pairs = item.kind === "pairs" ? item.pairs : [];
   const [left] = useState(() => shuffleOrder(pairs.length));
@@ -308,13 +311,13 @@ export function PairsView({ item, graded, onAnswer }: ItemViewProps) {
   const [pickR, setPickR] = useState<number | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
   const [miss, setMiss] = useState<[number, number] | null>(null);
-  const mistakes = useRef(0);
+  const missed = useRef(new Set<string>());
   const report = useRef(onAnswer);
   useEffect(() => {
     report.current = onAnswer;
   });
 
-  const tryPair = (l: number | null, r: number | null) => {
+  const tryPair = (l: number | null, r: number | null, askedFirst: number | null) => {
     if (l === null || r === null) return;
     setPickL(null);
     setPickR(null);
@@ -322,24 +325,24 @@ export function PairsView({ item, graded, onAnswer }: ItemViewProps) {
       play("pop");
       const next = [...matched, l];
       setMatched(next);
-      if (next.length === pairs.length) setTimeout(() => report.current({ kind: "pairs", mistakes: mistakes.current }), 300);
+      if (next.length === pairs.length) setTimeout(() => report.current({ kind: "pairs", missed: [...missed.current] }), 300);
     } else {
       play("wrong");
-      mistakes.current += 1;
+      if (askedFirst !== null) missed.current.add(pairs[askedFirst].key);
       setMiss([l, r]);
       setTimeout(() => setMiss(null), 450);
     }
   };
   const tapL = (i: number) => {
     if (matched.includes(i)) return;
-    speak(pairs[i].en);
+    speak(pairs[i].word.w, { accent: pairs[i].word.gb ? "GB" : "US" });
     setPickL(i);
-    tryPair(i, pickR);
+    tryPair(i, pickR, pickR);
   };
   const tapR = (i: number) => {
     if (matched.includes(i)) return;
     setPickR(i);
-    tryPair(pickL, i);
+    tryPair(pickL, i, pickL);
   };
   const taps = useRef({ tapL, tapR });
   useEffect(() => {
@@ -377,7 +380,7 @@ export function PairsView({ item, graded, onAnswer }: ItemViewProps) {
             <li key={i}>
               <button type="button" lang="en" disabled={matched.includes(i) || graded !== null} aria-pressed={pickL === i} onClick={() => tapL(i)} className={`${cell} ${tone("l", i)}`}>
                 <kbd aria-hidden className="hidden size-6 shrink-0 place-items-center rounded-md border-2 border-current font-sans text-xs opacity-50 sm:grid">{k + 1}</kbd>
-                {pairs[i].en}
+                {pairs[i].word.w}
               </button>
             </li>
           ))}
@@ -387,7 +390,7 @@ export function PairsView({ item, graded, onAnswer }: ItemViewProps) {
             <li key={i}>
               <button type="button" disabled={matched.includes(i) || graded !== null} aria-pressed={pickR === i} onClick={() => tapR(i)} className={`${cell} ${tone("r", i)}`}>
                 <kbd aria-hidden className="hidden size-6 shrink-0 place-items-center rounded-md border-2 border-current font-sans text-xs opacity-50 sm:grid">{(k + pairs.length + 1) % 10}</kbd>
-                {pairs[i].vi}
+                {pairs[i].word.vi}
               </button>
             </li>
           ))}
@@ -749,6 +752,7 @@ export function ItemView(props: ItemViewProps) {
     case "meaning":
     case "recall":
     case "listen":
+    case "hear":
       return <WordChoiceView {...props} />;
     case "pairs":
       return <PairsView {...props} />;

@@ -11,7 +11,7 @@ import { WEEKDAY_VI } from "@/content/today";
 import { useAuth } from "@/lib/auth";
 import { plan, usePlan } from "@/lib/my-plan";
 import { planStage, type PlanInput } from "@/lib/plan-stage";
-import { displayStreak, isDue, todayKey } from "@/lib/progress-core";
+import { displayStreak, todayKey } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { spacedDays, studyDays, taughtDays } from "@/lib/review-day";
 import { buildSchedule, dayOf } from "@/lib/schedule";
@@ -164,7 +164,6 @@ export function TodayPlan({ input }: { input: PlanInput }) {
     stage,
     state,
     data,
-    dueWords: Object.values(state.srs).filter((c) => isDue(c, view)).length,
     // today starts by reviewing the last day studied; a preview day by reviewing the day before it
     recap: live
       ? (() => {
@@ -190,9 +189,9 @@ export function TodayPlan({ input }: { input: PlanInput }) {
   const tomorrowSprint = sprintOn(schedule, tomorrow, data);
   const cur = stage.current >= 0 ? levels[stage.current] : null;
   const where = !stage.baseDone
-    ? `Chặng nền: đã học ${stage.grammarDone}/${grammar.length} bài ngữ pháp A1 và ${stage.ipaDone}/${ipa.length} bài phát âm; đã hiểu ${stage.drillsDone}/${ALL_DRILLS.length} câu luyện tách câu.`
+    ? `Chặng nền: học đầy đủ ${stage.grammarDone}/${grammar.length} bài ngữ pháp A1 và ${stage.ipaDone}/${ipa.length} bài phát âm; đã hiểu ${stage.drillsDone}/${ALL_DRILLS.length} câu luyện tách câu.`
     : cur
-      ? `Chặng ${stage.current + 1}: ${cur.title}, đã học ${stage.statuses[stage.current].done}/${stage.statuses[stage.current].toStudy} bài.`
+      ? `Chặng ${stage.current + 1}: ${cur.title}, học đầy đủ ${stage.statuses[stage.current].done}/${stage.statuses[stage.current].toStudy} bài.`
       : "Bạn đã đi hết lộ trình.";
   const waitingDays = daysBetween(today, PLAN_START);
 

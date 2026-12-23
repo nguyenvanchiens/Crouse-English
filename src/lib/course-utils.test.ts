@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
-import { filterCourses, flattenLessons, isGoal, isLevel, lessonCounts, suggestCourseSlug } from "./course-utils";
+import { filterCourses, flattenLessons, isGoal, isLevel, lessonParts, lessonTotal, suggestCourseSlug } from "./course-utils";
+import { courseStanding } from "./learn-path";
+import { emptyState } from "./progress-core";
 
 describe("filterCourses", () => {
   it("filters by goal and level, and returns all without a filter", () => {
@@ -37,12 +39,18 @@ describe("suggestCourseSlug", () => {
   });
 });
 
-describe("lessonCounts", () => {
-  it("separates regular lessons from chapter reviews", () => {
-    const c = COURSES[0];
-    const all = c.modules.flatMap((m) => m.lessons);
-    const { lessons, reviews } = lessonCounts(c);
-    expect(lessons + reviews).toBe(all.length);
-    expect(reviews).toBe(all.filter((l) => l.review).length);
+describe("lessonParts", () => {
+  const a1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
+  const all = a1.modules.flatMap((m) => m.lessons);
+
+  it("tells lessons, chapter reviews and the level test apart, and leaves out what there is none of", () => {
+    expect(lessonParts(all)).toEqual(["18 bài học", "4 bài ôn tập", "1 bài kiểm tra"]);
+    expect(lessonParts(a1.modules[0].lessons)).toEqual(["5 bài học", "1 bài ôn tập"]);
+    expect(lessonParts(a1.modules.at(-1)!.lessons)).toEqual(["1 bài kiểm tra"]);
+  });
+
+  it("comes to one number of lessons before and after a learner starts", () => {
+    expect(lessonTotal(a1)).toBe(22);
+    for (const c of COURSES) expect(lessonTotal(c)).toBe(courseStanding(c, emptyState()).total);
   });
 });

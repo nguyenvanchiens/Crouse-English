@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Clock, Flame, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import type { Course } from "@/content/types";
 import { Mascot } from "@/components/ui/mascot";
-import { lessonHref, practiceHref, PRACTICE_COVERS } from "@/lib/learn-path";
+import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
+import { lessonHref, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { resultPose } from "@/lib/mascot";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
-import { displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, type ProgressState } from "@/lib/progress-core";
+import { displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
+import { passLine, practiceLine, stepText, testName, wordCount } from "@/lib/step-text";
 import { tomorrowOf } from "@/lib/tomorrow";
+import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
 import { Reminder } from "./reminder";
@@ -57,14 +61,42 @@ function Stat({ label, tone, icon, children }: { label: string; tone: string; ic
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
+/** What was practised, and what it is made of. */
+interface DoneProps {
+  /** the lesson; null after a review */
+  pack: PracticePack | null;
+  info: DoneInfo;
+  book: WordBook;
+  /** words still never asked */
+  waiting: Waiting;
+  /** some old words did not load */
+  missing: boolean;
+  /** the next step, reviews aside */
+  study: StudyStep | null;
+}
+
+/** Where the lesson stands after the session: what it still needs, or that it is now behind the learner. */
+function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
+  const key = lessonKey(pack.course, pack.lesson);
+  const behind = (s: ProgressState) => s.lessons[key]?.done === true || s.practiced[key]?.covered === true;
+  if (behind(info.before)) return null;
+  if (behind(info.after)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold text-card">Đã qua bài này!</p>;
+  const keys = pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w));
+  const met = keys.filter((k) => info.after.srs[k] !== undefined).length;
+  return <p className="mt-2 font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
+}
+
+/** Words listed on the result screen, at most: a review asks more than fit. */
+const WORDS_SHOWN = 15;
+
+function ResultStep({ pack, info, book }: DoneProps) {
   const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
   const points = useCountUp(gained);
   const accuracy = useCountUp(info.summary.accuracy);
   const perfect = info.summary.scored > 0 && info.summary.firstTry === info.summary.scored;
-  const words = info.summary.words
-    .map((w) => ({ ...w, word: [...pack.words, ...pack.earlier].find((x) => `${pack.course}/${x.w.toLowerCase()}` === w.key)?.w }))
-    .filter((w) => w.word);
+  // the forgotten ones first
+  const words = info.summary.words.map((w) => ({ ...w, word: book.get(w.key)?.w })).sort((a, b) => Number(a.ok) - Number(b.ok));
+  const wrong = info.summary.exercises.filter((x) => !x.ok).length;
   return (
     <div className="mx-auto w-full max-w-md text-center">
       <Confetti />
@@ -78,7 +110,8 @@ function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
         )}
       </div>
       <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight short:mt-3 short:text-3xl">{perfect ? "Không sai câu nào!" : "Hoàn thành!"}</h1>
-      <p className="mt-1 text-lg text-ink-soft">{pack.title}</p>
+      <p className="mt-1 text-lg text-ink-soft">{pack?.title ?? "Ôn bài cũ"}</p>
+      {pack && <LessonLine pack={pack} info={info} />}
       <dl className="mt-6 grid grid-cols-3 gap-3 short:mt-4">
         <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-5 fill-sun text-ink" aria-hidden />}>+{points}</Stat>
         <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-5 text-leaf" aria-hidden />}>{accuracy}%</Stat>
@@ -86,18 +119,20 @@ function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
       </dl>
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
-          <p className="text-sm font-semibold text-ink-soft">Từ vừa luyện</p>
+          <p className="text-sm font-semibold text-ink-soft">{pack ? "Từ vừa luyện" : `Nhớ ${words.filter((w) => w.ok).length}/${words.length} từ`}</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-2">
-            {words.map((w) => (
+            {words.slice(0, WORDS_SHOWN).map((w) => (
               <li key={w.key} lang="en" className={`flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold ${w.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft"}`}>
                 {w.ok ? <Check className="size-4 text-leaf" strokeWidth={3} aria-label="nhớ" /> : <RotateCcw className="size-4 text-tangerine-deep" aria-label="ôn lại" />}
                 {w.word}
               </li>
             ))}
+            {words.length > WORDS_SHOWN && <li className="px-1 py-1 font-semibold text-ink-soft">và {words.length - WORDS_SHOWN} từ nữa</li>}
           </ul>
           {words.some((w) => !w.ok) && <p className="mt-2 text-sm text-ink-soft">Từ có dấu ↺ sẽ được hỏi lại vào ngày mai.</p>}
         </div>
       )}
+      {wrong > 0 && <p className="mt-2 text-sm text-ink-soft">{wrong} câu làm sai sẽ được hỏi lại trong vài ngày tới.</p>}
     </div>
   );
 }
@@ -105,9 +140,9 @@ function ResultStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
 const WEEKDAY = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
 /** What waits tomorrow, by name: a reason to come back that is about the words, not only the number of days. */
-function TomorrowCard({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
-  const { again, fresh } = tomorrowOf(pack, info.after.srs, todayKey());
-  if (again.length === 0 && fresh.length === 0) return null;
+function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) {
+  const next = tomorrowOf({ state: info.after, book, study, pack, today: todayKey(), waiting, missing });
+  if (!next) return null;
   const list = (words: string[]) => (
     <strong lang="en" className="font-bold">{words.join(", ")}</strong>
   );
@@ -116,14 +151,37 @@ function TomorrowCard({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
       <Mascot pose="book" className="h-24 shrink-0 short:h-16" />
       <div className="min-w-0">
         <p className="font-display text-lg font-extrabold leading-tight">Mai có gì?</p>
-        {again.length > 0 && <p className="mt-1">Xem bạn còn nhớ {list(again)} không.</p>}
-        {fresh.length > 0 && <p className="mt-1">Học thêm từ mới: {list(fresh)}.</p>}
+        {next.kind === "test" && study?.kind === "test" && (
+          <p className="mt-1">
+            {testName(study.course)}. {passLine(study.course, study.opens)}.
+          </p>
+        )}
+        {next.again.length > 0 && (
+          <p className="mt-1">
+            Xem bạn còn nhớ {list(next.again)} không{next.kind === "review" && next.more > 0 ? `, cùng ${wordCount(next.more)} khác` : ""}.
+          </p>
+        )}
+        {next.mistakes > 0 && <p className="mt-1">Làm lại {next.mistakes} câu bạn từng làm sai.</p>}
+        {next.fresh.length > 0 ? (
+          <p className="mt-1">
+            Học thêm từ mới: {list(next.fresh)}
+            {next.added > 0 && ` và ${next.added} từ bạn đã thêm`}.
+          </p>
+        ) : (
+          next.added > 0 && <p className="mt-1">Học {next.added} từ bạn đã thêm.</p>
+        )}
+        {next.next && (
+          <p className="mt-1">
+            Bài tiếp: <strong className="font-bold">{next.next}</strong>.
+          </p>
+        )}
       </div>
     </div>
   );
 }
 
-function StreakStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
+function StreakStep(props: DoneProps) {
+  const { info } = props;
   const today = todayKey();
   const streak = displayStreak(info.after.streak, today, info.after.rewards.freezes);
   const shown = useCountUp(streak, 700);
@@ -157,7 +215,7 @@ function StreakStep({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
           );
         })}
       </ol>
-      <TomorrowCard pack={pack} info={info} />
+      <TomorrowCard {...props} />
     </div>
   );
 }
@@ -220,12 +278,99 @@ function GoalStep({ value, onChange }: { value: number; onChange: (n: number) =>
 
 type Step = "result" | "streak" | "quests" | "goal";
 
+const LINK = "min-h-11 py-2.5 font-semibold underline underline-offset-4";
+const MAIN = "btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto";
+
+/** A step as a link's text: the next lesson by its title, the rest by what it does. */
+const stepLink = (s: StudyStep): string => (s.kind === "lesson" ? `Bài tiếp: ${s.lesson.title}` : s.kind === "chapter" ? `Ôn tiếp: ${stepText(s).title}` : stepText(s).action);
+
+/** The ways on from a lesson's session: home, which shows what comes first; the lesson once more, and what follows it. */
+function AfterLesson({ pack, study, onAgain }: { pack: PracticePack; study: StudyStep | null; onAgain: () => void }) {
+  const same = study?.kind === "lesson" && study.course.slug === pack.course && study.lesson.slug === pack.lesson;
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
+        <button type="button" onClick={onAgain} className={LINK}>
+          Luyện thêm một lượt
+        </button>
+        {study && study.kind !== "done" && !same ? (
+          <Link href={stepHref(study)} className={LINK}>
+            {stepLink(study)}
+          </Link>
+        ) : (
+          !pack.review && (
+            <Link href={lessonHref(pack.course, pack.lesson)} className={LINK}>
+              Học bài đầy đủ
+            </Link>
+          )
+        )}
+      </div>
+      <Link href="/" className={MAIN}>
+        Về trang học
+      </Link>
+    </>
+  );
+}
+
+/**
+ * The ways on from a review: the lesson it was put before, or a second review while many words are left (see
+ * needsReview). When some of them did not load only home can tell, which counts them without their files.
+ */
+function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps & { onAgain: () => void }) {
+  const today = todayKey();
+  const words = dueWords(info.after.srs, today, (k) => book.get(k) !== undefined).length;
+  const taught = waiting.taught.length;
+  const left = waitingFor({ words, mistakes: dueMistakes(info.after.mistakes, today).length, taught, added: waiting.added.length });
+  const another = !missing && needsReview(left, info.after.reviews.run);
+  const on = !missing && study && study.kind !== "done" ? study : null;
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
+        {(another || on) && (
+          <Link href="/" className={LINK}>
+            Về trang học
+          </Link>
+        )}
+        {another && on ? (
+          <Link href={stepHref(on)} className={LINK}>
+            {on.kind === "lesson" ? "Học bài tiếp luôn" : stepLink(on)}
+          </Link>
+        ) : (
+          (left > 0 || !on) && (
+            <button type="button" onClick={onAgain} className={LINK}>
+              Ôn thêm một lượt
+            </button>
+          )
+        )}
+      </div>
+      {another ? (
+        <div className="flex flex-col gap-2 text-center sm:flex-row sm:items-center sm:gap-4 short:flex-row short:items-center short:gap-4">
+          <p className="font-semibold short:text-sm">Còn {wordCount(words + taught)} đang chờ ôn</p>
+          <button type="button" onClick={onAgain} className={MAIN}>
+            Ôn thêm một lượt
+          </button>
+        </div>
+      ) : on ? (
+        <Link href={stepHref(on)} className={MAIN}>
+          {stepLink(on)}
+        </Link>
+      ) : (
+        <Link href="/" className={MAIN}>
+          Về trang học
+        </Link>
+      )}
+    </>
+  );
+}
+
 /**
  * After a session, one screen at a time: the result (points, accuracy, time, the words), the streak when it
  * grew today, the day's quests, and once ever the daily goal with a reminder. Each with its button in the
  * same place as the session's, under the thumb.
  */
-export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info: DoneInfo; onAgain: () => void }) {
+export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "study"> & { courses: Course[]; onAgain: () => void }) {
+  const { pack, info } = shown;
+  const props: DoneProps = { ...shown, study: studyStep(courses, info.after) };
   const today = todayKey();
   const streakGrew = info.after.streak.lastDay === today && info.before.streak.lastDay !== today;
   // the quests come last: they show the goal just picked, and their screen has the way out
@@ -239,8 +384,6 @@ export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info:
     headingRef.current?.focus({ preventScroll: true });
   }, [at]);
 
-  const times = info.after.practiced[lessonKey(pack.course, pack.lesson)]?.n ?? 1;
-  const covered = times >= PRACTICE_COVERS || info.after.lessons[lessonKey(pack.course, pack.lesson)]?.done;
   const next = () => {
     if (step === "goal") progress.setDailyGoal(goal);
     setAt((a) => Math.min(a + 1, steps.length - 1));
@@ -250,8 +393,8 @@ export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info:
     <div className="flex h-dvh flex-col bg-sky">
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
-          {step === "result" && <ResultStep pack={pack} info={info} />}
-          {step === "streak" && <StreakStep pack={pack} info={info} />}
+          {step === "result" && <ResultStep {...props} />}
+          {step === "streak" && <StreakStep {...props} />}
           {step === "quests" && <QuestStep info={info} />}
           {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
         </div>
@@ -259,27 +402,11 @@ export function SessionDone({ pack, info, onAgain }: { pack: PracticePack; info:
       <footer className="shrink-0 border-t-2 border-ink/15 bg-card pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 short:pb-2 short:pt-2">
         <div className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
           {last ? (
-            <>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
-                <button type="button" onClick={onAgain} className="min-h-11 font-semibold underline underline-offset-4">
-                  Luyện thêm một lượt
-                </button>
-                {covered && pack.next ? (
-                  <Link href={practiceHref(pack.course, pack.next.slug)} className="min-h-11 py-2.5 font-semibold underline underline-offset-4">
-                    Bài tiếp: {pack.next.title}
-                  </Link>
-                ) : (
-                  !pack.review && (
-                    <Link href={lessonHref(pack.course, pack.lesson)} className="min-h-11 py-2.5 font-semibold underline underline-offset-4">
-                      Học bài đầy đủ
-                    </Link>
-                  )
-                )}
-              </div>
-              <Link href="/" className="btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto">
-                Về trang học
-              </Link>
-            </>
+            pack ? (
+              <AfterLesson pack={pack} study={props.study} onAgain={onAgain} />
+            ) : (
+              <AfterReview {...props} onAgain={onAgain} />
+            )
           ) : (
             <button type="button" onClick={next} className="btn btn-primary min-h-14 w-full text-lg sm:ml-auto sm:w-auto sm:min-w-56 short:ml-auto short:min-h-12 short:w-auto">
               {step === "goal" ? "Đặt mục tiêu" : "Tiếp tục"}

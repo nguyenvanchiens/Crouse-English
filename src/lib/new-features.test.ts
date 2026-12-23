@@ -37,7 +37,8 @@ describe("vocabulary spaced repetition", () => {
     let s = emptyState();
     for (let i = 0; i < SRS_INTERVALS.length + 3; i++) s = applyReviewWord(s, key, true, now);
     expect(s.srs[key].box).toBe(SRS_INTERVALS.length);
-    expect(s.srs[key].due).toBe("2026-10-26");
+    // four months (30 days until 2026-12-23): a word known for a month makes room for those being learned
+    expect(s.srs[key].due).toBe("2027-01-24");
   });
   it("treats unseen cards as due and seen ones by date", () => {
     expect(isDue(undefined, "2026-09-26")).toBe(true);

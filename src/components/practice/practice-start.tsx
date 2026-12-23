@@ -4,15 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { Course } from "@/content/types";
-import { practiceHref, practiceTarget } from "@/lib/learn-path";
+import { nextStep, practiceStart } from "@/lib/learn-path";
 import { useProgress } from "@/lib/progress";
+import { todayKey } from "@/lib/progress-core";
 
-/** Sends the learner on to today's lesson's practice, once their progress is read. */
+/** Sends the learner on to what comes first, a review or a lesson's practice, once their progress is read. */
 export function PracticeStart({ courses }: { courses: Course[] }) {
   const { state, ready } = useProgress();
   const router = useRouter();
-  const target = ready ? practiceTarget(courses, state) : null;
-  const href = target ? practiceHref(target.course.slug, target.lesson.slug) : null;
+  const next = ready ? nextStep(courses, state, todayKey()) : null;
+  const href = next && practiceStart(next, navigator.onLine);
   useEffect(() => {
     if (href) router.replace(href);
   }, [href, router]);

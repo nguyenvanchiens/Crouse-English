@@ -16,7 +16,7 @@ const LESSON_STEPS = [
   ["Từ vựng", "Bấm nghe từng từ, nhìn trọng âm (âm tiết in đậm) và đọc to theo. Đừng chỉ nhìn nghĩa."],
   ["Hội thoại", "Nghe cả đoạn, rồi đóng vai: máy đọc một vai, bạn nói vai còn lại. Cuối cùng trả lời câu hỏi hiểu hội thoại."],
   ["Đọc hiểu", "Đọc một lượt lấy ý chính, rồi mới làm câu hỏi. Bấm nghe từng đoạn để luyện cả nghe."],
-  ["Bài tập", "10 câu đủ dạng, có giải thích ngay. Câu sai thì đọc kỹ lời giải thích; có thể làm lại cả phần."],
+  ["Bài tập", "14 câu đủ dạng, có giải thích ngay. Câu sai thì đọc kỹ lời giải thích; có thể làm lại cả phần."],
   ["Luyện nói", "Nghe mẫu, bấm nói và xem máy nghe được gì. Phần nói tự do: trả lời bằng lời của bạn rồi so với bài mẫu."],
   ["Thực hành", "Viết đủ số từ yêu cầu rồi mới xem bài mẫu, sau đó tự chấm theo từng tiêu chí. Muốn được chấm, dán bài vào Write & Improve."],
 ];
@@ -24,10 +24,10 @@ const LESSON_STEPS = [
 const WEEK = [
   ["Thứ Hai", "Bài mới: bài giảng, từ vựng, hội thoại (khoảng 15–20 phút)"],
   ["Thứ Ba", "Cùng bài đó: đọc hiểu, bài tập, luyện nói, thực hành (khoảng 20 phút)"],
-  ["Thứ Tư", "Ôn từ vựng và làm lại những câu còn sai"],
+  ["Thứ Tư", "Ôn một lượt 3 phút: từ sắp quên và câu từng làm sai được hỏi lại"],
   ["Thứ Năm, thứ Sáu", "Bài mới tiếp theo, chia hai buổi như trên"],
   ["Cuối tuần", "Tự học ngoài khóa: một bài nghe hoặc đọc thật ở đúng cấp (xem trang khóa học)"],
-  ["Mỗi ngày", "Một lượt Luyện nhanh 3–5 phút (giữ chuỗi ngày học) và vài phút ở trang Ôn từ vựng"],
+  ["Mỗi ngày", "Một lượt luyện 3–5 phút ở trang chủ, khi là bài mới, khi là lượt ôn. Cuối lượt, trang mời ôn thêm thì làm thêm một lượt"],
 ];
 
 const FAQS = [
@@ -46,8 +46,8 @@ export default async function StartHerePage() {
   const ROADMAP = [
     {
       title: "Kiểm tra trình độ",
-      time: "20 phút",
-      body: "40 câu từ A1 đến C1. Kết quả gợi ý cấp để bắt đầu. Mất gốc hoàn toàn thì có thể bỏ qua bước này.",
+      time: "5–20 phút",
+      body: "Câu hỏi đi dần từ A1 lên C1 và tự dừng khi đã chắc trình độ. Kết quả gợi ý cấp để bắt đầu. Mất gốc hoàn toàn thì có thể bỏ qua bước này.",
       href: "/kiem-tra-trinh-do",
       link: "Làm bài kiểm tra",
     },
@@ -61,7 +61,7 @@ export default async function StartHerePage() {
     {
       title: "Học khóa đúng cấp, lần lượt từng bài",
       time: a1 ? `mỗi cấp khoảng ${formatHours(contentHours(a1))}–12 giờ bài học` : "",
-      body: "Mỗi bài có hai cách học: Luyện nhanh 3–5 phút (từ mới, nghe, ghép câu, đọc to) và bài đầy đủ khoảng 30 phút gồm 7 bước (xem bên dưới). Luyện nhanh đủ 2 lượt là bài được tính trên lộ trình. Mỗi tuần 2–3 bài là nhịp vừa sức cho người đi làm.",
+      body: "Mỗi bài có hai cách học: Luyện nhanh 3–5 phút (từ mới, nghe, ghép câu, đọc to) và bài đầy đủ khoảng 30 phút gồm 7 bước (xem bên dưới). Gặp hết từ của bài trong các lượt luyện nhanh và có một lượt đúng từ 60% là qua bài, thường 2 đến 4 lượt. Mỗi tuần 2–3 bài là nhịp vừa sức cho người đi làm.",
       href: "/khoa-hoc",
       link: "Xem các khóa học",
     },
@@ -73,7 +73,7 @@ export default async function StartHerePage() {
     {
       title: "Kiểm tra cuối khóa và nhận chứng chỉ",
       time: "25 phút",
-      body: "Đề riêng, câu hỏi mới hoàn toàn. Đạt từ 70% và học xong mọi bài thì nhận chứng chỉ, rồi chuyển sang cấp tiếp theo.",
+      body: "Đề riêng, câu hỏi mới hoàn toàn. Đạt từ 70% là lên cấp tiếp theo. Học đầy đủ mọi bài của cấp nữa thì nhận chứng chỉ.",
     },
     {
       title: "Song song mỗi ngày: từ vựng và tự học",

@@ -20,7 +20,8 @@ export interface Badge {
  * the next one to reach.
  */
 export function badges(state: ProgressState): Badge[] {
-  const lessons = Object.values(state.lessons).filter((l) => l.done).length;
+  // finished in full or practised enough, each lesson once, a level's test among them: a badge once shown stays
+  const lessons = new Set([...Object.entries(state.lessons).flatMap(([k, l]) => (l.done ? [k] : [])), ...Object.entries(state.practiced).flatMap(([k, p]) => (p.covered ? [k] : []))]).size;
   const words = wordsRemembered(state);
   const goalDays = Object.keys(state.study).filter((d) => studySeconds(state, d) >= state.dailyGoal * 60).length;
   const studyDays = state.points.awarded.filter((k) => k.startsWith("day:")).length;
@@ -32,9 +33,9 @@ export function badges(state: ProgressState): Badge[] {
 
   return [
     ...ladder("lessons", "lesson", lessons, [
-      [1, "Bước đầu tiên", "Học xong bài đầu tiên"],
-      [10, "Chăm chỉ", "Học xong 10 bài"],
-      [50, "Bền bỉ", "Học xong 50 bài"],
+      [1, "Bước đầu tiên", "Qua bài đầu tiên"],
+      [10, "Chăm chỉ", "Qua 10 bài"],
+      [50, "Bền bỉ", "Qua 50 bài"],
     ]),
     ...ladder("streak", "flame", state.bestStreak, [
       [3, "Lửa nhỏ", "Học 3 ngày liên tiếp"],
@@ -52,7 +53,7 @@ export function badges(state: ProgressState): Badge[] {
     ]),
     ...ladder("days", "calendar", studyDays, [[20, "20 ngày học", "Học vào 20 ngày khác nhau"]]),
     ...ladder("perfect", "star", perfect, [[1, "Tuyệt đối", "Đạt 100% một bài học"]]),
-    ...ladder("certificate", "trophy", certificates, [[1, "Có chứng chỉ", "Qua bài kiểm tra cuối một khóa"]]),
+    ...ladder("certificate", "trophy", certificates, [[1, "Đỗ cuối khóa", "Qua bài kiểm tra cuối một khóa"]]),
   ];
 }
 
