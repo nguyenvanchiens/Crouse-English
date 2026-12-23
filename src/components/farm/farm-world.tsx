@@ -699,7 +699,16 @@ function SkillButton({
     <button
       ref={btnRef}
       type="button"
-      onClick={() => onUse(slot)}
+      // on the finger's touch, not on a click: a phone makes no click for a tap while another finger is down (on the
+      // stick, walking), so a skill tapped on the move was lost; a key on the button still clicks
+      onPointerDown={(e) => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        onUse(slot);
+      }}
+      onClick={(e) => {
+        if (e.detail === 0) onUse(slot);
+      }}
       disabled={!open}
       data-state={open ? "cool" : "locked"}
       aria-label={`${sk.en} · ${sk.vi} (phím ${slot + 1}${slot === 0 ? " hoặc F" : ""}): ${open ? (fin ? "tuyệt chiêu, dùng khi thanh nộ đầy" : `${sk.mp} mana`) : `mở ở cấp thợ săn ${need}`}`}
@@ -3380,7 +3389,15 @@ export function FarmWorld({
             <button
               key={id}
               type="button"
-              onClick={() => {
+              // on the finger's touch, like the skills: a tap while walking on the stick makes no click on a phone
+              onPointerDown={(e) => {
+                if (e.button > 0) return;
+                e.preventDefault();
+                drinkPotion(id);
+                canvasRef.current?.focus({ preventScroll: true });
+              }}
+              onClick={(e) => {
+                if (e.detail !== 0) return;
                 drinkPotion(id);
                 canvasRef.current?.focus({ preventScroll: true });
               }}
