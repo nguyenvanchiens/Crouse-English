@@ -134,6 +134,9 @@ import { nextCost } from "../battle/battle-skills";
 import { MATS, type MatId } from "@/content/forge";
 import { addMats, salvage, strike as strikeAnvil, type Strike, type StrikeWith } from "@/lib/forge-plus";
 import { ArmoryPanel, type ArmoryTab } from "./farm-armory";
+import { HeroPanel, type HeroActions, type HeroTab } from "./farm-hero";
+import { BAG_MAX, CHEST, POINTS_PER_LEVEL, RARITY, RESET_COST, SLOT_INFO } from "@/content/hero-gear";
+import { addAttr, addPiece, bagFull, equip as equipPiece, freshCount, heroBonus, pieceName, points as statPoints, resetAttrs, rollPiece, salvage as salvagePieces, salvageValue, seeAll, sortBag, toggleLock, unequip as unequipPiece, wearBest } from "@/lib/hero-gear";
 import { FORGE_T } from "./forge-scene";
 import type { HuntNews } from "./farm-world";
 import { RACE } from "@/content/race";
@@ -206,6 +209,7 @@ type Dialog =
   | { kind: "pen"; i: number }
   | { kind: "weed"; word: string; spot: number; box: number }
   | { kind: "armory"; smithy: boolean; tab?: ArmoryTab }
+  | { kind: "hero"; tab?: HeroTab }
   | null;
 const LOOK_PARTS: [keyof Look, string][] = [
   ["hair", "Tóc"],
@@ -636,13 +640,101 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       play("level");
     },
   };
+  /** the character sheet: the hunter's own gear put on and off, broken down, the stat points, the gear chest */
+  const hunterLv = hunterLevel(farm.hunt.xp).lv;
+  const hero: HeroActions = {
+    onEquip: (id) => {
+      const k = updateKit((x) => equipPiece(x, id));
+      const p = k.bag.find((q) => q.id === id);
+      play(p && p.rarity >= 2 ? "level" : "buy");
+      if (p) speak(pieceName(p).en);
+    },
+    onUnequip: (slot) => {
+      updateKit((x) => unequipPiece(x, slot));
+      play("tap");
+    },
+    onLock: (id) => {
+      updateKit((x) => toggleLock(x, id));
+      play("tap");
+    },
+    onSalvage: (ids) => {
+      const r = salvagePieces(readKit(), ids);
+      if (!r.n) return;
+      saveKit(r.kit);
+      setKit(r.kit);
+      play("chop");
+      toast(`♻️ Phân giải ${r.n} món: +${r.stones} 💎 đá cường hoá (dùng ở đe rèn 🔨)`);
+    },
+    onWearBest: () => {
+      const before = readKit().worn;
+      const k = updateKit(wearBest);
+      const changed = Object.keys(k.worn).filter((s) => k.worn[s as keyof typeof k.worn] !== before[s as keyof typeof before]).length;
+      play(changed ? "level" : "tap");
+      toast(changed ? `✨ Đã thay ${changed} món tốt hơn` : "Đồ đang mặc đã là tốt nhất 👍");
+    },
+    onSort: () => {
+      updateKit(sortBag);
+      play("tap");
+    },
+    onAttr: (id, n) => {
+      updateKit((x) => addAttr(x, id, n, hunterLv));
+      play(n > 0 ? "pop" : "tap");
+    },
+    onResetAttrs: () => {
+      if (!statPoints(readKit(), hunterLv).spent || !pay(RESET_COST)) return;
+      updateKit(resetAttrs);
+      play("water");
+      toast(`↺ Đã tẩy điểm: cộng lại ${statPoints(readKit(), hunterLv).total} điểm nhé`);
+    },
+    onChest: () => {
+      if (bagFull(readKit()) || !pay(CHEST.price)) return null;
+      const loot = rollPiece(hunterLv, "chest", Math.random);
+      const k = updateKit((x) => addPiece(x, loot));
+      const p = k.bag[k.bag.length - 1];
+      const r = RARITY[loot.rarity];
+      if (loot.rarity >= 2) {
+        fx({ kind: "level" }, "quest");
+        speak(`${r.en}!`);
+      } else play("buy");
+      toast(`🎁 ${r.en} · ${r.vi}: ${pieceName(loot).en} · ${pieceName(loot).vi}!`);
+      return p;
+    },
+    onChoose: (id, t) => {
+      updateKit((k) => choose(k, id, t));
+      play("tap");
+      speak(weaponName(id, t).en);
+    },
+    onWearArmor: (id) => {
+      updateKit((k) => wearArmor(k, id));
+      play("tap");
+    },
+    onWearRing: (id) => {
+      updateKit((k) => wearRing(k, id));
+      play("tap");
+    },
+    onBuyPotion: (id) => {
+      if (!canAddPotion(readKit(), id) || !pay(POTIONS[id].price)) return;
+      updateKit((k) => addPotion(k, id));
+      play("buy");
+    },
+    onOutfit: () => setDialog({ kind: "look" }),
+    onSeen: (id) => updateKit((x) => ({ ...x, bag: x.bag.map((p) => (p.id === id ? { ...p, fresh: false } : p)) })),
+  };
+  const openHero = (tab?: HeroTab) => setDialog({ kind: "hero", tab: tab ?? (statPoints(kit, hunterLv).free && !freshCount(kit) ? "stats" : "gear") });
+  /** closing the sheet: every new piece counts as seen */
+  const closeHero = () => {
+    if (freshCount(readKit())) updateKit(seeAll);
+    setDialog(null);
+  };
+
   /** what happened in a fight: experience and the book for a monster felled, a boss's prize, what was picked up */
   const onHunt = (e: HuntNews) => {
     const day = dayOf(clock());
     if (e.kind === "kill") {
       const m = e.mob;
-      const gain = mobXp(m);
       const before = hunterLevel(farm.hunt.xp).lv;
+      // the gear's and sets' "XP gain"
+      const gain = Math.round(mobXp(m) * (1 + (heroBonus(readKit(), before).xp ?? 0) / 100));
       const next = updateFarm((f) => {
         const h = f.hunt.day === day ? f.hunt : { xp: f.hunt.xp, day, bosses: [] };
         const id = m.boss ? m.key.replace(/^boss:/, "") : "";
@@ -663,7 +755,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       if (after > before) {
         window.setTimeout(() => play("quest"), 200);
         speak("Level up!");
-        toast(`⚔️ Hunter level ${after} · Lên cấp thợ săn ${after}! Máu và sát thương tăng`);
+        toast(`⚔️ Hunter level ${after} · Lên cấp thợ săn ${after}! +${(after - before) * POINTS_PER_LEVEL} điểm chỉ số, mở Nhân vật để cộng`);
       }
     } else if (e.kind === "pick") {
       const d = e.drop;
@@ -684,6 +776,23 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         if (canAddPotion(readKit(), id)) {
           updateKit((k) => addPotion(k, id));
           play("pop");
+        }
+      } else if (d.kind === "piece" && d.piece) {
+        const loot = d.piece;
+        const name = pieceName(loot);
+        const r = RARITY[loot.rarity];
+        if (bagFull(readKit())) {
+          // no room: broken down where it lies
+          const st = salvageValue(loot);
+          updateKit((k) => addMats(k, "stone", st));
+          toast(`🎒 Bag full · Túi đầy (${BAG_MAX}): ${name.en} → +${st} 💎. Phân giải bớt ở Nhân vật nhé`);
+        } else {
+          updateKit((k) => addPiece(k, loot));
+          if (loot.rarity >= 2) {
+            fx({ kind: "level" }, "quest");
+            speak(`${r.en}! ${name.en}!`);
+          } else play("pop");
+          toast(`${SLOT_INFO[loot.slot].emoji} ${r.en} · ${r.vi}: ${name.en} · ${name.vi} (Lv ${loot.lv})! Mặc ở Nhân vật ⚔️`);
         }
       } else if (d.weapon) {
         const w = d.weapon;
@@ -1770,6 +1879,8 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
       onSound={() => setMuted(soundOn)}
       full={full}
       onFull={mode === "world" ? toggleFull : undefined}
+      hero={{ lv: hunterLv, badge: freshCount(kit) + statPoints(kit, hunterLv).free }}
+      onHero={() => openHero()}
     />
   );
   const toastList = toasts.map((t) => (
@@ -1824,7 +1935,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
               ) : place === "wood" ? (
                 <BattleWorld
                   pet={farm.pets[farm.petOut] ? { kind: farm.pets[farm.petOut].kind, name: farm.pets[farm.petOut].name, hearts: heartsOf(farm.pets[farm.petOut]) } : null}
-                  coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} prize={(key, n, reason) => progress.farmPrize(key, n, reason)} onLeave={leaveWood} />
+                  coins={coins} spend={(n) => progress.farmSpend(n)} look={farm.look} full={full} onFull={toggleFull} pay={{ left: woodLeft, cap: woodCap, boosted }} onEarn={(n) => progress.woodEarn(n)} prize={(key, n, reason) => progress.farmPrize(key, n, reason)} hunter={hunterLevel(farm.hunt.xp).lv} onLeave={leaveWood} />
               ) : (
               <FarmWorld
                 mail={mailWaiting(mail, today)}
@@ -1846,6 +1957,7 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
                 onFishStop={stopTrip}
                 kit={kit}
                 hunterXp={farm.hunt.xp}
+                onHero={() => openHero()}
                 bossesDown={bossesDown(farm.hunt, today)}
                 onHunt={onHunt}
                 overlay={
@@ -2438,7 +2550,10 @@ export function FarmGame({ words }: { words: Partial<Record<Level, QuizWord[]>> 
         <p className="mb-2 text-sm text-ink-soft">
           🪙 {coins} xu · <span lang="en">Monsters drop coins</span> (tối đa {huntCap} xu/ngày), bình thuốc và đôi khi vũ khí. Đồ dùng chung với Rừng Quái Vật.
         </p>
-        <ArmoryPanel key={dialog?.kind === "armory" ? (dialog.tab ?? "weapons") : "shut"} start={dialog?.kind === "armory" ? dialog.tab : undefined} kit={kit} coins={coins} xp={farm.hunt.xp} {...armory} />
+        <ArmoryPanel key={dialog?.kind === "armory" ? (dialog.tab ?? "weapons") : "shut"} start={dialog?.kind === "armory" ? dialog.tab : undefined} kit={kit} coins={coins} xp={farm.hunt.xp} {...armory} onHero={() => openHero()} />
+      </Modal>
+      <Modal open={dialog?.kind === "hero"} onClose={closeHero} title="⚔️ Hero · Nhân vật" wide>
+        <HeroPanel key={dialog?.kind === "hero" ? (dialog.tab ?? "gear") : "shut"} start={dialog?.kind === "hero" ? dialog.tab : undefined} kit={kit} coins={coins} xp={farm.hunt.xp} look={farm.look} {...hero} />
       </Modal>
       <Modal open={dialog?.kind === "mail"} onClose={() => setDialog(null)} title="📬 Mailbox · Hộp thư">
         <MailLetter key={mailOn(mail, today).day} mail={mailOn(mail, today)} onAnswer={answerLetter} />

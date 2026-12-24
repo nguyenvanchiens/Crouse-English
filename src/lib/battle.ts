@@ -4,6 +4,7 @@
  * mutated in place (a game loop runs this sixty times a second), and every step leaves a list of what happened
  * for the page's sounds and effects. No drawing or clock here, so it can be tested.
  */
+import type { Stats as HeroStats } from "./hero-gear";
 import { ART, DRAGON, KITS, SKILLS, GROUND, MONSTERS, PATCHES, flies, stageById, STAGES, SKILL_UP, skillPower, skillSteps, type Ground, type StageId, POTIONS, TIER_ART, RUNES, TIER_ATK, TIER_EVERY, WAVES, skillById, type MonsterId, type PotionId, type RuneId, type SkillId, type Tier, CHEST_COINS, WEAPONS, weaponById, type WeaponId, ENDLESS, PET_FIGHT, PET_HEART, RING_POWER, armorById, type ArmorId, type RingId, TOWER, TRAITS, traitById, type TraitId, DAILY, RAGE, RAGE_LINES } from "@/content/battle";
 import { plusMul } from "./forge-plus";
 import type { Rng } from "./test-draw";
@@ -340,6 +341,8 @@ export interface Start {
   potions?: Record<PotionId, number>;
   armor?: ArmorId | null;
   ring?: RingId | null;
+  /** what the hunter's own gear and stat points add (shares in %), from the character sheet */
+  bonus?: HeroStats;
   /** the pet walking with the farmer, and its hearts */
   pet?: { kind: string; hearts: number } | null;
   endless?: boolean;
@@ -414,6 +417,7 @@ export function newBattle(rng: Rng, start: Start = {}): Battle {
   if (start.tower) b.wave = Math.max(0, Math.floor(start.tower) - 1);
   equip(b, start.weapon ?? "sword", start.tier ?? 1);
   wearGear(b, start.armor ?? null, start.ring ?? null);
+  wearHero(b, start.bonus ?? {});
   const pf = start.pet ? PET_FIGHT[start.pet.kind] : undefined;
   if (start.pet && pf) {
     b.pal = {
@@ -455,6 +459,29 @@ function wearGear(b: Battle, armor: ArmorId | null, ring: RingId | null) {
     s.crit += RING_POWER.crit;
     s.coinMul += RING_POWER.coins;
   }
+}
+
+/** the hunter's own gear and stat points: health, mana, harder blows and skills, faster blows, guard, crits, coins */
+function wearHero(b: Battle, bonus: HeroStats) {
+  const h = b.hero;
+  const s = h.stats;
+  const pc = (id: keyof HeroStats) => (bonus[id] ?? 0) / 100;
+  if (bonus.hp) {
+    h.maxHp += bonus.hp;
+    h.hp += bonus.hp;
+  }
+  if (bonus.mp) {
+    h.maxMp += bonus.mp;
+    h.mp += bonus.mp;
+  }
+  s.dmgMul += pc("atk") + pc("skill") / 2;
+  s.mpRegen *= 1 + pc("regen");
+  s.haste /= 1 + pc("haste");
+  s.atkEvery /= 1 + pc("haste");
+  // dodging counts as less harm taken, on average
+  s.armor *= (1 - pc("def")) * (1 - pc("dodge"));
+  s.crit += pc("crit");
+  s.coinMul += pc("coins");
 }
 
 /** who comes in an endless wave: every kind of the stage, more each wave, and a boss every few waves (two later on) */

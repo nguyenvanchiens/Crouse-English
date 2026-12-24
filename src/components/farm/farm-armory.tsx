@@ -12,7 +12,7 @@ import { STYLE } from "@/content/hunt";
 import type { MatId } from "@/content/forge";
 import { countOf, type Kit } from "@/lib/battle-gear";
 import { plusOf, type Strike, type StrikeWith } from "@/lib/forge-plus";
-import { SKILL_LEVEL, fighterOf, hunterLevel, shopLevel, shopPrice } from "@/lib/farm-hunt";
+import { SKILL_LEVEL, combatPower, fighterOf, hunterLevel, shopLevel, shopPrice } from "@/lib/farm-hunt";
 import { GearPanel } from "../battle/battle-forge";
 import { PlusWeaponIcon } from "./forge-icons";
 import { SkillsPanel } from "../battle/battle-skills";
@@ -36,7 +36,10 @@ export function ArmoryPanel({
   onBuyMat,
   onSalvage,
   start = "weapons",
+  onHero,
 }: {
+  /** the character sheet: the hunter's own gear and stat points */
+  onHero?: () => void;
   kit: Kit;
   coins: number;
   xp: number;
@@ -75,6 +78,15 @@ export function ArmoryPanel({
             ❤️ {f.maxHp} · 🗡️ {Math.round(f.atk)} · 🛡️ {Math.max(0, Math.round((1 - f.guard) * 100))}% · {lv.into}/{lv.need} XP
           </p>
         </div>
+        {onHero && (
+          <button type="button" onClick={onHero} className="shrink-0 rounded-xl border-2 border-ink bg-[#2b1d2e] px-2 py-1 text-center text-white shadow-[0_2px_0_0_var(--color-ink)] hover:brightness-125">
+            <span className="block text-[10px] font-bold leading-none text-[#ffd27a]">
+              <span lang="en">Hero</span> · Nhân vật
+            </span>
+            <span className="font-display text-base font-extrabold tabular-nums">⚔️ {combatPower(f).toLocaleString("vi-VN")}</span>
+            <span className="sr-only"> lực chiến, mở bảng nhân vật</span>
+          </button>
+        )}
       </div>
       <div role="tablist" aria-label="Cửa hàng vũ khí" className="mt-2 grid grid-cols-5 gap-1">
         {(

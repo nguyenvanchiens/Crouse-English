@@ -113,6 +113,8 @@ import { exitObjects, exitsOf, exitAt, findObjects, findsLeft, isRegion, regionM
 import { PLACES, placeOf, type Place, type RegionId } from "@/content/regions";
 import { drawDecks, drawFind, drawRegionGround, drawRegionLife, propArt, regionArt } from "./region-art";
 import { KITS, MONSTERS, POTIONS, STAGES, skillById, type MonsterId, type PotionId, type Skill } from "@/content/battle";
+import { RARITY, SLOT_INFO } from "@/content/hero-gear";
+import { pieceName } from "@/lib/hero-gear";
 import { STYLE } from "@/content/hunt";
 import { startKit, type Kit } from "@/lib/battle-gear";
 import { play } from "@/lib/farm-sfx";
@@ -840,6 +842,7 @@ export function FarmWorld({
   onRide,
   kit = NO_KIT,
   hunterXp = 0,
+  onHero,
   bossesDown = NO_BOSSES,
   onHunt,
 }: {
@@ -847,6 +850,8 @@ export function FarmWorld({
   kit?: Kit;
   /** the hunter's experience, for their level */
   hunterXp?: number;
+  /** opens the character sheet (C or I) */
+  onHero?: () => void;
   /** the bosses felled today, not met again until tomorrow */
   bossesDown?: string[];
   /** what happens in a fight, for the game to pay and count */
@@ -2222,6 +2227,7 @@ export function FarmWorld({
           if (e.kind === "hit" && e.mob) FI.hits.push({ x: e.x, y: e.y + 4, at: t, crit: e.crit, ang: H.blow?.ang ?? 0, melee: !fit.ranged && !!H.blow && H.t - H.blow.at < 0.05 });
           if (e.kind === "hit")
             floats.push({ x: e.x + (Math.random() - 0.5) * 6, y: e.y, age: 0, small: !e.crit, lines: [{ text: e.crit ? `${e.dmg}!` : String(e.dmg), color: !e.mob ? "#ff5a4a" : e.crit ? "#ffd23f" : "#ffffff" }] });
+          else if (e.kind === "dodge") floats.push({ x: e.x, y: e.y, age: 0, small: true, lines: [{ text: "Dodge!", color: "#9be7ff" }] });
           else if (e.kind === "dash") {
             // the charge: the farmer carried along it, stopped by what stands in the way
             const moved = moveFeet(p.x, p.y, e.dx, e.dy, rWalls, size);
@@ -2277,6 +2283,15 @@ export function FarmWorld({
               play("pop");
             }
             if (e.drop.kind === "blessed") floats.push({ x: p.x, y: p.y - 34, age: 0, small: true, lines: [{ text: "+1 ✨ Blessed Stone", color: "#ffd23f" }] });
+            if (e.drop.kind === "piece" && e.drop.piece) {
+              const pc = e.drop.piece;
+              floats.push({ x: p.x, y: p.y - 34, age: 0, small: pc.rarity < 2, lines: [{ text: `${SLOT_INFO[pc.slot].emoji} ${pieceName(pc).en}`, color: RARITY[pc.rarity].glow }] });
+              for (let k = 0; k < 6 + pc.rarity * 8; k++) {
+                const a = Math.random() * Math.PI * 2;
+                const v = 25 + Math.random() * 35;
+                bits.push({ x: p.x, y: p.y - 12, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 25, g: 70, life: 0.5 + Math.random() * 0.3, age: 0, color: k % 2 ? RARITY[pc.rarity].glow : "#ffffff", size: pc.rarity >= 2 ? 2 : 1 });
+              }
+            }
             if (e.drop.kind !== "coin" && e.drop.kind !== "stone") live.current.onHunt?.(e);
           }
           else if (e.kind === "down") {
@@ -3257,6 +3272,10 @@ export function FarmWorld({
           } else if ((k === "q" || k === "x") && inRegion && !e.repeat) {
             e.preventDefault();
             drinkPotion(k === "q" ? "hp" : "mp");
+          } else if ((k === "c" || k === "i") && onHero && !fishing && !e.repeat) {
+            // the character sheet
+            e.preventDefault();
+            onHero();
           } else if (k === "m" && !indoors && !fishing && !e.repeat) {
             e.preventDefault();
             setMapOpen((o) => !o);

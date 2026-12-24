@@ -8,6 +8,7 @@ import { addArmor, addPotion, addRing, addWeapon, bestTier, choose, countOf, has
 import { ForgePanel, GearPanel, WeaponIcon } from "./battle-forge";
 import { SkillsPanel, canRaiseAny, nextCost } from "./battle-skills";
 import { BookPanel, MonsterPic, bookRewards } from "./battle-book";
+import { heroBonus } from "@/lib/hero-gear";
 import { addToBook, masteryOf, parseBook, type Book } from "@/lib/bestiary";
 import { BOUNDS, dailyBoss, dailyCoins, dailyFloor, dailyStreak, equip, newBattle, offerRunes, runeChoices, startWave, step, takeRune, towerBonus, towerBosses, towerCall, towerChest, towerName, towerNameVi, towerStage, towerStarts, towerTraits, type Battle, type Vec } from "@/lib/battle";
 import type { Look } from "@/lib/farm";
@@ -529,7 +530,10 @@ export function BattleWorld({
   spend = () => false,
   pet = null,
   prize = () => {},
+  hunter = 1,
 }: {
+  /** the hunter's level out in the lands, for the stat points the character sheet gives */
+  hunter?: number;
   /** a reward paid once under its key (the Monster Book's stars and pages) */
   prize?: (key: string, coins: number, reason: string) => void;
   /** the pet walking with the farmer, which comes into the wood: its kind, name and hearts */
@@ -741,6 +745,7 @@ export function BattleWorld({
       skills: kit.skills,
       armor: kit.armor,
       ring: kit.ring,
+      bonus: heroBonus(kit, hunter),
       pet: pet && PET_FIGHT[pet.kind] ? { kind: pet.kind, hearts: pet.hearts } : null,
       endless: endlessOn,
       mastery: masteryOf(readRecord().book),

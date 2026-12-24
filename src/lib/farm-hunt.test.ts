@@ -275,5 +275,32 @@ describe("hunting in the lands", () => {
     expect(struck.plus).toBe(7);
     expect(struck.atk).toBeGreaterThan(plain.atk * 1.4);
     expect(struck.skillDmg[0]).toBeGreaterThan(plain.skillDmg[0] * 1.4);
+    // a boss always drops a piece of gear, rare or better, at its own level
+    const pieces = h.drops.filter((d) => d.kind === "piece");
+    expect(pieces).toHaveLength(1);
+    expect(pieces[0].piece!.rarity).toBeGreaterThanOrEqual(1);
+    expect(pieces[0].piece!.lv).toBe(crab.lv);
+  });
+
+  it("drops gear now and then from a plain monster, and a nimble hunter dodges blows", () => {
+    const walls = regionWalls("forest");
+    const size = sizeOf("forest");
+    const f = fighterOf(startKit(), 5);
+    const slime = spawnMobs("forest", [], walls, size).find((m) => m.kind === "slime")!;
+    const h = startHunt("forest", [slime], f);
+    slime.hp = 1;
+    slime.mode = "chase";
+    h.atkT = 0;
+    // the dice low: every chance comes up
+    attack(h, f, { ...me(slime.x + 10, slime.y), dir: { x: -1, y: 0 } }, () => 0.001);
+    expect(h.drops.some((d) => d.kind === "piece")).toBe(true);
+    // all dodge: a monster's touch never lands
+    const nimble = { ...fighterOf(startKit(), 5), dodge: 1 };
+    const wolf = spawnMobs("forest", [], walls, size).find((m) => m.kind === "wolf")!;
+    const h2 = startHunt("forest", [wolf], nimble);
+    wolf.mode = "chase";
+    const ev = run(3, (dt) => stepHunt(h2, nimble, me(wolf.x + 6, wolf.y), dt, walls, size, rngOf()));
+    expect(ev.some((e) => e.kind === "dodge")).toBe(true);
+    expect(h2.hp).toBe(nimble.maxHp);
   });
 });

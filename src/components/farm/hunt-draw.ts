@@ -10,11 +10,19 @@ import type { Drop, Hunt, Shot, Zone } from "@/lib/farm-hunt";
 import type { Shot as WoodShot } from "@/lib/battle";
 import type { Tier, WeaponId } from "@/content/battle";
 import { battleArt, type BattleArt, type Sprite } from "../battle/battle-sheet-art";
+import { gearCanvas } from "./gear-art";
 import { drawCoin, drawPickup } from "../battle/battle-art";
 import { TRAIL, crisp, drawPlusGlow, weaponPic } from "../battle/held-weapon";
 import { drawBasicShot, drawBigSword, drawFireAxe, drawFlySword, drawGhostAxe, drawSkillShot, drawTornado, glow as glowRgb, loadSkillArt, putSkill, shockwave } from "../battle/skill-art";
 
 type Ctx = CanvasRenderingContext2D;
+/** the light over a piece of gear on the ground, by rarity: grey-white, blue, purple, orange */
+const PIECE_RGB: readonly (readonly [number, number, number])[] = [
+  [235, 238, 245],
+  [60, 150, 255],
+  [185, 90, 255],
+  [255, 160, 30],
+];
 /** a spark or ember thrown off (the page moves and fades them) */
 export interface Spark {
   x: number;
@@ -314,6 +322,52 @@ export function drawHuntDrops(ctx: Ctx, h: Hunt, t: number, inView: (x: number, 
       glow(ctx, sn(x), top - 4, gold ? 11 : 8, gold ? [255, 210, 80] : [90, 170, 255], (gold ? 0.5 : 0.35) + 0.15 * Math.sin(t / 180 + d.id));
       const many = gold ? 1 : Math.min(3, d.n);
       for (let k = 0; k < many; k++) drawCrystal(ctx, sn(x) + (k - (many - 1) / 2) * 4, top - (k === 1 ? 1 : 0), gold, t + d.id * 200 + k * 150);
+    } else if (d.kind === "piece" && d.piece) {
+      // a piece of the hunter's gear: a beam in its rarity's colour (taller the rarer), a ring of light under a
+      // legendary one, twinkles over an epic or better
+      const p = d.piece;
+      const rgb = PIECE_RGB[p.rarity];
+      const c = rgb.join(",");
+      const tall = 30 + p.rarity * 12;
+      const wide = 7 + p.rarity * 2;
+      const pulse = 0.5 + 0.5 * Math.sin(t / 170 + d.id);
+      ctx.save();
+      // the beam: its colour laid on, then a bright core added over it
+      const g = ctx.createLinearGradient(x, top - tall, x, top + 2);
+      g.addColorStop(0, `rgba(${c},0)`);
+      g.addColorStop(0.6, `rgba(${c},${0.22 + 0.06 * p.rarity})`);
+      g.addColorStop(1, `rgba(${c},${0.5 + 0.08 * p.rarity})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(x - wide / 2, top - tall, wide, tall + 2);
+      ctx.globalCompositeOperation = "lighter";
+      const core = ctx.createLinearGradient(x, top - tall, x, top + 2);
+      core.addColorStop(0, "rgba(255,255,255,0)");
+      core.addColorStop(1, `rgba(255,255,255,${0.35 + 0.25 * pulse})`);
+      ctx.fillStyle = core;
+      ctx.fillRect(x - 1, top - tall * 0.8, 2, tall * 0.8 + 2);
+      // an epic or better: motes rising up the beam
+      if (p.rarity >= 2) {
+        for (let k = 0; k < 2 + p.rarity; k++) {
+          const f = ((t / 900 + k / (2 + p.rarity) + d.id * 0.37) % 1 + 1) % 1;
+          ctx.fillStyle = `rgba(${c},${1 - f})`;
+          ctx.fillRect(sn(x + Math.sin(f * 9 + k * 2) * (wide / 2 - 1)), sn(top - 4 - f * tall), 1, 1);
+        }
+      }
+      ctx.restore();
+      // a legendary one: a ring of its colour turning on the ground
+      if (p.rarity >= 3) {
+        ctx.save();
+        ctx.globalAlpha = 0.65 + 0.3 * pulse;
+        ctx.strokeStyle = `rgb(${c})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(x, y, 9 + pulse * 2, 3.5 + pulse * 0.7, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      glow(ctx, x, top - 6, 9 + p.rarity * 2, rgb, 0.5 + 0.08 * p.rarity);
+      ctx.drawImage(gearCanvas(p.slot, p.set), sn(x) - 6, top - 12, 12, 11);
+      if (p.rarity >= 1 && (Math.floor(t / 120) + d.id) % 9 === 0) glow(ctx, sn(x) + 4, top - 11, 4, [255, 255, 255], 0.9);
     } else if (d.weapon) {
       // a weapon: a beam of light over it, so it is seen from afar
       const pic = weaponPic(d.weapon, d.tier ?? 1);

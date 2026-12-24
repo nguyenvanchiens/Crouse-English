@@ -7,9 +7,11 @@
  */
 import { ARMORS, ART, KITS, MONSTERS, RING_POWER, TIER_ART, TIER_ATK, TIER_EVERY, WEAPONS, flies, skillById, skillPower, weaponById, type MonsterId, type PotionId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 import { STONE_DROP } from "@/content/forge";
+import { PIECE_DROP } from "@/content/hero-gear";
 import { AIM, ARMS, BOSS_CAMPS, BOSS_POWER, CAMPS, HUNT, LEVEL, SHELL, STYLE, WEAPON_SHOP } from "@/content/hunt";
 import type { RegionId } from "@/content/regions";
 import { skillLevel, type Kit } from "./battle-gear";
+import { heroBonus, rollPiece, type Loot, type Stats } from "./hero-gear";
 import { plusMul, plusOf } from "./forge-plus";
 import { freeSpot, moveFeet, type Rect } from "./farm-world";
 
@@ -58,6 +60,12 @@ export interface Fighter {
   skillDmg: number[];
   /** the hunter's level, which opens the skills one by one */
   hunter: number;
+  /** the share of blows taken that miss altogether */
+  dodge: number;
+  /** experience from a monster, times this */
+  xpMul: number;
+  /** what the hunter's own gear and stat points add (shares in %) */
+  bonus: Stats;
 }
 
 export function fighterOf(kit: Kit, hunter: number): Fighter {
@@ -72,16 +80,20 @@ export function fighterOf(kit: Kit, hunter: number): Fighter {
   // struck up at the anvil: every blow and skill harder
   const plus = plusOf(kit, w.id, kit.tier);
   const forged = plusMul(plus);
+  // the hunter's own gear, its sets and the stat points
+  const b = heroBonus(kit, hunter);
+  const pc = (id: keyof Stats) => (b[id] ?? 0) / 100;
+  const hit = 1 + pc("atk");
   return {
     weapon: w.id,
     tier: kit.tier,
     plus,
     ranged: style.ranged,
-    maxHp: HUNT.hp + HUNT.hpLevel * (hunter - 1) + (armor?.hp ?? 0),
-    maxMp: HUNT.mp + (wise ? RING_POWER.mp : 0),
-    mpRegen: HUNT.mpRegen * (wise ? RING_POWER.regen : 1),
-    atk: w.atk * TIER_ATK[k] * level * power * forged,
-    every: w.every * TIER_EVERY[k],
+    maxHp: HUNT.hp + HUNT.hpLevel * (hunter - 1) + (armor?.hp ?? 0) + (b.hp ?? 0),
+    maxMp: HUNT.mp + (wise ? RING_POWER.mp : 0) + (b.mp ?? 0),
+    mpRegen: HUNT.mpRegen * (wise ? RING_POWER.regen : 1) * (1 + pc("regen")),
+    atk: w.atk * TIER_ATK[k] * level * power * forged * hit,
+    every: (w.every * TIER_EVERY[k]) / (1 + pc("haste")),
     reach: w.reach,
     cleave: w.cleave,
     shot: style.ranged ? style.range : 0,
@@ -89,13 +101,27 @@ export function fighterOf(kit: Kit, hunter: number): Fighter {
     pace: w.pace,
     speed: w.speed,
     pierces: w.pierces,
-    guard: w.guard * (armor?.guard ?? 1),
-    crit: HUNT.crit + (kit.ring === "fortune" ? RING_POWER.crit : 0),
-    coins: kit.ring === "fortune" ? 1 + RING_POWER.coins : 1,
+    guard: w.guard * (armor?.guard ?? 1) * (1 - pc("def")),
+    crit: HUNT.crit + (kit.ring === "fortune" ? RING_POWER.crit : 0) + pc("crit"),
+    coins: (kit.ring === "fortune" ? 1 + RING_POWER.coins : 1) * (1 + pc("coins")),
     skills,
-    skillDmg: skills.map((id) => TIER_ART[k] * skillPower(skillLevel(kit, id)) * level * power * forged),
+    skillDmg: skills.map((id) => TIER_ART[k] * skillPower(skillLevel(kit, id)) * level * power * forged * hit * (1 + pc("skill"))),
     hunter,
+    dodge: pc("dodge"),
+    xpMul: 1 + pc("xp"),
+    bonus: b,
   };
+}
+
+/**
+ * The hunter's strength in one number, for seeing at a glance what a change of gear does: the harm dealt a second
+ * (crits counted) and the harm that can be taken (the guard and dodging counted), weighed together.
+ */
+export function combatPower(f: Fighter): number {
+  const dps = (f.atk / f.every) * (1 + Math.min(1, f.crit));
+  const ehp = f.maxHp / Math.max(0.05, f.guard) / Math.max(0.05, 1 - f.dodge);
+  const skill = f.skillDmg.reduce((s, d) => s + d, 0) / Math.max(1, f.skillDmg.length);
+  return Math.round(dps * 12 + ehp * 0.6 + skill * 2 + f.maxMp * 0.3);
 }
 
 /* ---- the monsters */
@@ -269,7 +295,7 @@ export interface Zone {
   freeze?: number;
   slow?: number;
 }
-export type DropKind = "coin" | "hp" | "mp" | "weapon" | "stone" | "blessed";
+export type DropKind = "coin" | "hp" | "mp" | "weapon" | "stone" | "blessed" | "piece";
 export interface Drop {
   id: number;
   kind: DropKind;
@@ -278,6 +304,8 @@ export interface Drop {
   n: number;
   weapon?: WeaponId;
   tier?: Tier;
+  /** a piece of the hunter's own gear */
+  piece?: Loot;
   born: number;
   /** where it fell from (it pops out of the monster to where it lies) */
   ox?: number;
@@ -313,6 +341,7 @@ export type HuntEvent =
   | { kind: "kill"; mob: Mob }
   | { kind: "pick"; drop: Drop }
   | { kind: "knock"; dx: number; dy: number }
+  | { kind: "dodge"; x: number; y: number }
   | { kind: "down" }
   | { kind: "shot"; weapon: boolean }
   | { kind: "dash"; dx: number; dy: number }
@@ -336,8 +365,13 @@ const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.
 const AWAKE = 520;
 
 /** the farmer hurt by so much (before the guard); a knock back from (fx, fy) */
-function hurt(h: Hunt, f: Fighter, me: Me, dmg: number, from: { x: number; y: number } | null, ev: HuntEvent[]) {
+function hurt(h: Hunt, f: Fighter, me: Me, dmg: number, from: { x: number; y: number } | null, ev: HuntEvent[], rng: () => number) {
   if (h.hp <= 0) return;
+  // nimble: the blow misses altogether
+  if (f.dodge > 0 && rng() < f.dodge) {
+    ev.push({ kind: "dodge", x: me.x, y: me.y - 12 });
+    return;
+  }
   const d = Math.max(1, Math.round(dmg * f.guard));
   h.hp = Math.max(0, h.hp - d);
   h.hurtAt = h.t;
@@ -388,6 +422,10 @@ function strike(h: Hunt, f: Fighter, m: Mob, dmg: number, rng: () => number, ev:
       if (rng() < STONE_DROP.blessed) h.drops.push({ id: h.next++, kind: "blessed", x: m.x + 14, y: m.y + 6, n: 1, born: h.t, ox: m.x, oy: m.y - 6 });
     } else if (!m.add && rng() < STONE_DROP.chance + STONE_DROP.chanceLv * m.lv) {
       h.drops.push({ id: h.next++, kind: "stone", x: m.x - 10, y: m.y + 2, n: 1, born: h.t, ox: m.x, oy: m.y - 6 });
+    }
+    // a piece of gear for the hunter: now and then, the higher the monster the likelier; a boss's always, and rarer
+    if (m.boss || (!m.add && rng() < PIECE_DROP.chance + PIECE_DROP.chanceLv * m.lv)) {
+      h.drops.push({ id: h.next++, kind: "piece", x: m.x + (m.boss ? 0 : 8), y: m.y + (m.boss ? -12 : 10), n: 1, piece: rollPiece(m.lv, m.boss ? "boss" : "mob", rng), born: h.t, ox: m.x, oy: m.y - 6 });
     }
   }
 }
@@ -503,7 +541,7 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
         m.mode = "chase";
         m.slamT = 5 + rng() * 2;
         h.marks.push({ kind: "slam", x: m.x, y: m.y, ang: 0, r: 46, at: h.t });
-        if (dMe < 46 && !me.flying) hurt(h, f, me, m.dmg * 1.3, m, ev);
+        if (dMe < 46 && !me.flying) hurt(h, f, me, m.dmg * 1.3, m, ev, rng);
       }
       continue;
     }
@@ -579,7 +617,7 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
     // a touch
     if (!me.flying && !down && dMe < m.r + 7 && m.touch <= 0) {
       m.touch = HUNT.touchEvery;
-      hurt(h, f, me, m.dmg, m, ev);
+      hurt(h, f, me, m.dmg, m, ev, rng);
     }
   }
   // the little ones felled are dropped from the list after a while
@@ -589,7 +627,7 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
   for (const th of h.threats) {
     if (h.t < th.at) continue;
     h.marks.push({ kind: "splash", x: th.x, y: th.y, ang: 0, r: th.r, at: h.t });
-    if (!me.flying && !down && Math.hypot(me.x - th.x, (me.y - th.y) / 0.7) < th.r + 4) hurt(h, f, me, th.dmg, null, ev);
+    if (!me.flying && !down && Math.hypot(me.x - th.x, (me.y - th.y) / 0.7) < th.r + 4) hurt(h, f, me, th.dmg, null, ev, rng);
   }
   h.threats = h.threats.filter((th) => h.t < th.at);
 
@@ -675,7 +713,7 @@ export function stepHunt(h: Hunt, f: Fighter, me: Me, dt: number, walls: Rect[],
       }
     } else if (!me.flying && !down && Math.hypot(me.x - s.x, me.y - 8 - s.y) < 6 + s.r) {
       s.life = 0;
-      hurt(h, f, me, s.dmg, null, ev);
+      hurt(h, f, me, s.dmg, null, ev, rng);
     }
   }
   h.shots = h.shots.filter((s) => s.life > 0);

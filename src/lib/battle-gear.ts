@@ -5,10 +5,12 @@
  */
 import { ARMORS, KITS, POTION_MAX, RINGS, SKILL_MAX, TIERS, WEAPONS, type ArmorId, type PotionId, type RingId, type SkillId, type Tier, type WeaponId } from "@/content/battle";
 import { FAIL_STACK, MAT_IDS, MAT_MAX, PLUS_MAX, type MatId } from "@/content/forge";
+import { parseHero, startHero, type Hero } from "./hero-gear";
 
 /** per weapon, how many at the first, second and third tier */
 export type Gear = Record<WeaponId, [number, number, number]>;
-export interface Kit {
+/** with the hunter's own gear and stat points (the bag, what is worn, the attributes) */
+export interface Kit extends Hero {
   gear: Gear;
   /** the weapon taken into the wood, and its tier */
   weapon: WeaponId;
@@ -33,7 +35,7 @@ export const emptyGear = (): Gear => Object.fromEntries(WEAPONS.map((w) => [w.id
 export const startKit = (): Kit => {
   const gear = emptyGear();
   gear.sword[0] = 1;
-  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {}, armors: [], armor: null, rings: [], ring: null, plus: {}, mats: { stone: 0, charm: 0, ward: 0, blessed: 0 }, stack: 0 };
+  return { gear, weapon: "sword", tier: 1, potions: { hp: 0, mp: 0 }, skills: {}, armors: [], armor: null, rings: [], ring: null, plus: {}, mats: { stone: 0, charm: 0, ward: 0, blessed: 0 }, stack: 0, ...startHero() };
 };
 
 export const countOf = (g: Gear, id: WeaponId, tier: Tier) => g[id][tier - 1];
@@ -156,5 +158,5 @@ export function parseKit(v: unknown): Kit {
     for (const id of MAT_IDS) k.mats[id] = Math.min(MAT_MAX, typeof m[id] === "number" && Number.isFinite(m[id]) ? Math.max(0, Math.floor(m[id] as number)) : 0);
   }
   k.stack = Math.min(FAIL_STACK.max, n(o.stack));
-  return k;
+  return { ...k, ...parseHero(o) };
 }

@@ -1,16 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { BookOpen, Coins, Maximize, Minimize, Plus, ScrollText, Shirt, Sparkles, Store, Volume2, VolumeX } from "lucide-react";
+import { BookOpen, Coins, Maximize, Minimize, Plus, ScrollText, Shirt, Sparkles, Store, Swords, Volume2, VolumeX } from "lucide-react";
 
 /** a round button of the display: an icon, its name beside it on a wide screen, and a badge when it wants a tap */
-function HudButton({ icon, label, vi, extra, badge, nudge, onClick, pressed, iconOnly, wide }: { icon: ReactNode; label: string; vi?: string; extra?: string; badge?: string; nudge?: boolean; onClick: () => void; pressed?: boolean; iconOnly?: boolean; wide?: boolean }) {
+function HudButton({ icon, label, vi, extra, badge, badgeSay = "việc cần nhận", nudge, onClick, pressed, iconOnly, wide }: { icon: ReactNode; label: string; vi?: string; extra?: string; badge?: string; badgeSay?: string; nudge?: boolean; onClick: () => void; pressed?: boolean; iconOnly?: boolean; wide?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={pressed}
-      aria-label={`${label}${vi ? ` (${vi})` : ""}${extra ? ` ${extra}` : ""}${badge ? `, ${badge} việc cần nhận` : ""}`}
+      aria-label={`${label}${vi ? ` (${vi})` : ""}${extra ? ` ${extra}` : ""}${badge ? `, ${badge} ${badgeSay}` : ""}`}
       className={`relative min-h-10 min-w-10 ${wide ? "hidden sm:flex" : "flex"} items-center justify-center gap-1.5 rounded-full border-2 border-ink bg-card px-2.5 text-sm font-bold shadow-[0_2px_0_0_var(--color-ink)] hover:bg-sun-soft active:translate-y-px active:shadow-none ${nudge ? "farm-nudge" : ""}`}
     >
       {icon}
@@ -55,7 +55,12 @@ export function FarmHud({
   onSound,
   full,
   onFull,
+  hero,
+  onHero,
 }: {
+  /** the hunter's level, and what waits on the character sheet (new pieces, points to spend) */
+  hero: { lv: number; badge: number };
+  onHero: () => void;
   level: number;
   /** the farmer's work title at this level */
   title: { en: string; vi: string };
@@ -97,6 +102,8 @@ export function FarmHud({
             </span>
           </span>
         </div>
+        {/* the purse, and the character sheet beside it (on a phone the two share a row under the level) */}
+        <div className="flex items-center gap-1.5">
         <div className="flex min-h-10 items-center gap-1.5 rounded-full border-2 border-ink bg-card py-1 pl-2 pr-1 shadow-[0_2px_0_0_var(--color-ink)]" title={`Hôm nay từ nông trại: ${farmToday}/${cap} xu`}>
           <Coins className="size-5 text-tangerine-deep" aria-hidden />
           <span key={bump} className={`font-display text-lg font-extrabold tabular-nums ${bump ? "stress-pop" : ""}`}>
@@ -106,6 +113,21 @@ export function FarmHud({
           <button type="button" onClick={onEarn} aria-label="Kiếm xu nhanh" title="Kiếm xu nhanh" className="ml-0.5 grid size-7 place-items-center rounded-full border-2 border-ink bg-sun hover:bg-sun-soft">
             <Plus className="size-4" aria-hidden />
           </button>
+        </div>
+        <HudButton
+          icon={
+            <span aria-hidden className="relative grid size-6 place-items-center">
+              <Swords className="size-5" />
+              <span className="absolute -bottom-1.5 -right-2 rounded-full border border-ink bg-[#6343e0] px-1 text-[9px] font-extrabold leading-3 text-white">{hero.lv}</span>
+            </span>
+          }
+          label="Hero"
+          vi="Nhân vật"
+          badge={hero.badge ? String(hero.badge) : undefined}
+          badgeSay="điều mới"
+          nudge={hero.badge > 0}
+          onClick={onHero}
+        />
         </div>
       </div>
       <div className="pointer-events-auto grid min-w-0 grid-cols-2 justify-items-end gap-1.5 sm:flex sm:flex-wrap sm:justify-end">

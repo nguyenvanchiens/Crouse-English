@@ -74,13 +74,14 @@ export function Modal({ open, onClose, title, wide, children }: { open: boolean;
       {/* the title and the close button stay put at the top; only what is under them scrolls */}
       {open && (
         <div className="flex max-h-[calc(90dvh-5px)] flex-col">
-          <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-ink/10 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
+          {/* on a short screen (a phone held sideways) the title takes one line, to leave the room to what is under it */}
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-ink/10 px-5 pb-3 pt-5 sm:px-6 sm:pt-6 short:items-center short:pb-2 short:pt-2.5">
             {/* "English · Tiếng Việt": the Vietnamese smaller after it */}
-            <h2 className="font-display text-2xl font-bold">
+            <h2 className="font-display text-2xl font-bold short:text-xl">
               {title.split(" · ")[0]}
-              {title.includes(" · ") && <span className="block text-sm font-semibold text-ink-soft">{title.split(" · ").slice(1).join(" · ")}</span>}
+              {title.includes(" · ") && <span className="block text-sm font-semibold text-ink-soft short:ml-2 short:inline">{title.split(" · ").slice(1).join(" · ")}</span>}
             </h2>
-            <button type="button" onClick={onClose} aria-label="Đóng" className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink hover:bg-sun-soft">
+            <button type="button" onClick={onClose} aria-label="Đóng" className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink hover:bg-sun-soft short:size-9">
               <X className="size-5" aria-hidden />
             </button>
           </div>
