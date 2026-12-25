@@ -45,10 +45,10 @@ const TIP_LETTERS = 60;
 export function TeachView({ word }: { word: PackWord }) {
   const tip = word.tip && word.tip.length <= TIP_LETTERS ? word.tip : null;
   return (
-    <div className="mx-auto w-full max-w-md @container" style={fitting(word.w, 3)}>
+    <div className="mx-auto w-full max-w-md">
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
       <div className="clay mt-3 flex flex-col items-center p-6 text-center sm:p-8 short:flex-row short:gap-5 short:p-4 short:text-left">
-        <div className="flex items-center gap-5 short:gap-3">
+        <div className="flex shrink-0 items-center gap-5 short:gap-3">
           {/* a number is its own picture, in the letters of the site */}
           {word.img ? (
             <SpriteView of={word.img} className="practice-pop size-24 shrink-0 min-[22rem]:size-28 short:size-16" />
@@ -57,7 +57,8 @@ export function TeachView({ word }: { word: PackWord }) {
           )}
           <Speaker text={word.w} label={`Nghe từ ${word.w}`} big />
         </div>
-        <div className="mt-4 short:mt-0">
+        {/* the word is as wide as this at most: beside the picture and the button when the phone is held sideways */}
+        <div className="mt-4 w-full @container short:mt-0 short:w-auto short:min-w-0 short:flex-1" style={fitting(word.w, 0)}>
           <p lang="en" className="font-display text-[length:min(3rem,var(--fit))] font-extrabold leading-none short:text-[length:min(2.25rem,var(--fit))]">{word.w}</p>
           <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-3 short:justify-start">
             <Syllables word={word} />

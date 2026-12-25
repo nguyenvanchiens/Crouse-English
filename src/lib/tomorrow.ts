@@ -1,4 +1,4 @@
-import { apartFrom, asksAnything, dueMistakes, dueWords, needsReview, reviewPlan, TAUGHT_AT_ONCE, waitingFor } from "./due";
+import { asksAnything, dueMistakes, dueWords, NAMED, needsReview, reviewPlan, sureOf, waitingFor } from "./due";
 import type { StudyStep } from "./learn-path";
 import { freshWords } from "./new-words";
 import { comingOf, type Coming } from "./part-text";
@@ -27,8 +27,6 @@ export interface Tomorrow {
   next: Coming | null;
 }
 
-/** Old words named, at most: a session of any kind asks more than these from the queue's top. */
-const NAMED = 4;
 /** A word the learner may still add before then: written like no other. */
 const ANY_WORD: KeyedWord = { key: "/", word: { w: "", ipa: "", vi: "" } };
 
@@ -53,8 +51,7 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing }
   const day = addDays(today, 1);
   const words = dueWords(state.srs, day, (k) => book.get(k) !== undefined).map((key): KeyedWord => ({ key, word: book.get(key)! }));
   const { taught, added } = waiting;
-  /** Words due, then words of full lessons never asked: the order a session asks them in. */
-  const named = (due: KeyedWord[], first: KeyedWord[]) => [...due, ...first].slice(0, NAMED).map((x) => x.word.w);
+  const named = (xs: KeyedWord[]) => xs.map((x) => x.word.w);
   const part = study?.kind === "lesson" ? (study.part ?? null) : null;
   const next: Coming | null =
     study?.kind === "lesson" || study?.kind === "chapter"
@@ -64,20 +61,20 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing }
   if (needsReview(waitingFor(load), state.reviews.run) || !study || study.kind === "done") {
     const plan = reviewPlan(load);
     if (!asksAnything(plan)) return null;
-    const again = named(words, taught.slice(0, plan.taught));
+    const again = named([...words, ...taught.slice(0, plan.taught)].slice(0, NAMED));
     return { kind: "review", again, more: plan.words + plan.taught - again.length, mistakes: plan.mistakes, fresh: [], added: plan.added, next };
   }
   // the test asks none of them
   if (study.kind === "test") return { kind: "test", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null };
 
   // another lesson's new words are not known here: its title stands for them
-  if (pack === null || !next?.same) return { kind: "lesson", again: named(words, taught.slice(0, TAUGHT_AT_ONCE)), more: 0, mistakes: 0, fresh: [], added: 0, next };
+  if (pack === null || !next?.same) return { kind: "lesson", again: named(sureOf(words, taught)), more: 0, mistakes: 0, fresh: [], added: 0, next };
   /** What the session teaches, with these words of the learner's own waiting. */
   const teach = (theirs: KeyedWord[]) => freshWords(pack, next.part, { srs: state.srs, due: words, taught, added: theirs });
   const most = teach([]);
   // an old word written like one it may teach is not named: it waits then
   const mayTeach = [...most.own, ...most.extra];
-  const again = named(apartFrom(words, mayTeach), apartFrom(taught, mayTeach).slice(0, TAUGHT_AT_ONCE));
+  const again = named(sureOf(words, taught, mayTeach));
   // the place a word added before then would take is not promised to one of the lesson's
   const sure = teach(added.length > 0 ? added : [ANY_WORD]);
   const fresh = [...sure.own, ...sure.extra].map((x) => x.word.w);

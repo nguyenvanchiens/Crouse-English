@@ -185,7 +185,8 @@ const behind = ({ lessons, practiced }: ProgressState): string[] => [
 /**
  * The progress saved; `copy` is what was kept of the review, used when the progress was saved without it, and `parts`
  * what was kept of the lessons' parts: without it this learner comes from before there were any, and in a course whose
- * change it does not name, from before that change.
+ * change it does not name, from before that change: but not in a lesson with parts gone through, which a page opened
+ * before the change has saved again.
  */
 export function parseState(raw: string | null, copy: string | null = null, parts: string | null = null): ProgressState {
   const state = parseMain(raw, copy);
@@ -194,11 +195,9 @@ export function parseState(raw: string | null, copy: string | null = null, parts
   // the first of them did not say so
   const known = kept.courses === undefined ? CHANGED_COURSES.slice(0, 1) : strings(kept.courses);
   const later = CHANGED_COURSES.filter((c) => !known.includes(c));
-  return {
-    ...state,
-    parts: isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {},
-    before: [...new Set([...strings(kept.before), ...behind(state).filter((k) => later.some((c) => k.startsWith(`${courseChanged(c)}/`)))])],
-  };
+  const marks = isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {};
+  const from = behind(state).filter((k) => !marks[k]?.length && later.some((c) => k.startsWith(`${courseChanged(c)}/`)));
+  return { ...state, parts: marks, before: [...new Set([...strings(kept.before), ...from])] };
 }
 
 function parseMain(raw: string | null, copy: string | null): ProgressState {

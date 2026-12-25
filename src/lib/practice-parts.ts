@@ -1,12 +1,13 @@
 import type { Exercise, LessonPart } from "@/content/types";
-import { apartFrom, TAUGHT_AT_ONCE } from "./due";
+import { apartFrom, sureOf, TAUGHT_AT_ONCE } from "./due";
 import { freshWords } from "./new-words";
 import { sentenceOf, type Item, type PackParts, type PracticePack, type Said, type Scene, type SceneAsk } from "./practice";
 import { buildItem, canAsk, eachOnce, first, isPicked, kit, ownBook, speakItem, type Ask, type SessionContext } from "./practice-build";
-import { END_SECONDS, secondsOf, SESSION_SECONDS } from "./practice-time";
+import { END_SECONDS, PACES, secondsOf, SESSION_SECONDS } from "./practice-time";
 import { exerciseKey, vocabKey } from "./progress-core";
 import { freshFirst } from "./test-draw";
 import { turned } from "./turned";
+import type { KeyedWord } from "./word-book";
 
 /*
  * Puts together the short sessions of a lesson learned part by part, but the first (its words, see practice-build):
@@ -16,12 +17,13 @@ import { turned } from "./turned";
  *   read  its reading text, questions about it, exercises
  *   own   two things to ask, some sentences about oneself to write, look at again and say
  * Each opens with a board of old words, teaches three new ones just before what follows, and matches them again at the
- * end. What is only good to have comes in while there is time for it.
+ * end. What is only good to have comes in while there is time for it. From B1 on, where a conversation, a text or a
+ * message may take nearly all of it, so do that last board, a third one and an exercise: see Slot.
  */
 
 /**
- * Some screens in their place in the session. `want`: only if there is time, the lowest first. `gives`: there unless
- * what must be, a long conversation or text or a message, takes nearly the whole session by itself; the lowest stays longest.
+ * Some screens in their place in the session. `want`: only if there is time, the lowest first. `gives`: there unless a
+ * session of B1 or above is full without it; the lowest stays longest.
  */
 interface Slot {
   items: Item[];
@@ -31,7 +33,7 @@ interface Slot {
 /** The seconds a session may take with all that `gives` in it. */
 const FULL = 1.15 * SESSION_SECONDS;
 
-function inTime(slots: readonly Slot[]): Item[] {
+function inTime(slots: readonly Slot[], full: number): Item[] {
   const seconds = (x: Slot) => x.items.reduce((n, i) => n + secondsOf(i), 0);
   let took = END_SECONDS;
   const taken = new Set<Slot>();
@@ -43,12 +45,12 @@ function inTime(slots: readonly Slot[]): Item[] {
     }
   };
   take(slots.filter((x) => x.want === undefined && x.gives === undefined), Infinity);
-  take(slots.filter((x) => x.gives !== undefined).sort((a, b) => a.gives! - b.gives!), FULL);
+  take(slots.filter((x) => x.gives !== undefined).sort((a, b) => a.gives! - b.gives!), full);
   take(slots.filter((x) => x.want !== undefined).sort((a, b) => a.want! - b.want!), SESSION_SECONDS);
   return slots.flatMap((x) => (taken.has(x) ? x.items : []));
 }
 
-/** From this many old words waiting, a third board of them comes however long the session is. */
+/** From this many old words waiting, a third board of them comes before what is only good to have. */
 const THIRD_BOARD_AT = 12;
 /** Questions about the reading text in one session. */
 const READING_QUESTIONS = 3;
@@ -63,7 +65,8 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
   const { taught = [], added = [] } = ctx;
 
   // the words: those taught now, those due, and those of full lessons never asked
-  const now = freshWords(pack, part, { srs, due: k.due, taught, added });
+  const queued = { srs, due: k.due, taught };
+  const now = freshWords(pack, part, { ...queued, added });
   const fresh = [...now.own, ...now.extra, ...now.added].map((x) => first(x, false));
   const queue: Ask[] = [...apartFrom(k.due, fresh), ...apartFrom(taught, fresh).slice(0, TAUGHT_AT_ONCE).map((x) => first(x, true))];
   const waiting = queue.length;
@@ -77,15 +80,18 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
   const opening = k.fillBoard([], queue, known);
   const closing = k.fillBoard(fresh, queue, known.filter((x) => !opening.includes(x)));
   const between = k.fillBoard([], queue);
-  /** Those due longest are asked in any case: the end screen of the day before may have named them. */
-  const oldest = (x: Ask) => k.due.slice(0, 4).some((d) => d.key === x.key);
-  // when no board could take one of them, a word like another on it, it is asked alone
-  const alone = queue.filter((x) => queue.length <= 2 || (srs[x.key] && oldest(x)));
+  // the end screen of the day before may have named the first of them, not knowing yet what the learner would add
+  const may = freshWords(pack, part, { ...queued, added: [] });
+  const named = new Set(sureOf<KeyedWord>(k.due, taught, [...may.own, ...may.extra]).map((x) => x.key));
+  const sure = (x: Ask) => named.has(x.key);
+  // no board could take these, a word like another on it: one named is asked alone, and so are the last one or two
+  const alone = queue.filter(sure);
+  const last = queue.length <= 2 ? queue.filter((x) => !sure(x)) : [];
 
   const cards = fresh.flatMap((x, i): Item[] => [k.teach(x), k.quiz((["meaning", "recall", "listen"] as const)[tts ? i % 3 : i % 2], x)]);
   const opens: Slot = { items: boardOf(opening) };
-  const closes: Slot[] = [{ items: boardOf(closing), ...(closing.some(oldest) ? {} : { gives: 1 }) }, { items: alone.map(k.quizByBox) }];
-  const more: Slot = { items: boardOf(between), ...(between.some(oldest) ? {} : waiting >= THIRD_BOARD_AT ? { gives: 2 } : { want: 1 }) };
+  const closes: Slot[] = [{ items: boardOf(closing), ...(closing.some(sure) ? {} : { gives: 1 }) }, { items: alone.map(k.quizByBox) }, { items: last.map(k.quizByBox), gives: 4 }];
+  const more: Slot = { items: boardOf(between), ...(between.some(sure) ? {} : waiting >= THIRD_BOARD_AT ? { gives: 2 } : { want: 1 }) };
 
   const exercise = (x: Exercise, about: Partial<Extract<Item, { kind: "exercise" }>> = {}): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...about });
   const said = ({ exercise: x, sound }: Said, of: "reply" | "message") => exercise(x, { of, ...(sound ? { sound } : tts ? {} : { read: true }) });
@@ -154,5 +160,5 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
       ];
     },
   };
-  return inTime(of[part](parts));
+  return inTime(of[part](parts), PACES[pack.level] ? FULL : Infinity);
 }

@@ -194,7 +194,7 @@ describe("a level above the first two", () => {
     expect((60 * 340) / text("C1")).toBeLessThan(160);
   });
   it("asks the four words that waited longest in a full session too, also two that cannot stand on one board", () => {
-    const alike = { ...pack, parts: { ...pack.parts!, read: { ...read, paragraphs: [`${LONG[0]} ${LONG[0]}`], ...at("B1") } } };
+    const alike: PracticePack = { ...pack, level: "B1", parts: { ...pack.parts!, read: { ...read, paragraphs: [`${LONG[0]} ${LONG[0]}`], ...at("B1") } } };
     const same = [word("lately", "dạo này, gần đây"), word("recently", "gần đây, mới đây"), word("before", "trước đây"), word("yet", "chưa")];
     const book = wordBook([{ course: "c", lists: [pack.words, pack.parts!.extra.read] }, { course: "d", lists: [same] }]);
     for (let seed = 0; seed < 12; seed++) {
@@ -203,9 +203,37 @@ describe("a level above the first two", () => {
       expect(askedWords(items).filter((k) => k.startsWith("d/")).sort(), String(seed)).toEqual(same.map((w) => vocabKey("d", w.w)).sort());
     }
   });
+  /** A lesson of B1 with the longest of texts. */
+  const longest: PracticePack = { ...pack, level: "B1", parts: { ...pack.parts!, read: { ...read, paragraphs: [`${LONG[0]} ${LONG[0]}`], ...at("B1") } } };
+  const fronts = (items: Item[]) => items.filter((x) => x.kind === "pairs").map(itemWords);
+  it("asks a word of a full lesson named the day before, also when it cannot share the first board with a word due", () => {
+    const due = [word("lately", "dạo này, gần đây")];
+    const full = [word("recently", "gần đây, mới đây"), word("ticket", "vé"), word("bridge", "cây cầu")];
+    const book = wordBook([{ course: "c", lists: [pack.words, pack.parts!.extra.read] }, { course: "d", lists: [due, full] }]);
+    const taught = full.map((w): KeyedWord => ({ key: vocabKey("d", w.w), word: w }));
+    for (let seed = 0; seed < 12; seed++) {
+      const items = buildPart(longest, "read", ctx({ ...cards(0, OWN), [vocabKey("d", "lately")]: card(2) }, { rng: seeded(seed), book, taught }));
+      expect(askedWords(items).filter((k) => k.startsWith("d/")).sort(), String(seed)).toEqual(["d/bridge", "d/lately", "d/recently", "d/ticket"]);
+    }
+  });
+  it("leaves out the few words left over before the board of the words just taught", () => {
+    for (let due = 5; due <= 21; due++) {
+      const items = buildPart(longest, "read", ctx(cards(due, OWN)));
+      const boards = fronts(items);
+      const next = items.flatMap((x) => (x.kind === "teach" ? [x.key] : []));
+      const alone = items.filter((x) => !["teach", "pairs"].includes(x.kind)).flatMap(itemWords).filter((k) => k.startsWith("d/"));
+      if (alone.length > 0) expect(boards.some((b) => next.some((k) => b.includes(k))), String(due)).toBe(true);
+    }
+  });
+  it("asks as many old words as before in the first two levels, however long the session is", () => {
+    for (const [level, boards] of [["A1", 3], ["A2", 3], ["B1", 2]] as const) {
+      const items = buildPart({ ...longest, level, parts: { ...longest.parts!, read: { ...read, ...at(level) } } }, "read", ctx(cards(20, OWN.slice(0, 5))));
+      expect(fronts(items).length, level)[level === "B1" ? "toBeLessThanOrEqual" : "toBe"](boards);
+    }
+  });
   it("reads a long text in the time of a session: the exercises after it give way", () => {
     for (const due of [0, 3, 8, 20]) {
-      const items = buildPart({ ...pack, parts: { ...pack.parts!, read: { ...read, ...at("B1") } } }, "read", ctx(cards(due, OWN)));
+      const items = buildPart({ ...pack, level: "B1", parts: { ...pack.parts!, read: { ...read, ...at("B1") } } }, "read", ctx(cards(due, OWN)));
       expect(sessionSeconds(items), String(due)).toBeLessThanOrEqual(SESSION_SECONDS * 1.25);
       expect(kinds(items).filter((k) => k === "text" || k === "reading"), String(due)).toEqual(["text", "reading", "reading", "reading"]);
     }

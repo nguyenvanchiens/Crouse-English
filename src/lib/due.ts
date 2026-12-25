@@ -84,6 +84,15 @@ export function apartFrom<T extends { key: string }>(xs: readonly T[], words: re
   return xs.filter((x) => !written.has(spellingOf(x.key)));
 }
 
+/** Old words the end screen names for the day after, at most (see tomorrow.ts). */
+export const NAMED = 4;
+/**
+ * The old words a lesson's session asks in any case, so those that may be named the day before: the front of its
+ * queue, words due and then words of full lessons never asked. One written like a word it may teach waits.
+ */
+export const sureOf = <T extends { key: string }>(due: readonly T[], taught: readonly T[], mayTeach: readonly { key: string }[] = []): T[] =>
+  [...apartFrom(due, mayTeach), ...apartFrom(taught, mayTeach).slice(0, TAUGHT_AT_ONCE)].slice(0, NAMED);
+
 /** The exercises done wrong that are due on a day: those not yet put right first, then the longest overdue. */
 export function dueMistakes(mistakes: Record<string, SrsCard>, day: string): string[] {
   return Object.entries(mistakes)
