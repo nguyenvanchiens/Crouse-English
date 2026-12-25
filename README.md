@@ -45,6 +45,6 @@ Còn để trống thì link chia sẻ lên Facebook, Zalo không có ảnh, và
 
 Đọc `docs/superpowers/content-authoring-brief.md` trước khi viết hoặc sửa bài. Test `src/lib/content.test.ts` kiểm tra chuẩn của mọi bài: đủ 7 bước, số câu và dạng bài tập, độ dài bài đọc và bài viết theo cấp, IPA kiểu Anh-Anh, không dạy lại từ vựng của cấp dưới, và đề cuối khóa không chép câu hỏi trong bài.
 
-Mỗi cấp có khoảng 9–12 giờ bài học. Cambridge English ước tính cần 90–100 giờ học để đạt A1 và 700–800 giờ để đạt C1 (tính từ đầu), nên trang khóa học ghi rõ số giờ đó kèm kế hoạch tự học ngoài khóa.
+Mỗi cấp từ A1 đến C1 có khoảng 11–13 giờ bài học. Cambridge English ước tính cần 90–100 giờ học để đạt A1 và 700–800 giờ để đạt C1 (tính từ đầu), nên trang khóa học ghi rõ số giờ đó kèm kế hoạch tự học ngoài khóa.
 
 Giáo viên của mỗi khóa là nhân vật dẫn dắt; trang không hiển thị đánh giá hay số liệu học viên chưa có thật.

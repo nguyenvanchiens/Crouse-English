@@ -100,7 +100,7 @@ export function RewardsShop() {
 
       {GROUPS.map((g) => (
         <section key={g.kind} aria-labelledby={`shop-${g.kind}`}>
-          <h2 id={`shop-${g.kind}`} className="font-display text-3xl font-extrabold">{g.title}</h2>
+          <h2 id={`shop-${g.kind}`} className="scroll-mt-24 font-display text-3xl font-extrabold">{g.title}</h2>
           <p className="mt-2 text-ink-soft">{g.hint}</p>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {REWARDS.filter((r) => r.kind === g.kind).map((r) => {
