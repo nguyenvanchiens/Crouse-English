@@ -322,7 +322,6 @@ export const IN_TEXT_IPA: Record<string, Record<string, string>> = {
     syllables: "âm tiết",
     "ends in": "kết thúc bằng",
     "starts with": "bắt đầu bằng",
-    sound: "âm, âm thanh",
     "sounds like": "nghe giống như",
     "an apple": "một quả táo",
     "a napple": "an apple đọc nối liền",

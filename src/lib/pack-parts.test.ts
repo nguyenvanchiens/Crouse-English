@@ -100,7 +100,7 @@ describe("what a lesson's short sessions are made of", () => {
   });
 
   it("explains a word as its own text means it, where the course's meaning would mislead", () => {
-    const lessons = new Map([A2, B1, B2, C1, courses.find((c) => c.slug === "phat-am-ipa")!].flatMap((c) => c.modules.flatMap((m) => m.lessons).map((l) => [l.slug, { c, l }] as const)));
+    const lessons = new Map([A2, B1, B2, C1, COURSES.find((c) => c.slug === "phat-am-ipa")!].flatMap((c) => c.modules.flatMap((m) => m.lessons).map((l) => [l.slug, { c, l }] as const)));
     for (const [slug, meanings] of Object.entries(IN_TEXT)) {
       const { c, l } = lessons.get(slug)!;
       const pieces = packParts(c, l)!.read.glossed.flat();
