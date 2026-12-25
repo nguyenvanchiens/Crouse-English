@@ -19,7 +19,7 @@ export default parts({
           "Right. I'd better set two alarms tonight, then.",
         ],
         2,
-        "Is said to be là nghe đồn: Nghe nói sếp mới rất khắt khe chuyện giờ giấc. Vậy thì: Right. I'd better set two alarms tonight, then. (Được rồi. Thế thì tối nay mình phải đặt hai báo thức.) Whenever we like là hiểu ngược, còn where to put commas là nghe punctuality (sự đúng giờ) thành punctuation (dấu câu).",
+        "Is said to be là nghe đồn: Nghe nói sếp mới rất khắt khe chuyện giờ giấc. Hãy đáp: Right. I'd better set two alarms tonight, then. (Được rồi. Thế thì tối nay mình phải đặt hai báo thức.) Whenever we like là hiểu ngược, còn where to put commas là nghe punctuality (sự đúng giờ) thành punctuation (dấu câu).",
       ),
       reply(
         "c1-n11-p2",
@@ -30,7 +30,7 @@ export default parts({
           "How lovely! It must be beautiful at sunset.",
         ],
         0,
-        "Khách đang phàn nàn: Đã hứa là phòng nhìn ra biển, vậy mà trước mặt là bãi đỗ xe. Hãy xin lỗi: I'm so sorry. Let me see what else is free. (Tôi rất xin lỗi. Để tôi xem còn phòng nào trống.) The car park is full là tưởng khách cần chỗ đỗ xe, còn How lovely! là chỉ nghe thấy sea view.",
+        "Khách đang phàn nàn: Hứa phòng nhìn ra biển, vậy mà trước mặt là bãi đỗ xe. Hãy xin lỗi: I'm so sorry. Let me see what else is free. (Tôi rất xin lỗi. Để tôi xem còn phòng nào trống.) The car park is full là tưởng khách cần chỗ đỗ, còn How lovely! là chỉ nghe sea view.",
       ),
       reply(
         "c1-n11-p3",

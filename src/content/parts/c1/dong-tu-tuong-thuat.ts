@@ -41,7 +41,7 @@ export default parts({
           "Is that the time? We'd better run!",
         ],
         2,
-        "Người kia đang giục khéo: Nói để bạn biết, mười phút nữa là chuyến xe cuối chạy. Hãy đáp: Is that the time? We'd better run! (Muộn thế rồi cơ à? Mình chạy mau thôi!) I can't see any bus là hiểu point out thành chỉ tay vào xe, còn We'll get the one after là quên rằng đó là chuyến cuối.",
+        "Người kia đang giục khéo: Mười phút nữa là chuyến xe cuối chạy đấy. Hãy đáp: Is that the time? We'd better run! (Muộn thế rồi cơ à? Mình chạy mau thôi!) I can't see any bus là hiểu point out thành chỉ tay vào xe, còn We'll get the one after là quên rằng đó là chuyến cuối.",
       ),
     ],
   },

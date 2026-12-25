@@ -113,8 +113,8 @@ export default async function StartHerePage() {
       title: "Học khóa đúng cấp, lần lượt từng bài",
       time: `khoảng ${hoursOfLevels(courses)} giờ mỗi cấp`,
       body: [
-        `Mỗi bài từ A1 đến B1 chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Ở A2 và B1, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}, và phần cuối là viết một tin nhắn, lâu hơn chừng một phút.`,
-        `Ở B2 và C1, một bài thường cần 2 đến 4 lượt ${SHORT} để gặp hết từ và mẫu câu. Hội thoại, bài đọc, luyện nói và viết nằm trong bài đầy đủ, khoảng 30–35 phút.`,
+        `Mỗi bài chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Từ A2, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}, và phần cuối là viết một tin nhắn.`,
+        `Càng lên cao, bài đọc và tin nhắn càng dài: ở B2 và C1, hai phần đó mất chừng 7–8 phút. Hôm nào rảnh, bạn mở thêm bài đầy đủ, khoảng 30–35 phút.`,
       ],
       href: "/khoa-hoc",
       link: "Xem các khóa học",
@@ -208,7 +208,7 @@ export default async function StartHerePage() {
         <div className="mt-5 space-y-2 text-pretty text-lg">
           <p>Theo lịch này, {A1_TAKES.weekdays} là xong A1. Học cả cuối tuần thì {A1_TAKES.two}; mỗi ngày chỉ một lượt thì {A1_TAKES.one}.</p>
           <p>Hôm nào bận, một lượt {SHORT} là đủ để giữ chuỗi ngày học.</p>
-          <p>A2 và B1 học y như vậy. Ở B2 và C1, ngày thường vẫn luyện 5–10 phút, còn bài đầy đủ thì chia làm hai buổi, mỗi buổi 15–20 phút.</p>
+          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu.</p>
         </div>
       </section>
 

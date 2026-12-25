@@ -43,6 +43,7 @@ import {
 } from "./progress-core";
 import { POINTS } from "./points";
 import { questsFor } from "./quests";
+import { asWhole } from "./test-whole";
 
 const at = (day: string, h = 10) => new Date(`${day}T${String(h).padStart(2, "0")}:00:00`);
 
@@ -581,15 +582,17 @@ describe("the path of lessons", async () => {
 
   it("moves on after two sessions, or a lesson finished in full", () => {
     // a course whose lessons have no parts
-    const [one, two] = b2.modules[0].lessons;
-    let s = finish(emptyState(), one.slug, b2);
-    expect(isCovered(s, b2, one)).toBe(false);
-    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: one.slug } });
-    s = finish(s, one.slug, b2);
-    expect(isCovered(s, b2, one)).toBe(true);
-    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: two.slug } });
-    const full: ProgressState = { ...emptyState(), lessons: { [`${b2.slug}/${one.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
-    expect(isCovered(full, b2, one)).toBe(true);
+    const whole = asWhole(b2);
+    const path = courses.map((c) => (c === b2 ? whole : c));
+    const [one, two] = whole.modules[0].lessons;
+    let s = finish(emptyState(), one.slug, whole);
+    expect(isCovered(s, whole, one)).toBe(false);
+    expect(studyStep(path, s)).toMatchObject({ kind: "lesson", lesson: { slug: one.slug } });
+    s = finish(s, one.slug, whole);
+    expect(isCovered(s, whole, one)).toBe(true);
+    expect(studyStep(path, s)).toMatchObject({ kind: "lesson", lesson: { slug: two.slug } });
+    const full: ProgressState = { ...emptyState(), lessons: { [`${whole.slug}/${one.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
+    expect(isCovered(full, whole, one)).toBe(true);
   });
 
   it("goes through every part of a lesson that has them, though it is behind the learner after two", () => {

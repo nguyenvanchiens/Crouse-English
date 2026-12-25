@@ -14,21 +14,21 @@ export default parts({
         "Presumably, you'll need a lift to the airport tomorrow morning.",
         ["No, thanks. I'd rather take the stairs.", "If it's no trouble, that would be wonderful.", "Yes, thanks. My flight landed an hour ago."],
         1,
-        "Presumably là đoán có cơ sở, ở đây là để ngỏ ý giúp: Chắc sáng mai bạn cần người chở ra sân bay nhỉ? Hãy nhận lời: If it's no trouble, that would be wonderful. (Nếu không phiền thì tốt quá.) Take the stairs là hiểu a lift (đi nhờ xe) thành thang máy, còn landed an hour ago là nói chuyến bay đã xong.",
+        "Presumably là đoán có cơ sở, ở đây để ngỏ ý giúp: Chắc sáng mai bạn cần người chở ra sân bay nhỉ? Hãy nhận lời: If it's no trouble, that would be wonderful. (Nếu không phiền thì tốt quá.) Take the stairs là hiểu a lift thành thang máy, còn landed an hour ago là đã bay xong.",
       ),
       reply(
         "c1-n15-p2",
         "He's supposedly an expert, but he had to ask me how to switch it on.",
         ["That was kind of him. Was it easy after that?", "Of course. Just press the green button on the left.", "Some expert! Where on earth did they find him?"],
         2,
-        "Supposedly cho thấy người nói không tin lắm: Nghe bảo anh ta là chuyên gia, thế mà phải hỏi mình cách bật máy. Hãy hùa theo: Some expert! Where on earth did they find him? (Chuyên gia gì mà lạ! Họ kiếm đâu ra thế?) That was kind of him là nhầm ai hỏi ai, còn Just press the green button là tưởng mình được hỏi.",
+        "Supposedly tỏ ý không tin: Nghe bảo anh ta là chuyên gia, thế mà phải hỏi mình cách bật máy. Hãy hùa theo: Some expert! Where on earth did they find him? (Chuyên gia gì mà lạ! Họ kiếm đâu ra thế?) Kind of him là nhầm ai giúp ai, còn press the green button là tưởng mình được hỏi.",
       ),
       reply(
         "c1-n15-p3",
         "Frankly, I was hoping to have a reply to my complaint before now.",
         ["I do apologise. I'll look into it straight away.", "Not at all. Please take as long as you need.", "You're welcome. I'm glad the reply was helpful."],
         0,
-        "Frankly báo trước một lời nói thẳng, ở đây là lời trách: Nói thật, tôi mong được trả lời khiếu nại từ trước rồi kia. Hãy xin lỗi: I do apologise. I'll look into it straight away. (Tôi thành thật xin lỗi. Tôi sẽ xem ngay.) Take as long as you need là tưởng người kia xin thêm thời gian, còn You're welcome là đáp lời cảm ơn.",
+        "Frankly ở đây báo trước lời trách: Nói thật, tôi cứ mong khiếu nại của mình được trả lời sớm hơn. Hãy xin lỗi: I do apologise. I'll look into it straight away. (Tôi thành thật xin lỗi. Tôi sẽ xem ngay.) Take as long as you need là hiểu ngược ý, còn You're welcome là đáp lời cảm ơn.",
       ),
     ],
   },
@@ -83,7 +83,7 @@ export default parts({
     write: {
       prompt: "Một tạp chí tiếng Anh trên mạng đăng bài “Cash will disappear within ten years” (Tiền mặt sẽ biến mất trong mười năm nữa) và mời bạn đọc viết thư về. Viết cho Ms Reid, biên tập viên: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Bạn có tin là tiền mặt sẽ biến mất không, chắc đến mức nào", "Điều bạn phải thừa nhận là phía bên kia nói đúng", "Bạn đoán vài năm tới mọi người quanh bạn sẽ trả tiền thế nào"],
-      model: "Dear Ms Reid,\nI read your article about the end of cash with interest. Frankly, I'm not sure it will happen so soon. Admittedly, my friends and I now pay for almost everything by phone. However, my grandmother, who sells vegetables at the market, clearly trusts notes more than any app. Presumably, younger people will stop carrying money within a few years, while their parents may well keep some at home.\nKind regards,\nCuong",
+      model: "Dear Ms Reid,\nI read with interest your article about the end of cash. Frankly, I'm not sure it will happen so soon. Admittedly, my friends and I now pay for almost everything by phone. However, my grandmother, who sells vegetables at the market, clearly trusts notes more than any app. Presumably, younger people will stop carrying money within a few years, while their parents may well keep some at home.\nKind regards,\nCuong",
       minWords: 40,
       help: [
         ["I read your article with interest.", "Tôi đã đọc bài viết và thấy rất đáng quan tâm."],

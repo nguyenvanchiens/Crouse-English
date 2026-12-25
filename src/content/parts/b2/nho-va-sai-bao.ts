@@ -14,21 +14,21 @@ export default parts({
         "I had my bike stolen outside the office last night.",
         ["How awful! Have you told the police yet?", "Good idea! How much did they charge you?", "Well done! Did you do it all by yourself?"],
         0,
-        "Have + đồ vật + V3 ở đây là chuyện không may: Tối qua mình bị mất trộm xe đạp ngay ngoài văn phòng. Hãy chia sẻ: How awful! Have you told the police yet? (Khiếp quá! Bạn báo công an chưa?) How much did they charge you? là tưởng bạn ấy thuê người làm, còn Well done! là khen người tự tay làm.",
+        "Had my bike stolen là chuyện không may: Tối qua mình bị mất trộm xe đạp ngay ngoài văn phòng. Đáp: How awful! Have you told the police yet? (Tệ quá! Bạn báo công an chưa?) How much did they charge you? là tưởng bạn ấy thuê người làm, còn Well done! là khen người tự tay làm.",
       ),
       reply(
         "b2-n19-p2",
         "I don't suppose you could get someone to look at the printer?",
         ["I'm sorry you think so. I did my best.", "It's by the lift, next to the kitchen.", "Of course. I'll call the technician now."],
         2,
-        "I don't suppose you could…? là lời nhờ rất lịch sự: Bạn gọi ai đến xem giúp cái máy in được không? Hãy nhận lời: Of course. I'll call the technician now. (Được chứ. Mình gọi kỹ thuật viên ngay.) I'm sorry you think so là tưởng bị chê kém, còn It's by the lift đáp cho câu hỏi máy in ở đâu.",
+        "I don't suppose you could…? là lời nhờ rất lịch sự: Bạn gọi ai đến xem giúp cái máy in được không? Đáp: Of course. I'll call the technician now. (Được chứ. Mình gọi kỹ thuật viên ngay.) I'm sorry you think so là tưởng bị chê, còn It's by the lift đáp cho câu hỏi máy in ở đâu.",
       ),
       reply(
         "b2-n19-p3",
         "You might want to have that report proofread before it goes out.",
         ["Thanks, I'd love one. Could you print it?", "Oh dear. Have you found any mistakes?", "Great! Then I'll send it off right away."],
         1,
-        "You might want to… là lời góp ý khéo: Có lẽ bạn nên cho người soát lỗi bản báo cáo đó trước khi gửi đi. Hãy hỏi lại: Oh dear. Have you found any mistakes? (Ôi. Bạn thấy có lỗi à?) Thanks, I'd love one là tưởng được mời lấy một bản, còn I'll send it off right away là bỏ qua lời nhắc.",
+        "You might want to… là lời góp ý khéo: Có lẽ bạn nên nhờ người soát lỗi báo cáo trước khi gửi. Hỏi lại: Oh dear. Have you found any mistakes? (Ôi. Bạn thấy có lỗi à?) Thanks, I'd love one là tưởng được mời lấy một bản, còn I'll send it off right away là bỏ qua lời nhắc.",
       ),
     ],
   },
@@ -39,7 +39,7 @@ export default parts({
     ask: [
       askCard(
         "SUIT – TOMORROW?",
-        "Bạn vừa làm đổ cà phê lên bộ vest mà ngày mai có cuộc họp quan trọng. Hỏi lễ tân khách sạn xem có thể cho giặt bộ vest kịp trước sáng mai không.",
+        "Bạn vừa làm đổ cà phê lên bộ vest mà ngày mai có cuộc họp quan trọng. Hỏi lễ tân khách sạn xem có thể cho người giặt bộ vest kịp trước sáng mai không.",
         [
           "Could I have my suit cleaned by tomorrow morning?",
           "Can I have my suit cleaned by tomorrow morning?",
@@ -68,7 +68,7 @@ export default parts({
           "Could you get someone to repair the roof?",
           "Could you get someone to look at the roof?",
           "Could you have someone fix the roof?",
-          "Can you have someone fix the roof?",
+          "Could you get the roof repaired?",
           "Could you have someone repair the roof?",
           "Could you get the roof fixed?",
           "Could you have the roof fixed?",
@@ -83,7 +83,7 @@ export default parts({
     write: {
       prompt: "Ms Hughes đang viết một bài báo về cách các gia đình trên thế giới dạy trẻ con tự lập, và cô muốn nghe chuyện của bạn. Viết email cho cô: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Hồi nhỏ, người lớn trong nhà bắt bạn làm gì, cho bạn làm gì", "Một việc đến giờ bạn vẫn nhờ hoặc thuê người khác làm, vì sao", "Theo bạn, trẻ con nên tập làm việc gì"],
-      model: "Dear Ms Hughes,\nWhen I was a child, my parents made me wash the dishes every evening, but they let me cook whatever I liked. I still can't sew, so I have my shirts mended by a tailor near my flat. In my opinion, we should get children to help with simple jobs early, because they soon learn to enjoy it.\nGood luck with your article.\nKind regards,\nVinh",
+      model: "Dear Ms Hughes,\nWhen I was a child, my parents made me wash the dishes every evening, but they let me cook whatever I liked. I still can't sew, so I have my shirts mended by a tailor near my flat. In my opinion, we should get children to help with simple jobs early, because they soon learn to enjoy it.\nGood luck with your article.\nKind regards,\nTuan",
       minWords: 35,
       help: [
         ["When I was a child, my parents made me", "Hồi nhỏ, bố mẹ bắt tôi…"],

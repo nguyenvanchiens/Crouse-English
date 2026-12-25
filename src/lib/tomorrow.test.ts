@@ -8,14 +8,16 @@ import { buildReview, buildSession, sessionsBefore } from "./practice-build";
 import { buildPack } from "./practice-pack";
 import { addDays, CUSTOM_COURSE, emptyState, exerciseKey, lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { courseWords } from "./review-source";
+import { asWhole } from "./test-whole";
 import { tomorrowOf } from "./tomorrow";
 import { listsOf, wordBook, type Waiting } from "./word-book";
 
 const TODAY = "2026-12-23";
 const NEXT = addDays(TODAY, 1);
 const courses = (await getCourses()).filter((c) => c.status === "open");
-const [A1, B2] = ["tieng-anh-a1", "tieng-anh-b2"].map((s) => courses.find((c) => c.slug === s)!);
-/** The lessons of a course that are practised as a whole. */
+const A1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
+/** A course whose lessons are practised as a whole. */
+const B2 = asWhole(courses.find((c) => c.slug === "tieng-anh-b2")!);
 const study = lessonsOf(B2).filter((l) => !l.final);
 const packOf = (lesson: string): PracticePack => buildPack(B2, lesson, courses)!;
 const pack = packOf(study[2].slug);

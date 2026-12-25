@@ -53,7 +53,7 @@ export default lesson({
     word("warranty", "/ˈwɒr.ən.ti/", "giấy bảo hành, chế độ bảo hành", "The laptop is still under warranty, so the repair is free.", "war|ran|ty", 0, "Âm đầu đọc là /wɒ/, gần “wo”, không đọc là “wa”."),
   ],
   exercises: [
-    mc("b2-n06-1", "We won't sign the contract ___ they lower the price.", ["unless", "in case", "otherwise", "as long as"], 0, "Unless = if… not: nếu họ không hạ giá thì chúng ta không ký."),
+    mc("b2-n06-1", "We won't sign the contract ___ they lower the price.", ["unless", "provided that", "otherwise", "as long as"], 0, "Unless = if… not: nếu họ không hạ giá thì chúng ta không ký. Provided that và as long as (miễn là) cho nghĩa ngược lại."),
     mc("b2-n06-2", "Take some cash ___ the card machine isn't working.", ["unless", "provided that", "in case"], 2, "Mang tiền mặt trước để phòng hờ, nên dùng in case."),
     fill("b2-n06-3", "Save your work regularly. ___, you might lose everything. (nếu không thì)", ["Otherwise", "If not", "Or else", "If you don't", "If you do not"], "Otherwise (hoặc If not) mở đầu mệnh đề kết quả: nếu không làm điều vừa nói thì…"),
     fill("b2-n06-4", "You can borrow my car as long as you ___ it back by six. (bring)", ["bring"], "Sau as long as dùng hiện tại đơn để nói về tương lai, không dùng will bring."),
@@ -66,7 +66,7 @@ export default lesson({
     fill("b2-n06-11", "Write down the hotel address ___ your phone battery dies. (phòng khi)", ["in case"], "Ghi lại địa chỉ trước để phòng hờ: in case. Không dùng if, vì việc ghi địa chỉ làm ngay bây giờ, dù pin có hết hay không."),
     fill("b2-n06-12", "We'll launch the new app on Monday ___ the tests show a serious problem. (trừ khi)", ["unless"], "Unless = if… not: sẽ ra mắt, trừ khi kiểm thử phát hiện lỗi nghiêm trọng."),
     correct("b2-n06-13", "As long as you will finish the report by Friday, you can take Monday off.", ["As long as you finish the report by Friday, you can take Monday off."], "Sau as long as (cũng như if, unless, provided that) dùng hiện tại đơn để nói về tương lai: you finish, không dùng will."),
-    reorder("b2-n06-14", "Hurry up; otherwise, we'll miss the train.", "Otherwise (nếu không thì) luôn mở đầu phần kết quả, nên đứng sau lời khuyên hoặc mệnh lệnh."),
+    reorder("b2-n06-14", "Hurry up; otherwise, we'll miss the train.", "Otherwise (nếu không thì) nói về kết quả, nên đứng sau lời khuyên hoặc mệnh lệnh. Nó thường mở đầu phần kết quả, cũng có khi đứng cuối câu: We'll miss the train otherwise.", ["Hurry up; we'll miss the train otherwise."]),
   ],
   speaking: [
     say("I'll send you a copy in case you need it.", "Tôi sẽ gửi anh một bản phòng khi anh cần đến."),

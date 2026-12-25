@@ -91,7 +91,7 @@ export default lesson({
     B("So what should we prioritise in the next campaign?", "Vậy trong chiến dịch tới chúng tôi nên ưu tiên điều gì?"),
     A("Customer research first. Cutting it last time was counterproductive. Then overhaul the media plan: fewer channels and one clear message.", "Trước hết là nghiên cứu khách hàng. Lần trước cắt khoản đó là phản tác dụng. Sau đó cải tổ toàn bộ kế hoạch truyền thông: ít kênh hơn và một thông điệp rõ ràng."),
     B("I'll draft a proposal by Friday. Should I include a budget for photography as well?", "Tôi sẽ soạn đề xuất trước thứ sáu. Tôi có nên đưa cả ngân sách chụp ảnh vào không?"),
-    A("Yes, but keep it realistic. Last time the photographers were underpaid, and the photos looked rushed.", "Có, nhưng hãy thực tế. Lần trước các nhiếp ảnh gia bị trả thấp, và ảnh trông rất vội vàng."),
+    A("Yes, but keep it realistic. Last time the photographers were underpaid, and the photos looked rushed.", "Có, nhưng hãy thực tế. Lần trước các nhiếp ảnh gia bị trả thấp, và ảnh trông như chụp vội."),
     B("Point taken. If every decision is backed by data this time, the likelihood of a repeat should be much lower.", "Tôi hiểu rồi. Lần này nếu mọi quyết định đều có số liệu làm cơ sở, khả năng lặp lại thất bại sẽ thấp hơn nhiều."),
   ),
   dialogueQuestions: [

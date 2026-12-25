@@ -14,7 +14,7 @@ export default parts({
         "The gentleman waiting in reception seems to have been there for quite some time.",
         ["Oh, I'm so sorry. I'll go and meet him now.", "No, I've never been there. What's it like?", "Yes, he's worked here for over ten years."],
         0,
-        "Waiting là who is waiting: Vị khách đang đợi ở quầy lễ tân hình như đến khá lâu rồi. Ý là bạn nên ra đón: Oh, I'm so sorry. I'll go and meet him now. (Ôi, tôi xin lỗi. Tôi ra đón ngay.) I've never been there nói về nơi mình chưa đến, còn he's worked here nói về một nhân viên.",
+        "Waiting là who is waiting: Vị khách đang đợi ở quầy lễ tân hình như đến khá lâu rồi. Ý là hãy ra đón: Oh, I'm so sorry. I'll go and meet him now. (Ôi, tôi xin lỗi. Tôi ra đón ngay.) I've never been there nói về nơi chưa đến, còn he's worked here nói về một nhân viên.",
       ),
       reply(
         "b2-n12-p2",
@@ -28,7 +28,7 @@ export default parts({
         "Considering the price, I think we'll leave it for now.",
         ["Certainly. Your bag will be quite safe here.", "I understand. Call me if you change your mind.", "Lovely! Would you like to pay by card?"],
         1,
-        "Leave it for now là chưa mua: Xét về giá, chắc chúng tôi để dịp khác. Khách từ chối khéo, nên hãy vui vẻ: I understand. Call me if you change your mind. (Tôi hiểu. Đổi ý thì cứ gọi tôi nhé.) Your bag will be safe là hiểu leave thành gửi đồ, còn pay by card là khi khách đã chịu mua.",
+        "Leave it for now là chưa mua: Xét về giá, chắc chúng tôi để dịp khác. Khách từ chối khéo, nên hãy vui vẻ: I understand. Call me if you change your mind. (Tôi hiểu. Đổi ý thì cứ gọi tôi nhé.) Your bag là hiểu leave thành gửi đồ, còn pay by card là khi khách đã chịu mua.",
       ),
     ],
   },

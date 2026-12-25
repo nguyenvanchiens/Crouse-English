@@ -257,7 +257,7 @@ describe("a lesson passed in this session", () => {
   it("has a conversation to hear when it has no parts", async () => {
     const lessons = (await getCourses()).filter((c) => c.status === "open").flatMap((c) => c.modules.flatMap((m) => m.lessons));
     const whole = lessons.filter((l) => !l.parts && !l.final && !l.review);
-    expect(whole.length).toBeGreaterThan(40);
+    expect(whole.length).toBeGreaterThan(5);
     expect(whole.filter((l) => !l.steps.some((s) => s.type === "dialogue")).map((l) => l.slug)).toEqual([]);
   });
 });

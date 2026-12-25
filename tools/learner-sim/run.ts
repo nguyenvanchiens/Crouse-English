@@ -7,7 +7,7 @@ import { build, stop } from "esbuild";
 import { REVIEWS_IN_A_ROW } from "@/lib/due";
 import { PARTS } from "@/lib/part-marks";
 import { SESSION_SECONDS } from "@/lib/practice-time";
-import { A2_ONE_A_DAY, A2_TWO_A_DAY, AT, B1_ONE_A_DAY, B1_TWO_A_DAY, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
+import { A2_ONE_A_DAY, A2_TWO_A_DAY, AT, B1_ONE_A_DAY, B1_TWO_A_DAY, B2_ONE_A_DAY, B2_TWO_A_DAY, C1_ONE_A_DAY, C1_TWO_A_DAY, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
 import type { AtTest, Look, SessionKind, Story, Took } from "./sim";
 import type { Job, Lived } from "./worker";
 
@@ -31,7 +31,7 @@ const UNTAUGHT = 10;
 /** Of ten words due, nine are asked no more than so many days after their day. */
 const WAITED = 2;
 /** Of ten sessions put together, nine take no longer than this: "about five minutes"; a message, and a text of B1, take one more. */
-const LONGEST: Record<string, number> = { A1: 1.2 * SESSION_SECONDS, A2: 1.25 * SESSION_SECONDS, B1: 1.3 * SESSION_SECONDS };
+const LONGEST: Record<string, number> = { A1: 1.2 * SESSION_SECONDS, A2: 1.25 * SESSION_SECONDS, B1: 1.3 * SESSION_SECONDS, B2: 1.4 * SESSION_SECONDS, C1: 1.4 * SESSION_SECONDS };
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(process.env.SITE ?? join(here, "../.."));
@@ -186,7 +186,7 @@ const clock = SESSIONS.flatMap((kind) => {
 console.log("\nHow long a session takes, in minutes: as it is put together, and played, with the questions that come back");
 console.table(Object.fromEntries(clock));
 
-const reports = [ONE_A_DAY, TWO_A_DAY, A2_ONE_A_DAY, A2_TWO_A_DAY, B1_ONE_A_DAY, B1_TWO_A_DAY].flatMap((name) => {
+const reports = [ONE_A_DAY, TWO_A_DAY, A2_ONE_A_DAY, A2_TWO_A_DAY, B1_ONE_A_DAY, B1_TWO_A_DAY, B2_ONE_A_DAY, B2_TWO_A_DAY, C1_ONE_A_DAY, C1_TWO_A_DAY].flatMap((name) => {
   const tests = testsOf(lived.get(name) ?? []);
   return tests.length > 0 ? [[name, untilTheTest(tests)] as const] : [];
 });

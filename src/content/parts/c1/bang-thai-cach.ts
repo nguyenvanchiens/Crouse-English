@@ -40,7 +40,7 @@ export default parts({
           "Oh no! Where do you think he went?",
         ],
         1,
-        "Người kia vừa ngạc nhiên vừa buồn cười: Bác sĩ khuyên chồng mình tập chạy bộ. Ai chứ anh ấy thì…! Hãy cười cùng: Ha! I can't picture him in trainers. (Ha! Mình không hình dung nổi anh ấy đi giày thể thao.) Which race did he win? là tưởng anh ấy đã đi thi, còn Oh no! là tưởng anh ấy bỏ đi.",
+        "Người kia vừa ngạc nhiên vừa buồn cười: Bác sĩ khuyên chồng mình tập chạy. Ai chứ anh ấy thì…! Hãy cười cùng: Ha! I can't picture him in trainers. (Ha! Mình không hình dung nổi anh ấy đi giày thể thao.) Which race…? là tưởng anh ấy đã đi thi, còn Oh no! là tưởng anh ấy bỏ đi.",
       ),
     ],
   },

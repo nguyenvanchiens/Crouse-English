@@ -21,7 +21,7 @@ export default parts({
         "You could have warned me that the client was vegetarian!",
         ["Sorry, I completely forgot. What did you order?", "Sure, I could. When would you like me to do it?", "That's very kind, but I eat almost everything."],
         0,
-        "Could have + V3 là trách nhẹ: Lẽ ra bạn có thể báo trước là khách ăn chay chứ! Đáp: Sorry, I completely forgot. What did you order? (Xin lỗi, tôi quên mất. Thế bạn gọi món gì?) Sure, I could là nhận một việc sắp làm, còn I eat almost everything đáp cho câu hỏi bạn kiêng gì.",
+        "Could have + V3 ở đây là trách nhẹ: Lẽ ra bạn có thể báo trước là khách ăn chay chứ! Đáp: Sorry, I completely forgot. What did you order? (Xin lỗi, tôi quên mất. Thế bạn gọi món gì?) Sure, I could là nhận việc sắp làm, còn I eat almost everything đáp cho câu hỏi bạn kiêng gì.",
       ),
       reply(
         "b2-n07-p3",

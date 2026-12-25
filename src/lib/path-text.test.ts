@@ -7,7 +7,7 @@ import { MARKS_OF, PARTS } from "./part-marks";
 import { applyCompleteLesson, applyFinishSession, applyPutAside, applySkipRest, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
 
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
-const [A1, A2, B2] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b2"].map((s) => all.find((c) => c.slug === s)!);
+const [A1, A2, IPA] = ["tieng-anh-a1", "tieng-anh-a2", "phat-am-ipa"].map((s) => all.find((c) => c.slug === s)!);
 const lessons = lessonsOf(A1);
 const [first, second, third] = lessons;
 const [chapter] = A1.modules;
@@ -107,7 +107,7 @@ describe("the part a lesson's main button leads to", () => {
     expect(part(learn(emptyState(), first, PARTS), first)).toBeNull();
     expect(part(emptyState(), review)).toBeNull();
     expect(part(emptyState(), lessonsOf(A2)[0], A2)).toBe("words");
-    expect(part(emptyState(), lessonsOf(B2)[0], B2)).toBeNull();
+    expect(part(emptyState(), lessonsOf(IPA)[0], IPA)).toBeNull();
   });
 
   it("the one the next step asks for, though it was gone through: a conversation never heard", () => {

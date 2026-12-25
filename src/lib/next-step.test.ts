@@ -5,6 +5,7 @@ import { courseStanding, coursePath, currentLevel, isCovered, knownWords, lesson
 import { TAUGHT_AT_ONCE } from "./due";
 import { MARKS_OF, PARTS } from "./part-marks";
 import { applyCompleteLesson, applyFinishSession, applyPlacement, customWordKey, emptyState, lessonKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
+import { asWhole } from "./test-whole";
 
 const TODAY = "2026-12-23";
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
@@ -540,11 +541,11 @@ describe("old things first", () => {
   });
 
   it("the practice link opens what comes first, but never a test unasked", () => {
-    const open = (s: ProgressState) => practiceStart(nextStep(all, s, TODAY)!);
+    const open = (s: ProgressState, courses = all) => practiceStart(nextStep(courses, s, TODAY)!);
     expect(open(emptyState())).toBe(`/luyen/${A1.slug}/${study(A1)[0].slug}?phan=words`);
     expect(open(applyPlacement(emptyState(), "A1", "A2", 50, at("2026-12-01")))).toBe(`/luyen/${A2.slug}/${study(A2)[0].slug}?phan=words`);
     // a level whose lessons are not learned part by part
-    expect(open(applyPlacement(emptyState(), "B1", "B2", 60, at("2026-12-01")))).toBe(`/luyen/${B2.slug}/${study(B2)[0].slug}`);
+    expect(open(applyPlacement(emptyState(), "B1", "B2", 60, at("2026-12-01")), all.map((c) => (c === B2 ? asWhole(c) : c)))).toBe(`/luyen/${B2.slug}/${study(B2)[0].slug}`);
     expect(open(due(22))).toBe(REVIEW_HREF);
     expect(open(cover(emptyState(), A1, study(A1)))).toBe(REVIEW_HREF);
     const weak = A1.modules[1].lessons.find((l) => l.review)!;

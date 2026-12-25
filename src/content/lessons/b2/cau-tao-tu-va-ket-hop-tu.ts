@@ -73,7 +73,7 @@ export default lesson({
     fill("b2-n20-6", "He lost his job because he had been ___ with the company's money. (HONEST)", ["dishonest"], "Ý câu là chê, nên cần nghĩa phủ định: honest → dishonest. Không có unhonest."),
     fill("b2-n20-7", "I'd like to ___ a concern about the new schedule. (nêu ra)", ["raise", "express", "voice"], "Raise a concern (nêu ra mối lo ngại) là kết hợp từ rất hay dùng trong họp. Express hoặc voice a concern cũng đúng."),
     reorder("b2-n20-8", "Who is responsible for this decision?", "Responsible for + danh từ: chịu trách nhiệm về việc gì. Decision là danh từ của decide."),
-    reorder("b2-n20-9", "Could you pay attention to the details?", "Pay attention to: chú ý đến. Không nói give attention to hay make attention."),
+    reorder("b2-n20-9", "Could you pay attention to the details?", "Pay attention to: chú ý đến. Không nói put attention hay make attention."),
     correct("b2-n20-10", "We must do a decision by Friday.", ["We must make a decision by Friday.", "We must take a decision by Friday.", "We must reach a decision by Friday."], "Decision đi với make (hoặc take, reach), không đi với do."),
     correct("b2-n20-11", "The manager was very unpatient with the new staff.", ["The manager was very impatient with the new staff."], "Trước p dùng im-: impatient."),
     correct("b2-n20-12", "The success of the project depends on the reliable of the team.", ["The success of the project depends on the reliability of the team."], "Sau the… of cần danh từ: reliability."),

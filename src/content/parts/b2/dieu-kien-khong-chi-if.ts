@@ -21,7 +21,7 @@ export default parts({
         "Take my number, just in case you can't find the office.",
         ["Oh no! How long have you been lost?", "Thanks, but this case isn't heavy at all.", "Thanks. I hope I won't need to use it."],
         2,
-        "In case là phòng hờ: Cầm số của tôi đi, phòng khi bạn không tìm ra văn phòng. Đáp: Thanks. I hope I won't need to use it. (Cảm ơn. Mong là tôi không phải dùng đến.) How long have you been lost? là hỏi người đang lạc, còn this case isn't heavy là hiểu case thành va li.",
+        "In case là phòng hờ: Cầm số của tôi đi, phòng khi bạn không tìm ra văn phòng. Đáp: Thanks. I hope I won't need to use it. (Cảm ơn. Mong là tôi không phải dùng đến.) How long have you been lost? là hỏi người đang lạc đường, còn this case isn't heavy là hiểu case thành va li.",
       ),
       reply(
         "b2-n06-p3",

@@ -18,7 +18,7 @@ export default parts({
           "Good idea! I'll go and wake the baby.",
         ],
         1,
-        "Lời khen chỉ để rào đón: Mình rất thích nghe bạn hát, nhưng em bé vừa ngủ. Ý là xin bạn khẽ thôi: Oh, sorry! I'll keep it down. (Ôi, xin lỗi! Mình sẽ khẽ thôi.) What shall I sing next? là chỉ nghe thấy lời khen, còn wake the baby là làm đúng điều người kia sợ.",
+        "Lời khen chỉ để rào đón: Mình rất thích nghe bạn hát, nhưng em bé vừa ngủ. Ý là xin bạn khẽ thôi, nên đáp: Oh, sorry! I'll keep it down. (Ôi, xin lỗi! Mình sẽ khẽ thôi.) What shall I sing next? là chỉ nghe thấy lời khen, còn wake the baby là làm đúng điều người kia sợ.",
       ),
       reply(
         "c1-4-p2",
@@ -40,7 +40,7 @@ export default parts({
           "I see. What would win them over?",
         ],
         2,
-        "Khen trước, từ chối sau: Ý tưởng hay đấy, nhưng tôi không nghĩ hội đồng quản trị sẽ ưng. Hãy hỏi cách thuyết phục: I see. What would win them over? (Tôi hiểu. Làm thế nào để họ đồng ý ạ?) When can I start? là chỉ nghe lời khen, còn Where are they going? là tưởng họ sắp đi đâu.",
+        "Khen trước, từ chối sau: Ý tưởng hay đấy, nhưng chắc hội đồng quản trị khó mà ưng. Hãy hỏi cách thuyết phục: I see. What would win them over? (Tôi hiểu. Làm thế nào để họ đồng ý ạ?) When can I start? là chỉ nghe lời khen, còn Where are they going? là tưởng họ sắp đi đâu.",
       ),
     ],
   },

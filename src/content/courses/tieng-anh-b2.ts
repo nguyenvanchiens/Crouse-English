@@ -522,7 +522,7 @@ const tiecNuoi = lesson({
         ["Quá khứ", "We cut the budget.", "I wish we hadn't cut the budget."],
         ["Phàn nàn về người khác", "The supplier keeps changing the date.", "I wish the supplier would stop changing the date."],
       ),
-      mistake("If I would have known, I would have told you.", "If I had known, I would have told you.", "Tiếng Việt dùng “thì đã” ở cả hai vế nên học trò hay đặt would have vào cả hai. Trong câu điều kiện loại 3, vế if phải là had + V3, would have chỉ nằm ở vế chính."),
+      mistake("If I would have known, I would have told you.", "If I had known, I would have told you.", "Động từ tiếng Việt không đổi dạng ở vế “nếu”, nên học trò hay đặt would have vào cả hai vế. Trong câu điều kiện loại 3, vế if phải là had + V3, would have chỉ nằm ở vế chính."),
       mistake("I wish I didn't send that email yesterday.", "I wish I hadn't sent that email yesterday.", "Tiếc nuối về quá khứ phải dùng wish + had + V3. Wish + quá khứ đơn chỉ dùng cho hiện tại. Tiếng Việt không đổi thì nên người học chỉ nhìn chữ yesterday mà quên lùi thì."),
       mistake("If we had knew the price, we would have ordered more.", "If we had known the price, we would have ordered more.", "Sau had phải là V3. Know, knew, known là bộ ba bất quy tắc người Việt hay lẫn nhất."),
       tip("Khi nói nhanh, **would have** được đọc gần như **would've** /ˈwʊd.əv/, và **had** rút gọn thành **'d**: **If I'd known, I would've called.** Trong vế if, 'd là had chứ không phải would."),
@@ -604,7 +604,7 @@ Today the founders often share their experience at start-up events. Their messag
     questions: [
       mc("b2-4-r1", "What is the main point of the case study?", ["Small start-ups should not try to compete with bigger companies.", "The app failed at first because it was launched too soon.", "Delivery apps cannot make a profit in a city the size of Da Nang.", "The founders lost all their money and had to close the company."], 1, "Bài phân tích nguyên nhân thất bại: ra mắt quá sớm khi chưa thử với khách hàng thật."),
       mc("b2-4-r2", "Who had asked for more time to test the app?", ["A group of customers", "The rival company", "Two of the engineers", "The delivery drivers"], 2, "Two of their engineers had asked for another month of testing."),
-      fill("b2-4-r3", "If the founders had invited a small group of customers to try the app, they would have ___ most of the problems before the launch.", ["discovered", "found"], "Would have + V3: discovered."),
+      fill("b2-4-r3", "If the founders had invited a small group of customers to try the app, they would have ___ most of the problems before the launch.", ["discovered", "found", "spotted", "noticed", "identified"], "Would have + V3: discovered."),
       mc("b2-4-r4", "What does the sentence \"it would probably be the market leader in Da Nang today\" tell us about Rau Xanh Express now?", ["It is the market leader in Da Nang.", "It is not the market leader in Da Nang.", "It has closed down.", "It has bought its rival."], 1, "Câu hỗn hợp nói điều trái với hiện tại: thực tế là bây giờ Rau Xanh Express không dẫn đầu thị trường."),
       mc("b2-4-r5", "Why does the writer end the case study with the founders' words?", ["To sum up the lesson of the story in a memorable way", "To show that the founders are still angry with their engineers", "To advertise the new version of the app", "To criticise the rival company"], 0, "Câu trích dẫn cuối đúc kết bài học của cả câu chuyện."),
     ],
@@ -887,7 +887,7 @@ const damPhan = lesson({
   dialogueQuestions: [
     listenQ("b2-6-d1", "On what condition does Mr Lim accept eight per cent?", "We're prepared to accept eight per cent, provided that you sign a two-year contract.", ["Nam must pay the full amount in advance.", "Nam must sign a two-year contract.", "The first order must be delivered by March.", "Nam must order a thousand units."], 1, "Provided that you sign a two-year contract: với điều kiện ký hợp đồng hai năm."),
     mc("b2-6-d2", "Why does Mr Lim ask how many units Nam is planning to order?", ["He may lower the price for a large order.", "He wants to end the negotiation quickly.", "He does not have enough chairs in stock.", "He has forgotten the size of the order."], 0, "Câu hỏi suy luận: ngay sau đó ông Lim đưa ra đề xuất có điều kiện (if you order five hundred units…). Ông hỏi số lượng để xem đơn hàng có đủ lớn để giảm giá không."),
-    mc("b2-6-d3", "What have the two men agreed at the end?", ["Six per cent, a one-year contract and delivery in May", "Eight per cent, a two-year contract and delivery by March", "Ten per cent, a two-year contract and free delivery", "Eight per cent and payment in advance"], 1, "Nam tóm tắt: eight per cent, a two-year contract and delivery by March."),
+    mc("b2-6-d3", "What have the two men agreed at the end?", ["Eight per cent, a two-year contract and delivery in May", "Eight per cent, a two-year contract and delivery by March", "Eight per cent, a two-year contract and free delivery", "Ten per cent, a two-year contract and payment in advance"], 1, "Nam tóm tắt: eight per cent, a two-year contract and delivery by March."),
   ],
   reading: reading({
     title: "Your request for revised terms",
@@ -914,7 +914,7 @@ I have discussed your request with our sales director. To be honest, a fifteen p
 
 However, we would like to suggest an alternative. If you increase your order from three hundred to five hundred units, we could offer a reduction of eight per cent on the full order. We would also be prepared to extend your payment period from thirty to sixty days, provided that the first payment arrives on time.
 
-Regarding delivery, I understand that your new offices open in September. We could deliver the first two hundred chairs by the end of July, as long as we receive your confirmation before 15 June. The remaining chairs would follow in August.
+Regarding delivery, I understand that your new office opens in September. We could deliver the first two hundred chairs by the end of July, as long as we receive your confirmation before 15 June. The remaining chairs would follow in August.
 
 I was also wondering whether you would be willing to sign a two-year agreement. A longer contract would allow us to reserve production capacity for you, and we would be happy to fix our prices for the whole period, which would protect you from any further increases.
 

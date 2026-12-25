@@ -8,6 +8,7 @@ import { grewLine } from "./part-text";
 import { addDays, applyBuyReward, applyCompleteLesson, applyFarmWelcome, applyFinishSession, applyGameRound, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
 import type { Item, Outcome } from "./practice";
 import { saveSession, sessionKey, type SessionNow } from "./session-store";
+import { asWhole } from "./test-whole";
 
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
 const by = (slug: string) => all.find((c) => c.slug === slug)!;
@@ -257,7 +258,7 @@ describe("what has been learned, under the day's card", () => {
     const three = study(A1).filter((l) => l.parts).slice(0, 3);
     expect(line(cover(came([0], 4), A1, three))).toBe("4 từ · 3 bài đã qua · 3 bài đọc");
     // lessons without parts have nothing to read
-    expect(line(cover(came([0], 4), C1, study(C1).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
+    expect(line(cover(came([0], 4), IPA, study(IPA).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
   });
 
   it("says the numbers that the end of a session and the learner's own page say", () => {
@@ -318,7 +319,7 @@ describe("a session left unfinished today", () => {
     expect(sessionOf(step(onA2), onA2)).toBe(of(study(A2)[0], "words", A2));
     // no parts there
     const onB2 = tested(cover(tested(cover(onA2, A2), A2, 80), B1), B1, 80);
-    expect(sessionOf(step(onB2), onB2)).toBe(of(study(B2)[0], null, B2));
+    expect(sessionOf(step(onB2, all.map((c) => (c === B2 ? asWhole(c) : c))), onB2)).toBe(of(study(B2)[0], null, B2));
   });
 
   it("a chapter gone over is a session of its own; the test is none; the end of the way opens the review", () => {
@@ -380,7 +381,7 @@ describe("what lessons have more of than before", () => {
     // lessons behind them on another level are no news here
     expect(partsNews(behind(A1), A2)).toBeNull();
     // those of this one have no parts
-    expect(partsNews(behind(C1), C1)).toBeNull();
+    expect(partsNews(behind(IPA), IPA)).toBeNull();
     // begun once lessons had them
     expect(partsNews(cover(emptyState(), A1, study(A1).slice(0, 3)), A1)).toBeNull();
     const drilled = { ...A1, level: "A2" as const, modules: A1.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, ...(l.parts ? { parts: { talk: "a", drill: "b", read: "c", own: "d" } } : {}) })) })) };

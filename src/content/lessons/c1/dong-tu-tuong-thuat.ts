@@ -86,7 +86,7 @@ export default lesson({
     B("Only in the last paragraph, and it says we conceded the point only after pressure from the ministry.", "Chỉ ở đoạn cuối, và nó viết rằng chúng ta chỉ chịu nhận điểm đó sau khi bị bộ gây sức ép."),
     A("That's simply not true. We admitted it on the first day. Can we refute it with dates?", "Điều đó hoàn toàn sai. Chúng ta đã thừa nhận ngay từ ngày đầu. Mình có thể bác bỏ nó bằng ngày tháng cụ thể không?"),
     B("We can. Our press release from the third of May proves it.", "Được. Thông cáo báo chí của chúng ta ngày ba tháng năm chứng minh điều đó."),
-    A("Then let's ask for a correction, and in our next statement, let's attribute the delay to the laboratory's backlog.", "Vậy mình đề nghị đính chính, và trong thông cáo tới, hãy nói rõ sự chậm trễ là do phòng thí nghiệm bị tồn đọng mẫu."),
+    A("Then let's ask for a correction, and in our next statement, let's attribute the delay in the test results to the laboratory's backlog.", "Vậy mình đề nghị đính chính, và trong thông cáo tới, hãy nói rõ kết quả kiểm nghiệm bị chậm là do phòng thí nghiệm tồn đọng mẫu."),
     B("Agreed. I'll reiterate that no child has fallen ill, but I won't sound dismissive of parents' concerns.", "Đồng ý. Tôi sẽ nhắc lại rằng chưa có trẻ nào bị ốm, nhưng sẽ không tỏ ra coi nhẹ nỗi lo của phụ huynh."),
   ),
   dialogueQuestions: [

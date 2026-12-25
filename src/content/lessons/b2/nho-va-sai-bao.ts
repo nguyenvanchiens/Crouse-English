@@ -80,7 +80,7 @@ export default lesson({
     A("Lan, the new office opens on Monday. Is everything ready?", "Lan này, thứ Hai văn phòng mới khai trương. Mọi thứ sẵn sàng chưa?"),
     B("Almost. We're having the meeting rooms painted this weekend.", "Gần xong rồi ạ. Cuối tuần này mình thuê người sơn các phòng họp."),
     A("Great. What about the internet?", "Tốt quá. Còn mạng internet thì sao?"),
-    B("I got the building manager to send a technician on Saturday, so it'll be working by Monday.", "Em đã nhờ được quản lý tòa nhà cử kỹ thuật viên đến hôm thứ Bảy, nên đến thứ Hai là có mạng."),
+    B("I got the building manager to send a technician on Saturday, so it'll be working by Monday.", "Em đã nhờ được quản lý tòa nhà cử kỹ thuật viên đến vào thứ Bảy này, nên thứ Hai là có mạng."),
     A("And the old furniture? We can't take all of it with us.", "Còn đồ đạc cũ? Mình đâu mang theo hết được."),
     B("The landlord won't let us leave anything behind, so I'm having it collected on Friday.", "Chủ nhà không cho để lại thứ gì, nên em đã thuê người đến chở đi vào thứ Sáu."),
     A("Good. Oh, and I need some documents delivered to a client before nine on Monday.", "Tốt. À, tôi cần gửi ít tài liệu cho khách hàng trước chín giờ sáng thứ Hai."),
@@ -120,7 +120,7 @@ Still, the trend seems likely to continue. As incomes rise and working days get 
     questions: [
       mc("b2-n19-r1", "What is the article mainly about?", ["How to choose a good repairman without leaving the office", "The good and bad sides of booking home services by app", "Why young people in Vietnam work longer hours than before", "How delivery companies choose and train their riders"], 1, "Bài nói về sự bùng nổ các dịch vụ gọi qua ứng dụng, lợi ích (tiết kiệm thời gian) và các mối lo (mất kỹ năng, thu nhập người lao động, lòng tin)."),
       mc("b2-n19-r2", "What does Trang do now that she didn't do before?", ["She spends every Sunday doing all her housework.", "She works for one of the platforms at weekends.", "She pays others to do her cleaning and laundry.", "She repairs things at home with help from an app."], 2, "Now I have my flat cleaned twice a month and my laundry picked up on Thursdays."),
-      fill("b2-n19-r3", "Some delivery riders were ___ to complete more than thirty orders a day to receive a bonus. (bị bắt)", ["made"], "Bị động của make: were made to + V."),
+      fill("b2-n19-r3", "Some delivery riders were ___ to complete more than thirty orders a day to receive a bonus. (bị bắt, dùng make)", ["made"], "Bị động của make: were made to + V."),
       mc("b2-n19-r4", "Why does the father mention changing a light bulb?", ["To show how good his son is with computers", "To complain that light bulbs cost too much", "To recommend a repair service he has used", "To show that practical skills are being lost"], 3, "Câu suy luận: con ông viết được phần mềm nhưng không tự thay được bóng đèn, minh họa cho nỗi lo young people are losing basic skills."),
       mc("b2-n19-r5", "How are the better platforms trying to deal with problems of trust?", ["By checking identities and asking for ratings", "By offering free insurance to all their customers", "By sending only workers who are over forty", "By letting customers watch the workers on video"], 0, "The better platforms now check every worker's identity and ask customers to rate each job."),
     ],

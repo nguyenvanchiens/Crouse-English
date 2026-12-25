@@ -98,11 +98,11 @@ export default async function Home() {
         <PitchOnly>
         {/* How a lesson goes */}
         <section className="mx-auto max-w-6xl px-4 pb-16 pt-2 sm:px-6 lg:pb-24">
-          <h2 className={H2}>Mỗi bài từ A1 đến B1 có 5 phần ngắn</h2>
+          <h2 className={H2}>Mỗi bài từ A1 đến C1 có 5 phần ngắn</h2>
           <p className={LEAD}>Mỗi phần khoảng 5 phút, mỗi ngày làm một phần. Từ nào bạn sắp quên sẽ được hỏi lại đúng lúc.</p>
           {first && <FirstLesson lesson={first} href={tryNow} className="mt-8" />}
           <p className="mt-7 max-w-2xl text-pretty text-ink-soft">
-            Hôm nào rảnh hơn, bạn mở bài đầy đủ: có giảng ngữ pháp bằng tiếng Việt, thêm bài tập, luyện nói và viết. Ở B2 và C1, hội thoại và bài đọc cũng nằm ở đó.
+            Hôm nào rảnh hơn, bạn mở bài đầy đủ: có giảng ngữ pháp bằng tiếng Việt, thêm bài tập, luyện nói và viết.
           </p>
         </section>
 

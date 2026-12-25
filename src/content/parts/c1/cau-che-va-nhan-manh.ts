@@ -18,7 +18,7 @@ export default parts({
           "I do apologise. I'll speak to the waiters straight away.",
         ],
         2,
-        "Món ăn thì ổn, chỉ cách phục vụ là chưa. Hãy xin lỗi và xử lý đúng chỗ: I do apologise. I'll speak to the waiters straight away. (Tôi thành thật xin lỗi. Tôi sẽ nhắc nhân viên phục vụ ngay.) A word with the chef là trách nhầm đầu bếp, còn The waiters will be delighted là tưởng khách khen.",
+        "Món ăn thì ổn, chỉ cách phục vụ là chưa. Hãy xin lỗi và xử lý đúng chỗ: I do apologise. I'll speak to the waiters straight away. (Tôi rất xin lỗi. Tôi sẽ nhắc nhân viên phục vụ ngay.) A word with the chef là trách nhầm đầu bếp, còn The waiters will be delighted là tưởng khách khen.",
       ),
       reply(
         "c1-3-p2",
