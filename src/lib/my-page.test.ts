@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Course, Lesson, Level } from "@/content/types";
 import { getCourseSummaries } from "./content";
 import { lessonsOf } from "./learn-path";
-import { myCourses, myNumbers, wordsLine } from "./my-page";
+import { factsOf, myCourses, myNumbers, wordsLine } from "./my-page";
 import { grewLine } from "./part-text";
 import { addDays, applyCompleteLesson, applyEnroll, applyFinishSession, applyPlacement, emptyState, vocabKey, type ProgressState } from "./progress-core";
 
@@ -98,6 +98,31 @@ describe("the learner's numbers", () => {
     expect(numbers(placed(s, "B1"))).toMatchObject({ level: "B1", tested: true });
     expect(numbers(tested(s, A1, 90))).toMatchObject({ tested: true });
     expect(numbers(tested(s, B1, 40))).toMatchObject({ level: "B1", tested: false });
+  });
+});
+
+describe("the row of numbers", () => {
+  const row = (s: ProgressState, today = TODAY) => factsOf(myNumbers(courses, s, today)!).map((f) => `${f.value} ${f.label}`);
+  const threeDays = [0, 1, 2].reduce((s, i) => inFull(s, A1, [study(A1)[i]], addDays(TODAY, i - 2)), emptyState());
+
+  it("has the days in a row, the lessons and the level", () => {
+    expect(row(threeDays)).toEqual(["3 ngày liền", "3 bài đã qua", "A1 cấp nên học"]);
+  });
+
+  it("counts all the days of study for who has lost the chain, and the new chain once they are back", () => {
+    const later = addDays(TODAY, 9);
+    expect(row(threeDays, later)).toEqual(["3 ngày học", "3 bài đã qua", "A1 cấp nên học"]);
+    expect(row(inFull(threeDays, A1, [study(A1)[3]], later), later)).toEqual(["1 ngày liền", "4 bài đã qua", "A1 cấp nên học"]);
+  });
+
+  it("shows no zero after a first session, with no lesson behind them yet", () => {
+    expect(row(practise(emptyState(), A1, study(A1)[0], TODAY, [{ w: "hello", ok: true }]))).toEqual(["1 ngày liền", "A1 cấp nên học"]);
+  });
+
+  it("is there for who has only days of study to show, the chain lost or not", () => {
+    const days: ProgressState = { ...emptyState(), streak: { current: 2, lastDay: TODAY }, bestStreak: 2 };
+    expect(row(days)).toEqual(["2 ngày liền", "A1 cấp nên học"]);
+    expect(row(days, addDays(TODAY, 9))).toEqual(["2 ngày học", "A1 cấp nên học"]);
   });
 });
 

@@ -1,6 +1,6 @@
 import type { Course, Level } from "@/content/types";
 import { courseStanding, currentLevel, hasBegun, LEVEL_ORDER, studyStep } from "./learn-path";
-import { displayStreak, wordsRemembered, type ProgressState } from "./progress-core";
+import { daysStudied, displayStreak, wordsRemembered, type ProgressState } from "./progress-core";
 
 /* What the page "Của tôi" shows of the learner: their courses, and what they have gathered so far. */
 
@@ -14,6 +14,8 @@ export function myCourses(courses: Course[], state: ProgressState): Course[] {
 export interface MyNumbers {
   /** days in a row */
   streak: number;
+  /** all the days of study */
+  days: number;
   /** lessons behind the learner, over all courses */
   lessons: number;
   /** words met: those the end of a session counts as theirs */
@@ -36,11 +38,28 @@ function levelByTests(courses: Course[], state: ProgressState): Level | null {
 /** The learner's numbers; null while there is nothing to count. */
 export function myNumbers(courses: Course[], state: ProgressState, today: string): MyNumbers | null {
   const streak = displayStreak(state.streak, today, state.rewards.freezes);
+  const days = daysStudied(state);
   const lessons = courses.reduce((n, c) => n + courseStanding(c, state).covered, 0);
   const met = Object.keys(state.srs).length;
-  if (streak + lessons + met === 0) return null;
+  if (streak + days + lessons + met === 0) return null;
   const advised = levelByTests(courses, state);
-  return { streak, lessons, met, remembered: wordsRemembered(state), level: advised ?? currentLevel(courses, state)?.level ?? LEVEL_ORDER[0], tested: advised !== null };
+  return { streak, days, lessons, met, remembered: wordsRemembered(state), level: advised ?? currentLevel(courses, state)?.level ?? LEVEL_ORDER[0], tested: advised !== null };
+}
+
+export interface Fact {
+  kind: "chain" | "days" | "lessons" | "level";
+  value: number | Level;
+  label: string;
+}
+
+/** The row of numbers: with no chain left, all the days of study in its place; what is still at zero is left out. */
+export function factsOf({ streak, days, lessons, level }: MyNumbers): Fact[] {
+  const facts: Fact[] = [
+    streak > 0 ? { kind: "chain", value: streak, label: "ngày liền" } : { kind: "days", value: days, label: "ngày học" },
+    { kind: "lessons", value: lessons, label: "bài đã qua" },
+    { kind: "level", value: level, label: "cấp nên học" },
+  ];
+  return facts.filter((f) => f.value !== 0);
 }
 
 const count = (n: number) => `${n.toLocaleString("vi-VN")} từ`;

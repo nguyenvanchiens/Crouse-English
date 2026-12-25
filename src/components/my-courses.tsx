@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Coins, Flame, Gauge, Languages, Layers, NotebookPen, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarCheck, Coins, Flame, Gauge, Languages, Layers, NotebookPen, Zap, type LucideIcon } from "lucide-react";
 import { rewardById } from "@/content/rewards";
 import { balance } from "@/lib/points";
 import { Avatar } from "@/components/points";
@@ -9,7 +9,7 @@ import type { Course } from "@/content/types";
 import { asksAnything } from "@/lib/due";
 import { courseStanding, nextStep, REVIEW_HREF, stepHref, studyStep } from "@/lib/learn-path";
 import { levelPose } from "@/lib/mascot";
-import { myCourses, myNumbers, wordsLine, type MyNumbers } from "@/lib/my-page";
+import { factsOf, myCourses, myNumbers, wordsLine, type Fact, type MyNumbers } from "@/lib/my-page";
 import { SHORT } from "@/lib/part-text";
 import { todayKey, type ProgressState } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
@@ -57,7 +57,7 @@ function FirstStep({ courses, state }: { courses: Course[]; state: ProgressState
   const placed = state.placement !== null;
   return (
     <section aria-labelledby="first-step" className="clay grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 bg-sun p-5 sm:gap-x-10 sm:p-8">
-      <h2 id="first-step" className="text-balance font-display text-3xl font-extrabold leading-tight">
+      <h2 id="first-step" className="text-balance font-display text-2xl font-extrabold leading-tight min-[22rem]:text-3xl">
         {placed ? `Bạn bắt đầu từ cấp ${level}` : `Bài đầu tiên chỉ ${SHORT}`}
       </h2>
       <Mascot pose={(placed && levelPose(step.course)) || "wave"} className="-mt-2 h-24 sm:row-span-2 sm:mt-0 sm:h-48" />
@@ -83,7 +83,15 @@ function FirstStep({ courses, state }: { courses: Course[]; state: ProgressState
   );
 }
 
-function Fact({ Icon, tone, value, label }: { Icon: LucideIcon; tone: string; value: string | number; label: string }) {
+const FACT_LOOK: Record<Fact["kind"], { Icon: LucideIcon; tone: string }> = {
+  chain: { Icon: Flame, tone: "text-tangerine-deep" },
+  days: { Icon: CalendarCheck, tone: "text-tangerine-deep" },
+  lessons: { Icon: NotebookPen, tone: "text-grape" },
+  level: { Icon: Gauge, tone: "text-leaf" },
+};
+
+function FactCell({ fact: { kind, value, label } }: { fact: Fact }) {
+  const { Icon, tone } = FACT_LOOK[kind];
   return (
     <li className="flex flex-col items-center px-1 py-3 text-center sm:flex-row sm:gap-4 sm:p-5 sm:text-left">
       <Icon className={`size-7 shrink-0 sm:size-9 ${tone}`} aria-hidden />
@@ -96,14 +104,14 @@ function Fact({ Icon, tone, value, label }: { Icon: LucideIcon; tone: string; va
 }
 
 function Numbers({ numbers }: { numbers: MyNumbers }) {
-  const { streak, lessons, met, level, tested } = numbers;
+  const { met, tested } = numbers;
   return (
     <section aria-label="Tiến độ của bạn">
       <div className="clay">
-        <ul className="grid grid-cols-3 divide-x-2 divide-ink/10">
-          <Fact Icon={Flame} tone="text-tangerine-deep" value={streak} label="ngày liền" />
-          <Fact Icon={NotebookPen} tone="text-grape" value={lessons} label="bài đã qua" />
-          <Fact Icon={Gauge} tone="text-leaf" value={level} label="cấp nên học" />
+        <ul className="grid auto-cols-fr grid-flow-col divide-x-2 divide-ink/10">
+          {factsOf(numbers).map((fact) => (
+            <FactCell key={fact.kind} fact={fact} />
+          ))}
         </ul>
         {met > 0 && (
           <Link href="/on-tap-tu-vung" className="group flex items-center gap-3 rounded-b-[1.3rem] border-t-2 border-ink/10 px-4 py-3 hover:bg-sun-soft sm:gap-4 sm:px-5">
