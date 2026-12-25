@@ -46,7 +46,8 @@ export function TeachView({ word }: { word: PackWord }) {
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
       <div className="clay mt-3 flex flex-col items-center p-6 text-center sm:p-8 short:flex-row short:gap-5 short:p-4 short:text-left">
         <div className="flex items-center gap-5 short:gap-3">
-          {word.pic && <span aria-hidden className="practice-pop text-7xl leading-none short:text-5xl">{word.pic}</span>}
+          {/* a number is its own picture, in the letters of the site */}
+          {word.pic && <span aria-hidden className="practice-pop font-display text-7xl font-extrabold leading-none short:text-5xl">{word.pic}</span>}
           <Speaker text={word.w} label={`Nghe từ ${word.w}`} big />
         </div>
         <div className="mt-4 short:mt-0">
@@ -159,7 +160,7 @@ export function WordChoiceView({ item, answer, graded, onAnswer, tts }: ItemView
         <>
           <ItemTitle>Từ tiếng Anh nào nghĩa là</ItemTitle>
           <Bubble>
-            {w.pic && <span aria-hidden className="mr-3 text-4xl align-middle short:text-2xl">{w.pic}</span>}“{w.vi}”
+            {w.pic && <span aria-hidden className="mr-3 align-middle font-display text-4xl font-extrabold short:text-2xl">{w.pic}</span>}“{w.vi}”
           </Bubble>
           <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={pick} speakText={(o) => o} grid lang="en" />
         </>
