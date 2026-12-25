@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Smartphone, X } from "lucide-react";
 import { auth, useAuth } from "@/lib/auth";
-
-export interface NavItem { href: string; label: string }
+import { isActive, isOn, type NavItem } from "@/lib/site-nav";
 
 /** only shown to a signed-in learner */
 export const MY_OVERVIEW: NavItem = { href: "/tong-quan", label: "Tổng quan" };
@@ -25,8 +24,6 @@ export function InstallMenuItem({ pathname, onClick }: { pathname: string; onCli
   );
 }
 
-export const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
-
 /** The one-line menu for wide screens (xl and up). */
 export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
@@ -36,7 +33,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
         <li key={n.href}>
           <Link
             href={n.href}
-            aria-current={isActive(pathname, n.href) ? "page" : undefined}
+            aria-current={isOn(pathname, n) ? "page" : undefined}
             className="whitespace-nowrap hover:text-tangerine-deep aria-[current=page]:underline aria-[current=page]:decoration-tangerine-deep aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8"
           >
             {n.label}
@@ -92,8 +89,9 @@ export function usePopover() {
   };
 }
 
+/** Below md it ends above the bar at the bottom of the screen. */
 export const PANEL_CLASS =
-  "absolute inset-x-4 top-full mt-2 rounded-[1.5rem] border-[2.5px] border-ink bg-card p-3 shadow-[0_6px_0_0_var(--color-ink)] sm:left-auto sm:right-6 sm:w-72 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain";
+  "absolute inset-x-4 top-full mt-2 rounded-[1.5rem] border-[2.5px] border-ink bg-card p-3 shadow-[0_6px_0_0_var(--color-ink)] sm:left-auto sm:right-6 sm:w-72 max-h-[calc(100dvh-10rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain";
 export const ITEM_CLASS = "flex min-h-11 w-full items-center rounded-xl px-4 text-left font-semibold hover:bg-sun-soft aria-[current=page]:bg-sun";
 
 /** Menu button and drop-down panel for screens narrower than xl. */
@@ -120,7 +118,7 @@ export function SiteMenu({ items }: { items: NavItem[] }) {
           <ul className="grid gap-1">
             {all.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} onClick={close} aria-current={isActive(pathname, n.href) ? "page" : undefined} className={ITEM_CLASS}>
+                <Link href={n.href} onClick={close} aria-current={isOn(pathname, n) ? "page" : undefined} className={ITEM_CLASS}>
                   {n.label}
                 </Link>
               </li>

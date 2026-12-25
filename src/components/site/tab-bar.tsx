@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Gamepad2, House, Languages, UserRound, type LucideIcon } from "lucide-react";
-import { isActive } from "./site-menu";
+import { isActive } from "@/lib/site-nav";
 
 const TABS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/", label: "Học", icon: House },

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { UserRound, UserRoundCheck } from "lucide-react";
 import { auth, useAuth } from "@/lib/auth";
-import { ITEM_CLASS, InstallMenuItem, MY_CALENDAR, MY_MAP, MY_OVERVIEW, MY_PLAN, MY_TODAY, PANEL_CLASS, isActive, usePopover, type NavItem } from "./site-menu";
+import { isActive, type NavItem } from "@/lib/site-nav";
+import { ITEM_CLASS, InstallMenuItem, MY_CALENDAR, MY_MAP, MY_OVERVIEW, MY_PLAN, MY_TODAY, PANEL_CLASS, usePopover } from "./site-menu";
 
 /** The account button on wide screens (xl and up); narrower screens get the same items in the site menu. */
 export function AccountMenu() {
