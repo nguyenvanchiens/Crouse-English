@@ -17,9 +17,11 @@ import {
   sessionXp,
   silent,
   summarize,
+  withAgain,
   type Answer,
   type Item,
   type Outcome,
+  type PackOwn,
   type PackWord,
   type PracticePack,
 } from "./practice";
@@ -301,6 +303,24 @@ describe("checking answers", () => {
     expect(isRetry(again) && !isRetry(r)).toBe(true);
     if (again.kind !== "recall") throw new Error();
     expect(again.options[again.answer]).toBe(r.options[r.answer]);
+  });
+
+  it("what comes back waits at the end of the session, but before the sentences about oneself that a first one ends with", () => {
+    const own: PackOwn = { title: "", ask: [], write: { frames: [] }, check: ["", ""] };
+    const [asked, other, last] = [pick("recall"), pick("spell"), { ...pick("spell"), id: "last" }];
+    const [again] = retriesOf(asked, { kind: "choice", index: -1 }, seeded(3));
+    const [second] = retriesOf(other, { kind: "text", value: "" }, seeded(3));
+    expect(withAgain([asked, other, last], 0, [again])).toEqual([asked, other, last, again]);
+
+    const tell: Item = { id: "tell-1", kind: "tell", own, only: [0] };
+    const frame: Item = { id: "frame-1", kind: "frame", n: 0, frame: { before: "I'm", after: ".", vi: "", sample: "Minh", help: [] }, own, only: [0] };
+    const queue = withAgain([asked, other, frame, tell], 0, [again]);
+    expect(queue).toEqual([asked, other, again, frame, tell]);
+    // a second one after the first
+    expect(withAgain(queue, 1, [second])).toEqual([asked, other, again, second, frame, tell]);
+    // in a lesson's last part, where all the sentences are written, they are no end of their own
+    const { only: _, ...whole } = tell;
+    expect(withAgain([asked, whole], 0, [again])).toEqual([asked, whole, again]);
   });
 
   it("a word heard asks for its meaning once it is known a little, and both can be asked without the sound", () => {

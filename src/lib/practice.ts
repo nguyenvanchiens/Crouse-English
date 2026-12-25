@@ -420,7 +420,7 @@ export const questionId = (item: Item): string => (isRetry(item) ? item.id.slice
 export const returnsAtOnce = (again: Item): boolean => again.kind === "scene";
 
 /**
- * What a wrong answer brings back at the end of the session (or right away, see returnsAtOnce): the same question, its
+ * What a wrong answer brings back at the end of the session (or right away, see withAgain): the same question, its
  * options in a new order. A board of pairs brings back only the words mixed up on it, each on its own; a sentence said
  * aloud nothing.
  */
@@ -449,6 +449,16 @@ export function retriesOf(item: Item, a: Answer, rng: Rng): Item[] {
     default:
       return [{ ...item, id }];
   }
+}
+
+/**
+ * The queue of a session with what the answer to its `index`th item brings back (see retriesOf): right after it, or at
+ * the end. The learner's own sentences, where a lesson's first session closes with them, stay the last thing it asks.
+ */
+export function withAgain(queue: readonly Item[], index: number, again: readonly Item[]): Item[] {
+  const own = queue.findIndex((x) => "only" in x && x.only !== undefined);
+  const at = again.some(returnsAtOnce) ? index + 1 : own > index ? own : queue.length;
+  return [...queue.slice(0, at), ...again, ...queue.slice(at)];
 }
 
 /** The words an item asks, for the spaced review. */
