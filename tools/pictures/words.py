@@ -278,7 +278,6 @@ WORDS = {
     ],
 }
 
-# what each is made of, for made.mjs
 # drawn once more, two by two, because the first try did not show the word: the cross had come as a plus
 AGAIN = [
     ("so-tuoi-va-so-dien-thoai/wrong", "one big red X mark made of two thick diagonal strokes, the sign for a wrong answer, not a plus sign"),
@@ -287,6 +286,11 @@ AGAIN = [
     ("mua-ve-va-di-lai/arrive", "a white plane that has just touched down on an airport runway, its wheels on the ground, nose pointing slightly down, seen from the side"),
 ]
 
+# drawn, but not shown: a tap on the shoulder that looks like pulling her hair, a finger that beckons as one does not
+# to a person in Vietnam
+LEFT_OUT = {"so-tuoi-va-so-dien-thoai/excuse", "moi-ru-va-dap-loi/come"}
+
+# what each is made of, for made.mjs
 MADE = {
     "so-tuoi-va-so-dien-thoai": [
         ("number", {"figures": "123"}),

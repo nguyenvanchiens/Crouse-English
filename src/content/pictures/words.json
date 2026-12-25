@@ -53,13 +53,12 @@
       ]
     },
     "so-tuoi-va-so-dien-thoai": {
-      "src": "/du-lieu/tranh/tu-so-tuoi-va-so-dien-thoai.f2b477e34c.webp",
+      "src": "/du-lieu/tranh/tu-so-tuoi-va-so-dien-thoai.0b5e44384c.webp",
       "cols": 4,
-      "rows": 4,
+      "rows": 3,
       "of": [
         "old",
         "age",
-        "excuse",
         "wrong",
         "year",
         "class",
@@ -93,7 +92,7 @@
       ]
     },
     "danh-van-ten-va-dien-mau-don": {
-      "src": "/du-lieu/tranh/tu-danh-van-ten-va-dien-mau-don.2b2c7e5bb1.webp",
+      "src": "/du-lieu/tranh/tu-danh-van-ten-va-dien-mau-don.fe1489b324.webp",
       "cols": 4,
       "rows": 3,
       "of": [
@@ -130,7 +129,7 @@
       ]
     },
     "thoi-gian-va-lich-hen": {
-      "src": "/du-lieu/tranh/tu-thoi-gian-va-lich-hen.88e8b323cb.webp",
+      "src": "/du-lieu/tranh/tu-thoi-gian-va-lich-hen.6c9b290534.webp",
       "cols": 4,
       "rows": 3,
       "of": [
@@ -185,8 +184,8 @@
       ]
     },
     "moi-ru-va-dap-loi": {
-      "src": "/du-lieu/tranh/tu-moi-ru-va-dap-loi.8d0a0498bc.webp",
-      "cols": 4,
+      "src": "/du-lieu/tranh/tu-moi-ru-va-dap-loi.f42d53faf4.webp",
+      "cols": 3,
       "rows": 3,
       "of": [
         "free",
@@ -195,7 +194,6 @@
         "pity",
         "cinema",
         "invite",
-        "come",
         "great",
         "need",
         "today"

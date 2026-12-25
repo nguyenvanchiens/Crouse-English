@@ -35,12 +35,12 @@ function flag(country, x, y, w, h, line = W) {
   return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><g clip-path="url(#${id})">${inside}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${NAVY}" stroke-width="${line}"/>`;
 }
 
-/** The page of a wall calendar, with what is asked for coloured: a day, a row, all. */
+/** The page of a wall calendar, seven days in a row, with what is asked for coloured: a day, a row, all. */
 function month(which) {
   const cells = [];
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
-    const on = which === "all" || (which === "row" && r === 1) || (which === "day" && r === 1 && c === 2);
-    cells.push(`<rect x="${128 + c * 106}" y="${290 + r * 96}" width="84" height="74" rx="16" fill="${on ? ORANGE : GREY}"/>`);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
+    const on = which === "all" || (which === "row" && r === 1) || (which === "day" && r === 1 && c === 3);
+    cells.push(`<rect x="${125 + c * 77}" y="${290 + r * 96}" width="58" height="74" rx="14" fill="${on ? ORANGE : GREY}"/>`);
   }
   return `${box(84, 130, 600, 560, "#fff", 48)}<path d="M84 240 V178 a48 48 0 0 1 48 -48 H636 a48 48 0 0 1 48 48 V240 Z" fill="${RED}" stroke="${NAVY}" stroke-width="${W}" stroke-linejoin="round"/>
     ${[230, 538].map((x) => `<path d="M${x} 82 V178" stroke="${NAVY}" stroke-width="40" stroke-linecap="round"/>`).join("")}${cells.join("")}`;

@@ -37,7 +37,7 @@ Trước đây câu để ghép hoặc để nói được bốc riêng, nên 4�
 
 ## 5. Hình của từ mới (A1)
 
-- 253 từ mới của A1 có hình riêng, vẽ bằng Meta AI và Gemini, xem từng tấm bằng mắt. Từ nào hình không nói rõ được nghĩa thì để trống, không vẽ gượng.
+- 251 từ mới của A1 có hình riêng, vẽ bằng Meta AI và Gemini, xem từng tấm bằng mắt. Từ nào hình không nói rõ được nghĩa thì để trống, không vẽ gượng.
 - Hình hiện trên thẻ từ mới và ở câu hỏi "Từ tiếng Anh nào nghĩa là", chỉ trong các lượt của chính bài dạy từ đó. Lượt ôn giữ biểu tượng nhỏ như trước, vì mỗi tấm chứa hình của cả một bài và nặng khoảng 85 KB.
 - Hình tải trước khi tới lượt hiện. Không tải được thì thẻ vẫn đủ chữ và tiếng.
 - Bảng tra: `src/content/pictures/`.

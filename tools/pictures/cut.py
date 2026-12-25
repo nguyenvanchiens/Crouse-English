@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 from prompts import ICONS, LATER, sheets, word_sheets
-from words import AGAIN, COURSE, MADE, WORDS, file_of
+from words import AGAIN, COURSE, LEFT_OUT, MADE, WORDS, file_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -259,7 +259,7 @@ def words(folder):
     )
     rows = {}
     for lesson in dict.fromkeys([*WORDS, *MADE]):
-        of = [w for w, _ in WORDS.get(lesson, []) + MADE.get(lesson, []) if f"{lesson}/{w}" in drawn]
+        of = [w for w, _ in WORDS.get(lesson, []) + MADE.get(lesson, []) if f"{lesson}/{w}" in drawn and f"{lesson}/{w}" not in LEFT_OUT]
         if not of:
             continue
         cols = int(np.ceil(np.sqrt(len(of))))
