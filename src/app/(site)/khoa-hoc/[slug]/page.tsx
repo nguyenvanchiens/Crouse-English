@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, ExternalLink } from "lucide-react";
 import { FaqItem } from "@/components/ui/faq-item";
+import { Mascot } from "@/components/ui/mascot";
+import { CourseTitle } from "@/components/course/course-title";
 import { EnrollPanel } from "@/components/course/enroll-panel";
 import { GOAL_META, LEVEL_LABEL } from "@/components/course/goal-meta";
+import { LessonPartsNote } from "@/components/course/lesson-parts-note";
 import { Syllabus } from "@/components/course/syllabus";
+import { COURSE_LINES } from "@/content/course-lines";
 import { getCourse, getCourses } from "@/lib/content";
-import { GUIDED_HOURS, contentHours, formatHours } from "@/lib/course-utils";
+import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
+import { levelPose } from "@/lib/mascot";
 import type { StudyResource } from "@/content/types";
 import Link from "next/link";
 
@@ -27,21 +32,28 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
   const course = await getCourse(slug);
   if (!course) notFound();
   const meta = GOAL_META[course.goal];
+  const pose = levelPose(course);
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-6 px-4 pb-14 pt-6 sm:gap-y-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <header>
-        <p className="flex flex-wrap gap-2">
-          <span className={`rounded-full border-2 border-ink px-3 py-1 text-sm font-semibold ${meta.tone}`}>{meta.label}</span>
-          <span className="rounded-full border-2 border-ink bg-card px-3 py-1 text-sm font-semibold">
+        <p className="flex flex-wrap gap-2 text-[0.8125rem] font-semibold min-[22rem]:text-sm">
+          <span className={`rounded-full border-2 border-ink px-2.5 py-1 min-[22rem]:px-3 ${meta.tone}`}>{meta.label}</span>
+          <span className="rounded-full border-2 border-ink bg-card px-2.5 py-1 min-[22rem]:px-3">
             Trình độ {course.level}, {LEVEL_LABEL[course.level].toLowerCase()}
           </span>
           {course.status === "soon" && (
-            <span className="rounded-full border-2 border-ink bg-sun px-3 py-1 text-sm font-semibold">Sắp ra mắt</span>
+            <span className="rounded-full border-2 border-ink bg-sun px-2.5 py-1 min-[22rem]:px-3">Sắp ra mắt</span>
           )}
         </p>
-        <h1 className="mt-5 text-balance font-display text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl">{course.title}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-soft">{course.summary}</p>
+        <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5 sm:gap-6">
+          <h1 className="min-w-0 text-balance font-display text-[2rem] font-extrabold leading-[1.1] sm:text-5xl">
+            <CourseTitle title={course.title} />
+          </h1>
+          {pose && <Mascot pose={pose} className="h-24 shrink-0 sm:h-36" />}
+        </div>
+        <p className="mt-3 text-pretty text-ink-soft sm:hidden">{COURSE_LINES[slug]}</p>
+        <p className="mt-5 hidden max-w-2xl text-lg text-ink-soft sm:block">{course.summary}</p>
       </header>
 
       <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -50,7 +62,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
         </div>
       </aside>
 
-      <div className="space-y-16">
+      <div className="space-y-16 max-sm:pt-4">
         <section aria-labelledby="outcomes">
           <h2 id="outcomes" className="font-display text-3xl font-extrabold">Học xong bạn làm được</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -72,7 +84,10 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
 
         <section aria-labelledby="syllabus">
           <h2 id="syllabus" className="font-display text-3xl font-extrabold">Giáo trình</h2>
-          <div className="mt-6"><Syllabus course={course} /></div>
+          <div className="mt-6 space-y-4">
+            {flattenLessons(course).some((x) => x.lesson.parts) && <LessonPartsNote />}
+            <Syllabus course={course} />
+          </div>
         </section>
 
         {course.wordBank?.length ? (
