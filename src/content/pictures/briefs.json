@@ -214,5 +214,116 @@
   },
   "cum-dong-tu-thong-dung": {
     "talk": "Mai và Duy đang chuẩn bị buổi đào tạo thì có email đổi lịch."
+  },
+  "viet-email-chuyen-nghiep": {
+    "talk": "Chị Thu nhờ anh Mark đọc giúp email sắp gửi đối tác Đức."
+  },
+  "hop-va-thao-luan": {
+    "talk": "Sáng thứ Hai, chị Lan và anh David họp dự án, thiếu anh Tuấn."
+  },
+  "tuong-thuat-loi-noi": {
+    "talk": "Gặp khách Nhật xong, anh Minh kể lại cho sếp là chị Sophie."
+  },
+  "goi-dien-va-hop-truc-tuyen": {
+    "talk": "Chị Lan gọi video cho ông Brown ở London, mạng chập chờn."
+  },
+  "cac-thi-hoan-thanh-tiep-dien": {
+    "talk": "Sáng thứ Hai, chị Sarah hỏi thăm anh Nam, trông anh rất mệt."
+  },
+  "tiec-nuoi-va-gia-dinh": {
+    "talk": "Ứng dụng ra mắt trễ, Hùng và Emma ngồi lại xem sai ở đâu."
+  },
+  "dieu-kien-khong-chi-if": {
+    "talk": "Mai và Tom rà lại phương án dự phòng cho buổi hội thảo."
+  },
+  "dong-tu-khuyet-thieu-qua-khu": {
+    "talk": "Sau buổi thuyết trình sáng nay, chị Linh gặp riêng Quân."
+  },
+  "gia-dinh-khong-that": {
+    "talk": "Hương và Tuấn than văn phòng ồn quá, rồi bàn cách góp ý."
+  },
+  "to-v-hay-v-ing": {
+    "talk": "Thảo và Đức kiểm tra lại mọi thứ trước chuyến đi Singapore."
+  },
+  "thuyet-trinh": {
+    "talk": "Trước buổi trình bày ngày mai, chị Hà nhờ Peter nghe thử."
+  },
+  "mo-ta-so-lieu": {
+    "talk": "Họp đầu tuần, chị Clark hỏi Minh doanh số quý vừa rồi thế nào."
+  },
+  "tu-noi-nang-cao": {
+    "talk": "Chị Lan bàn với ông Brown chuyện cho làm ở nhà ngày thứ Sáu."
+  },
+  "nhuong-bo-va-doi-lap": {
+    "talk": "Chị Hà và ông Becker bàn về một đơn hàng lớn cho siêu thị."
+  },
+  "rut-gon-menh-de": {
+    "talk": "Vy dẫn ông Lee, khách từ Hàn Quốc, đi thăm trụ sở công ty."
+  },
+  "dam-phan-va-thuyet-phuc": {
+    "talk": "Anh Nam đàm phán với ông Lim về giá một đơn hàng ghế văn phòng."
+  },
+  "mao-tu": {
+    "talk": "Giờ nghỉ trưa, Phong thấy Sarah trông rất mệt nên hỏi thăm."
+  },
+  "nho-va-sai-bao": {
+    "talk": "Sắp sang văn phòng mới, Tom hỏi Lan đã lo liệu đến đâu."
+  },
+  "cau-tao-tu-va-ket-hop-tu": {
+    "talk": "Hà nhờ anh Mark xem lại bản đề xuất trước khi gửi khách."
+  },
+  "than-phien-va-xu-ly": {
+    "talk": "Ông Weber xuống quầy lễ tân khách sạn để phàn nàn về phòng."
+  },
+  "noi-tu-nhien": {
+    "talk": "Một hợp đồng vừa đổ bể. Sarah hỏi Minh đầu đuôi câu chuyện."
+  },
+  "tinh-luoc-va-thay-the": {
+    "talk": "Giờ nghỉ ở một hội nghị, tiến sĩ Tan bắt chuyện với anh Tuấn."
+  },
+  "tuong-lai-nang-cao": {
+    "talk": "Nhà báo Ben phỏng vấn anh Quân, giám đốc một hãng xe điện."
+  },
+  "cau-tao-tu": {
+    "talk": "Chiến dịch không như ý, Mark và chị Hà ngồi lại rút kinh nghiệm."
+  },
+  "tu-de-nham-va-ngon-ngu-uoc-luong": {
+    "talk": "Linh và anh Oliver nói về đợt tuyển lập trình viên mới."
+  },
+  "dao-ngu-de-nhan-manh": {
+    "talk": "Chị Hà nhờ Tom sửa phần mở đầu bài phát biểu cuối năm."
+  },
+  "cau-che-va-nhan-manh": {
+    "talk": "David và Minh họp rút kinh nghiệm sau đợt ra mắt sản phẩm."
+  },
+  "dieu-kien-nang-cao": {
+    "talk": "Trước khi ký hợp đồng, anh Nam và bà Carter bàn về các rủi ro."
+  },
+  "bang-thai-cach": {
+    "talk": "Chị Thu và ông Weber đọc báo cáo kiểm tra an toàn của nhà máy."
+  },
+  "lap-luan-va-phan-bien": {
+    "talk": "Ông Klein thương lượng giá với chị Hương."
+  },
+  "dong-tu-tuong-thuat": {
+    "talk": "Daniel và chị Thảo đọc lại bài báo viết về công ty sữa của chị."
+  },
+  "bi-dong-nang-cao": {
+    "talk": "Ở tòa soạn, chị Hạnh giúp phóng viên Duy sửa một bản tin nóng."
+  },
+  "menh-de-quan-he-nang-cao": {
+    "talk": "Chị Phương báo cáo với bà Kim kết quả khảo sát ở nhà máy may."
+  },
+  "ngon-ngu-tinh-te": {
+    "talk": "James, sếp người Anh, góp ý cho Linh về bản nháp báo cáo."
+  },
+  "van-phong-hoc-thuat": {
+    "talk": "Hà gặp giáo sư Clarke để sửa lại một chương luận án."
+  },
+  "trang-tu-binh-luan": {
+    "talk": "Anh Khoa và Sarah cân nhắc hai ứng viên: Linh và Tuấn."
+  },
+  "viet-luan-va-tom-tat": {
+    "talk": "Nam gặp tiến sĩ Evans để nghe góp ý cho bài luận đầu tiên."
   }
 }
