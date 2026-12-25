@@ -7,7 +7,7 @@ import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
 import { wonBadges, type Badge } from "@/lib/badges";
-import { bonusLine, cardNote, chainText, doneSteps, hourText, isBehind, justPassed, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, inGoogle, isBehind, justPassed, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
@@ -478,7 +478,7 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   const told = steps.find((s) => s === "streak") ?? steps.find((s) => s === "quests") ?? "result";
   const tomorrow = step === told && <TomorrowCard {...props} />;
   const talk = pack !== null && !pack.review && !lesson?.parts && justPassed(info.before, info.after, pack);
-  const android = /Android/i.test(navigator.userAgent);
+  const google = inGoogle(navigator.userAgent, navigator.maxTouchPoints);
 
   return (
     <div className="learning flex h-dvh flex-col bg-sky">
@@ -506,8 +506,8 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
                 Để sau
               </button>
               <a
-                href={remindHref(hour, { android, origin: window.location.origin, now })}
-                {...(android && { target: "_blank", rel: "noopener noreferrer" })}
+                href={remindHref(hour, { android: google, origin: window.location.origin, now })}
+                {...(google && { target: "_blank", rel: "noopener noreferrer" })}
                 onClick={() => {
                   answerReminder();
                   // the link's own work comes first: this screen, and the link with it, is gone after

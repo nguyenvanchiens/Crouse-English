@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { rewardById } from "@/content/rewards";
 import { getCourses } from "./content";
-import { bonusLine, cardNote, chainText, doneSteps, hourText, justPassed, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, inGoogle, justPassed, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
 import { addDays, applyBuyReward, applyDailyGoal, applyFinishSession, applyStudyTime, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
 
 const TODAY = "2026-12-24";
@@ -22,6 +22,21 @@ const every = (from: number, to: number) => Array.from({ length: from - to + 1 }
 /** Three days a week for a month, today among them: the fourteenth day of study. */
 const threeAWeek = every(30, 0).filter((ago) => [0, 2, 4].includes(ago % 7));
 const marks = (s: ProgressState) => weekMarks(s, TODAY).map((d) => d.mark);
+
+describe("the calendar a reminder goes to", () => {
+  const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
+
+  it("is Google's on Android, and on a computer, from where it reaches the phone", () => {
+    expect(inGoogle("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36", 5)).toBe(true);
+    expect(inGoogle("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", 0)).toBe(true);
+    expect(inGoogle(MAC, 0)).toBe(true);
+  });
+
+  it("is the phone's own on an iPhone and on an iPad, which calls itself a Mac", () => {
+    expect(inGoogle("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1", 5)).toBe(false);
+    expect(inGoogle(MAC, 5)).toBe(false);
+  });
+});
 
 describe("the screens after a session", () => {
   const CHROME = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";

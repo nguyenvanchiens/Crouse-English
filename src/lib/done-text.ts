@@ -43,6 +43,13 @@ export function remindChoices(now: Date): { hour: ReminderHour; label: string }[
   return [...OFTEN, { hour, label: same ? "Giống hôm nay" : "Gần giờ này" }];
 }
 
+/**
+ * Whether the reminder goes to Google's calendar, which from a computer reaches the phone too: everywhere but on Apple's
+ * phones and tablets, which take the calendar file (an iPad calls itself a Mac, but is touched).
+ */
+export const inGoogle = (userAgent: string, touchPoints: number): boolean =>
+  !/iPhone|iPad/.test(userAgent) && !(/Macintosh/.test(userAgent) && touchPoints > 1);
+
 /** "7:00" */
 export const hourText = (hour: ReminderHour): string => `${Number(hour)}:00`;
 
