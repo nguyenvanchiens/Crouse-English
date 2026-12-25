@@ -15,9 +15,20 @@ import words from "./words.json";
 const FOLDER = "public/du-lieu/tranh/";
 const lessons = COURSES.filter((c) => c.status === "open").flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ course: c.slug, l }))));
 
+/** Conversations still without their drawing: every screen does without, until it is drawn. */
+const TO_DRAW = [
+  "tiec-nuoi-va-gia-dinh", "to-v-hay-v-ing", "thuyet-trinh", "mo-ta-so-lieu", "tu-noi-nang-cao",
+  "nhuong-bo-va-doi-lap", "rut-gon-menh-de", "dam-phan-va-thuyet-phuc", "mao-tu", "nho-va-sai-bao",
+  "cau-tao-tu-va-ket-hop-tu", "than-phien-va-xu-ly", "noi-tu-nhien", "tinh-luoc-va-thay-the", "tuong-lai-nang-cao",
+  "cau-tao-tu", "tu-de-nham-va-ngon-ngu-uoc-luong", "dao-ngu-de-nhan-manh", "cau-che-va-nhan-manh", "dieu-kien-nang-cao",
+  "bang-thai-cach", "lap-luan-va-phan-bien", "dong-tu-tuong-thuat", "bi-dong-nang-cao", "menh-de-quan-he-nang-cao",
+  "ngon-ngu-tinh-te", "van-phong-hoc-thuat", "trang-tu-binh-luan", "viet-luan-va-tom-tat",
+];
+
 describe("the pictures of the lessons", () => {
-  it("every lesson learned part by part has the scene of its conversation", () => {
-    for (const { l } of lessons) if (l.parts) expect(scenePicture(l.slug), l.slug).toMatch(new RegExp(`^/du-lieu/tranh/${l.slug}\\.[0-9a-f]{10}\\.webp$`));
+  it("every lesson learned part by part has the scene of its conversation, but for those still to be drawn", () => {
+    expect(lessons.filter(({ l }) => l.parts && !scenePicture(l.slug)).map(({ l }) => l.slug)).toEqual(TO_DRAW);
+    for (const { l } of lessons) if (l.parts && !TO_DRAW.includes(l.slug)) expect(scenePicture(l.slug), l.slug).toMatch(new RegExp(`^/du-lieu/tranh/${l.slug}\\.[0-9a-f]{10}\\.webp$`));
     expect(scenePicture("no-such-lesson")).toBeNull();
   });
 
@@ -55,9 +66,8 @@ describe("the pictures of the lessons", () => {
     const [first, second] = a1.modules[0].lessons;
     const shown = homePictures(a1, first.slug);
     expect(shown).toEqual([lessonIcon(a1.slug, first.slug)!.src, lessonIcon(a1.slug, "kiem-tra-cuoi-khoa")!.src, scenePicture(first.slug), scenePicture(second.slug)]);
-    // a level without scenes has its icons only
-    const b2 = COURSES.find((c) => c.slug === "tieng-anh-b2")!;
-    expect(homePictures(b2, b2.modules[0].lessons[0].slug)).toHaveLength(2);
+    // lessons without a scene, as a chapter's review, have the icons only
+    expect(homePictures(a1, a1.modules.at(-1)!.lessons[0].slug)).toHaveLength(2);
     // a course with nothing left to do
     expect(homePictures(a1, null)).toHaveLength(2);
   });
