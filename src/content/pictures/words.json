@@ -1,0 +1,411 @@
+{
+  "tieng-anh-a1": {
+    "chao-hoi-va-gioi-thieu": {
+      "src": "/du-lieu/tranh/tu-chao-hoi-va-gioi-thieu.775a231bc7.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "hello",
+        "name",
+        "student",
+        "teacher",
+        "country",
+        "nice",
+        "friend",
+        "new",
+        "welcome",
+        "school"
+      ]
+    },
+    "gia-dinh-va-do-vat": {
+      "src": "/du-lieu/tranh/tu-gia-dinh-va-do-vat.9b0751b7ba.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "bag",
+        "umbrella",
+        "phone",
+        "box",
+        "desk",
+        "pen",
+        "notebook",
+        "big",
+        "please",
+        "here",
+        "room"
+      ]
+    },
+    "gia-dinh-cua-toi": {
+      "src": "/du-lieu/tranh/tu-gia-dinh-cua-toi.73e6a7cc06.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "family",
+        "mother",
+        "father",
+        "brother",
+        "sister",
+        "son",
+        "daughter",
+        "small",
+        "love",
+        "house"
+      ]
+    },
+    "so-tuoi-va-so-dien-thoai": {
+      "src": "/du-lieu/tranh/tu-so-tuoi-va-so-dien-thoai.f2b477e34c.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "old",
+        "age",
+        "excuse",
+        "wrong",
+        "year",
+        "class",
+        "call",
+        "number",
+        "twelve",
+        "thirteen",
+        "thirty",
+        "fifteen",
+        "hundred"
+      ]
+    },
+    "nghe-nghiep-va-quoc-tich": {
+      "src": "/du-lieu/tranh/tu-nghe-nghiep-va-quoc-tich.24b47a4201.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "job",
+        "doctor",
+        "nurse",
+        "engineer",
+        "accountant",
+        "driver",
+        "time",
+        "office",
+        "ask",
+        "Vietnamese",
+        "Japanese",
+        "English",
+        "twenty"
+      ]
+    },
+    "danh-van-ten-va-dien-mau-don": {
+      "src": "/du-lieu/tranh/tu-danh-van-ten-va-dien-mau-don.2b2c7e5bb1.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "nationality",
+        "birth",
+        "married",
+        "double",
+        "signature",
+        "again",
+        "meet",
+        "address",
+        "alphabet",
+        "date"
+      ]
+    },
+    "mot-ngay-cua-toi": {
+      "src": "/du-lieu/tranh/tu-mot-ngay-cua-toi.eeb32cde3c.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "morning",
+        "breakfast",
+        "lunch",
+        "work",
+        "busy",
+        "later",
+        "early",
+        "go",
+        "home",
+        "always",
+        "usually",
+        "sometimes",
+        "o'clock"
+      ]
+    },
+    "thoi-gian-va-lich-hen": {
+      "src": "/du-lieu/tranh/tu-thoi-gian-va-lich-hen.88e8b323cb.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "minute",
+        "appointment",
+        "want",
+        "see",
+        "open",
+        "evening",
+        "Monday",
+        "Wednesday",
+        "week",
+        "month",
+        "quarter",
+        "half"
+      ]
+    },
+    "so-thich": {
+      "src": "/du-lieu/tranh/tu-so-thich.1df572e4c7.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "hobby",
+        "enjoy",
+        "hate",
+        "swim",
+        "dance",
+        "read",
+        "music",
+        "football",
+        "like",
+        "beautiful",
+        "play"
+      ]
+    },
+    "hoi-dap-hang-ngay": {
+      "src": "/du-lieu/tranh/tu-hoi-dap-hang-ngay.4f9a85e25d.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "live",
+        "visit",
+        "once",
+        "twice",
+        "gym",
+        "market",
+        "dinner",
+        "good",
+        "game",
+        "day",
+        "often"
+      ]
+    },
+    "moi-ru-va-dap-loi": {
+      "src": "/du-lieu/tranh/tu-moi-ru-va-dap-loi.8d0a0498bc.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "free",
+        "idea",
+        "together",
+        "pity",
+        "cinema",
+        "invite",
+        "come",
+        "great",
+        "need",
+        "today"
+      ]
+    },
+    "noi-y-va-ly-do": {
+      "src": "/du-lieu/tranh/tu-noi-y-va-ly-do.718ca74f1d.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "walk",
+        "cold",
+        "noodles",
+        "sleepy",
+        "milk",
+        "bike",
+        "warm",
+        "sunny",
+        "bus",
+        "take",
+        "cheap"
+      ]
+    },
+    "do-an-va-goi-mon": {
+      "src": "/du-lieu/tranh/tu-do-an-va-goi-mon.77789f4f3a.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "water",
+        "rice",
+        "bread",
+        "egg",
+        "chicken",
+        "coffee",
+        "menu",
+        "bottle",
+        "buy",
+        "tea",
+        "place"
+      ]
+    },
+    "mua-sam-va-mau-sac": {
+      "src": "/du-lieu/tranh/tu-mua-sam-va-mau-sac.ad791dc6d7.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "shirt",
+        "dress",
+        "trousers",
+        "jacket",
+        "colour",
+        "black",
+        "yellow",
+        "expensive",
+        "green",
+        "large",
+        "blue",
+        "close"
+      ]
+    },
+    "toi-co-the": {
+      "src": "/du-lieu/tranh/tu-toi-co-the.0f294539ff.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "ride",
+        "drive",
+        "cook",
+        "sing",
+        "guitar",
+        "speak",
+        "borrow",
+        "car",
+        "restaurant",
+        "child",
+        "help",
+        "drink",
+        "language"
+      ]
+    },
+    "mo-ta-nguoi": {
+      "src": "/du-lieu/tranh/tu-mo-ta-nguoi.586e214918.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "tall",
+        "slim",
+        "hair",
+        "curly",
+        "eye",
+        "beard",
+        "glasses",
+        "handsome",
+        "look",
+        "short",
+        "long",
+        "red",
+        "little"
+      ]
+    },
+    "nho-giup-va-khi-khong-khoe": {
+      "src": "/du-lieu/tranh/tu-nho-giup-va-khi-khong-khoe.aeb5f34d22.webp",
+      "cols": 3,
+      "rows": 3,
+      "of": [
+        "problem",
+        "headache",
+        "fever",
+        "cough",
+        "medicine",
+        "dentist",
+        "sick",
+        "ill"
+      ]
+    },
+    "nha-va-noi-chon": {
+      "src": "/du-lieu/tranh/tu-nha-va-noi-chon.8d0defba4d.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "kitchen",
+        "bedroom",
+        "bathroom",
+        "table",
+        "chair",
+        "sofa",
+        "window",
+        "between",
+        "wash",
+        "eat",
+        "flat",
+        "behind",
+        "building"
+      ]
+    },
+    "thanh-pho-cua-toi": {
+      "src": "/du-lieu/tranh/tu-thanh-pho-cua-toi.aa6a8d4873.webp",
+      "cols": 4,
+      "rows": 4,
+      "of": [
+        "street",
+        "pharmacy",
+        "library",
+        "supermarket",
+        "museum",
+        "park",
+        "near",
+        "left",
+        "far",
+        "bank",
+        "right",
+        "city",
+        "quiet"
+      ]
+    },
+    "dang-lam-gi": {
+      "src": "/du-lieu/tranh/tu-dang-lam-gi.2067480458.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "sleep",
+        "wait",
+        "write",
+        "run",
+        "listen",
+        "rain",
+        "now",
+        "lot",
+        "remember",
+        "clean",
+        "study",
+        "everyone"
+      ]
+    },
+    "mua-ve-va-di-lai": {
+      "src": "/du-lieu/tranh/tu-mua-ve-va-di-lai.54676e088f.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "ticket",
+        "price",
+        "money",
+        "station",
+        "airport",
+        "leave",
+        "arrive",
+        "taxi",
+        "train",
+        "hotel",
+        "full",
+        "tomorrow"
+      ]
+    },
+    "cuoi-tuan-vua-roi": {
+      "src": "/du-lieu/tranh/tu-cuoi-tuan-vua-roi.e33611eff0.webp",
+      "cols": 4,
+      "rows": 3,
+      "of": [
+        "beach",
+        "party",
+        "tired",
+        "crowded",
+        "weather",
+        "concert",
+        "happy",
+        "food",
+        "favourite",
+        "weekend",
+        "yesterday"
+      ]
+    }
+  }
+}

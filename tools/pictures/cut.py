@@ -14,12 +14,13 @@ inside a figure is background to be cut away too. Writes:
     src/assets/mascot/<pose>.webp                the calf without its background
 """
 import hashlib, io, json, os, sys
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 from prompts import ICONS, LATER, sheets, word_sheets
-from words import COURSE, MADE, WORDS, file_of
+from words import AGAIN, COURSE, MADE, WORDS, file_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -42,6 +43,7 @@ SPECK = 150
 CELL, MARGIN, EDGE = 128, 3, 4
 # that of a word is shown bigger: 96 pixels wide on the card that teaches it, twice as many on a phone's screen
 WORD_CELL = 192
+SHEET = 1600
 # parts of one icon are this near to each other on a sheet, at full size; what is smaller than CRUMB is dirt
 NEAR, CRUMB = 14, 40
 # open to the paper through a gap, though its inside is white
@@ -49,6 +51,8 @@ GAP = {"tieng-anh-a2/hom-qua-ban-lam-gi": 60}
 # a red cross on white is a protected sign: a first aid kit has a green one
 GREEN_CROSS = "tieng-anh-a2/suc-khoe-va-loi-khuyen"
 RED, GREEN = np.array([233, 64, 62]), np.array([36, 160, 88])
+# sheets cut at the same time
+SIDE_BY_SIDE = 5
 # what the lessons of all courses share: the parts of a lesson, the reviews, the final test
 SHARED = {"chung": ("phan", "khac")}
 
@@ -64,7 +68,11 @@ HOLES = {
 
 
 def raw(folder, name):
-    return Image.open(os.path.join(folder, KEPT[name])).convert("RGB")
+    im = Image.open(os.path.join(folder, KEPT[name])).convert("RGB")
+    # NEAR, CRUMB and SPECK are for sheets of this size; some come smaller
+    if name.startswith("words-") and im.width < SHEET:
+        im = im.resize((SHEET, SHEET), Image.LANCZOS)
+    return im
 
 
 def regions(im):
@@ -161,17 +169,17 @@ def mascots(folder):
         print(n, small.size)
 
 
-def nine(im):
-    """The figures of a sheet in reading order: its picture, and what of it is not paper."""
+def figures(im, side=3):
+    """The figures of a sheet of side by side squares, in reading order: what of each is not paper."""
     parts, border, _ = regions(im)
     figure = ~np.isin(parts, list(border))
     groups, n = ndimage.label(ndimage.distance_transform_edt(~figure) <= NEAR / 2)
     size = ndimage.sum_labels(figure, groups, range(n + 1))
     height, width = figure.shape
-    cells = [[] for _ in range(9)]
+    cells = [[] for _ in range(side * side)]
     for i, (y, x) in enumerate(ndimage.center_of_mass(figure, groups, range(1, n + 1)), 1):
         if size[i] >= CRUMB:
-            cells[int(3 * y / height) * 3 + int(3 * x / width)].append(i)
+            cells[int(side * y / height) * side + int(side * x / width)].append(i)
     assert all(cells), "a square of the sheet is empty"
     return [figure & np.isin(groups, c) for c in cells]
 
@@ -208,11 +216,26 @@ def sticker(im, figure, cell=CELL):
     return square
 
 
+def cut(folder, name, of, side=3, cell=CELL):
+    """The stickers of one sheet, by what they show; a square without a name is left out."""
+    im = raw(folder, name)
+    return {key: sticker(*mended(key, im, figure), cell) for key, figure in zip(of, figures(im, side)) if key}
+
+
+def drawn_by_computer(folder, key):
+    im = Image.open(os.path.join(folder, f"{file_of(key)}.png")).convert("RGB")
+    parts, border, _ = regions(im)
+    return {key: sticker(im, ~np.isin(parts, list(border)), WORD_CELL)}
+
+
+def together(jobs):
+    """What all the jobs give, each a function and what it takes; a later one replaces the same key of an earlier."""
+    with ProcessPoolExecutor(SIDE_BY_SIDE) as pool:
+        return {k: v for done in [pool.submit(*job) for job in jobs] for k, v in done.result().items()}
+
+
 def icons(folder):
-    drawn = {}
-    for name, (_, of) in sheets().items():
-        im = raw(folder, name)
-        drawn |= {key: sticker(*mended(key, im, figure)) for key, figure in zip(of, nine(im))}
+    drawn = together([(cut, folder, name, of) for name, (_, of) in sheets().items()])
     rows = {}
     pages = {c: (c,) for c in ICONS if c not in sum(SHARED.values(), ())} | SHARED
     for page, groups in pages.items():
@@ -229,15 +252,11 @@ def icons(folder):
 
 def words(folder):
     """The pictures of the words of A1, lesson by lesson: those of the sheets kept, and those of made.mjs."""
-    drawn = {}
-    for name, (_, of) in word_sheets().items():
-        if name in KEPT:
-            im = raw(folder, name)
-            drawn |= {key: sticker(im, figure, WORD_CELL) for key, figure in zip(of, nine(im))}
-    for key in [f"{lesson}/{word}" for lesson, all_ in MADE.items() for word, _ in all_]:
-        im = Image.open(os.path.join(folder, f"{file_of(key)}.png")).convert("RGB")
-        parts, border, _ = regions(im)
-        drawn[key] = sticker(im, ~np.isin(parts, list(border)), WORD_CELL)
+    drawn = together(
+        [(cut, folder, name, of, 3, WORD_CELL) for name, (_, of) in word_sheets().items() if name in KEPT]
+        + [(cut, folder, "words-again", [key for key, _ in AGAIN], 2, WORD_CELL)]
+        + [(drawn_by_computer, folder, f"{lesson}/{word}") for lesson, all_ in MADE.items() for word, _ in all_]
+    )
     rows = {}
     for lesson in dict.fromkeys([*WORDS, *MADE]):
         of = [w for w, _ in WORDS.get(lesson, []) + MADE.get(lesson, []) if f"{lesson}/{w}" in drawn]

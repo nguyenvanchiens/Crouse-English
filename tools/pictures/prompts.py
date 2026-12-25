@@ -1,10 +1,11 @@
 """
-What each picture of the site was asked for (an image generator that takes a sentence; here Meta AI, in its chat), so
+What each picture of the site was asked for (an image generator that takes a sentence; here Meta AI, in its chat,
+and for the last two sheets of words Gemini, with an older sheet sent along), so
 that one more can be asked for in the same words. paint.py turns them into a script for the browser, cut.py makes the
 files of the site out of what comes back.
 """
 
-from words import WORDS
+from words import AGAIN, WORDS
 
 MASCOT = (
     "Create an image of the same buffalo calf mascot {pose}. Keep exactly the same character, same colours, same thick dark navy "
@@ -240,6 +241,9 @@ LATER = [
 ]
 
 
+FOUR = SHEET.split(" Row 1:")[0].replace("9 separate icons in a 3 by 3", "4 separate icons in a 2 by 2") + " Row 1: {}; {}. Row 2: {}; {}. Square."
+
+
 def sheets() -> dict[str, tuple[str, list[str]]]:
     """The sheets to ask for, nine icons each: name -> (sentence, the icons on it in reading order, as course/lesson)."""
     flat = [(f"{course}/{slug}", what) for course, icons in ICONS.items() for slug, what in icons] + LATER
@@ -254,6 +258,11 @@ def word_sheets() -> dict[str, tuple[str, list[str]]]:
     return {f"words-{i // 9 + 1:02}": (SHEET.format(*(w for _, w in flat[i : i + 9])), [k for k, _ in flat[i : i + 9]]) for i in range(0, len(flat), 9)}
 
 
+def again() -> str:
+    """The words of AGAIN, asked for in the chat of the sheet before."""
+    return FOUR.format(*(what for _, what in AGAIN))
+
+
 def every() -> dict[str, str]:
     """Every picture by its name, with the sentence it is asked for in."""
     return {
@@ -262,4 +271,5 @@ def every() -> dict[str, str]:
         **{f"scene-{k}": SCENE.format(scene=v) for k, v in SCENES.items()},
         **{k: s for k, (s, _) in sheets().items()},
         **{k: s for k, (s, _) in word_sheets().items()},
+        "words-again": again(),
     }

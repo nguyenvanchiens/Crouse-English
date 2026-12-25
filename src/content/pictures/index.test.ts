@@ -5,6 +5,7 @@ import icons from "./icons.json";
 import { PARTS } from "@/lib/part-marks";
 import { homePictures, lessonIcon, partIcon, scenePicture } from "./index";
 import scenes from "./scenes.json";
+import words from "./words.json";
 
 const FOLDER = "public/du-lieu/tranh/";
 const lessons = COURSES.filter((c) => c.status === "open").flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ course: c.slug, l }))));
@@ -16,7 +17,8 @@ describe("the pictures of the lessons", () => {
   });
 
   it("every file named is there, and no other", () => {
-    const named = [...Object.values(scenes), ...Object.values(icons as Record<string, { src: string }>).map((s) => s.src)].map((src) => src.replace("/du-lieu/tranh/", ""));
+    const sheets = [icons, ...Object.values(words)].flatMap((page) => Object.values(page as Record<string, { src: string }>));
+    const named = [...Object.values(scenes), ...sheets.map((s) => s.src)].map((src) => src.replace("/du-lieu/tranh/", ""));
     for (const file of named) expect(existsSync(FOLDER + file), file).toBe(true);
     expect(readdirSync(FOLDER).sort()).toEqual([...named].sort());
   });

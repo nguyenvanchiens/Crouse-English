@@ -29,9 +29,9 @@
     ]
   },
   "tieng-anh-a2": {
-    "src": "/du-lieu/tranh/icons-tieng-anh-a2.5661289d72.webp",
+    "src": "/du-lieu/tranh/icons-tieng-anh-a2.3152c6081e.webp",
     "cols": 5,
-    "rows": 4,
+    "rows": 5,
     "of": [
       "hom-qua-ban-lam-gi",
       "ky-nghi-cua-toi",
@@ -52,13 +52,14 @@
       "suc-khoe-va-loi-khuyen",
       "da-phai-va-khong-the",
       "ban-da-tung",
-      "vua-moi-da-chua"
+      "vua-moi-da-chua",
+      "quick-hay-quickly"
     ]
   },
   "tieng-anh-b1": {
-    "src": "/du-lieu/tranh/icons-tieng-anh-b1.b3c3397a1e.webp",
+    "src": "/du-lieu/tranh/icons-tieng-anh-b1.e7eec540bd.webp",
     "cols": 5,
-    "rows": 4,
+    "rows": 5,
     "of": [
       "ke-lai-mot-chuyen",
       "da-duoc-bao-lau",
@@ -79,7 +80,8 @@
       "bi-dong-moi-thi",
       "menh-de-quan-he",
       "so-sanh-nang-cao",
-      "cum-dong-tu-thong-dung"
+      "cum-dong-tu-thong-dung",
+      "myself-va-each-other"
     ]
   },
   "tieng-anh-b2": {
@@ -151,9 +153,9 @@
     ]
   },
   "chung": {
-    "src": "/du-lieu/tranh/icons-chung.3b79a2c5df.webp",
-    "cols": 3,
-    "rows": 3,
+    "src": "/du-lieu/tranh/icons-chung.d6d2c0ba5f.webp",
+    "cols": 4,
+    "rows": 4,
     "of": [
       "words",
       "talk",
@@ -162,7 +164,14 @@
       "own",
       "review",
       "final",
-      "star"
+      "star",
+      "drill",
+      "own-book",
+      "carry",
+      "exam",
+      "ear",
+      "calendar",
+      "letter"
     ]
   }
 }

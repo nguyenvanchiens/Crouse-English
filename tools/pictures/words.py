@@ -279,6 +279,14 @@ WORDS = {
 }
 
 # what each is made of, for made.mjs
+# drawn once more, two by two, because the first try did not show the word: the cross had come as a plus
+AGAIN = [
+    ("so-tuoi-va-so-dien-thoai/wrong", "one big red X mark made of two thick diagonal strokes, the sign for a wrong answer, not a plus sign"),
+    ("mo-ta-nguoi/short", "a very short yellow pencil stub lying right below a very long blue pencil, so that the difference in length is easy to see"),
+    ("", "one big green check mark, the sign for a right answer"),
+    ("mua-ve-va-di-lai/arrive", "a white plane that has just touched down on an airport runway, its wheels on the ground, nose pointing slightly down, seen from the side"),
+]
+
 MADE = {
     "so-tuoi-va-so-dien-thoai": [
         ("number", {"figures": "123"}),

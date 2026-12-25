@@ -1,4 +1,5 @@
 import book from "@/assets/mascot/book.webp";
+import build from "@/assets/mascot/build.webp";
 import cap from "@/assets/mascot/cap.webp";
 import cards from "@/assets/mascot/cards.webp";
 import chat from "@/assets/mascot/chat.webp";
@@ -19,7 +20,7 @@ import write from "@/assets/mascot/write.webp";
 import type { Pose } from "@/lib/mascot";
 
 const POSES: Record<Pose, typeof book> = {
-  book, cheer, fist, wave, cards, chat, listen, read, write, flag, cap, puzzled,
+  book, cheer, fist, wave, cards, chat, listen, build, read, write, flag, cap, puzzled,
   "level-a1": a1, "level-a2": a2, "level-b1": b1, "level-b2": b2, "level-c1": c1, "level-ipa": ipa,
 };
 
