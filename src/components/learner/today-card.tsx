@@ -221,15 +221,20 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
   }
 
   return (
-    <section aria-labelledby="today-title" className="clay relative overflow-hidden bg-sun p-5 sm:p-7">
+    <section aria-labelledby="today-title" className="clay relative overflow-hidden bg-sun p-5 sm:p-7 short:sm:pt-5">
       <span aria-hidden className="absolute -right-10 -top-10 hidden size-40 rounded-full bg-sun-soft/60 sm:block" />
-      {kicker}
-      {title("text-3xl sm:text-4xl")}
-      {text.note && <p className="relative mt-2 text-pretty font-medium">{text.note}</p>}
-      {!reviewFirst && study.kind === "lesson" && <LessonProgress course={study.course} lesson={study.lesson} state={state} />}
-      <div className={`relative mt-5 grid gap-3 ${reviewFirst ? "" : "sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
-        {main}
-        {!reviewFirst && <SecondWay study={study} state={state} />}
+      {/* on a phone held sideways the buttons are beside the text: under it they would be off its first screen */}
+      <div className="short:sm:grid short:sm:grid-cols-[minmax(0,1fr)_17rem] short:sm:gap-x-6">
+        <div>
+          {kicker}
+          {title("text-3xl sm:text-4xl")}
+          {text.note && <p className="relative mt-2 text-pretty font-medium">{text.note}</p>}
+          {!reviewFirst && study.kind === "lesson" && <LessonProgress course={study.course} lesson={study.lesson} state={state} />}
+        </div>
+        <div className={`relative mt-5 grid content-start gap-3 short:sm:mt-1 short:sm:grid-cols-1 ${reviewFirst ? "" : "sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
+          {main}
+          {!reviewFirst && <SecondWay study={study} state={state} />}
+        </div>
       </div>
       {reviewFirst && <AfterReview study={study} state={state} today={today} />}
       {later && (
