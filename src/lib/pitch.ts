@@ -45,6 +45,9 @@ export function hoursOfLevels(courses: readonly Course[]): string {
   return [...new Set([Math.min(...hours), Math.max(...hours)])].map(formatHours).join("–");
 }
 
+/** How long A1 takes with one or two short sessions every day, and with two from Monday to Friday, as tools/learner-sim finds it. */
+export const A1_TAKES = { one: "khoảng 7 tháng", two: "khoảng 3 tháng rưỡi", weekdays: "khoảng 5 tháng" };
+
 export interface PartLine {
   part: LessonPart;
   name: string;

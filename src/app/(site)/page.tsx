@@ -4,7 +4,7 @@ import { getCourses, summarizeCourse } from "@/lib/content";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { lessonsOf } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
-import { hoursOfLevels, levelRows } from "@/lib/pitch";
+import { A1_TAKES, hoursOfLevels, levelRows } from "@/lib/pitch";
 import { reviewFiles } from "@/lib/review-source";
 import { FirstLesson } from "@/components/learner/first-lesson";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
@@ -23,7 +23,7 @@ const faqs = (hours: string) => [
   },
   {
     q: "Mỗi ngày nên học bao lâu?",
-    a: `Một lượt ${SHORT} mỗi ngày là đủ để giữ nhịp; học đều mỗi ngày một chút nhớ lâu hơn dồn cả buổi mỗi tuần. Mỗi ngày một lượt thì khoảng 7 tháng xong A1, hai lượt thì khoảng 3 tháng rưỡi.`,
+    a: `Một lượt ${SHORT} mỗi ngày là đủ để giữ nhịp; học đều mỗi ngày một chút nhớ lâu hơn dồn cả buổi mỗi tuần. Mỗi ngày một lượt thì ${A1_TAKES.one} xong A1, hai lượt thì ${A1_TAKES.two}.`,
   },
   {
     q: "Có mất phí hay phải tạo tài khoản không?",
