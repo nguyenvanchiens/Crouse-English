@@ -20,6 +20,7 @@ import { warmReview } from "@/lib/review-data";
 import type { ReviewIndex } from "@/lib/review-source";
 import { addSeen, getSeen } from "@/lib/seen";
 import { reviewText } from "@/lib/step-text";
+import { useToday } from "@/lib/use-today";
 import { LearnPathView } from "./learn-path-view";
 import { LevelStrip } from "./level-strip";
 import { FreezeOffer, HomeOffer } from "./offers";
@@ -172,7 +173,7 @@ function ShortTiles({ next }: { next: NextStep }) {
  * thing to do on their first screen; wide screens put the path in the middle and the rest beside it.
  */
 export function Dashboard({ courses, files, state }: { courses: Course[]; files: ReviewIndex; state: ProgressState }) {
-  const today = todayKey();
+  const today = useToday();
   // the old words the next session asks, fetched before it is opened
   const start = useRef(state);
   useEffect(() => void warmReview(files, start.current, todayKey()), [files]);

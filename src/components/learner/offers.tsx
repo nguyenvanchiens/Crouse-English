@@ -53,8 +53,9 @@ function ReminderOffer() {
   const [answer, setAnswer] = useState<"set" | "no" | null>(null);
   if (answer === "no") return null;
   const hour = nearestHour(now);
-  // Apple's devices take the calendar file; Google's calendar, open to the rest, also reaches the phone from a computer
-  const google = !/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  // Apple's phones and tablets take the calendar file (an iPad calls itself a Mac, but is touched); Google's calendar,
+  // open to the rest, also reaches the phone from a computer
+  const google = !/iPhone|iPad/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const reply = (given: "set" | "no") => {
     answerReminder();
     setAnswer(given);

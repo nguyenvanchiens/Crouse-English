@@ -11,9 +11,10 @@ import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, t
 import { draftStep } from "@/lib/lesson-draft";
 import { comingText, partMarks, partName, textOf } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
-import { certificateStatus, todayKey, type ProgressState } from "@/lib/progress-core";
+import { certificateStatus, type ProgressState } from "@/lib/progress-core";
 import { sessionKey } from "@/lib/session-store";
 import { lessonProgress, levelName, restartText, REVIEW_ACTION, REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
+import { useToday } from "@/lib/use-today";
 import { PartStrip } from "./part-strip";
 
 type LessonStep = Extract<StudyStep, { kind: "lesson" }>;
@@ -129,7 +130,7 @@ function AfterReview({ study, state, today }: { study: StudyStep; state: Progres
  */
 export function TodayCard({ courses, next, state }: { courses: Course[]; next: NextStep; state: ProgressState }) {
   const { reviewFirst, study } = next;
-  const today = todayKey();
+  const today = useToday();
   const titleRef = useRef<HTMLHeadingElement>(null);
   /** a picture that did not come: the card does without */
   const [lost, setLost] = useState<string | null>(null);

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { CalendarCheck, Flame, type LucideIcon } from "lucide-react";
 import { headerDays } from "@/lib/home-text";
 import { useProgress } from "@/lib/progress";
-import { todayKey } from "@/lib/progress-core";
+import { useToday } from "@/lib/use-today";
 import { isReturning } from "./dashboard";
 
 /** Its own button is called "Bắt đầu" as well: a second one beside it would lead a newcomer away from the test. */
@@ -25,8 +25,9 @@ const LOOK: Record<ReturnType<typeof headerDays>["look"], { icon: LucideIcon; to
 export function HeaderCta() {
   const { state, ready } = useProgress();
   const onTest = usePathname() === LEVEL_TEST;
+  const today = useToday();
   if (ready && isReturning(state)) {
-    const { look, count, label, title } = headerDays(state, todayKey());
+    const { look, count, label, title } = headerDays(state, today);
     const { icon: Icon, tone, ink } = LOOK[look];
     return (
       <Link
