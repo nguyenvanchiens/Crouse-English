@@ -1,23 +1,25 @@
 import type { Course, Lesson, LessonPart } from "@/content/types";
-import { isDone, lessonsOf, practiceHref, wordsMet } from "./learn-path";
+import { isDone, lessonHref, lessonsOf, practiceHref, wordsMet } from "./learn-path";
 import { MARKS_OF, PARTS } from "./part-marks";
 import { PART_NAMES } from "./part-text";
 import { lessonKey, type ProgressState } from "./progress-core";
 
 /*
- * What a learner has not done of a course learned part by part (Lesson.parts), over all its lessons: what a pass of its
- * test does not tell. Shown once the test is passed, and with the certificate.
+ * What a learner has not done of a course, over all its lessons: part by part where they have parts (Lesson.parts), as
+ * full lessons where they have none. A pass of its test does not tell. Shown once that is passed, and with the
+ * certificate.
  */
 
 export interface LevelGap {
-  part: LessonPart;
+  /** none of lessons without parts */
+  part?: LessonPart;
   name: string;
-  /** the words met, or the lessons whose part was done as it is meant to be */
+  /** the words met, or the lessons done: that part as it is meant to be, or all of it in full */
   done: number;
   of: number;
   /** the two in a few words: "Đã nghe 3/22 bài" */
   text: string;
-  /** that part of the first lesson that lacks it */
+  /** where the first lesson that lacks it has it */
   href: string;
 }
 
@@ -40,8 +42,18 @@ function doneOf(state: ProgressState, course: Course, lesson: Lesson, part: Less
   return { done: full || [part, ...MARKS_OF[part]].every((m) => marks.includes(m)) ? 1 : 0, of: 1 };
 }
 
-/** The parts that lack something, in their order; none for a course whose lessons have no parts. */
+/** Lessons without parts: their short sessions ask words and exercises, the rest is only in the full lesson. */
+function notInFull(state: ProgressState, course: Course): LevelGap[] {
+  const lessons = lessonsOf(course).filter((l) => !l.review && !l.final);
+  const left = lessons.filter((l) => !isDone(state, course, l));
+  if (left.length === 0) return [];
+  const [done, of] = [lessons.length - left.length, lessons.length];
+  return [{ name: "Hội thoại, bài đọc, nói và viết", done, of, text: `Đã học đầy đủ ${done}/${of} bài`, href: `${lessonHref(course.slug, left[0].slug)}?buoc=hoi-thoai` }];
+}
+
+/** The parts that lack something, in their order; one row for the lessons of a course without parts. */
 export function levelGaps(state: ProgressState, course: Course): LevelGap[] {
+  if (!lessonsOf(course).some((l) => l.parts)) return notInFull(state, course);
   const lessons = lessonsOf(course).filter((l) => l.parts);
   return PARTS.flatMap((part) => {
     const each = lessons.map((lesson) => ({ lesson, ...doneOf(state, course, lesson, part) }));

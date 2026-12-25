@@ -75,7 +75,7 @@ export default lesson({
   ),
   dialogue: dialogue(
     "Văn phòng ồn quá",
-    "Hai đồng nghiệp ngồi cạnh nhau trong văn phòng mở. Ông quản lý mới hay nói điện thoại rất to, và họ bàn cách góp ý khéo.",
+    "Hai đồng nghiệp ngồi cạnh nhau trong văn phòng mở. Có một chuyện khiến cả hai khó làm việc, và họ bàn cách góp ý khéo.",
     { A: "Hương, nhân viên", B: "Tuấn, đồng nghiệp" },
     A("I wish our office weren't so noisy. I can't concentrate at all.", "Ước gì văn phòng mình không ồn thế. Tôi chẳng tập trung được chút nào."),
     B("Me neither. Our new manager talks on the phone as if he were alone in the room.", "Tôi cũng vậy. Ông quản lý mới nói điện thoại cứ như thể chỉ có mình ông ấy trong phòng."),

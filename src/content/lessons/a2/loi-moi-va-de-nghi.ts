@@ -79,7 +79,7 @@ export default lesson({
   ],
   dialogue: dialogue(
     "Tiếp khách ở văn phòng",
-    "Ông Brown, khách hàng người Úc, đến văn phòng họp. Linh ra đón, đỡ đồ, mời nước và rủ ông đi ăn trưa sau buổi họp.",
+    "Ông Brown, khách hàng người Úc, đến văn phòng họp. Linh ra đón, đỡ đồ, mời nước và hẹn ông sau buổi họp.",
     { A: "Linh, nhân viên công ty", B: "Ông Brown, khách hàng người Úc" },
     A("Good morning, Mr Brown. Your bag looks heavy. Shall I carry it for you?", "Chào ông Brown. Túi của ông trông nặng quá. Để tôi xách giúp ông nhé?"),
     B("Oh, yes, please. That's very kind of you.", "Ồ, vâng, cảm ơn cô. Cô tốt quá."),
