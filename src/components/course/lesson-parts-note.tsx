@@ -1,9 +1,14 @@
+"use client";
+
 import { Mascot } from "@/components/ui/mascot";
 import { PART_POSE } from "@/lib/mascot";
 import { PARTS } from "@/lib/part-marks";
 import { PART_NAMES, SHORT } from "@/lib/part-text";
 
-/** Above the contents of a course whose lessons are learned part by part: what the parts are, and what the minutes beside a lesson count. */
+/**
+ * Above the contents of a course whose lessons are learned part by part: what the parts are, and what the minutes beside a
+ * lesson count. A client component, so that the pages with a link to the course do not fetch its pictures ahead.
+ */
 export function LessonPartsNote() {
   return (
     <div className="clay-soft p-4 sm:p-6">
