@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-26
 - **Yêu cầu:** "làm tiếp B1 đi, xong merge vào master cho tôi nhé"; "làm đủ luôn hết nhé"; "bạn cứ làm hết các phần mà chưa làm đi". Ràng buộc còn hiệu lực: "đừng sửa gì vào game nông trại nhé".
-- **Trạng thái:** B1, rồi B2 và C1 cùng đề thi thử cho cả năm cấp lên trang ngày 2026-12-26. 29 hội thoại của B2 và C1 chưa có tranh lúc lên trang (danh sách `TO_DRAW` trong `src/content/pictures/index.test.ts`), vẽ xong bài nào thì thêm bài đó.
+- **Trạng thái:** B1, rồi B2 và C1 cùng đề thi thử cho cả năm cấp lên trang ngày 2026-12-26. Người thật ở A2–C1 và trang `/nghe` (mục 7) lên sau, cùng ngày. 9 hội thoại cuối của C1 chưa có tranh lúc đó (danh sách `TO_DRAW` trong `src/content/pictures/index.test.ts`), vẽ xong bài nào thì thêm bài đó.
 - Đọc trước: `2026-12-25-a2-nam-phan-va-menu-thi-design.md`. Tài liệu này chỉ ghi phần thêm và phần khác đi.
 
 ## 1. Năm phần, giống A2
@@ -32,9 +32,20 @@ Từ mà bài dùng nhưng khóa chưa dạy được gom vào chủ đề "Từ
 
 Nông trại và mọi trò chơi, điểm, xu, trần điểm mỗi ngày, mục tiêu lưu sẵn, luật qua bài, cách chấm. Người đang học dở không bị kéo lại: chỗ họ đứng được nhớ khi mở bản mới lần đầu (`CHANGED_COURSES`). Riêng một lượt B1 đang bỏ dở đúng ngày đổi thì bắt đầu lại lượt đó. Các trò chơi khác ngoài nông trại lấy câu từ bài học, nên đổi theo một câu B1 đã sửa trong bài "Quy định và mục đích".
 
-## 6. Còn để lại
+## 6. Khóa phát âm
 
-- Giọng hội thoại của A2 trở lên là giọng máy. Đoạn nghe người thật mới chỉ có ở A1.
-- Đề thi thử mới chỉ có cho A1.
-- Khóa phát âm vẫn luyện cả bài trong một lượt.
+Khóa phát âm (`phat-am-ipa`, 10 bài) cũng học theo phần từ đêm 26: âm mới, hội thoại, luyện, nói. Hội thoại của khóa này đọc bằng giọng Anh, vì ký hiệu trong bài ghi theo giọng Anh.
+
+## 7. Người thật ở A2, B1, B2 và C1
+
+- **Vì sao:** hội thoại của các bài đọc bằng giọng máy. Người học cần nghe cả người thật: nói nhanh chậm, vấp, cười, bỏ lửng.
+- **Ở đâu:** không thêm phần thứ sáu. Mỗi bài có một đoạn ngắn 25–60 giây (`src/content/real/`), nghe ở **cuối lượt ôn** sau khi bài đã học xong, ở cuối lượt luyện của chương, và trong bài đầy đủ (thẻ "Nghe người thật"). Mỗi lần chỉ nghe một khúc và trả lời một câu; khúc nào nghe rồi thì lần sau tới khúc khác, cấp đang học trước, cấp thấp hơn sau (`src/lib/listen-again.ts`). Khúc dài quá so với thời gian còn lại thì lấy khúc sau nó; người thật được lấn thêm tối đa 30 giây, vì lượt ôn đầy câu hỏi thì gần như không còn giây nào (`closedBy` trong `src/lib/practice-build.ts`).
+- **Trang riêng:** `/nghe` (menu "Luyện nghe") có đủ 101 đoạn của A1–C1, mở đúng cấp đang học. Mỗi đoạn một trang: nghe, trả lời, rồi lời mới hiện. Nghe hết thì được đánh dấu, dùng chung với bài học (`heard:hear`); không cho điểm, không tính là học xong phần nào (`src/lib/real-list.ts`).
+- **Lấy từ đâu:** A2 và B1 từ Let's Learn English cấp 2 của VOA Learning English. B2 và C1 từ podcast của NASA: người ở NASA kể chuyện làm việc nhóm, họp, viết email, góp ý, xử lý sự cố, không phải chuyện kỹ thuật. Cả hai là tài liệu của chính phủ Mỹ, dùng lại được khi ghi nguồn; nguồn hiện ngay dưới mỗi đoạn, và ở nhãn phía trên khi nghe cuối lượt ôn (`src/lib/scene-credit.ts`). NASA không bảo trợ trang này và trang không dùng biểu trưng của NASA.
+- **Lời viết là lời nghe được:** lời lấy từ bản ghi của tập, rồi so với máy nhận giọng nói và sửa theo tiếng thật.
+- **Người đọc thứ hai:** mỗi cấp được một người đọc khác trả lời câu hỏi mà chưa biết đáp án, rồi soát bản dịch. Tên đoạn và câu giới thiệu không được lộ đáp án.
+
+## 8. Còn để lại
+
+- Giọng hội thoại của A2 trở lên là giọng máy (người thật có ở đoạn nghe riêng, mục 7).
 - Chưa đo được điểm và thời gian của người học thật.

@@ -1,5 +1,5 @@
 import type { Course, Exercise, Lesson } from "@/content/types";
-import { packParts } from "./pack-parts";
+import { packParts, realAfter } from "./pack-parts";
 import type { Said, Scene, SceneAsk } from "./practice";
 import { stretchOf } from "./scene";
 
@@ -36,7 +36,7 @@ function aboutOf(scene: Scene, asks: readonly SceneAsk[]): HeardScene["about"] {
 export function lessonScenes(course: Course, lesson: Lesson): LessonScenes | undefined {
   const parts = packParts(course, lesson);
   if (!parts) return undefined;
-  const { talk, hear } = parts;
+  const { talk, hear = realAfter(course, lesson) } = parts;
   return {
     talk: { scene: talk.scene, about: aboutOf(talk.scene, talk.asks) },
     replies: talk.replies,

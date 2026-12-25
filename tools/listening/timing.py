@@ -19,8 +19,18 @@ def listen(x):
     kept = WORK / "heard" / f"{hashlib.sha256(NAME.encode() + x.tobytes()).hexdigest()[:20]}.json"
     if not kept.exists():
         y = np.interp(np.arange(0, len(x), RATE / 16000), np.arange(len(x)), x).astype(np.float32)
-        segments, _ = model().transcribe(y, language="en", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
-        words = [[w.word.strip(), float(w.start), float(w.end), float(w.probability)] for s in segments for w in s.words or []]
+        words = None
+        # it fails on some sounds where it hears a stretch of nothing (an IndexError of its own); with a little silence before, not
+        for quiet_first in (0, 0.5, 1):
+            z = np.concatenate([np.zeros(int(quiet_first * 16000), np.float32), y])
+            try:
+                segments, _ = model().transcribe(z, language="en", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+                words = [[w.word.strip(), max(0.0, float(w.start) - quiet_first), float(w.end) - quiet_first, float(w.probability)] for s in segments for w in s.words or []]
+                break
+            except IndexError:
+                continue
+        if words is None:
+            raise SystemExit("the recogniser fails on this sound")
         kept.parent.mkdir(parents=True, exist_ok=True)
         kept.write_text(json.dumps(words), encoding="utf-8")
     return json.loads(kept.read_text(encoding="utf-8"))
@@ -87,4 +97,7 @@ def lines_at(x, heard, lines, given={}):
         a = quiet(x, max(before - 0.05, span[i][0] - 0.6), span[i][0] + 0.05) if span[i][0] - before > 0.1 or not i else (before + span[i][0]) / 2
         b = quiet(x, span[i][1] - 0.02, min(after + 0.05, span[i][1] + 0.7)) if after - span[i][1] > 0.1 else (after + span[i][1]) / 2
         out.append([round(float(a), 2), round(float(b), 2)])
+        # a long pause: the end of one line and the start of the next were each put somewhere in it; both to its middle
+        if i and i - 1 not in given and out[i][0] < out[i - 1][1] - 0.3:
+            out[i][0] = out[i - 1][1] = round((out[i][0] + out[i - 1][1]) / 2, 2)
     return out, wrong

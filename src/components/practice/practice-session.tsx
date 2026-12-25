@@ -30,7 +30,7 @@ import {
   type PracticePack,
 } from "@/lib/practice";
 import { currentLevel, lessonsOf, REVIEW_HREF } from "@/lib/learn-path";
-import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
+import { endedWith, HEARD_AGAIN, piecesToHear } from "@/lib/listen-again";
 import { getOwn, isWritten, nameIn, nothingToTell, ownIn, setOwn, type OwnText } from "@/lib/own-text";
 import { partsOf, partToOpen } from "@/lib/parts";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
@@ -39,6 +39,7 @@ import { progress, useProgress } from "@/lib/progress";
 import { lessonKey, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { sessionData, warmReview, type SessionData } from "@/lib/review-data";
 import type { ReviewIndex } from "@/lib/review-source";
+import { overPiece } from "@/lib/scene-credit";
 import { addSeen, getSeen } from "@/lib/seen";
 import { clearSession, loadSession, saveSession, sessionKey } from "@/lib/session-store";
 import { loadClip, speak, stopSound } from "@/lib/sound";
@@ -91,7 +92,7 @@ function partOf(pack: PracticePack | null, courses: Course[], state: ProgressSta
 /** Over a question that comes back: from this session, from another lesson, or a word learned before. */
 function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } | null {
   if (isRetry(item)) return { text: item.kind === "scene" ? "Nghe lại, lần này có chữ" : "Làm lại câu sai", tone: "border-tangerine-deep bg-tangerine-soft" };
-  if (item.kind === "scene" && item.lesson !== undefined) return { text: `Nghe lại · ${item.lesson}`, tone: "border-grape bg-grape-soft" };
+  if (item.kind === "scene" && item.lesson !== undefined) return { text: overPiece(item.scene, item.lesson), tone: "border-grape bg-grape-soft" };
   if (item.kind === "exercise" && item.from !== undefined) return { text: `Thử lại câu hôm trước · ${item.from}`, tone: "border-grape bg-grape-soft" };
   // in a review every word is one learned before
   if (inLesson && "old" in item && item.old) return { text: "Từ đã học", tone: "border-ink/25 bg-card" };
@@ -189,8 +190,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const [plan] = useState(() => {
     if (left) return left.queue;
     const old = { srs: initial.srs, today: day, tts, rng: Math.random, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(initial) };
-    if (!pack) return buildReview({ ...old, piece: pieceToHear(initial, data.pieces, getSeen(HEARD_AGAIN)) });
-    const ctx = { ...old, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson, part) };
+    const pieces = !pack || pack.review ? piecesToHear(initial, data.pieces, getSeen(HEARD_AGAIN)) : [];
+    if (!pack) return buildReview({ ...old, pieces });
+    const ctx = { ...old, pieces, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson, part) };
     return part && part !== "words" ? buildPart(pack, part, ctx) : buildSession(pack, { ...ctx, words: part === "words" });
   });
   const [queue, setQueue] = useState<Item[]>(plan);
@@ -325,8 +327,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     });
     clearSession();
     stopSound();
-    // of a review, those are the question it ended with
-    addSeen(pack ? seenKey(pack) : HEARD_AGAIN, summary.exerciseIds);
+    const ended = endedWith(queue);
+    addSeen(HEARD_AGAIN, summary.exerciseIds.filter((x) => ended.includes(x)));
+    if (pack) addSeen(seenKey(pack), summary.exerciseIds.filter((x) => !ended.includes(x)));
     // tomorrow opens at once, without a network too: what is asked for through the service worker it keeps (see public/sw.js)
     void warmReview(files, after, todayKey()).then((needed) => {
       if (navigator.serviceWorker?.controller) for (const url of ["/", REVIEW_HREF, ...needed]) void fetch(url).catch(() => undefined);

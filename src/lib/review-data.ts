@@ -73,8 +73,12 @@ const learnedIn = (state: ProgressState): string[] => [
 ];
 /** Courses whose words a review of everything asks: those met. */
 const metCourses = (state: ProgressState, index: ReviewIndex): string[] => coursesOf([...Object.keys(state.srs), ...learnedIn(state)], index);
-/** Courses with something the learner can hear again: a lesson behind them, or one of its parts. */
-const heardCourses = (state: ProgressState, index: ReviewIndex): string[] => coursesOf([...Object.keys(state.parts), ...learnedIn(state)], index).filter((c) => index[c].pieces);
+/** Courses with something the learner can hear again: a lesson behind them, or a part of one with something to hear. The latest level first, as `index` goes from A1 up. */
+const heardCourses = (state: ProgressState, index: ReviewIndex): string[] => {
+  const inParts = Object.entries(state.parts).flatMap(([k, marks]) => (marks.includes("talk") || marks.includes("hear") ? [k] : []));
+  const learned = coursesOf([...inParts, ...learnedIn(state)], index);
+  return Object.keys(index).filter((c) => index[c].pieces && learned.includes(c)).reverse();
+};
 /** For who has only words of their own, A1 as well: for the wrong answers beside them, so nothing is missing without it. */
 const besideOwn = (state: ProgressState, index: ReviewIndex): string[] =>
   state.custom.length > 0 && metCourses(state, index).length === 0 ? [suggestCourseSlug("A1")].filter((c) => c in index) : [];
@@ -89,7 +93,7 @@ export interface SessionData {
   waiting: (state: ProgressState) => Waiting;
   /** something due could not be loaded */
   missing: boolean;
-  /** what a review can end with, by course (see listen-again.ts); without them it ends as it is */
+  /** what a review, or a chapter's practice, can end with, by course (see listen-again.ts); without them it ends as it is */
   pieces: Record<string, Piece[]>;
 }
 
@@ -109,7 +113,7 @@ export async function sessionData(index: ReviewIndex, state: ProgressState, toda
     loadAll<CourseWords>(elsewhere, (c) => index[c].words),
     loadAll<CourseWords>(pack ? [] : besideOwn(state, index), (c) => index[c].words),
     loadAll<CourseExercises>(coursesOf(wrong, index), (c) => index[c].exercises),
-    loadAll<Piece[]>(pack ? [] : heardCourses(state, index), (c) => index[c].pieces!),
+    loadAll<Piece[]>((pack ? (pack.review ? [pack.course] : []) : heardCourses(state, index)).filter((c) => index[c]?.pieces), (c) => index[c].pieces!),
   ]);
   const bank = new Map(
     Object.entries(exercises.found).flatMap(([course, lessons]) =>

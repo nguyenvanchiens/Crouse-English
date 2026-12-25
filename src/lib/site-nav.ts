@@ -2,6 +2,8 @@
 export interface NavItem {
   href: string;
   label: string;
+  /** in the one line of a wide screen, which has no room for all of it */
+  short?: string;
   also?: string[];
 }
 
@@ -9,11 +11,12 @@ export const NAV: NavItem[] = [
   { href: "/bat-dau", label: "Bắt đầu" },
   { href: "/luyen", label: "Luyện nhanh" },
   { href: "/khoa-hoc", label: "Khóa học" },
+  { href: "/nghe", label: "Luyện nghe" },
   { href: "/ngu-phap", label: "Ngữ pháp" },
   { href: "/bang-ipa", label: "Bảng IPA" },
   { href: "/tu-vung", label: "Từ vựng" },
   { href: "/tro-choi", label: "Trò chơi" },
-  { href: "/thi", label: "Thi và kiểm tra", also: ["/kiem-tra-trinh-do", "/thi-thu-a1", "/thi-thu-a2", "/thi-thu-b1", "/thi-thu-b2", "/thi-thu-c1"] },
+  { href: "/thi", label: "Thi và kiểm tra", short: "Thi", also: ["/kiem-tra-trinh-do", "/thi-thu-a1", "/thi-thu-a2", "/thi-thu-b1", "/thi-thu-b2", "/thi-thu-c1"] },
   { href: "/cua-toi", label: "Khóa học của tôi" },
   { href: "/doi-qua", label: "Đổi quà" },
 ];

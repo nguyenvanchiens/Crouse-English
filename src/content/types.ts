@@ -201,6 +201,18 @@ export interface Frame {
 }
 export type HelpWord = [en: string, vi: string];
 
+/** Real people: a passage cut from a VOA lesson, or from a podcast of NASA (content/audio/clips.json). */
+export interface RealPassage {
+  /** whose recording it is, where it is not VOA's */
+  by?: "nasa";
+  title: string;
+  /** who and where, in Vietnamese, giving no answer away */
+  context: string;
+  lines: HeardLine[];
+  pieces: ScenePiece[];
+  questions: MultipleChoiceExercise[];
+}
+
 /** What a lesson's short sessions need on top of the lesson itself (content/parts). */
 export interface LessonParts {
   /** more words, from the word bank: met just before the text each of them stands in */
@@ -211,14 +223,8 @@ export interface LessonParts {
     /** "Bạn đáp lại thế nào?": something said to the learner, and what to answer */
     replies: ListenChooseExercise[];
   };
-  /** real people: a passage cut from a VOA lesson (content/audio/clips.json) */
-  hear?: {
-    title: string;
-    /** who and where, in Vietnamese, giving no answer away */
-    context: string;
-    lines: HeardLine[];
-    pieces: ScenePiece[];
-    questions: MultipleChoiceExercise[];
+  /** real people, where they have a part of their own */
+  hear?: RealPassage & {
     /** a short recorded message or announcement, with its question */
     message: ListenChooseExercise;
     messageVi: string;

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { LoaderCircle, Phone, Play, RotateCcw, Snail, Square } from "lucide-react";
 import { facesIn } from "@/content/pictures";
 import type { Scene } from "@/lib/practice";
+import { whoSays } from "@/lib/scene-credit";
 import { faceLevel, initialOf, nameRooms } from "@/lib/scene-faces";
 import { canHear, onItsWay, type SceneControl } from "./use-scene-player";
 
@@ -115,7 +116,7 @@ const statusOf = (scene: Scene, { source, cut, playing }: SceneControl): string 
   if (source === "none") return scene.sound ? "Không tải được tiếng." : "Máy này chưa đọc to được.";
   if (cut && !playing) return "Đã dừng giữa chừng. Bấm để nghe tiếp.";
   if (source === "device") return "Giọng của máy bạn";
-  return scene.real ? "Giọng người thật, trích từ VOA" : "Giọng máy";
+  return whoSays(scene);
 };
 
 const INTRO = "px-3 pt-2 text-[0.9375rem] font-medium leading-snug text-ink-soft max-[22.5rem]:text-sm sm:text-base sm:leading-snug";

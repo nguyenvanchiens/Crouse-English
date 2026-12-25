@@ -102,7 +102,8 @@ export default async function Home() {
           <p className={LEAD}>Mỗi phần khoảng 5 phút. Từ nào bạn sắp quên sẽ được hỏi lại đúng lúc.</p>
           {first && <FirstLesson lesson={first} href={tryNow} className="mt-8" />}
           <p className="mt-7 max-w-2xl text-pretty text-ink-soft">
-            Hôm nào rảnh hơn, bạn mở bài đầy đủ: có giảng ngữ pháp bằng tiếng Việt, thêm bài tập, luyện nói và viết.
+            Hôm nào rảnh hơn, bạn mở bài đầy đủ: có giảng ngữ pháp bằng tiếng Việt, thêm bài tập, luyện nói và viết. Muốn quen tai thì{" "}
+            <Link href="/nghe" className="font-semibold text-ink underline underline-offset-4">nghe người Mỹ nói thật</Link>, hơn 100 đoạn ngắn từ A1 đến C1.
           </p>
         </section>
 

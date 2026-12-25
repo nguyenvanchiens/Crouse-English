@@ -1,5 +1,5 @@
 {
-  "from": "VOA Learning English, Let's Learn English, Level 1 (public domain)",
+  "from": "VOA Learning English, Let's Learn English (public domain): Level 1 for A1, Level 2 (episodes from 201 on) for A2 and B1; NASA's podcasts (s…, h…; not subject to copyright) for B2 and C1",
   "about": "cut: seconds of the episode, joined in this order; said: the times of a line (counted from 1) that is not recognised, in seconds of the episode",
   "clips": [
     { "lesson": "chao-hoi-va-gioi-thieu", "episode": 2, "cut": [[0.9, 30.0]], "lines": [
@@ -256,6 +256,703 @@
       ["Anna", "Then, I saw something! It was a festival, a big festival!"],
       ["Anna", "There was dancing and food and games."],
       ["Anna", "The whole day was a lot of fun!"]
+    ] },
+    { "lesson": "hom-qua-ban-lam-gi", "episode": 209, "cut": [[3.16, 27.54]], "lines": [
+      ["Ashley", "Hey, Anna! How was your weekend?"],
+      ["Anna", "It was great! I went to the D.C. State Fair."],
+      ["Ashley", "I would have gone, but I was busy. How was it?"],
+      ["Anna", "It was awesome! I won first place in a pet contest!"],
+      ["Ashley", "But you don't have a pet, do you?"],
+      ["Anna", "Yes and no. What do you mean by “pet”?"]
+    ] },
+    { "lesson": "ky-nghi-cua-toi", "episode": 209, "cut": [[59.03, 80.99], [98.21, 131.43]], "lines": [
+      ["Ashley", "So, tell me about the state fair."],
+      ["Anna", "There were the usual things: fair food, cute babies, music."],
+      ["Anna", "But there must have been a dozen different contests! And some were pretty strange."],
+      ["Anna", "There was a contest to see who could spit a watermelon seed the farthest."],
+      ["Ashley", "That sounds so fun. But Anna, tell me, how did you win a pet contest without a pet?"],
+      ["Anna", "Okay, the closest thing I have is my pet rock."],
+      ["Anna", "I know it's silly, but I've had it since I was a little girl. So, for a joke, I brought it to the fair."],
+      ["Anna", "But then I was invited to enter the “One-of-a-Kind Pet” contest. And I won!"]
+    ] },
+    { "lesson": "ngay-xua-toi-tung", "episode": 216, "cut": [[132.11, 159.12], [172.6, 189.74]], "lines": [
+      ["Serenity", "First, Anna, let me tell you a little bit about myself."],
+      ["Anna", "Okay."],
+      ["Serenity", "I used to be a very important person with a very important job."],
+      ["Serenity", "I made a lot of money. I mean a lot."],
+      ["Anna", "Wow. Good for you!"],
+      ["Serenity", "No! No, it was bad for me. I lost the most important thing: the key!"],
+      ["Serenity", "Just answer this one question: As a child, what did you use to do to feel happy?"],
+      ["Anna", "When I was little, I used to sing all the time with my family. Those were good times."]
+    ] },
+    { "lesson": "qua-khu-tiep-dien", "episode": 218, "cut": [[51.92, 75.91], [78.26, 113.09]], "lines": [
+      ["Ms. Weaver", "Anna, you and your baby look awful. What happened?"],
+      ["Anna", "Well, I took her everywhere. Everywhere. And I fed her every three hours."],
+      ["Anna", "So, I haven't slept since … what day is it?"],
+      ["Ms. Weaver", "It's Friday. What happened there?"],
+      ["Anna", "I was making myself a salad and had a little accident with a knife."],
+      ["Anna", "I put my flour baby in front of me. And then I accidentally stabbed it. But I gave it First Aid!"],
+      ["Ms. Weaver", "Is that a burn?"],
+      ["Anna", "Yes. Yes it is. While I was making myself dinner, I put Baby next to me."],
+      ["Anna", "I accidentally knocked her into the sink. So I put her in the microwave to dry."]
+    ] },
+    { "lesson": "tieu-su", "episode": 202, "cut": [[176.98, 234.03]], "lines": [
+      ["Ms. Weaver", "First, let's talk about your personal skills. Pete, are you a people person?"],
+      ["Pete", "Well, okay, sometimes I think people talk too much."],
+      ["Ms. Weaver", "Pete, what work of yours are you most proud of?"],
+      ["Pete", "Last year, I locked myself in a cabin and wrote a book."],
+      ["Pete", "I didn't speak to anybody the entire time! It was the best two months of my life."],
+      ["Ms. Weaver", "Okay. I think I've heard enough."],
+      ["Anna", "Hey! Hey, Pete, how was the interview with Ms. Weaver?"],
+      ["Pete", "Well, she said I was grumpy and not good with people."],
+      ["Anna", "And?"],
+      ["Pete", "And, I got the job!"]
+    ] },
+    { "lesson": "ke-hoach-cuoi-tuan", "episode": 221, "cut": [[19.31, 68.43]], "lines": [
+      ["Anna", "He has a birthday coming up! But he told me not to tell anyone."],
+      ["Ashley", "Why?"],
+      ["Anna", "Well, from the way he was speaking, I don't think he likes cake or presents or fun."],
+      ["Ashley", "That sounds like Pete."],
+      ["Anna", "Well, I don't care. I'm getting him a present. Do you know where I can buy something unique?"],
+      ["Ashley", "I do. Tanglewood Works. You will definitely find something unique there."],
+      ["Anna", "Great. I'll go this weekend."],
+      ["Anna", "Now, speaking of Pete's birthday, what else should I do? I know. I'll rent him a clown!"],
+      ["Ashley", "Yeah, he'll never speak to you again."]
+    ] },
+    { "lesson": "du-doan-tuong-lai", "episode": 211, "cut": [[91.22, 115.29], [143.98, 158.95]], "lines": [
+      ["Pete", "Why am I here on a Saturday? Why are you carrying things? Why? Why?"],
+      ["Anna", "Pete, these are my supplies: food, a blanket, warm clothing. Where are your supplies?"],
+      ["Anna", "Pete, Pete, Pete, Pete, this could be the “blizzard of the century.”"],
+      ["Pete", "It'll be fine."],
+      ["Anna", "But right now, Pete, this computer is a work tool."],
+      ["Anna", "It will give us the temperature, wind speed, wind direction and amount of snowfall in real time! Boom, boom!"],
+      ["Pete", "I can't wait."]
+    ] },
+    { "lesson": "dieu-kien-loai-0-va-1", "episode": 212, "cut": [[202.39, 212.25], [218.71, 243.75]], "lines": [
+      ["Anna", "Caroline, if you hit a beehive with a stick and reach inside, you might get stung."],
+      ["Caroline", "No, Anna. If you do those things, you will get stung."],
+      ["Caroline", "Bees know your feelings. And if you stay calm, the bees will be calm."],
+      ["Caroline", "If you're nervous, the bees will be nervous. And if bees are nervous, they may sting. So, please be calm."],
+      ["Anna", "I will be calm. I am calm. Okay, I'm ready. I'm ready."],
+      ["Caroline", "Great. Let's get our equipment on."],
+      ["Anna", "Wait! Wait! I'm not ready! I'm not calm! I'm nervous! I'm nervous! Give me one minute to be calm."]
+    ] },
+    { "lesson": "loi-moi-va-de-nghi", "episode": 227, "cut": [[5.25, 49.51]], "lines": [
+      ["Ms. Weaver", "Oh, Anna. I've invited some people to dinner Saturday."],
+      ["Ms. Weaver", "We're going to that new seafood restaurant, Fish on a Dish. Why don't you join us? My treat."],
+      ["Anna", "Thanks, Ms. Weaver. But I already have plans. My friend has invited me to her houseboat."],
+      ["Ms. Weaver", "Houseboat, really? That's unique."],
+      ["Anna", "Yes, it is. In fact, I'm thinking of living on a houseboat."],
+      ["Ms. Weaver", "Aren't you too tall and klutzy to live on a houseboat?"],
+      ["Anna", "I am not too tall!"]
+    ] },
+    { "lesson": "goi-dien-thoai", "episode": 230, "cut": [[35.21, 76.81]], "lines": [
+      ["Nurse", "I'm looking at her test results and they're not good."],
+      ["Nurse", "In fact, I'm afraid she's not going to make it."],
+      ["Anna", "What?! I'm not going to make it? I'm dying?"],
+      ["Nurse", "Anna, come in. How are you?"],
+      ["Anna", "I guess not so good. I'm dying!"],
+      ["Nurse", "What are you talking about?"],
+      ["Anna", "I just heard you on the phone. Just tell me: How much longer do I have?"],
+      ["Nurse", "I wasn't talking about you. A student of mine didn't do well on her science test."],
+      ["Nurse", "So, she's not going to make it to graduation."],
+      ["Anna", "Thank goodness!"]
+    ] },
+    { "lesson": "so-sanh-va-mua-sam", "episode": 205, "cut": [[100.1, 153.03], [155.71, 159.85]], "lines": [
+      ["Dan", "The Mountain Getaway is good for you. It's a little pricey."],
+      ["Dan", "But think of it: you, on top of a mountain for seven days!"],
+      ["Anna", "I'm afraid of high places."],
+      ["Dan", "Of course you are. That's why our Deep Sea Adventure is better for you!"],
+      ["Dan", "It is pricier than the Mountain Getaway. Just you and the animals of the sea!"],
+      ["Anna", "Shark! Shark!"],
+      ["Dan", "No, there are no sharks in your dream vacation! You need the Safari Campout!"],
+      ["Dan", "It is our priciest vacation. But I think it's the best one for you."],
+      ["Dan", "During the day, you'll see elephants, giraffes and lions. At night, you'll sleep out under the stars."],
+      ["Anna", "Look, I think this was a bad idea."]
+    ] },
+    { "lesson": "bao-nhieu", "episode": 212, "cut": [[160.93, 202.39]], "lines": [
+      ["Anna", "Caroline, how many bees are in that hive?"],
+      ["Caroline", "About thirty thousand in each."],
+      ["Anna", "What? That's amazing! But aren't you afraid they're going to come out and kill you?"],
+      ["Caroline", "Not at all, Anna. Even my children help me. Tell me, why are you afraid of bees?"],
+      ["Anna", "I don't know. Well, when I was a little girl my mom ran out of honey. And I really wanted honey for my pancakes."],
+      ["Anna", "So, I climbed high into a tree and hit a beehive with a stick … several times."],
+      ["Anna", "Then I reached inside with my bare hands to pull the honey out. That's when I got stung … a lot."]
+    ] },
+    { "lesson": "qua-va-khong-du", "episode": 215, "cut": [[166.44, 194.95]], "lines": [
+      ["Anna", "We'll have to cancel."],
+      ["Albert", "Why?"],
+      ["Anna", "We can't train today because it's too cold and too windy."],
+      ["Albert", "No way! No pain, no gain! When you exercise in really cold weather, you feel alive!"],
+      ["Anna", "Really? Because right now I just feel cold."],
+      ["Albert", "You're so funny. But seriously, after our training, you will be ready for any extreme physical challenge. Let's get started!"]
+    ] },
+    { "lesson": "cua-ai", "episode": 228, "cut": [[234.63, 261.65]], "lines": [
+      ["Man", "Hey! You found my briefcase."],
+      ["Anna", "You caught me! What? I mean, I caught you!"],
+      ["Man", "Well, I just want my briefcase. All my poems are in there."],
+      ["Anna", "Poems? You're a poet?"],
+      ["Man", "Well, I'm a lawyer. But I write poems, too."],
+      ["Anna", "So, you're not a spy?"],
+      ["Man", "You look disappointed."],
+      ["Anna", "No, that's okay. It's not your fault. Poems are nice, too. I guess."]
+    ] },
+    { "lesson": "toi-cung-vay", "episode": 214, "cut": [[179.95, 225.89]], "lines": [
+      ["Pete", "Let me guess. There's no Buster Carter. What a surprise!"],
+      ["Anna", "I'm sorry. But later I really did meet someone and we have a lot in common!"],
+      ["Anna", "He's good at flying kites and so am I."],
+      ["Anna", "He likes to read comics and so do I."],
+      ["Anna", "I can play the ukulele and so can he."],
+      ["Ashley", "He sounds perfect for you, Anna. Can he come tonight?"],
+      ["Anna", "That's the sad part. You see, he just got a job as a spy, and tonight he leaves on assignment."],
+      ["Pete", "Of course he does."]
+    ] },
+    { "lesson": "quick-hay-quickly", "episode": 219, "cut": [[130.75, 146.39], [148.91, 151.51], [170.49, 177.45], [183.19, 185.57]], "lines": [
+      ["Pete", "Anna, I was wondering: are you almost finished with that?"],
+      ["Anna", "No. There's still a lot of milkshake at the bottom."],
+      ["Pete", "Anna, would you mind not drinking so loudly?"],
+      ["Anna", "I'll try. But it's really thick."],
+      ["Pete", "Anna, what are you doing?!"],
+      ["Pete", "Anna, would you mind opening that a little bit more quietly?"],
+      ["Anna", "I'll try."],
+      ["Pete", "Anna, just give it to me!"]
+    ] },
+    { "lesson": "hoi-duong-va-di-lai", "episode": 212, "cut": [[118.99, 160.65]], "lines": [
+      ["Anna", "I think I'm at the wrong address. This does not look like a place where bees are kept."],
+      ["Anna", "Oh, sorry to bother you. I'm looking for beekeeper Caroline."],
+      ["Anna", "I'm here to take her “Learn to Love Bees!” class."],
+      ["Caroline", "You're in the right place! I'm Caroline!"],
+      ["Anna", "Oh, nice to meet you! Um, Caroline, I thought this class used real bees and real hives."],
+      ["Caroline", "It does! If you look in my backyard, you will see my bees! I'm a home beekeeper!"],
+      ["Anna", "What? You live with bees? That is really amazing! And at the same time really scary."],
+      ["Caroline", "It's not scary. If you come, I'll show you."]
+    ] },
+    { "lesson": "suc-khoe-va-loi-khuyen", "episode": 227, "cut": [[193.21, 225.81]], "lines": [
+      ["Anna", "Fanny, does this rocking ever bother you?"],
+      ["Fanny", "No, I love it. It goes up and down and side to side and up and down. Anna, I love it!"],
+      ["Fanny", "Anna, are you feeling okay?"],
+      ["Anna", "Yeah, yeah. You know, I just need some fresh air."],
+      ["Fanny", "Let me open a window for you."],
+      ["Anna", "No, I need some fresh land air. I mean, I need to breathe air on land."],
+      ["Anna", "Oh, is that the time? I should really be going."],
+      ["Anna", "Thanks for lunch, Fanny, and a tour of your houseboat."]
+    ] },
+    { "lesson": "da-phai-va-khong-the", "episode": 203, "cut": [[64.19, 82.87], [88.0, 116.95]], "lines": [
+      ["Kelly", "You two are late, exactly 43 minutes late! What happened?"],
+      ["Anna", "He had to get his “special” coffee. SPECIAL coffee!"],
+      ["Pete", "She had to feed her birds. HER birds!"],
+      ["Kelly", "Okay, okay. I can see already that you two need my help. You can't both talk at the same time. You have to take turns."],
+      ["Kelly", "Alright, Anna, you go first."],
+      ["Anna", "Sure. Kelly, see, Pete and I live in the same building."],
+      ["Anna", "So, we decided to meet at 8:00 a.m., 8:00 a.m., to come to work together. I had waited 15 minutes when Pete arrived!"]
+    ] },
+    { "lesson": "ban-da-tung", "episode": 211, "cut": [[0.0, 3.83], [5.25, 34.41]], "lines": [
+      ["Kelly", "Hi, Anna. Why do you have all this weather stuff?"],
+      ["Anna", "I love weather."],
+      ["Kelly", "Me too! Weather is so important."],
+      ["Anna", "It is. It affects people's lives!"],
+      ["Kelly", "Have you ever reported on a big weather event?"],
+      ["Anna", "I have. I've reported on a blizzard."],
+      ["Kelly", "Do you mean the one last weekend?"],
+      ["Anna", "Yes! I had been waiting for that blizzard for years. When it came, I was ready."]
+    ] },
+    { "lesson": "vua-moi-da-chua", "episode": 226, "cut": [[88.13, 121.29]], "lines": [
+      ["Penelope", "So, Anna, have you met the new consultant yet?"],
+      ["Anna", "No. But I've already heard. We look alike, don't we?"],
+      ["Penelope", "Yeah, but you don't act alike. You're much nicer than she is."],
+      ["Anna", "Maybe she gets nervous at new jobs. Or maybe she's shy. Let's not judge, Penelope."],
+      ["Penelope", "She's not nervous or shy. She's mean."],
+      ["Anna", "You know, we should get to know her better. Let's invite her to lunch!"],
+      ["Penelope", "Sorry but I'm busy that day."],
+      ["Anna", "Oh, that's too bad. Hey, wait, I haven't picked a day yet!"]
+    ] },
+    { "lesson": "ke-lai-mot-chuyen", "episode": 203, "cut": [[163.29, 222.53]], "lines": [
+      ["Pete", "Yeah, that's not why we're late. This is why we're late: I had arrived on time at 8:00 a.m. but didn't see Anna."],
+      ["Pete", "She was standing behind a tree. I think she was hugging it."],
+      ["Pete", "I always walk to work. But she said that would take too long and that a scooter would be faster."],
+      ["Pete", "It was awful. I hated it. And, and it added too much time to our commute!"],
+      ["Pete", "Then Anna stopped by a pond to feed the birds."],
+      ["Pete", "She had named them after characters from books and yelled the names out loud … Romeo! Juliet! Sherlock!"],
+      ["Pete", "By the time she had fed all the birds, we were late."],
+      ["Kelly", "This is what I think. You two see the same event very differently."]
+    ] },
+    { "lesson": "da-duoc-bao-lau", "episode": 215, "cut": [[86.19, 146.11]], "lines": [
+      ["Anna", "Wow, Penelope, you're still really fast! Since I've been working in an office, my speed walking has been much slower."],
+      ["Penelope", "You are slower, Anna. Maybe you should hire a personal trainer."],
+      ["Anna", "That will be great. As long as the trainer understands speed walking."],
+      ["Penelope", "Try this company. After you fill out an online application, they will match you to the perfect trainer."],
+      ["Anna", "As soon as I get home, I'll do it! Thanks."],
+      ["Anna", "Hi. Are you my trainer?"],
+      ["Albert", "If you're Anna, then I'm your trainer, Alaskan Albert."],
+      ["Albert", "Because I'm from the Alaskan wilderness, I'm skilled in all outdoor activities of the wild."],
+      ["Anna", "That's great but what about speed walking?"],
+      ["Albert", "Speed walking? That's funny! Since I've been living in the city, I've combined wilderness training with a city workout."]
+    ] },
+    { "lesson": "qua-khu-hoan-thanh", "episode": 211, "cut": [[218.85, 257.86]], "lines": [
+      ["Kelly", "By Saturday night, stores and restaurants had closed. Did you bring enough food?"],
+      ["Anna", "I thought I had brought enough food. But I ran out."],
+      ["Anna", "Hey, Pete, where's my bag of popcorn?"],
+      ["Pete", "Maybe you ate it already."],
+      ["Anna", "No, I didn't."],
+      ["Pete", "I haven't seen it."],
+      ["Anna", "We had reported together for 48 hours straight!"],
+      ["Kelly", "Wow. That must have been a great team-building exercise for you and Pete."],
+      ["Anna", "Yeah. You could say that."]
+    ] },
+    { "lesson": "would-va-used-to", "episode": 216, "cut": [[0.35, 36.79]], "lines": [
+      ["Anna", "Hi, Kaveh! Let's go to lunch!"],
+      ["Kaveh", "Oh, I know a great place. When I first started working here, I would go every day!"],
+      ["Anna", "Great. Oh, no."],
+      ["Kaveh", "What's wrong?"],
+      ["Anna", "I lost my key! I just had it this morning."],
+      ["Kaveh", "You should check the Lost & Found office."],
+      ["Anna", "Great idea. Where is it?"],
+      ["Kaveh", "Oh, it used to be across from the cafeteria. But now it's down in the basement next to the elevators. It's really hard to find."],
+      ["Anna", "The Lost & Found is hard to find. That's funny."]
+    ] },
+    { "lesson": "hien-tai-hoan-thanh-tiep-dien", "episode": 201, "cut": [[39.87, 89.71]], "lines": [
+      ["Anna", "So, Jonathan, what do you think today's meeting is about? The email sounded important."],
+      ["Jonathan", "Well, I have heard people in the building talking about budget cuts."],
+      ["Anna", "Oh! Budget cuts? Wait, who has been talking about budget cuts?"],
+      ["Jonathan", "Mark in Accounting."],
+      ["Anna", "Mark in Accounting? That's one person. That's not “people.”"],
+      ["Jonathan", "I know, but Mark knows everything that goes on at The Studio."],
+      ["Anna", "That is true. But wait, look at us. We shouldn't gossip. That's how rumors start."],
+      ["Anna", "We'll just go to the meeting and see what happens."],
+      ["Jonathan", "Yeah, you're right. No more talk about budget cuts."]
+    ] },
+    { "lesson": "tuong-lai-tiep-dien-hoan-thanh", "episode": 223, "cut": [[117.98, 169.47]], "lines": [
+      ["Anna", "Now, Emma, let's talk about your schedule. Tell me ... I mean, tell us exactly where you will be and when. Exactly."],
+      ["Emma G", "Sure. Well, in early June, I'll be performing at several venues across Austin, Texas."],
+      ["Anna", "That's my vacation week. I can meet you there! We can tour the city. We can have lunch."],
+      ["Emma G", "Yeah, maybe. Then in mid-July, I'm going to be teaching at a music camp in Chicago."],
+      ["Anna", "I will be visiting my sister then. She only lives six hours from Chicago! I could drive over. We could hang out."],
+      ["Emma G", "Yeah, maybe. You know, maybe now is a good time for some music."]
+    ] },
+    { "lesson": "dong-tu-theo-sau", "episode": 230, "cut": [[0.23, 29.36]], "lines": [
+      ["Ashley", "Anna, where are you going in such a hurry?"],
+      ["Anna", "Oh, hi, Ashley. The nurse's office. Today I get the results from my blood test."],
+      ["Ashley", "I'm sure you're fine. Don't worry."],
+      ["Anna", "You know, I used to dream of being a nurse. It is such an honorable career."],
+      ["Anna", "Is there something you've dreamed of doing?"],
+      ["Ashley", "Sure! I would love to be a dog trainer. Actually, I've taught my dog, Dublin, lots of tricks!"],
+      ["Anna", "Well, I'm off to the nurse. Bye."]
+    ] },
+    { "lesson": "quy-dinh-va-muc-dich", "episode": 229, "cut": [[145.78, 185.85]], "lines": [
+      ["Anna", "What if we need to get out?"],
+      ["Firefighter Jones", "You should have an evacuation plan. And practice getting out safely with fire drills."],
+      ["Anna", "If I'm in a building and it's on fire, should I use the elevator?"],
+      ["Firefighter Hatcher", "No. Always use the stairs."],
+      ["Anna", "What other safety tips should I know?"],
+      ["Firefighter Jones", "Stay low. Smoke rises. The air is clearer close to the ground."],
+      ["Anna", "Stay low. Anything else?"],
+      ["Firefighter Hatcher", "If you touch a door and it's hot, don't open it. There might be a fire on the other side."],
+      ["Anna", "What do I do if my clothes catch on fire?"],
+      ["Firefighter Hatcher", "Do not run. If you run, the fire will burn faster. You must stop, drop and roll."]
+    ] },
+    { "lesson": "suy-doan-hien-tai", "episode": 201, "cut": [[91.91, 129.45]], "lines": [
+      ["Amelia", "Budget cuts? Oh no!"],
+      ["Amelia", "I just heard Anna and Jonathan talking about budget cuts."],
+      ["Kaveh", "That must be what the meeting is about. When there are budget cuts, people lose their jobs."],
+      ["Amelia", "Not you. You're a good reporter."],
+      ["Kaveh", "And it's not you. You've done such a great job as a videographer."],
+      ["Amelia", "I can't go back to being a detective. Criminals scare me!"],
+      ["Kaveh", "And I can't go back to being a teacher! High school kids scare me!"]
+    ] },
+    { "lesson": "neu-thi", "episode": 213, "cut": [[110.63, 149.17]], "lines": [
+      ["Anna", "Caroline, bees are beautiful and important. If I wanted to help the bees, what would I do?"],
+      ["Caroline", "Great question. You can plant native flowers that bees like. Here's a book to help you know which ones to plant."],
+      ["Anna", "It's a beautiful book. And look, it tells you which bees like which types of flowers."],
+      ["Caroline", "It also tells you how the flowers affect the flavor of the honey."],
+      ["Anna", "Flowers make a big difference to bees. If they don't eat, they won't live."],
+      ["Caroline", "Buying local honey also helps the bees. If you want to help bees, do those two things."]
+    ] },
+    { "lesson": "cong-viec-va-phong-van", "episode": 202, "cut": [[39.3, 86.79]], "lines": [
+      ["Ms. Weaver", "I have new assignments for everyone at The Studio. Anna, you're good at asking questions."],
+      ["Ms. Weaver", "So, I want you to go back to hosting and reporting."],
+      ["Anna", "That sounds great."],
+      ["Ms. Weaver", "You're also a team player. So, I want you to team up with someone ..."],
+      ["Anna", "That sounds even better!"],
+      ["Ms. Weaver", "... someone who is very “different” from you."],
+      ["Anna", "That sounds ... what do you mean “different”?"],
+      ["Ms. Weaver", "Well, you are very cheerful, you're a people person. I want you to team up with someone who ... isn't."],
+      ["Anna", "Ms. Weaver, I will find that person."]
+    ] },
+    { "lesson": "bay-to-y-kien", "episode": 204, "cut": [[74.86, 91.61], [97.79, 119.51], [136.71, 154.27]], "lines": [
+      ["Pete", "That looks fun, Anna. But I don't think circus performers are artists. I think they're athletes with interesting skills … and costumes."],
+      ["Anna", "Hmm, that is a very interesting point of view, Pete. And I completely disagree."],
+      ["Pete", "People who swing from ropes are not artists. I know it's not easy to swing from a bar and catch someone by the hands. You have to be very athletic to do that."],
+      ["Anna", "That's a good point, Pete. They are athletic. But they are called trapeze artists. Trapeze … ARTISTS."],
+      ["Pete", "They're just throwing things back and forth."],
+      ["Anna", "Kind of like you and me, Pete. We're going back and forth on this issue."],
+      ["Pete", "I don't think we'll ever agree on this one."],
+      ["Anna", "No, but we can agree that these young people are amazing."],
+      ["Pete", "Okay, yeah. We can agree on that."]
+    ] },
+    { "lesson": "cau-hoi-duoi", "episode": 209, "cut": [[191.44, 229.61]], "lines": [
+      ["Anna", "Ashley, pets are fun, aren't they?"],
+      ["Ashley", "Yes. And they become part of your family."],
+      ["Anna", "Ashley, I think I want a dog. No. I know I want a dog!"],
+      ["Ashley", "It's a big responsibility. You may want to spend time with a dog first."],
+      ["Anna", "That is a great idea. But where can I find a dog?"],
+      ["Ashley", "You know, Anna, I have some shopping to do. Do you want to watch Dublin for a couple of hours?"],
+      ["Anna", "Yes! I would! I will take very good care of him!"],
+      ["Ashley", "I know you will. Here's his leash."]
+    ] },
+    { "lesson": "cau-hoi-gian-tiep", "episode": 219, "cut": [[208.15, 235.77], [238.69, 244.95], [249.22, 260.53]], "lines": [
+      ["Pete", "Excuse me, would you mind turning down your phone light?"],
+      ["Anna", "Oh, sorry! I forgot to turn my phone off."],
+      ["Anna", "Oh no! I dropped it. Where is it?"],
+      ["Pete", "Anna, can you please turn your phone off?"],
+      ["Anna", "Excuse me, would you mind lending me your phone light for a minute?"],
+      ["Pete", "No! I'll get it!"],
+      ["Pete", "Look, people, I'm not the noisy one here! So you need to shush the right person."],
+      ["Security guard", "Excuse me, sir. You can't yell in a movie theater. Would you mind coming with me?"],
+      ["Pete", "You're kicking me out? Me? But I'm always the quiet one in the movie!"]
+    ] },
+    { "lesson": "cau-tuong-thuat", "episode": 220, "cut": [[5.52, 27.06], [250.45, 265.3]], "lines": [
+      ["Penelope", "Anna, did Ms. Weaver give us instructions for covering the car show?"],
+      ["Anna", "She did. She said that we need to show lots of cars. She said we need to interview people."],
+      ["Anna", "And she also said to have fun."],
+      ["Penelope", "Those were her exact words?"],
+      ["Anna", "Yeah. She said, “Have fun, Anna!” And she is the boss."],
+      ["Anna", "Penelope, that was so much fun! I think I need to go again."],
+      ["Penelope", "Uh, Anna, I think we have enough test drive video."],
+      ["Anna", "Ms. Weaver said to get a lot. So, I think I should go again."]
+    ] },
+    { "lesson": "tin-tuc-va-su-viec", "episode": 211, "cut": [[176.01, 212.21]], "lines": [
+      ["Kelly", "The Big Snow broke all kinds of records, didn't it?"],
+      ["Anna", "Yes it did. And every time a record was broken, we celebrated!"],
+      ["Anna", "So far, in Washington, D.C. 29 inches of snow has fallen. That, my dear listeners, is a record!"],
+      ["Anna", "We just broke the wind speed record!"],
+      ["Anna", "Snow has been falling for 30 hours straight! That's another record!"]
+    ] },
+    { "lesson": "bi-dong-moi-thi", "episode": 224, "cut": [[117.62, 153.53]], "lines": [
+      ["Young man", "You'd better see a doctor."],
+      ["Anna", "I've never felt better!"],
+      ["Young man", "You were just struck by lightning! And what happened to your hair and your clothes?"],
+      ["Anna", "I don't know. Wait, I do know. This is my super suit! And this is my origin story."],
+      ["Young man", "What are you talking about?"],
+      ["Anna", "An origin story tells the beginning of a superhero. You should know that."],
+      ["Young man", "You're not making any sense, lady."],
+      ["Anna", "I would rather be called Lightning Bolt Lady! It'll sound great in a theme song: Lightning Bolt Lady!"]
+    ] },
+    { "lesson": "menh-de-quan-he", "episode": 226, "cut": [[5.09, 18.37], [42.66, 76.58]], "lines": [
+      ["Anna", "This article is so interesting. Pete, listen to this: “Somewhere in the world there is someone who looks just like you.”"],
+      ["Pete", "No one is this handsome."],
+      ["Pete", "Actually, Anna, maybe your silly article is right. Yesterday at work, I met a woman who looks just like you."],
+      ["Anna", "Really? Wait, are you making fun of me?"],
+      ["Pete", "Not this time."],
+      ["Pete", "She's tall and has curly hair. But even her face looks like yours. I think she's a career consultant."],
+      ["Anna", "I bet she has a lot of great advice. I can't wait to meet her."],
+      ["Pete", "Yes, you can. I met her and she is very difficult."]
+    ] },
+    { "lesson": "myself-va-each-other", "episode": 217, "cut": [[0.0, 56.07], [120.85, 127.61]], "lines": [
+      ["Ms. Weaver", "Anna, Pete, I have a new assignment for you: a show on single parents!"],
+      ["Ms. Weaver", "What is it like for a mother or a father to raise a child by herself or himself?"],
+      ["Anna", "We can interview single parents. They can share their experiences themselves."],
+      ["Ms. Weaver", "Yes, but you need to experience parenthood yourselves."],
+      ["Anna", "Ourselves?"],
+      ["Pete", "Yeah, how do we do that? We're not parents."],
+      ["Ms. Weaver", "I asked myself the same question. I said, “Caty, how are they gonna do that?” Then an idea came to me. I will give you the babies!"],
+      ["Ms. Weaver", "Here are your babies!"],
+      ["Pete", "Those are bags of flour."]
+    ] },
+    { "lesson": "so-sanh-nang-cao", "episode": 205, "cut": [[197.21, 243.13]], "lines": [
+      ["Dan", "So, tell me how you like to travel."],
+      ["Anna", "I like travel that is cozy and romantic but still exciting."],
+      ["Dan", "Great. Tell me more."],
+      ["Anna", "I like traveling in a plane but not in a helicopter! Planes are a little scary but helicopters are scarier!"],
+      ["Anna", "My favorite way of traveling is by train. Ships can be the scariest! Have you seen the movie “Titanic”?"],
+      ["Anna", "Oh, and no horses. I will ride a camel. Oh, and no bike tours."],
+      ["Anna", "Biking is the slowest and least romantic way to travel."],
+      ["Anna", "Excuse me, but I think the Travel Max 2000 is on fire."]
+    ] },
+    { "lesson": "cum-dong-tu-thong-dung", "episode": 202, "cut": [[91.31, 131.17]], "lines": [
+      ["Anna", "Pete, hi! Thanks for meeting me."],
+      ["Pete", "Sure. But I don't have lots of time, Anna. I'm busy looking for work."],
+      ["Anna", "Pete, you can tear these want ads up and throw them away! I have good news!"],
+      ["Pete", "Anna, I was working on that crossword puzzle."],
+      ["Anna", "Oh. Sorry. Sorry. Pete, forget about the crossword puzzle. I have a job offer for you!"],
+      ["Pete", "I'm listening."],
+      ["Anna", "My boss wants me to team up with someone to host a talk show."],
+      ["Anna", "But the person must be different from me. So, I thought of you."],
+      ["Pete", "Different from you? What do you mean?"]
+    ] },
+    { "lesson": "viet-email-chuyen-nghiep", "episode": "s095", "cut": [[579.53, 630.39]], "lines": [
+      ["Andrew", "Yeah, we would probably use semaphore and smoke signals, too, if they were available to us. Yeah, we were in constant communication."],
+      ["Andrew", "I think early on in the assignment, we would tag up maybe two, three times a day on a Teams call so we could see each other."],
+      ["Andrew", "And then as we really learned each other's rhythms and patterns, our communication shifted subtly to just be like,"],
+      ["Andrew", "'Hey, are you on that? Can you cover this meeting this afternoon? I've got to go to this thing.'"],
+      ["Andrew", "And we tuned our communication to the needs of the time, whether it was time-sensitive or not."],
+      ["Andrew", "If it was time-sensitive, it was a text message. If it wasn't, it was an email."],
+      ["Nick", "And sometimes a phone call as well. I mean, we would try the can, two cans and a string, but the distance is a little bit further than that."],
+      ["Andrew", "A little bit far for two cans and a string."]
+    ] },
+    { "lesson": "hop-va-thao-luan", "episode": "s028", "cut": [[1514.46, 1552.09]], "lines": [
+      ["Anna", "So, focus on meetings and create physical spaces that actually enable your team to work together and share information and insights."],
+      ["Anna", "So this means that meetings where predominantly you as the leader are broadcasting classroom style are not going to be as effective"],
+      ["Anna", "in terms of your team sharing ideas even if you say, “Hey, raise your hands; mention something.”"],
+      ["Anna", "Literally changing the physical layout of the room can help."],
+      ["Anna", "Reduce the size of your interactions when you can, especially your face-to-face interactions."],
+      ["Anna", "Have only two or three people work in a corner, a whiteboard or a chat to themselves,"],
+      ["Anna", "so they can really get to the bottom or into the weeds of what they need to."]
+    ] },
+    { "lesson": "tuong-thuat-loi-noi", "episode": "h002", "cut": [[995.76, 1011.97], [1052.74, 1057.6], [1062.2, 1075.94]], "lines": [
+      ["Frank", "And I got the privilege of harvesting the first tomato in space and put it in a Ziploc bag, and then continued to work."],
+      ["Frank", "And I, you know, Velcroed the bag above me."],
+      ["Frank", "And unfortunately, before the next time I went to look for it, it was… disappeared, right?"],
+      ["Frank", "The ground team had long ago said, “Hey, don't worry about it. We've got plenty of other tomatoes we can use.”"],
+      ["Frank", "And so, they took me off the hook. I just kind of kept myself on it because it was a point of pride of wanting to find the thing."],
+      ["Frank", "So I looked and looked and never found them, despite my reassurances that I had not eaten it."]
+    ] },
+    { "lesson": "goi-dien-va-hop-truc-tuyen", "episode": "h002", "cut": [[1504.94, 1532.31]], "lines": [
+      ["Frank", "You know, they have cameras on you the entire time, but you don't have cameras on them, right? And so they become a voice."],
+      ["Frank", "And so you come down here and you put a face to a voice, and it feels weird at first to be honest."],
+      ["Frank", "But it's mostly pretty special to know like, hey, these people helped me get through that mission."],
+      ["Frank", "So you're mostly giving hugs and lots of thank-yous."],
+      ["Frank", "And again, it's just such an incredible team. The flight directors do a phenomenal job."],
+      ["Frank", "And the cool thing about being there for so long is you get to work with different teams, right?"]
+    ] },
+    { "lesson": "cac-thi-hoan-thanh-tiep-dien", "episode": "s017", "cut": [[100.01, 107.64], [125.92, 145.97]], "lines": [
+      ["Woody", "Our training is really broad. So, in the two years that we've been here, since we started here at NASA, we've been working on ISS systems."],
+      ["Woody", "We do Russian language training. I've recently been doing a fair amount of robotics training, so learning to fly the Canadarm."],
+      ["Woody", "Then we do T-38 flight training. We've done some geology."],
+      ["Woody", "We actually did a field course out in New Mexico a year ago,"],
+      ["Woody", "and we're getting ready in about a month here to go out to Arizona for another field course in geology."]
+    ] },
+    { "lesson": "tiec-nuoi-va-gia-dinh", "episode": "h002", "cut": [[1870.46, 1885.96], [1889.46, 1906.91]], "lines": [
+      ["Frank", "One of the other highlights of being up there for so long is the fact that you pretty much get to do anything and everything that you can think of in space, right?"],
+      ["Frank", "And so anything that I had thought of like, I wonder how this would work, I pretty much had the time to do that."],
+      ["Frank", "Now, I certainly hope to go back to space and continue to contribute to the mission."],
+      ["Frank", "But I don't know, I'm fortunate in that there's not many things that I'm like, “Oh, I wish I had done this, or I had done that differently.”"],
+      ["Frank", "So yeah, which is kind of neat to be able to say that."]
+    ] },
+    { "lesson": "dieu-kien-khong-chi-if", "episode": "s172", "cut": [[743.94, 776.57]], "lines": [
+      ["Shannon", "I tell folks all the time, “Try not to make too many deep plans, because just in case this big opportunity moves, we need to be prepared to do it.”"],
+      ["Shannon", "With Artemis, I think the entire crew was ready, basically ready until around October 31st for, we call it, “the Artemis window.”"],
+      ["Shannon", "So, we reset all of our maintenance here, all of our operations, all of our, all of our vacation days as well,"],
+      ["Shannon", "just in case something happened and it kept, it would just possibly keep moving to the right."],
+      ["Shannon", "Our entire organization was ready for that."]
+    ] },
+    { "lesson": "dong-tu-khuyet-thieu-qua-khu", "episode": "h002", "cut": [[1075.94, 1107.41]], "lines": [
+      ["Frank", "I think some people were convinced like, “Oh, he ate the tomato.”"],
+      ["Frank", "Which is kind of funny because if I had eaten it, I would have just said, “Hey, I ate it. Sorry, I couldn't resist.”"],
+      ["Frank", "But lo and behold, months later, and literally after I left, my crewmates found them in the expected decomposed form,"],
+      ["Frank", "but you could still tell that they were tomatoes."],
+      ["Frank", "And so some people said, “Oh, you've been vindicated.” I was like, “That means you didn't believe me in the first place.”"],
+      ["Frank", "But, no, I get it, right. I mean, I think any of us would be tempted to eat it. So I'm glad they found it."]
+    ] },
+    { "lesson": "gia-dinh-khong-that", "episode": "h002", "cut": [[1820.01, 1845.36], [1866.14, 1870.05]], "lines": [
+      ["Courtney", "If you could go back to the station just for a quick 24 hours, what would be two or three things you would make yourself do while you were up there?"],
+      ["Frank", "Oh, boy, that's a great question. You know, so again, I tried, every day I tried to look out the window, even if it was just for a few seconds, right?"],
+      ["Frank", "Because there are times, believe it or not, even though when you're, even though you're in space, you can easily get so into your work that you don't even look out the window,"],
+      ["Frank", "which is crazy, it sounds crazy."],
+      ["Frank", "So I think I would definitely spend a good chunk of that time looking out the window."]
+    ] },
+    { "lesson": "to-v-hay-v-ing", "episode": "s017", "cut": [[919.1, 946.07], [1009.18, 1022.41]], "lines": [
+      ["Woody", "I got into search and rescue actually through rock climbing. I've been a rock climber for many years."],
+      ["Woody", "I started doing it a lot in college, and I was always drawn to going out to Yosemite, and drawn by the massive granite cliffs out in Yosemite."],
+      ["Woody", "I learned about sort of the elite search and rescue team called Yosemite Search and Rescue in college."],
+      ["Woody", "And I kind of said, “Wow, that's a really amazing job. I would love to do that.” And I actually kind of went and did it."],
+      ["Woody", "I mean there were a lot of people that said, “You're crazy. What are you doing? This is not your… this is a distraction from what you really need to be doing.”"],
+      ["Woody", "But for me, it was just obvious that I wanted to go do that, and I made it work."]
+    ] },
+    { "lesson": "thuyet-trinh", "episode": "s041", "cut": [[1560.08, 1577.94], [1603.06, 1615.17], [1649.13, 1663.83]], "lines": [
+      ["Johel", "One of the things that you guys did that was really interesting was adding a sound effect in your third story."],
+      ["Johel", "That was really helpful because it allowed the audience to not only listen to your words, but also to get an idea of what the experience had sounded like."],
+      ["Johel", "So using different sound effects in your story will allow the story to come alive and it would breathe new energy into the story and make it even more exciting for the audiences that listen."],
+      ["Jenny", "Yeah. I like that. I'm trying to figure out how I can get more sound effects into my presentations at work."],
+      ["Jenny", "You think that'll be OK, Jon, if I start putting some Morpheus and AA-2 audio in the background?"],
+      ["Jon", "I think that'd be fantastic."],
+      ["Jenny", "I like it."]
+    ] },
+    { "lesson": "mo-ta-so-lieu", "episode": "s041", "cut": [[489.52, 500.31], [516.72, 523.61], [527.8, 548.77]], "lines": [
+      ["Jenny", "Can you believe we ran over a thousand tests in that lab with our little team?"],
+      ["Jon", "It is amazing that over time we ran over a thousand tests."],
+      ["Jon", "Our flight software was actually 90 percent complete at our Critical Design Review, well ahead of the norm."],
+      ["Jon", "We ended up actually delivering the crew module completed and certified, as well as a separation ring it was mounted to,"],
+      ["Jon", "six months ahead of schedule and several percent under budget."],
+      ["Jenny", "I hear you say that, and it still, it sounds like such an accomplishment, just that part"],
+      ["Jenny", "because it's very hard for any project to deliver ahead of schedule and under budget."]
+    ] },
+    { "lesson": "tu-noi-nang-cao", "episode": "h002", "cut": [[1946.3, 1958.23], [1968.28, 1973.57], [1996.08, 2011.67]], "lines": [
+      ["Frank", "The difficult part about humans, we are both the strength of a crewed mission and sometimes the weakness of a crewed mission, right?"],
+      ["Frank", "Because we're adaptable, we can think outside the box and we can make things happen, right?"],
+      ["Frank", "On the flip side, we are still human, right? And so we bring not only our strengths, but our weaknesses."],
+      ["Frank", "And I think the one thing that we continue to see is just how important it is to get not just a crew up there, but the right crew, right?"],
+      ["Frank", "And it's not necessarily always the best individuals that go up there, but it's the best team will ultimately do the best job at getting the mission done."]
+    ] },
+    { "lesson": "nhuong-bo-va-doi-lap", "episode": "h002", "cut": [[183.3, 213.7]], "lines": [
+      ["Frank", "So you don't want to lose sight of what a privilege and honor that is, but that entire time you're missing your family, you're missing your loved ones."],
+      ["Frank", "And for me, especially that year, it was kind of hard because I missed some major milestones, right?"],
+      ["Frank", "My son's entire senior year. I was never home for a single day of that."],
+      ["Frank", "And military families do this all the time. Other professions do this all the time, but it doesn't make it any less difficult to be going through that."],
+      ["Frank", "So while it feels like an incredible privilege, really towards the end, you're pretty much ready to come home."]
+    ] },
+    { "lesson": "rut-gon-menh-de", "episode": "s046", "cut": [[559.78, 597.99]], "lines": [
+      ["Tracy", "And then there's little moments like when I was, you know, zooming around inside, going from the lab to Node 3,"],
+      ["Tracy", "and I winged around a corner, I grabbed a handrail that I grabbed all the time in Node 1 to give myself some, you know, force getting around the corner."],
+      ["Tracy", "And in that instant, I thought to myself, “Oh my gosh, this is just like the mock-up.”"],
+      ["Tracy", "And I thought it was so funny because it's a testament to how high-fidelity our mock-ups are,"],
+      ["Tracy", "that you could be in space in the actual vehicle and think you're back home in the training facility."]
+    ] },
+    { "lesson": "dam-phan-va-thuyet-phuc", "episode": "s046", "cut": [[1065.58, 1111.38]], "lines": [
+      ["Tracy", "I don't think two programs could have been more different than NASA and Roscosmos and just the way we approached everything seemed to be so different."],
+      ["Tracy", "In the beginning, there seems to be a bit of a clash and you just, you wonder when the progress is actually going to happen,"],
+      ["Tracy", "because there's all this stuff you're having to work through, communication barriers, cultural barriers, just approaches that are completely different."],
+      ["Tracy", "Then to today, how things are just, it just seems like it's on rails. It's smooth."],
+      ["Tracy", "We know how to partner. We know how to communicate. We know how to compromise. We know how to value what the other is saying."]
+    ] },
+    { "lesson": "mao-tu", "episode": "h002", "cut": [[1385.86, 1403.29], [1416.18, 1430.39]], "lines": [
+      ["Frank", "And we say that it's the size of a small two-to-three-bedroom home, but the reality is it's all made out of hallways, right?"],
+      ["Frank", "There's no big room, there's not a living room or a master bedroom that you can kind of enjoy a large space."],
+      ["Frank", "You're always in a hallway-shaped building."],
+      ["Frank", "And, for me, especially, I love the outdoors. I love the mountains; I love the beach."],
+      ["Frank", "I love open spaces and also getting away from other people sometimes, right?"],
+      ["Frank", "And so there you and your six best friends that are in a very small space,"]
+    ] },
+    { "lesson": "nho-va-sai-bao", "episode": "h002", "cut": [[744.98, 772.72], [782.48, 790.19]], "lines": [
+      ["Frank", "We made pizza one night. And we basically, you know, had Boboli, or a pre-made crust, flown up, and then were able to put pizzas together."],
+      ["Frank", "And then we were like, “Well, how do we put it in the oven? Right? It doesn't taste like pizza unless all the cheese is melted.”"],
+      ["Frank", "And so we took water bags and basically deconstructed those to use as aluminum foil"],
+      ["Frank", "and figured out a way that we could fit the pizza in the oven sideways, right?"],
+      ["Frank", "So for the next resupply ship, we asked for tinfoil and more pizza fixings so that we could do it again and again."]
+    ] },
+    { "lesson": "cau-tao-tu-va-ket-hop-tu", "episode": "h002", "cut": [[659.39, 689.17]], "lines": [
+      ["Frank", "Often if we have the time, we'll watch a movie together and then we'll break out the snack foods for those, you know."],
+      ["Frank", "And unfortunately, popcorn isn't really a thing because once you open those bags, it just flies and floats everywhere and can clog the filtration systems."],
+      ["Frank", "So anything that's crumby, we try not to take to space."],
+      ["Frank", "But you find other ways to kind of have little snacks."],
+      ["Frank", "So gummy bears are very popular while you're watching a movie and, you know, you'll float one to your buddy as you guys are sitting there."]
+    ] },
+    { "lesson": "than-phien-va-xu-ly", "episode": "s172", "cut": [[343.6, 358.9], [369.94, 374.05], [377.94, 389.33]], "lines": [
+      ["Shannon", "It also takes as a leader just to come out right away and just say that you make mistakes,"],
+      ["Shannon", "and generally, I'll just come out and say the mistakes that I've made in the flight."],
+      ["Shannon", "So, then that opens up more individuals, so they feel comfortable with talking about things,"],
+      ["Shannon", "either calls that were missed or steps in checklists or steps that were missed."],
+      ["Andres", "Yeah, I can imagine, when they see the chief opening up, it might help break down some walls."],
+      ["Shannon", "It's tough at first, because, well, you don't want to let all the cats out of the bag,"],
+      ["Shannon", "but you just kind of do because you want them to understand that it's okay to talk plainly and to just admit to your mistakes relatively early."]
+    ] },
+    { "lesson": "noi-tu-nhien", "episode": "s095", "cut": [[958.47, 978.23], [989.06, 994.53], [1010.93, 1018.77]], "lines": [
+      ["Deana", "Based on your experience, what advice would you offer to someone who's trying to decide if they want to engage in a developmental assignment?"],
+      ["Nick", "I would say jump in with both feet."],
+      ["Andrew", "Hear, hear, absolutely. I think learning and development is something that the agency absolutely prizes."],
+      ["Andrew", "But you also need to be a self-advocate. You need to go after opportunities that you see."],
+      ["Andrew", "And I highly recommend poking your head out of your project work and looking around seeing what's available."]
+    ] },
+    { "lesson": "tinh-luoc-va-thay-the", "episode": "s095", "cut": [[328.34, 339.53], [356.96, 374.21]], "lines": [
+      ["Nick", "But everything I expected from Andrew, I think he provided and more. He really shines in a leadership role."],
+      ["Nick", "So yeah, I couldn't be more happy to have a deputy like Andrew."],
+      ["Andrew", "And similarly, I was excited to stick around. It's probably been the highlight of my career."],
+      ["Nick", "It seemed like two years went by awful quick."],
+      ["Andrew", "It did go awful quick."]
+    ] },
+    { "lesson": "tuong-lai-nang-cao", "episode": "s017", "cut": [[1196.42, 1236.22]], "lines": [
+      ["Woody", "I remember in college, I was a young engineer, and I remember this moment of sort of having a, feeling a bit sad that I didn't get to work on Apollo."],
+      ["Woody", "It just felt like, “Wow, that was, if there was a time to be an engineer, it was back when, when we were going to the Moon.”"],
+      ["Woody", "And I just think now I can work on the next generation of spaceflight, going back to the Moon, and we're doing it differently now than Apollo."],
+      ["Woody", "We're going to go back sustainably. We're going to learn so much more."],
+      ["Woody", "We're going to set up a permanent presence, sustainable presence there, and we're going to use it as a proving ground to go to Mars."]
+    ] },
+    { "lesson": "cau-tao-tu", "episode": "s028", "cut": [[1635.19, 1667.63]], "lines": [
+      ["Anna", "Now ignorance, why in the world would ignorance be useful?"],
+      ["Anna", "Well, the reason why it's inherent is because we can't know everything. We can't know what everybody else in the team knows."],
+      ["Anna", "So, the reason why ignorance can become useful is people who don't know the other discipline,"],
+      ["Anna", "they're going to ask some questions that will challenge long-held assumptions in another discipline, and that can spark an idea."],
+      ["Anna", "That can enable a new thought, and some opportunities and new capabilities that you hadn't thought of before."]
+    ] },
+    { "lesson": "tu-de-nham-va-ngon-ngu-uoc-luong", "episode": "h002", "cut": [[266.19, 298.71]], "lines": [
+      ["Frank", "I was very fortunate that I actually adapted really quickly."],
+      ["Frank", "And so within eight hours, I was feeling much better. And by 24 hours, I was almost feeling normal."],
+      ["Frank", "It takes about two weeks to start saying like, “Oh, okay, I'm back.”"],
+      ["Frank", "And honestly, at two months I thought I was fully functional and was 100%."],
+      ["Frank", "But now looking back, you know, at the seven-month mark, the differences in strength and coordination is quite stark."],
+      ["Frank", "And so I think it really takes about six full months to get back to your normal self of what you were before flight."]
+    ] },
+    { "lesson": "dao-ngu-de-nhan-manh", "episode": "s046", "cut": [[494.47, 531.89]], "lines": [
+      ["Tracy", "Although the reason I got to go outside was because something broke and we weren't expecting it and it was a bit of a critical component."],
+      ["Tracy", "So all of that drama aside, that was one of my favorite memories."],
+      ["Tracy", "Not only the moment I realized I got to do them, but just being outside in that environment."],
+      ["Tracy", "I trained for so long to do one of those and I got to do three of them."],
+      ["Tracy", "And it was exciting because this was all very unexpected. It was a contingency spacewalk and it was time-critical."]
+    ] },
+    { "lesson": "cau-che-va-nhan-manh", "episode": "s017", "cut": [[385.7, 404.77], [409.44, 430.87]], "lines": [
+      ["Woody", "But as I've tried to sort of take that to the next level with a really tight-knit team that I'm perhaps going to be in a long-duration mission with,"],
+      ["Woody", "what I've learned is little things like the value of communication and catching early on little annoyances that I might have, and just being open with people about my feelings."],
+      ["Woody", "For everyone, it's different, but I think on a long-duration mission, what's really key is that there are going to be issues that come up."],
+      ["Woody", "There's going to be tensions. There's going to be conflict."],
+      ["Woody", "And so being able to surface that early and trust that everyone on the team wants to move past those things, I think that's just incredibly important."]
+    ] },
+    { "lesson": "dieu-kien-nang-cao", "episode": "s046", "cut": [[1018.85, 1044.92], [1047.2, 1059.71]], "lines": [
+      ["Tracy", "Oh, I tell you, I would have never seen it coming."],
+      ["Tracy", "If you had asked me when I first got here in 1998 and started, you know, working on the Space Station Program,"],
+      ["Tracy", "I would have never predicted when I started here where we are today with cooperation and I would have missed the mark."],
+      ["Tracy", "I've been delighted to see how far we've come in terms of cooperation, our communication, and I'll even go deeper and say what it's done to our character."]
+    ] },
+    { "lesson": "bang-thai-cach", "episode": "s028", "cut": [[1813.56, 1849.87]], "lines": [
+      ["Anna", "The other suggestion I would give our leaders is to be careful not to replace experts with tools."],
+      ["Anna", "What I mean here is it's tempting when you're creating a project team to say, “You know what. I just want to buy the software tool that an expert would use in that area,”"],
+      ["Anna", "instead of actually getting the expert."],
+      ["Anna", "But you know what they say, you know. A fool with a tool is still a fool."],
+      ["Anna", "So it's okay to have those tools, but you really want to make sure you have some of the disciplinary experts on your teams,"],
+      ["Anna", "because they will understand when those tools won't work and when they will."]
+    ] },
+    { "lesson": "lap-luan-va-phan-bien", "episode": "s028", "cut": [[737.28, 764.71]], "lines": [
+      ["Anna", "This old mantra that says, you know, “If I can't measure it, I can't manage it,” that's just not true."],
+      ["Anna", "It's certainly easier if you've got numbers to quantify everything,"],
+      ["Anna", "but if there's benefits to be obtained, and something as crucial as greater risk recognition,"],
+      ["Anna", "and as crucial as understanding major interfaces in your system, which can literally make your system go from success to failure,"],
+      ["Anna", "it would be unwise to focus on just things that you can measure with numbers, right?"]
+    ] },
+    { "lesson": "dong-tu-tuong-thuat", "episode": "s028", "cut": [[1319.88, 1357.87]], "lines": [
+      ["Anna", "They'd always had this “n” number of computers, and they just assumed that's what it took for that car to operate well."],
+      ["Anna", "Well, after some time, they reorganized. And immediately after the reorganization, the next rendition of that car, without a significant change in requirements,"],
+      ["Anna", "the new rendition of the car ended up having “z” number of computers."],
+      ["Anna", "And you're probably guessing where I'm going with this. “Z” is the same number of new organizational pieces that that company had."],
+      ["Anna", "So, the structure of the organization actually gets reflected right back into our engineered system."]
+    ] },
+    { "lesson": "bi-dong-nang-cao", "episode": "s041", "cut": [[696.3, 704.22], [715.31, 731.33], [760.63, 774.93]], "lines": [
+      ["Jon", "We had a failure that caused our vehicle to crash and burn. Two years of work and it could have been all for naught."],
+      ["Jon", "So, we gathered at the crash site that day. I pulled the team around and talked to the team, told them that we were not done."],
+      ["Jon", "We would persevere. We would pick up the pieces and come back to fly again. We had management's backing."],
+      ["Jon", "In another seven months, we did rebuild the Morpheus vehicle. And between the two vehicles, we flew a total of 63 times, including 13 fully successful free flights over the Shuttle Landing Facility at KSC."]
+    ] },
+    { "lesson": "menh-de-quan-he-nang-cao", "episode": "s046", "cut": [[620.44, 667.52]], "lines": [
+      ["Tracy", "But when you're nestled there, and you, in a 90-minute period, as you go from sunset to sunset,"],
+      ["Tracy", "you're mesmerized by the fantastic view you have, the extraordinary view you have of the Earth and the stars and the Moon,"],
+      ["Tracy", "but then your gaze lands on the space station itself."],
+      ["Tracy", "And you can't help to be captivated by that alone for everything it is — not just the metal and the cables and the gears and everything that's making it run."],
+      ["Tracy", "But when you realize the people and the hands that touched it from those who designed it, those who built it to those who are sitting in Mission Control right now commanding to it."]
+    ] },
+    { "lesson": "ngon-ngu-tinh-te", "episode": "s041", "cut": [[1181.22, 1196.05], [1232.34, 1238.77], [1452.25, 1462.27]], "lines": [
+      ["Johel", "I just want to end my observations here with a few other things that I wanted them to consider."],
+      ["Johel", "I think that maybe one thing that they could consider for next time is maybe having a shorter story or consider the overall length of the story."],
+      ["Johel", "There were a lot of parts that were moving in the story, but that also added to the complexity of the story."],
+      ["Jenny", "So, a couple of the takeaways, Johel, that I got right away from your feedback were that we went a little too long and overcomplicated it."]
+    ] },
+    { "lesson": "van-phong-hoc-thuat", "episode": "s028", "cut": [[207.4, 220.69], [230.88, 253.67]], "lines": [
+      ["Anna", "Research on actual engineering organizations, including NASA, has shown that some of the biggest challenges of working across disciplines"],
+      ["Anna", "are surprisingly not mostly related to engineering or mechanical or hardware and software issues."],
+      ["Anna", "But the research really has shown that the things that make even a bigger challenge for the research and engineering and operations leader are really related to three main areas."],
+      ["Anna", "One is cognitive, how we think about things; social, how the teams and organizations are interacting;"],
+      ["Anna", "and then organizational, how we're structured and incentivized."]
+    ] },
+    { "lesson": "trang-tu-binh-luan", "episode": "s017", "cut": [[958.64, 989.05]], "lines": [
+      ["Woody", "I, uh, served for a few seasons on the Yosemite Search and Rescue team while I was in grad school. So, it's a seasonal position."],
+      ["Woody", "I was doing grad school and computer science at UC Berkeley, and I was spending summers out in Yosemite doing search and rescue."],
+      ["Woody", "Luckily, my research at the time was mostly software development. So, I was able to – it was very portable."],
+      ["Woody", "I could work on my laptop and do my grad school research while sitting in the SAR cache and awaiting any calls, and then going out on those calls when they came in."]
+    ] },
+    { "lesson": "viet-luan-va-tom-tat", "episode": "s041", "cut": [[1507.28, 1525.97], [1530.78, 1551.55]], "lines": [
+      ["Jenny", "And so part of how the story got more content in it is, you know, just like when you learn to write an essay"],
+      ["Jenny", "and you have a topic sentence and you have supporting material,"],
+      ["Jenny", "and so I think that was part of how we went about it was to try to provide multiple examples for each of the type of themes that we were covering."],
+      ["Jenny", "but it sounds like what you're saying, though, from a receiving side, we would still be better off by breaking those into separate chunks"],
+      ["Jenny", "and then bringing them back together at the end."],
+      ["Johel", "Yes, Jenny, you're right. That makes a lot of sense."],
+      ["Johel", "It's better to chunk the stories, and then in the end you give a summary of the points that you were trying to make with each one of them."]
     ] }
   ]
 }

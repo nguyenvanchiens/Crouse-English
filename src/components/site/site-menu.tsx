@@ -36,7 +36,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             aria-current={isOn(pathname, n) ? "page" : undefined}
             className="whitespace-nowrap hover:text-tangerine-deep aria-[current=page]:underline aria-[current=page]:decoration-tangerine-deep aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8"
           >
-            {n.label}
+            {n.short ?? n.label}
           </Link>
         </li>
       ))}

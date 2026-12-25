@@ -3,13 +3,14 @@ import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
 import { OFTEN } from "@/content/in-text/often";
 import { LESSON_PARTS } from "@/content/parts";
 import { IN_TEXT, PHRASES } from "@/content/phrases";
-import type { Course, Exercise, Lesson, ScenePiece, VocabWord } from "@/content/types";
+import { REAL } from "@/content/real";
+import type { Course, Exercise, Lesson, RealPassage, ScenePiece, VocabWord } from "@/content/types";
 import { scenePicture } from "@/content/pictures";
 import { wordPicture } from "@/content/pictures/words";
 import { WORD_PICS } from "@/content/word-pics";
 import { flattenLessons, hasPics } from "./course-utils";
 import { glossText } from "./gloss";
-import type { Cut, PackParts, PackWord, SceneAsk } from "./practice";
+import type { Cut, PackParts, PackWord, Scene, SceneAsk } from "./practice";
 import { PACES } from "./practice-time";
 import { clipSound, dialogueSound, saidCut } from "./recordings";
 
@@ -49,6 +50,16 @@ function asksOf(pieces: readonly ScenePiece[], questions: readonly Exercise[]): 
       return { from: start, to, exercise };
     });
   });
+}
+
+function realScene(lesson: string, { by, title, context, lines, pieces, questions }: RealPassage): { scene: Scene; asks: SceneAsk[] } {
+  return { scene: { title, context, lines: lines.map((l) => ({ ...l })), real: true, ...(by && { by }), ...clipSound(lesson) }, asks: asksOf(pieces, questions) };
+}
+
+/** Real people to hear once a lesson is behind the learner, where they have no part of their own: from A2 on. */
+export function realAfter(course: Course, lesson: Lesson): { scene: Scene; asks: SceneAsk[] } | undefined {
+  const passage = REAL[course.slug]?.[lesson.slug];
+  return passage && realScene(lesson.slug, passage);
 }
 
 /** The bank's words, by spelling. */
@@ -106,8 +117,7 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
     ...(hear
       ? {
           hear: {
-            scene: { title: hear.title, context: hear.context, lines: hear.lines.map((l) => ({ ...l })), real: true, ...clipSound(plain.slug) },
-            asks: asksOf(hear.pieces, hear.questions),
+            ...realScene(plain.slug, hear),
             message: { exercise: { ...hear.message, meaning: { en: hear.message.audioText, vi: hear.messageVi } }, ...cut(hear.message.id) },
           },
         }

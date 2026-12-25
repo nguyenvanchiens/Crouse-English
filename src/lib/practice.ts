@@ -99,8 +99,9 @@ export interface Scene {
   sound?: ClipFile & { times: [number, number][] };
   /** lines that a new moment of the story starts with */
   joins?: number[];
-  /** real people, from a VOA lesson */
+  /** real people, from a VOA lesson, or `by` whom else (see scene-credit.ts) */
   real?: boolean;
+  by?: "nasa";
   /** a picture of the place and the people, giving no answer away */
   picture?: string;
 }

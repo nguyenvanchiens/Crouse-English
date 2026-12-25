@@ -5,11 +5,12 @@ import { suggestCourseSlug } from "@/lib/course-utils";
 import { dueMistakes, dueWords, NEW_PLACES, reviewPlan, spellingOf } from "@/lib/due";
 import { lessonOutcome } from "@/lib/lesson-outcome";
 import { courseStanding, currentLevel, isCovered, lessonsOf, nextStep, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
-import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
+import { endedWith, HEARD_AGAIN, piecesToHear } from "@/lib/listen-again";
 import { partsOf } from "@/lib/part-marks";
 import { partToOpen } from "@/lib/parts";
 import { isScored, itemWords, seeded, sessionXp, summarize, type Item, type PracticePack } from "@/lib/practice";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
+import { realAfter } from "@/lib/pack-parts";
 import { buildPack } from "@/lib/practice-pack";
 import { buildPart } from "@/lib/practice-parts";
 import { sessionSeconds } from "@/lib/practice-time";
@@ -180,8 +181,9 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     const { pack, part } = place;
     const data = await sessionData(index, state, today, pack ?? undefined, currentLevel(summaries, state)?.slug ?? null);
     const old = { srs: state.srs, today, tts: true, rng, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(state) };
-    if (!pack) return { place, data, items: buildReview({ ...old, piece: pieceToHear(state, data.pieces, seen.get(HEARD_AGAIN) ?? []) }) };
-    const ctx = { ...old, stt: true, seen: seen.get(lessonKey(pack.course, pack.lesson)) ?? [], sessions: sessionsBefore(state, pack.course, pack.lesson) };
+    const pieces = !pack || pack.review ? piecesToHear(state, data.pieces, seen.get(HEARD_AGAIN) ?? []) : [];
+    if (!pack) return { place, data, items: buildReview({ ...old, pieces }) };
+    const ctx = { ...old, pieces, stt: true, seen: seen.get(lessonKey(pack.course, pack.lesson)) ?? [], sessions: sessionsBefore(state, pack.course, pack.lesson) };
     return { place, data, items: part && part !== "words" ? buildPart(pack, part, ctx) : buildSession(pack, { ...ctx, words: part === "words" }) };
   };
 
@@ -216,12 +218,13 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     );
     fixed += Object.keys(before.mistakes).filter((k) => !(k in state.mistakes) && s.exercises.some((x) => x.key === k && x.ok)).length;
     story.sessions++;
+    const ended = endedWith(items);
+    met(HEARD_AGAIN, s.exerciseIds.filter((x) => ended.includes(x)));
     if (!pack) {
       story.reviews++;
-      met(HEARD_AGAIN, s.exerciseIds);
       return marks;
     }
-    met(lessonKey(pack.course, pack.lesson), s.exerciseIds);
+    met(lessonKey(pack.course, pack.lesson), s.exerciseIds.filter((x) => !ended.includes(x)));
     const course = outline(pack.course);
     if (courseStanding(course, state).covered < courseStanding(course, before).covered) fail("fewer lessons behind the learner than before", pack.title);
     return marks;
@@ -233,7 +236,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     const answers = Object.fromEntries(lesson.steps.flatMap((s) => (s.type === "exercise" ? s.items : [])).map((x) => [x.id, mind.askLine()]));
     for (const s of lesson.steps) if (s.type === "vocab") for (const w of s.words) mind.study(vocabKey(course.slug, w.word), day);
     state = applyCompleteLesson(state, course.slug, lesson.slug, Math.round(right * 100), now, lesson.review ? "review" : "lesson", lessonOutcome(course, lesson, answers));
-    if (lesson.parts) state = applyLeaveMarks(state, course.slug, lesson.slug, ["heard:talk", ...(lesson.parts.hear ? ["hear", "heard:hear"] : [])]);
+    if (lesson.parts) state = applyLeaveMarks(state, course.slug, lesson.slug, ["heard:talk", ...(lesson.parts.hear || realAfter(course, lesson) ? ["hear", "heard:hear"] : [])]);
     watch.close(step.course, step.lesson);
     row = 0;
   };

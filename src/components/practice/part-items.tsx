@@ -9,6 +9,7 @@ import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
 import { aloudLabel, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
 import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
+import { takenFrom } from "@/lib/scene-credit";
 import { matchSpeech } from "@/lib/scoring";
 import { speak, stopSpeaking } from "@/lib/sound";
 import { ExerciseTitle } from "./exercise-title";
@@ -177,7 +178,7 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
           <strong>Để ý:</strong> {note}
         </p>
       )}
-      {scene.real && <p className="text-sm text-ink-soft">Trích từ Let’s Learn English của VOA Learning English, người Mỹ nói.</p>}
+      {scene.real && <p className="text-sm text-ink-soft">{takenFrom(scene)}</p>}
       <Foot side={side} main={main} />
     </div>
   );

@@ -18,7 +18,7 @@ episodes = json.loads((HERE / "episodes.json").read_text(encoding="utf-8"))
 
 
 def sound_of(clip):
-    source = WORK / "voa" / f"{clip['episode']:02d}.mp3"
+    source = WORK / "voa" / f"{str(clip['episode']).zfill(2)}.mp3"
     if not source.exists():
         source.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(episodes[str(clip["episode"])]["mp3"], source)
@@ -54,8 +54,10 @@ def joins(clip, times):
     for a, b in clip["cut"][:-1]:
         at += b - a + 0.3
         i = next(i for i, (_, end) in enumerate(times) if end > at + 0.3)
-        if times[i][0] < at - 0.7:
+        if times[i][0] < at - 1:
             raise SystemExit(f"{clip['lesson']}: line {i + 1}, from {times[i][0]} to {times[i][1]}, goes on over the cut at {at:.2f}")
+        # the recogniser may let its first word begin in the silence before the cut
+        times[i][0] = max(times[i][0], round(at - 0.3, 2), times[i - 1][1])
         if times[i][0] > at + 0.3:
             times[i][0] = round(at - 0.05, 2)
         starts.append(i)

@@ -90,241 +90,320 @@
     "hear": "Anna kể về ngày hôm qua. Chỉ có một mình cô ấy nói."
   },
   "hom-qua-ban-lam-gi": {
-    "talk": "Sáng thứ Hai, Mark và Lan hỏi nhau về cuối tuần vừa rồi."
+    "talk": "Sáng thứ Hai, Mark và Lan hỏi nhau về cuối tuần vừa rồi.",
+    "hear": "Anna gặp bạn mình là Ashley trong công viên sau cuối tuần."
   },
   "ky-nghi-cua-toi": {
-    "talk": "Ngày đầu đi làm sau Tết, David hỏi Hương về kỳ nghỉ ở Phú Quốc."
+    "talk": "Ngày đầu đi làm sau Tết, David hỏi Hương về kỳ nghỉ ở Phú Quốc.",
+    "hear": "Ashley hỏi Anna về hội chợ và cuộc thi thú cưng cô vừa thắng."
   },
   "ngay-xua-toi-tung": {
-    "talk": "Đến nhà Lan chơi, Tom thấy một tấm ảnh cũ và hỏi chuyện ngày xưa."
+    "talk": "Đến nhà Lan chơi, Tom thấy một tấm ảnh cũ và hỏi chuyện ngày xưa.",
+    "hear": "Tìm chìa khóa, Anna vào nhầm phòng của Serenity."
   },
   "qua-khu-tiep-dien": {
-    "talk": "Sau đêm bão lớn, Peter và Mai kể tối qua mình đang làm gì."
+    "talk": "Sau đêm bão lớn, Peter và Mai kể tối qua mình đang làm gì.",
+    "hear": "Anna chăm một “em bé” bằng bột mì và mang đến gặp sếp."
   },
   "tieu-su": {
-    "talk": "Tom thấy tấm ảnh cũ trên bàn của Lan và hỏi về người trong ảnh."
+    "talk": "Tom thấy tấm ảnh cũ trên bàn của Lan và hỏi về người trong ảnh.",
+    "hear": "Pete đang tìm việc, đến gặp bà Weaver, sếp của Anna."
   },
   "ke-hoach-cuoi-tuan": {
-    "talk": "Chiều thứ Sáu, Minh rủ Sarah đi dã ngoại ở công viên cuối tuần này."
+    "talk": "Chiều thứ Sáu, Minh rủ Sarah đi dã ngoại ở công viên cuối tuần này.",
+    "hear": "Anna kể với Ashley về Pete, người dẫn chương trình cùng cô."
   },
   "du-doan-tuong-lai": {
-    "talk": "Cả phòng sắp đi Hạ Long. Anh Hùng hỏi Mai mọi việc sẽ thế nào."
+    "talk": "Cả phòng sắp đi Hạ Long. Anh Hùng hỏi Mai mọi việc sẽ thế nào.",
+    "hear": "Anna rủ Pete đi đưa tin về một trận bão tuyết sắp đến."
   },
   "dieu-kien-loai-0-va-1": {
-    "talk": "Emma sắp đi Sa Pa vào tháng Mười Hai. Cô hỏi Tuấn nên chuẩn bị gì."
+    "talk": "Emma sắp đi Sa Pa vào tháng Mười Hai. Cô hỏi Tuấn nên chuẩn bị gì.",
+    "hear": "Anna sợ ong. Cô học một lớp của Caroline, người nuôi ong."
   },
   "loi-moi-va-de-nghi": {
-    "talk": "Ông Brown đến văn phòng họp. Linh ra đón và tiếp ông trước giờ họp."
+    "talk": "Ông Brown đến văn phòng họp. Linh ra đón và tiếp ông trước giờ họp.",
+    "hear": "Bà Weaver, sếp của Anna, mời cô đi ăn tối thứ Bảy."
   },
   "goi-dien-thoai": {
-    "talk": "Minh gọi đến khách sạn, xin gặp chị Phạm Thị Hoa (Ms Pham)."
+    "talk": "Minh gọi đến khách sạn, xin gặp chị Phạm Thị Hoa (Ms Pham).",
+    "hear": "Đứng ngoài phòng y tá, Anna nghe thấy y tá nói điện thoại."
   },
   "so-sanh-va-mua-sam": {
-    "talk": "Bạn bán quần áo ở chợ Bến Thành. Một du khách hỏi giá áo khoác."
+    "talk": "Bạn bán quần áo ở chợ Bến Thành. Một du khách hỏi giá áo khoác.",
+    "hear": "Anh Dan ở công ty du lịch cố bán cho Anna một chuyến đi."
   },
   "bao-nhieu": {
-    "talk": "Mai và Tom bàn tiệc cuối năm: còn bao nhiêu ngày, có bao nhiêu tiền."
+    "talk": "Mai và Tom bàn tiệc cuối năm: còn bao nhiêu ngày, có bao nhiêu tiền.",
+    "hear": "Anna học về ong ở nhà Caroline, người nuôi ong."
   },
   "qua-va-khong-du": {
-    "talk": "Chị Hà vào cửa hàng giày, thử vài đôi để đi làm."
+    "talk": "Chị Hà vào cửa hàng giày, thử vài đôi để đi làm.",
+    "hear": "Anna tập đi bộ nhanh với Albert, huấn luyện viên từ Alaska."
   },
   "cua-ai": {
-    "talk": "Họp xong còn đồ để quên. Chị Hạnh và David xem món nào là của ai."
+    "talk": "Họp xong còn đồ để quên. Chị Hạnh và David xem món nào là của ai.",
+    "hear": "Anna nhặt được một chiếc cặp. Giờ chủ của nó tìm thấy cô."
   },
   "toi-cung-vay": {
-    "talk": "Sáng thứ Hai, Jack và Linh kể cho nhau nghe cuối tuần của mình."
+    "talk": "Sáng thứ Hai, Jack và Linh kể cho nhau nghe cuối tuần của mình.",
+    "hear": "Anna đã bịa với Ashley và Pete là mình có bạn trai."
   },
   "quick-hay-quickly": {
-    "talk": "Ở bãi đỗ xe, chị Hiền dạy anh hàng xóm Patrick đi xe máy."
+    "talk": "Ở bãi đỗ xe, chị Hiền dạy anh hàng xóm Patrick đi xe máy.",
+    "hear": "Pete mời Anna đi xem phim. Phim sắp chiếu rồi."
   },
   "hoi-duong-va-di-lai": {
-    "talk": "Ở ga Đà Nẵng, bạn trực quầy thông tin. Tom hỏi vé đi Huế."
+    "talk": "Ở ga Đà Nẵng, bạn trực quầy thông tin. Tom hỏi vé đi Huế.",
+    "hear": "Anna tìm lớp học về ong, đứng trước cửa một ngôi nhà."
   },
   "suc-khoe-va-loi-khuyen": {
-    "talk": "Đi công tác ở Singapore, bạn thấy không khỏe nên vào hiệu thuốc."
+    "talk": "Đi công tác ở Singapore, bạn thấy không khỏe nên vào hiệu thuốc.",
+    "hear": "Anna đến chơi nhà thuyền của Fanny. Thuyền cứ lắc lư."
   },
   "da-phai-va-khong-the": {
-    "talk": "Sarah hỏi Nam vì sao tối thứ Bảy anh không đến dự sinh nhật cô."
+    "talk": "Sarah hỏi Nam vì sao tối thứ Bảy anh không đến dự sinh nhật cô.",
+    "hear": "Anna và Pete đến rất muộn trong buổi gặp Kelly."
   },
   "ban-da-tung": {
-    "talk": "Trên xe đi Hạ Long, bạn dẫn đoàn và trò chuyện với cô khách Emma."
+    "talk": "Trên xe đi Hạ Long, bạn dẫn đoàn và trò chuyện với cô khách Emma.",
+    "hear": "Anna đến gặp Kelly, mang theo đồ nghề theo dõi thời tiết."
   },
   "vua-moi-da-chua": {
-    "talk": "Sáng nay có khách đến họp. Anh Quang hỏi Thảo việc nào đã xong."
+    "talk": "Sáng nay có khách đến họp. Anh Quang hỏi Thảo việc nào đã xong.",
+    "hear": "Penelope hỏi Anna về một nhân viên mới rất giống cô."
   },
   "ke-lai-mot-chuyen": {
-    "talk": "Sáng thứ Hai, Tom hỏi Lan về chuyến đi Đà Lạt cuối tuần."
+    "talk": "Sáng thứ Hai, Tom hỏi Lan về chuyến đi Đà Lạt cuối tuần.",
+    "hear": "Pete kể với Kelly vì sao anh và Anna đến họp muộn."
   },
   "da-duoc-bao-lau": {
-    "talk": "Trong giờ nghỉ cà phê, Mark và Hoa hỏi chuyện nhau để làm quen."
+    "talk": "Trong giờ nghỉ cà phê, Mark và Hoa hỏi chuyện nhau để làm quen.",
+    "hear": "Anna đi bộ thể thao cùng Penelope, rồi tìm một huấn luyện viên."
   },
   "qua-khu-hoan-thanh": {
-    "talk": "Phong vừa đi công tác Singapore về. Chị Lan hỏi thăm chuyến đi."
+    "talk": "Phong vừa đi công tác Singapore về. Chị Lan hỏi thăm chuyến đi.",
+    "hear": "Kelly hỏi Anna về lần cô và Pete đưa tin suốt trận bão tuyết."
   },
   "would-va-used-to": {
-    "talk": "Ben hỏi Vy về tuổi thơ ở quê và những ngày đầu lên Hà Nội."
+    "talk": "Ben hỏi Vy về tuổi thơ ở quê và những ngày đầu lên Hà Nội.",
+    "hear": "Anna và Kaveh, bạn cùng làm, đang định đi ăn trưa."
   },
   "hien-tai-hoan-thanh-tiep-dien": {
-    "talk": "Hà ngồi chờ ở quán cà phê thì Nam đến, muộn khá lâu."
+    "talk": "Hà ngồi chờ ở quán cà phê thì Nam đến, muộn khá lâu.",
+    "hear": "Sếp gọi mọi người đi họp. Anna hỏi Jonathan có chuyện gì."
   },
   "tuong-lai-tiep-dien-hoan-thanh": {
-    "talk": "Anh Robert, giám đốc, muốn hẹn gặp Linh để bàn về dự án."
+    "talk": "Anh Robert, giám đốc, muốn hẹn gặp Linh để bàn về dự án.",
+    "hear": "Anna hỏi ca sĩ Emma G về lịch làm việc của cô ấy."
   },
   "dong-tu-theo-sau": {
-    "talk": "Nam và Vy ngồi cà phê, kể nhau nghe về công việc và dự định."
+    "talk": "Nam và Vy ngồi cà phê, kể nhau nghe về công việc và dự định.",
+    "hear": "Đang vội đến phòng y tá, Anna gặp Ashley và chú chó Dublin."
   },
   "quy-dinh-va-muc-dich": {
-    "talk": "Ngày đầu đi làm, Daniel được Ms Lan giải thích các quy định."
+    "talk": "Ngày đầu đi làm, Daniel được Ms Lan giải thích các quy định.",
+    "hear": "Anna hỏi hai người lính cứu hỏa về an toàn cháy nổ."
   },
   "suy-doan-hien-tai": {
-    "talk": "Hà và Tuấn thấy một chiếc điện thoại bị quên trong phòng họp."
+    "talk": "Hà và Tuấn thấy một chiếc điện thoại bị quên trong phòng họp.",
+    "hear": "Amelia nghe lỏm chuyện của Anna và Jonathan, kể cho Kaveh."
   },
   "neu-thi": {
-    "talk": "Jack và Nam bàn chuyến đi Vũng Tàu, rồi mơ chuyện trúng số."
+    "talk": "Jack và Nam bàn chuyến đi Vũng Tàu, rồi mơ chuyện trúng số.",
+    "hear": "Anna hỏi Caroline, người nuôi ong, cách giúp loài ong."
   },
   "cong-viec-va-phong-van": {
-    "talk": "Phỏng vấn cả ngày xong, bà Clarke và anh Hùng bàn nên chọn ai."
+    "talk": "Phỏng vấn cả ngày xong, bà Clarke và anh Hùng bàn nên chọn ai.",
+    "hear": "Bà Weaver, sếp của Anna, giao việc mới cho cô."
   },
   "bay-to-y-kien": {
-    "talk": "Anh David hỏi ý kiến Hương về việc thứ Sáu làm ở nhà."
+    "talk": "Anh David hỏi ý kiến Hương về việc thứ Sáu làm ở nhà.",
+    "hear": "Anna và Pete tranh luận: diễn xiếc có phải nghệ thuật không?"
   },
   "cau-hoi-duoi": {
-    "talk": "Tối trước chuyến đi Hạ Long, Sarah và Minh kiểm tra lại mọi thứ."
+    "talk": "Tối trước chuyến đi Hạ Long, Sarah và Minh kiểm tra lại mọi thứ.",
+    "hear": "Anna chơi với Dublin, chó của Ashley, trong công viên."
   },
   "cau-hoi-gian-tiep": {
-    "talk": "Chị Hương vừa nhận phòng khách sạn và hỏi lễ tân vài điều."
+    "talk": "Chị Hương vừa nhận phòng khách sạn và hỏi lễ tân vài điều.",
+    "hear": "Ở rạp chiếu phim, Pete muốn yên tĩnh, còn Anna làm ồn."
   },
   "cau-tuong-thuat": {
-    "talk": "Sếp đi họp về. Mai kể ai đã gọi, đã đến và họ nói gì."
+    "talk": "Sếp đi họp về. Mai kể ai đã gọi, đã đến và họ nói gì.",
+    "hear": "Anna và Penelope đi quay phim ở một triển lãm xe hơi."
   },
   "tin-tuc-va-su-viec": {
-    "talk": "Trong giờ ăn sáng, Minh và Sarah nói về những tin vừa đọc."
+    "talk": "Trong giờ ăn sáng, Minh và Sarah nói về những tin vừa đọc.",
+    "hear": "Kelly hỏi Anna về trận bão tuyết, rồi đến bản tin hôm ấy."
   },
   "bi-dong-moi-thi": {
-    "talk": "Sắp có khách Nhật đến. Chị Mai hỏi Đức việc nào đã xong."
+    "talk": "Sắp có khách Nhật đến. Chị Mai hỏi Đức việc nào đã xong.",
+    "hear": "Đang nói về siêu anh hùng ngoài phố, Anna gặp chuyện bất ngờ."
   },
   "menh-de-quan-he": {
-    "talk": "Minh dẫn chị Sarah đi dạo phố cổ Hà Nội."
+    "talk": "Minh dẫn chị Sarah đi dạo phố cổ Hà Nội.",
+    "hear": "Anna đọc cho Pete một bài báo. Pete kể về một người anh gặp."
   },
   "myself-va-each-other": {
-    "talk": "Yến mang chiếc quạt hỏng đến buổi sửa đồ của khu phố."
+    "talk": "Yến mang chiếc quạt hỏng đến buổi sửa đồ của khu phố.",
+    "hear": "Bà Weaver giao cho Anna và Pete một chương trình mới."
   },
   "so-sanh-nang-cao": {
-    "talk": "Quân và Thảo vừa đi xem hai căn hộ, giờ bàn nên thuê căn nào."
+    "talk": "Quân và Thảo vừa đi xem hai căn hộ, giờ bàn nên thuê căn nào.",
+    "hear": "Anh Dan cho Anna thử một cỗ máy chọn chuyến đi."
   },
   "cum-dong-tu-thong-dung": {
-    "talk": "Mai và Duy đang chuẩn bị buổi đào tạo thì có email đổi lịch."
+    "talk": "Mai và Duy đang chuẩn bị buổi đào tạo thì có email đổi lịch.",
+    "hear": "Pete đang tìm việc, ngồi ở quán cà phê với tờ báo. Anna đến."
   },
   "viet-email-chuyen-nghiep": {
-    "talk": "Chị Thu nhờ anh Mark đọc giúp email sắp gửi đối tác Đức."
+    "talk": "Chị Thu nhờ anh Mark đọc giúp email sắp gửi đối tác Đức.",
+    "hear": "Nick và Andrew ở NASA kể họ trao đổi với nhau bằng cách nào."
   },
   "hop-va-thao-luan": {
-    "talk": "Sáng thứ Hai, chị Lan và anh David họp dự án, thiếu anh Tuấn."
+    "talk": "Sáng thứ Hai, chị Lan và anh David họp dự án, thiếu anh Tuấn.",
+    "hear": "Anna McGowan, kỹ sư ở NASA, khuyên cách tổ chức cuộc họp."
   },
   "tuong-thuat-loi-noi": {
-    "talk": "Gặp khách Nhật xong, anh Minh kể lại cho sếp là chị Sophie."
+    "talk": "Gặp khách Nhật xong, anh Minh kể lại cho sếp là chị Sophie.",
+    "hear": "Phi hành gia Frank Rubio kể chuyện quả cà chua anh làm mất."
   },
   "goi-dien-va-hop-truc-tuyen": {
-    "talk": "Chị Lan gọi video cho ông Brown ở London, mạng chập chờn."
+    "talk": "Chị Lan gọi video cho ông Brown ở London, mạng chập chờn.",
+    "hear": "Sau một năm trên trạm vũ trụ, Frank gặp đội ở mặt đất."
   },
   "cac-thi-hoan-thanh-tiep-dien": {
-    "talk": "Sáng thứ Hai, chị Sarah hỏi thăm anh Nam, trông anh rất mệt."
+    "talk": "Sáng thứ Hai, chị Sarah hỏi thăm anh Nam, trông anh rất mệt.",
+    "hear": "Woody Hoburg kể hai năm học làm phi hành gia."
   },
   "tiec-nuoi-va-gia-dinh": {
-    "talk": "Ứng dụng ra mắt trễ, Hùng và Emma ngồi lại xem sai ở đâu."
+    "talk": "Ứng dụng ra mắt trễ, Hùng và Emma ngồi lại xem sai ở đâu.",
+    "hear": "Frank Rubio nghĩ lại về một năm trên trạm vũ trụ."
   },
   "dieu-kien-khong-chi-if": {
-    "talk": "Mai và Tom rà lại phương án dự phòng cho buổi hội thảo."
+    "talk": "Mai và Tom rà lại phương án dự phòng cho buổi hội thảo.",
+    "hear": "Shannon Gregory kể đội mình chờ ngày phóng tên lửa ra sao."
   },
   "dong-tu-khuyet-thieu-qua-khu": {
-    "talk": "Sau buổi thuyết trình sáng nay, chị Linh gặp riêng Quân."
+    "talk": "Sau buổi thuyết trình sáng nay, chị Linh gặp riêng Quân.",
+    "hear": "Quả cà chua của Frank biến mất trên trạm. Anh kể đoạn kết."
   },
   "gia-dinh-khong-that": {
-    "talk": "Hương và Tuấn than văn phòng ồn quá, rồi bàn cách góp ý."
+    "talk": "Hương và Tuấn than văn phòng ồn quá, rồi bàn cách góp ý.",
+    "hear": "Courtney hỏi Frank: nếu được trở lại trạm một ngày thì sao?"
   },
   "to-v-hay-v-ing": {
-    "talk": "Thảo và Đức kiểm tra lại mọi thứ trước chuyến đi Singapore."
+    "talk": "Thảo và Đức kiểm tra lại mọi thứ trước chuyến đi Singapore.",
+    "hear": "Trước khi vào NASA, Woody từng ở đội tìm kiếm cứu nạn."
   },
   "thuyet-trinh": {
-    "talk": "Trước buổi trình bày ngày mai, chị Hà nhờ Peter nghe thử."
+    "talk": "Trước buổi trình bày ngày mai, chị Hà nhờ Peter nghe thử.",
+    "hear": "Johel góp ý về tiếng động trong câu chuyện của Jon và Jenny."
   },
   "mo-ta-so-lieu": {
-    "talk": "Họp đầu tuần, chị Clark hỏi Minh doanh số quý vừa rồi thế nào."
+    "talk": "Họp đầu tuần, chị Clark hỏi Minh doanh số quý vừa rồi thế nào.",
+    "hear": "Jon và Jenny ở NASA kể về những con số của một dự án."
   },
   "tu-noi-nang-cao": {
-    "talk": "Chị Lan bàn với ông Brown chuyện cho làm ở nhà ngày thứ Sáu."
+    "talk": "Chị Lan bàn với ông Brown chuyện cho làm ở nhà ngày thứ Sáu.",
+    "hear": "Frank Rubio nói về việc đưa con người lên vũ trụ."
   },
   "nhuong-bo-va-doi-lap": {
-    "talk": "Chị Hà và ông Becker bàn về một đơn hàng lớn cho siêu thị."
+    "talk": "Chị Hà và ông Becker bàn về một đơn hàng lớn cho siêu thị.",
+    "hear": "Frank Rubio kể mặt khó của hơn một năm trên trạm vũ trụ."
   },
   "rut-gon-menh-de": {
-    "talk": "Vy dẫn ông Lee, khách từ Hàn Quốc, đi thăm trụ sở công ty."
+    "talk": "Vy dẫn ông Lee, khách từ Hàn Quốc, đi thăm trụ sở công ty.",
+    "hear": "Phi hành gia Tracy Caldwell Dyson kể một chuyện trong nghề."
   },
   "dam-phan-va-thuyet-phuc": {
-    "talk": "Anh Nam đàm phán với ông Lim về giá một đơn hàng ghế văn phòng."
+    "talk": "Anh Nam đàm phán với ông Lim về giá một đơn hàng ghế văn phòng.",
+    "hear": "Tracy kể NASA và cơ quan vũ trụ Nga học làm việc với nhau."
   },
   "mao-tu": {
-    "talk": "Giờ nghỉ trưa, Phong thấy Sarah trông rất mệt nên hỏi thăm."
+    "talk": "Giờ nghỉ trưa, Phong thấy Sarah trông rất mệt nên hỏi thăm.",
+    "hear": "Frank Rubio kể trạm vũ trụ rộng bao nhiêu, sống ra sao."
   },
   "nho-va-sai-bao": {
-    "talk": "Sắp sang văn phòng mới, Tom hỏi Lan đã lo liệu đến đâu."
+    "talk": "Sắp sang văn phòng mới, Tom hỏi Lan đã lo liệu đến đâu.",
+    "hear": "Frank Rubio kể một bữa tối trên trạm: cả đội tự làm pizza."
   },
   "cau-tao-tu-va-ket-hop-tu": {
-    "talk": "Hà nhờ anh Mark xem lại bản đề xuất trước khi gửi khách."
+    "talk": "Hà nhờ anh Mark xem lại bản đề xuất trước khi gửi khách.",
+    "hear": "Frank kể tối cuối tuần xem phim và ăn vặt trên trạm vũ trụ."
   },
   "than-phien-va-xu-ly": {
-    "talk": "Ông Weber xuống quầy lễ tân khách sạn để phàn nàn về phòng."
+    "talk": "Ông Weber xuống quầy lễ tân khách sạn để phàn nàn về phòng.",
+    "hear": "Shannon kể với Andres về cuộc họp sau mỗi chuyến bay."
   },
   "noi-tu-nhien": {
-    "talk": "Một hợp đồng vừa đổ bể. Sarah hỏi Minh đầu đuôi câu chuyện."
+    "talk": "Một hợp đồng vừa đổ bể. Sarah hỏi Minh đầu đuôi câu chuyện.",
+    "hear": "Deana hỏi Nick và Andrew: có nên nhận thử một việc mới?"
   },
   "tinh-luoc-va-thay-the": {
-    "talk": "Giờ nghỉ ở một hội nghị, tiến sĩ Tan bắt chuyện với anh Tuấn."
+    "talk": "Giờ nghỉ ở một hội nghị, tiến sĩ Tan bắt chuyện với anh Tuấn.",
+    "hear": "Nick là sếp, Andrew là phó, trong một công việc tạm."
   },
   "tuong-lai-nang-cao": {
-    "talk": "Nhà báo Ben phỏng vấn anh Quân, giám đốc một hãng xe điện."
+    "talk": "Nhà báo Ben phỏng vấn anh Quân, giám đốc một hãng xe điện.",
+    "hear": "Woody Hoburg nhớ lại thời là sinh viên kỹ thuật."
   },
   "cau-tao-tu": {
-    "talk": "Chiến dịch không như ý, Mark và chị Hà ngồi lại rút kinh nghiệm."
+    "talk": "Chiến dịch không như ý, Mark và chị Hà ngồi lại rút kinh nghiệm.",
+    "hear": "Anna McGowan ở NASA nói vì sao không biết cũng có ích."
   },
   "tu-de-nham-va-ngon-ngu-uoc-luong": {
-    "talk": "Linh và anh Oliver nói về đợt tuyển lập trình viên mới."
+    "talk": "Linh và anh Oliver nói về đợt tuyển lập trình viên mới.",
+    "hear": "Frank kể cơ thể mất bao lâu để trở lại bình thường."
   },
   "dao-ngu-de-nhan-manh": {
-    "talk": "Chị Hà nhờ Tom sửa phần mở đầu bài phát biểu cuối năm."
+    "talk": "Chị Hà nhờ Tom sửa phần mở đầu bài phát biểu cuối năm.",
+    "hear": "Tracy kể kỷ niệm đáng nhớ nhất: đi bộ ngoài không gian."
   },
   "cau-che-va-nhan-manh": {
-    "talk": "David và Minh họp rút kinh nghiệm sau đợt ra mắt sản phẩm."
+    "talk": "David và Minh họp rút kinh nghiệm sau đợt ra mắt sản phẩm.",
+    "hear": "Woody nói mình học được gì về làm việc nhóm cho chuyến bay dài."
   },
   "dieu-kien-nang-cao": {
-    "talk": "Trước khi ký hợp đồng, anh Nam và bà Carter bàn về các rủi ro."
+    "talk": "Trước khi ký hợp đồng, anh Nam và bà Carter bàn về các rủi ro.",
+    "hear": "Tracy nói về hai mươi năm các nước hợp tác trên trạm vũ trụ."
   },
   "bang-thai-cach": {
-    "talk": "Chị Thu và ông Weber đọc báo cáo kiểm tra an toàn của nhà máy."
+    "talk": "Chị Thu và ông Weber đọc báo cáo kiểm tra an toàn của nhà máy.",
+    "hear": "Anna McGowan ở NASA khuyên các trưởng nhóm khi lập nhóm."
   },
   "lap-luan-va-phan-bien": {
-    "talk": "Ông Klein thương lượng giá với chị Hương."
+    "talk": "Ông Klein thương lượng giá với chị Hương.",
+    "hear": "“Không đo được thì không quản lý được”: Anna McGowan nghĩ gì?"
   },
   "dong-tu-tuong-thuat": {
-    "talk": "Daniel và chị Thảo đọc lại bài báo viết về công ty sữa của chị."
+    "talk": "Daniel và chị Thảo đọc lại bài báo viết về công ty sữa của chị.",
+    "hear": "Anna McGowan kể một nghiên cứu về một hãng xe."
   },
   "bi-dong-nang-cao": {
-    "talk": "Ở tòa soạn, chị Hạnh giúp phóng viên Duy sửa một bản tin nóng."
+    "talk": "Ở tòa soạn, chị Hạnh giúp phóng viên Duy sửa một bản tin nóng.",
+    "hear": "Jon Olansen kể ngày Morpheus, con tàu thử nghiệm, bốc cháy."
   },
   "menh-de-quan-he-nang-cao": {
-    "talk": "Chị Phương báo cáo với bà Kim kết quả khảo sát ở nhà máy may."
+    "talk": "Chị Phương báo cáo với bà Kim kết quả khảo sát ở nhà máy may.",
+    "hear": "Tracy ngắm Trái Đất từ khoang có cửa kính của trạm vũ trụ."
   },
   "ngon-ngu-tinh-te": {
-    "talk": "James, sếp người Anh, góp ý cho Linh về bản nháp báo cáo."
+    "talk": "James, sếp người Anh, góp ý cho Linh về bản nháp báo cáo.",
+    "hear": "Johel góp ý cho Jon và Jenny về câu chuyện vừa kể."
   },
   "van-phong-hoc-thuat": {
-    "talk": "Hà gặp giáo sư Clarke để sửa lại một chương luận án."
+    "talk": "Hà gặp giáo sư Clarke để sửa lại một chương luận án.",
+    "hear": "Anna McGowan nói điều khó nhất khi nhiều ngành làm chung."
   },
   "trang-tu-binh-luan": {
-    "talk": "Anh Khoa và Sarah cân nhắc hai ứng viên: Linh và Tuấn."
+    "talk": "Anh Khoa và Sarah cân nhắc hai ứng viên: Linh và Tuấn.",
+    "hear": "Hồi học tiến sĩ, Woody Hoburg còn trực trong đội cứu nạn."
   },
   "viet-luan-va-tom-tat": {
-    "talk": "Nam gặp tiến sĩ Evans để nghe góp ý cho bài luận đầu tiên."
+    "talk": "Nam gặp tiến sĩ Evans để nghe góp ý cho bài luận đầu tiên.",
+    "hear": "Jenny nói vì sao câu chuyện của mình dài. Johel trả lời."
   },
   "lam-quen-bang-ipa": {
     "talk": "Trước giờ học, Minh gặp một từ mới và nhờ Lan chỉ cách đọc."

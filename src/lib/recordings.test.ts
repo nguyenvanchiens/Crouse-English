@@ -6,21 +6,23 @@ import clips from "@/content/audio/clips.json";
 import dialogues from "@/content/audio/dialogues.json";
 import said from "@/content/audio/said.json";
 import { LESSON_PARTS } from "@/content/parts";
+import { REAL } from "@/content/real";
 import { clipSound, dialogueSound, saidCut } from "./recordings";
 
 /** The mark tools/listening leaves of the words that were said. */
 const mark = (lines: string[]) => createHash("sha256").update(lines.join("\n")).digest("hex").slice(0, 8);
 const FOLDER = "public/du-lieu/nghe/";
-const lessons = COURSES.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ l, parts: LESSON_PARTS[c.slug]?.[l.slug] })))).filter((x) => x.parts);
+const lessons = COURSES.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ l, parts: LESSON_PARTS[c.slug]?.[l.slug], real: REAL[c.slug]?.[l.slug] })))).filter((x) => x.parts);
 const size = (src: string) => statSync(src.replace("/du-lieu/nghe/", FOLDER)).size;
 
 /** Say it again with the tool named when this fails: the text was changed after it was recorded. */
-describe.each(lessons.map(({ l, parts }) => [l.slug, l, parts] as const))("what is heard in %s is what is written", (slug, lesson, parts) => {
+describe.each(lessons.map(({ l, parts, real }) => [l.slug, l, parts, real] as const))("what is heard in %s is what is written", (slug, lesson, parts, real) => {
+  const people = parts.hear ?? real;
   const talk = lesson.steps.flatMap((s) => (s.type === "dialogue" ? s.lines.map((x) => x.en) : []));
 
   it.each([
     ["the conversation (dialogues.py)", (dialogues as Record<string, { said: string }>)[slug], dialogueSound(slug), talk] as const,
-    ...(parts.hear ? [["the real people (clips.py)", (clips as Record<string, { said: string }>)[slug], clipSound(slug), parts.hear.lines.map((x) => x.en)] as const] : []),
+    ...(people ? [["the real people (clips.py)", (clips as Record<string, { said: string }>)[slug], clipSound(slug), people.lines.map((x) => x.en)] as const] : []),
   ])("%s", (_, kept, { sound, joins = [] }, lines) => {
     expect(kept.said).toBe(mark(lines));
     expect(sound!.bytes).toBe(size(sound!.src));

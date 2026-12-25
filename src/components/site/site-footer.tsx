@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/khoa-hoc", label: "Khóa học" },
   { href: "/ngu-phap", label: "Sổ tay ngữ pháp" },
   { href: "/bang-ipa", label: "Bảng IPA" },
+  { href: "/nghe", label: "Luyện nghe" },
   { href: "/thi", label: "Thi và kiểm tra" },
   { href: "/cua-toi", label: "Khóa học của tôi" },
   { href: CARRY_PATH, label: "Mang tiến độ sang máy khác" },

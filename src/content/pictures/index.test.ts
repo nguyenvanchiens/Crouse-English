@@ -5,7 +5,7 @@ import briefs from "./briefs.json";
 import cast from "./cast.json";
 import icons from "./icons.json";
 import { coursePieces } from "@/lib/lesson-pieces";
-import { packParts } from "@/lib/pack-parts";
+import { packParts, realAfter } from "@/lib/pack-parts";
 import { PARTS } from "@/lib/part-marks";
 import type { Face } from "@/lib/scene-faces";
 import { facesIn, homePictures, lessonIcon, partIcon, sceneIntro, sceneNote, scenePicture } from "./index";
@@ -17,14 +17,9 @@ const lessons = COURSES.filter((c) => c.status === "open").flatMap((c) => c.modu
 
 /** Conversations still without their drawing: every screen does without, until it is drawn. */
 const TO_DRAW = [
-  "lam-quen-bang-ipa", "nguyen-am-ngan-va-dai", "nguyen-am-doi", "phu-am-huu-thanh-vo-thanh", "nhung-am-nguoi-viet-hay-lan",
-  "am-cuoi", "duoi-s-va-ed", "trong-am-tu", "nhan-cau-noi-am-ngu-dieu", "noi-am-va-giam-am",
-  "tiec-nuoi-va-gia-dinh", "to-v-hay-v-ing", "thuyet-trinh", "mo-ta-so-lieu", "tu-noi-nang-cao",
-  "nhuong-bo-va-doi-lap", "rut-gon-menh-de", "dam-phan-va-thuyet-phuc", "mao-tu", "nho-va-sai-bao",
-  "cau-tao-tu-va-ket-hop-tu", "than-phien-va-xu-ly", "noi-tu-nhien", "tinh-luoc-va-thay-the", "tuong-lai-nang-cao",
-  "cau-tao-tu", "tu-de-nham-va-ngon-ngu-uoc-luong", "dao-ngu-de-nhan-manh", "cau-che-va-nhan-manh", "dieu-kien-nang-cao",
-  "bang-thai-cach", "lap-luan-va-phan-bien", "dong-tu-tuong-thuat", "bi-dong-nang-cao", "menh-de-quan-he-nang-cao",
-  "ngon-ngu-tinh-te", "van-phong-hoc-thuat", "trang-tu-binh-luan", "viet-luan-va-tom-tat",
+  "bang-thai-cach", "lap-luan-va-phan-bien", "dong-tu-tuong-thuat", "bi-dong-nang-cao",
+  "menh-de-quan-he-nang-cao", "ngon-ngu-tinh-te", "van-phong-hoc-thuat", "trang-tu-binh-luan",
+  "viet-luan-va-tom-tat",
 ];
 
 describe("the pictures of the lessons", () => {
@@ -84,7 +79,7 @@ const heard = COURSES.filter((c) => c.status === "open").flatMap((c) =>
   c.modules.flatMap((m) =>
     m.lessons.flatMap((l) => {
       const parts = packParts(c, l);
-      return parts ? [{ slug: l.slug, talk: parts.talk.scene, hear: parts.hear?.scene }] : [];
+      return parts ? [{ slug: l.slug, talk: parts.talk.scene, hear: (parts.hear ?? realAfter(c, l))?.scene }] : [];
     }),
   ),
 );
@@ -126,6 +121,7 @@ describe("who is where in a drawing", () => {
 describe("what a short session says before a conversation", () => {
   it("every lesson learned part by part has a few words for its conversation and for its real people, short enough to stand over a question", () => {
     expect(heard.length).toBeGreaterThan(20);
+    expect(heard.filter((x) => x.hear).length).toBeGreaterThan(100);
     for (const { slug, talk, hear } of heard) {
       const { [slug]: brief } = briefs as Record<string, { talk: string; hear?: string }>;
       expect(brief, slug).toBeDefined();

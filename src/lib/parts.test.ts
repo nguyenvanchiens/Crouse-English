@@ -242,6 +242,13 @@ describe("putting a part aside", () => {
     expect(next(s)).toEqual(["on-tap-chuong-1", null]);
   });
 
+  it("offers no part a lesson does not have: the full lesson, left before its end, leaves marks of real people in all levels", () => {
+    const [x, r] = [lesson("a", { parts: { ...named, hear: undefined, drill: "Bài tập" } }), review(1)];
+    const A2: Course = { ...C, modules: [{ id: "m1", title: "Một", lessons: [x, r] }, C.modules[2]] };
+    const s = partsOf(x).reduce((y, p) => did(y, x, p, HEARD[p]), applyLeaveMarks(emptyState(), A2.slug, x.slug, ["hear"]));
+    expect(studyStep([A2], s)).toMatchObject({ kind: "lesson", lesson: { slug: r.slug } });
+  });
+
   it("offers three of them in a chapter, no more", () => {
     let s = emptyState();
     for (const l of [a, b, moi]) for (const p of partsOf(l)) s = did(s, l, p);

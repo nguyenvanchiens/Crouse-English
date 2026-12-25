@@ -3,23 +3,11 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { LessonIcon } from "@/components/ui/lesson-icon";
+import { Pill } from "@/components/ui/pill";
 import { SearchField } from "@/components/ui/search-field";
 import { filterGrammar, type GrammarEntry } from "@/lib/grammar";
 import { handbookGroups, ownGroup } from "@/lib/handbook";
 import { useProgress } from "@/lib/progress";
-
-function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; children: string }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`inline-flex min-h-11 min-w-12 items-center justify-center rounded-full border-[2.5px] border-ink px-4 font-semibold transition-colors ${on ? "bg-ink text-card" : "bg-card hover:bg-sun-soft"}`}
-    >
-      {children}
-    </button>
-  );
-}
 
 function Card({ entry: e }: { entry: GrammarEntry }) {
   return (

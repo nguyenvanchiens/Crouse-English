@@ -341,6 +341,22 @@ describe("what a review loads", () => {
     expect(d.book.get("tu-cua-toi/gadget")!.vi).toBe("đồ công nghệ");
   });
 
+  it("the pieces to hear again of the courses with a part behind the learner, the latest level first however they came to them", async () => {
+    const part = (c: { slug: string; modules: { lessons: { slug: string }[] }[] }) => [lessonKey(c.slug, c.modules[0].lessons[0].slug), ["words", "talk"]];
+    const learned = (...cs: Parameters<typeof part>[0][]): ProgressState => ({ ...emptyState(), parts: Object.fromEntries(cs.map(part)) });
+    const ipa = courses.find((c) => c.slug === "phat-am-ipa")!;
+    const { pieces } = await sessionData(index, learned(A1, ipa, A2), TODAY);
+    expect(Object.keys(pieces)).toEqual([A2.slug, A1.slug, ipa.slug]);
+    expect(pieces[A2.slug].length).toBeGreaterThan(50);
+    expect(Object.keys((await sessionData(index, learned(A2, A1), TODAY)).pieces)).toEqual([A2.slug, A1.slug]);
+    // real people heard on their own page: no part of that lesson was done
+    const heard = { ...learned(A1), parts: { ...learned(A1).parts, [lessonKey(A2.slug, A2.modules[0].lessons[0].slug)]: ["heard:hear"] } };
+    asked = [];
+    expect(Object.keys((await sessionData(index, heard, TODAY)).pieces)).toEqual([A1.slug]);
+    warmReview(index, heard, TODAY);
+    expect(asked.filter((url) => url.includes(A2.slug))).toEqual([]);
+  });
+
   it("leaves out the words of a topic taken out again, their cards kept for the day it is added back", async () => {
     const topic = A1.wordBank![0];
     const keys = topic.words.map((w) => vocabKey(A1.slug, w.word));

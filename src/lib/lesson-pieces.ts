@@ -1,7 +1,7 @@
 import type { Course } from "@/content/types";
 import { flattenLessons } from "./course-utils";
 import type { Piece } from "./listen-again";
-import { packParts } from "./pack-parts";
+import { packParts, realAfter } from "./pack-parts";
 import type { Scene, SceneAsk } from "./practice";
 
 /*
@@ -26,8 +26,9 @@ export function coursePieces(course: Course): Piece[] {
   return flattenLessons(course).flatMap(({ lesson }) => {
     const parts = packParts(course, lesson);
     if (!parts) return [];
+    const heard = { talk: parts.talk, hear: parts.hear ?? realAfter(course, lesson) };
     return (["talk", "hear"] as const).flatMap((of) => {
-      const { scene, asks = [] } = parts[of] ?? {};
+      const { scene, asks = [] } = heard[of] ?? {};
       return scene ? asks.map((ask): Piece => ({ lesson: lesson.slug, title: lesson.title, of, scene: cutScene(scene, ask), exercise: ask.exercise })) : [];
     });
   });

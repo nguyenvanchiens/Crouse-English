@@ -51,7 +51,8 @@ export function owedPart(state: ProgressState, course: Course, lessons: readonly
   const offered = lessons.flatMap((l) => marksOf(state, course, l)).filter((m) => m.startsWith("again:")).length;
   if (offered >= OWED_A_CHAPTER) return null;
   for (const lesson of lessons) {
-    const [part] = led(state, course, lesson) ? lacking(marksOf(state, course, lesson)) : [];
+    // the full lesson leaves the marks of real people in every level, a part of their own they have in some
+    const part = led(state, course, lesson) && lacking(marksOf(state, course, lesson)).find((p) => partsOf(lesson).includes(p));
     if (part) return { lesson, part };
   }
   return null;

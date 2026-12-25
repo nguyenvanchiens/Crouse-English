@@ -60,6 +60,8 @@ export interface SessionContext extends BuildContext {
   sessions: number;
   /** the words of a lesson learned part by part: its first session */
   words?: boolean;
+  /** the first of them there is time for is heard and asked at the end of a chapter's practice (see listen-again.ts) */
+  pieces?: readonly Piece[];
 }
 
 /**
@@ -245,7 +247,28 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   exercises.push(...fit(pool.slice(2), most - 2));
   const [e1, e2, ...rest] = exercises.map((x): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...(pack.british ? { gb: true } : {}) }));
 
-  return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said, ...about].filter((x) => x !== undefined);
+  const all = (more: Item[]) => [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...more, ...said, ...about].filter((x) => x !== undefined);
+  // two exercises of a chapter's practice give way to a piece where there is no time for all of them
+  for (const piece of (pack.review && ctx.pieces) || []) {
+    for (let less = 0; less <= 2; less++) {
+      const items = closedBy([piece], all(rest.slice(0, Math.max(0, rest.length - less))), ctx, k.id);
+      if (items.at(-1)?.kind === "scene") return items;
+    }
+  }
+  return all(rest);
+}
+
+/** Real people may take a session so many seconds over its time: a full review leaves none, and from A2 on they are heard at its end. */
+const REAL_OVER = 30;
+
+/** A session with a piece to hear at its end: the first of them there is time for. */
+function closedBy(pieces: readonly Piece[], items: Item[], { rng, tts }: Pick<BuildContext, "rng" | "tts">, id: (k: string) => string): Item[] {
+  const left = SESSION_SECONDS - sessionSeconds(items);
+  for (const { scene, exercise, title } of pieces) {
+    const heard = { kind: "scene" as const, scene, from: 0, to: scene.lines.length, exercise, lesson: title, ...(scene.sound || tts ? {} : { read: true }) };
+    if (secondsOf({ id: "", ...heard }) <= left + (scene.real ? REAL_OVER : 0)) return [...items, { id: id("scene"), ...heard, exercise: turned(exercise, rng) }];
+  }
+  return items;
 }
 
 /** A lesson as its first session asks it: without what it keeps for later, as an exercise or as a sentence to build. */
@@ -326,9 +349,9 @@ function spread<T>(main: readonly T[], extras: readonly T[]): T[] {
  * A review of everything learned: the words due from every course, the weakest first, and the exercises done wrong.
  * With places left it asks words of full lessons for the first time and teaches some the learner added, then goes over
  * those coming up (right before its day, a word stays where it is). Empty for a learner who has met nothing, and when
- * all that waits did not load. `piece`: heard and asked at its end, while there is time for it.
+ * all that waits did not load. `pieces`: the first of them there is time for is heard and asked at its end.
  */
-export function buildReview({ piece, ...ctx }: BuildContext & { piece?: Piece | null }): Item[] {
+export function buildReview({ pieces = [], ...ctx }: BuildContext & { pieces?: readonly Piece[] }): Item[] {
   const book = ctx.book ?? wordBook([]);
   const k = kit(ctx, book);
   const { taught = [], missing = false } = ctx;
@@ -377,10 +400,7 @@ export function buildReview({ piece, ...ctx }: BuildContext & { piece?: Piece | 
 
   const extras = spread([...cards, ...matched.map((b) => [b])], mistakes.map((m) => [m]));
   const items = [...opening, ...spread(main, extras).flat(), ...again(false)];
-  if (!piece || items.length === 0) return items;
-  const { scene, exercise, title } = piece;
-  const heard: Item = { id: k.id("scene"), kind: "scene", scene, from: 0, to: scene.lines.length, exercise: turned(exercise, ctx.rng), lesson: title, ...(scene.sound || ctx.tts ? {} : { read: true }) };
-  return sessionSeconds(items) + secondsOf(heard) > SESSION_SECONDS ? items : [...items, heard];
+  return items.length > 0 ? closedBy(pieces, items, ctx, k.id) : items;
 }
 
 /** `n` more questions on a few words, no word asked the same way twice. */
