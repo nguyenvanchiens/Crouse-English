@@ -147,14 +147,24 @@ describe("the very first session of all: the first lesson's", async () => {
     expect(sessions(100, { seen: ["a1-1-d3"] }).flat().filter(own).length).toBe(0);
   });
 
-  it("leaves them out where old words wait, whose places they would come on top of: five minutes stay five minutes", () => {
-    const old = { word: { w: "bread", ipa: "", vi: "bánh mì" }, key: "phat-am-ipa/bread" };
-    const book = wordBook([{ course: pack.course, lists: [pack.words] }, { course: "phat-am-ipa", lists: [[old.word]] }]);
-    const due = sessions(100, { book, srs: { [old.key]: { box: 1, due: TODAY } } });
-    const never = sessions(100, { book, taught: [old] });
-    for (const items of [...due, ...never]) {
-      expect(items.some((x) => "key" in x && x.key === old.key)).toBe(true);
-      expect(items.some(own)).toBe(false);
+  it("asks for them as well where old words wait, in place of what else it says and builds: five minutes stay five minutes", () => {
+    const old = "bread: bánh mì, ship: con tàu, green: xanh lá, dog: con chó, seven: bảy, milk: sữa, chair: cái ghế, sun: mặt trời, fish: con cá, king: nhà vua, road: con đường, bird: con chim".split(", ").map((x) => {
+      const [w, vi] = x.split(": ");
+      return { word: { w, ipa: "", vi }, key: `phat-am-ipa/${w}` };
+    });
+    const book = wordBook([{ course: pack.course, lists: [pack.words] }, { course: "phat-am-ipa", lists: [old.map((x) => x.word)] }]);
+    for (const n of [1, 3, 5, 7, 12]) {
+      const some = old.slice(0, n);
+      const due = sessions(80, { book, srs: Object.fromEntries(some.map((x) => [x.key, { box: 1, due: TODAY }])) });
+      const never = sessions(80, { book, taught: some });
+      for (const items of [...due, ...never]) {
+        const words = items.flatMap((x) => (x.kind === "pairs" ? x.pairs.map((p) => p.key) : "key" in x ? [x.key] : []));
+        expect(words.some((k) => k.startsWith("phat-am-ipa/"))).toBe(true);
+        expect(items.slice(-3).filter(own).length, `${n} words`).toBe(3);
+        expect(items.length).toBeLessThanOrEqual(19);
+        expect(items.filter((x) => x.kind === "exercise").length).toBeGreaterThanOrEqual(2);
+        expect(Math.round(sessionSeconds(items) / 60), `${n} words`).toBe(5);
+      }
     }
   });
 
@@ -162,6 +172,8 @@ describe("the very first session of all: the first lesson's", async () => {
     const seconds = sessions(1000, { tts: true, stt: true }).map(sessionSeconds);
     expect(Math.min(...seconds)).toBeGreaterThanOrEqual(298);
     expect(Math.max(...seconds)).toBeLessThanOrEqual(312);
+    // on a device that cannot listen there is one sentence less to say
+    for (const items of all) expect(Math.round(sessionSeconds(items) / 60)).toBe(5);
   });
 });
 

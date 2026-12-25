@@ -21,7 +21,7 @@ import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-b
 
 /** Pairs on a board. */
 export const BOARD = 5;
-/** The most questions a lesson's session asks, and the most screens it has with its cards to read; a newcomer's own sentences (firstOwn) come on top. */
+/** The most questions a lesson's session asks, and the most screens it has with its cards to read; one more where it ends with the learner's own sentences (firstOwn). */
 export const MAX_QUESTIONS = 14;
 export const MAX_SCREENS = 18;
 /** A lesson's session asks this many words one by one, new and old together. */
@@ -186,8 +186,6 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const places = pack.review ? alone + BOARD : alone + (BOARD - fresh.length) + BOARD + 1;
   const queue = due.slice(0, places);
   queue.push(...taught.slice(0, Math.min(TAUGHT_AT_ONCE, places - queue.length)).map((x) => first(x, !mine.has(x.key))));
-  // nothing of the lesson met before, and no old words that fill the five minutes
-  const roomForOwn = ctx.seen.length === 0 && queue.length === 0;
   // the weakest opens, the next go on the boards, the strongest are asked alone
   queue.sort(byBox);
   const singles = queue.splice(0, 1);
@@ -227,8 +225,12 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const sentence = buildItem(lesson, [...fresh, ...singles], rng, k.id);
   const speak: Item[] = ctx.stt && pack.speak.length > 0 ? [{ id: k.id("speak"), kind: "speak", sentence: pack.speak[Math.floor(rng() * pack.speak.length)] }] : [];
 
+  // where old words wait too, they take the places of the third exercise, the sentence to say, then the one to build
+  const about = isFirst && ctx.seen.length === 0 ? firstOwn(pack, k.id) : [];
+
   const asked = [...words, ...boards.flat(), ...spell];
-  let room = Math.min(MAX_QUESTIONS - asked.filter(isScored).length, MAX_SCREENS - asked.length - tip.length);
+  const screens = about.length > 0 ? MAX_SCREENS + 1 - about.length : MAX_SCREENS;
+  let room = Math.min(MAX_QUESTIONS - asked.filter(isScored).length, screens - asked.length - tip.length);
   const fit = <T,>(xs: T[], max = xs.length): T[] => {
     const some = xs.slice(0, Math.max(0, Math.min(max, room)));
     room -= some.length;
@@ -240,8 +242,6 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const said = fit(speak);
   exercises.push(...fit(pool.slice(2), EXERCISES[pack.review ? "review" : isFirst ? "first" : "later"] - 2));
   const [e1, e2, ...rest] = exercises.map((x): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...(pack.british ? { gb: true } : {}) }));
-
-  const about = isFirst && roomForOwn ? firstOwn(pack, k.id) : [];
 
   return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said, ...about].filter((x) => x !== undefined);
 }
