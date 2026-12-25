@@ -12,13 +12,17 @@ export function ListenChoose({
   item,
   locked,
   onAnswer,
+  hear,
 }: {
   item: ListenChooseExercise;
   locked: boolean;
   onAnswer: (correct: boolean) => void;
+  /** plays its recording; null when nothing can say it. Left out, the device's voice reads it */
+  hear?: ((slow: boolean) => void) | null;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const { tts } = useSpeechSupport();
+  const say = hear !== undefined ? hear : tts ? (slow: boolean) => speak(item.audioText, slow ? { rate: 0.5 } : {}) : null;
   return (
     <form
       onSubmit={(e) => {
@@ -29,18 +33,18 @@ export function ListenChoose({
       <h3 className="font-display text-2xl font-bold">{item.question ? "Nghe rồi trả lời câu hỏi" : "Nghe và chọn đáp án đúng"}</h3>
       {item.question && <p className="mt-3 font-display text-xl font-bold">{item.question}</p>}
       <div className="mb-5 mt-4 flex flex-wrap gap-3">
-        <button type="button" className="btn btn-primary" onClick={() => speak(item.audioText)} disabled={!tts}>
+        <button type="button" className={`btn btn-primary ${hear !== undefined ? "px-4" : ""}`} onClick={() => say?.(false)} disabled={!say}>
           <Volume2 className="size-5" aria-hidden />
           Nghe
         </button>
-        <button type="button" className="btn btn-ghost" onClick={() => speak(item.audioText, { rate: 0.5 })} disabled={!tts}>
+        <button type="button" className={`btn btn-ghost ${hear !== undefined ? "px-4" : ""}`} onClick={() => say?.(true)} disabled={!say}>
           <Snail className="size-5" aria-hidden />
           Nghe chậm
         </button>
       </div>
-      {(!tts || locked) && (
+      {(!say || locked) && (
         <p className="mb-5 rounded-2xl bg-sky px-4 py-3">
-          {tts ? "Câu vừa nghe: " : "Trình duyệt không đọc to được. Câu gốc: "}
+          {say ? "Câu vừa nghe: " : "Trình duyệt không đọc to được. Câu gốc: "}
           <strong>{item.audioText}</strong>
         </p>
       )}

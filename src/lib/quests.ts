@@ -36,7 +36,7 @@ export function questsFor(day: string, daily: DailyStats, minutes: number, goal:
   const d = daily.day === day ? daily : emptyDaily(day);
   const q = POOL[dayHash(day) % POOL.length];
   return [
-    { id: "session", title: "Xong 1 lượt luyện hoặc ôn 3 phút", target: 1, progress: Math.min(1, d.sessions), reward: POINTS.quest },
+    { id: "session", title: "Xong 1 lượt luyện hoặc ôn", target: 1, progress: Math.min(1, d.sessions), reward: POINTS.quest },
     { id: "goal", title: `Học đủ ${goal} phút`, target: goal, progress: Math.min(goal, Math.floor(minutes)), reward: POINTS.quest },
     { id: q.id, title: q.title(q.target), target: q.target, progress: Math.min(q.target, q.of(d)), reward: POINTS.quest },
   ];

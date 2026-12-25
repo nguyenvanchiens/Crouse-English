@@ -13,6 +13,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { REVIEW_HREF } from "@/lib/learn-path";
 import { buildReviewPlan, type ReviewWord } from "@/lib/review-queue";
 import { stopSpeaking } from "@/lib/speech";
+import { REVIEW_NOW } from "@/lib/step-text";
 import { useStudyTimer } from "@/lib/use-study-timer";
 
 export type { ReviewWord };
@@ -58,7 +59,7 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
         </p>
         {waits ? (
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={REVIEW_HREF} className="btn btn-primary">Ôn ngay · 3 phút</Link>
+            <Link href={REVIEW_HREF} className="btn btn-primary">{REVIEW_NOW}</Link>
             {queue.length > 0 && (
               <button
                 type="button"

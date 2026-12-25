@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { LessonPart } from "@/content/types";
 import { getCourses } from "./content";
 import { coursePath, isCovered, studyStep } from "./learn-path";
 import {
@@ -169,6 +170,19 @@ describe("a quick-practice session", () => {
 });
 
 describe("checking answers", () => {
+  it("takes a request with its please at either end", () => {
+    const built = (en: string, words: string) => grade({ id: "b", kind: "build", sentence: { en, vi: "" }, tiles: [] }, { kind: "tiles", words: words.split(" ") }).ok;
+    expect(built("Please close the door.", "please close the door")).toBe(true);
+    expect(built("Please close the door.", "close the door please")).toBe(true);
+    expect(built("Can I have some water, please?", "please can I have some water")).toBe(true);
+    expect(built("Open your mouth, please.", "please open your mouth")).toBe(true);
+    // not where nothing is asked to be done
+    expect(built("A cup of coffee, please.", "a cup of coffee please")).toBe(true);
+    expect(built("A cup of coffee, please.", "please a cup of coffee")).toBe(false);
+    expect(built("Where is the toilet, please?", "please where is the toilet")).toBe(false);
+    expect(built("Please close the door.", "close please the door")).toBe(false);
+  });
+
   const items = buildSession(PACK, ctx());
   const pick = <K extends Item["kind"]>(k: K) => items.find((x) => x.kind === k) as Extract<Item, { kind: K }>;
 
@@ -388,20 +402,36 @@ describe("the real lessons' packs", async () => {
 
 describe("the path of lessons", async () => {
   const courses = (await getCourses()).filter((c) => c.status === "open");
-  const a1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
+  const [a1, a2] = ["a1", "a2"].map((l) => courses.find((c) => c.slug === `tieng-anh-${l}`)!);
   const first = a1.modules[0].lessons[0];
-  const finish = (s: ProgressState, lesson: string) =>
-    applyFinishSession(s, { course: a1.slug, lesson, accuracy: 90, correct: 9, bestCombo: 4, words: [], xp: 10 }, at("2026-12-23"));
+  const finish = (s: ProgressState, lesson: string, course = a1, part?: LessonPart) =>
+    applyFinishSession(s, { course: course.slug, lesson, accuracy: 90, correct: 9, bestCombo: 4, words: [], xp: 10, ...(part ? { part, marks: [] } : {}) }, at("2026-12-23"));
 
   it("moves on after two sessions, or a lesson finished in full", () => {
-    let s = finish(emptyState(), first.slug);
-    expect(isCovered(s, a1, first)).toBe(false);
-    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: first.slug } });
-    s = finish(s, first.slug);
-    expect(isCovered(s, a1, first)).toBe(true);
-    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: a1.modules[0].lessons[1].slug } });
-    const full: ProgressState = { ...emptyState(), lessons: { [`${a1.slug}/${first.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
-    expect(isCovered(full, a1, first)).toBe(true);
+    const [one, two] = a2.modules[0].lessons;
+    let s = finish(emptyState(), one.slug, a2);
+    expect(isCovered(s, a2, one)).toBe(false);
+    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: one.slug } });
+    s = finish(s, one.slug, a2);
+    expect(isCovered(s, a2, one)).toBe(true);
+    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: two.slug } });
+    const full: ProgressState = { ...emptyState(), lessons: { [`${a2.slug}/${one.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
+    expect(isCovered(full, a2, one)).toBe(true);
+  });
+
+  it("goes through every part of a lesson that has them, though it is behind the learner after two", () => {
+    let s = emptyState();
+    const order: string[] = [];
+    for (let n = 0; n < 5; n++) {
+      const step = studyStep(courses, s)!;
+      expect(step).toMatchObject({ kind: "lesson", lesson: { slug: first.slug } });
+      const part = (step.kind === "lesson" && step.part) as LessonPart;
+      order.push(part);
+      s = finish(s, first.slug, a1, part);
+      expect(isCovered(s, a1, first)).toBe(n >= 1);
+    }
+    expect(order).toEqual(["words", "talk", "hear", "read", "own"]);
+    expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: a1.modules[0].lessons[1].slug }, part: "words" });
   });
 
   it("draws the course as chapters, today's lesson marked", () => {

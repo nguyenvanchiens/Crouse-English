@@ -1,9 +1,10 @@
 import { writeFileSync } from "node:fs";
-import type { Course, Lesson } from "@/content/types";
+import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
 import { lessonsOf, nextStep, REVIEW_HREF, stepHref } from "@/lib/learn-path";
-import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, emptyState, exerciseKey, lessonKey, parseState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
-import { reviewText, stepText } from "@/lib/step-text";
+import { MARKS_OF, PARTS } from "@/lib/part-marks";
+import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, applyPutAside, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
+import { REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
 
 /*
  * Learners at different points of the course, as their browser has them saved today, and what the home page must
@@ -26,9 +27,14 @@ const exercisesOf = (c: Course, ls: Lesson[]) => ls.flatMap((l) => l.steps.flatM
 const cards = (keys: string[], due: (i: number) => number, box: (i: number) => number): Record<string, SrsCard> =>
   Object.fromEntries(keys.map((k, i) => [k, { box: box(i), due: addDays(TODAY, due(i)) }]));
 
-/** Lessons practised until they were behind the learner, one a day, the last of them `days` days ago. */
-const behind = (s: ProgressState, c: Course, ls: Lesson[], days = 4): ProgressState => ({
+/** Parts of a lesson gone through as they are meant to be. */
+const through = (s: ProgressState, c: Course, l: Lesson, parts: readonly LessonPart[] = PARTS): ProgressState => ({
   ...s,
+  parts: { ...s.parts, [lessonKey(c.slug, l.slug)]: parts.flatMap((p) => [p, ...MARKS_OF[p]]) },
+});
+/** Lessons practised until they were behind the learner, one a day, the last of them `days` days ago: with all their parts, where they have some. */
+const behind = (s: ProgressState, c: Course, ls: Lesson[], days = 4): ProgressState => ({
+  ...ls.filter((l) => l.parts).reduce((x, l) => through(x, c, l), s),
   enrolled: [...new Set([...s.enrolled, c.slug])],
   practiced: { ...s.practiced, ...Object.fromEntries(ls.map((l, i) => [lessonKey(c.slug, l.slug), { n: 3, best: 90, at: back(days + ls.length - 1 - i).toISOString(), covered: true }])) },
 });
@@ -44,9 +50,20 @@ const inFull = (s: ProgressState, c: Course, ls: Lesson[], days: number): Progre
 /** Four days in a row, until yesterday. */
 const steady = (s: ProgressState): ProgressState => ({ ...s, streak: { current: 4, lastDay: addDays(TODAY, -1) }, bestStreak: 6, points: { ...s.points, earned: 240 } });
 
+/** Some parts of a lesson done, the last yesterday. */
+const partly = (s: ProgressState, c: Course, l: Lesson, parts: readonly LessonPart[]): ProgressState => {
+  const x = through(s, c, l, parts);
+  return { ...x, practiced: { ...x.practiced, [lessonKey(c.slug, l.slug)]: { n: parts.length, best: 90, at: back(1).toISOString(), covered: parts.length > 1 } } };
+};
+
 const a1 = studied(A1);
+/** the lessons of its first chapter, then their review */
+const chapter = a1.findIndex((l) => l.review);
 const wholeA1 = resting(behind(emptyState(), A1, a1), A1, a1);
 const passed = steady(tested(wholeA1, A1, 85, 1));
+
+/** Saved by the site as it was before lessons had parts: nothing of them is kept. */
+const BEFORE_PARTS = "from before lessons had parts";
 
 const learners: Record<string, ProgressState | null> = {
   newcomer: null,
@@ -63,7 +80,12 @@ const learners: Record<string, ProgressState | null> = {
     return { ...rest, practiced: Object.fromEntries(Object.entries(rest.practiced).map(([k, { best, at }]) => [k, { n: 2, best, at }])) } as unknown as ProgressState;
   })(),
   "a lesson begun": steady(onceMore({ ...behind(emptyState(), A1, a1.slice(0, 2)), srs: cards(wordsOf(A1, a1.slice(0, 3)).slice(0, 19), (i) => (i < 7 ? 0 : 1 + (i % 9)), (i) => i % 4) }, A1, a1[2])),
-  "a chapter's review begun": steady(onceMore(resting(behind(emptyState(), A1, a1.slice(0, 5)), A1, a1.slice(0, 5)), A1, a1[5])),
+  "first part done": steady(partly(resting(emptyState(), A1, a1.slice(0, 1)), A1, a1[0], ["words"])),
+  "a part next": steady(partly(resting(behind(emptyState(), A1, a1.slice(0, chapter + 1)), A1, a1.slice(0, chapter + 2)), A1, a1[chapter + 1], ["words", "talk"])),
+  "own words next": steady(partly(resting(behind(emptyState(), A1, a1.slice(0, chapter + 1)), A1, a1.slice(0, chapter + 2)), A1, a1[chapter + 1], ["words", "talk", "hear", "read"])),
+  "a part left over": steady(applyPutAside(partly(resting(behind(emptyState(), A1, a1.slice(0, chapter)), A1, a1.slice(0, chapter)), A1, a1[2], ["words", "talk", "hear", "read"]), A1.slug, a1[2].slug, "own")),
+  "a chapter's review begun": steady(onceMore(resting(behind(emptyState(), A1, a1.slice(0, chapter)), A1, a1.slice(0, chapter)), A1, a1[chapter])),
+  [BEFORE_PARTS]: steady(resting(behind(emptyState(), A1, a1.slice(0, 5)), A1, a1.slice(0, 5))),
   "only mistakes due": steady({ ...resting(behind(emptyState(), A1, a1.slice(0, 3)), A1, a1.slice(0, 3)), mistakes: cards(exercisesOf(A1, a1.slice(0, 3)).slice(4, 7), () => 0, (i) => i % 2) }),
   "full lessons only": {
     ...a1.slice(0, 4).reduce(
@@ -86,17 +108,18 @@ const learners: Record<string, ProgressState | null> = {
 };
 
 /** What the home page's main card says and where its button leads; null for who has not begun. */
-function cardOf(saved: string | null) {
-  const state = parseState(saved);
+function cardOf(saved: string | null, parts: string | null) {
+  const state = parseState(saved, null, parts);
   if (Object.keys(state.practiced).length + Object.keys(state.lessons).length === 0) return null;
   const next = nextStep(courses.map(summarizeCourse), state, TODAY)!;
-  if (next.reviewFirst) return { title: reviewText(next.review).title, button: "Ôn ngay · 3 phút", href: REVIEW_HREF };
+  if (next.reviewFirst) return { title: reviewText(next.review).title, button: REVIEW_NOW, href: REVIEW_HREF };
   const { title, action } = stepText(next.study);
   return { title, button: action, href: stepHref(next.study) };
 }
 
 const given = Object.entries(learners).map(([name, state]) => {
-  const saved = state && JSON.stringify(state);
-  return [name, { saved, card: cardOf(saved) }];
+  const saved = state && JSON.stringify(savedState(state));
+  const parts = state && name !== BEFORE_PARTS ? JSON.stringify(partsCopy(state)) : null;
+  return [name, { saved, parts, card: cardOf(saved, parts) }];
 });
 writeFileSync(process.argv[2], JSON.stringify(Object.fromEntries(given)));

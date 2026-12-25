@@ -19,6 +19,23 @@ export function flattenLessons(course: Course): LessonRef[] {
   return course.modules.flatMap((m) => m.lessons.map((lesson) => ({ module: m, lesson })));
 }
 
+/**
+ * Whether a lesson was added to its course (Lesson.late) when the learner was past its place: `before`, the lessons
+ * behind them at that time, has the one after it, or the course's test.
+ */
+export function addedAfter(course: Course, lesson: Lesson, before: readonly string[]): boolean {
+  if (!lesson.late || before.length === 0) return false;
+  const all = flattenLessons(course).map((x) => x.lesson);
+  const next = all.slice(all.findIndex((l) => l.slug === lesson.slug) + 1).find((l) => !l.late);
+  return [next, all.find((l) => l.final)].some((l) => l !== undefined && before.includes(`${course.slug}/${l.slug}`));
+}
+
+/** A course's lessons, without those added once the learner was past them: what is asked of this learner. */
+export const askedLessons = (course: Course, before: readonly string[]): Lesson[] =>
+  flattenLessons(course)
+    .map((x) => x.lesson)
+    .filter((l) => !addedAfter(course, l, before));
+
 /** Lessons and chapter reviews, all but the test: what a learner's progress is counted over. */
 export const lessonTotal = (course: Course): number => flattenLessons(course).filter(({ lesson }) => !lesson.final).length;
 
@@ -53,3 +70,6 @@ export const formatHours = (h: number) => h.toLocaleString("vi-VN", { maximumFra
 export function suggestCourseSlug(level: Level): string {
   return `tieng-anh-${level.toLowerCase()}`;
 }
+
+/** The A1 course alone has pictures of its words (see content/word-pics). */
+export const hasPics = (course: Course): boolean => course.goal === "lo-trinh" && course.level === "A1";

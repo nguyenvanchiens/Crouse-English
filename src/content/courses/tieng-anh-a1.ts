@@ -11,9 +11,16 @@ import nDangLamGi from "../lessons/a1/dang-lam-gi";
 import nCuoiTuanVuaRoi from "../lessons/a1/cuoi-tuan-vua-roi";
 import nGiaDinhCuaToi from "../lessons/a1/gia-dinh-cua-toi";
 import nNoiYVaLyDo from "../lessons/a1/noi-y-va-ly-do";
+import nDanhVanTenVaDienMauDon from "../lessons/a1/danh-van-ten-va-dien-mau-don";
+import nMoiRuVaDapLoi from "../lessons/a1/moi-ru-va-dap-loi";
+import nNhoGiupVaKhiKhongKhoe from "../lessons/a1/nho-giup-va-khi-khong-khoe";
+import nMuaVeVaDiLai from "../lessons/a1/mua-ve-va-di-lai";
 import { FINAL_EXTRA_TIENG_ANH_A1 } from "../banks/final-tieng-anh-a1";
 import { chapter, finalBank } from "../review";
-import type { Course } from "../types";
+import type { Course, Lesson } from "../types";
+
+/** Added in December 2026, when people were already learning this course: who is past its place is not sent back for it. */
+const late = (l: Lesson): Lesson => ({ ...l, late: true });
 
 const chaoHoi = lesson({
   slug: "chao-hoi-va-gioi-thieu",
@@ -106,10 +113,10 @@ const chaoHoi = lesson({
   dialogueQuestions: [
     listenQ("a1-1-d1", "Hương đến từ đâu?", "Are you from Hanoi? No, I'm not. I'm from Hue.", ["Hà Nội", "Huế", "London"], 1, "Hương nói No, I'm not. I'm from Hue: cô ấy không phải người Hà Nội mà đến từ Huế."),
     mc("a1-1-d2", "Câu nào đúng về Hương và Nam?", ["Cả hai đều là học viên mới của câu lạc bộ", "Hương là học viên mới, còn Nam là y tá", "Hương là y tá, còn Nam là học viên mới"], 1, "Hương trả lời Yes, I am khi thầy hỏi có phải học viên mới không; về Nam, cô nói No, he isn't. He's a nurse."),
-    listenQ("a1-1-d3", "Thầy Tom đến từ đâu?", "I'm from London. Sorry, how do you spell your name?", ["London", "Huế", "Hà Nội"], 0, "Thầy Tom nói I'm from London."),
+    listenQ("a1-1-d3", "Thầy Tom đến từ đâu?", "I'm from London. Sorry, how do you spell your name?", ["London", "New York", "Sydney"], 0, "Thầy Tom nói I'm from London."),
   ],
   reading: reading({
-    title: "Thành viên mới của câu lạc bộ",
+    title: "Thu, Kenji và Linh",
     text: `New members this week
 
 Hello, everyone! My name is Thu. I'm from Hai Phong, but I'm a student in Hanoi now. I'm not a teacher. I'm a new member of the English club.
@@ -137,8 +144,8 @@ Are you a new member too? Welcome to the club!`,
   }),
   dialogue: dialogue(
     "Buổi đầu ở câu lạc bộ tiếng Anh",
-    "Hương đến câu lạc bộ tiếng Anh lần đầu, đi cùng bạn là Nam. Thầy Tom, giáo viên người Anh, ra chào và hỏi tên, quê của Hương.",
-    { A: "Thầy Tom, giáo viên", B: "Hương, học viên mới" },
+    "Ở câu lạc bộ tiếng Anh, thầy giáo ra đón Hương và một người bạn của cô. Thầy hỏi chuyện để làm quen với hai người.",
+    { A: "Thầy Tom, giáo viên", B: "Hương" },
     A("Hello! Are you a new student?", "Xin chào! Bạn là học viên mới à?"),
     B("Yes, I am. My name is Huong.", "Vâng, đúng vậy. Tên em là Hương."),
     A("Nice to meet you, Huong. I'm Tom. I'm your teacher.", "Rất vui được gặp bạn, Hương. Tôi là Tom. Tôi là giáo viên của bạn."),
@@ -252,12 +259,12 @@ const giaDinh = lesson({
     "This is my bag. This is a phone, and that is an umbrella. These are my pens, and this is my notebook. Those are my keys. They aren't new.",
   ),
   dialogueQuestions: [
-    listenQ("a1-2-d1", "Những cái hộp kia là của ai?", "And those boxes? Are those my boxes too? No, they aren't. They're for the office.", ["Của Tom", "Của cả văn phòng, dùng chung", "Của Linh"], 1, "Linh nói No, they aren't. They're for the office: không phải của Tom, mà là đồ dùng chung của văn phòng."),
-    mc("a1-2-d2", "Vì sao Tom nói Sorry?", ["Vì anh ấy tưởng cái túi của Linh là của mình", "Vì anh ấy làm hỏng cái ô của văn phòng", "Vì anh ấy không thích bàn làm việc mới"], 0, "Tom hỏi Is that my bag? và Linh trả lời That's my bag!, nên Tom xin lỗi vì nhầm túi."),
-    mc("a1-2-d3", "Trên bàn mới, đồ nào là của Tom?", ["Những cái hộp và cái ô", "Điện thoại, bút và vở", "Cái túi và điện thoại"], 1, "Linh nói điện thoại là của Tom (Yes, it is) và these are your pens and notebooks. Hộp và ô là đồ của văn phòng, túi là của Linh."),
+    listenQ("a1-2-d1", "Những cái hộp kia là của ai?", "And those boxes? Are those my boxes too? No, they aren't. They're for the office.", ["Của Tom", "Của văn phòng", "Của Linh"], 1, "Linh nói No, they aren't. They're for the office: không phải của Tom, mà là đồ dùng chung của văn phòng."),
+    mc("a1-2-d2", "Vì sao Tom nói Sorry?", ["Vì nhận nhầm cái ô của Linh", "Vì nhận nhầm cái hộp của Linh", "Vì nhận nhầm cái túi của Linh"], 2, "Tom hỏi Is that my bag?, Linh trả lời No, it isn't. That's my bag!: cái túi là của Linh, nên Tom xin lỗi vì nhận nhầm."),
+    mc("a1-2-d3", "Trên bàn mới, đồ nào là của Tom?", ["Điện thoại, bút và vở", "Điện thoại, máy tính và bút", "Máy tính, bút và vở"], 0, "Tom hỏi Is that my phone?, Linh đáp Yes, it is, rồi nói these are your pens and notebooks: điện thoại, bút và vở đều là của Tom."),
   ],
   reading: reading({
-    title: "Thông báo đồ thất lạc",
+    title: "Tờ giấy ở cửa lớp học",
     text: `Lost and found
 
 Is this your umbrella? Are these your notebooks? Every week, students forget things in our classrooms.
@@ -266,12 +273,13 @@ Here is our list for this week: two phones, three umbrellas, an old bag, a small
 
 The phones and the watches aren't in the classroom. They're in the office in Room 2. The umbrellas and the bag are near the door of Room 5.
 
-Please come to Room 2 and ask for Ms Hoa. She is there from Monday to Friday, from eight o'clock to five o'clock. And please, don't forget your things again!`,
+Please come to Room 2 and ask for Hoa. She is there from Monday to Friday, from eight o'clock to five o'clock. And please, don't forget your things again!`,
     glossary: [
       ["lost and found", "đồ thất lạc"],
       ["forget", "quên"],
       ["things", "đồ đạc"],
       ["list", "danh sách"],
+      ["watches", "đồng hồ đeo tay (từ hai chiếc)"],
       ["office", "văn phòng"],
       ["near the door", "gần cửa ra vào"],
       ["ask for", "hỏi gặp (ai)"],
@@ -281,7 +289,7 @@ Please come to Room 2 and ask for Ms Hoa. She is there from Monday to Friday, fr
       mc("a1-2-r2", "Có bao nhiêu chiếc ô bị bỏ quên?", ["Hai", "Ba", "Năm"], 1, "Three umbrellas: ba chiếc ô. Hai là số điện thoại và số đồng hồ, năm là số quyển vở."),
       fill("a1-2-r3", "Hoàn thành câu theo bài đọc: There are five ___ on the list.", ["notebooks"], "Five notebooks: năm quyển vở. Có từ hai trở lên nên notebook thêm -s."),
       mc("a1-2-r4", "Điện thoại và đồng hồ ở đâu?", ["Trong lớp học", "Gần cửa phòng số 5", "Ở văn phòng, phòng số 2"], 2, "The phones and the watches aren't in the classroom. They're in the office in Room 2."),
-      mc("a1-2-r5", "Muốn lấy lại đồ, học viên cần làm gì?", ["Đến phòng số 2 và hỏi gặp cô Hoa", "Gọi điện cho cô Hoa vào thứ Bảy", "Viết tên mình vào danh sách"], 0, "Please come to Room 2 and ask for Ms Hoa."),
+      mc("a1-2-r5", "Muốn lấy lại đồ, học viên cần làm gì?", ["Đến phòng số 2 và hỏi gặp chị Hoa", "Gọi điện cho chị Hoa vào thứ Bảy", "Viết tên mình vào danh sách"], 0, "Please come to Room 2 and ask for Hoa."),
     ],
   }),
   dialogue: dialogue(
@@ -406,10 +414,10 @@ const soTuoi = lesson({
   dialogueQuestions: [
     listenQ("a1-3-d1", "Anh Nam bao nhiêu tuổi?", "I'm thirty. Sorry, is that thirteen or thirty? Thirty. Three, zero.", ["13", "30", "33"], 1, "Anh Nam nói thirty rồi nói rõ từng số: three, zero. Vậy là 30."),
     listenQ("a1-3-d2", "Số điện thoại của anh Nam là gì?", "It's oh nine eight three, double four five, six one two.", ["0983 445 612", "0983 455 612", "0938 445 612"], 0, "Double four là hai số 4 liền nhau: 0983 445 612."),
-    mc("a1-3-d3", "Vì sao chị lễ tân hỏi lại tuổi của anh Nam?", ["Vì chị không chắc anh nói mười ba hay ba mươi", "Vì anh Nam nói sai tuổi của mình", "Vì chị muốn biết ngày sinh của anh"], 0, "Chị hỏi Sorry, is that thirteen or thirty? Hai số này nghe rất giống nhau, nên chị hỏi lại cho chắc."),
+    listenQ("a1-3-d3", "Số thẻ tập của anh Nam là bao nhiêu?", "Thank you, Mr Tran. Your card number is fifty-five.", ["15", "50", "55"], 2, "Chị lễ tân nói Your card number is fifty-five: số thẻ là 55. Fifty là 50, thêm five thành 55."),
   ],
   reading: reading({
-    title: "Quảng cáo câu lạc bộ tiếng Anh",
+    title: "Sunshine là gì?",
     text: `Sunshine English Club
 
 Are you fifteen to twenty-five years old? Are you a student in Da Nang? Our English club is for you!
@@ -555,11 +563,11 @@ const motNgay = lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-4-d1", "Linh thường dậy lúc mấy giờ?", "What time do you get up, Linh? I usually get up at six o'clock.", ["5 giờ", "6 giờ", "7 giờ"], 1, "Linh trả lời: I usually get up at six o'clock."),
-    mc("a1-4-d2", "Ai đưa Linh đi làm?", ["Mẹ của Linh", "Mark", "Anh trai của Linh"], 2, "Linh nói: My brother takes me to work. He works near here."),
+    mc("a1-4-d2", "Ai đưa Linh đi làm?", ["Mẹ của Linh", "Bố của Linh", "Anh trai của Linh"], 2, "Linh nói My brother takes me to work: anh trai chở cô ấy đi làm."),
     listenQ("a1-4-d3", "Buổi sáng Mark thường ăn uống thế nào?", "I never have breakfast. I only drink coffee.", ["Anh ấy không ăn sáng, chỉ uống cà phê", "Anh ấy ăn bánh mì và uống cà phê", "Anh ấy ăn sáng ở nhà với mẹ"], 0, "Never là không bao giờ: Mark không bao giờ ăn sáng, chỉ uống cà phê."),
   ],
   reading: reading({
-    title: "Một ngày của Hạnh",
+    title: "Hạnh và Khoa",
     text: `My day
 
 Hi, I'm Hanh. I'm a nurse in Hue. My day starts early. I always get up at five o'clock. I have breakfast at half past five, usually bread and tea. I go to work by motorbike.
@@ -707,11 +715,11 @@ const doAn = lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-5-d1", "Sarah gọi phở gì?", "Beef or chicken? Chicken, please.", ["Phở bò", "Phở gà", "Phở chay"], 1, "Minh hỏi phở bò hay phở gà, Sarah trả lời Chicken, please."),
-    mc("a1-5-d2", "Vì sao Sarah không uống trà đá?", ["Vì hôm nay quán không có trà đá", "Vì trà đá đắt quá", "Vì cô ấy không thích trà"], 0, "Minh nói: Sorry, we don't have any iced tea today."),
+    mc("a1-5-d2", "Sarah gọi đồ uống gì cùng với phở?", ["Nước cam", "Trà đá", "Cà phê"], 0, "Quán không có trà đá (we don't have any iced tea today), nên Sarah gọi a glass of orange juice: một cốc nước cam."),
     listenQ("a1-5-d3", "Sarah phải trả tất cả bao nhiêu tiền?", "The pho is fifty thousand dong, the juice is thirty thousand and the water is ten thousand. It's ninety thousand dong.", ["Năm mươi nghìn đồng", "Tám mươi nghìn đồng", "Chín mươi nghìn đồng"], 2, "Năm mươi nghìn tiền phở, ba mươi nghìn tiền nước cam, mười nghìn tiền nước lọc: tất cả là ninety thousand dong."),
   ],
   reading: reading({
-    title: "Tin nhắn rủ đi ăn trưa",
+    title: "Tin nhắn Linh gửi Nam",
     text: `Hi Nam,
 
 I'm at Hoa Sen Café near our office. It's a nice place, and the menu is in English and Vietnamese.
@@ -739,7 +747,7 @@ Linh`,
   }),
   dialogue: dialogue(
     "Gọi món ở quán phở",
-    "Sarah, một khách du lịch người Anh, vào một quán phở ở Hà Nội. Minh là nhân viên phục vụ, nói tiếng Anh với khách. Bạn có thể đóng vai người phục vụ hoặc vai khách.",
+    "Sarah, một khách du lịch người Anh, vào một quán phở ở Hà Nội. Minh là nhân viên phục vụ, nói tiếng Anh với khách.",
     { A: "Minh, nhân viên phục vụ", B: "Sarah, khách du lịch" },
     A("Hello. Here's the menu.", "Xin chào. Thực đơn đây ạ."),
     B("Thank you. Can I have a bowl of pho, please?", "Cảm ơn. Cho tôi một bát phở nhé."),
@@ -866,10 +874,10 @@ const nhaNoiChon = lesson({
   dialogueQuestions: [
     listenQ("a1-6-d1", "Bàn làm việc trong phòng ngủ ở đâu?", "Is there a desk in the bedroom? Yes, there is. It's next to the window.", ["Cạnh cửa sổ", "Dưới cửa sổ", "Cạnh giường"], 0, "Chị Hoa nói: It's next to the window. Next to là bên cạnh."),
     mc("a1-6-d2", "Gần tòa nhà có gì?", ["Một siêu thị ở ngay bên cạnh", "Một cái chợ ở đối diện", "Một ngân hàng ở phía sau"], 1, "Chị Hoa nói không có siêu thị: No, there isn't. But there's a market opposite the building."),
-    listenQ("a1-6-d3", "David có thể để xe máy ở đâu?", "And is there a place for my motorbike? Yes. It's in front of the building.", ["Phía sau tòa nhà", "Trong bếp", "Phía trước tòa nhà"], 2, "In front of the building là phía trước tòa nhà."),
+    listenQ("a1-6-d3", "David có thể để xe máy ở đâu?", "And is there a place for my motorbike? Yes. It's in front of the building.", ["Phía sau tòa nhà", "Bên cạnh tòa nhà", "Phía trước tòa nhà"], 2, "In front of the building là phía trước tòa nhà."),
   ],
   reading: reading({
-    title: "Quảng cáo cho thuê căn hộ",
+    title: "Một địa chỉ ở Cầu Giấy",
     text: `Flat for rent in Cau Giay
 
 Are you a student or a young worker? This flat is for you!
@@ -882,12 +890,12 @@ The rent is five million dong a month. Call Mr Pham on oh nine one six, double t
     glossary: [
       ["for rent", "cho thuê"],
       ["worker", "người đi làm"],
-      ["fridge", "tủ lạnh"],
+      ["living room", "phòng khách"],
       ["washing machine", "máy giặt"],
       ["bus stop", "trạm xe buýt"],
       ["rent", "tiền thuê nhà"],
       ["million", "triệu"],
-      ["a month", "mỗi tháng"],
+      ["car park", "bãi đỗ ô tô"],
     ],
     questions: [
       mc("a1-6-r1", "Đây là loại văn bản gì?", ["Quảng cáo cho thuê căn hộ", "Quảng cáo bán đồ nội thất", "Thông báo của ban quản lý tòa nhà"], 0, "Tiêu đề Flat for rent: căn hộ cho thuê. Bài tả căn hộ, giá thuê và số điện thoại liên hệ."),
@@ -895,7 +903,7 @@ The rent is five million dong a month. Call Mr Pham on oh nine one six, double t
       mc("a1-6-r3", "Phòng tắm ở đâu?", ["Phía sau tòa nhà", "Cạnh bếp", "Giữa hai phòng ngủ"], 2, "The bathroom is between the bedrooms."),
       mc("a1-6-r4", "Căn hộ không có gì?", ["Tủ lạnh", "Máy giặt", "Ghế sô pha"], 1, "There isn't a washing machine. Căn hộ có tủ lạnh mới và ghế sô pha trong phòng khách."),
       fill("a1-6-r5", "Hoàn thành câu theo bài đọc: The supermarket is ___ to the bus stop.", ["next"], "There is a supermarket next to it: it ở đây là trạm xe buýt."),
-      mc("a1-6-r6", "Người đi xe máy để xe ở đâu?", ["Phía sau tòa nhà", "Phía trước tòa nhà", "Trong phòng khách"], 0, "There is a place for motorbikes behind the building. Behind là phía sau."),
+      mc("a1-6-r6", "Người đi xe máy để xe ở đâu?", ["Phía sau tòa nhà", "Phía trước tòa nhà", "Bên cạnh siêu thị"], 0, "There is a place for motorbikes behind the building. Behind là phía sau."),
     ],
   }),
   dialogue: dialogue(
@@ -966,10 +974,10 @@ export const tiengAnhA1: Course = {
   ],
   status: "open",
   modules: [
-    chapter(1, "Làm quen", [chaoHoi, giaDinh, nGiaDinhCuaToi, soTuoi, nNgheNghiepVaQuocTich]),
-    chapter(2, "Cuộc sống hằng ngày", [motNgay, nThoiGianVaLichHen, nSoThich, nHoiDapHangNgay, nNoiYVaLyDo]),
-    chapter(3, "Đồ ăn, mua sắm và con người", [doAn, nMuaSamVaMauSac, nToiCoThe, nMoTaNguoi]),
-    chapter(4, "Nơi chốn và hoạt động", [nhaNoiChon, nThanhPhoCuaToi, nDangLamGi, nCuoiTuanVuaRoi]),
+    chapter(1, "Làm quen", [chaoHoi, giaDinh, nGiaDinhCuaToi, soTuoi, nNgheNghiepVaQuocTich, late(nDanhVanTenVaDienMauDon)]),
+    chapter(2, "Cuộc sống hằng ngày", [motNgay, nThoiGianVaLichHen, nSoThich, nHoiDapHangNgay, late(nMoiRuVaDapLoi), nNoiYVaLyDo]),
+    chapter(3, "Đồ ăn, mua sắm và con người", [doAn, nMuaSamVaMauSac, nToiCoThe, nMoTaNguoi, late(nNhoGiupVaKhiKhongKhoe)]),
+    chapter(4, "Nơi chốn và hoạt động", [nhaNoiChon, nThanhPhoCuaToi, nDangLamGi, late(nMuaVeVaDiLai), nCuoiTuanVuaRoi]),
   ],
   finalTest: finalBank(
     [
@@ -981,12 +989,12 @@ export const tiengAnhA1: Course = {
       correct("a1-f05", "Her brothers is doctors.", ["Her brothers are doctors."], "Her brothers là số nhiều (they) nên dùng are."),
       // chương 2: hiện tại đơn, trạng từ tần suất, giờ và giới từ thời gian, sở thích, câu hỏi Wh- với do/does
       mc("a1-f06", "My English class starts ___ Monday.", ["in", "on", "at"], 1, "Trước thứ trong tuần dùng on: on Monday."),
-      fill("a1-f07", "Where ___ your brother work? (hiện tại đơn)", ["does"], "Your brother là he nên câu hỏi Wh- dùng does, động từ work giữ nguyên."),
+      fill("a1-f07", "What ___ your grandmother have for breakfast? (hiện tại đơn)", ["does"], "Your grandmother là she nên câu hỏi Wh- dùng does; động từ have giữ nguyên, không đổi thành has."),
       reorder("a1-f08", "Does your mother like cooking?", "Câu hỏi với she dùng Does; sau like là động từ thêm -ing: like cooking."),
       listenQ("a1-f09", "Tom làm gì vào cuối tuần?", "Tom works from Monday to Friday. At the weekend, he loves playing football.", ["Anh ấy đi làm", "Anh ấy chơi bóng đá", "Anh ấy xem ti vi"], 1, "At the weekend, he loves playing football: cuối tuần anh ấy thích chơi bóng đá. Anh ấy đi làm từ thứ Hai đến thứ Sáu."),
-      correct("a1-f10", "He don't like watching TV.", ["He doesn't like watching TV."], "Chủ ngữ he thì phủ định dùng doesn't, không dùng don't."),
+      correct("a1-f10", "He don't like watching TV.", ["He doesn't like watching TV.", "He doesn't like to watch TV."], "Chủ ngữ he thì phủ định dùng doesn't, không dùng don't."),
       // chương 3: đếm được và không đếm được, some/any, mua sắm, How much, can, have got
-      mc("a1-f11", "How much ___ these shoes?", ["is", "are", "am"], 1, "These shoes là số nhiều nên hỏi giá bằng How much are...?"),
+      mc("a1-f11", "It's raining! How much ___ the umbrellas?", ["does", "is", "are"], 2, "The umbrellas là số nhiều nên hỏi giá bằng How much are...? How much is chỉ dùng cho một món; đã có to be thì không cần does."),
       fill("a1-f12", "My sister ___ got long black hair.", ["has", "'s"], "My sister là she nên dùng has got (viết tắt 's got)."),
       reorder("a1-f13", "I'd like a red dress, please.", "Tính từ chỉ màu đứng trước danh từ: a red dress, không nói a dress red."),
       listen("a1-f14", "My sister can't swim, but she can ride a bike.", ["Em gái tôi biết bơi nhưng không biết đi xe đạp.", "Em gái tôi không biết bơi nhưng biết đi xe đạp.", "Em gái tôi không biết bơi và cũng không biết đi xe đạp."], 1, "Can't swim là không biết bơi; can ride a bike là biết đi xe đạp."),

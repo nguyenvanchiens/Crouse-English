@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, RotateCcw, Trophy, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { BookOpen, Check, RotateCcw, Trophy, Zap } from "lucide-react";
+import { scenePicture } from "@/content/pictures";
 import type { Course, Lesson } from "@/content/types";
+import { keptText, placeOf, resumeText, sessionOf } from "@/lib/home-text";
 import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type NextStep, type StudyStep } from "@/lib/learn-path";
 import { draftStep } from "@/lib/lesson-draft";
-import { certificateStatus, type ProgressState } from "@/lib/progress-core";
-import { chapterNumber, lessonProgress, levelName, reviewText, stepText } from "@/lib/step-text";
+import { comingText, partMarks, partName, textOf } from "@/lib/part-text";
+import { progress } from "@/lib/progress";
+import { certificateStatus, todayKey, type ProgressState } from "@/lib/progress-core";
+import { sessionKey } from "@/lib/session-store";
+import { lessonProgress, levelName, REVIEW_ACTION, REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
+import { PartStrip } from "./part-strip";
 
-/** Where a lesson is: "A1 · Chương 2 · Bài 7/22", or without the level where it is named already. */
-function placeOf(course: Course, lesson: Lesson, named = true): string {
-  const lessons = lessonsOf(course).filter((l) => !l.final);
-  return `${named ? `${levelName(course)} · ` : ""}Chương ${chapterNumber(course, lesson)} · Bài ${lessons.findIndex((l) => l.slug === lesson.slug) + 1}/${lessons.length}`;
-}
+type LessonStep = Extract<StudyStep, { kind: "lesson" }>;
 
-/** How far the quick practice of today's lesson is; nothing before the first session. */
+/** How far the quick practice of today's lesson is; nothing before the first session, nor for a lesson learned part by part. */
 function LessonProgress({ course, lesson, state }: { course: Course; lesson: Lesson; state: ProgressState }) {
   const p = lessonProgress(state, course, lesson);
   if (!p) return null;
@@ -30,7 +33,7 @@ function LessonProgress({ course, lesson, state }: { course: Course; lesson: Les
   );
 }
 
-const SECOND = "btn btn-ghost min-h-16 w-full text-lg leading-tight";
+const SECOND = "btn btn-ghost min-h-16 w-full text-balance text-center text-lg leading-tight";
 
 /** Beside the main button: the step's other way in. */
 function SecondWay({ study, state }: { study: StudyStep; state: ProgressState }) {
@@ -60,7 +63,7 @@ function SecondWay({ study, state }: { study: StudyStep; state: ProgressState })
       return (
         <Link href={REVIEW_HREF} className={SECOND}>
           <RotateCcw className="size-5" aria-hidden />
-          Ôn từ đã học · 3 phút
+          {REVIEW_ACTION}
         </Link>
       );
     case "done":
@@ -76,79 +79,164 @@ function SecondWay({ study, state }: { study: StudyStep; state: ProgressState })
   }
 }
 
-const AFTER = "inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4";
+const QUIET = "inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4";
 
-/** Under a review put first: what it comes before, by name, for who would rather go straight there. */
-function AfterReview({ study }: { study: StudyStep }) {
-  if (study.kind === "done") return null;
-  const { course, lesson } = study;
-  if (study.kind !== "lesson") {
-    const { title, action } = stepText(study);
-    return (
-      <div className="relative mt-5 border-t-2 border-ink/15 pt-3">
-        <p className="font-semibold">Rồi tới: {title}</p>
-        <Link href={stepHref(study)} className={AFTER}>
-          {action}
-        </Link>
-      </div>
-    );
-  }
+/** The lesson in full, quieter than its short sessions, and where the learner is in it. */
+function FullLesson({ course, lesson }: { course: Course; lesson: Lesson }) {
   const draft = draftStep(course.slug, lesson.slug);
   return (
+    <span className="inline-flex flex-col items-start">
+      <Link href={lessonHref(course.slug, lesson.slug)} className={QUIET}>
+        <BookOpen className="size-4 shrink-0" aria-hidden />
+        Học bài đầy đủ
+      </Link>
+      {draft && (
+        <span className="-mt-1.5 mb-1 pl-[1.375rem] text-sm font-medium">
+          Đang ở bước {draft.step}/{draft.total}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Under a review put first: what it comes before, by name, for who would rather go straight there. */
+function AfterReview({ study, state, today }: { study: StudyStep; state: ProgressState; today: string }) {
+  if (study.kind === "done") return null;
+  const { course, lesson } = study;
+  const step = stepText(study);
+  const part = study.kind === "lesson" ? (study.part ?? null) : null;
+  const { lead, title } = study.kind === "lesson" ? comingText({ title: lesson.title, part, text: part && textOf(lesson, part), same: false }, true) : { lead: "Rồi tới", title: step.title };
+  return (
     <div className="relative mt-5 border-t-2 border-ink/15 pt-3">
-      <p className="font-semibold">
-        Rồi tới bài: <strong className="font-extrabold">{lesson.title}</strong>
+      <p className="text-pretty font-medium leading-snug">
+        {lead}: <strong className="font-extrabold">{title}</strong>
       </p>
-      <p className="text-sm font-medium">{placeOf(course, lesson)}</p>
-      <p className="mt-0.5 flex flex-wrap gap-x-5">
-        <Link href={practiceHref(course.slug, lesson.slug)} className={AFTER}>
-          <Zap className="size-4" aria-hidden />
-          Luyện nhanh bài này
+      <div className="mt-0.5 flex flex-wrap gap-x-5">
+        <Link href={stepHref(study)} className={QUIET}>
+          <Zap className="size-4 shrink-0" aria-hidden />
+          {resumeText(sessionOf(study, state), today) ?? step.action}
         </Link>
-        <Link href={lessonHref(course.slug, lesson.slug)} className={AFTER}>
-          <BookOpen className="size-4" aria-hidden />
-          {draft ? `Học tiếp, đang ở bước ${draft.step}/${draft.total}` : "Học bài đầy đủ"}
-        </Link>
-      </p>
+        {study.kind === "lesson" && <FullLesson course={course} lesson={lesson} />}
+      </div>
     </div>
   );
 }
 
 /**
- * The one thing to do now, in three minutes: old words first when enough of them wait, else the next lesson, a weak
- * chapter, the level's test. Beside or under it, the other way in.
+ * The one thing to do now, in five minutes: old words first when enough of them wait, else the next lesson or a part of
+ * it, a weak chapter, the level's test. Beside or under it, the other way in.
  */
 export function TodayCard({ courses, next, state }: { courses: Course[]; next: NextStep; state: ProgressState }) {
   const { reviewFirst, study } = next;
+  const today = todayKey();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  /** said once a part was put aside: the card is about another step then */
+  const [kept, setKept] = useState<{ text: string } | null>(null);
+  useEffect(() => {
+    if (kept) titleRef.current?.focus({ preventScroll: true });
+  }, [kept]);
+  const putAside = ({ course, lesson, owed }: LessonStep) => {
+    progress.putAside(course.slug, lesson.slug, "own");
+    setKept({ text: keptText("own", owed === true) });
+  };
+
   const later = reviewFirst ? null : pastTest(courses, state, study);
-  const step = stepText(study);
-  const text = reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: "Ôn ngay · 3 phút" } : step;
+  const text = reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : stepText(study);
   const Icon = reviewFirst || study.kind === "done" ? RotateCcw : study.kind === "test" ? Trophy : Zap;
+  const main = (
+    <Link href={reviewFirst ? REVIEW_HREF : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
+      <Icon className={`size-6 ${Icon === Zap ? "fill-sun" : ""}`} aria-hidden />
+      {resumeText(reviewFirst ? sessionKey(null, null) : sessionOf(study, state), today) ?? text.action}
+    </Link>
+  );
+  const kicker = (
+    <p className="relative text-balance text-[0.8125rem] font-bold tracking-tight min-[22rem]:text-sm min-[22rem]:tracking-normal">
+      {text.kicker}
+      {!reviewFirst && study.kind === "lesson" && ` · ${placeOf(state, study.course, study.lesson, !study.levelUp)}`}
+    </p>
+  );
+  const title = (size: string) => (
+    <h2 id="today-title" ref={titleRef} tabIndex={-1} className={`focus-quiet relative mt-0.5 text-balance font-display font-extrabold leading-[1.15] ${size}`}>
+      {text.title}
+    </h2>
+  );
+  /** always there, so that a screen reader hears what is put in it */
+  const said = (
+    <div role="status" className="relative sm:order-last sm:basis-full">
+      {kept && (
+        <p className="mt-4 flex items-start gap-2 text-pretty font-medium leading-snug">
+          <Check className="mt-0.5 size-4 shrink-0" strokeWidth={3.5} aria-hidden />
+          {kept.text}
+        </p>
+      )}
+    </div>
+  );
+
+  if (!reviewFirst && study.kind === "lesson" && study.lesson.parts) {
+    const { course, lesson, part = null } = study;
+    const marks = partMarks(state, course, lesson, part);
+    const picture = scenePicture(lesson.slug);
+    return (
+      <section aria-labelledby="today-title" className="clay overflow-hidden bg-sun">
+        <div className="grid min-h-[min(calc(100svh-13rem),29rem)] min-[22rem]:min-h-[min(calc(100svh-11.5rem),29rem)] grid-rows-[minmax(0,1fr)_auto_auto] sm:min-h-0 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-rows-none">
+          {picture && (
+            <div className="relative [container-type:size] sm:col-start-2 sm:row-start-1 sm:aspect-video sm:self-start short:hidden">
+              <div className="absolute inset-0 overflow-hidden border-b-[2.5px] border-ink bg-sky-deep sm:rounded-bl-clay sm:border-l-[2.5px] [@container(max-height:3.5rem)]:hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={picture} alt="" width={800} height={450} decoding="async" className="size-full object-cover object-[50%_30%]" />
+              </div>
+            </div>
+          )}
+          <div className="row-start-2 px-4 pt-3 sm:col-start-1 sm:row-start-1 sm:pl-7 sm:pr-5 sm:pt-6 short:sm:pb-5 short:sm:pt-4">
+            {kicker}
+            {title("text-[1.75rem] sm:text-4xl")}
+            {text.note && <p className="mt-1 text-pretty font-medium">{text.note}</p>}
+            <PartStrip marks={marks} className="mt-3 max-w-sm" />
+            {part && (
+              <p className="mt-2 leading-snug">
+                <span className="block font-bold">{partName(part)}</span>
+                {textOf(lesson, part)}
+              </p>
+            )}
+          </div>
+          {/* on a phone held sideways, where the picture would be */}
+          <div className="row-start-3 px-4 pb-2 pt-4 sm:col-span-2 sm:row-start-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:px-7 sm:pb-6 sm:pt-5 short:sm:col-span-1 short:sm:col-start-2 short:sm:row-start-1 short:sm:self-start short:sm:pb-4 short:sm:pl-0 short:sm:pt-7">
+            <div className="sm:w-80 short:sm:w-full">{main}</div>
+            {said}
+            <div className="mt-2 flex flex-wrap items-start justify-between gap-x-6 sm:mt-0">
+              <FullLesson course={course} lesson={lesson} />
+              {part === "own" && (
+                <button type="button" onClick={() => putAside(study)} className={QUIET}>
+                  Để sau<span className="sr-only"> phần Nói và viết</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section aria-labelledby="today-title" className="clay relative overflow-hidden bg-sun p-6 sm:p-7">
-      <span aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-sun-soft/60" />
-      <p className="relative text-sm font-extrabold uppercase tracking-wide">
-        {text.kicker}
-        {!reviewFirst && study.kind === "lesson" && ` · ${placeOf(study.course, study.lesson, !study.levelUp)}`}
-      </p>
-      <h2 id="today-title" className="relative mt-1 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{text.title}</h2>
-      {text.note && <p className="relative mt-2 font-medium">{text.note}</p>}
+    <section aria-labelledby="today-title" className="clay relative overflow-hidden bg-sun p-5 sm:p-7">
+      <span aria-hidden className="absolute -right-10 -top-10 hidden size-40 rounded-full bg-sun-soft/60 sm:block" />
+      {kicker}
+      {title("text-3xl sm:text-4xl")}
+      {text.note && <p className="relative mt-2 text-pretty font-medium">{text.note}</p>}
       {!reviewFirst && study.kind === "lesson" && <LessonProgress course={study.course} lesson={study.lesson} state={state} />}
       <div className={`relative mt-5 grid gap-3 ${reviewFirst ? "" : "sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
-        <Link href={reviewFirst ? REVIEW_HREF : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-xl">
-          <Icon className={`size-6 ${Icon === Zap ? "fill-sun" : ""}`} aria-hidden />
-          {text.action}
-        </Link>
+        {main}
         {!reviewFirst && <SecondWay study={study} state={state} />}
       </div>
-      {reviewFirst && <AfterReview study={study} />}
+      {reviewFirst && <AfterReview study={study} state={state} today={today} />}
       {later && (
         <p className="relative mt-3">
-          <Link href={practiceHref(later.course.slug, later.lesson.slug)} className={AFTER}>
+          <Link href={practiceHref(later.course.slug, later.lesson.slug)} className={QUIET}>
             Học {levelName(later.course)} luôn, kiểm tra sau
           </Link>
         </p>
       )}
+      {said}
     </section>
   );
 }

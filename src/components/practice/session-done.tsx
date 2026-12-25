@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock, Flame, RotateCcw, Star, Target, Trophy } from "lucide-react";
-import type { Course } from "@/content/types";
+import { Check, Clock, Flame, Headphones, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import type { Course, Lesson, LessonPart } from "@/content/types";
+import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
-import { lessonHref, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
-import { resultPose } from "@/lib/mascot";
+import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
+import { PART_POSE, resultPose } from "@/lib/mascot";
+import { comingText, grewLine, onlyRead, partEnd, partMarks } from "@/lib/part-text";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
 import { displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
-import { passLine, practiceLine, stepText, testName, wordCount } from "@/lib/step-text";
+import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { tomorrowOf } from "@/lib/tomorrow";
 import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
@@ -49,9 +51,9 @@ function useCountUp(target: number, ms = 900): number {
 
 function Stat({ label, tone, icon, children }: { label: string; tone: string; icon: ReactNode; children: ReactNode }) {
   return (
-    <div className="practice-pop overflow-hidden rounded-2xl border-[2.5px] border-ink shadow-[0_4px_0_0_var(--color-ink)]">
-      <dt className={`px-2 py-1 text-center text-xs font-extrabold uppercase tracking-wide sm:text-sm ${tone}`}>{label}</dt>
-      <dd className="flex items-center justify-center gap-1.5 bg-card px-2 py-3 font-display text-2xl font-extrabold tabular-nums short:py-2 short:text-xl">
+    <div className="practice-pop overflow-hidden rounded-2xl border-[2.5px] border-ink bg-card shadow-[0_4px_0_0_var(--color-ink)]">
+      <dt className={`whitespace-nowrap py-1 text-center text-sm font-bold ${tone}`}>{label}</dt>
+      <dd className="flex items-center justify-center gap-1 py-2.5 font-display text-xl font-extrabold tabular-nums min-[400px]:gap-1.5 min-[400px]:text-2xl short:py-1.5 short:text-xl">
         {icon}
         {children}
       </dd>
@@ -61,10 +63,20 @@ function Stat({ label, tone, icon, children }: { label: string; tone: string; ic
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
+/** What a screen says first: in one line on the narrowest phone too. */
+const HEADLINE = "font-display text-3xl font-extrabold leading-tight min-[360px]:text-4xl short:text-3xl";
+/** The quiet ways on: two of them side by side on the narrowest phone too. */
+const LINK = "min-h-11 py-2.5 text-[0.9375rem] font-semibold underline underline-offset-4 min-[360px]:text-base";
+const MAIN = "btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto";
+
 /** What was practised, and what it is made of. */
 interface DoneProps {
   /** the lesson; null after a review */
   pack: PracticePack | null;
+  /** the same in its course's outline */
+  of: { course: Course; lesson: Lesson } | null;
+  /** which of its parts it was */
+  part: LessonPart | null;
   info: DoneInfo;
   book: WordBook;
   /** words still never asked */
@@ -86,10 +98,30 @@ function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   return <p className="mt-2 font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
 }
 
+/** After a part of a lesson: its place among the five, and what it added to, over the course. */
+function PartLines({ of: { course, lesson }, part, info, onAgain }: { of: { course: Course; lesson: Lesson }; part: LessonPart; info: DoneInfo; onAgain: () => void }) {
+  const grew = grewLine(info.after, course, lesson, part);
+  return (
+    <>
+      <PartStrip marks={partMarks(info.after, course, lesson, null)} lit={part} className="mt-4 short:mt-3" />
+      {grew && <p className="mt-2.5 font-semibold">{grew}</p>}
+      {onlyRead(info.after, course, lesson, part) && (
+        <div className="mt-2.5">
+          <p>Bạn mới đọc lời. Khi có tai nghe, nghe lại đoạn này nhé.</p>
+          <button type="button" onClick={onAgain} className={`inline-flex items-center gap-2 ${LINK}`}>
+            <Headphones className="size-5" aria-hidden />
+            Nghe lại phần này
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Words listed on the result screen, at most: a review asks more than fit. */
 const WORDS_SHOWN = 15;
 
-function ResultStep({ pack, info, book }: DoneProps) {
+function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAgain: () => void }) {
   const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
   const points = useCountUp(gained);
   const accuracy = useCountUp(info.summary.accuracy);
@@ -97,25 +129,28 @@ function ResultStep({ pack, info, book }: DoneProps) {
   // the forgotten ones first
   const words = info.summary.words.map((w) => ({ ...w, word: book.get(w.key)?.w })).sort((a, b) => Number(a.ok) - Number(b.ok));
   const wrong = info.summary.exercises.filter((x) => !x.ok).length;
+  const done = of && part ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect) : { title: perfect ? "Không sai câu nào!" : "Hoàn thành!", under: pack?.title ?? "Ôn bài cũ" };
+  const pose = resultPose(info.summary);
   return (
     <div className="mx-auto w-full max-w-md text-center">
       <Confetti />
       <div className="practice-pop relative mx-auto w-fit">
         <span aria-hidden className="absolute inset-x-1/2 bottom-0 size-32 -translate-x-1/2 rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] short:size-16" />
-        <Mascot pose={resultPose(info.summary)} className="relative h-40 pb-3 short:h-24 short:pb-2" />
+        <Mascot pose={part && pose !== "fist" ? PART_POSE[part] : pose} className="relative h-40 pb-3 short:h-24 short:pb-2" />
         {perfect && (
           <span aria-hidden className="absolute -right-4 bottom-0 grid size-12 place-items-center rounded-full border-[2.5px] border-ink bg-card short:size-9">
             <Trophy className="size-6 fill-sun short:size-5" />
           </span>
         )}
       </div>
-      <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight short:mt-3 short:text-3xl">{perfect ? "Không sai câu nào!" : "Hoàn thành!"}</h1>
-      <p className="mt-1 text-lg text-ink-soft">{pack?.title ?? "Ôn bài cũ"}</p>
-      {pack && <LessonLine pack={pack} info={info} />}
-      <dl className="mt-6 grid grid-cols-3 gap-3 short:mt-4">
-        <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-5 fill-sun text-ink" aria-hidden />}>+{points}</Stat>
-        <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-5 text-leaf" aria-hidden />}>{accuracy}%</Stat>
-        <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-5 text-grape" aria-hidden />}>{clock(info.seconds)}</Stat>
+      <h1 className={`mt-5 short:mt-3 ${HEADLINE}`}>{done.title}</h1>
+      <p className="mt-1 text-balance text-lg leading-snug text-ink-soft">{done.under}</p>
+      {of && part && <PartLines of={of} part={part} info={info} onAgain={onAgain} />}
+      {pack && !of?.lesson.parts && <LessonLine pack={pack} info={info} />}
+      <dl className="mt-6 grid grid-cols-3 gap-2 min-[360px]:gap-3 short:mt-4">
+        <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-4 shrink-0 fill-sun text-ink min-[360px]:size-5" aria-hidden />}>+{points}</Stat>
+        <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-4 shrink-0 text-leaf min-[360px]:size-5" aria-hidden />}>{accuracy}%</Stat>
+        <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-4 shrink-0 text-grape min-[360px]:size-5" aria-hidden />}>{clock(info.seconds)}</Stat>
       </dl>
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
@@ -139,16 +174,24 @@ function ResultStep({ pack, info, book }: DoneProps) {
 
 const WEEKDAY = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
-/** What waits tomorrow, by name: a reason to come back that is about the words, not only the number of days. */
+/** What waits tomorrow, by name: a reason to come back that is about the lesson and its words, not only the number of days. */
 function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) {
   const next = tomorrowOf({ state: info.after, book, study, pack, today: todayKey(), waiting, missing });
   if (!next) return null;
   const list = (words: string[]) => (
     <strong lang="en" className="font-bold">{words.join(", ")}</strong>
   );
+  const review = next.kind === "review";
+  const on = next.next && comingText(next.next, review);
+  // a title may end in a mark of its own: no full stop after it
+  const lesson = on && (
+    <p className="mt-1">
+      {on.lead}: <strong className="font-bold">{on.title}</strong>
+    </p>
+  );
   return (
     <div className="mt-6 flex items-center gap-3 rounded-2xl border-[2.5px] border-ink bg-card p-4 text-left short:mt-3 short:p-3">
-      <Mascot pose="book" className="h-24 shrink-0 short:h-16" />
+      <Mascot pose={!review && next.next?.part ? PART_POSE[next.next.part] : "book"} className="h-24 shrink-0 short:h-16" />
       <div className="min-w-0">
         <p className="font-display text-lg font-extrabold leading-tight">Mai có gì?</p>
         {next.kind === "test" && study?.kind === "test" && (
@@ -156,32 +199,28 @@ function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) 
             {testName(study.course)}. {passLine(study.course, study.opens)}.
           </p>
         )}
+        {!review && lesson}
         {next.again.length > 0 && (
           <p className="mt-1">
-            Xem bạn còn nhớ {list(next.again)} không{next.kind === "review" && next.more > 0 ? `, cùng ${wordCount(next.more)} khác` : ""}.
+            Xem bạn còn nhớ {list(next.again)} không{review && next.more > 0 ? `, cùng ${wordCount(next.more)} khác` : ""}.
           </p>
         )}
         {next.mistakes > 0 && <p className="mt-1">Làm lại {next.mistakes} câu bạn từng làm sai.</p>}
         {next.fresh.length > 0 ? (
           <p className="mt-1">
             Học thêm từ mới: {list(next.fresh)}
-            {next.added > 0 && ` và ${next.added} từ bạn đã thêm`}.
+            {next.added > 0 && ` và ${next.added} từ nữa`}.
           </p>
         ) : (
-          next.added > 0 && <p className="mt-1">Học {next.added} từ bạn đã thêm.</p>
+          next.added > 0 && <p className="mt-1">Học {next.added} từ mới.</p>
         )}
-        {next.next && (
-          <p className="mt-1">
-            Bài tiếp: <strong className="font-bold">{next.next}</strong>.
-          </p>
-        )}
+        {review && lesson}
       </div>
     </div>
   );
 }
 
-function StreakStep(props: DoneProps) {
-  const { info } = props;
+function StreakStep({ info, children }: { info: DoneInfo; children: ReactNode }) {
   const today = todayKey();
   const streak = displayStreak(info.after.streak, today, info.after.rewards.freezes);
   const shown = useCountUp(streak, 700);
@@ -189,12 +228,12 @@ function StreakStep(props: DoneProps) {
   const lit = Math.min(streak, 7);
   return (
     <div className="mx-auto w-full max-w-md text-center">
-      <div className="flame-rise relative mx-auto size-44 short:size-28">
+      <div className="flame-rise relative mx-auto size-36 short:size-28 sm:size-44">
         <Flame className="flame-flicker size-full fill-tangerine text-tangerine-deep drop-shadow-[0_6px_0_var(--color-ink)]" strokeWidth={1.5} aria-hidden />
-        <span className="absolute inset-x-0 bottom-7 font-display text-6xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl">{shown}</span>
+        <span className="absolute inset-x-0 bottom-5 font-display text-5xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl sm:bottom-7 sm:text-6xl">{shown}</span>
       </div>
-      <h1 className="mt-2 font-display text-4xl font-extrabold short:text-3xl">{streak} ngày liên tiếp!</h1>
-      <p className="mt-2 text-lg">
+      <h1 className={`mt-2 ${HEADLINE}`}>{streak} ngày liên tiếp!</h1>
+      <p className="mt-1.5 text-balance text-lg leading-snug">
         {streak === 1 ? "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!" : `Giữ vững phong độ! Mai học tiếp để lên ${streak + 1} ngày.`}
       </p>
       <ol className="mx-auto mt-6 grid max-w-sm grid-cols-7 gap-2 short:mt-4" aria-label="Bảy ngày gần đây">
@@ -215,12 +254,12 @@ function StreakStep(props: DoneProps) {
           );
         })}
       </ol>
-      <TomorrowCard {...props} />
+      {children}
     </div>
   );
 }
 
-function QuestStep({ info }: { info: DoneInfo }) {
+function QuestStep({ info, children }: { info: DoneInfo; children: ReactNode }) {
   const today = todayKey();
   // the live state: the goal may have just been picked
   const { state } = useProgress();
@@ -229,13 +268,14 @@ function QuestStep({ info }: { info: DoneInfo }) {
   const allDone = after.every((q) => q.progress >= q.target);
   return (
     <div className="mx-auto w-full max-w-md text-center">
-      <h1 className="font-display text-4xl font-extrabold short:text-3xl">Nhiệm vụ hôm nay</h1>
-      <p className="mt-2 text-lg text-ink-soft">{allDone ? "Xong hết rồi! Mai có nhiệm vụ mới." : "Mỗi nhiệm vụ xong được thưởng điểm."}</p>
+      <h1 className={HEADLINE}>Nhiệm vụ hôm nay</h1>
+      <p className="mt-1.5 text-balance leading-snug text-ink-soft sm:text-lg">{allDone ? "Xong hết rồi! Mai có nhiệm vụ mới." : "Mỗi nhiệm vụ xong được thưởng điểm."}</p>
       <ul className="mt-6 space-y-3 short:mt-4 short:space-y-2">
         {after.map((q) => (
           <QuestRow key={q.id} q={q} from={before.find((b) => b.id === q.id)?.progress} />
         ))}
       </ul>
+      {children}
     </div>
   );
 }
@@ -278,31 +318,36 @@ function GoalStep({ value, onChange }: { value: number; onChange: (n: number) =>
 
 type Step = "result" | "streak" | "quests" | "goal";
 
-const LINK = "min-h-11 py-2.5 font-semibold underline underline-offset-4";
-const MAIN = "btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto";
-
-/** A step as a link's text: the next lesson by its title, the rest by what it does. */
-const stepLink = (s: StudyStep): string => (s.kind === "lesson" ? `Bài tiếp: ${s.lesson.title}` : s.kind === "chapter" ? `Ôn tiếp: ${stepText(s).title}` : stepText(s).action);
-
-/** The ways on from a lesson's session: home, which shows what comes first; the lesson once more, and what follows it. */
-function AfterLesson({ pack, study, onAgain }: { pack: PracticePack; study: StudyStep | null; onAgain: () => void }) {
-  const same = study?.kind === "lesson" && study.course.slug === pack.course && study.lesson.slug === pack.lesson;
+/**
+ * The ways on from a lesson's session: home, which shows what comes first; and straight on to the lesson's next part,
+ * or, when it has none, the session once more and what follows the lesson.
+ */
+function AfterLesson({ pack, part, study, onAgain }: { pack: PracticePack; part: LessonPart | null; study: StudyStep | null; onAgain: () => void }) {
+  const here = study?.kind === "lesson" && study.course.slug === pack.course && study.lesson.slug === pack.lesson ? study : null;
   return (
     <>
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
-        <button type="button" onClick={onAgain} className={LINK}>
-          Luyện thêm một lượt
-        </button>
-        {study && study.kind !== "done" && !same ? (
-          <Link href={stepHref(study)} className={LINK}>
-            {stepLink(study)}
+        {here?.part && here.part !== part ? (
+          <Link href={stepHref(here)} className={LINK}>
+            {stepLink(here, pack)}
           </Link>
         ) : (
-          !pack.review && (
-            <Link href={lessonHref(pack.course, pack.lesson)} className={LINK}>
-              Học bài đầy đủ
-            </Link>
-          )
+          <>
+            <button type="button" onClick={onAgain} className={LINK}>
+              Luyện thêm một lượt
+            </button>
+            {study && study.kind !== "done" && !here ? (
+              <Link href={stepHref(study)} className={LINK}>
+                {stepLink(study, pack)}
+              </Link>
+            ) : (
+              !pack.review && (
+                <Link href={lessonHref(pack.course, pack.lesson)} className={LINK}>
+                  Học bài đầy đủ
+                </Link>
+              )
+            )}
+          </>
         )}
       </div>
       <Link href="/" className={MAIN}>
@@ -333,7 +378,7 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
         )}
         {another && on ? (
           <Link href={stepHref(on)} className={LINK}>
-            {on.kind === "lesson" ? "Học bài tiếp luôn" : stepLink(on)}
+            {stepLink(on, null)}
           </Link>
         ) : (
           (left > 0 || !on) && (
@@ -352,7 +397,7 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
         </div>
       ) : on ? (
         <Link href={stepHref(on)} className={MAIN}>
-          {stepLink(on)}
+          {stepLink(on, null)}
         </Link>
       ) : (
         <Link href="/" className={MAIN}>
@@ -366,11 +411,13 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
 /**
  * After a session, one screen at a time: the result (points, accuracy, time, the words), the streak when it
  * grew today, the day's quests, and once ever the daily goal with a reminder. Each with its button in the
- * same place as the session's, under the thumb.
+ * same place as the session's, under the thumb. What waits tomorrow is told once, with the streak or else at the end.
  */
-export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "study"> & { courses: Course[]; onAgain: () => void }) {
-  const { pack, info } = shown;
-  const props: DoneProps = { ...shown, study: studyStep(courses, info.after) };
+export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "study" | "of"> & { courses: Course[]; onAgain: () => void }) {
+  const { pack, part, info } = shown;
+  const course = pack && courses.find((c) => c.slug === pack.course);
+  const lesson = course && lessonsOf(course).find((l) => l.slug === pack.lesson);
+  const props: DoneProps = { ...shown, of: lesson ? { course, lesson } : null, study: studyStep(courses, info.after) };
   const today = todayKey();
   const streakGrew = info.after.streak.lastDay === today && info.before.streak.lastDay !== today;
   // the quests come last: they show the goal just picked, and their screen has the way out
@@ -389,13 +436,15 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
     setAt((a) => Math.min(a + 1, steps.length - 1));
   };
 
+  const tomorrow = <TomorrowCard {...props} />;
+
   return (
     <div className="flex h-dvh flex-col bg-sky">
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
-          {step === "result" && <ResultStep {...props} />}
-          {step === "streak" && <StreakStep {...props} />}
-          {step === "quests" && <QuestStep info={info} />}
+          {step === "result" && <ResultStep {...props} onAgain={onAgain} />}
+          {step === "streak" && <StreakStep info={info}>{tomorrow}</StreakStep>}
+          {step === "quests" && <QuestStep info={info}>{!steps.includes("streak") && tomorrow}</QuestStep>}
           {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
         </div>
       </main>
@@ -403,7 +452,7 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
         <div className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
           {last ? (
             pack ? (
-              <AfterLesson pack={pack} study={props.study} onAgain={onAgain} />
+              <AfterLesson pack={pack} part={part} study={props.study} onAgain={onAgain} />
             ) : (
               <AfterReview {...props} onAgain={onAgain} />
             )

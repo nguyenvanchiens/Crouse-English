@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { LessonPart } from "@/content/types";
 import { getCourses, outlineCourse } from "./content";
 import { dueWords } from "./due";
 import { lessonsOf, studyStep } from "./learn-path";
@@ -59,16 +60,17 @@ describe("what waits tomorrow", () => {
     expect(read(after({ srs: many }))!.fresh).toEqual(pack.words.slice(3, 5).map((w) => w.w));
   });
 
-  it("a review when sixteen or more will wait, and then no new word", () => {
-    const t = read(after({ srs: cards(OLD.slice(0, 20), () => ({ box: 1, due: NEXT })) }))!;
-    expect(t).toMatchObject({ kind: "review", more: 16, fresh: [], next: null });
+  it("a review when twenty-two or more will wait, and then no new word", () => {
+    const t = read(after({ srs: cards(OLD.slice(0, 24), () => ({ box: 1, due: NEXT })) }))!;
+    // and what it comes before
+    expect(t).toMatchObject({ kind: "review", more: 20, fresh: [], next: { title: study[2].title, part: null, text: null, same: true } });
     expect(t.again.length).toBe(4);
     // of a big pile, as many as it asks: the others wait for a later one
-    expect(read(after({ srs: cards(OLD.slice(0, 50), () => ({ box: 1, due: NEXT })) }))).toMatchObject({ kind: "review", more: 18 });
-    expect(read(after({ srs: cards(OLD.slice(0, 50), () => ({ box: 1, due: NEXT })), mistakes: wrong(9) }))).toMatchObject({ kind: "review", more: 14, mistakes: 4 });
+    expect(read(after({ srs: cards(OLD.slice(0, 50), () => ({ box: 1, due: NEXT })) }))).toMatchObject({ kind: "review", more: 26 });
+    expect(read(after({ srs: cards(OLD.slice(0, 50), () => ({ box: 1, due: NEXT })), mistakes: wrong(9) }))).toMatchObject({ kind: "review", more: 22, mistakes: 4 });
     // mistakes wait too, counted apart from the words, and no more of them than are asked
-    expect(read(after({ srs: cards(OLD.slice(0, 13), () => ({ box: 1, due: NEXT })), mistakes: wrong(3) }))).toMatchObject({ kind: "review", more: 9, mistakes: 3 });
-    expect(read(after({ srs: cards(OLD.slice(0, 13), () => ({ box: 1, due: NEXT })), mistakes: wrong(9) }))).toMatchObject({ kind: "review", more: 9, mistakes: 4 });
+    expect(read(after({ srs: cards(OLD.slice(0, 19), () => ({ box: 1, due: NEXT })), mistakes: wrong(3) }))).toMatchObject({ kind: "review", more: 15, mistakes: 3 });
+    expect(read(after({ srs: cards(OLD.slice(0, 19), () => ({ box: 1, due: NEXT })), mistakes: wrong(9) }))).toMatchObject({ kind: "review", more: 15, mistakes: 4 });
     // four in a row were just done: the lesson has its turn
     expect(read(after({ srs: cards(OLD.slice(0, 40), () => ({ box: 1, due: NEXT })), reviews: { n: 4, best: 90, at: `${TODAY}T09:00:00.000Z`, run: 4 } }))!.kind).toBe("lesson");
   });
@@ -79,17 +81,46 @@ describe("what waits tomorrow", () => {
     expect(new Set(t.again.slice(0, 2))).toEqual(new Set(OLD.slice(0, 2).map((k) => book.get(k)!.w)));
     expect(t.again.slice(2)).toEqual(never(50, 2).map((x) => x.word.w));
     expect(t).toMatchObject({ fresh: pack.words.slice(0, 3).map((w) => w.w), added: 1 });
-    // sixteen of them make it a review, which has room for some of the learner's own as well
-    const r = read(after(), pack, { taught: never(50, 16), added: never(80, 5) })!;
+    // twenty-two of them make it a review, which has room for some of the learner's own as well
+    const r = read(after(), pack, { taught: never(50, 22), added: never(80, 5) })!;
     expect(r).toMatchObject({ kind: "review", more: 4, fresh: [], added: 4 });
     expect(r.again).toEqual(never(50, 4).map((x) => x.word.w));
   });
 
   it("the next lesson by its title, once this one is behind the learner", () => {
     const s = after({ practiced: covered(3), srs: cards(own, () => ({ box: 1, due: NEXT })) });
-    expect(read(s)).toMatchObject({ kind: "lesson", fresh: [], next: study[3].title });
+    const next = { title: study[3].title, part: null, text: null, same: false };
+    expect(read(s)).toMatchObject({ kind: "lesson", fresh: [], next });
     // after a review as well, which has no lesson of its own
-    expect(read(s, null)).toMatchObject({ kind: "lesson", next: study[3].title });
+    expect(read(s, null)).toMatchObject({ kind: "lesson", next });
+  });
+
+  it("the next part of a lesson learned part by part, by the title of its text", () => {
+    const [first, second] = lessonsOf(A1);
+    const p = buildPack(A1, first.slug, courses)!;
+    const done = (parts: LessonPart[], srs: ProgressState["srs"] = {}): ProgressState => ({
+      ...emptyState(),
+      parts: { [lessonKey(A1.slug, first.slug)]: parts },
+      practiced: { [lessonKey(A1.slug, first.slug)]: { n: parts.length, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: parts.length > 1 } },
+      srs: { ...cards(p.words.map((w) => vocabKey(A1.slug, w.w)), () => ({ box: 3, due: "2027-01-05" })), ...srs },
+    });
+    const told = (s: ProgressState, from: PracticePack | null) => tomorrowOf({ state: s, book: bookOf(p), study: studyStep([outlineCourse(A1)], s), pack: from, today: TODAY, waiting: none, missing: false });
+    const talk = { title: first.title, part: "talk", text: first.parts!.talk };
+    expect(told(done(["words"]), p)).toMatchObject({ kind: "lesson", next: { ...talk, same: true } });
+    // told after a review, or before one
+    expect(told(done(["words"]), null)).toMatchObject({ kind: "lesson", next: { ...talk, same: false } });
+    expect(told(done(["words"], cards(OLD.slice(20, 60), () => ({ box: 1, due: NEXT }))), p)).toMatchObject({ kind: "review", next: { ...talk, same: true } });
+    // the last one done: the next lesson
+    expect(told(done(["words", "talk", "hear", "read", "own"]), p)).toMatchObject({ kind: "lesson", next: { title: second.title, part: "words", text: null, same: false } });
+    // no old word and no new one waits: the text is still to come
+    expect(told(done(["words", "talk", "hear", "read"]), p)).toMatchObject({ kind: "lesson", again: [], fresh: [], added: 0, next: { part: "own", text: first.parts!.own, same: true } });
+  });
+
+  it("the chapter to go over after a test failed", () => {
+    const chapter = study.find((l) => l.review)!;
+    const s = after({ practiced: covered(study.length), srs: cards(own, () => ({ box: 1, due: NEXT })), tests: { [A2.slug]: { at: `${TODAY}T08:00:00.000Z`, score: 50, weak: [chapter.slug], revised: [] } } });
+    expect(studyStep(outline, s)).toMatchObject({ kind: "chapter", lesson: { slug: chapter.slug } });
+    expect(read(s)).toMatchObject({ kind: "lesson", next: { title: chapter.title, part: null, text: null, same: false } });
   });
 
   it("the level test when that is what comes next, with no word it would not ask", () => {

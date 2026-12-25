@@ -7,6 +7,7 @@ import {
   MISTAKE_DAYS,
   mistakeCard,
   parseState,
+  partsCopy,
   practiceCard,
   reviewCopy,
   SRS_INTERVALS,
@@ -199,7 +200,7 @@ describe("what was saved", () => {
     s = applyFinishSession(s, input({ course: null, lesson: null }), at(DAY, 12));
     s = applyCompleteLesson(s, "a", "final", 55, at(DAY, 13), "final", { weak: ["ch1", "ch2"] });
     s = finish(s, { lesson: "ch2" }, DAY, 14);
-    const back = parseState(JSON.stringify(s));
+    const back = parseState(JSON.stringify(s), null, JSON.stringify(partsCopy(s)));
     expect(back).toEqual(s);
   });
 
@@ -230,7 +231,7 @@ describe("what was saved", () => {
     expect(Object.keys(mistakes)).toEqual(["a/x1"]);
     expect(reviews.n).toBe(1);
     expect(Object.keys(tests)).toEqual(["a"]);
-    expect(parseState(JSON.stringify(known), copy)).toEqual(s);
+    expect(parseState(JSON.stringify(known), copy, JSON.stringify(partsCopy(s)))).toEqual(s);
     // what the progress itself says goes first, even when it says nothing is left
     expect(parseState(JSON.stringify({ ...s, mistakes: {} }), copy).mistakes).toEqual({});
     // a copy that cannot be read, or none, is an earlier version's save; progress wiped by the learner stays wiped

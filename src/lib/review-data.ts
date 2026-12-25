@@ -1,5 +1,6 @@
 import { suggestCourseSlug } from "./course-utils";
 import { dueMistakes } from "./due";
+import type { Piece } from "./listen-again";
 import type { Mistake, PracticePack } from "./practice";
 import { addDays, exerciseKey, type ProgressState } from "./progress-core";
 import type { CourseExercises, ReviewIndex } from "./review-source";
@@ -64,10 +65,16 @@ async function loadAll<T>(courses: readonly string[], url: (course: string) => s
   return { found: Object.fromEntries(files.flatMap(([c, f]) => (f ? [[c, f]] : []))), missing: files.some(([, f]) => f === null) };
 }
 
-/** The lessons finished in full and the topics added: their courses may have words never asked. */
-const learnedIn = (state: ProgressState): string[] => [...Object.entries(state.lessons).flatMap(([k, l]) => (l.done ? [k] : [])), ...state.topics];
+/** The lessons behind the learner and the topics added: their courses may have words never asked. */
+const learnedIn = (state: ProgressState): string[] => [
+  ...Object.entries(state.lessons).flatMap(([k, l]) => (l.done ? [k] : [])),
+  ...Object.entries(state.practiced).flatMap(([k, p]) => (p.covered ? [k] : [])),
+  ...state.topics,
+];
 /** Courses whose words a review of everything asks: those met. */
 const metCourses = (state: ProgressState, index: ReviewIndex): string[] => coursesOf([...Object.keys(state.srs), ...learnedIn(state)], index);
+/** Courses with something the learner can hear again: a lesson behind them, or one of its parts. */
+const heardCourses = (state: ProgressState, index: ReviewIndex): string[] => coursesOf([...Object.keys(state.parts), ...learnedIn(state)], index).filter((c) => index[c].pieces);
 /** For who has only words of their own, A1 as well: for the wrong answers beside them, so nothing is missing without it. */
 const besideOwn = (state: ProgressState, index: ReviewIndex): string[] =>
   state.custom.length > 0 && metCourses(state, index).length === 0 ? [suggestCourseSlug("A1")].filter((c) => c in index) : [];
@@ -82,30 +89,35 @@ export interface SessionData {
   waiting: (state: ProgressState) => Waiting;
   /** something due could not be loaded */
   missing: boolean;
+  /** what a review can end with, by course (see listen-again.ts); without them it ends as it is */
+  pieces: Record<string, Piece[]>;
 }
 
 /**
  * What a session is built from: for a lesson (`pack`), the words due by tomorrow (its end names tomorrow's), those
- * never asked, and the mistakes due today; for a review, every course the learner has met.
+ * never asked, and the mistakes due today; for a review, every course the learner has met. `level`: the course of the
+ * level they are on (see neverAsked).
  */
-export async function sessionData(index: ReviewIndex, state: ProgressState, today: string, pack?: PracticePack): Promise<SessionData> {
-  const own = pack ? [{ course: pack.course, lists: [pack.words, pack.earlier] }] : [];
+export async function sessionData(index: ReviewIndex, state: ProgressState, today: string, pack?: PracticePack, level: string | null = null): Promise<SessionData> {
+  const own = pack ? [{ course: pack.course, lists: [pack.words, ...(pack.parts ? [[...pack.parts.extra.hear, ...pack.parts.extra.read]] : []), pack.earlier] }] : [];
   const near = wordBook([...own, ...partsOf(state, {})]);
   // every key, two of one spelling too: the one asked later may come first tomorrow
   const soon = Object.entries(state.srs).flatMap(([k, c]) => (c.due <= addDays(today, 1) && near.get(k) === undefined ? [k] : []));
   const elsewhere = pack ? coursesOf([...soon, ...learnedIn(state)], index) : metCourses(state, index);
   const wrong = dueMistakes(state.mistakes, today);
-  const [words, beside, exercises] = await Promise.all([
+  const [words, beside, exercises, pieces] = await Promise.all([
     loadAll<CourseWords>(elsewhere, (c) => index[c].words),
     loadAll<CourseWords>(pack ? [] : besideOwn(state, index), (c) => index[c].words),
     loadAll<CourseExercises>(coursesOf(wrong, index), (c) => index[c].exercises),
+    loadAll<Piece[]>(pack ? [] : heardCourses(state, index), (c) => index[c].pieces!),
   ]);
   const bank = new Map(
     Object.entries(exercises.found).flatMap(([course, lessons]) =>
-      Object.values(lessons).flatMap(({ title, items, gb }) =>
+      Object.values(lessons).flatMap(({ title, items, sounds, gb }) =>
         items.map((exercise): [string, Mistake] => {
           const key = exerciseKey(course, exercise.id);
-          return [key, { key, exercise, from: title, ...(gb ? { gb } : {}) }];
+          const sound = sounds?.[exercise.id];
+          return [key, { key, exercise, from: title, ...(gb ? { gb } : {}), ...(sound ? { sound } : {}) }];
         }),
       ),
     ),
@@ -123,10 +135,11 @@ export async function sessionData(index: ReviewIndex, state: ProgressState, toda
     // a file that did not load does not say so
     gone: wrong.filter((k) => !bank.has(k) && (courseOf(k) in exercises.found || !(courseOf(k) in index))),
     waiting: (now) => {
-      const { taught, added } = neverAsked(now, spelled);
+      const { taught, added } = neverAsked(now, spelled, level);
       return { taught: keyed(taught), added: keyed(added) };
     },
     missing: words.missing || exercises.missing,
+    pieces: pieces.found,
   };
 }
 
@@ -135,6 +148,7 @@ export async function warmReview(index: ReviewIndex, state: ProgressState, today
   const files = [
     ...[...metCourses(state, index), ...besideOwn(state, index)].map((c) => index[c].words),
     ...coursesOf(dueMistakes(state.mistakes, addDays(today, 1)), index).map((c) => index[c].exercises),
+    ...heardCourses(state, index).map((c) => index[c].pieces!),
   ];
   await Promise.all(files.map((f) => within(f)));
   return files;

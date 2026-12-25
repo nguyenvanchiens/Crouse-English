@@ -1,10 +1,10 @@
 import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
 import type { Course, Lesson, VocabWord } from "@/content/types";
-import { WORD_PICS } from "@/content/word-pics";
 import { flattenLessons } from "./course-utils";
+import { glossText } from "./gloss";
 import { canPractice } from "./learn-path";
+import { packParts, packWord } from "./pack-parts";
 import { buildable, type PackSentence, type PackTip, type PackWord, type PracticePack } from "./practice";
-import { hasPics } from "./review-source";
 
 /*
  * Builds a lesson's practice pack at build time (it reads the sentence meanings, which stay on the server): its
@@ -33,19 +33,13 @@ function tipOf(lesson: Lesson): PackTip | undefined {
   };
 }
 
-function packWord(course: Course, w: VocabWord, withExample: boolean): PackWord {
-  const pic = withExample && hasPics(course) ? WORD_PICS[w.word.toLowerCase()] : undefined;
-  const exVi = withExample && w.example ? exampleMeaning(w.example) : undefined;
-  return {
-    w: w.word,
-    ipa: w.ipa,
-    vi: w.meaning,
-    ...(withExample && w.example ? { ex: w.example } : {}),
-    ...(exVi ? { exVi } : {}),
-    ...(withExample && w.syllables?.length > 1 ? { syl: w.syllables, st: w.stress } : {}),
-    ...(pic ? { pic } : {}),
-    ...(course.goal === "phat-am" ? { gb: true } : {}),
-  };
+/** In a lesson learned part by part, the words said in its conversation first: all of them are met before it is heard. */
+function saidFirst(lesson: Lesson, words: PackWord[]): PackWord[] {
+  if (!lesson.parts) return words;
+  const lines = lesson.steps.flatMap((s) => (s.type === "dialogue" ? s.lines.map((l) => l.en) : []));
+  const heard = new Set(glossText(lines, [], words).flatMap((l) => l.flatMap((x) => (x.vi ? [(x.w ?? x.t).toLowerCase()] : []))));
+  const said = (w: PackWord) => heard.has(w.w.toLowerCase());
+  return [...words.filter(said), ...words.filter((w) => !said(w))];
 }
 
 function uniqueBy<T>(xs: T[], key: (x: T) => string): T[] {
@@ -166,6 +160,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
   const names = [...new Set(sentences.map((s) => firstOf(s.en)))].filter((w) => known.has(w));
 
   const tip = lesson.review ? undefined : tipOf(lesson);
+  const parts = packParts(course, flat[i].lesson);
   const next = flat[i + 1] && !flat[i + 1].lesson.final ? { slug: flat[i + 1].lesson.slug, title: flat[i + 1].lesson.title } : null;
   return {
     course: course.slug,
@@ -176,7 +171,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
     minutes: lesson.minutes,
     review: lesson.review === true,
     british: course.goal === "phat-am",
-    words: own.map((w) => packWord(course, w, true)),
+    words: saidFirst(lesson, own.map((w) => packWord(course, w, true))),
     earlier,
     sentences,
     ...(names.length > 0 ? { names } : {}),
@@ -184,5 +179,6 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
     exercises,
     ...(tip ? { tip } : {}),
     next,
+    ...(parts ? { parts } : {}),
   };
 }

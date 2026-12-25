@@ -9,11 +9,12 @@ function exercisesOf(l: Lesson): Exercise[] {
 
 /**
  * Chapter review: 3 items from each lesson, each lesson starting from a different
- * exercise kind so the review as a whole covers every kind. Deterministic.
+ * exercise kind so the review as a whole covers every kind. Deterministic; a lesson added
+ * to the chapter later leaves the other lessons' items as they were, and has its own after them.
  */
 export function buildReviewLesson(chapterNumber: number, lessons: Lesson[]): Lesson {
   const items: Exercise[] = [];
-  lessons.forEach((l, i) => {
+  [...lessons.filter((l) => !l.late), ...lessons.filter((l) => l.late)].forEach((l, i) => {
     const pool = exercisesOf(l);
     const kinds = [...KINDS.slice(i % KINDS.length), ...KINDS.slice(0, i % KINDS.length)];
     const picked: Exercise[] = [];
@@ -42,7 +43,7 @@ export function chapter(n: number, title: string, lessons: Lesson[]): Module {
 export const FINAL_PASS = 70;
 /** Items per chapter in one attempt of the final test. */
 export const FINAL_PER_CHAPTER = 5;
-/** Items per chapter in a course's final-test bank: three attempts in a row share no item. */
+/** Items per chapter in a course's final-test bank, or more: three attempts in a row share no item. */
 export const FINAL_BANK_PER_CHAPTER = 15;
 
 /**

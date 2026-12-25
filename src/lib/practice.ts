@@ -1,13 +1,15 @@
-import type { Exercise, Level } from "@/content/types";
+import type { AskCard, Exercise, Frame, HelpWord, LessonPart, Level, ListenChooseExercise } from "@/content/types";
 import type { Asked } from "./progress-core";
+import type { Stretch } from "./scene";
 import { checkChoice, checkCorrection, checkFillBlank, checkReorder, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
+import type { ClipFile } from "./sound";
 import { shuffled, type Rng } from "./test-draw";
 
 /*
- * "Luyện nhanh": a three-minute session, on one lesson or a review of everything learned, the daily habit next to
- * the full lesson. What a session is made of and how its answers are checked and summed up; practice-build.ts puts
- * one together. A wrong answer comes back at the end of the session once. Pure functions: the page builds the pack
- * at build time, the session in the browser.
+ * "Luyện nhanh": a session of about five minutes, on one lesson or a review of everything learned, the daily habit
+ * next to the full lesson. What a session is made of and how its answers are checked and summed up; practice-build.ts
+ * puts one together, practice-parts.ts those of a lesson learned part by part. A wrong answer comes back at the end of
+ * the session once. Pure functions: the page builds the pack at build time, the session in the browser.
  */
 
 /** A word as a session needs it: spelling, IPA, meaning, an example sentence and what it means. */
@@ -68,6 +70,83 @@ export interface PracticePack {
   tip?: PackTip;
   /** the lesson after this one in the course */
   next: { slug: string; title: string } | null;
+  /** what its short sessions are made of, when it is learned part by part (see lib/parts) */
+  parts?: PackParts;
+}
+
+/** A stretch of a recording, in seconds. */
+export interface Cut extends ClipFile {
+  from: number;
+  to: number;
+}
+
+/** A conversation to listen to. */
+export interface Scene {
+  title: string;
+  /** who and where, in Vietnamese, giving no answer away */
+  context: string;
+  lines: SceneLine[];
+  /** its recording, and when each line starts and ends in it; without it the device reads the lines */
+  sound?: ClipFile & { times: [number, number][] };
+  /** lines that a new moment of the story starts with */
+  joins?: number[];
+  /** real people, from a VOA lesson */
+  real?: boolean;
+  /** a picture of the place and the people, giving no answer away */
+  picture?: string;
+}
+export interface SceneLine {
+  who: string;
+  en: string;
+  vi: string;
+  /** what is heard but is not a word: "tiếng ho" */
+  note?: string;
+  /** said by the second person: a device reads it in its second voice */
+  b?: true;
+}
+/** A question about some lines of a scene, answered by ear. `to`: the line after the last of them. */
+export interface SceneAsk extends Stretch {
+  exercise: Exercise;
+}
+/** Something said to the learner, with its question; without its recording the device says it. */
+export interface Said {
+  exercise: ListenChooseExercise;
+  sound?: Cut;
+}
+/** A text to read. */
+export interface PackText {
+  title: string;
+  paragraphs: string[];
+  /** each paragraph again, in pieces: those with a meaning can be tapped */
+  glossed: GlossPiece[][];
+}
+/** A piece of a text; `vi`: what it means, `w`: the word it is a form of, when it is written otherwise; `hard`: from the text's own glossary. */
+export interface GlossPiece {
+  t: string;
+  vi?: string;
+  w?: string;
+  hard?: true;
+}
+export interface PackRead extends PackText {
+  questions: Exercise[];
+  /** "True", "False" or "They don't say", as in the exam */
+  statement?: Exercise;
+}
+/** The learner's own sentences: some to finish, or a message to write. */
+export interface PackOwn {
+  title: string;
+  ask: (AskCard & { sound?: Cut })[];
+  write: { frames: Frame[] } | { prompt: string; points: string[]; model: string; minWords: number; help: HelpWord[] };
+  check: [string, string];
+}
+export interface PackParts {
+  names: Record<Exclude<LessonPart, "words">, string>;
+  /** words met just before the text they stand in */
+  extra: { hear: PackWord[]; read: PackWord[] };
+  talk: { scene: Scene; asks: SceneAsk[]; replies: Said[] };
+  hear: { scene: Scene; asks: SceneAsk[]; message: Said };
+  read: PackRead;
+  own: PackOwn;
 }
 
 /** An exercise done wrong and asked again on its day: the key it is filed under, and the lesson it comes from. */
@@ -77,6 +156,8 @@ export interface Mistake {
   from: string;
   /** said in a British voice (the pronunciation course) */
   gb?: boolean;
+  /** the recording of what is heard */
+  sound?: Cut;
 }
 
 /** `old`: a word learned before, due again. */
@@ -99,10 +180,35 @@ export type Item =
   | { id: string; kind: "spell"; word: PackWord; key: string; old?: boolean }
   /** the meaning: build the English sentence from tiles, a few of them wrong */
   | { id: string; kind: "build"; sentence: PackSentence; tiles: string[] }
-  /** one of the lesson's own exercises, or one done wrong before in the lesson called `from` */
-  | { id: string; kind: "exercise"; exercise: Exercise; key: string; from?: string; gb?: boolean }
+  /**
+   * one of the lesson's own exercises, or one done wrong before in the lesson called `from`. Something said to the
+   * learner (`of`), with its recording, can be read instead (`read`)
+   */
+  | { id: string; kind: "exercise"; exercise: Exercise; key: string; from?: string; gb?: boolean; of?: "reply" | "message"; sound?: Cut; read?: boolean }
   /** a sentence to say aloud */
-  | { id: string; kind: "speak"; sentence: PackSentence };
+  | { id: string; kind: "speak"; sentence: PackSentence }
+  /**
+   * a question about some lines of a conversation, answered by ear. `again`: they were heard for the question before;
+   * `read`: they are written out, after a mistake or for who cannot listen. `lesson`: the title of the lesson they are
+   * from, at the end of a review
+   */
+  | ({ id: string; kind: "scene"; scene: Scene; again?: boolean; read?: boolean; lesson?: string } & SceneAsk)
+  /** the whole conversation, heard with its lines in writing */
+  | { id: string; kind: "lines"; scene: Scene }
+  /** the text to read */
+  | { id: string; kind: "text"; text: PackText }
+  /** a question about it: it can be opened again */
+  | { id: string; kind: "reading"; text: PackText; exercise: Exercise }
+  /** a cue card: the learner asks, and is answered */
+  | { id: string; kind: "ask"; card: PackOwn["ask"][number] }
+  /** a sentence about oneself to finish, the `n`th */
+  | { id: string; kind: "frame"; n: number; frame: Frame; own: PackOwn }
+  /** a message to write */
+  | { id: string; kind: "compose"; own: PackOwn }
+  /** what was written, beside the model */
+  | { id: string; kind: "compare"; own: PackOwn }
+  /** what was written, said aloud */
+  | { id: string; kind: "tell"; own: PackOwn };
 
 export type ItemKind = Item["kind"];
 
@@ -184,20 +290,37 @@ export function itemAudio(item: Item): string | null {
     case "hear":
       return item.word.w;
     case "exercise":
-      return item.exercise.kind === "listen-choose" ? item.exercise.audioText : null;
+      return item.exercise.kind === "listen-choose" && !item.read ? item.exercise.audioText : null;
     default:
       return null;
   }
 }
 
+/** The recordings that some screens need, each once: fetched as the session opens. */
+export function clipsIn(items: readonly Item[]): ClipFile[] {
+  const files = items.flatMap((x) => {
+    const file = x.kind === "scene" || x.kind === "lines" ? x.scene.sound : x.kind === "exercise" ? x.sound : x.kind === "ask" ? x.card.sound : undefined;
+    return file ? [{ src: file.src, bytes: file.bytes }] : [];
+  });
+  return files.filter((f, i) => files.findIndex((x) => x.src === f.src) === i);
+}
+
+/** Whether every line of a scene is among those heard to their end. */
+export function heardWhole(scene: Scene, heard: Iterable<number>): boolean {
+  const lines = new Set(heard);
+  return scene.lines.every((_, i) => lines.has(i));
+}
+
 /**
- * The same question without its sound, for who cannot listen right now: the word is seen instead, or its meaning.
- * Null for an exercise that is nothing without it; any other item is itself.
+ * The same question without its sound, for who cannot listen right now: the word is seen instead, or its meaning; what
+ * people say is read. Null for an exercise that is nothing without it; any other item is itself.
  */
 export function silent(item: Item): Item | null {
   if (item.kind === "hear") return { ...item, kind: "meaning" };
   if (item.kind === "listen") return { ...item, kind: "recall" };
-  return item.kind === "exercise" && item.exercise.kind === "listen-choose" ? null : item;
+  if (item.kind === "scene") return item.read ? item : { ...item, read: true };
+  if (item.kind !== "exercise" || item.exercise.kind !== "listen-choose") return item;
+  return item.of === undefined ? null : item.read ? item : { ...item, read: true };
 }
 
 /**
@@ -209,16 +332,35 @@ export function itemVoice(item: Item, british: boolean): "GB" | "US" {
   return gb ? "GB" : "US";
 }
 
-/** Whether an item is answered (and counted): every kind but the cards to read. */
-export const isScored = (item: Item): boolean => item.kind !== "teach" && item.kind !== "tip";
+/** What is read, heard, said or written without a right answer. */
+const UNSCORED: ReadonlySet<ItemKind> = new Set(["teach", "tip", "lines", "text", "ask", "frame", "compose", "compare", "tell"]);
+/** Whether an item is answered (and counted). */
+export const isScored = (item: Item): boolean => !UNSCORED.has(item.kind);
+
+function gradeExercise(x: Exercise, a: Answer): Graded {
+  let ok = false;
+  if ((x.kind === "multiple-choice" || x.kind === "listen-choose") && a.kind === "choice") ok = checkChoice(x.answer, a.index);
+  else if (x.kind === "fill-blank" && a.kind === "text") ok = checkFillBlank(x.answers, a.value);
+  else if (x.kind === "correct" && a.kind === "text") ok = checkCorrection(x.answers, a.value);
+  else if (x.kind === "reorder" && a.kind === "tiles") ok = checkReorder(x.words, a.words);
+  const say = x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
+  return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say };
+}
+
+/** Where something is asked to be done, "please" is as good at the other end: "Please close the door", "Close the door, please". */
+const REQUEST = /^(?:can|could|may|open|read|show|tell|give|call|close|come|help|sit|stand|take|turn|write)\b/i;
+function waysToSay(en: string): string[] {
+  const [, body, end] = /^please (.+?)([.!]?)$/i.exec(en) ?? [];
+  if (body) return [en, `${body} please${end}`];
+  const [, asked, mark] = /^(.+?),? please([.?!]?)$/i.exec(en) ?? [];
+  return asked && REQUEST.test(asked) ? [en, `please ${asked}${mark}`] : [en];
+}
 
 /** Checks an answer. */
 export function grade(item: Item, a: Answer): Graded {
   switch (item.kind) {
     case "teach":
       return { ok: true, answer: item.word.w };
-    case "tip":
-      return { ok: true, answer: "" };
     case "meaning":
     case "recall":
     case "listen":
@@ -239,7 +381,7 @@ export function grade(item: Item, a: Answer): Graded {
       return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w };
     }
     case "build": {
-      const ok = a.kind === "tiles" && checkCorrection([item.sentence.en], a.words.join(" "));
+      const ok = a.kind === "tiles" && checkCorrection(waysToSay(item.sentence.en), a.words.join(" "));
       return { ok, answer: item.sentence.en, meaning: item.sentence.vi, say: item.sentence.en };
     }
     case "speak": {
@@ -247,15 +389,17 @@ export function grade(item: Item, a: Answer): Graded {
       return { ok: m.percent >= SPEAK_PASS, answer: item.sentence.en, meaning: item.sentence.vi, heard: m.words };
     }
     case "exercise": {
-      const x = item.exercise;
-      let ok = false;
-      if ((x.kind === "multiple-choice" || x.kind === "listen-choose") && a.kind === "choice") ok = checkChoice(x.answer, a.index);
-      else if (x.kind === "fill-blank" && a.kind === "text") ok = checkFillBlank(x.answers, a.value);
-      else if (x.kind === "correct" && a.kind === "text") ok = checkCorrection(x.answers, a.value);
-      else if (x.kind === "reorder" && a.kind === "tiles") ok = checkReorder(x.words, a.words);
-      const say = x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
-      return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say };
+      const g = gradeExercise(item.exercise, a);
+      // what was said to the learner is not read again: a reply is followed by the right answer, a message by nothing
+      if (item.of === "reply" && "options" in item.exercise) return { ...g, say: item.exercise.options[item.exercise.answer] };
+      return item.of === "message" ? { ...g, say: undefined } : g;
     }
+    // nothing is read aloud over a conversation, nor over a text
+    case "scene":
+    case "reading":
+      return { ...gradeExercise(item.exercise, a), say: undefined };
+    default:
+      return { ok: true, answer: "" };
   }
 }
 
@@ -265,17 +409,20 @@ export const isRetry = (item: Item): boolean => item.id.endsWith(AGAIN);
 /** The question an item asks, the same for its first and second time: one step of the progress bar. */
 export const questionId = (item: Item): string => (isRetry(item) ? item.id.slice(0, -AGAIN.length) : item.id);
 
+/** Whether a question that comes back is asked right away: what was heard is still fresh, and is read this time. */
+export const returnsAtOnce = (again: Item): boolean => again.kind === "scene";
+
 /**
- * What a wrong answer brings back at the end of the session: the same question, its options in a new order. A
- * board of pairs brings back only the words mixed up on it, each on its own; a sentence said aloud nothing.
+ * What a wrong answer brings back at the end of the session (or right away, see returnsAtOnce): the same question, its
+ * options in a new order. A board of pairs brings back only the words mixed up on it, each on its own; a sentence said
+ * aloud nothing.
  */
 export function retriesOf(item: Item, a: Answer, rng: Rng): Item[] {
   const id = item.id + AGAIN;
+  if (!isScored(item) || item.kind === "speak") return [];
   switch (item.kind) {
-    case "teach":
-    case "tip":
-    case "speak":
-      return [];
+    case "scene":
+      return [{ ...item, id, read: true }];
     case "meaning":
     case "recall":
     case "listen":
@@ -336,7 +483,7 @@ export interface SessionSummary {
   words: Asked[];
   /** each exercise asked, by the key it is filed under when wrong */
   exercises: Asked[];
-  /** the lesson's own exercises met in this session */
+  /** the lesson's own exercises and questions met in this session */
   exerciseIds: string[];
 }
 
@@ -365,7 +512,7 @@ export function summarize(outcomes: readonly Outcome[]): SessionSummary {
     bestCombo,
     words: [...words].map(([key, ok]) => ({ key, ok })),
     exercises: first.flatMap((o) => (o.item.kind === "exercise" ? [{ key: o.item.key, ok: o.ok }] : [])),
-    exerciseIds: [...new Set(first.flatMap((o) => (o.item.kind === "exercise" && o.item.from === undefined ? [o.item.exercise.id] : [])))],
+    exerciseIds: [...new Set(first.flatMap(({ item }) => ((item.kind === "exercise" && item.from === undefined) || item.kind === "scene" || item.kind === "reading" ? [item.exercise.id] : [])))],
   };
 }
 

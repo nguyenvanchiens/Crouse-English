@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, Volume2, XCircle } from "lucide-react";
 import type { Exercise } from "@/content/types";
 import { play } from "@/lib/farm-sfx";
+import { savedPlace, type ExerciseProgress } from "@/lib/lesson-draft";
+import { hush } from "@/lib/lesson-sound";
 import { correctAnswerText, percentScore } from "@/lib/scoring";
 import { CorrectSentence } from "@/components/exercises/correct-sentence";
 import { FillBlank } from "@/components/exercises/fill-blank";
@@ -12,12 +14,16 @@ import { MultipleChoice } from "@/components/exercises/multiple-choice";
 import { Reorder } from "@/components/exercises/reorder";
 import { SentenceMeaning } from "@/components/ui/sentence-meaning";
 
-function ExerciseItem({ item, locked, onAnswer }: { item: Exercise; locked: boolean; onAnswer: (ok: boolean) => void }) {
+/** Plays what a question is about, slower when asked to; null when it cannot be heard. */
+export type Hear = ((slow: boolean) => void) | null;
+
+function ExerciseItem({ item, locked, onAnswer, hear }: { item: Exercise; locked: boolean; onAnswer: (ok: boolean) => void; hear?: Hear }) {
   switch (item.kind) {
     case "multiple-choice":
-      return <MultipleChoice item={item} locked={locked} onAnswer={onAnswer} />;
+      // about something heard: the options are not read aloud over it
+      return <MultipleChoice item={item} locked={locked} onAnswer={onAnswer} quiet={hear !== undefined} />;
     case "listen-choose":
-      return <ListenChoose item={item} locked={locked} onAnswer={onAnswer} />;
+      return <ListenChoose item={item} locked={locked} onAnswer={onAnswer} hear={hear} />;
     case "fill-blank":
       return <FillBlank item={item} locked={locked} onAnswer={onAnswer} />;
     case "reorder":
@@ -27,31 +33,21 @@ function ExerciseItem({ item, locked, onAnswer }: { item: Exercise; locked: bool
   }
 }
 
-/** Where the learner is in an exercise set; kept by the lesson so leaving the step does not reset it. */
-export interface ExerciseProgress {
-  i: number;
-  correct: number;
-  score: number | null;
-  /** result of item `i` if it was already checked; keeps a wrong answer from being retried by leaving */
-  answered?: boolean | null;
-  /** how each item went the first time, by its id, whatever is redone since: what the review goes by (not in an old draft) */
-  answers?: Record<string, boolean>;
-}
-
 export interface ExerciseResult { score: number; correct: number; total: number }
 
 /**
  * A run of exercise items, one at a time, scored at the end. Used by the exercise step and by reading and dialogue
  * checks; and by a level test (`test`), whose result is the lesson's own screen: no score here, no second go at the
- * same questions.
+ * same questions. `hear`: for questions about something heard, how each is played again.
  */
 export function StepExercise({
   items,
-  saved,
+  saved: kept,
   onProgress,
   onComplete,
   flat = false,
   test = false,
+  hear,
 }: {
   items: Exercise[];
   saved?: ExerciseProgress;
@@ -60,7 +56,9 @@ export function StepExercise({
   /** embedded in another card: no card frame of its own */
   flat?: boolean;
   test?: boolean;
+  hear?: (item: Exercise) => Hear;
 }) {
+  const [saved] = useState(() => savedPlace(kept, items.length));
   const [i, setI] = useState(saved?.i ?? 0);
   const [result, setResult] = useState<boolean | null>(saved?.answered ?? null);
   const [correct, setCorrect] = useState(saved?.correct ?? 0);
@@ -73,6 +71,7 @@ export function StepExercise({
   const total = items.length;
   const item = items[i];
   const last = i === total - 1;
+  const replay = hear?.(item);
   const frame = flat ? "" : "clay p-6 sm:p-8";
 
   // Keep keyboard focus on the next action as the checked/next buttons unmount.
@@ -87,6 +86,7 @@ export function StepExercise({
   }, [score]);
 
   function onAnswer(ok: boolean) {
+    hush();
     // the same chime and buzz as the quick practice (off with the sound switch there)
     play(ok ? "right" : "wrong");
     if (!ok) navigator.vibrate?.(70);
@@ -141,7 +141,13 @@ export function StepExercise({
     <div className={frame}>
       <p className="mb-4 text-sm font-semibold text-ink-soft">Câu {i + 1}/{total}</p>
       <div ref={itemRef} tabIndex={-1} aria-label={`Câu ${i + 1}`}>
-        <ExerciseItem key={`${attempt}-${item.id}`} item={item} locked={result !== null} onAnswer={onAnswer} />
+        {replay && item.kind !== "listen-choose" && (
+          <button type="button" onClick={() => replay(false)} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-sky px-4 font-semibold hover:bg-sun-soft">
+            <Volume2 className="size-5" aria-hidden />
+            Nghe lại đoạn này
+          </button>
+        )}
+        <ExerciseItem key={`${attempt}-${item.id}`} item={item} locked={result !== null} onAnswer={onAnswer} hear={replay} />
       </div>
       <div role="status" aria-live="polite">
         {result !== null && (
@@ -150,7 +156,12 @@ export function StepExercise({
               {result ? <CheckCircle2 className="size-6" aria-hidden /> : <XCircle className="size-6" aria-hidden />}
               {result ? "Chính xác!" : `Chưa đúng. Đáp án: ${correctAnswerText(item)}`}
             </p>
-            {item.meaning && <SentenceMeaning en={item.meaning.en} vi={item.meaning.vi} className="mt-3" />}
+            {item.meaning && (
+              // a tap on the sentence reads it, with nothing else playing
+              <div onClickCapture={hush}>
+                <SentenceMeaning en={item.meaning.en} vi={item.meaning.vi} className="mt-3" />
+              </div>
+            )}
             {item.explain && <p className="mt-2">{item.explain}</p>}
           </div>
         )}

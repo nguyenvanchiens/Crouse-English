@@ -121,7 +121,7 @@ describe("a day that asks what it promises", () => {
       const one = questsFor(day, { ...stats(1), day }, 3, 5);
       expect(none.filter((q) => q.progress >= q.target).length).toBe(0);
       // one quest about sessions is enough: a second would read as the same task twice
-      expect(none.filter((q) => q.title.startsWith("Xong 1 lượt")).map((q) => q.title)).toEqual(["Xong 1 lượt luyện hoặc ôn 3 phút"]);
+      expect(none.filter((q) => q.title.startsWith("Xong 1 lượt")).map((q) => q.title)).toEqual(["Xong 1 lượt luyện hoặc ôn"]);
       expect(one.filter((q) => q.progress >= q.target).map((q) => q.id)).toEqual(["session"]);
     }
   });

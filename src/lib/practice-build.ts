@@ -1,7 +1,11 @@
+import { REPLY } from "@/content/builders";
 import type { Exercise } from "@/content/types";
-import { apartFrom, comingWords, dueWords, newShare, newWords, reviewPlan, TAUGHT_AT_ONCE } from "./due";
+import { apartFrom, comingWords, dueWords, reviewPlan, TAUGHT_AT_ONCE } from "./due";
+import type { Piece } from "./listen-again";
+import { freshWords } from "./new-words";
 import { buildable, choice, distractors, isScored, sentenceTiles, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
-import { exerciseKey, lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
+import { secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
+import { cardOf, exerciseKey, lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { normalize } from "./scoring";
 import { freshFirst, shuffled, type Rng } from "./test-draw";
 import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-book";
@@ -15,15 +19,17 @@ import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-b
  */
 
 /** Pairs on a board. */
-const BOARD = 5;
-/** The most questions a session asks, and the most screens it has with its cards to read: about three minutes. */
+export const BOARD = 5;
+/** The most questions a lesson's session asks, and the most screens it has with its cards to read. */
 export const MAX_QUESTIONS = 14;
 export const MAX_SCREENS = 18;
 /** A lesson's session asks this many words one by one, new and old together. */
 const SINGLES = 6;
 /** Lesson exercises in a session: the first one leaves room for the grammar point; a chapter review is made of them. */
 const EXERCISES = { first: 3, later: 4, review: 8 } as const;
-/** In a review: words written out, at most, and what it is filled up to when little is due. */
+/** In a review: its questions and its boards, at most; words written out; and what it is filled up to when little is due. */
+const REVIEW_QUESTIONS = 18;
+const REVIEW_BOARDS = 3;
 const REVIEW_SPELLED = 4;
 const REVIEW_FILL = 14;
 
@@ -51,6 +57,8 @@ export interface SessionContext extends BuildContext {
   stt: boolean;
   /** sessions of this lesson before this one (see sessionsBefore) */
   sessions: number;
+  /** the words of a lesson learned part by part: its first session */
+  words?: boolean;
 }
 
 /** How often a lesson was practised before; done in full, its grammar has been read too. */
@@ -60,7 +68,7 @@ export const sessionsBefore = (state: ProgressState, course: string, lesson: str
 };
 
 /** A word to ask: its card's box, and whether it was learned before this session. */
-interface Ask {
+export interface Ask {
   key: string;
   word: PackWord;
   box: number;
@@ -79,7 +87,8 @@ const PLAIN: PackWord[] = ["house: ngôi nhà", "water: nước", "morning: bu�
   return { w, ipa: "", vi };
 });
 
-function kit({ srs, today, tts, rng }: BuildContext, book: WordBook) {
+/** The ways to ask a word, and the words due, for a session built from `ctx`. */
+export function kit({ srs, today, tts, rng }: BuildContext, book: WordBook) {
   let n = 0;
   const id = (k: string) => `${k}-${n++}`;
   const old = (x: Ask) => (x.old ? { old: true } : {});
@@ -123,15 +132,27 @@ function kit({ srs, today, tts, rng }: BuildContext, book: WordBook) {
     board,
     teach: (x: Ask): Item => ({ id: id("teach"), kind: "teach", word: x.word, key: x.key }),
     spell: (x: Ask): Item => ({ id: id("spell"), kind: "spell", word: x.word, key: x.key, ...old(x) }),
-    mistake: ({ key, exercise, from, gb }: Mistake): Item => ({ id: id("exercise"), kind: "exercise", exercise, key, from, ...(gb ? { gb } : {}) }),
+    mistake: ({ key, exercise, from, gb, sound }: Mistake): Item => ({
+      id: id("exercise"),
+      kind: "exercise",
+      exercise,
+      key,
+      from,
+      ...(gb ? { gb } : {}),
+      // only what is said to the learner in a lesson's sessions has a recording of its own
+      ...(sound ? { sound, of: exercise.kind === "listen-choose" && exercise.question === REPLY ? ("reply" as const) : ("message" as const) } : {}),
+    }),
     id,
     due: dueWords(srs, today, (k) => book.get(k) !== undefined).map((key): Ask => ({ key, word: book.get(key)!, box: srs[key].box, old: true })),
   };
 }
 
-const canAsk = (x: Exercise, tts: boolean) => tts || x.kind !== "listen-choose";
+/** Whether an exercise can be asked here: one that is heard needs the device's voice, or its recording. */
+export const canAsk = (x: Exercise, tts: boolean, sound?: unknown) => tts || sound !== undefined || x.kind !== "listen-choose";
 /** A word never asked: learned in a full lesson (`old`), or new. */
-const first = (x: KeyedWord, old: boolean): Ask => ({ ...x, box: 0, old });
+export const first = (x: KeyedWord, old: boolean): Ask => ({ ...x, box: 0, old });
+/** The words a session is built from when nothing else was loaded: its lesson's. */
+export const ownBook = (pack: PracticePack): WordBook => wordBook([{ course: pack.course, lists: [pack.words, ...(pack.parts ? [[...pack.parts.extra.hear, ...pack.parts.extra.read]] : []), pack.earlier] }]);
 const byBox = (a: Ask, b: Ask) => a.box - b.box;
 
 /**
@@ -142,19 +163,15 @@ const byBox = (a: Ask, b: Ask) => a.box - b.box;
  */
 export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const { rng, tts } = ctx;
-  const book = ctx.book ?? wordBook([{ course: pack.course, lists: [pack.words, pack.earlier] }]);
-  const k = kit(ctx, book);
+  const k = kit(ctx, ctx.book ?? ownBook(pack));
   const own = pack.words.map((word): Ask => {
     const key = vocabKey(pack.course, word.w);
-    return { key, word, box: ctx.srs[key]?.box ?? 0, old: false };
+    return { key, word, box: cardOf(ctx.srs, key)?.box ?? 0, old: false };
   });
   const mine = new Set(own.map((x) => x.key));
   const { taught: learned = [] } = ctx;
-  const unmet = newWords(own.filter((x) => ctx.srs[x.key] === undefined), [...k.due, ...learned]);
-  // a word written like a new one of the lesson waits for another day, and any of them in a chapter's practice
-  const added = pack.review ? [] : apartFrom(ctx.added ?? [], unmet);
-  const share = newShare(k.due.length, unmet.length, added.length);
-  const fresh = [...unmet.slice(0, share.own), ...added.slice(0, share.added).map((x) => first(x, false))];
+  const taughtNow = freshWords(pack, ctx.words ? "words" : null, { srs: ctx.srs, due: k.due, taught: learned, added: ctx.added ?? [] });
+  const fresh = [...taughtNow.own, ...taughtNow.added].map((x) => first(x, false));
   const due = apartFrom(k.due, fresh);
   // a lesson's own before the others; a chapter's practice asks them in their order, as "Mai có gì?" named them
   const taught = apartFrom(learned, fresh).sort((a, b) => (pack.review ? 0 : Number(mine.has(b.key)) - Number(mine.has(a.key))));
@@ -171,7 +188,8 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   if (queue.length > 0) singles.push(...queue.splice(Math.max(0, queue.length - (alone - singles.length))));
 
   // a session asks about its lesson too: with few new and few due, the words of the lesson known least
-  const known = shuffled(apartFrom(own.filter((x) => ctx.srs[x.key] !== undefined), [...singles, ...queue, ...(spelled ? [spelled] : [])]), rng).sort(byBox);
+  const met = (x: Ask) => cardOf(ctx.srs, x.key) !== undefined;
+  const known = shuffled(apartFrom(own.filter(met), [...singles, ...queue, ...(spelled ? [spelled] : [])]), rng).sort(byBox);
   while (fresh.length + singles.length < 4 && known.length > 0) singles.push(known.shift()!);
 
   const board1 = k.fillBoard(fresh, queue, known, singles);
@@ -185,13 +203,13 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const words = [opener, ...cards.slice(0, 2).flat(), next, ...cards.slice(2).flat(), ...others].filter((x) => x !== undefined);
 
   const focus = [...known, ...singles.filter((x) => !x.old), ...fresh];
-  if (!pack.review) spelled ??= focus.find((x) => ctx.srs[x.key] && spellable(x.word)) ?? focus.find((x) => spellable(x.word, 10));
+  if (!pack.review) spelled ??= focus.find((x) => met(x) && spellable(x.word)) ?? focus.find((x) => spellable(x.word, 10));
   const spell = spelled ? [k.spell(spelled)] : [];
   const boards = [boardOf(board1), boardOf(board2)];
 
   // what is left of the session is for sentences, the lesson's exercises before all
   const isFirst = ctx.sessions === 0 && !pack.review;
-  const again = isFirst ? undefined : ctx.mistakes?.find((m) => canAsk(m.exercise, tts));
+  const again = isFirst ? undefined : ctx.mistakes?.find((m) => canAsk(m.exercise, tts, m.sound));
   const heard = pack.exercises.filter((x) => canAsk(x, tts) && exerciseKey(pack.course, x.id) !== again?.key);
   const picked = isFirst ? heard.filter(isPicked) : [];
   const pool: Exercise[] = [];
@@ -251,14 +269,14 @@ function spread<T>(main: readonly T[], extras: readonly T[]): T[] {
  * A review of everything learned: the words due from every course, the weakest first, and the exercises done wrong.
  * With places left it asks words of full lessons for the first time and teaches some the learner added, then goes over
  * those coming up (right before its day, a word stays where it is). Empty for a learner who has met nothing, and when
- * all that waits did not load.
+ * all that waits did not load. `piece`: heard and asked at its end, while there is time for it.
  */
-export function buildReview(ctx: BuildContext): Item[] {
+export function buildReview({ piece, ...ctx }: BuildContext & { piece?: Piece | null }): Item[] {
   const book = ctx.book ?? wordBook([]);
   const k = kit(ctx, book);
   const { taught = [], missing = false } = ctx;
   const added = missing ? [] : (ctx.added ?? []);
-  const wrong = (ctx.mistakes ?? []).filter((m) => canAsk(m.exercise, ctx.tts));
+  const wrong = (ctx.mistakes ?? []).filter((m) => canAsk(m.exercise, ctx.tts, m.sound));
   const plan = reviewPlan({ words: k.due.length, mistakes: wrong.length, taught: taught.length, added: added.length });
   const mistakes = wrong.slice(0, plan.mistakes).map(k.mistake);
   const queue = [...k.due.slice(0, plan.words), ...taught.slice(0, plan.taught).map((x) => first(x, true))].sort(byBox);
@@ -274,24 +292,38 @@ export function buildReview(ctx: BuildContext): Item[] {
   const weakest = k.fillBoard([], queue);
   // too few for a board: each asked alone
   if (weakest.length < 3) queue.unshift(...weakest.splice(0));
-  const alone = MAX_QUESTIONS - (weakest.length > 0 ? 1 : 0) - mistakes.length - fresh.length;
-  const left = [...queue];
-  const more = fresh.length > 0 || queue.length > alone ? k.fillBoard(fresh, left, pool) : [];
-  const second = more.length >= 3 ? more : [];
-  const singles = (second.length > 0 ? left : queue).slice(0, alone - (second.length > 0 ? 1 : 0));
+  const boards = weakest.length > 0 ? [weakest] : [];
+  /** Questions left for words asked one by one. */
+  const alone = () => REVIEW_QUESTIONS - boards.length - mistakes.length - fresh.length;
+  // the words just taught are matched on the second board; another only when not every word could be asked alone
+  let rest = queue;
+  for (let start = fresh; boards.length < REVIEW_BOARDS && (start.length > 0 || rest.length > alone()); start = []) {
+    const left = [...rest];
+    const on = k.fillBoard(start, left, pool);
+    if (on.length < 3) break;
+    boards.push(on);
+    rest = left;
+  }
+  const singles = rest.slice(0, alone());
+  const matched = boards.map(k.board);
+  const opening = weakest.length > 0 ? matched.splice(0, 1) : [];
 
   // written out: the strongest, those that will be away the longest
   const spelled = new Set(singles.filter((x) => x.box >= 4 && spellable(x.word)).slice(-REVIEW_SPELLED));
   const main = singles.map((x) => [spelled.has(x) ? k.spell(x) : k.quizByBox(x)]);
   const cards = fresh.map((x) => [k.teach(x), k.quizByBox(x)]);
   // few words: asked again, by ear and by eye, then recalled; those just taught at the very end, after their cards
-  const asked = main.length + cards.length + (weakest.length > 0 ? 1 : 0) + (second.length > 0 ? 1 : 0) + mistakes.length;
+  const asked = main.length + cards.length + boards.length + mistakes.length;
   const over = repeats([...pool, ...fresh], Math.max(0, 8 - asked), ctx.tts);
   const again = (old: boolean) => over.flatMap(([kind, x]) => (x.old === old ? [k.quiz(kind, x)] : []));
   main.push(...again(true).map((x) => [x]));
 
-  const extras = spread([...cards, ...(second.length > 0 ? [[k.board(second)]] : [])], mistakes.map((m) => [m]));
-  return [...(weakest.length > 0 ? [k.board(weakest)] : []), ...spread(main, extras).flat(), ...again(false)];
+  const extras = spread([...cards, ...matched.map((b) => [b])], mistakes.map((m) => [m]));
+  const items = [...opening, ...spread(main, extras).flat(), ...again(false)];
+  if (!piece || items.length === 0) return items;
+  const { scene, exercise, title } = piece;
+  const heard: Item = { id: k.id("scene"), kind: "scene", scene, from: 0, to: scene.lines.length, exercise, lesson: title, ...(scene.sound || ctx.tts ? {} : { read: true }) };
+  return sessionSeconds(items) + secondsOf(heard) > SESSION_SECONDS ? items : [...items, heard];
 }
 
 /** `n` more questions on a few words, no word asked the same way twice. */

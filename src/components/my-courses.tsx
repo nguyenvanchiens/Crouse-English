@@ -9,11 +9,14 @@ import type { Course } from "@/content/types";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { asksAnything } from "@/lib/due";
 import { courseStanding, nextStep, REVIEW_HREF } from "@/lib/learn-path";
+import { levelPose } from "@/lib/mascot";
+import { SHORT } from "@/lib/part-text";
 import { displayStreak, todayKey } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { reviewText, testLine } from "@/lib/step-text";
 import { GOAL_META } from "@/components/course/goal-meta";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Mascot } from "@/components/ui/mascot";
 import { PersistNotice } from "@/components/ui/persist-notice";
 import { CourseNext } from "@/components/learner/course-next";
 import { BadgeShelf, DailyGoal, WeekChart } from "@/components/learner/progress-widgets";
@@ -39,7 +42,7 @@ export function MyCourses({ courses }: { courses: Course[] }) {
           <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
           <span>
             <span className="block font-display text-2xl font-extrabold">{reviewText(review).title}</span>
-            <span className="block text-ink-soft">{reviewText(review).note ?? "Ba phút ôn hôm nay giúp bạn nhớ lâu những từ đã học."}</span>
+            <span className="block text-ink-soft">{reviewText(review).note ?? `Ôn ${SHORT} hôm nay để nhớ lâu những từ đã học.`}</span>
           </span>
         </Link>
       )}
@@ -108,10 +111,14 @@ export function MyCourses({ courses }: { courses: Course[] }) {
         <div className="grid gap-6 md:grid-cols-2">
           {mine.map((c) => {
             const standing = courseStanding(c, state);
+            const pose = levelPose(c);
             return (
               <article key={c.slug} className={`clay flex flex-col p-6 ${GOAL_META[c.goal].tone}`}>
-                <h2 className="font-display text-2xl font-extrabold">{c.title}</h2>
-                <ProgressBar value={standing.percent} label={`${c.title}: đã qua ${standing.covered}/${standing.total} bài`} className="mt-5" />
+                <div className="flex items-end justify-between gap-3">
+                  <h2 className="min-w-0 self-center text-balance font-display text-2xl font-extrabold">{c.title}</h2>
+                  {pose && <Mascot pose={pose} className="-mt-2 h-20 shrink-0" />}
+                </div>
+                <ProgressBar value={standing.percent} label={`${c.title}: đã qua ${standing.covered}/${standing.total} bài`} className="mt-3" />
                 <p className="mt-2 font-medium">
                   Đã qua {standing.covered}/{standing.total} bài. {standing.test && `${testLine(standing)}.`}
                 </p>

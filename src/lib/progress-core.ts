@@ -1,6 +1,8 @@
-import type { Course, Lesson, Level } from "@/content/types";
-import { FINAL_PASS } from "@/content/review";
-import { isLevel } from "./course-utils";
+import type { Course, Lesson, LessonPart, Level } from "@/content/types";
+import { FINAL_PASS, FINAL_SLUG } from "@/content/review";
+import { TAUGHT_AT_A1 } from "@/content/twins";
+import { askedLessons, isLevel } from "./course-utils";
+import { PARTS, withLater, withPart, withSkip } from "./part-marks";
 import { RACE } from "@/content/race";
 import { emptyDaily, questKey, questsFor } from "./quests";
 import {
@@ -34,6 +36,8 @@ import {
 export const STORAGE_KEY = "ce:progress:v1";
 /** Where the review's own records are kept a second time (see reviewCopy). */
 export const REVIEW_KEY = "ce:review:v1";
+/** Where the parts of the lessons are kept (see partsCopy). */
+export const PARTS_KEY = "ce:parts:v1";
 
 export interface LessonRecord { done: boolean; score: number | null; completedAt: string }
 export interface Streak { current: number; lastDay: string | null }
@@ -73,6 +77,10 @@ export interface ProgressState {
   reviews: ReviewRecord;
   /** the last level test taken in each course, by course slug; the best score is in `lessons` */
   tests: Record<string, TestRecord>;
+  /** what the short sessions of each lesson left behind, by lessonKey(): marks only ever added (see lib/part-marks) */
+  parts: Record<string, string[]>;
+  /** the lessons that were behind the learner when lessons got their short sessions: nothing leads them back into those */
+  before: string[];
 }
 
 /**
@@ -121,6 +129,8 @@ export function emptyState(): ProgressState {
     mistakes: {},
     reviews: emptyReviews(),
     tests: {},
+    parts: {},
+    before: [],
   };
 }
 
@@ -152,8 +162,38 @@ function savedRecord(raw: string | null): Record<string, unknown> | null {
  */
 export const reviewCopy = ({ mistakes, reviews, tests }: ProgressState): Pick<ProgressState, "mistakes" | "reviews" | "tests"> => ({ mistakes, reviews, tests });
 
-/** The progress saved; `copy` is what was kept of the review, used when the progress was saved without it. */
-export function parseState(raw: string | null, copy: string | null = null): ProgressState {
+/**
+ * The parts of the lessons, kept apart only: such a page would save the progress without them, and they would be gone.
+ * `savedState` is the progress as it is saved, without them.
+ */
+export const partsCopy = ({ parts, before }: ProgressState): { marks: ProgressState["parts"]; before: string[] } => ({ marks: parts, before });
+export function savedState(state: ProgressState): Omit<ProgressState, "parts" | "before"> {
+  const saved: Partial<ProgressState> = { ...state };
+  delete saved.parts;
+  delete saved.before;
+  return saved as Omit<ProgressState, "parts" | "before">;
+}
+
+/** The lessons behind a learner who comes from before lessons had parts: done in full, practised enough, a test passed. */
+const behind = ({ lessons, practiced }: ProgressState): string[] => [
+  ...new Set([
+    ...Object.entries(lessons).flatMap(([k, l]) => (l.done && (!k.endsWith(`/${FINAL_SLUG}`) || (l.score ?? 0) >= FINAL_PASS) ? [k] : [])),
+    ...Object.entries(practiced).flatMap(([k, p]) => (p.covered ? [k] : [])),
+  ]),
+];
+
+/**
+ * The progress saved; `copy` is what was kept of the review, used when the progress was saved without it, and `parts`
+ * what was kept of the lessons' parts: without it this learner comes from before there were any.
+ */
+export function parseState(raw: string | null, copy: string | null = null, parts: string | null = null): ProgressState {
+  const state = parseMain(raw, copy);
+  const kept = savedRecord(parts);
+  if (kept === null) return { ...state, before: behind(state) };
+  return { ...state, parts: isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {}, before: strings(kept.before) };
+}
+
+function parseMain(raw: string | null, copy: string | null): ProgressState {
   const data = savedRecord(raw);
   if (data?.version !== 1) return emptyState();
   const review = data.mistakes === undefined ? (savedRecord(copy) ?? {}) : data;
@@ -193,6 +233,8 @@ export function parseState(raw: string | null, copy: string | null = null): Prog
     tests: isRecord(review.tests)
       ? Object.fromEntries(Object.entries(review.tests).flatMap(([k, v]) => (isTestRecord(v) ? [[k, { at: v.at, score: v.score, weak: strings(v.weak), revised: strings(v.revised) }]] : [])))
       : {},
+    parts: {},
+    before: [],
     streak:
       isRecord(streak) && Number.isInteger(streak.current) && (streak.current as number) >= 0
         ? { current: streak.current as number, lastDay: typeof streak.lastDay === "string" ? streak.lastDay : null }
@@ -389,7 +431,7 @@ export function lessonKey(courseSlug: string, lessonSlug: string): string {
 }
 
 export function courseProgress(course: Course, state: ProgressState): CourseProgress {
-  const lessons = course.modules.flatMap((m) => m.lessons);
+  const lessons = askedLessons(course, state.before);
   const isDone = (l: Lesson) => state.lessons[lessonKey(course.slug, l.slug)]?.done === true;
   const done = lessons.filter(isDone).length;
   const total = lessons.length;
@@ -417,13 +459,12 @@ export function certificateStatus(course: Course, state: ProgressState): Certifi
   return score >= FINAL_PASS ? { status: "earned", finalScore: score } : { status: "final-failed", finalScore: score };
 }
 
+/** When the last of a course's lessons was done in full; one added since then does not move the day. */
 export function lastCompletedAt(course: Course, state: ProgressState): string | null {
   let latest: string | null = null;
-  for (const m of course.modules) {
-    for (const l of m.lessons) {
-      const rec = state.lessons[lessonKey(course.slug, l.slug)];
-      if (rec?.done && (latest === null || rec.completedAt > latest)) latest = rec.completedAt;
-    }
+  for (const l of askedLessons(course, state.before)) {
+    const rec = state.lessons[lessonKey(course.slug, l.slug)];
+    if (rec?.done && (latest === null || rec.completedAt > latest)) latest = rec.completedAt;
   }
   return latest;
 }
@@ -554,12 +595,18 @@ export function applyReviewWord(state: ProgressState, key: string, remembered: b
   return applyQuestAwards({ ...next, points: awardVocab(next.points, today, now), daily: { ...d, words: d.words + 1 } }, now);
 }
 
+const A1_KEY = "tieng-anh-a1";
+const SHARED = new Set(Object.entries(TAUGHT_AT_A1).flatMap(([course, words]) => words.map((w) => vocabKey(course, w))));
+/** A word's card; of one that a later course teaches again, the card it got at A1 until it has its own. */
+export const cardOf = (srs: Record<string, SrsCard>, key: string): SrsCard | undefined =>
+  srs[key] ?? (SHARED.has(key) ? srs[vocabKey(A1_KEY, key.slice(key.indexOf("/") + 1))] : undefined);
+
 /**
  * A word met in a quick-practice session: right moves it to the next box when it is due (or new), and leaves
  * it alone when it is not due yet, so two sessions in a day do not skip a box; wrong sends it back to the first.
  */
 export function practiceCard(srs: Record<string, SrsCard>, key: string, ok: boolean, today: string): Record<string, SrsCard> {
-  const prev = srs[key];
+  const prev = cardOf(srs, key);
   if (!ok) return { ...srs, [key]: { box: 0, due: addDays(today, 1) } };
   if (prev && prev.due > today) return srs;
   const box = Math.min((prev?.box ?? 0) + 1, SRS_INTERVALS.length);
@@ -602,6 +649,9 @@ export interface SessionInput {
   exercises?: Asked[];
   /** every word the lesson teaches: it is behind the learner only once all have been met */
   lessonWords?: string[];
+  /** the part of the lesson this was, and what it left (see lib/part-marks) */
+  part?: LessonPart;
+  marks?: readonly string[];
   xp: number;
 }
 
@@ -623,13 +673,14 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
   for (const w of s.words) srs = practiceCard(srs, w.key, w.ok, today);
   let mistakes = next.mistakes;
   for (const x of s.exercises ?? []) mistakes = mistakeCard(mistakes, x.key, x.ok, today);
-  let { practiced, reviews, tests } = next;
+  let { practiced, reviews, tests, parts } = next;
   if (s.course !== null && s.lesson !== null) {
     const key = lessonKey(s.course, s.lesson);
+    if (s.part) parts = { ...parts, [key]: withPart(marksOf(next, key), s.part, s.marks) };
     const prev = practiced[key];
     const n = (prev?.n ?? 0) + 1;
     const best = Math.max(prev?.best ?? 0, Math.round(s.accuracy));
-    const met = (s.lessonWords ?? []).every((k) => srs[k] !== undefined);
+    const met = (s.lessonWords ?? []).every((k) => cardOf(srs, k) !== undefined);
     const covered = prev?.covered === true || n >= COVER_ANYWAY || (n >= COVER_AFTER && best >= COVER_BEST && met);
     practiced = { ...practiced, [key]: { n, best, first: prev?.first ?? prev?.at ?? now.toISOString(), at: now.toISOString(), covered } };
     reviews = { ...reviews, run: 0 };
@@ -649,6 +700,7 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
       practiced,
       reviews,
       tests,
+      parts,
       daily: {
         day: today,
         sessions: d.sessions + 1,
@@ -660,6 +712,31 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
     },
     now,
   );
+}
+
+/**
+ * What a lesson's short sessions have left (see lib/part-marks). A lesson practised with no part to show for it was
+ * practised as a whole, before it had any: its words were asked.
+ */
+export function marksOf(state: Pick<ProgressState, "parts" | "practiced">, key: string): readonly string[] {
+  const marks = state.parts[key] ?? [];
+  return state.practiced[key] && !PARTS.some((p) => marks.includes(p)) ? ["words", ...marks] : marks;
+}
+
+/** A part of a lesson put aside, and the rest of a lesson left. */
+export function applyPutAside(state: ProgressState, courseSlug: string, lessonSlug: string, part: LessonPart): ProgressState {
+  const key = lessonKey(courseSlug, lessonSlug);
+  return { ...state, parts: { ...state.parts, [key]: withLater(marksOf(state, key), part) } };
+}
+export function applySkipRest(state: ProgressState, courseSlug: string, lessonSlug: string): ProgressState {
+  const key = lessonKey(courseSlug, lessonSlug);
+  return { ...state, parts: { ...state.parts, [key]: withSkip(marksOf(state, key)) } };
+}
+/** What the full lesson leaves of its listening (see lib/part-marks): marks only, it is no session of its own. */
+export function applyLeaveMarks(state: ProgressState, courseSlug: string, lessonSlug: string, marks: readonly string[]): ProgressState {
+  const key = lessonKey(courseSlug, lessonSlug);
+  const had = marksOf(state, key);
+  return marks.every((m) => had.includes(m)) ? state : { ...state, parts: { ...state.parts, [key]: [...new Set([...had, ...marks])] } };
 }
 
 /** A finished game round: counts as a day of study and pays its XP as points (capped a day). */

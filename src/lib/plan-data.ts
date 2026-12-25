@@ -45,9 +45,26 @@ function toPlanLevel(c: Course): PlanLevel {
   };
 }
 
+/** A course as the plan knows it: without the lessons and topics added later, which would move days already lived. */
+async function plannedCourse(slug: string): Promise<Course | null> {
+  const c = await getCourse(slug);
+  if (!c) return null;
+  const added = new Set(c.modules.flatMap((m) => m.lessons.filter((l) => l.late)).flatMap((l) => l.steps.flatMap((s) => (s.type === "exercise" ? s.items.map((x) => `${x.id}-r`) : []))));
+  return {
+    ...c,
+    modules: c.modules.map((m) => ({
+      ...m,
+      lessons: m.lessons
+        .filter((l) => !l.late)
+        .map((l) => (l.review ? { ...l, steps: l.steps.map((s) => (s.type === "exercise" ? { ...s, items: s.items.filter((x) => !added.has(x.id)) } : s)) } : l)),
+    })),
+    ...(c.wordBank ? { wordBank: c.wordBank.filter((t) => !t.late) } : {}),
+  };
+}
+
 /** Everything the personal plan pages need, read from the course content at build time. */
 export async function loadPlanInput(): Promise<PlanInput | null> {
-  const [base, ipaCourse, ...courses] = await Promise.all([getCourse(BASE_COURSE), getCourse(IPA_COURSE), ...PLAN_COURSES.map((s) => getCourse(s))]);
+  const [base, ipaCourse, ...courses] = await Promise.all([plannedCourse(BASE_COURSE), plannedCourse(IPA_COURSE), ...PLAN_COURSES.map(plannedCourse)]);
   if (!base || !ipaCourse || courses.some((c) => !c)) return null;
   const ipa: PlanLesson[] = ipaCourse.modules
     .flatMap((m) => m.lessons)
@@ -60,7 +77,7 @@ export async function loadPlanInput(): Promise<PlanInput | null> {
 
 /** Key points and exercises of every lesson the plan uses, for reviewing a past day. */
 export async function loadReviewBank(): Promise<ReviewBank> {
-  const courses = await Promise.all([BASE_COURSE, IPA_COURSE, ...PLAN_COURSES].map((s) => getCourse(s)));
+  const courses = await Promise.all([BASE_COURSE, IPA_COURSE, ...PLAN_COURSES].map(plannedCourse));
   const bank: ReviewBank = {};
   for (const c of courses) {
     if (!c) continue;

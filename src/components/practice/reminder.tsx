@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BellRing, CalendarPlus } from "lucide-react";
+import { SHORT } from "@/lib/part-text";
 
 /** The times a daily reminder can be set for (each has its calendar file in public/nhac-hoc). */
 export const REMINDER_HOURS = ["06", "07", "08", "12", "18", "19", "20", "21", "22"] as const;
@@ -16,7 +17,7 @@ function googleUrl(hour: string): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: "Học tiếng Anh 5 phút 🔥",
-    details: `Luyện nhanh 3 phút để giữ chuỗi ngày học: ${window.location.origin}/luyen`,
+    details: `Luyện nhanh ${SHORT} để giữ chuỗi ngày học: ${window.location.origin}/luyen`,
     dates: `${day}T${hour}0000/${day}T${hour}1000`,
     recur: "RRULE:FREQ=DAILY",
     ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,

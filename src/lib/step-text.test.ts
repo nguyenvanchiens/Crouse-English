@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { Course, Lesson } from "@/content/types";
+import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, outlineCourse, summarizeCourse } from "./content";
 import { courseStanding, isCovered, lessonsOf, levelOpened, studyStep } from "./learn-path";
-import { applyCompleteLesson, applyFinishSession, applyPlacement, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
+import { applyCompleteLesson, applyFinishSession, applyPlacement, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
 import type { ReviewPlan } from "./due";
-import { afterTest, certificateLine, lessonProgress, lessonStatus, passLine, practiceLine, reviewText, stepButton, stepText, testLine, whereLine, wordCount } from "./step-text";
+import { MARKS_OF, PARTS } from "./part-marks";
+import { afterTest, certificateLine, lessonProgress, lessonStatus, passLine, practiceLine, reviewText, stepButton, stepLink, stepText, testLine, whereLine, wordCount } from "./step-text";
 
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
 const by = (level: string) => all.find((c) => c.goal === "lo-trinh" && c.level === level)!;
@@ -13,18 +14,39 @@ const IPA = all.find((c) => c.goal === "phat-am")!;
 const study = (c: Course) => lessonsOf(c).filter((l) => !l.final);
 const final = (c: Course) => lessonsOf(c).find((l) => l.final)!;
 const now = new Date("2026-12-10T08:00:00");
+const EVERY_PART = [...PARTS, ...PARTS.flatMap((p) => MARKS_OF[p])];
 const cover = (s: ProgressState, c: Course): ProgressState => ({
   ...s,
+  parts: { ...s.parts, ...Object.fromEntries(study(c).filter((l) => l.parts).map((l) => [lessonKey(c.slug, l.slug), EVERY_PART])) },
   practiced: { ...s.practiced, ...Object.fromEntries(study(c).map((l) => [lessonKey(c.slug, l.slug), { n: 2, best: 90, at: "2026-12-01T00:00:00.000Z", covered: true }])) },
 });
 const test = (s: ProgressState, c: Course, score: number, weak: string[] = []) => applyCompleteLesson(s, c.slug, final(c).slug, score, now, "final", { weak });
+/** Parts of a lesson done as they are meant to be, one session each. */
+const part = (s: ProgressState, l: Lesson, parts: LessonPart[], words: string[] = []) =>
+  parts.reduce((x, p) => applyFinishSession(x, { course: A1.slug, lesson: l.slug, part: p, marks: MARKS_OF[p], accuracy: 90, correct: 5, bestCombo: 1, words: words.map((key) => ({ key, ok: true })), lessonWords: words, xp: 10 }, now), s);
 const practise = (s: ProgressState, c: Course) => applyFinishSession(s, { course: c.slug, lesson: study(c)[0].slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, new Date("2026-12-20T08:00:00"));
 const text = (s: ProgressState, courses = all) => stepText(studyStep(courses, s)!);
 
 describe("how the next step is called", () => {
   it("today's lesson, or the level just reached", () => {
     expect(text(emptyState())).toMatchObject({ kicker: "Bài hôm nay", title: study(A1)[0].title });
-    expect(text(test(cover(emptyState(), A1), A1, 80))).toMatchObject({ kicker: "Lên cấp A2!", title: study(A2)[0].title });
+    expect(text(test(cover(emptyState(), A1), A1, 80))).toMatchObject({ kicker: "Lên cấp A2!", title: study(A2)[0].title, action: "Luyện nhanh · 5 phút" });
+  });
+
+  it("which part of the lesson it is, on its button", () => {
+    const [first] = study(A1);
+    expect(text(emptyState()).action).toBe("Học phần 1 · 5 phút");
+    const begun = part(emptyState(), first, ["words"]);
+    expect(text(begun)).toMatchObject({ kicker: "Bài hôm nay", title: first.title, note: null, action: "Học phần 2 · 5 phút" });
+  });
+
+  it("a part left over, before the chapter it is in is gone over", () => {
+    const [first] = study(A1);
+    const inChapter = A1.modules[0].lessons.filter((l) => l.parts);
+    const s = inChapter.reduce((x, l) => part(x, l, l === first ? ["words", "talk", "hear", "read"] : [...PARTS]), emptyState());
+    const left = applyPutAside(s, A1.slug, first.slug, "own");
+    expect(studyStep(all, left)).toMatchObject({ kind: "lesson", lesson: { slug: first.slug }, part: "own", owed: true });
+    expect(text(left)).toMatchObject({ kicker: "Còn để lại", title: first.title, note: "Làm nốt phần này rồi ôn chương nhé.", action: "Học phần 5 · 5 phút" });
   });
 
   it("the level's test, and where it leads", () => {
@@ -63,7 +85,7 @@ describe("how the next step is called", () => {
   it("a chapter to go over, how many are left, and what for", () => {
     const [, c2, c3] = A1.modules.map((m) => m.lessons.find((l) => l.review)?.slug ?? "");
     const two = text(test(cover(emptyState(), A1), A1, 55, [c2, c3]));
-    expect(two).toMatchObject({ kicker: "Ôn rồi làm lại bài kiểm tra", title: `Chương 2: ${A1.modules[1].title}`, action: "Ôn chương 2 · 3 phút" });
+    expect(two).toMatchObject({ kicker: "Ôn rồi làm lại bài kiểm tra", title: `Chương 2: ${A1.modules[1].title}`, action: "Ôn chương 2 · 5 phút" });
     expect(two.note).toContain("55%");
     expect(two.note).toContain("2 chương");
     expect(text(test(cover(emptyState(), A1), A1, 55, [c3])).note).not.toContain("2 chương");
@@ -90,7 +112,7 @@ describe("a step on a button, beside something of a course", () => {
   it("is named by its lesson or by what it does", () => {
     expect(button(emptyState(), A1)).toBe(`Học tiếp: ${study(A1)[0].title}`);
     expect(button(cover(emptyState(), A1), A1)).toBe("Làm bài kiểm tra");
-    expect(button(test(cover(emptyState(), A1), A1, 55, ["on-tap-chuong-2"]), A1)).toBe("Ôn chương 2 · 3 phút");
+    expect(button(test(cover(emptyState(), A1), A1, 55, ["on-tap-chuong-2"]), A1)).toBe("Ôn chương 2 · 5 phút");
   });
 
   it("says which level it is of, when that is another one", () => {
@@ -98,7 +120,44 @@ describe("a step on a button, beside something of a course", () => {
     expect(button(test(cover(emptyState(), A1), A1, 80), A1)).toBe(`Bắt đầu A2: ${study(A2)[0].title}`);
     const a2 = cover(emptyState(), A2);
     expect(button(a2, A1)).toBe("Làm bài kiểm tra A2");
-    expect(button(test(a2, A2, 55, ["on-tap-chuong-2"]), A1)).toBe("Ôn chương 2 của A2 · 3 phút");
+    expect(button(test(a2, A2, 55, ["on-tap-chuong-2"]), A1)).toBe("Ôn chương 2 của A2 · 5 phút");
+  });
+});
+
+describe("a step on a link at the end of a session", () => {
+  const [first, second] = study(A1);
+  const inChapter = A1.modules[0].lessons.filter((l) => l.parts);
+  /** `just`: the lesson practised in it, null after a review. */
+  const link = (s: ProgressState, just: Lesson | null) => stepLink(studyStep(all, s)!, just && { course: A1.slug, lesson: just.slug });
+
+  it("a part under way by its name, after another part of its lesson and after a review", () => {
+    const begun = part(emptyState(), first, ["words", "talk"]);
+    expect(link(begun, first)).toBe("Học luôn phần 3: Nghe người thật");
+    expect(link(begun, null)).toBe("Học luôn phần 3: Nghe người thật");
+  });
+
+  it("a lesson not begun by its title, and one under way too when another was practised", () => {
+    expect(link(emptyState(), null)).toBe(`Bài tiếp: ${first.title}`);
+    expect(link(part(emptyState(), first, [...PARTS]), first)).toBe(`Bài tiếp: ${second.title}`);
+    expect(link(part(emptyState(), first, ["words"]), second)).toBe(`Bài tiếp: ${first.title}`);
+    // one that has no parts
+    const a2 = test(cover(emptyState(), A1), A1, 80);
+    expect(link(a2, null)).toBe(`Bài tiếp: ${study(A2)[0].title}`);
+    expect(link(practise(a2, A2), null)).toBe(`Bài tiếp: ${study(A2)[0].title}`);
+  });
+
+  it("a part left over with the lesson it is of, unless that was just practised", () => {
+    const left = applyPutAside(inChapter.reduce((x, l) => part(x, l, l === first ? ["words", "talk", "hear", "read"] : [...PARTS]), emptyState()), A1.slug, first.slug, "own");
+    expect(link(left, inChapter[inChapter.length - 1])).toBe(`Làm nốt phần 5 của bài ${first.title}`);
+    expect(link(left, null)).toBe(`Làm nốt phần 5 của bài ${first.title}`);
+    expect(link(left, first)).toBe("Học luôn phần 5: Nói và viết");
+  });
+
+  it("the rest by what it does", () => {
+    const passed = cover(emptyState(), A1);
+    expect(link(passed, second)).toBe("Làm bài kiểm tra");
+    expect(link(test(passed, A1, 55, ["on-tap-chuong-2"]), null)).toBe(`Ôn tiếp: Chương 2: ${A1.modules[1].title}`);
+    expect(link(test(cover(emptyState(), C1), C1, 90), null)).toBe("Ôn từ đã học · 5 phút");
   });
 });
 
@@ -206,16 +265,17 @@ describe("how a review is called", () => {
     const plan = (p: Partial<ReviewPlan>) => reviewText({ words: 0, mistakes: 0, taught: 0, added: 0, left: 0, ...p });
     expect(plan({ words: 22, mistakes: 4, left: 30 })).toEqual({ title: "Ôn 22 từ sắp quên", note: "Kèm 4 câu bạn từng làm sai. Còn 30 từ nữa để lượt sau." });
     expect(plan({ words: 16 }).note).toBeNull();
-    expect(plan({ words: 10, mistakes: 2, added: 4 }).note).toBe("Kèm 2 câu bạn từng làm sai và 4 từ mới bạn đã thêm.");
+    // the learner's own, or words a lesson behind them has got since
+    expect(plan({ words: 10, mistakes: 2, added: 4 }).note).toBe("Kèm 2 câu bạn từng làm sai và 4 từ mới.");
     // it does not say that they come by themselves: with one session a day and full lessons, a heap grows
     expect(plan({ words: 22, left: 300 }).note).toBe("Còn nhiều từ nữa để lượt sau.");
     expect(plan({ mistakes: 3 }).title).toBe("Làm lại 3 câu từng sai");
-    expect(plan({ mistakes: 3, added: 4 }).note).toBe("Kèm 4 từ mới bạn đã thêm.");
+    expect(plan({ mistakes: 3, added: 4 }).note).toBe("Kèm 4 từ mới.");
     expect(plan({}).title).toBe("Ôn từ đã học");
     // words of a full lesson asked for the first time are not yet about to be forgotten
     expect(plan({ words: 10, taught: 8 }).title).toBe("Ôn 18 từ đã học");
     expect(plan({ taught: 8 }).title).toBe("Ôn 8 từ đã học");
-    expect(plan({ added: 4 }).title).toBe("Học 4 từ bạn đã thêm");
+    expect(plan({ added: 4 }).title).toBe("Học 4 từ mới");
   });
 });
 
@@ -226,12 +286,32 @@ describe("how many words wait", () => {
   });
 });
 
-describe("how far a lesson and a course are", () => {
-  const lesson: Lesson = study(A1)[1];
-  const words = lesson.steps.flatMap((x) => (x.type === "vocab" ? x.words : [])).map((w) => vocabKey(A1.slug, w.word));
-  const practise = (s: ProgressState, keys: string[], accuracy = 90) =>
-    applyFinishSession(s, { course: A1.slug, lesson: lesson.slug, accuracy, correct: 5, bestCombo: 1, words: keys.map((key) => ({ key, ok: true })), lessonWords: words, xp: 10 }, now);
+const wordsOf = (c: Course, l: Lesson) => l.steps.flatMap((x) => (x.type === "vocab" ? x.words : [])).map((w) => vocabKey(c.slug, w.word));
+
+describe("how far a lesson learned in parts is", () => {
+  const lesson = study(A1)[1];
   const status = (s: ProgressState) => lessonStatus(s, A1, lesson);
+
+  it("counts its parts, and says when it is behind the learner though some are left", () => {
+    const words = wordsOf(A1, lesson);
+    expect(status(emptyState())).toBe("Chưa học");
+    const one = part(emptyState(), lesson, ["words"], words);
+    expect(status(one)).toBe("Xong 1/5 phần");
+    expect(status(part(one, lesson, ["talk"], words))).toBe("Đã qua bài, còn 3 phần");
+    expect(status(part(one, lesson, ["talk", "hear", "read", "own"], words))).toBe("Đủ 5 phần");
+    expect(status(applyCompleteLesson(emptyState(), A1.slug, lesson.slug, 90, now))).toBe("Đã học đủ cả bài");
+    // its card shows the parts themselves
+    expect(lessonProgress(one, A1, lesson)).toBeNull();
+  });
+});
+
+describe("how far a lesson and a course are", () => {
+  // practised as a whole, like all lessons that have no parts
+  const lesson: Lesson = study(A2)[1];
+  const words = wordsOf(A2, lesson);
+  const practise = (s: ProgressState, keys: string[], accuracy = 90) =>
+    applyFinishSession(s, { course: A2.slug, lesson: lesson.slug, accuracy, correct: 5, bestCombo: 1, words: keys.map((key) => ({ key, ok: true })), lessonWords: words, xp: 10 }, now);
+  const status = (s: ProgressState) => lessonStatus(s, A2, lesson);
 
   it("a lesson says what is still missing, never a count past its end", () => {
     expect(status(emptyState())).toBe("Chưa học");
@@ -241,26 +321,28 @@ describe("how far a lesson and a course are", () => {
     expect(status(practise(one, words.slice(4)))).toBe("Đã qua bài");
     expect(status(practise(emptyState(), words))).toBe("Thêm một lượt nữa là qua bài");
     expect(status(practise(practise(emptyState(), words, 30), [], 30))).toBe("Cần một lượt đúng từ 60% là qua bài");
-    expect(status(applyCompleteLesson(emptyState(), A1.slug, lesson.slug, 90, now))).toBe("Đã học đủ cả bài");
+    expect(status(applyCompleteLesson(emptyState(), A2.slug, lesson.slug, 90, now))).toBe("Đã học đủ cả bài");
   });
 
   it("a word of the lesson met in another one is not yet a start on it", () => {
     const s = { ...emptyState(), srs: { [words[0]]: { box: 1, due: "2026-12-11" } } };
     expect(status(s)).toBe("Chưa học");
-    expect(lessonProgress(s, A1, lesson)).toBeNull();
+    expect(lessonProgress(s, A2, lesson)).toBeNull();
   });
 
   it("on the card of today's lesson, from its first session on: a chapter review too, which has no words of its own", () => {
-    expect(lessonProgress(practise(emptyState(), words.slice(0, 4)), A1, lesson)).toEqual({ met: 4, total: words.length, text: `Đã gặp 4/${words.length} từ của bài` });
-    const review = study(A1).find((l) => l.review)!;
-    const once = applyFinishSession(emptyState(), { course: A1.slug, lesson: review.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, now);
-    expect(lessonProgress(once, A1, review)).toEqual({ met: 0, total: 0, text: "Thêm một lượt nữa là qua bài" });
+    expect(lessonProgress(practise(emptyState(), words.slice(0, 4)), A2, lesson)).toEqual({ met: 4, total: words.length, text: `Đã gặp 4/${words.length} từ của bài` });
+    for (const c of [A1, A2]) {
+      const review = study(c).find((l) => l.review)!;
+      const once = applyFinishSession(emptyState(), { course: c.slug, lesson: review.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, now);
+      expect(lessonProgress(once, c, review)).toEqual({ met: 0, total: 0, text: "Thêm một lượt nữa là qua bài" });
+    }
   });
 
   it("after a session, what it says brings the lesson behind the learner does", () => {
     const at = (s: ProgressState) => {
       const met = words.filter((k) => s.srs[k] !== undefined).length;
-      return practiceLine(s.practiced[lessonKey(A1.slug, lesson.slug)], met, words.length);
+      return practiceLine(s.practiced[lessonKey(A2.slug, lesson.slug)], met, words.length);
     };
     const seen = new Set<string>();
     for (const first of [30, 59, 60, 90])
@@ -274,7 +356,7 @@ describe("how far a lesson and a course are", () => {
             seen.add(said.replace(/^.*từ của bài\. /, ""));
             // the next session does just what it asks for, and no more
             const good = said.includes("từ 60%") ? 60 : 10;
-            expect(isCovered(practise(s, said.includes("Gặp đủ") ? words : [], good), A1, lesson), `${said} (${first}%, ${some} words)`).toBe(true);
+            expect(isCovered(practise(s, said.includes("Gặp đủ") ? words : [], good), A2, lesson), `${said} (${first}%, ${some} words)`).toBe(true);
           }
         }
     expect([...seen].sort()).toEqual(["Cần một lượt đúng từ 60% là qua bài", "Gặp đủ là qua bài.", "Gặp đủ và có một lượt đúng từ 60% là qua bài.", "Thêm một lượt nữa là qua bài"].sort());

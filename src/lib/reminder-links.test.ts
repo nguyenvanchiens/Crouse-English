@@ -12,7 +12,7 @@ describe("the daily reminders' calendar files", () => {
     for (const s of linked) {
       const url = "https://hoc-tieng-anh.mot-ten-mien-kha-dai.example.com/luyen";
       expect(unfold(s)).toContain(`URL:${url}`);
-      expect(unfold(s)).toContain(`DESCRIPTION:Mở Crouse English và luyện nhanh 3 phút để giữ chuỗi ngày học.\\n${url}`);
+      expect(unfold(s)).toContain(`DESCRIPTION:Mở Crouse English và luyện nhanh 5 phút để giữ chuỗi ngày học.\\n${url}`);
     }
   });
 

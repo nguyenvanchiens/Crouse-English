@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { REVIEW_HREF } from "@/lib/learn-path";
+import { REVIEW_ACTION } from "@/lib/step-text";
 
 export const metadata: Metadata = { title: "Không có mạng | Crouse English", robots: { index: false, follow: false } };
 
@@ -16,7 +17,7 @@ export default function OfflinePage() {
         title="Không có kết nối mạng"
         body="Trang này chưa được lưu trên máy. Đã luyện nhanh trên máy này thì vẫn ôn từ cũ được, những trang từng mở khi có mạng cũng vậy. Tiến độ học vẫn lưu trên máy và không mất."
       >
-        <Link href={REVIEW_HREF} className="btn btn-primary">Ôn từ đã học · 3 phút</Link>
+        <Link href={REVIEW_HREF} className="btn btn-primary">{REVIEW_ACTION}</Link>
         <Link href="/" className="btn btn-ghost">Về trang chủ</Link>
       </EmptyState>
     </div>

@@ -101,11 +101,11 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-n07-d1", "Anna đi bơi khi nào?", "Yes, I do. I love swimming. I swim every Saturday.", ["Thứ Bảy hằng tuần", "Chủ nhật hằng tuần", "Mỗi buổi sáng"], 0, "I swim every Saturday: thứ Bảy nào Anna cũng bơi."),
-    mc("a1-n07-d2", "Vợ của Minh có thích nấu ăn không?", ["Có, cô ấy rất thích nấu ăn", "Không, cô ấy ghét nấu ăn nhưng rất thích ăn", "Không, cô ấy chỉ thích nhảy"], 1, "Minh nói: She hates cooking, but she loves eating!"),
-    mc("a1-n07-d3", "Anna thích gì và ghét gì?", ["Thích nhảy, ghét xem bóng đá", "Thích bóng đá, ghét nhảy", "Thích nấu ăn, ghét bơi"], 0, "Anna nói: I hate watching football. I like dancing."),
+    mc("a1-n07-d2", "Vợ của Minh có thích nấu ăn không?", ["Có, cô ấy rất thích nấu ăn", "Không, nhưng cô ấy rất thích ăn", "Không, nhưng cô ấy rất thích nhảy"], 1, "Minh nói She hates cooking, but she loves eating!: cô ấy ghét nấu ăn, nhưng lại rất thích ăn."),
+    mc("a1-n07-d3", "Anna thích gì và ghét gì?", ["Thích nhảy, ghét xem bóng đá", "Thích xem bóng đá, ghét nhảy", "Thích nấu ăn, ghét xem bóng đá"], 0, "Anna nói I hate watching football. I like dancing: tôi ghét xem bóng đá, tôi thích nhảy."),
   ],
   reading: reading({
-    title: "Hồ sơ trên trang tìm bạn luyện tiếng Anh",
+    title: "Vài dòng của Thảo",
     text: `Hi! My name is Thao. I'm twenty-four years old, and I'm a nurse in Da Nang.
 
 I love swimming. I swim in the sea every Sunday morning. I also enjoy reading books about travel. I don't like watching TV, and I hate shopping on busy days.

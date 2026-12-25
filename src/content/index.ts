@@ -9,8 +9,9 @@ import { toeic } from "./courses/toeic";
 import { treEm } from "./courses/tre-em";
 import { withFinalTest } from "./review";
 import { LESSON_MEDIA } from "./media";
+import { LESSON_PARTS } from "./parts";
 import { SELF_STUDY } from "./self-study";
-import type { Course, WordTopic } from "./types";
+import type { Course, Lesson, WordTopic } from "./types";
 import wordsA1 from "./wordbanks/a1";
 import wordsA2 from "./wordbanks/a2";
 import wordsB1 from "./wordbanks/b1";
@@ -25,14 +26,23 @@ const WORD_BANKS: Record<string, WordTopic[]> = {
   "tieng-anh-c1": wordsC1,
 };
 
-/** Adds the course's word bank, self-study plan and lesson videos or links, which live in their own files. */
+/** A lesson that is learned part by part knows what its short sessions are called and which words they add. */
+function withParts(course: string, l: Lesson): Lesson {
+  const parts = LESSON_PARTS[course]?.[l.slug];
+  const talk = l.steps.find((s) => s.type === "dialogue");
+  const read = l.steps.find((s) => s.type === "reading");
+  if (!parts || !talk || !read) return l;
+  return { ...l, parts: { talk: talk.title, hear: parts.hear.title, read: read.title, own: parts.own.title }, extras: [...parts.words.hear, ...parts.words.read] };
+}
+
+/** Adds the course's word bank, self-study plan, lesson videos or links and short sessions, which live in their own files. */
 const withExtras = (c: Course): Course => ({
   ...c,
   modules: c.modules.map((m) => ({
     ...m,
     lessons: m.lessons.map((l) => {
       const media = LESSON_MEDIA[c.slug]?.[l.slug];
-      return media ? { ...l, media } : l;
+      return withParts(c.slug, media ? { ...l, media } : l);
     }),
   })),
   ...(WORD_BANKS[c.slug] ? { wordBank: WORD_BANKS[c.slug] } : {}),

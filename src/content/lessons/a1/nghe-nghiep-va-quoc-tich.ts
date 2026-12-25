@@ -90,8 +90,8 @@ export default lesson({
   ),
   dialogue: dialogue(
     "Làm quen ở hội thảo",
-    "Giờ giải lao ở một hội thảo tại TP. Hồ Chí Minh, chị Mai, kế toán người Việt, làm quen với Kenji, kỹ sư người Nhật. Hai người hỏi nhau nghề nghiệp, quốc tịch và về những người đi cùng.",
-    { A: "Kenji, kỹ sư người Nhật", B: "Chị Mai, kế toán" },
+    "Giờ giải lao ở một hội thảo tại TP. Hồ Chí Minh, Kenji, một vị khách nước ngoài, bắt chuyện với chị Mai. Hai người làm quen, rồi nói về những người đi cùng Kenji.",
+    { A: "Kenji", B: "Chị Mai" },
     A("Hello. I'm Kenji. I'm from Japan.", "Xin chào. Tôi là Kenji. Tôi đến từ Nhật Bản."),
     B("Nice to meet you, Kenji. I'm Mai. I'm Vietnamese.", "Rất vui được gặp anh, Kenji. Tôi là Mai. Tôi là người Việt Nam."),
     A("What's your job, Mai?", "Chị làm nghề gì, Mai?"),
@@ -106,12 +106,12 @@ export default lesson({
     B("Nice to meet you too, Kenji.", "Tôi cũng rất vui được làm quen với anh, Kenji."),
   ),
   dialogueQuestions: [
-    listenQ("a1-n04-d1", "Chị Kim, sếp của Kenji, là người nước nào?", "No, she isn't. She's from Korea. She's Korean.", ["Người Nhật", "Người Hàn Quốc", "Người Việt Nam"], 1, "She's from Korea. She's Korean: chị Kim đến từ Hàn Quốc, là người Hàn."),
-    mc("a1-n04-d2", "Người đàn ông đi cùng chị Kim là ai?", ["Tài xế người Việt, quê Đà Nẵng", "Một kỹ sư người Nhật", "Một kế toán người Hàn Quốc"], 0, "Kenji nói: He's our driver. He's Vietnamese, from Da Nang."),
-    mc("a1-n04-d3", "Mai và Kenji làm nghề gì?", ["Mai là kỹ sư, Kenji là kế toán", "Cả hai đều là kế toán", "Mai là kế toán, Kenji là kỹ sư"], 2, "Mai nói I'm an accountant, Kenji nói I'm an engineer."),
+    listenQ("a1-n04-d1", "Sếp của Kenji là người nước nào?", "No, she isn't. She's from Korea. She's Korean.", ["Người Nhật", "Người Hàn Quốc", "Người Việt Nam"], 1, "She's from Korea. She's Korean: chị Kim đến từ Hàn Quốc, là người Hàn."),
+    mc("a1-n04-d2", "Người đàn ông đi cùng sếp của Kenji làm nghề gì?", ["Tài xế", "Kỹ sư", "Kế toán"], 0, "Kenji nói He's our driver. He's Vietnamese, from Da Nang: anh ấy là tài xế, người Việt, quê Đà Nẵng."),
+    mc("a1-n04-d3", "Mai và Kenji làm nghề gì?", ["Mai là y tá, Kenji là bác sĩ", "Mai là kế toán, Kenji là bác sĩ", "Mai là kế toán, Kenji là kỹ sư"], 2, "Mai nói I'm an accountant (tôi là kế toán), Kenji nói I'm an engineer (tôi là kỹ sư)."),
   ],
   reading: reading({
-    title: "Thông báo: đồng nghiệp mới",
+    title: "Ai làm gì ở công ty?",
     text: `Welcome to our new colleagues!
 
 This is Linh. She's twenty-six years old. She's from Hue, and she's an accountant. Her office is on the ground floor.

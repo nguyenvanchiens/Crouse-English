@@ -19,11 +19,12 @@ const BY_ID = new Map<string, SentenceMeaning>(
 );
 const BY_EXAMPLE = new Map<string, string>(LEVELS.flatMap((l) => Object.entries(l.EXAMPLES)));
 
-export const exerciseMeaning = (id: string): SentenceMeaning | undefined => BY_ID.get(id);
+/** A chapter review's copy of an exercise (its id and "-r", see ../review.ts) means what the exercise does. */
+export const exerciseMeaning = (id: string): SentenceMeaning | undefined => BY_ID.get(id) ?? BY_ID.get(id.replace(/-r$/, ""));
 export const exampleMeaning = (sentence: string): string | undefined => BY_EXAMPLE.get(sentence);
 
 const withMeaning = (x: Exercise): Exercise => {
-  const m = BY_ID.get(x.id);
+  const m = exerciseMeaning(x.id);
   return m ? { ...x, meaning: m } : x;
 };
 

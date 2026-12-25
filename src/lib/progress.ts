@@ -1,9 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Level } from "@/content/types";
+import type { LessonPart, Level } from "@/content/types";
 import type { Reward, RewardKind } from "./points";
 import {
+  PARTS_KEY,
   REVIEW_KEY,
   STORAGE_KEY,
   applyCompleteLesson,
@@ -34,11 +35,16 @@ import {
   applyAddCustomWord,
   applyRemoveCustomWord,
   applyFinishSession,
+  applyLeaveMarks,
+  applyPutAside,
   applyQuestAwards,
+  applySkipRest,
   checkCustomWord,
   emptyState,
   parseState,
+  partsCopy,
   reviewCopy,
+  savedState,
   type CustomWordError,
   type CustomWordInput,
   type LessonOutcome,
@@ -54,7 +60,8 @@ const SERVER_STATE = emptyState();
 function read(): ProgressState {
   if (cache) return cache;
   try {
-    cache = parseState(window.localStorage.getItem(STORAGE_KEY), window.localStorage.getItem(REVIEW_KEY));
+    const [main, review, parts] = [STORAGE_KEY, REVIEW_KEY, PARTS_KEY].map((k) => window.localStorage.getItem(k));
+    cache = parseState(main, review, parts);
   } catch {
     persistent = false;
     cache = emptyState();
@@ -66,7 +73,10 @@ function write(next: ProgressState) {
   const last = read();
   cache = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    // first: another tab reads everything again when the progress changes. And always the first time, before this
+    // very change could be taken for something from before lessons had parts
+    if (next.parts !== last.parts || window.localStorage.getItem(PARTS_KEY) === null) window.localStorage.setItem(PARTS_KEY, JSON.stringify(partsCopy(next)));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState(next)));
     if (next.mistakes !== last.mistakes || next.reviews !== last.reviews || next.tests !== last.tests) window.localStorage.setItem(REVIEW_KEY, JSON.stringify(reviewCopy(next)));
   } catch {
     persistent = false;
@@ -138,6 +148,19 @@ export const progress = {
     const next = applyFinishSession(read(), input, new Date());
     write(next);
     return next;
+  },
+  /** A part of a lesson put aside; the rest of a lesson left. */
+  putAside(courseSlug: string, lessonSlug: string, part: LessonPart) {
+    write(applyPutAside(read(), courseSlug, lessonSlug, part));
+  },
+  skipRest(courseSlug: string, lessonSlug: string) {
+    write(applySkipRest(read(), courseSlug, lessonSlug));
+  },
+  /** What was heard in the full lesson, among the lesson's marks. */
+  leaveMarks(courseSlug: string, lessonSlug: string, marks: readonly string[]) {
+    const state = read();
+    const next = applyLeaveMarks(state, courseSlug, lessonSlug, marks);
+    if (next !== state) write(next);
   },
   /** Pays today's quests that are done (the study goal can be reached outside a session). */
   payQuests() {

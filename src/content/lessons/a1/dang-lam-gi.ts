@@ -85,7 +85,7 @@ export default lesson({
   ],
   dialogue: dialogue(
     "Gọi điện cho bạn lúc trời mưa",
-    "Bảy giờ tối, trời đang mưa. Mai ngồi chờ xe buýt trong một quán cà phê nhỏ cạnh bến xe và gọi điện cho Sarah, người bạn người Anh sống cùng thành phố. Hai người hỏi nhau đang làm gì.",
+    "Bảy giờ tối, Mai gọi điện cho Sarah, cô bạn người Anh sống cùng thành phố. Sarah đang ở nhà với chồng là Tom và các con. Hai người hỏi nhau đang làm gì.",
     { A: "Mai", B: "Sarah" },
     A("Hi Sarah, it's Mai. What are you doing?", "Chào Sarah, mình là Mai đây. Bạn đang làm gì thế?"),
     B("Hi Mai! I'm cooking dinner. Tom is watching TV.", "Chào Mai! Mình đang nấu bữa tối. Tom đang xem ti vi."),
@@ -101,12 +101,12 @@ export default lesson({
     B("Great. See you soon, Mai!", "Tuyệt. Lát gặp nhé, Mai!"),
   ),
   dialogueQuestions: [
-    listenQ("a1-n15-d1", "Tom đang làm gì?", "Hi Mai! I'm cooking dinner. Tom is watching TV.", ["Đang nấu bữa tối", "Đang xem ti vi", "Đang làm bài tập"], 1, "Tom is watching TV: Tom đang xem ti vi. Người nấu bữa tối là Sarah."),
-    mc("a1-n15-d2", "Bọn trẻ nhà Sarah đang làm gì?", ["Đang ngủ", "Đang xem bóng đá", "Đang làm bài tập về nhà"], 2, "No, they aren't. They're doing their homework."),
-    listenQ("a1-n15-d3", "Mai đang ở đâu?", "No, I'm not. I'm sitting in a small café, and I'm drinking hot tea.", ["Ngồi trong một quán cà phê nhỏ", "Đứng dưới mưa ở bến xe", "Ở nhà Sarah"], 0, "I'm sitting in a small café: Mai đang ngồi trong một quán cà phê nhỏ, không đứng dưới mưa."),
+    listenQ("a1-n15-d1", "Tom đang làm gì?", "Hi Mai! I'm cooking dinner. Tom is watching TV.", ["Đang nấu bữa tối", "Đang xem ti vi", "Đang ngủ"], 1, "Tom is watching TV: Tom đang xem ti vi. Người nấu bữa tối là Sarah."),
+    mc("a1-n15-d2", "Bọn trẻ nhà Sarah đang làm gì?", ["Đang ngủ", "Đang xem bóng đá", "Đang làm bài tập"], 2, "Mai hỏi Are they sleeping?, Sarah đáp No, they aren't. They're doing their homework: bọn trẻ đang làm bài tập về nhà."),
+    listenQ("a1-n15-d3", "Mai đang ở đâu?", "No, I'm not. I'm sitting in a small café, and I'm drinking hot tea.", ["Trong một quán cà phê nhỏ", "Ở trạm xe buýt, dưới trời mưa", "Trên xe buýt"], 0, "I'm sitting in a small café: Mai đang ngồi trong một quán cà phê nhỏ, không đứng dưới mưa."),
   ],
   reading: reading({
-    title: "Nhóm chat gia đình",
+    title: "Cả nhà đang làm gì?",
     text: `Dad: Hi everyone! Where are you? What are you doing?
 
 Linh: I'm at the library. I'm studying for my English test. It's very quiet here.
@@ -125,7 +125,8 @@ Linh: OK. See you at twelve!`,
       ["clean", "dọn dẹp"],
       ["wash", "rửa"],
       ["the sun is shining", "trời đang nắng"],
-      ["Let's…", "Chúng ta hãy…"],
+      ["Let's", "chúng ta hãy"],
+      ["have lunch", "ăn trưa"],
     ],
     questions: [
       mc("a1-n15-r1", "Đây là loại văn bản gì?", ["Tin nhắn trong nhóm chat của một gia đình", "Lịch làm việc nhà của cả gia đình", "Tin nhắn mời cả nhà đi ăn tiệc"], 0, "Bố, mẹ, Linh và Nam nhắn cho nhau xem mỗi người đang ở đâu, đang làm gì."),

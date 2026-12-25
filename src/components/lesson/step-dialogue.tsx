@@ -4,20 +4,26 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, Mic, Play, Volume2 } from "lucide-react";
 import type { DialogueStep } from "@/content/types";
 import { matchSpeech } from "@/lib/scoring";
-import { listenOnce, speak, stopSpeaking, useSpeechSupport } from "@/lib/speech";
-import { StepExercise, type ExerciseProgress, type ExerciseResult } from "./step-exercise";
+import { speakRole } from "@/lib/lesson-sound";
+import { listenOnce, stopSpeaking } from "@/lib/sound";
+import { useSpeechSupport, type Accent } from "@/lib/speech";
+import type { ExerciseProgress } from "@/lib/lesson-draft";
+import { StepExercise, type ExerciseResult } from "./step-exercise";
 
 type Mode = "listen" | "A" | "B";
 
 export function StepDialogue({
   step,
   done,
+  accent,
   saved,
   onProgress,
   onComplete,
 }: {
   step: DialogueStep;
   done: boolean;
+  /** the English its course teaches */
+  accent: Accent;
   /** progress through the comprehension questions, if the dialogue has them */
   saved?: ExerciseProgress;
   onProgress?: (p: ExerciseProgress) => void;
@@ -79,7 +85,9 @@ export function StepDialogue({
     // Wait a few seconds for it to start; once it has started, rely on onend with a generous safety net
     // so a slow voice is never cut off mid-sentence.
     arm(4000);
-    speak(step.lines[i].en, {
+    speakRole(step.lines[i].en, {
+      second: step.lines[i].speaker === "B",
+      accent,
       rate: 0.9,
       onStart: () => token === playSeq.current && arm(5000 + words * 900),
       onEnd: finish,

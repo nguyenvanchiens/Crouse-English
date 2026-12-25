@@ -1,0 +1,135 @@
+import { askCard, heard, listenQ, mc, parts, reply, statement } from "../../builders";
+
+export default parts({
+  words: { hear: ["wash", "eat"], read: ["flat", "behind", "building"] },
+  talk: {
+    pieces: [
+      { to: 6, ask: ["a1-6-d1"] },
+      { to: 10, ask: ["a1-6-d2"] },
+      { to: 12, ask: ["a1-6-d3"] },
+    ],
+    replies: [
+      reply(
+        "a1-6-p1",
+        "Where's the bathroom, please?",
+        ["Yes, there are two bathrooms.", "It's next to the kitchen.", "It's very small, but it's nice."],
+        1,
+        "Where's the bathroom, please? nghĩa là Phòng tắm ở đâu ạ? Hỏi chỗ thì đáp bằng vị trí: It's next to the kitchen. (Ở cạnh bếp.) Yes, there are two bathrooms đáp cho câu hỏi Are there…?, còn It's very small, but it's nice chỉ tả căn phòng, không cho biết nó ở đâu.",
+      ),
+      reply(
+        "a1-6-p2",
+        "Come in, please! Welcome to my house.",
+        ["Thank you. It's beautiful!", "You're welcome. Have a nice day!", "I'm in the living room."],
+        0,
+        "Chủ nhà đón khách: Mời bạn vào! Chào mừng bạn đến nhà tôi. Đáp: Thank you. It's beautiful! (Cảm ơn. Nhà đẹp quá!) You're welcome cũng có chữ welcome, nhưng chỉ dùng để đáp lời cảm ơn; I'm in the living room đáp cho câu hỏi Where are you?",
+      ),
+      reply(
+        "a1-6-p3",
+        "How many bedrooms are there in your house?",
+        ["It's between the kitchen and the living room.", "At three o'clock.", "Three, but they aren't very big."],
+        2,
+        "How many…? là câu hỏi số lượng: Nhà bạn có mấy phòng ngủ? Đáp: Three, but they aren't very big. (Ba phòng, nhưng không to lắm.) At three o'clock cũng có số three, nhưng đáp cho câu hỏi giờ; It's between the kitchen and the living room đáp cho câu hỏi Where…?",
+      ),
+    ],
+  },
+  hear: {
+    title: "Đi xem nhà một người bạn",
+    context: "Marsha đang chơi ở nhà một người bạn. Cô ấy khen nhà đẹp, nên Anna cũng đến xem.",
+    lines: [
+      heard("Anna", "I want to see this house! Here we are! Marsha, I am in the kitchen! It is a beautiful kitchen!", "Tớ muốn xem ngôi nhà này! Đến nơi rồi! Marsha ơi, tớ đang ở trong bếp! Căn bếp đẹp quá!"),
+      heard("Marsha", "It is beautiful. We cook in the kitchen.", "Đẹp thật. Chúng ta nấu ăn trong bếp."),
+      heard("Anna", "I eat in the kitchen.", "Tớ ăn trong bếp."),
+      heard("Marsha", "We relax in the living room.", "Chúng ta nghỉ ngơi ở phòng khách."),
+      heard("Anna", "I relax in the living room. Marsha, let's go upstairs!", "Tớ nghỉ ngơi ở phòng khách. Marsha ơi, bọn mình lên tầng trên đi!"),
+      heard("Marsha", "Anna? Where are you?", "Anna ơi? Cậu ở đâu thế?"),
+      heard("Anna", "Marsha, I am in the bathroom! I wash in the bathroom.", "Marsha ơi, tớ ở trong phòng tắm! Tớ tắm rửa trong phòng tắm."),
+      heard("Marsha", "I am in the bedroom. We sleep in the bedroom.", "Tớ ở trong phòng ngủ. Chúng ta ngủ trong phòng ngủ."),
+      heard("Anna", "I sleep in the bedroom!", "Tớ ngủ trong phòng ngủ!"),
+    ],
+    pieces: [
+      { to: 5, ask: ["a1-6-h1"] },
+      { to: 9, ask: ["a1-6-h2"] },
+    ],
+    questions: [
+      mc("a1-6-h1", "Anna vào xem phòng nào trước tiên?", ["Phòng khách", "Phòng ngủ", "Nhà bếp"], 2, "Vừa đến nơi, Anna đã nói I am in the kitchen: tớ đang ở trong bếp. Phòng khách (the living room) mãi sau mới được nhắc tới."),
+      mc("a1-6-h2", "Khi Marsha hỏi “Where are you?”, Anna đang ở đâu?", ["Trong phòng tắm", "Trong phòng ngủ", "Trong bếp"], 0, "Anna đáp I am in the bathroom: tớ ở trong phòng tắm. Người ở trong phòng ngủ (the bedroom) là Marsha."),
+    ],
+    message: listenQ(
+      "a1-6-m1",
+      "Kính của Mary ở đâu?",
+      "Hi, it's Mary. Can you help me, please? I'm at the office, and I haven't got my glasses! They aren't in the bedroom. They're in the living room, on the table between the sofa and the window. Thank you!",
+      ["Trong phòng ngủ, trên bàn", "Trong phòng khách, trên bàn", "Trong phòng khách, trên ghế sô pha"],
+      1,
+      "Mary nói They're in the living room, on the table between the sofa and the window: kính ở phòng khách, trên cái bàn giữa ghế sô pha và cửa sổ. They aren't in the bedroom: kính không ở trong phòng ngủ.",
+    ),
+    messageVi: "Chào bạn, Mary đây. Bạn giúp mình một việc được không? Mình đang ở văn phòng mà không mang theo kính! Kính không ở trong phòng ngủ đâu. Nó ở phòng khách, trên cái bàn giữa ghế sô pha và cửa sổ. Cảm ơn bạn!",
+  },
+  read: {
+    statement: statement(
+      "a1-6-s1",
+      "There isn't a place for cars.",
+      "Không có chỗ để ô tô.",
+      "True",
+      "Bài viết There isn't a car park: không có bãi đỗ ô tô. Phía sau tòa nhà chỉ có chỗ để xe máy (a place for motorbikes), nên câu này đúng.",
+    ),
+  },
+  own: {
+    title: "Ngôi nhà của bạn",
+    ask: [
+      askCard(
+        "BEDROOMS?",
+        "Bạn đến xem một căn hộ cho thuê. Hãy hỏi chủ nhà xem có mấy phòng ngủ.",
+        [
+          "How many bedrooms are there?",
+          "How many bedrooms are there in the flat?",
+          "How many bedrooms are there in this flat?",
+          "How many bedrooms does the flat have?",
+          "How many bedrooms does it have?",
+          "How many bedrooms has it got?",
+        ],
+        "Có mấy phòng ngủ ạ?",
+        "There are two. One is big, and one is small.",
+        "Có hai phòng. Một phòng to, một phòng nhỏ.",
+      ),
+      askCard(
+        "TV?",
+        "Hãy hỏi trong phòng khách có ti vi không.",
+        [
+          "Is there a TV in the living room?",
+          "Is there a TV?",
+          "Does the living room have a TV?",
+          "Has the living room got a TV?",
+          "Have you got a TV in the living room?",
+          "Do you have a TV in the living room?",
+        ],
+        "Trong phòng khách có ti vi không ạ?",
+        "No, there isn't. But there's one in the big bedroom.",
+        "Không có. Nhưng trong phòng ngủ to có một cái.",
+      ),
+    ],
+    write: {
+      prompt: "Emma, một người bạn nước ngoài, sắp đến ở nhà bạn mấy ngày. Viết cho Emma một tin nhắn ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Nhà bạn có những phòng nào", "Phòng của Emma có gì", "Gần nhà bạn có gì"],
+      model: "Hi Emma!\nThere are two bedrooms and a kitchen in my house. In your room, there's a desk next to the window. There's a market near here.\nSee you soon!\nLan",
+      minWords: 20,
+      help: [
+        ["a living room", "phòng khách"],
+        ["a small kitchen", "một căn bếp nhỏ"],
+        ["two bedrooms", "hai phòng ngủ"],
+        ["a big bed", "một cái giường to"],
+        ["a desk and a chair", "bàn học và ghế"],
+        ["next to the window", "cạnh cửa sổ"],
+        ["behind the house", "phía sau nhà"],
+        ["near the house", "gần nhà"],
+        ["a market", "một cái chợ"],
+        ["a supermarket", "một siêu thị"],
+        ["a bus stop", "một trạm xe buýt"],
+        ["See you soon!", "Hẹn sớm gặp lại!"],
+      ],
+    },
+    check: [
+      "Nói ở đâu có cái gì, bạn đã dùng there is, there are chưa, hay vẫn viết In my house have?",
+      "Sau there are, danh từ đã thêm -s chưa (two bedrooms)?",
+    ],
+  },
+});

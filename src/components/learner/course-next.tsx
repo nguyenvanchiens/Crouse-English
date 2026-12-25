@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { Award, BookOpen, Trophy, Zap } from "lucide-react";
 import type { Course } from "@/content/types";
-import { courseStanding, isDone, lessonHref, lessonsOf, practiceHref, stepHref, studyStep } from "@/lib/learn-path";
+import { resumeText, sessionOf } from "@/lib/home-text";
+import { courseStanding, isDone, lessonHref, lessonsOf, stepHref, studyStep } from "@/lib/learn-path";
 import { draftStep } from "@/lib/lesson-draft";
-import { certificateStatus, type ProgressState } from "@/lib/progress-core";
+import { partName } from "@/lib/part-text";
+import { certificateStatus, todayKey, type ProgressState } from "@/lib/progress-core";
 import { certificateLine, stepText } from "@/lib/step-text";
 
-/** The way on in one course, on its card and on its page: its next lesson (two ways in), chapter or test, then its certificate. */
+/** The way on in one course, on its card and on its page: its next lesson or part of it (two ways in), chapter or test, then its certificate. */
 export function CourseNext({ course, state }: { course: Course; state: ProgressState }) {
   const step = studyStep([course], state);
   if (!step) return null;
@@ -16,16 +18,20 @@ export function CourseNext({ course, state }: { course: Course; state: ProgressS
   const { test } = standing;
   const earned = certificateStatus(course, state).status === "earned";
   const text = stepText(step);
+  const action = resumeText(sessionOf(step, state), todayKey()) ?? text.action;
   const draft = step.kind === "lesson" ? draftStep(course.slug, step.lesson.slug) : null;
   const unfinished = lessonsOf(course).find((l) => !l.final && !isDone(state, course, l));
   return (
     <div>
       {step.kind === "lesson" ? (
         <>
-          <p className="font-display text-lg font-bold leading-snug">Bài tiếp: {step.lesson.title}</p>
-          <Link href={practiceHref(course.slug, step.lesson.slug)} className="btn btn-primary mt-3 w-full">
+          <p className="font-display text-lg font-bold leading-snug">
+            {step.owed ? text.kicker : "Bài tiếp"}: {step.lesson.title}
+          </p>
+          {step.part && <p className="mt-1">{[partName(step.part), text.note].filter(Boolean).join(". ")}</p>}
+          <Link href={stepHref(step)} className="btn btn-primary mt-3 w-full">
             <Zap className="size-5 shrink-0" aria-hidden />
-            {text.action}
+            {action}
           </Link>
           <Link href={lessonHref(course.slug, step.lesson.slug)} className="btn btn-ghost mt-3 w-full">
             <BookOpen className="size-5 shrink-0" aria-hidden />
@@ -39,7 +45,7 @@ export function CourseNext({ course, state }: { course: Course; state: ProgressS
             <p className="mt-1 text-sm">{text.note}</p>
             <Link href={stepHref(step)} className="btn btn-primary mt-3 w-full">
               {step.kind === "test" ? <Trophy className="size-5 shrink-0" aria-hidden /> : <Zap className="size-5 shrink-0" aria-hidden />}
-              {text.action}
+              {action}
             </Link>
             {step.kind === "chapter" && test && (
               <Link href={lessonHref(course.slug, test.slug)} className="btn btn-ghost mt-3 w-full">

@@ -150,11 +150,101 @@ export type LessonMedia =
   | { kind: "youtube"; youtubeId: string; title: string; source: string; minutes: number; lang: "vi" | "en"; note: string }
   | { kind: "link"; url: string; title: string; source: string; lang: "vi" | "en"; note: string };
 
+/** The five short sessions a lesson is learned in, in quick practice, in their order (see lib/parts). */
+export type LessonPart = "words" | "talk" | "hear" | "read" | "own";
+
+/** A piece of a conversation asked about on its own: the lines from the end of the piece before, up to `to` (not included). */
+export interface ScenePiece {
+  to: number;
+  /** its questions, by id: answered by ear, before the words are seen */
+  ask: string[];
+}
+
+/** One line of a recording of real people. */
+export interface HeardLine {
+  who: string;
+  en: string;
+  vi: string;
+  /** what is heard but is not a word, in Vietnamese: "tiếng ho" */
+  note?: string;
+}
+
+/** "Đổi vai: bạn hỏi": the learner asks, and is answered. */
+export interface AskCard {
+  /** as on an examiner's card, one or two English words: "NAME?" */
+  card: string;
+  /** what to find out, or to ask for, in Vietnamese */
+  cue: string;
+  /** every good way to say it, the best first */
+  en: string[];
+  /** what the first one means */
+  vi: string;
+  /** what the other person answers */
+  reply: string;
+  replyVi: string;
+}
+
+/** A sentence about oneself with one gap: `before`, what the learner writes, `after`. */
+export interface Frame {
+  before: string;
+  after: string;
+  /** the whole sentence in Vietnamese, "…" for the gap */
+  vi: string;
+  /** what the model answer has in the gap */
+  sample: string;
+  /** words that fill this gap, ready to be tapped: each makes a right sentence */
+  help: HelpWord[];
+}
+export type HelpWord = [en: string, vi: string];
+
+/** What a lesson's short sessions need on top of the lesson itself (content/parts). */
+export interface LessonParts {
+  /** five more words, from the word bank: met just before the text each of them stands in */
+  words: { hear: string[]; read: string[] };
+  /** the lesson's conversation */
+  talk: {
+    pieces: ScenePiece[];
+    /** "Bạn đáp lại thế nào?": something said to the learner, and what to answer */
+    replies: ListenChooseExercise[];
+  };
+  /** real people: a passage cut from a VOA lesson (content/audio/clips.json) */
+  hear: {
+    title: string;
+    /** who and where, in Vietnamese, giving no answer away */
+    context: string;
+    lines: HeardLine[];
+    pieces: ScenePiece[];
+    questions: MultipleChoiceExercise[];
+    /** a short recorded message or announcement, with its question */
+    message: ListenChooseExercise;
+    messageVi: string;
+  };
+  /** the lesson's reading text */
+  read: {
+    /** a statement in English, as in the exam: True, False, They don't say */
+    statement?: MultipleChoiceExercise;
+  };
+  /** the learner's own words */
+  own: {
+    title: string;
+    ask: AskCard[];
+    write: { frames: Frame[] } | { prompt: string; points: string[]; model: string; minWords: number; /** words for the message */ help: HelpWord[] };
+    /** what to look at again in one's own text */
+    check: [string, string];
+  };
+}
+
 export interface Lesson {
   slug: string;
   title: string;
   minutes: number;
   media?: LessonMedia;
+  /** the names of its short sessions, but the first: a lesson that has them is learned part by part in quick practice */
+  parts?: Record<Exclude<LessonPart, "words">, string>;
+  /** words from the course's bank that those sessions teach besides the lesson's own, as they are written */
+  extras?: string[];
+  /** added to a course that people had already begun: nobody who is past its place is asked to go back for it */
+  late?: boolean;
   /** generated chapter review: a single exercise step drawn from the chapter's lessons */
   review?: boolean;
   /** generated end-of-course test; the certificate needs FINAL_PASS on it */
@@ -189,6 +279,8 @@ export interface WordTopic {
   /** Vietnamese topic name */
   title: string;
   words: VocabWord[];
+  /** added later (see Lesson.late): the games keep the words they had */
+  late?: boolean;
 }
 
 export interface StudyResource {

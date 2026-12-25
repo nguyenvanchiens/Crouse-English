@@ -1,12 +1,17 @@
 import type {
+  AskCard,
   DialogueLine,
   DialogueStep,
   ErrorCorrectionExercise,
   Exercise,
   FillBlankExercise,
+  Frame,
   FreeSpeaking,
+  HeardLine,
+  HelpWord,
   LectureBlock,
   Lesson,
+  LessonParts,
   ListenChooseExercise,
   MultipleChoiceExercise,
   ReadingStep,
@@ -128,6 +133,35 @@ export function correct(id: string, wrong: string, right: string | string[], exp
 }
 
 export const say = (text: string, meaningVi: string) => ({ text, meaningVi });
+
+// ---- the short sessions of a lesson (content/parts) ----
+export const parts = (o: LessonParts): LessonParts => o;
+/** What the learner is asked when something is said to them. */
+export const REPLY = "Bạn đáp lại thế nào?";
+/** Something said to the learner, and three things to answer with. */
+export const reply = (id: string, heard: string, options: string[], answer: number, explain: string): ListenChooseExercise =>
+  listenQ(id, REPLY, heard, options, answer, explain);
+/** A line of a recording of real people. */
+export const heard = (who: string, en: string, vi: string, note?: string): HeardLine => ({ who, en, vi, ...(note ? { note } : {}) });
+/** A cue card: the learner asks (or asks for something), and is answered. */
+export const askCard = (card: string, cue: string, en: string | string[], vi: string, answer: string, answerVi: string): AskCard => ({
+  card,
+  cue,
+  en: Array.isArray(en) ? en : [en],
+  vi,
+  reply: answer,
+  replyVi: answerVi,
+});
+/** A sentence with one gap, written "I'm from ___.": what it means, what the model puts in the gap, and other words that fill it. */
+export function frame(sentence: string, vi: string, sample: string, help: HelpWord[] = []): Frame {
+  const [before, after] = sentence.split("___");
+  return { before: before.trimEnd(), after, vi, sample, help };
+}
+/** A statement to judge by the text, in the words of the exam; `en` is the statement, `vi` what it means. */
+export const statement = (id: string, en: string, vi: string, answer: "True" | "False" | "They don't say", explain: string): MultipleChoiceExercise => ({
+  ...mc(id, en, ["True", "False", "They don't say"], ["True", "False", "They don't say"].indexOf(answer), explain),
+  meaning: { en, vi },
+});
 
 /** Sample public video used until real lesson videos exist (YouTube IFrame API demo). */
 export const SAMPLE_VIDEO_ID = "M7lc1UVf-VE";

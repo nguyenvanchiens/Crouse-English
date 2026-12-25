@@ -65,4 +65,17 @@ describe("progress store cross-tab sync", () => {
     expect(JSON.parse(store.get(REVIEW_KEY)!).reviews).toMatchObject({ n: 1, run: 1 });
     unsubscribe();
   });
+
+  it("saves the marks a full lesson leaves, and writes nothing when they were there", async () => {
+    const { store, writes } = browser();
+    const mod = await import("./progress");
+    const { PARTS_KEY } = await import("./progress-core");
+    mod.progress.leaveMarks("a", "l1", ["heard:talk"]);
+    mod.progress.leaveMarks("a", "l1", ["hear", "heard:hear"]);
+    expect(mod.__test.read().parts).toEqual({ "a/l1": ["heard:talk", "hear", "heard:hear"] });
+    expect(JSON.parse(store.get(PARTS_KEY)!).marks).toEqual({ "a/l1": ["heard:talk", "hear", "heard:hear"] });
+    writes.length = 0;
+    mod.progress.leaveMarks("a", "l1", ["heard:talk"]);
+    expect(writes).toEqual([]);
+  });
 });

@@ -84,11 +84,11 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-n17-d1", "Mẹ của Mai làm nghề gì?", "Is your mother a teacher? Yes, she is. And my father is a doctor.", ["Bác sĩ", "Giáo viên", "Y tá"], 1, "Anna hỏi Is your mother a teacher? và Mai trả lời Yes, she is. Người làm bác sĩ là bố của Mai."),
-    mc("a1-n17-d2", "Cô gái tên Linh trong ảnh là ai?", ["Em gái của Mai", "Bạn của em trai Mai", "Đồng nghiệp của Anna"], 1, "Mai nói: She's my brother's friend. My brother's friend là bạn của em trai tôi, không phải em gái."),
-    mc("a1-n17-d3", "Cái ô trên bàn có lẽ là của ai?", ["Của Anna", "Của Mai", "Của Tom"], 2, "Anna nói ô của cô ở trong túi, rồi đoán: Maybe it's Tom's umbrella. Tom's umbrella là ô của Tom."),
+    mc("a1-n17-d2", "Cô gái tên Linh trong ảnh là ai?", ["Em gái của Mai", "Bạn của em trai Mai", "Bạn của Mai"], 1, "Anna hỏi Is that girl your sister?, Mai đáp No, she isn't. She's my brother's friend: Linh là bạn của em trai Mai. Bạn của Mai thì phải là my friend."),
+    mc("a1-n17-d3", "Cái ô này có lẽ là của ai?", ["Của Anna", "Của Mai", "Của Tom"], 2, "Mai hỏi is this your umbrella?, Anna đáp No, it isn't, vì ô của cô ở trong túi. Rồi Anna đoán: Maybe it's Tom's umbrella (có lẽ đó là ô của Tom)."),
   ],
   reading: reading({
-    title: "Tin nhắn gửi ảnh gia đình",
+    title: "Tin nhắn Mai gửi Anna",
     text: `Hi Anna,
 
 Thanks for your message. Here is a photo of my family for you. This is my father, Binh. He's a doctor. This is my mother, Hanh. She's a teacher.
@@ -109,6 +109,7 @@ Mai`,
       ["grandmother", "bà"],
       ["kind", "tốt bụng"],
       ["send", "gửi"],
+      ["Love", "thương mến (cuối thư)"],
     ],
     questions: [
       mc("a1-n17-r1", "Mai viết tin nhắn này để làm gì?", ["Gửi ảnh và giới thiệu gia đình mình", "Kể về chuyến đi thăm bà ở Nam Định", "Nhờ Anna chăm sóc con chó Lucky"], 0, "Mai viết Here is a photo of my family for you, rồi giới thiệu từng người trong ảnh."),

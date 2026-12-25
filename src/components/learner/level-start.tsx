@@ -34,7 +34,7 @@ export function levelStarts(courses: Course[]): LevelOption[] {
 }
 
 /**
- * "Bạn đang ở đâu?": a newcomer picks how much English they have and is in a three-minute practice at that
+ * "Bạn đang ở đâu?": a newcomer picks how much English they have and is in a five-minute practice at that
  * level at once; the placement test is there for whoever is unsure. No sign-up, no form.
  */
 export function LevelStart({ options }: { options: LevelOption[] }) {

@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Nơi chốn trong thành phố, giới từ và chỉ đường đơn giản",
     blocks: [
-      p("Một du khách dừng bạn ở bờ hồ Hoàn Kiếm và hỏi: **Excuse me, where is the post office?** Hay bạn phải dặn một người giao hàng nước ngoài nhà mình ở đâu. Chỉ cần vài giới từ và ba bốn câu chỉ đường, bạn đã giúp được người ta và tự đi lại được khi ra nước ngoài."),
+      p("Ở bờ hồ Hoàn Kiếm, một du khách hỏi bạn: **Excuse me, where is the post office?** Hay bạn phải dặn một người giao hàng nước ngoài nhà mình ở đâu. Chỉ cần vài giới từ và ba bốn câu chỉ đường, bạn đã giúp được người ta và tự đi lại được khi ra nước ngoài."),
       p("Câu hỏi cơ bản là **Where is the…?** (…ở đâu?). Câu trả lời bắt đầu bằng **It's…** rồi đến giới từ. Với tên đường, dùng **on**; với số nhà cụ thể, dùng **at**; với thành phố hay quận, dùng **in**."),
       table(
         ["Giới từ", "Dùng với", "Ví dụ"],
@@ -81,7 +81,7 @@ export default lesson({
   ],
   dialogue: dialogue(
     "Chỉ đường cho du khách ở bờ hồ Hoàn Kiếm",
-    "Một du khách nước ngoài dừng bạn ở bờ hồ Hoàn Kiếm để hỏi đường đến hiệu thuốc. Bạn chỉ đường, nói lại khi họ chưa nghe kịp, và giới thiệu thêm một nơi gần đó.",
+    "Ở bờ hồ Hoàn Kiếm, một du khách nước ngoài hỏi bạn đường đến hiệu thuốc. Bạn chỉ đường, rồi khách hỏi thêm một nơi nữa ở gần đó.",
     { A: "Du khách", B: "Bạn" },
     A("Excuse me. Is there a pharmacy near here?", "Xin lỗi, gần đây có hiệu thuốc nào không?"),
     B("Yes, there is. It's on Trang Tien Street.", "Có ạ. Nó ở đường Tràng Tiền."),
@@ -98,11 +98,11 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-n14-d1", "Hiệu thuốc ở đường nào?", "Yes, there is. It's on Trang Tien Street.", ["Đường Tràng Tiền", "Đường Lê Lợi", "Đường Đinh Tiên Hoàng"], 0, "It's on Trang Tien Street: ở đường Tràng Tiền."),
-    listenQ("a1-n14-d2", "Hiệu thuốc nằm ở chỗ nào trên con đường đó?", "It's opposite a big bookshop. It's on your right.", ["Cạnh một hiệu sách, bên tay trái", "Đối diện một hiệu sách lớn, bên tay phải", "Giữa hiệu sách và công viên"], 1, "Opposite a big bookshop là đối diện một hiệu sách lớn; on your right là bên tay phải."),
-    mc("a1-n14-d3", "Vì sao du khách nói Sorry, can you say that again, please?", ["Vì họ muốn đến bảo tàng trước", "Vì hiệu thuốc trên đường Tràng Tiền đóng cửa", "Vì họ chưa nghe kịp lời chỉ đường"], 2, "Lời chỉ đường có ba bước (đi dọc đường, rẽ phải, rẽ vào đường đầu tiên bên trái), nên du khách nhờ nói lại; người chỉ đường nhắc lại đúng ba bước đó."),
+    listenQ("a1-n14-d2", "Hiệu thuốc nằm ở chỗ nào trên con đường đó?", "It's opposite a big bookshop. It's on your right.", ["Đối diện một hiệu sách lớn, bên tay trái", "Cạnh một hiệu sách lớn, bên tay phải", "Đối diện một hiệu sách lớn, bên tay phải"], 2, "Opposite a big bookshop là đối diện một hiệu sách lớn; on your right là bên tay phải."),
+    listenQ("a1-n14-d3", "Bảo tàng ở đâu?", "Yes. The museum is between the bookshop and a small park.", ["Đối diện hiệu sách", "Giữa hiệu sách và công viên", "Giữa hiệu thuốc và công viên"], 1, "The museum is between the bookshop and a small park: bảo tàng nằm giữa hiệu sách và một công viên nhỏ. Between… and… là ở giữa hai nơi. Chỗ đối diện hiệu sách là hiệu thuốc."),
   ],
   reading: reading({
-    title: "Email chỉ đường đến nhà",
+    title: "Email của Khoa",
     text: `Hi Sam,
 
 Welcome to Hue! My flat is on Le Loi Street, near the Perfume River. It's a quiet street.
@@ -118,7 +118,9 @@ Khoa`,
       ["Perfume River", "sông Hương"],
       ["quiet", "yên tĩnh"],
       ["directions", "lời chỉ đường"],
-      ["building", "tòa nhà"],
+      ["main road", "đường chính"],
+      ["turn", "rẽ"],
+      ["take", "rẽ vào (một con đường)"],
       ["restaurant", "nhà hàng"],
     ],
     questions: [

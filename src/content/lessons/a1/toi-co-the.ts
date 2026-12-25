@@ -78,7 +78,7 @@ export default lesson({
   ],
   dialogue: dialogue(
     "Phỏng vấn xin việc lễ tân",
-    "Hoa đi phỏng vấn làm lễ tân ở một khách sạn tại Đà Nẵng. Người phỏng vấn là quản lý người Úc, hỏi Hoa biết làm những gì; cuối buổi Hoa xin phép hỏi một câu.",
+    "Hoa đi phỏng vấn làm lễ tân ở một khách sạn tại Đà Nẵng. Người phỏng vấn là quản lý người Anh, hỏi Hoa biết làm những gì; cuối buổi Hoa xin phép hỏi một câu.",
     { A: "Quản lý khách sạn", B: "Hoa" },
     A("Good morning, Hoa. Can you speak English?", "Chào buổi sáng, Hoa. Em có nói được tiếng Anh không?"),
     B("Yes, I can. I can speak English and a little Chinese.", "Dạ được ạ. Em nói được tiếng Anh và một chút tiếng Trung."),
@@ -95,11 +95,11 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-n11-d1", "Hoa nói được những thứ tiếng nào?", "Yes, I can. I can speak English and a little Chinese.", ["Tiếng Anh và một chút tiếng Nhật", "Tiếng Anh và một chút tiếng Trung", "Chỉ tiếng Anh"], 1, "English and a little Chinese: tiếng Anh và một chút tiếng Trung."),
-    mc("a1-n11-d2", "Hoa biết đi loại xe nào?", ["Chỉ lái ô tô", "Cả ô tô và xe máy", "Chỉ đi xe máy"], 2, "No, I can't. But I can ride a motorbike: Hoa không biết lái ô tô, chỉ biết đi xe máy."),
-    listenQ("a1-n11-d3", "Ở khách sạn, việc gì không được phép?", "Yes, you can. But you can't smoke here.", ["Để xe máy", "Làm việc vào thứ Bảy", "Hút thuốc"], 2, "You can't smoke here: ở đây không được hút thuốc. Để xe máy thì được (Yes, you can)."),
+    mc("a1-n11-d2", "Hoa đồng ý đi làm cả vào ngày nào?", ["Thứ Sáu", "Thứ Bảy", "Chủ nhật"], 1, "Quản lý hỏi Can you work on Saturdays?, Hoa đáp Yes, I can: em làm được vào các ngày thứ Bảy. Đừng nhầm Saturday với Sunday (Chủ nhật)."),
+    listenQ("a1-n11-d3", "Cuối buổi, Hoa xin phép làm gì?", "Can I park my motorbike here? Yes, you can.", ["Để xe máy ở khách sạn", "Nghỉ các ngày thứ Bảy", "Dùng máy tính của khách sạn"], 0, "Can I park my motorbike here? là câu xin phép: em có được để xe máy ở đây không? Quản lý đáp Yes, you can: được. Còn hút thuốc thì không được (you can't smoke here)."),
   ],
   reading: reading({
-    title: "Nội quy bể bơi",
+    title: "Tấm biển ở bể bơi",
     text: `GREEN PARK SWIMMING POOL
 
 Welcome! Please read our rules.

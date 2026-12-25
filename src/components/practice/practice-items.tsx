@@ -1,52 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { Check, Lightbulb, Mic, Snail, Volume2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Lightbulb, Volume2, X } from "lucide-react";
 import type { Exercise } from "@/content/types";
 import { play } from "@/lib/farm-sfx";
-import type { Answer, Graded, Item, PackSentence, PackTip, PackWord } from "@/lib/practice";
+import type { Answer, Graded, PackTip, PackWord } from "@/lib/practice";
 import { chipText, shuffleAvoidingAnswer } from "@/lib/scoring";
-import { listenOnce, speak, speakIfEnglish, stopSpeaking } from "@/lib/speech";
+import { speak, speakIfEnglish } from "@/lib/sound";
 import { fillGap } from "@/components/ui/blank-sentence";
 import { Rich } from "@/components/ui/rich";
+import { boxTone, Bubble, ItemTitle, Options, OPTION_TONE, Speaker, TextBox, typing, type ItemViewProps, type ViewOf } from "./item-ui";
+import { sayItem } from "./item-sound";
+import { AskView, CompareView, ComposeView, FrameView, LinesView, MicButton, ReadingView, SaidView, SceneView, TellView, TextView } from "./part-items";
+import { useMic } from "./use-mic";
 
 /*
  * The questions of a quick-practice session, one component per kind. Each reports the learner's answer so far
  * (null while there is none) and shows right and wrong once the session has checked it (`graded`). Pairs and
  * speech check themselves: they report only once played out.
  */
-
-export interface ItemViewProps {
-  item: Item;
-  answer: Answer | null;
-  graded: Graded | null;
-  onAnswer: (a: Answer | null) => void;
-  /** Enter in a text box: check */
-  onEnter: () => void;
-  tts: boolean;
-}
-
-/** typing in a box: the session's keys (digits, Enter) leave it alone */
-const typing = (e: KeyboardEvent) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
-
-export function ItemTitle({ children }: { children: ReactNode }) {
-  return <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl short:text-xl">{children}</h2>;
-}
-
-function Speaker({ text, label, big = false, slow = false }: { text: string; label: string; big?: boolean; slow?: boolean }) {
-  return (
-    <button
-      type="button"
-      onClick={() => speak(text, slow ? { rate: 0.5 } : undefined)}
-      aria-label={label}
-      className={`grid shrink-0 place-items-center rounded-2xl border-[2.5px] border-ink shadow-[0_4px_0_0_var(--color-ink)] transition-transform active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--color-ink)] ${
-        big ? "size-24 bg-tangerine short:size-16" : slow ? "size-14 bg-card short:size-11" : "size-12 bg-sky-deep short:size-10"
-      }`}
-    >
-      {slow ? <Snail className="size-6" aria-hidden /> : <Volume2 className={big ? "size-11 short:size-8" : "size-6"} aria-hidden />}
-    </button>
-  );
-}
 
 /** A word's syllables, the stressed one marked, as the lessons show them. */
 function Syllables({ word }: { word: PackWord }) {
@@ -153,104 +125,6 @@ export function TipView({ tip }: { tip: PackTip }) {
       <div className="clay mt-3 p-5 sm:p-7 short:p-4">
         <TipCard tip={tip} />
       </div>
-    </div>
-  );
-}
-
-type OptionState = "idle" | "picked" | "right" | "wrong" | "dim";
-
-const OPTION_TONE: Record<OptionState, string> = {
-  idle: "border-ink bg-card shadow-[0_4px_0_0_var(--color-ink)] hover:bg-sky active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--color-ink)]",
-  picked: "translate-y-[2px] border-ink bg-sky-deep shadow-[0_2px_0_0_var(--color-ink)]",
-  right: "border-leaf bg-leaf-soft shadow-[0_4px_0_0_var(--color-leaf)]",
-  wrong: "practice-shake border-tangerine-deep bg-tangerine-soft shadow-[0_4px_0_0_var(--color-tangerine-deep)]",
-  dim: "border-ink/25 bg-card text-ink-soft shadow-none",
-};
-
-/** Options to pick one of: digits pick them on a keyboard; English ones are read when picked. */
-function Options({
-  options,
-  answerIndex,
-  value,
-  graded,
-  onPick,
-  speakText,
-  grid = false,
-  lang,
-}: {
-  options: string[];
-  answerIndex: number;
-  value: number | null;
-  graded: Graded | null;
-  onPick: (i: number) => void;
-  speakText?: (option: string) => string | null;
-  grid?: boolean;
-  lang?: string;
-}) {
-  const pick = useRef(onPick);
-  useEffect(() => {
-    pick.current = onPick;
-  });
-  const choose = (i: number) => {
-    pick.current(i);
-    const say = speakText?.(options[i]);
-    if (say) speakIfEnglish(say);
-  };
-  const chooseRef = useRef(choose);
-  useEffect(() => {
-    chooseRef.current = choose;
-  });
-  useEffect(() => {
-    if (graded) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
-      const n = Number(e.key);
-      if (Number.isInteger(n) && n >= 1 && n <= options.length) {
-        e.preventDefault();
-        chooseRef.current(n - 1);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [graded, options.length]);
-
-  const stateOf = (i: number): OptionState => {
-    if (!graded) return value === i ? "picked" : "idle";
-    if (i === answerIndex) return "right";
-    return value === i ? "wrong" : "dim";
-  };
-  return (
-    <ul className={`grid gap-3 short:gap-2 ${grid ? "sm:grid-cols-2 short:grid-cols-2" : "short:grid-cols-2"}`}>
-      {options.map((o, i) => {
-        const st = stateOf(i);
-        return (
-          <li key={i}>
-            <button
-              type="button"
-              disabled={graded !== null}
-              aria-pressed={value === i}
-              onClick={() => choose(i)}
-              className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] px-4 py-3 text-left text-lg font-semibold transition-[transform,box-shadow,background-color] duration-150 disabled:cursor-default short:min-h-12 short:py-2 short:text-base ${OPTION_TONE[st]}`}
-            >
-              <kbd aria-hidden className="hidden size-7 shrink-0 place-items-center rounded-lg border-2 border-current font-sans text-sm opacity-60 sm:grid">
-                {i + 1}
-              </kbd>
-              <span lang={lang} className="flex-1">{o}</span>
-              {st === "right" && <Check className="size-6 shrink-0 text-leaf" strokeWidth={3} aria-label="đáp án đúng" />}
-              {st === "wrong" && <X className="size-6 shrink-0 text-tangerine-deep" strokeWidth={3} aria-label="bạn chọn sai" />}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/** The prompt a question is about, in a bubble. */
-function Bubble({ children, lang }: { children: ReactNode; lang?: string }) {
-  return (
-    <div lang={lang} className="relative rounded-2xl border-[2.5px] border-ink bg-card px-5 py-4 font-display text-2xl font-bold leading-snug short:px-4 short:py-2 short:text-xl">
-      {children}
     </div>
   );
 }
@@ -410,55 +284,6 @@ function shuffleOrder(n: number): number[] {
   return order;
 }
 
-function TextBox({
-  value,
-  onChange,
-  onEnter,
-  disabled,
-  label,
-  placeholder,
-  multiline = false,
-  tone,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  onEnter: () => void;
-  disabled: boolean;
-  label: string;
-  placeholder?: string;
-  multiline?: boolean;
-  tone: string;
-}) {
-  const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
-  useEffect(() => {
-    // a phone opens its keyboard only for a tap: focusing here helps a keyboard, and does nothing harmful on a phone
-    if (window.matchMedia("(pointer: fine)").matches) ref.current?.focus({ preventScroll: true });
-  }, []);
-  const common = {
-    ref,
-    lang: "en",
-    "aria-label": label,
-    value,
-    disabled,
-    placeholder,
-    autoComplete: "off",
-    autoCapitalize: "off",
-    autoCorrect: "off",
-    spellCheck: false,
-    onChange: (e: { target: { value: string } }) => onChange(e.target.value),
-    onKeyDown: (e: ReactKeyboardEvent) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        onEnter();
-      }
-    },
-    className: `w-full rounded-2xl border-[2.5px] bg-card px-4 py-3 font-sans text-xl disabled:opacity-100 short:py-2 ${tone}`,
-  };
-  return multiline ? <textarea rows={2} {...common} /> : <input type="text" enterKeyHint="done" {...common} />;
-}
-
-const boxTone = (graded: Graded | null) => (graded === null ? "border-ink" : graded.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft");
-
 /** The meaning and the sound: type the word. */
 export function SpellView({ item, answer, graded, onAnswer, onEnter, tts }: ItemViewProps) {
   if (item.kind !== "spell") return null;
@@ -555,34 +380,9 @@ export function BuildView({ item, graded, onAnswer }: ItemViewProps) {
 }
 
 /** A sentence to say aloud: the microphone listens once; the session checks what it heard. */
-export function SpeakView({ item, graded, onAnswer }: ItemViewProps) {
-  const [listening, setListening] = useState(false);
-  const [problem, setProblem] = useState<string | null>(null);
-  const stop = useRef<(() => void) | null>(null);
-  useEffect(() => () => stop.current?.(), []);
-  if (item.kind !== "speak") return null;
-  const s: PackSentence = item.sentence;
-  const start = () => {
-    if (listening) {
-      stop.current?.();
-      return;
-    }
-    stopSpeaking();
-    setProblem(null);
-    setListening(true);
-    stop.current = listenOnce({
-      onResult: (heard) => onAnswer({ kind: "speech", heard }),
-      onError: (code) =>
-        setProblem(
-          code === "not-allowed" || code === "service-not-allowed"
-            ? "Trình duyệt chưa cho dùng micro. Bấm “Không nói được lúc này” để bỏ qua."
-            : code === "no-speech"
-              ? "Chưa nghe thấy gì. Bấm micro rồi nói to, rõ hơn nhé."
-              : "Chưa nghe được. Thử lại, hoặc bỏ qua câu này.",
-        ),
-      onEnd: () => setListening(false),
-    });
-  };
+export function SpeakView({ item, graded, onAnswer }: ViewOf<"speak">) {
+  const mic = useMic((heard) => onAnswer({ kind: "speech", heard }));
+  const s = item.sentence;
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
       <ItemTitle>Đọc to câu này</ItemTitle>
@@ -603,25 +403,13 @@ export function SpeakView({ item, graded, onAnswer }: ItemViewProps) {
           <p className="text-ink-soft">{s.vi}</p>
         </div>
       </div>
-      {graded === null && (
-        <button
-          type="button"
-          onClick={start}
-          aria-pressed={listening}
-          className={`mx-auto flex min-h-16 items-center gap-3 rounded-full border-[2.5px] border-ink px-7 font-display text-xl font-bold shadow-[0_4px_0_0_var(--color-ink)] active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--color-ink)] ${
-            listening ? "node-ring bg-tangerine" : "bg-sky-deep hover:bg-sky"
-          }`}
-        >
-          <Mic className="size-7" aria-hidden />
-          {listening ? "Đang nghe… nói đi" : "Bấm rồi nói"}
-        </button>
-      )}
-      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{problem}</p>
+      {graded === null && <MicButton listening={mic.listening} onPress={mic.start} />}
+      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
     </div>
   );
 }
 
-function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exercise, { kind: "multiple-choice" | "listen-choose" }> } & Omit<ItemViewProps, "item" | "onEnter">) {
+function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exercise, { kind: "multiple-choice" | "listen-choose" }> } & Pick<ItemViewProps, "answer" | "graded" | "onAnswer" | "tts">) {
   const value = answer?.kind === "choice" ? answer.index : null;
   const pick = (i: number) => onAnswer({ kind: "choice", index: i });
   if (x.kind === "listen-choose") {
@@ -675,10 +463,10 @@ function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exerc
 }
 
 /** One of the lesson's own exercises. */
-export function ExerciseView(props: ItemViewProps) {
-  const { item, answer, graded, onAnswer, onEnter } = props;
-  if (item.kind !== "exercise") return null;
+export function ExerciseView(props: ViewOf<"exercise">) {
+  const { item, answer, graded, onAnswer, onEnter, tts, british } = props;
   const x = item.exercise;
+  if (item.of) return <SaidView {...props} onHear={(slow) => void sayItem(item, { tts, british, slow })} />;
   switch (x.kind) {
     case "multiple-choice":
     case "listen-choose":
@@ -744,11 +532,12 @@ function CorrectExercise({ wrong, graded, onAnswer, onEnter }: { wrong: string; 
 
 /** The view for an item. */
 export function ItemView(props: ItemViewProps) {
-  switch (props.item.kind) {
+  const { item } = props;
+  switch (item.kind) {
     case "teach":
-      return <TeachView word={props.item.word} />;
+      return <TeachView word={item.word} />;
     case "tip":
-      return <TipView tip={props.item.tip} />;
+      return <TipView tip={item.tip} />;
     case "meaning":
     case "recall":
     case "listen":
@@ -761,8 +550,33 @@ export function ItemView(props: ItemViewProps) {
     case "build":
       return <BuildView {...props} />;
     case "speak":
-      return <SpeakView {...props} />;
+      return <SpeakView {...props} item={item} />;
     case "exercise":
-      return <ExerciseView {...props} />;
+      return <ExerciseView {...props} item={item} />;
+    case "scene":
+      return <SceneView {...props} item={item} />;
+    case "lines":
+      return <LinesView {...props} item={item} />;
+    case "text":
+      return <TextView {...props} item={item} />;
+    case "reading": {
+      const x = item.exercise;
+      const byOptions = x.kind === "multiple-choice" || x.kind === "listen-choose";
+      return (
+        <ReadingView {...props} item={item}>
+          {byOptions ? undefined : <ExerciseView {...props} item={{ id: item.id, kind: "exercise", exercise: x, key: x.id }} />}
+        </ReadingView>
+      );
+    }
+    case "ask":
+      return <AskView {...props} item={item} />;
+    case "frame":
+      return <FrameView {...props} item={item} />;
+    case "compose":
+      return <ComposeView {...props} item={item} />;
+    case "compare":
+      return <CompareView {...props} item={item} />;
+    case "tell":
+      return <TellView {...props} item={item} />;
   }
 }
