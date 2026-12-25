@@ -45,7 +45,7 @@ export function SceneDrawing({ scene, player, className }: { scene: Scene; playe
           return (
             <li
               key={who}
-              className={`absolute bottom-1.5 left-0 ${tag(who === now)}`}
+              className={`absolute bottom-1.5 left-0 @max-[17rem]:text-xs @max-[17rem]:leading-5 ${tag(who === now)}`}
               style={{ maxWidth: `calc(${to - from}cqw - 10px)`, transform: `translateX(clamp(${from}cqw + 5px, ${at}cqw - 50%, ${to}cqw - 100% - 5px))` }}
             >
               <span aria-hidden className={`size-2.5 shrink-0 rounded-full border border-ink ${toneOf(scene, who)}`} />

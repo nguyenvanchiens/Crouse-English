@@ -6,7 +6,10 @@ import { faceLevel, initialOf, nameRooms, type Face } from "./scene-faces";
 const NARROWEST = 283;
 /** What stands around the letters of a name, and between two names. */
 const AROUND = 40;
-const px = (room: { from: number; to: number }) => ((room.to - room.from) * NARROWEST) / 100;
+const px = (room: { from: number; to: number }, width = NARROWEST) => ((room.to - room.from) * width) / 100;
+/** On the card of a full lesson it is narrower still, and its names are in smaller letters: 12 px, not 14. */
+const ON_A_CARD = 250;
+const smaller = (letters: number) => (letters * 12) / 14;
 
 describe("the names under the faces of a drawing", () => {
   it("two names part in the middle between their faces", () => {
@@ -31,6 +34,9 @@ describe("the names under the faces of a drawing", () => {
     const [a, b] = nameRooms([left, right]);
     expect(px(a)).toBeGreaterThanOrEqual(leftPx + AROUND);
     expect(px(b)).toBeGreaterThanOrEqual(rightPx + AROUND);
+    // and on the card of a full lesson
+    expect(px(a, ON_A_CARD)).toBeGreaterThanOrEqual(smaller(leftPx) + AROUND);
+    expect(px(b, ON_A_CARD)).toBeGreaterThanOrEqual(smaller(rightPx) + AROUND);
   });
 
   it("a telephone beside a name takes room, too", () => {
