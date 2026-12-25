@@ -190,20 +190,23 @@ describe("how many sessions came before", () => {
 
 describe("pictures for a beginner's words", async () => {
   const a1 = (await getCourses()).find((c) => c.slug === "tieng-anh-a1")!;
-  const words = new Set(a1.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))).map((w) => w.word.toLowerCase()));
+  /** Each lesson with all the words it teaches, those of its listening and reading parts too. */
+  const lessons = practiceParams([a1])
+    .map(({ lesson }) => buildPack(a1, lesson)!)
+    .filter((p) => !p.review)
+    .map((p) => ({ lesson: p.lesson, words: [...p.words, ...p.parts!.extra.hear, ...p.parts!.extra.read] }));
 
-  it("each is for a word A1 teaches, and most of the first chapter's words have one", () => {
-    expect(Object.keys(WORD_PICS).filter((w) => !words.has(w))).toEqual([]);
-    const pack = buildPack(a1, "chao-hoi-va-gioi-thieu")!;
-    expect(pack.words.find((w) => w.w === "teacher")!.pic).toBe(WORD_PICS.teacher);
-    expect(pack.words.filter((w) => w.pic).length).toBeGreaterThanOrEqual(5);
+  it("each is for a word A1 teaches, and is on that word's card", () => {
+    const drawn = new Map(lessons.flatMap((l) => l.words).map((w) => [w.w.toLowerCase(), w.pic]));
+    expect(Object.keys(WORD_PICS).filter((w) => drawn.get(w) !== WORD_PICS[w])).toEqual([]);
   });
 
-  it("never gives two words of one lesson the same picture", () => {
-    for (const { course, lesson } of practiceParams([a1])) {
-      if (course !== a1.slug) continue;
-      const pics = buildPack(a1, lesson)!.words.flatMap((w) => (w.pic ? [w.pic] : []));
+  it("are never the same for two words of one lesson, and every lesson has two or more", () => {
+    expect(lessons.length).toBe(22);
+    for (const { lesson, words } of lessons) {
+      const pics = words.flatMap((w) => (w.pic ? [w.pic] : []));
       expect(new Set(pics).size, lesson).toBe(pics.length);
+      expect(pics.length, lesson).toBeGreaterThanOrEqual(lesson === "chao-hoi-va-gioi-thieu" ? 5 : 2);
     }
   });
 
