@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rewardById } from "@/content/rewards";
-import { chainText, doneSteps, hourText, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
+import { cardNote, chainText, doneSteps, hourText, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
 import { addDays, applyBuyReward, applyDailyGoal, applyFinishSession, applyStudyTime, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
 
 const TODAY = "2026-12-24";
@@ -153,6 +153,24 @@ describe("what the screen of the days says", () => {
       const { title, line } = says(studied(days));
       expect(`${title} ${line}`, days.join(" ")).not.toMatch(/đầu tiên|^1 ngày/);
     }
+  });
+});
+
+describe("the streak card", () => {
+  const note = (s: ProgressState) => cardNote(s, TODAY);
+  const USED = { text: "Hôm qua bạn nghỉ, thẻ đóng băng đã giữ chuỗi cho bạn.", offer: false };
+
+  it("is told of on the day it was used, once", () => {
+    expect(note(studied([...every(7, 2), 0], { card: 2 }))).toEqual(USED);
+    // used on the eighth day, the chain at seven and no card left: what it did, not what it costs
+    expect(studied([...every(7, 2), 0], { card: 2 }).streak.current).toBe(7);
+    expect(note(studied([...every(8, 3), 1, 0], { card: 3 }))).toBeNull();
+  });
+
+  it("is offered on the seventh day, at its price, to who has none", () => {
+    expect(note(studied(every(6, 0)))).toEqual({ text: `Lỡ nghỉ một hôm? Thẻ đóng băng giữ chuỗi cho bạn, ${FREEZE.cost} điểm.`, offer: true });
+    expect(note(studied(every(6, 0), { card: 1 }))).toBeNull();
+    for (const days of [every(5, 0), every(7, 0), threeAWeek]) expect(note(studied(days))).toBeNull();
   });
 });
 

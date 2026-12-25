@@ -1,4 +1,5 @@
 import type { LessonPart } from "@/content/types";
+import { rewardById } from "@/content/rewards";
 import { inAppBrowser } from "./in-app";
 import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
 import { nearestHour, type ReminderHour } from "./reminder";
@@ -94,6 +95,17 @@ export function chainText(state: ProgressState, today: string): { chain: number 
         ? `7 ngày qua bạn đã học ${week} ngày.`
         : "Mai quay lại để lên 2 ngày liên tiếp nhé!";
   return { chain: null, title: `Ngày học thứ ${days}!`, line };
+}
+
+/** The day a streak card is offered. */
+const OFFER_DAY = 7;
+
+/** Under the seven days: that a card kept the chain yesterday, or what one is good for (`offer`), to who has none. */
+export function cardNote(state: ProgressState, today: string): { text: string; offer: boolean } | null {
+  const yesterday = addDays(today, -1);
+  if (weekMarks(state, today).some((d) => d.day === yesterday && d.mark === "saved")) return { text: "Hôm qua bạn nghỉ, thẻ đóng băng đã giữ chuỗi cho bạn.", offer: false };
+  if (state.streak.current !== OFFER_DAY || state.rewards.freezes > 0) return null;
+  return { text: `Lỡ nghỉ một hôm? Thẻ đóng băng giữ chuỗi cho bạn, ${rewardById("freeze")!.cost} điểm.`, offer: true };
 }
 
 /** Over the sentences the learner wrote about themselves: in the very first session, or in a lesson's part for it, by the marks the lesson has. */

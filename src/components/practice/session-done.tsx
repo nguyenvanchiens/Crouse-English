@@ -6,7 +6,7 @@ import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Tr
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
-import { chainText, doneSteps, hourText, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
+import { cardNote, chainText, doneSteps, hourText, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
@@ -255,6 +255,7 @@ function StreakStep({ info, children }: { info: DoneInfo; children: ReactNode })
   const today = todayKey();
   const { chain, title, line } = chainText(info.after, today);
   const shown = useCountUp(chain ?? 0, 700);
+  const note = cardNote(info.after, today);
   return (
     <div className="mx-auto w-full max-w-md text-center">
       {chain === null ? (
@@ -285,6 +286,19 @@ function StreakStep({ info, children }: { info: DoneInfo; children: ReactNode })
           );
         })}
       </ol>
+      {note && (
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-ink bg-sky-deep px-4 py-2.5 text-left short:mt-3">
+          <Snowflake className="size-6 shrink-0" aria-hidden />
+          <div className="min-w-0">
+            <p className="font-semibold leading-snug">{note.text}</p>
+            {note.offer && (
+              <Link href="/doi-qua#shop-freeze" className="-mb-2.5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                Đổi thẻ
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
       {children}
     </div>
   );
