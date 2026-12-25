@@ -109,7 +109,7 @@ import {
 } from "@/lib/farm-world";
 import { dishesReady } from "@/lib/farm-kitchen";
 import { flyingNow, ridingNow } from "@/lib/farm-mounts";
-import { exitObjects, exitsOf, exitAt, findObjects, findsLeft, isRegion, regionMap, regionWalls, sizeOf as placeSize, type Exit } from "@/lib/farm-regions";
+import { exitObjects, exitsOf, exitAt, findObjects, findsLeft, isRegion, nearSpring, regionMap, regionWalls, sizeOf as placeSize, wayInto, type Exit } from "@/lib/farm-regions";
 import { PLACES, placeOf, type Place, type RegionId } from "@/content/regions";
 import { drawDecks, drawFind, drawRegionGround, drawRegionLife, propArt, regionArt } from "./region-art";
 import { KITS, MONSTERS, POTIONS, STAGES, skillById, type MonsterId, type PotionId, type Skill } from "@/content/battle";
@@ -121,7 +121,7 @@ import { play } from "@/lib/farm-sfx";
 import { plusOf } from "@/lib/forge-plus";
 import { PlusWeaponIcon, plusLabel } from "./forge-icons";
 import { attack, attackReady, drink, fighterOf, skillOpen, skillWait as skillWaitOf, SKILL_LEVEL, hunterLevel, revive, skillReady, spawnMobs, startHunt, stepHunt, threat, fireSkill, type Drop, type Fighter, type Hunt, type HuntEvent } from "@/lib/farm-hunt";
-import { FARM_EXITS, campObjects } from "@/lib/farm-regions";
+import { campObjects } from "@/lib/farm-regions";
 import { battleArt, loadStageArt, onBattleArt, stageArt, type MobSet } from "../battle/battle-sheet-art";
 import { codeMobs } from "../battle/battle-art";
 import { BLOW_MS, drawHeld, drawPlusAura, heldBehind } from "../battle/held-weapon";
@@ -202,10 +202,15 @@ const KEYS: Record<string, [number, number]> = {
 const same = (a: Target | null, b: Target | null) => a?.kind === b?.kind && a?.i === b?.i;
 type Scene = "farm" | "barn" | "casino" | RegionId;
 
+/** how fast health and mana come back by the hot spring up the peaks: this much of the whole a second */
+const SPRING_HEAL = 0.25;
 /** where each place sits on the world map (in % of its width and height), and the roads between them */
-const MAP_AT: Record<Place, { x: number; y: number }> = { forest: { x: 20, y: 36 }, farm: { x: 62, y: 36 }, beach: { x: 66, y: 80 } };
+const MAP_AT: Record<Place, { x: number; y: number }> = { forest: { x: 22, y: 64 }, farm: { x: 64, y: 42 }, beach: { x: 70, y: 84 }, peaks: { x: 17, y: 22 } };
+/** the map's trees (and the odd snowflake up on the peaks), in % */
+const MAP_TREES: [number, number, string][] = [[5, 44, "🌲"], [34, 44, "🌲"], [7, 86, "🌲"], [33, 84, "🌲"], [86, 14, "🌳"], [92, 52, "🌳"], [44, 62, "🌳"], [37, 9, "❄️"], [4, 6, "❄️"]];
 /**
- * The world map: the farm with the pine forest to the west and the beach to the south, roads between them; each
+ * The world map: the farm with the pine forest to the west, the snowy peaks north of it and the beach to the south,
+ * roads between them; each
  * place a button that goes straight there, with what is left to find there today. Where the farmer is, a pin.
  */
 function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: RegionId) => number; onGo: (p: Place) => void; onClose: () => void }) {
@@ -216,7 +221,7 @@ function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: Regio
       role="dialog"
       aria-modal="true"
       aria-labelledby="world-map-title"
-      className="absolute inset-0 z-40 grid place-items-center bg-ink/45 p-[calc(0.75rem+var(--st))_calc(0.75rem+var(--sr))_calc(0.75rem+var(--sb))_calc(0.75rem+var(--sl))]"
+      className="absolute inset-0 z-40 flex items-center justify-center bg-ink/45 p-[calc(0.75rem+var(--st))_calc(0.75rem+var(--sr))_calc(0.75rem+var(--sb))_calc(0.75rem+var(--sl))]"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -229,7 +234,7 @@ function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: Regio
       }}
     >
       <div className="flex max-h-full w-full max-w-xl flex-col rounded-[1.25rem] border-[2.5px] border-ink bg-[#f6e7c1] p-3 shadow-[0_6px_0_0_var(--color-ink)]">
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-2 flex shrink-0 items-center justify-between gap-2">
           <h2 id="world-map-title" className="font-display text-lg font-extrabold leading-tight">
             🗺️ World map <span className="text-sm font-semibold text-ink-soft">· Bản đồ</span>
           </h2>
@@ -237,15 +242,26 @@ function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: Regio
             <X className="size-5" aria-hidden />
           </button>
         </div>
-        <div className="relative aspect-[16/9] min-h-0 w-full overflow-hidden rounded-xl border-2 border-ink/70 bg-[#8fcf6a]">
-          {/* the land: the forest's dark green to the west, the sea along the bottom, sand above it */}
-          <div aria-hidden className="absolute inset-y-0 left-0 w-[38%] bg-[radial-gradient(circle_at_30%_40%,#3f8a3c,#2f6e31)]" />
+        <div className="relative aspect-[4/5] min-h-0 w-full overflow-hidden rounded-xl border-2 border-ink/70 bg-[#8fcf6a] sm:aspect-[16/9]">
+          {/* the land: the forest's dark green to the west, the snow above it, the sea along the bottom, sand above it */}
+          <div aria-hidden className="absolute inset-y-0 left-0 w-[38%] bg-[radial-gradient(circle_at_30%_60%,#3f8a3c,#2f6e31)]" />
+          <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
+            <polygon points="0,0 46,0 46,14 41,22 35,19 29,30 21,27 13,35 6,31 0,36" fill="#eaf2fb" />
+            <polygon points="0,36 6,31 13,35 21,27 29,30 35,19 41,22 46,14 46,17 41,25 35,22 29,33 21,30 13,38 6,34 0,39" fill="#b9cde2" />
+            {/* the mountains along the top, with snow on their caps */}
+            {[[8, 15, 10], [28, 13, 12], [40, 9, 8]].map(([x, h, w]) => (
+              <g key={x}>
+                <polygon points={`${x - w / 2},${h + 2} ${x},0 ${x + w / 2},${h + 2}`} fill="#8fa8c4" />
+                <polygon points={`${x - w / 5},${h * 0.4} ${x},0 ${x + w / 5},${h * 0.4}`} fill="#fff" />
+              </g>
+            ))}
+          </svg>
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[24%] bg-[#e9d39a]" />
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[11%] bg-[#3b9bd0]" />
-          {/* a few trees in the wood and on the farm, waves on the sea */}
-          {[[6, 14], [14, 64], [28, 12], [9, 40], [31, 70], [24, 52], [86, 14], [92, 52], [44, 60]].map(([x, y], k) => (
+          {/* a few trees in the wood and on the farm, snow on the peaks, waves on the sea */}
+          {MAP_TREES.map(([x, y, t], k) => (
             <span key={k} aria-hidden className="absolute -translate-x-1/2 -translate-y-1/2 text-lg opacity-90 sm:text-xl" style={{ left: `${x}%`, top: `${y}%` }}>
-              {x < 36 ? "🌲" : "🌳"}
+              {t}
             </span>
           ))}
           {[12, 34, 88].map((x) => (
@@ -254,7 +270,7 @@ function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: Regio
             </span>
           ))}
           <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
-            <path d={`M${MAP_AT.forest.x} ${MAP_AT.forest.y} L${MAP_AT.farm.x} ${MAP_AT.farm.y} L${MAP_AT.beach.x} ${MAP_AT.beach.y}`} fill="none" stroke="#c9a46a" strokeWidth="2.4" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+            <path d={`M${MAP_AT.peaks.x} ${MAP_AT.peaks.y} L${MAP_AT.forest.x} ${MAP_AT.forest.y} L${MAP_AT.farm.x} ${MAP_AT.farm.y} L${MAP_AT.beach.x} ${MAP_AT.beach.y}`} fill="none" stroke="#c9a46a" strokeWidth="2.4" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
           </svg>
           {PLACES.map((pl, k) => {
             const at = MAP_AT[pl.id];
@@ -267,20 +283,21 @@ function WorldMap({ here, left, onGo, onClose }: { here: Place; left: (id: Regio
                 type="button"
                 onClick={() => onGo(pl.id)}
                 aria-current={me ? "location" : undefined}
-                className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl border-2 border-ink px-2 py-1 text-center shadow-[0_2px_0_0_var(--color-ink)] ${me ? "bg-sun" : "bg-card hover:bg-sun-soft"}`}
-                style={{ left: `${at.x}%`, top: `${at.y}%` }}
+                className={`absolute flex flex-col items-center whitespace-nowrap rounded-xl border-2 border-ink px-1.5 py-1 text-center shadow-[0_2px_0_0_var(--color-ink)] sm:px-2 ${me ? "bg-sun" : "bg-card hover:bg-sun-soft"}`}
+                // its own point as far along it as its place is along the map, so a place near an edge stays inside
+                style={{ left: `${at.x}%`, top: `${at.y}%`, transform: `translate(-${at.x}%, -50%)` }}
               >
                 {me && <span className="absolute -top-5 text-lg" aria-hidden>📍</span>}
-                <span className="text-2xl leading-none" aria-hidden>{pl.emoji}</span>
+                <span className="text-lg leading-none sm:text-2xl" aria-hidden>{pl.emoji}</span>
                 <span className="text-xs font-extrabold leading-tight sm:text-sm">{pl.en}</span>
-                <span className="text-[0.6875rem] font-semibold leading-tight text-ink-soft">
+                <span className="text-[0.625rem] font-semibold leading-tight text-ink-soft sm:text-[0.6875rem]">
                   {me ? "You are here · Bạn ở đây" : n === null ? pl.vi : n ? `${pl.vi} · ✨${n}` : `${pl.vi} · hết đồ`}
                 </span>
               </button>
             );
           })}
         </div>
-        <p className="mt-2 text-center text-xs font-semibold text-ink-soft">Tap a place to go · Chạm để đến. Or walk: the road west, the trail south of the lake.</p>
+        <p className="mt-2 shrink-0 text-center text-xs font-semibold text-ink-soft">Tap a place to go · Chạm để đến. Or walk: the road west, the trail south of the lake, north through the wood.</p>
       </div>
     </div>
   );
@@ -1064,7 +1081,7 @@ export function FarmWorld({
     const here = sceneRef.current;
     setMapOpen(false);
     if (here === to || isIndoors(here)) return;
-    const e = to === "farm" ? exitsOf(here as Place).find((x) => x.to === "farm") : exitsOf("farm").find((x) => x.to === to);
+    const e = wayInto(to, here as Place);
     if (e) takeExit(e);
     window.setTimeout(() => canvasRef.current?.focus({ preventScroll: true }), 0);
   };
@@ -1109,7 +1126,7 @@ export function FarmWorld({
    * the mount, the farmer got off by a fight (to get back on once it is over), when they last struck, and where the
    * blows landed (for their flash)
    */
-  const fightIn = useRef({ held: false, tap: false, skill: -1, autoOff: false, offAt: -1e9, lastAt: -1e9, lastBlow: -1, hits: [] as { x: number; y: number; at: number; crit: boolean; ang: number; melee: boolean }[], casts: [] as Cast[], coin: 0, coinAt: 0, coinDrop: null as Drop | null, coinFloat: null as Float | null, chinkAt: 0, stone: 0, stoneDrop: null as Drop | null, stoneFloat: null as Float | null });
+  const fightIn = useRef({ held: false, tap: false, skill: -1, autoOff: false, offAt: -1e9, lastAt: -1e9, lastBlow: -1, hits: [] as { x: number; y: number; at: number; crit: boolean; ang: number; melee: boolean }[], casts: [] as Cast[], coin: 0, coinAt: 0, coinDrop: null as Drop | null, coinFloat: null as Float | null, chinkAt: 0, stone: 0, stoneDrop: null as Drop | null, stoneFloat: null as Float | null, warm: false });
   /** the bars of the fight, changed in place each frame (no rendering for them) */
   const hpBar = useRef<HTMLDivElement>(null);
   const hpText = useRef<HTMLSpanElement>(null);
@@ -2213,15 +2230,24 @@ export function FarmWorld({
         }
         if (HR.downAt < 0) evs.push(...stepHunt(H, fit, { x: p.x, y: p.y, flying: flyNow, dir: FACE_DIR[p.facing] }, dt, rWalls, size));
         else if (t - HR.downAt > 2400) {
-          // brought round where the road from the farm comes in, the monsters gone home
+          // brought round where the road in comes in, the monsters gone home
           revive(H, fit);
           HR.downAt = -1;
-          const back = FARM_EXITS.find((e) => e.to === scene)?.at ?? { x: size.w / 2, y: size.h / 2 };
+          const back = wayInto(scene as Place)?.at ?? { x: size.w / 2, y: size.h / 2 };
           p.x = back.x;
           p.y = back.y;
           goal.current = null;
           fade.current = performance.now();
         }
+        // by the hot spring up the peaks: health and mana come back fast, little hearts and bubbles rising
+        const warm = HR.downAt < 0 && !flyNow && nearSpring(scene, p.x, p.y);
+        if (warm && (H.hp < fit.maxHp || H.mp < fit.maxMp)) {
+          H.hp = Math.min(fit.maxHp, H.hp + fit.maxHp * SPRING_HEAL * dt);
+          H.mp = Math.min(fit.maxMp, H.mp + fit.maxMp * SPRING_HEAL * dt);
+          if (Math.random() < dt * 8) bits.push({ x: p.x + (Math.random() - 0.5) * 14, y: p.y - 6 - Math.random() * 10, vx: (Math.random() - 0.5) * 6, vy: -22 - Math.random() * 10, g: 0, life: 0.9, age: 0, color: Math.random() < 0.6 ? "#ff8a80" : "#8fe3ff", size: 2 });
+        }
+        if (warm && !FI.warm) floats.push({ x: p.x, y: p.y - 30, age: 0, small: true, lines: [{ text: "♨️ Hot spring · Suối nóng: +HP", color: "#9be7ff" }] });
+        FI.warm = warm;
         for (const e of evs) {
           if (e.kind === "skill") FI.casts.push({ x: p.x, y: p.y, at: t, weapon: fit.weapon });
           if (e.kind === "hit" && e.mob) FI.hits.push({ x: e.x, y: e.y + 4, at: t, crit: e.crit, ang: H.blow?.ang ?? 0, melee: !fit.ranged && !!H.blow && H.t - H.blow.at < 0.05 });
@@ -2473,7 +2499,8 @@ export function FarmWorld({
           if (k.kind === "campfire" && Math.random() < 0.5)
             bits.push({ x: k.x + (Math.random() - 0.5) * 4, y: k.y - 6, vx: (Math.random() - 0.5) * 4, vy: -10 - Math.random() * 6, g: -2, life: 0.5, age: 0, color: ["#ffb02e", "#ff6a2a", "#ffe27a"][Math.floor(Math.random() * 3)], size: 1 });
         ctx.setTransform(s, 0, 0, s, 0, 0);
-        if (festive) drawSnow(ctx, viewW, viewH, t, weather === "rainy");
+        // up the peaks it always snows (heavily when it rains below)
+        if (festive || scene === "peaks") drawSnow(ctx, viewW, viewH, t, weather === "rainy");
         else if (weather === "rainy") drawRain(ctx, viewW, viewH, t);
         if (weather === "foggy") drawFog(ctx, viewW, viewH, t);
         if (dark > 0 && dark < NIGHT) {
@@ -2485,6 +2512,10 @@ export function FarmWorld({
             light(p.x, p.y - 10, 46),
             ...ra.props.filter((k) => k.kind === "campfire").map((k) => light(k.x, k.y - 6, 40)),
             ...ra.props.filter((k) => k.kind === "cabin").map((k) => light(k.x, k.y - 14, 22)),
+            // the igloos' doorways lit from within, the ice crystals and the cave's back glowing
+            ...ra.props.filter((k) => k.kind === "igloo").map((k) => light(k.x, k.y - 4, 20)),
+            ...ra.props.filter((k) => k.kind === "crystal").map((k) => light(k.x, k.y - 10, 14)),
+            ...ra.props.filter((k) => k.kind === "cave").map((k) => light(k.x, k.y - 8, 26)),
             ...finds.map((x) => light(m.finds[x.spot].x, m.finds[x.spot].y - 4, 8)),
           ]);
         world();

@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { ITEMS } from "@/content/farm";
 import { REGIONS } from "@/content/regions";
 import { emptyFarm, parseFarm } from "./farm";
-import { FARM_EXITS, exitAt, exitsOf, findTarget, findsLeft, findsOn, fromFindTarget, pickFind, regionMap, regionWalls, sizeOf } from "./farm-regions";
+import { FARM_EXITS, HOT_SPRING, exitAt, exitsOf, findTarget, findsLeft, findsOn, fromFindTarget, pickFind, nearSpring, regionMap, regionWalls, sizeOf, wayInto } from "./farm-regions";
 import { HOUSE_LOTS, findPath, freeSpot, moveFeet, signposts, solids } from "./farm-world";
 
 const DAY = "2026-06-10";
-const wallsOf = (p: "farm" | "forest" | "beach") => (p === "farm" ? solids() : regionWalls(p));
+const wallsOf = (p: "farm" | "forest" | "beach" | "peaks") => (p === "farm" ? solids() : regionWalls(p));
 
 describe("the lands beyond the farm", () => {
   it("each way out leads to a place whose own way back comes out where it went in", () => {
-    for (const from of ["farm", "forest", "beach"] as const)
+    for (const from of ["farm", "forest", "beach", "peaks"] as const)
       for (const e of exitsOf(from)) {
         const back = exitsOf(e.to).find((b) => b.to === from);
         expect(back, `${from} → ${e.to}`).toBeTruthy();
@@ -27,7 +27,7 @@ describe("the lands beyond the farm", () => {
   });
 
   it("walking from the arrival spot into the way out reaches it (the edge strip is within the feet's reach)", () => {
-    for (const from of ["farm", "forest", "beach"] as const)
+    for (const from of ["farm", "forest", "beach", "peaks"] as const)
       for (const e of exitsOf(from)) {
         const back = exitsOf(e.to).find((b) => b.to === from)!;
         let p = { ...back.at };
@@ -43,7 +43,7 @@ describe("the lands beyond the farm", () => {
   });
 
   it("has its finds on open ground, a new handful each day, the same all day", () => {
-    for (const id of ["forest", "beach"] as const) {
+    for (const id of ["forest", "beach", "peaks"] as const) {
       const m = regionMap(id);
       for (const s of m.finds) expect(freeSpot(s.x, s.y, regionWalls(id), sizeOf(id)), `${id} ${s.x},${s.y}`).toEqual(s);
       const today = findsOn(id, DAY);
@@ -84,7 +84,7 @@ describe("the lands beyond the farm", () => {
   });
 
   it("lets the farmer walk from where they come in to the end of every trail, and to every spot", () => {
-    for (const id of ["forest", "beach"] as const) {
+    for (const id of ["forest", "beach", "peaks"] as const) {
       const m = regionMap(id);
       const from = m.exits[0].sign;
       const start = freeSpot(from.x, from.y + 10, regionWalls(id), sizeOf(id));
@@ -98,11 +98,34 @@ describe("the lands beyond the farm", () => {
   }, 30000);
 
   it("is a big land, with plenty of spots to find things in", () => {
-    for (const id of ["forest", "beach"] as const) {
+    for (const id of ["forest", "beach", "peaks"] as const) {
       const m = regionMap(id);
       expect(m.w * m.h).toBeGreaterThan(1600 * 1000);
       expect(m.finds.length).toBeGreaterThan(REGIONS[id].perDay * 3);
     }
+  });
+
+  it("finds the way into every land from anywhere: straight from next door, else by the road in", () => {
+    for (const to of ["farm", "forest", "beach", "peaks"] as const)
+      for (const from of ["farm", "forest", "beach", "peaks"] as const) {
+        const e = wayInto(to, from);
+        expect(e?.to, `${from} → ${to}`).toBe(to);
+      }
+    // the peaks are reached through the wood; from the farm, the road in is the forest's
+    expect(wayInto("peaks", "farm")).toBe(exitsOf("forest").find((e) => e.to === "peaks"));
+    expect(wayInto("forest", "peaks")).toBe(exitsOf("peaks")[0]);
+    expect(wayInto("forest")).toBe(FARM_EXITS.find((e) => e.to === "forest"));
+  });
+
+  it("puts the hot spring up the peaks, warm all round its banks and nowhere else", () => {
+    const cx = HOT_SPRING.x + HOT_SPRING.w / 2;
+    const cy = HOT_SPRING.y + HOT_SPRING.h / 2;
+    const bank = freeSpot(cx, HOT_SPRING.y + HOT_SPRING.h + 6, regionWalls("peaks"), sizeOf("peaks"));
+    expect(nearSpring("peaks", bank.x, bank.y)).toBe(true);
+    expect(nearSpring("peaks", cx + 200, cy)).toBe(false);
+    expect(nearSpring("forest", cx, cy)).toBe(false);
+    // the spring is water: not walked into
+    expect(freeSpot(cx, cy, regionWalls("peaks"), sizeOf("peaks"))).not.toEqual({ x: cx, y: cy });
   });
 
   it("leaves the farm's road and south trail open to their ways out", () => {
