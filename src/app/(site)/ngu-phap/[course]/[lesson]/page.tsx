@@ -7,6 +7,7 @@ import { LectureContent } from "@/components/lesson/step-lecture";
 import { LessonMediaCard } from "@/components/lesson/lesson-media";
 import { getCourses, getLesson } from "@/lib/content";
 import { grammarIndex } from "@/lib/grammar";
+import { grammarLine } from "@/lib/site-map";
 
 export async function generateStaticParams() {
   return grammarIndex(await getCourses()).map((e) => ({ course: e.courseSlug, lesson: e.lessonSlug }));
@@ -21,7 +22,7 @@ async function load(courseSlug: string, lessonSlug: string) {
 export async function generateMetadata(props: PageProps<"/ngu-phap/[course]/[lesson]">): Promise<Metadata> {
   const { course, lesson } = await props.params;
   const found = await load(course, lesson);
-  return found ? { title: `${found.lecture.title} (${found.ctx.course.level}) | Sổ tay ngữ pháp` } : {};
+  return found ? { title: `${found.lecture.title} (${found.ctx.course.level}) | Sổ tay ngữ pháp`, description: grammarLine(found.lecture, found.ctx.course.level) } : {};
 }
 
 export default async function GrammarEntryPage(props: PageProps<"/ngu-phap/[course]/[lesson]">) {

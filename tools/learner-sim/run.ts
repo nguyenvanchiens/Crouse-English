@@ -30,7 +30,7 @@ const MISTAKES = 20;
 const UNTAUGHT = 10;
 /** Of ten words due, nine are asked no more than so many days after their day. */
 const WAITED = 2;
-/** Of ten sessions put together, nine take no longer than this: "about five minutes"; a message, and a text of B1, take one more. */
+/** Of ten sessions put together, nine take no longer than this: "about five minutes"; a message takes one more, and so does a text of B1; those of B2 and C1 take up to two. */
 const LONGEST: Record<string, number> = { A1: 1.2 * SESSION_SECONDS, A2: 1.25 * SESSION_SECONDS, B1: 1.3 * SESSION_SECONDS, B2: 1.4 * SESSION_SECONDS, C1: 1.4 * SESSION_SECONDS };
 
 const here = dirname(fileURLToPath(import.meta.url));

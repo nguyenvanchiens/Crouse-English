@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { WordBank } from "@/components/word-bank";
 import { getCourse, getCourses } from "@/lib/content";
 import { flattenLessons } from "@/lib/course-utils";
+import { wordBankLine } from "@/lib/site-map";
 
 export async function generateStaticParams() {
   return (await getCourses()).filter((c) => c.wordBank?.length).map((c) => ({ course: c.slug }));
@@ -12,7 +13,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/tu-vung/[course]">): Promise<Metadata> {
   const { course: slug } = await props.params;
   const course = await getCourse(slug);
-  return course ? { title: `Từ vựng ${course.level} theo chủ đề | Crouse English` } : {};
+  return course ? { title: `Từ vựng ${course.level} theo chủ đề | Crouse English`, description: wordBankLine(course) } : {};
 }
 
 export default async function CourseWordBankPage(props: PageProps<"/tu-vung/[course]">) {

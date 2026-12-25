@@ -129,7 +129,6 @@ export const OFTEN: Record<string, string> = {
   instantly: "ngay lập tức",
   freely: "tự do, thoải mái",
   faster: "nhanh hơn",
-  surprisingly: "thật ngạc nhiên là",
   afterwards: "sau đó",
   further: "thêm nữa; xa hơn",
   earlier: "sớm hơn, trước đó",

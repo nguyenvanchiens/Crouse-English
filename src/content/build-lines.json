@@ -419,5 +419,10 @@
   "He went to work despite feeling ill.": {"also":["Despite feeling ill, he went to work."]},
   "Although it was late, nobody was tired.": {"also":["Nobody was tired although it was late."]},
   "I still like him in spite of everything.": {"also":["In spite of everything, I still like him."]},
-  "What matters most is your health.": {"also":["Your health is what matters most."]}
+  "What matters most is your health.": {"also":["Your health is what matters most."]},
+  "Admittedly, she has less experience than Tuan.": {"also":["She admittedly has less experience than Tuan.","She has less experience than Tuan, admittedly."]},
+  "Can everyone see my screen clearly?": {"also":["Can everyone clearly see my screen?"]},
+  "This is the school at which we met.": {"also":["This is the school which we met at."]},
+  "Does anyone have any questions so far?": {"also":["So far, does anyone have any questions?"]},
+  "She won't have read my message yet.": {"also":["She won't yet have read my message."]}
 }

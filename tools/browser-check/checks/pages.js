@@ -5,6 +5,7 @@ export default async function pages({ page, as, screen, expect, words, misfits, 
     ["words due", "/on-tap-tu-vung"], ["words due", "/tu-vung"], ["words due", "/khoa-hoc"], ["words due", "/khoa-hoc/tieng-anh-a1"], ["words due", "/hoc/tieng-anh-a1/gia-dinh-cua-toi"],
     ["test failed", "/khoa-hoc/tieng-anh-a1"], ["test failed", "/cua-toi"], ["full lessons only", "/cua-toi"], ["test passed", "/khoa-hoc"], ["test passed", "/cua-toi"],
     ["certificate, test passed", "/hoc/tieng-anh-a1/hoan-thanh"], ["an old heap", "/doi-qua"], ["test passed", "/thi-thu-a1"],
+    ["newcomer", "/thi-thu-a2"], ["newcomer", "/thi-thu-b1"], ["newcomer", "/thi-thu-b2"], ["newcomer", "/thi-thu-c1"],
     ["newcomer", "/thi"], ["test failed", "/thi"], ["test passed", "/thi"],
   ];
   for (const [name, path] of LIST) {

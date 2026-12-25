@@ -5,6 +5,7 @@ import { sentenceOf, type Item, type PackParts, type PracticePack, type Said, ty
 import { buildItem, canAsk, eachOnce, first, isPicked, kit, ownBook, speakItem, type Ask, type SessionContext } from "./practice-build";
 import { END_SECONDS, PACES, secondsOf, SESSION_SECONDS } from "./practice-time";
 import { exerciseKey, vocabKey } from "./progress-core";
+import { normalize } from "./scoring";
 import { freshFirst } from "./test-draw";
 import { turned } from "./turned";
 import type { KeyedWord } from "./word-book";
@@ -116,11 +117,14 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
     },
     hear: ({ hear }) => (hear ? [opens, { items: cards }, { items: heard(hear.scene, hear.asks) }, more, { items: [said(hear.message, "message")] }, mistake, ...closes] : []),
     drill: () => {
-      const typed = draw(pack.exercises.filter((x) => !isPicked(x)));
+      // the card of the point shows a sentence or two whole: nothing asks for them right after it
+      const shown = [pack.tip?.example?.en, pack.tip?.mistake?.right].flatMap((s) => (s ? [normalize(s)] : []));
+      const open = pack.exercises.filter((x) => ![sentenceOf(x) ?? "", ...(x.kind === "correct" ? x.answers : [])].some((s) => shown.includes(normalize(s))));
+      const typed = draw(open.filter((x) => !isPicked(x)));
       const mended = typed.find((x) => x.kind === "correct");
-      const picked = draw(pack.exercises.filter(isPicked), DRILLED);
+      const picked = draw(open.filter(isPicked), DRILLED);
       const drilled = eachOnce([...picked, ...typed.filter((x) => x.kind !== "correct" || x === mended)]).slice(0, picked.length + DRILLED);
-      const has = sentencesOf(drilled);
+      const has = [...sentencesOf(drilled), ...shown];
       const build = buildItem(pack, fresh, rng, k.id, has);
       const xs = drilled.map((x): Slot => ({ items: [exercise(x)] }));
       const last = xs.length === 2 * DRILLED ? [{ ...xs.pop()!, want: 2 }] : [];

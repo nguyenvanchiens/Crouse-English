@@ -102,6 +102,7 @@ export const IN_TEXT_C1: Record<string, Record<string, string>> = {
     "in company": "khi đi cùng các từ khác",
   },
   "tinh-luoc-va-thay-the": {
+    "short answer": "câu trả lời ngắn",
     "old friends": "bạn lâu năm",
     "over coffee": "trong lúc uống cà phê",
     "much of": "phần lớn",
@@ -282,6 +283,7 @@ export const IN_TEXT_C1: Record<string, Record<string, string>> = {
     "earn my trust": "giành được lòng tin của tôi",
   },
   "cau-tao-tu": {
+    "surprisingly hard": "khó đến bất ngờ",
     "how many": "bao nhiêu",
     "the answer": "câu trả lời",
     "a guess": "sự phỏng đoán",

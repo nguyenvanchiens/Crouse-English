@@ -1,19 +1,20 @@
 "use client";
 
 import { Mascot } from "@/components/ui/mascot";
-import type { LessonPart } from "@/content/types";
+import type { LessonPart, Level } from "@/content/types";
 import { PART_POSE } from "@/lib/mascot";
-import { PART_NAMES, SHORT } from "@/lib/part-text";
+import { PART_NAMES, partTime, SHORT } from "@/lib/part-text";
 
 /**
  * Above the contents of a course whose lessons are learned part by part: what those `parts` are, and what the minutes beside a
  * lesson count. A client component, so that the pages with a link to the course do not fetch its pictures ahead.
  */
-export function LessonPartsNote({ parts }: { parts: readonly LessonPart[] }) {
+export function LessonPartsNote({ level, parts }: { level: Level; parts: readonly LessonPart[] }) {
+  const longer = parts.some((p) => partTime(level, p) !== SHORT);
   return (
     <div className="clay-soft p-4 sm:p-6">
       <p className="text-pretty text-lg font-semibold">
-        Mỗi bài học có {parts.length} phần ngắn, mỗi phần khoảng {SHORT}:
+        Mỗi bài học có {parts.length} phần ngắn, mỗi phần {longer ? "5–7 phút" : `khoảng ${SHORT}`}:
       </p>
       <ul className="mt-4 grid grid-cols-5 gap-1 sm:gap-4">
         {parts.map((part) => (

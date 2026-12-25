@@ -11,3 +11,10 @@
 # daily reminders: a calendar file opens in the phone's calendar (Add to Calendar) instead of downloading
 /nhac-hoc/*
   Content-Type: text/calendar; charset=utf-8
+
+# these have their content's hash in their name: a new version is a new file, so a browser never has to ask again
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/du-lieu/*
+  Cache-Control: public, max-age=31536000, immutable

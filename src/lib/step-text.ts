@@ -3,7 +3,7 @@ import type { Course, Lesson, LessonPart, Level } from "@/content/types";
 import type { ReviewPlan } from "./due";
 import { finalQuestions } from "./final-test";
 import { courseStanding, currentLevel, hasBegun, isCovered, isDone, lessonNeeds, levelOpened, nextCourse, practiceCount, studyStep, wordsMet, type CourseStanding, type StudyStep } from "./learn-path";
-import { partNumber, PART_NAMES, SHORT } from "./part-text";
+import { partNumber, PART_NAMES, partTime, SHORT } from "./part-text";
 import { partsDone, partsOf } from "./parts";
 import { COVER_BEST, lessonKey, type PracticeRecord, type ProgressState } from "./progress-core";
 
@@ -36,7 +36,8 @@ export interface StepText {
 }
 
 /** On what opens a lesson's quick practice: one of its parts by number, or all of it. */
-export const practiceAction = (lesson: Lesson | null, part?: LessonPart | null): string => `${lesson && part ? `Học phần ${partNumber(lesson, part)}` : "Luyện nhanh"} · ${SHORT}`;
+export const practiceAction = (course: Course | null, lesson: Lesson | null, part?: LessonPart | null): string =>
+  course && lesson && part ? `Học phần ${partNumber(lesson, part)} · ${partTime(course.level, part)}` : `Luyện nhanh · ${SHORT}`;
 /** On what opens a review: when it comes first, and at any time. */
 export const REVIEW_NOW = `Ôn ngay · ${SHORT}`;
 export const REVIEW_ACTION = `Ôn từ đã học · ${SHORT}`;
@@ -49,7 +50,7 @@ export function stepText(step: StudyStep): StepText {
         kicker: step.owed ? "Còn để lại" : step.levelUp ? `Lên cấp ${course.level}!` : "Bài hôm nay",
         title: step.lesson.title,
         note: step.owed ? "Làm nốt phần này rồi ôn chương nhé." : null,
-        action: practiceAction(step.lesson, step.part),
+        action: practiceAction(course, step.lesson, step.part),
       };
     case "chapter": {
       const n = chapterNumber(course, step.lesson);

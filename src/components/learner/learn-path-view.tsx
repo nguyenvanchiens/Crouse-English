@@ -134,7 +134,7 @@ function Panel({ id, course, state, n, part, onLeave }: { id: string; course: Co
           <>
             <Link href={practiceHref(course.slug, lesson.slug, part ?? undefined)} className="btn btn-primary w-full">
               <Zap className="size-5" aria-hidden />
-              {resumeText(sessionKey({ course: course.slug, lesson: lesson.slug }, part), todayKey()) ?? practiceAction(lesson, part)}
+              {resumeText(sessionKey({ course: course.slug, lesson: lesson.slug }, part), todayKey()) ?? practiceAction(course, lesson, part)}
             </Link>
             <Link href={lessonHref(course.slug, lesson.slug)} className="btn btn-ghost w-full">
               <BookOpen className="size-5" aria-hidden />
