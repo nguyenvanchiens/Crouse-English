@@ -119,7 +119,7 @@ function SoundSheet({ sound, tap, tts, onClose }: { sound: IpaSound; tap: { tile
       aria-describedby="sound-tip"
       tabIndex={-1}
       onKeyDown={onTab}
-      className="fixed inset-x-0 bottom-[calc(4rem+2.5px+env(safe-area-inset-bottom))] z-40 overflow-clip outline-none md:bottom-0 lg:hidden print:hidden"
+      className="focus-quiet fixed inset-x-0 bottom-[calc(4rem+2.5px+env(safe-area-inset-bottom))] z-40 overflow-clip md:bottom-0 lg:hidden print:hidden"
     >
       <div
         ref={words}
