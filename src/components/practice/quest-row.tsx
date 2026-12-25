@@ -27,7 +27,7 @@ export function QuestRow({ q, from }: { q: Quest; from?: number }) {
     <li className="flex items-center gap-3 rounded-2xl border-[2.5px] border-ink bg-card p-3 text-left">
       <span className="grid size-11 shrink-0 place-items-center rounded-xl border-2 border-ink/15 bg-sky">{QUEST_ICON[q.id] ?? <Star className="size-6" aria-hidden />}</span>
       <span className="min-w-0 flex-1">
-        <span className="block font-semibold leading-snug">{q.title}</span>
+        <span className="block text-balance font-semibold leading-snug">{q.title}</span>
         <span className="mt-1.5 flex items-center gap-2">
           <span
             className="relative h-3.5 flex-1 overflow-hidden rounded-full border-2 border-ink bg-sky"

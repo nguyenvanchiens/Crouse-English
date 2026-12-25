@@ -81,11 +81,11 @@ const AWAY = 4;
 /** The days in a row that are said to be something. */
 const GREAT: Record<number, string> = { 7: "Một tuần trọn vẹn!", 14: "Tròn hai tuần!", 30: "Một tháng!", 50: "Nửa đường tới 100 ngày rồi!", 100: "Một trăm ngày!" };
 
-/** What the learner has to show for their days: "19 từ, 1 bài đọc, 1 lần tự viết." */
+/** What the learner has to show for their days: "19 từ, 1 bài đọc, 1 lần tự viết.", each count on one line. */
 function doneSoFar({ srs, parts }: ProgressState): string {
   const left = (mark: string) => Object.values(parts).filter((marks) => marks.includes(mark)).length;
   const counts: [number, string][] = [[Object.keys(srs).length, "từ"], [left("read"), "bài đọc"], [left("wrote"), "lần tự viết"]];
-  const said = counts.flatMap(([n, what]) => (n > 0 ? [`${n} ${what}`] : []));
+  const said = counts.flatMap(([n, what]) => (n > 0 ? [`${n} ${what}`.replace(/ /g, "\u00a0")] : []));
   return said.length > 0 ? ` ${said.join(", ")}.` : "";
 }
 

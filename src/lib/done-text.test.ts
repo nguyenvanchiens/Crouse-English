@@ -169,20 +169,22 @@ describe("the days that matter", () => {
   /** So many days in a row, with these words and marks. */
   const line = (days: number, parts: ProgressState["parts"] = {}, words = WORDS) => chainText({ ...studied(every(days - 1, 0)), srs: Object.fromEntries(words), parts }, TODAY).line;
   const PARTS = { "tieng-anh-a1/one": ["words", "read", "own", "said", "wrote"], "tieng-anh-a1/two": ["words", "read"] };
+  /** A number is never parted from what it counts where the line breaks. */
+  const COUNTS = "19\u00a0từ, 2\u00a0bài\u00a0đọc, 1\u00a0lần\u00a0tự\u00a0viết.";
 
   it("have a sentence of their own, with what the learner has done", () => {
     expect(line(3, PARTS)).toBe("Ba ngày rồi. Khó nhất là mấy ngày đầu.");
-    expect(line(7, PARTS)).toBe("Một tuần trọn vẹn! 19 từ, 2 bài đọc, 1 lần tự viết.");
-    expect(line(14, PARTS)).toBe("Tròn hai tuần! 19 từ, 2 bài đọc, 1 lần tự viết.");
-    expect(line(30, PARTS)).toBe("Một tháng! 19 từ, 2 bài đọc, 1 lần tự viết.");
-    expect(line(50, PARTS)).toBe("Nửa đường tới 100 ngày rồi! 19 từ, 2 bài đọc, 1 lần tự viết.");
-    expect(line(100, PARTS)).toBe("Một trăm ngày! 19 từ, 2 bài đọc, 1 lần tự viết.");
+    expect(line(7, PARTS)).toBe(`Một tuần trọn vẹn! ${COUNTS}`);
+    expect(line(14, PARTS)).toBe(`Tròn hai tuần! ${COUNTS}`);
+    expect(line(30, PARTS)).toBe(`Một tháng! ${COUNTS}`);
+    expect(line(50, PARTS)).toBe(`Nửa đường tới 100 ngày rồi! ${COUNTS}`);
+    expect(line(100, PARTS)).toBe(`Một trăm ngày! ${COUNTS}`);
     for (const days of [2, 4, 6, 8, 29, 31, 99, 101]) expect(line(days, PARTS)).toBe(`Giữ vững phong độ! Mai học tiếp để lên ${days + 1} ngày.`);
   });
 
   it("count nothing the learner has not done", () => {
     // said, never written
-    expect(line(7, { "tieng-anh-a1/one": ["words", "own", "said"] })).toBe("Một tuần trọn vẹn! 19 từ.");
+    expect(line(7, { "tieng-anh-a1/one": ["words", "own", "said"] })).toBe("Một tuần trọn vẹn! 19\u00a0từ.");
     expect(line(7, {}, [])).toBe("Một tuần trọn vẹn!");
   });
 

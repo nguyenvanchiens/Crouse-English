@@ -24,7 +24,7 @@ function Next({ badge, all, className }: { badge: Badge; all: Badge[]; className
   const line = nextLine(badge, all);
   return line && (
     <p className={className}>
-      Tiếp theo: <strong className="font-bold">{line}</strong>
+      Tiếp theo: <strong className="inline-block font-bold">{line}</strong>
     </p>
   );
 }
@@ -37,12 +37,12 @@ export function BadgeStep({ won, state }: { won: Badge[]; state: ProgressState }
     return (
       <div className="mx-auto w-full max-w-md text-center">
         <Medal badge={badge} small={false} />
-        <h1 className="mt-12 text-balance font-display text-3xl font-extrabold leading-tight min-[360px]:text-4xl short:mt-8 short:text-3xl">
+        <h1 className="mt-12 text-balance font-display text-3xl font-extrabold leading-tight min-[360px]:text-4xl short:mt-6 short:text-3xl">
           <span className="block text-xl">Huy hiệu mới: </span>
           {badge.name}
         </h1>
         <p className="mt-1.5 text-lg">{badge.how}</p>
-        <Next badge={badge} all={all} className="mx-auto mt-6 w-fit text-balance rounded-2xl border-2 border-ink bg-card px-4 py-2.5 short:mt-3" />
+        <Next badge={badge} all={all} className="mx-auto mt-6 w-fit rounded-2xl border-2 border-ink bg-card px-4 py-2.5 short:mt-3" />
       </div>
     );
   }

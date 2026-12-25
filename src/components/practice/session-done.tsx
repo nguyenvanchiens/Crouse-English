@@ -116,7 +116,7 @@ function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   const keys = pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w));
   // a word met in another course under its own card counts, as it does for passing the lesson
   const met = keys.filter((k) => cardOf(info.after.srs, k) !== undefined).length;
-  return <p className="mt-2 font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
+  return <p className="mt-2 text-balance font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
 }
 
 /** After a part of a lesson: its place among the five, and what it added to, over the course. */
@@ -182,7 +182,7 @@ function ResultStep({ pack, of, part, info, book, won, onAgain, children }: Done
         <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-4 shrink-0 text-leaf min-[360px]:size-5" aria-hidden />}>{accuracy}%</Stat>
         <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-4 shrink-0 text-grape min-[360px]:size-5" aria-hidden />}>{clock(info.seconds)}</Stat>
       </dl>
-      {bonus && <p className="mt-3 font-semibold">{bonus}</p>}
+      {bonus && <p className="mt-3 text-balance font-semibold">{bonus}</p>}
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
           <p className="text-sm font-semibold text-ink-soft">{!reviewed ? "Từ vừa luyện" : perfect ? `Nhớ ${words.length}/${words.length} từ` : "Từ vừa ôn"}</p>
