@@ -31,16 +31,20 @@ export function kit(page, { base, learners }) {
     await noBars();
   };
 
-  /** What does not fit the screen: a page wider than it, a text cut at the side by the box around it. */
+  /** What does not fit the screen, once all of it is in its place: a page wider than it, a text cut at the side by the box around it. */
   const misfits = () =>
-    page.evaluate(() => {
+    page.evaluate(async () => {
+      // what swings in is wider on its way than where it ends
+      const moving = document.getAnimations().filter((a) => a.playState === "running" && a.effect.getComputedTiming().endTime !== Infinity);
+      await Promise.race([Promise.allSettled(moving.map((a) => a.finished)), new Promise((done) => setTimeout(done, 1500))]);
+      const main = document.querySelector("main");
       const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const found = wide > 0 ? [`the page is ${wide}px too wide`] : [];
-      // a session's own <main> scrolls up and down, never sideways
-      const inside = document.querySelector("main").scrollWidth - document.querySelector("main").clientWidth;
+      // a session's <main> scrolls by itself: up and down, never sideways. That of a page lets its strips reach the edges of the screen
+      const inside = getComputedStyle(main).overflowX === "visible" ? 0 : main.scrollWidth - main.clientWidth;
       if (inside > 0) found.push(`what is in <main> is ${inside}px too wide`);
       const box = document.createRange();
-      const texts = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+      const texts = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
       for (let t = texts.nextNode(); t; t = texts.nextNode()) {
         if (!t.data.trim() || getComputedStyle(t.parentElement).visibility === "hidden") continue;
         // `skip`: in a box that slides sideways, or in one a pixel wide, there to be read aloud only
