@@ -1,76 +1,52 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Check, Flame, Gauge, Zap } from "lucide-react";
-import { CourseCard, CourseSoonRow } from "@/components/course/course-card";
-import { LEVEL_TONE } from "@/components/course/goal-meta";
-import type { Level } from "@/content/types";
+import { Check, Zap } from "lucide-react";
 import { getCourses, summarizeCourse } from "@/lib/content";
+import { suggestCourseSlug } from "@/lib/course-utils";
+import { lessonsOf } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
+import { A1_TAKES, hoursOfLevels, levelRows } from "@/lib/pitch";
 import { reviewFiles } from "@/lib/review-source";
+import { FirstLesson } from "@/components/learner/first-lesson";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
+import { LevelRoad } from "@/components/learner/level-road";
 import { firstPractice, levelStarts, LevelStart } from "@/components/learner/level-start";
 import { FaqItem } from "@/components/ui/faq-item";
 import { Mascot } from "@/components/ui/mascot";
 
 const PROMISES = ["Không cần tài khoản", "Chấm ngay từng câu", "Nhắc học mỗi ngày"];
 
-const LEVELS: { code: Level; name: string; can: string }[] = [
-  { code: "A1", name: "Mất gốc", can: "Chào hỏi, giới thiệu bản thân, gọi món" },
-  { code: "A2", name: "Sơ cấp", can: "Hỏi đường, mua sắm, kể về một ngày của bạn" },
-  { code: "B1", name: "Trung cấp", can: "Trò chuyện với người nước ngoài khi đi du lịch" },
-  { code: "B2", name: "Trung cao", can: "Họp, thuyết trình, viết email công việc" },
-  { code: "C1", name: "Thành thạo", can: "Tranh luận, học và làm việc hoàn toàn bằng tiếng Anh" },
-];
-
-const STEPS = [
-  {
-    icon: Zap,
-    title: `Luyện nhanh ${SHORT}`,
-    body: "Mỗi ngày một lượt ngắn như chơi game: học từ mới có phát âm, chọn nghĩa, nghe, ghép câu, đọc to. Chấm ngay từng câu, câu sai được hỏi lại ở cuối lượt.",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "Học sâu khi rảnh",
-    body: "Bài giảng ngữ pháp bằng tiếng Việt, hội thoại tình huống, bài đọc, luyện nói và viết. Chia thành nhiều bước ngắn, dừng giữa chừng vẫn được lưu.",
-  },
-  {
-    icon: Flame,
-    title: "Quay lại mỗi ngày",
-    body: "Từ bạn hay quên được hỏi lại đúng lúc. Chuỗi ngày học, nhiệm vụ hằng ngày và lời nhắc trên lịch điện thoại giúp bạn giữ thói quen.",
-  },
-];
-
-const FAQS = [
-  {
-    q: "Mỗi ngày nên học bao lâu?",
-    a: "Bắt đầu với 5–10 phút: một lượt luyện nhanh là đủ để giữ chuỗi ngày học. Khi đã quen, thêm một bài học đầy đủ vào những ngày rảnh. Học đều mỗi ngày một chút nhớ lâu hơn học dồn cả buổi mỗi tuần.",
-  },
+/** `hours`: how many hours of lessons a level has, "11,5–13". */
+const faqs = (hours: string) => [
   {
     q: "Mình mất gốc hoàn toàn thì học được không?",
-    a: "Được. Cấp A1 bắt đầu từ động từ to be và những câu chào hỏi đầu tiên. Bài kiểm tra trình độ sẽ gợi ý cấp phù hợp để bắt đầu.",
+    a: "Được, và bạn vào thẳng A1. Bài đầu tiên là chào hỏi và nói tên mình. Từ nào cũng có nghĩa tiếng Việt, phiên âm và nút nghe.",
   },
   {
-    q: "Bài kiểm tra trình độ mất bao lâu, có mất phí không?",
-    a: "Từ 5 đến 20 phút, miễn phí. Câu hỏi về từ vựng, ngữ pháp, nghe và đọc hiểu đi dần từ A1 lên C1, tối đa 40 câu; bài tự dừng khi đã chắc trình độ của bạn, nên người mới xong rất nhanh. Kết quả có ngay kèm cấp nên bắt đầu.",
+    q: "Mỗi ngày nên học bao lâu?",
+    a: `Một lượt ${SHORT} mỗi ngày là đủ để giữ nhịp; học đều mỗi ngày một chút nhớ lâu hơn dồn cả buổi mỗi tuần. Mỗi ngày một lượt thì ${A1_TAKES.one} xong A1, hai lượt thì ${A1_TAKES.two}.`,
   },
   {
-    q: "Khóa học có mất phí không?",
-    a: "Không. Cả 5 cấp từ A1 đến C1 đều miễn phí, học được toàn bộ bài và nhận chứng chỉ từng cấp.",
+    q: "Có mất phí hay phải tạo tài khoản không?",
+    a: "Không. Cả 5 cấp từ A1 đến C1 đều miễn phí, kể cả bài kiểm tra và chứng chỉ hoàn thành. Bạn cũng không cần tài khoản: tiến độ được lưu ngay trên trình duyệt đang dùng, nên hãy học trên cùng một máy và một trình duyệt.",
+  },
+  {
+    q: "Bài kiểm tra trình độ mất bao lâu?",
+    a: "Người mới thường chỉ khoảng 8 câu, vài phút; lâu nhất là 40 câu, khoảng 20 phút. Bài tự dừng khi đã chắc trình độ của bạn, rồi cho biết ngay nên bắt đầu từ cấp nào.",
   },
   {
     q: "Học hết các khóa thì mình đạt được C1 không?",
-    a: "Chỉ học bài thì chưa đủ. Mỗi cấp có khoảng 9–12 giờ bài học, trong khi Cambridge English ước tính cần khoảng 700–800 giờ học và luyện tập (tính từ đầu) để đạt C1. Khóa học là phần lõi: ngữ pháp, từ vựng, bài đọc và bài tập theo đúng trình tự. Hãy kết hợp kho từ vựng, lịch ôn mỗi ngày và kế hoạch tự học ngoài khóa ở trang của từng cấp (nghe, đọc tài liệu thật, luyện viết và nói có chấm điểm).",
-  },
-  {
-    q: "Có cần tạo tài khoản không?",
-    a: "Chưa cần. Tiến độ được lưu ngay trên trình duyệt bạn đang dùng, vì vậy hãy học trên cùng một máy và một trình duyệt.",
+    a: `Chỉ học bài thì chưa đủ. Mỗi cấp có khoảng ${hours} giờ bài học, còn Cambridge English ước tính cần khoảng 700–800 giờ học và luyện tập, tính từ đầu, để đạt C1. Khóa học là phần lõi: từ vựng, ngữ pháp, bài đọc và bài tập theo đúng trình tự. Trang của từng cấp chỉ rõ nên nghe, đọc, viết và nói thêm gì ngoài khóa.`,
   },
 ];
+
+const H2 = "text-balance font-display text-4xl font-extrabold leading-tight sm:text-5xl";
+const LEAD = "mt-4 max-w-2xl text-pretty text-lg text-ink-soft";
 
 export default async function Home() {
   const courses = await getCourses();
   const summaries = courses.map(summarizeCourse);
-  const pathCourses = courses.filter((c) => c.goal === "phat-am" || c.goal === "lo-trinh");
-  const otherCourses = courses.filter((c) => c.goal !== "phat-am" && c.goal !== "lo-trinh");
+  const a1 = courses.find((c) => c.slug === suggestCourseSlug("A1"));
+  const first = a1 && lessonsOf(a1)[0];
   const tryNow = firstPractice(courses, "A1") ?? "/khoa-hoc";
   return (
     <>
@@ -120,136 +96,30 @@ export default async function Home() {
         </HomeGate>
 
         <PitchOnly>
-        {/* Level path */}
-        <section id="lo-trinh" className="border-y-[2.5px] border-ink bg-card py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-              Lộ trình 5 cấp, bạn biết rõ mình đang ở đâu
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-              Mỗi cấp có mục tiêu cụ thể: xong cấp này, bạn làm được gì bằng tiếng Anh.
-            </p>
-
-            <ol className="relative mt-14 grid gap-6 md:grid-cols-5 md:gap-4">
-              <span
-                aria-hidden
-                className="absolute left-7 top-7 hidden h-[3px] w-[calc(100%-3.5rem)] bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_12px,transparent_12px_22px)] md:block"
-              />
-              <span
-                aria-hidden
-                className="absolute bottom-7 left-7 top-7 w-[3px] bg-[repeating-linear-gradient(180deg,var(--color-ink)_0_12px,transparent_12px_22px)] md:hidden"
-              />
-              {LEVELS.map((l) => (
-                <li key={l.code} className="relative">
-                  <Link
-                    href={`/khoa-hoc/tieng-anh-${l.code.toLowerCase()}`}
-                    className="group flex gap-4 rounded-2xl md:flex-col"
-                  >
-                  <span
-                    className={`z-10 grid size-14 shrink-0 place-items-center rounded-full border-[2.5px] border-ink font-display text-xl font-extrabold shadow-[0_4px_0_0_var(--color-ink)] ${LEVEL_TONE[l.code].strong}`}
-                  >
-                    {l.code}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl font-bold group-hover:text-tangerine-deep">{l.name}</h3>
-                    <p className="mt-1 text-ink-soft">{l.can}</p>
-                  </div>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Courses */}
-        <section id="khoa-hoc" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-            Bắt đầu đúng cấp của bạn
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            Bắt đầu bằng Bước 0 để phát âm chuẩn với bảng IPA, rồi đi lần lượt từ A1 đến C1. Mỗi cấp 17 đến 22 bài, 4 bài ôn tập, kho từ vựng theo chủ đề
-            và một bài kiểm tra cuối khóa với đề riêng để nhận chứng chỉ.
+        {/* How a lesson goes */}
+        <section className="mx-auto max-w-6xl px-4 pb-16 pt-2 sm:px-6 lg:pb-24">
+          <h2 className={H2}>Mỗi bài A1 có 5 phần ngắn</h2>
+          <p className={LEAD}>Mỗi phần khoảng 5 phút, mỗi ngày làm một phần. Từ nào bạn sắp quên sẽ được hỏi lại đúng lúc.</p>
+          {first && <FirstLesson lesson={first} href={tryNow} className="mt-8" />}
+          <p className="mt-7 max-w-2xl text-pretty text-ink-soft">
+            Hôm nào rảnh hơn, bạn mở bài đầy đủ: có giảng ngữ pháp bằng tiếng Việt, thêm bài tập, luyện nói và viết. Từ cấp A2, hội thoại và bài đọc cũng nằm ở đó.
           </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {pathCourses.map((c) => (
-              <CourseCard key={c.slug} course={c} />
-            ))}
-            <Link
-              href="/kiem-tra-trinh-do"
-              className="clay group flex flex-col justify-between bg-ink p-6 text-card transition-transform duration-200 hover:-translate-y-1"
-            >
-              <span className="grid size-12 place-items-center rounded-2xl border-[2.5px] border-card/80 bg-sun text-ink">
-                <Gauge className="size-6" aria-hidden />
-              </span>
-              <span>
-                <span className="mt-5 block font-display text-2xl font-extrabold leading-tight">Chưa biết bắt đầu từ đâu?</span>
-                <span className="mt-2 block text-card/80">Làm bài kiểm tra 5–20 phút, hệ thống gợi ý cấp phù hợp.</span>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-display text-lg font-bold text-sun">
-                  Làm bài kiểm tra
-                  <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden />
-                </span>
-              </span>
-            </Link>
-          </div>
-          {otherCourses.length > 0 && (
-            <>
-              <h3 className="mt-14 font-display text-xl font-extrabold">Sắp ra mắt</h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {otherCourses.map((c) => (c.status === "open" ? <CourseCard key={c.slug} course={c} /> : <CourseSoonRow key={c.slug} course={c} />))}
-              </div>
-            </>
-          )}
         </section>
 
-        {/* How a day of learning goes */}
-        <section className="bg-ink py-24 text-card">
+        {/* Where the levels lead */}
+        <section id="lo-trinh" className="border-y-[2.5px] border-ink bg-card py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-              Mỗi ngày một chút, nhớ lâu hơn
-            </h2>
-            <ol className="mt-12 grid gap-6 md:grid-cols-3">
-              {STEPS.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <li key={s.title} className="rounded-[1.5rem] border-[2.5px] border-card/80 p-7">
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-11 place-items-center rounded-full bg-sun font-display text-lg font-extrabold text-ink">
-                        {i + 1}
-                      </span>
-                      <Icon className="size-6 text-sun" aria-hidden />
-                    </div>
-                    <h3 className="mt-5 font-display text-2xl font-bold">{s.title}</h3>
-                    <p className="mt-2 text-card/80">{s.body}</p>
-                  </li>
-                );
-              })}
-            </ol>
+            <h2 className={H2}>Học xong mỗi cấp, bạn làm được gì</h2>
+            <p className={LEAD}>Vào thẳng cấp của bạn, rồi đi lần lượt từ A1 đến C1. Bước 0 dạy phát âm với bảng IPA, học thêm khi bạn muốn luyện âm.</p>
+            <LevelRoad rows={levelRows(courses)} className="mt-8 lg:mt-12" />
           </div>
         </section>
 
-        {/* Placement test CTA */}
-        <section id="kiem-tra" className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6">
-          <div className="clay relative overflow-hidden bg-tangerine px-6 py-14 text-center sm:px-12">
-            <h2 className="mx-auto max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-              Chưa biết mình đang ở trình độ nào?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg">
-              Làm bài kiểm tra 5–20 phút, nhận kết quả ngay kèm lộ trình học phù hợp.
-              Miễn phí, không cần thẻ thanh toán.
-            </p>
-            <Link href="/kiem-tra-trinh-do" className="btn btn-ghost mt-8 text-lg">
-              Bắt đầu bài kiểm tra
-            </Link>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="hoi-dap" className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
-          <h2 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-            Câu hỏi thường gặp
-          </h2>
-          <div className="mt-10 space-y-3">
-            {FAQS.map((f) => (
+        {/* Questions */}
+        <section id="hoi-dap" className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+          <h2 className={H2}>Câu hỏi thường gặp</h2>
+          <div className="mt-8 space-y-3">
+            {faqs(hoursOfLevels(courses)).map((f) => (
               <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
           </div>
