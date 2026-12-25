@@ -7,8 +7,8 @@ import { answerOffer, install, offerAnswered, offerFor, offerText, useInstall } 
 import { useProgress } from "@/lib/progress";
 import { daysStudied } from "@/lib/progress-core";
 
-const BUTTON = "btn btn-ghost min-h-11 px-5 py-2 text-base";
-const QUIET = "inline-flex min-h-11 items-center font-semibold underline underline-offset-4";
+const BUTTON = "btn btn-ghost min-h-11 px-4 py-2 text-base";
+const QUIET = "min-h-11 px-2 font-semibold underline underline-offset-4";
 
 /** The offer to put Crouse on the home screen, or how to keep progress in a browser that forgets; nothing when there is none to make. */
 export function InstallOffer() {
@@ -39,8 +39,8 @@ export function InstallOffer() {
   };
 
   return (
-    <div className="clay-soft flex flex-wrap items-center justify-end gap-x-5 gap-y-2 p-4">
-      <p role="status" className="min-w-56 flex-1">
+    <div className="clay-soft flex flex-wrap items-center justify-end gap-2 p-4">
+      <p role="status" className="min-w-56 flex-1 font-medium">
         {stage === "coming"
           ? "Đang cài. Xong là máy có biểu tượng Crouse, lần sau bạn mở từ đó nhé."
           : stage === "failed"
@@ -50,11 +50,11 @@ export function InstallOffer() {
       {stage === "failed" && <Link href="/cai-app" className={BUTTON}>Xem cách cài</Link>}
       {(stage === "offer" || stage === "asking") && (
         <>
-          {offer === "install" && <button type="button" onClick={accept} disabled={stage === "asking"} className={BUTTON}>Cài</button>}
-          {offer === "safari-early" && <Link href="/cai-app#iphone" onClick={answerOffer} className={BUTTON}>Xem cách làm</Link>}
           <button type="button" onClick={close} className={offer === "safari-weekly" ? BUTTON : QUIET}>
             {offer === "safari-weekly" ? "Đã hiểu" : "Không cần"}
           </button>
+          {offer === "install" && <button type="button" onClick={accept} disabled={stage === "asking"} className={BUTTON}>Cài</button>}
+          {offer === "safari-early" && <Link href="/cai-app#iphone" onClick={answerOffer} className={BUTTON}>Xem cách làm</Link>}
         </>
       )}
     </div>

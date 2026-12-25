@@ -8,7 +8,7 @@ describe("the browser's offer to install", () => {
   beforeEach(() => kept.clear());
   afterEach(() => vi.unstubAllGlobals());
 
-  /** The site opened at `path`, `early` coming before the page is alive: of an earlier visit it knows what was stored. */
+  /** The site opened at `path`, `early` coming before the page is alive (`banner`: the browser shows its own then): of an earlier visit it knows what was stored. */
   const open = async (path: string, early?: Event) => {
     const page = Object.assign(new EventTarget(), {
       location: { pathname: path },
@@ -16,11 +16,11 @@ describe("the browser's offer to install", () => {
     });
     vi.stubGlobal("window", page);
     new Function("window", "location", "addEventListener", EARLY_OFFER)(page, page.location, page.addEventListener.bind(page));
-    if (early) page.dispatchEvent(early);
+    const banner = early ? page.dispatchEvent(early) : null;
     vi.resetModules();
     const { install, installState, watchInstall } = await import("./install-prompt");
     watchInstall();
-    return { page, install, state: installState };
+    return { page, install, state: installState, banner };
   };
 
   /** What Chrome sends: a dialog that opens once, with the answer the learner will give in it. */
@@ -46,31 +46,36 @@ describe("the browser's offer to install", () => {
   });
 
   it("is kept as well when it comes before the page is alive, as it does on a slow phone", async () => {
-    for (const [path, held] of [["/", true], ["/luyen", true], ["/tro-choi/nong-trai", false]] as const) {
+    for (const [path, shown] of [["/", false], ["/luyen", false], ["/tro-choi/nong-trai", true]] as const) {
       const early = offer();
-      const { install, state } = await open(path, early);
-      expect(early.defaultPrevented, path).toBe(held);
+      const { install, state, banner } = await open(path, early);
+      expect(banner, path).toBe(shown);
       expect(state(), path).toBe("ready");
       expect(await install(), path).toBe("accepted");
       expect(early.opened(), path).toBe(1);
     }
   });
 
-  it("holds back the browser's own banner where one learns, and leaves it to the browser where one plays", async () => {
-    const bannerAt = async (path: string) => {
-      const { page } = await open(path);
+  it("holds back the browser's own banner where one learns, and leaves it to the browser where one plays, each time", async () => {
+    const { page } = await open("/");
+    const bannerAt = (path: string) => {
+      page.location.pathname = path;
       return page.dispatchEvent(offer());
     };
-    for (const path of ["/", "/luyen", "/cai-app", "/tong-quan"]) expect(await bannerAt(path), path).toBe(false);
-    for (const path of ["/tro-choi", "/tro-choi/nong-trai", "/tro-choi/lo-trinh/a1"]) expect(await bannerAt(path), path).toBe(true);
+    for (const path of ["/", "/luyen", "/cai-app", "/tong-quan"]) expect(bannerAt(path), path).toBe(false);
+    for (const path of ["/tro-choi", "/tro-choi/nong-trai", "/tro-choi/lo-trinh/a1"]) expect(bannerAt(path), path).toBe(true);
+    expect(bannerAt("/")).toBe(false);
   });
 
   it("goes with the first press; turned down, it is back as soon as the browser offers again", async () => {
     const { page, install, state } = await open("/cai-app");
-    page.dispatchEvent(offer("dismissed"));
+    const first = offer("dismissed");
+    page.dispatchEvent(first);
     const answer = install();
     expect(state()).toBe("asking");
+    expect(await install()).toBeNull();
     expect(await answer).toBe("dismissed");
+    expect(first.opened()).toBe(1);
     expect(state()).toBe("none");
     page.dispatchEvent(offer());
     expect(state()).toBe("ready");

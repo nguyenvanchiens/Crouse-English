@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import type { EarlyOffer } from "./early-offer";
-import { isGamePage } from "./game-pages";
 import { appWindow } from "./in-app";
 import { addSeen, getSeen } from "./seen";
 
@@ -38,11 +37,7 @@ function become(next: InstallState, kept: InstallPrompt | null = null) {
 
 /** Keeps the browser's offer from whichever page it comes on; returns how to stop. */
 export function watchInstall() {
-  const onOffer = (e: Event) => {
-    // the browser's own banner would cover the buttons of a lesson; over a game it is left to the browser
-    if (!isGamePage(window.location.pathname)) e.preventDefault();
-    become("ready", e as InstallPrompt);
-  };
+  const onOffer = (e: Event) => become("ready", e as InstallPrompt);
   const onInstalled = () => {
     addSeen(APP, [INSTALLED]);
     become("installed");
