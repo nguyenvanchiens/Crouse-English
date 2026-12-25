@@ -71,13 +71,17 @@ export function CarryProgress() {
     );
 
   const mine = hasLearned(state);
-  if (read?.carried)
+  if (read?.carried) {
+    const same = mine && sameLearner(read.carried.state, state);
+    // still in the window it is to leave
+    const leaving = same && inAppBrowser(navigator.userAgent) !== null;
     return (
       <>
-        <Heading ref={heading}>{mine && !sameLearner(read.carried.state, state) ? "Bạn muốn học tiếp bản nào?" : "Tiến độ của bạn đã tới đây"}</Heading>
+        <Heading ref={heading}>{leaving ? "Mang tiến độ ra trình duyệt" : mine && !same ? "Bạn muốn học tiếp bản nào?" : "Tiến độ của bạn đã tới đây"}</Heading>
         <Offer carried={read.carried} link={linkIn(read.from, window.location.origin)} />
       </>
     );
+  }
 
   return (
     <>

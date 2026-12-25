@@ -104,8 +104,7 @@ function Full({ app, browser, state, onClose }: Shown & { state: ProgressState; 
             <Copy className="size-5" aria-hidden />
             Chép link
           </button>
-          {/* beside the one button of an iPhone, under the two of the others */}
-          <p role="status" className={`text-balance text-sm leading-snug text-ink-soft ${browser === "Safari" ? "min-w-0 flex-1" : "basis-full not-empty:mt-2"}`}>
+          <p role="status" className="basis-full text-sm leading-snug text-ink-soft not-empty:mt-2">
             {tried && triedText(tried, browser, carried !== null)}
             {carried && (tried === "stayed" || tried === "refused") && (
               <>

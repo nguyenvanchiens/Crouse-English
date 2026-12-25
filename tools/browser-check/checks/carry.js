@@ -91,7 +91,7 @@ export default async function carry({ page, base, as, expect, words, saved, scre
     expect(await zalo.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the notice is wider than the screen");
     await zalo.goto(copied);
     await zalo.getByText(browser === "Chrome" ? "Mở bằng Chrome đã nhé" : "Mở bằng Safari đã nhé").waitFor();
-    expect((await notice.count()) === 1, "two ways out on the page that takes progress along");
+    expect((await notice.count()) === 0, "two ways out on the page that takes progress along");
     await inside.close();
   }
 
