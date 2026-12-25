@@ -156,13 +156,16 @@ export function kit(page, { base, learners }) {
   /** Reads the screens after a session, to the last one. */
   const ending = async () => {
     const screens = [];
+    let late = null;
     for (let n = 0; n < 6; n++) {
       await page.waitForTimeout(1300);
+      if (late) await page.locator("footer a, footer button").last().evaluate((el, tap) => el.dispatchEvent(tap), late);
       screens.push(await words("body"));
       expect((await misfits()).length === 0, `the end of a session: ${await misfits()}`);
       const next = page.getByRole("button", { name: /^(Tiếp tục|Đặt mục tiêu|Để sau)$/ });
       if (!(await next.count())) return screens;
-      // tapped twice, as some people do: the second tap passes no screen over
+      // tapped twice, as some people do: the second tap passes no screen over, nor when a busy phone hands it on late
+      late = await page.evaluateHandle(() => new MouseEvent("click", { bubbles: true, cancelable: true }));
       await next.first().dblclick();
     }
     throw new Error("the end screens do not end");
