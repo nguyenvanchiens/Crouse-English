@@ -11,6 +11,7 @@ import { aloudLabel, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-t
 import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
 import { matchSpeech } from "@/lib/scoring";
 import { speak, stopSpeaking } from "@/lib/sound";
+import { ExerciseTitle } from "./exercise-title";
 import { Foot, type FootButton } from "./foot";
 import { Bubble, ItemTitle, Options, Speaker, TextBox, type ViewOf } from "./item-ui";
 import { playCut } from "./item-sound";
@@ -651,7 +652,7 @@ export function SaidView({ item, answer, graded, onAnswer, tts, onHear }: ViewOf
   const silent = item.read === true || (!item.sound && !tts);
   return (
     <div className={COLUMN}>
-      <ItemTitle>{x.question}</ItemTitle>
+      <ExerciseTitle>{x.question}</ExerciseTitle>
       {silent || graded ? (
         // in the place of the two buttons: the options hardly move when the words come out
         <div className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-card px-4 py-3 [min-height:6.25rem] short:min-h-0 short:py-2">

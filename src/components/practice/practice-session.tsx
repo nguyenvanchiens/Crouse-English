@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellOff, CheckCircle2, Flame, Keyboard, Lightbulb, X, XCircle } from "lucide-react";
+import { Bell, BellOff, CheckCircle2, Flame, Keyboard, X, XCircle } from "lucide-react";
 import type { Course, LessonPart } from "@/content/types";
 import { play, setMuted, useSoundOn } from "@/lib/farm-sfx";
 import {
@@ -43,6 +43,7 @@ import { loadClip, speak, stopSound } from "@/lib/sound";
 import { setDefaultAccent, useSpeechSupport } from "@/lib/speech";
 import { useStudyTimer } from "@/lib/use-study-timer";
 import { hasVietnameseMarks } from "@/lib/vietnamese-keys";
+import { TipProvider } from "./exercise-title";
 import { FootButtons, FootProvider } from "./foot";
 import { forgetSound, sayItem } from "./item-sound";
 import type { Desk } from "./item-ui";
@@ -58,9 +59,16 @@ const hearing = (item: Item) => silent(item) !== item;
 /** Screens with buttons of their own (see foot.tsx); a conversation's question until it is checked. */
 const OWN_FOOT: ReadonlySet<ItemKind> = new Set(["scene", "lines", "text", "ask", "frame", "compose", "compare", "tell"]);
 /** The line over a question; over a conversation it sits on the edge of the stage, where it takes less room from the answers, but off the heads in the drawing. */
-const lineOver = (item: Item) => (item.kind === "scene" ? `relative z-10 max-w-xl px-3 lg:max-w-none short:min-[32rem]:max-w-none ${item.read ? "-mb-3" : "-mb-1"}` : "mb-3 max-w-xl short:mb-1");
+const lineOver = (item: Item) => {
+  if (item.kind === "scene") return `relative z-10 max-w-xl px-3 lg:max-w-none short:min-[32rem]:max-w-none ${item.read ? "-mb-3" : "-mb-1"}`;
+  const tiles = item.kind === "build" || (item.kind === "exercise" && item.exercise.kind === "reorder");
+  return `mb-3 max-w-xl [@media(max-height:44rem)]:mb-1 ${tiles ? "short:min-[32rem]:max-w-none" : ""}`;
+};
 /** Around a question; `fills`: one that shares out the room between the two bars itself, and scrolls only when that is not enough. */
-const roomOf = (fills: boolean) => (fills ? "flex h-full flex-col pt-2 sm:pt-6 short:pt-1.5" : "pb-8 pt-4 sm:pt-10 short:pb-4 short:pt-2");
+const roomOf = (fills: boolean) => (fills ? "flex h-full flex-col pt-2 sm:pt-6 short:pt-1.5" : "pb-8 pt-4 sm:pt-10 [@media(max-height:44rem)]:pb-4 [@media(max-height:44rem)]:pt-1");
+/** A shadow over the bar at the bottom while something lies under it. What covers it comes up with the end of the question, a little before the empty room there. */
+const MORE_BELOW =
+  "[background:linear-gradient(to_top,var(--color-sky)_60%,transparent)_bottom/100%_4.5rem_no-repeat_local,linear-gradient(to_top,color-mix(in_srgb,var(--color-ink)_25%,transparent),transparent)_bottom/100%_0.75rem_no-repeat_scroll]";
 
 /** Every session of a lesson learned part by part, mixed: asked for by name, when all its parts are done. */
 export const MIXED = "tron";
@@ -452,11 +460,11 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     },
   };
   // the lesson's grammar point helps with its own exercises, not with one from another lesson
-  const tip = pack?.tip && item.kind === "exercise" && item.from === undefined ? pack.tip : null;
+  const tipHelps = pack?.tip && item.kind === "exercise" && item.from === undefined;
 
   return (
     <div ref={screenRef} className="learning flex h-dvh flex-col bg-sky">
-      <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-5 short:pb-1 short:pt-1.5">
+      <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-5 [@media(max-height:44rem)]:pb-1 [@media(max-height:44rem)]:pt-1.5">
         <button
           type="button"
           onClick={() => (answered ? quitRef.current?.showModal() : router.push("/"))}
@@ -510,27 +518,23 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
         )}
       </div>
 
-      <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
+      <main ref={scrollRef} className={`min-h-0 flex-1 overflow-y-auto ${MORE_BELOW}`}>
         <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className={`practice-in focus-quiet mx-auto w-full max-w-4xl px-4 sm:px-6 ${roomOf(item.kind === "scene")}`}>
-          {(label || tip) && (
-            <div className={`mx-auto flex w-full shrink-0 items-center justify-between gap-3 ${lineOver(item)}`}>
-              {label ? <p className={`inline-flex rounded-full border-2 px-3 py-0.5 text-sm font-bold ${label.tone}`}>{label.text}</p> : <span />}
-              {tip && (
-                <button type="button" onClick={openTip} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-leaf-soft px-4 font-semibold hover:bg-sun-soft short:min-h-9">
-                  <Lightbulb className="size-5" aria-hidden />
-                  Xem mẹo
-                </button>
-              )}
+          {label && (
+            <div className={`mx-auto flex w-full shrink-0 ${lineOver(item)}`}>
+              <p className={`inline-flex rounded-full border-2 px-3 py-0.5 text-sm font-bold ${label.tone}`}>{label.text}</p>
             </div>
           )}
-          <FootProvider value={foot}>
-            <ItemView item={item} answer={answer} graded={graded} onAnswer={onAnswer} onEnter={() => primaryRef.current?.click()} tts={tts} stt={stt} british={british} desk={desk} />
-          </FootProvider>
+          <TipProvider value={tipHelps ? openTip : null}>
+            <FootProvider value={foot}>
+              <ItemView item={item} answer={answer} graded={graded} onAnswer={onAnswer} onEnter={() => primaryRef.current?.click()} tts={tts} stt={stt} british={british} desk={desk} />
+            </FootProvider>
+          </TipProvider>
         </div>
       </main>
 
       <footer className={`shrink-0 border-t-2 transition-colors duration-200 ${sheet}`}>
-        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
+        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 [@media(min-height:521px)_and_(max-height:44rem)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))] [@media(min-height:521px)_and_(max-height:44rem)]:pt-3 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
           {/* a long explanation scrolls in its own place: the way on stays in sight; empty, it takes no room */}
           <div role="status" aria-live="polite" className="mb-3 min-h-0 min-w-0 overflow-y-auto has-[>:only-child:empty]:mb-0 sm:mb-0 sm:max-h-full sm:flex-1 short:mb-0 short:max-h-full short:flex-1">
             <div ref={setNoteSlot} className={ownFoot ? "" : "hidden"} />
