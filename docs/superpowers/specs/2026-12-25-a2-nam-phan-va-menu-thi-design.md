@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-25
 - **Yêu cầu:** "nếu có cải tiến gì bạn cứ bổ sung nhé, tôi giao bạn hoàn toàn nhé, kể cả từ về giao diện hay kiến thức nhé"; "nó chưa có menu cho mấy phần này" (nói về trang thi thử A1); "làm gì làm đi nhé khi nào xong merge vào master cho tôi". Ràng buộc còn hiệu lực: "đừng sửa gì vào game nông trại nhé".
-- **Trạng thái:** mục "Thi và kiểm tra" đã lên trang ngày 2026-12-25 (`fb1ac4f`). A2 và hình từ mới lên sau, ở một bản riêng.
+- **Trạng thái:** mục "Thi và kiểm tra" đã lên trang ngày 2026-12-25 (`fb1ac4f`). A2 học theo năm phần và hình từ mới lên trang cùng ngày (`aed61f6`).
 - Đọc trước: `2026-12-24-hoc-xong-la-len-a1-design.md`. Tài liệu này chỉ ghi phần thêm và phần khác đi.
 
 ## 1. Vì sao
