@@ -21,21 +21,23 @@ function MoreRow({ href, icon: Icon, name, note }: { href: string; icon: LucideI
   );
 }
 
-/** "A1 của bạn": the parts of a passed level that are not all done, each a way to the first lesson that lacks it. Nothing when none is missing. */
+/** "A1 của bạn": what of a passed level is not all done, each row a way to the first lesson that lacks it. Nothing when none is missing. */
 export function LevelGaps({ course, state, heading: Heading, className = "" }: { course: Course; state: ProgressState; heading: "h2" | "h3"; className?: string }) {
   const gaps = levelGaps(state, course);
   if (gaps.length === 0) return null;
   const level = levelName(course);
+  const spoken = course.goal === "phat-am" ? "phát âm" : level;
   return (
     <section aria-labelledby="level-gaps" className={`text-left ${className}`}>
       <Heading id="level-gaps" className="font-display text-2xl font-extrabold leading-tight">
         {level} của bạn
       </Heading>
-      <p className="mt-1 text-ink-soft">Muốn vững {level} hơn, bạn làm thêm những phần này, lúc nào cũng được.</p>
+      <p className="mt-1 text-ink-soft">Muốn vững {spoken} hơn, bạn làm thêm những phần này, lúc nào cũng được.</p>
       <ul className="mt-3 space-y-2">
         {gaps.map((g) => (
-          <li key={g.part}>
-            <MoreRow href={g.href} icon={PART_ICONS[g.part]} name={g.name} note={g.text} />
+          <li key={g.name}>
+            {/* lessons in full open at their conversation */}
+            <MoreRow href={g.href} icon={PART_ICONS[g.part ?? "talk"]} name={g.name} note={g.text} />
           </li>
         ))}
       </ul>
