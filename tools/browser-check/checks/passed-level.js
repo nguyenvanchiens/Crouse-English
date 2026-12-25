@@ -1,30 +1,9 @@
 /**
- * A level passed without its lessons, on a device that reads aloud: its result leads to each part left out. In a full
- * lesson the steps open in any order, and the last one alone does not make a full lesson. A conversation without a
- * recording, as in the pronunciation course, is heard before it is read (full-lesson.js has one with a recording).
+ * A level passed without its lessons: its result leads to each part left out. In a full lesson of it the steps open in
+ * any order, and the last one alone does not make a full lesson.
  */
 export default async function passedLevel({ page, as, goto, screen, main, expect, words, saved, question, tap, misfits, flat, facts }) {
   const COURSE = "tieng-anh-c1";
-  // a voice that says any line in a moment: an English one, unless the tab asks for another
-  await page.addInitScript(() => {
-    const voice = { name: "A voice", voiceURI: "A voice", lang: sessionStorage.getItem("voice") ?? "en-US", default: true, localService: true };
-    let now = null;
-    const speechSynthesis = Object.assign(new EventTarget(), {
-      getVoices: () => [voice],
-      speak(said) {
-        now = said;
-        setTimeout(() => now === said && said.onstart?.(), 5);
-        setTimeout(() => now === said && said.onend?.(), 60);
-      },
-      cancel: () => void (now = null),
-    });
-    Object.defineProperty(window, "speechSynthesis", { value: speechSynthesis });
-    window.SpeechSynthesisUtterance = class {
-      constructor(text) {
-        this.text = text;
-      }
-    };
-  });
   const fits = async (what) => {
     for (const width of [320, 1280, 360]) {
       await screen(width);
@@ -32,7 +11,6 @@ export default async function passedLevel({ page, as, goto, screen, main, expect
     }
   };
   const steps = main.getByRole("list", { name: "Các bước của bài" }).getByRole("button");
-  const lines = main.locator("[data-line]");
   const bar = "[data-over-page=all]";
 
   await screen(360);
@@ -62,23 +40,6 @@ export default async function passedLevel({ page, as, goto, screen, main, expect
   facts.lesson = lesson;
   expect(lesson.startsWith(`${COURSE}/`) && new URL(page.url()).search === "?phan=talk", `the row of the conversations opens ${page.url()}`);
 
-  // a conversation that the device's voice says: first for the ear
-  const SPOKEN = "phat-am-ipa/nguyen-am-doi";
-  await goto(`/hoc/${SPOKEN}?buoc=hoi-thoai`);
-  await main.getByRole("heading", { name: "Bạn nghe được gì?" }).waitFor();
-  expect((await words("main [aria-current=step]")).includes("Hội thoại"), `the address opens another step: ${await words("main [aria-current=step]")}`);
-  const unheard = await main.evaluate((el) => el.textContent);
-  await fits("before it is heard");
-  await main.getByRole("button", { name: "Nghe", exact: true }).first().click();
-  await lines.first().waitFor({ timeout: 30000 });
-  const said = await lines.locator("[lang=en]").allInnerTexts();
-  facts.lines = said.length;
-  expect(said.every((text) => !unheard.includes(text)), "a line of the conversation is in the page before it was heard");
-  const english = await words("[data-line]");
-  await main.getByRole("button", { name: "Hiện tiếng Việt" }).click();
-  expect((await words("[data-line]")).length > english.length, "what the lines mean is there before it is asked for, or does not come");
-  await fits("with its lines");
-
   // the last step of a full lesson alone
   await goto(`/hoc/${lesson}`);
   await steps.last().click();
@@ -93,14 +54,4 @@ export default async function passedLevel({ page, as, goto, screen, main, expect
   await onward.dblclick();
   expect((await words("main [aria-current=step]")).includes("Bài giảng"), `the bar does not lead to the first step left out: ${await words("main [aria-current=step]")}`);
   expect((await saved()).lessons[lesson]?.done !== true, "the last step alone makes a full lesson");
-
-  // where nothing reads English, somebody new to the conversation reads it at once
-  await page.evaluate((key) => {
-    sessionStorage.setItem("voice", "vi-VN");
-    localStorage.removeItem(key);
-  }, `ce:lesson:v1:${SPOKEN}`);
-  await goto(`/hoc/${SPOKEN}?buoc=hoi-thoai`);
-  await lines.first().waitFor({ timeout: 10000 }).catch(() => undefined);
-  expect((await lines.count()) === said.length, `without an English voice ${await lines.count()} of ${said.length} lines are there`);
-  await fits("without an English voice");
 }

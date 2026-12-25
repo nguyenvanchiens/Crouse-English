@@ -16,6 +16,9 @@ export const mockMetadata = (level: Level): Metadata => ({
 
 const H2 = "font-display text-3xl font-extrabold";
 
+/** What to do, a line for each part, question or page of the booklet it names. */
+const linesOf = (todo: string): string[] => todo.split(/(?<=[.:] )(?=(?:Part|Câu|Trang) \d)/).map((s) => s.trim());
+
 /** How to sit telc's free mock exam of a level at home, and what the marks say. */
 export async function MockExamPage({ level }: { level: Level }) {
   const course = (await getCourses()).find((c) => c.slug === suggestCourseSlug(level));
@@ -62,7 +65,11 @@ export async function MockExamPage({ level }: { level: Level }) {
                 <p className="font-semibold text-ink-soft">
                   <span lang="en">{s.en}</span>, {s.pages}, {s.minutes}
                 </p>
-                <p className="mt-1 text-lg">{s.todo}</p>
+                <div className="mt-1 space-y-1 text-lg">
+                  {linesOf(s.todo).map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
               </div>
             </li>
           ))}
