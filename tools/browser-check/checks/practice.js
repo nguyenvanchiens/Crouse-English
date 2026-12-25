@@ -1,5 +1,5 @@
 /** A review from the home page to its end, one question not heard on the way; then a lesson practised until it is behind the learner. */
-export default async function practice({ page, as, screen, expect, saved, question, play, footTap, ending, flat, facts }) {
+export default async function practice({ page, as, goto, words, answer, screen, expect, saved, question, play, footTap, ending, flat, facts }) {
   await screen(360);
   await as("words due", "/");
   await page.getByRole("link", { name: "Ôn ngay · 5 phút" }).click();
@@ -41,4 +41,14 @@ export default async function practice({ page, as, screen, expect, saved, questi
   expect(ends.some((t) => t.includes("phần 2/5")), `the end does not name the part: ${flat(ends[0]).slice(0, 200)}`);
   expect((await saved("ce:review:v1")) !== null, "no second copy of what an older version of the site would drop");
   facts.afterLesson = ends[0].slice(0, 300);
+
+  // left once more on a day that counts already: nobody is told that it does not
+  await goto(`/luyen/${lesson}?phan=read`);
+  await play(() => true, async () => {
+    throw new Error("enough");
+  }).catch(() => undefined);
+  await answer(await question(), true);
+  await page.getByRole("button", { name: "Thoát bài luyện" }).click();
+  facts.quit = await words("dialog[open]");
+  expect(facts.quit.includes("đã được tính") && !facts.quit.includes("mới được tính"), `asked before leaving: ${facts.quit}`);
 }

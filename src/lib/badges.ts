@@ -33,7 +33,7 @@ export function badges(state: ProgressState): Badge[] {
 
   return [
     ...ladder("lessons", "lesson", lessons, [
-      [1, "Bước đầu tiên", "Qua bài đầu tiên"],
+      [1, "Bước đầu tiên", "Luyện đủ để qua bài đầu tiên"],
       [10, "Chăm chỉ", "Qua 10 bài"],
       [50, "Bền bỉ", "Qua 50 bài"],
     ]),

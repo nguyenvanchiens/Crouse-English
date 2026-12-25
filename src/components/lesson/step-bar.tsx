@@ -3,9 +3,9 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { onward } from "@/lib/lesson-steps";
+import { TWICE_MS } from "@/lib/twice";
 
 /** A tap this soon after a step has come was meant for the one before it: the second of a double tap. */
-const TWICE_MS = 450;
 
 interface StepBarProps {
   /** the names of the lesson's steps, in order */

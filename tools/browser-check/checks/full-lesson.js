@@ -105,6 +105,16 @@ export default async function fullLesson({ page, as, goto, screen, expect, saved
     expect((await main.getByText(/Bạn làm đúng \d\/\d câu/).count()) === 3, "coming back loses a score");
   }
 
+  // from far down the contents of a course the lesson opens at its top
+  await as("newcomer", "/khoa-hoc/tieng-anh-a2");
+  const far = page.locator('main a[href^="/hoc/tieng-anh-a2/"]:visible').last();
+  await far.scrollIntoViewIfNeeded();
+  expect((await page.evaluate(() => scrollY)) > 1000, "the contents of a course are not long enough to tell");
+  await far.click();
+  await page.waitForURL("**/hoc/tieng-anh-a2/**");
+  await page.waitForTimeout(900);
+  expect((await page.evaluate(() => scrollY)) === 0, `a lesson opens ${await page.evaluate(() => scrollY)}px down`);
+
   // a place kept from when there were more questions; asked to show the lines
   await as("newcomer", "/");
   await open({ exerciseProgress: { 2: { i: 9, correct: 3, score: null } } });

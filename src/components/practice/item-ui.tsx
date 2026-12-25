@@ -67,6 +67,8 @@ export function Speaker({ text, label, big = false, slow = false, onPlay }: { te
 
 type OptionState = "idle" | "picked" | "right" | "wrong" | "dim";
 
+/** The tick and the cross of answers that stand two by two: on the corner, off the words. */
+const CORNER = "absolute -right-2 -top-2.5 size-7 rounded-full border-2 border-ink p-0.5 text-ink";
 export const OPTION_TONE: Record<OptionState, string> = {
   idle: "border-ink bg-card shadow-[0_4px_0_0_var(--color-ink)] hover:bg-sky active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--color-ink)]",
   picked: "translate-y-[2px] border-ink bg-sky-deep shadow-[0_2px_0_0_var(--color-ink)]",
@@ -142,7 +144,7 @@ export function Options({
               disabled={graded !== null}
               aria-pressed={value === i}
               onClick={() => choose(i)}
-              className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] px-4 py-3 text-left text-lg font-semibold transition-[transform,box-shadow,background-color] duration-150 disabled:cursor-default short:min-h-12 short:py-2 short:text-base ${OPTION_TONE[st]}`}
+              className={`relative flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] px-4 py-3 text-left text-lg font-semibold transition-[transform,box-shadow,background-color] duration-150 disabled:cursor-default short:min-h-12 short:py-2 short:text-base ${OPTION_TONE[st]}`}
             >
               <kbd aria-hidden className="hidden size-7 shrink-0 place-items-center rounded-lg border-2 border-current font-sans text-sm opacity-60 sm:grid">
                 {i + 1}
@@ -151,8 +153,8 @@ export function Options({
                 <span lang={lang}>{o}</span>
                 {notes && <span className="block text-sm font-medium text-ink-soft">{notes[i]}</span>}
               </span>
-              {st === "right" && <Check className="size-6 shrink-0 text-leaf" strokeWidth={3} aria-label="đáp án đúng" />}
-              {st === "wrong" && <X className="size-6 shrink-0 text-tangerine-deep" strokeWidth={3} aria-label="bạn chọn sai" />}
+              {st === "right" && <Check className={grid ? `${CORNER} bg-leaf` : "size-6 shrink-0 text-leaf"} strokeWidth={3} aria-label="đáp án đúng" />}
+              {st === "wrong" && <X className={grid ? `${CORNER} bg-tangerine-deep` : "size-6 shrink-0 text-tangerine-deep"} strokeWidth={3} aria-label="bạn chọn sai" />}
             </button>
           </li>
         );

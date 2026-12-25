@@ -467,7 +467,8 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
   }
 
   return (
-    <div className="learning contents">
+    // a box of its own: Next scrolls a page that opens to its first element that has one
+    <div className="learning flex min-w-0 flex-1 flex-col">
       <header inert={menuOpen} className="sticky top-0 z-30 border-b-[2.5px] border-ink bg-card">
         <div className="flex items-center gap-3 px-4 py-3 sm:px-6">
           <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-ghost min-h-11 px-3 text-base" aria-label="Thoát bài học">

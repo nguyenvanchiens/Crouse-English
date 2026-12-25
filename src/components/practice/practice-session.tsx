@@ -42,6 +42,7 @@ import { addSeen, getSeen } from "@/lib/seen";
 import { clearSession, loadSession, saveSession, sessionKey } from "@/lib/session-store";
 import { loadClip, speak, stopSound } from "@/lib/sound";
 import { setDefaultAccent, useSpeechSupport } from "@/lib/speech";
+import { TWICE_MS } from "@/lib/twice";
 import { useStudyTimer } from "@/lib/use-study-timer";
 import { hasVietnameseMarks } from "@/lib/vietnamese-keys";
 import { TipProvider } from "./exercise-title";
@@ -96,8 +97,6 @@ function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } 
   return null;
 }
 
-/** A second tap this soon after the one before is not meant for the button that has just come in its place. */
-const TWICE_MS = 450;
 /** How long a word about the bell stays. */
 const NOTE_MS = 3000;
 
@@ -650,7 +649,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
         <h2 id="quit-title" className="font-display text-2xl font-extrabold">Nghỉ một lát à?</h2>
         <p className="mt-2">
           {outcomes.length > 0 ? "Chỗ đang làm được giữ đến hết hôm nay: mở lại là học tiếp từ câu này. " : ""}
-          Xong cả lượt thì hôm nay mới được tính vào chuỗi ngày học.
+          {state.streak.lastDay === todayKey() ? "Hôm nay đã được tính vào chuỗi ngày học rồi." : "Xong cả lượt thì hôm nay mới được tính vào chuỗi ngày học."}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
           <button type="button" autoFocus onClick={() => quitRef.current?.close()} className="btn btn-primary flex-1">

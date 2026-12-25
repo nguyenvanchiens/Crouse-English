@@ -1,5 +1,5 @@
 /** Some people tap every button twice: in a session the second tap passes no screen over, whatever has come in its place. */
-export default async function doubleTap({ page, as, screen, expect, question, answer, words, saved, facts }) {
+export default async function doubleTap({ page, as, screen, expect, question, answer, play, ending, words, saved, facts }) {
   const foot = page.locator("footer button").last();
   const twice = async () => {
     await foot.click();
@@ -53,4 +53,19 @@ export default async function doubleTap({ page, as, screen, expect, question, an
   facts.own = [...met].join(" ");
   expect(met.has("ask") && met.has("compose"), `not all of the part was met: ${facts.own}`);
   expect((await saved()) !== null, "nothing is saved");
+
+  // back to the home page, which has a button in the same place: nothing is begun there
+  await screen(360, 640);
+  await as("newcomer", LESSON);
+  await play(() => true);
+  await ending();
+  const home = page.getByRole("link", { name: "Về trang học" }).last();
+  const { x, y, width, height } = await home.boundingBox();
+  for (const gap of [250, 0]) {
+    await page.mouse.click(x + width / 2, y + height / 2);
+    await page.waitForTimeout(gap);
+  }
+  await page.waitForTimeout(1500);
+  facts.home = page.url();
+  expect(new URL(page.url()).pathname === "/", `two taps on the way home end on ${page.url()}`);
 }

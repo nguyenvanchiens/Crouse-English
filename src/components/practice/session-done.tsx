@@ -20,6 +20,7 @@ import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { addSeen, getSeen } from "@/lib/seen";
 import { tomorrowOf } from "@/lib/tomorrow";
+import { dropSecondTap, TWICE_MS } from "@/lib/twice";
 import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
@@ -433,9 +434,6 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
 
 /** Under which name lib/seen keeps the badges told of. */
 const BADGES = "badges";
-/** A tap made before a screen has come, or this soon after, was meant for the one before it: the second of a double tap. */
-const TWICE_MS = 450;
-
 /**
  * After a session, one screen at a time (see doneSteps). Each has its button in the same place as the session's, under
  * the thumb, and the last one the ways out. What waits tomorrow is told once: with the days, or else at the end.
@@ -475,6 +473,8 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
       e.stopPropagation();
       return;
     }
+    // the next page has a button in the same place
+    if ((e.target as Element).closest("a")) dropSecondTap(e.timeStamp);
     // whatever is tapped below the goal sets it: the next screen's button, or a way out
     if (step === "goal" && (e.target as Element).closest("a, button")) progress.setDailyGoal(goal);
   };

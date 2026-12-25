@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check, Lightbulb, Volume2, X } from "lucide-react";
 import type { Exercise } from "@/content/types";
 import { play } from "@/lib/farm-sfx";
@@ -42,10 +42,15 @@ function Syllables({ word }: { word: PackWord }) {
 const TIP_LETTERS = 60;
 
 /** A new word: heard, seen with its stress and meaning, and its example, before it is asked. */
+/** How wide a letter of the site's font for headings is, against its height; "businesswoman" has wide ones. */
+const LETTER = 0.58;
+
 export function TeachView({ word }: { word: PackWord }) {
   const tip = word.tip && word.tip.length <= TIP_LETTERS ? word.tip : null;
+  // one long word takes the width of the card, at most
+  const longest = Math.max(...word.w.split(/[\s-]/).map((x) => x.length));
   return (
-    <div className="mx-auto w-full max-w-md">
+    <div className="mx-auto w-full max-w-md @container" style={{ "--fit": `calc((100cqw - 3rem) / ${(LETTER * longest).toFixed(2)})` } as CSSProperties}>
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
       <div className="clay mt-3 flex flex-col items-center p-6 text-center sm:p-8 short:flex-row short:gap-5 short:p-4 short:text-left">
         <div className="flex items-center gap-5 short:gap-3">
@@ -58,7 +63,7 @@ export function TeachView({ word }: { word: PackWord }) {
           <Speaker text={word.w} label={`Nghe từ ${word.w}`} big />
         </div>
         <div className="mt-4 short:mt-0">
-          <p lang="en" className="font-display text-5xl font-extrabold leading-none short:text-4xl">{word.w}</p>
+          <p lang="en" className="font-display text-[length:min(3rem,var(--fit))] font-extrabold leading-none short:text-[length:min(2.25rem,var(--fit))]">{word.w}</p>
           <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-3 short:justify-start">
             <Syllables word={word} />
             <p className="text-lg text-ink-soft">{word.ipa}</p>
