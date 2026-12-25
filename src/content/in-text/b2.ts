@@ -414,6 +414,7 @@ export const IN_TEXT_B2: Record<string, Record<string, string>> = {
     "all three": "cả ba (câu hỏi)",
   },
   "dong-tu-khuyet-thieu-qua-khu": {
+    "asked a second supplier": "nhờ thêm một nhà cung cấp",
     launch: "việc khai trương, đưa vào hoạt động",
     "planned for": "dự kiến vào (lúc nào)",
     "took place": "diễn ra",

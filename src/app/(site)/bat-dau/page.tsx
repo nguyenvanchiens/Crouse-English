@@ -114,7 +114,7 @@ export default async function StartHerePage() {
       time: `khoảng ${hoursOfLevels(courses)} giờ mỗi cấp`,
       body: [
         `Mỗi bài chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Từ A2, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}, và phần cuối là viết một tin nhắn.`,
-        `Càng lên cao, bài đọc và tin nhắn càng dài: ở B2 và C1, hai phần đó mất chừng 6–7 phút. Hôm nào rảnh, bạn mở thêm bài đầy đủ, khoảng 30–35 phút.`,
+        `Càng lên cao, bài đọc và tin nhắn càng dài: ở B2 và C1, hai phần đó mất chừng 6–7 phút. Hôm nào rảnh, bạn mở thêm bài đầy đủ, khoảng 25–40 phút.`,
       ],
       href: "/khoa-hoc",
       link: "Xem các khóa học",

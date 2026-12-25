@@ -88,7 +88,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
         <section aria-labelledby="syllabus">
           <h2 id="syllabus" className="font-display text-3xl font-extrabold">Giáo trình</h2>
           <div className="mt-6 space-y-4">
-            {inParts && <LessonPartsNote parts={partsOf(inParts.lesson)} />}
+            {inParts && <LessonPartsNote level={course.level} parts={partsOf(inParts.lesson)} />}
             <Syllabus course={course} />
             <MockExam course={course} />
           </div>

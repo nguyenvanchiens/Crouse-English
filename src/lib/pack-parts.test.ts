@@ -120,6 +120,7 @@ describe("what a lesson's short sessions are made of", () => {
     // the words of the levels below know the month
     expect(OFTEN.may).toBe("có thể, có lẽ");
     expect(tapped([A1, A2]).get("may")).not.toBe(OFTEN.may);
+    for (const below of [A2, B1]) expect(tapped([below]).get("while"), below.level).not.toBe(OFTEN.while);
     // and none is there that these two levels teach themselves, but for two that they teach as other words: bản án, thành lập
     const taught = new Set([B2, C1].flatMap((c) => Object.values(courseWords(c).lessons).concat(Object.values(courseWords(c).topics)).flat().map((w) => w.w.toLowerCase())));
     expect(Object.keys(OFTEN).filter((w) => taught.has(w))).toEqual(["sentence", "found"]);

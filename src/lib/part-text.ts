@@ -1,4 +1,4 @@
-import type { Course, Lesson, LessonPart } from "@/content/types";
+import type { Course, Lesson, LessonPart, Level } from "@/content/types";
 import { lessonsOf } from "./learn-path";
 import { MARKS_OF } from "./part-marks";
 import { partsDone, partsOf, partToOpen } from "./parts";
@@ -11,6 +11,9 @@ import { lessonKey, marksOf, type ProgressState } from "./progress-core";
 
 /** What a short session is said to take, on everything that opens one. */
 export const SHORT = "5 phút";
+
+/** The same for one part of a lesson: from B2 on the texts and the messages are longer. */
+export const partTime = (level: Level, part: LessonPart): string => ((level === "B2" || level === "C1") && (part === "read" || part === "own") ? "6–7 phút" : SHORT);
 
 export const PART_NAMES: Record<LessonPart, string> = { words: "Từ mới", talk: "Hội thoại", hear: "Nghe người thật", drill: "Luyện câu", read: "Bài đọc", own: "Nói và viết" };
 

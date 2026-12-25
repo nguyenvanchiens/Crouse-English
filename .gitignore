@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# what a browser driven from an editor leaves behind
+/.playwright-mcp/

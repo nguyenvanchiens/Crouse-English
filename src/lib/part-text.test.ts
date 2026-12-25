@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Lesson, LessonPart } from "@/content/types";
 import { getCourses, outlineCourse } from "./content";
 import { lessonsOf } from "./learn-path";
-import { comingOf, comingText, grewLine, leftNames, onlyRead, partEnd, partMarks, partName, PART_NAMES, practisedLine, SHORT, textOf } from "./part-text";
+import { comingOf, comingText, grewLine, leftNames, onlyRead, partEnd, partMarks, partName, PART_NAMES, partTime, practisedLine, SHORT, textOf } from "./part-text";
 import { partsOf } from "./parts";
 import { applyCompleteLesson, applyFinishSession, applyLeaveMarks, applyPutAside, emptyState, type ProgressState } from "./progress-core";
 
@@ -54,6 +54,15 @@ describe("the short sessions of a lesson, by name", () => {
     expect(leftNames(done(["words", "talk"], [], drilled), WITH_DRILL, drilled)).toBe("luyện câu, bài đọc, nói và viết");
     // the full lesson goes through all but the real people
     expect(leftNames(applyCompleteLesson(emptyState(), A1.slug, first.slug, 90, at), A1, first)).toBe("nghe người thật");
+  });
+});
+
+describe("how long a short session is said to take", () => {
+  it("five minutes, but for the long texts and messages of B2 and C1", () => {
+    for (const part of ["words", "talk", "drill", "read", "own"] as const) {
+      for (const level of ["A1", "A2", "B1"] as const) expect(partTime(level, part)).toBe(SHORT);
+      for (const level of ["B2", "C1"] as const) expect(partTime(level, part)).toBe(part === "read" || part === "own" ? "6–7 phút" : SHORT);
+    }
   });
 });
 

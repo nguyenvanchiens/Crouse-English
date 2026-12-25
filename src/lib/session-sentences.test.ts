@@ -32,6 +32,19 @@ describe("the sentences of one session", () => {
     expect(found).toEqual([]);
   });
 
+  it("are not those the card of the lesson's point has just shown whole", () => {
+    const shown = packs.filter((p) => p.parts?.names.drill).flatMap((pack) =>
+      [1, 2, 3, 4, 5, 6, 7, 8].flatMap((seed) => {
+        const items = buildPart(pack, "drill", ctx(pack, seed));
+        const card = items.find((x) => x.kind === "tip")!;
+        const on = card.kind === "tip" ? [card.tip.example?.en, card.tip.mistake?.right].map((s) => normalize(s ?? "")).filter(Boolean) : [];
+        const answers = items.flatMap((x) => (x.kind === "exercise" ? [sentence(x), ...(x.exercise.kind === "correct" ? x.exercise.answers.map(normalize) : [])] : [sentence(x)]));
+        return on.filter((s) => answers.includes(s)).map((s) => `${pack.lesson}: ${s}`);
+      }),
+    );
+    expect([...new Set(shown)]).toEqual([]);
+  });
+
   it("are not asked twice by two exercises of a lesson either, where two have the same one", () => {
     const pack = packs.find((p) => p.lesson === "do-an-va-goi-mon")!;
     const found = Array.from({ length: 200 }, (_, seed) => twice(buildPart(pack, "read", ctx(pack, seed)))).flat();
