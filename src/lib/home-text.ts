@@ -1,15 +1,17 @@
+import { rewardById } from "@/content/rewards";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { askedLessons } from "./course-utils";
-import { lessonsOf, type StudyStep } from "./learn-path";
+import { courseStanding, lessonsOf, type StudyStep } from "./learn-path";
 import { PART_NAMES } from "./part-text";
 import { partToOpen } from "./parts";
-import { displayStreak, type ProgressState } from "./progress-core";
+import { canBuy } from "./points";
+import { dayNumber, daysStudied, displayStreak, lastDays, lessonKey, studyDays, type ProgressState } from "./progress-core";
 import { loadSession, sessionKey } from "./session-store";
 import { chapterNumber, levelName } from "./step-text";
 
 /*
  * What the learner's home page says around the next step (its own words are in step-text and part-text): who it greets,
- * the days in a row, where the lesson is, a session left unfinished, a part put aside.
+ * the days of study, where the lesson is, a session left unfinished, a part put aside.
  */
 
 /** Given names that alone would only say "you" to the learner. */
@@ -21,13 +23,101 @@ export function calledBy(name: string | null): string {
   return words.slice(words.length < 3 ? 0 : ALSO_YOU.has(words[words.length - 1].toLowerCase()) ? -2 : -1).join(" ");
 }
 
-/** The days in a row: `kept`, today counted already. */
+/** How many days ago somebody last studied; null for who never has. */
+const daysSince = ({ streak }: ProgressState, today: string): number | null => (streak.lastDay === null ? null : dayNumber(today) - dayNumber(streak.lastDay));
+
+/** After so many days without study somebody is not only behind: they are coming back. */
+const AWAY = 4;
+export const wasAway = (state: ProgressState, today: string): boolean => (daysSince(state, today) ?? 0) >= AWAY;
+
+/** Which of these days have study on them; the last one is known even where the days have no keys of their own (see studyDays). */
+export function studiedOf(state: ProgressState, days: string[]): string[] {
+  const studied = new Set([...studyDays(state), state.streak.lastDay]);
+  return days.filter((d) => studied.has(d));
+}
+
+const chainOf = (state: ProgressState, today: string): number => displayStreak(state.streak, today, state.rewards.freezes);
+
+/**
+ * What the home page offers besides the day's card, one thing at a time: a streak freeze on the day it can still save
+ * the chain, the daily reminder from the second day of study on where it can be asked for (`askReminder`), else the
+ * site's own place on the phone.
+ */
+export function homeOffer(state: ProgressState, today: string, askReminder: boolean): "freeze" | "reminder" | "install" {
+  if (chainToSave(state, today) !== null) return "freeze";
+  const before = daysStudied(state) - (state.streak.lastDay === today ? 1 : 0);
+  return askReminder && before > 0 ? "reminder" : "install";
+}
+
+/** The sentences of a line, to break it between them where it takes two. */
+export const sentencesOf = (text: string): string[] => text.match(/\S.*?[.!](?=\s|$)/g) ?? [text];
+
+/** What keeps a chain over one missed day, as the rewards shop sells it. */
+export const FREEZE = rewardById("freeze")!;
+/** The shortest chain worth its price. */
+const WORTH_SAVING = 3;
+
+/**
+ * The chain that a freeze bought today would still save: on the day after a single day missed, for who has none in hand
+ * and the points for one. Null on every other day: a freeze would change nothing then.
+ */
+export function chainToSave(state: ProgressState, today: string): number | null {
+  const { points, rewards, streak } = state;
+  const affordable = rewards.freezes === 0 && canBuy(points, rewards, FREEZE) === "ok";
+  return affordable && streak.current >= WORTH_SAVING && daysSince(state, today) === 2 ? streak.current : null;
+}
+
+/** What the learner's days of study come to, `kept` once today is one of them: what they have, never what they lost. */
 export function streakNote(state: ProgressState, today: string): { kept: boolean; text: string } {
-  const streak = displayStreak(state.streak, today, state.rewards.freezes);
-  if (state.streak.lastDay === today) return { kept: true, text: `Đã giữ chuỗi ${streak} ngày. Mai học tiếp nhé!` };
-  if (streak > 0) return { kept: false, text: `Học hôm nay để giữ chuỗi ${streak} ngày.` };
-  if (state.bestStreak > 1) return { kept: false, text: `Chuỗi cũ của bạn là ${state.bestStreak} ngày. Bắt đầu lại nhé!` };
-  return { kept: false, text: "Học hôm nay để bắt đầu chuỗi ngày học." };
+  if (state.streak.lastDay !== today) return { kept: false, text: beforeStudy(state, today) };
+  const [chain, days] = [chainOf(state, today), daysStudied(state)];
+  if (chain > 1) return { kept: true, text: `Đã giữ chuỗi ${chain} ngày. Mai học tiếp nhé!` };
+  return { kept: true, text: days > 1 ? `Xong ngày học thứ ${days}. Hẹn gặp lại!` : "Xong ngày học đầu tiên. Mai gặp lại nhé!" };
+}
+
+function beforeStudy(state: ProgressState, today: string): string {
+  const [chain, days] = [chainOf(state, today), daysStudied(state)];
+  if (chain > 1) return `Học hôm nay để giữ chuỗi ${chain} ngày.`;
+  if (days === 0) return "Học hôm nay để bắt đầu chuỗi ngày học.";
+  const stopped = chainToSave(state, today);
+  if (stopped !== null) return `Hôm qua bạn nghỉ. Chuỗi ${stopped} ngày vẫn giữ được.`;
+  const words = Object.keys(state.srs).length;
+  const week = studiedOf(state, lastDays(today, 7)).length;
+  // none in the week though not away: the phone's clock was ahead that day
+  if (wasAway(state, today) || week === 0) return `Mừng bạn trở lại! ${days} ngày học${words > 0 ? ` và ${words} từ` : ""} vẫn còn đây.`;
+  if (days > 1) return `7 ngày qua bạn đã học ${week} ngày. Thêm hôm nay nhé!`;
+  if (words === 0) return "Mừng bạn trở lại! Hôm nay học tiếp nhé.";
+  return `Mừng bạn trở lại! ${daysSince(state, today) === 1 ? "Hôm qua" : "Hôm trước"} bạn đã học ${words} từ.`;
+}
+
+/**
+ * What stands for a learner in the site's header: their days in a row, `kept` once today is one of them, or, with no
+ * chain left, all the days they have studied.
+ */
+export function headerDays(state: ProgressState, today: string): { look: "kept" | "chain" | "days"; count: number; label: string; title: string } {
+  const [chain, days] = [chainOf(state, today), daysStudied(state)];
+  const kept = state.streak.lastDay === today;
+  if (chain === 0 && days > 0) {
+    return { look: "days", count: days, label: `Đã học ${days} ngày, hôm nay chưa học. Về trang học của tôi`, title: `Bạn đã học ${days} ngày. Hôm nay chưa học: học vài phút là thêm một ngày` };
+  }
+  return {
+    look: kept ? "kept" : "chain",
+    count: chain,
+    label: `Chuỗi ${chain} ngày học, hôm nay ${kept ? "đã" : "chưa"} học. Về trang học của tôi`,
+    title: kept ? "Hôm nay đã học" : "Hôm nay chưa học: học vài phút để giữ chuỗi",
+  };
+}
+
+/**
+ * What has been learned over all courses, under the day's card: "58 từ · 5 bài đã qua · 5 bài đọc", counted as the end
+ * of a session (grewLine) and the learner's own page count. Null before the first word.
+ */
+export function learnedLine(courses: Course[], state: ProgressState): string | null {
+  const words = Object.keys(state.srs).length;
+  if (words === 0) return null;
+  const behind = courses.reduce((n, c) => n + courseStanding(c, state).covered, 0);
+  const read = courses.flatMap((c) => lessonsOf(c).filter((l) => l.parts && state.parts[lessonKey(c.slug, l.slug)]?.includes("read"))).length;
+  return [`${words} từ`, behind > 0 && `${behind} bài đã qua`, read > 0 && `${read} bài đọc`].filter(Boolean).join(" · ");
 }
 
 /** "Bài 8/26", counted as the learner's progress is: a lesson added once they were past its place has no number in it. */

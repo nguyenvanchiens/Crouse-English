@@ -2,6 +2,7 @@
 
 import { BookOpenCheck, CalendarCheck, Check, Flame, Languages, Lock, Star, Target, Trophy, type LucideIcon } from "lucide-react";
 import { badgeShelf, badges, type BadgeIcon } from "@/lib/badges";
+import { studiedOf } from "@/lib/home-text";
 import { progress } from "@/lib/progress";
 import { DAILY_GOALS, lastDays, studySeconds, type ProgressState } from "@/lib/progress-core";
 
@@ -70,38 +71,50 @@ export function DailyGoal({ state, today }: { state: ProgressState; today: strin
   );
 }
 
-/** The last seven days: minutes a day against the goal. */
+/** The last seven days: a tick over each day with study on it, and its minutes against the goal, green once reached. */
 export function WeekChart({ state, today }: { state: ProgressState; today: string }) {
   const days = lastDays(today, 7);
   const values = days.map((d) => minutes(studySeconds(state, d)));
   const top = Math.max(state.dailyGoal, ...values);
   const total = values.reduce((a, b) => a + b, 0);
-  const met = values.filter((v) => v >= state.dailyGoal).length;
+  const studied = studiedOf(state, days);
   return (
     <section aria-labelledby="week-title" className="clay p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="week-title" className="flex items-center gap-2 font-display text-xl font-extrabold">
           <CalendarCheck className="size-5 text-grape" aria-hidden />7 ngày qua
         </h2>
-        <p className="text-sm font-semibold text-ink-soft">
-          {total} phút · đạt mục tiêu {met}/7 ngày
-        </p>
+        {studied.length > 0 && (
+          <p className="text-sm font-semibold text-ink-soft">
+            Học {studied.length}/7 ngày{total > 0 && ` · ${total} phút`}
+          </p>
+        )}
       </div>
-      <ol className="mt-4 grid h-36 grid-cols-7 items-end gap-2" aria-label="Số phút học mỗi ngày">
+      <ol className="mt-4 grid h-44 grid-cols-7 items-end gap-2" aria-label="Ngày đã học và số phút mỗi ngày">
         {days.map((d, i) => {
           const v = values[i];
           const reached = v >= state.dailyGoal;
+          const came = studied.includes(d);
           return (
-            <li key={d} className="flex h-full flex-col items-center justify-end gap-1">
-              <span className="text-[0.8125rem] font-semibold tabular-nums text-ink-soft">{v > 0 ? v : ""}</span>
-              <span
-                className={`w-full max-w-10 rounded-t-lg border-2 border-b-0 border-ink ${reached ? "bg-leaf" : v > 0 ? "bg-tangerine" : "bg-sky-deep"}`}
-                style={{ height: `${Math.max(6, (v / top) * 100)}%` }}
-                aria-hidden
-              />
+            <li key={d} className="flex h-full flex-col items-center gap-1">
+              {/* the room above is for what stands on the highest bar */}
+              <span className="min-h-0 w-full max-w-10 flex-1 pt-13" aria-hidden>
+                <span className="relative block h-full">
+                  <span
+                    className={`absolute inset-x-0 bottom-0 rounded-t-lg border-2 border-b-0 border-ink ${reached ? "bg-leaf" : v > 0 ? "bg-tangerine" : "bg-sky-deep"}`}
+                    style={{ height: `${Math.max(9, (v / top) * 100)}%` }}
+                  >
+                    <span className="absolute inset-x-0 bottom-full flex flex-col items-center gap-1 pb-1 text-[0.8125rem] font-semibold leading-5 tabular-nums text-ink-soft">
+                      {came && <Check className="size-6 rounded-full border-2 border-ink bg-leaf p-0.5 text-card" strokeWidth={3.5} />}
+                      {v > 0 && <span>{v}</span>}
+                    </span>
+                  </span>
+                </span>
+              </span>
               <span className={`text-sm font-semibold ${d === today ? "text-ink" : "text-ink-soft"}`}>{d === today ? "Nay" : weekday(d)}</span>
               <span className="sr-only">
-                {d === today ? "Hôm nay" : weekday(d)}: {v} phút{reached ? ", đạt mục tiêu" : ""}
+                {d === today ? "Hôm nay" : weekday(d)}: {came ? "đã học, " : ""}
+                {v} phút{reached ? ", đạt mục tiêu" : ""}
               </span>
             </li>
           );
