@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { lessonWithMeanings } from "@/content/meanings";
 import type { LessonPart } from "@/content/types";
 import { getCourses } from "./content";
 import { coursePath, isCovered, studyStep } from "./learn-path";
@@ -23,7 +24,7 @@ import {
 } from "./practice";
 import { NEW_PER_SESSION } from "./due";
 import { buildSession, type SessionContext } from "./practice-build";
-import { buildPack, practiceParams } from "./practice-pack";
+import { buildPack, NOT_ALONE, practiceParams } from "./practice-pack";
 import {
   applyDailyGoal,
   applyFinishSession,
@@ -181,6 +182,38 @@ describe("checking answers", () => {
     expect(built("A cup of coffee, please.", "please a cup of coffee")).toBe(false);
     expect(built("Where is the toilet, please?", "please where is the toilet")).toBe(false);
     expect(built("Please close the door.", "close please the door")).toBe(false);
+  });
+
+  it("takes a sentence with its time or its place at either end, as Vietnamese says it first", () => {
+    const built = (en: string, words: string) => grade({ id: "b", kind: "build", sentence: { en, vi: "" }, tiles: [] }, { kind: "tiles", words: words.split(" ") }).ok;
+    const pairs: [string, string][] = [
+      ["I was at home last weekend.", "last weekend I was at home"],
+      ["Last weekend we were at the zoo.", "we were at the zoo last weekend"],
+      ["I'm going to the airport tomorrow morning.", "tomorrow morning I'm going to the airport"],
+      ["I'm studying English at the moment.", "at the moment I'm studying English"],
+      ["We're having lunch now.", "now we're having lunch"],
+      ["I walk to work every day.", "every day I walk to work"],
+      ["I go to the gym twice a week.", "twice a week I go to the gym"],
+      ["I read the news in the morning.", "in the morning I read the news"],
+      ["I get up at six o'clock.", "at six o'clock I get up"],
+      ["On Sundays I visit my parents.", "I visit my parents on Sundays"],
+      ["There is a big table in my kitchen.", "in my kitchen there is a big table"],
+      ["There are two beds in the room.", "in the room there are two beds"],
+      ["There isn't a lift in my building.", "in my building there isn't a lift"],
+    ];
+    for (const [en, other] of pairs) {
+      expect(built(en, other), other).toBe(true);
+      expect(built(en, en.replace(/[.,]/g, "")), en).toBe(true);
+    }
+    // a wrong order is still wrong
+    expect(built("I was at home last weekend.", "last weekend was I at home")).toBe(false);
+    expect(built("I was at home last weekend.", "I last weekend was at home")).toBe(false);
+    expect(built("There is a big table in my kitchen.", "in my kitchen a big table there is")).toBe(false);
+    // nor is a question turned round, nor a place without "there is"
+    expect(built("Were you at home last weekend?", "last weekend were you at home")).toBe(false);
+    expect(built("My keys are in the kitchen.", "in the kitchen my keys are")).toBe(false);
+    // what only looks like a time stays where it is
+    expect(built("Now is a good time.", "is a good time now")).toBe(false);
   });
 
   const items = buildSession(PACK, ctx());
@@ -349,6 +382,23 @@ describe("the real lessons' packs", async () => {
     expect(p.exercises.length).toBeGreaterThan(8);
     expect(p.earlier).toEqual([]);
     expect(p.next?.slug).toBeTruthy();
+  });
+
+  it("asks no sentence to be built whose meaning alone does not say all of it", () => {
+    const line = "They're forty dollars.";
+    const shopping = a1.modules.flatMap((m) => m.lessons).find((l) => l.steps.some((s) => s.type === "dialogue" && s.lines.some((x) => x.en === line)))!;
+    expect(buildPack(a1, shopping.slug)!.sentences.map((s) => s.en)).not.toContain(line);
+    // the list names sentences of the courses, not ones changed since
+    const all = new Set(
+      courses.flatMap((c) =>
+        c.modules.flatMap((m) =>
+          m.lessons
+            .map(lessonWithMeanings)
+            .flatMap((l) => l.steps.flatMap((s) => (s.type === "dialogue" ? s.lines.map((x) => x.en) : s.type === "exercise" ? s.items.flatMap((x) => (x.meaning ? [x.meaning.en] : [])) : []))),
+        ),
+      ),
+    );
+    expect([...NOT_ALONE].filter((en) => !all.has(en))).toEqual([]);
   });
 
   it("a chapter review practises its chapter's words", () => {

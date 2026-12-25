@@ -1,6 +1,7 @@
 /**
- * Words of the A1 reading texts that mean something of their own together: a learner who taps one is told what all of
- * them say (lib/gloss). A text's own glossary comes before these, and these before the course's single words.
+ * Words of the A1 reading texts that mean something of their own together, and those the course does not teach: a
+ * learner who taps one is told what all of them say (lib/gloss). A text's own glossary comes before these, and these
+ * before the course's single words.
  */
 export const PHRASES: Record<string, string> = {
   // the day and the clock
@@ -15,6 +16,8 @@ export const PHRASES: Record<string, string> = {
   "half past": "rưỡi (half past six: sáu giờ rưỡi)",
   "quarter past": "mười lăm phút (quarter past seven: bảy giờ mười lăm)",
   "quarter to": "kém mười lăm (quarter to seven: bảy giờ kém mười lăm)",
+  noon: "12 giờ trưa",
+  fifth: "ngày mùng 5 (đúng nghĩa là thứ năm, đếm theo thứ tự)",
   "in the morning": "vào buổi sáng",
   "in the evening": "vào buổi tối",
   "at night": "ban đêm, buổi tối",
@@ -27,9 +30,24 @@ export const PHRASES: Record<string, string> = {
   "a little": "một chút",
   "speak vietnamese": "nói tiếng Việt",
   "english and vietnamese": "tiếng Anh và tiếng Việt",
+  "goes to school": "đi học",
+  "she's got": "cô ấy có",
+  "hasn't got": "không có",
+  "haven't got": "không có",
+  straight: "thẳng",
+  club: "câu lạc bộ",
   "date of birth": "ngày sinh",
   "phone number": "số điện thoại",
   "double two": "hai số 2 liền nhau (22)",
+  "oh nine oh five": "0905 (đọc số điện thoại, số 0 hay đọc là oh)",
+  "oh nine one six": "0916 (đọc số điện thoại, số 0 hay đọc là oh)",
+  "sunshine dot club at gmail dot com": "sunshine.club@gmail.com (dot là dấu chấm, at là @)",
+  "twenty-four": "hai mươi tư (24)",
+  "twenty-five": "hai mươi lăm (25)",
+  "twenty-six": "hai mươi sáu (26)",
+  "twenty-nine": "hai mươi chín (29)",
+  "thirty-two": "ba mươi hai (32)",
+  "forty-two": "bốn mươi hai (42)",
   // things and places
   "a lot of": "nhiều",
   "orange juice": "nước cam",
@@ -41,6 +59,15 @@ export const PHRASES: Record<string, string> = {
   "at home": "ở nhà",
   "take photos": "chụp ảnh",
   "take a taxi": "đi taxi",
+  "go along": "đi dọc theo",
+  opposite: "đối diện",
+  pool: "bể bơi, hồ bơi",
+  café: "quán cà phê",
+  bowl: "bát, tô",
+  pho: "phở",
+  piece: "miếng",
+  dong: "đồng (tiền Việt Nam)",
+  rainy: "có mưa",
   // talking to somebody
   "i'd like": "tôi muốn (cách nói lịch sự)",
   "would you like": "bạn có muốn",
@@ -48,4 +75,10 @@ export const PHRASES: Record<string, string> = {
   "very much": "rất nhiều",
   "what about": "còn … thì sao",
   "see you": "hẹn gặp bạn",
+  "please note": "xin lưu ý",
+  "what are you doing": "đang làm gì thế",
+  message: "tin nhắn",
+  also: "cũng",
+  really: "rất, thật sự",
+  still: "vẫn",
 };

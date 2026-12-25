@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-24
 - **Yêu cầu:** "làm full cho tôi, miễn sao bạn thấy nó tốt là được", nói về bốn việc đã đề xuất: đưa hội thoại, bài đọc, nói, viết và từ trong kho vào Luyện nhanh; soạn các bài còn thiếu; ẩn chữ khi nghe và thêm đoạn nghe giọng người; ghi rõ còn thiếu gì ở màn hình đạt 70%. Sau đó mở rộng: "không những về kiến thức cả về giao diện nếu cần gen ảnh tôi có Meta AI". Ràng buộc còn hiệu lực: "đừng sửa gì vào game nông trại nhé".
-- **Trạng thái:** đã làm xong trên nhánh `feature/a1-complete`, chưa đưa lên trang. Người dùng giao quyền chọn cách làm. Số đo ghi ở mục 16.
+- **Trạng thái:** đã đưa lên trang ngày 2026-12-25 (`d77e467`). Người dùng giao quyền chọn cách làm. Số đo ghi ở mục 16.
 
 ## 1. Vì sao phải sửa
 
@@ -161,6 +161,6 @@ Nông trại lấy 120 từ của mỗi cấp từ danh sách từ của khóa. 
 
 **Trình duyệt thật** trên bản đã build (`node tools/browser-check/run.mjs`): các trang ở nhiều cỡ màn hình, thẻ hôm nay, một lượt luyện, năm phần, bài đầy đủ, bài kiểm tra, cập nhật từ bản đang chạy đều đạt.
 
-**Nông trại và bản đang chạy.** Trong lúc làm, `master` có thêm `4a87f84` (bảng nhân vật, túi đồ, trang bị của nông trại). Hai bên không sửa chung file nào. Gộp thử nhánh này với commit đó ở một bản sao: 95 file, 1524 bài kiểm tra đạt, build được, cả tám kiểm tra trình duyệt đạt; nông trại cho cùng chữ, cùng dữ liệu lưu, cùng điểm với trang đang chạy. Chưa gộp vào nhánh: phải lấy `origin/master` về trước khi đưa lên trang.
+**Nông trại và bản đang chạy.** Trong lúc làm, `master` có thêm `4a87f84` (bảng nhân vật, túi đồ, trang bị của nông trại). Hai bên không sửa chung file nào. Gộp thử nhánh này với commit đó ở một bản sao: 95 file, 1524 bài kiểm tra đạt, build được, cả tám kiểm tra trình duyệt đạt; nông trại cho cùng chữ, cùng dữ liệu lưu, cùng điểm với trang đang chạy. Đã gộp ở `d77e467`.
 
 **Chưa đo được:** điểm của người học thật. Bảng ở mục 1 là ước lượng của AI cho bản cũ; chưa có ước lượng hay số đo nào cho bản mới.

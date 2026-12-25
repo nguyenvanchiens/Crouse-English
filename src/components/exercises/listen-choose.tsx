@@ -8,6 +8,9 @@ import { speak, useSpeechSupport } from "@/lib/speech";
 import { OptionList } from "@/components/ui/option-list";
 import { choiceStates } from "./multiple-choice";
 
+/** Plays what a question is about, slower when asked to; "coming" while its recording is on its way, null when it cannot be heard. */
+export type Hear = ((slow: boolean) => void) | "coming" | null;
+
 export function ListenChoose({
   item,
   locked,
@@ -18,11 +21,12 @@ export function ListenChoose({
   locked: boolean;
   onAnswer: (correct: boolean) => void;
   /** plays its recording; null when nothing can say it. Left out, the device's voice reads it */
-  hear?: ((slow: boolean) => void) | null;
+  hear?: Hear;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const { tts } = useSpeechSupport();
-  const say = hear !== undefined ? hear : tts ? (slow: boolean) => speak(item.audioText, slow ? { rate: 0.5 } : {}) : null;
+  const coming = hear === "coming";
+  const say = coming ? null : hear !== undefined ? hear : tts ? (slow: boolean) => speak(item.audioText, slow ? { rate: 0.5 } : {}) : null;
   return (
     <form
       onSubmit={(e) => {
@@ -42,9 +46,10 @@ export function ListenChoose({
           Nghe chậm
         </button>
       </div>
-      {(!say || locked) && (
+      {/* on its way is not "cannot be heard": the words would give the answer away */}
+      {((!say && !coming) || locked) && (
         <p className="mb-5 rounded-2xl bg-sky px-4 py-3">
-          {say ? "Câu vừa nghe: " : "Trình duyệt không đọc to được. Câu gốc: "}
+          {say || coming ? "Câu vừa nghe: " : "Trình duyệt không đọc to được. Câu gốc: "}
           <strong>{item.audioText}</strong>
         </p>
       )}

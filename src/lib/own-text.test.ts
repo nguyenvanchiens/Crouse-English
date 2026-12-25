@@ -57,6 +57,14 @@ describe("a sentence read aloud", () => {
     ]);
   });
 
+  it("a Vietnamese name is heard with its marks or without them, and shown as it was written", () => {
+    expect(readAloud("I'm Đức.", "I'm Duc")).toEqual([{ word: "I'm", matched: true }, { word: "Đức.", matched: true }]);
+    expect(missed("My name is Nguyễn Thị Bích Ngọc.", "my name is Nguyen Thi Bich Ngoc")).toEqual([]);
+    expect(missed("I'm from Đà Nẵng.", "I'm from Da Nang")).toEqual([]);
+    expect(missed("I'm from Huế.", "I'm from Huế")).toEqual([]);
+    expect(missed("I'm from Huế.", "I'm from hell")).toEqual(["Huế."]);
+  });
+
   it("figures are heard as they are said, however the browser writes them", () => {
     expect(missed("I have 2 sisters.", "I have two sisters")).toEqual([]);
     expect(missed("I have 2 sisters.", "I have 2 sisters")).toEqual([]);

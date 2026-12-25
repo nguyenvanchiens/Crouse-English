@@ -6,9 +6,10 @@ import { Check, ChevronLeft, ChevronRight, Flame, List, Lock, PartyPopper, X, Za
 import type { Course, Exercise, Lesson, Level, Step } from "@/content/types";
 import type { LessonContext } from "@/lib/content";
 import { FINAL_PER_CHAPTER } from "@/content/review";
-import { certificateStatus, displayStreak, lessonKey, todayKey, vocabKey } from "@/lib/progress-core";
+import { cardOf, certificateStatus, displayStreak, lessonKey, todayKey, vocabKey } from "@/lib/progress-core";
 import { play } from "@/lib/farm-sfx";
 import { finalQuestions } from "@/lib/final-test";
+import { numberOf } from "@/lib/home-text";
 import { canPractice, courseStanding, lessonHref, levelOpened, practiceHref, stepAfter, stepHref } from "@/lib/learn-path";
 import { clearDraft, loadDraft, saveDraft, type ExerciseProgress, type LessonDraft, type TalkDraft } from "@/lib/lesson-draft";
 import { lessonOutcome } from "@/lib/lesson-outcome";
@@ -84,7 +85,7 @@ interface Finished {
 /** `courses`: on a level test, the open courses' outlines, to say what a pass opens. `scenes`: of a lesson learned by ear. */
 export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext; courses?: Course[]; scenes?: LessonScenes }) {
   useStudyTimer();
-  const { course, module: currentModule, lesson, index } = ctx;
+  const { course, module: currentModule, lesson } = ctx;
   const { state, ready } = useProgress();
   const { tts } = useSpeechSupport();
   // A saved draft is only read on the client; the step UI renders after `ready`, so it never hydrates against it.
@@ -210,7 +211,7 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
       opens,
       points: gained,
       answers,
-      words: [...words].filter((k) => nextState.srs[k] === undefined).length,
+      words: [...words].filter((k) => cardOf(nextState.srs, k) === undefined).length,
       wrong: wrong.length,
       again: wrong.filter((x) => x.key in nextState.mistakes).length,
     });
@@ -403,7 +404,7 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
         <div key={stepIndex}>{renderStep(step, stepIndex)}</div>
 
         {/* stays at the bottom of the screen: a lecture is long, and the way on should not be at its very end */}
-        <div className="sticky bottom-0 z-20 -mx-4 mt-10 border-t-[2.5px] border-ink bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
+        <div data-over-page="all" className="sticky bottom-0 z-20 -mx-4 mt-10 border-t-[2.5px] border-ink bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
           {!completed[stepIndex] && <p className="mb-2 text-sm text-ink-soft sm:hidden">{hintOf(step)}</p>}
           <div className="flex items-center justify-between gap-3">
             <button
@@ -482,7 +483,7 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
         <main className="min-w-0">
           <PersistNotice />
           <p className="mt-2 text-sm font-semibold text-ink-soft">
-            {lesson.final ? course.title : `${currentModule.title}, bài ${index + 1}/${standing.total}`}
+            {lesson.final ? course.title : `${currentModule.title}, ${numberOf(state, course, lesson).toLowerCase()}`}
           </p>
           <h1 className="mb-4 mt-1 font-display text-4xl font-extrabold leading-tight">{lesson.title}</h1>
           {lesson.final && !finished && (

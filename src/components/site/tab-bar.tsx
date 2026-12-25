@@ -23,6 +23,8 @@ export function TabBar() {
     <>
       <nav
         aria-label="Điều hướng nhanh"
+        // the keyboard stops above it (globals.css); the games have ways of their own
+        data-over-page={pathname.startsWith("/tro-choi") ? undefined : "phone"}
         className="fixed inset-x-0 bottom-0 z-30 border-t-[2.5px] border-ink bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden"
       >
         <ul className="mx-auto grid max-w-md grid-cols-5">

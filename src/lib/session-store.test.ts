@@ -31,6 +31,12 @@ describe("a session left in the middle", () => {
     expect(loadSession(key, "2026-12-24")).toMatchObject({ index: 2, answer: { kind: "choice", index: 0 }, graded: { ok: true } });
   });
 
+  it("keeps no answer that was not checked: its tiles or its text are not on the screen when it opens again", () => {
+    const key = sessionKey(null, null);
+    saveSession(key, "2026-12-24", now({ answer: { kind: "tiles", words: ["she's"] } }));
+    expect(loadSession(key, "2026-12-24")).toMatchObject({ index: 1, answer: null, graded: null });
+  });
+
   it("is not worth keeping before its first answer", () => {
     const key = sessionKey(null, null);
     saveSession(key, "2026-12-24", now({ index: 0, outcomes: [], resolved: 0 }));

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LessonPart } from "@/content/types";
 import { freshWords } from "./new-words";
-import { clipsIn, grade, heardWhole, isScored, itemWords, retriesOf, returnsAtOnce, seeded, silent, summarize, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
+import { clipsIn, grade, heardWhole, isScored, itemWords, readsInstead, retriesOf, returnsAtOnce, seeded, silent, summarize, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
 import { buildPart } from "./practice-parts";
 import { END_SECONDS, secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import type { SessionContext } from "./practice-build";
@@ -165,6 +165,24 @@ describe("the learner's own words", () => {
 describe("every part", () => {
   const PARTS = ["talk", "hear", "read", "own"] as const;
 
+  it("asks nothing twice when one of its own questions is among the mistakes due", () => {
+    const own = pack.parts!;
+    const all = [...own.talk.replies.map((r) => r.exercise), own.hear.message.exercise, ...pack.exercises];
+    const twice: string[] = [];
+    let brought = 0;
+    for (const part of PARTS)
+      for (const exercise of all)
+        for (let seed = 0; seed < 8; seed++) {
+          const mistakes = [{ key: `c/${exercise.id}`, exercise, from: "Bài L" }];
+          const items = buildPart(pack, part, ctx(cards(1, OWN), { rng: seeded(seed), mistakes, seen: all.map((x) => x.id) }));
+          if (items.some((x) => x.kind === "exercise" && x.from !== undefined)) brought++;
+          if (asks(items).filter((id) => id === exercise.id).length > 1) twice.push(`${part} ${exercise.id}`);
+        }
+    expect([...new Set(twice)]).toEqual([]);
+    // the others do come back
+    expect(brought).toBeGreaterThan(100);
+  });
+
   it("asks the four words that waited longest, however many or few are due", () => {
     for (const part of PARTS)
       for (const due of [1, 2, 3, 4, 8, 13, 30])
@@ -214,6 +232,19 @@ describe("for who cannot listen now", () => {
     // the same one among the mistakes of a review
     const again = grade({ id: "e", kind: "exercise", exercise: reply("p1"), key: "k", from: "Bài 1", of: "reply" }, { kind: "choice", index: 1 });
     expect(again.say).toBe(reply("p1").options[reply("p1").answer]);
+  });
+
+  it("a session left and opened again still knows that its questions are read", () => {
+    const items = build("talk");
+    expect(readsInstead(items)).toBe(false);
+    // from its second question on
+    const at = items.findIndex((x) => x.kind === "scene");
+    const rest = items.slice(at).flatMap((x) => silent(x) ?? []);
+    expect(readsInstead([...items.slice(0, at), ...rest])).toBe(true);
+    // a question answered wrong comes back with its words: nobody asked for that
+    const back = retriesOf(items[at], { kind: "choice", index: 0 }, seeded(1));
+    expect(back[0]).toMatchObject({ read: true });
+    expect(readsInstead([...items, ...back])).toBe(false);
   });
 
   it("a recorded one done wrong comes back as what it was, and can be read again", () => {

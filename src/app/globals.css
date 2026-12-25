@@ -47,6 +47,19 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
+/* a bar lies over the bottom of the page (the tabs of a phone, a lesson's own buttons): what the keyboard moves to
+   stops above it. In a layer, so that an element's own scroll margin comes first. */
+@layer base {
+  html:has([data-over-page="all"]) :where(a, button, input, textarea, select, summary, [tabindex]) {
+    scroll-margin-bottom: 6rem;
+  }
+  @media (max-width: 47.99rem) {
+    html:has([data-over-page="phone"]) :where(a, button, input, textarea, select, summary, [tabindex]) {
+      scroll-margin-bottom: 6rem;
+    }
+  }
+}
+
 body {
   background: var(--color-sky);
   color: var(--color-ink);

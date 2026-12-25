@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Award, BookOpen, Trophy, Zap } from "lucide-react";
 import type { Course } from "@/content/types";
 import { resumeText, sessionOf } from "@/lib/home-text";
-import { courseStanding, isDone, lessonHref, lessonsOf, stepHref, studyStep } from "@/lib/learn-path";
+import { askedLessons } from "@/lib/course-utils";
+import { courseStanding, isDone, lessonHref, stepHref, studyStep } from "@/lib/learn-path";
 import { draftStep } from "@/lib/lesson-draft";
 import { partName } from "@/lib/part-text";
 import { certificateStatus, todayKey, type ProgressState } from "@/lib/progress-core";
@@ -20,7 +21,8 @@ export function CourseNext({ course, state }: { course: Course; state: ProgressS
   const text = stepText(step);
   const action = resumeText(sessionOf(step, state), todayKey()) ?? text.action;
   const draft = step.kind === "lesson" ? draftStep(course.slug, step.lesson.slug) : null;
-  const unfinished = lessonsOf(course).find((l) => !l.final && !isDone(state, course, l));
+  // of the lessons the certificate asks for: one added once the learner was past its place is not among them
+  const unfinished = askedLessons(course, state.before).find((l) => !l.final && !isDone(state, course, l));
   return (
     <div>
       {step.kind === "lesson" ? (

@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, Gamepad2, Layers, Star } from "lucide-react";
+import { homePictures } from "@/content/pictures";
 import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
 import { asksAnything } from "@/lib/due";
 import { calledBy, hasPartsNews, PARTS_NEWS, streakNote } from "@/lib/home-text";
+import { keepFiles } from "@/lib/keep-files";
 import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
@@ -136,6 +138,11 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
   // the old words the next session asks, fetched before it is opened
   const start = useRef(state);
   useEffect(() => void warmReview(files, start.current, todayKey()), [files]);
+  // and the pictures of this screen, today's and those of the lesson after it
+  useEffect(() => {
+    const study = nextStep(courses, start.current, todayKey())?.study;
+    if (study) keepFiles(homePictures(study.course, study.kind === "done" ? null : study.lesson.slug));
+  }, [courses]);
   // a quest done but not paid (met another way than a session, a review or study time) pays when it shows
   useEffect(() => progress.payQuests(), []);
   const next = nextStep(courses, state, today);

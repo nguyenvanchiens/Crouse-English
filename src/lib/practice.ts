@@ -4,6 +4,7 @@ import type { Stretch } from "./scene";
 import { checkChoice, checkCorrection, checkFillBlank, checkReorder, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
 import type { ClipFile } from "./sound";
 import { shuffled, type Rng } from "./test-draw";
+import { waysToSay } from "./ways-to-say";
 
 /*
  * "Luyện nhanh": a session of about five minutes, on one lesson or a review of everything learned, the daily habit
@@ -323,6 +324,9 @@ export function silent(item: Item): Item | null {
   return item.of === undefined ? null : item.read ? item : { ...item, read: true };
 }
 
+/** Whether what people say is read in this session, because its learner cannot listen; a question that comes back is read in any case. */
+export const readsInstead = (queue: readonly Item[]): boolean => queue.some((x) => "read" in x && x.read === true && !isRetry(x));
+
 /**
  * The voice an item is read in: British for what the pronunciation course taught, asked in any session, and for the
  * sentences of a `british` lesson. Each word on a board of pairs has its own.
@@ -345,15 +349,6 @@ function gradeExercise(x: Exercise, a: Answer): Graded {
   else if (x.kind === "reorder" && a.kind === "tiles") ok = checkReorder(x.words, a.words);
   const say = x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
   return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say };
-}
-
-/** Where something is asked to be done, "please" is as good at the other end: "Please close the door", "Close the door, please". */
-const REQUEST = /^(?:can|could|may|open|read|show|tell|give|call|close|come|help|sit|stand|take|turn|write)\b/i;
-function waysToSay(en: string): string[] {
-  const [, body, end] = /^please (.+?)([.!]?)$/i.exec(en) ?? [];
-  if (body) return [en, `${body} please${end}`];
-  const [, asked, mark] = /^(.+?),? please([.?!]?)$/i.exec(en) ?? [];
-  return asked && REQUEST.test(asked) ? [en, `please ${asked}${mark}`] : [en];
 }
 
 /** Checks an answer. */

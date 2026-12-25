@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "./content";
-import { calledBy, hasPartsNews, keptText, placeOf, resumeText, sessionOf, streakNote } from "./home-text";
+import { calledBy, hasPartsNews, keptText, numberOf, placeOf, resumeText, sessionOf, streakNote } from "./home-text";
 import { courseStanding, lessonsOf, studyStep, type StudyStep } from "./learn-path";
 import { MARKS_OF, PARTS } from "./part-marks";
 import { addDays, applyCompleteLesson, applyFinishSession, applyPutAside, emptyState, lessonKey, type ProgressState } from "./progress-core";
@@ -45,6 +45,12 @@ describe("where a lesson is", () => {
     expect(courseStanding(A1, s).total).toBeLessThan(study(A1).length);
     // one place less than for who comes to it now
     expect(placeOf(s, A1, after, false)).toMatch(new RegExp(` · Bài ${study(A1).indexOf(after)}/${courseStanding(A1, s).total}$`));
+    // no number is above the total, and the added lesson itself has none
+    const past = { ...emptyState(), before: study(A1).filter((l) => !l.late).map((l) => lessonKey(A1.slug, l.slug)) };
+    const { total } = courseStanding(A1, past);
+    expect(study(A1).filter((l) => !l.late).map((l) => numberOf(past, A1, l))).toEqual(Array.from({ length: total }, (_, i) => `Bài ${i + 1}/${total}`));
+    expect(numberOf(past, A1, study(A1)[late])).toBe("Bài mới thêm");
+    expect(numberOf(emptyState(), A1, study(A1)[late])).toBe(`Bài ${late + 1}/${study(A1).length}`);
   });
 });
 

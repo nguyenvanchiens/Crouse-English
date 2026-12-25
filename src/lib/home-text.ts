@@ -30,11 +30,16 @@ export function streakNote(state: ProgressState, today: string): { kept: boolean
   return { kept: false, text: "Học hôm nay để bắt đầu chuỗi ngày học." };
 }
 
-/** Where a lesson is: "A1 · Chương 2 · Bài 8/26", counted as the learner's progress is, or without the level where it is `named` already. */
-export function placeOf(state: ProgressState, course: Course, lesson: Lesson, withLevel = true): string {
+/** "Bài 8/26", counted as the learner's progress is: a lesson added once they were past its place has no number in it. */
+export function numberOf(state: ProgressState, course: Course, lesson: Lesson): string {
   const lessons = askedLessons(course, state.before).filter((l) => !l.final);
-  return `${withLevel ? `${levelName(course)} · ` : ""}Chương ${chapterNumber(course, lesson)} · Bài ${lessons.findIndex((l) => l.slug === lesson.slug) + 1}/${lessons.length}`;
+  const at = lessons.findIndex((l) => l.slug === lesson.slug);
+  return at < 0 ? "Bài mới thêm" : `Bài ${at + 1}/${lessons.length}`;
 }
+
+/** Where a lesson is: "A1 · Chương 2 · Bài 8/26", or without the level where it is `named` already. */
+export const placeOf = (state: ProgressState, course: Course, lesson: Lesson, withLevel = true): string =>
+  `${withLevel ? `${levelName(course)} · ` : ""}Chương ${chapterNumber(course, lesson)} · ${numberOf(state, course, lesson)}`;
 
 /** The session a step's button opens, by the name it is kept under (see session-store); null for a test, which is none. */
 export function sessionOf(step: StudyStep, state: ProgressState): string | null {

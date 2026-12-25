@@ -77,8 +77,9 @@ export default async function MockExamPage() {
       <section aria-labelledby="score">
         <h2 id="score" className={H2}>Tự chấm điểm</h2>
         <p className="mt-3 text-lg text-ink-soft">
-          Mở đáp án ở trang 30, đếm số câu đúng rồi chọn vào đây. Từ {MOCK_PASS}/100 điểm là đạt. Phần viết và nói không có đáp án sẵn: sai chính
-          tả nhỏ vẫn tính, miễn là người đọc, người nghe hiểu. Điểm bạn chọn không được lưu lại.
+          Mở đáp án ở trang 30, đếm số câu đúng rồi chọn vào đây. Từ {MOCK_PASS}/100 điểm là đạt. Mẫu đơn cũng có đáp án ở trang 30: ngày và số
+          phải đúng hẳn. Email và phần nói không có đáp án sẵn: sai chính tả nhỏ vẫn tính, miễn là người đọc, người nghe hiểu. Điểm bạn chọn
+          không được lưu lại.
         </p>
         <MockScore course={a1.slug} titles={titles} />
       </section>

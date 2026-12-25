@@ -87,8 +87,9 @@ function write(next: ProgressState) {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
-    // key === null means another tab called localStorage.clear()
-    if (e.key === STORAGE_KEY || e.key === null) {
+    // key === null means another tab called localStorage.clear(). The parts alone change when one is put aside: no event
+    // comes for the progress then, whose text is the same
+    if (e.key === STORAGE_KEY || e.key === PARTS_KEY || e.key === null) {
       cache = null;
       listener();
     }

@@ -71,7 +71,7 @@ export default lesson({
     fill("a1-n16-11", "___ you at the party last night? Yes, I was.", ["Were", "were"], "Câu hỏi với you dùng were, đảo lên đầu câu; câu trả lời Yes, I was cũng cho biết đây là quá khứ."),
     fill("a1-n16-12", "The weather ___ cold and rainy yesterday.", ["was"], "Yesterday là quá khứ; the weather là danh từ số ít không đếm được nên dùng was."),
     reorder("a1-n16-13", "Was the hotel near the beach?", "Câu hỏi quá khứ với to be: Was + chủ ngữ số ít + nơi chốn?"),
-    correct("a1-n16-14", "I was very tired yesterday night.", ["I was very tired last night."], "Người bản xứ nói last night, không nói yesterday night như cách dịch “tối hôm qua”."),
+    correct("a1-n16-14", "I was very tired yesterday night.", ["I was very tired last night.", "I was very tired yesterday evening."], "Người bản xứ nói last night, không nói yesterday night như cách dịch “tối hôm qua” (yesterday evening cũng đúng)."),
   ],
   freeSpeaking: free(
     "How was your weekend?",

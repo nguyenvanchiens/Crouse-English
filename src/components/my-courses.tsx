@@ -42,7 +42,7 @@ export function MyCourses({ courses }: { courses: Course[] }) {
           <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
           <span>
             <span className="block font-display text-2xl font-extrabold">{reviewText(review).title}</span>
-            <span className="block text-ink-soft">{reviewText(review).note ?? `Ôn ${SHORT} hôm nay để nhớ lâu những từ đã học.`}</span>
+            <span className="block text-ink-soft">{reviewText(review).note ?? `Một lượt ${SHORT}, gồm cả từ của các bài cũ`}</span>
           </span>
         </Link>
       )}

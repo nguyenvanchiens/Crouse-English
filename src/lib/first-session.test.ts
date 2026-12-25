@@ -73,6 +73,19 @@ describe("how many sessions came before", () => {
     expect(sessionsBefore({ ...s, lessons: { "a/b": { done: true, score: 90, completedAt: "" } } }, "a", "b")).toBe(1);
     expect(sessionsBefore({ ...s, practiced: { "a/other": { n: 2, best: 90, at: "", covered: false } } }, "a", "b")).toBe(0);
   });
+
+  it("of a lesson learned part by part, its words are new until they were asked, whatever part came first", () => {
+    const s = emptyState();
+    const practiced = { "a/b": { n: 1, best: 90, at: "", covered: false } };
+    const talked = { ...s, practiced, parts: { "a/b": ["talk", "heard:talk"] } };
+    expect(sessionsBefore(talked, "a", "b", "words")).toBe(0);
+    expect(sessionsBefore(talked, "a", "b", "read")).toBe(1);
+    expect(sessionsBefore({ ...talked, parts: { "a/b": ["talk", "words"] } }, "a", "b", "words")).toBe(1);
+    // practised before lessons had parts: that session asked its words
+    expect(sessionsBefore({ ...s, practiced }, "a", "b", "words")).toBe(1);
+    // its grammar was read in the full lesson
+    expect(sessionsBefore({ ...talked, lessons: { "a/b": { done: true, score: 90, completedAt: "" } } }, "a", "b", "words")).toBe(1);
+  });
 });
 
 describe("pictures for a beginner's words", async () => {

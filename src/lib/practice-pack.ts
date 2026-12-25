@@ -60,6 +60,9 @@ export function practiceParams(courses: Course[]): { course: string; lesson: str
   return courses.flatMap((c) => flattenLessons(c).filter((x) => hasPractice(c, x.lesson)).map((x) => ({ course: c.slug, lesson: x.lesson.slug })));
 }
 
+/** Not asked to be built from their meaning: it leaves out a word of the sentence, which only the line before gives. */
+export const NOT_ALONE: ReadonlySet<string> = new Set(["They're forty dollars.", "It's six pounds fifty.", "At twenty to nine.", "My mother is cooking dinner now."]);
+
 /** Most earlier words carried for review and wrong options. */
 const EARLIER_MAX = 60;
 
@@ -150,7 +153,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
         return vi ? [{ en: w.example, vi }] : [];
       }),
       ...exercises.flatMap((x) => (x.meaning ? [x.meaning] : [])),
-    ].filter((s) => buildable(s.en)),
+    ].filter((s) => buildable(s.en) && !NOT_ALONE.has(s.en)),
     (s) => s.en.toLowerCase(),
   );
 

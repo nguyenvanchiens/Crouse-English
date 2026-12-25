@@ -77,8 +77,11 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
     ...asks.map((q, i): Item => ({ id: k.id("scene"), kind: "scene", scene, ...q, ...(i > 0 && asks[i - 1].from === q.from ? { again: true } : {}), ...(scene.sound || tts ? {} : { read: true }) })),
     { id: k.id("lines"), kind: "lines", scene },
   ];
-  const drill = (pool: readonly Exercise[], n: number) => freshFirst(pool.filter((x) => canAsk(x, tts)), seen, rng).slice(0, n);
-  const again = ctx.mistakes?.find((m) => canAsk(m.exercise, tts, m.sound));
+  // a mistake due that this part asks in any case is not asked twice
+  const keyOf = (x: Exercise) => exerciseKey(pack.course, x.id);
+  const its = new Set((part === "talk" ? parts.talk.replies : part === "hear" ? [parts.hear.message] : []).map((x) => keyOf(x.exercise)));
+  const again = ctx.mistakes?.find((m) => !its.has(m.key) && canAsk(m.exercise, tts, m.sound));
+  const drill = (pool: readonly Exercise[], n: number) => freshFirst(pool.filter((x) => canAsk(x, tts) && keyOf(x) !== again?.key), seen, rng).slice(0, n);
   const mistake: Slot = { items: again ? [k.mistake(again)] : [], want: 4 };
 
   const of: { [P in typeof part]: (p: PackParts) => Slot[] } = {

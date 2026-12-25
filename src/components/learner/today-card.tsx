@@ -130,6 +130,8 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
   const { reviewFirst, study } = next;
   const today = todayKey();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  /** a picture that did not come: the card does without */
+  const [lost, setLost] = useState<string | null>(null);
   /** said once a part was put aside: the card is about another step then */
   const [kept, setKept] = useState<{ text: string } | null>(null);
   useEffect(() => {
@@ -175,15 +177,16 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
   if (!reviewFirst && study.kind === "lesson" && study.lesson.parts) {
     const { course, lesson, part = null } = study;
     const marks = partMarks(state, course, lesson, part);
-    const picture = scenePicture(lesson.slug);
+    const scene = scenePicture(lesson.slug);
+    const picture = scene === lost ? null : scene;
     return (
       <section aria-labelledby="today-title" className="clay overflow-hidden bg-sun">
-        <div className="grid min-h-[min(calc(100svh-13rem),29rem)] min-[22rem]:min-h-[min(calc(100svh-11.5rem),29rem)] grid-rows-[minmax(0,1fr)_auto_auto] sm:min-h-0 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-rows-none">
+        <div className={`grid grid-rows-[minmax(0,1fr)_auto_auto] sm:min-h-0 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-rows-none ${picture ? "min-h-[min(calc(100svh-13rem),29rem)] min-[22rem]:min-h-[min(calc(100svh-11.5rem),29rem)]" : ""}`}>
           {picture && (
             <div className="relative [container-type:size] sm:col-start-2 sm:row-start-1 sm:aspect-video sm:self-start short:hidden">
               <div className="absolute inset-0 overflow-hidden border-b-[2.5px] border-ink bg-sky-deep sm:rounded-bl-clay sm:border-l-[2.5px] [@container(max-height:3.5rem)]:hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={picture} alt="" width={800} height={450} decoding="async" className="size-full object-cover object-[50%_30%]" />
+                <img src={picture} alt="" width={800} height={450} decoding="async" onError={() => setLost(picture)} className="size-full object-cover object-[50%_30%]" />
               </div>
             </div>
           )}

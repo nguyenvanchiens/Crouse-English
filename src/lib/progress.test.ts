@@ -66,6 +66,22 @@ describe("progress store cross-tab sync", () => {
     unsubscribe();
   });
 
+  it("hears of a part put aside in another tab, where nothing else changed", async () => {
+    const { store, hear } = browser();
+    const mod = await import("./progress");
+    const { PARTS_KEY } = await import("./progress-core");
+    const unsubscribe = mod.__test.subscribe(() => {});
+    mod.progress.leaveMarks("a", "l1", ["heard:talk"]);
+    // the other tab: the progress itself stays the same text, for which a browser tells no one
+    const kept = JSON.parse(store.get(PARTS_KEY)!);
+    store.set(PARTS_KEY, JSON.stringify({ ...kept, marks: { ...kept.marks, "a/l2": ["later:own"] } }));
+    hear(PARTS_KEY);
+    expect(mod.__test.read().parts).toEqual({ "a/l1": ["heard:talk"], "a/l2": ["later:own"] });
+    mod.progress.leaveMarks("a", "l1", ["hear"]);
+    expect(JSON.parse(store.get(PARTS_KEY)!).marks).toEqual({ "a/l1": ["heard:talk", "hear"], "a/l2": ["later:own"] });
+    unsubscribe();
+  });
+
   it("saves the marks a full lesson leaves, and writes nothing when they were there", async () => {
     const { store, writes } = browser();
     const mod = await import("./progress");

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, Flame, Keyboard, Lightbulb, Volume2, VolumeX, X, XCircle } from "lucide-react";
+import { Bell, BellOff, CheckCircle2, Flame, Keyboard, Lightbulb, X, XCircle } from "lucide-react";
 import type { Course, LessonPart } from "@/content/types";
 import { play, setMuted, useSoundOn } from "@/lib/farm-sfx";
 import {
@@ -14,6 +14,7 @@ import {
   isScored,
   itemVoice,
   questionId,
+  readsInstead,
   retriesOf,
   returnsAtOnce,
   sessionXp,
@@ -43,7 +44,7 @@ import { setDefaultAccent, useSpeechSupport } from "@/lib/speech";
 import { useStudyTimer } from "@/lib/use-study-timer";
 import { hasVietnameseMarks } from "@/lib/vietnamese-keys";
 import { FootButtons, FootProvider } from "./foot";
-import { sayItem } from "./item-sound";
+import { forgetSound, sayItem } from "./item-sound";
 import type { Desk } from "./item-ui";
 import { NothingToReview } from "./nothing-to-review";
 import { ItemView, TipCard } from "./practice-items";
@@ -80,6 +81,11 @@ function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } 
   if (inLesson && "old" in item && item.old) return { text: "Từ đã học", tone: "border-ink/25 bg-card" };
   return null;
 }
+
+/** A second tap this soon after "Kiểm tra" is not meant for the button that has just come in its place. */
+const TWICE_MS = 450;
+/** How long a word about the bell stays. */
+const NOTE_MS = 3000;
 
 const PRAISE = ["Chính xác!", "Tuyệt vời!", "Giỏi lắm!", "Chuẩn rồi!", "Quá đỉnh!"];
 
@@ -170,7 +176,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     if (left) return left.queue;
     const old = { srs: initial.srs, today: day, tts, rng: Math.random, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(initial) };
     if (!pack) return buildReview({ ...old, piece: pieceToHear(initial, data.pieces, getSeen(HEARD_AGAIN)) });
-    const ctx = { ...old, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson) };
+    const ctx = { ...old, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson, part) };
     return part && part !== "words" ? buildPart(pack, part, ctx) : buildSession(pack, { ...ctx, words: part === "words" });
   });
   const [queue, setQueue] = useState<Item[]>(plan);
@@ -181,7 +187,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const [resolved, setResolved] = useState(left?.resolved ?? 0);
   const [combo, setCombo] = useState(left?.combo ?? 0);
   /** can't listen right now: what people say is read */
-  const [reading, setReading] = useState(false);
+  const [reading, setReading] = useState(() => (left ? readsInstead(left.queue) : false));
   /** the answer was typed on a keyboard that puts Vietnamese marks on it */
   const [marksTyped, setMarksTyped] = useState(false);
   const ownKey = pack ? lessonKey(pack.course, pack.lesson) : null;
@@ -192,7 +198,10 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const [noteSlot, setNoteSlot] = useState<HTMLElement | null>(null);
   const [praise, setPraise] = useState(PRAISE[0]);
   const [done, setDone] = useState<DoneInfo | null>(null);
+  /** the bell was just switched: what it does is said for a moment */
+  const [bellNote, setBellNote] = useState(false);
   const startedAt = useRef(0);
+  const gradedAt = useRef(0);
   const sayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const itemRef = useRef<HTMLDivElement>(null);
@@ -213,15 +222,22 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     sayItem(first, { tts, british });
     return () => {
       clearTimeout(sayTimer.current);
+      forgetSound();
       stopSound();
     };
   }, [plan, left, tts, british]);
+  useEffect(() => {
+    if (!bellNote) return;
+    const over = setTimeout(() => setBellNote(false), NOTE_MS);
+    return () => clearTimeout(over);
+  }, [bellNote, soundOn]);
   // where it stands, for who has to stop here and comes back today
   useEffect(() => {
     if (done || plan.length === 0) return;
     const seconds = Math.max(0, Math.round((Date.now() - startedAt.current) / 1000));
-    saveSession(storeKey, day, { queue, index, answer, graded, outcomes, resolved, combo, seconds, marks: [...marks.current], heard: [...heard.current] });
-  }, [done, plan, storeKey, day, queue, index, answer, graded, outcomes, resolved, combo]);
+    // kept to the end of the day it is left on, also when it was begun before midnight
+    saveSession(storeKey, todayKey(), { queue, index, answer, graded, outcomes, resolved, combo, seconds, marks: [...marks.current], heard: [...heard.current] });
+  }, [done, plan, storeKey, queue, index, answer, graded, outcomes, resolved, combo]);
   // the speaker buttons on the question read it in its own voice
   useEffect(() => {
     if (item) setDefaultAccent(itemVoice(item, british));
@@ -321,6 +337,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     if (!g.ok && a.kind === "text" && hasVietnameseMarks(a.value)) return setMarksTyped(true);
     // pairs are matched to the end either way: a happy finish, counted right only without a mistake
     const happy = g.ok || item.kind === "pairs";
+    gradedAt.current = Date.now();
     setGraded(g);
     setOutcomes((o) => [...o, { item, ok: g.ok, retry: isRetry(item), missed: a.kind === "pairs" ? a.missed : undefined }]);
     const again = g.ok || isRetry(item) ? [] : retriesOf(item, a, Math.random);
@@ -347,7 +364,11 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   function onPrimary() {
     if (!item) return;
     if (!isScored(item)) return next();
-    if (graded) return advance(queue, outcomes);
+    if (graded) {
+      // tapped twice: the answer is read first
+      if (Date.now() - gradedAt.current >= TWICE_MS) advance(queue, outcomes);
+      return;
+    }
     check();
   }
 
@@ -370,6 +391,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   function setAside() {
     if (!item) return;
     if (hearing(item)) setReading(true);
+    forgetSound();
     const quiet = (x: Item) => (hearing(item) ? silent(x) : x.kind === "speak" ? null : x);
     const later = queue.slice(index + 1).flatMap((x) => quiet(x) ?? []);
     const seen = quiet(item);
@@ -456,14 +478,25 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
         </span>
         <button
           type="button"
-          onClick={() => setMuted(soundOn)}
+          onClick={() => {
+            setMuted(soundOn);
+            setBellNote(true);
+          }}
           aria-pressed={!soundOn}
-          aria-label={soundOn ? "Tắt tiếng hiệu ứng" : "Bật tiếng hiệu ứng"}
+          aria-label={soundOn ? "Tắt chuông đúng, sai" : "Bật chuông đúng, sai"}
           className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-card hover:text-ink"
         >
-          {soundOn ? <Volume2 className="size-6" aria-hidden /> : <VolumeX className="size-6" aria-hidden />}
+          {soundOn ? <Bell className="size-6" aria-hidden /> : <BellOff className="size-6" aria-hidden />}
         </button>
       </header>
+      {/* over the question, so that nothing moves under a thumb */}
+      <div role="status" className="relative z-10 mx-auto h-0 w-full max-w-4xl px-4 sm:px-6">
+        {bellNote && (
+          <p className="practice-sheet absolute right-4 top-1 rounded-2xl border-2 border-ink bg-card px-4 py-2 text-sm font-semibold sm:right-6">
+            {soundOn ? "Đã bật chuông đúng, sai." : "Đã tắt chuông đúng, sai. Lời đọc vẫn có."}
+          </p>
+        )}
+      </div>
 
       <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className="practice-in focus-quiet mx-auto w-full max-w-4xl px-4 pb-8 pt-4 sm:px-6 sm:pt-10 short:pb-4 short:pt-2">

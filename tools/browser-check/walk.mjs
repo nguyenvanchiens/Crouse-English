@@ -108,7 +108,7 @@ try {
       if (item.exercise.answers) await site.main.locator("input").fill(right ? item.exercise.answers[0] : "zzz");
       else await site.main.locator("ul button").nth(right ? item.exercise.answer : (item.exercise.answer + 1) % 3).click();
       await press("Kiểm tra");
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(500);
       await shot("reading-graded");
       await onward().click();
     } else if (item.kind === "ask") {
@@ -139,7 +139,8 @@ try {
       if (await ready.count()) await ready.click();
     } else {
       await site.answer(item, right);
-      await page.waitForTimeout(350);
+      // on after an answer only once it can be read (practice-session.tsx, TWICE_MS)
+      await page.waitForTimeout(500);
       if (item.of) await shot(`${item.of}-graded`);
       if (await page.locator("footer [role=status]").innerText().catch(() => "")) await onward().click();
     }

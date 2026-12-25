@@ -131,7 +131,8 @@ export function Options({
     return value === i ? "wrong" : "dim";
   };
   return (
-    <ul className={`grid gap-3 short:gap-2 ${grid ? "sm:grid-cols-2 short:grid-cols-2" : "short:grid-cols-2"}`}>
+    // short answers stand two by two on a low phone, where the last of four would lie under the footer
+    <ul className={`grid gap-3 short:gap-2 ${grid ? "sm:grid-cols-2 [@media(max-height:640px)]:grid-cols-2" : "short:grid-cols-2"}`}>
       {options.map((o, i) => {
         const st = stateOf(i);
         return (

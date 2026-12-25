@@ -9,13 +9,10 @@ import { hush } from "@/lib/lesson-sound";
 import { correctAnswerText, percentScore } from "@/lib/scoring";
 import { CorrectSentence } from "@/components/exercises/correct-sentence";
 import { FillBlank } from "@/components/exercises/fill-blank";
-import { ListenChoose } from "@/components/exercises/listen-choose";
+import { ListenChoose, type Hear } from "@/components/exercises/listen-choose";
 import { MultipleChoice } from "@/components/exercises/multiple-choice";
 import { Reorder } from "@/components/exercises/reorder";
 import { SentenceMeaning } from "@/components/ui/sentence-meaning";
-
-/** Plays what a question is about, slower when asked to; null when it cannot be heard. */
-export type Hear = ((slow: boolean) => void) | null;
 
 function ExerciseItem({ item, locked, onAnswer, hear }: { item: Exercise; locked: boolean; onAnswer: (ok: boolean) => void; hear?: Hear }) {
   switch (item.kind) {
@@ -68,6 +65,8 @@ export function StepExercise({
   const nextRef = useRef<HTMLButtonElement>(null);
   const itemRef = useRef<HTMLDivElement>(null);
   const scoreRef = useRef<HTMLDivElement>(null);
+  /** a page opened again keeps to its top: the focus moves only on from what was done here */
+  const acted = useRef(false);
   const total = items.length;
   const item = items[i];
   const last = i === total - 1;
@@ -76,16 +75,17 @@ export function StepExercise({
 
   // Keep keyboard focus on the next action as the checked/next buttons unmount.
   useEffect(() => {
-    if (result !== null) nextRef.current?.focus();
+    if (acted.current && result !== null) nextRef.current?.focus();
   }, [result]);
   useEffect(() => {
-    if (i > 0) itemRef.current?.focus();
+    if (acted.current && i > 0) itemRef.current?.focus();
   }, [i]);
   useEffect(() => {
-    if (score !== null) scoreRef.current?.focus();
+    if (acted.current && score !== null) scoreRef.current?.focus();
   }, [score]);
 
   function onAnswer(ok: boolean) {
+    acted.current = true;
     hush();
     // the same chime and buzz as the quick practice (off with the sound switch there)
     play(ok ? "right" : "wrong");
@@ -98,6 +98,7 @@ export function StepExercise({
   }
 
   function nextItem() {
+    acted.current = true;
     if (last) {
       const s = percentScore(correct, total) ?? 0;
       if (!test) {
@@ -141,7 +142,7 @@ export function StepExercise({
     <div className={frame}>
       <p className="mb-4 text-sm font-semibold text-ink-soft">Câu {i + 1}/{total}</p>
       <div ref={itemRef} tabIndex={-1} aria-label={`Câu ${i + 1}`}>
-        {replay && item.kind !== "listen-choose" && (
+        {typeof replay === "function" && item.kind !== "listen-choose" && (
           <button type="button" onClick={() => replay(false)} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-sky px-4 font-semibold hover:bg-sun-soft">
             <Volume2 className="size-5" aria-hidden />
             Nghe lại đoạn này

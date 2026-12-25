@@ -70,7 +70,7 @@ export default lesson({
     fill("a1-n17-11", "Mr and Mrs Tran have a son. ___ son is a driver.", ["Their", "their"], "Mr and Mrs Tran là hai người (they) nên “con trai của họ” là their son."),
     fill("a1-n17-12", "This is my brother. I love ___ very much.", ["him"], "Người đứng sau động từ love phải ở dạng tân ngữ: he đổi thành him."),
     reorder("a1-n17-13", "Are these your father's books?", "Câu hỏi với these: Are + these + vật? Your father's books là sách của bố bạn; 's đứng sau father."),
-    correct("a1-n17-14", "She is my sister. His name is Mai.", ["She is my sister. Her name is Mai.", "She's my sister. Her name is Mai."], "Người được nói đến là nữ (she) nên tên của cô ấy là her name, không phải his name."),
+    correct("a1-n17-14", "She is my sister. His name is Mai.", ["She is my sister. Her name is Mai.", "She's my sister. Her name is Mai.", "She is my sister. Her name's Mai.", "She's my sister. Her name's Mai."], "Người được nói đến là nữ (she) nên tên của cô ấy là her name, không phải his name."),
   ],
   speaking: [
     say("This is my mother.", "Đây là mẹ tôi."),

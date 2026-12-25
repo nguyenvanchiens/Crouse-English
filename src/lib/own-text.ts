@@ -98,11 +98,14 @@ function asSaid(word: string): string[] {
   return bare.length > 2 || (bare.length > 1 && bare.startsWith("0")) ? [...bare].flatMap((d) => number(Number(d))) : number(Number(bare));
 }
 
+/** An English ear writes "Ngọc" as "Ngoc". */
+const withoutMarks = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+
 /** A sentence of the learner's, read aloud: its words as they were written, and which of them were heard. */
 export function readAloud(sentence: string, heard: string): { word: string; matched: boolean }[] {
   const written = sentence.split(/[\s-]+/).filter((w) => normalize(w) !== "");
-  const said = written.map(asSaid);
-  const found = matchSpeech(said.flat().join(" "), heard).words;
+  const said = written.map((w) => asSaid(withoutMarks(w)));
+  const found = matchSpeech(said.flat().join(" "), withoutMarks(heard)).words;
   let at = 0;
   return written.map((word, i) => ({ word, matched: found.slice(at, (at += said[i].length)).every((w) => w.matched) }));
 }

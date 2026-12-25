@@ -36,6 +36,9 @@ export function kit(page, { base, learners }) {
     page.evaluate(() => {
       const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const found = wide > 0 ? [`the page is ${wide}px too wide`] : [];
+      // a session's own <main> scrolls up and down, never sideways
+      const inside = document.querySelector("main").scrollWidth - document.querySelector("main").clientWidth;
+      if (inside > 0) found.push(`what is in <main> is ${inside}px too wide`);
       const box = document.createRange();
       const texts = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
       for (let t = texts.nextNode(); t; t = texts.nextNode()) {
@@ -46,7 +49,8 @@ export function kit(page, { base, learners }) {
           const x = getComputedStyle(p).overflowX;
           if (x === "visible") continue;
           const r = p.getBoundingClientRect();
-          skip = x === "auto" || x === "scroll" || r.width <= 1;
+          const slides = (x === "auto" || x === "scroll") && p.tagName !== "MAIN" && p.scrollWidth > p.clientWidth;
+          skip = slides || r.width <= 1;
           [left, right] = [Math.max(left, r.left), Math.min(right, r.right)];
         }
         box.selectNodeContents(t);
@@ -137,7 +141,11 @@ export function kit(page, { base, learners }) {
       kinds.push(item.kind);
       if (await before(item, n)) continue;
       await answer(item, isRight(item, n));
-      if (await page.locator("footer [role=status]").innerText().catch(() => "")) await onward().click();
+      if (await page.locator("footer [role=status]").innerText().catch(() => "")) {
+        // a tap this soon after the answer is taken for the second of a double tap
+        await page.waitForTimeout(480);
+        await onward().click();
+      }
     }
     throw new Error("the session does not end");
   };

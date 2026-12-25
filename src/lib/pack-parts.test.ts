@@ -66,6 +66,24 @@ describe("what a lesson's short sessions are made of", () => {
     expect(tapped.has("look")).toBe(false);
   });
 
+  it("says what every word of its texts means, but for names and the smallest words of the grammar", () => {
+    const small = new Set(
+      "i i'm you you're he he's she she's it it's its we we're they they're my your his her our their me him us them this that these those is isn't are aren't am was were be do does don't doesn't did a an the and but or so of to in on at for from with by not no yes there have has had can can't".split(" "),
+    );
+    const silent = A1.modules
+      .flatMap((m) => m.lessons)
+      .filter((l) => l.parts)
+      .flatMap((l) =>
+        packParts(A1, l)!
+          .read.glossed.flat()
+          .filter((x) => !x.vi)
+          .flatMap((x) => x.t.replace(/\S+@\S+/g, "").match(/\p{L}+(?:['’-]\p{L}+)*/gu) ?? [])
+          .filter((w) => !/^\p{Lu}/u.test(w) && !small.has(w.replace("’", "'")))
+          .map((w) => `${l.slug}: ${w}`),
+      );
+    expect(silent).toEqual([]);
+  });
+
   it("lets the words of the reading text be tapped, its glossary among them", () => {
     const reading = lesson.steps.find((s) => s.type === "reading")!;
     expect(p.read.glossed.map((g) => g.map((x) => x.t).join(""))).toEqual(reading.paragraphs);

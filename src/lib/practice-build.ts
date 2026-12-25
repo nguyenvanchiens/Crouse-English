@@ -1,11 +1,11 @@
 import { REPLY } from "@/content/builders";
-import type { Exercise } from "@/content/types";
+import type { Exercise, LessonPart } from "@/content/types";
 import { apartFrom, comingWords, dueWords, reviewPlan, TAUGHT_AT_ONCE } from "./due";
 import type { Piece } from "./listen-again";
 import { freshWords } from "./new-words";
 import { buildable, choice, distractors, isScored, sentenceTiles, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
 import { secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
-import { cardOf, exerciseKey, lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
+import { cardOf, exerciseKey, lessonKey, marksOf, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { normalize } from "./scoring";
 import { freshFirst, shuffled, type Rng } from "./test-draw";
 import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-book";
@@ -61,10 +61,14 @@ export interface SessionContext extends BuildContext {
   words?: boolean;
 }
 
-/** How often a lesson was practised before; done in full, its grammar has been read too. */
-export const sessionsBefore = (state: ProgressState, course: string, lesson: string): number => {
+/**
+ * How often a lesson was practised before; done in full, its grammar has been read too. Its words, where it is learned
+ * part by part, are asked a first time however many of the other parts came before: its grammar card is among them.
+ */
+export const sessionsBefore = (state: ProgressState, course: string, lesson: string, part: LessonPart | null = null): number => {
   const key = lessonKey(course, lesson);
-  return Math.max(state.practiced[key]?.n ?? 0, state.lessons[key]?.done ? 1 : 0);
+  const full = state.lessons[key]?.done ? 1 : 0;
+  return part === "words" && !marksOf(state, key).includes("words") ? full : Math.max(state.practiced[key]?.n ?? 0, full);
 };
 
 /** A word to ask: its card's box, and whether it was learned before this session. */

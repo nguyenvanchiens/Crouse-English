@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import icons from "./icons.json";
 import { PARTS } from "@/lib/part-marks";
-import { lessonIcon, partIcon, scenePicture } from "./index";
+import { homePictures, lessonIcon, partIcon, scenePicture } from "./index";
 import scenes from "./scenes.json";
 
 const FOLDER = "public/du-lieu/tranh/";
@@ -41,6 +41,18 @@ describe("the pictures of the lessons", () => {
       seen.set(`${src} ${at}`, [...(seen.get(`${src} ${at}`) ?? []), l.slug]);
     }
     for (const slugs of seen.values()) if (slugs.length > 1) expect(slugs.every((s) => s.startsWith("on-tap-chuong")) || slugs.every((s) => s === "kiem-tra-cuoi-khoa"), slugs.join(" ")).toBe(true);
+  });
+
+  it("names the pictures the home page shows on the day of a lesson and on the next", () => {
+    const a1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
+    const [first, second] = a1.modules[0].lessons;
+    const shown = homePictures(a1, first.slug);
+    expect(shown).toEqual([lessonIcon(a1.slug, first.slug)!.src, lessonIcon(a1.slug, "kiem-tra-cuoi-khoa")!.src, scenePicture(first.slug), scenePicture(second.slug)]);
+    // a level without scenes has its icons only
+    const b2 = COURSES.find((c) => c.slug === "tieng-anh-b2")!;
+    expect(homePictures(b2, b2.modules[0].lessons[0].slug)).toHaveLength(2);
+    // a course with nothing left to do
+    expect(homePictures(a1, null)).toHaveLength(2);
   });
 
   it("every part of a lesson has one of its own", () => {

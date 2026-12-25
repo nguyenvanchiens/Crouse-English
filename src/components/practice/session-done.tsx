@@ -12,7 +12,7 @@ import { PART_POSE, resultPose } from "@/lib/mascot";
 import { comingText, grewLine, onlyRead, partEnd, partMarks } from "@/lib/part-text";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
-import { displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
+import { cardOf, displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { tomorrowOf } from "@/lib/tomorrow";
@@ -94,7 +94,8 @@ function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   if (behind(info.before)) return null;
   if (behind(info.after)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold text-card">Đã qua bài này!</p>;
   const keys = pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w));
-  const met = keys.filter((k) => info.after.srs[k] !== undefined).length;
+  // a word met in another course under its own card counts, as it does for passing the lesson
+  const met = keys.filter((k) => cardOf(info.after.srs, k) !== undefined).length;
   return <p className="mt-2 font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
 }
 
@@ -107,7 +108,7 @@ function PartLines({ of: { course, lesson }, part, info, onAgain }: { of: { cour
       {grew && <p className="mt-2.5 font-semibold">{grew}</p>}
       {onlyRead(info.after, course, lesson, part) && (
         <div className="mt-2.5">
-          <p>Bạn mới đọc lời. Khi có tai nghe, nghe lại đoạn này nhé.</p>
+          <p>Bạn chưa nghe hết đoạn này. Khi có tai nghe, nghe lại trọn đoạn nhé.</p>
           <button type="button" onClick={onAgain} className={`inline-flex items-center gap-2 ${LINK}`}>
             <Headphones className="size-5" aria-hidden />
             Nghe lại phần này

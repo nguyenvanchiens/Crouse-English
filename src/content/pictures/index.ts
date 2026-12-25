@@ -1,3 +1,4 @@
+import type { Course } from "../types";
 import icons from "./icons.json";
 import scenes from "./scenes.json";
 
@@ -38,6 +39,15 @@ export function lessonIcon(course: string, lesson: string): LessonIcon | null {
   if (lesson.startsWith("on-tap-chuong-")) return iconOn("chung", "review");
   if (lesson === "kiem-tra-cuoi-khoa") return iconOn("chung", "final");
   return iconOn(course, lesson);
+}
+
+/** Every picture of the home page on the day of a lesson and on the next: its course's icons, the shared ones, the two scenes. */
+export function homePictures(course: Course, lesson: string | null): string[] {
+  const lessons = course.modules.flatMap((m) => m.lessons.map((l) => l.slug));
+  const sheets = [course.slug, "chung"].map((page) => (icons as Record<string, IconSheet>)[page]?.src);
+  const at = lesson === null ? -1 : lessons.indexOf(lesson);
+  const scenesOf = at < 0 ? [] : lessons.slice(at, at + 2).map(scenePicture);
+  return [...sheets, ...scenesOf].filter((src) => typeof src === "string");
 }
 
 /** The icon of a part of a lesson (lib/part-marks). */

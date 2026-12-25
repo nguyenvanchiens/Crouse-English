@@ -61,14 +61,14 @@ export default async function StartHerePage() {
     {
       title: "Học khóa đúng cấp, lần lượt từng bài",
       time: a1 ? `mỗi cấp khoảng ${formatHours(contentHours(a1))}–12 giờ bài học` : "",
-      body: "Mỗi bài có hai cách học: Luyện nhanh 3–5 phút (từ mới, nghe, ghép câu, đọc to) và bài đầy đủ khoảng 30 phút gồm 7 bước (xem bên dưới). Gặp hết từ của bài trong các lượt luyện nhanh và có một lượt đúng từ 60% là qua bài, thường 2 đến 4 lượt. Mỗi tuần 2–3 bài là nhịp vừa sức cho người đi làm.",
+      body: "Mỗi bài có hai cách học: Luyện nhanh 5 phút một lượt và bài đầy đủ khoảng 30 phút, chia nhiều bước (xem bên dưới). Ở A1 mỗi bài có 5 phần ngắn: từ mới, hội thoại, nghe người thật, bài đọc, nói và viết. Ở các cấp sau, gặp hết từ của bài và có một lượt đúng từ 60% là qua bài, thường 2 đến 4 lượt. Mỗi tuần 2–3 bài là nhịp vừa sức cho người đi làm.",
       href: "/khoa-hoc",
       link: "Xem các khóa học",
     },
     {
       title: "Ôn tập cuối mỗi chương",
       time: "15 phút",
-      body: "Sau 4–5 bài có một bài ôn tập tổng hợp. Làm để biết phần nào còn yếu trước khi sang chương mới.",
+      body: "Cuối mỗi chương (4–6 bài) có một bài ôn tập tổng hợp. Làm để biết phần nào còn yếu trước khi sang chương mới.",
     },
     {
       title: "Kiểm tra cuối khóa và nhận chứng chỉ",

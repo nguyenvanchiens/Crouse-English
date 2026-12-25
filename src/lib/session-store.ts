@@ -31,8 +31,9 @@ export const sessionKey = (lesson: { course: string; lesson: string } | null, pa
 
 export function saveSession(key: string, day: string, now: SessionNow) {
   if (now.outcomes.length === 0) return;
-  // a question already checked is over: the next one is waiting, unless it was the last
-  const kept = now.graded && now.index + 1 < now.queue.length ? { ...now, index: now.index + 1, answer: null, graded: null } : now;
+  // a question already checked is over: the next one is waiting, unless it was the last. One not checked yet is asked
+  // afresh: its tiles or its text are not on the screen when it opens again
+  const kept = !now.graded ? { ...now, answer: null } : now.index + 1 < now.queue.length ? { ...now, index: now.index + 1, answer: null, graded: null } : now;
   try {
     window.localStorage.setItem(KEY, JSON.stringify({ v: VERSION, key, day, now: kept }));
   } catch {

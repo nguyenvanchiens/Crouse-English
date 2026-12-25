@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Eye, EyeOff, Play, Square } from "lucide-react";
 import { SceneLines } from "@/components/listening/scene-lines";
 import { SceneStage, SlowButton } from "@/components/listening/scene-stage";
-import { canHear } from "@/components/listening/use-scene-player";
+import { canHear, onItsWay } from "@/components/listening/use-scene-player";
 import { playCut } from "@/components/practice/item-sound";
 import type { DialogueStep, Exercise } from "@/content/types";
 import type { ExerciseProgress, TalkDraft } from "@/lib/lesson-draft";
@@ -14,7 +14,8 @@ import { heardWhole, type Said } from "@/lib/practice";
 import { loadClip, speak } from "@/lib/sound";
 import { useSpeechSupport } from "@/lib/speech";
 import { RolePlay } from "./role-play";
-import { StepExercise, type ExerciseResult, type Hear } from "./step-exercise";
+import type { Hear } from "@/components/exercises/listen-choose";
+import { StepExercise, type ExerciseResult } from "./step-exercise";
 import { usePageScene } from "./use-page-scene";
 
 /*
@@ -76,7 +77,7 @@ function ByEar({
 
   const replay = (item: Exercise): Hear => {
     const [from, to] = about[item.id] ?? [0, scene.lines.length];
-    if (!ready) return null;
+    if (!ready) return onItsWay(player) ? "coming" : null;
     return (slow) => {
       setFollow(false);
       player.setSlow(slow);
