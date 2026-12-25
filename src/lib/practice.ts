@@ -359,6 +359,9 @@ function gradeExercise(x: Exercise, a: Answer): Graded {
   return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say: sentenceOf(x) };
 }
 
+/** Why a word was heard or spelled wrong: how it is said. */
+const byTip = ({ tip }: PackWord): Pick<Graded, "explain"> => (tip ? { explain: `Mẹo: ${tip}` } : {});
+
 /** Checks an answer. */
 export function grade(item: Item, a: Answer): Graded {
   switch (item.kind) {
@@ -371,7 +374,8 @@ export function grade(item: Item, a: Answer): Graded {
       const ok = a.kind === "choice" && checkChoice(item.answer, a.index);
       const w = item.word;
       const byMeaning = item.kind === "meaning" || item.kind === "hear";
-      return { ok, answer: byMeaning ? w.vi : w.w, meaning: byMeaning ? undefined : w.vi, say: w.w };
+      const byEar = item.kind === "listen" || item.kind === "hear";
+      return { ok, answer: byMeaning ? w.vi : w.w, meaning: byMeaning ? undefined : w.vi, say: w.w, ...(byEar ? byTip(w) : {}) };
     }
     case "pairs":
       return {
@@ -381,7 +385,7 @@ export function grade(item: Item, a: Answer): Graded {
       };
     case "spell": {
       const ok = a.kind === "text" && checkFillBlank([item.word.w], a.value);
-      return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w };
+      return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w, ...byTip(item.word) };
     }
     case "build": {
       const ok = a.kind === "tiles" && checkCorrection([...waysToSay(item.sentence.en), ...(item.sentence.also ?? [])], a.words.join(" "));

@@ -20,6 +20,7 @@ import {
   type Answer,
   type Item,
   type Outcome,
+  type PackWord,
   type PracticePack,
 } from "./practice";
 import { NEW_PER_SESSION } from "./due";
@@ -251,6 +252,22 @@ describe("checking answers", () => {
     expect(grade(s, { kind: "text", value: "xyz" }).ok).toBe(false);
   });
 
+  it("a word heard or spelled wrong is explained by its tip on how to say it; one without a tip, or asked by its meaning, is not", () => {
+    const tip = "Nhớ giữ âm /t/ ở cuối, đừng nuốt mất.";
+    const explained = (kind: "listen" | "hear" | "spell" | "meaning" | "recall", word: PackWord) => {
+      const item: Item = kind === "spell" ? { id: "x", kind, word, key: key(word.w) } : { id: "x", kind, word, key: key(word.w), options: ["a", "b"], answer: 0 };
+      const wrong: Answer = kind === "spell" ? { kind: "text", value: "studen" } : { kind: "choice", index: 1 };
+      expect(grade(item, wrong).ok).toBe(false);
+      return grade(item, wrong).explain;
+    };
+    const student = { ...PACK.words[2], tip };
+    for (const kind of ["listen", "hear", "spell"] as const) {
+      expect(explained(kind, student), kind).toBe(`Mẹo: ${tip}`);
+      expect(explained(kind, PACK.words[2]), kind).toBeUndefined();
+    }
+    for (const kind of ["meaning", "recall"] as const) expect(explained(kind, student), kind).toBeUndefined();
+  });
+
   it("a spoken sentence passes with most of its words heard", () => {
     const sp = pick("speak");
     expect(grade(sp, { kind: "speech", heard: "nice to meet you" }).ok).toBe(true);
@@ -422,6 +439,16 @@ describe("the real lessons' packs", async () => {
     expect(pack(line).sentences.map((s) => s.en)).not.toContain(line);
     // or its meaning says it here in other words than in the lesson
     expect(pack("They're forty dollars.").sentences).toContainEqual({ en: "They're forty dollars.", vi: "Chúng giá bốn mươi đô la." });
+  });
+
+  it("a lesson's own words bring their tips on how to say them, those of earlier lessons do not", () => {
+    const a1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
+    const [one, two] = ["chao-hoi-va-gioi-thieu", "gia-dinh-va-do-vat"].map((slug) => buildPack(a1, slug)!);
+    expect(one.words.find((w) => w.w === "student")!.tip).toBe("Nhớ giữ âm /t/ ở cuối, đừng nuốt mất.");
+    // a word without a tip has no empty one
+    expect(one.words.find((w) => w.w === "name")).not.toHaveProperty("tip");
+    expect(two.earlier.find((w) => w.w === "student")).toBeDefined();
+    expect(two.earlier.filter((w) => w.tip)).toEqual([]);
   });
 
   it("the table of built sentences names those of the packs, each with other orders of the same words", () => {
