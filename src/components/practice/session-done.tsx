@@ -6,7 +6,8 @@ import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Tr
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
-import { cardNote, chainText, doneSteps, hourText, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
+import { wonBadges, type Badge } from "@/lib/badges";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
@@ -17,11 +18,13 @@ import { cardOf, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, typ
 import { questsFor } from "@/lib/quests";
 import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
+import { addSeen, getSeen } from "@/lib/seen";
 import { tomorrowOf } from "@/lib/tomorrow";
 import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
 import { GoalStep, RemindStep } from "./done-ask";
+import { BadgeStep } from "./done-badges";
 import { OwnWords } from "./done-own";
 
 export interface DoneInfo {
@@ -140,7 +143,7 @@ function PartLines({ of: { course, lesson }, part, info, onAgain }: { of: { cour
 /** Words listed on the result screen, at most: a review asks more than fit. */
 const WORDS_SHOWN = 15;
 
-function ResultStep({ pack, of, part, info, book, onAgain, children }: DoneProps & { onAgain: () => void; children: ReactNode }) {
+function ResultStep({ pack, of, part, info, book, won, onAgain, children }: DoneProps & { won: Badge[]; onAgain: () => void; children: ReactNode }) {
   const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
   const points = useCountUp(gained);
   const accuracy = useCountUp(info.summary.accuracy);
@@ -154,6 +157,7 @@ function ResultStep({ pack, of, part, info, book, onAgain, children }: DoneProps
       ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect)
       : { title: reviewTitle(reviewed ? info.summary.words : [], perfect), under: pack?.title ?? "Ôn bài cũ" };
   const pose = resultPose(info.summary);
+  const bonus = bonusLine(info.before, info.after);
   return (
     <div className="mx-auto w-full max-w-md text-center">
       <Confetti />
@@ -169,11 +173,17 @@ function ResultStep({ pack, of, part, info, book, onAgain, children }: DoneProps
       {pack && info.own && info.own.length > 0 && <OwnWords lead={ownLead(part, info.after.parts[lessonKey(pack.course, pack.lesson)] ?? [])} sentences={info.own} />}
       {of && part && <PartLines of={of} part={part} info={info} onAgain={onAgain} />}
       {pack && !of?.lesson.parts && <LessonLine pack={pack} info={info} />}
+      {won.length > 0 && (
+        <p className="mt-2.5">
+          Huy hiệu mới: <strong className="font-bold">{won.map((b) => b.name).join(", ")}</strong>
+        </p>
+      )}
       <dl className="mt-6 grid grid-cols-3 gap-2 min-[360px]:gap-3 short:mt-4">
         <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-4 shrink-0 fill-sun text-ink min-[360px]:size-5" aria-hidden />}>+{points}</Stat>
         <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-4 shrink-0 text-leaf min-[360px]:size-5" aria-hidden />}>{accuracy}%</Stat>
         <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-4 shrink-0 text-grape min-[360px]:size-5" aria-hidden />}>{clock(info.seconds)}</Stat>
       </dl>
+      {bonus && <p className="mt-3 font-semibold">{bonus}</p>}
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
           <p className="text-sm font-semibold text-ink-soft">{!reviewed ? "Từ vừa luyện" : perfect ? `Nhớ ${words.length}/${words.length} từ` : "Từ vừa ôn"}</p>
@@ -290,7 +300,7 @@ function StreakStep({ info, children }: { info: DoneInfo; children: ReactNode })
         <div className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-ink bg-sky-deep px-4 py-2.5 text-left short:mt-3">
           <Snowflake className="size-6 shrink-0" aria-hidden />
           <div className="min-w-0">
-            <p className="font-semibold leading-snug">{note.text}</p>
+            <p className="text-balance font-semibold leading-snug">{note.text}</p>
             {note.offer && (
               <Link href="/doi-qua#shop-freeze" className="-mb-2.5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
                 Đổi thẻ
@@ -415,6 +425,9 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
   );
 }
 
+/** Under which name lib/seen keeps the badges told of. */
+const BADGES = "badges";
+
 /**
  * After a session, one screen at a time (see doneSteps). Each has its button in the same place as the session's, under
  * the thumb, and the last one the ways out. What waits tomorrow is told once: with the days, or else at the end.
@@ -425,7 +438,8 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   const lesson = course && lessonsOf(course).find((l) => l.slug === pack.lesson);
   const props: DoneProps = { ...shown, of: lesson ? { course, lesson } : null, study: studyStep(courses, info.after) };
   const [now] = useState(() => new Date());
-  const [steps] = useState(() => doneSteps({ before: info.before, after: info.after, today: todayKey(now), userAgent: navigator.userAgent, answered: reminderAnswered() }));
+  const [won] = useState(() => wonBadges(info.before, info.after, getSeen(BADGES)));
+  const [steps] = useState(() => doneSteps({ before: info.before, after: info.after, today: todayKey(now), userAgent: navigator.userAgent, answered: reminderAnswered(), badge: won.length > 0 }));
   const [at, setAt] = useState(0);
   const [hour, setHour] = useState(() => nearestHour(now));
   const [goal, setGoal] = useState(() => suggestedGoal(info.after));
@@ -434,6 +448,10 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, [at]);
+  const showsBadges = step === (steps.includes("badges") ? "badges" : "result");
+  useEffect(() => {
+    if (showsBadges && won.length > 0) addSeen(BADGES, won.map((b) => b.id));
+  }, [showsBadges, won]);
 
   const next = () => setAt(at + 1);
   /** Whatever is tapped below the goal sets it: the next screen's button, or a way out. */
@@ -449,8 +467,9 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
     <div className="learning flex h-dvh flex-col bg-sky">
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
-          {step === "result" && <ResultStep {...props} onAgain={onAgain}>{tomorrow}</ResultStep>}
+          {step === "result" && <ResultStep {...props} won={showsBadges ? won : []} onAgain={onAgain}>{tomorrow}</ResultStep>}
           {step === "streak" && <StreakStep info={info}>{tomorrow}</StreakStep>}
+          {step === "badges" && <BadgeStep won={won} state={info.after} />}
           {step === "remind" && <RemindStep now={now} value={hour} onChange={setHour} />}
           {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
           {step === "quests" && <QuestStep info={info}>{tomorrow}</QuestStep>}

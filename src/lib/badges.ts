@@ -57,13 +57,28 @@ export function badges(state: ProgressState): Badge[] {
   ];
 }
 
+const family = (b: Badge) => b.id.slice(0, b.id.lastIndexOf("-"));
+
 /** Earned badges, plus the next one to reach in each family (the closest first). */
 export function badgeShelf(all: Badge[]): { earned: Badge[]; next: Badge[] } {
   const earned = all.filter((b) => b.earned);
-  const family = (b: Badge) => b.id.slice(0, b.id.lastIndexOf("-"));
   // the first unearned badge of each family (the ladders are in order)
   const firsts = new Map<string, Badge>();
   for (const b of all) if (!b.earned && !firsts.has(family(b))) firsts.set(family(b), b);
   const next = [...firsts.values()].sort((a, b) => b.have / b.need - a.have / a.need);
   return { earned, next };
+}
+
+/** The badges a session brought, by the progress `before` and `after` it, but for those `told` of already: a new goal can take one away and give it back. */
+export function wonBadges(before: ProgressState, after: ProgressState, told: readonly string[]): Badge[] {
+  const had = new Set([...told, ...badges(before).flatMap((b) => (b.earned ? [b.id] : []))]);
+  return badges(after).filter((b) => b.earned && !had.has(b.id));
+}
+
+const UNIT: Record<string, string> = { lessons: "bài", streak: "ngày", words: "từ", goal: "lần", days: "ngày", perfect: "lần", certificate: "khóa" };
+
+/** The badge to go for after this one, "Thói quen thép, 7/30 ngày"; null at the end of its ladder. */
+export function nextLine(badge: Badge, all: readonly Badge[]): string | null {
+  const next = all.find((b) => !b.earned && family(b) === family(badge));
+  return next ? `${next.name}, ${next.have}/${next.need} ${UNIT[family(next)]}` : null;
 }

@@ -2,6 +2,7 @@ import type { LessonPart } from "@/content/types";
 import { rewardById } from "@/content/rewards";
 import { inAppBrowser } from "./in-app";
 import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
+import { POINTS } from "./points";
 import { nearestHour, type ReminderHour } from "./reminder";
 
 /*
@@ -9,17 +10,17 @@ import { nearestHour, type ReminderHour } from "./reminder";
  * a review, the days in a row or the days there have been, the hours to be reminded at.
  */
 
-export type Step = "result" | "streak" | "remind" | "goal" | "quests";
+export type Step = "result" | "streak" | "badges" | "remind" | "goal" | "quests";
 
 /**
  * The screens after a session, in their order, by the progress `before` and `after` it; the last one has the ways out.
  * The days are told once a day. The first day asks when the learner goes on tomorrow (`answered`: they have said) and for
- * how long, and leaves its quests to the home page.
+ * how long, and leaves its quests to the home page. A new `badge` has a screen but on that day: the result names it.
  */
-export function doneSteps({ before, after, today, userAgent, answered }: { before: ProgressState; after: ProgressState; today: string; userAgent: string; answered: boolean }): Step[] {
+export function doneSteps({ before, after, today, userAgent, answered, badge }: { before: ProgressState; after: ProgressState; today: string; userAgent: string; answered: boolean; badge: boolean }): Step[] {
   const days: Step[] = dailyOf(before, today).sessions === 0 ? ["streak"] : [];
   const goal: Step[] = after.goalChosen ? [] : ["goal"];
-  if (daysStudied(after) > 1) return ["result", ...days, ...goal, "quests"];
+  if (daysStudied(after) > 1) return ["result", ...days, ...(badge ? (["badges"] as const) : []), ...goal, "quests"];
   // the window of another app opens no calendar
   const hour: Step[] = days.length > 0 && !answered && inAppBrowser(userAgent) === null ? ["remind"] : [];
   // the hour has buttons of its own, not the ways out: it is never the last
@@ -77,14 +78,28 @@ const LONG_CHAIN = 3;
 /** After so many days without study somebody is coming back, as the home page has it. */
 const AWAY = 4;
 
+/** The days in a row that are said to be something. */
+const GREAT: Record<number, string> = { 7: "Một tuần trọn vẹn!", 14: "Tròn hai tuần!", 30: "Một tháng!", 50: "Nửa đường tới 100 ngày rồi!", 100: "Một trăm ngày!" };
+
+/** What the learner has to show for their days: "19 từ, 1 bài đọc, 1 lần tự viết." */
+function doneSoFar({ srs, parts }: ProgressState): string {
+  const left = (mark: string) => Object.values(parts).filter((marks) => marks.includes(mark)).length;
+  const counts: [number, string][] = [[Object.keys(srs).length, "từ"], [left("read"), "bài đọc"], [left("wrote"), "lần tự viết"]];
+  const said = counts.flatMap(([n, what]) => (n > 0 ? [`${n} ${what}`] : []));
+  return said.length > 0 ? ` ${said.join(", ")}.` : "";
+}
+
+function chainLine(state: ProgressState, chain: number): string {
+  if (chain === 1) return "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!";
+  if (chain === 3) return "Ba ngày rồi. Khó nhất là mấy ngày đầu.";
+  return GREAT[chain] ? `${GREAT[chain]}${doneSoFar(state)}` : `Giữ vững phong độ! Mai học tiếp để lên ${chain + 1} ngày.`;
+}
+
 /** What the screen of the days says: the chain, or to who does not come every day (`chain` null) the days there have been. */
 export function chainText(state: ProgressState, today: string): { chain: number | null; title: string; line: string } {
   const chain = displayStreak(state.streak, today, state.rewards.freezes);
   const days = daysStudied(state);
-  if (chain > 1 || days < 2) {
-    const line = chain > 1 ? `Giữ vững phong độ! Mai học tiếp để lên ${chain + 1} ngày.` : "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!";
-    return { chain, title: `${chain} ngày liên tiếp!`, line };
-  }
+  if (chain > 1 || days < 2) return { chain, title: `${chain} ngày liên tiếp!`, line: chainLine(state, chain) };
   const before = studyDays(state).filter((d) => d < today).at(-1);
   const away = before === undefined || dayNumber(today) - dayNumber(before) >= AWAY;
   const week = weekMarks(state, today).filter((d) => d.mark === "studied").length;
@@ -95,6 +110,14 @@ export function chainText(state: ProgressState, today: string): { chain: number 
         ? `7 ngày qua bạn đã học ${week} ngày.`
         : "Mai quay lại để lên 2 ngày liên tiếp nhé!";
   return { chain: null, title: `Ngày học thứ ${days}!`, line };
+}
+
+/** Under the points of a session that was paid for days in a row; two bonuses at once are one sum. */
+export function bonusLine(before: ProgressState, after: ProgressState): string | null {
+  const had = new Set(before.points.awarded);
+  const paid = Object.keys(POINTS.streak).map(Number).filter((days) => after.points.awarded.includes(`streak:${days}`) && !had.has(`streak:${days}`));
+  if (paid.length === 0) return null;
+  return `gồm ${paid.reduce((sum, days) => sum + POINTS.streak[days], 0)} điểm thưởng ${Math.max(...paid)} ngày liên tiếp`;
 }
 
 /** The day a streak card is offered. */

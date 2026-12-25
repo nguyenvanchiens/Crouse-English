@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rewardById } from "@/content/rewards";
-import { cardNote, chainText, doneSteps, hourText, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
 import { addDays, applyBuyReward, applyDailyGoal, applyFinishSession, applyStudyTime, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
 
 const TODAY = "2026-12-24";
@@ -26,8 +26,8 @@ describe("the screens after a session", () => {
   const CHROME = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
   const ZALO = "Mozilla/5.0 (Linux; Android 13; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/128.0.0.0 Mobile Safari/537.36 Zalo android/24100000 ZaloTheme/light ZaloLanguage/vi";
   /** After one more session today, by who had `before`. */
-  const steps = (before: ProgressState, more: { userAgent?: string; answered?: boolean } = {}) =>
-    doneSteps({ before, after: applyFinishSession(before, session, at(0)), today: TODAY, userAgent: CHROME, answered: false, ...more });
+  const steps = (before: ProgressState, more: { userAgent?: string; answered?: boolean; badge?: boolean } = {}) =>
+    doneSteps({ before, after: applyFinishSession(before, session, at(0)), today: TODAY, userAgent: CHROME, answered: false, badge: false, ...more });
   const withGoal = (s: ProgressState) => applyDailyGoal(s, 5);
 
   it("on the first day ask when to go on, and last for how long, and leave the quests to the home page", () => {
@@ -56,6 +56,13 @@ describe("the screens after a session", () => {
     expect(steps(studied([1]))).toEqual(["result", "streak", "goal", "quests"]);
     // back after a while: no first day a second time
     expect(steps(withGoal(studied([10])))).toEqual(["result", "streak", "quests"]);
+  });
+
+  it("show a badge after the days, but on the first day, which names it on the result", () => {
+    expect(steps(withGoal(studied(every(6, 1))), { badge: true })).toEqual(["result", "streak", "badges", "quests"]);
+    expect(steps(withGoal(studied([1, 0])), { badge: true })).toEqual(["result", "badges", "quests"]);
+    expect(steps(studied([1]), { badge: true })).toEqual(["result", "streak", "badges", "goal", "quests"]);
+    expect(steps(emptyState(), { badge: true })).toEqual(["result", "streak", "remind", "goal"]);
   });
 
   it("tell the days though the study timer counted the day before the session was over", () => {
@@ -153,6 +160,50 @@ describe("what the screen of the days says", () => {
       const { title, line } = says(studied(days));
       expect(`${title} ${line}`, days.join(" ")).not.toMatch(/đầu tiên|^1 ngày/);
     }
+  });
+});
+
+describe("the days that matter", () => {
+  const WORDS = Array.from({ length: 19 }, (_, i) => [`tieng-anh-a1/w${i}`, { box: 1, due: TODAY }]);
+  /** So many days in a row, with these words and marks. */
+  const line = (days: number, parts: ProgressState["parts"] = {}, words = WORDS) => chainText({ ...studied(every(days - 1, 0)), srs: Object.fromEntries(words), parts }, TODAY).line;
+  const PARTS = { "tieng-anh-a1/one": ["words", "read", "own", "said", "wrote"], "tieng-anh-a1/two": ["words", "read"] };
+
+  it("have a sentence of their own, with what the learner has done", () => {
+    expect(line(3, PARTS)).toBe("Ba ngày rồi. Khó nhất là mấy ngày đầu.");
+    expect(line(7, PARTS)).toBe("Một tuần trọn vẹn! 19 từ, 2 bài đọc, 1 lần tự viết.");
+    expect(line(14, PARTS)).toBe("Tròn hai tuần! 19 từ, 2 bài đọc, 1 lần tự viết.");
+    expect(line(30, PARTS)).toBe("Một tháng! 19 từ, 2 bài đọc, 1 lần tự viết.");
+    expect(line(50, PARTS)).toBe("Nửa đường tới 100 ngày rồi! 19 từ, 2 bài đọc, 1 lần tự viết.");
+    expect(line(100, PARTS)).toBe("Một trăm ngày! 19 từ, 2 bài đọc, 1 lần tự viết.");
+    for (const days of [2, 4, 6, 8, 29, 31, 99, 101]) expect(line(days, PARTS)).toBe(`Giữ vững phong độ! Mai học tiếp để lên ${days + 1} ngày.`);
+  });
+
+  it("count nothing the learner has not done", () => {
+    // said, never written
+    expect(line(7, { "tieng-anh-a1/one": ["words", "own", "said"] })).toBe("Một tuần trọn vẹn! 19 từ.");
+    expect(line(7, {}, [])).toBe("Một tuần trọn vẹn!");
+  });
+
+  it("the title and the line never tell two stories", () => {
+    for (let days = 2; days <= 101; days++) expect(line(days)).not.toMatch(/đầu tiên/);
+  });
+});
+
+describe("the bonus for days in a row, under the points", () => {
+  const paid = (ago: number[]) => bonusLine(studied(ago), studied([...ago, 0]));
+
+  it("is named in the session that brought it", () => {
+    expect(paid(every(6, 1))).toBe("gồm 50 điểm thưởng 7 ngày liên tiếp");
+    expect(paid(every(29, 1))).toBe("gồm 200 điểm thưởng 30 ngày liên tiếp");
+    expect(paid(every(5, 1))).toBeNull();
+    expect(paid(every(7, 1))).toBeNull();
+    expect(bonusLine(studied(every(6, 0)), studied(every(6, 0)))).toBeNull();
+  });
+
+  it("is one sum when a chain from before the bonuses brings two at once", () => {
+    const old: ProgressState = { ...emptyState(), streak: { current: 29, lastDay: addDays(TODAY, -1) }, bestStreak: 29 };
+    expect(bonusLine(old, studied([0], { from: old }))).toBe("gồm 250 điểm thưởng 30 ngày liên tiếp");
   });
 });
 
