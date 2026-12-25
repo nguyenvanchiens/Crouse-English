@@ -4,6 +4,8 @@ that one more can be asked for in the same words. paint.py turns them into a scr
 files of the site out of what comes back.
 """
 
+from words import WORDS
+
 MASCOT = (
     "Create an image of the same buffalo calf mascot {pose}. Keep exactly the same character, same colours, same thick dark navy "
     "outlines, same orange scarf, same proportions. Full body, centred, plain solid white background, no text, no letters, no other objects. Square."
@@ -209,6 +211,13 @@ def sheets() -> dict[str, tuple[str, list[str]]]:
     return {f"sheet-{i // 9 + 1:02}": (SHEET.format(*(w for _, w in flat[i : i + 9])), [k for k, _ in flat[i : i + 9]]) for i in range(0, len(flat), 9)}
 
 
+def word_sheets() -> dict[str, tuple[str, list[str]]]:
+    """The same for the words of A1 (words.py), as lesson/word."""
+    flat = [(f"{lesson}/{word}", what) for lesson, words in WORDS.items() for word, what in words]
+    assert len(flat) % 9 == 0, len(flat)
+    return {f"words-{i // 9 + 1:02}": (SHEET.format(*(w for _, w in flat[i : i + 9])), [k for k, _ in flat[i : i + 9]]) for i in range(0, len(flat), 9)}
+
+
 def every() -> dict[str, str]:
     """Every picture by its name, with the sentence it is asked for in."""
     return {
@@ -216,4 +225,5 @@ def every() -> dict[str, str]:
         **{f"level-{k}": MASCOT.format(pose=v) for k, v in LEVELS.items()},
         **{f"scene-{k}": SCENE.format(scene=v) for k, v in SCENES.items()},
         **{k: s for k, (s, _) in sheets().items()},
+        **{k: s for k, (s, _) in word_sheets().items()},
     }
