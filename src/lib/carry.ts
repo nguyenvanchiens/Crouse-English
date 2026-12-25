@@ -1,3 +1,4 @@
+import { CARRY_PATH } from "./in-app";
 import { parsePlan } from "./my-plan-core";
 import { parseOwn } from "./own-text";
 import { PARTS_KEY, REVIEW_KEY, STORAGE_KEY, addDays, daysStudied, parseState, partsCopy, reviewCopy, savedState, type ProgressState } from "./progress-core";
@@ -8,7 +9,6 @@ import { parseSeen } from "./test-draw";
  * of a link after its "#", which is never sent to a server, or into a file. The games' own keys stay where they are.
  */
 
-export const CARRY_PATH = "/mang-theo";
 /** What a learner took the place of on this device, whole, until they are asked for again. */
 const REPLACED_KEY = "ce:replaced:v1";
 const OWN_KEY = "ce:own:v1";

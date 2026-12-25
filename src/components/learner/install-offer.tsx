@@ -10,7 +10,7 @@ import { daysStudied } from "@/lib/progress-core";
 const BUTTON = "btn btn-ghost min-h-11 px-4 py-2 text-base";
 const QUIET = "min-h-11 px-2 font-semibold underline underline-offset-4";
 
-/** The offer to put Crouse on the home screen, or how to keep progress in a browser that forgets; nothing when there is none to make. */
+/** The offer to put Crouse on the home screen, where Safari does not forget what was learned; nothing when there is none to make. */
 export function InstallOffer() {
   const { state, ready } = useProgress();
   const offered = useInstall() === "ready";
@@ -50,11 +50,9 @@ export function InstallOffer() {
       {stage === "failed" && <Link href="/cai-app" className={BUTTON}>Xem cách cài</Link>}
       {(stage === "offer" || stage === "asking") && (
         <>
-          <button type="button" onClick={close} className={offer === "safari-weekly" ? BUTTON : QUIET}>
-            {offer === "safari-weekly" ? "Đã hiểu" : "Không cần"}
-          </button>
+          <button type="button" onClick={close} className={QUIET}>Không cần</button>
           {offer === "install" && <button type="button" onClick={accept} disabled={stage === "asking"} className={BUTTON}>Cài</button>}
-          {offer === "safari-early" && <Link href="/cai-app#iphone" onClick={answerOffer} className={BUTTON}>Xem cách làm</Link>}
+          {offer === "safari" && <Link href="/cai-app#iphone" onClick={answerOffer} className={BUTTON}>Xem cách làm</Link>}
         </>
       )}
     </div>

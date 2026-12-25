@@ -27,7 +27,7 @@ const faqs = (hours: string) => [
   },
   {
     q: "Có mất phí hay phải tạo tài khoản không?",
-    a: "Không. Cả 5 cấp từ A1 đến C1 đều miễn phí, kể cả bài kiểm tra và chứng chỉ hoàn thành. Bạn cũng không cần tài khoản: tiến độ được lưu ngay trên trình duyệt đang dùng, nên hãy học trên cùng một máy và một trình duyệt.",
+    a: "Không. Cả 5 cấp từ A1 đến C1 đều miễn phí, kể cả bài kiểm tra và chứng chỉ hoàn thành. Bạn cũng không cần tài khoản: tiến độ được lưu ngay trên trình duyệt đang dùng, đổi máy thì mang theo được.",
   },
   {
     q: "Bài kiểm tra trình độ mất bao lâu?",

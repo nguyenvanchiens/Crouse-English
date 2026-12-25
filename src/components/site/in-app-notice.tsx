@@ -3,9 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Copy, ExternalLink, X } from "lucide-react";
+import { copyText } from "@/lib/copy-text";
 import { appWindow, chromeIntent, fullText, isOwnApp, lineText, noticeFor, triedText, type PhoneBrowser, type Tried } from "@/lib/in-app";
 import { thingsFinished } from "@/lib/keep-data";
 import { useProgress } from "@/lib/progress";
+import type { ProgressState } from "@/lib/progress-core";
 
 const CLOSED_KEY = "ce:in-app-closed";
 /** On the address that comes back to this window when the phone could not open Chrome. */
@@ -22,28 +24,27 @@ const readClosed = () => {
   }
 };
 
-/** Copies the link; some of these windows refuse it to a page but still copy what is marked on it. */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const button = document.activeElement;
-    const box = document.createElement("textarea");
-    box.value = text;
-    box.readOnly = true;
-    box.className = "fixed top-0 opacity-0";
-    document.body.append(box);
-    box.select();
-    const copied = document.execCommand("copy");
-    box.remove();
-    if (button instanceof HTMLElement) button.focus();
-    return copied;
-  }
+/** The link that opens elsewhere what was learned here, made anew when there is more of it; null until it is made. */
+function useCarryLink(state: ProgressState): string | null {
+  const [link, setLink] = useState<string | null>(null);
+  useEffect(() => {
+    let wanted = true;
+    // for the few who need it: not in the bundle of every page
+    void import("@/lib/carry")
+      .then(({ carryLink }) => carryLink(window.location.origin))
+      .then(
+        (made) => wanted && setLink(made),
+        () => {},
+      );
+    return () => {
+      wanted = false;
+    };
+  }, [state]);
+  return link;
 }
 
-/** The ways out of such a window, and what became of the last tap on one. */
-function useWayOut() {
+/** The ways out of such a window, to this page or to what `carried` opens, and what became of the last tap on one. */
+function useWayOut(carried: string | null = null) {
   const [tried, setTried] = useState<Tried | null>(() => (window.location.hash === CAME_BACK ? "stayed" : null));
   useEffect(() => {
     if (tried !== "opening") return;
@@ -58,8 +59,8 @@ function useWayOut() {
   const page = window.location.href.split("#")[0];
   return {
     tried,
-    toChrome: { href: chromeIntent(page + CAME_BACK), onClick: () => setTried("opening") },
-    copyLink: async () => setTried((await copyText(page)) ? "copied" : "refused"),
+    toChrome: { href: chromeIntent(carried ?? page, page + CAME_BACK), onClick: () => setTried("opening") },
+    copyLink: async () => setTried((await copyText(carried ?? page)) ? "copied" : "refused"),
   };
 }
 
@@ -82,9 +83,10 @@ function Line({ app, browser }: Shown) {
   );
 }
 
-function Full({ app, browser, onClose }: Shown & { onClose: () => void }) {
-  const { tried, toChrome, copyLink } = useWayOut();
-  const { title, text, tip } = fullText(app, browser);
+function Full({ app, browser, state, onClose }: Shown & { state: ProgressState; onClose: () => void }) {
+  const carried = useCarryLink(state);
+  const { tried, toChrome, copyLink } = useWayOut(carried);
+  const { title, text } = fullText(app, browser);
   const look = "btn min-h-11 px-4 py-2 text-base";
   return (
     <aside aria-label="Mở bằng trình duyệt" className={BAR}>
@@ -104,7 +106,14 @@ function Full({ app, browser, onClose }: Shown & { onClose: () => void }) {
           </button>
           {/* beside the one button of an iPhone, under the two of the others */}
           <p role="status" className={`text-balance text-sm leading-snug text-ink-soft ${browser === "Safari" ? "min-w-0 flex-1" : "basis-full not-empty:mt-2"}`}>
-            {tried ? triedText(tried, browser) : tip}
+            {tried && triedText(tried, browser, carried !== null)}
+            {carried && (tried === "stayed" || tried === "refused") && (
+              <>
+                {" "}
+                {/* there the address itself holds what was learned, so the window's own menu takes it along */}
+                <a href={carried} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">Xem cách khác</a>
+              </>
+            )}
           </p>
         </div>
         <button type="button" onClick={onClose} aria-label="Đóng" className="absolute right-2 top-0.5 grid size-11 place-items-center rounded-full hover:bg-card sm:right-4">
@@ -116,18 +125,18 @@ function Full({ app, browser, onClose }: Shown & { onClose: () => void }) {
 }
 
 /** The notice a page is opened with: finishing the level test must not move its result down under the learner. */
-function Notice({ finished, closed, path, onClose, ...shown }: Shown & { finished: number; closed: boolean; path: string; onClose: () => void }) {
+function Notice({ finished, closed, path, state, onClose, ...shown }: Shown & { finished: number; closed: boolean; path: string; state: ProgressState; onClose: () => void }) {
   const [atFirst] = useState(finished);
   const notice = noticeFor({ app: shown.app, finished: atFirst, closed, path });
   if (notice === "line") return <Line {...shown} />;
-  return notice && <Full {...shown} onClose={onClose} />;
+  return notice && <Full {...shown} state={state} onClose={onClose} />;
 }
 
 /**
  * For a visitor who tapped the link in Facebook, Zalo…: that app's window keeps its own storage, so the streak
  * and the words learnt there are gone when they come back in their browser. It offers the way out: in one line
- * before they start, with more to say once they have something to lose. Not on the games' pages, whose map is
- * sized to the screen.
+ * before they start, and once they have something to lose, a link that takes it along. Not on the games' pages, whose
+ * map is sized to the screen.
  */
 export function InAppNotice() {
   const path = usePathname();
@@ -152,5 +161,5 @@ export function InAppNotice() {
     }
   };
   const browser = /Android/i.test(navigator.userAgent) ? "Chrome" : "Safari";
-  return <Notice key={path} app={app} browser={browser} finished={thingsFinished(state)} closed={closed || closedBefore} path={path} onClose={close} />;
+  return <Notice key={path} app={app} browser={browser} state={state} finished={thingsFinished(state)} closed={closed || closedBefore} path={path} onClose={close} />;
 }

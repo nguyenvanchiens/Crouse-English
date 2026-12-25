@@ -77,7 +77,7 @@ function subscribe(listener: () => void) {
 export const useInstall = (): InstallState => useSyncExternalStore(subscribe, installState, () => "none");
 
 /** What the home page offers, once, so that Crouse is at hand and what was learnt is kept. */
-export type Offer = "install" | "safari-early" | "safari-weekly";
+export type Offer = "install" | "safari";
 
 const OFFERS = "offers";
 const INSTALL = "install";
@@ -93,16 +93,14 @@ export function offerFor(where: { userAgent: string; touchPoints: number; ownApp
   const { userAgent, touchPoints, ownApp, days, ready, answered } = where;
   if (answered || ownApp || appWindow(userAgent, ownApp)) return null;
   // Safari may clear what a site has saved when it is not visited for seven days. The app on its home screen is spared,
-  // but starts empty: worth it for who has little to lose, the others keep what they have by coming back every week
-  if (isPhoneSafari(userAgent, touchPoints)) return days < 2 ? null : days < 4 ? "safari-early" : "safari-weekly";
+  // but starts empty: the page for installing says how to take along what was learned
+  if (isPhoneSafari(userAgent, touchPoints)) return days < 2 ? null : "safari";
   return ready && days >= 3 ? "install" : null;
 }
 
-const SAFARI_FORGETS = "Nếu bạn nghỉ hơn 7 ngày, Safari có thể xóa tiến độ học.";
 /** `touch`: a phone or a tablet, not a computer with a mouse. */
 export const offerText = (offer: Offer, touch: boolean): string =>
   ({
     install: touch ? "Đưa Crouse ra màn hình chính, chạm một cái là học." : "Cài Crouse vào máy tính, bấm một cái là học.",
-    "safari-early": `${SAFARI_FORGETS} Đưa Crouse ra màn hình chính để giữ. Ở đó bạn bắt đầu lại từ đầu, nên làm sớm nhé.`,
-    "safari-weekly": `${SAFARI_FORGETS} Mỗi tuần vào học ít nhất một lần là giữ được.`,
+    safari: "Nếu bạn nghỉ hơn 7 ngày, Safari có thể xóa tiến độ học. Đưa Crouse ra màn hình chính để giữ, những gì đã học mang theo được.",
   })[offer];

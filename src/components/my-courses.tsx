@@ -8,6 +8,7 @@ import { Avatar } from "@/components/points";
 import type { Course } from "@/content/types";
 import { asksAnything } from "@/lib/due";
 import { courseStanding, nextStep, REVIEW_HREF, stepHref, studyStep } from "@/lib/learn-path";
+import { CARRY_PATH } from "@/lib/in-app";
 import { levelPose } from "@/lib/mascot";
 import { factsOf, myCourses, myNumbers, wordsLine, type Fact, type MyNumbers } from "@/lib/my-page";
 import { SHORT } from "@/lib/part-text";
@@ -196,6 +197,12 @@ export function MyCourses({ courses }: { courses: Course[] }) {
           <BadgeShelf state={state} nextCount={20} />
         </>
       )}
+      <p className="flex flex-wrap items-center gap-x-2">
+        {mine.length > 0 ? "Đổi điện thoại, hay muốn học cả trên máy tính?" : "Đã học ở máy khác, hay trong Zalo, Facebook?"}
+        <Link href={CARRY_PATH} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+          {mine.length > 0 ? "Mang tiến độ sang máy khác" : "Mang tiến độ sang đây"}
+        </Link>
+      </p>
     </div>
   );
 }

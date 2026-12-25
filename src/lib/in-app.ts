@@ -30,9 +30,12 @@ export const appWindow = (userAgent: string, ownApp: boolean): string | null =>
 /** Whether the site is open as the app on the home screen (an iPhone has a word of its own for it, not in the DOM typings). */
 export const isOwnApp = (): boolean => window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
+/** The page that takes what was learned to another browser or device (lib/carry); in such a window it has its own way out. */
+export const CARRY_PATH = "/mang-theo";
+
 /** What stands over a page in such a window: one line until something is finished, then the whole notice until it is closed. */
 export function noticeFor({ app, finished, closed, path }: { app: string | null; finished: number; closed: boolean; path: string }): "line" | "full" | null {
-  if (!app || isGamePage(path)) return null;
+  if (!app || isGamePage(path) || path === CARRY_PATH) return null;
   if (finished === 0) return "line";
   return closed ? null : "full";
 }
@@ -40,13 +43,15 @@ export function noticeFor({ app, finished, closed, path }: { app: string | null;
 /** The phone's own browser, where the learner goes from such a window. */
 export type PhoneBrowser = "Chrome" | "Safari";
 
-export const lineText = (app: string, browser: PhoneBrowser): string => `Tiến độ học trong ${app} không theo bạn sang ${browser}.`;
+export const lineText = (app: string, browser: PhoneBrowser): string => `Tiến độ học trong ${app} không tự theo sang ${browser}.`;
 
-/** For who has something to lose by going; no page can open Safari, so an iPhone is told how to. */
-export const fullText = (app: string, browser: PhoneBrowser): { title: string; text: string; tip: string } => ({
+/** For who has something to lose by going: it goes with them. No page can open Safari, so an iPhone gets the link to paste there. */
+export const fullText = (app: string, browser: PhoneBrowser): { title: string; text: string } => ({
   title: `Bạn đang học trong ${app}`,
-  text: `Tiến độ chỉ lưu ở đây, lần sau bạn mở lại từ ${app} để học tiếp. Muốn sang ${browser} thì sang sớm nhé, vì ở đó bắt đầu lại từ đầu.`,
-  tip: browser === "Safari" ? "Hoặc bấm ba chấm ở góc, chọn mở bằng trình duyệt." : "",
+  text:
+    browser === "Chrome"
+      ? "Tiến độ đang chỉ có ở đây. Bấm “Mở Chrome”, những gì đã học đi theo sang Chrome, lần sau bạn học ở đó."
+      : "Tiến độ đang chỉ có ở đây. Bấm “Chép link” rồi dán vào Safari, những gì đã học đi theo sang đó.",
 });
 
 /** What became of a tap on the notice: Chrome is being opened, has come up, has not; the link is copied, or the window did not allow it. */
@@ -54,24 +59,25 @@ export type Tried = "opening" | "opened" | "stayed" | "copied" | "refused";
 
 /** the way out that every such window has of its own */
 const MENU = "Bấm ba chấm ở góc, chọn mở bằng trình duyệt.";
-export const triedText = (tried: Tried, browser: PhoneBrowser): string =>
+/** `along`: there is progress to take; the window's own menu would leave it behind, the page for it shows another way. */
+export const triedText = (tried: Tried, browser: PhoneBrowser, along = false): string =>
   ({
     opening: `Đang mở ${browser}…`,
     opened: `Đã mở trong ${browser}. Bạn học ở bên đó nhé.`,
-    stayed: `Chưa mở được. ${MENU}`,
+    stayed: along ? `Chưa mở được ${browser}.` : `Chưa mở được. ${MENU}`,
     copied: `Đã chép link. Mở ${browser} rồi dán vào thanh địa chỉ.`,
-    refused: `Chưa chép được. ${MENU}`,
+    refused: along ? "Chưa chép được." : `Chưa chép được. ${MENU}`,
   })[tried];
 
 /**
  * Runs before the page paints: marks a page in such a window, so that the line's place is kept from the first moment
  * and nothing moves under the thumb when the line comes.
  */
-export const IN_APP_FLAG = `try{if(!navigator.standalone&&location.pathname.indexOf("${GAMES}")&&[${[...APPS.map(([re]) => re), NAMELESS].join()}].some(function(m){return m.test(navigator.userAgent)}))document.documentElement.setAttribute("data-in-app","")}catch(e){}`;
+export const IN_APP_FLAG = `try{if(!navigator.standalone&&location.pathname.indexOf("${GAMES}")&&location.pathname.indexOf("${CARRY_PATH}")&&[${[...APPS.map(([re]) => re), NAMELESS].join()}].some(function(m){return m.test(navigator.userAgent)}))document.documentElement.setAttribute("data-in-app","")}catch(e){}`;
 
-/** A link that opens `href` in Chrome from inside another Android app; without Chrome it opens as usual. */
-export function chromeIntent(href: string): string {
+/** A link that opens `href` in Chrome from inside another Android app; without Chrome this window opens `back`. */
+export function chromeIntent(href: string, back = href): string {
   const url = new URL(href);
   // Android takes the last "#" for its own
-  return `intent://${url.host}${url.pathname}${url.search}${url.hash}#Intent;scheme=${url.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+  return `intent://${url.host}${url.pathname}${url.search}${url.hash}#Intent;scheme=${url.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(back)};end`;
 }

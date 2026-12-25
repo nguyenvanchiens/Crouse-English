@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InstallButton } from "@/components/install-app";
+import { CARRY_PATH } from "@/lib/in-app";
 
 export const metadata: Metadata = {
   title: "Cài app Crouse English lên điện thoại | Crouse English",
@@ -13,7 +15,7 @@ const FAQ = [
   },
   {
     q: "Tiến độ học có bị mất không?",
-    a: "Tiến độ lưu ngay trên máy của bạn. Trên Android, app dùng chung tiến độ với trình duyệt đã cài app. Trên iPhone, app có bộ nhớ riêng, bắt đầu lại từ đầu. Học trong Safari mà nghỉ hơn 7 ngày thì Safari có thể xóa tiến độ, học trong app thì không. Nếu bạn xóa dữ liệu của trình duyệt, tiến độ ở đó cũng mất.",
+    a: "Tiến độ lưu ngay trên máy của bạn. Trên Android, app dùng chung tiến độ với trình duyệt đã cài app. Trên iPhone, app có bộ nhớ riêng, bạn mang tiến độ từ Safari sang theo hướng dẫn ở trên. Học trong Safari mà nghỉ hơn 7 ngày thì Safari có thể xóa tiến độ, học trong app thì không. Nếu bạn xóa dữ liệu của trình duyệt, tiến độ ở đó cũng mất. Để phòng xa, mở trang “Mang tiến độ sang máy khác” và lưu một bản thành tệp.",
   },
   {
     q: "App có tự cập nhật không?",
@@ -59,16 +61,22 @@ export default function InstallPage() {
 
       <section id="iphone" aria-labelledby="iphone-title" className="mt-10">
         <h2 id="iphone-title" className="font-display text-2xl font-extrabold">Trên iPhone, iPad</h2>
-        <p className="mt-3 text-lg">Trên iPhone, app có bộ nhớ riêng, tiến độ trong Safari không tự chuyển sang. Nên cài sớm.</p>
-        <p className="mt-2 text-lg">
-          Nếu bạn đã học nhiều ngày trong Safari, cứ học tiếp ở đó. Mỗi tuần vào học ít nhất một lần thì Safari không xóa tiến độ.
-        </p>
+        <p className="mt-3 text-lg">Trên iPhone, app có bộ nhớ riêng, tiến độ trong Safari không tự chuyển sang. Nếu bạn đã học trong Safari thì làm thêm phần bên dưới.</p>
         <ol className="mt-3 list-decimal space-y-2 pl-6 text-lg">
           <li>Mở trang này bằng Safari.</li>
           <li>Bấm nút Chia sẻ (hình vuông có mũi tên lên) ở thanh dưới. Nếu không thấy, bấm nút ba chấm rồi chọn Chia sẻ.</li>
           <li>Kéo xuống, chọn “Thêm vào Màn hình chính”.</li>
           <li>Nếu có dòng “Mở dưới dạng ứng dụng web” thì bật lên, rồi bấm Thêm.</li>
           <li>Mở Crouse từ màn hình chính.</li>
+        </ol>
+        <h3 className="mt-6 font-display text-xl font-extrabold">Mang tiến độ từ Safari sang app</h3>
+        <ol className="mt-3 list-decimal space-y-2 pl-6 text-lg">
+          <li>
+            Trong Safari, mở trang{" "}
+            <Link href={CARRY_PATH} className="font-semibold underline underline-offset-4">Mang tiến độ sang máy khác</Link>, bấm “Lưu thành tệp”.
+          </li>
+          <li>Mở app Crouse, vào “Của tôi”, kéo xuống cuối, bấm “Mang tiến độ sang đây”.</li>
+          <li>Bấm “Mở tệp”, chọn tệp có tên bắt đầu bằng “crouse” trong mục Tải về, rồi bấm “Dùng tiến độ này”.</li>
         </ol>
       </section>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CARRY_PATH } from "@/lib/in-app";
 import { Logo } from "./logo";
 
 const LINKS = [
@@ -7,6 +8,7 @@ const LINKS = [
   { href: "/bang-ipa", label: "Bảng IPA" },
   { href: "/kiem-tra-trinh-do", label: "Kiểm tra trình độ" },
   { href: "/cua-toi", label: "Khóa học của tôi" },
+  { href: CARRY_PATH, label: "Mang tiến độ sang máy khác" },
 ];
 
 /** Logo and links on one row (stacked on a phone), the copyright on a strip below. Installing the app is in the account menu. */

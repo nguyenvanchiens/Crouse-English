@@ -41,7 +41,7 @@ const WEEK: { day: string; part: LessonPart; what: string }[] = [
 const FAQS = [
   ["Có nhất thiết học theo thứ tự không?", "Nên. Mỗi bài dùng ngữ pháp và từ của các bài trước. Bạn có thể mở bài bất kỳ để xem, nhưng hãy học lần lượt theo giáo trình."],
   ["Mình đã học tiếng Anh ở trường, có phải học lại từ A1?", "Không. Làm bài kiểm tra trình độ: hệ thống gợi ý cấp để bắt đầu. Nếu cấp đó quá dễ, làm thử bài kiểm tra cuối khóa của cấp đó; đạt từ 70% trở lên thì chuyển lên cấp trên."],
-  ["Học trên điện thoại được không?", "Được. Tiến độ lưu trên trình duyệt, nên hãy học trên cùng một máy và một trình duyệt. Phần luyện nói cần Chrome hoặc Edge để nhận giọng nói."],
+  ["Học trên điện thoại được không?", "Được. Tiến độ lưu trên trình duyệt đang dùng; đổi máy thì vào “Của tôi”, chọn “Mang tiến độ sang máy khác”. Phần luyện nói cần Chrome hoặc Edge để nhận giọng nói."],
 ];
 
 const H2 = "text-balance font-display text-3xl font-extrabold leading-tight";

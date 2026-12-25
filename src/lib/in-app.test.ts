@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appWindow, chromeIntent, fullText, IN_APP_FLAG, inAppBrowser, lineText, noticeFor, triedText } from "./in-app";
+import { appWindow, CARRY_PATH, chromeIntent, fullText, IN_APP_FLAG, inAppBrowser, lineText, noticeFor, triedText } from "./in-app";
 import { APPS as UA, BROWSERS as REAL, NAMELESS } from "./user-agents";
 
 describe("a page opened inside another app", () => {
@@ -37,6 +37,12 @@ describe("a page opened inside another app", () => {
       "intent://hoc.example.vn/luyen?x=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fhoc.example.vn%2Fluyen%3Fx%3D1;end",
     );
   });
+
+  it("takes what was learned along to Chrome, and comes back to the page it was tapped on when there is no Chrome", () => {
+    expect(chromeIntent("https://hoc.example.vn/mang-theo#cabc", "https://hoc.example.vn/luyen#chua-mo-duoc")).toBe(
+      "intent://hoc.example.vn/mang-theo#cabc#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fhoc.example.vn%2Fluyen%23chua-mo-duoc;end",
+    );
+  });
 });
 
 describe("the notice over the page", () => {
@@ -53,30 +59,38 @@ describe("the notice over the page", () => {
     for (const finished of [0, 5]) for (const path of ["/tro-choi", "/tro-choi/nong-trai", "/tro-choi/lo-trinh/a1"]) expect(noticeFor({ ...zalo, finished, path }), path).toBeNull();
   });
 
-  it("says before the first session that nothing learnt here goes along, and where to", () => {
-    expect(lineText("Zalo", "Chrome")).toBe("Tiến độ học trong Zalo không theo bạn sang Chrome.");
-    expect(lineText("Messenger", "Safari")).toBe("Tiến độ học trong Messenger không theo bạn sang Safari.");
-    expect(lineText("ứng dụng này", "Chrome")).toBe("Tiến độ học trong ứng dụng này không theo bạn sang Chrome.");
+  it("stays away from the page that takes progress along, which has its own way out", () => {
+    for (const finished of [0, 5]) expect(noticeFor({ ...zalo, finished, path: CARRY_PATH })).toBeNull();
   });
 
-  it("tells who has learnt something that it is found again here only, and that the browser begins from the beginning", () => {
-    const { title, text } = fullText("Zalo", "Safari");
-    expect(title).toContain("Zalo");
-    expect(text).toContain("mở lại từ Zalo để học tiếp");
-    expect(text).toMatch(/Safari.*bắt đầu lại từ đầu/);
-    // it stands there after the learner has begun
-    expect(text).not.toContain("trước khi học");
+  it("says before the first session that what is learnt here does not go along by itself, and where to", () => {
+    expect(lineText("Zalo", "Chrome")).toBe("Tiến độ học trong Zalo không tự theo sang Chrome.");
+    expect(lineText("Messenger", "Safari")).toBe("Tiến độ học trong Messenger không tự theo sang Safari.");
+    expect(lineText("ứng dụng này", "Chrome")).toBe("Tiến độ học trong ứng dụng này không tự theo sang Chrome.");
   });
 
-  it("shows an iPhone, where no button can open Safari, the window's own way there", () => {
-    expect(fullText("Zalo", "Safari").tip).toMatch(/ba chấm.*mở bằng trình duyệt/);
-    expect(fullText("Zalo", "Chrome").tip).toBe("");
+  it("tells who has learnt something that it stays in this window until they take it along, and by which button", () => {
+    for (const [browser, button] of [["Chrome", "Mở Chrome"], ["Safari", "Chép link"]] as const) {
+      const { title, text } = fullText("Zalo", browser);
+      expect(title).toBe("Bạn đang học trong Zalo");
+      expect(text).toContain(`“${button}”`);
+      expect(text).toMatch(new RegExp(`đi theo.*${browser}|${browser}.*đi theo`));
+      expect(text).not.toContain("từ đầu");
+    }
   });
 
   it("says what became of a tap, and shows the other way out when the window refused it", () => {
     expect(triedText("copied", "Safari")).toMatch(/^Đã chép link.*Safari/);
     expect(triedText("opened", "Chrome")).toMatch(/^Đã mở trong Chrome/);
     for (const refused of [triedText("refused", "Safari"), triedText("stayed", "Chrome")]) expect(refused).toMatch(/^Chưa .*ba chấm.*mở bằng trình duyệt/);
+  });
+
+  it("does not send who has something to take along through the window's own menu, which would leave it behind", () => {
+    for (const refused of [triedText("refused", "Safari", true), triedText("stayed", "Chrome", true)]) {
+      expect(refused).toMatch(/^Chưa /);
+      expect(refused).not.toContain("ba chấm");
+    }
+    expect(triedText("copied", "Safari", true)).toBe(triedText("copied", "Safari"));
   });
 });
 
@@ -93,6 +107,10 @@ describe("the place kept for the line before the page is alive", () => {
     for (const [k, ua] of Object.entries({ ...UA, ...NAMELESS })) expect(mark(ua), k).toEqual(["data-in-app"]);
     for (const [k, ua] of Object.entries(REAL)) expect(mark(ua), k).toEqual([]);
     expect(mark(NAMELESS.iphone, "/", true)).toEqual([]);
+  });
+
+  it("is kept neither on the page that takes progress along", () => {
+    expect(mark(UA.zalo, CARRY_PATH)).toEqual([]);
   });
 
   it("is kept on no page of the games", () => {

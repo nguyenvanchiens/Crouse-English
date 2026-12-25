@@ -128,8 +128,8 @@ describe("the offer on the home page", () => {
     expect(onDays({ ...PHONE, ready: false })).toEqual([null, null, null, null, null, null]);
   });
 
-  it("comes on the second day in Safari on an iPhone or iPad, which forgets; after the third it no longer sends anyone away from what they have", () => {
-    const days = [null, null, "safari-early", "safari-early", "safari-weekly", "safari-weekly"];
+  it("comes on the second day in Safari on an iPhone or iPad, which forgets", () => {
+    const days = [null, null, "safari", "safari", "safari", "safari"];
     expect(onDays(IPHONE)).toEqual(days);
     expect(onDays({ ...IPHONE, userAgent: BROWSERS.ipad })).toEqual(days);
     // the same words of itself, on a Mac
@@ -152,14 +152,8 @@ describe("the offer on the home page", () => {
     expect(offerFor({ ...PHONE, userAgent: NAMELESS.iphone, ownApp: true })).toBeNull();
   });
 
-  it("says on an iPhone, before anyone goes, that the app starts from nothing", () => {
-    expect(offerText("safari-early", true)).toMatch(/^Nếu bạn nghỉ hơn 7 ngày, Safari có thể xóa tiến độ học\. Đưa Crouse ra màn hình chính để giữ\. .*bắt đầu lại từ đầu/);
-  });
-
-  it("tells who has learnt for days in Safari how to keep it there, and nothing of an app", () => {
-    const text = offerText("safari-weekly", true);
-    expect(text).toMatch(/^Nếu bạn nghỉ hơn 7 ngày, Safari có thể xóa tiến độ học\. .*[Mm]ỗi tuần/);
-    expect(text).not.toMatch(/màn hình chính|app/);
+  it("says on an iPhone why to go to the home screen, and that what was learned can come along", () => {
+    expect(offerText("safari", true)).toMatch(/^Nếu bạn nghỉ hơn 7 ngày, Safari có thể xóa tiến độ học\. Đưa Crouse ra màn hình chính để giữ, .*mang theo được/);
   });
 
   it("speaks of the home screen on a phone, not on a computer", () => {

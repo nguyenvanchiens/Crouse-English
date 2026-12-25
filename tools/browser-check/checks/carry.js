@@ -66,6 +66,35 @@ export default async function carry({ page, base, as, expect, words, saved, scre
   await button("Đổi lại").click();
   await page.waitForFunction((was) => JSON.stringify(Object.entries(localStorage).filter(([k]) => k !== "ce:replaced:v1").sort()) === was, before, { timeout: 5000 }).catch(() => expect(false, "the one before did not come back whole"));
 
+  // in the window of Zalo: the notice takes along what was learned, by the button to Chrome and by the link
+  const all = await page.evaluate(() => Object.entries(localStorage));
+  const ZALO = {
+    Chrome: "Mozilla/5.0 (Linux; Android 14; SM-A546E Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Zalo android/12101122",
+    Safari: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Zalo iOS/650",
+  };
+  for (const [browser, userAgent] of Object.entries(ZALO)) {
+    const inside = await page.context().browser().newContext({ viewport: { width: 320, height: 640 }, userAgent, permissions: ["clipboard-read", "clipboard-write"] });
+    await inside.addInitScript((rows) => rows.forEach(([k, v]) => localStorage.setItem(k, v)), all);
+    const zalo = await inside.newPage();
+    await zalo.goto(`${base}/`);
+    const notice = zalo.getByRole("complementary", { name: "Mở bằng trình duyệt" });
+    await notice.getByText("Bạn đang học trong Zalo").waitFor();
+    await zalo.waitForTimeout(500);
+    if (browser === "Chrome") {
+      const href = await notice.getByRole("link", { name: "Mở Chrome" }).getAttribute("href");
+      expect(/^intent:\/\/[^/]+\/mang-theo#c[\w-]{100,}#Intent;.*browser_fallback_url=[^;]*%23chua-mo-duoc;end$/.test(href), `the way to Chrome leaves the progress behind: ${href}`);
+    }
+    await button("Chép link", zalo).click();
+    await notice.getByText("Đã chép link").waitFor();
+    const copied = await zalo.evaluate(() => navigator.clipboard.readText());
+    expect(copied.startsWith(`${base}${PATH}#c`), `the link copied leaves the progress behind: ${copied.slice(0, 60)}`);
+    expect(await zalo.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the notice is wider than the screen");
+    await zalo.goto(copied);
+    await zalo.getByText(browser === "Chrome" ? "Mở bằng Chrome đã nhé" : "Mở bằng Safari đã nhé").waitFor();
+    expect((await notice.count()) === 1, "two ways out on the page that takes progress along");
+    await inside.close();
+  }
+
   await page.goto(`${base}${PATH}${new URL(link).hash.slice(0, 200)}`);
   await page.getByText("Link này không còn đủ").waitFor();
   await fits("a link cut on its way");

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { ArrowLeftRight, Copy, Download, ExternalLink, FolderOpen, Send } from "lucide-react";
-import { CARRY_PATH, carryLink, carryText, choose, hasLearned, isBehind, linkIn, putBack, readCarried, replaced, sameLearner, sendAs, summaryOf, type Carried, type Summary } from "@/lib/carry";
-import { chromeIntent, inAppBrowser } from "@/lib/in-app";
+import { carryLink, carryText, choose, hasLearned, isBehind, linkIn, putBack, readCarried, replaced, sameLearner, sendAs, summaryOf, type Carried, type Summary } from "@/lib/carry";
+import { copyText } from "@/lib/copy-text";
+import { CARRY_PATH, chromeIntent, inAppBrowser } from "@/lib/in-app";
 import { todayKey } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { PersistNotice } from "@/components/ui/persist-notice";
@@ -129,14 +130,12 @@ function Give({ now }: { now: Summary | null }) {
   const share = typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches;
   const files = made !== null && typeof navigator.canShare === "function" && navigator.canShare({ files: [made.file] });
   const how = sendAs(made?.link.length ?? 0, { share, files });
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(made!.link);
-      setSaid("Đã chép link. Dán vào tin nhắn gửi cho chính bạn, rồi mở link đó ở máy kia.");
-    } catch {
-      setSaid("Chưa chép được. Hãy dùng nút “Lưu thành tệp”.");
-    }
-  };
+  const copy = async () =>
+    setSaid(
+      (await copyText(made!.link))
+        ? "Đã chép link. Dán vào tin nhắn gửi cho chính bạn, rồi mở link đó ở máy kia."
+        : "Chưa chép được. Hãy dùng nút “Lưu thành tệp”.",
+    );
   const send = async () => {
     if (how === "copy") return copy();
     try {
@@ -258,23 +257,15 @@ function Offer({ carried, link }: { carried: Carried; link: string }) {
           Mở bằng Chrome
         </a>
       ) : (
-        <button
-          type="button"
-          className="btn btn-primary mt-4"
-          onClick={() =>
-            void navigator.clipboard.writeText(link).then(
-              () => setCopied(true),
-              () => setCopied(false),
-            )
-          }
-        >
+        <button type="button" className="btn btn-primary mt-4" onClick={async () => setCopied(await copyText(link))}>
           <Copy className="size-5" aria-hidden />
           Chép link
         </button>
       )}
       <p role="status" className="mt-3 font-semibold empty:hidden">
-        {copied === true ? "Đã chép. Mở Safari rồi dán vào thanh địa chỉ." : copied === false ? "Chưa chép được. Bấm nút ⋯ ở góc màn hình rồi chọn mở bằng Safari." : ""}
+        {copied === true ? "Đã chép. Mở Safari rồi dán vào thanh địa chỉ." : copied === false ? "Chưa chép được." : ""}
       </p>
+      <p className="mt-3">Không được thì bấm ba chấm ở góc màn hình, chọn mở bằng trình duyệt.</p>
     </section>
   );
 
