@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Zap } from "lucide-react";
 import type { Course } from "@/content/types";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours, lessonParts } from "@/lib/course-utils";
@@ -14,7 +13,6 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 
 export function EnrollPanel({ course }: { course: Course }) {
   const { state, ready } = useProgress();
-  const [notified, setNotified] = useState(false);
   const lessons = flattenLessons(course);
   const standing = courseStanding(course, state);
   // a quick practice counts as a start too, and so does its test
@@ -24,10 +22,9 @@ export function EnrollPanel({ course }: { course: Course }) {
     <>
       <p className="font-display text-3xl font-extrabold">Miễn phí</p>
       <p className="mt-1 text-ink-soft">
-        {lessonParts(lessons.map((x) => x.lesson)).join(", ")}
-        {course.status === "open" ? `, khoảng ${formatHours(contentHours(course))} giờ bài học` : ""}. Không cần đăng ký tài khoản.
+        {lessonParts(lessons.map((x) => x.lesson)).join(", ")}, khoảng {formatHours(contentHours(course))} giờ bài học. Không cần đăng ký tài khoản.
       </p>
-      {course.status === "open" && course.goal === "lo-trinh" && (
+      {course.goal === "lo-trinh" && (
         <p className="mt-3 rounded-2xl bg-sky px-4 py-3 text-sm">
           Theo Cambridge English, cần khoảng <strong>{GUIDED_HOURS[course.level][0]}–{GUIDED_HOURS[course.level][1]} giờ</strong> học
           và luyện tập (tính từ đầu) để đạt trình độ {course.level}. Khóa này là phần lõi; hãy học thêm theo{" "}
@@ -37,19 +34,17 @@ export function EnrollPanel({ course }: { course: Course }) {
     </>
   );
 
-  if (!ready) return <div className="clay h-56 animate-pulse bg-card" aria-hidden />;
-
   if (course.status === "soon") {
     return (
       <div className="clay p-6">
-        {summary}
-        <button type="button" className="btn btn-primary mt-6 w-full" onClick={() => setNotified(true)} disabled={notified}>
-          Báo tôi khi mở khóa
-        </button>
-        {notified && <p role="status" className="mt-3 font-medium">Đã ghi nhận yêu cầu của bạn.</p>}
+        <p className="font-display text-xl font-bold">Khóa này chưa mở.</p>
+        <p className="mt-1">Trong lúc chờ, bạn học lộ trình A1 đến C1 nhé.</p>
+        <Link href="/khoa-hoc" className="btn btn-primary mt-5 w-full">Xem lộ trình</Link>
       </div>
     );
   }
+
+  if (!ready) return <div className="clay h-56 animate-pulse bg-card" aria-hidden />;
 
   if (started) {
     return (
