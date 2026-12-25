@@ -9,6 +9,7 @@ import { chipText, shuffleAvoidingAnswer } from "@/lib/scoring";
 import { speak, speakIfEnglish } from "@/lib/sound";
 import { fillGap } from "@/components/ui/blank-sentence";
 import { Rich } from "@/components/ui/rich";
+import { SoundsWhole } from "@/components/ui/sounds-whole";
 import { SpriteView } from "@/components/ui/sprite";
 import { ExerciseTitle } from "./exercise-title";
 import { boxTone, Bubble, ItemTitle, Options, OPTION_TONE, Speaker, TextBox, typing, type ItemViewProps, type ViewOf } from "./item-ui";
@@ -491,14 +492,14 @@ function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exerc
       <Bubble lang={gapped ? "en" : undefined}>
         {gapped ? (
           <>
-            {before}
+            <SoundsWhole>{before}</SoundsWhole>
             <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center ${/^[.,!?;:]/.test(after) ? "" : "mr-1"} ${shown ? "rounded-t-md bg-sun-soft" : ""}`}>
               {shown ?? <span className="sr-only">chỗ trống</span>}
             </span>
-            {after}
+            <SoundsWhole>{after}</SoundsWhole>
           </>
         ) : (
-          x.prompt
+          <SoundsWhole>{x.prompt}</SoundsWhole>
         )}
       </Bubble>
       <Options
@@ -532,9 +533,9 @@ export function ExerciseView(props: ViewOf<"exercise">) {
         <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
           <ExerciseTitle>Điền từ còn thiếu</ExerciseTitle>
           <Bubble lang="en">
-            {before}
+            <SoundsWhole>{before}</SoundsWhole>
             <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center text-tangerine-ink ${/^[.,!?;:]/.test(after) ? "" : "mr-1"}`}>{value.trim() || "…"}</span>
-            {after}
+            <SoundsWhole>{after}</SoundsWhole>
           </Bubble>
           <TextBox value={value} onChange={(v) => onAnswer(v.trim() ? { kind: "text", value: v } : null)} onEnter={onEnter} disabled={graded !== null} label="Từ còn thiếu" placeholder="Gõ từ còn thiếu" tone={boxTone(graded)} />
         </div>

@@ -5,6 +5,7 @@ import type { MultipleChoiceExercise } from "@/content/types";
 import { checkChoice } from "@/lib/scoring";
 import { BlankSentence, fillGap } from "@/components/ui/blank-sentence";
 import { OptionList, type OptionState } from "@/components/ui/option-list";
+import { SoundsWhole } from "@/components/ui/sounds-whole";
 
 export function choiceStates(options: string[], answer: number, choice: number | null, locked: boolean): OptionState[] | undefined {
   if (!locked) return undefined;
@@ -37,7 +38,7 @@ export function MultipleChoice({
       {gapped ? (
         <BlankSentence as="h3" prompt={item.prompt} word={shown} className="mb-5 font-display text-2xl font-bold" />
       ) : (
-        <h3 className="mb-5 font-display text-2xl font-bold">{item.prompt}</h3>
+        <h3 className="mb-5 font-display text-2xl font-bold"><SoundsWhole>{item.prompt}</SoundsWhole></h3>
       )}
       <OptionList
         name={item.id}
