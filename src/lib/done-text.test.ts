@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rewardById } from "@/content/rewards";
-import { chainText, doneSteps, hourText, remindChoices, reviewTitle, weekMarks } from "./done-text";
+import { chainText, doneSteps, hourText, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
 import { addDays, applyBuyReward, applyDailyGoal, applyFinishSession, applyStudyTime, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
 
 const TODAY = "2026-12-24";
@@ -174,5 +174,16 @@ describe("the title after a review", () => {
   it("does not count out that no word was remembered, nor words where there were none", () => {
     expect(reviewTitle(words(0, 5), false)).toBe("Bạn đã ôn lại 5 từ!");
     expect(reviewTitle([], false)).toBe("Hoàn thành!");
+  });
+});
+
+describe("over the learner's own sentences", () => {
+  it("stands what they were for", () => {
+    expect(ownLead("words", [])).toBe("Bạn vừa tự giới thiệu bằng tiếng Anh:");
+    expect(ownLead("own", ["own", "wrote", "said"])).toBe("Bạn vừa viết và nói:");
+  });
+
+  it("does not say they were spoken when the microphone was passed over", () => {
+    expect(ownLead("own", ["own", "wrote"])).toBe("Bạn vừa viết:");
   });
 });

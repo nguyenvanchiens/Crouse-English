@@ -1,3 +1,4 @@
+import type { LessonPart } from "@/content/types";
 import { inAppBrowser } from "./in-app";
 import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
 import { nearestHour, type ReminderHour } from "./reminder";
@@ -94,3 +95,7 @@ export function chainText(state: ProgressState, today: string): { chain: number 
         : "Mai quay lại để lên 2 ngày liên tiếp nhé!";
   return { chain: null, title: `Ngày học thứ ${days}!`, line };
 }
+
+/** Over the sentences the learner wrote about themselves: in the very first session, or in a lesson's part for it, by the marks the lesson has. */
+export const ownLead = (part: LessonPart | null, marks: readonly string[]): string =>
+  part !== "own" ? "Bạn vừa tự giới thiệu bằng tiếng Anh:" : marks.includes("said") ? "Bạn vừa viết và nói:" : "Bạn vừa viết:";

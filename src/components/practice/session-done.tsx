@@ -6,7 +6,7 @@ import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Tr
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
-import { chainText, doneSteps, hourText, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
+import { chainText, doneSteps, hourText, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
@@ -22,6 +22,7 @@ import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
 import { GoalStep, RemindStep } from "./done-ask";
+import { OwnWords } from "./done-own";
 
 export interface DoneInfo {
   summary: SessionSummary;
@@ -165,6 +166,7 @@ function ResultStep({ pack, of, part, info, book, onAgain, children }: DoneProps
       </Calf>
       <h1 className={`mt-5 short:mt-3 ${reviewed && !perfect ? COUNTING : HEADLINE}`}>{done.title}</h1>
       <p className="mt-1 text-balance text-lg leading-snug text-ink-soft">{done.under}</p>
+      {pack && info.own && info.own.length > 0 && <OwnWords lead={ownLead(part, info.after.parts[lessonKey(pack.course, pack.lesson)] ?? [])} sentences={info.own} />}
       {of && part && <PartLines of={of} part={part} info={info} onAgain={onAgain} />}
       {pack && !of?.lesson.parts && <LessonLine pack={pack} info={info} />}
       <dl className="mt-6 grid grid-cols-3 gap-2 min-[360px]:gap-3 short:mt-4">
