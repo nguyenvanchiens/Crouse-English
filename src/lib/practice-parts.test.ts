@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LessonPart } from "@/content/types";
 import { freshWords } from "./new-words";
-import { clipsIn, grade, heardWhole, isScored, itemWords, readsInstead, retriesOf, returnsAtOnce, seeded, silent, summarize, withAgain, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
+import { clipsIn, drawingsIn, grade, heardWhole, isScored, itemWords, readsInstead, retriesOf, returnsAtOnce, seeded, silent, summarize, withAgain, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
 import { buildPart } from "./practice-parts";
 import { END_SECONDS, secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import type { SessionContext } from "./practice-build";
@@ -278,6 +278,11 @@ describe("for who cannot listen now", () => {
     expect(clipsIn(buildPart(pack, "read", ctx({})))).toEqual([]);
     const card = { card: "NAME?", cue: "", en: ["What's your name?"], vi: "", reply: "I'm Tom.", replyVi: "", sound: { src: "/z.mp3", bytes: 4, from: 0, to: 1 } };
     expect(clipsIn([{ id: "a", kind: "ask", card }])).toEqual([{ src: "/z.mp3", bytes: 4 }]);
+    // and the drawings of the words it shows, each picture once; a word is asked by its sound without one
+    const word = (src?: string) => ({ w: "bag", ipa: "", vi: "túi", ...(src ? { img: { src, cols: 4, rows: 3, at: 1 } } : {}) });
+    const choice = { key: "k", options: ["bag", "box"], answer: 0 };
+    expect(drawingsIn([{ id: "a", kind: "teach", word: word("/a.webp"), key: "k" }, { id: "b", kind: "recall", word: word("/a.webp"), ...choice }, { id: "c", kind: "recall", word: word("/b.webp"), ...choice }])).toEqual(["/a.webp", "/b.webp"]);
+    expect(drawingsIn([{ id: "a", kind: "teach", word: word(), key: "k" }, { id: "b", kind: "listen", word: word("/a.webp"), ...choice }])).toEqual([]);
   });
 
   it("knows whether a conversation was heard from its first line to its last", () => {

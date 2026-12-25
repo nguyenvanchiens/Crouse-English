@@ -4,6 +4,7 @@ import { LESSON_PARTS } from "@/content/parts";
 import { IN_TEXT, PHRASES } from "@/content/phrases";
 import type { Course, Exercise, Lesson, ScenePiece, VocabWord } from "@/content/types";
 import { scenePicture } from "@/content/pictures";
+import { wordPicture } from "@/content/pictures/words";
 import { WORD_PICS } from "@/content/word-pics";
 import { flattenLessons, hasPics } from "./course-utils";
 import { glossText } from "./gloss";
@@ -15,8 +16,10 @@ import { clipSound, dialogueSound, saidCut } from "./recordings";
  * the lesson, from content/parts and from the recordings' times in content/audio.
  */
 
-export function packWord(course: Course, w: VocabWord, withExample: boolean): PackWord {
-  const pic = withExample && hasPics(course) ? WORD_PICS[w.word.toLowerCase()] : undefined;
+/** `taughtIn`: the lesson whose new word it is, for its drawing. */
+export function packWord(course: Course, w: VocabWord, withExample: boolean, taughtIn?: Lesson): PackWord {
+  const img = taughtIn && wordPicture(course.slug, taughtIn.slug, w.word);
+  const pic = !img && withExample && hasPics(course) ? WORD_PICS[w.word.toLowerCase()] : undefined;
   const exVi = withExample && w.example ? exampleMeaning(w.example) : undefined;
   return {
     w: w.word,
@@ -26,6 +29,7 @@ export function packWord(course: Course, w: VocabWord, withExample: boolean): Pa
     ...(exVi ? { exVi } : {}),
     ...(withExample && w.syllables?.length > 1 ? { syl: w.syllables, st: w.stress } : {}),
     ...(pic ? { pic } : {}),
+    ...(img ? { img } : {}),
     ...(withExample && w.tip ? { tip: w.tip } : {}),
     ...(course.goal === "phat-am" ? { gb: true } : {}),
   };
@@ -72,7 +76,7 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
     words.map((w) => {
       const word = bank.get(w.toLowerCase());
       if (!word) throw new Error(`${plain.slug}: "${w}" is not in the word bank`);
-      return packWord(course, word, true);
+      return packWord(course, word, true, plain);
     });
   const cut = (id: string): { sound?: Cut } => {
     const sound = saidCut(plain.slug, id);

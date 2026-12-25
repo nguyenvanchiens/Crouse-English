@@ -4,6 +4,7 @@ import { getCourses } from "./content";
 import { isScored, seeded, type Item, type PracticePack } from "./practice";
 import { buildSession, sessionsBefore, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
+import { courseWords } from "./review-source";
 import { sessionSeconds } from "./practice-time";
 import { emptyState, suggestedGoal } from "./progress-core";
 import { questsFor } from "./quests";
@@ -208,24 +209,31 @@ describe("pictures for a beginner's words", async () => {
     .filter((p) => !p.review)
     .map((p) => ({ lesson: p.lesson, words: [...p.words, ...p.parts!.extra.hear, ...p.parts!.extra.read] }));
 
-  it("each is for a word A1 teaches, and is on that word's card", () => {
-    const drawn = new Map(lessons.flatMap((l) => l.words).map((w) => [w.w.toLowerCase(), w.pic]));
-    expect(Object.keys(WORD_PICS).filter((w) => drawn.get(w) !== WORD_PICS[w])).toEqual([]);
-  });
-
-  it("are never the same for two words of one lesson, and every lesson has two or more", () => {
+  it("are drawings on the cards of its lesson, never the same for two of its words, eight or more in every lesson", () => {
     expect(lessons.length).toBe(22);
     for (const { lesson, words } of lessons) {
-      const pics = words.flatMap((w) => (w.pic ? [w.pic] : []));
-      expect(new Set(pics).size, lesson).toBe(pics.length);
-      expect(pics.length, lesson).toBeGreaterThanOrEqual(lesson === "chao-hoi-va-gioi-thieu" ? 5 : 2);
+      const drawn = words.flatMap((w) => (w.img ? [w.img.at] : []));
+      expect(new Set(drawn).size, lesson).toBe(drawn.length);
+      expect(drawn.length, lesson).toBeGreaterThanOrEqual(8);
     }
+  });
+
+  it("are emojis once it is gone over: each is for a word A1 teaches, never the same for two words of one lesson", () => {
+    const { lessons: taught, topics } = courseWords(a1);
+    const pics = new Map([...Object.values(topics).flat(), ...Object.values(taught).flat()].map((w) => [w.w.toLowerCase(), w.pic]));
+    for (const { lesson, words } of lessons) {
+      const own = words.flatMap((w) => (WORD_PICS[w.w.toLowerCase()] ? [w.w.toLowerCase()] : []));
+      expect(new Set(own.map((w) => WORD_PICS[w])).size, lesson).toBe(own.length);
+      for (const w of own) expect(pics.get(w), `${lesson}: ${w}`).toBe(WORD_PICS[w]);
+    }
+    const all = new Set(lessons.flatMap((l) => l.words).map((w) => w.w.toLowerCase()));
+    expect(Object.keys(WORD_PICS).filter((w) => !all.has(w))).toEqual([]);
   });
 
   it("stay in A1: the same spelling may mean something else higher up", async () => {
     for (const c of await getCourses()) {
       if (c.slug === a1.slug || c.status !== "open") continue;
-      for (const { lesson } of practiceParams([c])) expect(buildPack(c, lesson)!.words.some((w) => w.pic), `${c.slug}/${lesson}`).toBe(false);
+      for (const { lesson } of practiceParams([c])) expect(buildPack(c, lesson)!.words.some((w) => w.pic || w.img), `${c.slug}/${lesson}`).toBe(false);
     }
   });
 });

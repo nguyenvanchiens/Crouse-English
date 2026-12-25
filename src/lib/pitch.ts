@@ -1,7 +1,7 @@
 import type { Course, Lesson, LessonPart, Level } from "@/content/types";
 import { contentHours, formatHours, lessonTotal } from "./course-utils";
 import { levelPose, type Pose } from "./mascot";
-import { PARTS } from "./part-marks";
+import { partsOf } from "./part-marks";
 import { PART_NAMES, textOf } from "./part-text";
 
 /*
@@ -59,7 +59,6 @@ const NAMED = 4;
 
 /** The short sessions of a lesson with what is in each: its first words, then the titles of its texts; empty for a lesson that has none. */
 export function partLines(lesson: Lesson): PartLine[] {
-  if (!lesson.parts) return [];
   const words = lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word) : []));
-  return PARTS.map((part) => ({ part, name: PART_NAMES[part], text: textOf(lesson, part) ?? `${words.slice(0, NAMED).join(", ")}…` }));
+  return partsOf(lesson).map((part) => ({ part, name: PART_NAMES[part], text: textOf(lesson, part) ?? `${words.slice(0, NAMED).join(", ")}…` }));
 }

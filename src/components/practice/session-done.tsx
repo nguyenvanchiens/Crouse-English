@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Trophy } from "lucide-react";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
@@ -433,7 +433,7 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
 
 /** Under which name lib/seen keeps the badges told of. */
 const BADGES = "badges";
-/** A tap this soon after a screen has come was meant for the one before it: the second of a double tap. */
+/** A tap made before a screen has come, or this soon after, was meant for the one before it: the second of a double tap. */
 const TWICE_MS = 450;
 
 /**
@@ -454,8 +454,11 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   const step = steps[at];
   const headingRef = useRef<HTMLDivElement>(null);
   const cameAt = useRef(0);
-  useEffect(() => {
+  // with the screen itself: a tap could come before a later effect
+  useLayoutEffect(() => {
     cameAt.current = performance.now();
+  }, [at]);
+  useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, [at]);
   const showsBadges = step === (steps.includes("badges") ? "badges" : "result");
@@ -466,7 +469,8 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   const next = () => setAt(at + 1);
   /** A tap in the footer, before its button gets it. */
   const beforeTap = (e: MouseEvent) => {
-    if (performance.now() - cameAt.current < TWICE_MS) {
+    // by when it was made: a busy phone hands it on late
+    if (e.timeStamp - cameAt.current < TWICE_MS) {
       e.preventDefault();
       e.stopPropagation();
       return;

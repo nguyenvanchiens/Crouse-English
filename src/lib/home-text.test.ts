@@ -153,7 +153,7 @@ describe("the line about the days of study", () => {
 });
 
 describe("what the home page offers besides the day's card", () => {
-  const offers = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, askReminder);
+  const offers = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, { askReminder, forgets: false });
 
   it("the reminder from the second day of study on, once the first is behind them", () => {
     expect(offers(emptyState())).toBe("install");
@@ -165,6 +165,12 @@ describe("what the home page offers besides the day's card", () => {
 
   it("not once it was answered, nor where the calendar would lead out of the app it is open in", () => {
     expect(offers(came([1]), false)).toBe("install");
+  });
+
+  it("in a browser that may clear what was learned, how to keep it before the reminder, which the first day's end has offered", () => {
+    const forgetful = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, { askReminder, forgets: true });
+    for (const days of [[1, 0], [3], [40, 0]]) expect(forgetful(came(days))).toBe("install");
+    expect(forgetful(withPoints(came([5, 4, 3, 2]), FREEZE.cost))).toBe("freeze");
   });
 
   it("nothing besides a streak freeze, which stands under the greeting that day", () => {
@@ -234,7 +240,7 @@ describe("what stands for a learner in the site's header", () => {
 describe("what has been learned, under the day's card", () => {
   const line = (s: ProgressState) => learnedLine(all, s);
   /** The number at the end of what a session tells of the learner's growing total. */
-  const told = (s: ProgressState, lesson: Lesson, part: LessonPart) => Number(grewLine(s, A1, lesson, part)?.match(/: (\d+)/)?.[1]);
+  const told = (s: ProgressState, lesson: Lesson, part: LessonPart, c = A1) => Number(grewLine(s, c, lesson, part)?.match(/: (\d+)/)?.[1]);
 
   it("nothing for who has met no word, whatever else they have done", () => {
     expect(line(emptyState())).toBeNull();
@@ -251,7 +257,7 @@ describe("what has been learned, under the day's card", () => {
     const three = study(A1).filter((l) => l.parts).slice(0, 3);
     expect(line(cover(came([0], 4), A1, three))).toBe("4 từ · 3 bài đã qua · 3 bài đọc");
     // lessons without parts have nothing to read
-    expect(line(cover(came([0], 4), A2, study(A2).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
+    expect(line(cover(came([0], 4), B1, study(B1).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
   });
 
   it("says the numbers that the end of a session and the learner's own page say", () => {
@@ -259,7 +265,9 @@ describe("what has been learned, under the day's card", () => {
     const last = study(A1).slice(0, 7).filter((l) => l.parts).at(-1)!;
     const behind = all.reduce((n, c) => n + courseStanding(c, s).covered, 0);
     expect(behind).toBe(10);
-    expect(line(s)).toBe(`${told(s, first, "words")} từ · ${behind} bài đã qua · ${told(s, last, "read")} bài đọc`);
+    // of all courses together
+    const read = told(s, last, "read") + told(s, study(A2)[0], "read", A2);
+    expect(line(s)).toBe(`${told(s, first, "words")} từ · ${behind} bài đã qua · ${read} bài đọc`);
   });
 });
 

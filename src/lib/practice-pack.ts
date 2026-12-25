@@ -185,7 +185,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
     minutes: lesson.minutes,
     review: lesson.review === true,
     british: course.goal === "phat-am",
-    words: saidFirst(lesson, own.map((w) => packWord(course, w, true))),
+    words: saidFirst(lesson, own.map((w) => packWord(course, w, true, lesson))),
     earlier,
     sentences,
     ...(names.length > 0 ? { names } : {}),

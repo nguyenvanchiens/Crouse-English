@@ -3,6 +3,7 @@ import { PLACEMENT_QUESTIONS } from "@/content/placement";
 import type { Course, Lesson } from "@/content/types";
 import { getCourses } from "./content";
 import { lessonsOf } from "./learn-path";
+import { partsOf } from "./part-marks";
 import { hoursOfLevels, levelRows, partLines } from "./pitch";
 import { DONT_KNOW, PLACEMENT_LEVELS, placementSettled, scorePlacement } from "./placement";
 import { seeded } from "./practice";
@@ -68,15 +69,27 @@ describe("what a lesson is made of", () => {
       { part: "own", name: "Nói và viết", text: "Giới thiệu về bạn" },
     ]);
   });
+  it("the parts it has, where its own drill stands in the place of the real people", () => {
+    const drilled = { talk: "Sau kỳ nghỉ Tết", drill: "Câu hỏi ở quá khứ", read: "Bốn ngày ở Hà Giang", own: "Kỳ nghỉ của bạn" };
+    expect(partLines(lesson(25, { parts: drilled, steps: [{ type: "vocab", words }] })).map((x) => [x.part, x.text])).toEqual([
+      ["words", "hello, name, student, teacher…"],
+      ["talk", drilled.talk],
+      ["drill", drilled.drill],
+      ["read", drilled.read],
+      ["own", drilled.own],
+    ]);
+  });
   it("nothing for a lesson that is not learned in parts", () => {
     expect(partLines(lesson(30, { steps: [{ type: "vocab", words }] }))).toEqual([]);
   });
 
-  /* The home page and /bat-dau say that a lesson of A1 has five short parts, and what the quick practice of A2 to C1 has instead. */
-  it("in parts: every lesson of A1, and none of another course", () => {
-    const inParts = (c: Course) => lessonsOf(c).filter((l) => !l.review && !l.final).map((l) => l.parts !== undefined);
-    expect(new Set(inParts(course("tieng-anh-a1")))).toEqual(new Set([true]));
-    for (const c of courses.filter((c) => c.slug !== "tieng-anh-a1")) expect(inParts(c).filter(Boolean), c.slug).toEqual([]);
+  /* The home page and /bat-dau say that a lesson of A1 and A2 has five short parts, which these are, and what the quick practice of B1 to C1 has instead. */
+  it("in five parts: every lesson of A1 and A2, and none of another course", () => {
+    const named = (c: Course) => [...new Set(lessonsOf(c).filter((l) => !l.review && !l.final).map((l) => partsOf(l).join(" ")))];
+    for (const c of courses) {
+      const parts = { "tieng-anh-a1": "words talk hear read own", "tieng-anh-a2": "words talk drill read own" }[c.slug] ?? "";
+      if (c.status === "open") expect(named(c), c.slug).toEqual([parts]);
+    }
   });
 });
 

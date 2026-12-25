@@ -1,5 +1,11 @@
+"use client";
+
+import { useEffect, useRef, type MouseEvent } from "react";
 import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { onward } from "@/lib/lesson-steps";
+
+/** A tap this soon after a step has come was meant for the one before it: the second of a double tap. */
+const TWICE_MS = 450;
 
 interface StepBarProps {
   /** the names of the lesson's steps, in order */
@@ -22,6 +28,15 @@ interface StepBarProps {
  * bar then names those left out once the last one is done, and leads to them: a full lesson is every step of it.
  */
 export function StepBar({ names, completed, at, open, wasFull, hint, onStep, onFinish }: StepBarProps) {
+  const cameAt = useRef(0);
+  useEffect(() => {
+    cameAt.current = performance.now();
+  }, [at]);
+  /** A tap in the bar, before its button gets it. */
+  const beforeTap = (e: MouseEvent) => {
+    if (performance.now() - cameAt.current < TWICE_MS) e.stopPropagation();
+  };
+
   const done = completed[at];
   const next = onward(completed, at, open);
   const goesBack = typeof next === "number" && next < at;
@@ -40,7 +55,7 @@ export function StepBar({ names, completed, at, open, wasFull, hint, onStep, onF
 
   return (
     // stays at the bottom of the screen: a lecture is long, and the way on should not be at its very end
-    <div data-over-page="all" className="sticky bottom-0 z-20 -mx-4 mt-10 border-t-[2.5px] border-ink bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
+    <div data-over-page="all" onClickCapture={beforeTap} className="sticky bottom-0 z-20 -mx-4 mt-10 border-t-[2.5px] border-ink bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
       <div role="status" className="sm:hidden">
         {note && <p className={`mb-2 text-sm ${tone}`}>{note}</p>}
       </div>

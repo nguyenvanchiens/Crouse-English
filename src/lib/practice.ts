@@ -1,4 +1,5 @@
 import type { AskCard, Exercise, Frame, HelpWord, Lesson, Level, ListenChooseExercise } from "@/content/types";
+import type { Sprite } from "@/content/pictures";
 import type { Asked } from "./progress-core";
 import type { Stretch } from "./scene";
 import { checkChoice, checkCorrection, checkFillBlank, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
@@ -23,8 +24,10 @@ export interface PackWord {
   /** syllables and the stressed one, to show how it is said (the lesson's own words) */
   syl?: string[];
   st?: number;
-  /** a picture of it (A1's words that can be seen) */
+  /** an emoji of it (A1's words that can be seen) */
   pic?: string;
+  /** a drawing of it, in the emoji's place: only in the sessions of its own lesson, whose words are all on one picture */
+  img?: Sprite;
   /** how to say it, for a Vietnamese speaker (the lesson's own words) */
   tip?: string;
   /** said in a British voice (the pronunciation course) */
@@ -310,6 +313,11 @@ export function clipsIn(items: readonly Item[]): ClipFile[] {
     return file ? [{ src: file.src, bytes: file.bytes }] : [];
   });
   return files.filter((f, i) => files.findIndex((x) => x.src === f.src) === i);
+}
+
+/** The pictures with the drawings of its words, each once: on their way before the first word with one is shown. */
+export function drawingsIn(items: readonly Item[]): string[] {
+  return [...new Set(items.flatMap((x) => ((x.kind === "teach" || x.kind === "recall") && x.word.img ? [x.word.img.src] : [])))];
 }
 
 /** Whether every line of a scene is among those heard to their end. */

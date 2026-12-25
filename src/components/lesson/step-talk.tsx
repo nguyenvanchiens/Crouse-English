@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Eye, EyeOff, Play, Square } from "lucide-react";
 import { SceneLines } from "@/components/listening/scene-lines";
-import { SceneStage, SlowButton } from "@/components/listening/scene-stage";
+import { SceneStage } from "@/components/listening/scene-stage";
 import { canHear, onItsWay } from "@/components/listening/use-scene-player";
 import { playCut } from "@/components/practice/item-sound";
 import type { DialogueStep, Exercise } from "@/content/types";
@@ -90,13 +90,12 @@ function ByEar({
       <div className="mt-4" onClickCapture={() => setFollow(false)}>
         <SceneStage scene={scene} player={player} />
       </div>
-      <div className="mt-2 flex min-h-11 items-center justify-between gap-3">
+      <div className="mt-2 flex min-h-11 items-center">
         {silent && scene.sound ? (
           <button type="button" className="btn btn-ghost" onClick={player.retry}>Tải lại tiếng</button>
         ) : (
           <p className="text-ink-soft">{seen ? "Nghe lại bao nhiêu lần cũng được." : "Nghe trước, chưa cần nhìn chữ. Nghe hết một lần là lời hiện ra."}</p>
         )}
-        {!silent && <SlowButton player={player} />}
       </div>
 
       <section className="mt-6">

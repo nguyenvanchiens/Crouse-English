@@ -10,7 +10,7 @@ import type { LessonPart } from "@/content/types";
 import { GUIDED_HOURS, contentHours, formatHours } from "@/lib/course-utils";
 import { getCourseSummaries } from "@/lib/content";
 import type { Pose } from "@/lib/mascot";
-import { PARTS } from "@/lib/part-marks";
+import { COURSE_PARTS } from "@/lib/part-marks";
 import { PART_NAMES, SHORT } from "@/lib/part-text";
 import { A1_TAKES, hoursOfLevels } from "@/lib/pitch";
 
@@ -28,6 +28,8 @@ const LESSON_STEPS = [
   ["Luyện nói", "Nghe mẫu, bấm nói và xem máy nghe được gì. Rồi nói tự do và so với bài mẫu."],
   ["Thực hành", "Viết đủ số từ yêu cầu rồi mới xem bài mẫu và tự chấm. Muốn được chấm, dán bài vào Write & Improve."],
 ];
+
+const A1_PARTS = COURSE_PARTS["tieng-anh-a1"];
 
 /** A week of A1 at two short sessions a day: each day one part of the lesson, and a review. */
 const WEEK: { day: string; part: LessonPart; what: string }[] = [
@@ -111,8 +113,8 @@ export default async function StartHerePage() {
       title: "Học khóa đúng cấp, lần lượt từng bài",
       time: `khoảng ${hoursOfLevels(courses)} giờ mỗi cấp`,
       body: [
-        `Mỗi bài A1 chia thành ${PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}: ${PARTS.map((p) => PART_NAMES[p]).join(", ")}.`,
-        `Từ A2 đến C1, một bài thường cần 2 đến 4 lượt ${SHORT} để gặp hết từ và mẫu câu. Hội thoại, bài đọc, luyện nói và viết nằm trong bài đầy đủ, khoảng 30–35 phút.`,
+        `Mỗi bài A1 và A2 chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Ở A2, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}.`,
+        `Từ B1 đến C1, một bài thường cần 2 đến 4 lượt ${SHORT} để gặp hết từ và mẫu câu. Hội thoại, bài đọc, luyện nói và viết nằm trong bài đầy đủ, khoảng 30–35 phút.`,
       ],
       href: "/khoa-hoc",
       link: "Xem các khóa học",
@@ -204,7 +206,7 @@ export default async function StartHerePage() {
         <div className="mt-5 space-y-2 text-pretty text-lg">
           <p>Theo lịch này, {A1_TAKES.weekdays} là xong A1. Học cả cuối tuần thì {A1_TAKES.two}; mỗi ngày chỉ một lượt thì {A1_TAKES.one}.</p>
           <p>Hôm nào bận, một lượt {SHORT} là đủ để giữ chuỗi ngày học.</p>
-          <p>Từ A2, ngày thường vẫn luyện 5–10 phút, còn bài đầy đủ thì chia làm hai buổi, mỗi buổi 15–20 phút.</p>
+          <p>A2 học y như vậy. Từ B1, ngày thường vẫn luyện 5–10 phút, còn bài đầy đủ thì chia làm hai buổi, mỗi buổi 15–20 phút.</p>
         </div>
       </section>
 

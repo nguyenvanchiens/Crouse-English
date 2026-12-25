@@ -40,11 +40,12 @@ const chainOf = (state: ProgressState, today: string): number => displayStreak(s
 
 /**
  * What the home page offers besides the day's card, one thing at a time: a streak freeze on the day it can still save
- * the chain, the daily reminder from the second day of study on where it can be asked for (`askReminder`), else the
- * site's own place on the phone.
+ * the chain; where the browser may clear what was learned (`forgets`), how to keep it; the daily reminder from the
+ * second day of study on where it can be asked for (`askReminder`); else the site's own place on the phone.
  */
-export function homeOffer(state: ProgressState, today: string, askReminder: boolean): "freeze" | "reminder" | "install" {
+export function homeOffer(state: ProgressState, today: string, { askReminder, forgets }: { askReminder: boolean; forgets: boolean }): "freeze" | "reminder" | "install" {
   if (chainToSave(state, today) !== null) return "freeze";
+  if (forgets) return "install";
   const before = daysStudied(state) - (state.streak.lastDay === today ? 1 : 0);
   return askReminder && before > 0 ? "reminder" : "install";
 }

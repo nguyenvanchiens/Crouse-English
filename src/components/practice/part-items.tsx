@@ -2,14 +2,16 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BookOpenText, Check, Eye, EyeOff, Mic, Play, RotateCcw, Snail, Square, Volume2 } from "lucide-react";
+import { sceneIntro, sceneNote } from "@/content/pictures";
 import type { Exercise, HelpWord } from "@/content/types";
 import { SceneLines } from "@/components/listening/scene-lines";
-import { SceneStage, SlowButton } from "@/components/listening/scene-stage";
+import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
-import { ownSentences, readAloud, sentencesOf, wordsIn } from "@/lib/own-text";
-import { SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
+import { aloudLabel, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
+import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
 import { matchSpeech } from "@/lib/scoring";
 import { speak, stopSpeaking } from "@/lib/sound";
+import { ExerciseTitle } from "./exercise-title";
 import { Foot, type FootButton } from "./foot";
 import { Bubble, ItemTitle, Options, Speaker, TextBox, type ViewOf } from "./item-ui";
 import { playCut } from "./item-sound";
@@ -48,7 +50,11 @@ function Question({ x, answer, graded, onAnswer }: Pick<ViewOf<"scene">, "answer
   );
 }
 
-const TEXT_LINK = "inline-flex min-h-11 items-center gap-1.5 self-start font-semibold underline underline-offset-4";
+/** As high as the room between the session's bars: the stage gives way, the question keeps its place. Side by side where it is wide, or low. */
+const SCENE =
+  "mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col gap-3 lg:max-w-none lg:grid lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[minmax(0,1fr)] lg:items-start lg:gap-x-8 short:min-[32rem]:max-w-none short:min-[32rem]:grid short:min-[32rem]:grid-cols-2 short:min-[32rem]:grid-rows-[minmax(0,1fr)] short:min-[32rem]:items-start short:gap-x-5";
+/** Beside something heard the answers are a little lower than elsewhere, so that all of them stay in sight. */
+const ANSWERS = "flex shrink-0 flex-col gap-3 pb-4 short:gap-2 short:pb-2 [&_ul_button]:min-h-13 [&_ul_button]:py-1.5 [&_ul_button]:leading-snug short:[&_ul_button]:min-h-12 short:min-[32rem]:[&_ul]:grid-cols-1";
 
 /** A piece of a conversation and a question about it: read the question, listen, answer. The words come when asked for. */
 export function SceneView({ item, answer, graded, onAnswer, desk }: ViewOf<"scene">) {
@@ -74,27 +80,32 @@ export function SceneView({ item, answer, graded, onAnswer, desk }: ViewOf<"scen
   } else if (!begun) main = { label: "Nghe", onPress: () => player.play(from, to), disabled: !canHear(player), icon: <Play className="size-5 fill-ink" aria-hidden /> };
   else if (player.playing && answer === null) main = { label: "Dừng", onPress: player.stop, icon: <Square className="size-4 fill-ink" aria-hidden /> };
 
+  const say = written ? (
+    <p>Chạm câu nào, nghe câu đó.</p>
+  ) : begun ? (
+    <button type="button" onClick={() => setShown(true)} className="inline-flex min-h-11 items-center gap-1.5 text-left font-semibold text-ink underline underline-offset-4">
+      <Eye className="size-5 shrink-0" aria-hidden />
+      {graded ? "Xem lời vừa nghe" : "Khó quá, cho xem chữ"}
+    </button>
+  ) : (
+    <p>Đọc câu hỏi trước, rồi bấm Nghe.</p>
+  );
+
   return (
-    <div className={COLUMN}>
-      <SceneStage scene={scene} from={from} to={to} player={player} context={from === 0 && !item.again} />
-      {/* always there, so that the answers stay where they are under a thumb about to tap */}
-      {!silent && (
-        <div className="-my-1.5 flex min-h-11 items-center justify-between gap-3 short:-my-1 short:min-h-9">
-          {written ? (
-            <p className="text-ink-soft">Chạm câu nào, nghe câu đó.</p>
-          ) : begun ? (
-            <button type="button" onClick={() => setShown(true)} className={TEXT_LINK}>
-              <Eye className="size-5" aria-hidden />
-              {graded ? "Xem lời vừa nghe" : "Khó quá, cho xem chữ"}
-            </button>
-          ) : (
-            <p className="text-ink-soft">Đọc câu hỏi trước, rồi bấm Nghe.</p>
-          )}
-          <SlowButton player={player} />
-        </div>
-      )}
-      {written && <SceneLines scene={scene} from={from} to={to} player={player} />}
-      <Question x={item.exercise} answer={answer} graded={graded} onAnswer={onAnswer} />
+    <div className={SCENE}>
+      <SceneStage
+        scene={scene}
+        from={from}
+        to={to}
+        player={player}
+        intro={from === 0 && !item.again && !isRetry(item) ? sceneIntro(scene) : undefined}
+        words={written && <SceneLines scene={scene} from={from} to={to} player={player} follow tight asked={shown} />}
+        say={say}
+        whole
+      />
+      <div className={ANSWERS}>
+        <Question x={item.exercise} answer={answer} graded={graded} onAnswer={onAnswer} />
+      </div>
       {graded === null && <Foot side={side} main={main} />}
     </div>
   );
@@ -123,6 +134,7 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
     !desk.reading,
   );
   const [showVi, setShowVi] = useState(false);
+  const note = sceneNote(scene);
   const ready = canHear(player);
   const whole = far >= all;
   const again: FootButton = { label: "Nghe lại", onPress: () => player.play(), icon: <RotateCcw className="size-5" aria-hidden /> };
@@ -139,8 +151,9 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
   return (
     <div className={COLUMN}>
       {scene.picture && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={scene.picture} alt="" width={800} height={450} decoding="async" className="h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-52 short:hidden" />
+        <div className="@container overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink short:hidden">
+          <SceneDrawing scene={scene} player={player} className="h-36 sm:h-52" />
+        </div>
       )}
       <div>
         <ItemTitle>{ready ? "Nghe lại, nhìn lời" : "Đọc lại cả đoạn"}</ItemTitle>
@@ -159,6 +172,11 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
         )}
       </div>
       <SceneLines scene={scene} player={player} showVi={showVi} follow />
+      {note && (
+        <p className="rounded-2xl bg-sun-soft px-4 py-3">
+          <strong>Để ý:</strong> {note}
+        </p>
+      )}
       {scene.real && <p className="text-sm text-ink-soft">Trích từ Let’s Learn English của VOA Learning English, người Mỹ nói.</p>}
       <Foot side={side} main={main} />
     </div>
@@ -352,7 +370,7 @@ export function AskView({ item, desk, tts, stt }: ViewOf<"ask">) {
           {stt ? (
             <>
               <MicButton listening={mic.listening} onPress={mic.start} />
-              <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
+              <p role="status" className="min-h-6 text-center font-semibold text-tangerine-ink">{mic.problem}</p>
             </>
           ) : (
             <p className="text-center text-ink-soft">Nói to câu hỏi của bạn, rồi bấm nút bên dưới.</p>
@@ -362,7 +380,7 @@ export function AskView({ item, desk, tts, stt }: ViewOf<"ask">) {
         <>
           <Turn mine who="Bạn hỏi" en={card.en[0]} vi={card.vi} onHear={tts ? () => speak(card.en[0]) : undefined}>
             {heard && (
-              <p className={`mt-1.5 font-semibold ${right ? "text-leaf" : ""}`}>
+              <p className={`mt-1.5 font-semibold ${right ? "text-leaf-ink" : ""}`}>
                 {right ? "Bạn nói rõ lắm! " : ""}
                 <span className="font-medium text-ink-soft">Máy nghe được: “{heard}”</span>
               </p>
@@ -391,10 +409,10 @@ export function AskView({ item, desk, tts, stt }: ViewOf<"ask">) {
 }
 
 /** Words to write with, folded until they are needed. */
-function HelpWords({ words, onPick }: { words: HelpWord[]; onPick: (en: string) => void }) {
+function HelpWords({ words, open = false, onPick }: { words: HelpWord[]; open?: boolean; onPick: (en: string) => void }) {
   if (words.length === 0) return null;
   return (
-    <details className="rounded-2xl border-2 border-ink/15 bg-card">
+    <details open={open} className="rounded-2xl border-2 border-ink/15 bg-card">
       <summary className="min-h-11 cursor-pointer px-4 py-2.5 font-semibold">Từ cần dùng</summary>
       <ul className="flex flex-wrap gap-2 px-4 pb-4 pt-1">
         {words.map(([en, vi]) => (
@@ -452,24 +470,30 @@ const useGaps = (own: PackOwn, desk: ViewOf<"frame">["desk"]) => {
 
 /** A sentence about oneself to finish. */
 export function FrameView({ item, desk }: ViewOf<"frame">) {
-  const { own, n, frame } = item;
+  const { own, n, frame, only } = item;
   const { gaps, put } = useGaps(own, desk);
   const empty = gaps[n].trim() === "";
+  const those = only ?? gaps.map((_, i) => i);
+  const at = those.indexOf(n);
+  // this one is among them: the button waits for it
+  const toSay = those.filter((i) => i === n || gaps[i].trim() !== "").length;
+  const label = at + 1 < those.length ? "Câu tiếp" : only ? aloudLabel(toSay) : "So với bài mẫu";
   return (
     <div className={COLUMN}>
       <div className="flex items-baseline justify-between gap-3">
         <ItemTitle>{own.title}</ItemTitle>
         <p className="shrink-0 font-bold tabular-nums text-ink-soft">
-          Câu {n + 1}/{gaps.length}
+          Câu {at + 1}/{those.length}
         </p>
       </div>
       <div className="rounded-[1.25rem] border-[2.5px] border-ink bg-card px-5 py-4 short:py-2">
         <GapSentence own={own} n={n} value={gaps[n]} onChange={(v) => put(n, v)} onEnter={() => !empty && desk.next()} autoFocus />
         <p className="mt-1 text-ink-soft">{frame.vi}</p>
       </div>
-      <HelpWords words={frame.help} onPick={(en) => put(n, en)} />
-      {n === 0 && <p className="text-sm text-ink-soft">Những gì bạn viết chỉ lưu trên máy này.</p>}
-      <Foot side={{ label: "Bỏ qua", onPress: desk.next }} main={{ label: n + 1 < gaps.length ? "Câu tiếp" : "So với bài mẫu", onPress: desk.next, disabled: empty }} />
+      {/* on the first day most of these are new: a tap finishes the sentence */}
+      <HelpWords words={frame.help} open={only !== undefined} onPick={(en) => put(n, en)} />
+      {at === 0 && <p className="text-sm text-ink-soft">Những gì bạn viết chỉ lưu trên máy này.</p>}
+      <Foot side={{ label: "Bỏ qua", onPress: desk.next }} main={{ label, onPress: desk.next, disabled: empty }} />
     </div>
   );
 }
@@ -496,7 +520,7 @@ export function ComposeView({ item, desk }: ViewOf<"compose">) {
       </ol>
       <div>
         <TextBox value={text} onChange={write} onEnter={() => undefined} disabled={false} label="Bài viết của bạn" placeholder="Hi …" lines={6} tone="border-ink" />
-        <p className={`mt-1.5 text-right font-semibold tabular-nums ${n >= minWords ? "text-leaf" : "text-ink-soft"}`}>
+        <p className={`mt-1.5 text-right font-semibold tabular-nums ${n >= minWords ? "text-leaf-ink" : "text-ink-soft"}`}>
           {n}/{minWords} từ
         </p>
       </div>
@@ -535,7 +559,7 @@ export function CompareView({ item, desk }: ViewOf<"compare">) {
               <GapSentence own={own} n={n} value={gaps[n]} onChange={(v) => put(n, v)} small />
               <p className="mt-1 text-ink-soft">
                 Mẫu:{" "}
-                <span lang="en" className="font-semibold text-leaf">{`${f.before} ${f.sample}${f.after}`.trim()}</span>
+                <span lang="en" className="font-semibold text-leaf-ink">{`${f.before} ${f.sample}${f.after}`.trim()}</span>
               </p>
             </li>
           ))}
@@ -555,22 +579,25 @@ export function CompareView({ item, desk }: ViewOf<"compare">) {
   );
 }
 
-/** What was written, said aloud, a sentence at a time. */
+/** What was written, said aloud, a sentence at a time. At the end of a first session it is not yet the lesson's last part. */
 export function TellView({ item, desk, tts, stt }: ViewOf<"tell">) {
-  const { own } = item;
-  const mine = "frames" in own.write ? ownSentences(own, desk.own).map((s) => s.en) : sentencesOf(desk.own.text ?? "");
+  const { own, only } = item;
+  const mine = toldIn(item, desk.own);
   const model = "frames" in own.write ? own.write.frames.map((f) => `${f.before} ${f.sample}${f.after}`.trim()) : sentencesOf(own.write.model);
   const sentences = mine.length > 0 ? mine : model;
   const [at, setAt] = useState(0);
   const [results, setResults] = useState<Record<number, { word: string; matched: boolean }[]>>({});
+  const said = () => {
+    if (!only) desk.mark("said");
+  };
   const mic = useMic((text) => {
     if (!text.trim()) return;
-    desk.mark("said");
+    said();
     setResults((r) => ({ ...r, [at]: readAloud(sentences[at], text) }));
     setAt((i) => Math.min(i + 1, sentences.length - 1));
   });
   const read = () => {
-    desk.mark("said");
+    said();
     desk.next();
   };
   const over = sentences.every((_, i) => results[i] !== undefined);
@@ -587,7 +614,7 @@ export function TellView({ item, desk, tts, stt }: ViewOf<"tell">) {
               <span lang="en">
                 {results[i]
                   ? results[i].map((w, k) => (
-                      <span key={k} className={w.matched ? "text-leaf" : "text-tangerine-deep underline decoration-wavy"}>
+                      <span key={k} className={w.matched ? "text-leaf-ink" : "text-tangerine-ink underline decoration-wavy"}>
                         {w.word}{" "}
                       </span>
                     ))
@@ -603,7 +630,7 @@ export function TellView({ item, desk, tts, stt }: ViewOf<"tell">) {
           </li>
         ))}
       </ol>
-      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
+      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-ink">{mic.problem}</p>
       {!stt ? (
         <Foot side={{ label: "Bỏ qua", onPress: desk.next }} main={{ label: "Tôi đọc rồi", onPress: read }} />
       ) : over ? (
@@ -625,7 +652,7 @@ export function SaidView({ item, answer, graded, onAnswer, tts, onHear }: ViewOf
   const silent = item.read === true || (!item.sound && !tts);
   return (
     <div className={COLUMN}>
-      <ItemTitle>{x.question}</ItemTitle>
+      <ExerciseTitle>{x.question}</ExerciseTitle>
       {silent || graded ? (
         // in the place of the two buttons: the options hardly move when the words come out
         <div className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-card px-4 py-3 [min-height:6.25rem] short:min-h-0 short:py-2">

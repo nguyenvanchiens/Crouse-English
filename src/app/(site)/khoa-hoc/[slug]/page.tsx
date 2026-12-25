@@ -12,6 +12,7 @@ import { COURSE_LINES } from "@/content/course-lines";
 import { getCourse, getCourses } from "@/lib/content";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
 import { levelPose } from "@/lib/mascot";
+import { partsOf } from "@/lib/part-marks";
 import type { StudyResource } from "@/content/types";
 import Link from "next/link";
 
@@ -33,6 +34,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
   if (!course) notFound();
   const meta = GOAL_META[course.goal];
   const pose = levelPose(course);
+  const inParts = flattenLessons(course).find((x) => x.lesson.parts);
 
   return (
     <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-6 px-4 pb-14 pt-6 sm:gap-y-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -85,7 +87,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
         <section aria-labelledby="syllabus">
           <h2 id="syllabus" className="font-display text-3xl font-extrabold">Giáo trình</h2>
           <div className="mt-6 space-y-4">
-            {flattenLessons(course).some((x) => x.lesson.parts) && <LessonPartsNote />}
+            {inParts && <LessonPartsNote parts={partsOf(inParts.lesson)} />}
             <Syllabus course={course} />
           </div>
         </section>

@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import { LESSON_PARTS } from "@/content/parts";
+import { wordPicture } from "@/content/pictures/words";
 import { IN_TEXT, PHRASES } from "@/content/phrases";
 import type { Lesson } from "@/content/types";
 import { packParts } from "./pack-parts";
 import { buildPack } from "./practice-pack";
-import { courseExercises } from "./review-source";
+import { courseExercises, courseWords } from "./review-source";
 
 const A1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
 const A2 = COURSES.find((c) => c.slug === "tieng-anh-a2")!;
@@ -138,5 +139,42 @@ describe("what a lesson's short sessions are made of", () => {
 
   it("says what a message means once it was answered", () => {
     expect(hear.message.exercise.meaning).toEqual({ en: parts.hear!.message.audioText, vi: parts.hear!.messageVi });
+  });
+});
+
+describe("the drawing of a new word", () => {
+  const lessons = A1.modules.flatMap((m) => m.lessons);
+  const first = buildPack(A1, lesson.slug)!;
+
+  it("comes with a word of the lesson that has one, all from one picture, and no emoji beside it", () => {
+    const drawn = first.words.filter((w) => w.img);
+    expect(drawn.length).toBeGreaterThan(5);
+    for (const w of drawn) {
+      expect(w.img, w.w).toEqual(wordPicture(A1.slug, lesson.slug, w.w));
+      expect(w.pic, w.w).toBeUndefined();
+    }
+    for (const l of lessons.filter((l) => !l.review && !l.final)) {
+      const { words, parts } = buildPack(A1, l.slug)!;
+      const all = [...words, ...Object.values(parts?.extra ?? {}).flat()];
+      expect(new Set(all.flatMap((w) => (w.img ? [w.img.src] : []))).size, l.slug).toBeLessThanOrEqual(1);
+      // none is left out
+      for (const w of all) expect(w.img ?? null, `${l.slug}: ${w.w}`).toEqual(wordPicture(A1.slug, l.slug, w.w));
+    }
+  });
+
+  it("is there for every word that has an emoji; one that nothing shows plainly has neither", () => {
+    const plain = lessons.filter((l) => !l.review && !l.final).flatMap((l) => buildPack(A1, l.slug)!.words.filter((w) => !w.img));
+    expect(plain.map((w) => w.w)).toEqual(expect.arrayContaining(["because", "single", "anything"]));
+    expect(plain.flatMap((w) => (w.pic ? [w.w] : []))).toEqual([]);
+  });
+
+  it("stays with its lesson: words from many lessons at once would fetch a picture for each", () => {
+    const review = lessons.find((l) => l.review)!;
+    expect(buildPack(A1, review.slug)!.words.some((w) => w.img)).toBe(false);
+    expect(buildPack(A1, lessons[3].slug)!.earlier.some((w) => w.img)).toBe(false);
+    const later = Object.values(courseWords(A1).lessons).flat();
+    expect(later.some((w) => w.img)).toBe(false);
+    // the emoji is there instead
+    expect(later.find((w) => w.w === "bag")?.pic).toBe("👜");
   });
 });
