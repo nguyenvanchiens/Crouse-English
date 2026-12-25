@@ -88,6 +88,15 @@ export const ICON_ART: Record<string, string[]> = {
   stone: ["..zzz...", ".zxzzZ..", "zzzzzZZ.", "zzzZZZZ.", ".ZZZZZ.."],
 };
 
+/* ---- what is found up the Snowy Peaks, in the icons' own cold colours */
+const FIND_PAL: Record<string, string> = { ...BASE, D: "#4aa3e0", d: "#2c6fae", E: "#d6f3ff", s: "#e3ecf6" };
+const FIND_ART: Record<string, string[]> = {
+  snowberry: ["...LL.....", "..LMLL.b..", "...LL.b...", ".xxx.bxxx.", "xxxsxbxxsx", "xsxxxxsxxx", ".xxxsxxxx.", "..xxxxxs..", "...xsxx...", "....xx...."],
+  icicle: ["xxxxxxxxxx", "sEBDsEBDEs", ".EBD.EBD.B", "..BD.EBD.D", "..BD.EBD..", "...D..BD..", "......BD..", "......B...", "......D..."],
+  frostflower: ["...E.E....", "..EBEBE...", ".EBBEBBE..", "..BEDEB...", ".EBBEBBE..", "..EBEBE...", "...E.E....", "....L.....", "...ML.....", "....LM....", "....L....."],
+  icecrystal: ["....E.....", "...EBD....", "..EBBDd...", ".EBBEDdd..", "EBBEBDDdd.", ".BBBDDdd..", "..BDDdd...", "...Ddd....", "....d....."],
+};
+
 /* ---- decorations */
 const DECOR_ART: Record<string, string[]> = {
   tree: ["....MMMM....", "..MMLMMMMM..", ".MMLLMMLMMM.", "MMLMMMLLMMMM", "MLMMLMMMMLMM", ".MMMMLMMMMM.", "..MMMMMMMM..", ".....nn.....", ".....nn.....", "....NnnN...."],
@@ -176,7 +185,7 @@ export function sprites(): Sprites {
     // the crops, and the fish the ponds give (as goods: in the barn, over a pond, in a customer's order)
     crops: { ...map(CROP_ART, (r) => makeSprite(r, BASE)), ...Object.fromEntries(POND_GOODS.map((k) => [k, makeSprite(FISH_ART[k], FISH_PAL)])) },
     animals: map(ANIMAL_ART, (r) => ({ right: makeSprite(r, BASE), left: makeSprite(r, BASE, true, true) })),
-    icons: map(ICON_ART, (r) => makeSprite(r, BASE)),
+    icons: { ...map(ICON_ART, (r) => makeSprite(r, BASE)), ...map(FIND_ART, (r) => makeSprite(r, FIND_PAL)) },
     decor: map(DECOR_ART, (r) => makeSprite(r, BASE)),
   };
   return shared;

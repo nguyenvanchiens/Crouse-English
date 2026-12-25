@@ -18,7 +18,7 @@ export default parts({
           "Sorry! I didn't know I had to ask you first.",
         ],
         0,
-        "Người kia ngỏ ý giúp: Nếu cần người phụ chuyển nhà thì bạn cứ nói một tiếng nhé. Hãy cảm ơn: That's so kind. I might just take you up on that. (Bạn tốt quá. Có khi mình nhờ thật đấy.) What time do you want me there? là tưởng chính bạn phải đi giúp, còn I didn't know I had to ask you first là tưởng bị trách.",
+        "Người kia ngỏ ý giúp: Cần người phụ chuyển nhà thì bạn cứ nói nhé. Hãy cảm ơn: That's so kind. I might just take you up on that. (Bạn tốt quá. Có khi mình nhờ thật đấy.) What time do you want me there? là tưởng mình phải đi giúp, còn Sorry! là tưởng bị trách.",
       ),
       reply(
         "c1-n07-p2",
@@ -29,7 +29,7 @@ export default parts({
           "Really? So who told you I was on my way?",
         ],
         1,
-        "Had I known… là chuyện không có thật: Giá mà biết bạn đến thì mình đã nướng bánh rồi! Vậy là chẳng có bánh, nên đáp: Don't worry! I only decided to come an hour ago. (Đừng bận tâm! Một tiếng trước mình mới quyết định đến.) Could I have another slice? là tưởng có bánh thật, còn So who told you…? là tưởng người kia đã biết trước.",
+        "Giá mà biết bạn đến thì mình đã nướng bánh rồi! Vậy là không có bánh, nên đáp: Don't worry! I only decided to come an hour ago. (Đừng bận tâm! Một tiếng trước mình mới quyết định đến.) Another slice là tưởng có bánh thật, còn So who told you…? là tưởng người kia đã biết trước.",
       ),
       reply(
         "c1-n07-p3",
@@ -40,7 +40,7 @@ export default parts({
           "I'd need to give my current boss a month's notice.",
         ],
         2,
-        "Were we to offer… mới là giả định: Giả sử chúng tôi nhận bạn thì thứ Hai bạn bắt đầu được không? Hãy trả lời đúng điều họ hỏi: I'd need to give my current boss a month's notice. (Tôi phải báo trước cho sếp hiện tại một tháng.) I can't believe I've got it! là mừng quá sớm, còn My first day was last Monday là chuyện đã qua.",
+        "Đây mới là giả định: Nếu chúng tôi nhận bạn thì thứ Hai bạn bắt đầu được không? Hãy đáp: I'd need to give my current boss a month's notice. (Tôi phải báo trước cho sếp hiện tại một tháng.) I can't believe I've got it! là mừng quá sớm, còn Yes, I did là nói chuyện đã qua.",
       ),
     ],
   },
@@ -51,7 +51,7 @@ export default parts({
     ask: [
       askCard(
         "CHANGE OF MIND?",
-        "Ngày mai khách hàng đến ký hợp đồng. Bạn vốn hay lo xa, nên hỏi Grace, trưởng nhóm, xem giả sử họ đổi ý vào phút chót thì sao.",
+        "Công ty bạn mời được một ban nhạc nổi tiếng đến chơi ở tiệc cuối năm. Bạn vốn hay lo xa, nên hỏi Grace, trưởng ban tổ chức, xem giả sử họ đổi ý vào phút chót thì sao.",
         [
           "What if they were to change their minds at the last minute?",
           "What if they changed their minds at the last minute?",
@@ -59,8 +59,8 @@ export default parts({
           "What if they should change their minds at the last minute?",
           "What if they were to change their minds?",
           "What if they change their minds?",
-          "What if the client were to change their mind at the last minute?",
-          "What if the client changes their mind at the last minute?",
+          "What if the band were to change their minds at the last minute?",
+          "What if the band change their minds at the last minute?",
           "What happens if they change their minds at the last minute?",
           "What do we do if they change their minds at the last minute?",
           "Supposing they change their minds at the last minute, what do we do?",
@@ -68,7 +68,7 @@ export default parts({
         ],
         "Giả sử họ đổi ý vào phút chót thì sao?",
         "Then we cry for five minutes and call the next one on the list.",
-        "Thì mình khóc năm phút rồi gọi cho người tiếp theo trong danh sách.",
+        "Thì mình khóc năm phút rồi gọi cho ban nhạc tiếp theo trong danh sách.",
       ),
       askCard(
         "STILL SIGN UP?",
@@ -94,7 +94,7 @@ export default parts({
     ],
     write: {
       prompt: "Mr Whitfield, ông hàng xóm người Anh, sắp về nước. Hồi trước ông từng giúp bạn một việc đáng nhớ (học tiếng Anh, tìm việc, chữa xe…). Viết cho ông một email cảm ơn: có lời chào, lời kết và đủ ba ý dưới đây.",
-      points: ["Ông ấy đã giúp bạn việc gì", "Nếu không có sự giúp đỡ ấy, hồi đó hoặc bây giờ bạn sẽ thế nào", "Một lời mời hoặc lời ngỏ ý giúp lại, nếu sau này ông cần"],
+      points: ["Ông ấy đã giúp bạn việc gì", "Nếu không có sự giúp đỡ ấy, hồi đó hoặc bây giờ bạn sẽ thế nào", "Mời ông quay lại chơi, hoặc ngỏ ý giúp nếu sau này ông cần"],
       model: "Dear Mr Whitfield,\nI was sorry to hear that you are going home, and I'm writing to thank you. When we first met, I was too shy to say a word of English. But for your patience, I would soon have given up. Had you not chatted to me over the fence every evening, I would never have dared to apply for my present job. Should you ever come back to Hue, lunch is on me!\nWarm regards,\nHuyen",
       minWords: 40,
       help: [

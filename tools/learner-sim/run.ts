@@ -30,8 +30,8 @@ const MISTAKES = 20;
 const UNTAUGHT = 10;
 /** Of ten words due, nine are asked no more than so many days after their day. */
 const WAITED = 2;
-/** Of ten sessions put together, nine take no longer than this: "about five minutes". */
-const LONGEST = 1.2 * SESSION_SECONDS;
+/** Of ten sessions put together, nine take no longer than this: "about five minutes"; a message, and a text of B1, take one more. */
+const LONGEST: Record<string, number> = { A1: 1.2 * SESSION_SECONDS, A2: 1.25 * SESSION_SECONDS, B1: 1.3 * SESSION_SECONDS };
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(process.env.SITE ?? join(here, "../.."));
@@ -177,7 +177,10 @@ const clock = SESSIONS.flatMap((kind) => {
   const took = tookOf(everyone, kind);
   if (took.length === 0) return [];
   const longest = within(planned(took), 0.9);
-  if (longest > LONGEST) broken.push(`every kind: a session of "${kind}" takes ${minutes(longest)} minutes, for 9 in 10 of them within`);
+  for (const [level, most] of Object.entries(LONGEST)) {
+    const its = tookOf(kinds.flatMap(([name, x]) => (levelOf(x) === level ? (lived.get(name) ?? []) : [])), kind);
+    if (its.length > 0 && within(planned(its), 0.9) > most) broken.push(`${level}: a session of "${kind}" takes ${minutes(within(planned(its), 0.9))} minutes, for 9 in 10 of them within`);
+  }
   return [[kind, { sessions: took.length, median: minutes(within(planned(took), 0.5)), "9 in 10 within": minutes(longest), "played: median": minutes(within(played(took), 0.5)), "played: 9 in 10 within": minutes(within(played(took), 0.9)) }] as const];
 });
 console.log("\nHow long a session takes, in minutes: as it is put together, and played, with the questions that come back");

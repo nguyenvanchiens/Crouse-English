@@ -22,7 +22,7 @@ export default parts({
         "It's rather noisy at your end, isn't it?",
         ["Sorry about that. I'll go somewhere quieter.", "Yes, but I liked the beginning better.", "Great! I can hear you perfectly, too."],
         0,
-        "At your end là “ở phía bạn”: người kia nhắc khéo là chỗ bạn ồn quá. Hãy xử lý ngay: Sorry about that. I'll go somewhere quieter. (Xin lỗi nhé. Mình sẽ ra chỗ yên tĩnh hơn.) I liked the beginning better là hiểu end thành đoạn kết phim, còn I can hear you perfectly, too là tưởng được khen nghe rõ.",
+        "At your end là “ở phía bạn”: người kia nhắc khéo là chỗ bạn ồn quá. Hãy xử lý ngay: Sorry about that. I'll go somewhere quieter. (Xin lỗi nhé. Mình sẽ ra chỗ yên tĩnh hơn.) I liked the beginning better là hiểu end thành đoạn kết phim, còn I can hear you perfectly, too là tưởng được khen.",
       ),
       reply(
         "b2-n04-p3",

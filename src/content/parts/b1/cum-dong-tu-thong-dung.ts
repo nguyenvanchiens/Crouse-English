@@ -83,7 +83,7 @@ export default parts({
       prompt: "Mr Bell dạy một lớp trực tuyến về cách sắp xếp thời gian. Trước buổi đầu tiên, ông hỏi từng học viên: “What do you keep putting off?” Viết email trả lời Mr Bell: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Việc gì bạn cứ hoãn mãi", "Vì sao bạn hoãn", "Bạn định giải quyết việc đó thế nào, khi nào"],
       model: "Dear Mr Bell,\nI keep putting off a visit to the dentist. I know it's important, but I'm afraid that it will hurt, so I always come up with a reason not to go. I can't put it off any longer, though. I'm going to call the dentist tomorrow and sort it out.\nBest wishes,\nYen",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["I keep putting off", "Tôi cứ hoãn mãi…"],
         ["I've put it off for months", "Tôi đã hoãn việc đó mấy tháng rồi"],

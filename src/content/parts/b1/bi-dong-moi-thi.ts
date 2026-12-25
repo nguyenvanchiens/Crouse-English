@@ -85,7 +85,7 @@ export default parts({
       prompt: "Alex, một người bạn nước ngoài, vừa tự cắt tóc ở nhà, và giờ trông rất buồn cười. Alex hỏi bạn: “What do you do yourself, and what do you pay other people to do?” Viết tin nhắn trả lời Alex: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Việc gì bạn thuê hoặc nhờ người khác làm (cắt tóc, sửa xe, giặt đồ…), ở đâu", "Vì sao bạn không tự làm", "Việc gì vừa được làm xong, hoặc sắp được làm"],
       model: "Hi Alex,\nI always have my motorbike repaired at a small shop near my house. I don't do it myself because I know nothing about engines. The lights have just been replaced, so I feel much safer now. Next week I'm going to have my hair cut, too, but not by you!\nTake care!\nUyen",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["I always have my hair cut at", "Tôi luôn đi cắt tóc ở…"],
         ["I have my motorbike repaired at", "Tôi mang xe máy đi sửa ở…"],

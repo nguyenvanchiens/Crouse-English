@@ -14,28 +14,28 @@ export default parts({
         "Oh, you shouldn't have! They're beautiful!",
         ["I'm terribly sorry. I'll take them back at once.", "Don't worry. I'm sure you'll find them again.", "It's nothing, really. I'm so glad you like them."],
         2,
-        "Được tặng quà, người Anh hay kêu lên You shouldn't have! (Bạn bày vẽ quá!) để cảm ơn chứ không phải để trách. Đáp: It's nothing, really. I'm so glad you like them. (Có gì đâu. Bạn thích là tôi vui rồi.) I'm terribly sorry là tưởng mình bị trách, còn you'll find them again là an ủi người đánh mất đồ.",
+        "Được tặng quà, người Anh hay nói You shouldn't have! (Bạn bày vẽ quá!) để cảm ơn, không phải để trách. Đáp: It's nothing, really. I'm so glad you like them. (Có gì đâu. Bạn thích là tôi vui rồi.) I'm terribly sorry là tưởng mình bị trách, còn you'll find them again là an ủi người mất đồ.",
       ),
       reply(
         "b2-n07-p2",
         "You could have warned me that the client was vegetarian!",
         ["Sorry, I completely forgot. What did you order?", "Sure, I could. When would you like me to do it?", "That's very kind, but I eat almost everything."],
         0,
-        "Could have + V3 ở đây là trách nhẹ: Lẽ ra bạn có thể báo trước là khách ăn chay chứ! Hãy nhận lỗi: Sorry, I completely forgot. What did you order? (Xin lỗi, tôi quên mất. Thế bạn gọi món gì?) Sure, I could là nhận làm một việc sắp tới, còn I eat almost everything đáp cho câu hỏi bạn kiêng món gì.",
+        "Could have + V3 là trách nhẹ: Lẽ ra bạn có thể báo trước là khách ăn chay chứ! Đáp: Sorry, I completely forgot. What did you order? (Xin lỗi, tôi quên mất. Thế bạn gọi món gì?) Sure, I could là nhận một việc sắp làm, còn I eat almost everything đáp cho câu hỏi bạn kiêng gì.",
       ),
       reply(
         "b2-n07-p3",
         "You needn't have waited for me! You must be starving.",
         ["I'm so sorry. Next time I'll wait for you.", "It's fine. It's no fun eating on my own.", "All right. We'll start lunch without you, then."],
         1,
-        "Needn't have + V3 nói về việc đã làm mà hóa ra không cần: Bạn đâu cần đợi tôi! Chắc bạn đói lắm rồi. Đáp: It's fine. It's no fun eating on my own. (Không sao. Ăn một mình chán lắm.) Next time I'll wait là lời của người đã không đợi, còn We'll start lunch without you là nói khi người kia chưa đến.",
+        "Needn't have + V3 là đã làm mà hóa ra thừa: Bạn đâu cần đợi tôi! Chắc bạn đói lắm. Đáp: It's fine. It's no fun eating on my own. (Không sao. Ăn một mình chán lắm.) Next time I'll wait là lời người đã không đợi, còn We'll start lunch without you là nói với người chưa đến.",
       ),
     ],
   },
   drill: { title: "Lẽ ra: should have, could have" },
   read: {},
   own: {
-    title: "Xin lỗi một lần lỡ hẹn",
+    title: "Xin lỗi vì lỡ hẹn",
     ask: [
       askCard(
         "DO – WHAT?",

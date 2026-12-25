@@ -83,7 +83,7 @@ export default parts({
       prompt: "George, một người bạn nước ngoài lâu rồi không gặp, nhắn tin hỏi bạn: “Is life better this year?” Viết tin nhắn trả lời George: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Điều gì năm nay hơn năm ngoái (bận hơn, khỏe hơn, vui hơn…)", "Điều gì năm nay không bằng năm ngoái", "Bạn thích năm nào hơn, vì sao"],
       model: "Hi George,\nThis year is much busier than last year because I've got a new job. I'm not as fit as I was, though, so I walk to work now. The more I walk, the better I feel! I prefer this year because my days are far more interesting.\nHow about you?\nTu",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["This year is much busier than last year.", "Năm nay bận hơn năm ngoái nhiều."],
         ["My work is a bit easier now", "Bây giờ công việc của tôi dễ hơn một chút"],

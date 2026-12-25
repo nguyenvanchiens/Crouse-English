@@ -9,6 +9,7 @@ import { WORD_PICS } from "@/content/word-pics";
 import { flattenLessons, hasPics } from "./course-utils";
 import { glossText } from "./gloss";
 import type { Cut, PackParts, PackWord, SceneAsk } from "./practice";
+import { PACES } from "./practice-time";
 import { clipSound, dialogueSound, saidCut } from "./recordings";
 
 /*
@@ -86,6 +87,7 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
   const who = (role: string) => role.split(/[,(]/)[0].trim();
   const { hear, own, words } = parts;
   const picture = scenePicture(plain.slug);
+  const pace = PACES[course.level] ? { pace: PACES[course.level] } : {};
   return {
     names: plain.parts,
     extra: { talk: extra(words.talk ?? []), hear: extra(words.hear ?? []), read: extra(words.read) },
@@ -114,8 +116,9 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
       paragraphs: reading.paragraphs,
       glossed: glossText(reading.paragraphs, reading.glossary, [...[IN_TEXT[plain.slug] ?? {}, PHRASES].flatMap((words) => Object.entries(words).map(([w, vi]) => ({ w, vi }))), ...wordsOf(course)]),
       questions: reading.questions,
+      ...pace,
       ...(parts.read.statement ? { statement: parts.read.statement } : {}),
     },
-    own: { ...own, ask: own.ask.map((card, i) => ({ ...card, ...cut(`ask-${i}`) })) },
+    own: { ...own, ...pace, ask: own.ask.map((card, i) => ({ ...card, ...cut(`ask-${i}`) })) },
   };
 }

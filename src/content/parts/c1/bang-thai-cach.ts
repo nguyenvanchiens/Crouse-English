@@ -18,7 +18,7 @@ export default parts({
           "Of course. I won't tell a soul.",
         ],
         2,
-        "Go any further ở đây là lan ra ngoài: Mong bạn đừng kể với ai chuyện tôi vừa nói. Hãy hứa: Of course. I won't tell a soul. (Tất nhiên rồi. Tôi sẽ không kể với ai đâu.) I'll tell the others right away là bỏ sót chữ not, còn Let's turn round and walk back là hiểu further thành đi bộ xa hơn.",
+        "Go any further ở đây là lan ra ngoài: Mong bạn đừng kể với ai chuyện tôi vừa nói. Hãy hứa: Of course. I won't tell a soul. (Tất nhiên rồi. Tôi sẽ không kể với ai đâu.) I'll tell the others là bỏ sót chữ not, còn walk back là hiểu further thành đi bộ xa hơn.",
       ),
       reply(
         "c1-n08-p2",
@@ -29,7 +29,7 @@ export default parts({
           "No, thanks. I don't eat spicy food.",
         ],
         0,
-        "Đây là câu rào đón trước một lời nhờ khéo: Tôi không dám phàn nàn đâu, nhưng trong này hơi lạnh nhỉ? Hãy đáp: Sorry! I'll shut the window for you. (Xin lỗi! Để tôi đóng cửa sổ.) It's only ten minutes away là nghe far mà tưởng chuyện đường xa, còn I don't eat spicy food là nghe chilly (lạnh) thành chilli (ớt).",
+        "Đây là một lời nhờ khéo: Tôi không dám phàn nàn đâu, nhưng trong này hơi lạnh nhỉ? Hãy đáp: Sorry! I'll shut the window for you. (Xin lỗi! Để tôi đóng cửa sổ.) Only ten minutes away là nghe far mà tưởng chuyện đường xa, còn spicy food là nghe chilly (lạnh) thành chilli (ớt).",
       ),
       reply(
         "c1-n08-p3",
@@ -40,7 +40,7 @@ export default parts({
           "Oh no! Where do you think he went?",
         ],
         1,
-        "Of all people là vừa ngạc nhiên vừa buồn cười: Bác sĩ khuyên chồng mình tập chạy bộ. Ai chứ anh ấy thì…! Hãy cười cùng: Ha! I can't picture him in trainers. (Ha! Mình không hình dung nổi anh ấy đi giày thể thao.) Which race did he win? là tưởng anh ấy đã đi thi, còn Where do you think he went? là tưởng anh ấy bỏ đi.",
+        "Người kia vừa ngạc nhiên vừa buồn cười: Bác sĩ khuyên chồng mình tập chạy bộ. Ai chứ anh ấy thì…! Hãy cười cùng: Ha! I can't picture him in trainers. (Ha! Mình không hình dung nổi anh ấy đi giày thể thao.) Which race did he win? là tưởng anh ấy đã đi thi, còn Oh no! là tưởng anh ấy bỏ đi.",
       ),
     ],
   },

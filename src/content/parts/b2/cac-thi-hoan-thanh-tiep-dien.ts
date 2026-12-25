@@ -21,7 +21,7 @@ export default parts({
         "By the end of June, I'll have been doing two people's jobs for a year.",
         ["Congratulations! When exactly do you start?", "That's fine. There's really no need to hurry.", "That's far too much. Let's find you some help."],
         2,
-        "Đây là lời than khéo: Hết tháng Sáu là em làm việc của hai người được tròn một năm. Hãy giúp: That's far too much. Let's find you some help. (Thế thì quá nhiều. Để tìm người đỡ việc cho em.) When exactly do you start? là hỏi người sắp nhận việc, còn no need to hurry là tưởng em hẹn ngày xong.",
+        "Một lời than khéo: Hết tháng Sáu là em làm việc của hai người được một năm. Hãy giúp: That's far too much. Let's find you some help. (Nhiều quá. Để tìm người đỡ việc cho em.) When exactly do you start? là hỏi người sắp nhận việc, còn no need to hurry là tưởng em hẹn ngày xong việc.",
       ),
       reply(
         "b2-n17-p3",

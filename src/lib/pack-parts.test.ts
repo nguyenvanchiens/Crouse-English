@@ -10,6 +10,7 @@ import { courseExercises, courseWords } from "./review-source";
 
 const A1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
 const A2 = COURSES.find((c) => c.slug === "tieng-anh-a2")!;
+const B1 = COURSES.find((c) => c.slug === "tieng-anh-b1")!;
 const lesson = A1.modules[0].lessons[0];
 const parts = LESSON_PARTS[A1.slug][lesson.slug];
 /** The same lesson, not learned part by part. */
@@ -76,6 +77,7 @@ describe("what a lesson's short sessions are made of", () => {
   it.each([
     [A1, SMALL],
     [A2, SMALL_A2],
+    [B1, SMALL_A2],
   ])("says what every word of its texts means, but for names and the smallest words of the grammar: $slug", (course, words) => {
     const small = new Set(words.split(" "));
     const silent = course.modules
@@ -93,9 +95,10 @@ describe("what a lesson's short sessions are made of", () => {
   });
 
   it("explains a word as its own text means it, where the course's meaning would mislead", () => {
-    const lessons = new Map(A2.modules.flatMap((m) => m.lessons).map((l) => [l.slug, l]));
+    const lessons = new Map([A2, B1].flatMap((c) => c.modules.flatMap((m) => m.lessons).map((l) => [l.slug, { c, l }] as const)));
     for (const [slug, meanings] of Object.entries(IN_TEXT)) {
-      const pieces = packParts(A2, lessons.get(slug)!)!.read.glossed.flat();
+      const { c, l } = lessons.get(slug)!;
+      const pieces = packParts(c, l)!.read.glossed.flat();
       const tapped = new Map(pieces.flatMap((x) => (x.vi ? [[x.t.toLowerCase(), x.vi] as const] : [])));
       const silent = pieces.flatMap((x) => (x.vi ? [] : [x.t.toLowerCase()])).join(" ");
       for (const [words, vi] of Object.entries(meanings)) {

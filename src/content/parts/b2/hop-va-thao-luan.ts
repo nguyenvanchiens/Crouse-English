@@ -22,7 +22,7 @@ export default parts({
         "This is all very interesting, but we've only got five minutes left.",
         ["Thank you! There's a lot more I can tell you.", "You're right. Let's move on to the next item.", "Take your time. I'll wait for you downstairs."],
         1,
-        "Khen rồi mới but…: người kia nhắc khéo là sắp hết giờ, bạn nên dừng. Hãy đáp: You're right. Let's move on to the next item. (Đúng rồi. Mình chuyển sang mục tiếp theo nhé.) There's a lot more I can tell you là tưởng được mời nói thêm, còn I'll wait for you downstairs là nói với người đang sửa soạn.",
+        "Khen trước, nhắc sau: sắp hết giờ rồi, bạn nên dừng ở đây. Hãy đáp: You're right. Let's move on to the next item. (Đúng rồi. Mình chuyển sang mục tiếp theo nhé.) There's a lot more I can tell you là tưởng được mời nói thêm, còn I'll wait for you downstairs là nói với người đang sửa soạn.",
       ),
       reply(
         "b2-2-p3",

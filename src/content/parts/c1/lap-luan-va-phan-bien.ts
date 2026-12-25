@@ -18,7 +18,7 @@ export default parts({
           "Good idea! I'll go and wake the baby.",
         ],
         1,
-        "Lời khen chỉ để rào đón: Dù mình rất thích nghe bạn hát, em bé vừa mới ngủ. Ý thật là xin bạn khẽ thôi, nên đáp: Oh, sorry! I'll keep it down. (Ôi, xin lỗi! Mình sẽ khẽ thôi.) What shall I sing next? là chỉ nghe thấy lời khen, còn I'll go and wake the baby là làm đúng điều người kia đang sợ.",
+        "Lời khen chỉ để rào đón: Mình rất thích nghe bạn hát, nhưng em bé vừa ngủ. Ý là xin bạn khẽ thôi: Oh, sorry! I'll keep it down. (Ôi, xin lỗi! Mình sẽ khẽ thôi.) What shall I sing next? là chỉ nghe thấy lời khen, còn wake the baby là làm đúng điều người kia sợ.",
       ),
       reply(
         "c1-4-p2",
@@ -29,7 +29,7 @@ export default parts({
           "The Ritz? We can't possibly afford that!",
         ],
         0,
-        "Ritz là khách sạn sang trọng ở London: Đúng là không sang như Ritz, nhưng vừa sạch vừa rẻ. Người kia thấy chỗ này được, nên đáp: That's all we need. Let's book it. (Mình chỉ cần thế thôi. Đặt đi.) I can't stand dirty hotels là bỏ sót chữ clean, còn We can't possibly afford that là tưởng sắp ở Ritz thật.",
+        "Ritz là khách sạn sang trọng ở London: Đúng là không sang như Ritz, nhưng vừa sạch vừa rẻ. Người kia đang ưng, nên đáp: That's all we need. Let's book it. (Mình chỉ cần thế thôi. Đặt đi.) Dirty hotels là bỏ sót chữ clean, còn We can't possibly afford that là tưởng sắp ở Ritz thật.",
       ),
       reply(
         "c1-4-p3",
@@ -40,7 +40,7 @@ export default parts({
           "I see. What would win them over?",
         ],
         2,
-        "Khen trước, từ chối sau: Ý tưởng của bạn hay đấy, nhưng tôi không nghĩ hội đồng quản trị sẽ ưng. Hãy hỏi cách thuyết phục: I see. What would win them over? (Tôi hiểu. Làm thế nào để họ đồng ý ạ?) So when can I start on it? là chỉ nghe thấy lời khen, còn Where are they going, then? là hiểu going for it thành đi đâu đó.",
+        "Khen trước, từ chối sau: Ý tưởng hay đấy, nhưng tôi không nghĩ hội đồng quản trị sẽ ưng. Hãy hỏi cách thuyết phục: I see. What would win them over? (Tôi hiểu. Làm thế nào để họ đồng ý ạ?) When can I start? là chỉ nghe lời khen, còn Where are they going? là tưởng họ sắp đi đâu.",
       ),
     ],
   },
@@ -50,7 +50,7 @@ export default parts({
     title: "Công nhận là hay, nhưng…",
     ask: [
       askCard(
-        "WORTH THE MONEY?",
+        "WORTH IT?",
         "Anh Sam vừa mua một chiếc xe đạp giá bằng cả tháng lương. Hãy công nhận là xe đẹp, rồi hỏi xem nó có đáng tiền không.",
         [
           "Granted, it's beautiful, but is it worth the money?",
@@ -78,7 +78,7 @@ export default parts({
           "Much as I love karaoke, could we do it another night?",
           "Much as I love karaoke, can we go another night?",
           "Much as I love karaoke, could we make it another night?",
-          "Much as I love karaoke, would you mind if we went another night?",
+          "Much as I love karaoke, how about another night?",
           "Much as I like karaoke, could we go another night?",
           "Much as I enjoy karaoke, could we go another night?",
           "I love karaoke, but could we go another night?",
@@ -88,8 +88,8 @@ export default parts({
           "I do love karaoke, but could we go another night?",
         ],
         "Dù mình rất mê karaoke, mình để tối khác đi được không?",
-        "Of course. To be honest, my ears could do with a rest, too!",
-        "Được chứ. Nói thật là tai mình cũng cần được nghỉ ngơi!",
+        "Of course. My ears could do with a rest, too!",
+        "Được chứ. Tai mình cũng cần được nghỉ ngơi!",
       ),
     ],
     write: {

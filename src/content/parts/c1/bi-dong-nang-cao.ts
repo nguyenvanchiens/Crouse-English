@@ -19,7 +19,7 @@ export default parts({
           "Right. I'd better set two alarms tonight, then.",
         ],
         2,
-        "Is said to be là nghe đồn: Nghe nói sếp mới rất khắt khe chuyện giờ giấc. Vậy thì đừng đi muộn: Right. I'd better set two alarms tonight, then. (Được rồi. Thế thì tối nay mình phải đặt hai báo thức.) We can come in whenever we like là hiểu ngược, còn where to put commas là nghe punctuality (sự đúng giờ) thành punctuation (dấu câu).",
+        "Is said to be là nghe đồn: Nghe nói sếp mới rất khắt khe chuyện giờ giấc. Vậy thì: Right. I'd better set two alarms tonight, then. (Được rồi. Thế thì tối nay mình phải đặt hai báo thức.) Whenever we like là hiểu ngược, còn where to put commas là nghe punctuality (sự đúng giờ) thành punctuation (dấu câu).",
       ),
       reply(
         "c1-n11-p2",
@@ -30,7 +30,7 @@ export default parts({
           "How lovely! It must be beautiful at sunset.",
         ],
         0,
-        "Khách đang phàn nàn: Người ta bảo phòng nhìn ra biển, vậy mà trước mặt chúng tôi là bãi đỗ xe. Hãy xin lỗi và tìm phòng khác: I'm so sorry. Let me see what else is free. (Tôi rất xin lỗi. Để tôi xem còn phòng nào trống.) The car park is full là tưởng khách cần chỗ đỗ xe, còn It must be beautiful at sunset là chỉ nghe thấy sea view.",
+        "Khách đang phàn nàn: Đã hứa là phòng nhìn ra biển, vậy mà trước mặt là bãi đỗ xe. Hãy xin lỗi: I'm so sorry. Let me see what else is free. (Tôi rất xin lỗi. Để tôi xem còn phòng nào trống.) The car park is full là tưởng khách cần chỗ đỗ xe, còn How lovely! là chỉ nghe thấy sea view.",
       ),
       reply(
         "c1-n11-p3",
@@ -41,7 +41,7 @@ export default parts({
           "Sorry. Shall I say it again for you?",
         ],
         1,
-        "Đây là một lời dặn khéo: Nghe đồn Dan sắp nghỉ việc, nhưng đừng bảo là tôi kể nhé. Hãy hứa giữ kín: Don't worry. I won't say who told me. (Yên tâm. Tôi sẽ không nói là ai kể đâu.) He's decided to stay after all là hiểu ngược, còn Shall I say it again for you? là tưởng người kia nghe không rõ.",
+        "Đây là một lời dặn khéo: Nghe đồn Dan sắp nghỉ việc, nhưng đừng bảo là tôi kể nhé. Hãy hứa: Don't worry. I won't say who told me. (Yên tâm. Tôi sẽ không nói là ai kể đâu.) He's decided to stay là hiểu ngược, còn Shall I say it again? là tưởng người kia nghe không rõ.",
       ),
     ],
   },
@@ -89,8 +89,8 @@ export default parts({
           "How old do experts think it is?",
         ],
         "Người ta cho rằng nó bao nhiêu tuổi ạ?",
-        "About two thousand years. So please don't lean on it!",
-        "Khoảng hai nghìn năm. Nên xin bạn đừng tựa vào nó!",
+        "About two thousand years old. So please don't lean on it!",
+        "Khoảng hai nghìn năm tuổi. Nên xin bạn đừng tựa vào nó!",
       ),
     ],
     write: {

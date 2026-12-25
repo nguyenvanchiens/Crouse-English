@@ -113,7 +113,7 @@ export default async function StartHerePage() {
       title: "Học khóa đúng cấp, lần lượt từng bài",
       time: `khoảng ${hoursOfLevels(courses)} giờ mỗi cấp`,
       body: [
-        `Mỗi bài từ A1 đến B1 chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Ở A2 và B1, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}.`,
+        `Mỗi bài từ A1 đến B1 chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Ở A2 và B1, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}, và phần cuối là viết một tin nhắn, lâu hơn chừng một phút.`,
         `Ở B2 và C1, một bài thường cần 2 đến 4 lượt ${SHORT} để gặp hết từ và mẫu câu. Hội thoại, bài đọc, luyện nói và viết nằm trong bài đầy đủ, khoảng 30–35 phút.`,
       ],
       href: "/khoa-hoc",

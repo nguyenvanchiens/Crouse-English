@@ -1,4 +1,4 @@
-import type { Course, Lesson } from "@/content/types";
+import type { Course, Lesson, Level } from "@/content/types";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { lessonsOf } from "@/lib/learn-path";
 import { MARKS_OF, partsOf } from "@/lib/part-marks";
@@ -70,7 +70,7 @@ const halfWay = (courses: Course[]): ProgressState => {
 
 /** These levels learned part by part, a session a day, and the test of each passed, the last one yesterday: the older a word, the longer until it is asked again. */
 const past =
-  (...levels: string[]) =>
+  (...levels: Level[]) =>
   (courses: Course[]): ProgressState => {
     const behind = levels.map((l) => courses.find((c) => c.slug === suggestCourseSlug(l))!);
     const studied = (c: Course) => lessonsOf(c).filter((l) => !l.final);
@@ -118,7 +118,7 @@ export const KINDS: Record<string, Kind> = {
   [TWO_A_DAY]: { sessions: 2, tested: true },
   [A2_ONE_A_DAY]: { level: "A2", sessions: 1, days: 300, start: past("A1"), since: 5, firm: true, tested: true },
   [A2_TWO_A_DAY]: { level: "A2", sessions: 2, start: past("A1"), since: 5, firm: true, tested: true },
-  [B1_ONE_A_DAY]: { level: "B1", sessions: 1, days: 300, start: past("A1", "A2"), since: 5, firm: true, tested: true },
+  [B1_ONE_A_DAY]: { level: "B1", sessions: 1, days: 330, start: past("A1", "A2"), since: 5, firm: true, tested: true },
   [B1_TWO_A_DAY]: { level: "B1", sessions: 2, start: past("A1", "A2"), since: 5, firm: true, tested: true },
   "quick, the pronunciation course first": { sessions: 1, start: () => ({ ...emptyState(), enrolled: ["phat-am-ipa"] }) },
   "quick, every other day": { sessions: 1, away: (d) => d % 2 === 1, waited: 3 }, // left out of one review, a word waits for two days more

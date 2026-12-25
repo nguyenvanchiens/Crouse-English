@@ -17,7 +17,7 @@ import { normalize } from "./scoring";
 /** `must`: the words a learner has to write, from and to; `model`: those of the message shown afterwards; `heard`, `said`: the most words of what is heard, and of an answer to it. */
 const LEVELS = [
   { slug: "tieng-anh-a2", all: PARTS_A2, must: [20, 30], model: [30, 50], heard: 14, said: 14 },
-  { slug: "tieng-anh-b1", all: PARTS_B1, must: [30, 35], model: [45, 60], heard: 14, said: 14 },
+  { slug: "tieng-anh-b1", all: PARTS_B1, must: [30, 30], model: [45, 60], heard: 14, said: 14 },
   { slug: "tieng-anh-b2", all: PARTS_B2, must: [35, 35], model: [55, 70], heard: 18, said: 16 },
   { slug: "tieng-anh-c1", all: PARTS_C1, must: [40, 40], model: [65, 80], heard: 18, said: 16 },
 ] as const;

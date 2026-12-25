@@ -84,7 +84,7 @@ export default parts({
       prompt: "Mrs Palmer, một cô giáo người Anh, sắp về nước và muốn bán lại đồ trong nhà: xe đạp, bàn ghế, quạt, sách… Bạn thích một món. Viết cho cô một email lịch sự: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Bạn muốn mua món gì, vì sao", "Hai điều bạn muốn biết về món đồ (giá, dùng bao lâu rồi, còn tốt không…)", "Hỏi xem lúc nào bạn đến xem được"],
       model: "Dear Mrs Palmer,\nI'm interested in your bike because I want to cycle to work. Could you tell me how much it costs? I'm quite short, so I'd also like to know if it's easy to ride. I wonder whether I could come and see it on Saturday.\nThank you for your help.\nBest wishes,\nNga",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["I'm interested in", "Tôi quan tâm đến…"],
         ["because I need one for my room.", "vì phòng tôi đang cần một cái."],

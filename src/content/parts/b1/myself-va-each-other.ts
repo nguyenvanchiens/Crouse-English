@@ -85,7 +85,7 @@ export default parts({
       prompt: "Leo, một người nước ngoài, mới chuyển đến gần nhà bạn và chưa quen ai. Viết tin nhắn mời Leo đến nhà bạn ăn tối cùng vài người bạn: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Bữa tối vào lúc nào, ở đâu", "Bạn sẽ tự tay làm món gì hoặc việc gì", "Leo sẽ gặp những ai, vì sao bạn nghĩ anh ấy sẽ vui"],
       model: "Hi Leo,\nWould you like to come to my house for dinner on Saturday at seven? I'm going to cook everything myself, so I hope you're hungry! My friends all know each other well, but they're very friendly, so I'm sure you'll enjoy yourself. Don't bring anything, just yourself!\nSee you on Saturday!\nViet",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["Would you like to come to", "Mời bạn đến…"],
         ["my house for dinner", "nhà tôi ăn tối"],

@@ -19,8 +19,8 @@ export interface FarmItem {
   yard?: boolean;
   /** a dish cooked in the farmhouse kitchen (content/kitchen.ts), and its word for the notebook ("bread", "bánh mì") */
   dish?: { en: string; vi: string };
-  /** found in the wild, in the woods or on the beach away from the farm: kept in the barn, not on its shelves */
-  wild?: "forest" | "beach";
+  /** found in the wild, in the woods, on the beach or up the peaks away from the farm: kept in the barn, not on its shelves */
+  wild?: "forest" | "beach" | "peaks";
 }
 
 export interface Crop {
@@ -111,6 +111,11 @@ export const ITEMS: Record<string, FarmItem> = {
   starfish: { id: "starfish", en: "starfish", plural: "starfish", vi: "con sao biển", emoji: "⭐", value: 12, wild: "beach" },
   coral: { id: "coral", en: "piece of coral", plural: "pieces of coral", vi: "nhánh san hô", emoji: "🪸", value: 20, wild: "beach" },
   pearl: { id: "pearl", en: "pearl", plural: "pearls", vi: "viên ngọc trai", emoji: "🦪", value: 60, wild: "beach" },
+  // found up on the Snowy Peaks
+  snowberry: { id: "snowberry", en: "bunch of snowberries", plural: "bunches of snowberries", vi: "chùm quả tuyết", emoji: "🍒", value: 9, wild: "peaks" },
+  icicle: { id: "icicle", en: "icicle", plural: "icicles", vi: "cột băng nhỏ", emoji: "🧊", value: 7, wild: "peaks" },
+  frostflower: { id: "frostflower", en: "frost flower", plural: "frost flowers", vi: "hoa sương giá", emoji: "❄️", value: 18, wild: "peaks" },
+  icecrystal: { id: "icecrystal", en: "ice crystal", plural: "ice crystals", vi: "tinh thể băng", emoji: "💠", value: 70, wild: "peaks" },
 };
 
 /**

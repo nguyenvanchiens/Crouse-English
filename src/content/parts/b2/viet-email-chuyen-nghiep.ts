@@ -15,7 +15,7 @@ export default parts({
         "Would you mind forwarding me the invoice? I can't find it anywhere.",
         ["Yes, please. That would be a great help.", "Not at all. I'll do it right away.", "Thanks. I look forward to receiving it."],
         1,
-        "Would you mind + V-ing là cách nhờ lịch sự: Bạn chuyển tiếp hóa đơn cho mình nhé? Không phiền thì đáp: Not at all. I'll do it right away. (Không phiền gì. Mình làm ngay đây.) Yes, please là nhận lời giúp của người khác, còn I look forward to receiving it là lời của người đang chờ hóa đơn.",
+        "Đây là lời nhờ lịch sự: Bạn chuyển tiếp hóa đơn cho mình được không? Không phiền thì đáp: Not at all. I'll do it right away. (Không phiền gì. Mình làm ngay đây.) Yes, please là nhận lời giúp của người khác, còn I look forward to receiving it là lời của người đang chờ hóa đơn.",
       ),
       reply(
         "b2-1-p2",

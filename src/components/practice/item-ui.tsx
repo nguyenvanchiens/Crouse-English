@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Check, Snail, Volume2, X } from "lucide-react";
 import type { OwnText } from "@/lib/own-text";
 import type { Answer, Graded, Item } from "@/lib/practice";
@@ -77,6 +77,12 @@ export const OPTION_TONE: Record<OptionState, string> = {
   dim: "border-ink/25 bg-card text-ink-soft shadow-none",
 };
 
+/** How wide a letter is against its height, in the fonts of the site; "businesswoman" has wide ones. */
+const LETTER = 0.58;
+/** The size at which the longest word of a text is as wide as its box (the nearest `@container`), less `beside` rem that is taken: no letter leaves the box. */
+export const fitting = (text: string, beside: number) =>
+  ({ "--fit": `calc((100cqw - ${beside}rem) / ${(LETTER * Math.max(...text.split(/[\s-]+/).map((w) => w.length))).toFixed(2)})` }) as CSSProperties;
+
 /** Options to pick one of: digits pick them on a keyboard; English ones are read when picked. */
 export function Options({
   options,
@@ -138,7 +144,7 @@ export function Options({
       {options.map((o, i) => {
         const st = stateOf(i);
         return (
-          <li key={i} data-right={st === "right" || undefined} className="scroll-mb-3 scroll-mt-3">
+          <li key={i} data-right={st === "right" || undefined} className="@container scroll-mb-3 scroll-mt-3">
             <button
               type="button"
               disabled={graded !== null}
@@ -150,7 +156,7 @@ export function Options({
                 {i + 1}
               </kbd>
               <span className="min-w-0 flex-1">
-                <span lang={lang}>{o}</span>
+                <span lang={lang} style={fitting(o, 2.4)} className="text-[length:min(1.125rem,var(--fit))] short:text-[length:min(1rem,var(--fit))]">{o}</span>
                 {notes && <span className="block text-sm font-medium text-ink-soft">{notes[i]}</span>}
               </span>
               {st === "right" && <Check className={grid ? `${CORNER} bg-leaf` : "size-6 shrink-0 text-leaf"} strokeWidth={3} aria-label="đáp án đúng" />}

@@ -84,7 +84,7 @@ export default parts({
       prompt: "Ella, một người bạn nước ngoài mới quen, muốn biết thêm về gia đình và bạn bè của bạn. Bạn gửi cho Ella một bức ảnh mà bạn thích. Viết tin nhắn đi kèm bức ảnh: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Ảnh được chụp ở đâu, vào dịp nào", "Một hai người trong ảnh là ai", "Vì sao bạn thích bức ảnh này"],
       model: "Hi Ella,\nHere's the photo that I told you about. It was taken last summer in the village where I grew up. The woman who's laughing is my sister, and the boy next to her is a friend whose dog ate our lunch! I love this photo because we were all so happy that day.\nWrite soon!\nTrung",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["This is a photo that I really like.", "Đây là bức ảnh mà tôi rất thích."],
         ["It was taken in the town where", "Ảnh được chụp ở thị trấn nơi…"],

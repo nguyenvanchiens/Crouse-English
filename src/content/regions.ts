@@ -1,9 +1,10 @@
 /**
- * The lands beyond the farm, each its own map: the Pine Forest at the west end of the road, and Sunny Beach down
- * the trail south of the lake. Each has things to pick up that come back every day, a few of them rare.
+ * The lands beyond the farm, each its own map: the Pine Forest at the west end of the road, Sunny Beach down the
+ * trail south of the lake, and the Snowy Peaks up the path north out of the forest. Each has things to pick up
+ * that come back every day, a few of them rare.
  */
 
-export type RegionId = "forest" | "beach";
+export type RegionId = "forest" | "beach" | "peaks";
 /** where the farmer can be outdoors: the farm (with its village, orchard and wood round it) or one of the lands */
 export type Place = "farm" | RegionId;
 
@@ -42,6 +43,19 @@ export const REGIONS: Record<RegionId, RegionKind> = {
       { item: "starfish", weight: 4 },
       { item: "coral", weight: 3 },
       { item: "pearl", weight: 1 },
+    ],
+    perDay: 14,
+  },
+  peaks: {
+    id: "peaks",
+    en: "Snowy Peaks",
+    vi: "Núi Tuyết",
+    emoji: "🏔️",
+    finds: [
+      { item: "snowberry", weight: 5 },
+      { item: "icicle", weight: 5 },
+      { item: "frostflower", weight: 3 },
+      { item: "icecrystal", weight: 1 },
     ],
     perDay: 14,
   },

@@ -3,7 +3,7 @@
  * is heard before it is read; the steps open in any order, and the last one alone does not make a full lesson.
  */
 export default async function passedLevel({ page, as, goto, screen, main, expect, words, saved, question, tap, misfits, flat, facts }) {
-  const COURSE = "tieng-anh-b1";
+  const COURSE = "tieng-anh-c1";
   // a voice that says any line in a moment: an English one, unless the tab asks for another
   await page.addInitScript(() => {
     const voice = { name: "A voice", voiceURI: "A voice", lang: sessionStorage.getItem("voice") ?? "en-US", default: true, localService: true };
@@ -35,7 +35,7 @@ export default async function passedLevel({ page, as, goto, screen, main, expect
   const bar = "[data-over-page=all]";
 
   await screen(360);
-  await as("on B1", `/hoc/${COURSE}/kiem-tra-cuoi-khoa`);
+  await as("on C1", `/hoc/${COURSE}/kiem-tra-cuoi-khoa`);
   await page.waitForSelector("main form");
   for (let n = 0; n < 60; n++) {
     const x = await question();
