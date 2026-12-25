@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { SHORT } from "@/lib/part-text";
 import { CUSTOM_LIMITS, customWordId, customWordKey, type CustomWordError } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { NEW_PER_DAY } from "@/lib/review-queue";
@@ -95,7 +96,7 @@ export function CustomWords() {
     <section id="tu-cua-toi" aria-labelledby="tu-cua-toi-heading" className="clay mt-12 scroll-mt-24 p-6 sm:p-8">
       <h2 id="tu-cua-toi-heading" className="font-display text-3xl font-extrabold">Thêm từ của bạn</h2>
       <p className="mt-2 text-ink-soft">
-        Từ gặp khi đọc, hay từ trong Oxford 3000/5000, Academic Word List: thêm vào đây thì từ vào dần các lượt luyện 3 phút, mỗi lượt vài
+        Từ gặp khi đọc, hay từ trong Oxford 3000/5000, Academic Word List: thêm vào đây thì từ vào dần các lượt luyện {SHORT}, mỗi lượt vài
         từ. Ôn bằng thẻ từ thì mỗi ngày tối đa {NEW_PER_DAY} từ mới, tính chung với từ của khóa học.
       </p>
 

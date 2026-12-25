@@ -6,6 +6,7 @@ import { Zap } from "lucide-react";
 import type { Course } from "@/content/types";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours, lessonParts } from "@/lib/course-utils";
 import { courseStanding, hasBegun, lessonHref, practiceHref } from "@/lib/learn-path";
+import { SHORT } from "@/lib/part-text";
 import { useProgress } from "@/lib/progress";
 import { testLine } from "@/lib/step-text";
 import { CourseNext } from "@/components/learner/course-next";
@@ -74,7 +75,7 @@ export function EnrollPanel({ course }: { course: Course }) {
         <>
           <Link href={practiceHref(course.slug, standing.next.slug)} className="btn btn-primary mt-6 w-full">
             <Zap className="size-5 shrink-0" aria-hidden />
-            Học thử ngay · 3 phút
+            Học thử ngay · {SHORT}
           </Link>
           <Link href={lessonHref(course.slug, first.slug)} className="btn btn-ghost mt-3 w-full">
             Bắt đầu bài đầy đủ

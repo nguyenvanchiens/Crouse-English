@@ -1,21 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Flame, Lightbulb, Volume2, VolumeX, X, XCircle } from "lucide-react";
-import type { Course } from "@/content/types";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CheckCircle2, Flame, Keyboard, Lightbulb, Volume2, VolumeX, X, XCircle } from "lucide-react";
+import type { Course, LessonPart } from "@/content/types";
 import { play, setMuted, useSoundOn } from "@/lib/farm-sfx";
-import { grade, isRetry, isScored, itemAudio, itemVoice, questionId, retriesOf, sessionXp, silent, summarize, type Answer, type Graded, type Item, type Outcome, type PracticePack } from "@/lib/practice";
-import { REVIEW_HREF } from "@/lib/learn-path";
+import {
+  clipsIn,
+  grade,
+  heardWhole,
+  isRetry,
+  isScored,
+  itemVoice,
+  questionId,
+  retriesOf,
+  returnsAtOnce,
+  sessionXp,
+  silent,
+  summarize,
+  type Answer,
+  type Graded,
+  type Item,
+  type ItemKind,
+  type Outcome,
+  type PracticePack,
+} from "@/lib/practice";
+import { currentLevel, lessonsOf, REVIEW_HREF } from "@/lib/learn-path";
+import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
+import { getOwn, isWritten, setOwn, type OwnText } from "@/lib/own-text";
+import { PARTS, partToOpen } from "@/lib/parts";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
+import { buildPart } from "@/lib/practice-parts";
 import { progress, useProgress } from "@/lib/progress";
-import { todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
+import { lessonKey, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { sessionData, warmReview, type SessionData } from "@/lib/review-data";
 import type { ReviewIndex } from "@/lib/review-source";
 import { addSeen, getSeen } from "@/lib/seen";
-import { setDefaultAccent, speak, stopSpeaking, useSpeechSupport } from "@/lib/speech";
+import { clearSession, loadSession, saveSession, sessionKey } from "@/lib/session-store";
+import { loadClip, speak, stopSound } from "@/lib/sound";
+import { setDefaultAccent, useSpeechSupport } from "@/lib/speech";
 import { useStudyTimer } from "@/lib/use-study-timer";
+import { hasVietnameseMarks } from "@/lib/vietnamese-keys";
+import { FootButtons, FootProvider } from "./foot";
+import { sayItem } from "./item-sound";
+import type { Desk } from "./item-ui";
 import { NothingToReview } from "./nothing-to-review";
 import { ItemView, TipCard } from "./practice-items";
 import { SessionDone, type DoneInfo } from "./session-done";
@@ -24,10 +53,28 @@ const seenKey = (pack: PracticePack) => `practice:${pack.course}/${pack.lesson}`
 /** The words a lesson teaches, by their cards; a chapter review has none of its own. */
 const ownWordKeys = (pack: PracticePack) => (pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w)));
 const hearing = (item: Item) => silent(item) !== item;
+/** Screens with buttons of their own (see foot.tsx); a conversation's question until it is checked. */
+const OWN_FOOT: ReadonlySet<ItemKind> = new Set(["scene", "lines", "text", "ask", "frame", "compose", "compare", "tell"]);
+
+/** Every session of a lesson learned part by part, mixed: asked for by name, when all its parts are done. */
+export const MIXED = "tron";
+/**
+ * Which short session of a lesson this is: the one asked for (`?phan=`), else the first not done yet. Null: a lesson
+ * without parts, or one whose parts are all done, practised as a whole.
+ */
+function partOf(pack: PracticePack | null, courses: Course[], state: ProgressState, asked: string | null): LessonPart | null {
+  if (!pack?.parts || asked === MIXED) return null;
+  const named = PARTS.find((p) => p === asked);
+  if (named) return named;
+  const course = courses.find((c) => c.slug === pack.course);
+  const lesson = course && lessonsOf(course).find((l) => l.slug === pack.lesson);
+  return course && lesson ? partToOpen(state, course, lesson) : null;
+}
 
 /** Over a question that comes back: from this session, from another lesson, or a word learned before. */
 function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } | null {
-  if (isRetry(item)) return { text: "Làm lại câu sai", tone: "border-tangerine-deep bg-tangerine-soft" };
+  if (isRetry(item)) return { text: item.kind === "scene" ? "Nghe lại, lần này có chữ" : "Làm lại câu sai", tone: "border-tangerine-deep bg-tangerine-soft" };
+  if (item.kind === "scene" && item.lesson !== undefined) return { text: `Nghe lại · ${item.lesson}`, tone: "border-grape bg-grape-soft" };
   if (item.kind === "exercise" && item.from !== undefined) return { text: `Thử lại câu hôm trước · ${item.from}`, tone: "border-grape bg-grape-soft" };
   // in a review every word is one learned before
   if (inLesson && "old" in item && item.old) return { text: "Từ đã học", tone: "border-ink/25 bg-card" };
@@ -35,6 +82,12 @@ function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } 
 }
 
 const PRAISE = ["Chính xác!", "Tuyệt vời!", "Giỏi lắm!", "Chuẩn rồi!", "Quá đỉnh!"];
+
+/** Every recording of a lesson's short sessions: its conversation, its real people, and what is said one by one. */
+const recordingsOf = (pack: PracticePack | null) => {
+  const { talk, hear } = pack?.parts ?? {};
+  return [talk?.scene.sound, hear?.scene.sound, hear?.message.sound].flatMap((s) => (s ? [{ src: s.src, bytes: s.bytes }] : []));
+};
 
 export interface PracticeProps {
   /** the lesson practised; null for a review of everything learned */
@@ -46,20 +99,32 @@ export interface PracticeProps {
 }
 
 /**
- * A quick practice, of one lesson or of everything learned, the whole screen: progress along the top, the question,
- * and the button under the thumb that checks and then moves on; the answer rises from the bottom, green or orange,
- * with its meaning and why. A wrong answer comes back once at the end. Built in the browser (it reads the learner's
- * words and what was met before); the server sends the lesson's pack, and old words are fetched when some are due.
+ * A quick practice, of one lesson, of one of its parts, or of everything learned, the whole screen: progress along the
+ * top, the question, and the button under the thumb that checks and then moves on; the answer rises from the bottom,
+ * green or orange, with its meaning and why. A wrong answer comes back once at the end. Built in the browser (it reads
+ * the learner's words and what was met before); the server sends the lesson's pack, and old words are fetched when
+ * some are due. Left in the middle, it is there again until the end of the day.
  */
 export function PracticeSession(props: PracticeProps) {
   const { state, ready } = useProgress();
-  const [run, setRun] = useState(0);
+  const inAddress = useSearchParams().get("phan");
+  // "Luyện thêm một lượt" starts the same session again, whatever the lesson would open on now
+  const [again, setAgain] = useState<{ of: string | null; part: string | null; n: number } | null>(null);
   useEffect(() => () => setDefaultAccent("US"), []);
   if (!ready) return <Preparing />;
-  return <SessionLoader key={run} {...props} state={state} onAgain={() => setRun((r) => r + 1)} />;
+  const run = again?.of === inAddress ? again : null;
+  return (
+    <SessionLoader
+      key={`${inAddress}/${run?.n ?? 0}`}
+      {...props}
+      state={state}
+      asked={run ? run.part : inAddress}
+      onAgain={(part) => setAgain({ of: inAddress, part: part ?? (props.pack?.parts ? MIXED : null), n: (run?.n ?? 0) + 1 })}
+    />
+  );
 }
 
-function Preparing() {
+export function Preparing() {
   return (
     <div className="flex h-dvh flex-col bg-sky" aria-busy="true">
       <div className="mx-auto flex w-full max-w-4xl items-center gap-4 px-4 pt-4 sm:px-6">
@@ -72,42 +137,59 @@ function Preparing() {
   );
 }
 
-type RunProps = PracticeProps & { onAgain: () => void };
+type RunProps = PracticeProps & { onAgain: (part: LessonPart | null) => void };
 
 /** Fetches what the session brings back from other lessons, for the progress as it is when it starts. */
-function SessionLoader({ state, ...props }: RunProps & { state: ProgressState }) {
-  const { pack, files } = props;
+function SessionLoader({ state, asked, ...props }: RunProps & { state: ProgressState; asked: string | null }) {
+  const { pack, files, courses } = props;
   const [initial] = useState(state);
+  const [part] = useState(() => partOf(pack, courses, state, asked));
   const [data, setData] = useState<SessionData | null>(null);
   useEffect(() => {
     let live = true;
-    void sessionData(files, initial, todayKey(), pack ?? undefined).then((d) => {
+    void sessionData(files, initial, todayKey(), pack ?? undefined, currentLevel(courses, initial)?.slug ?? null).then((d) => {
       if (live) setData(d);
     });
     return () => {
       live = false;
     };
-  }, [files, initial, pack]);
-  return data ? <SessionRun {...props} data={data} initial={initial} /> : <Preparing />;
+  }, [files, courses, initial, pack]);
+  return data ? <SessionRun {...props} part={part} data={data} initial={initial} /> : <Preparing />;
 }
 
-function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps & { data: SessionData; initial: ProgressState }) {
+function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunProps & { part: LessonPart | null; data: SessionData; initial: ProgressState }) {
   useStudyTimer();
   const router = useRouter();
   const { state } = useProgress();
   const { tts, stt } = useSpeechSupport();
   const soundOn = useSoundOn();
+  const [day] = useState(todayKey);
+  const storeKey = sessionKey(pack, part);
+  const [left] = useState(() => loadSession(storeKey, day));
   const [plan] = useState(() => {
-    const old = { srs: initial.srs, today: todayKey(), tts, rng: Math.random, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(initial) };
-    return pack ? buildSession(pack, { ...old, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson) }) : buildReview(old);
+    if (left) return left.queue;
+    const old = { srs: initial.srs, today: day, tts, rng: Math.random, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(initial) };
+    if (!pack) return buildReview({ ...old, piece: pieceToHear(initial, data.pieces, getSeen(HEARD_AGAIN)) });
+    const ctx = { ...old, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson) };
+    return part && part !== "words" ? buildPart(pack, part, ctx) : buildSession(pack, { ...ctx, words: part === "words" });
   });
   const [queue, setQueue] = useState<Item[]>(plan);
-  const [index, setIndex] = useState(0);
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [graded, setGraded] = useState<Graded | null>(null);
-  const [outcomes, setOutcomes] = useState<Outcome[]>([]);
-  const [resolved, setResolved] = useState(0);
-  const [combo, setCombo] = useState(0);
+  const [index, setIndex] = useState(left?.index ?? 0);
+  const [answer, setAnswer] = useState<Answer | null>(left?.answer ?? null);
+  const [graded, setGraded] = useState<Graded | null>(left?.graded ?? null);
+  const [outcomes, setOutcomes] = useState<Outcome[]>(left?.outcomes ?? []);
+  const [resolved, setResolved] = useState(left?.resolved ?? 0);
+  const [combo, setCombo] = useState(left?.combo ?? 0);
+  /** can't listen right now: what people say is read */
+  const [reading, setReading] = useState(false);
+  /** the answer was typed on a keyboard that puts Vietnamese marks on it */
+  const [marksTyped, setMarksTyped] = useState(false);
+  const ownKey = pack ? lessonKey(pack.course, pack.lesson) : null;
+  const [own, setOwnText] = useState<OwnText>(() => (ownKey ? getOwn(ownKey) : {}));
+  const marks = useRef(new Set<string>(left?.marks));
+  const heard = useRef(new Set<number>(left?.heard));
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [noteSlot, setNoteSlot] = useState<HTMLElement | null>(null);
   const [praise, setPraise] = useState(PRAISE[0]);
   const [done, setDone] = useState<DoneInfo | null>(null);
   const startedAt = useRef(0);
@@ -122,16 +204,24 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
   const british = pack?.british ?? false;
 
   useEffect(() => {
-    if (!plan[0]) return;
-    startedAt.current = Date.now();
+    const first = plan[left?.index ?? 0];
+    if (!first) return;
+    startedAt.current = Date.now() - 1000 * (left?.seconds ?? 0);
+    // every recording of the session is on its way while the first words are asked
+    for (const clip of clipsIn(plan)) void loadClip(clip);
     // the first question's sound (a phone may wait for a tap: the speaker button is there)
-    const audio = itemAudio(plan[0]);
-    if (audio && tts) speak(audio, { accent: itemVoice(plan[0], british) });
+    sayItem(first, { tts, british });
     return () => {
       clearTimeout(sayTimer.current);
-      stopSpeaking();
+      stopSound();
     };
-  }, [plan, tts, british]);
+  }, [plan, left, tts, british]);
+  // where it stands, for who has to stop here and comes back today
+  useEffect(() => {
+    if (done || plan.length === 0) return;
+    const seconds = Math.max(0, Math.round((Date.now() - startedAt.current) / 1000));
+    saveSession(storeKey, day, { queue, index, answer, graded, outcomes, resolved, combo, seconds, marks: [...marks.current], heard: [...heard.current] });
+  }, [done, plan, storeKey, day, queue, index, answer, graded, outcomes, resolved, combo]);
   // the speaker buttons on the question read it in its own voice
   useEffect(() => {
     if (item) setDefaultAccent(itemVoice(item, british));
@@ -143,7 +233,10 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
     itemRef.current?.focus({ preventScroll: true });
   }, [index]);
   useEffect(() => {
-    if (graded) primaryRef.current?.focus({ preventScroll: true });
+    if (!graded) return;
+    primaryRef.current?.focus({ preventScroll: true });
+    // the answer rising from the bottom may cover the right option: it comes back into sight
+    itemRef.current?.querySelector("[data-right]")?.scrollIntoView({ block: "nearest" });
   }, [graded]);
 
   // Enter checks, then moves on (a focused button or box handles its own Enter)
@@ -160,12 +253,24 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  if (done) return <SessionDone pack={pack} courses={courses} book={data.book} waiting={data.waiting(done.after)} missing={data.missing} info={done} onAgain={onAgain} />;
-  if (!item) return <NothingToReview missing={data.missing} courses={courses} state={state} onRetry={onAgain} />;
+  const foot = useMemo(() => ({ slot, noteSlot, mainRef: primaryRef }), [slot, noteSlot]);
+
+  if (done) return <SessionDone pack={pack} part={part} courses={courses} book={data.book} waiting={data.waiting(done.after)} missing={data.missing} info={done} onAgain={() => onAgain(part)} />;
+  if (!item) return <NothingToReview missing={data.missing} courses={courses} state={state} onRetry={() => onAgain(part)} />;
 
   const pending = new Set(queue.slice(graded ? index + 1 : index).map(questionId));
   const percent = Math.round((100 * resolved) / Math.max(1, resolved + pending.size));
   const answered = outcomes.length > 0 || index > 0;
+
+  /** What the part leaves behind besides being done (see lib/part-marks). */
+  function leaves(): string[] {
+    const scene = part === "talk" || part === "hear" ? pack?.parts?.[part].scene : undefined;
+    return [
+      ...marks.current,
+      ...(scene && heardWhole(scene, heard.current) ? [`heard:${part}`] : []),
+      ...(part === "own" && pack?.parts && isWritten(pack.parts.own, own) ? ["wrote"] : []),
+    ];
+  }
 
   function finish(final: Outcome[]) {
     const summary = summarize(final);
@@ -180,12 +285,18 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
       // a mistake that can no longer be asked counts as right: after its last date it is gone from the list
       exercises: [...summary.exercises, ...data.gone.map((key) => ({ key, ok: true }))],
       lessonWords: pack ? ownWordKeys(pack) : [],
+      ...(part ? { part, marks: leaves() } : {}),
       xp: sessionXp(summary),
     });
-    if (pack) addSeen(seenKey(pack), summary.exerciseIds);
+    clearSession();
+    stopSound();
+    // of a review, those are the question it ended with
+    addSeen(pack ? seenKey(pack) : HEARD_AGAIN, summary.exerciseIds);
     // tomorrow opens at once, without a network too: what is asked for through the service worker it keeps (see public/sw.js)
     void warmReview(files, after, todayKey()).then((needed) => {
       if (navigator.serviceWorker?.controller) for (const url of ["/", REVIEW_HREF, ...needed]) void fetch(url).catch(() => undefined);
+      // and the recordings of the lesson's other parts, the next one most likely
+      for (const clip of recordingsOf(pack)) void loadClip(clip);
     });
     play("level");
     setDone({ summary, before, after, seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)) });
@@ -199,20 +310,21 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
     setIndex(n);
     setAnswer(null);
     setGraded(null);
-    const audio = itemAudio(q[n]);
-    if (audio && tts) speak(audio, { accent: itemVoice(q[n], british) });
-    else stopSpeaking();
+    setMarksTyped(false);
+    if (!sayItem(q[n], { tts, british })) stopSound();
   }
 
   function check(a: Answer | null = answer) {
     if (!a || graded || !item) return;
     const g = grade(item, a);
+    // the keyboard's mistake, not the learner's: said, and asked to be typed again
+    if (!g.ok && a.kind === "text" && hasVietnameseMarks(a.value)) return setMarksTyped(true);
     // pairs are matched to the end either way: a happy finish, counted right only without a mistake
     const happy = g.ok || item.kind === "pairs";
     setGraded(g);
     setOutcomes((o) => [...o, { item, ok: g.ok, retry: isRetry(item), missed: a.kind === "pairs" ? a.missed : undefined }]);
     const again = g.ok || isRetry(item) ? [] : retriesOf(item, a, Math.random);
-    if (again.length > 0) setQueue((q) => [...q, ...again]);
+    if (again.length > 0) setQueue((q) => (returnsAtOnce(again[0]) ? [...q.slice(0, index + 1), ...again, ...q.slice(index + 1)] : [...q, ...again]));
     // a board played to its end is behind the learner, whatever it brings back
     if (again.length === 0 || item.kind === "pairs") setResolved((r) => r + 1);
     setCombo((c) => (g.ok ? c + 1 : 0));
@@ -227,18 +339,22 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
 
   function onAnswer(a: Answer | null) {
     setAnswer(a);
+    setMarksTyped(false);
     // pairs and speech are played out on the screen: they check themselves
     if (a && (a.kind === "pairs" || a.kind === "speech")) check(a);
   }
 
   function onPrimary() {
     if (!item) return;
-    if (!isScored(item)) {
-      setResolved((r) => r + 1);
-      return advance(queue, outcomes);
-    }
+    if (!isScored(item)) return next();
     if (graded) return advance(queue, outcomes);
     check();
+  }
+
+  /** On from a screen without a right answer. */
+  function next() {
+    setResolved((r) => r + 1);
+    advance(queue, outcomes);
   }
 
   /** The grammar point over the question; Enter goes back to it (the dialog would focus its first button, the example). */
@@ -253,11 +369,12 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
    */
   function setAside() {
     if (!item) return;
+    if (hearing(item)) setReading(true);
     const quiet = (x: Item) => (hearing(item) ? silent(x) : x.kind === "speak" ? null : x);
     const later = queue.slice(index + 1).flatMap((x) => quiet(x) ?? []);
     const seen = quiet(item);
     if (seen) {
-      stopSpeaking();
+      stopSound();
       setQueue([...queue.slice(0, index), seen, ...later]);
       setAnswer(null);
       itemRef.current?.focus({ preventScroll: true });
@@ -272,12 +389,9 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
   /** Don't know: the answer is shown, counted wrong, and the question comes back. */
   function giveUp() {
     if (!item) return;
+    const asked = "exercise" in item ? item.exercise.kind : item.kind;
     const empty: Answer =
-      item.kind === "spell" || (item.kind === "exercise" && (item.exercise.kind === "fill-blank" || item.exercise.kind === "correct"))
-        ? { kind: "text", value: "" }
-        : item.kind === "build" || (item.kind === "exercise" && item.exercise.kind === "reorder")
-          ? { kind: "tiles", words: [] }
-          : { kind: "choice", index: -1 };
+      asked === "spell" || asked === "fill-blank" || asked === "correct" ? { kind: "text", value: "" } : asked === "build" || asked === "reorder" ? { kind: "tiles", words: [] } : { kind: "choice", index: -1 };
     check(empty);
   }
 
@@ -287,7 +401,22 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
   const primaryLabel = card || graded ? "Tiếp tục" : "Kiểm tra";
   const primaryOff = !card && graded === null && (answer === null || item.kind === "pairs" || item.kind === "speak");
   const word = "word" in item ? item.word : null;
-  const label = labelOf(item, pack !== null);
+  const label = labelOf(item, pack !== null) ?? (left && index === left.index ? { text: "Tiếp từ chỗ bạn dừng", tone: "border-ink/25 bg-card" } : null);
+  const ownFoot = OWN_FOOT.has(item.kind) && !graded;
+  const desk: Desk = {
+    next,
+    check: () => check(),
+    giveUp,
+    readInstead: setAside,
+    reading,
+    heard: (line) => void heard.current.add(line),
+    mark: (mark) => void marks.current.add(mark),
+    own,
+    write: (text) => {
+      setOwnText(text);
+      if (ownKey) setOwn(ownKey, text);
+    },
+  };
   // the lesson's grammar point helps with its own exercises, not with one from another lesson
   const tip = pack?.tip && item.kind === "exercise" && item.from === undefined ? pack.tip : null;
 
@@ -349,13 +478,25 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
               )}
             </div>
           )}
-          <ItemView item={item} answer={answer} graded={graded} onAnswer={onAnswer} onEnter={() => primaryRef.current?.click()} tts={tts} />
+          <FootProvider value={foot}>
+            <ItemView item={item} answer={answer} graded={graded} onAnswer={onAnswer} onEnter={() => primaryRef.current?.click()} tts={tts} stt={stt} british={british} desk={desk} />
+          </FootProvider>
         </div>
       </main>
 
       <footer className={`shrink-0 border-t-2 transition-colors duration-200 ${sheet}`}>
-        <div className="mx-auto flex max-h-[45dvh] w-full max-w-4xl flex-col gap-3 overflow-y-auto px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
-          <div role="status" aria-live="polite" className="min-w-0 sm:flex-1 short:flex-1">
+        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col gap-3 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
+          {/* a long explanation scrolls in its own place: the way on stays in sight */}
+          <div role="status" aria-live="polite" className="min-h-0 min-w-0 overflow-y-auto sm:max-h-full sm:flex-1 short:max-h-full short:flex-1">
+            <div ref={setNoteSlot} className={ownFoot ? "" : "hidden"} />
+            {marksTyped && !graded && (
+              <p className="practice-sheet flex items-start gap-3 leading-snug">
+                <Keyboard className="mt-0.5 size-6 shrink-0" aria-hidden />
+                <span>
+                  <strong>Bàn phím đang gõ tiếng Việt</strong> nên chữ bị thêm dấu. Chuyển sang bàn phím tiếng Anh rồi gõ lại nhé; câu này chưa tính là sai.
+                </span>
+              </p>
+            )}
             {graded && (
               <div className="practice-sheet flex items-start gap-3">
                 {happy ? <CheckCircle2 className="size-9 shrink-0 fill-card text-leaf short:size-7" aria-hidden /> : <XCircle className="size-9 shrink-0 fill-card text-tangerine-deep short:size-7" aria-hidden />}
@@ -388,30 +529,32 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
                       ))}
                     </p>
                   )}
-                  {!word && graded.meaning && <p className="text-ink-soft">{graded.meaning}</p>}
+                  {/* what was said to the learner has its meaning under it, on its own card */}
+                  {!word && graded.meaning && !(item.kind === "exercise" && item.of) && <p className="text-ink-soft">{graded.meaning}</p>}
                   {!graded.ok && graded.explain && <p className="mt-1 text-sm leading-relaxed short:hidden">{graded.explain}</p>}
                 </div>
               </div>
             )}
           </div>
-          <div className="flex shrink-0 items-center gap-3">
-            {graded === null && !card && item.kind !== "pairs" && (
-              <button type="button" onClick={item.kind === "speak" || hearing(item) ? setAside : giveUp} className="btn btn-ghost min-h-14 shrink-0 px-4 text-base short:min-h-11">
-                {item.kind === "speak" ? "Không nói được lúc này" : hearing(item) ? "Không nghe được" : "Bỏ qua"}
-              </button>
-            )}
-            <button
-              ref={primaryRef}
-              type="button"
-              onClick={onPrimary}
-              disabled={primaryOff}
-              className={`btn min-h-14 flex-1 text-lg sm:min-w-48 sm:flex-none short:min-h-11 ${
-                graded && !happy ? "bg-tangerine-deep text-card hover:bg-tangerine-deep" : graded ? "bg-leaf text-card hover:bg-leaf" : "btn-primary"
-              }`}
-            >
-              {primaryLabel}
-            </button>
-          </div>
+          {/* a screen's own buttons come in here */}
+          <div ref={setSlot} className={ownFoot ? "flex shrink-0 items-center gap-3" : "hidden"} />
+          {!ownFoot && (
+            <div className="flex shrink-0 items-center gap-3">
+              <FootButtons
+                side={
+                  graded === null && !card && item.kind !== "pairs"
+                    ? {
+                        label: item.kind === "speak" ? "Chưa tiện nói" : hearing(item) ? "Không nghe được" : "Bỏ qua",
+                        onPress: item.kind === "speak" || hearing(item) ? setAside : giveUp,
+                      }
+                    : null
+                }
+                main={{ label: primaryLabel, onPress: onPrimary, disabled: primaryOff }}
+                mainRef={primaryRef}
+                tone={graded && !happy ? "bg-tangerine-deep text-card hover:bg-tangerine-deep" : graded ? "bg-leaf text-card hover:bg-leaf" : "btn-primary"}
+              />
+            </div>
+          )}
         </div>
       </footer>
 
@@ -440,14 +583,17 @@ function SessionRun({ pack, files, courses, data, initial, onAgain }: RunProps &
         aria-labelledby="quit-title"
         className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-[1.5rem] border-[2.5px] border-ink bg-card p-6 text-ink shadow-[0_6px_0_0_var(--color-ink)] backdrop:bg-ink/50"
       >
-        <h2 id="quit-title" className="font-display text-2xl font-extrabold">Dừng giữa chừng à?</h2>
-        <p className="mt-2">Lượt này chưa xong nên chưa được tính vào chuỗi ngày học. Chỉ còn ít câu thôi!</p>
+        <h2 id="quit-title" className="font-display text-2xl font-extrabold">Nghỉ một lát à?</h2>
+        <p className="mt-2">
+          {outcomes.length > 0 ? "Chỗ đang làm được giữ đến hết hôm nay: mở lại là học tiếp từ câu này. " : ""}
+          Xong cả lượt thì hôm nay mới được tính vào chuỗi ngày học.
+        </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
           <button type="button" autoFocus onClick={() => quitRef.current?.close()} className="btn btn-primary flex-1">
             Học tiếp
           </button>
           <Link href="/" className="btn btn-ghost flex-1">
-            Thoát
+            Để lát nữa
           </Link>
         </div>
       </dialog>

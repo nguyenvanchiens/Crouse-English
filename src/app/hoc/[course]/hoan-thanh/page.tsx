@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompletionView } from "@/components/completion-view";
-import { getCourse, getCourses } from "@/lib/content";
+import { getCourse, getCourses, summarizeCourse } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Hoàn thành khóa học | Crouse English" };
 
@@ -13,5 +13,5 @@ export default async function CompletionPage(props: PageProps<"/hoc/[course]/hoa
   const { course: slug } = await props.params;
   const course = await getCourse(slug);
   if (!course) notFound();
-  return <CompletionView course={course} />;
+  return <CompletionView course={summarizeCourse(course)} />;
 }

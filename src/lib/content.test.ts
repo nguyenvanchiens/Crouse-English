@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import { FINAL_BANK_PER_CHAPTER } from "@/content/review";
+import { TAUGHT_AT_A1 } from "@/content/twins";
 import type { Course, Exercise, LectureStep, Lesson, Step } from "@/content/types";
 import { checkCorrection } from "./scoring";
 import { getAllLessonParams, getCourse, getCourses, getLesson } from "./content";
@@ -31,6 +32,11 @@ describe("content accessors", () => {
     expect(params).toHaveLength(total);
   });
 });
+
+/** Written like a word of A1, with another meaning: đặt vé, đi ngang qua, keo kiệt. */
+const OTHER_MEANING = new Set(["tieng-anh-a2/book", "tieng-anh-a2/past", "tieng-anh-b1/mean"]);
+/** Taught again at a later level: listed as known since A1, or another word altogether. */
+const again = (course: string, word: string) => TAUGHT_AT_A1[course]?.includes(word) || OTHER_MEANING.has(`${course}/${word}`);
 
 /** Every exercise item a step contains: exercise items, reading questions, dialogue questions. */
 function itemsOf(s: Step): Exercise[] {
@@ -123,13 +129,97 @@ const SPEC: Record<string, { reading: [number, number]; task: [number, number]; 
   "tieng-anh-c1": { reading: [400, 650], task: [220, 300], speak: 80 },
 };
 
+const LESSON_FILES = (import.meta as unknown as { glob: (p: string, o: object) => Record<string, () => Promise<{ default: Lesson }>> }).glob("../content/lessons/{a1,a2,b1,b2,c1}/*.ts", {});
+const slugOf = (file: string) => file.split("/").at(-1)!.replace(".ts", "");
+
+const KINDS: Exercise["kind"][] = ["multiple-choice", "fill-blank", "reorder", "listen-choose", "correct"];
+
+/** The format every lesson is written in: seven steps, their sizes, enough practice of every kind. */
+function followsFormat(l: Lesson, course: string) {
+  const spec = SPEC[course];
+  const kinds = KINDS;
+  expect(l.minutes).toBeGreaterThanOrEqual(15);
+  expect(l.minutes).toBeLessThanOrEqual(40);
+  expect(l.steps.map((s) => s.type)).toEqual(["lecture", "vocab", "dialogue", "reading", "exercise", "speaking", "task"]);
+  const [lecture, vocab, dialogue, reading, exercise, speaking, task] = l.steps;
+
+  const lec = lecture as LectureStep;
+  expect(lec.blocks.length).toBeGreaterThanOrEqual(10);
+  expect(lec.blocks.length).toBeLessThanOrEqual(20);
+  const last = lec.blocks[lec.blocks.length - 1];
+  expect(last.kind, "lecture ends with a Ghi nhớ summary").toBe("summary");
+  if (last.kind === "summary") {
+    expect(last.points.length).toBeGreaterThanOrEqual(3);
+    expect(last.points.length).toBeLessThanOrEqual(6);
+  }
+  expect(lec.blocks.filter((b) => b.kind === "example").length).toBeGreaterThanOrEqual(3);
+  expect(lec.blocks.some((b) => b.kind === "table")).toBe(true);
+  expect(lec.blocks.filter((b) => b.kind === "mistake").length).toBeGreaterThanOrEqual(2);
+  expect(lec.blocks.some((b) => b.kind === "tip")).toBe(true);
+  expect(lec.blocks.some((b) => b.kind === "teacher"), "teacher block").toBe(true);
+  for (const b of lec.blocks) {
+    if (b.kind === "table") for (const row of b.rows) expect(row.length).toBe(b.headers.length);
+    if (b.kind !== "text" && b.kind !== "tip" && b.kind !== "teacher" && b.kind !== "summary") expect(JSON.stringify(b)).not.toContain("**");
+    // the teacher is a course persona: no invented length of career
+    if (b.kind === "teacher") expect(b.body, "teacher block claims years of teaching").not.toMatch(/\d+ năm|năm mươi năm|nửa thế kỷ|mấy chục năm|chục năm/i);
+  }
+
+  if (vocab.type !== "vocab") throw new Error("vocab step");
+  expect(vocab.words.length).toBeGreaterThanOrEqual(6);
+  expect(vocab.words.length).toBeLessThanOrEqual(8);
+  for (const w of vocab.words) expect(w.word, "single-word vocab").not.toMatch(/\s/);
+
+  if (dialogue.type !== "dialogue") throw new Error("dialogue step");
+  expect(dialogue.lines.length, "dialogue length").toBeGreaterThanOrEqual(6);
+  expect(dialogue.lines.length, "dialogue length").toBeLessThanOrEqual(14);
+  expect(new Set(dialogue.lines.map((x) => x.speaker)), "both roles speak").toEqual(new Set(["A", "B"]));
+  expect(dialogue.context.length).toBeGreaterThan(10);
+  const dq = dialogue.questions ?? [];
+  expect(dq.length, "dialogue comprehension questions").toBeGreaterThanOrEqual(2);
+  expect(dq.length).toBeLessThanOrEqual(3);
+  for (const q of dq) {
+    expect(["listen-choose", "multiple-choice"]).toContain(q.kind);
+    if (q.kind === "listen-choose") expect(q.question, `${q.id} asks a question about the audio`).toBeTruthy();
+  }
+
+  if (reading.type !== "reading") throw new Error("reading step");
+  const n = words(reading.paragraphs.join(" "));
+  expect(n, `reading length for ${course}`).toBeGreaterThanOrEqual(spec.reading[0]);
+  expect(n, `reading length for ${course}`).toBeLessThanOrEqual(spec.reading[1]);
+  expect(reading.questions.length).toBeGreaterThanOrEqual(4);
+  expect(reading.questions.length).toBeLessThanOrEqual(6);
+  for (const q of reading.questions) expect(["multiple-choice", "fill-blank"]).toContain(q.kind);
+  expect(reading.glossary.length).toBeGreaterThanOrEqual(2);
+
+  if (exercise.type !== "exercise") throw new Error("exercise step");
+  expect(exercise.items).toHaveLength(14);
+  for (const k of kinds) expect(exercise.items.filter((e) => e.kind === k).length, `${l.slug} needs 2 x ${k}`).toBeGreaterThanOrEqual(2);
+  // most practice makes the learner produce English, not just recognise it
+  const produced = exercise.items.filter((e) => e.kind === "fill-blank" || e.kind === "correct" || e.kind === "reorder").length;
+  expect(produced, `${l.slug} needs 9+ fill/correct/reorder items`).toBeGreaterThanOrEqual(9);
+
+  if (task.type !== "task") throw new Error("task step");
+  expect(task.hints.length).toBeGreaterThanOrEqual(2);
+  expect(task.checklist.length).toBeGreaterThanOrEqual(3);
+  expect(task.checklist.length).toBeLessThanOrEqual(6);
+  expect(task.minWords, `task length for ${course}`).toBeGreaterThanOrEqual(spec.task[0]);
+  expect(task.minWords, `task length for ${course}`).toBeLessThanOrEqual(spec.task[1]);
+  expect(words(task.model), "model answer meets its own word minimum").toBeGreaterThanOrEqual(task.minWords);
+
+  if (speaking.type !== "speaking") throw new Error("speaking step");
+  expect(speaking.sentences).toHaveLength(3);
+  for (const s of speaking.sentences) expect(s.text, "spell numbers as words").not.toMatch(/\d/);
+  expect(speaking.free, "free speaking question").toBeTruthy();
+  expect(words(speaking.free!.model), "free speaking model length").toBeGreaterThanOrEqual(spec.speak);
+}
+
 /** British (non-rhotic) IPA: an r is only written before a vowel. */
 const RHOTIC = /(ə|ː|eə|ɪə|ʊə)r(\/|\.?[ˈˌ]?[^aeiouæɑɒɔəɜɪʊʌ.ˈˌ])/;
 
 describe("A1 to C1 path", () => {
   const path = COURSES.filter((c) => c.goal === "lo-trinh");
   const structured = COURSES.filter((c) => c.goal === "lo-trinh" || c.goal === "phat-am");
-  const kinds: Exercise["kind"][] = ["multiple-choice", "fill-blank", "reorder", "listen-choose", "correct"];
+  const kinds = KINDS;
 
   it("has one open course per level, in order", () => {
     expect(path.map((c) => [c.slug, c.level])).toEqual([
@@ -152,7 +242,7 @@ describe("A1 to C1 path", () => {
     const dupes: string[] = [];
     for (const c of path) {
       const mine = c.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word.toLowerCase()) : [])));
-      dupes.push(...mine.filter((w) => earlier.has(w)).map((w) => `${c.slug}: ${w} (already in ${earlier.get(w)})`));
+      dupes.push(...mine.filter((w) => earlier.has(w) && !again(c.slug, w)).map((w) => `${c.slug}: ${w} (already in ${earlier.get(w)})`));
       for (const w of mine) earlier.set(w, c.slug);
     }
     expect(dupes).toEqual([]);
@@ -160,18 +250,17 @@ describe("A1 to C1 path", () => {
 
   for (const c of structured) {
     const chapters = c.goal === "phat-am" ? 2 : 4;
-    const spec = SPEC[c.slug];
     describe(c.slug, () => {
       const all: Lesson[] = c.modules.flatMap((m) => m.lessons);
       const regular = all.filter((l) => !l.review && !l.final);
 
-      it(`has ${chapters} chapters of 4–5 lessons, each closed by a chapter review, then the final test`, () => {
+      it(`has ${chapters} chapters of 4–6 lessons, each closed by a chapter review, then the final test`, () => {
         expect(c.modules).toHaveLength(chapters + 1);
         const final = c.modules[chapters];
         expect(final.lessons.map((l) => [l.slug, l.final])).toEqual([["kiem-tra-cuoi-khoa", true]]);
         c.modules.slice(0, chapters).forEach((m, i) => {
           expect(m.lessons.length).toBeGreaterThanOrEqual(5);
-          expect(m.lessons.length).toBeLessThanOrEqual(6);
+          expect(m.lessons.length).toBeLessThanOrEqual(7);
           expect(m.lessons.slice(0, -1).every((l) => !l.review)).toBe(true);
           expect(m.lessons[m.lessons.length - 1]).toMatchObject({ review: true, slug: `on-tap-chuong-${i + 1}` });
         });
@@ -180,10 +269,12 @@ describe("A1 to C1 path", () => {
       it("has a final test of unseen items, written for it and covering every kind", () => {
         const course = c as Course;
         const bank = course.finalTest ?? [];
-        expect(bank).toHaveLength(FINAL_BANK_PER_CHAPTER * chapters);
+        // A1 has five more a chapter, asked the way the exam asks
+        const size = FINAL_BANK_PER_CHAPTER + (c.slug === "tieng-anh-a1" ? 5 : 0);
+        expect(bank).toHaveLength(size * chapters);
         // each chapter's slice has every kind, so every attempt covers every kind in every chapter
         for (let ch = 0; ch < chapters; ch++) {
-          const slice = bank.slice(ch * FINAL_BANK_PER_CHAPTER, (ch + 1) * FINAL_BANK_PER_CHAPTER);
+          const slice = bank.slice(ch * size, (ch + 1) * size);
           for (const k of kinds) expect(slice.some((e) => e.kind === k), `chapter ${ch + 1} needs ${k}`).toBe(true);
         }
         expect(new Set(bank.map((e) => e.id)).size, "final ids").toBe(bank.length);
@@ -221,84 +312,14 @@ describe("A1 to C1 path", () => {
         });
       }
 
-      for (const l of regular) {
-        it(`${l.slug} follows the lesson format`, () => {
-          expect(l.minutes).toBeGreaterThanOrEqual(15);
-          expect(l.minutes).toBeLessThanOrEqual(40);
-          expect(l.steps.map((s) => s.type)).toEqual(["lecture", "vocab", "dialogue", "reading", "exercise", "speaking", "task"]);
-          const [lecture, vocab, dialogue, reading, exercise, speaking, task] = l.steps;
-
-          const lec = lecture as LectureStep;
-          expect(lec.blocks.length).toBeGreaterThanOrEqual(10);
-          expect(lec.blocks.length).toBeLessThanOrEqual(20);
-          const last = lec.blocks[lec.blocks.length - 1];
-          expect(last.kind, "lecture ends with a Ghi nhớ summary").toBe("summary");
-          if (last.kind === "summary") {
-            expect(last.points.length).toBeGreaterThanOrEqual(3);
-            expect(last.points.length).toBeLessThanOrEqual(6);
-          }
-          expect(lec.blocks.filter((b) => b.kind === "example").length).toBeGreaterThanOrEqual(3);
-          expect(lec.blocks.some((b) => b.kind === "table")).toBe(true);
-          expect(lec.blocks.filter((b) => b.kind === "mistake").length).toBeGreaterThanOrEqual(2);
-          expect(lec.blocks.some((b) => b.kind === "tip")).toBe(true);
-          expect(lec.blocks.some((b) => b.kind === "teacher"), "teacher block").toBe(true);
-          for (const b of lec.blocks) {
-            if (b.kind === "table") for (const row of b.rows) expect(row.length).toBe(b.headers.length);
-            if (b.kind !== "text" && b.kind !== "tip" && b.kind !== "teacher" && b.kind !== "summary") expect(JSON.stringify(b)).not.toContain("**");
-            // the teacher is a course persona: no invented length of career
-            if (b.kind === "teacher") expect(b.body, "teacher block claims years of teaching").not.toMatch(/\d+ năm|năm mươi năm|nửa thế kỷ|mấy chục năm|chục năm/i);
-          }
-
-          if (vocab.type !== "vocab") throw new Error("vocab step");
-          expect(vocab.words.length).toBeGreaterThanOrEqual(6);
-          expect(vocab.words.length).toBeLessThanOrEqual(8);
-          for (const w of vocab.words) expect(w.word, "single-word vocab").not.toMatch(/\s/);
-
-          if (dialogue.type !== "dialogue") throw new Error("dialogue step");
-          expect(dialogue.lines.length, "dialogue length").toBeGreaterThanOrEqual(6);
-          expect(dialogue.lines.length, "dialogue length").toBeLessThanOrEqual(14);
-          expect(new Set(dialogue.lines.map((x) => x.speaker)), "both roles speak").toEqual(new Set(["A", "B"]));
-          expect(dialogue.context.length).toBeGreaterThan(10);
-          const dq = dialogue.questions ?? [];
-          expect(dq.length, "dialogue comprehension questions").toBeGreaterThanOrEqual(2);
-          expect(dq.length).toBeLessThanOrEqual(3);
-          for (const q of dq) {
-            expect(["listen-choose", "multiple-choice"]).toContain(q.kind);
-            if (q.kind === "listen-choose") expect(q.question, `${q.id} asks a question about the audio`).toBeTruthy();
-          }
-
-          if (reading.type !== "reading") throw new Error("reading step");
-          const n = words(reading.paragraphs.join(" "));
-          expect(n, `reading length for ${c.slug}`).toBeGreaterThanOrEqual(spec.reading[0]);
-          expect(n, `reading length for ${c.slug}`).toBeLessThanOrEqual(spec.reading[1]);
-          expect(reading.questions.length).toBeGreaterThanOrEqual(4);
-          expect(reading.questions.length).toBeLessThanOrEqual(6);
-          for (const q of reading.questions) expect(["multiple-choice", "fill-blank"]).toContain(q.kind);
-          expect(reading.glossary.length).toBeGreaterThanOrEqual(2);
-
-          if (exercise.type !== "exercise") throw new Error("exercise step");
-          expect(exercise.items).toHaveLength(14);
-          for (const k of kinds) expect(exercise.items.filter((e) => e.kind === k).length, `${l.slug} needs 2 x ${k}`).toBeGreaterThanOrEqual(2);
-          // most practice makes the learner produce English, not just recognise it
-          const produced = exercise.items.filter((e) => e.kind === "fill-blank" || e.kind === "correct" || e.kind === "reorder").length;
-          expect(produced, `${l.slug} needs 9+ fill/correct/reorder items`).toBeGreaterThanOrEqual(9);
-
-          if (task.type !== "task") throw new Error("task step");
-          expect(task.hints.length).toBeGreaterThanOrEqual(2);
-          expect(task.checklist.length).toBeGreaterThanOrEqual(3);
-          expect(task.checklist.length).toBeLessThanOrEqual(6);
-          expect(task.minWords, `task length for ${c.slug}`).toBeGreaterThanOrEqual(spec.task[0]);
-          expect(task.minWords, `task length for ${c.slug}`).toBeLessThanOrEqual(spec.task[1]);
-          expect(words(task.model), "model answer meets its own word minimum").toBeGreaterThanOrEqual(task.minWords);
-
-          if (speaking.type !== "speaking") throw new Error("speaking step");
-          expect(speaking.sentences).toHaveLength(3);
-          for (const s of speaking.sentences) expect(s.text, "spell numbers as words").not.toMatch(/\d/);
-          expect(speaking.free, "free speaking question").toBeTruthy();
-          expect(words(speaking.free!.model), "free speaking model length").toBeGreaterThanOrEqual(spec.speak);
-        });
-      }
+      for (const l of regular) it(`${l.slug} follows the lesson format`, () => followsFormat(l, c.slug));
     });
+  }
+
+  // a lesson written and not in its course yet is held to the same rules
+  const inCourse = new Set(path.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.slug))));
+  for (const [file, load] of Object.entries(LESSON_FILES).filter(([f]) => !inCourse.has(slugOf(f)))) {
+    it(`${slugOf(file)} follows the lesson format before it is in its course`, async () => followsFormat((await load()).default, `tieng-anh-${file.split("/").at(-2)}`));
   }
 });
 
@@ -344,16 +365,30 @@ describe("word banks and self-study", () => {
   it("never repeats a word across lessons and word banks of the whole path", () => {
     const seen = new Map<string, string>();
     const dupes: string[] = [];
-    const add = (w: string, where: string) => {
+    const add = (course: string, w: string, where: string) => {
       const k = w.toLowerCase();
-      if (seen.has(k)) dupes.push(`${k}: ${seen.get(k)} and ${where}`);
-      else seen.set(k, where);
+      if (seen.has(k) && !again(course, k)) dupes.push(`${k}: ${seen.get(k)} and ${where}`);
+      else if (!seen.has(k)) seen.set(k, where);
     };
     for (const c of path) {
-      for (const l of c.modules.flatMap((m) => m.lessons)) for (const s of l.steps) if (s.type === "vocab") for (const w of s.words) add(w.word, `${c.slug}/${l.slug}`);
-      for (const t of c.wordBank ?? []) for (const w of t.words) add(w.word, `${c.slug}#${t.id}`);
+      for (const l of c.modules.flatMap((m) => m.lessons)) for (const s of l.steps) if (s.type === "vocab") for (const w of s.words) add(c.slug, w.word, `${c.slug}/${l.slug}`);
+      for (const t of c.wordBank ?? []) for (const w of t.words) add(c.slug, w.word, `${c.slug}#${t.id}`);
     }
     expect(dupes).toEqual([]);
+  });
+
+  it("lists as known since A1 only words that both A1 and the later course teach", () => {
+    const taughtIn = (slug: string) => {
+      const c = path.find((x) => x.slug === slug)!;
+      return new Set([...c.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))), ...(c.wordBank ?? []).flatMap((t) => t.words)].map((w) => w.word.toLowerCase()));
+    };
+    const a1 = taughtIn("tieng-anh-a1");
+    for (const [slug, words] of Object.entries(TAUGHT_AT_A1)) {
+      const here = taughtIn(slug);
+      expect(new Set(words).size, slug).toBe(words.length);
+      expect(words.filter((w) => !here.has(w)), `${slug}: not taught there`).toEqual([]);
+      expect(words.filter((w) => !a1.has(w)), `${slug}: not taught at A1`).toEqual([]);
+    }
   });
 
   for (const c of COURSES.filter((x) => x.goal === "lo-trinh" || x.goal === "phat-am")) {

@@ -20,6 +20,9 @@ export async function getCourses(filter: CourseFilter = {}): Promise<Course[]> {
   return filterCourses(COURSES, filter);
 }
 
+/** What an outline says of a lesson besides its title: what kind it is, and the names of its short sessions. */
+const marksOf = ({ review, final, late, parts }: Lesson): Partial<Lesson> => ({ ...(review ? { review } : {}), ...(final ? { final } : {}), ...(late ? { late } : {}), ...(parts ? { parts } : {}) });
+
 /**
  * A course trimmed for pages that only show progress and course cards (catalog, "my courses", the home
  * dashboard): chapter and lesson outline, and each vocabulary word's spelling (to count words due for review).
@@ -39,8 +42,8 @@ export function summarizeCourse(course: Course): Course {
         slug: l.slug,
         title: l.title,
         minutes: l.minutes,
-        ...(l.review ? { review: true } : {}),
-        ...(l.final ? { final: true } : {}),
+        ...marksOf(l),
+        ...(l.extras ? { extras: l.extras } : {}),
         steps: l.steps.flatMap((s) => (s.type === "vocab" ? [{ type: "vocab" as const, words: s.words.map(wordOnly) }] : [])),
       })),
     })),
@@ -63,7 +66,7 @@ export function outlineCourse(course: Course): Course {
     wordBank: undefined,
     modules: course.modules.map((m) => ({
       ...m,
-      lessons: m.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, ...(l.review ? { review: true } : {}), ...(l.final ? { final: true } : {}), steps: [] })),
+      lessons: m.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, ...marksOf(l), steps: [] })),
     })),
   };
 }

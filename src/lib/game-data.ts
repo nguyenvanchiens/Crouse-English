@@ -64,18 +64,19 @@ function vocabBlanks(words: readonly GameWord[], pool: readonly string[], offset
   return out;
 }
 
-const studyLessons = (c: Course) => c.modules.flatMap((m) => m.lessons.map((l) => ({ lesson: l, chapter: m.title }))).filter((x) => !x.lesson.review && !x.lesson.final);
+/** The lessons the games draw from. Not those added later (Lesson.late): the units people have unlocked, and the words and days the games count on, stay as they were. */
+const studyLessons = (c: Course) => c.modules.flatMap((m) => m.lessons.map((l) => ({ lesson: l, chapter: m.title }))).filter((x) => !x.lesson.review && !x.lesson.final && !x.lesson.late);
 
 async function levelCourses(level: Level) {
   return (await getCourses()).filter((c) => c.level === level && c.status === "open");
 }
 
-/** the words of a level, each once (first lesson wins), lessons then word bank */
+/** the words of a level, each once (first lesson wins), lessons then word bank; no topic added later (see studyLessons) */
 function levelWords(courses: Course[]): GameWord[] {
   const byWord = new Map<string, GameWord>();
   for (const c of courses) {
     for (const { lesson } of studyLessons(c)) for (const w of lessonContent(c, lesson).words) if (!byWord.has(w.word.toLowerCase())) byWord.set(w.word.toLowerCase(), w);
-    for (const t of c.wordBank ?? [])
+    for (const t of (c.wordBank ?? []).filter((x) => !x.late))
       for (const w of t.words) {
         if (!w.word || !w.meaning || byWord.has(w.word.toLowerCase())) continue;
         const courseKey = vocabKey(c.slug, w.word);

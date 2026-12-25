@@ -3,6 +3,7 @@ import type { Course, Lesson } from "@/content/types";
 import { getCourses, summarizeCourse } from "./content";
 import { courseStanding, coursePath, currentLevel, isCovered, knownWords, lessonNeeds, lessonsOf, levelBand, levelOpened, nextCourse, nextStep, pastTest, practiceStart, REVIEW_HREF, stepAfter, studyStep, topicsHref, wordsMet } from "./learn-path";
 import { TAUGHT_AT_ONCE } from "./due";
+import { MARKS_OF, PARTS } from "./part-marks";
 import { applyCompleteLesson, applyFinishSession, applyPlacement, customWordKey, emptyState, lessonKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
 
 const TODAY = "2026-12-23";
@@ -14,9 +15,11 @@ const study = (c: Course) => lessonsOf(c).filter((l) => !l.final);
 const final = (c: Course) => lessonsOf(c).find((l) => l.final)!;
 const at = (day: string, h = 8) => new Date(`${day}T${String(h).padStart(2, "0")}:00:00`);
 
-/** The lessons behind the learner, the last of them a minute before `h` o'clock. */
+const EVERY_PART = [...PARTS, ...PARTS.flatMap((p) => MARKS_OF[p])];
+/** The lessons behind the learner, all their short sessions done where they have parts. */
 const cover = (s: ProgressState, c: Course, lessons: Lesson[], day = "2026-12-01"): ProgressState => ({
   ...s,
+  parts: { ...s.parts, ...Object.fromEntries(lessons.filter((l) => l.parts).map((l) => [lessonKey(c.slug, l.slug), EVERY_PART])) },
   practiced: { ...s.practiced, ...Object.fromEntries(lessons.map((l) => [lessonKey(c.slug, l.slug), { n: 2, best: 90, at: at(day).toISOString(), covered: true }])) },
 });
 const test = (s: ProgressState, c: Course, score: number, weak: string[] = [], day = "2026-12-10") => applyCompleteLesson(s, c.slug, final(c).slug, score, at(day), "final", { weak });
@@ -457,7 +460,7 @@ describe("the way on from a full lesson, once the level is passed", () => {
 describe("a course's standing, the same on every page", () => {
   it("counts the lessons behind the learner, the test apart", () => {
     const s = test(cover(emptyState(), A1, study(A1).slice(0, 11)), A1, 55, []);
-    expect(courseStanding(A1, s)).toEqual({ covered: 11, total: study(A1).length, percent: 50, full: 0, next: study(A1)[11], test: final(A1), best: 55, passed: false });
+    expect(courseStanding(A1, s)).toEqual({ covered: 11, total: study(A1).length, percent: 42, full: 0, next: study(A1)[11], test: final(A1), best: 55, passed: false });
     expect(courseStanding(A1, emptyState())).toMatchObject({ covered: 0, percent: 0, best: null, passed: false });
   });
 
@@ -482,29 +485,31 @@ describe("old things first", () => {
     srs: Object.fromEntries(words.slice(0, n).map((k) => [k, { box: 1, due: TODAY }])),
   });
 
-  it("a review comes before the lesson from sixteen words due, and says what it asks and what it leaves", () => {
-    expect(nextStep(all, due(15), TODAY)).toMatchObject({ reviewFirst: false, review: { words: 15, mistakes: 0, left: 0 } });
-    expect(nextStep(all, due(16), TODAY)).toMatchObject({ reviewFirst: true, review: { words: 16, mistakes: 0, left: 0 } });
-    expect(nextStep(all, due(60), TODAY)).toMatchObject({ reviewFirst: true, review: { words: 22, mistakes: 0, left: 38 } });
+  it("a review comes before the lesson from twenty-two words due, and says what it asks and what it leaves", () => {
+    expect(nextStep(all, due(21), TODAY)).toMatchObject({ reviewFirst: false, review: { words: 21, mistakes: 0, left: 0 } });
+    expect(nextStep(all, due(22), TODAY)).toMatchObject({ reviewFirst: true, review: { words: 22, mistakes: 0, left: 0 } });
+    expect(nextStep(all, due(60), TODAY)).toMatchObject({ reviewFirst: true, review: { words: 30, mistakes: 0, left: 30 } });
     // the lesson stays known: the way on is always beside the review
     expect(nextStep(all, due(60), TODAY)!.study).toMatchObject({ kind: "lesson", lesson: study(A1)[3] });
   });
 
   it("mistakes count, four of them in a review", () => {
-    const s = { ...due(12), mistakes: Object.fromEntries(["a", "b", "c", "d", "e"].map((k) => [`${A1.slug}/${k}`, { box: 0, due: TODAY }])) };
-    expect(nextStep(all, s, TODAY)).toMatchObject({ reviewFirst: true, review: { words: 12, mistakes: 4, left: 0 } });
+    const s = { ...due(18), mistakes: Object.fromEntries(["a", "b", "c", "d", "e"].map((k) => [`${A1.slug}/${k}`, { box: 0, due: TODAY }])) };
+    expect(nextStep(all, s, TODAY)).toMatchObject({ reviewFirst: true, review: { words: 18, mistakes: 4, left: 0 } });
   });
 
-  it("the words of lessons done in full wait to be asked a first time: sixteen of them bring a review, one lesson's worth at a time", () => {
+  it("the words of lessons done in full wait to be asked a first time: twenty-two of them bring a review, one lesson's worth at a time", () => {
     const full = (n: number) => study(A1).slice(0, n).reduce((s, l, i) => applyCompleteLesson(s, A1.slug, l.slug, 90, at("2026-12-20", 8 + i)), emptyState());
-    const taught = study(A1).slice(0, 3).reduce((n, l) => n + wordsMet(emptyState(), A1, l).total, 0);
-    expect(taught).toBeGreaterThan(16);
+    // the lessons done before one is a chapter to go over, which has no words of its own
+    const some = study(A1).slice(0, study(A1).findIndex((l) => l.review)).length;
+    const taught = study(A1).slice(0, some).reduce((n, l) => n + wordsMet(emptyState(), A1, l).total, 0);
+    expect(taught).toBeGreaterThan(22);
     expect(nextStep(all, full(1), TODAY)!.reviewFirst).toBe(false);
-    const three = nextStep(all, full(3), TODAY)!;
-    expect(three).toMatchObject({ reviewFirst: true, review: { words: 0, mistakes: 0, taught: TAUGHT_AT_ONCE, added: 0, left: taught - TAUGHT_AT_ONCE } });
-    expect(three.study).toMatchObject({ kind: "lesson", lesson: study(A1)[3] });
+    const many = nextStep(all, full(some), TODAY)!;
+    expect(many).toMatchObject({ reviewFirst: true, review: { words: 0, mistakes: 0, taught: TAUGHT_AT_ONCE, left: taught - TAUGHT_AT_ONCE } });
+    expect(many.study).toMatchObject({ kind: "lesson", lesson: study(A1)[some] });
     // right after one, a lesson has its turn
-    expect(nextStep(all, { ...full(3), reviews: { n: 1, best: 90, at: "2026-12-22T00:00:00.000Z", run: 1 } }, TODAY)!.reviewFirst).toBe(false);
+    expect(nextStep(all, { ...full(4), reviews: { n: 1, best: 90, at: "2026-12-22T00:00:00.000Z", run: 1 } }, TODAY)!.reviewFirst).toBe(false);
   });
 
   it("words the learner added bring no review about, but one that is opened teaches a few", () => {
@@ -536,8 +541,10 @@ describe("old things first", () => {
 
   it("the practice link opens what comes first, but never a test unasked", () => {
     const open = (s: ProgressState) => practiceStart(nextStep(all, s, TODAY)!);
-    expect(open(emptyState())).toBe(`/luyen/${A1.slug}/${study(A1)[0].slug}`);
-    expect(open(due(16))).toBe(REVIEW_HREF);
+    expect(open(emptyState())).toBe(`/luyen/${A1.slug}/${study(A1)[0].slug}?phan=words`);
+    // a level whose lessons are not learned part by part
+    expect(open(applyPlacement(emptyState(), "A1", "A2", 50, at("2026-12-01")))).toBe(`/luyen/${A2.slug}/${study(A2)[0].slug}`);
+    expect(open(due(22))).toBe(REVIEW_HREF);
     expect(open(cover(emptyState(), A1, study(A1)))).toBe(REVIEW_HREF);
     const weak = A1.modules[1].lessons.find((l) => l.review)!;
     expect(open(test(cover(emptyState(), A1, study(A1)), A1, 40, [weak.slug]))).toBe(`/luyen/${A1.slug}/${weak.slug}`);

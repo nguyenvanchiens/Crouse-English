@@ -1,0 +1,219 @@
+"""
+What each picture of the site was asked for (an image generator that takes a sentence; here Meta AI, in its chat), so
+that one more can be asked for in the same words. paint.py turns them into a script for the browser, cut.py makes the
+files of the site out of what comes back.
+"""
+
+MASCOT = (
+    "Create an image of the same buffalo calf mascot {pose}. Keep exactly the same character, same colours, same thick dark navy "
+    "outlines, same orange scarf, same proportions. Full body, centred, plain solid white background, no text, no letters, no other objects. Square."
+)
+MASCOTS = {
+    "listen": "listening to a conversation: wearing big sun-yellow over-ear headphones, eyes closed with a peaceful happy smile, one hoof touching the headphone, two small navy sound waves beside the head, no book",
+    "chat": "talking to a friend: standing, nothing on its head and no headphones, mouth open in a friendly smile, eyes open, one arm raised to the side with a plain hoof of two toes like its feet as if explaining something, hooves only, no fingers, no thumb, one big sun-yellow speech bubble with three big navy dots, as big as its muzzle, high up beside its head with a clear gap between the bubble and the ear, no book",
+    "write": "writing: sitting on the ground, holding a big sun-yellow pencil in one hoof and an open white notebook with blank pages on its lap, looking down at the page with a small concentrated smile",
+    "cards": "holding up two white flash cards, one in each hoof: one card shows a red apple, the other shows a small yellow sun, eyes open, happy smile, no book",
+    "read": "reading: sitting on the ground with an open sun-yellow book in both hooves, big round wide-open eyes, not half closed, with the pupils looking down at the pages, calm curious smile",
+    "flag": "standing proudly on top of a small round green hill, planting a tall sun-yellow flag with one navy star on it, the other hoof on its hip, big happy smile, no book",
+    "cap": "graduating: wearing a navy graduation cap with a yellow tassel, holding up a rolled white certificate with an orange ribbon, eyes closed in a big happy smile, no book",
+    "puzzled": "sitting on the ground, puzzled: one hoof holds up a big sun-yellow electric plug with two metal prongs, out to the side away from its body, the thick yellow cable hangs down from the plug to the ground, the other hoof scratches its head, eyes looking at the plug, one eyebrow up, small worried mouth, no book",
+}
+LEVELS = {
+    "a1": "taking its first steps on a trip: walking to the right with a small sun-yellow backpack on its back, one hoof waving, big hopeful smile, no book",
+    "a2": "riding a small red scooter to the market, wearing a plain smooth round yellow helmet that hides all of its hair, only its horns and ears stick out, its two front hooves, plain and round with two toes and no fingers, rest on the two ends of the handlebar, a shopping bag with bread and carrots hanging from the handlebar, happy smile, no book",
+    "b1": "travelling: walking and pulling a big green suitcase on wheels behind it by a long handle, the suitcase is as high as its chest and stands clear of its body and its tail, sunglasses pushed up on its forehead, a small plain blue passport in the other raised hoof, confident smile",
+    "b2": "at work: wearing a small navy tie under the orange scarf, one arm holds an open silver laptop with its screen turned to us and only three simple rising bars in green, yellow and red on the screen, the other arm is raised with an open two-toed hoof as if explaining a plan, hooves only, no fingers, confident smile, no book",
+    "c1": "giving a speech: standing right behind a small wooden speaker's stand that is seen from the front in the middle of the picture and comes up to its chest, a microphone on the stand, mouth open in a proud smile as if speaking, one arm raised to the side with a plain hoof of two toes like its feet, clear of the ear, the other hoof resting on top of the stand, hooves only, no fingers, no thumb, no fist, no book",
+    "ipa": "practising sounds in front of a mirror: turned half to the right, one arm stretched out to the right and holding up a big round hand mirror with a sun-yellow frame and handle, level with its face and away from its body, looking into the mirror with the mouth wide open in a round shape saying ah, three curved navy sound waves in the white space between its mouth and the mirror, the other hoof on its tummy, hooves only, no fingers, no book",
+}
+
+SCENE = (
+    "Create an image: {scene} Style: flat cartoon illustration, friendly and simple, like a cheerful language app: thick dark navy "
+    "outlines, solid colours with one soft shadow tone, palette of sky blue, sun yellow, tangerine orange, leaf green, soft purple and cream. "
+    "Adults with simple friendly faces and correct hands. Clean, uncluttered background, no clocks. Absolutely no text, letters, numbers, logos or "
+    "writing anywhere, no speech bubbles. Wide 16:9 landscape, the people in the middle of the picture, seen from the knees up."
+)
+SCENES = {
+    "chao-hoi-va-gioi-thieu": "the first evening of an English club. A friendly British male teacher with ginger hair and a green cardigan shakes hands with a young Vietnamese woman with long black hair in a yellow top; a young Vietnamese man in a casual blue T-shirt stands beside her and smiles. Behind them a bookshelf and a few empty chairs.",
+    "gia-dinh-va-do-vat": "the first day in a new office. A young Vietnamese woman in an orange blouse and a British man with brown hair and a light-blue shirt stand behind his new white desk; she points down at the desk with her open hand, he looks at it, both smile. On the desk there is only a computer screen with a keyboard, the rest of the desk is empty, a purple chair beside it. Nobody carries a bag. A bright office with plain walls, a plant and a big window. A little space above their heads, the room fills the whole picture.",
+    "gia-dinh-cua-toi": "lunch break in an office kitchen. A Vietnamese woman with shoulder-length black hair holds up her phone to show a photo to her blonde Australian colleague, they sit side by side at a table and smile. The phone's screen is turned away from us. On the table only two closed lunch boxes and two glasses of water.",
+    "so-tuoi-va-so-dien-thoai": "the front desk of a modern gym. A smiling young woman receptionist in a purple polo shirt behind the counter with a tablet, and a Vietnamese man in grey sports clothes with a gym bag on his shoulder. Treadmills and dumbbells behind them.",
+    "nghe-nghiep-va-quoc-tich": "the coffee break of a conference. A Japanese man in a navy suit and a Vietnamese woman in a yellow blazer, both wearing blank white name badges on a cord, greet each other with a friendly smile. High round tables and large windows behind them, nobody else in the room. A little space above their heads, the room fills the whole picture.",
+    "danh-van-ten-va-dien-mau-don": "an evening at the reception desk of a city hotel. A smiling woman receptionist in a dark red uniform stands behind the counter; a Vietnamese man with short black hair, a light-blue shirt, dark trousers and brown shoes stands in front of it and writes on a blank sheet of paper with a pen, a small suitcase beside him. Warm lamps, a night window, a small bell on the counter. A little space above their heads, the room fills the whole picture.",
+    "mot-ngay-cua-toi": "lunch break in an office. An American man with light-brown hair and a short beard in an orange sweater and a young Vietnamese woman with a ponytail in a green blouse sit at a table and chat happily. On the table only two lunch boxes with rice and vegetables and two glasses of water, no cups. Plants and a window behind them. Plenty of free space above their heads.",
+    "thoi-gian-va-lich-hen": "a phone call, shown in two halves with a soft diagonal line between them. On the left a Vietnamese man in a white shirt talks on his phone at an office desk; on the right a smiling woman receptionist in a mint-green uniform talks on the phone in a dental clinic, with a big model tooth on her desk. The walls are plain, with no shapes and no pictures on them.",
+    "so-thich": "lunch in a company canteen. A young Vietnamese man with glasses and a blue sweater and an Australian woman with wavy red hair and a purple cardigan eat together at a table, plates of rice and salad in front of them, both laugh. Plenty of free space above their heads.",
+    "hoi-dap-hang-ngay": "a morning in the lift of an apartment building. A British man with blond hair and a grey jacket and a Vietnamese man in a light-blue shirt with a backpack stand side by side and greet each other with a smile. Metal lift walls with plain round buttons. Plenty of free space above their heads.",
+    "moi-ru-va-dap-loi": "lunch break at work. A young Vietnamese man in a green shirt holds up his phone and invites a British woman with a blonde bob and a red dress to the cinema; she looks interested. On the phone's screen a simple film clapperboard. An office lounge with a sofa and a plant behind them. A little space above their heads, the room fills the whole picture.",
+    "noi-y-va-ly-do": "a morning at the office door. A young Vietnamese woman in a purple jacket hurries in with her bag, a little out of breath, with an apologetic smile; a tall British man in a green sweater looks up from his desk with a friendly face. Plain walls without windows, a bookshelf and a plant. A little space above their heads, the room fills the whole picture.",
+    "do-an-va-goi-mon": "a small noodle restaurant in Hanoi. A British woman tourist with a sun hat and light-brown hair sits at a wooden table and holds a plain menu; a young Vietnamese waiter in a white shirt and an orange apron stands beside her with a small notepad. Behind them a big steaming pot, lanterns and small stools. Nothing on the table but chopsticks in a holder. A little space above their heads, the room fills the whole picture.",
+    "mua-sam-va-mau-sac": "a bright clothes shop. A Vietnamese woman with a small travel bag looks at a rack of shirts in many colours; a young male shop assistant in a grey vest helps her with a smile and points along the rack with his open hand. They hold no clothes in their hands. A big mirror and folded clothes on shelves behind them. A little space above their heads, the room fills the whole picture.",
+    "toi-co-the": "a job interview in a hotel lobby. A young Vietnamese woman in a white blouse with tied-back hair sits at a small table and speaks with a hopeful smile; across from her a middle-aged Australian man in a dark suit, the hotel manager, listens with a folder in his hands. A palm plant and big windows behind them. A little space above their heads, the room fills the whole picture.",
+    "mo-ta-nguoi": "the arrivals hall of an airport. A young Vietnamese man in a blue shirt stands in the middle, talks on his phone, holds a blank white card in his other hand and looks around as if he is searching for someone. He is alone, there is nobody else and no luggage in the hall. Behind him large windows and outside a plain white plane without any emblem. Some space above his head, the hall fills the whole picture.",
+    "nho-giup-va-khi-khong-khoe": "a small pharmacy in London. A kind woman pharmacist in a white coat stands behind the counter; a Vietnamese man in a brown coat, who looks pale and tired, stands in front of it with his hands on the counter. Shelves with plain coloured boxes and bottles, a red double-decker bus seen through the window. A little space above their heads, the room fills the whole picture.",
+    "nha-va-noi-chon": "a landlady shows a flat to rent. A bright living room with a big purple sofa and a plant. A smiling Vietnamese woman in a yellow dress stands beside the open door and shows the room with her open hand; next to her a Canadian man with a brown beard, a checked shirt and a backpack looks at the sofa with interest. Plain walls without pictures. A little space above their heads, the room fills the whole picture.",
+    "thanh-pho-cua-toi": "beside Hoan Kiem lake in Hanoi, with the little stone Turtle Tower in the water and green trees. A British woman tourist with a backpack and a folded map asks a young Vietnamese man in an orange polo shirt the way; he points along the street with a friendly smile. A little space above their heads.",
+    "dang-lam-gi": "a phone call on a rainy evening, shown in two halves with a soft diagonal line between them. On the left a Vietnamese woman in an orange sweater talks on her phone close beside a window with raindrops, nothing else around her; on the right a British woman with curly brown hair and a green apron talks on her phone in front of a plain warm wall with a lamp and a plant. Both smile. A little space above their heads.",
+    "mua-ve-va-di-lai": "the ticket window of a small English railway station. A friendly older man in a navy uniform and a plain navy cap without any badge sits behind the glass; a young Vietnamese woman with a yellow backpack and a red scarf stands in front of it. The counter between them is empty, no papers and no books on it. Behind her a green train waits at the platform. A little space above their heads, the station fills the whole picture.",
+    "cuoi-tuan-vua-roi": "Monday morning in an office. An American man with light-brown hair and a short beard in a blue sweater, who looks a little tired, and a cheerful Vietnamese woman with a ponytail in a yellow blouse stand beside a coffee machine and chat, each holds one mug. Nothing else on the counter. Sunlight through the window, a plant. Some space above their heads, the room fills the whole picture.",
+}
+
+SHEET = (
+    "Create an image: a sheet of exactly 9 separate icons in a 3 by 3 grid, evenly spaced, each icon alone and centred in its own cell with "
+    "wide empty space around it, on a plain solid white background, no grid lines, no frames. Flat cartoon sticker style, thick dark navy "
+    "outlines, solid bright colours with one soft shadow tone, palette of sky blue, sun yellow, tangerine orange, leaf green, soft purple, "
+    "red and cream. Absolutely no text, letters or numbers. Row 1: {0}; {1}; {2}. Row 2: {3}; {4}; {5}. Row 3: {6}; {7}; {8}. Square."
+)
+# one icon for each lesson, course by course, then the five parts of a lesson, a chapter's review, a level's test
+ICONS = {
+    "tieng-anh-a1": [
+        ("chao-hoi-va-gioi-thieu", "a waving hand"),
+        ("gia-dinh-va-do-vat", "an open orange backpack with a notebook and a pencil sticking out"),
+        ("gia-dinh-cua-toi", "a picture frame with a mother, a father and a child"),
+        ("so-tuoi-va-so-dien-thoai", "a birthday cake with three candles"),
+        ("nghe-nghiep-va-quoc-tich", "a brown briefcase in front of a globe"),
+        ("danh-van-ten-va-dien-mau-don", "a clipboard with a blank form and a pen"),
+        ("mot-ngay-cua-toi", "a yellow alarm clock with two bells and no numbers"),
+        ("thoi-gian-va-lich-hen", "a wall calendar page with one square marked by a green tick"),
+        ("so-thich", "an acoustic guitar with one music note"),
+        ("hoi-dap-hang-ngay", "two overlapping speech bubbles, one yellow and one blue, with three dots inside"),
+        ("moi-ru-va-dap-loi", "a red and white striped box of popcorn"),
+        ("noi-y-va-ly-do", "two puzzle pieces joining, one orange and one blue"),
+        ("do-an-va-goi-mon", "a steaming bowl of noodle soup with chopsticks"),
+        ("mua-sam-va-mau-sac", "an orange T-shirt on a hanger"),
+        ("toi-co-the", "a green bicycle"),
+        ("mo-ta-nguoi", "the face of a smiling man with glasses and a short beard"),
+        ("nho-giup-va-khi-khong-khoe", "a brown medicine bottle with a spoon and two pills"),
+        ("nha-va-noi-chon", "a small house with a red roof and a yellow door. Every icon floats on pure white with no shadow under or behind it"),
+        ("thanh-pho-cua-toi", "a folded map with a red location pin"),
+        ("dang-lam-gi", "a ringing smartphone with small lines on both sides"),
+        ("mua-ve-va-di-lai", "the front of a green train"),
+        ("cuoi-tuan-vua-roi", "a beach umbrella and a beach ball on sand with the sun"),
+    ],
+    "phan": [
+        ("words", "two flash cards, the front one showing a red apple"),
+        ("talk", "two people's heads facing each other with one speech bubble between them"),
+        ("hear", "a pair of yellow headphones"),
+        ("read", "an open book with a red bookmark"),
+        ("own", "a yellow pencil next to a microphone. Every icon floats on pure white with no shadow under or behind it"),
+    ],
+    "tieng-anh-a2": [
+        ("hom-qua-ban-lam-gi", "a round clock without numbers inside one orange arrow that runs around it counter-clockwise like a rewind symbol, with a single arrowhead on the left side"),
+        ("ky-nghi-cua-toi", "a yellow suitcase with a sun hat on top"),
+        ("ngay-xua-toi-tung", "a wooden rocking horse"),
+        ("qua-khu-tiep-dien", "a photo camera with a solid yellow flash star with a navy outline above its corner"),
+        ("tieu-su", "an open book with a small portrait of a smiling woman with open eyes on one page"),
+        ("ke-hoach-cuoi-tuan", "a notepad with a checklist, two green ticks and one empty box"),
+        ("du-doan-tuong-lai", "a purple crystal ball on a golden stand"),
+        ("dieu-kien-loai-0-va-1", "a wooden signpost with two blank arrows pointing left and right"),
+        ("loi-moi-va-de-nghi", "an open envelope with a party card and confetti. Every icon floats on pure white with no shadow under or behind it"),
+        ("goi-dien-thoai", "an orange telephone handset with a short curly cord"),
+        ("so-sanh-va-mua-sam", "a big blue shopping bag with a much smaller yellow shopping bag beside it"),
+        ("bao-nhieu", "three stacks of gold coins of different heights"),
+        ("qua-va-khong-du", "a big bare foot seen from the side, coming down on a tiny red sneaker that is much too small for it"),
+        ("cua-ai", "a golden key on a key ring with a heart tag"),
+        ("toi-cung-vay", "two hands clapping together in a high five, with short yellow lines bursting out above them"),
+        ("hoi-duong-va-di-lai", "a compass with a red needle and no letters"),
+        ("suc-khoe-va-loi-khuyen", "a white first aid kit with a red cross"),
+        ("da-phai-va-khong-the", "a closed golden padlock. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("ban-da-tung", "a thin dark blue passport booklet with a golden plane on the cover"),
+        ("vua-moi-da-chua", "a cardboard box that has just been opened, with sparkles coming out"),
+    ],
+    "tieng-anh-b1": [
+        ("ke-lai-mot-chuyen", "a campfire with a marshmallow on a stick"),
+        ("da-duoc-bao-lau", "an hourglass with yellow sand"),
+        ("qua-khu-hoan-thanh", "a row of dominoes falling over"),
+        ("would-va-used-to", "an old brown radio with a big dial"),
+        ("hien-tai-hoan-thanh-tiep-dien", "a paint roller with a wide stripe of blue paint behind it"),
+        ("tuong-lai-tiep-dien-hoan-thanh", "a telescope pointing at a star"),
+        ("dong-tu-theo-sau", "three metal chain links, the middle one orange. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("quy-dinh-va-muc-dich", "a round red no entry road sign with a white bar, without a pole"),
+        ("suy-doan-hien-tai", "a magnifying glass over a footprint"),
+        ("neu-thi", "a golden magic lamp with a small puff of purple smoke straight above it"),
+        ("cong-viec-va-phong-van", "a group of three smiling colleagues close together, seen from the chest up"),
+        ("bay-to-y-kien", "an orange megaphone"),
+        ("cau-hoi-duoi", "a sitting grey cat with a very long curled tail"),
+        ("cau-hoi-gian-tiep", "a silver service bell with a small shine"),
+        ("cau-tuong-thuat", "a green parrot on a branch with its beak open"),
+        ("tin-tuc-va-su-viec", "a folded newspaper with one picture and plain grey lines. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("bi-dong-moi-thi", "a yellow robot arm lifting a small box"),
+        ("menh-de-quan-he", "a red horseshoe magnet pulling two small metal balls"),
+        ("so-sanh-nang-cao", "a golden balance scale, one side a little lower"),
+        ("cum-dong-tu-thong-dung", "a red toolbox with a hammer and a wrench sticking out"),
+    ],
+    "tieng-anh-b2": [
+        ("viet-email-chuyen-nghiep", "an open laptop with a white envelope on its screen"),
+        ("hop-va-thao-luan", "a whiteboard on legs with colourful sticky notes"),
+        ("tuong-thuat-loi-noi", "a reporter's microphone lying on a small notepad"),
+        ("goi-dien-va-hop-truc-tuyen", "a computer screen showing a video call with two smiling people"),
+        ("cac-thi-hoan-thanh-tiep-dien", "a plain orange running shoe without any emblem on its side, with small motion lines behind it. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("tiec-nuoi-va-gia-dinh", "a tipped-over coffee cup with spilled coffee"),
+        ("dieu-kien-khong-chi-if", "three closed doors side by side, one red, one yellow, one blue"),
+        ("dong-tu-khuyet-thieu-qua-khu", "a big pink eraser rubbing out a wavy navy pencil line, half of the line is already gone"),
+        ("gia-dinh-khong-that", "a small castle on a white cloud"),
+        ("to-v-hay-v-ing", "a hand with the index finger pointing up and the other fingers folded, a red string tied in a bow around the index finger"),
+        ("thuyet-trinh", "a projector screen on a stand with a simple pie chart"),
+        ("mo-ta-so-lieu", "a bar chart with four rising coloured bars and an arrow going up"),
+        ("tu-noi-nang-cao", "a short and high red arched bridge over blue water"),
+        ("nhuong-bo-va-doi-lap", "a tug of war, two fists pulling the two ends of a thick rope that runs diagonally, with a red ribbon tied in the middle of the rope. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("rut-gon-menh-de", "a pair of orange scissors cutting a ribbon"),
+        ("dam-phan-va-thuyet-phuc", "a handshake between two hands in different coloured sleeves"),
+        ("mao-tu", "one red apple in front of a basket full of apples"),
+        ("nho-va-sai-bao", "a hairdresser's comb crossed with a pair of silver scissors"),
+        ("cau-tao-tu-va-ket-hop-tu", "plain colourful building blocks without any signs on them, stacked as a small tower"),
+        ("than-phien-va-xu-ly", "a damaged cardboard parcel with a sticking plaster on it"),
+    ],
+    "tieng-anh-c1": [
+        ("noi-tu-nhien", "a yellow surfboard on a curling blue wave"),
+        ("tinh-luoc-va-thay-the", "a small bonsai tree in a blue pot"),
+        ("tuong-lai-nang-cao", "a red and white rocket flying up with a short orange flame and no smoke. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("cau-tao-tu", "a green tree with visible brown roots"),
+        ("tu-de-nham-va-ngon-ngu-uoc-luong", "two fish that look the same but have different colours, facing each other"),
+        ("dao-ngu-de-nhan-manh", "a cute purple bat hanging upside down from a branch"),
+        ("cau-che-va-nhan-manh", "a yellow highlighter pen drawing a yellow stroke"),
+        ("dieu-kien-nang-cao", "a white chess knight"),
+        ("bang-thai-cach", "a wooden judge's gavel"),
+        ("lap-luan-va-phan-bien", "a speaker's stand with a microphone"),
+        ("dong-tu-tuong-thuat", "a navy fountain pen with a golden nib"),
+        ("bi-dong-nang-cao", "an old gramophone with a golden horn. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("menh-de-quan-he-nang-cao", "a big Russian nesting doll with a middle one and a tiny one standing right in front of it"),
+        ("ngon-ngu-tinh-te", "a light blue feather"),
+        ("van-phong-hoc-thuat", "a small brown owl wearing a graduation cap"),
+        ("trang-tu-binh-luan", "a small bright yellow light bulb with short rays close around it"),
+        ("viet-luan-va-tom-tat", "a green typewriter with a blank sheet of paper and blank round keys"),
+    ],
+    "phat-am-ipa": [
+        ("lam-quen-bang-ipa", "an upright hand mirror with a yellow frame and a straight handle at the bottom, a big smiling mouth with red lips and white teeth is reflected in it"),
+        ("nguyen-am-ngan-va-dai", "a brown dachshund dog with a very long body, drawn much smaller than the other icons so that there is a lot of white on its left and right"),
+        ("nguyen-am-doi", "two red cherries on one stem"),
+        ("phu-am-huu-thanh-vo-thanh", "a golden bell ringing with small lines. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+        ("nhung-am-nguoi-viet-hay-lan", "a pair of socks in two different colours, one green and one orange"),
+        ("am-cuoi", "a black and white checkered finish flag"),
+        ("duoi-s-va-ed", "a small colourful kite with a long curled tail"),
+        ("trong-am-tu", "a red drum with two drumsticks"),
+        ("nhan-cau-noi-am-ngu-dieu", "a red roller coaster car on the top of a small curved track"),
+        ("noi-am-va-giam-am", "three colourful paper clips hooked into each other so that they form a chain"),
+    ],
+    "khac": [
+        ("review", "a blue dumbbell"),
+        ("final", "a golden trophy cup with two handles"),
+        ("star", "a shiny yellow star. Every icon is rather small, well away from its neighbours, and floats on pure white with no shadow under or behind it"),
+    ],
+}
+
+
+def sheets() -> dict[str, tuple[str, list[str]]]:
+    """The sheets to ask for, nine icons each: name -> (sentence, the icons on it in reading order, as course/lesson)."""
+    flat = [(f"{course}/{slug}", what) for course, icons in ICONS.items() for slug, what in icons]
+    assert len(flat) % 9 == 0, len(flat)
+    return {f"sheet-{i // 9 + 1:02}": (SHEET.format(*(w for _, w in flat[i : i + 9])), [k for k, _ in flat[i : i + 9]]) for i in range(0, len(flat), 9)}
+
+
+def every() -> dict[str, str]:
+    """Every picture by its name, with the sentence it is asked for in."""
+    return {
+        **{f"mascot-{k}": MASCOT.format(pose=v) for k, v in MASCOTS.items()},
+        **{f"level-{k}": MASCOT.format(pose=v) for k, v in LEVELS.items()},
+        **{f"scene-{k}": SCENE.format(scene=v) for k, v in SCENES.items()},
+        **{k: s for k, (s, _) in sheets().items()},
+    }

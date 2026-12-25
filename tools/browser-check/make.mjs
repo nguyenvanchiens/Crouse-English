@@ -1,5 +1,6 @@
 /*
- * The built site in a real browser, checked against what its own rules say it must show today.
+ * The built site in a real browser, checked against what its own rules say it must show today. To run every check in
+ * a browser of its own, see run.mjs; this one makes files for the browser of the Playwright server.
  *
  *   npm run build
  *   node tools/browser-check/serve.mjs         in another window, for as long as the checks run

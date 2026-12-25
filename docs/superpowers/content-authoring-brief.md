@@ -85,3 +85,41 @@ Anh-Anh (Cambridge UK), **không viết âm r trước phụ âm hoặc ở cu�
 
 ### Từ vựng
 Một từ đã dạy ở cấp dưới **không được dạy lại** ở cấp trên (test kiểm tra trên toàn lộ trình A1 → C1). Cấp trên chọn từ mới đúng trình độ.
+
+## Bổ sung 2026-12-24: năm phần ngắn của mỗi bài A1
+
+Trong Luyện nhanh, mỗi bài A1 được học thành **năm lượt ngắn, mỗi lượt khoảng 5 phút**, trên điện thoại, mỗi màn hình một việc: **Từ và ngữ pháp → Hội thoại → Nghe người thật → Đọc → Nói và viết**. Phần nội dung thêm cho năm lượt nằm ở `src/content/parts/a1/<bài>.ts` (kiểu `LessonParts` trong `src/content/types.ts`, hàm viết tắt ở cuối `src/content/builders.ts`). Bài mẫu: `src/content/parts/a1/chao-hoi-va-gioi-thieu.ts`.
+
+Người học là **người mất gốc**, làm một mình, bấm nút theo thứ tự. Họ chỉ biết những từ đã học tới bài đó. Đích là qua được một đề A1 thật (dạng telc, Cambridge, IELTS Life Skills): nghe một lần là bắt được ý, đáp lại được, hỏi lại được, viết được vài câu.
+
+### words
+Năm từ thêm đã chọn sẵn, **không đổi**: hai từ có trong đoạn người thật, ba từ có trong bài đọc.
+
+### talk: hội thoại của bài
+Người học nghe **từng đoạn, chưa thấy chữ**, rồi trả lời câu hỏi của đoạn đó; sau hai, ba đoạn mới xem cả bài có chữ.
+- `pieces`: chia hội thoại thành 2–3 đoạn, mỗi đoạn trọn một ý (thường 3–6 lượt lời). `to` là số lượt lời tính từ đầu tới hết đoạn. `ask` là id câu hỏi hội thoại của bài (`…-d1`…); mỗi câu hỏi dùng đúng một lần, và **đáp án phải nằm trong đoạn đó**, nghe tới hết đoạn là trả lời được.
+- Đọc lại `context` và câu hỏi hội thoại của bài: câu dẫn **không được cho biết trước đáp án**, và không được đoán ra đáp án khi chưa nghe. Có lỗi thì sửa `context` hoặc câu hỏi (không sửa lời thoại: đã thu tiếng).
+- `replies`: “Bạn đáp lại thế nào?”. Người học **nghe** một câu người khác nói với mình (không thấy chữ), chọn một trong ba câu tiếng Anh để đáp. Câu nghe và câu đáp là câu đời thường, hợp chủ đề bài, tối đa 12 từ, tốt nhất 3–8. Hai câu sai là câu tiếng Anh **đúng ngữ pháp, tự nhiên**, nhưng rõ ràng không phải lời đáp cho câu vừa nghe (đáp cho câu khác, cùng chủ đề hoặc có từ trùng để người nghe loáng thoáng dễ chọn nhầm). Phải chắc chắn **chỉ một câu đáp được**. `explain`: câu vừa nghe nghĩa là gì, đáp thế nào, vì sao câu kia không hợp.
+
+### hear: người thật nói
+Đoạn cắt từ “Let's Learn English” của VOA (người Mỹ, giọng thật). `lines` đã điền sẵn người nói và lời: **không sửa một chữ nào** của `who` và `en` (đã cắt tiếng khớp từng câu).
+- Dịch `vi` từng câu: tự nhiên, đúng xưng hô giữa các nhân vật (bạn bè: cậu, tớ hoặc bạn, tôi, cứ thống nhất trong một đoạn), không dịch từng chữ. `note` chỉ dùng khi có tiếng động đáng kể.
+- `title` tối đa 34 ký tự. `context` một câu: ai, ở đâu, không lộ đáp án.
+- `pieces` + `questions` (`…-h1`, `…-h2`, có thể `-h3`): hỏi bằng tiếng Việt, ba lựa chọn ngắn (tối đa 48 ký tự). Hỏi vào chỗ có **từ người học đã biết**, không hỏi chỗ nói nhanh hay từ lạ. Hai lựa chọn sai nên là thứ có được nhắc tới trong đoạn. Nếu được, câu đầu hỏi lại đúng điều vừa học ở hội thoại của bài.
+- `message`: một **tin ngắn** do một người Anh nói, 12–40 từ: tin nhắn thoại, loa ở nhà ga, cửa hàng, thư viện, lời thầy cô, dự báo thời tiết… đúng chủ đề bài, có một chi tiết phải nghe ra (giờ, giá, nơi, số, việc cần làm). Số viết bằng chữ trong `audioText` (half past two, twelve pounds, oh nine one five…), bằng số trong lựa chọn. Câu hỏi và lựa chọn bằng tiếng Việt. Khoảng 9 từ trong 10 là từ đã học. `messageVi` là bản dịch.
+
+### read: bài đọc của bài
+Từ chương 3: một `statement(id, câu tiếng Anh, nghĩa, "True" | "False" | "They don't say", giải thích)` về bài đọc, đúng như câu trong đề thi. Câu không chép nguyên văn bài đọc, dùng từ đã học, và chỉ một đáp án đúng. “They don't say” chỉ dùng khi bài đọc thật sự không nói gì về điều đó.
+
+### own: lời của chính người học
+- `ask`: hai thẻ “Đổi vai: bạn hỏi”. `card` là từ gợi ý viết hoa như thẻ của giám khảo (`"JOB?"`), `cue` là tình huống tiếng Việt, `en` là **mọi cách hỏi đúng** ở trình độ này (cách tốt nhất đứng đầu, máy sẽ so với lời người học nói), `vi` là nghĩa của cách đầu, rồi câu trả lời của người kia.
+- `write`: chương 1–2 có ba `frame("I'm from ___.", nghĩa có dấu …, mẫu)`, chương 3 có bốn. Câu nói về **chính người học**, dùng điểm chính của bài; ai cũng điền được, dù là học sinh, người đi làm hay người đã nghỉ hưu, có hay không có con, có xe. Mẫu điền vào phải thành câu đúng (chú ý a, an, chữ hoa). Chương 4: một tin nhắn, email ngắn 25–40 từ có **ba ý phải viết** (`prompt`, `points`, `model`, `minWords` 15–20), như phần viết của đề thi.
+- `check`: hai câu tự hỏi lại, nhắm đúng hai lỗi hay mắc nhất ở những câu này.
+- Từ gợi ý (từ hoặc cụm tiếng Anh, kèm nghĩa): mỗi câu khung có danh sách riêng, tham số thứ tư của `frame()`, chỉ gồm những từ điền vào là thành câu đúng; chỗ điền tên riêng hay số điện thoại thì để trống. Tin nhắn có `write.help`, 6–12 từ.
+
+### Kiểm tra trước khi báo xong
+```
+npx vitest run src/lib/parts-content.test.ts -t <bài>          # hình thức
+LESSON=<bài> npx vite-node --config vitest.config.ts tools/a1-words/known.ts   # từ nào chưa dạy tới bài này (+ có dạy sau, ! không có trong A1)
+```
+Ở `replies`, `message`, `statement`, `asking`, `writing`: từ có dấu `!` thì đổi; từ có dấu `+` chỉ giữ khi thật cần và đoán được. Không chép câu nào của đề mẫu telc.

@@ -110,10 +110,10 @@ export default lesson({
   dialogueQuestions: [
     listenQ("a1-n06-d1", "Vì sao anh Tuấn không đến vào thứ Ba?", "Sorry, I have a meeting on Tuesday. What about Thursday?", ["Anh ấy có một cuộc họp", "Phòng khám đóng cửa", "Anh ấy đi công tác"], 0, "I have a meeting on Tuesday: thứ Ba anh Tuấn có cuộc họp."),
     mc("a1-n06-d2", "Vì sao anh Tuấn không nhận giờ hẹn mười giờ kém mười lăm?", ["Anh ấy có cuộc họp lúc mười giờ", "Anh ấy bắt đầu làm việc lúc chín giờ", "Anh ấy thích đi buổi tối"], 1, "Anh Tuấn nói: I start work at nine. Chín giờ bốn mươi lăm thì anh đang ở chỗ làm."),
-    listenQ("a1-n06-d3", "Lịch hẹn cuối cùng của anh Tuấn là khi nào?", "OK. Your appointment is on Thursday, the twelfth of May, at half past four.", ["Thứ Năm, 12 tháng Năm, lúc 4:30", "Thứ Năm, 12 tháng Năm, lúc 9:45", "Thứ Ba, 20 tháng Năm, lúc 4:30"], 0, "On Thursday, the twelfth of May, at half past four: thứ Năm, ngày mười hai tháng Năm, lúc bốn giờ rưỡi."),
+    listenQ("a1-n06-d3", "Lịch hẹn cuối cùng của anh Tuấn là khi nào?", "OK. Your appointment is on Thursday, the twelfth of May, at half past four.", ["Thứ Năm, 20 tháng Năm, lúc 4:15", "Thứ Sáu, 12 tháng Năm, lúc 4:15", "Thứ Năm, 12 tháng Năm, lúc 4:30"], 2, "On Thursday, the twelfth of May, at half past four: thứ Năm, ngày mười hai tháng Năm, lúc bốn giờ rưỡi. Ngày 20 phải là the twentieth, còn 4:15 là quarter past four."),
   ],
   reading: reading({
-    title: "Thông báo của trung tâm tiếng Anh",
+    title: "Giờ nào, ngày nào?",
     text: `Sunshine English Centre
 
 New classes start on Monday, the fifth of September.

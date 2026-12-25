@@ -5,6 +5,7 @@ import { dueWords, spellingOf, TAUGHT_AT_ONCE } from "./due";
 import { isScored, itemVoice, itemWords, seeded, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
 import { buildReview, buildSession, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
+import { SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import { addDays, vocabKey, type SrsCard } from "./progress-core";
 import { courseExercises, courseWords } from "./review-source";
 import { listsOf, sharesMeaning, wordBook } from "./word-book";
@@ -176,14 +177,14 @@ describe("words taught in a full lesson and never asked", () => {
     // words known well are asked alone, those never asked matched
     const strong = Object.fromEntries(A1_KEYS.slice(0, 10).map((k) => [k, { box: 3, due: TODAY }]));
     expect(itemWords(buildReview(ctx({ srs: strong, taught }))[0]).filter((k) => k in strong)).toEqual([]);
-    for (const n of [0, 8, 14, 17, 20, 30]) {
+    for (const n of [0, 8, 14, 20, 25, 28, 40]) {
       const items = buildReview(ctx({ srs: piled(n), taught, rng: seeded(n + 1) }));
       const got = asked(items);
-      const room = Math.max(0, Math.min(TAUGHT_AT_ONCE, 22 - n));
+      const room = Math.max(0, Math.min(TAUGHT_AT_ONCE, 30 - n));
       expect(taught.filter((x) => got.has(x.key)).map((x) => x.key), `${n} due`).toEqual(taught.slice(0, room).map((x) => x.key));
-      for (const k of dueWords(piled(n), TODAY).slice(0, 22)) expect(got.has(k), `${n} due`).toBe(true);
+      for (const k of dueWords(piled(n), TODAY).slice(0, 30)) expect(got.has(k), `${n} due`).toBe(true);
       expect(cardsOf(items)).toEqual([]);
-      expect(items.filter(isScored).length).toBeLessThanOrEqual(14);
+      expect(items.filter(isScored).length).toBeLessThanOrEqual(18);
     }
   });
 });
@@ -223,7 +224,7 @@ describe("words the learner added", () => {
   });
 });
 
-describe("a lesson's session stays three minutes long", () => {
+describe("a lesson's session stays short", () => {
   it("at most fourteen questions and eighteen screens, with two exercises of the lesson or more, whatever waits", () => {
     for (const { course: c, lesson } of practiceParams(courses).filter((_, i) => i % 4 === 0)) {
       const p = pack(c, lesson);
@@ -367,7 +368,7 @@ describe("the options beside a right answer", () => {
 describe("a review of everything learned", () => {
   const review = (over: Partial<Parameters<typeof buildReview>[0]> = {}) => buildReview(ctx(over));
 
-  it("asks twenty-two words due, or two fewer for each two mistakes, never more than four of those", () => {
+  it("asks thirty words due, or two fewer for each two mistakes, never more than four of those", () => {
     for (let n = 14; n <= 60; n++) {
       const srs = piled(n);
       for (const m of [0, 2, 6]) {
@@ -377,9 +378,10 @@ describe("a review of everything learned", () => {
         expect(items.filter((x) => x.kind === "exercise").length).toBe(e);
         const got = asked(items);
         // the top of the queue, none skipped
-        for (const k of queue.slice(0, Math.min(n, 22 - e))) expect(got.has(k), `${n} due, ${m} mistakes: ${k}`).toBe(true);
-        expect(items.filter(isScored).length).toBeLessThanOrEqual(14);
+        for (const k of queue.slice(0, Math.min(n, 30 - e))) expect(got.has(k), `${n} due, ${m} mistakes: ${k}`).toBe(true);
+        expect(items.filter(isScored).length).toBeLessThanOrEqual(18);
         expect(items.length).toBeLessThanOrEqual(18);
+        expect(sessionSeconds(items)).toBeLessThanOrEqual(SESSION_SECONDS);
       }
     }
   });
@@ -392,7 +394,7 @@ describe("a review of everything learned", () => {
   });
 
   it("asks harder the better a word is known: chosen, then recalled, then written", () => {
-    const srs = piled(22);
+    const srs = piled(30);
     let written = 0;
     for (const x of review({ srs })) {
       if (!("key" in x) || x.kind === "teach" || x.kind === "exercise") continue;
@@ -433,8 +435,8 @@ describe("a review of everything learned", () => {
     expect(got.has(A1_KEYS[60])).toBe(true);
     expect(got.has(A1_KEYS[89])).toBe(false);
     // new ones take only the room old ones leave
-    expect(cardsOf(review({ srs: piled(18), added })).length).toBe(2);
-    expect(cardsOf(review({ srs: piled(22), added }))).toEqual([]);
+    expect(cardsOf(review({ srs: piled(26), added })).length).toBe(2);
+    expect(cardsOf(review({ srs: piled(30), added }))).toEqual([]);
   });
 
   it("asks only what is due when some of it did not load: nothing takes the place of words that wait", () => {

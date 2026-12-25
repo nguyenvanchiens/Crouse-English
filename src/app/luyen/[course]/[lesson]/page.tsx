@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PracticeSession } from "@/components/practice/practice-session";
+import { Suspense } from "react";
+import { PracticeSession, Preparing } from "@/components/practice/practice-session";
 import { flattenLessons } from "@/lib/course-utils";
 import { getCourse, getCourses, openOutlines } from "@/lib/content";
 import { buildPack, hasPractice, practiceParams } from "@/lib/practice-pack";
@@ -24,5 +25,10 @@ export default async function PracticePage(props: PageProps<"/luyen/[course]/[le
   const c = courses.find((x) => x.slug === course);
   const pack = c ? buildPack(c, lesson, courses) : null;
   if (!pack) notFound();
-  return <PracticeSession pack={pack} files={reviewFiles(courses).index} courses={openOutlines(courses)} />;
+  // which part of the lesson is in the address, read in the browser
+  return (
+    <Suspense fallback={<Preparing />}>
+      <PracticeSession pack={pack} files={reviewFiles(courses).index} courses={openOutlines(courses)} />
+    </Suspense>
+  );
 }

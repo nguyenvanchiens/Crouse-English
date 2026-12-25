@@ -1,0 +1,109 @@
+import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
+import { LESSON_PARTS } from "@/content/parts";
+import { PHRASES } from "@/content/phrases";
+import type { Course, Exercise, Lesson, ScenePiece, VocabWord } from "@/content/types";
+import { scenePicture } from "@/content/pictures";
+import { WORD_PICS } from "@/content/word-pics";
+import { flattenLessons, hasPics } from "./course-utils";
+import { glossText } from "./gloss";
+import type { Cut, PackParts, PackWord, SceneAsk } from "./practice";
+import { clipSound, dialogueSound, saidCut } from "./recordings";
+
+/*
+ * What the short sessions of a lesson are made of (see lib/parts, lib/practice-parts), put together at build time from
+ * the lesson, from content/parts and from the recordings' times in content/audio.
+ */
+
+export function packWord(course: Course, w: VocabWord, withExample: boolean): PackWord {
+  const pic = withExample && hasPics(course) ? WORD_PICS[w.word.toLowerCase()] : undefined;
+  const exVi = withExample && w.example ? exampleMeaning(w.example) : undefined;
+  return {
+    w: w.word,
+    ipa: w.ipa,
+    vi: w.meaning,
+    ...(withExample && w.example ? { ex: w.example } : {}),
+    ...(exVi ? { exVi } : {}),
+    ...(withExample && w.syllables?.length > 1 ? { syl: w.syllables, st: w.stress } : {}),
+    ...(pic ? { pic } : {}),
+    ...(course.goal === "phat-am" ? { gb: true } : {}),
+  };
+}
+
+/** The questions of a scene in the order of its pieces, each with the lines it is about. */
+function asksOf(pieces: readonly ScenePiece[], questions: readonly Exercise[]): SceneAsk[] {
+  let from = 0;
+  return pieces.flatMap(({ to, ask }) => {
+    const start = from;
+    from = to;
+    return ask.map((id) => {
+      const exercise = questions.find((q) => q.id === id);
+      if (!exercise) throw new Error(`no question ${id}`);
+      return { from: start, to, exercise };
+    });
+  });
+}
+
+/** The bank's words, by spelling. */
+const bankOf = (course: Course) => new Map((course.wordBank ?? []).flatMap((t) => t.words.map((w) => [w.word.toLowerCase(), w] as const)));
+
+/** The words of the course that a text can explain: its lessons' and its bank's. */
+const taught = new WeakMap<Course, { w: string; vi: string }[]>();
+function wordsOf(course: Course) {
+  const known = taught.get(course);
+  if (known) return known;
+  const words = [...flattenLessons(course).flatMap(({ lesson }) => lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))), ...(course.wordBank ?? []).flatMap((t) => t.words)].map((w) => ({ w: w.word, vi: w.meaning }));
+  taught.set(course, words);
+  return words;
+}
+
+export function packParts(course: Course, plain: Lesson): PackParts | undefined {
+  const parts = LESSON_PARTS[course.slug]?.[plain.slug];
+  if (!parts || !plain.parts) return undefined;
+  const { steps } = lessonWithMeanings(plain);
+  const dialogue = steps.find((s) => s.type === "dialogue");
+  const reading = steps.find((s) => s.type === "reading");
+  if (!dialogue || !reading) throw new Error(`${plain.slug}: a lesson learned part by part needs a conversation and a text`);
+  const bank = bankOf(course);
+  const extra = (words: readonly string[]) =>
+    words.map((w) => {
+      const word = bank.get(w.toLowerCase());
+      if (!word) throw new Error(`${plain.slug}: "${w}" is not in the word bank`);
+      return packWord(course, word, true);
+    });
+  const cut = (id: string): { sound?: Cut } => {
+    const sound = saidCut(plain.slug, id);
+    return sound ? { sound } : {};
+  };
+  // "Thầy Tom, giáo viên": the name is enough beside a line
+  const who = (role: string) => role.split(/[,(]/)[0].trim();
+  const { hear, own } = parts;
+  const picture = scenePicture(plain.slug);
+  return {
+    names: plain.parts,
+    extra: { hear: extra(parts.words.hear), read: extra(parts.words.read) },
+    talk: {
+      scene: {
+        title: dialogue.title,
+        context: dialogue.context,
+        lines: dialogue.lines.map((l) => ({ who: who(dialogue.roles[l.speaker]), en: l.en, vi: l.vi, ...(l.speaker === "B" ? { b: true as const } : {}) })),
+        ...dialogueSound(plain.slug),
+        ...(picture ? { picture } : {}),
+      },
+      asks: asksOf(parts.talk.pieces, dialogue.questions ?? []),
+      replies: parts.talk.replies.map((exercise) => ({ exercise, ...cut(exercise.id) })),
+    },
+    hear: {
+      scene: { title: hear.title, context: hear.context, lines: hear.lines.map((l) => ({ ...l })), real: true, ...clipSound(plain.slug) },
+      asks: asksOf(hear.pieces, hear.questions),
+      message: { exercise: { ...hear.message, meaning: { en: hear.message.audioText, vi: hear.messageVi } }, ...cut(hear.message.id) },
+    },
+    read: {
+      title: reading.title,
+      paragraphs: reading.paragraphs,
+      glossed: glossText(reading.paragraphs, reading.glossary, [...Object.entries(PHRASES).map(([w, vi]) => ({ w, vi })), ...wordsOf(course)]),
+      questions: reading.questions,
+      ...(parts.read.statement ? { statement: parts.read.statement } : {}),
+    },
+    own: { ...own, ask: own.ask.map((card, i) => ({ ...card, ...cut(`ask-${i}`) })) },
+  };
+}

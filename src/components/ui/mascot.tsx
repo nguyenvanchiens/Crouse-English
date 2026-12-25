@@ -1,10 +1,27 @@
 import book from "@/assets/mascot/book.webp";
+import cap from "@/assets/mascot/cap.webp";
+import cards from "@/assets/mascot/cards.webp";
+import chat from "@/assets/mascot/chat.webp";
 import cheer from "@/assets/mascot/cheer.webp";
 import fist from "@/assets/mascot/fist.webp";
+import flag from "@/assets/mascot/flag.webp";
+import a1 from "@/assets/mascot/level-a1.webp";
+import a2 from "@/assets/mascot/level-a2.webp";
+import b1 from "@/assets/mascot/level-b1.webp";
+import b2 from "@/assets/mascot/level-b2.webp";
+import c1 from "@/assets/mascot/level-c1.webp";
+import ipa from "@/assets/mascot/level-ipa.webp";
+import listen from "@/assets/mascot/listen.webp";
+import puzzled from "@/assets/mascot/puzzled.webp";
+import read from "@/assets/mascot/read.webp";
 import wave from "@/assets/mascot/wave.webp";
+import write from "@/assets/mascot/write.webp";
 import type { Pose } from "@/lib/mascot";
 
-const POSES = { book, cheer, fist, wave };
+const POSES: Record<Pose, typeof book> = {
+  book, cheer, fist, wave, cards, chat, listen, read, write, flag, cap, puzzled,
+  "level-a1": a1, "level-a2": a2, "level-b1": b1, "level-b2": b2, "level-c1": c1, "level-ipa": ipa,
+};
 
 /** The buffalo calf, a decoration: the words beside it say everything. Its size comes from the class (a height, the width follows). */
 export function Mascot({ pose, className = "" }: { pose: Pose; className?: string }) {

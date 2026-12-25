@@ -1,0 +1,132 @@
+import { askCard, heard, listenQ, mc, parts, reply, statement } from "../../builders";
+
+export default parts({
+  words: { hear: ["far", "bank"], read: ["right", "city", "quiet"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["a1-n14-d1"] },
+      { to: 8, ask: ["a1-n14-d2"] },
+      { to: 12, ask: ["a1-n14-d3"] },
+    ],
+    replies: [
+      reply(
+        "a1-n14-p1",
+        "Excuse me, how do I get to the library?",
+        ["I usually go there on Monday evening.", "It's open from nine to five every day.", "Take the second street on the left."],
+        2,
+        "How do I get to the library? là câu hỏi đường: Đi đến thư viện thế nào ạ? Hãy chỉ đường: Take the second street on the left. (Rẽ vào đường thứ hai bên trái.) I usually go there on Monday evening kể thói quen của mình, còn It's open from nine to five every day cho biết giờ mở cửa.",
+      ),
+      reply(
+        "a1-n14-p2",
+        "Excuse me, is the museum near here?",
+        ["Sorry, I don't know.", "I love museums too.", "It's five pounds, please."],
+        0,
+        "Is the museum near here? nghĩa là Bảo tàng có ở gần đây không ạ? Không biết thì cứ nói thật: Sorry, I don't know. (Xin lỗi, tôi không biết.) I love museums too cũng có chữ museum, nhưng là nói mình cũng rất thích bảo tàng; It's five pounds, please đáp cho câu hỏi giá tiền.",
+      ),
+      reply(
+        "a1-n14-p3",
+        "Is the library open today?",
+        ["It's next to the park, on the left.", "No, it isn't. It's Sunday.", "I've got two books from the library."],
+        1,
+        "Is the library open today? nghĩa là Hôm nay thư viện có mở cửa không? Đáp: No, it isn't. It's Sunday. (Không. Hôm nay là Chủ nhật.) It's next to the park, on the left đáp cho câu hỏi Where…?, còn I've got two books from the library cũng có chữ library, nhưng là nói mình có hai quyển sách của thư viện.",
+      ),
+    ],
+  },
+  hear: {
+    title: "Một vòng quanh khu phố",
+    context: "Anna và bạn cùng nhà là Marsha đang đi trên phố. Anna mới chuyển đến nên chưa rành đường.",
+    lines: [
+      heard("Anna", "Marsha, before we get ice cream, I need to return three books to the library. Where is the library?", "Marsha ơi, trước khi đi ăn kem, tớ phải trả ba quyển sách cho thư viện. Thư viện ở đâu nhỉ?"),
+      heard("Marsha", "It is on this street, on the corner.", "Ở ngay phố này, chỗ góc phố ấy."),
+      heard("Anna", "Awesome!", "Tuyệt quá!"),
+      heard("Marsha", "Let's go!", "Đi thôi!"),
+      heard("Anna", "Is there a post office near here?", "Gần đây có bưu điện không?"),
+      heard("Marsha", "Um, no. The post office is far from here. But there is a mailbox across from the store.", "Ừm, không. Bưu điện ở xa đây lắm. Nhưng có một hòm thư đối diện cửa hàng."),
+      heard("Anna", "Awesome! Let's go!", "Tuyệt quá! Đi thôi!"),
+      heard("Anna", "Is there a bank near here?", "Gần đây có ngân hàng không?"),
+      heard("Marsha", "There is a bank behind you.", "Có một ngân hàng ngay sau lưng cậu đấy."),
+      heard("Anna", "Thanks, Marsha. You know our neighborhood so well.", "Cảm ơn Marsha nhé. Cậu rành khu này thật đấy."),
+    ],
+    pieces: [
+      { to: 4, ask: ["a1-n14-h1"] },
+      { to: 7, ask: ["a1-n14-h2"] },
+      { to: 10, ask: ["a1-n14-h3"] },
+    ],
+    questions: [
+      mc("a1-n14-h1", "Thư viện ở đâu?", ["Cách đây khá xa", "Ngay trên phố này", "Cạnh bưu điện"], 1, "Marsha đáp It is on this street, on the corner: ở ngay phố này, chỗ góc phố."),
+      mc("a1-n14-h2", "Gần đây có bưu điện không?", ["Có, ở ngay góc phố", "Có, đối diện cửa hàng", "Không, bưu điện ở xa"], 2, "Marsha nói The post office is far from here: bưu điện ở xa đây. Đối diện cửa hàng chỉ có một hòm thư (a mailbox)."),
+      mc("a1-n14-h3", "Ngân hàng ở đâu?", ["Ngay sau lưng Anna", "Đối diện cửa hàng", "Cạnh thư viện"], 0, "Marsha nói There is a bank behind you: có một ngân hàng ngay sau lưng cậu. Behind là phía sau."),
+    ],
+    message: listenQ(
+      "a1-n14-m1",
+      "Bạn gọi đến hiệu thuốc và nghe lời ghi âm. Hiệu thuốc ở đâu?",
+      "Hello. This is Green Pharmacy. This month we are in a new place. We aren't on Park Street. We're on School Street, behind the supermarket. We are open from half past eight to six. Thank you for calling.",
+      ["Trong công viên", "Cạnh trường học", "Phía sau siêu thị"],
+      2,
+      "We're on School Street, behind the supermarket: ở phố School, phía sau siêu thị. Park Street và School Street chỉ là tên phố, không phải công viên hay trường học.",
+    ),
+    messageVi: "Xin chào. Đây là hiệu thuốc Green. Tháng này chúng tôi ở một chỗ mới: không phải ở phố Park mà ở phố School, phía sau siêu thị. Chúng tôi mở cửa từ tám giờ rưỡi sáng đến sáu giờ chiều. Cảm ơn bạn đã gọi.",
+  },
+  read: {
+    statement: statement(
+      "a1-n14-s1",
+      "Khoa lives on a busy street.",
+      "Khoa sống ở một con phố đông đúc.",
+      "False",
+      "Khoa viết It's a quiet street: đó là một con phố yên tĩnh. Busy là đông đúc, nhộn nhịp, trái với quiet, nên câu này sai.",
+    ),
+  },
+  own: {
+    title: "Nơi bạn sống",
+    ask: [
+      askCard(
+        "BANK?",
+        "Bạn đang ở một thành phố lạ. Hãy hỏi một người trên phố xem gần đây có ngân hàng không.",
+        ["Excuse me, is there a bank near here?", "Is there a bank near here?", "Are there any banks near here?", "Excuse me, is there a bank here?", "Is there a bank here?"],
+        "Xin lỗi, gần đây có ngân hàng không ạ?",
+        "Yes, there is. It's behind the library.",
+        "Có. Nó ở phía sau thư viện.",
+      ),
+      askCard(
+        "MUSEUM?",
+        "Bây giờ hãy hỏi đường đến bảo tàng.",
+        [
+          "Excuse me, how do I get to the museum?",
+          "How do I get to the museum?",
+          "How can I get to the museum?",
+          "Excuse me, where is the museum?",
+          "Where is the museum?",
+          "Excuse me, where's the museum?",
+          "Where's the museum?",
+        ],
+        "Xin lỗi, đi đến bảo tàng thế nào ạ?",
+        "Take the first street on the left. It's near the park.",
+        "Rẽ vào đường đầu tiên bên trái. Bảo tàng ở gần công viên.",
+      ),
+    ],
+    write: {
+      prompt: "Jack, một người bạn nước ngoài, sẽ đến ăn tối ở nhà bạn. Viết cho Jack một email ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Nhà bạn ở đâu (đường nào, gần chỗ nào)", "Chỗ bạn ở thế nào (yên tĩnh, đông đúc…)", "Đi đến nhà bạn thế nào"],
+      model: "Hi Jack!\nMy house is on Nguyen Hue Street. It's a busy street near the market. From the library, take the first street on the left.\nSee you on Saturday!\nMinh",
+      minWords: 20,
+      help: [
+        ["on Nguyen Hue Street", "ở đường Nguyễn Huệ"],
+        ["in the city centre", "ở trung tâm thành phố"],
+        ["in a small village", "ở một ngôi làng nhỏ"],
+        ["near the market", "gần chợ"],
+        ["next to a school", "cạnh một trường học"],
+        ["opposite the park", "đối diện công viên"],
+        ["a quiet street", "một con phố yên tĩnh"],
+        ["busy and noisy", "đông đúc và ồn ào"],
+        ["Take bus number ten.", "Đi xe buýt số mười."],
+        ["Turn left at the bank.", "Đến ngân hàng thì rẽ trái."],
+        ["It's on your right.", "Nó ở bên tay phải bạn."],
+        ["See you soon!", "Hẹn sớm gặp lại!"],
+      ],
+    },
+    check: [
+      "Câu nói nhà ở đâu đã có is chưa (My house is near the market)?",
+      "Đã viết on trước tên đường, in trước tên thành phố chưa (on Nguyen Hue Street, in Da Nang)?",
+    ],
+  },
+});

@@ -12,9 +12,11 @@ import {
 } from "@/content/today";
 import { SESSIONS_PER_SPRINT, SPRINT_END, SPRINT_HOURS, SPRINT_MINUTES, SPRINT_START, WORK_SPRINTS } from "@/content/work-sprints";
 import type { PlanData } from "./my-plan-core";
+import { SHORT } from "./part-text";
 import { PLAN_FINAL_PASS, bestSoFar, grammarDoneOf, type PlanInput, type PlanLevel, type PlanStage } from "./plan-stage";
 import { lessonKey, todayKey, topicKey, type ProgressState } from "./progress-core";
 import { buildSchedule, daySelfStudy, type DayMain } from "./schedule";
+import { REVIEW_NOW } from "./step-text";
 import type { SprintPlace } from "./work-sprint";
 
 /** What a day is built around; frozen on the day's first visit so ticking a topic doesn't swap it for the next. */
@@ -111,13 +113,13 @@ export function buildToday(t: TodayInput): TodayTask[] {
     title: "Ôn từ vựng",
     why: "Từ được nhắc lại đúng lúc sắp quên thì nhớ lâu. Từ mới chỉ vào mỗi lượt vài từ, nên thêm chủ đề không làm ngợp.",
     steps: [
-      "Bấm Ôn ngay: mỗi lượt khoảng 3 phút, hỏi lại các từ đến hạn và vài câu bạn từng làm sai.",
+      `Bấm Ôn ngay: mỗi lượt khoảng ${SHORT}, hỏi lại các từ đến hạn và vài câu bạn từng làm sai.`,
       "Gặp từ nào, đọc to theo tiếng máy một lần. Từ nào quên thì đặt nhanh một câu với từ đó.",
       "Cuối lượt, trang còn mời Ôn thêm một lượt thì làm thêm lượt nữa.",
       "Còn thời gian thì ôn bằng thẻ từ: tự nói nghĩa rồi mới bấm Xem nghĩa, không nhớ chắc thì bấm Chưa nhớ.",
     ],
     links: [
-      { href: "/luyen/on-tap", label: "Ôn ngay · 3 phút" },
+      { href: "/luyen/on-tap", label: REVIEW_NOW },
       { href: "/on-tap-tu-vung", label: "Ôn bằng thẻ từ" },
     ],
     done: vocabDone || manual("vocab"),

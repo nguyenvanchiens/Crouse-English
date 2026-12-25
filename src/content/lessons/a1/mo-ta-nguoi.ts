@@ -100,11 +100,11 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a1-n12-d1", "Ông Brown có râu không?", "Yes, he has. He's got a short grey beard.", ["Không có râu", "Có bộ râu ngắn màu bạc", "Có bộ râu dài màu đen"], 1, "He's got a short grey beard: bộ râu ngắn màu bạc."),
-    mc("a1-n12-d2", "Ông Brown khoảng bao nhiêu tuổi?", ["Khoảng năm mươi tuổi", "Khoảng mười lăm tuổi", "Khoảng sáu mươi tuổi"], 0, "Chị Hương nói: He's about fifty."),
+    mc("a1-n12-d2", "Ông Brown khoảng bao nhiêu tuổi?", ["Khoảng năm mươi tuổi", "Khoảng bốn mươi tuổi", "Khoảng sáu mươi tuổi"], 0, "Chị Hương nói: He's about fifty."),
     mc("a1-n12-d3", "Những đặc điểm nào giúp Minh nhận ra ông Brown?", ["Thấp, tóc đen, đeo kính", "Cao, tóc bạc, đeo kính", "Cao, tóc xoăn, không đeo kính"], 1, "Cuối hội thoại Minh nói: Tall, grey hair, glasses."),
   ],
   reading: reading({
-    title: "Tin nhắn nhờ đón người",
+    title: "Tin nhắn Mai gửi Tuấn",
     text: `Hi Tuan! Thank you for your help. My cousin Lily arrives at Da Nang bus station at half past three. She's from Australia, and she's twenty years old.
 
 What does she look like? She's tall and slim. She's got long straight red hair and green eyes. She hasn't got glasses. She's got a big blue bag and a small black backpack.

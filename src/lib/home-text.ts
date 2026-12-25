@@ -1,0 +1,66 @@
+import type { Course, Lesson, LessonPart } from "@/content/types";
+import { askedLessons } from "./course-utils";
+import { lessonsOf, type StudyStep } from "./learn-path";
+import { PART_NAMES } from "./part-text";
+import { partToOpen } from "./parts";
+import { displayStreak, type ProgressState } from "./progress-core";
+import { loadSession, sessionKey } from "./session-store";
+import { chapterNumber, levelName } from "./step-text";
+
+/*
+ * What the learner's home page says around the next step (its own words are in step-text and part-text): who it greets,
+ * the days in a row, where the lesson is, a session left unfinished, a part put aside.
+ */
+
+/** Given names that alone would only say "you" to the learner. */
+const ALSO_YOU = new Set(["anh", "em"]);
+/** What the learner is called: the name they gave, or the given name at the end of a full one. */
+export function calledBy(name: string | null): string {
+  const words = name?.split(/\s+/).filter(Boolean) ?? [];
+  if (words.length === 0) return "bạn";
+  return words.slice(words.length < 3 ? 0 : ALSO_YOU.has(words[words.length - 1].toLowerCase()) ? -2 : -1).join(" ");
+}
+
+/** The days in a row: `kept`, today counted already. */
+export function streakNote(state: ProgressState, today: string): { kept: boolean; text: string } {
+  const streak = displayStreak(state.streak, today, state.rewards.freezes);
+  if (state.streak.lastDay === today) return { kept: true, text: `Đã giữ chuỗi ${streak} ngày. Mai học tiếp nhé!` };
+  if (streak > 0) return { kept: false, text: `Học hôm nay để giữ chuỗi ${streak} ngày.` };
+  if (state.bestStreak > 1) return { kept: false, text: `Chuỗi cũ của bạn là ${state.bestStreak} ngày. Bắt đầu lại nhé!` };
+  return { kept: false, text: "Học hôm nay để bắt đầu chuỗi ngày học." };
+}
+
+/** Where a lesson is: "A1 · Chương 2 · Bài 8/26", counted as the learner's progress is, or without the level where it is `named` already. */
+export function placeOf(state: ProgressState, course: Course, lesson: Lesson, withLevel = true): string {
+  const lessons = askedLessons(course, state.before).filter((l) => !l.final);
+  return `${withLevel ? `${levelName(course)} · ` : ""}Chương ${chapterNumber(course, lesson)} · Bài ${lessons.findIndex((l) => l.slug === lesson.slug) + 1}/${lessons.length}`;
+}
+
+/** The session a step's button opens, by the name it is kept under (see session-store); null for a test, which is none. */
+export function sessionOf(step: StudyStep, state: ProgressState): string | null {
+  const { course } = step;
+  switch (step.kind) {
+    case "lesson":
+      return sessionKey({ course: course.slug, lesson: step.lesson.slug }, step.part ?? partToOpen(state, course, step.lesson));
+    case "chapter":
+      return sessionKey({ course: course.slug, lesson: step.lesson.slug }, null);
+    case "test":
+      return null;
+    case "done":
+      return sessionKey(null, null);
+  }
+}
+
+/** On the button of a session left unfinished that day; null when it starts from its beginning. */
+export function resumeText(session: string | null, today: string): string | null {
+  const left = session && loadSession(session, today);
+  return left ? `Làm tiếp · còn ${left.queue.length - left.index} câu` : null;
+}
+
+/** Said once a part is put aside: it is offered once more before its chapter is gone over, but not after that (`again`). */
+export const keptText = (part: LessonPart, again: boolean): string =>
+  again ? `Phần ${PART_NAMES[part]} vẫn có trong lộ trình, lúc nào học cũng được.` : `Đã để dành phần ${PART_NAMES[part]}, sẽ nhắc bạn trước khi ôn chương.`;
+
+/** Told once to who had lessons behind them before lessons had parts, while they are on a course whose lessons have some. */
+export const PARTS_NEWS = "Mỗi bài nay có thêm nghe người thật, bài đọc, nói và viết. Bài bạn đã qua vẫn là đã qua.";
+export const hasPartsNews = (state: ProgressState, course: Course): boolean => state.before.length > 0 && lessonsOf(course).some((l) => l.parts);

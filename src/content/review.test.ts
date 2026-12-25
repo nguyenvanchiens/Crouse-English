@@ -43,6 +43,12 @@ describe("buildReviewLesson", () => {
   it("is deterministic", () => {
     expect(buildReviewLesson(2, lessons)).toEqual(review);
   });
+  it("keeps its questions when a lesson is added to the chapter later: that lesson's come after them, wherever it stands", () => {
+    const items = (l: Lesson) => (l.steps[0] as { items: Exercise[] }).items.map((e) => e.id);
+    const added = buildReviewLesson(2, [lessons[0], { ...make(9), late: true }, ...lessons.slice(1)]);
+    expect(items(added).slice(0, 12)).toEqual(items(review));
+    expect(items(added).slice(12).map((id) => id.replace(/-.*/, ""))).toEqual(["e9", "e9", "e9"]);
+  });
 });
 
 describe("chapter", () => {

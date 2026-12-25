@@ -77,8 +77,8 @@ export default lesson({
     "I usually go to work by motorbike because my office is far from my house. I get up at six, so I'm often sleepy in the morning. I drink coffee or tea at work. I like my job, but I don't like the traffic.",
   ),
   dialogue: dialogue(
-    "Buổi sáng mưa ở văn phòng",
-    "Một buổi sáng trời mưa, Lan đến văn phòng muộn. Peter, đồng nghiệp người Anh, hỏi cô vì sao đến muộn, hai người nói chuyện về cách đi làm và mời nhau đồ uống.",
+    "Buổi sáng ở văn phòng",
+    "Sáng nay Lan đến văn phòng muộn. Peter, đồng nghiệp người Anh, hỏi thăm cô, rồi hai người nói chuyện về cách đi làm và mời nhau đồ uống.",
     { A: "Peter, đồng nghiệp", B: "Lan" },
     A("Good morning, Lan. You're late today!", "Chào buổi sáng, Lan. Hôm nay em đến muộn nhé!"),
     B("Yes, sorry. I'm late because it's rainy and the traffic is bad.", "Vâng, xin lỗi anh. Em đến muộn vì trời mưa và đường đông quá."),
@@ -90,16 +90,16 @@ export default lesson({
     B("I'm very sleepy. I go to bed late, so I'm always tired in the morning.", "Em buồn ngủ lắm. Em đi ngủ muộn nên sáng nào cũng mệt."),
     A("Why do you go to bed late?", "Sao em đi ngủ muộn thế?"),
     B("Because I watch films at night. It's a bad idea, I know!", "Vì tối nào em cũng xem phim. Không hay chút nào, em biết mà!"),
-    A("Ha ha. It's cold today. Do you want some tea with milk?", "Ha ha. Hôm nay trời lạnh. Em có muốn uống trà sữa không?"),
-    B("Good idea. Tea with milk, please!", "Ý hay đấy. Cho em trà sữa nhé!"),
+    A("Ha ha. It's cold today. Do you want some tea with milk?", "Ha ha. Hôm nay trời lạnh. Em có muốn uống trà pha sữa không?"),
+    B("Good idea. Tea with milk, please!", "Ý hay đấy. Cho em trà pha sữa nhé!"),
   ),
   dialogueQuestions: [
     listenQ("a1-n18-d1", "Vì sao Lan đến muộn?", "Yes, sorry. I'm late because it's rainy and the traffic is bad.", ["Vì cô ấy dậy muộn", "Vì trời mưa và đường đông xe", "Vì xe máy của cô ấy bị hỏng"], 1, "Lý do đứng sau because: it's rainy and the traffic is bad, tức là trời mưa và đường đông xe."),
-    mc("a1-n18-d2", "Vì sao Peter không cần cà phê?", ["Vì anh ấy không buồn ngủ", "Vì anh ấy không thích cà phê", "Vì anh ấy đã uống trà sữa"], 0, "Peter nói I'm not sleepy, so I don't need coffee: không buồn ngủ là lý do, không cần cà phê là kết quả."),
-    mc("a1-n18-d3", "Vì sao sáng nào Lan cũng mệt?", ["Vì cô ấy đi làm bằng taxi", "Vì văn phòng ở xa nhà cô ấy", "Vì tối nào cô ấy cũng xem phim nên đi ngủ muộn"], 2, "Lan nói I go to bed late, so I'm always tired, rồi giải thích lý do đi ngủ muộn: Because I watch films at night."),
+    mc("a1-n18-d2", "Vì sao Peter không cần cà phê?", ["Vì anh ấy không buồn ngủ", "Vì anh ấy không thích cà phê", "Vì anh ấy đã uống trà rồi"], 0, "Peter nói I'm not sleepy, so I don't need coffee: không buồn ngủ là lý do, không cần cà phê là kết quả."),
+    mc("a1-n18-d3", "Vì sao Lan hay đi ngủ muộn?", ["Vì tối nào cô ấy cũng làm việc", "Vì tối nào cô ấy cũng học tiếng Anh", "Vì tối nào cô ấy cũng xem phim"], 2, "Peter hỏi Why do you go to bed late?, Lan đáp Because I watch films at night: vì tối nào cô ấy cũng xem phim. Đi ngủ muộn nên sáng nào cô ấy cũng mệt (so I'm always tired in the morning)."),
   ],
   reading: reading({
-    title: "Bài blog: tôi đi làm bằng xe đạp",
+    title: "Bài blog của Đức",
     text: `My way to work
 
 Hi, I'm Duc, and I'm an engineer in Hanoi. My office is five kilometres from my flat, but I don't go by car or by motorbike. I go by bike!

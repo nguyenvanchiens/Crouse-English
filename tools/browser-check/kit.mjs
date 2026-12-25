@@ -21,10 +21,11 @@ export function kit(page, { base, learners }) {
   const as = async (name, path) => {
     await page.bringToFront();
     await goto("/offline");
-    await page.evaluate((v) => {
+    await page.evaluate(({ saved, parts }) => {
       localStorage.clear();
-      if (v) localStorage.setItem("ce:progress:v1", v);
-    }, learners[name].saved);
+      if (saved) localStorage.setItem("ce:progress:v1", saved);
+      if (parts) localStorage.setItem("ce:parts:v1", parts);
+    }, learners[name]);
     await goto(path);
     await page.waitForLoadState("networkidle").catch(() => undefined);
     await noBars();
@@ -89,8 +90,19 @@ export function kit(page, { base, learners }) {
     const x = item.exercise ?? {};
     const pick = (n, of) => main.locator("ul button").nth(right ? n : (n + 1) % of).click();
     const write = (text) => main.locator("input,textarea").first().fill(right ? text : "zzz");
-    if (item.kind === "speak") return page.getByRole("button", { name: "Không nói được lúc này" }).click();
-    if (item.kind === "teach" || item.kind === "tip") return onward().click();
+    if (item.kind === "speak") return page.getByRole("button", { name: "Chưa tiện nói" }).click();
+    if (["teach", "tip", "text", "compare"].includes(item.kind)) return onward().click();
+    // the parts of a lesson: what is heard, said and written; only the questions about it are marked
+    const press = (name) => page.locator("footer").getByRole("button", { name, exact: true }).click();
+    const has = (name) => page.locator("footer").getByRole("button", { name, exact: true }).count();
+    if (item.kind === "lines") return (await has("Bỏ qua")) ? press("Bỏ qua") : press("Tiếp tục");
+    if (item.kind === "ask") return press("Tôi hỏi rồi").then(() => press("Tiếp tục"));
+    if (item.kind === "tell") return (await has("Tôi đọc rồi")) ? press("Tôi đọc rồi") : onward().click();
+    if (item.kind === "frame" || item.kind === "compose") {
+      await main.locator("input,textarea").first().fill(item.frame?.sample ?? "Hi Lan,\nI live in a small flat. It is near the park. I like my room.");
+      return onward().click();
+    }
+    if (item.kind === "scene" && (await has("Nghe"))) await press("Nghe");
     if (item.kind === "pairs") {
       const [en, vi] = ["Từ tiếng Anh", "Nghĩa tiếng Việt"].map((name) => main.getByRole("list", { name }));
       const join = async (a, b) => {
@@ -109,7 +121,7 @@ export function kit(page, { base, learners }) {
       } else if (x.kind === "multiple-choice" || x.kind === "listen-choose") await pick(x.answer, x.options.length);
       else if (x.kind === "reorder") await tap(right ? x.words : x.words.slice(-1));
       else await write(x.answers[0]);
-      await onward().click();
+      await (item.kind === "scene" ? press("Kiểm tra") : onward().click());
     }
     await page.waitForFunction(() => document.querySelector("footer [role=status]")?.textContent, undefined, { timeout: 5000 });
   };

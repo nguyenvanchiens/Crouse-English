@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const LESSON_STEPS = [
   ["Bài giảng", "Đọc hết, nghe các câu ví dụ, chú ý phần “Lỗi hay gặp” và “Ghi nhớ” ở cuối. Chưa hiểu thì đọc lại trước khi sang bước sau."],
   ["Từ vựng", "Bấm nghe từng từ, nhìn trọng âm (âm tiết in đậm) và đọc to theo. Đừng chỉ nhìn nghĩa."],
-  ["Hội thoại", "Nghe cả đoạn, rồi đóng vai: máy đọc một vai, bạn nói vai còn lại. Cuối cùng trả lời câu hỏi hiểu hội thoại."],
+  ["Hội thoại", "Nghe cả đoạn và trả lời câu hỏi, rồi đóng vai: máy nói một vai, bạn nói vai còn lại."],
   ["Đọc hiểu", "Đọc một lượt lấy ý chính, rồi mới làm câu hỏi. Bấm nghe từng đoạn để luyện cả nghe."],
   ["Bài tập", "14 câu đủ dạng, có giải thích ngay. Câu sai thì đọc kỹ lời giải thích; có thể làm lại cả phần."],
   ["Luyện nói", "Nghe mẫu, bấm nói và xem máy nghe được gì. Phần nói tự do: trả lời bằng lời của bạn rồi so với bài mẫu."],
@@ -24,16 +24,16 @@ const LESSON_STEPS = [
 const WEEK = [
   ["Thứ Hai", "Bài mới: bài giảng, từ vựng, hội thoại (khoảng 15–20 phút)"],
   ["Thứ Ba", "Cùng bài đó: đọc hiểu, bài tập, luyện nói, thực hành (khoảng 20 phút)"],
-  ["Thứ Tư", "Ôn một lượt 3 phút: từ sắp quên và câu từng làm sai được hỏi lại"],
+  ["Thứ Tư", "Ôn một lượt 5 phút: từ sắp quên và câu từng làm sai được hỏi lại"],
   ["Thứ Năm, thứ Sáu", "Bài mới tiếp theo, chia hai buổi như trên"],
   ["Cuối tuần", "Tự học ngoài khóa: một bài nghe hoặc đọc thật ở đúng cấp (xem trang khóa học)"],
-  ["Mỗi ngày", "Một lượt luyện 3–5 phút ở trang chủ, khi là bài mới, khi là lượt ôn. Cuối lượt, trang mời ôn thêm thì làm thêm một lượt"],
+  ["Mỗi ngày", "Một lượt luyện 5 phút ở trang chủ, khi là bài mới, khi là lượt ôn. Cuối lượt, trang mời ôn thêm thì làm thêm một lượt"],
 ];
 
 const FAQS = [
   ["Có nhất thiết học theo thứ tự không?", "Nên. Mỗi bài dùng ngữ pháp và từ của các bài trước. Bạn có thể mở bài bất kỳ để xem, nhưng hãy học lần lượt theo giáo trình."],
   ["Mình đã học tiếng Anh ở trường, có phải học lại từ A1?", "Không. Làm bài kiểm tra trình độ: hệ thống gợi ý cấp để bắt đầu. Nếu cấp đó quá dễ, làm thử bài kiểm tra cuối khóa của cấp đó; đạt từ 70% trở lên thì chuyển lên cấp trên."],
-  ["Một ngày nên học bao lâu?", "Đều đặn quan trọng hơn học dồn. Ngày bận, một lượt Luyện nhanh 3–5 phút là đủ để giữ chuỗi ngày học. Ngày rảnh, học thêm bài đầy đủ, ôn từ vựng và một chút nghe, đọc ngoài khóa: khoảng 30–45 phút."],
+  ["Một ngày nên học bao lâu?", "Đều đặn quan trọng hơn học dồn. Ngày bận, một lượt Luyện nhanh 5 phút là đủ để giữ chuỗi ngày học. Ngày rảnh, học thêm bài đầy đủ, ôn từ vựng và một chút nghe, đọc ngoài khóa: khoảng 30–45 phút."],
   ["Học trên điện thoại được không?", "Được. Tiến độ lưu trên trình duyệt, nên hãy học trên cùng một máy và một trình duyệt. Phần luyện nói cần Chrome hoặc Edge để nhận giọng nói."],
 ];
 
@@ -89,7 +89,7 @@ export default async function StartHerePage() {
       <header>
         <h1 className="font-display text-5xl font-extrabold leading-tight">Bắt đầu từ đâu?</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Cách nhanh nhất để bắt đầu: một lượt luyện 3 phút ngay bên dưới. Phần sau là thứ tự học nên theo, từ ngày đầu tiên cho đến khi
+          Cách nhanh nhất để bắt đầu: một lượt luyện 5 phút ngay bên dưới. Phần sau là thứ tự học nên theo, từ ngày đầu tiên cho đến khi
           xong C1.
         </p>
       </header>

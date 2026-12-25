@@ -1,118 +1,195 @@
+import { fork } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build, stop } from "esbuild";
 import { REVIEWS_IN_A_ROW } from "@/lib/due";
-import { addDays, emptyState, vocabKey, type ProgressState } from "@/lib/progress-core";
-import { live, summaries, type Learner, type Story } from "./sim";
+import { PARTS } from "@/lib/part-marks";
+import { SESSION_SECONDS } from "@/lib/practice-time";
+import { AT, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
+import type { AtTest, Look, SessionKind, Story, Took } from "./sim";
+import type { Job, Lived } from "./worker";
 
 /*
- *   npx vite-node --config vitest.config.ts tools/learner-sim/run.ts               every kind of learner, four of each, for half a year (about a minute)
+ *   npx vite-node --config vitest.config.ts tools/learner-sim/run.ts               every kind of learner, four of each, for half a year (about a minute); EACH=16 for more of each
  *   npx vite-node --config vitest.config.ts tools/learner-sim/run.ts quick topic   only the kinds with one of these words in their name
  *
- * It fails when a promise of the review is broken: see `fail`. With WHY=1 it prints each end screen that was not kept.
+ * It fails when a promise of the site is broken: by an end screen or by where the main button leads, written down as
+ * the learners go (see sim.ts and watch.ts), or in what a kind of learner has reached (see `limits`). With WHY=1 it
+ * prints every case, not only the first of each. With SITE=folder the learners study on the code of another copy of
+ * this repo: to compare two versions of the rules, or to see that a rule broken on purpose is noticed.
  */
 
-/** A learner, and what the review must have reached with them when that is not the usual. */
-interface Kind extends Learner {
-  /** from this day on, no more than so many words more than a week late; null: never */
-  late?: readonly [day: number, most: number] | null;
-  /** on the last day, no more than so many words of full lessons never asked */
-  unasked?: number;
-  /** of the topic added, at least so many words asked by day 90 */
-  topic?: number;
-}
+/** Processes that live the learners, beside this one. */
+const WORKERS = 5;
+
+/** Unless a kind of learner says otherwise (see kinds.ts). */
 const LATE = [90, 10] as const;
+const MISTAKES = 20;
+const UNTAUGHT = 10;
+/** Of ten words due, nine are asked no more than so many days after their day. */
+const WAITED = 2;
+/** Of ten sessions put together, nine take no longer than this: "about five minutes". */
+const LONGEST = 1.2 * SESSION_SECONDS;
 
-/** Progress left by the site before it had one queue: two months of quick practice, 278 words long overdue. */
-const oldPile = (): ProgressState => {
-  const words = summaries.filter((c) => c.goal === "lo-trinh").flatMap((c) => c.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => vocabKey(c.slug, w.word)) : []))));
-  const lessons = summaries.find((c) => c.slug === "tieng-anh-a1")!.modules.flatMap((m) => m.lessons).filter((l) => !l.final);
-  return {
-    ...emptyState(),
-    srs: Object.fromEntries([...new Set(words)].slice(0, 278).map((k, i) => [k, { box: i % 4, due: addDays("2026-12-20", -(i % 40)) }])),
-    practiced: Object.fromEntries(lessons.map((l) => [`tieng-anh-a1/${l.slug}`, { n: 2, best: 85, at: "2026-12-20T12:00:00.000Z", covered: true }])),
-  };
-};
-
-/** Who gets a third of the questions wrong, and forgets fast. */
-const SLOW = { right: 0.65, half: 0.9, gain: 1.75 };
-
-const KINDS: Record<string, Kind> = {
-  "quick, 1 a day": { sessions: 1 },
-  "quick, 2 a day": { sessions: 2 },
-  "quick, the pronunciation course first": { sessions: 1, start: () => ({ ...emptyState(), enrolled: ["phat-am-ipa"] }) },
-  "quick, every other day": { sessions: 1, away: (d) => d % 2 === 1 },
-  "quick, 65% right": { sessions: 1, ...SLOW },
-  "quick, away for 20 days": { sessions: 1, away: (d) => d >= 40 && d < 60 },
-  "quick, 65% right, away for 20 days": { sessions: 1, away: (d) => d >= 40 && d < 60, ...SLOW },
-  // these three take on more than they then come to go over
-  "quick, 65% right, 5 a day for two weeks, then 1": { sessions: (d) => (d < 14 ? 5 : 1), ...SLOW, late: [180, 10] },
-  "quick, goes past every second review": { sessions: 1, skips: true, late: [90, 25] },
-  "quick, an old pile of 278": { sessions: 1, start: oldPile, late: [180, 60] },
-  "quick, a word of their own a week": { sessions: 1, ownEvery: 7 },
-  "quick, topic added on day 10": { sessions: 1, topicOn: 10, topic: 20 },
-  "full, 1 a day, 1 quick a day": { sessions: 1, full: () => true },
-  "full instead of quick, 1 a day": { sessions: 1, inFull: true },
-  "full, 2 lessons a week, 1 quick a day": { sessions: 1, full: (d) => d % 7 === 0 || d % 7 === 3 },
-  "full, 2 a week, 1 quick, topic on day 10": { sessions: 1, full: (d) => d % 7 === 0 || d % 7 === 3, topicOn: 10, topic: 20 },
-  "full, 2 a week, 1 quick, 65% right": { sessions: 1, full: (d) => d % 7 === 0 || d % 7 === 3, ...SLOW },
-  "full, 2 a week, 1 quick, the reviews offered": { sessions: 1, extra: true, full: (d) => d % 7 === 0 || d % 7 === 3, unasked: 30 },
-  "full, 1 a day, 2 quick a day": { sessions: 2, full: () => true },
-  "hopeless, 1 a day": { sessions: 1, hopeless: true, late: null },
-};
-
+const here = dirname(fileURLToPath(import.meta.url));
+const site = resolve(process.env.SITE ?? join(here, "../.."));
 const only = process.argv.slice(2);
-const DAYS = 180;
-const AT = [14, 30, 60, 90, 180];
-const EACH = 4;
-/** Mistakes due at once, from the same day on as the words. */
-const MISTAKES_MAX = 20;
-const mean = (xs: number[]) => Math.round((10 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 10;
-const broken: string[] = [];
+const kinds = Object.entries(KINDS).filter(([name]) => only.length === 0 || only.some((w) => name.includes(w)));
 
-for (const [name, learner] of Object.entries(KINDS)) {
-  if (only.length > 0 && !only.some((w) => name.includes(w))) continue;
-  const began = Date.now();
-  const stories: Story[] = [];
-  for (let i = 0; i < EACH; i++) stories.push(await live(learner, 4001 + i * 7919, DAYS, AT));
-  const of = (f: (s: Story) => number) => mean(stories.map(f));
-  console.log(`\n${name}  (${Math.round((Date.now() - began) / 1000)} s)`);
-  console.table(
-    Object.fromEntries(
-      AT.map((d) => {
-        const at = (f: (l: Story["looks"][number]) => number) => Math.round(of((s) => f(s.looks[d])));
-        return [
-          `day ${d}`,
-          {
-            "known/met": `${at((l) => l.known)}/${at((l) => l.met)}`,
-            due: at((l) => l.due),
-            "late >7 days": at((l) => l.late),
-            "never asked": at((l) => l.taught),
-            "mistakes due/kept/fixed": `${at((l) => l.mistakesDue)}/${at((l) => l.mistakes)}/${at((l) => l.fixed)}`,
-            lessons: at((l) => l.lessons),
-            levels: at((l) => l.levels),
-            ...(learner.topicOn ? { "topic asked/left": `${at((l) => l.topic)}/${at((l) => l.added)}` } : {}),
-          },
-        ];
-      }),
-    ),
-  );
-  const named = stories.reduce((n, s) => n + s.named, 0);
-  const asked = stories.reduce((n, s) => n + s.asked, 0);
-  console.log(
-    `reviews ${Math.round((100 * of((s) => s.reviews)) / of((s) => s.sessions))}% of sessions, ${Math.max(...stories.map((s) => s.row))} in a row at most; words promised for the next day and asked ${asked}/${named}, end screens kept ${stories.reduce((n, s) => n + s.kept, 0)}/${stories.reduce((n, s) => n + s.promises, 0)}`,
-  );
-  const fail = (what: string) => broken.push(`${name}: ${what}`);
-  if (asked < named) fail(`${named - asked} words promised for the next day were not asked`);
-  if (stories.some((s) => s.kept < s.promises)) fail("an end screen promised something else than the next day brought");
-  if (stories.some((s) => s.row > REVIEWS_IN_A_ROW)) fail(`more than ${REVIEWS_IN_A_ROW} reviews in a row`);
-  if (stories.some((s) => s.falseLevelUp > 0)) fail("a level up without a test passed");
-  if (stories.some((s) => s.empty > 0)) fail("a session with nothing to ask");
-  if (learner.hopeless && of((s) => s.looks[DAYS].levels) > 0) fail("a level passed with nothing ever right");
-  const late = learner.late === undefined ? LATE : learner.late;
-  for (const d of late ? AT.filter((x) => x >= late[0]) : []) {
-    if (of((s) => s.looks[d].late) > late![1]) fail(`words left more than a week late on day ${d}`);
-    if (of((s) => s.looks[d].mistakesDue) > MISTAKES_MAX) fail(`mistakes heaped up on day ${d}`);
+const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
+const mean = (xs: readonly number[]) => sum(xs) / xs.length;
+/** What this share of them does not go over. */
+const within = (xs: readonly number[], share: number) => [...xs].sort((a, b) => a - b)[Math.max(0, Math.ceil(share * xs.length) - 1)];
+const one = (x: number) => (Math.round(10 * x) / 10).toFixed(1);
+const minutes = (seconds: number) => one(seconds / 60);
+const percent = (part: number, of: number) => `${Math.round((100 * part) / of)}%`;
+/** "207-213", or "4" when they are all the same. */
+const range = (xs: readonly number[]) => [...new Set([Math.min(...xs), Math.max(...xs)])].join("-");
+const planned = (took: readonly Took[]) => took.map(([x]) => x);
+const played = (took: readonly Took[]) => took.map(([, x]) => x);
+const tookOf = (stories: readonly Story[], kind?: SessionKind) => stories.flatMap((s) => (kind ? (s.took[kind] ?? []) : Object.values(s.took).flat()));
+const waitedOf = (stories: readonly Story[]) => stories.flatMap((s) => Object.entries(s.waited).flatMap(([late, n]) => Array<number>(n).fill(Number(late))));
+const testsOf = (stories: readonly Story[]) => stories.flatMap((s) => (s.test ? [s.test] : []));
+
+/** What a kind of learner must have reached. */
+function limits(kind: Kind, stories: readonly Story[], fail: (what: string) => void) {
+  const at = (day: number, f: (l: Look) => number) => mean(stories.map((s) => f(s.looks[day])));
+  const unkept = sum(stories.map((s) => s.named - s.asked));
+  if (unkept > 0) fail(`${unkept} words promised for the next day were not asked`);
+  const row = Math.max(...stories.map((s) => s.row));
+  if (row > REVIEWS_IN_A_ROW) fail(`${row} reviews in a row, more than ${REVIEWS_IN_A_ROW}`);
+  if (kind.hopeless && at(DAYS, (l) => l.levels) > 0) fail("a level passed with nothing ever right");
+
+  const { late = LATE, mistakes = MISTAKES, untaught = UNTAUGHT, waited: most = WAITED } = kind;
+  if (late) {
+    const [from, words] = late;
+    for (const day of AT.filter((d) => d >= from)) {
+      if (at(day, (l) => l.late) > words) fail(`${Math.round(at(day, (l) => l.late))} words more than a week late on day ${day}`);
+      if (at(day, (l) => l.mistakesDue) > mistakes) fail(`${Math.round(at(day, (l) => l.mistakesDue))} mistakes due at once on day ${day}`);
+    }
+    const waited = within(waitedOf(stories), 0.9);
+    if (waited > most) fail(`words due wait ${waited} days, for 9 in 10 of them`);
   }
-  if (of((s) => s.looks[90].topic) < (learner.topic ?? 0)) fail("the topic added is left aside");
-  if (of((s) => s.looks[DAYS].taught) > (learner.unasked ?? Infinity)) fail("words of full lessons left never asked, though the reviews offered were taken");
+  if (at(90, (l) => l.topic) < (kind.topic ?? 0)) fail(`${Math.round(at(90, (l) => l.topic))} words asked of the topic added, by day 90`);
+  if (at(DAYS, (l) => l.taught) > (kind.unasked ?? Infinity)) fail(`${Math.round(at(DAYS, (l) => l.taught))} words of full lessons never asked, though the reviews offered were taken`);
+
+  const tests = testsOf(stories);
+  if (kind.tested && tests.length < stories.length) fail(`the test of A1 never came in ${daysOf(kind)} days`);
+  const left = tests.length > 0 ? mean(tests.map((t) => t.left.length)) : 0;
+  if (untaught !== null && left > untaught) fail(`${Math.round(left)} of A1's ${tests[0].words} words never taught when its test comes\n    learner 1, day ${tests[0].day}: ${tests[0].left.join(", ")}`);
 }
-console.log(broken.length === 0 ? "\nEvery promise was kept." : `\nBROKEN\n${broken.join("\n")}`);
+
+function print(name: string, kind: Kind, stories: readonly Story[]) {
+  console.log(`\n${name}  (${stories.length} learners, ${daysOf(kind)} days)`);
+  const rows = AT.map((day) => {
+    const at = (f: (l: Look) => number) => Math.round(mean(stories.map((s) => f(s.looks[day]))));
+    return [
+      `day ${day}`,
+      {
+        "known/met": `${at((l) => l.known)}/${at((l) => l.met)}`,
+        due: at((l) => l.due),
+        "late >7 days": at((l) => l.late),
+        "never asked": at((l) => l.taught),
+        "never taught": at((l) => l.added),
+        "mistakes due/kept/fixed": `${at((l) => l.mistakesDue)}/${at((l) => l.mistakes)}/${at((l) => l.fixed)}`,
+        lessons: at((l) => l.lessons),
+        levels: at((l) => l.levels),
+        ...(kind.topicOn ? { "of the topic": at((l) => l.topic) } : {}),
+      },
+    ];
+  });
+  console.table(Object.fromEntries(rows));
+  const all = (f: (s: Story) => number) => sum(stories.map(f));
+  console.log(
+    `reviews ${percent(all((s) => s.reviews), all((s) => s.sessions))} of sessions, ${Math.max(...stories.map((s) => s.row))} in a row at most; words promised for the next day and asked ${all((s) => s.asked)}/${all((s) => s.named)}, end screens kept ${all((s) => s.kept)}/${all((s) => s.promises)}`,
+  );
+  const took = played(tookOf(stories));
+  const waited = waitedOf(stories);
+  if (took.length > 0) console.log(`a session ${minutes(within(took, 0.5))} minutes, 9 in 10 within ${minutes(within(took, 0.9))}; of 10 words due 9 asked within ${within(waited, 0.9)} days of their day (${one((100 * waited.filter((d) => d <= WAITED).length) / waited.length)}% within ${WAITED}), the last after ${within(waited, 1)}`);
+  const tests = testsOf(stories);
+  if (tests.length > 0) console.log(`the test of A1 on day ${range(tests.map((t) => t.day))}, after ${range(tests.map((t) => t.sessions))} sessions; of its ${tests[0].words} words ${range(tests.map((t) => t.left.length))} never taught`);
+}
+
+/** From the first session to the test of A1. */
+function untilTheTest(tests: readonly AtTest[]) {
+  const [sessions, reviews] = [tests.map((t) => t.sessions), tests.map((t) => t.reviews)];
+  const spread = (xs: readonly number[]) => `${Math.round(mean(xs))} (${range(xs)})`;
+  const took = tests.flatMap((t) => t.took);
+  const seconds = tests.map((t) => sum(played(t.took)));
+  return {
+    sessions: spread(sessions),
+    days: spread(tests.map((t) => t.day)),
+    reviews: percent(sum(reviews), sum(sessions)),
+    "words met": `${range(tests.map((t) => t.words - t.left.length))} of ${tests[0].words}`,
+    "a session, minutes": `${minutes(within(planned(took), 0.5))}, played ${minutes(within(played(took), 0.5))}`,
+    "a day, minutes": minutes(mean(tests.map((t, i) => seconds[i] / t.days))),
+    "in all, hours": one(mean(seconds) / 3600),
+  };
+}
+
+const jobs: Job[] = kinds.flatMap(([kind]) => Array.from({ length: EACH }, (_, learner) => ({ kind, learner })));
+const lived = new Map<string, Story[]>(kinds.map(([kind]) => [kind, []]));
+const began = Date.now();
+
+// the learners and the site's code as one file: a process has it read in no time
+const folder = mkdtempSync(join(tmpdir(), "learner-sim-"));
+const file = join(folder, "worker.mjs");
+await build({ entryPoints: [join(here, "worker.ts")], bundle: true, platform: "node", format: "esm", outfile: file, alias: { "@": join(site, "src") }, sourcemap: "inline", logLevel: "warning" });
+await stop();
+
+/** One process: given the next learner as soon as it is done with the one before, until none is left. */
+const waiting = [...jobs];
+const worker = () =>
+  new Promise<void>((done, failed) => {
+    const child = fork(file, { execArgv: ["--enable-source-maps"] });
+    let busy: Job | undefined;
+    child.on("message", (m: Lived | "ready") => {
+      if (m !== "ready") lived.get(m.kind)![m.learner] = m.story;
+      busy = waiting.shift();
+      if (busy) child.send(busy);
+      else child.disconnect();
+    });
+    child.on("exit", (code) => (busy || code ? failed(new Error(`a process ended with ${code} on ${JSON.stringify(busy)}`)) : done()));
+  });
+await Promise.all(Array.from({ length: Math.min(WORKERS, jobs.length) }, worker)).finally(() => rmSync(folder, { recursive: true, force: true }));
+
+const broken: string[] = [];
+for (const [name, kind] of kinds) {
+  const stories = lived.get(name)!;
+  print(name, kind, stories);
+  const fail = (what: string) => broken.push(`${name}: ${what}`);
+  limits(kind, stories, fail);
+  const seen = stories.flatMap((s, learner) => s.broken.map((b) => ({ ...b, learner: learner + 1 })));
+  for (const what of new Set(seen.map((b) => b.what))) {
+    const cases = seen.filter((b) => b.what === what);
+    const shown = process.env.WHY ? cases : cases.slice(0, 1);
+    fail(`${what}, ${cases.length} times${shown.map((b) => `\n    learner ${b.learner}, day ${b.day}: ${b.how}`).join("")}`);
+  }
+}
+
+const everyone = [...lived.values()].flat();
+const SESSIONS: SessionKind[] = [...PARTS, "lesson", "chapter", "review"];
+const clock = SESSIONS.flatMap((kind) => {
+  const took = tookOf(everyone, kind);
+  if (took.length === 0) return [];
+  const longest = within(planned(took), 0.9);
+  if (longest > LONGEST) broken.push(`every kind: a session of "${kind}" takes ${minutes(longest)} minutes, for 9 in 10 of them within`);
+  return [[kind, { sessions: took.length, median: minutes(within(planned(took), 0.5)), "9 in 10 within": minutes(longest), "played: median": minutes(within(played(took), 0.5)), "played: 9 in 10 within": minutes(within(played(took), 0.9)) }] as const];
+});
+console.log("\nHow long a session takes, in minutes: as it is put together, and played, with the questions that come back");
+console.table(Object.fromEntries(clock));
+
+const reports = [ONE_A_DAY, TWO_A_DAY].flatMap((name) => {
+  const tests = testsOf(lived.get(name) ?? []);
+  return tests.length > 0 ? [[name, untilTheTest(tests)] as const] : [];
+});
+if (reports.length > 0) {
+  console.log("\nFrom the first session to the test of A1");
+  console.table(Object.fromEntries(reports));
+}
+
+console.log(`\n${jobs.length} learners in ${Math.round((Date.now() - began) / 1000)} s`);
+console.log(broken.length === 0 ? "Every promise was kept." : `BROKEN (to see every case of one: WHY=1 and the name of its kind of learner)\n${broken.join("\n")}`);
 process.exitCode = broken.length === 0 ? 0 : 1;

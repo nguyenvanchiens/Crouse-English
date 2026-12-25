@@ -85,7 +85,7 @@ export default lesson({
   ],
   dialogue: dialogue(
     "Sáng thứ Hai ở văn phòng",
-    "Sáng thứ Hai, Mark, đồng nghiệp người Mỹ, hỏi Linh về cuối tuần vừa rồi. Linh kể chuyến đi biển Vũng Tàu cùng gia đình, rồi hỏi lại Mark.",
+    "Sáng thứ Hai, Linh đến văn phòng và gặp Mark, một đồng nghiệp nước ngoài. Hai người hỏi thăm nhau về cuối tuần vừa rồi.",
     { A: "Mark", B: "Linh" },
     A("Good morning, Linh! How was your weekend?", "Chào buổi sáng, Linh! Cuối tuần của em thế nào?"),
     B("It was great, thanks. I was in Vung Tau with my family.", "Tuyệt lắm, cảm ơn anh. Em ở Vũng Tàu với gia đình."),
@@ -101,12 +101,12 @@ export default lesson({
     B("Oh, I'm sorry, Mark.", "Ôi, tiếc quá, anh Mark."),
   ),
   dialogueQuestions: [
-    listenQ("a1-n16-d1", "Cuối tuần vừa rồi Linh ở đâu, với ai?", "It was great, thanks. I was in Vung Tau with my family.", ["Ở Vũng Tàu với gia đình", "Ở nhà với bạn bè", "Ở Đà Lạt với đồng nghiệp"], 0, "I was in Vung Tau with my family."),
-    mc("a1-n16-d2", "Khách sạn của gia đình Linh thế nào?", ["To và rất đẹp", "Nhỏ nhưng sạch sẽ", "Bẩn và ồn ào"], 1, "It was small, but it was clean."),
-    listenQ("a1-n16-d3", "Vì sao cuối tuần của Mark không vui?", "It wasn't very good. I was at home, and there was a lot of work.", ["Vì trời mưa suốt hai ngày", "Vì anh ấy bị ốm", "Vì anh ấy ở nhà và có rất nhiều việc"], 2, "I was at home, and there was a lot of work."),
+    listenQ("a1-n16-d1", "Cuối tuần vừa rồi Linh ở đâu, với ai?", "It was great, thanks. I was in Vung Tau with my family.", ["Ở Vũng Tàu với gia đình", "Ở nhà với bạn bè", "Ở Đà Lạt với đồng nghiệp"], 0, "Linh đáp I was in Vung Tau with my family: em ở Vũng Tàu với gia đình."),
+    mc("a1-n16-d2", "Linh nói khách sạn thế nào?", ["To và rất đẹp", "Nhỏ nhưng sạch sẽ", "Bẩn và ồn ào"], 1, "It was small, but it was clean: khách sạn nhỏ nhưng sạch sẽ."),
+    listenQ("a1-n16-d3", "Vì sao cuối tuần của Mark không vui?", "It wasn't very good. I was at home, and there was a lot of work.", ["Vì trời mưa suốt hai ngày", "Vì anh ấy bị ốm", "Vì anh ấy có rất nhiều việc"], 2, "I was at home, and there was a lot of work: anh ấy ở nhà và có rất nhiều việc."),
   ],
   reading: reading({
-    title: "Bưu thiếp từ Đà Lạt",
+    title: "Bưu thiếp của Nga",
     text: `Dear Grandma,
 
 Greetings from Da Lat! Last weekend was wonderful. The weather was cool and sunny, and there were a lot of flowers everywhere.
@@ -120,13 +120,14 @@ On Sunday, we were tired, but we were very happy. Da Lat is my favourite city no
 Love,
 Nga`,
     glossary: [
-      ["Greetings from…", "Gửi lời chào từ…"],
+      ["Greetings from", "gửi lời chào từ"],
       ["wonderful", "tuyệt vời"],
       ["everywhere", "khắp nơi"],
       ["night market", "chợ đêm"],
       ["tourist", "khách du lịch"],
       ["delicious", "ngon"],
       ["favourite", "yêu thích nhất"],
+      ["Love", "thương mến (cuối thư)"],
     ],
     questions: [
       mc("a1-n16-r1", "Nga viết bưu thiếp cho ai, từ đâu?", ["Cho bà, từ Đà Lạt", "Cho bà, từ Hà Nội", "Cho mẹ, từ Đà Lạt"], 0, "Dear Grandma, Greetings from Da Lat!"),

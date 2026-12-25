@@ -6,12 +6,14 @@ import { Check, ChevronLeft, ChevronRight, Flame, List, Lock, PartyPopper, X, Za
 import type { Course, Exercise, Lesson, Level, Step } from "@/content/types";
 import type { LessonContext } from "@/lib/content";
 import { FINAL_PER_CHAPTER } from "@/content/review";
-import { certificateStatus, displayStreak, todayKey, vocabKey } from "@/lib/progress-core";
+import { certificateStatus, displayStreak, lessonKey, todayKey, vocabKey } from "@/lib/progress-core";
 import { play } from "@/lib/farm-sfx";
 import { finalQuestions } from "@/lib/final-test";
 import { canPractice, courseStanding, lessonHref, levelOpened, practiceHref, stepAfter, stepHref } from "@/lib/learn-path";
-import { clearDraft, loadDraft, saveDraft, type LessonDraft } from "@/lib/lesson-draft";
+import { clearDraft, loadDraft, saveDraft, type ExerciseProgress, type LessonDraft, type TalkDraft } from "@/lib/lesson-draft";
 import { lessonOutcome } from "@/lib/lesson-outcome";
+import type { LessonScenes } from "@/lib/lesson-scenes";
+import { practisedLine, SHORT } from "@/lib/part-text";
 import { certificateLine, passLine, stepText } from "@/lib/step-text";
 import { Confetti } from "@/components/practice/confetti";
 import { percentScore } from "@/lib/scoring";
@@ -27,12 +29,13 @@ import { PersistNotice } from "@/components/ui/persist-notice";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { FinalResult } from "./final-result";
 import { LessonSidebar } from "./lesson-sidebar";
-import { StepExercise, type ExerciseProgress, type ExerciseResult } from "./step-exercise";
+import { StepExercise, type ExerciseResult } from "./step-exercise";
 import { StepDialogue } from "./step-dialogue";
 import { StepLecture } from "./step-lecture";
 import { StepReading } from "./step-reading";
 import { StepTask, type TaskProgress } from "./step-task";
 import { StepSpeaking } from "./step-speaking";
+import { StepTalk } from "./step-talk";
 import { StepVideo } from "./step-video";
 import { StepVocab } from "./step-vocab";
 import { useStudyTimer } from "@/lib/use-study-timer";
@@ -57,6 +60,8 @@ const STEP_HINT: Record<Step["type"], string> = {
   exercise: "Làm hết các câu để tiếp tục.",
   speaking: "Luyện hết các câu, hoặc bỏ qua, để tiếp tục.",
 };
+/** Of a conversation learned by ear. */
+const TALK_HINT = "Nghe rồi trả lời các câu hỏi về hội thoại để tiếp tục.";
 
 /** The final test's whole bank; each attempt shows a draw from it. */
 const bankOf = (lesson: Lesson): Exercise[] => (lesson.final ? lesson.steps.flatMap((s) => (s.type === "exercise" ? s.items : [])) : []);
@@ -76,8 +81,8 @@ interface Finished {
   again: number;
 }
 
-/** `courses`: on a level test, the open courses' outlines, to say what a pass opens. */
-export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses?: Course[] }) {
+/** `courses`: on a level test, the open courses' outlines, to say what a pass opens. `scenes`: of a lesson learned by ear. */
+export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext; courses?: Course[]; scenes?: LessonScenes }) {
   useStudyTimer();
   const { course, module: currentModule, lesson, index } = ctx;
   const { state, ready } = useProgress();
@@ -102,6 +107,7 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
   const [results, setResults] = useState<LessonDraft["results"]>(draft?.results ?? {});
   const [exerciseProgress, setExerciseProgress] = useState<Record<number, ExerciseProgress>>(draft?.exerciseProgress ?? {});
   const [taskProgress, setTaskProgress] = useState<Record<number, TaskProgress>>(draft?.taskProgress ?? {});
+  const [talk, setTalk] = useState<TalkDraft>(draft?.talk ?? {});
   const [finished, setFinished] = useState<Finished | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -129,10 +135,11 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
   }, [course.slug, course.status, lesson.steps.length]);
 
   // The pronunciation course teaches British (RP) sounds: play them with a British voice.
+  const accent = course.goal === "phat-am" ? "GB" : "US";
   useEffect(() => {
-    setDefaultAccent(course.goal === "phat-am" ? "GB" : "US");
+    setDefaultAccent(accent);
     return () => setDefaultAccent("US");
-  }, [course.goal]);
+  }, [accent]);
 
   // Move focus into the drawer on open and back to its trigger on close.
   useEffect(() => {
@@ -156,13 +163,18 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
   }, [finished]);
 
   // Keep the lesson in progress across reloads; nothing is saved before the first step is touched.
-  const touched = stepIndex > 0 || completed.some(Boolean) || Object.keys(exerciseProgress).length > 0 || Object.keys(taskProgress).length > 0;
+  const touched = stepIndex > 0 || completed.some(Boolean) || Object.keys(exerciseProgress).length > 0 || Object.keys(taskProgress).length > 0 || Object.keys(talk).length > 0;
   useEffect(() => {
     if (finished || !touched) return;
-    saveDraft(course.slug, lesson.slug, { stepIndex, completed, results, exerciseProgress, taskProgress, ...(drawn ? { drawn } : {}) });
-  }, [course.slug, lesson.slug, finished, touched, stepIndex, completed, results, exerciseProgress, taskProgress, drawn]);
+    saveDraft(course.slug, lesson.slug, { stepIndex, completed, results, exerciseProgress, taskProgress, ...(drawn ? { drawn } : {}), ...(Object.keys(talk).length > 0 ? { talk } : {}) });
+  }, [course.slug, lesson.slug, finished, touched, stepIndex, completed, results, exerciseProgress, taskProgress, drawn, talk]);
 
   const standing = courseStanding(course, state);
+  const marks = state.parts[lessonKey(course.slug, lesson.slug)] ?? [];
+  const wasDone = state.lessons[lessonKey(course.slug, lesson.slug)]?.done === true;
+  const hintOf = (step: Step) => (scenes && step.type === "dialogue" ? TALK_HINT : STEP_HINT[step.type]);
+  const practisedParts = practisedLine(state, course, lesson);
+  const picture = scenes?.talk.scene.picture;
   const streak = displayStreak(state.streak, todayKey(), state.rewards.freezes);
 
   function markComplete(i: number, result?: ExerciseResult) {
@@ -212,6 +224,7 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
     setResults({});
     setExerciseProgress({});
     setTaskProgress({});
+    setTalk({});
   }
 
   const sidebar = (onNavigate?: () => void) => (
@@ -227,7 +240,20 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
     };
     switch (step.type) {
       case "dialogue":
-        return <StepDialogue step={step} done={completed[i]} {...quiz} />;
+        if (scenes) {
+          return (
+            <StepTalk
+              step={step}
+              scenes={scenes}
+              known={{ talk: wasDone || marks.includes("heard:talk"), hear: marks.includes("hear") || marks.includes("heard:hear") }}
+              draft={talk}
+              onDraft={(more) => setTalk((t) => ({ ...t, ...more }))}
+              onMarks={(now) => progress.leaveMarks(course.slug, lesson.slug, now)}
+              {...quiz}
+            />
+          );
+        }
+        return <StepDialogue step={step} done={completed[i]} accent={accent} {...quiz} />;
       case "reading":
         return <StepReading step={step} {...quiz} />;
       case "task":
@@ -294,7 +320,7 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
           )}
           {(words > 0 || wrong > 0) && (
             <p className="mx-auto mt-2 max-w-md font-medium">
-              {words > 0 && `${words} từ của bài sẽ được hỏi dần trong các lượt luyện 3 phút.`}{" "}
+              {words > 0 && `${words} từ của bài sẽ được hỏi dần trong các lượt luyện ${SHORT}.`}{" "}
               {wrong > 0 && `${again < wrong ? `${again} trong ${wrong}` : wrong} câu làm sai sẽ được hỏi lại trong vài ngày tới.`}
             </p>
           )}
@@ -378,7 +404,7 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
 
         {/* stays at the bottom of the screen: a lecture is long, and the way on should not be at its very end */}
         <div className="sticky bottom-0 z-20 -mx-4 mt-10 border-t-[2.5px] border-ink bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
-          {!completed[stepIndex] && <p className="mb-2 text-sm text-ink-soft sm:hidden">{STEP_HINT[step.type]}</p>}
+          {!completed[stepIndex] && <p className="mb-2 text-sm text-ink-soft sm:hidden">{hintOf(step)}</p>}
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
@@ -390,7 +416,7 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
               <ChevronLeft className="size-5" aria-hidden />
               <span className="hidden sm:inline">Bước trước</span>
             </button>
-            <p className="hidden flex-1 text-right text-sm text-ink-soft sm:block">{!completed[stepIndex] && STEP_HINT[step.type]}</p>
+            <p className="hidden flex-1 text-right text-sm text-ink-soft sm:block">{!completed[stepIndex] && hintOf(step)}</p>
             <button
               type="button"
               className="btn btn-primary flex-1 sm:flex-none"
@@ -465,15 +491,19 @@ export function LessonShell({ ctx, courses = [] }: { ctx: LessonContext; courses
             </p>
           )}
           {canPractice(course, lesson) && (
-            <Link
-              href={practiceHref(course.slug, lesson.slug)}
-              className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-sun-soft px-4 font-semibold transition-colors hover:bg-sun"
-            >
-              <Zap className="size-4 shrink-0 fill-sun" aria-hidden />
-              Bận? Luyện nhanh 3 phút
-            </Link>
+            <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <Link href={practiceHref(course.slug, lesson.slug)} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-sun-soft px-4 font-semibold transition-colors hover:bg-sun">
+                <Zap className="size-4 shrink-0 fill-sun" aria-hidden />
+                Bận? Luyện nhanh {SHORT}
+              </Link>
+              {ready && practisedParts && <p className="text-ink-soft">{practisedParts}</p>}
+            </div>
           )}
-          <VoiceSettings compact accents={[course.goal === "phat-am" ? "GB" : "US"]} />
+          {picture && ready && stepIndex === 0 && !finished && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={picture} alt="" width={800} height={450} decoding="async" className="mb-5 h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-56" />
+          )}
+          <VoiceSettings compact accents={[accent]} />
           {body()}
         </main>
       </div>

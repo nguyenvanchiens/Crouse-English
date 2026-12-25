@@ -1,3 +1,4 @@
+import type { LessonPart } from "@/content/types";
 import { dayNumber, SRS_INTERVALS, type SrsCard } from "./progress-core";
 
 /*
@@ -19,10 +20,10 @@ export interface Load {
 }
 
 /** Words and mistakes one review asks, at most (a mistake takes the place of a word). */
-export const REVIEW_WORDS = 22;
+export const REVIEW_WORDS = 30;
 export const REVIEW_MISTAKES = 4;
 /** This many waiting at once and a review comes before a new lesson: about three quarters of what one asks. */
-export const REVIEW_AT = 16;
+export const REVIEW_AT = 22;
 /** This many are a heap: right after a review another one comes only then, and the words due change their order. */
 export const HEAP = 32;
 /** Reviews in a row, at most: then a lesson, however much is waiting. */
@@ -148,15 +149,13 @@ export function reviewPlan({ words, mistakes, taught, added }: Load): ReviewPlan
   return { words: w, mistakes: m, taught: t, added: a, left: words - w + taught - t };
 }
 
-/** New words a lesson's session teaches: fewer the more old ones are due, so those still fit. */
-export const newWordsFor = (due: number): number => (due <= 9 ? NEW_PER_SESSION : due <= 11 ? 3 : 2);
-
 /**
- * How a lesson's session shares its new places: `unmet` words of the lesson, and one of those the learner added
- * while there are three places or more; more of these once the lesson has few left.
+ * New words a lesson's session teaches: fewer the more old ones are due, so those still fit. In a lesson learned part
+ * by part: four of its words first, then three before each of its texts, where old words are asked on boards and take
+ * less time; none among the learner's own sentences.
  */
-export function newShare(due: number, unmet: number, added: number): { own: number; added: number } {
-  const places = newWordsFor(due);
-  const own = Math.min(unmet, places > 2 && added > 0 ? places - 1 : places);
-  return { own, added: Math.min(added, places - own) };
+export function newPlaces(part: LessonPart | null, due: number): number {
+  if (part === null) return due <= 9 ? NEW_PER_SESSION : due <= 11 ? 3 : 2;
+  if (part === "words") return due <= 9 ? NEW_PER_SESSION : 3;
+  return part === "own" ? 0 : 3;
 }

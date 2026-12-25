@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { LESSON_PARTS } from "@/content/parts";
 import { getCourses } from "./content";
 import { lessonsOf } from "./learn-path";
 import type { PackWord } from "./practice";
 import { emptyState, vocabKey, type ProgressState } from "./progress-core";
 import { courseExercises, courseWords } from "./review-source";
-import { neverAsked, ownWords, sharesMeaning, spelledIn, wordBook, type CourseWords } from "./word-book";
+import { neverAsked, ownWords, partsOf, sharesMeaning, spelledIn, wordBook, type CourseWords } from "./word-book";
 
 const w = (word: string, vi = word, more: Partial<PackWord> = {}): PackWord => ({ w: word, ipa: `/${word}/`, vi, ...more });
-const A1: CourseWords = { lessons: { l1: [w("hello", "xin chào"), w("name", "tên")], l2: [w("book", "sách"), w("pen", "bút")] }, topics: { food: [w("rice", "cơm"), w("egg", "trứng")] } };
+const A1: CourseWords = { lessons: { l1: [w("hello", "xin chào"), w("name", "tên")], l2: [w("book", "sách"), w("pen", "bút")] }, topics: { food: [w("rice", "cơm"), w("egg", "trứng")] }, extras: {} };
 
 describe("the word book", () => {
   it("finds a word by the key of its card; the lesson being practised comes first, with its examples", () => {
@@ -67,6 +68,44 @@ describe("words met but never asked", () => {
     expect(taught).toContain("a1/pen");
     expect(added).toEqual(["a1/rice"]);
   });
+  describe("of a lesson learned part by part", () => {
+    const parts: CourseWords = { ...A1, extras: { l1: ["Rice"], l2: ["egg"] } };
+    const practised = { n: 4, best: 80, at: "2026-12-05T00:00:00.000Z", covered: true };
+    const four = ["words", "talk", "hear", "read"];
+    const met = { "a1/hello": { box: 1, due: "2027-01-01" } };
+    const at = (s: Partial<ProgressState>, level: string | null = "a1") => neverAsked({ ...emptyState(), srs: met, ...s }, { a1: spelledIn(parts) }, level);
+
+    it("wait after the learner's own, once nothing leads back into the lesson: its own first, then those of its texts", () => {
+      const s = { practiced: { "a1/l1": practised }, parts: { "a1/l1": four }, custom: [own("Gadget")] };
+      expect(at(s)).toEqual({ taught: [], added: ["tu-cua-toi/gadget", "a1/name", "a1/rice"] });
+      // put aside, or left
+      expect(at({ ...s, parts: { "a1/l1": ["words", "talk", "skip"] }, custom: [] }).added).toEqual(["a1/name", "a1/rice"]);
+      // a lesson of the days before there were parts
+      expect(at({ practiced: { "a1/l1": practised }, before: ["a1/l1"] }).added).toEqual(["a1/name", "a1/rice"]);
+    });
+
+    it("do not while a part that teaches them is still to come, nor before the lesson is behind the learner", () => {
+      expect(at({ practiced: { "a1/l1": practised }, parts: { "a1/l1": four.slice(0, 3) } }).added).toEqual([]);
+      expect(at({ practiced: { "a1/l1": { ...practised, covered: false } }, parts: { "a1/l1": four } }).added).toEqual([]);
+    });
+
+    it("are those of a lesson done in full too, whose own words are asked as those of any full lesson", () => {
+      expect(at({ lessons: { "a1/l1": done("2026-12-01") } })).toEqual({ taught: ["a1/name"], added: ["a1/rice"] });
+    });
+
+    it("do not run after who is on another level", () => {
+      const s = { practiced: { "a1/l1": practised }, before: ["a1/l1"] };
+      expect(at(s, "a2").added).toEqual([]);
+      expect(at(s, null).added).toEqual([]);
+    });
+
+    it("keep their card alive though their topic was never added", () => {
+      const s = { ...emptyState(), srs: { "a1/rice": { box: 1, due: "2026-12-01" } } };
+      expect(wordBook(partsOf(s, { a1: parts })).get("a1/rice")?.vi).toBe("cơm");
+      expect(wordBook(partsOf(s, { a1: A1 })).get("a1/rice")).toBeUndefined();
+    });
+  });
+
   it("the learner's own words keep their example", () => {
     expect(ownWords([{ word: "Gadget", meaning: "đồ", example: "A new gadget.", ipa: "/ˈɡædʒ.ɪt/", addedAt: "" }])).toEqual([{ w: "Gadget", ipa: "/ˈɡædʒ.ɪt/", vi: "đồ", ex: "A new gadget." }]);
   });
@@ -88,13 +127,14 @@ describe("the data the review loads", async () => {
     for (const c of courses) expect(JSON.stringify(courseWords(c)).length, c.slug).toBeLessThan(45_000);
   });
 
-  it("has every exercise of the lessons once, with its lesson's title and what it means, and none of a final test", () => {
+  it("has every exercise of the lessons once, what is said to the learner in its short sessions too, with its lesson's title and what it means, and none of a final test", () => {
     for (const c of courses) {
       const ex = courseExercises(c);
       const ids = Object.values(ex).flatMap((l) => l.items.map((x) => x.id));
       expect(new Set(ids).size, c.slug).toBe(ids.length);
       const own = lessonsOf(c).filter((l) => !l.review && !l.final).flatMap((l) => l.steps.flatMap((s) => (s.type === "exercise" ? s.items.map((x) => x.id) : [])));
-      expect(new Set(ids), c.slug).toEqual(new Set(own));
+      const said = Object.values(LESSON_PARTS[c.slug] ?? {}).flatMap((p) => [...p.talk.replies, p.hear.message].map((x) => x.id));
+      expect(new Set(ids), c.slug).toEqual(new Set([...own, ...said]));
       expect(Object.values(ex).every((l) => l.title.length > 0)).toBe(true);
     }
     const a1 = courseExercises(courses.find((c) => c.slug === "tieng-anh-a1")!);

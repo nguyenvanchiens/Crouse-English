@@ -2,7 +2,7 @@
 export default async function practice({ page, as, screen, expect, saved, question, play, ending, flat, facts }) {
   await screen(360);
   await as("words due", "/");
-  await page.getByRole("link", { name: "Ôn ngay · 3 phút" }).click();
+  await page.getByRole("link", { name: "Ôn ngay · 5 phút" }).click();
   await page.waitForURL("**/luyen/on-tap");
   let deaf = false;
   const kinds = await play(
@@ -28,14 +28,17 @@ export default async function practice({ page, as, screen, expect, saved, questi
 
   await as("a lesson begun", "/");
   const before = Object.keys((await saved()).practiced);
-  await page.getByRole("link", { name: "Luyện nhanh · 3 phút" }).first().click();
+  await page.getByRole("link", { name: /^Học phần \d · 5 phút$/ }).first().click();
   await page.waitForURL("**/luyen/tieng-anh-a1/**");
   facts.lesson = (await play((_, n) => n % 8 !== 5)).join(" ");
   ends = await ending();
   const { practiced } = await saved();
-  const lesson = page.url().split("/luyen/")[1];
+  const lesson = page.url().split("/luyen/")[1].split("?")[0];
   expect(before.includes(lesson) && practiced[lesson].n === 2, `the wrong lesson was practised: ${lesson}`);
-  expect(practiced[lesson].covered === ends.some((t) => t.includes("Đã qua bài này!")), `behind the learner: ${practiced[lesson].covered}, but the screen says ${flat(ends[0]).slice(0, 200)}`);
+  // what the site of before lessons had parts left keeps its words, and the second part is done
+  const marks = (await saved("ce:parts:v1")).marks[lesson];
+  expect(marks.includes("words") && marks.includes("talk"), `left by the second part: ${marks}`);
+  expect(ends.some((t) => t.includes("phần 2/5")), `the end does not name the part: ${flat(ends[0]).slice(0, 200)}`);
   expect((await saved("ce:review:v1")) !== null, "no second copy of what an older version of the site would drop");
   facts.afterLesson = ends[0].slice(0, 300);
 }

@@ -5,7 +5,8 @@ import { AddWordButton } from "@/components/add-word-button";
 import { BookOpen, Check, Square, Volume2 } from "lucide-react";
 import type { ReadingStep } from "@/content/types";
 import { speak, stopSpeaking, useSpeechSupport } from "@/lib/speech";
-import { StepExercise, type ExerciseProgress, type ExerciseResult } from "./step-exercise";
+import type { ExerciseProgress } from "@/lib/lesson-draft";
+import { StepExercise, type ExerciseResult } from "./step-exercise";
 
 export function StepReading({
   step,

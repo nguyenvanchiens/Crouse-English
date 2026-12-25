@@ -15,10 +15,13 @@ export function MultipleChoice({
   item,
   locked,
   onAnswer,
+  quiet = false,
 }: {
   item: MultipleChoiceExercise;
   locked: boolean;
   onAnswer: (correct: boolean) => void;
+  /** a picked option is not read aloud */
+  quiet?: boolean;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   // "I ___ from Vietnam.": the picked option fills the gap and the whole sentence is read; once checked, the answer
@@ -43,6 +46,7 @@ export function MultipleChoice({
         onChange={setChoice}
         disabled={locked}
         states={choiceStates(item.options, item.answer, choice, locked)}
+        speakOptions={!quiet}
         speakText={gapped ? (o) => fillGap(item.prompt, o) : undefined}
       />
       {!locked && (

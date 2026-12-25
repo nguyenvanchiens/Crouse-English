@@ -4,6 +4,7 @@ import { CourseCard, CourseSoonRow } from "@/components/course/course-card";
 import { LEVEL_TONE } from "@/components/course/goal-meta";
 import type { Level } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
+import { SHORT } from "@/lib/part-text";
 import { reviewFiles } from "@/lib/review-source";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
 import { firstPractice, levelStarts, LevelStart } from "@/components/learner/level-start";
@@ -23,7 +24,7 @@ const LEVELS: { code: Level; name: string; can: string }[] = [
 const STEPS = [
   {
     icon: Zap,
-    title: "Luyện nhanh 3 phút",
+    title: `Luyện nhanh ${SHORT}`,
     body: "Mỗi ngày một lượt ngắn như chơi game: học từ mới có phát âm, chọn nghĩa, nghe, ghép câu, đọc to. Chấm ngay từng câu, câu sai được hỏi lại ở cuối lượt.",
   },
   {
@@ -95,7 +96,7 @@ export default async function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <Link href={tryNow} className="btn btn-primary min-h-14 text-lg">
                 <Zap className="size-5 fill-sun" aria-hidden />
-                Học thử ngay · 3 phút
+                Học thử ngay · {SHORT}
               </Link>
               <Link href="/kiem-tra-trinh-do" className="btn btn-ghost min-h-14 text-lg">
                 Kiểm tra trình độ
@@ -166,7 +167,7 @@ export default async function Home() {
             Bắt đầu đúng cấp của bạn
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            Bắt đầu bằng Bước 0 để phát âm chuẩn với bảng IPA, rồi đi lần lượt từ A1 đến C1. Mỗi cấp 16 đến 20 bài, 4 bài ôn tập, kho từ vựng theo chủ đề
+            Bắt đầu bằng Bước 0 để phát âm chuẩn với bảng IPA, rồi đi lần lượt từ A1 đến C1. Mỗi cấp 17 đến 22 bài, 4 bài ôn tập, kho từ vựng theo chủ đề
             và một bài kiểm tra cuối khóa với đề riêng để nhận chứng chỉ.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,8 +1,9 @@
 import { FINAL_PASS } from "@/content/review";
-import type { Course, Lesson, Level, Module } from "@/content/types";
-import { suggestCourseSlug } from "./course-utils";
+import type { Course, Lesson, LessonPart, Level, Module } from "@/content/types";
+import { addedAfter, askedLessons, suggestCourseSlug } from "./course-utils";
 import { dueMistakes, dueWords, needsReview, reviewPlan, waitingFor, type ReviewPlan } from "./due";
-import { COVER_BEST, customWordKey, lessonKey, topicKey, vocabKey, type PracticeRecord, type ProgressState } from "./progress-core";
+import { owedPart, partToDo } from "./parts";
+import { cardOf, COVER_BEST, customWordKey, lessonKey, topicKey, vocabKey, type PracticeRecord, type ProgressState } from "./progress-core";
 import { neverAsked, type CourseSpelling } from "./word-book";
 
 /*
@@ -37,7 +38,7 @@ export const isCovered = (state: ProgressState, course: Course, lesson: Lesson):
 /** How many of a lesson's words have been met, of how many (a chapter review has none of its own). */
 export function wordsMet(state: ProgressState, course: Course, lesson: Lesson): { met: number; total: number } {
   const words = [...new Set(lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => vocabKey(course.slug, w.word)) : [])))];
-  return { met: words.filter((k) => state.srs[k] !== undefined).length, total: words.length };
+  return { met: words.filter((k) => cardOf(state.srs, k) !== undefined).length, total: words.length };
 }
 
 /**
@@ -57,6 +58,32 @@ export function canPractice(course: Course, lesson: Lesson): boolean {
   return lesson.review === true || lesson.steps.some((s) => (s.type === "vocab" && s.words.length > 0) || (s.type === "exercise" && s.items.length > 0));
 }
 
+/** Where the main button leads in a course: a lesson, and the part of it when it is learned part by part. */
+interface NextLesson {
+  lesson: Lesson;
+  part?: LessonPart;
+  /** a part of a lesson gone through already, offered once more before its chapter is gone over */
+  owed?: true;
+}
+
+/**
+ * The first lesson not behind the learner, or with a part still to do; before a chapter's review, what is owed in the
+ * chapter. With the course's test passed no part is asked for any more.
+ */
+function nextIn(course: Course, state: ProgressState, passed: boolean): NextLesson | null {
+  for (const m of course.modules) {
+    const lessons = m.lessons.filter((l) => !l.final && !addedAfter(course, l, state.before));
+    for (const lesson of lessons) {
+      const part = passed ? null : partToDo(state, course, lesson);
+      if (part) return { lesson, part };
+      if (isCovered(state, course, lesson)) continue;
+      const owed = lesson.review && !passed ? owedPart(state, course, lessons) : null;
+      return owed ? { ...owed, owed: true } : { lesson };
+    }
+  }
+  return null;
+}
+
 export interface CourseStanding {
   /** lessons behind the learner, of all but the test */
   covered: number;
@@ -64,7 +91,7 @@ export interface CourseStanding {
   percent: number;
   /** lessons finished in full: what the certificate counts */
   full: number;
-  /** the first lesson not behind the learner */
+  /** the lesson the main button leads to: the first not behind the learner, or with a part still to do */
   next: Lesson | null;
   test: Lesson | null;
   /** the best score on the test; null when it was never taken */
@@ -74,19 +101,20 @@ export interface CourseStanding {
 
 /** How far the learner is in a course: the one count every page shows. */
 export function courseStanding(course: Course, state: ProgressState): CourseStanding {
-  const lessons = lessonsOf(course).filter((l) => !l.final);
+  const lessons = askedLessons(course, state.before).filter((l) => !l.final);
   const test = lessonsOf(course).find((l) => l.final) ?? null;
   const covered = lessons.filter((l) => isCovered(state, course, l)).length;
   const best = bestScore(state, course, test);
+  const passed = (best ?? 0) >= FINAL_PASS;
   return {
     covered,
     total: lessons.length,
     percent: lessons.length === 0 ? 0 : Math.floor((100 * covered) / lessons.length),
     full: lessons.filter((l) => isDone(state, course, l)).length,
-    next: lessons.find((l) => !isCovered(state, course, l)) ?? null,
+    next: nextIn(course, state, passed)?.lesson ?? null,
     test,
     best,
-    passed: (best ?? 0) >= FINAL_PASS,
+    passed,
   };
 }
 
@@ -195,8 +223,8 @@ export const currentLevel = (courses: Course[], state: ProgressState): Course | 
 
 /** What to study next, reviews aside. */
 export type StudyStep =
-  /** the first lesson not behind the learner; `levelUp`: a pass has opened this level and nothing is done there yet */
-  | { kind: "lesson"; course: Course; lesson: Lesson; levelUp: boolean }
+  /** the lesson the main button leads to, and the part of it; `levelUp`: a pass has opened this level and nothing is done there yet */
+  | ({ kind: "lesson"; course: Course; levelUp: boolean } & NextLesson)
   /** a weak chapter to go over after a test failed with `score`, `left` of them before it is offered again */
   | { kind: "chapter"; course: Course; lesson: Lesson; left: number; score: number }
   /** `opens`: the level it leads to, if any */
@@ -229,8 +257,9 @@ export function studyStep(courses: Course[], state: ProgressState): StudyStep | 
   let course = currentCourse(courses, state);
   if (course?.goal === "phat-am" && !courseStanding(course, state).next) course = currentLevel(courses, state) ?? course;
   if (!course) return null;
-  const { next, test, passed, best } = courseStanding(course, state);
-  if (next) return { kind: "lesson", course, lesson: next, levelUp: !passed && follow(courses, state).opened && !hasBegun(course, state) };
+  const { test, passed, best } = courseStanding(course, state);
+  const next = nextIn(course, state, passed);
+  if (next) return { kind: "lesson", course, ...next, levelUp: !passed && follow(courses, state).opened && !hasBegun(course, state) };
   if (!test || passed) return { kind: "done", course };
   const weak = weakChapters(course, state);
   if (weak.length > 0) return { kind: "chapter", course, lesson: weak[0], left: weak.length, score: state.tests[course.slug].score };
@@ -247,7 +276,7 @@ export function pastTest(courses: Course[], state: ProgressState, study: StudySt
   let next = nextCourse(courses, study.course);
   while (next && courseStanding(next, state).passed) next = nextCourse(courses, next);
   const course = next;
-  const lesson = course && lessonsOf(course).find((l) => !l.final && !l.review && !isCovered(state, course, l));
+  const lesson = course && askedLessons(course, state.before).find((l) => !l.final && !l.review && !isCovered(state, course, l));
   return course && lesson ? { course, lesson } : null;
 }
 
@@ -257,9 +286,12 @@ export function pastTest(courses: Course[], state: ProgressState, study: StudySt
  * lesson not yet done in full.
  */
 export function stepAfter(course: Course, lesson: Lesson, state: ProgressState): StudyStep | null {
-  const all = lessonsOf(course);
+  const all = lessonsOf(course).filter((l) => l.slug === lesson.slug || !addedAfter(course, l, state.before));
   const at = all.findIndex((l) => l.slug === lesson.slug);
-  const go = (next: Lesson): StudyStep => ({ kind: "lesson", course, lesson: next, levelUp: false });
+  const go = (next: Lesson): StudyStep => {
+    const part = partToDo(state, course, next);
+    return { kind: "lesson", course, lesson: next, ...(part ? { part } : {}), levelUp: false };
+  };
   const after = all[at + 1];
   if (after && !after.final && !isCovered(state, course, after)) return go(after);
   const step = studyStep([course], state);
@@ -269,13 +301,16 @@ export function stepAfter(course: Course, lesson: Lesson, state: ProgressState):
 }
 
 /**
- * Whether a card's key leads to a word in the learner's review: a lesson's, a word-bank topic's while it is added,
- * or their own. Takes the courses with their words' spelling (summarizeCourse).
+ * Whether a card's key leads to a word in the learner's review: one that a lesson teaches, a word-bank topic's while it
+ * is added, or their own. Takes the courses with their words' spelling (summarizeCourse).
  */
 export function knownWords(courses: Course[], state: ProgressState): (key: string) => boolean {
   const keys = new Set(state.custom.map((c) => customWordKey(c.word)));
   for (const c of courses) {
-    for (const l of lessonsOf(c)) for (const s of l.steps) if (s.type === "vocab") for (const w of s.words) keys.add(vocabKey(c.slug, w.word));
+    for (const l of lessonsOf(c)) {
+      for (const s of l.steps) if (s.type === "vocab") for (const w of s.words) keys.add(vocabKey(c.slug, w.word));
+      for (const w of l.extras ?? []) keys.add(vocabKey(c.slug, w));
+    }
     for (const t of c.wordBank ?? []) if (state.topics.includes(topicKey(c.slug, t.id))) for (const w of t.words) keys.add(vocabKey(c.slug, w.word));
   }
   return (key) => keys.has(key);
@@ -285,6 +320,7 @@ export function knownWords(courses: Course[], state: ProgressState): (key: strin
 const spellings = (c: Course): CourseSpelling => ({
   lessons: Object.fromEntries(lessonsOf(c).map((l) => [l.slug, l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word) : []))])),
   topics: Object.fromEntries((c.wordBank ?? []).map((t) => [t.id, t.words.map((w) => w.word)])),
+  extras: Object.fromEntries(lessonsOf(c).flatMap((l) => (l.extras ? [[l.slug, l.extras]] : []))),
 });
 
 /** Where the course's topics are added to the review; the pronunciation course has none of its own. */
@@ -302,7 +338,7 @@ export interface NextStep {
 export function nextStep(courses: Course[], state: ProgressState, today: string): NextStep | null {
   const study = studyStep(courses, state);
   if (!study) return null;
-  const { taught, added } = neverAsked(state, Object.fromEntries(courses.map((c) => [c.slug, spellings(c)])));
+  const { taught, added } = neverAsked(state, Object.fromEntries(courses.map((c) => [c.slug, spellings(c)])), currentLevel(courses, state)?.slug);
   const load = {
     words: dueWords(state.srs, today, knownWords(courses, state)).length,
     mistakes: dueMistakes(state.mistakes, today).length,
@@ -353,6 +389,8 @@ export interface PathNode {
   best: number | null;
   /** what to study next */
   current: boolean;
+  /** added to the course once the learner was past its place: there for who wants it, counted nowhere */
+  extra: boolean;
 }
 
 export interface PathChapter {
@@ -373,19 +411,20 @@ export function coursePath(course: Course, state: ProgressState, current: Lesson
       covered: isCovered(state, course, l),
       best: l.final ? bestScore(state, course, l) : null,
       current: current?.slug === l.slug,
+      extra: addedAfter(course, l, state.before),
     }));
-    return { module: m, nodes, covered: nodes.filter((n) => n.covered).length };
+    return { module: m, nodes, covered: nodes.filter((n) => n.covered && !n.extra).length };
   });
 }
 
-/** The quick practice of a lesson, its full lesson, and the review of everything learned. */
-export const practiceHref = (course: string, lesson: string) => `/luyen/${course}/${lesson}`;
+/** The quick practice of a lesson (one of its parts), its full lesson, and the review of everything learned. */
+export const practiceHref = (course: string, lesson: string, part?: LessonPart) => `/luyen/${course}/${lesson}${part ? `?phan=${part}` : ""}`;
 export const lessonHref = (course: string, lesson: string) => `/hoc/${course}/${lesson}`;
 export const REVIEW_HREF = "/luyen/on-tap";
 
 /** Where a study step's main button goes: the quick practice, or the test itself. */
 export const stepHref = (s: StudyStep): string =>
-  s.kind === "done" ? REVIEW_HREF : s.kind === "test" ? lessonHref(s.course.slug, s.lesson.slug) : practiceHref(s.course.slug, s.lesson.slug);
+  s.kind === "done" ? REVIEW_HREF : s.kind === "test" ? lessonHref(s.course.slug, s.lesson.slug) : practiceHref(s.course.slug, s.lesson.slug, s.kind === "lesson" ? s.part : undefined);
 
 /**
  * Where "Luyện nhanh" and the calendar's reminder lead: what comes first, but a review instead of a whole test

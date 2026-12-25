@@ -300,6 +300,24 @@ describe("a lesson's session and the words never asked", () => {
     expect(d.waiting({ ...s, srs: { ...s.srs, ...due([words1[2]]) } }).taught.map((x) => x.key)).toEqual(words1.slice(3));
   });
 
+  it("and those a practised lesson has left, on the level the learner is on", async () => {
+    const [last, ...before] = [...words1].reverse();
+    const key = lessonKey(A1.slug, lesson1.slug);
+    const state: ProgressState = {
+      ...emptyState(),
+      practiced: { [key]: { n: 4, best: 80, at: "2026-12-20T00:00:00.000Z", covered: true } },
+      before: [key],
+      srs: Object.fromEntries(before.map((k) => [k, { box: 3, due: "2027-02-01" }])),
+    };
+    const here = buildPack(A1, A1.modules[0].lessons[1].slug, courses)!;
+    const waiting = async (level: string | null) => (await sessionData(fresh(), state, TODAY, here, level)).waiting(state).added.map((x) => x.key);
+    // the last of its words, never met; then those of its texts, if it has any
+    expect((await waiting(A1.slug))[0]).toBe(last);
+    expect(await waiting(A2.slug)).toEqual([]);
+    // the one place that names the level is the page
+    expect(await waiting(null)).toEqual([]);
+  });
+
   it("goes on without them when their file does not load", async () => {
     down = () => true;
     const s: ProgressState = { ...emptyState(), lessons: done };

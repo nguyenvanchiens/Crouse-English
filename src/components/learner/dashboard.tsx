@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { Flame, Gamepad2, Layers, Star } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Gamepad2, Layers, Star } from "lucide-react";
 import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
 import { asksAnything } from "@/lib/due";
+import { calledBy, hasPartsNews, PARTS_NEWS, streakNote } from "@/lib/home-text";
 import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
+import { SHORT } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { balance } from "@/lib/points";
-import { displayStreak, studySeconds, todayKey, type ProgressState } from "@/lib/progress-core";
+import { studySeconds, todayKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
 import { warmReview } from "@/lib/review-data";
 import type { ReviewIndex } from "@/lib/review-source";
+import { addSeen, getSeen } from "@/lib/seen";
 import { reviewText } from "@/lib/step-text";
 import { LearnPathView } from "./learn-path-view";
 import { LevelStrip } from "./level-strip";
@@ -29,34 +32,50 @@ export const isReturning = (s: ProgressState) =>
   s.placement !== null ||
   s.points.earned > 0;
 
-/** The streak line at the top: kept today, at risk, or lost. */
-function streakNote(state: ProgressState, today: string): { tone: string; text: string } {
-  const streak = displayStreak(state.streak, today, state.rewards.freezes);
-  const studiedToday = state.streak.lastDay === today;
-  if (studiedToday) return { tone: "bg-leaf-soft", text: `Đã giữ chuỗi ${streak} ngày. Mai học tiếp để lên ${streak + 1}!` };
-  if (streak > 0) return { tone: "bg-tangerine-soft", text: `Hôm nay bạn chưa học. Một lượt luyện 3 phút là giữ được chuỗi ${streak} ngày.` };
-  if (state.bestStreak > 1) return { tone: "bg-sun-soft", text: `Chuỗi cũ của bạn là ${state.bestStreak} ngày. Bắt đầu chuỗi mới hôm nay nhé.` };
-  return { tone: "bg-sun-soft", text: "Mỗi ngày một lượt luyện 3 phút, chuỗi ngày học sẽ dài dần." };
+/** The top of the page in two lines: who it greets, with their points where the site's header has no room for them, and their days in a row. */
+function Greeting({ state, today }: { state: ProgressState; today: string }) {
+  const { kept, text } = streakNote(state, today);
+  const points = balance(state.points);
+  return (
+    <div>
+      <div className="flex min-h-11 items-center justify-between gap-3">
+        {/* the hand waves where there is room for it: it wraps out of sight of the one line */}
+        <h1 id="dash-title" className="flex h-[1.5em] min-w-0 flex-wrap items-center gap-x-2 overflow-hidden font-display text-[1.375rem] font-extrabold leading-[1.5] min-[22rem]:text-2xl sm:text-4xl short:text-2xl">
+          <span className="max-w-full truncate">Chào {calledBy(state.learnerName)}!</span>
+          <span aria-hidden>👋</span>
+        </h1>
+        {points > 0 && (
+          <Link href="/doi-qua" className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-card px-3 font-display text-lg font-extrabold tabular-nums hover:bg-sun-soft sm:hidden">
+            <Star className="size-5 fill-sun text-ink" aria-hidden />
+            {points.toLocaleString("vi-VN")}
+            <span className="sr-only"> điểm học, mở trang đổi quà</span>
+          </Link>
+        )}
+      </div>
+      <p role="status" className="flex items-start gap-1.5 text-balance text-[0.9375rem] font-medium text-ink-soft sm:text-base">
+        {kept && <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden />}
+        {text}
+      </p>
+    </div>
+  );
 }
 
-function StatPills({ state, today }: { state: ProgressState; today: string }) {
-  const streak = displayStreak(state.streak, today, state.rewards.freezes);
-  const lit = state.streak.lastDay === today;
+const NEWS = "news";
+const OF_PARTS = "lesson-parts";
+/** What lessons have more of than when the learner last knew them, until they have read it. */
+function News({ course, state }: { course: Course; state: ProgressState }) {
+  const [read, setRead] = useState(() => getSeen(NEWS).includes(OF_PARTS));
+  if (read || !hasPartsNews(state, course)) return null;
+  const close = () => {
+    addSeen(NEWS, [OF_PARTS]);
+    setRead(true);
+  };
   return (
-    <div className="flex items-center gap-2">
-      <p
-        className={`flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink px-3 font-display text-xl font-extrabold tabular-nums ${lit ? "bg-tangerine-soft" : "bg-card"}`}
-        title={lit ? "Hôm nay đã học" : "Hôm nay chưa học"}
-      >
-        <Flame className={`size-6 ${lit ? "fill-tangerine text-tangerine-deep" : "text-ink-soft"}`} aria-hidden />
-        {streak}
-        <span className="sr-only"> ngày học liên tiếp{lit ? ", hôm nay đã học" : ", hôm nay chưa học"}</span>
-      </p>
-      <Link href="/doi-qua" className="flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-card px-3 font-display text-xl font-extrabold tabular-nums hover:bg-sun-soft">
-        <Star className="size-6 fill-sun text-ink" aria-hidden />
-        {balance(state.points)}
-        <span className="sr-only"> điểm học, mở trang đổi quà</span>
-      </Link>
+    <div className="clay-soft flex flex-wrap items-center justify-end gap-x-4 gap-y-2 p-4">
+      <p className="min-w-56 flex-1">{PARTS_NEWS}</p>
+      <button type="button" onClick={close} className="btn btn-ghost min-h-11 px-5 py-2 text-base">
+        Đã hiểu
+      </button>
     </div>
   );
 }
@@ -91,7 +110,7 @@ function ShortTiles({ next }: { next: NextStep }) {
           <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
           <span>
             <span className="block font-display text-xl font-extrabold">{due ? title : "Thêm chủ đề từ vựng"}</span>
-            <span className="block text-ink-soft">{due ? (note ?? "Một lượt 3 phút, gồm cả từ của các bài cũ") : "Hôm nay chưa có từ nào đến lượt ôn"}</span>
+            <span className="block text-ink-soft">{due ? (note ?? `Một lượt ${SHORT}, gồm cả từ của các bài cũ`) : "Hôm nay chưa có từ nào đến lượt ôn"}</span>
           </span>
         </Link>
       )}
@@ -109,8 +128,8 @@ function ShortTiles({ next }: { next: NextStep }) {
 /**
  * The home page of a learner who has started, built like a learning app: the one thing to do now up front (old words
  * first when enough wait, else today's lesson), the day's quests, the levels and the course as a winding path, and
- * around them the streak, points, goal, the review and a daily reminder. Phones get one column in that order; wide
- * screens put the path in the middle and the rest beside it.
+ * around them the goal, the review and a daily reminder. Phones get one column in that order, with the button of the one
+ * thing to do on their first screen; wide screens put the path in the middle and the rest beside it.
  */
 export function Dashboard({ courses, files, state }: { courses: Course[]; files: ReviewIndex; state: ProgressState }) {
   const today = todayKey();
@@ -120,30 +139,22 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
   // a quest done but not paid (met another way than a session, a review or study time) pays when it shows
   useEffect(() => progress.payQuests(), []);
   const next = nextStep(courses, state, today);
-  const note = streakNote(state, today);
   if (!next) return null;
   const { course } = next.study;
   const tiles = <ShortTiles next={next} />;
 
   return (
-    <section aria-labelledby="dash-title" className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:pt-10">
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
+    <section aria-labelledby="dash-title" className="mx-auto max-w-6xl px-4 pb-16 pt-3 sm:px-6 sm:pt-6 lg:pt-8 short:pt-2">
+      <Greeting state={state} today={today} />
+      <div className="mt-3 grid items-start gap-6 sm:mt-5 short:mt-3 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="min-w-0 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 id="dash-title" className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-              Chào {state.learnerName ?? "bạn"}! 👋
-            </h1>
-            <div className="lg:hidden">
-              <StatPills state={state} today={today} />
-            </div>
-          </div>
-          <p role="status" className={`-mt-2 rounded-2xl border-2 border-ink px-4 py-3 font-semibold ${note.tone}`}>{note.text}</p>
           <TodayCard courses={courses} next={next} state={state} />
+          <News course={course} state={state} />
           <div className="space-y-6 lg:hidden">
             <QuestCard state={state} today={today} />
             {tiles}
           </div>
-          <LearnPathView key={course.slug} course={course} state={state} current={next.study.kind === "done" ? null : next.study.lesson}>
+          <LearnPathView key={course.slug} course={course} state={state} step={next.study}>
             <LevelStrip courses={courses} state={state} />
           </LearnPathView>
           <div className="grid gap-6 xl:grid-cols-2">
@@ -153,7 +164,6 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
         </div>
         <aside className="space-y-6" aria-label="Tiến độ của bạn">
           <div className="hidden space-y-6 lg:block">
-            <StatPills state={state} today={today} />
             <QuestCard state={state} today={today} />
             {tiles}
           </div>

@@ -99,10 +99,10 @@ export default lesson({
   dialogueQuestions: [
     listenQ("a1-n08-d1", "Nam ăn sáng ở đâu?", "At a small café. I eat pho there every day.", ["Ở nhà", "Ở một quán cà phê nhỏ", "Ở công ty"], 1, "At a small café: ở một quán cà phê nhỏ, ngày nào anh cũng ăn phở ở đó."),
     listenQ("a1-n08-d2", "Nam đi tập gym bao lâu một lần?", "Twice a week, on Tuesdays and Fridays.", ["Hai lần một tuần", "Ba lần một tuần", "Mỗi ngày"], 0, "Twice a week là hai lần một tuần. Ba lần một tuần là David."),
-    mc("a1-n08-d3", "Vợ David làm gì sau khi tan làm lúc bốn giờ?", ["Đi tập gym", "Đi chợ", "Dạy tiếng Anh ở nhà"], 1, "At four o'clock. Then she goes to the market."),
+    mc("a1-n08-d3", "Vợ David làm gì sau khi tan làm lúc bốn giờ?", ["Đi tập gym", "Đi chợ", "Dạy tiếng Anh ở nhà"], 1, "David nói At four o'clock. Then she goes to the market: bốn giờ cô ấy tan làm, sau đó cô ấy đi chợ."),
   ],
   reading: reading({
-    title: "Email của gia đình nhận người ở trọ",
+    title: "Email của chị Hoa",
     text: `Hi Emma,
 
 Welcome to our family! Here is some information about our days.
@@ -119,7 +119,7 @@ Hoa`,
       ["information", "thông tin"],
       ["at home", "ở nhà"],
       ["countryside", "vùng quê"],
-      ["soon", "sớm"],
+      ["soon", "sớm, không lâu nữa"],
       ["Best wishes", "Thân chúc (câu kết thư)"],
     ],
     questions: [

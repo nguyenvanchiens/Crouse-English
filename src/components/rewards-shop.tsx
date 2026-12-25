@@ -30,7 +30,7 @@ const EARN_RULES: [string, string][] = [
   ["Điểm của bài đạt 80% / 100%", `+${POINTS.score80} / thêm +${POINTS.score100}`],
   ["Vượt qua bài kiểm tra cuối khóa", `+${POINTS.finalPass}`],
   ["Ngày học đầu tiên trong ngày", `+${POINTS.firstOfDay}`],
-  ["Mỗi lượt luyện 3 phút, đúng hết được thêm", `+${SESSION_XP.done} / thêm +${SESSION_XP.perfect} (tối đa ${POINTS.sessionDailyCap} mỗi ngày)`],
+  ["Mỗi lượt luyện hoặc ôn, đúng hết được thêm", `+${SESSION_XP.done} / thêm +${SESSION_XP.perfect} (tối đa ${POINTS.sessionDailyCap} mỗi ngày)`],
   ["Mỗi từ nhớ được khi ôn bằng thẻ từ", `+${POINTS.vocab} (tối đa ${POINTS.vocabDailyCap} mỗi ngày)`],
   ["Chuỗi 7 / 30 / 100 ngày học liên tiếp", `+${POINTS.streak[7]} / +${POINTS.streak[30]} / +${POINTS.streak[100]}`],
   ["Làm bài kiểm tra trình độ (lần đầu)", `+${POINTS.placement}`],

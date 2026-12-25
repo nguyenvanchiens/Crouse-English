@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { PracticeStart } from "@/components/practice/practice-start";
 import { getCourseSummaries } from "@/lib/content";
+import { SHORT } from "@/lib/part-text";
 
 export const metadata: Metadata = {
-  title: "Luyện nhanh 3 phút | Crouse English",
-  description: "Ba phút mỗi ngày: từ mới, nghe, ghép câu và nói, theo đúng bài bạn đang học.",
+  title: `Luyện nhanh ${SHORT} | Crouse English`,
+  description: `${SHORT} mỗi ngày: từ mới, nghe, ghép câu và nói, theo đúng bài bạn đang học.`,
   robots: { index: false },
 };
 

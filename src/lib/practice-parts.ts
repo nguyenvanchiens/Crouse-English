@@ -1,0 +1,123 @@
+import type { Exercise, LessonPart } from "@/content/types";
+import { apartFrom, TAUGHT_AT_ONCE } from "./due";
+import { freshWords } from "./new-words";
+import type { Item, PackParts, PracticePack, Said, Scene, SceneAsk } from "./practice";
+import { canAsk, first, kit, ownBook, type Ask, type SessionContext } from "./practice-build";
+import { END_SECONDS, secondsOf, SESSION_SECONDS } from "./practice-time";
+import { exerciseKey, vocabKey } from "./progress-core";
+import { freshFirst } from "./test-draw";
+
+/*
+ * Puts together the short sessions of a lesson learned part by part, but the first (its words, see practice-build):
+ *   talk  its conversation, heard piece by piece, then whole with its lines; something to answer, a sentence to say
+ *   hear  real people, the same way; a short message
+ *   read  its reading text, questions about it, exercises
+ *   own   two things to ask, some sentences about oneself to write, look at again and say
+ * Each opens with a board of old words, teaches three new ones just before the text they stand in, and matches them
+ * again at the end. What is only good to have comes in while there is time for it.
+ */
+
+/** Some screens in their place in the session. `want`: only if there is time, the lowest first. */
+interface Slot {
+  items: Item[];
+  want?: number;
+}
+
+function inTime(slots: readonly Slot[]): Item[] {
+  const seconds = (x: Slot) => x.items.reduce((n, i) => n + secondsOf(i), 0);
+  let left = SESSION_SECONDS - END_SECONDS - slots.reduce((n, x) => n + (x.want === undefined ? seconds(x) : 0), 0);
+  const extra = slots.filter((x) => x.want !== undefined).sort((a, b) => a.want! - b.want!);
+  const taken = new Set<Slot>();
+  for (const x of extra) {
+    if (seconds(x) > left) continue;
+    taken.add(x);
+    left -= seconds(x);
+  }
+  return slots.flatMap((x) => (x.want === undefined || taken.has(x) ? x.items : []));
+}
+
+/** From this many old words waiting, a third board of them comes however long the session is. */
+const THIRD_BOARD_AT = 12;
+/** Questions about the reading text in one session. */
+const READING_QUESTIONS = 3;
+
+export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">, ctx: SessionContext): Item[] {
+  const parts = pack.parts;
+  if (!parts) return [];
+  const { rng, srs, seen, tts } = ctx;
+  const k = kit(ctx, ctx.book ?? ownBook(pack));
+  const { taught = [], added = [] } = ctx;
+
+  // the words: those taught now, those due, and those of full lessons never asked
+  const now = freshWords(pack, part, { srs, due: k.due, taught, added });
+  const fresh = [...now.own, ...now.extra, ...now.added].map((x) => first(x, false));
+  const queue: Ask[] = [...apartFrom(k.due, fresh), ...apartFrom(taught, fresh).slice(0, TAUGHT_AT_ONCE).map((x) => first(x, true))];
+  const waiting = queue.length;
+  // with little due, the lesson's own once more, those known least first
+  const known = pack.words
+    .map((word): Ask => ({ key: vocabKey(pack.course, word.w), word, box: srs[vocabKey(pack.course, word.w)]?.box ?? 0, old: false }))
+    .filter((x) => srs[x.key] !== undefined && !queue.some((q) => q.key === x.key))
+    .sort((a, b) => a.box - b.box);
+  /** A board; the words of one too small to match are each asked alone. */
+  const boardOf = (on: Ask[]): Item[] => (on.length >= 3 ? [k.board(on)] : on.filter((x) => !fresh.includes(x)).map(k.quizByBox));
+  const opening = k.fillBoard([], queue, known);
+  const closing = k.fillBoard(fresh, queue, known.filter((x) => !opening.includes(x)));
+  const between = k.fillBoard([], queue);
+  // those due longest that no board could take, a word like another on it, are asked alone
+  const alone = queue.filter((x) => queue.length <= 2 || (srs[x.key] && k.due.slice(0, 4).some((d) => d.key === x.key)));
+
+  const cards = fresh.flatMap((x, i): Item[] => [k.teach(x), k.quiz((["meaning", "recall", "listen"] as const)[tts ? i % 3 : i % 2], x)]);
+  const opens: Slot = { items: boardOf(opening) };
+  const closes: Slot = { items: [...boardOf(closing), ...alone.map(k.quizByBox)] };
+  const more: Slot = { items: boardOf(between), ...(waiting >= THIRD_BOARD_AT ? {} : { want: 1 }) };
+
+  const exercise = (x: Exercise, about: Partial<Extract<Item, { kind: "exercise" }>> = {}): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: x, key: exerciseKey(pack.course, x.id), ...about });
+  const said = ({ exercise: x, sound }: Said, of: "reply" | "message") => exercise(x, { of, ...(sound ? { sound } : tts ? {} : { read: true }) });
+  const heard = (scene: Scene, asks: readonly SceneAsk[]): Item[] => [
+    ...asks.map((q, i): Item => ({ id: k.id("scene"), kind: "scene", scene, ...q, ...(i > 0 && asks[i - 1].from === q.from ? { again: true } : {}), ...(scene.sound || tts ? {} : { read: true }) })),
+    { id: k.id("lines"), kind: "lines", scene },
+  ];
+  const drill = (pool: readonly Exercise[], n: number) => freshFirst(pool.filter((x) => canAsk(x, tts)), seen, rng).slice(0, n);
+  const again = ctx.mistakes?.find((m) => canAsk(m.exercise, tts, m.sound));
+  const mistake: Slot = { items: again ? [k.mistake(again)] : [], want: 4 };
+
+  const of: { [P in typeof part]: (p: PackParts) => Slot[] } = {
+    talk: ({ talk }) => {
+      const replies = freshFirst(talk.replies.map((r) => ({ ...r, id: r.exercise.id })), seen, rng).map((r) => said(r, "reply"));
+      const speak: Item[] = ctx.stt && pack.speak.length > 0 ? [{ id: k.id("speak"), kind: "speak", sentence: pack.speak[Math.floor(rng() * pack.speak.length)] }] : [];
+      return [opens, { items: cards }, { items: heard(talk.scene, talk.asks) }, { items: replies.slice(0, 1) }, more, { items: replies.slice(1, 2), want: 2 }, mistake, { items: speak, want: 3 }, closes];
+    },
+    hear: ({ hear }) => [opens, { items: cards }, { items: heard(hear.scene, hear.asks) }, more, { items: [said(hear.message, "message")] }, mistake, closes],
+    read: ({ read }) => {
+      const { questions, statement } = read;
+      const some = freshFirst(questions, seen, rng).slice(0, READING_QUESTIONS);
+      const ask = (x: Exercise): Item => ({ id: k.id("reading"), kind: "reading", text: read, exercise: x });
+      const [x1, x2] = drill(pack.exercises, 2).map((x) => [exercise(x)]);
+      return [
+        opens,
+        { items: cards },
+        { items: [{ id: k.id("text"), kind: "text", text: read }, ...questions.filter((x) => some.includes(x)).map(ask), ...(statement ? [ask(statement)] : [])] },
+        more,
+        { items: x1 ?? [] },
+        { items: x2 ?? [], want: 2 },
+        mistake,
+        closes,
+      ];
+    },
+    own: ({ own }) => {
+      const typed = drill(pack.exercises.filter((x) => x.kind === "fill-blank" || x.kind === "correct"), 2).map((x) => [exercise(x)]);
+      const write: Item[] = "frames" in own.write ? own.write.frames.map((frame, n) => ({ id: k.id("frame"), kind: "frame", n, frame, own })) : [{ id: k.id("compose"), kind: "compose", own }];
+      return [
+        opens,
+        { items: typed[0] ?? [] },
+        { items: typed[1] ?? [], want: 2 },
+        mistake,
+        { items: own.ask.map((card) => ({ id: k.id("ask"), kind: "ask", card })) },
+        more,
+        closes,
+        { items: [...write, { id: k.id("compare"), kind: "compare", own }, { id: k.id("tell"), kind: "tell", own }] },
+      ];
+    },
+  };
+  return inTime(of[part](parts));
+}

@@ -1,5 +1,38 @@
 import type { Drawn } from "./test-draw";
 
+/** Where the learner is in a run of questions; kept by the lesson so leaving the step does not reset it. */
+export interface ExerciseProgress {
+  i: number;
+  correct: number;
+  score: number | null;
+  /** result of item `i` if it was already checked; keeps a wrong answer from being retried by leaving */
+  answered?: boolean | null;
+  /** how each item went the first time, by its id, whatever is redone since: what the review goes by (not in an old draft) */
+  answers?: Record<string, boolean>;
+}
+
+/**
+ * A kept place in a run that has `total` questions now. The lesson may have been edited since: a place beyond its
+ * questions, or a score over another number of them, gives way to the first question. How each went stays known.
+ */
+export function savedPlace(saved: ExerciseProgress | undefined, total: number): ExerciseProgress | undefined {
+  if (!saved) return undefined;
+  const { i, score, answers } = saved;
+  if (Number.isInteger(i) && i >= 0 && i < total && (score === null || i === total - 1)) return saved;
+  return { i: 0, correct: 0, score: null, ...(answers ? { answers } : {}) };
+}
+
+/** How far the learner is in a conversation learned by ear, beside its questions. */
+export interface TalkDraft {
+  /** its lines are shown */
+  shown?: boolean;
+  /** their place in the replies */
+  replies?: ExerciseProgress;
+  /** the real people: their lines are shown; the place in the questions about them */
+  hearShown?: boolean;
+  hear?: ExerciseProgress;
+}
+
 /**
  * Where the learner is inside one lesson (step, answers, draft text), saved so that a reload
  * or a closed tab does not throw the lesson away. Cleared when the lesson is finished.
@@ -13,6 +46,7 @@ export interface LessonDraft<E = unknown, T = unknown> {
   taskProgress: Record<number, T>;
   /** the final test drawn for this attempt, kept so a reload shows the same questions */
   drawn?: Drawn[];
+  talk?: TalkDraft;
 }
 
 const key = (courseSlug: string, lessonSlug: string) => `ce:lesson:v1:${courseSlug}/${lessonSlug}`;
@@ -43,6 +77,7 @@ export function parseDraft<E, T>(raw: string | null, stepCount: number): LessonD
       exerciseProgress: isRecord(d.exerciseProgress) ? (d.exerciseProgress as Record<number, E>) : {},
       taskProgress: isRecord(d.taskProgress) ? (d.taskProgress as Record<number, T>) : {},
       ...(Array.isArray(d.drawn) && d.drawn.every((x) => isRecord(x) && typeof x.id === "string") ? { drawn: d.drawn as Drawn[] } : {}),
+      ...(isRecord(d.talk) ? { talk: d.talk as TalkDraft } : {}),
     };
   } catch {
     return null;

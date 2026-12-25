@@ -11,7 +11,7 @@ DTSTART:20260101T120000
 DURATION:PT10M
 RRULE:FREQ=DAILY
 SUMMARY:Học tiếng Anh 5 phút 🔥
-DESCRIPTION:Mở Crouse English và luyện nhanh 3 phút để giữ chu
+DESCRIPTION:Mở Crouse English và luyện nhanh 5 phút để giữ chu
  ỗi ngày học.
 BEGIN:VALARM
 ACTION:DISPLAY

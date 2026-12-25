@@ -78,9 +78,9 @@ describe("the mistakes due on a day", () => {
 });
 
 describe("when old things come before a new lesson", () => {
-  it("from sixteen due; again at once only while a heap is left, and never five times running", () => {
-    expect(needsReview(15, 0)).toBe(false);
-    expect(needsReview(16, 0)).toBe(true);
+  it("from twenty-two due; again at once only while a heap is left, and never five times running", () => {
+    expect(needsReview(21, 0)).toBe(false);
+    expect(needsReview(22, 0)).toBe(true);
     expect(needsReview(31, 1)).toBe(false);
     expect(needsReview(32, 1)).toBe(true);
     expect(needsReview(31, 3)).toBe(false);
@@ -92,22 +92,22 @@ describe("when old things come before a new lesson", () => {
   it("words taught in full lessons and never asked count like those due", () => {
     const none = { words: 0, mistakes: 0, taught: 0, added: 0 };
     const waits = (load: Partial<Load>, run: number) => needsReview(waitingFor({ ...none, ...load }), run);
-    expect(waits({ taught: 15 }, 0)).toBe(false);
-    expect(waits({ taught: 16 }, 0)).toBe(true);
+    expect(waits({ taught: 21 }, 0)).toBe(false);
+    expect(waits({ taught: 22 }, 0)).toBe(true);
     // who studies in full gets the second review they need as well
     expect(waits({ taught: 31 }, 1)).toBe(false);
     expect(waits({ taught: 32 }, 1)).toBe(true);
     expect(waits({ words: 10, taught: 22 }, 1)).toBe(true);
     // the learner's own and their topics' wait for a free place, however many there are
-    expect(needsReview(waitingFor({ ...none, words: 15, added: 700 }), 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, words: 21, added: 700 }), 0)).toBe(false);
   });
 
   it("a heap of mistakes counts for no more than one review asks of it", () => {
     const none = { words: 0, mistakes: 0, taught: 0, added: 0 };
     expect(needsReview(waitingFor({ ...none, mistakes: 90 }), 0)).toBe(false);
-    expect(needsReview(waitingFor({ ...none, words: 11, mistakes: 90 }), 0)).toBe(false);
-    expect(needsReview(waitingFor({ ...none, words: 12, mistakes: 90 }), 0)).toBe(true);
-    expect(needsReview(waitingFor({ ...none, words: 12, mistakes: 3 }), 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, words: 17, mistakes: 90 }), 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, words: 18, mistakes: 90 }), 0)).toBe(true);
+    expect(needsReview(waitingFor({ ...none, words: 18, mistakes: 3 }), 0)).toBe(false);
   });
 });
 
@@ -123,26 +123,26 @@ describe("what a review holds", () => {
   const plan = (words: number, mistakes = 0, taught = 0, added = 0) => reviewPlan({ words, mistakes, taught, added });
 
   it("the words due first, then those taught and never asked, then a few of the learner's own", () => {
-    expect(plan(40)).toEqual({ words: 22, mistakes: 0, taught: 0, added: 0, left: 18 });
-    expect(plan(40, 0, 30, 30)).toMatchObject({ words: 22, taught: 0, added: 0, left: 48 });
+    expect(plan(40)).toEqual({ words: 30, mistakes: 0, taught: 0, added: 0, left: 10 });
+    expect(plan(40, 0, 30, 30)).toMatchObject({ words: 30, taught: 0, added: 0, left: 40 });
     expect(plan(10, 0, 30, 30)).toMatchObject({ words: 10, taught: TAUGHT_AT_ONCE, left: 30 - TAUGHT_AT_ONCE });
     expect(plan(5, 0, 3, 30)).toMatchObject({ words: 5, taught: 3, added: 4, left: 0 });
-    expect(plan(16, 0, 3, 30)).toMatchObject({ words: 16, taught: 3, added: 1 });
+    expect(plan(24, 0, 3, 30)).toMatchObject({ words: 24, taught: 3, added: 1 });
   });
 
   it("one word the learner added keeps its places beside those of full lessons, or it would wait as long as they study that way", () => {
-    expect(plan(14, 0, 30, 1)).toMatchObject({ words: 14, taught: 6, added: 1 });
-    expect(plan(20, 0, 30, 30)).toMatchObject({ words: 20, taught: 0, added: 1 });
+    expect(plan(22, 0, 30, 1)).toMatchObject({ words: 22, taught: 6, added: 1 });
+    expect(plan(28, 0, 30, 30)).toMatchObject({ words: 28, taught: 0, added: 1 });
     // with room for all it takes nothing from them, and it never takes the place of a word due
-    expect(plan(12, 0, 30, 30)).toMatchObject({ words: 12, taught: TAUGHT_AT_ONCE, added: 1 });
-    expect(plan(21, 0, 30, 30)).toMatchObject({ words: 21, taught: 1, added: 0 });
-    expect(plan(14, 0, 30, 0)).toMatchObject({ words: 14, taught: TAUGHT_AT_ONCE, added: 0 });
+    expect(plan(20, 0, 30, 30)).toMatchObject({ words: 20, taught: TAUGHT_AT_ONCE, added: 1 });
+    expect(plan(29, 0, 30, 30)).toMatchObject({ words: 29, taught: 1, added: 0 });
+    expect(plan(22, 0, 30, 0)).toMatchObject({ words: 22, taught: TAUGHT_AT_ONCE, added: 0 });
   });
 
   it("mistakes take the place of words", () => {
-    expect(plan(40, 2)).toMatchObject({ words: 20, mistakes: 2, left: 20 });
+    expect(plan(40, 2)).toMatchObject({ words: 28, mistakes: 2, left: 12 });
     // what it leaves is counted in words: the note says "Còn N từ nữa"
     expect(plan(12, 5)).toMatchObject({ words: 12, mistakes: 4, left: 0 });
-    expect(plan(20, 9)).toMatchObject({ words: 18, mistakes: 4, left: 2 });
+    expect(plan(28, 9)).toMatchObject({ words: 26, mistakes: 4, left: 2 });
   });
 });

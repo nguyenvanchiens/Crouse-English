@@ -87,12 +87,12 @@ export default lesson({
     say("I'd like a white shirt, please.", "Cho tôi một cái áo sơ mi trắng."),
   ],
   dialogue: dialogue(
-    "Mua áo ở một cửa hàng khi đi du lịch",
-    "Chị Lan đi du lịch Singapore và vào một cửa hàng quần áo. Chị hỏi giá, hỏi màu và mua một chiếc áo sơ mi. Câu Can I try it on? (tôi mặc thử được không?) học như một cụm; can sẽ học ở bài Tôi có thể…",
+    "Mua quần áo khi đi du lịch",
+    "Chị Lan đi du lịch Singapore và vào một cửa hàng quần áo. Chị hỏi giá, hỏi màu rồi xin mặc thử. Câu Can I try it on? (tôi mặc thử được không?) học như một cụm; can sẽ học ở bài Tôi có thể…",
     { A: "Chị Lan", B: "Người bán hàng" },
     A("Excuse me. How much is this white shirt?", "Xin lỗi, cái áo sơ mi trắng này bao nhiêu tiền?"),
     B("It's twenty-five dollars.", "Hai mươi lăm đô la."),
-    A("Do you have a blue shirt? I really like blue.", "Chị có áo sơ mi màu xanh da trời không? Tôi rất thích màu xanh da trời."),
+    A("Do you have a blue shirt? I really like blue.", "Anh có áo sơ mi màu xanh da trời không? Tôi rất thích màu xanh da trời."),
     B("Yes, we do. This blue shirt is twenty-two dollars.", "Có ạ. Cái áo sơ mi xanh này hai mươi hai đô la."),
     A("It's very nice. Can I try it on, please?", "Đẹp quá. Tôi mặc thử được không?"),
     B("Of course. And these black trousers? They're new.", "Được chứ. Còn cái quần đen này thì sao? Hàng mới về đấy."),
@@ -100,16 +100,16 @@ export default lesson({
     B("They're forty dollars.", "Bốn mươi đô la."),
     A("Oh, they're very expensive. Just the blue shirt, please.", "Ôi, đắt quá. Cho tôi lấy cái áo sơ mi xanh thôi."),
     B("OK. That's twenty-two dollars.", "Vâng. Của chị hết hai mươi hai đô la."),
-    A("Here you are. Thank you!", "Tiền đây. Cảm ơn chị!"),
+    A("Here you are. Thank you!", "Tiền đây. Cảm ơn anh!"),
     B("Thank you. Have a nice day!", "Cảm ơn chị. Chúc chị một ngày vui vẻ!"),
   ),
   dialogueQuestions: [
     listenQ("a1-n10-d1", "Cái áo sơ mi trắng giá bao nhiêu?", "Excuse me. How much is this white shirt? It's twenty-five dollars.", ["22 đô la", "25 đô la", "40 đô la"], 1, "Twenty-five dollars là hai mươi lăm đô la. Hai mươi hai đô la là giá áo xanh."),
-    mc("a1-n10-d2", "Vì sao chị Lan không mua cái quần đen?", ["Vì quần không vừa", "Vì chị không thích màu đen", "Vì quần đắt quá"], 2, "Chị Lan nói: Oh, they're very expensive."),
+    mc("a1-n10-d2", "Chị Lan quyết định mua gì?", ["Áo sơ mi trắng", "Áo sơ mi xanh và quần đen", "Áo sơ mi xanh"], 2, "Chị Lan chê cái quần đen đắt quá (they're very expensive) rồi nói Just the blue shirt, please: cho tôi lấy cái áo sơ mi xanh thôi."),
     listenQ("a1-n10-d3", "Cuối cùng chị Lan trả bao nhiêu tiền?", "OK. That's twenty-two dollars.", ["20 đô la", "22 đô la", "62 đô la"], 1, "Chị chỉ mua áo sơ mi xanh, giá twenty-two dollars."),
   ],
   reading: reading({
-    title: "Quảng cáo giảm giá",
+    title: "Cuối tuần này ở phố Lê Lợi",
     text: `BIG SALE AT LOTUS FASHION!
 
 Come to Lotus Fashion on Le Loi Street this weekend. Everything is cheap!

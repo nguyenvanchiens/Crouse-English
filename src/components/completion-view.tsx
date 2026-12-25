@@ -10,7 +10,9 @@ import { courseStanding, stepHref, studyStep } from "@/lib/learn-path";
 import { certificateStatus, courseProgress, lastCompletedAt } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { stepText } from "@/lib/step-text";
+import { LevelGaps, MockExam } from "@/components/lesson/level-gaps";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Mascot } from "@/components/ui/mascot";
 import { rewardById } from "@/content/rewards";
 
 /** Certificate border bought in the rewards shop (/doi-qua). */
@@ -21,6 +23,7 @@ const FRAME_CLASS: Record<string, string> = {
 };
 import { ProgressBar } from "@/components/ui/progress-bar";
 
+/** `course`: its outline and its words' spelling are enough (summarizeCourse). */
 export function CompletionView({ course }: { course: Course }) {
   const { state, ready } = useProgress();
   const [editing, setEditing] = useState(false);
@@ -89,8 +92,13 @@ export function CompletionView({ course }: { course: Course }) {
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6">
       <div className="print:hidden">
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Chúc mừng, bạn đã hoàn thành khóa học!</h1>
-        <p className="mt-3 text-lg text-ink-soft">Bạn đã học đầy đủ {lessons} bài của khóa {course.title}.</p>
+        <div className="sm:flex sm:items-center sm:gap-6">
+          <Mascot pose="cap" className="h-24 shrink-0 sm:h-36" />
+          <div className="mt-3 sm:mt-0">
+            <h1 className="text-balance font-display text-4xl font-extrabold leading-tight sm:text-5xl">Chúc mừng, bạn đã hoàn thành khóa học!</h1>
+            <p className="mt-3 text-lg text-ink-soft">Bạn đã học đầy đủ {lessons} bài của khóa {course.title}.</p>
+          </div>
+        </div>
 
         {showForm && (
           <form
@@ -166,6 +174,11 @@ export function CompletionView({ course }: { course: Course }) {
           </div>
         </>
       )}
+
+      <div className="mt-12 max-w-md space-y-5 empty:hidden print:hidden">
+        <LevelGaps course={course} state={state} heading="h2" />
+        <MockExam course={course} />
+      </div>
     </main>
   );
 }

@@ -125,11 +125,11 @@ describe("a day's tasks", () => {
     s.points.vocabToday = { day: todayKey(monday), n: 4 };
     expect(day(s, plan()).find((t) => t.id === "vocab")).toMatchObject({ done: true, auto: true });
   });
-  it("or when a review of three minutes was done that day, not the day before", () => {
+  it("or when a review was done that day, not the day before", () => {
     const vocab = (at: Date) => day({ ...emptyState(), reviews: { n: 1, best: 90, at: at.toISOString(), run: 1 } }, plan()).find((t) => t.id === "vocab")!;
     expect(vocab(monday)).toMatchObject({ done: true, auto: true });
     expect(vocab(new Date(monday.getTime() - 86_400_000))).toMatchObject({ done: false, auto: false });
-    expect(vocab(monday).links[0].href).toBe("/luyen/on-tap");
+    expect(vocab(monday).links[0]).toEqual({ href: "/luyen/on-tap", label: "Ôn ngay · 5 phút" });
   });
 });
 
