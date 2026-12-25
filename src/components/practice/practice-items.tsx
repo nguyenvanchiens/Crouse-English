@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Lightbulb, Volume2, X } from "lucide-react";
 import type { Exercise } from "@/content/types";
 import { play } from "@/lib/farm-sfx";
-import type { Answer, Graded, PackTip, PackWord } from "@/lib/practice";
+import { sentenceTiles, type Answer, type Graded, type PackTip, type PackWord } from "@/lib/practice";
 import { chipText, shuffleAvoidingAnswer } from "@/lib/scoring";
 import { speak, speakIfEnglish } from "@/lib/sound";
 import { fillGap } from "@/components/ui/blank-sentence";
 import { Rich } from "@/components/ui/rich";
+import { ExerciseTitle } from "./exercise-title";
 import { boxTone, Bubble, ItemTitle, Options, OPTION_TONE, Speaker, TextBox, typing, type ItemViewProps, type ViewOf } from "./item-ui";
 import { sayItem } from "./item-sound";
 import { AskView, CompareView, ComposeView, FrameView, LinesView, MicButton, ReadingView, SaidView, SceneView, TellView, TextView } from "./part-items";
@@ -311,46 +312,84 @@ export function SpellView({ item, answer, graded, onAnswer, onEnter, tts }: Item
   );
 }
 
-/** Tiles to build a sentence from: a picked tile leaves its place empty, so nothing jumps. */
-function Tiles({ tiles, graded, onAnswer, endMark }: { tiles: string[]; graded: Graded | null; onAnswer: (a: Answer | null) => void; endMark?: string | null }) {
+/**
+ * A question of tiles. A word under the bar at the bottom is not seen, so where there is less room everything stands
+ * closer and the tiles are a little smaller (still 44 px high).
+ */
+const TILES = [
+  "mx-auto flex w-full max-w-xl flex-col gap-(--apart) [--apart:1.25rem] [--side:0.875rem] [--tile:3rem]",
+  // a phone
+  "max-sm:[@media(min-height:44.01rem)_and_(max-height:50rem)]:[--apart:0.75rem] max-sm:[@media(min-height:44.01rem)_and_(max-height:50rem)]:[--side:0.75rem] max-sm:[@media(min-height:44.01rem)_and_(max-height:50rem)]:[--tile:2.75rem]",
+  // a low window, and on a low phone what is over the tiles is smaller, too
+  "[@media(max-height:44rem)]:[--apart:0.5rem] [@media(max-height:44rem)]:[--side:0.625rem] [@media(max-height:44rem)]:[--tile:2.75rem] max-sm:[@media(max-height:44rem)]:[&_h2]:text-xl",
+  // a phone held sideways: the sentence is written beside the question
+  "short:min-[32rem]:grid short:min-[32rem]:max-w-none short:min-[32rem]:grid-cols-2 short:min-[32rem]:grid-rows-[auto_1fr] short:min-[32rem]:items-start",
+].join(" ");
+/** The lines the sentence is written on: under each row of tiles but the last, in the gap before the next one. */
+const RULED =
+  "[--row:calc(var(--tile)_+_0.5rem)] bg-[repeating-linear-gradient(to_bottom,transparent_0_calc(var(--row)_-_4px),color-mix(in_srgb,var(--color-ink)_10%,transparent)_calc(var(--row)_-_4px)_calc(var(--row)_-_2.5px),transparent_calc(var(--row)_-_2.5px)_var(--row))] bg-origin-content bg-clip-content";
+/** A word just placed, in an order that takes more rows than the box shows: its row comes into sight, and nothing else moves. */
+const intoSight = (tile: HTMLElement | null) => {
+  tile?.parentElement?.scrollTo({ top: tile.offsetTop });
+};
+
+/**
+ * Tiles to build a sentence from. Nothing jumps: a picked tile leaves its place empty, and the box is from the start as
+ * high as the right sentence (`right`) needs. The tiles in it are a little narrower, so that most other orders fit, too.
+ */
+function Tiles({ tiles, right, graded, onAnswer, endMark }: { tiles: string[]; right: string[]; graded: Graded | null; onAnswer: (a: Answer | null) => void; endMark?: string | null }) {
   // the session shows each question afresh (keyed by its id), so the tiles start empty
   const [picked, setPicked] = useState<number[]>([]);
+  /** its first words are out of sight, over the edge of the box */
+  const [above, setAbove] = useState(false);
   const set = (next: number[]) => {
     setPicked(next);
     onAnswer(next.length ? { kind: "tiles", words: next.map((i) => tiles[i]) } : null);
   };
-  const chip =
-    "min-h-12 rounded-xl border-[2.5px] px-3.5 font-display text-lg font-semibold transition-[transform,box-shadow] duration-100 short:min-h-10 short:text-base";
+  const chip = "min-h-(--tile) min-w-11 rounded-xl border-[2.5px] font-display text-lg font-semibold transition-[transform,box-shadow] duration-100 short:text-base";
+  const wide = "px-(--side)";
   const lock = graded !== null;
   return (
     <>
       <div
         role="group"
         aria-label="Câu của bạn"
-        className={`flex min-h-[7.5rem] flex-wrap content-start items-start gap-2 rounded-2xl border-[2.5px] border-dashed p-3 short:min-h-16 ${
+        className={`relative rounded-2xl border-[2.5px] border-dashed p-2 short:min-[32rem]:col-start-2 short:min-[32rem]:row-span-2 short:min-[32rem]:row-start-1 ${
           lock ? (graded.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft") : "border-ink/40 bg-card"
-        } bg-[repeating-linear-gradient(to_bottom,transparent_0_3.6rem,color-mix(in_srgb,var(--color-ink)_10%,transparent)_3.6rem_3.7rem)]`}
+        }`}
       >
-        {picked.length === 0 && <p className="px-1 py-2.5 text-ink-soft">Chạm vào các từ bên dưới theo đúng thứ tự</p>}
-        {picked.map((i, k) => (
-          <button
-            key={i}
-            type="button"
-            lang="en"
-            disabled={lock}
-            onClick={() => set(picked.filter((_, j) => j !== k))}
-            aria-label={`${tiles[i]}, chạm để bỏ ra`}
-            className={`${chip} practice-pop border-ink bg-sun shadow-[0_3px_0_0_var(--color-ink)] active:translate-y-0.5 active:shadow-none disabled:shadow-none`}
-          >
-            {tiles[i]}
-          </button>
-        ))}
-        {endMark && <span aria-hidden className="ml-auto self-end px-1 font-display text-2xl font-bold text-ink-soft">{endMark}</span>}
+        {/* the right sentence, not seen: it holds the room, and its last mark where it belongs */}
+        <div aria-hidden className="invisible flex flex-wrap gap-2">
+          {right.map((t, i) => (
+            <span key={i} className={`${chip} ${wide}`}>
+              {t}
+            </span>
+          ))}
+          {endMark && <span className="visible ml-auto self-end px-1 font-display text-2xl font-bold text-ink-soft">{endMark}</span>}
+        </div>
+        <div onScroll={(e) => setAbove(e.currentTarget.scrollTop > 0)} className={`absolute inset-0 flex flex-wrap content-start gap-2 overflow-y-auto overflow-x-hidden p-2 ${RULED}`}>
+          {picked.length === 0 && <p className="flex min-h-(--tile) items-center px-1 text-ink-soft">Chạm các từ theo đúng thứ tự</p>}
+          {picked.map((i, k) => (
+            <button
+              key={i}
+              ref={intoSight}
+              type="button"
+              lang="en"
+              disabled={lock}
+              onClick={() => set(picked.filter((_, j) => j !== k))}
+              aria-label={`${tiles[i]}, chạm để bỏ ra`}
+              className={`${chip} practice-pop border-ink bg-sun px-[calc(var(--side)_-_2px)] shadow-[0_3px_0_0_var(--color-ink)] active:translate-y-0.5 active:shadow-none disabled:shadow-none`}
+            >
+              {tiles[i]}
+            </button>
+          ))}
+        </div>
+        {above && <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-3 rounded-t-[0.8rem] bg-linear-to-b from-ink/30" />}
       </div>
-      <div role="group" aria-label="Các từ để chọn" className="flex flex-wrap justify-center gap-2">
+      <div role="group" aria-label="Các từ để chọn" className="flex flex-wrap justify-center gap-2 short:min-[32rem]:col-span-2">
         {tiles.map((t, i) =>
           picked.includes(i) ? (
-            <span key={i} aria-hidden className={`${chip} border-ink/15 bg-ink/10 text-transparent`}>
+            <span key={i} aria-hidden className={`${chip} ${wide} border-ink/15 bg-ink/10 text-transparent`}>
               {t}
             </span>
           ) : (
@@ -363,7 +402,7 @@ function Tiles({ tiles, graded, onAnswer, endMark }: { tiles: string[]; graded: 
                 set([...picked, i]);
                 speakIfEnglish(t);
               }}
-              className={`${chip} border-ink bg-card shadow-[0_3px_0_0_var(--color-ink)] hover:bg-sky active:translate-y-0.5 active:shadow-none disabled:opacity-60`}
+              className={`${chip} ${wide} border-ink bg-card shadow-[0_3px_0_0_var(--color-ink)] hover:bg-sky active:translate-y-0.5 active:shadow-none disabled:opacity-60`}
             >
               {t}
             </button>
@@ -378,10 +417,10 @@ function Tiles({ tiles, graded, onAnswer, endMark }: { tiles: string[]; graded: 
 export function BuildView({ item, graded, onAnswer }: ItemViewProps) {
   if (item.kind !== "build") return null;
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
+    <div className={`${TILES} max-sm:[@media(max-height:44rem)]:[&>h2+div]:px-4 max-sm:[@media(max-height:44rem)]:[&>h2+div]:py-1.5 max-sm:[@media(max-height:44rem)]:[&>h2+div]:text-xl`}>
       <ItemTitle>Dịch câu này sang tiếng Anh</ItemTitle>
       <Bubble>{item.sentence.vi}</Bubble>
-      <Tiles tiles={item.tiles} graded={graded} onAnswer={onAnswer} />
+      <Tiles tiles={item.tiles} right={sentenceTiles(item.sentence.en)} graded={graded} onAnswer={onAnswer} />
     </div>
   );
 }
@@ -422,7 +461,7 @@ function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exerc
   if (x.kind === "listen-choose") {
     return (
       <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
-        <ItemTitle>{x.question ?? "Nghe rồi chọn nghĩa đúng"}</ItemTitle>
+        <ExerciseTitle>{x.question ?? "Nghe rồi chọn nghĩa đúng"}</ExerciseTitle>
         <div className="flex items-center justify-center gap-4 short:justify-start">
           <Speaker text={x.audioText} label="Nghe lại" big />
           <Speaker text={x.audioText} label="Nghe chậm" slow />
@@ -442,7 +481,7 @@ function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exerc
   const shown = graded ? x.options[x.answer] : value !== null ? x.options[value] : null;
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
-      <ItemTitle>{gapped ? "Chọn từ đúng để điền vào chỗ trống" : "Chọn đáp án đúng"}</ItemTitle>
+      <ExerciseTitle>{gapped ? "Chọn từ đúng để điền vào chỗ trống" : "Chọn đáp án đúng"}</ExerciseTitle>
       <Bubble lang={gapped ? "en" : undefined}>
         {gapped ? (
           <>
@@ -485,7 +524,7 @@ export function ExerciseView(props: ViewOf<"exercise">) {
       const value = answer?.kind === "text" ? answer.value : "";
       return (
         <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
-          <ItemTitle>Điền từ còn thiếu</ItemTitle>
+          <ExerciseTitle>Điền từ còn thiếu</ExerciseTitle>
           <Bubble lang="en">
             {before}
             <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center text-tangerine-ink ${/^[.,!?;:]/.test(after) ? "" : "mr-1"}`}>{value.trim() || "…"}</span>
@@ -502,13 +541,14 @@ export function ExerciseView(props: ViewOf<"exercise">) {
 
 /** `vi`: what the sentence means, for words that make more than one. */
 function ReorderExercise({ words, vi, graded, onAnswer }: { words: string[]; vi?: string; graded: Graded | null; onAnswer: (a: Answer | null) => void }) {
-  const [tiles] = useState(() => shuffleAvoidingAnswer(words).map((i) => chipText(words[i], i === 0)));
+  const right = words.map((w, i) => chipText(w, i === 0));
+  const [tiles] = useState(() => shuffleAvoidingAnswer(words).map((i) => right[i]));
   const endMark = /[?!.]$/.exec(words[words.length - 1])?.[0] ?? null;
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
-      <ItemTitle>{endMark === "?" ? "Sắp xếp thành câu hỏi đúng" : "Sắp xếp thành câu đúng"}</ItemTitle>
-      {vi && <p className="-mt-3 text-lg short:-mt-1.5 short:text-base">Câu cần xếp: “{vi}”</p>}
-      <Tiles tiles={tiles} graded={graded} onAnswer={onAnswer} endMark={endMark} />
+    <div className={TILES}>
+      <ExerciseTitle>{endMark === "?" ? "Sắp xếp thành câu hỏi đúng" : "Sắp xếp thành câu đúng"}</ExerciseTitle>
+      {vi && <p className="mt-[calc(var(--apart)*-0.6)] text-lg [@media(max-height:44rem)]:text-base">Câu cần xếp: “{vi}”</p>}
+      <Tiles tiles={tiles} right={right} graded={graded} onAnswer={onAnswer} endMark={endMark} />
     </div>
   );
 }
@@ -518,7 +558,7 @@ function CorrectExercise({ wrong, graded, onAnswer, onEnter }: { wrong: string; 
   const [text, setText] = useState(wrong);
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
-      <ItemTitle>Câu này có một lỗi: sửa lại cho đúng</ItemTitle>
+      <ExerciseTitle>Câu này có một lỗi: sửa lại cho đúng</ExerciseTitle>
       <p className="flex items-start gap-2 rounded-2xl border-2 border-dashed border-tangerine-deep bg-tangerine-soft px-4 py-3 short:py-2">
         <X className="mt-1 size-5 shrink-0 text-tangerine-deep" strokeWidth={3} aria-label="Câu sai:" />
         <span lang="en" className="font-display text-xl font-bold">{wrong}</span>
