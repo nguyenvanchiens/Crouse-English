@@ -1,0 +1,103 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: ["list", "reception", "pair"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["a2-n12-d1"] },
+      { to: 12, ask: ["a2-n12-d2", "a2-n12-d3"] },
+    ],
+    replies: [
+      reply(
+        "a2-n12-p1",
+        "Whose jacket is this?",
+        ["It's my sister.", "It's on the chair.", "It's my sister's."],
+        2,
+        "Người kia hỏi: Cái áo khoác này của ai vậy? Hãy nói chủ của nó là ai, nhớ thêm 's: It's my sister's. (Của chị mình đấy.) It's my sister không có 's, nghĩa là “Đó là chị mình”, còn It's on the chair đáp cho câu hỏi áo ở đâu.",
+      ),
+      reply(
+        "a2-n12-p2",
+        "Can you lend me an umbrella, please?",
+        ["Thanks. I'll give it back.", "Sure. You can take mine.", "No, thanks. I don't need one."],
+        1,
+        "Người kia hỏi mượn: Bạn cho tôi mượn cái ô được không? Đáp: Sure. You can take mine. (Được chứ. Bạn lấy ô của tôi mà dùng.) Mine thay cho my umbrella. Thanks. I'll give it back là lời của người đi mượn, còn No, thanks. I don't need one là lời từ chối khi người ta đưa ô cho bạn.",
+      ),
+      reply(
+        "a2-n12-p3",
+        "Are these books yours or Nam's?",
+        ["They're his, I think.", "They're on the desk.", "He's in a meeting."],
+        0,
+        "Người kia hỏi: Mấy quyển sách này của bạn hay của Nam? Câu hỏi có or (hay) thì chọn một trong hai: They're his, I think. (Mình nghĩ là của cậu ấy.) His thay cho Nam's books. They're on the desk đáp cho câu hỏi sách ở đâu, còn He's in a meeting đáp cho câu hỏi Nam ở đâu.",
+      ),
+    ],
+  },
+  drill: { title: "Whose, mine, yours và 's" },
+  read: {},
+  own: {
+    title: "Món đồ bạn muốn mượn",
+    ask: [
+      askCard(
+        "GLASSES?",
+        "Họp xong, bạn thấy trên bàn có một cặp kính. Hãy hỏi mọi người xem kính đó của ai.",
+        [
+          "Whose glasses are these?",
+          "Whose are these glasses?",
+          "Whose are these?",
+          "Whose glasses are they?",
+          "Whose pair of glasses is this?",
+          "Whose is this pair of glasses?",
+          "Who do these glasses belong to?",
+          "Who do they belong to?",
+          "Who does this pair of glasses belong to?",
+          "Are these glasses yours?",
+          "Are these your glasses?",
+          "Do these glasses belong to you?",
+        ],
+        "Cặp kính này của ai vậy?",
+        "They're Tom's. He can't see without them!",
+        "Của Tom đấy. Không có kính là anh ấy chẳng nhìn thấy gì đâu!",
+      ),
+      askCard(
+        "LAN – PHONE?",
+        "Trên ghế trong phòng họp còn một cái điện thoại. Hãy hỏi mọi người xem có phải của Lan không.",
+        [
+          "Is this Lan's phone?",
+          "Is this phone Lan's?",
+          "Is it Lan's phone?",
+          "Is that Lan's phone?",
+          "Is this Lan's?",
+          "Is it Lan's?",
+          "Does this phone belong to Lan?",
+          "Does it belong to Lan?",
+        ],
+        "Đây có phải điện thoại của Lan không?",
+        "No, hers is white. Oh, wait! It's mine!",
+        "Không, máy của Lan màu trắng. Ơ khoan! Của mình mà!",
+      ),
+    ],
+    write: {
+      prompt: "Bạn cần mượn một món đồ của Oliver, anh hàng xóm người nước ngoài. Viết cho Oliver một tin nhắn ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn muốn mượn món gì, để làm gì", "Món của bạn thì sao (nhỏ quá, cũ rồi…), hay bạn chưa có", "Bao giờ bạn trả lại"],
+      model: "Hi Oliver!\nI'm going to Sa Pa on Friday. Can you lend me your big suitcase? Mine is too small, and my sister's is very old. I'll give it back to you on Monday.\nThanks a lot!\nHung",
+      minWords: 25,
+      help: [
+        ["Can you lend me your bike?", "Bạn cho tôi mượn xe đạp nhé?"],
+        ["Can I borrow your umbrella?", "Cho tôi mượn cái ô của bạn nhé?"],
+        ["I need it for a trip.", "Tôi cần nó cho một chuyến đi."],
+        ["I need it for a party.", "Tôi cần nó cho một bữa tiệc."],
+        ["Mine is too small.", "Cái của tôi nhỏ quá."],
+        ["Mine is very old.", "Cái của tôi cũ lắm rồi."],
+        ["My brother is using mine.", "Anh tôi đang dùng cái của tôi."],
+        ["I don't have my own.", "Tôi chưa có cái của riêng mình."],
+        ["I'll give it back to you", "Tôi sẽ trả lại bạn"],
+        ["on Monday evening", "vào tối thứ Hai"],
+        ["next week", "tuần sau"],
+        ["Thanks a lot!", "Cảm ơn bạn nhiều!"],
+      ],
+    },
+    check: [
+      "Sau lend, give và to đã là me, you, him, her chưa (lend me, không viết lend I)?",
+      "Chỗ không có danh từ theo sau đã dùng mine, yours chưa (Mine is old, không viết My is old)?",
+    ],
+  },
+});

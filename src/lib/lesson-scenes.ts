@@ -18,7 +18,8 @@ export interface LessonScenes {
   talk: HeardScene;
   /** "Bạn đáp lại thế nào?" */
   replies: Said[];
-  hear: HeardScene & { questions: Exercise[] };
+  /** real people, where the lesson has some */
+  hear?: HeardScene & { questions: Exercise[] };
 }
 
 /** A question by ear is about the lines it says again; another one, about the piece of the scene it is asked after. */
@@ -39,6 +40,6 @@ export function lessonScenes(course: Course, lesson: Lesson): LessonScenes | und
   return {
     talk: { scene: talk.scene, about: aboutOf(talk.scene, talk.asks) },
     replies: talk.replies,
-    hear: { scene: hear.scene, about: aboutOf(hear.scene, hear.asks), questions: hear.asks.map((a) => a.exercise) },
+    ...(hear ? { hear: { scene: hear.scene, about: aboutOf(hear.scene, hear.asks), questions: hear.asks.map((a) => a.exercise) } } : {}),
   };
 }

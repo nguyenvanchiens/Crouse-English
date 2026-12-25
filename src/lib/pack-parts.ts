@@ -1,6 +1,7 @@
+import { COURSES } from "@/content";
 import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
 import { LESSON_PARTS } from "@/content/parts";
-import { PHRASES } from "@/content/phrases";
+import { IN_TEXT, PHRASES } from "@/content/phrases";
 import type { Course, Exercise, Lesson, ScenePiece, VocabWord } from "@/content/types";
 import { scenePicture } from "@/content/pictures";
 import { WORD_PICS } from "@/content/word-pics";
@@ -46,12 +47,14 @@ function asksOf(pieces: readonly ScenePiece[], questions: readonly Exercise[]): 
 /** The bank's words, by spelling. */
 const bankOf = (course: Course) => new Map((course.wordBank ?? []).flatMap((t) => t.words.map((w) => [w.word.toLowerCase(), w] as const)));
 
-/** The words of the course that a text can explain: its lessons' and its bank's. */
+/** The words a text of the course can explain: its lessons' and its bank's, then those of the levels below. */
 const taught = new WeakMap<Course, { w: string; vi: string }[]>();
-function wordsOf(course: Course) {
+function wordsOf(course: Course): { w: string; vi: string }[] {
   const known = taught.get(course);
   if (known) return known;
-  const words = [...flattenLessons(course).flatMap(({ lesson }) => lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))), ...(course.wordBank ?? []).flatMap((t) => t.words)].map((w) => ({ w: w.word, vi: w.meaning }));
+  const own = [...flattenLessons(course).flatMap(({ lesson }) => lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))), ...(course.wordBank ?? []).flatMap((t) => t.words)];
+  const below = COURSES.slice(0, Math.max(0, COURSES.findIndex((c) => c.slug === course.slug))).findLast((c) => c.goal === "lo-trinh");
+  const words = [...own.map((w) => ({ w: w.word, vi: w.meaning })), ...(below ? wordsOf(below) : [])];
   taught.set(course, words);
   return words;
 }
@@ -76,11 +79,11 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
   };
   // "Thầy Tom, giáo viên": the name is enough beside a line
   const who = (role: string) => role.split(/[,(]/)[0].trim();
-  const { hear, own } = parts;
+  const { hear, own, words } = parts;
   const picture = scenePicture(plain.slug);
   return {
     names: plain.parts,
-    extra: { hear: extra(parts.words.hear), read: extra(parts.words.read) },
+    extra: { talk: extra(words.talk ?? []), hear: extra(words.hear ?? []), read: extra(words.read) },
     talk: {
       scene: {
         title: dialogue.title,
@@ -92,15 +95,19 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
       asks: asksOf(parts.talk.pieces, dialogue.questions ?? []),
       replies: parts.talk.replies.map((exercise) => ({ exercise, ...cut(exercise.id) })),
     },
-    hear: {
-      scene: { title: hear.title, context: hear.context, lines: hear.lines.map((l) => ({ ...l })), real: true, ...clipSound(plain.slug) },
-      asks: asksOf(hear.pieces, hear.questions),
-      message: { exercise: { ...hear.message, meaning: { en: hear.message.audioText, vi: hear.messageVi } }, ...cut(hear.message.id) },
-    },
+    ...(hear
+      ? {
+          hear: {
+            scene: { title: hear.title, context: hear.context, lines: hear.lines.map((l) => ({ ...l })), real: true, ...clipSound(plain.slug) },
+            asks: asksOf(hear.pieces, hear.questions),
+            message: { exercise: { ...hear.message, meaning: { en: hear.message.audioText, vi: hear.messageVi } }, ...cut(hear.message.id) },
+          },
+        }
+      : {}),
     read: {
       title: reading.title,
       paragraphs: reading.paragraphs,
-      glossed: glossText(reading.paragraphs, reading.glossary, [...Object.entries(PHRASES).map(([w, vi]) => ({ w, vi })), ...wordsOf(course)]),
+      glossed: glossText(reading.paragraphs, reading.glossary, [...[IN_TEXT[plain.slug] ?? {}, PHRASES].flatMap((words) => Object.entries(words).map(([w, vi]) => ({ w, vi }))), ...wordsOf(course)]),
       questions: reading.questions,
       ...(parts.read.statement ? { statement: parts.read.statement } : {}),
     },

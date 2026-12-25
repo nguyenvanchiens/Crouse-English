@@ -1,7 +1,8 @@
 import type { Course, Lesson } from "@/content/types";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { lessonsOf } from "@/lib/learn-path";
-import { addDays, COVER_AFTER, emptyState, lessonKey, parseState, savedState, vocabKey, type ProgressState } from "@/lib/progress-core";
+import { MARKS_OF, partsOf } from "@/lib/part-marks";
+import { addDays, applyCompleteLesson, COVER_AFTER, emptyState, lessonKey, parseState, savedState, vocabKey, type ProgressState } from "@/lib/progress-core";
 import type { Learner } from "./learner";
 
 /** The kinds of learners that study, and what the site must have reached with each when that is not the usual. */
@@ -16,9 +17,9 @@ export interface Kind extends Learner {
   unasked?: number;
   /** of the topic added, at least so many words asked by day 90 */
   topic?: number;
-  /** the test of A1 comes while they are followed */
+  /** the test of their level comes while they are followed */
   tested?: true;
-  /** when it comes, no more than so many of A1's words were never taught to them; null: any number */
+  /** when it comes, no more than so many of the level's words were never taught to them; null: any number */
   untaught?: number | null;
   /** nine in ten of the words due are asked no more than so many days after their day */
   waited?: number;
@@ -67,6 +68,26 @@ const halfWay = (courses: Course[]): ProgressState => {
   });
 };
 
+/** A1 learned part by part and its test passed yesterday; its words asked again from today on, a few a day. */
+const pastA1 = (courses: Course[]): ProgressState => {
+  const a1 = courses.find((c) => c.slug === suggestCourseSlug("A1"))!;
+  const lessons = lessonsOf(a1).filter((l) => !l.final);
+  const words = [...wordsOf(a1, lessons), ...lessons.flatMap((l) => (l.extras ?? []).map((w) => vocabKey(a1.slug, w)))];
+  return applyCompleteLesson(
+    {
+      ...emptyState(),
+      srs: Object.fromEntries([...new Set(words)].map((k, i) => [k, { box: 2 + (i % 4), due: addDays(YESTERDAY, 1 + (i % 45)) }])),
+      practiced: Object.fromEntries(lessons.map((l, i) => [lessonKey(a1.slug, l.slug), practised(COVER_AFTER, addDays(YESTERDAY, i - lessons.length))])),
+      parts: Object.fromEntries(lessons.filter((l) => l.parts).map((l) => [lessonKey(a1.slug, l.slug), partsOf(l).flatMap((p) => [p, ...MARKS_OF[p]])])),
+    },
+    a1.slug,
+    lessonsOf(a1).find((l) => l.final)!.slug,
+    88,
+    new Date(YESTERDAY + HOUR),
+    "final",
+  );
+};
+
 /**
  * The words added to the lessons are taught in their parts. Who goes through a lesson without these meets them later,
  * one or two in a review with places left, and may come to the test before the last: the test asks none of them, and
@@ -78,13 +99,17 @@ const NOT_IN_PARTS = { untaught: 100 };
 const SLOW = { right: 0.65, half: 0.9, gain: 1.75 };
 const twiceAWeek = (day: number) => day % 7 === 0 || day % 7 === 3;
 
-/** Followed until the test of A1 has come. */
+/** Followed until the test of their level has come. */
 export const ONE_A_DAY = "quick, 1 a day";
 export const TWO_A_DAY = "quick, 2 a day";
+export const A2_ONE_A_DAY = "A2, 1 a day";
+export const A2_TWO_A_DAY = "A2, 2 a day";
 
 export const KINDS: Record<string, Kind> = {
   [ONE_A_DAY]: { sessions: 1, days: 240, tested: true },
   [TWO_A_DAY]: { sessions: 2, tested: true },
+  [A2_ONE_A_DAY]: { level: "A2", sessions: 1, days: 240, start: pastA1, since: 5, tested: true },
+  [A2_TWO_A_DAY]: { level: "A2", sessions: 2, start: pastA1, since: 5, tested: true },
   "quick, the pronunciation course first": { sessions: 1, start: () => ({ ...emptyState(), enrolled: ["phat-am-ipa"] }) },
   "quick, every other day": { sessions: 1, away: (d) => d % 2 === 1, waited: 3 }, // left out of one review, a word waits for two days more
   "quick, 65% right": { sessions: 1, ...SLOW },

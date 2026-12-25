@@ -151,8 +151,8 @@ export function reviewPlan({ words, mistakes, taught, added }: Load): ReviewPlan
 
 /**
  * New words a lesson's session teaches: fewer the more old ones are due, so those still fit. In a lesson learned part
- * by part: four of its words first, then three before each of its texts, where old words are asked on boards and take
- * less time; none among the learner's own sentences.
+ * by part: four of its words first, then three before each of its texts and before its exercises, where old words are
+ * asked on boards and take less time; none among the learner's own sentences.
  */
 export function newPlaces(part: LessonPart | null, due: number): number {
   if (part === null) return due <= 9 ? NEW_PER_SESSION : due <= 11 ? 3 : 2;

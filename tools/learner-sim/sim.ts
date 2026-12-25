@@ -6,7 +6,7 @@ import { dueMistakes, dueWords, NEW_PLACES, reviewPlan, spellingOf } from "@/lib
 import { lessonOutcome } from "@/lib/lesson-outcome";
 import { courseStanding, currentLevel, isCovered, lessonsOf, nextStep, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
-import { PARTS } from "@/lib/part-marks";
+import { partsOf } from "@/lib/part-marks";
 import { partToOpen } from "@/lib/parts";
 import { isScored, itemWords, seeded, sessionXp, summarize, type Item, type PracticePack } from "@/lib/practice";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
@@ -70,7 +70,7 @@ export type SessionKind = LessonPart | "lesson" | "chapter" | "review";
 /** The seconds a session takes: as it is put together, and with the questions that came back. */
 export type Took = [planned: number, played: number];
 
-/** How far a learner had come when the test of A1 was first offered. */
+/** How far a learner had come when the test of their level was first offered. */
 export interface AtTest {
   day: number;
   /** the days they came, the sessions, and the reviews among them */
@@ -117,7 +117,6 @@ const packOf = (course: string, lesson: string): PracticePack => {
   if (!packs.has(key)) packs.set(key, buildPack(whole(course), lesson, all)!);
   return packs.get(key)!;
 };
-const A1 = outline(suggestCourseSlug("A1"));
 /** The words that some lessons teach, as they are spelled: their own, and those of the course's bank besides. */
 const wordsOf = (lessons: readonly Lesson[]): string[] => [
   ...new Set(lessons.flatMap((l) => [...l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word) : [])), ...(l.extras ?? [])]).map((w) => w.toLowerCase())),
@@ -134,7 +133,7 @@ function openAt(step: LessonStep, state: ProgressState): Place & { pack: Practic
   const [course, lesson] = pathname.split("/").slice(-2);
   const pack = packOf(course, lesson);
   if (!pack.parts) return { pack, part: null };
-  const named = PARTS.find((p) => p === searchParams.get("phan"));
+  const named = partsOf({ parts: pack.parts.names }).find((p) => p === searchParams.get("phan"));
   return { pack, part: named ?? partToOpen(state, outline(course), lessonsOf(outline(course)).find((l) => l.slug === lesson)!) };
 }
 
@@ -152,7 +151,8 @@ interface Promised {
 }
 
 export async function live(learner: Learner, seed: number, days: number, looksAt: readonly number[]): Promise<Story> {
-  const { sessions, extra = false, skips = false, full = () => false, inFull = false, away = () => false, right = 0.85, topicOn = -1, ownEvery = 0, later = 0, leaves = 0, wanders = 0, start = emptyState, since = 25 } = learner;
+  const { sessions, extra = false, skips = false, full = () => false, inFull = false, away = () => false, right = 0.85, topicOn = -1, ownEvery = 0, later = 0, leaves = 0, wanders = 0, start = emptyState, since = 25, level = "A1" } = learner;
+  const theirs = outline(suggestCourseSlug(level));
   const rng = seeded(seed);
   const mind = mindOf(learner, rng);
   let state = start(summaries);
@@ -164,7 +164,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
   const story: Story = { looks: {}, sessions: 0, reviews: 0, days: 0, row: 0, promises: 0, kept: 0, named: 0, asked: 0, took: {}, waited: {}, test: null, broken: [] };
   const fail = (what: string, how: string) => void story.broken.push({ what, day: day + 1, how });
   const watch = watchOf(state, fail);
-  const topic = A1.wordBank![0];
+  const topic = theirs.wordBank![0];
   /** exercises and test questions met, by lesson, the oldest first */
   const seen = new Map<string, string[]>();
   const met = (lesson: string, ids: string[]) => void seen.set(lesson, remember(seen.get(lesson) ?? [], ids));
@@ -233,17 +233,17 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     const answers = Object.fromEntries(lesson.steps.flatMap((s) => (s.type === "exercise" ? s.items : [])).map((x) => [x.id, mind.askLine()]));
     for (const s of lesson.steps) if (s.type === "vocab") for (const w of s.words) mind.study(vocabKey(course.slug, w.word), day);
     state = applyCompleteLesson(state, course.slug, lesson.slug, Math.round(right * 100), now, lesson.review ? "review" : "lesson", lessonOutcome(course, lesson, answers));
-    if (lesson.parts) state = applyLeaveMarks(state, course.slug, lesson.slug, ["heard:talk", "hear", "heard:hear"]);
+    if (lesson.parts) state = applyLeaveMarks(state, course.slug, lesson.slug, ["heard:talk", ...(lesson.parts.hear ? ["hear", "heard:hear"] : [])]);
     watch.close(step.course, step.lesson);
     row = 0;
   };
 
   const takeTest = (step: TestStep) => {
     watch.test(step.course);
-    if (step.course.slug === A1.slug && !story.test) {
+    if (step.course.slug === theirs.slug && !story.test) {
       // two courses may teach one spelling: learned in either, it is known
       const known = new Set(mind.met().map(spellingOf));
-      const words = wordsOf(watch.asked(A1));
+      const words = wordsOf(watch.asked(theirs));
       story.test = { day: day + 1, days: story.days, sessions: story.sessions, reviews: story.reviews, took: Object.values(story.took).flat(), words: words.length, left: words.filter((w) => !known.has(w)) };
     }
     const course = whole(step.course.slug);
@@ -281,14 +281,14 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     const learned = new Set([...queue, ...taught.map((x) => x.key)]);
     const old = new Set(items.filter(isScored).flatMap(itemWords).filter((k) => learned.has(k))).size;
     const mistakes = items.filter((x) => x.kind === "exercise" && x.from !== undefined).length;
-    const theirs = cards.filter((x) => added.some((a) => a.key === x.key)).length;
+    const own = cards.filter((x) => added.some((a) => a.key === x.key)).length;
     // what the learner added this morning may take places in a review; nothing else changed overnight
     const plan = reviewPlan({ words: queue.length, mistakes: dueMistakes(state.mistakes, today).length, taught: taught.length, added: added.length });
     const most = told.again.length + told.more;
     const least = most - (adds ? NEW_PLACES * (plan.added - told.added) : 0);
     const lesson = lessonIn(study);
     const { pack = null, part = null } = lesson ? openAt(lesson, state) : {};
-    const text = part && part !== "words" ? pack!.parts!.names[part] : null;
+    const text = part && part !== "words" ? (pack!.parts!.names[part] ?? null) : null;
     const said = told.next;
     judge(told, [
       told.kind !== (review ? "review" : "lesson") && `a ${review ? "review" : "lesson"} came`,
@@ -297,7 +297,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
       review && (old < least || old > most) && `${old} old words asked`,
       review && mistakes !== told.mistakes && `${mistakes} mistakes asked`,
       // of another lesson only the title is said, and the part
-      (told.kind === "review" || !said || said.same) && (theirs < told.added || (!adds && theirs > told.added)) && `${theirs} of the learner's own words taught`,
+      (told.kind === "review" || !said || said.same) && (own < told.added || (!adds && own > told.added)) && `${own} of the learner's own words taught`,
       // nothing said of a lesson: after a review none is left, else it is the one just practised, as a whole
       !said && (told.kind === "review" ? pack !== null : pack !== from || part !== null) && `the lesson was "${pack?.title}", ${part}`,
       said !== null && (pack?.title !== said.title || (pack === from) !== said.same) && `the lesson was "${pack?.title}"`,
@@ -310,7 +310,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     today = todayKey(now);
     const addsWord = ownEvery > 0 && day % ownEvery === ownEvery - 1;
     const adds = addsWord || day === topicOn;
-    if (day === topicOn) state = applyToggleTopic(state, topicKey(A1.slug, topic.id));
+    if (day === topicOn) state = applyToggleTopic(state, topicKey(theirs.slug, topic.id));
     if (addsWord) state = applyAddCustomWord(state, { word: `zz${"abcdefghijklmnopqrstuvwxyz"[Math.floor(day / 26)]}${"abcdefghijklmnopqrstuvwxyz"[day % 26]}`, meaning: `nghĩa ${day}`, example: "", ipa: "" }, now);
     if (!away(day)) {
       story.days++;
@@ -402,7 +402,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
         fixed,
         lessons: summaries.reduce((n, c) => n + courseStanding(c, state).covered, 0),
         levels: summaries.filter((c) => courseStanding(c, state).passed).length,
-        topic: topic.words.filter((w) => state.srs[vocabKey(A1.slug, w.word)]).length,
+        topic: topic.words.filter((w) => state.srs[vocabKey(theirs.slug, w.word)]).length,
       };
     }
   }

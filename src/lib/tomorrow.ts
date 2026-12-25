@@ -1,7 +1,7 @@
 import { apartFrom, asksAnything, dueMistakes, dueWords, needsReview, reviewPlan, TAUGHT_AT_ONCE, waitingFor } from "./due";
 import type { StudyStep } from "./learn-path";
 import { freshWords } from "./new-words";
-import { textOf, type Coming } from "./part-text";
+import { comingOf, type Coming } from "./part-text";
 import type { PracticePack } from "./practice";
 import { addDays, type ProgressState } from "./progress-core";
 import type { KeyedWord, Waiting, WordBook } from "./word-book";
@@ -58,7 +58,7 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing }
   const part = study?.kind === "lesson" ? (study.part ?? null) : null;
   const next: Coming | null =
     study?.kind === "lesson" || study?.kind === "chapter"
-      ? { title: study.lesson.title, part, text: part && textOf(study.lesson, part), same: pack !== null && pack.course === study.course.slug && pack.lesson === study.lesson.slug }
+      ? comingOf(study.lesson, part, pack !== null && pack.course === study.course.slug && pack.lesson === study.lesson.slug)
       : null;
   const load = { words: words.length, mistakes: dueMistakes(state.mistakes, day).length, taught: taught.length, added: added.length };
   if (needsReview(waitingFor(load), state.reviews.run) || !study || study.kind === "done") {

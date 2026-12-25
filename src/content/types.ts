@@ -154,8 +154,8 @@ export type LessonMedia =
   | { kind: "youtube"; youtubeId: string; title: string; source: string; minutes: number; lang: "vi" | "en"; note: string }
   | { kind: "link"; url: string; title: string; source: string; lang: "vi" | "en"; note: string };
 
-/** The five short sessions a lesson is learned in, in quick practice, in their order (see lib/parts). */
-export type LessonPart = "words" | "talk" | "hear" | "read" | "own";
+/** The short sessions a lesson is learned in, in quick practice, in their order: five of them in each lesson (see lib/parts). */
+export type LessonPart = "words" | "talk" | "hear" | "drill" | "read" | "own";
 
 /** A piece of a conversation asked about on its own: the lines from the end of the piece before, up to `to` (not included). */
 export interface ScenePiece {
@@ -203,8 +203,8 @@ export type HelpWord = [en: string, vi: string];
 
 /** What a lesson's short sessions need on top of the lesson itself (content/parts). */
 export interface LessonParts {
-  /** five more words, from the word bank: met just before the text each of them stands in */
-  words: { hear: string[]; read: string[] };
+  /** more words, from the word bank: met just before the text each of them stands in */
+  words: { talk?: string[]; hear?: string[]; read: string[] };
   /** the lesson's conversation */
   talk: {
     pieces: ScenePiece[];
@@ -212,7 +212,7 @@ export interface LessonParts {
     replies: ListenChooseExercise[];
   };
   /** real people: a passage cut from a VOA lesson (content/audio/clips.json) */
-  hear: {
+  hear?: {
     title: string;
     /** who and where, in Vietnamese, giving no answer away */
     context: string;
@@ -223,6 +223,8 @@ export interface LessonParts {
     message: ListenChooseExercise;
     messageVi: string;
   };
+  /** the lesson's point, practised on its own: short, as "Used to: trước đây từng" */
+  drill?: { title: string };
   /** the lesson's reading text */
   read: {
     /** a statement in English, as in the exam: True, False, They don't say */
@@ -246,7 +248,7 @@ export interface Lesson {
   minutes: number;
   media?: LessonMedia;
   /** the names of its short sessions, but the first: a lesson that has them is learned part by part in quick practice */
-  parts?: Record<Exclude<LessonPart, "words">, string>;
+  parts?: Partial<Record<Exclude<LessonPart, "words">, string>>;
   /** words from the course's bank that those sessions teach besides the lesson's own, as they are written */
   extras?: string[];
   /** added to a course that people had already begun: nobody who is past its place is asked to go back for it */

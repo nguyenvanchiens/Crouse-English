@@ -1,8 +1,8 @@
 import type { Course, Lesson, LessonPart, Level } from "@/content/types";
 import { FINAL_PASS, FINAL_SLUG } from "@/content/review";
-import { TAUGHT_AT_A1 } from "@/content/twins";
+import { TAUGHT_BEFORE } from "@/content/twins";
 import { askedLessons, isLevel } from "./course-utils";
-import { PARTS, withLater, withPart, withSkip } from "./part-marks";
+import { COURSE_PARTS, PARTS, withLater, withPart, withSkip } from "./part-marks";
 import { RACE } from "@/content/race";
 import { emptyDaily, questKey, questsFor } from "./quests";
 import {
@@ -163,10 +163,10 @@ function savedRecord(raw: string | null): Record<string, unknown> | null {
 export const reviewCopy = ({ mistakes, reviews, tests }: ProgressState): Pick<ProgressState, "mistakes" | "reviews" | "tests"> => ({ mistakes, reviews, tests });
 
 /**
- * The parts of the lessons, kept apart only: such a page would save the progress without them, and they would be gone.
- * `savedState` is the progress as it is saved, without them.
+ * The parts of the lessons, kept apart only: such a page would save the progress without them, and they would be gone;
+ * with the courses that had parts then. `savedState` is the progress as it is saved, without them.
  */
-export const partsCopy = ({ parts, before }: ProgressState): { marks: ProgressState["parts"]; before: string[] } => ({ marks: parts, before });
+export const partsCopy = ({ parts, before }: ProgressState): { marks: ProgressState["parts"]; before: string[]; courses: string[] } => ({ marks: parts, before, courses: Object.keys(COURSE_PARTS) });
 export function savedState(state: ProgressState): Omit<ProgressState, "parts" | "before"> {
   const saved: Partial<ProgressState> = { ...state };
   delete saved.parts;
@@ -184,13 +184,21 @@ const behind = ({ lessons, practiced }: ProgressState): string[] => [
 
 /**
  * The progress saved; `copy` is what was kept of the review, used when the progress was saved without it, and `parts`
- * what was kept of the lessons' parts: without it this learner comes from before there were any.
+ * what was kept of the lessons' parts: without it this learner comes from before there were any, and in a course it
+ * does not name, from before that one had them.
  */
 export function parseState(raw: string | null, copy: string | null = null, parts: string | null = null): ProgressState {
   const state = parseMain(raw, copy);
   const kept = savedRecord(parts);
   if (kept === null) return { ...state, before: behind(state) };
-  return { ...state, parts: isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {}, before: strings(kept.before) };
+  // the first course to have them did not say so
+  const known = kept.courses === undefined ? Object.keys(COURSE_PARTS).slice(0, 1) : strings(kept.courses);
+  const later = Object.keys(COURSE_PARTS).filter((c) => !known.includes(c));
+  return {
+    ...state,
+    parts: isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {},
+    before: [...new Set([...strings(kept.before), ...behind(state).filter((k) => later.some((c) => k.startsWith(`${c}/`)))])],
+  };
 }
 
 function parseMain(raw: string | null, copy: string | null): ProgressState {
@@ -603,11 +611,10 @@ export function applyReviewWord(state: ProgressState, key: string, remembered: b
   return applyQuestAwards({ ...next, points: awardVocab(next.points, today, now), daily: { ...d, words: d.words + 1 } }, now);
 }
 
-const A1_KEY = "tieng-anh-a1";
-const SHARED = new Set(Object.entries(TAUGHT_AT_A1).flatMap(([course, words]) => words.map((w) => vocabKey(course, w))));
-/** A word's card; of one that a later course teaches again, the card it got at A1 until it has its own. */
-export const cardOf = (srs: Record<string, SrsCard>, key: string): SrsCard | undefined =>
-  srs[key] ?? (SHARED.has(key) ? srs[vocabKey(A1_KEY, key.slice(key.indexOf("/") + 1))] : undefined);
+/** The key a word has at the level below that teaches it too. */
+const TWIN = new Map(Object.entries(TAUGHT_BEFORE).flatMap(([course, before]) => Object.entries(before).flatMap(([level, words]) => words.map((w) => [vocabKey(course, w), vocabKey(level, w)] as const))));
+/** A word's card; of one that a level below teaches too, the card it got there until it has its own. */
+export const cardOf = (srs: Record<string, SrsCard>, key: string): SrsCard | undefined => srs[key] ?? srs[TWIN.get(key) ?? key];
 
 /**
  * A word met in a quick-practice session: right moves it to the next box when it is due (or new), and leaves

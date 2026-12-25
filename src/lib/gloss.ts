@@ -9,6 +9,7 @@ import type { GlossPiece } from "./practice";
 const IRREGULAR: Record<string, string> = {
   children: "child", people: "person", men: "man", women: "woman", feet: "foot", teeth: "tooth", wives: "wife",
   went: "go", ate: "eat", saw: "see", met: "meet", bought: "buy", took: "take", came: "come", made: "make", had: "have", did: "do", drank: "drink", gave: "give", wrote: "write", slept: "sleep", swam: "swim", left: "leave",
+  said: "say", heard: "hear", taught: "teach", found: "find", ran: "run", chose: "choose", sent: "send", shown: "show", seen: "see", eaten: "eat", done: "do",
 };
 
 /** The words `form` may be a form of, the likeliest first. A base of two letters is none: "his" is not "hi". */
@@ -43,7 +44,8 @@ export function glossText(paragraphs: readonly string[], glossary: readonly { wo
   const meanings = new Map<string, string>();
   for (const { word, meaning } of glossary) if (!meanings.has(plain(word))) meanings.set(plain(word), meaning);
   const hard = new Set(meanings.keys());
-  const known = (word: string) => ({ vi: meanings.get(word)!, ...(hard.has(word) ? { hard: true as const } : {}) });
+  // a name that looks like words of the course has an empty meaning: nothing to say of it
+  const known = (word: string) => (meanings.get(word) ? { vi: meanings.get(word)!, ...(hard.has(word) ? { hard: true as const } : {}) } : {});
   for (const { w, vi } of words) if (!meanings.has(plain(w))) meanings.set(plain(w), vi);
   const longest = Math.max(1, ...[...meanings.keys()].map((k) => k.split(" ").length));
 

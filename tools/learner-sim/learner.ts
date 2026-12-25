@@ -1,4 +1,4 @@
-import type { Course, LessonPart } from "@/content/types";
+import type { Course, LessonPart, Level } from "@/content/types";
 import { isWritten, type OwnText } from "@/lib/own-text";
 import { heardWhole, isRetry, isScored, retriesOf, returnsAtOnce, type Answer, type Item, type Outcome, type PracticePack } from "@/lib/practice";
 import { lessonKey, type ProgressState } from "@/lib/progress-core";
@@ -45,6 +45,8 @@ export interface Learner {
   /** the progress they come with, and how many days ago they last studied */
   start?: (courses: Course[]) => ProgressState;
   since?: number;
+  /** the level they learn, whose test ends their story; A1 if not said */
+  level?: Level;
 }
 
 /** A practice page as it was opened: a lesson's whole session or one of its parts, or a review of everything learned (no pack). */
@@ -118,7 +120,8 @@ export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false,
     const key = lessonKey(pack.course, pack.lesson);
     if (part === "own" && puts) written.set(key, "frames" in own.write ? { gaps: own.write.frames.map((f) => f.sample) } : { text: own.write.model });
     if (part === "own" && isWritten(own, written.get(key) ?? {})) marks.add("wrote");
-    if ((part === "talk" || part === "hear") && heardWhole(pack.parts[part].scene, heard)) marks.add(`heard:${part}`);
+    const scene = part === "talk" || part === "hear" ? pack.parts[part]?.scene : undefined;
+    if (scene && heardWhole(scene, heard)) marks.add(`heard:${part}`);
     return { screens, outcomes, marks: [...marks] };
   };
 

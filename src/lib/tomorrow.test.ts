@@ -14,25 +14,26 @@ import { listsOf, wordBook, type Waiting } from "./word-book";
 const TODAY = "2026-12-23";
 const NEXT = addDays(TODAY, 1);
 const courses = (await getCourses()).filter((c) => c.status === "open");
-const [A1, A2] = ["tieng-anh-a1", "tieng-anh-a2"].map((s) => courses.find((c) => c.slug === s)!);
-const study = lessonsOf(A2).filter((l) => !l.final);
-const packOf = (lesson: string): PracticePack => buildPack(A2, lesson, courses)!;
+const [A1, B1] = ["tieng-anh-a1", "tieng-anh-b1"].map((s) => courses.find((c) => c.slug === s)!);
+/** The lessons of a course that are practised as a whole. */
+const study = lessonsOf(B1).filter((l) => !l.final);
+const packOf = (lesson: string): PracticePack => buildPack(B1, lesson, courses)!;
 const pack = packOf(study[2].slug);
-const bookOf = (p: PracticePack) => wordBook([{ course: p.course, lists: [p.words] }, ...[A1, A2].map((c) => ({ course: c.slug, lists: listsOf(courseWords(c)) }))]);
+const bookOf = (p: PracticePack) => wordBook([{ course: p.course, lists: [p.words] }, ...[A1, B1].map((c) => ({ course: c.slug, lists: listsOf(courseWords(c)) }))]);
 const book = bookOf(pack);
 const OLD = listsOf(courseWords(A1)).flat().map((w) => vocabKey(A1.slug, w.w));
-const outline = [outlineCourse(A2)];
+const outline = [outlineCourse(B1)];
 const covered = (upTo: number): ProgressState["practiced"] =>
-  Object.fromEntries(study.slice(0, upTo).map((l, i) => [lessonKey(A2.slug, l.slug), { n: 2, best: 90, at: `2026-12-${String(i + 1).padStart(2, "0")}T08:00:00.000Z`, covered: true }]));
+  Object.fromEntries(study.slice(0, upTo).map((l, i) => [lessonKey(B1.slug, l.slug), { n: 2, best: 90, at: `2026-12-${String(i + 1).padStart(2, "0")}T08:00:00.000Z`, covered: true }]));
 /** Just out of a session on the third lesson, the two before it behind the learner. */
 const after = (over: Partial<ProgressState> = {}): ProgressState => ({
   ...emptyState(),
-  practiced: { ...covered(2), [lessonKey(A2.slug, pack.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } },
+  practiced: { ...covered(2), [lessonKey(B1.slug, pack.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } },
   ...over,
 });
 const cards = (keys: string[], card: (i: number) => SrsCard): Record<string, SrsCard> => Object.fromEntries(keys.map((k, i) => [k, card(i)]));
-const own = pack.words.map((w) => vocabKey(A2.slug, w.w));
-const wrong = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [exerciseKey(A2.slug, `x${i}`), { box: 0, due: NEXT }]));
+const own = pack.words.map((w) => vocabKey(B1.slug, w.w));
+const wrong = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [exerciseKey(B1.slug, `x${i}`), { box: 0, due: NEXT }]));
 const none: Waiting = { taught: [], added: [] };
 const read = (s: ProgressState, p: PracticePack | null = pack, waiting = none, missing = false) => tomorrowOf({ state: s, book, study: studyStep(outline, s), pack: p, today: TODAY, waiting, missing });
 /** Words never asked, as the loader gives them. */
@@ -118,7 +119,7 @@ describe("what waits tomorrow", () => {
 
   it("the chapter to go over after a test failed", () => {
     const chapter = study.find((l) => l.review)!;
-    const s = after({ practiced: covered(study.length), srs: cards(own, () => ({ box: 1, due: NEXT })), tests: { [A2.slug]: { at: `${TODAY}T08:00:00.000Z`, score: 50, weak: [chapter.slug], revised: [] } } });
+    const s = after({ practiced: covered(study.length), srs: cards(own, () => ({ box: 1, due: NEXT })), tests: { [B1.slug]: { at: `${TODAY}T08:00:00.000Z`, score: 50, weak: [chapter.slug], revised: [] } } });
     expect(studyStep(outline, s)).toMatchObject({ kind: "chapter", lesson: { slug: chapter.slug } });
     expect(read(s)).toMatchObject({ kind: "lesson", next: { title: chapter.title, part: null, text: null, same: false } });
   });
@@ -130,7 +131,7 @@ describe("what waits tomorrow", () => {
 
   it("only mistakes, for who has nothing left to study", () => {
     const s = after({ mistakes: wrong(2) });
-    expect(tomorrowOf({ state: s, book, study: { kind: "done", course: A2 }, pack: null, today: TODAY, waiting: none, missing: false })).toEqual({ kind: "review", again: [], more: 0, mistakes: 2, fresh: [], added: 0, next: null });
+    expect(tomorrowOf({ state: s, book, study: { kind: "done", course: B1 }, pack: null, today: TODAY, waiting: none, missing: false })).toEqual({ kind: "review", again: [], more: 0, mistakes: 2, fresh: [], added: 0, next: null });
     // a lesson's session may have no place for one: none is named
     expect(read(after({ mistakes: wrong(2) }))).toMatchObject({ kind: "lesson", mistakes: 0 });
   });
@@ -149,8 +150,8 @@ describe("what waits tomorrow", () => {
   it("no word the learner added after a chapter's practice, which has no place for them", () => {
     const chapter = study.findIndex((l) => l.review);
     const p = packOf(study[chapter].slug);
-    const met = cards(p.words.map((w) => vocabKey(A2.slug, w.w)), () => ({ box: 3, due: "2027-01-05" }));
-    const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(A2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: { ...met, ...cards(OLD.slice(0, 2), () => ({ box: 1, due: NEXT })) } };
+    const met = cards(p.words.map((w) => vocabKey(B1.slug, w.w)), () => ({ box: 3, due: "2027-01-05" }));
+    const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(B1.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: { ...met, ...cards(OLD.slice(0, 2), () => ({ box: 1, due: NEXT })) } };
     expect(studyStep(outline, s)).toMatchObject({ kind: "lesson", lesson: { slug: p.lesson } });
     expect(tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [], added: never(80, 5) }, missing: false })).toMatchObject({ kind: "lesson", added: 0 });
   });
@@ -158,15 +159,15 @@ describe("what waits tomorrow", () => {
   it("nor calls a word new after a chapter's practice that a full lesson has taught: it is asked with the old ones", () => {
     const chapter = study.findIndex((l) => l.review);
     const p = packOf(study[chapter].slug);
-    const [one, two, three, ...rest] = p.words.map((word) => ({ key: vocabKey(A2.slug, word.w), word }));
-    const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(A2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: cards(rest.map((x) => x.key), () => ({ box: 3, due: "2027-01-05" })) };
+    const [one, two, three, ...rest] = p.words.map((word) => ({ key: vocabKey(B1.slug, word.w), word }));
+    const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(B1.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: cards(rest.map((x) => x.key), () => ({ box: 3, due: "2027-01-05" })) };
     const told = tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [one, two], added: [] }, missing: false });
     expect(told).toMatchObject({ kind: "lesson", again: [one.word.w, two.word.w], fresh: [three.word.w] });
   });
 
   it("names an old word written like a new one of the lesson, whose turn then comes later; not when it is the lesson's last", () => {
     const twin = vocabKey(A1.slug, pack.words[0].w);
-    const with2 = wordBook([{ course: A2.slug, lists: [pack.words] }, { course: A1.slug, lists: [[{ ...pack.words[0], vi: "nghĩa khác" }], ...listsOf(courseWords(A1))] }]);
+    const with2 = wordBook([{ course: B1.slug, lists: [pack.words] }, { course: A1.slug, lists: [[{ ...pack.words[0], vi: "nghĩa khác" }], ...listsOf(courseWords(A1))] }]);
     const srs = { [twin]: { box: 0, due: NEXT }, [OLD[0]]: { box: 1, due: NEXT } };
     const told = (s: ProgressState) => tomorrowOf({ state: s, book: with2, study: studyStep(outline, s), pack, today: TODAY, waiting: none, missing: false })!;
     const t = told(after({ srs }));
@@ -200,15 +201,15 @@ describe("what waits tomorrow", () => {
         { course: CUSTOM_COURSE, lists: [[extra]] },
         // some of the lesson's words were taught by the course before as well
         { course: A1.slug, lists: [lesson.words.map((w) => ({ ...w, vi: `nghĩa khác ${w.w}` }))] },
-        ...[A1, A2].map((c) => ({ course: c.slug, lists: listsOf(courseWords(c)) })),
+        ...[A1, B1].map((c) => ({ course: c.slug, lists: listsOf(courseWords(c)) })),
       ]);
-      const mine = lesson.words.map((w) => vocabKey(A2.slug, w.w));
+      const mine = lesson.words.map((w) => vocabKey(B1.slug, w.w));
       // every size up to a full review, then a few heaps
       for (const n of [...Array.from({ length: 24 }, (_, i) => i), 30, 45]) {
         for (const met of new Set([0, 2, 5, mine.length - 3, mine.length])) {
           const s: ProgressState = {
             ...emptyState(),
-            practiced: { ...covered(study.findIndex((l) => l.slug === lesson.lesson)), [lessonKey(A2.slug, lesson.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } },
+            practiced: { ...covered(study.findIndex((l) => l.slug === lesson.lesson)), [lessonKey(B1.slug, lesson.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } },
             srs: {
               ...cards(OLD.slice(n, 2 * n), (i) => ({ box: i % 6, due: addDays(NEXT, -(i % 5)) })),
               ...cards(mine.slice(0, met), (i) => ({ box: i % 2, due: addDays(NEXT, i < 5 ? 0 : 9) })),
@@ -216,7 +217,7 @@ describe("what waits tomorrow", () => {
             },
           };
           // a chapter's words were taught by its lessons, some of these done in full
-          const full = lesson.review ? lesson.words.slice(met, met + ((n * 2) % 5)).map((word) => ({ key: vocabKey(A2.slug, word.w), word })) : [];
+          const full = lesson.review ? lesson.words.slice(met, met + ((n * 2) % 5)).map((word) => ({ key: vocabKey(B1.slug, word.w), word })) : [];
           const waiting: Waiting = { taught: [...never(OLD.length - 40, (n * 5 + met) % 19), ...full], added: never(OLD.length - 10, (n * 3 + met) % 7) };
           const old = new Set([...dueWords(s.srs, NEXT, (k) => words.get(k) !== undefined), ...waiting.taught.map((x) => x.key)]);
           // told after the lesson itself, or after a review, which does not know the lesson's words
@@ -226,7 +227,7 @@ describe("what waits tomorrow", () => {
             // as it was, and with a word of their own that goes before the topics' ones
             for (const added of [waiting.added, [{ key: vocabKey(CUSTOM_COURSE, extra.w), word: extra }, ...waiting.added]]) {
               const common = { srs: s.srs, today: NEXT, tts: true, rng: seeded(n * 7 + met), book: words, taught: waiting.taught, added };
-              const items = t.kind === "review" ? buildReview(common) : buildSession(lesson, { ...common, seen: [], stt: true, sessions: sessionsBefore(s, A2.slug, lesson.lesson) });
+              const items = t.kind === "review" ? buildReview(common) : buildSession(lesson, { ...common, seen: [], stt: true, sessions: sessionsBefore(s, B1.slug, lesson.lesson) });
               const at = `${lesson.lesson}, ${n} old, ${met} met, ${added.length} added${from ? "" : ", after a review"}`;
               const asked = new Set(items.filter(isScored).flatMap(itemWords));
               const again = [...asked].filter((k) => old.has(k));

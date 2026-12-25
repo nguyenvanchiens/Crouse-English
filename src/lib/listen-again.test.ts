@@ -25,7 +25,7 @@ describe("the pieces a review can end with", () => {
   it("are the questions of the conversations and of the real people, each with the lines it is about and no other", () => {
     for (const l of lessons) {
       const { talk, hear } = packParts(A1, l)!;
-      const asks = [...talk.asks.map((a) => ({ ...a, scene: talk.scene })), ...hear.asks.map((a) => ({ ...a, scene: hear.scene }))];
+      const asks = [...talk.asks.map((a) => ({ ...a, scene: talk.scene })), ...(hear?.asks ?? []).map((a) => ({ ...a, scene: hear!.scene }))];
       expect(of(l.slug).map((p) => p.exercise.id)).toEqual(asks.map((a) => a.exercise.id));
       for (const [i, p] of of(l.slug).entries()) {
         const { scene, from, to } = asks[i];

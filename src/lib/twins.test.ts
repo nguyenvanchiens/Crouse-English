@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TAUGHT_AT_A1 } from "@/content/twins";
+import { TAUGHT_BEFORE } from "@/content/twins";
 import { getCourses } from "./content";
 import { wordsMet } from "./learn-path";
 import { seeded } from "./practice";
@@ -12,7 +12,7 @@ const NOW = new Date(2026, 11, 24, 9);
 const courses = await getCourses();
 const A2 = courses.find((c) => c.slug === "tieng-anh-a2")!;
 /** The A2 lesson with most words that A1 teaches, and those. */
-const twins = new Set(TAUGHT_AT_A1[A2.slug]);
+const twins = new Set(TAUGHT_BEFORE[A2.slug]["tieng-anh-a1"]);
 const lesson = A2.modules
   .flatMap((m) => m.lessons)
   .map((l) => ({ l, words: l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word) : [])) }))
@@ -32,13 +32,20 @@ describe("a word that A2 teaches again after A1", () => {
     expect(cardOf({ "tieng-anh-a1/book": far }, "tieng-anh-a2/book")).toBeUndefined();
   });
 
+  it("the same for one that B1 teaches again after A2", () => {
+    expect(cardOf({ "tieng-anh-a2/forget": far }, "tieng-anh-b1/forget")).toEqual(far);
+    // bản báo cáo there, đưa tin here
+    expect(cardOf({ "tieng-anh-a2/report": far }, "tieng-anh-b1/report")).toBeUndefined();
+  });
+
   it("is asked in its lesson there, not taught, and counts as met", () => {
     expect(known.length).toBeGreaterThan(2);
     const pack = buildPack(A2, lesson.l.slug, courses)!;
     const cards = (srs: Record<string, SrsCard>) =>
       buildSession(pack, { srs, today: TODAY, tts: true, stt: false, seen: [], rng: seeded(1), sessions: 0 }).flatMap((x) => (x.kind === "teach" ? [x.word.w] : []));
     expect(cards({}).some((w) => twins.has(w))).toBe(true);
-    expect(cards(atA1(far))).toEqual(rest.slice(0, 4));
+    // its words come in the order they are heard in its conversation
+    expect(cards(atA1(far))).toEqual(pack.words.map((w) => w.w).filter((w) => rest.includes(w)).slice(0, 4));
     const met = (srs: Record<string, SrsCard>) => wordsMet({ ...emptyState(), srs }, A2, lesson.l).met;
     expect(met({})).toBe(0);
     expect(met(atA1(far))).toBe(known.length);

@@ -9,7 +9,7 @@ import { cardOf, exerciseKey, lessonKey, marksOf, vocabKey, type ProgressState, 
 import { normalize } from "./scoring";
 import { freshFirst, shuffled, type Rng } from "./test-draw";
 import { turned } from "./turned";
-import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-book";
+import { listsIn, sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-book";
 
 /*
  * Puts a session together, in the browser. A lesson's: its new words taught and asked, the words due from every
@@ -82,7 +82,7 @@ export interface Ask {
 type QuizKind = "meaning" | "recall" | "listen" | "hear";
 
 /** An exercise answered by picking or ordering what is on the screen; the others are typed from memory. */
-const isPicked = (x: Exercise) => x.kind === "multiple-choice" || x.kind === "listen-choose" || x.kind === "reorder";
+export const isPicked = (x: Exercise) => x.kind === "multiple-choice" || x.kind === "listen-choose" || x.kind === "reorder";
 const spellable = (w: PackWord, max = 12) => /^[a-z'-]+$/i.test(w.w) && w.w.length >= 2 && w.w.length <= max;
 const sounds = (a: PackWord, b: PackWord) => normalize(a.w) === normalize(b.w) || (a.ipa !== "" && a.ipa === b.ipa);
 
@@ -157,7 +157,7 @@ export const canAsk = (x: Exercise, tts: boolean, sound?: unknown) => tts || sou
 /** A word never asked: learned in a full lesson (`old`), or new. */
 export const first = (x: KeyedWord, old: boolean): Ask => ({ ...x, box: 0, old });
 /** The words a session is built from when nothing else was loaded: its lesson's. */
-export const ownBook = (pack: PracticePack): WordBook => wordBook([{ course: pack.course, lists: [pack.words, ...(pack.parts ? [[...pack.parts.extra.hear, ...pack.parts.extra.read]] : []), pack.earlier] }]);
+export const ownBook = (pack: PracticePack): WordBook => wordBook([{ course: pack.course, lists: listsIn(pack) }]);
 const byBox = (a: Ask, b: Ask) => a.box - b.box;
 
 /**
@@ -244,7 +244,7 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
 const COMPLETES = new Set(["o'clock", "years", "old", "if"]);
 
 /** A sentence to build from tiles, one using a word of the session if there is one. */
-function buildItem(pack: PracticePack, focus: readonly Ask[], rng: Rng, id: (k: string) => string): Item[] {
+export function buildItem(pack: PracticePack, focus: readonly Ask[], rng: Rng, id: (k: string) => string): Item[] {
   const focusRe = focus.map((x) => new RegExp(`\\b${x.word.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
   const candidates = shuffled(pack.sentences.filter((s) => buildable(s.en)), rng);
   const sentence = candidates.find((s) => focusRe.some((re) => re.test(s.en))) ?? candidates[0];

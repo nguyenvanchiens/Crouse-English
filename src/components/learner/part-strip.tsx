@@ -1,9 +1,9 @@
-import { BookOpenText, Check, Headphones, Layers, MessagesSquare, PenLine, type LucideIcon } from "lucide-react";
+import { BookOpenText, Check, Headphones, Layers, MessagesSquare, PenLine, Puzzle, type LucideIcon } from "lucide-react";
 import type { LessonPart } from "@/content/types";
 import type { PartMark } from "@/lib/part-text";
 
 /** The sign of each short session, the same on every screen. */
-export const PART_ICONS: Record<LessonPart, LucideIcon> = { words: Layers, talk: MessagesSquare, hear: Headphones, read: BookOpenText, own: PenLine };
+export const PART_ICONS: Record<LessonPart, LucideIcon> = { words: Layers, talk: MessagesSquare, hear: Headphones, drill: Puzzle, read: BookOpenText, own: PenLine };
 
 const TILE: Record<PartMark["state"], string> = {
   done: "border-ink bg-leaf text-card",

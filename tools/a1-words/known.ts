@@ -42,7 +42,7 @@ const known = new Set([...SMALL, ...NAMES.map((n) => n.toLowerCase())]);
 const learn = (words: string[]) => words.forEach((w) => [...forms(w.toLowerCase()), ...(OTHER[w.toLowerCase()] ?? [])].forEach((x) => known.add(x)));
 const everywhere = new Set<string>();
 const own = (l: Lesson) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word) : []));
-for (const w of [...[...lessons.values()].flatMap(own), ...(course.wordBank ?? []).flatMap((t) => t.words.map((x) => x.word)), ...Object.values(parts).flatMap((p) => [...p.words.hear, ...p.words.read])])
+for (const w of [...[...lessons.values()].flatMap(own), ...(course.wordBank ?? []).flatMap((t) => t.words.map((x) => x.word)), ...Object.values(parts).flatMap((p) => [...(p.words.hear ?? []), ...p.words.read])])
   [...forms(w.toLowerCase()), ...(OTHER[w.toLowerCase()] ?? [])].forEach((x) => everywhere.add(x));
 
 const tokens = (text: string) => text.replace(/’/g, "'").match(/[A-Za-z]+(?:'[a-z]+)?/g)?.map((w) => w.toLowerCase().replace(/'(s|m|re|ve|ll|d|t)$/, "")) ?? [];
@@ -57,16 +57,16 @@ for (const slug of order) {
   const l = lessons.get(slug);
   const p = parts[slug];
   if (l) learn(own(l));
-  learn([...p.words.hear, ...p.words.read]);
+  learn([...(p.words.hear ?? []), ...p.words.read]);
   if (want && want !== slug) continue;
   const step = <T extends Lesson["steps"][number]["type"]>(t: T) => l?.steps.find((s): s is Extract<Lesson["steps"][number], { type: T }> => s.type === t);
   const write = p.own.write;
   const texts: [string, string[]][] = [
     ["conversation", step("dialogue")?.lines.map((x) => x.en) ?? []],
     ["reading text", step("reading")?.paragraphs ?? []],
-    ["real people", p.hear.lines.map((x) => x.en)],
+    ["real people", p.hear?.lines.map((x) => x.en) ?? []],
     ["replies", p.talk.replies.flatMap((r) => [r.audioText, ...r.options])],
-    ["message", [p.hear.message.audioText]],
+    ["message", p.hear ? [p.hear.message.audioText] : []],
     ["statement", p.read.statement ? [p.read.statement.prompt] : []],
     ["asking", p.own.ask.flatMap((c) => [...c.en, c.reply])],
     ["writing", "frames" in write ? write.frames.map((f) => `${f.before} ${f.sample} ${f.after}`) : [write.model]],

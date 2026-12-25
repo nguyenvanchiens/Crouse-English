@@ -1,4 +1,4 @@
-import type { AskCard, Exercise, Frame, HelpWord, LessonPart, Level, ListenChooseExercise } from "@/content/types";
+import type { AskCard, Exercise, Frame, HelpWord, Lesson, Level, ListenChooseExercise } from "@/content/types";
 import type { Asked } from "./progress-core";
 import type { Stretch } from "./scene";
 import { checkChoice, checkCorrection, checkFillBlank, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
@@ -147,11 +147,11 @@ export interface PackOwn {
   check: [string, string];
 }
 export interface PackParts {
-  names: Record<Exclude<LessonPart, "words">, string>;
+  names: NonNullable<Lesson["parts"]>;
   /** words met just before the text they stand in */
-  extra: { hear: PackWord[]; read: PackWord[] };
+  extra: { talk: PackWord[]; hear: PackWord[]; read: PackWord[] };
   talk: { scene: Scene; asks: SceneAsk[]; replies: Said[] };
-  hear: { scene: Scene; asks: SceneAsk[]; message: Said };
+  hear?: { scene: Scene; asks: SceneAsk[]; message: Said };
   read: PackRead;
   own: PackOwn;
 }

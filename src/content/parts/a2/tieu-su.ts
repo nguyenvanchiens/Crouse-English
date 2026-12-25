@@ -1,0 +1,100 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["move"], read: ["poor", "college", "retire"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["a2-n04-d1"] },
+      { to: 8, ask: ["a2-n04-d2"] },
+      { to: 12, ask: ["a2-n04-d3"] },
+    ],
+    replies: [
+      reply(
+        "a2-n04-p1",
+        "Where was your grandmother born?",
+        ["In a small village near Hue.", "In May nineteen forty-eight.", "When she was twenty-two years old."],
+        0,
+        "Người kia hỏi: Bà của bạn sinh ra ở đâu? Where hỏi nơi chốn, nên đáp: In a small village near Hue. (Ở một ngôi làng nhỏ gần Huế.) In May nineteen forty-eight cũng mở đầu bằng In nhưng là tháng và năm, còn When she was twenty-two years old là năm bà hai mươi hai tuổi.",
+      ),
+      reply(
+        "a2-n04-p2",
+        "When did you get your first job?",
+        ["In a shoe factory near my house.", "After I finished university.", "I worked there for ten years."],
+        1,
+        "Người kia hỏi: Bạn có công việc đầu tiên khi nào? When hỏi thời gian, có thể đáp bằng một mốc trong đời: After I finished university. (Sau khi tôi học xong đại học.) In a shoe factory near my house đáp cho câu hỏi Where…?, còn I worked there for ten years đáp cho câu hỏi How long…?",
+      ),
+      reply(
+        "a2-n04-p3",
+        "My grandfather died when I was ten.",
+        ["That's all right. No problem.", "Thank you very much. You too!", "Oh, I'm sorry to hear that."],
+        2,
+        "Người kia kể: Ông tôi mất khi tôi mười tuổi. Nghe chuyện buồn thì chia sẻ: Oh, I'm sorry to hear that. (Ôi, tôi xin chia buồn với bạn.) Sorry ở đây là chia buồn, không phải xin lỗi. That's all right đáp cho lời xin lỗi, còn Thank you very much. You too! đáp cho lời chúc.",
+      ),
+    ],
+  },
+  drill: { title: "Before, after, when và ngày tháng" },
+  read: {},
+  own: {
+    title: "Kể về cuộc đời bạn",
+    ask: [
+      askCard(
+        "BORN – WHERE?",
+        "Trong một bữa tiệc, bạn ngồi cạnh một người nước ngoài. Hãy hỏi xem cô ấy sinh ra ở đâu.",
+        [
+          "Where were you born?",
+          "Which country were you born in?",
+          "What country were you born in?",
+          "Which city were you born in?",
+          "What city were you born in?",
+        ],
+        "Bạn sinh ra ở đâu?",
+        "In Canada, on a train! My mother was going home for Christmas.",
+        "Ở Canada, ngay trên tàu hỏa! Lúc đó mẹ mình đang trên đường về nhà đón Giáng sinh.",
+      ),
+      askCard(
+        "VIETNAM – WHEN?",
+        "Cô ấy đang sống và làm việc ở Việt Nam. Hãy hỏi xem cô ấy chuyển đến đây khi nào.",
+        [
+          "When did you move to Vietnam?",
+          "When did you move here?",
+          "When did you come to Vietnam?",
+          "When did you come here?",
+          "When did you first come to Vietnam?",
+          "When did you first come here?",
+          "When did you arrive in Vietnam?",
+          "When did you arrive here?",
+          "How long ago did you move to Vietnam?",
+          "How long ago did you move here?",
+          "How long ago did you come to Vietnam?",
+        ],
+        "Bạn chuyển đến Việt Nam khi nào?",
+        "Five years ago. I came for two weeks, and I'm still here!",
+        "Năm năm trước. Mình định ở hai tuần, thế mà giờ vẫn ở đây!",
+      ),
+    ],
+    write: {
+      prompt: "Mrs Wilson, cô giáo tiếng Anh mới của bạn, muốn biết đôi điều về từng học viên. Viết cho cô một email ngắn kể về cuộc đời bạn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn sinh ra ở đâu, năm nào", "Một hai việc lớn trong đời bạn (học xong, đi làm, chuyển nhà…)", "Bây giờ bạn sống ở đâu, làm gì"],
+      model: "Dear Mrs Wilson,\nI was born in Vinh in 1992. After I finished school, I worked in a factory. When I was twenty-five, I moved to Hanoi and became a taxi driver. Now I live near West Lake, and I still love my job.\nBest wishes,\nPhong",
+      minWords: 20,
+      help: [
+        ["I was born in", "Tôi sinh ra ở… (hoặc sinh năm…)"],
+        ["After I finished school,", "Học xong phổ thông,"],
+        ["When I was eighteen,", "Năm mười tám tuổi,"],
+        ["Before I moved here,", "Trước khi chuyển đến đây,"],
+        ["I got my first job.", "Tôi có công việc đầu tiên."],
+        ["I worked in a factory.", "Tôi làm việc ở một nhà máy."],
+        ["I went to university.", "Tôi vào đại học."],
+        ["I got married in", "Tôi lập gia đình năm…"],
+        ["I became a", "Tôi trở thành…"],
+        ["Now I live in", "Bây giờ tôi sống ở…"],
+        ["and I work in", "và tôi làm việc ở…"],
+        ["Best wishes,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Nói nơi sinh, năm sinh, bạn đã viết đủ was born chưa (I was born in Vinh, không viết I born)?",
+      "Sau after, before, when đã có đủ chủ ngữ và động từ quá khứ chưa (After I finished school, không viết After finish school)?",
+    ],
+  },
+});

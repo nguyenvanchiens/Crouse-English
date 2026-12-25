@@ -4,7 +4,7 @@ import type { ReviewPlan } from "./due";
 import { finalQuestions } from "./final-test";
 import { courseStanding, currentLevel, hasBegun, isCovered, isDone, lessonNeeds, levelOpened, nextCourse, practiceCount, studyStep, wordsMet, type CourseStanding, type StudyStep } from "./learn-path";
 import { partNumber, PART_NAMES, SHORT } from "./part-text";
-import { partsDone, PARTS } from "./parts";
+import { partsDone, partsOf } from "./parts";
 import { COVER_BEST, lessonKey, type PracticeRecord, type ProgressState } from "./progress-core";
 
 /*
@@ -36,7 +36,7 @@ export interface StepText {
 }
 
 /** On what opens a lesson's quick practice: one of its parts by number, or all of it. */
-export const practiceAction = (part: LessonPart | null | undefined): string => `${part ? `Học phần ${partNumber(part)}` : "Luyện nhanh"} · ${SHORT}`;
+export const practiceAction = (lesson: Lesson | null, part?: LessonPart | null): string => `${lesson && part ? `Học phần ${partNumber(lesson, part)}` : "Luyện nhanh"} · ${SHORT}`;
 /** On what opens a review: when it comes first, and at any time. */
 export const REVIEW_NOW = `Ôn ngay · ${SHORT}`;
 export const REVIEW_ACTION = `Ôn từ đã học · ${SHORT}`;
@@ -49,7 +49,7 @@ export function stepText(step: StudyStep): StepText {
         kicker: step.owed ? "Còn để lại" : step.levelUp ? `Lên cấp ${course.level}!` : "Bài hôm nay",
         title: step.lesson.title,
         note: step.owed ? "Làm nốt phần này rồi ôn chương nhé." : null,
-        action: practiceAction(step.part),
+        action: practiceAction(step.lesson, step.part),
       };
     case "chapter": {
       const n = chapterNumber(course, step.lesson);
@@ -94,7 +94,7 @@ export function stepButton(step: StudyStep, beside: Course): string {
 }
 
 /** On what leads straight on to a part of a lesson. */
-export const partLink = (part: LessonPart): string => `Học luôn phần ${partNumber(part)}: ${PART_NAMES[part]}`;
+export const partLink = (lesson: Lesson, part: LessonPart): string => `Học luôn phần ${partNumber(lesson, part)}: ${PART_NAMES[part]}`;
 
 /**
  * A step on a link at the end of a session, `just` being the lesson practised in it, null after a review: a part under
@@ -106,9 +106,9 @@ export function stepLink(step: StudyStep, just: { course: string; lesson: string
   if (step.kind !== "lesson") return stepText(step).action;
   const { course, lesson, part, owed } = step;
   const same = just?.course === course.slug && just.lesson === lesson.slug;
-  if (part && owed && !same) return `Làm nốt phần ${partNumber(part)} của bài ${lesson.title}`;
+  if (part && owed && !same) return `Làm nốt phần ${partNumber(lesson, part)} của bài ${lesson.title}`;
   // with its words still to come nothing of the lesson was done
-  return part && part !== "words" && (same || !just) ? partLink(part) : `Bài tiếp: ${lesson.title}`;
+  return part && part !== "words" && (same || !just) ? partLink(lesson, part) : `Bài tiếp: ${lesson.title}`;
 }
 
 /**
@@ -178,10 +178,10 @@ export function practiceLine(record: PracticeRecord | undefined, met: number, to
 /** How far a lesson is. */
 export function lessonStatus(state: ProgressState, course: Course, lesson: Lesson): string {
   if (isDone(state, course, lesson)) return "Đã học đủ cả bài";
-  const parts = lesson.parts ? partsDone(state, course, lesson).size : 0;
+  const parts = partsDone(state, course, lesson).size;
   if (parts > 0) {
-    const left = PARTS.length - parts;
-    return left === 0 ? `Đủ ${PARTS.length} phần` : isCovered(state, course, lesson) ? `Đã qua bài, còn ${left} phần` : `Xong ${parts}/${PARTS.length} phần`;
+    const all = partsOf(lesson).length;
+    return parts === all ? `Đủ ${all} phần` : isCovered(state, course, lesson) ? `Đã qua bài, còn ${all - parts} phần` : `Xong ${parts}/${all} phần`;
   }
   const record = state.practiced[lessonKey(course.slug, lesson.slug)];
   if (!record) return "Chưa học";

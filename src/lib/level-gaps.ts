@@ -1,6 +1,6 @@
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { isDone, lessonsOf, practiceHref, wordsMet } from "./learn-path";
-import { MARKS_OF, PARTS } from "./part-marks";
+import { MARKS_OF, PARTS, partsOf } from "./part-marks";
 import { PART_NAMES } from "./part-text";
 import { lessonKey, type ProgressState } from "./progress-core";
 
@@ -25,6 +25,7 @@ const COUNTED: Record<LessonPart, [verb: string, unit: string]> = {
   words: ["Đã gặp", "từ"],
   talk: ["Đã nghe", "bài"],
   hear: ["Đã nghe", "bài"],
+  drill: ["Đã luyện câu", "bài"],
   read: ["Đã đọc", "bài"],
   own: ["Đã nói và viết", "bài"],
 };
@@ -42,9 +43,9 @@ function doneOf(state: ProgressState, course: Course, lesson: Lesson, part: Less
 
 /** The parts that lack something, in their order; none for a course whose lessons have no parts. */
 export function levelGaps(state: ProgressState, course: Course): LevelGap[] {
-  const lessons = lessonsOf(course).filter((l) => l.parts);
+  const lessons = lessonsOf(course);
   return PARTS.flatMap((part) => {
-    const each = lessons.map((lesson) => ({ lesson, ...doneOf(state, course, lesson, part) }));
+    const each = lessons.filter((l) => partsOf(l).includes(part)).map((lesson) => ({ lesson, ...doneOf(state, course, lesson, part) }));
     const first = each.find((x) => x.done < x.of);
     if (!first) return [];
     const [done, of] = [each.reduce((n, x) => n + x.done, 0), each.reduce((n, x) => n + x.of, 0)];

@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
 import { lessonsOf, nextStep, REVIEW_HREF, stepHref } from "@/lib/learn-path";
-import { MARKS_OF, PARTS } from "@/lib/part-marks";
+import { MARKS_OF, partsOf } from "@/lib/part-marks";
 import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, applyPutAside, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
 import { REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
 
@@ -28,7 +28,7 @@ const cards = (keys: string[], due: (i: number) => number, box: (i: number) => n
   Object.fromEntries(keys.map((k, i) => [k, { box: box(i), due: addDays(TODAY, due(i)) }]));
 
 /** Parts of a lesson gone through as they are meant to be. */
-const through = (s: ProgressState, c: Course, l: Lesson, parts: readonly LessonPart[] = PARTS): ProgressState => ({
+const through = (s: ProgressState, c: Course, l: Lesson, parts: readonly LessonPart[] = partsOf(l)): ProgressState => ({
   ...s,
   parts: { ...s.parts, [lessonKey(c.slug, l.slug)]: parts.flatMap((p) => [p, ...MARKS_OF[p]]) },
 });

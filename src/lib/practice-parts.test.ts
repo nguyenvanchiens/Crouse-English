@@ -38,7 +38,7 @@ const pack: PracticePack = {
   next: null,
   parts: {
     names: { talk: talk.title, hear: hear.title, read: "Bài đọc", own: "Lời của bạn" },
-    extra: { hear: [word("quebec"), word("romeo")], read: [word("sierra"), word("tango"), word("uniform")] },
+    extra: { talk: [], hear: [word("quebec"), word("romeo")], read: [word("sierra"), word("tango"), word("uniform")] },
     talk: { scene: talk, asks: [{ from: 0, to: 5, exercise: mc("d1") }, { from: 5, to: 10, exercise: mc("d2") }, { from: 5, to: 10, exercise: mc("d3") }], replies: ["p1", "p2", "p3"].map((id) => ({ exercise: reply(id), sound: { src: "/du-lieu/nghe/y.mp3", bytes: 9, from: 1, to: 3 } })) },
     hear: { scene: hear, asks: [{ from: 0, to: 3, exercise: mc("h1") }, { from: 3, to: 6, exercise: mc("h2") }], message: { exercise: { ...reply("m1"), question: "Ai gọi?" }, sound: { src: "/du-lieu/nghe/y.mp3", bytes: 9, from: 4, to: 14 } } },
     read: { title: "Bài đọc", paragraphs: ["A short text about a sierra and a tango in a uniform. It goes on for a while, so that there is something to read, and then it stops."], glossed: [], questions: ["r1", "r2", "r3", "r4", "r5"].map(mc) },
@@ -170,7 +170,7 @@ describe("every part", () => {
 
   it("asks nothing twice when one of its own questions is among the mistakes due", () => {
     const own = pack.parts!;
-    const all = [...own.talk.replies.map((r) => r.exercise), own.hear.message.exercise, ...pack.exercises];
+    const all = [...own.talk.replies.map((r) => r.exercise), own.hear!.message.exercise, ...pack.exercises];
     const twice: string[] = [];
     let brought = 0;
     for (const part of PARTS)

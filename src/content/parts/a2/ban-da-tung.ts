@@ -1,0 +1,101 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["pork", "smell"], read: ["guide", "climb", "practise"] },
+  talk: {
+    pieces: [
+      { to: 5, ask: ["a2-6-d1"] },
+      { to: 10, ask: ["a2-6-d2"] },
+      { to: 13, ask: ["a2-6-d3"] },
+    ],
+    replies: [
+      reply(
+        "a2-6-p1",
+        "Have you ever tried Japanese food?",
+        ["Yes, lots of times. I love it!", "Yes, please. I'm really hungry.", "Yes, I can. I cook every day."],
+        0,
+        "Người kia hỏi: Bạn đã ăn thử món Nhật bao giờ chưa? Đáp: Yes, lots of times. I love it! (Rồi, nhiều lần rồi. Mình mê lắm!) Yes, please là lời nhận khi được mời ăn, còn Yes, I can đáp cho câu hỏi bạn có biết nấu ăn không.",
+      ),
+      reply(
+        "a2-6-p2",
+        "Wow, you've been to Paris! When did you go?",
+        ["For a week, in a small hotel.", "With my sister and her husband.", "Three years ago, in the spring."],
+        2,
+        "Người kia ngạc nhiên: Ồ, bạn từng đến Paris rồi à! Bạn đi khi nào? When hỏi thời gian: Three years ago, in the spring. (Ba năm trước, vào mùa xuân.) For a week, in a small hotel cho biết ở bao lâu, ở đâu, còn With my sister and her husband cho biết đi với ai.",
+      ),
+      reply(
+        "a2-6-p3",
+        "I've never been to Da Nang.",
+        ["So have I. I went there last year.", "Neither have I. Let's go together!", "Yes, she has. She loved the beach."],
+        1,
+        "Người kia nói: Mình chưa bao giờ đến Đà Nẵng. Never mang nghĩa phủ định, nên muốn nói mình cũng chưa thì đáp: Neither have I. Let's go together! (Mình cũng chưa. Bọn mình cùng đi nhé!) So have I chỉ đi với câu khẳng định, còn Yes, she has là nói về người khác.",
+      ),
+    ],
+  },
+  drill: { title: "Have you ever…? và never" },
+  read: {},
+  own: {
+    title: "Những nơi bạn đã từng đến",
+    ask: [
+      askCard(
+        "LONDON?",
+        "Một người bạn đang đọc sách về London. Hãy hỏi xem bạn ấy đã từng đến đó chưa.",
+        [
+          "Have you ever been to London?",
+          "Have you been to London?",
+          "Have you been to London before?",
+          "Have you ever been there?",
+          "Have you been there before?",
+          "Have you been there?",
+          "Have you ever visited London?",
+          "Have you visited London?",
+          "Have you ever travelled to London?",
+        ],
+        "Bạn đã từng đến London chưa?",
+        "Yes, I have. I went there two years ago, and it rained every day!",
+        "Rồi. Hai năm trước mình đến đó, và ngày nào trời cũng mưa!",
+      ),
+      askCard(
+        "FAMOUS PERSON?",
+        "Bạn và một người bạn mới đang nói chuyện rất vui. Hãy hỏi xem bạn ấy đã gặp người nổi tiếng bao giờ chưa.",
+        [
+          "Have you ever met a famous person?",
+          "Have you ever met anyone famous?",
+          "Have you ever met anybody famous?",
+          "Have you ever met someone famous?",
+          "Have you ever met somebody famous?",
+          "Have you ever met any famous people?",
+          "Have you ever seen a famous person?",
+          "Have you met a famous person?",
+        ],
+        "Bạn đã từng gặp người nổi tiếng chưa?",
+        "Yes, once! I met a famous football player at the airport.",
+        "Rồi, một lần! Mình gặp một cầu thủ bóng đá nổi tiếng ở sân bay.",
+      ),
+    ],
+    write: {
+      prompt: "Alex, một đồng nghiệp người Canada, rủ bạn đi chơi vào kỳ nghỉ tới và hỏi nên đi đâu. Viết cho Alex một tin nhắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Một nơi bạn đã từng đến, bạn đến đó khi nào", "Một nơi bạn chưa bao giờ đến nhưng muốn đến", "Hỏi xem Alex đã từng đến đó chưa"],
+      model: "Hi Alex!\nI've been to Da Lat. I went there with my family last summer, and it was lovely. I've never been to Con Dao, but I'd like to go. Have you ever been there?\nSee you on Monday!\nTuyet",
+      minWords: 25,
+      help: [
+        ["I've been to", "Tôi đã từng đến"],
+        ["many times", "nhiều lần"],
+        ["I went there", "Tôi đến đó"],
+        ["last year", "năm ngoái"],
+        ["two years ago", "hai năm trước"],
+        ["with my friends", "với bạn bè"],
+        ["It was beautiful.", "Nơi đó rất đẹp."],
+        ["The food was delicious.", "Đồ ăn rất ngon."],
+        ["I've never been to", "Tôi chưa bao giờ đến"],
+        ["but I'd like to go", "nhưng tôi muốn đi"],
+        ["Have you ever been there?", "Bạn đã từng đến đó chưa?"],
+        ["See you soon!", "Hẹn sớm gặp lại!"],
+      ],
+    },
+    check: [
+      "Câu có last year, two years ago đã dùng quá khứ đơn chưa (I went there last year, không viết I've been there last year)?",
+      "Sau have hoặc 've đã là quá khứ phân từ chưa (I've been, I've seen, không viết I've went)?",
+    ],
+  },
+});

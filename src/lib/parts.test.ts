@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { courseStanding, coursePath, stepAfter, stepHref, studyStep } from "./learn-path";
-import { partsDone, partToDo, partToOpen, PARTS } from "./parts";
+import { COURSE_PARTS } from "./part-marks";
+import { partsDone, partsOf, partToDo, partToOpen, PARTS } from "./parts";
 import { applyCompleteLesson, applyFinishSession, applyLeaveMarks, applyPutAside, applySkipRest, certificateStatus, courseProgress, emptyState, lastCompletedAt, parseState, partsCopy, savedState, type ProgressState } from "./progress-core";
 
 const named = { talk: "Hội thoại", hear: "Người thật", read: "Bài đọc", own: "Lời của bạn" };
@@ -32,8 +33,8 @@ let clock = 0;
 /** A session of a part, right often enough, its words all met. */
 const did = (s: ProgressState, l: Lesson, part?: LessonPart, marks: string[] = []) =>
   applyFinishSession(s, { course: C.slug, lesson: l.slug, accuracy: 90, correct: 9, bestCombo: 3, words: [], xp: 10, ...(part ? { part, marks } : {}) }, at(clock++));
-const HEARD: Record<LessonPart, string[]> = { words: [], talk: ["heard:talk"], hear: ["heard:hear"], read: [], own: ["said", "wrote"] };
-const all = (s: ProgressState, l: Lesson) => PARTS.reduce((x, p) => did(x, l, p, HEARD[p]), s);
+const HEARD: Record<LessonPart, string[]> = { words: [], talk: ["heard:talk"], hear: ["heard:hear"], drill: [], read: [], own: ["said", "wrote"] };
+const all = (s: ProgressState, l: Lesson) => partsOf(l).reduce((x, p) => did(x, l, p, HEARD[p]), s);
 const full = (s: ProgressState, l: Lesson, score = 90) => applyCompleteLesson(s, C.slug, l.slug, score, at(clock++), l.final ? "final" : l.review ? "review" : "lesson");
 const next = (s: ProgressState) => {
   const x = studyStep([C], s)!;
@@ -48,7 +49,7 @@ describe("a lesson learned part by part", () => {
     let s = emptyState();
     expect(next(s)).toEqual(["a", "words"]);
     const seen: unknown[] = [];
-    for (const p of PARTS) {
+    for (const p of partsOf(a)) {
       s = did(s, a, p, HEARD[p]);
       seen.push([...next(s), courseStanding(C, s).covered]);
     }
@@ -60,8 +61,27 @@ describe("a lesson learned part by part", () => {
       ["a", "own", 1],
       ["b", "words", 1],
     ]);
-    expect([...partsDone(s, C, a)]).toEqual([...PARTS]);
+    expect([...partsDone(s, C, a)]).toEqual([...partsOf(a)]);
     expect(stepHref(studyStep([C], s)!)).toBe("/luyen/c/b?phan=words");
+  });
+
+  it("has only the parts it has a text for: real people in one, its exercises in another", () => {
+    expect(partsOf(a)).toEqual(["words", "talk", "hear", "read", "own"]);
+    expect(partsOf(r1)).toEqual([]);
+    const drilled = lesson("k", { parts: { talk: "Hội thoại", drill: "Quá khứ đơn", read: "Bài đọc", own: "Lời của bạn" } });
+    expect(partsOf(drilled)).toEqual(["words", "talk", "drill", "read", "own"]);
+    let s = emptyState();
+    const opened: unknown[] = [];
+    for (const p of partsOf(drilled)) {
+      opened.push(partToOpen(s, C, drilled), partToDo(s, C, drilled));
+      s = did(s, drilled, p, HEARD[p]);
+    }
+    expect(opened).toEqual(partsOf(drilled).flatMap((p) => [p, p]));
+    expect([partToOpen(s, C, drilled), partToDo(s, C, drilled)]).toEqual([null, null]);
+    // the full lesson goes through its exercises
+    expect([...partsDone(full(emptyState(), drilled), C, drilled)]).toEqual([...partsOf(drilled)]);
+    // all kinds there are, in the order a lesson has them
+    for (const parts of Object.values(COURSE_PARTS)) expect(PARTS.filter((p) => parts.includes(p))).toEqual([...parts]);
   });
 
   it("counts the words as done for who had practised the lesson before", () => {
@@ -151,6 +171,31 @@ describe("a learner from before the parts", () => {
   });
 });
 
+describe("a course whose lessons got parts after those of another", () => {
+  // saved while only A1 had parts: nothing says so
+  const covered = (...keys: string[]): ProgressState => ({ ...emptyState(), practiced: Object.fromEntries(keys.map((k) => [k, { n: 3, best: 90, at: at(0).toISOString(), covered: true }])) });
+  const main = (s: ProgressState) => JSON.stringify(savedState(s));
+  const [A1, A2] = Object.keys(COURSE_PARTS);
+
+  it("leaves its lessons behind who had been through them, and takes none of the other's for one from before", () => {
+    const s = covered(`${A1}/x`, `${A1}/y`, `${A2}/x`, "tieng-anh-b1/x");
+    const read = parseState(main(s), null, JSON.stringify({ marks: { [`${A1}/y`]: ["words", "talk"] }, before: [`${A1}/x`] }));
+    expect(read.before).toEqual([`${A1}/x`, `${A2}/x`]);
+    expect(read.parts).toEqual({ [`${A1}/y`]: ["words", "talk"] });
+  });
+
+  it("is known from then on: what is gone through later is not from before", () => {
+    const first = parseState(main(covered(`${A2}/x`)), null, JSON.stringify({ marks: {}, before: [] }));
+    const later = { ...first, practiced: covered(`${A2}/x`, `${A2}/y`).practiced };
+    expect(parseState(main(later), null, JSON.stringify(partsCopy(first))).before).toEqual([`${A2}/x`]);
+  });
+
+  it("changes nothing for who begins today, nor for who comes from before all of them", () => {
+    expect(parseState(null, null, null).before).toEqual([]);
+    expect(parseState(main(covered(`${A1}/x`, `${A2}/x`, "tieng-anh-b1/x"))).before).toEqual([`${A1}/x`, `${A2}/x`, "tieng-anh-b1/x"]);
+  });
+});
+
 describe("putting a part aside", () => {
   const upToOwn = (l: Lesson) => (s: ProgressState) => (["words", "talk", "hear", "read"] as const).reduce((x, p) => did(x, l, p, HEARD[p]), s);
 
@@ -179,7 +224,7 @@ describe("putting a part aside", () => {
 
   it("offers three of them in a chapter, no more", () => {
     let s = emptyState();
-    for (const l of [a, b, moi]) for (const p of PARTS) s = did(s, l, p);
+    for (const l of [a, b, moi]) for (const p of partsOf(l)) s = did(s, l, p);
     const offered: unknown[] = [];
     for (let i = 0; i < 9 && next(s)[2] === "owed"; i++) {
       const [slug, part] = next(s) as [string, LessonPart];

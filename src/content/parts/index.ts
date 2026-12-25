@@ -21,11 +21,12 @@ import soTuoiVaSoDienThoai from "./a1/so-tuoi-va-so-dien-thoai";
 import thanhPhoCuaToi from "./a1/thanh-pho-cua-toi";
 import thoiGianVaLichHen from "./a1/thoi-gian-va-lich-hen";
 import toiCoThe from "./a1/toi-co-the";
+import { PARTS_A2 } from "./a2";
 
 /*
  * What the short sessions of a lesson need on top of the lesson (see lib/parts): by course and lesson. A lesson that is
- * here is learned in quick practice part by part: its words, its conversation, real people, its reading text, the
- * learner's own words. The others are practised as they always were.
+ * here is learned in quick practice part by part: its words, its conversation, real people or its exercises, its reading
+ * text, the learner's own words. The others are practised as they always were.
  */
 export const LESSON_PARTS: Record<string, Record<string, LessonParts>> = {
   "tieng-anh-a1": {
@@ -52,4 +53,5 @@ export const LESSON_PARTS: Record<string, Record<string, LessonParts>> = {
     "mua-ve-va-di-lai": muaVeVaDiLai,
     "cuoi-tuan-vua-roi": cuoiTuanVuaRoi,
   },
+  "tieng-anh-a2": PARTS_A2,
 };

@@ -1,15 +1,20 @@
 import { describe, expect, it } from "vitest";
-import type { LessonPart } from "@/content/types";
+import type { Lesson, LessonPart } from "@/content/types";
 import { getCourses, outlineCourse } from "./content";
 import { lessonsOf } from "./learn-path";
-import { comingText, grewLine, leftNames, onlyRead, partEnd, partMarks, partName, PART_NAMES, practisedLine, SHORT, textOf } from "./part-text";
-import { PARTS } from "./parts";
+import { comingOf, comingText, grewLine, leftNames, onlyRead, partEnd, partMarks, partName, PART_NAMES, practisedLine, SHORT, textOf } from "./part-text";
+import { partsOf } from "./parts";
 import { applyCompleteLesson, applyFinishSession, applyLeaveMarks, applyPutAside, emptyState, type ProgressState } from "./progress-core";
 
 const courses = (await getCourses()).filter((c) => c.status === "open").map(outlineCourse);
-const [A1, A2] = ["tieng-anh-a1", "tieng-anh-a2"].map((s) => courses.find((c) => c.slug === s)!);
+const [A1, B1] = ["tieng-anh-a1", "tieng-anh-b1"].map((s) => courses.find((c) => c.slug === s)!);
 const lessons = lessonsOf(A1).filter((l) => l.parts);
 const [first, second] = lessons;
+/** The parts of a lesson of A1. */
+const FIVE = partsOf(first);
+/** A lesson that has its exercises where those of A1 have real people. */
+const drilled: Lesson = { ...second, slug: "x", parts: { talk: "Sau kỳ nghỉ Tết", drill: "Câu hỏi ở quá khứ", read: "Bốn ngày ở Hà Giang", own: "Kỳ nghỉ của bạn" } };
+const WITH_DRILL = { ...A1, modules: [{ ...A1.modules[0], lessons: [drilled] }] };
 const at = new Date("2026-12-24T08:00:00");
 /** The parts done, one session each. */
 const done = (parts: LessonPart[], marks: string[] = [], lesson = first, s: ProgressState = emptyState()) =>
@@ -17,8 +22,13 @@ const done = (parts: LessonPart[], marks: string[] = [], lesson = first, s: Prog
 
 describe("the short sessions of a lesson, by name", () => {
   it("each has its place and its name, and the title of its text", () => {
-    expect(PARTS.map(partName)).toEqual(["Phần 1/5: Từ mới", "Phần 2/5: Hội thoại", "Phần 3/5: Nghe người thật", "Phần 4/5: Bài đọc", "Phần 5/5: Nói và viết"]);
-    expect(PARTS.map((p) => textOf(first, p))).toEqual([null, first.parts!.talk, first.parts!.hear, first.parts!.read, first.parts!.own]);
+    expect(FIVE.map((p) => partName(first, p))).toEqual(["Phần 1/5: Từ mới", "Phần 2/5: Hội thoại", "Phần 3/5: Nghe người thật", "Phần 4/5: Bài đọc", "Phần 5/5: Nói và viết"]);
+    expect(FIVE.map((p) => textOf(first, p))).toEqual([null, first.parts!.talk, first.parts!.hear, first.parts!.read, first.parts!.own]);
+    // by the parts the lesson has
+    expect(partsOf(drilled).map((p) => partName(drilled, p))).toEqual(["Phần 1/5: Từ mới", "Phần 2/5: Hội thoại", "Phần 3/5: Luyện câu", "Phần 4/5: Bài đọc", "Phần 5/5: Nói và viết"]);
+    expect(textOf(drilled, "drill")).toBe("Câu hỏi ở quá khứ");
+    const short = { ...drilled, parts: { read: "Bốn ngày ở Hà Giang" } };
+    expect(partsOf(short).map((p) => partName(short, p))).toEqual(["Phần 1/2: Từ mới", "Phần 2/2: Bài đọc"]);
     expect(SHORT).toMatch(/^\d+ phút$/);
   });
 
@@ -28,18 +38,20 @@ describe("the short sessions of a lesson, by name", () => {
     expect(states(done(["words"]))).toEqual(["done", "now", "ahead", "ahead", "ahead"]);
     // one gone through out of turn is done all the same
     expect(states(done(["words", "read"]))).toEqual(["done", "now", "ahead", "done", "ahead"]);
-    expect(states(done([...PARTS]))).toEqual(["done", "done", "done", "done", "done"]);
+    expect(states(done([...FIVE]))).toEqual(["done", "done", "done", "done", "done"]);
     // on the screen of a session: this one, whatever comes first
-    expect(states(done([...PARTS]), "hear")).toEqual(["done", "done", "now", "done", "done"]);
+    expect(states(done([...FIVE]), "hear")).toEqual(["done", "done", "now", "done", "done"]);
     expect(states(done(["words"]), null)).toEqual(["done", "ahead", "ahead", "ahead", "ahead"]);
     expect(partMarks(emptyState(), A1, first)[1]).toEqual({ part: "talk", n: 2, name: "Hội thoại", title: first.parts!.talk, state: "ahead" });
-    expect(partMarks(emptyState(), A2, lessonsOf(A2)[0])).toEqual([]);
+    expect(partMarks(done(["words", "talk"], [], drilled), WITH_DRILL, drilled).map((m) => [m.part, m.state])).toEqual([["words", "done"], ["talk", "done"], ["drill", "now"], ["read", "ahead"], ["own", "ahead"]]);
+    expect(partMarks(emptyState(), B1, lessonsOf(B1)[0])).toEqual([]);
   });
 
   it("what a lesson still has, in a sentence", () => {
     expect(leftNames(done(["words", "talk"]), A1, first)).toBe("nghe người thật, bài đọc, nói và viết");
     expect(leftNames(done(["words", "talk", "hear", "read"]), A1, first)).toBe("nói và viết");
-    expect(leftNames(done([...PARTS]), A1, first)).toBe("");
+    expect(leftNames(done([...FIVE]), A1, first)).toBe("");
+    expect(leftNames(done(["words", "talk"], [], drilled), WITH_DRILL, drilled)).toBe("luyện câu, bài đọc, nói và viết");
     // the full lesson goes through all but the real people
     expect(leftNames(applyCompleteLesson(emptyState(), A1.slug, first.slug, 90, at), A1, first)).toBe("nghe người thật");
   });
@@ -54,6 +66,7 @@ describe("what a short session adds to", () => {
     expect(grewLine(done(["talk"], ["heard:talk"]), A1, first, "talk")).toBe(`Hội thoại đã nghe: 1/${n}`);
     expect(grewLine(done(["read"]), A1, first, "read")).toBe(`Bài đọc đã xong: 1/${n}`);
     expect(grewLine(done(["own"], ["said"]), A1, first, "own")).toBe(`Lần tự nói, tự viết: 1/${n}`);
+    expect(grewLine(done(["drill"], [], drilled), WITH_DRILL, drilled, "drill")).toBe("Điểm ngữ pháp đã luyện: 1/1");
     const words = { ...done(["words"]), srs: { "tieng-anh-a1/hello": { box: 1, due: "2026-12-25" }, "tieng-anh-a1/name": { box: 1, due: "2026-12-25" } } };
     expect(grewLine(words, A1, first, "words")).toBe("Vốn từ của bạn: 2 từ");
   });
@@ -75,7 +88,9 @@ describe("what the end of a short session says", () => {
     expect(end(done(["words"]), "talk")).toEqual({ title: "Xong phần 2/5!", under: first.title });
     // out of turn, or done once more
     expect(end(done(["words"]), "own").title).toBe("Xong phần 5/5!");
-    expect(end(done([...PARTS]), "talk").title).toBe("Xong phần 2/5!");
+    expect(end(done([...FIVE]), "talk").title).toBe("Xong phần 2/5!");
+    const drills = done(["words", "talk"], [], drilled);
+    expect(partEnd(drills, done(["drill"], [], drilled, drills), WITH_DRILL, drilled, "drill", false).title).toBe("Xong phần 3/5!");
   });
 
   it("that the lesson now has all of them, whichever was the last", () => {
@@ -102,26 +117,28 @@ describe("a conversation, or real people, whose words were only read", () => {
   });
 
   it("the other parts have nothing to hear", () => {
-    for (const part of ["words", "read", "own"] as const) expect(read(done([part]), part), part).toBe(false);
+    for (const part of ["words", "drill", "read", "own"] as const) expect(read(done([part]), part), part).toBe(false);
   });
 });
 
 describe("what is studied next, in a line", () => {
-  const next = { title: "Đồ ăn và gọi món", part: "hear" as const, text: "Anna đi chợ hải sản", same: true };
+  const lesson: Lesson = { ...first, title: "Đồ ăn và gọi món", parts: { ...first.parts, hear: "Anna đi chợ hải sản" } };
+  const next = comingOf(lesson, "hear", true);
 
   it("by the title of its text, and of its lesson when another was just practised", () => {
     expect(comingText(next)).toEqual({ lead: "Phần 3, nghe người thật", title: "Anna đi chợ hải sản" });
-    expect(comingText({ ...next, same: false })).toEqual({ lead: "Phần 3 của bài Đồ ăn và gọi món", title: "Anna đi chợ hải sản" });
+    expect(comingText(comingOf(lesson, "hear", false))).toEqual({ lead: "Phần 3 của bài Đồ ăn và gọi món", title: "Anna đi chợ hải sản" });
+    expect(comingText(comingOf(drilled, "drill", true))).toEqual({ lead: "Phần 3, luyện câu", title: "Câu hỏi ở quá khứ" });
   });
 
   it("a lesson not begun, or one without parts, by its own title", () => {
-    expect(comingText({ ...next, part: "words", text: null, same: false })).toEqual({ lead: "Bài tiếp", title: "Đồ ăn và gọi món" });
-    expect(comingText({ ...next, part: null, text: null, same: false })).toEqual({ lead: "Bài tiếp", title: "Đồ ăn và gọi món" });
+    expect(comingText(comingOf(lesson, "words", false))).toEqual({ lead: "Bài tiếp", title: "Đồ ăn và gọi món" });
+    expect(comingText(comingOf(lesson, null, false))).toEqual({ lead: "Bài tiếp", title: "Đồ ăn và gọi món" });
   });
 
   it("after a review that comes first", () => {
     expect(comingText(next, true).lead).toBe("Rồi tới phần 3, nghe người thật");
-    expect(comingText({ ...next, part: null, text: null }, true)).toEqual({ lead: "Rồi tới bài", title: "Đồ ăn và gọi món" });
+    expect(comingText(comingOf(lesson, null, true), true)).toEqual({ lead: "Rồi tới bài", title: "Đồ ăn và gọi món" });
   });
 });
 
@@ -132,11 +149,12 @@ describe("what the full lesson says of the short sessions", () => {
     expect(practisedLine(emptyState(), A1, first)).toBeNull();
     expect(practisedLine(done(["words"]), A1, first)).toBe(said(1));
     expect(practisedLine(done(["words", "talk", "read"]), A1, first)).toBe(said(3));
-    expect(practisedLine(done([...PARTS]), A1, first)).toBe(said(5));
+    expect(practisedLine(done([...FIVE]), A1, first)).toBe(said(5));
+    expect(practisedLine(done(["words", "talk", "drill"], [], drilled), WITH_DRILL, drilled)).toBe(said(3));
     expect(practisedLine(done(["words"]), A1, second)).toBeNull();
-    const [other] = lessonsOf(A2);
-    const practised = applyFinishSession(emptyState(), { course: A2.slug, lesson: other.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, at);
-    expect(practisedLine(practised, A2, other)).toBeNull();
+    const [other] = lessonsOf(B1);
+    const practised = applyFinishSession(emptyState(), { course: B1.slug, lesson: other.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, at);
+    expect(practisedLine(practised, B1, other)).toBeNull();
   });
 
   it("not what the full lesson itself went through, nor what was heard in it", () => {

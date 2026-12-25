@@ -33,7 +33,7 @@ export function NothingToReview({ missing, courses, state, onRetry }: { missing:
           )}
           {lesson && (
             <Link href={stepHref(lesson)} className={`btn min-h-14 w-full text-lg ${missing ? "btn-ghost" : "btn-primary"}`}>
-              {part ? partLink(part) : missing ? "Học bài mới luôn" : `Luyện bài: ${lesson.lesson.title}`}
+              {part ? partLink(lesson.lesson, part) : missing ? "Học bài mới luôn" : `Luyện bài: ${lesson.lesson.title}`}
             </Link>
           )}
           <Link href="/" className="mx-auto min-h-11 py-2.5 font-semibold underline underline-offset-4">

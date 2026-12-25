@@ -1,0 +1,100 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["lucky"], read: ["rent", "smile", "owner"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["a2-n02-d1"] },
+      { to: 10, ask: ["a2-n02-d2"] },
+      { to: 12, ask: ["a2-n02-d3"] },
+    ],
+    replies: [
+      reply(
+        "a2-n02-p1",
+        "How long were you on the island?",
+        ["Four days ago. I'm still tired!", "Only four days. We loved it!", "By plane. It took two hours."],
+        1,
+        "Người kia hỏi: Bạn ở trên đảo bao lâu? How long hỏi khoảng thời gian, nên đáp: Only four days. We loved it! (Chỉ bốn ngày thôi. Chúng tôi thích lắm!) Four days ago là bốn ngày trước, đáp cho câu hỏi When…?, còn By plane đáp cho câu hỏi đi bằng gì.",
+      ),
+      reply(
+        "a2-n02-p2",
+        "How did you get to Da Nang?",
+        ["It was great! The sea was warm.", "For a week, with my sister.", "By bus. It took fifteen hours!"],
+        2,
+        "Người kia hỏi: Bạn đến Đà Nẵng bằng gì? How did you get to…? hỏi cách đi, nên đáp: By bus. It took fifteen hours! (Bằng xe khách. Mất mười lăm tiếng!) It was great! The sea was warm đáp cho câu hỏi How was…?, còn For a week, with my sister nói ở bao lâu, đi với ai.",
+      ),
+      reply(
+        "a2-n02-p3",
+        "Our hotel was next to the beach, and it was really cheap!",
+        ["Lucky you! Did you swim a lot?", "Oh no! Did you find another one?", "You're welcome. Have a nice trip!"],
+        0,
+        "Người kia khoe: Khách sạn của chúng tôi ở ngay cạnh bãi biển mà lại rất rẻ! Nghe chuyện may mắn như thế thì đáp: Lucky you! Did you swim a lot? (Sướng thế! Bạn có đi bơi nhiều không?) Oh no! dùng khi nghe chuyện không vui, còn You're welcome đáp cho lời cảm ơn.",
+      ),
+    ],
+  },
+  drill: { title: "Câu hỏi ở quá khứ" },
+  read: {},
+  own: {
+    title: "Kỳ nghỉ của bạn",
+    ask: [
+      askCard(
+        "HOLIDAY – WHERE?",
+        "Một đồng nghiệp vừa đi nghỉ về. Hãy hỏi xem cô ấy đã đi đâu.",
+        [
+          "Where did you go on holiday?",
+          "Where did you go?",
+          "Where did you go on your holiday?",
+          "Where did you go for your holiday?",
+          "Where did you go for your holidays?",
+          "Where did you spend your holiday?",
+          "Where did you travel to?",
+          "Where did you go on vacation?",
+        ],
+        "Bạn đi nghỉ ở đâu?",
+        "I went to Ha Long. We ate seafood three times a day!",
+        "Mình đi Hạ Long. Ngày nào bọn mình cũng ăn hải sản cả ba bữa!",
+      ),
+      askCard(
+        "WHO WITH?",
+        "Hỏi tiếp xem cô ấy đi cùng ai.",
+        [
+          "Who did you go with?",
+          "Who did you go there with?",
+          "Who did you go to Ha Long with?",
+          "Who did you go on holiday with?",
+          "Who did you travel with?",
+          "Who went with you?",
+          "Who was with you?",
+          "Who were you with?",
+        ],
+        "Bạn đi với ai?",
+        "My grandmother! She danced on the boat every evening.",
+        "Với bà mình! Tối nào bà cũng khiêu vũ trên du thuyền.",
+      ),
+    ],
+    write: {
+      prompt: "Adam, một đồng nghiệp người nước ngoài, hỏi thăm kỳ nghỉ gần đây nhất của bạn (nghỉ Tết, nghỉ hè hay chỉ vài ngày ở nhà đều được). Viết cho Adam một email ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn đi đâu, hay ở nhà", "Bạn nghỉ bao lâu, làm những gì", "Hỏi xem kỳ nghỉ vừa rồi Adam đi đâu"],
+      model: "Hi Adam!\nAt Tet, I went to Hue with my parents. We took the train and stayed for four days. We visited some old friends and ate a lot! Where did you go on your last holiday?\nSee you at work!\nThanh",
+      minWords: 20,
+      help: [
+        ["At Tet, I went to", "Dịp Tết, mình đi…"],
+        ["Last summer, I went to", "Mùa hè vừa rồi, mình đi…"],
+        ["I stayed at home and slept a lot.", "Mình ở nhà và ngủ thật nhiều."],
+        ["I went there by train.", "Mình đến đó bằng tàu hỏa."],
+        ["We stayed there for three days.", "Bọn mình ở đó ba ngày."],
+        ["for a week", "trong một tuần"],
+        ["I met some old friends.", "Mình gặp mấy người bạn cũ."],
+        ["We ate a lot of seafood.", "Bọn mình ăn rất nhiều hải sản."],
+        ["I took a lot of photos.", "Mình chụp rất nhiều ảnh."],
+        ["It was sunny every day.", "Ngày nào trời cũng nắng."],
+        ["It was a wonderful holiday.", "Đó là một kỳ nghỉ tuyệt vời."],
+        ["See you at work!", "Hẹn gặp bạn ở chỗ làm!"],
+      ],
+    },
+    check: [
+      "Câu hỏi cho Adam đã có did đứng trước you chưa (Where did you go, không viết Where you went)?",
+      "Động từ bất quy tắc đã đúng dạng quá khứ chưa (take: took, sleep: slept, spend: spent)?",
+    ],
+  },
+});

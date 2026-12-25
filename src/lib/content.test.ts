@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import { FINAL_BANK_PER_CHAPTER } from "@/content/review";
-import { TAUGHT_AT_A1 } from "@/content/twins";
+import { TAUGHT_BEFORE } from "@/content/twins";
 import type { Course, Exercise, LectureStep, Lesson, Step } from "@/content/types";
 import { checkCorrection } from "./scoring";
 import { getAllLessonParams, getCourse, getCourses, getLesson } from "./content";
@@ -33,10 +33,10 @@ describe("content accessors", () => {
   });
 });
 
-/** Written like a word of A1, with another meaning: đặt vé, đi ngang qua, keo kiệt. */
-const OTHER_MEANING = new Set(["tieng-anh-a2/book", "tieng-anh-a2/past", "tieng-anh-b1/mean"]);
-/** Taught again at a later level: listed as known since A1, or another word altogether. */
-const again = (course: string, word: string) => TAUGHT_AT_A1[course]?.includes(word) || OTHER_MEANING.has(`${course}/${word}`);
+/** Written like a word of a level below, with another meaning: đặt vé, đi ngang qua, keo kiệt, đưa tin. */
+const OTHER_MEANING = new Set(["tieng-anh-a2/book", "tieng-anh-a2/past", "tieng-anh-b1/mean", "tieng-anh-b1/report"]);
+/** Taught again at a later level: listed as known since the level below, or another word altogether. */
+const again = (course: string, word: string) => Object.values(TAUGHT_BEFORE[course] ?? {}).some((words) => words.includes(word)) || OTHER_MEANING.has(`${course}/${word}`);
 
 /** Every exercise item a step contains: exercise items, reading questions, dialogue questions. */
 function itemsOf(s: Step): Exercise[] {
@@ -349,7 +349,8 @@ describe("word banks and self-study", () => {
         expect(t.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
         expect(t.words.length, t.id).toBeGreaterThanOrEqual(20);
         for (const w of t.words) {
-          expect(w.word, `${t.id}: single word`).toMatch(/^[A-Za-z][A-Za-z'-]*$/);
+          // "of course": two words that are learned as one
+          expect(w.word, `${t.id}: single word`).toMatch(/^[A-Za-z][A-Za-z'-]*( [a-z]+)?$/);
           expect(w.stress, `${t.id}/${w.word}`).toBeGreaterThanOrEqual(0);
           expect(w.stress, `${t.id}/${w.word}`).toBeLessThan(w.syllables.length);
           expect(w.ipa, `${t.id}/${w.word}`).toMatch(/^\/.+\/$/);
@@ -377,17 +378,20 @@ describe("word banks and self-study", () => {
     expect(dupes).toEqual([]);
   });
 
-  it("lists as known since A1 only words that both A1 and the later course teach", () => {
+  it("lists as known since a level below only words that both that level and the later course teach", () => {
     const taughtIn = (slug: string) => {
       const c = path.find((x) => x.slug === slug)!;
       return new Set([...c.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))), ...(c.wordBank ?? []).flatMap((t) => t.words)].map((w) => w.word.toLowerCase()));
     };
-    const a1 = taughtIn("tieng-anh-a1");
-    for (const [slug, words] of Object.entries(TAUGHT_AT_A1)) {
+    for (const [slug, before] of Object.entries(TAUGHT_BEFORE)) {
       const here = taughtIn(slug);
-      expect(new Set(words).size, slug).toBe(words.length);
-      expect(words.filter((w) => !here.has(w)), `${slug}: not taught there`).toEqual([]);
-      expect(words.filter((w) => !a1.has(w)), `${slug}: not taught at A1`).toEqual([]);
+      const listed = Object.values(before).flat();
+      expect(new Set(listed).size, slug).toBe(listed.length);
+      for (const [level, words] of Object.entries(before)) {
+        const there = taughtIn(level);
+        expect(words.filter((w) => !here.has(w)), `${slug}: not taught there`).toEqual([]);
+        expect(words.filter((w) => !there.has(w)), `${slug}: not taught at ${level}`).toEqual([]);
+      }
     }
   });
 

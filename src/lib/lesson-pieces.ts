@@ -26,8 +26,9 @@ export function coursePieces(course: Course): Piece[] {
   return flattenLessons(course).flatMap(({ lesson }) => {
     const parts = packParts(course, lesson);
     if (!parts) return [];
-    return (["talk", "hear"] as const).flatMap((of) =>
-      parts[of].asks.map((ask): Piece => ({ lesson: lesson.slug, title: lesson.title, of, scene: cutScene(parts[of].scene, ask), exercise: ask.exercise })),
-    );
+    return (["talk", "hear"] as const).flatMap((of) => {
+      const { scene, asks = [] } = parts[of] ?? {};
+      return scene ? asks.map((ask): Piece => ({ lesson: lesson.slug, title: lesson.title, of, scene: cutScene(scene, ask), exercise: ask.exercise })) : [];
+    });
   });
 }

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "./content";
-import { calledBy, hasPartsNews, keptText, numberOf, placeOf, resumeText, sessionOf, streakNote } from "./home-text";
+import { calledBy, keptText, numberOf, partsNews, placeOf, resumeText, sessionOf, streakNote } from "./home-text";
 import { courseStanding, lessonsOf, studyStep, type StudyStep } from "./learn-path";
 import { MARKS_OF, PARTS } from "./part-marks";
 import { addDays, applyCompleteLesson, applyFinishSession, applyPutAside, emptyState, lessonKey, type ProgressState } from "./progress-core";
@@ -10,7 +10,7 @@ import { saveSession, sessionKey, type SessionNow } from "./session-store";
 
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
 const by = (slug: string) => all.find((c) => c.slug === slug)!;
-const [A1, A2, C1, IPA] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-c1", "phat-am-ipa"].map(by);
+const [A1, A2, B1, C1, IPA] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1", "tieng-anh-c1", "phat-am-ipa"].map(by);
 const study = (c: Course) => lessonsOf(c).filter((l) => !l.final);
 const [first, second] = study(A1);
 const TODAY = "2026-12-24";
@@ -112,9 +112,11 @@ describe("a session left unfinished today", () => {
     expect(sessionOf(step(emptyState()), emptyState())).toBe(of(first, "words"));
     const begun = done(emptyState(), first, ["words", "talk"]);
     expect(sessionOf(step(begun), begun)).toBe(of(first, "hear"));
-    // no parts there
     const onA2 = tested(cover(emptyState(), A1), A1, 80);
-    expect(sessionOf(step(onA2), onA2)).toBe(of(study(A2)[0], null, A2));
+    expect(sessionOf(step(onA2), onA2)).toBe(of(study(A2)[0], "words", A2));
+    // no parts there
+    const onB1 = tested(cover(onA2, A2), A2, 80);
+    expect(sessionOf(step(onB1), onB1)).toBe(of(study(B1)[0], null, B1));
   });
 
   it("a chapter gone over is a session of its own; the test is none; the end of the way opens the review", () => {
@@ -170,11 +172,16 @@ describe("a part put aside", () => {
 });
 
 describe("what lessons have more of than before", () => {
-  it("is told to who had lessons behind them then, on a course whose lessons have parts", () => {
-    const old = { ...cover(emptyState(), A1, study(A1).slice(0, 3)), before: study(A1).slice(0, 3).map((l) => lessonKey(A1.slug, l.slug)) };
-    expect(hasPartsNews(old, A1)).toBe(true);
-    // the other levels have none
-    expect(hasPartsNews(old, A2)).toBe(false);
-    expect(hasPartsNews(cover(emptyState(), A1, study(A1).slice(0, 3)), A1)).toBe(false);
+  it("is told to who had lessons of the course behind them then, by the parts these now have", () => {
+    const behind = (c: Course): ProgressState => ({ ...cover(emptyState(), c, study(c).slice(0, 3)), before: study(c).slice(0, 3).map((l) => lessonKey(c.slug, l.slug)) });
+    expect(partsNews(behind(A1), A1)).toBe("Mỗi bài A1 nay học theo 5 phần ngắn: từ mới, hội thoại, nghe người thật, bài đọc, nói và viết. Bài bạn đã qua vẫn là đã qua.");
+    // lessons behind them on another level are no news here
+    expect(partsNews(behind(A1), A2)).toBeNull();
+    // those of this one have no parts
+    expect(partsNews(behind(C1), C1)).toBeNull();
+    // begun once lessons had them
+    expect(partsNews(cover(emptyState(), A1, study(A1).slice(0, 3)), A1)).toBeNull();
+    const drilled = { ...A1, level: "A2" as const, modules: A1.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, ...(l.parts ? { parts: { talk: "a", drill: "b", read: "c", own: "d" } } : {}) })) })) };
+    expect(partsNews(behind(A1), drilled)).toContain("Mỗi bài A2 nay học theo 5 phần ngắn: từ mới, hội thoại, luyện câu, bài đọc, nói và viết.");
   });
 });

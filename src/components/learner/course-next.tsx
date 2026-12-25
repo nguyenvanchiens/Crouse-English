@@ -30,7 +30,7 @@ export function CourseNext({ course, state }: { course: Course; state: ProgressS
           <p className="font-display text-lg font-bold leading-snug">
             {step.owed ? text.kicker : "Bài tiếp"}: {step.lesson.title}
           </p>
-          {step.part && <p className="mt-1">{[partName(step.part), text.note].filter(Boolean).join(". ")}</p>}
+          {step.part && <p className="mt-1">{[partName(step.lesson, step.part), text.note].filter(Boolean).join(". ")}</p>}
           <Link href={stepHref(step)} className="btn btn-primary mt-3 w-full">
             <Zap className="size-5 shrink-0" aria-hidden />
             {action}

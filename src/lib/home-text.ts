@@ -2,8 +2,8 @@ import type { Course, Lesson, LessonPart } from "@/content/types";
 import { askedLessons } from "./course-utils";
 import { lessonsOf, type StudyStep } from "./learn-path";
 import { PART_NAMES } from "./part-text";
-import { partToOpen } from "./parts";
-import { displayStreak, type ProgressState } from "./progress-core";
+import { partsOf, partToOpen } from "./parts";
+import { displayStreak, lessonKey, type ProgressState } from "./progress-core";
 import { loadSession, sessionKey } from "./session-store";
 import { chapterNumber, levelName } from "./step-text";
 
@@ -66,6 +66,10 @@ export function resumeText(session: string | null, today: string): string | null
 export const keptText = (part: LessonPart, again: boolean): string =>
   again ? `Phần ${PART_NAMES[part]} vẫn có trong lộ trình, lúc nào học cũng được.` : `Đã để dành phần ${PART_NAMES[part]}, sẽ nhắc bạn trước khi ôn chương.`;
 
-/** Told once to who had lessons behind them before lessons had parts, while they are on a course whose lessons have some. */
-export const PARTS_NEWS = "Mỗi bài nay có thêm nghe người thật, bài đọc, nói và viết. Bài bạn đã qua vẫn là đã qua.";
-export const hasPartsNews = (state: ProgressState, course: Course): boolean => state.before.length > 0 && lessonsOf(course).some((l) => l.parts);
+/** Told once to who had lessons of a course behind them before these had parts; null when there is nothing to tell. */
+export function partsNews(state: ProgressState, course: Course): string | null {
+  const known = lessonsOf(course).find((l) => l.parts && state.before.includes(lessonKey(course.slug, l.slug)));
+  if (!known) return null;
+  const parts = partsOf(known);
+  return `Mỗi bài ${course.level} nay học theo ${parts.length} phần ngắn: ${parts.map((p) => PART_NAMES[p].toLowerCase()).join(", ")}. Bài bạn đã qua vẫn là đã qua.`;
+}

@@ -1,0 +1,102 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["app", "hope"], read: ["electric", "air", "disappear"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["a2-n06-d1", "a2-n06-d2"] },
+      { to: 12, ask: ["a2-n06-d3"] },
+    ],
+    replies: [
+      reply(
+        "a2-n06-p1",
+        "What will the weather be like in Da Lat?",
+        ["It'll probably be cool and sunny.", "I like hot and sunny weather.", "The weather was cold and rainy."],
+        0,
+        "Người kia hỏi: Thời tiết ở Đà Lạt sẽ thế nào? Đáp bằng will: It'll probably be cool and sunny. (Có lẽ trời sẽ mát và có nắng.) Chữ like trong câu hỏi không có nghĩa là “thích” nên I like hot and sunny weather không hợp, còn The weather was cold and rainy là chuyện đã qua.",
+      ),
+      reply(
+        "a2-n06-p2",
+        "I won't be at work tomorrow.",
+        ["Great! I'll see you at the office.", "Why? Are you going on holiday?", "Oh, where were you? Were you ill?"],
+        1,
+        "Người kia báo: Ngày mai tôi sẽ không đi làm. Won't là will not, đừng nghe nhầm thành want. Hãy hỏi thăm: Why? Are you going on holiday? (Sao thế? Bạn đi nghỉ à?) Great! I'll see you at the office chỉ hợp khi người ấy có đi làm, còn Oh, where were you? là hỏi chuyện đã qua.",
+      ),
+      reply(
+        "a2-n06-p3",
+        "Will your sister come with us on Sunday?",
+        ["Yes, she did. She had a great time.", "No, she doesn't. She works in a bank.", "I'm not sure. She might be busy."],
+        2,
+        "Người kia hỏi: Chủ nhật này chị gái bạn có đi với bọn mình không? Chưa chắc thì dùng might: I'm not sure. She might be busy. (Mình chưa chắc. Có thể chị ấy bận.) Yes, she did đáp cho câu hỏi Did she…?, còn No, she doesn't đáp cho câu hỏi Does she…?",
+      ),
+    ],
+  },
+  drill: { title: "Will, won't và might" },
+  read: {},
+  own: {
+    title: "Năm tới của bạn",
+    ask: [
+      askCard(
+        "VIETNAM – WIN?",
+        "Tối nay đội tuyển bóng đá Việt Nam có trận đấu. Hãy hỏi một người bạn xem bạn ấy nghĩ đội mình có thắng không.",
+        [
+          "Do you think Vietnam will win tonight?",
+          "Do you think Vietnam will win?",
+          "Do you think Vietnam will win the match?",
+          "Do you think Vietnam will win the match tonight?",
+          "Do you think we'll win tonight?",
+          "Do you think our team will win tonight?",
+          "Do you think Vietnam is going to win tonight?",
+          "Will Vietnam win tonight?",
+          "Will Vietnam win the match tonight?",
+          "Will our team win tonight?",
+          "Is Vietnam going to win tonight?",
+        ],
+        "Bạn nghĩ tối nay Việt Nam có thắng không?",
+        "I hope so! Let's watch the match together.",
+        "Mong là có! Bọn mình cùng xem trận đấu nhé.",
+      ),
+      askCard(
+        "LIVE – IN TEN YEARS?",
+        "Hai bạn nói chuyện về tương lai. Hãy hỏi xem mười năm nữa bạn ấy sẽ sống ở đâu.",
+        [
+          "Where will you live in ten years?",
+          "Where do you think you'll live in ten years?",
+          "Where will you live in ten years' time?",
+          "Where will you live ten years from now?",
+          "In ten years, where will you live?",
+          "Where will you be in ten years?",
+          "Where do you think you'll be in ten years?",
+          "Where are you going to live in ten years?",
+        ],
+        "Mười năm nữa bạn sẽ sống ở đâu?",
+        "I'm not sure. I might live on a small island!",
+        "Mình chưa chắc. Có thể mình sẽ sống trên một hòn đảo nhỏ!",
+      ),
+    ],
+    write: {
+      prompt: "Cuối năm, Olivia, một người bạn nước ngoài, nhắn tin hỏi bạn: “What will next year be like for you?” Viết tin nhắn trả lời Olivia: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Một điều có lẽ hoặc chắc chắn sẽ đến với bạn", "Một điều có thể xảy ra, nhưng bạn chưa chắc", "Một điều bạn nghĩ sẽ không thay đổi"],
+      model: "Hi Olivia!\nI think next year will be good for me. I'll probably find a new job, and I might move to Da Nang. But one thing definitely won't change: I'll still eat pho every morning!\nHappy New Year!\nLinh",
+      minWords: 20,
+      help: [
+        ["I think next year will be good.", "Mình nghĩ năm sau sẽ tốt đẹp."],
+        ["I'll probably", "Có lẽ mình sẽ"],
+        ["I'll definitely", "Chắc chắn mình sẽ"],
+        ["I might", "Có thể mình sẽ"],
+        ["find a new job", "tìm được việc mới"],
+        ["have more free time", "có nhiều thời gian rảnh hơn"],
+        ["speak better English", "nói tiếng Anh tốt hơn"],
+        ["visit a new place", "đến thăm một nơi mới"],
+        ["learn to drive", "học lái ô tô"],
+        ["One thing won't change.", "Có một điều sẽ không thay đổi."],
+        ["I'll still live in the same house.", "Mình vẫn sẽ sống ở ngôi nhà cũ."],
+        ["Happy New Year!", "Chúc mừng năm mới!"],
+      ],
+    },
+    check: [
+      "Sau will, won't, might đã bỏ to chưa (I might move, không viết I might to move)?",
+      "Probably, definitely đã đứng sau will nhưng đứng trước won't chưa (I'll probably find, it definitely won't change)?",
+    ],
+  },
+});

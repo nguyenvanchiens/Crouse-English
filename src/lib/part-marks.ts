@@ -1,19 +1,29 @@
-import type { LessonPart } from "@/content/types";
+import type { Lesson, LessonPart } from "@/content/types";
 
 /*
  * What the short sessions of a lesson leave behind, as marks that are only ever added:
- *   "words" "talk" "hear" "read" "own"   the part was done
- *   "heard:talk" "heard:hear"            its conversation, its real people, were played to the end
- *   "said" "wrote"                       the learner said, and wrote, their own sentences
- *   "later:own"                          the part was put aside
- *   "again:talk"                         a part was offered once more, before its chapter is gone over
- *   "skip"                               the learner left the rest of the lesson
+ *   "words" "talk" "hear" "drill" "read" "own"   the part was done
+ *   "heard:talk" "heard:hear"                    its conversation, its real people, were played to the end
+ *   "said" "wrote"                               the learner said, and wrote, their own sentences
+ *   "later:own"                                  the part was put aside
+ *   "again:talk"                                 a part was offered once more, before its chapter is gone over
+ *   "skip"                                       the learner left the rest of the lesson
  */
 
-export const PARTS: readonly LessonPart[] = ["words", "talk", "hear", "read", "own"];
+/** Every kind of part, in the order a lesson has them. */
+export const PARTS: readonly LessonPart[] = ["words", "talk", "hear", "drill", "read", "own"];
+
+/** The courses whose lessons are learned part by part, in the order they became so, and what each of their lessons has. */
+export const COURSE_PARTS: Readonly<Record<string, readonly LessonPart[]>> = {
+  "tieng-anh-a1": ["words", "talk", "hear", "read", "own"],
+  "tieng-anh-a2": ["words", "talk", "drill", "read", "own"],
+};
+
+/** The parts of a lesson; none for one that is practised as a whole. */
+export const partsOf = ({ parts }: Pick<Lesson, "parts">): readonly LessonPart[] => (parts ? PARTS.filter((p) => p === "words" || parts[p] !== undefined) : []);
 
 /** What a part leaves when it was done as it is meant to be. */
-export const MARKS_OF: Record<LessonPart, readonly string[]> = { words: [], talk: ["heard:talk"], hear: ["heard:hear"], read: [], own: ["said", "wrote"] };
+export const MARKS_OF: Record<LessonPart, readonly string[]> = { words: [], talk: ["heard:talk"], hear: ["heard:hear"], drill: [], read: [], own: ["said", "wrote"] };
 
 /** The parts to offer once more: put aside, not played to the end, not said or not written; each only once. */
 export function lacking(marks: readonly string[]): LessonPart[] {
@@ -32,7 +42,6 @@ export const withLater = (marks: readonly string[], part: LessonPart): string[] 
 
 export const withSkip = (marks: readonly string[]): string[] => add(marks, ["skip"]);
 
-/** The parts that teach words. */
-const TEACHING: readonly LessonPart[] = ["words", "talk", "hear", "read"];
-/** Whether none of a lesson's parts that teach words is still to come, by its marks alone. */
-export const taughtThrough = (marks: readonly string[]): boolean => marks.includes("skip") || TEACHING.every((p) => marks.includes(p) || marks.includes(`later:${p}`));
+/** Whether none of a lesson's `parts` that teach words is still to come, by its marks alone: all teach some but the learner's own sentences. */
+export const taughtThrough = (marks: readonly string[], parts: readonly LessonPart[]): boolean =>
+  marks.includes("skip") || parts.every((p) => p === "own" || marks.includes(p) || marks.includes(`later:${p}`));

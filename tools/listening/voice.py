@@ -1,7 +1,8 @@
 """
-The synthetic voices (Kokoro-82M, Apache 2.0): what a line sounds like, and lines said one after another at a beginner's
+The synthetic voices (Kokoro-82M, Apache 2.0): what a line sounds like, and lines said one after another at a learner's
 pace. Needs the package kokoro-onnx (Python 3.12), with kokoro-v1.0.onnx and voices-v1.0.bin of its releases in KOKORO
-(default: .work/kokoro). Which voice says what, how fast each one speaks, and how names are said: voices.json.
+(default: .work/kokoro). Which voice says what, how fast each one speaks (`speed` in A1, `faster` for the courses after it), and
+how names are said: voices.json.
 """
 import hashlib, json, os, pathlib, re
 import numpy as np
@@ -9,7 +10,7 @@ from kokoro_onnx import Kokoro
 from sound import HERE, OUT, RATE, WORK, level, silence, write
 
 PACE, SLOWEST = 132, 0.66
-"""the most words a minute inside the lines (the real people of the passages say 120), and the least speed for that"""
+"""the most words a minute inside the lines in A1 (the real people of the passages say 120), and the least speed for that"""
 home = pathlib.Path(os.environ.get("KOKORO", WORK / "kokoro"))
 speaker = Kokoro(str(home / "kokoro-v1.0.onnx"), str(home / "voices-v1.0.bin"))
 spec = json.loads((HERE / "voices.json").read_text(encoding="utf-8"))
@@ -19,9 +20,10 @@ def sounds(text, lang):
     """How a line is said: letters one by one, names as here in Vietnam."""
     text = re.sub(r"\b[A-Z](?:-[A-Z])+\b", lambda m: ", ".join(m[0].split("-")), text)
     out = []
-    for part in re.split(r"\b(" + "|".join(spec["say"]) + r")\b", text):
-        if part in spec["say"]:
-            out.append(spec["say"][part])
+    for part in re.split(r"\b((?:" + "|".join(spec["say"]) + r")(?:'s)?)\b", text):
+        name = part.removesuffix("'s")
+        if name in spec["say"]:
+            out.append(spec["say"][name] + ("" if name == part else "s" if spec["say"][name][-1] in "ptkf" else "z"))
         elif part.strip():
             said = speaker.tokenizer.phonemize(part, lang)
             out.append(said if part[0] not in " " else " " + said.lstrip())
@@ -32,13 +34,14 @@ def sounds(text, lang):
     return re.sub(r" +", " ", "".join(out)).strip()
 
 
-def one_after_another(file, key, lines, pause):
+def one_after_another(file, key, lines, pause, faster=1):
     """
     `lines`: [voice, text]. All of them in one file, `pause` seconds apart, and when each is said. Said once, it is not
-    said again until its text, its voices, their speed or `key` change.
+    said again until its text, its voices, their speed or `key` change. `faster`: than the lines of A1, times over.
     """
-    script = [(voice, spec["speed"][voice], sounds(text, "en-gb" if voice[0] == "b" else "en-us")) for voice, text in lines]
-    kept = WORK / "said" / f"{hashlib.sha256(json.dumps([key, pause, PACE, SLOWEST, script]).encode()).hexdigest()[:20]}.json"
+    most = PACE * faster
+    script = [(voice, spec["speed"][voice] * faster, sounds(text, "en-gb" if voice[0] == "b" else "en-us")) for voice, text in lines]
+    kept = WORK / "said" / f"{hashlib.sha256(json.dumps([key, pause, most, SLOWEST, script]).encode()).hexdigest()[:20]}.json"
     if kept.exists():
         row = json.loads(kept.read_text(encoding="utf-8"))
         if (OUT / pathlib.Path(row["src"]).name).exists():
@@ -57,9 +60,9 @@ def one_after_another(file, key, lines, pause):
             at += (len(x) + len(gap)) / RATE
             spoken += len(x) / RATE
         pace = words / spoken * 60
-        if pace <= PACE * 1.03:
+        if pace <= most * 1.03:
             break
-        factor *= PACE / pace
+        factor *= most / pace
     x = level(np.concatenate(parts))
     src, size = write(file, x)
     row = {"src": src, "seconds": round(len(x) / RATE, 2), "bytes": size, "lines": times}

@@ -19,8 +19,8 @@ describe.each(lessons.map(({ l, parts }) => [l.slug, l, parts] as const))("what 
   const talk = lesson.steps.flatMap((s) => (s.type === "dialogue" ? s.lines.map((x) => x.en) : []));
 
   it.each([
-    ["the conversation (dialogues.py)", (dialogues as Record<string, { said: string }>)[slug], dialogueSound(slug), talk],
-    ["the real people (clips.py)", (clips as Record<string, { said: string }>)[slug], clipSound(slug), parts.hear.lines.map((x) => x.en)],
+    ["the conversation (dialogues.py)", (dialogues as Record<string, { said: string }>)[slug], dialogueSound(slug), talk] as const,
+    ...(parts.hear ? [["the real people (clips.py)", (clips as Record<string, { said: string }>)[slug], clipSound(slug), parts.hear.lines.map((x) => x.en)] as const] : []),
   ])("%s", (_, kept, { sound, joins = [] }, lines) => {
     expect(kept.said).toBe(mark(lines));
     expect(sound!.bytes).toBe(size(sound!.src));
@@ -33,7 +33,7 @@ describe.each(lessons.map(({ l, parts }) => [l.slug, l, parts] as const))("what 
   });
 
   it("the short things (short.py)", () => {
-    const items = [...[...parts.talk.replies, parts.hear.message].map((x) => [x.id, x.audioText]), ...parts.own.ask.map((c, i) => [`ask-${i}`, c.reply])];
+    const items = [...[...parts.talk.replies, ...(parts.hear ? [parts.hear.message] : [])].map((x) => [x.id, x.audioText]), ...parts.own.ask.map((c, i) => [`ask-${i}`, c.reply])];
     expect((said as Record<string, { said: string }>)[slug].said).toBe(mark(items.map(([, text]) => text)));
     let end = 0;
     for (const [id] of items) {

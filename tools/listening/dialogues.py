@@ -1,4 +1,4 @@
-"""The conversations of the A1 lessons, said by synthetic voices (voice.py), one for each role.
+"""The conversations of the A1 and A2 lessons, said by synthetic voices (voice.py), one for each role.
 
     npx vite-node --config vitest.config.ts tools/listening/dialogues.ts     the text, from the lessons
     python tools/listening/dialogues.py                                      the sound of every conversation
@@ -17,21 +17,21 @@ PAUSE = 0.8
 rows = json.loads((WORK / "dialogues.json").read_text(encoding="utf-8"))
 
 
-def said(name, lines):
-    voices = dict(zip("AB", spec["voices"][name]))
-    return one_after_another(f"hoi-thoai-{name}", name, [(voices[role], text) for role, text in lines], PAUSE)
+def said(row):
+    name, voices = row["lesson"], dict(zip("AB", spec["voices"][row["lesson"]]))
+    return one_after_another(f"hoi-thoai-{name}", name, [(voices[role], text) for role, text in row["lines"]], PAUSE, spec["faster"].get(row["course"], 1))
 
 
 if sys.argv[1:2] == ["--say"]:
     part, of = map(int, sys.argv[2].split("/"))
     for row in rows[part - 1 :: of]:
-        said(row["lesson"], row["lines"])
+        said(row)
     sys.exit()
 
 done = {}
 for row in rows:
     name = row["lesson"]
-    done[name] = {**said(name, row["lines"]), "said": signature([t for _, t in row["lines"]])}
+    done[name] = {**said(row), "said": signature([t for _, t in row["lines"]])}
     words, inside = sum(len(t.split()) for _, t in row["lines"]), sum(b - a - 0.15 for a, b in done[name]["lines"])
     print(f"{name:32} {done[name]['seconds']:5.1f}s {done[name]['bytes'] // 1024:4} KB  {words / done[name]['seconds'] * 60:4.0f} words a minute, {words / inside * 60:4.0f} inside the lines")
 

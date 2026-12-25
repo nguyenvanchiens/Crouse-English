@@ -1,6 +1,7 @@
+import type { LessonPart } from "@/content/types";
 import { spellingOf } from "./due";
-import { taughtThrough } from "./part-marks";
-import type { PackWord } from "./practice";
+import { COURSE_PARTS, taughtThrough } from "./part-marks";
+import type { PackWord, PracticePack } from "./practice";
 import { CUSTOM_COURSE, customWordKey, lessonKey, marksOf, topicKey, vocabKey, type CustomWord, type ProgressState } from "./progress-core";
 import { normalize } from "./scoring";
 
@@ -42,6 +43,9 @@ const NEAR = 24;
 
 /** The lists of a course's words, in the order they are taught. */
 export const listsOf = (c: CourseWords): PackWord[][] => [...Object.values(c.lessons), ...Object.values(c.topics)];
+
+/** The lists of a lesson's pack: its own words, those of its texts, those of the lessons before it. */
+export const listsIn = ({ words, parts, earlier }: PracticePack): PackWord[][] => [words, ...(parts ? [Object.values(parts.extra).flat()] : []), earlier];
 
 /** The words of a course's bank that its lessons teach besides their own. */
 function extraWords(c: CourseWords): PackWord[] {
@@ -127,10 +131,10 @@ export const spelledIn = ({ lessons, topics, extras }: CourseWords): CourseSpell
   return { lessons: spelled(lessons), topics: spelled(topics), extras };
 };
 
-/** Whether a lesson is behind the learner and nothing that teaches its words will lead back into it. */
-function goneThrough(state: ProgressState, key: string, inParts: boolean): boolean {
+/** Whether a lesson is behind the learner and nothing that teaches its words will lead back into it; `parts`: those it is learned in, if it is. */
+function goneThrough(state: ProgressState, key: string, parts: readonly LessonPart[]): boolean {
   if (state.lessons[key]?.done) return true;
-  return state.practiced[key]?.covered === true && (!inParts || state.before.includes(key) || taughtThrough(marksOf(state, key)));
+  return state.practiced[key]?.covered === true && (parts.length === 0 || state.before.includes(key) || taughtThrough(marksOf(state, key), parts));
 }
 
 const byTurns = <T>(a: readonly T[], b: readonly T[]): T[] =>
@@ -160,7 +164,7 @@ export function neverAsked(state: ProgressState, words: Record<string, CourseSpe
   const on = level === null ? undefined : words[level];
   const left = Object.entries(on?.lessons ?? {}).flatMap(([slug, own]) => {
     const extras = on!.extras[slug];
-    return goneThrough(state, lessonKey(level!, slug), extras !== undefined) ? [...own, ...(extras ?? [])].map((w) => vocabKey(level!, w)) : [];
+    return goneThrough(state, lessonKey(level!, slug), extras === undefined ? [] : (COURSE_PARTS[level!] ?? [])) ? [...own, ...(extras ?? [])].map((w) => vocabKey(level!, w)) : [];
   });
   return {
     taught: once(done.sort((a, b) => b.at.localeCompare(a.at)).flatMap((l) => l.keys)),

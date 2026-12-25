@@ -8,7 +8,7 @@ import type { Course, Lesson } from "@/content/types";
 import { keptText, placeOf, resumeText, sessionOf } from "@/lib/home-text";
 import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type NextStep, type StudyStep } from "@/lib/learn-path";
 import { draftStep } from "@/lib/lesson-draft";
-import { comingText, partMarks, partName, textOf } from "@/lib/part-text";
+import { comingOf, comingText, partMarks, partName, textOf } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { certificateStatus, todayKey, type ProgressState } from "@/lib/progress-core";
 import { sessionKey } from "@/lib/session-store";
@@ -105,7 +105,7 @@ function AfterReview({ study, state, today }: { study: StudyStep; state: Progres
   const { course, lesson } = study;
   const step = stepText(study);
   const part = study.kind === "lesson" ? (study.part ?? null) : null;
-  const { lead, title } = study.kind === "lesson" ? comingText({ title: lesson.title, part, text: part && textOf(lesson, part), same: false }, true) : { lead: "Rồi tới", title: step.title };
+  const { lead, title } = study.kind === "lesson" ? comingText(comingOf(lesson, part, false), true) : { lead: "Rồi tới", title: step.title };
   return (
     <div className="relative mt-5 border-t-2 border-ink/15 pt-3">
       <p className="text-pretty font-medium leading-snug">
@@ -197,7 +197,7 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
             <PartStrip marks={marks} className="mt-3 max-w-sm" />
             {part && (
               <p className="mt-2 leading-snug">
-                <span className="block font-bold">{partName(part)}</span>
+                <span className="block font-bold">{partName(lesson, part)}</span>
                 {textOf(lesson, part)}
               </p>
             )}

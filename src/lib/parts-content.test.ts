@@ -3,6 +3,7 @@ import clips from "@/content/audio/clips.json";
 import { COURSES } from "@/content";
 import { LESSON_PARTS } from "@/content/parts";
 import type { DialogueStep, LessonParts, ReadingStep, ScenePiece } from "@/content/types";
+import { COURSE_PARTS, partsOf } from "./part-marks";
 import { stretchOf } from "./scene";
 import { normalize } from "./scoring";
 
@@ -44,6 +45,19 @@ function checkPieces(pieces: ScenePiece[], lines: number, ids: string[]) {
   expect(pieces.flatMap((p) => p.ask).sort(), "every question is asked once").toEqual([...ids].sort());
 }
 
+describe("the courses learned part by part", () => {
+  it("are those that have the content for it", () => {
+    expect(Object.keys(LESSON_PARTS)).toEqual(Object.keys(COURSE_PARTS));
+  });
+
+  it.each(Object.entries(COURSE_PARTS))("%s: every lesson has the parts its course is said to have, with short names", (slug, parts) => {
+    const lessons = COURSES.find((c) => c.slug === slug)!.modules.flatMap((m) => m.lessons).filter((l) => !l.review && !l.final);
+    expect(lessons.filter((l) => partsOf(l).join() !== parts.join()).map((l) => l.slug)).toEqual([]);
+    const sessions = lessons.flatMap((l) => (["hear", "drill", "own"] as const).flatMap((p) => l.parts?.[p] ?? []));
+    expect(sessions.filter((name) => name.length > 34)).toEqual([]);
+  });
+});
+
 describe("the parts of the A1 lessons", () => {
   it("are there for every lesson of the course", () => {
     expect(inCourse.map((x) => x.l.slug).filter((s) => !all[s])).toEqual([]);
@@ -52,13 +66,13 @@ describe("the parts of the A1 lessons", () => {
 
   it("teach every one of their words once, and none that a lesson teaches", () => {
     const taught = new Set(inCourse.flatMap(({ l }) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word.toLowerCase()) : []))));
-    const words = Object.values(all).flatMap((p) => [...p.words.hear, ...p.words.read]);
+    const words = Object.values(all).flatMap((p) => [...(p.words.hear ?? []), ...p.words.read]);
     expect(words.filter((w, i) => words.indexOf(w) !== i)).toEqual([]);
     expect(words.filter((w) => taught.has(w.toLowerCase()))).toEqual([]);
   });
 
   it("have ids of their own", () => {
-    const ids = Object.values(all).flatMap((p) => [...p.talk.replies, ...p.hear.questions, p.hear.message, ...(p.read.statement ? [p.read.statement] : [])].map((x) => x.id));
+    const ids = Object.values(all).flatMap((p) => [...p.talk.replies, ...(p.hear ? [...p.hear.questions, p.hear.message] : []), ...(p.read.statement ? [p.read.statement] : [])].map((x) => x.id));
     expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
   });
 });
@@ -67,6 +81,8 @@ for (const { l, chapter } of inCourse) {
   const p = all[l.slug];
   if (!p) continue;
   const { slug } = l;
+  // every A1 lesson has its real people
+  const hear = p.hear!;
   describe(slug, () => {
     it("has every text, in the right language", () => {
       for (const [at, text] of textsOf(p)) {
@@ -114,14 +130,14 @@ for (const { l, chapter } of inCourse) {
     it("has the recording's own words, their meaning, and a question for every piece", () => {
       const clip = (clips as unknown as Record<string, { lines: number[][] }>)[slug];
       expect(clip, "there is a recording").toBeTruthy();
-      expect(p.hear.lines).toHaveLength(clip.lines.length);
-      for (const l of p.hear.lines) {
+      expect(hear.lines).toHaveLength(clip.lines.length);
+      for (const l of hear.lines) {
         expect(l.en).not.toMatch(VIETNAMESE);
         expect(l.vi, `the meaning of "${l.en}"`).not.toBe("");
       }
-      checkPieces(p.hear.pieces, p.hear.lines.length, p.hear.questions.map((q) => q.id));
-      expect(p.hear.title.length, "a short name").toBeLessThanOrEqual(34);
-      for (const q of p.hear.questions) {
+      checkPieces(hear.pieces, hear.lines.length, hear.questions.map((q) => q.id));
+      expect(hear.title.length, "a short name").toBeLessThanOrEqual(34);
+      for (const q of hear.questions) {
         expect(q.id).toMatch(/-h\d$/);
         expect(q.options, q.id).toHaveLength(3);
         expect(new Set(q.options).size, q.id).toBe(3);
@@ -129,11 +145,11 @@ for (const { l, chapter } of inCourse) {
         for (const o of q.options) expect(o.length, `${q.id}: a short option: ${o}`).toBeLessThanOrEqual(48);
         expect(q.explain, `${q.id} is explained`).toBeTruthy();
       }
-      expect(new Set(p.hear.questions.map((q) => q.answer)).size, "the right one is not always in the same place").toBeGreaterThan(1);
+      expect(new Set(hear.questions.map((q) => q.answer)).size, "the right one is not always in the same place").toBeGreaterThan(1);
     });
 
     it("has a short message to hear", () => {
-      const m = p.hear.message;
+      const m = hear.message;
       expect(m.id).toMatch(/-m1$/);
       expect(m.question).toBeTruthy();
       expect(m.audioText).not.toMatch(VIETNAMESE);
@@ -141,14 +157,14 @@ for (const { l, chapter } of inCourse) {
       expect(count(m.audioText)).toBeLessThanOrEqual(40);
       expect(m.options, m.id).toHaveLength(3);
       expect(m.explain).toBeTruthy();
-      expect(p.hear.messageVi).toMatch(VIETNAMESE);
+      expect(hear.messageVi).toMatch(VIETNAMESE);
     });
 
     it("has its five words in the texts they are met before", () => {
       const r = l.steps.find((s): s is ReadingStep => s.type === "reading")!;
-      expect(p.words.hear.length + p.words.read.length).toBe(5);
-      const said = p.hear.lines.map((x) => x.en).join(" ");
-      expect(p.words.hear.filter((w) => !standsIn(said, w)), "not in the recording").toEqual([]);
+      expect(p.words.hear!.length + p.words.read.length).toBe(5);
+      const said = hear.lines.map((x) => x.en).join(" ");
+      expect(p.words.hear!.filter((w) => !standsIn(said, w)), "not in the recording").toEqual([]);
       expect(p.words.read.filter((w) => !standsIn(r.paragraphs.join(" "), w)), "not in the reading text").toEqual([]);
     });
 

@@ -72,30 +72,39 @@ describe("words met but never asked", () => {
     const parts: CourseWords = { ...A1, extras: { l1: ["Rice"], l2: ["egg"] } };
     const practised = { n: 4, best: 80, at: "2026-12-05T00:00:00.000Z", covered: true };
     const four = ["words", "talk", "hear", "read"];
-    const met = { "a1/hello": { box: 1, due: "2027-01-01" } };
-    const at = (s: Partial<ProgressState>, level: string | null = "a1") => neverAsked({ ...emptyState(), srs: met, ...s }, { a1: spelledIn(parts) }, level);
+    // the slugs are those of real courses: which parts a lesson has goes by its course
+    const c = "tieng-anh-a1";
+    const met = { [`${c}/hello`]: { box: 1, due: "2027-01-01" } };
+    const at = (s: Partial<ProgressState>, level: string | null = c) => neverAsked({ ...emptyState(), srs: met, ...s }, { [c]: spelledIn(parts) }, level);
 
     it("wait after the learner's own, once nothing leads back into the lesson: its own first, then those of its texts", () => {
-      const s = { practiced: { "a1/l1": practised }, parts: { "a1/l1": four }, custom: [own("Gadget")] };
-      expect(at(s)).toEqual({ taught: [], added: ["tu-cua-toi/gadget", "a1/name", "a1/rice"] });
+      const s = { practiced: { [`${c}/l1`]: practised }, parts: { [`${c}/l1`]: four }, custom: [own("Gadget")] };
+      expect(at(s)).toEqual({ taught: [], added: ["tu-cua-toi/gadget", `${c}/name`, `${c}/rice`] });
       // put aside, or left
-      expect(at({ ...s, parts: { "a1/l1": ["words", "talk", "skip"] }, custom: [] }).added).toEqual(["a1/name", "a1/rice"]);
+      expect(at({ ...s, parts: { [`${c}/l1`]: ["words", "talk", "skip"] }, custom: [] }).added).toEqual([`${c}/name`, `${c}/rice`]);
       // a lesson of the days before there were parts
-      expect(at({ practiced: { "a1/l1": practised }, before: ["a1/l1"] }).added).toEqual(["a1/name", "a1/rice"]);
+      expect(at({ practiced: { [`${c}/l1`]: practised }, before: [`${c}/l1`] }).added).toEqual([`${c}/name`, `${c}/rice`]);
     });
 
     it("do not while a part that teaches them is still to come, nor before the lesson is behind the learner", () => {
-      expect(at({ practiced: { "a1/l1": practised }, parts: { "a1/l1": four.slice(0, 3) } }).added).toEqual([]);
-      expect(at({ practiced: { "a1/l1": { ...practised, covered: false } }, parts: { "a1/l1": four } }).added).toEqual([]);
+      expect(at({ practiced: { [`${c}/l1`]: practised }, parts: { [`${c}/l1`]: four.slice(0, 3) } }).added).toEqual([]);
+      expect(at({ practiced: { [`${c}/l1`]: { ...practised, covered: false } }, parts: { [`${c}/l1`]: four } }).added).toEqual([]);
+    });
+
+    it("go by the parts its own course has: a lesson of A2 has its exercises where one of A1 has real people", () => {
+      const a2 = "tieng-anh-a2";
+      const after = (marks: string[]) => neverAsked({ ...emptyState(), practiced: { [`${a2}/l1`]: practised }, parts: { [`${a2}/l1`]: marks } }, { [a2]: spelledIn(parts) }, a2).added;
+      expect(after(["words", "talk", "drill", "read"])).toEqual([`${a2}/hello`, `${a2}/name`, `${a2}/rice`]);
+      expect(after(["words", "talk", "read"])).toEqual([]);
     });
 
     it("are those of a lesson done in full too, whose own words are asked as those of any full lesson", () => {
-      expect(at({ lessons: { "a1/l1": done("2026-12-01") } })).toEqual({ taught: ["a1/name"], added: ["a1/rice"] });
+      expect(at({ lessons: { [`${c}/l1`]: done("2026-12-01") } })).toEqual({ taught: [`${c}/name`], added: [`${c}/rice`] });
     });
 
     it("do not run after who is on another level", () => {
-      const s = { practiced: { "a1/l1": practised }, before: ["a1/l1"] };
-      expect(at(s, "a2").added).toEqual([]);
+      const s = { practiced: { [`${c}/l1`]: practised }, before: [`${c}/l1`] };
+      expect(at(s, "tieng-anh-a2").added).toEqual([]);
       expect(at(s, null).added).toEqual([]);
     });
 
@@ -133,7 +142,7 @@ describe("the data the review loads", async () => {
       const ids = Object.values(ex).flatMap((l) => l.items.map((x) => x.id));
       expect(new Set(ids).size, c.slug).toBe(ids.length);
       const own = lessonsOf(c).filter((l) => !l.review && !l.final).flatMap((l) => l.steps.flatMap((s) => (s.type === "exercise" ? s.items.map((x) => x.id) : [])));
-      const said = Object.values(LESSON_PARTS[c.slug] ?? {}).flatMap((p) => [...p.talk.replies, p.hear.message].map((x) => x.id));
+      const said = Object.values(LESSON_PARTS[c.slug] ?? {}).flatMap((p) => [...p.talk.replies, ...(p.hear ? [p.hear.message] : [])].map((x) => x.id));
       expect(new Set(ids), c.slug).toEqual(new Set([...own, ...said]));
       expect(Object.values(ex).every((l) => l.title.length > 0)).toBe(true);
     }

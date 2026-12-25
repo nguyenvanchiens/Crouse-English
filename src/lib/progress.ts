@@ -73,9 +73,10 @@ function write(next: ProgressState) {
   const last = read();
   cache = next;
   try {
-    // first: another tab reads everything again when the progress changes. And always the first time, before this
-    // very change could be taken for something from before lessons had parts
-    if (next.parts !== last.parts || window.localStorage.getItem(PARTS_KEY) === null) window.localStorage.setItem(PARTS_KEY, JSON.stringify(partsCopy(next)));
+    // first: another tab reads everything again when the progress changes. And whatever changed, when none is kept yet
+    // or a course has got parts since: before this very change could be taken for something from before them
+    const parts = JSON.stringify(partsCopy(next));
+    if (parts !== window.localStorage.getItem(PARTS_KEY)) window.localStorage.setItem(PARTS_KEY, parts);
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState(next)));
     if (next.mistakes !== last.mistakes || next.reviews !== last.reviews || next.tests !== last.tests) window.localStorage.setItem(REVIEW_KEY, JSON.stringify(reviewCopy(next)));
   } catch {

@@ -240,30 +240,32 @@ export function StepTalk({
         />
       </article>
 
-      <article className="clay p-4 sm:p-8">
-        <p className="text-sm font-bold text-ink-soft">Nghe người thật</p>
-        <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight">{hear.scene.title}</h2>
-        <p className="mt-2 text-lg text-ink-soft">{hear.scene.context}</p>
-        <ByEar
-          heard={hear}
-          questions={hear.questions}
-          ask="Họ nói gì?"
-          known={known.hear}
-          shown={draft.hearShown === true}
-          onShow={() => onDraft({ hearShown: true })}
-          onWhole={() => {
-            onDraft({ hearShown: true });
-            onMarks(["heard:hear"]);
-          }}
-          saved={draft.hear}
-          onProgress={(p) => onDraft({ hear: p })}
-          onComplete={() => {
-            onDraft({ hearShown: true });
-            onMarks(["hear"]);
-          }}
-        />
-        <p className="mt-4 text-sm text-ink-soft">Trích từ Let’s Learn English của VOA Learning English, người Mỹ nói.</p>
-      </article>
+      {hear && (
+        <article className="clay p-4 sm:p-8">
+          <p className="text-sm font-bold text-ink-soft">Nghe người thật</p>
+          <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight">{hear.scene.title}</h2>
+          <p className="mt-2 text-lg text-ink-soft">{hear.scene.context}</p>
+          <ByEar
+            heard={hear}
+            questions={hear.questions}
+            ask="Họ nói gì?"
+            known={known.hear}
+            shown={draft.hearShown === true}
+            onShow={() => onDraft({ hearShown: true })}
+            onWhole={() => {
+              onDraft({ hearShown: true });
+              onMarks(["heard:hear"]);
+            }}
+            saved={draft.hear}
+            onProgress={(p) => onDraft({ hear: p })}
+            onComplete={() => {
+              onDraft({ hearShown: true });
+              onMarks(["hear"]);
+            }}
+          />
+          <p className="mt-4 text-sm text-ink-soft">Trích từ Let’s Learn English của VOA Learning English, người Mỹ nói.</p>
+        </article>
+      )}
     </div>
   );
 }

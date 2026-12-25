@@ -8,7 +8,7 @@ import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
 import { asksAnything } from "@/lib/due";
-import { calledBy, hasPartsNews, PARTS_NEWS, streakNote } from "@/lib/home-text";
+import { calledBy, partsNews, streakNote } from "@/lib/home-text";
 import { keepFiles } from "@/lib/keep-files";
 import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
@@ -63,18 +63,20 @@ function Greeting({ state, today }: { state: ProgressState; today: string }) {
 }
 
 const NEWS = "news";
-const OF_PARTS = "lesson-parts";
-/** What lessons have more of than when the learner last knew them, until they have read it. */
+/** What the lessons of a course have more of than when the learner last knew them, until they have read it. */
 function News({ course, state }: { course: Course; state: ProgressState }) {
-  const [read, setRead] = useState(() => getSeen(NEWS).includes(OF_PARTS));
-  if (read || !hasPartsNews(state, course)) return null;
+  // those of A1 got theirs first: read then, it is read
+  const name = course.level === "A1" ? "lesson-parts" : `lesson-parts/${course.slug}`;
+  const [read, setRead] = useState(() => getSeen(NEWS));
+  const text = read.includes(name) ? null : partsNews(state, course);
+  if (!text) return null;
   const close = () => {
-    addSeen(NEWS, [OF_PARTS]);
-    setRead(true);
+    addSeen(NEWS, [name]);
+    setRead([...read, name]);
   };
   return (
     <div className="clay-soft flex flex-wrap items-center justify-end gap-x-4 gap-y-2 p-4">
-      <p className="min-w-56 flex-1">{PARTS_NEWS}</p>
+      <p className="min-w-56 flex-1">{text}</p>
       <button type="button" onClick={close} className="btn btn-ghost min-h-11 px-5 py-2 text-base">
         Đã hiểu
       </button>

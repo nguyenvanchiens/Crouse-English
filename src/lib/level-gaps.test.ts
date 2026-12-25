@@ -98,6 +98,20 @@ describe("what a course learned part by part still lacks", () => {
     expect(levelGaps(every(three, "moi"), C)).toEqual([]);
   });
 
+  it("goes by the parts its lessons have: their exercises, where another course has real people", () => {
+    const parts = { talk: "Hội thoại", drill: "Quá khứ đơn", read: "Bài đọc", own: "Lời của bạn" };
+    const drilled: Course = { ...C, modules: C.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => (l.parts ? { ...l, parts } : l)) })) };
+    expect(levelGaps(did(emptyState(), "a", "drill"), drilled).map((g) => [g.name, g.text])).toEqual([
+      ["Từ mới", "Đã gặp 0/8 từ"],
+      ["Hội thoại", "Đã nghe 0/4 bài"],
+      ["Luyện câu", "Đã luyện câu 1/4 bài"],
+      ["Bài đọc", "Đã đọc 0/4 bài"],
+      ["Nói và viết", "Đã nói và viết 0/4 bài"],
+    ]);
+    // the full lesson goes through its exercises
+    expect(levelGaps(full(emptyState(), "a"), drilled).find((g) => g.part === "drill")).toMatchObject({ done: 1, of: 4, href: "/luyen/c/b?phan=drill" });
+  });
+
   it("nothing for a course whose lessons have no parts", () => {
     const plain: Course = { ...C, modules: C.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, parts: undefined })) })) };
     expect(levelGaps(emptyState(), plain)).toEqual([]);

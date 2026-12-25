@@ -4,7 +4,7 @@ import type { Piece } from "./listen-again";
 import type { Mistake, PracticePack } from "./practice";
 import { addDays, exerciseKey, type ProgressState } from "./progress-core";
 import type { CourseExercises, ReviewIndex } from "./review-source";
-import { neverAsked, partsOf, spelledIn, wordBook, type CourseWords, type KeyedWord, type Waiting, type WordBook } from "./word-book";
+import { listsIn, neverAsked, partsOf, spelledIn, wordBook, type CourseWords, type KeyedWord, type Waiting, type WordBook } from "./word-book";
 
 /*
  * Loads, in the browser, the words and exercises a session brings back from other lessons (written at build time,
@@ -99,7 +99,7 @@ export interface SessionData {
  * level they are on (see neverAsked).
  */
 export async function sessionData(index: ReviewIndex, state: ProgressState, today: string, pack?: PracticePack, level: string | null = null): Promise<SessionData> {
-  const own = pack ? [{ course: pack.course, lists: [pack.words, ...(pack.parts ? [[...pack.parts.extra.hear, ...pack.parts.extra.read]] : []), pack.earlier] }] : [];
+  const own = pack ? [{ course: pack.course, lists: listsIn(pack) }] : [];
   const near = wordBook([...own, ...partsOf(state, {})]);
   // every key, two of one spelling too: the one asked later may come first tomorrow
   const soon = Object.entries(state.srs).flatMap(([k, c]) => (c.due <= addDays(today, 1) && near.get(k) === undefined ? [k] : []));

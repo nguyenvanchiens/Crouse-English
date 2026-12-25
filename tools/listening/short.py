@@ -1,4 +1,4 @@
-"""The short things said one by one in the A1 lessons, by synthetic voices (voice.py): all of a lesson in one file.
+"""The short things said one by one in the A1 and A2 lessons, by synthetic voices (voice.py): all of a lesson in one file.
 
     npx vite-node --config vitest.config.ts tools/listening/short.ts     the texts, from the lessons
     python tools/listening/short.py                                      the sound of every lesson
@@ -16,23 +16,25 @@ PAUSE = 0.7
 rows = json.loads((WORK / "short.json").read_text(encoding="utf-8"))
 
 
-def said(name, items):
-    """`short` in voices.json: who says what is to be replied to, who the message, who answers the learner."""
+def said(row):
+    """`short` in voices.json: who says what is to be replied to, who the message, who answers the learner (one by one when they are two)."""
+    name, items = row["lesson"], row["items"]
     reply, message, answer = spec["short"][name]
-    voices = [answer if id.startswith("ask-") else message if "-m" in id else reply for id, _ in items]
-    return one_after_another(f"cau-ngan-{name}", ["short", name], [(v, text) for v, (_, text) in zip(voices, items)], PAUSE)
+    answers = [answer] * 2 if isinstance(answer, str) else answer
+    voices = [answers[int(id[4:])] if id.startswith("ask-") else message if "-m" in id else reply for id, _ in items]
+    return one_after_another(f"cau-ngan-{name}", ["short", name], [(v, text) for v, (_, text) in zip(voices, items)], PAUSE, spec["faster"].get(row["course"], 1))
 
 
 if sys.argv[1:2] == ["--say"]:
     part, of = map(int, sys.argv[2].split("/"))
     for row in rows[part - 1 :: of]:
-        said(row["lesson"], row["items"])
+        said(row)
     sys.exit()
 
 done = {}
 for row in rows:
     name, items = row["lesson"], row["items"]
-    x = said(name, items)
+    x = said(row)
     done[name] = {
         "src": x["src"],
         "bytes": x["bytes"],

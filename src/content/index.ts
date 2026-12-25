@@ -32,7 +32,12 @@ function withParts(course: string, l: Lesson): Lesson {
   const talk = l.steps.find((s) => s.type === "dialogue");
   const read = l.steps.find((s) => s.type === "reading");
   if (!parts || !talk || !read) return l;
-  return { ...l, parts: { talk: talk.title, hear: parts.hear.title, read: read.title, own: parts.own.title }, extras: [...parts.words.hear, ...parts.words.read] };
+  const { words, hear, drill, own } = parts;
+  return {
+    ...l,
+    parts: { talk: talk.title, ...(hear ? { hear: hear.title } : {}), ...(drill ? { drill: drill.title } : {}), read: read.title, own: own.title },
+    extras: [...(words.talk ?? []), ...(words.hear ?? []), ...words.read],
+  };
 }
 
 /** Adds the course's word bank, self-study plan, lesson videos or links and short sessions, which live in their own files. */

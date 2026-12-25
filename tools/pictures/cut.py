@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-from prompts import ICONS, sheets
+from prompts import ICONS, LATER, sheets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -211,7 +211,7 @@ def icons(folder):
     rows = {}
     pages = {c: (c,) for c in ICONS if c not in sum(SHARED.values(), ())} | SHARED
     for page, groups in pages.items():
-        keys = [(g, slug) for g in groups for slug, _ in ICONS[g]]
+        keys = [(g, slug) for g in groups for slug, _ in ICONS[g]] + [(g, slug) for g, slug in (k.split("/") for k, _ in LATER) if g in groups]
         cols = int(np.ceil(np.sqrt(len(keys))))
         lines = -(-len(keys) // cols)
         sheet = Image.new("RGBA", (cols * CELL, lines * CELL))

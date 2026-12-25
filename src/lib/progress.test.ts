@@ -82,6 +82,24 @@ describe("progress store cross-tab sync", () => {
     unsubscribe();
   });
 
+  it("remembers from its first change on which lessons were behind the learner when their course got its parts", async () => {
+    const { store, writes } = browser();
+    const { emptyState, PARTS_KEY, savedState, STORAGE_KEY } = await import("./progress-core");
+    const { COURSE_PARTS } = await import("./part-marks");
+    const last = Object.keys(COURSE_PARTS).at(-1)!;
+    const at = "2026-12-20T08:00:00.000Z";
+    // as saved while only the first course had parts
+    store.set(STORAGE_KEY, JSON.stringify(savedState({ ...emptyState(), practiced: { [`${last}/x`]: { n: 3, best: 90, at, covered: true } } })));
+    store.set(PARTS_KEY, JSON.stringify({ marks: {}, before: [] }));
+    const mod = await import("./progress");
+    mod.progress.addStudyTime(30);
+    expect(JSON.parse(store.get(PARTS_KEY)!)).toEqual({ marks: {}, before: [`${last}/x`], courses: Object.keys(COURSE_PARTS) });
+    // once written, it is not written again with everything else
+    writes.length = 0;
+    mod.progress.addStudyTime(30);
+    expect(writes).toEqual([STORAGE_KEY]);
+  });
+
   it("saves the marks a full lesson leaves, and writes nothing when they were there", async () => {
     const { store, writes } = browser();
     const mod = await import("./progress");

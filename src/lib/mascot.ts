@@ -14,7 +14,7 @@ export type Pose =
 /** On the result screen: joy when most answers were right the first time, encouragement after a hard session. */
 export const resultPose = (s: Pick<SessionSummary, "scored" | "accuracy">): Pose => (s.scored > 0 && s.accuracy < 60 ? "fist" : "cheer");
 
-export const PART_POSE: Record<LessonPart, Pose> = { words: "cards", talk: "chat", hear: "listen", read: "read", own: "write" };
+export const PART_POSE: Record<LessonPart, Pose> = { words: "cards", talk: "chat", hear: "listen", drill: "book", read: "read", own: "write" };
 
 /** The calf on a course's card; null for one that is no level of the way to C1 nor the pronunciation course. */
 export const levelPose = ({ goal, level }: Pick<Course, "goal" | "level">): Pose | null =>

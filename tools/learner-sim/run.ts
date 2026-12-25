@@ -7,7 +7,7 @@ import { build, stop } from "esbuild";
 import { REVIEWS_IN_A_ROW } from "@/lib/due";
 import { PARTS } from "@/lib/part-marks";
 import { SESSION_SECONDS } from "@/lib/practice-time";
-import { AT, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
+import { A2_ONE_A_DAY, A2_TWO_A_DAY, AT, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
 import type { AtTest, Look, SessionKind, Story, Took } from "./sim";
 import type { Job, Lived } from "./worker";
 
@@ -46,12 +46,14 @@ const one = (x: number) => (Math.round(10 * x) / 10).toFixed(1);
 const minutes = (seconds: number) => one(seconds / 60);
 const percent = (part: number, of: number) => `${Math.round((100 * part) / of)}%`;
 /** "207-213", or "4" when they are all the same. */
-const range = (xs: readonly number[]) => [...new Set([Math.min(...xs), Math.max(...xs)])].join("-");
+const range = (xs: readonly number[]): string => [...new Set([Math.min(...xs), Math.max(...xs)])].join("-");
 const planned = (took: readonly Took[]) => took.map(([x]) => x);
 const played = (took: readonly Took[]) => took.map(([, x]) => x);
 const tookOf = (stories: readonly Story[], kind?: SessionKind) => stories.flatMap((s) => (kind ? (s.took[kind] ?? []) : Object.values(s.took).flat()));
 const waitedOf = (stories: readonly Story[]) => stories.flatMap((s) => Object.entries(s.waited).flatMap(([late, n]) => Array<number>(n).fill(Number(late))));
 const testsOf = (stories: readonly Story[]) => stories.flatMap((s) => (s.test ? [s.test] : []));
+
+const levelOf = (kind: Kind) => kind.level ?? "A1";
 
 /** What a kind of learner must have reached. */
 function limits(kind: Kind, stories: readonly Story[], fail: (what: string) => void) {
@@ -76,9 +78,9 @@ function limits(kind: Kind, stories: readonly Story[], fail: (what: string) => v
   if (at(DAYS, (l) => l.taught) > (kind.unasked ?? Infinity)) fail(`${Math.round(at(DAYS, (l) => l.taught))} words of full lessons never asked, though the reviews offered were taken`);
 
   const tests = testsOf(stories);
-  if (kind.tested && tests.length < stories.length) fail(`the test of A1 never came in ${daysOf(kind)} days`);
+  if (kind.tested && tests.length < stories.length) fail(`the test of ${levelOf(kind)} never came in ${daysOf(kind)} days`);
   const left = tests.length > 0 ? mean(tests.map((t) => t.left.length)) : 0;
-  if (untaught !== null && left > untaught) fail(`${Math.round(left)} of A1's ${tests[0].words} words never taught when its test comes\n    learner 1, day ${tests[0].day}: ${tests[0].left.join(", ")}`);
+  if (untaught !== null && left > untaught) fail(`${Math.round(left)} of ${levelOf(kind)}'s ${tests[0].words} words never taught when its test comes\n    learner 1, day ${tests[0].day}: ${tests[0].left.join(", ")}`);
 }
 
 function print(name: string, kind: Kind, stories: readonly Story[]) {
@@ -109,10 +111,10 @@ function print(name: string, kind: Kind, stories: readonly Story[]) {
   const waited = waitedOf(stories);
   if (took.length > 0) console.log(`a session ${minutes(within(took, 0.5))} minutes, 9 in 10 within ${minutes(within(took, 0.9))}; of 10 words due 9 asked within ${within(waited, 0.9)} days of their day (${one((100 * waited.filter((d) => d <= WAITED).length) / waited.length)}% within ${WAITED}), the last after ${within(waited, 1)}`);
   const tests = testsOf(stories);
-  if (tests.length > 0) console.log(`the test of A1 on day ${range(tests.map((t) => t.day))}, after ${range(tests.map((t) => t.sessions))} sessions; of its ${tests[0].words} words ${range(tests.map((t) => t.left.length))} never taught`);
+  if (tests.length > 0) console.log(`the test of ${levelOf(kind)} on day ${range(tests.map((t) => t.day))}, after ${range(tests.map((t) => t.sessions))} sessions; of its ${tests[0].words} words ${range(tests.map((t) => t.left.length))} never taught`);
 }
 
-/** From the first session to the test of A1. */
+/** From the first session to the test of their level. */
 function untilTheTest(tests: readonly AtTest[]) {
   const [sessions, reviews] = [tests.map((t) => t.sessions), tests.map((t) => t.reviews)];
   const spread = (xs: readonly number[]) => `${Math.round(mean(xs))} (${range(xs)})`;
@@ -181,12 +183,12 @@ const clock = SESSIONS.flatMap((kind) => {
 console.log("\nHow long a session takes, in minutes: as it is put together, and played, with the questions that come back");
 console.table(Object.fromEntries(clock));
 
-const reports = [ONE_A_DAY, TWO_A_DAY].flatMap((name) => {
+const reports = [ONE_A_DAY, TWO_A_DAY, A2_ONE_A_DAY, A2_TWO_A_DAY].flatMap((name) => {
   const tests = testsOf(lived.get(name) ?? []);
   return tests.length > 0 ? [[name, untilTheTest(tests)] as const] : [];
 });
 if (reports.length > 0) {
-  console.log("\nFrom the first session to the test of A1");
+  console.log("\nFrom the first session to the test of the level");
   console.table(Object.fromEntries(reports));
 }
 

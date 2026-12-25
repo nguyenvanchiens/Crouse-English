@@ -7,6 +7,9 @@
     "am_michael": 0.88,
     "am_fenrir": 0.72
   },
+  "faster": {
+    "tieng-anh-a2": 1.1
+  },
   "voices": {
     "chao-hoi-va-gioi-thieu": ["bm_george", "af_heart"],
     "gia-dinh-va-do-vat": ["am_michael", "af_bella"],
@@ -29,7 +32,27 @@
     "thanh-pho-cua-toi": ["bf_emma", "am_michael"],
     "dang-lam-gi": ["af_heart", "bf_emma"],
     "mua-ve-va-di-lai": ["bm_george", "af_heart"],
-    "cuoi-tuan-vua-roi": ["bm_george", "af_bella"]
+    "cuoi-tuan-vua-roi": ["bm_george", "af_bella"],
+    "hom-qua-ban-lam-gi": ["am_michael", "bf_emma"],
+    "ky-nghi-cua-toi": ["bm_george", "af_heart"],
+    "ngay-xua-toi-tung": ["am_fenrir", "af_bella"],
+    "qua-khu-tiep-dien": ["bm_george", "bf_emma"],
+    "tieu-su": ["bm_george", "af_heart"],
+    "ke-hoach-cuoi-tuan": ["am_michael", "bf_emma"],
+    "du-doan-tuong-lai": ["am_fenrir", "af_heart"],
+    "dieu-kien-loai-0-va-1": ["bf_emma", "am_michael"],
+    "loi-moi-va-de-nghi": ["af_bella", "bm_george"],
+    "goi-dien-thoai": ["bf_emma", "am_michael"],
+    "so-sanh-va-mua-sam": ["am_fenrir", "af_heart"],
+    "bao-nhieu": ["bm_george", "af_bella"],
+    "qua-va-khong-du": ["af_heart", "am_michael"],
+    "cua-ai": ["bf_emma", "am_michael"],
+    "toi-cung-vay": ["am_fenrir", "bf_emma"],
+    "hoi-duong-va-di-lai": ["bm_george", "af_heart"],
+    "suc-khoe-va-loi-khuyen": ["am_michael", "af_bella"],
+    "da-phai-va-khong-the": ["bf_emma", "am_fenrir"],
+    "ban-da-tung": ["am_michael", "bf_emma"],
+    "vua-moi-da-chua": ["bm_george", "af_heart"]
   },
   "short": {
     "chao-hoi-va-gioi-thieu": ["am_michael", "bf_emma", "bf_emma"],
@@ -53,7 +76,27 @@
     "thanh-pho-cua-toi": ["af_heart", "bm_george", "bf_emma"],
     "dang-lam-gi": ["am_michael", "bf_emma", "af_heart"],
     "mua-ve-va-di-lai": ["bf_emma", "bf_emma", "bm_george"],
-    "cuoi-tuan-vua-roi": ["am_michael", "bm_george", "af_heart"]
+    "cuoi-tuan-vua-roi": ["am_michael", "bm_george", "af_heart"],
+    "hom-qua-ban-lam-gi": ["bm_george", null, "af_heart"],
+    "ky-nghi-cua-toi": ["am_michael", null, "af_bella"],
+    "ngay-xua-toi-tung": ["bf_emma", null, "am_michael"],
+    "qua-khu-tiep-dien": ["am_fenrir", null, "af_heart"],
+    "tieu-su": ["am_michael", null, "af_bella"],
+    "ke-hoach-cuoi-tuan": ["bm_george", null, "af_heart"],
+    "du-doan-tuong-lai": ["bf_emma", null, "bm_george"],
+    "dieu-kien-loai-0-va-1": ["bm_george", null, "af_bella"],
+    "loi-moi-va-de-nghi": ["bf_emma", null, "bm_george"],
+    "goi-dien-thoai": ["am_michael", null, "af_heart"],
+    "so-sanh-va-mua-sam": ["am_michael", null, "af_bella"],
+    "bao-nhieu": ["am_michael", null, "bf_emma"],
+    "qua-va-khong-du": ["af_bella", null, "bm_george"],
+    "cua-ai": ["bm_george", null, ["af_heart", "am_michael"]],
+    "toi-cung-vay": ["af_heart", null, "am_michael"],
+    "hoi-duong-va-di-lai": ["af_bella", null, ["bm_george", "bf_emma"]],
+    "suc-khoe-va-loi-khuyen": ["am_michael", null, "bf_emma"],
+    "da-phai-va-khong-the": ["bm_george", null, "bf_emma"],
+    "ban-da-tung": ["am_michael", null, "af_heart"],
+    "vua-moi-da-chua": ["af_bella", null, ["am_michael", "bf_emma"]]
   },
   "say": {
     "Ms": "mˌɪz",
@@ -75,6 +118,19 @@
     "Nang": "nˈɑːŋ",
     "pho": "fˈʌ",
     "Nguyen": "nwˈɪn",
-    "Minh": "mˈɪn"
+    "Minh": "mˈɪn",
+    "Mai": "mˈaɪ",
+    "Linh": "lˈɪn",
+    "Thao": "tˈaʊ",
+    "Phan": "fˈɑːn",
+    "Pham": "fˈɑːm",
+    "Dinh": "dˈɪn",
+    "Phu Quoc": "fˌuː kwˈɔk",
+    "Thong Nhat": "tˌɔŋ njˈʌt",
+    "Ha Long": "hˌɑː lˈɔŋ",
+    "Sa Pa": "sˌɑː pˈɑː",
+    "Fansipan": "fˌænsɪpˈæn",
+    "bun cha": "bˌuːn tʃˈɑː",
+    "Tet": "tˈɛt"
   }
 }

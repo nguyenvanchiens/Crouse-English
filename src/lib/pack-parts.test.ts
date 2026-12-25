@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import { LESSON_PARTS } from "@/content/parts";
-import { PHRASES } from "@/content/phrases";
+import { IN_TEXT, PHRASES } from "@/content/phrases";
 import type { Lesson } from "@/content/types";
 import { packParts } from "./pack-parts";
 import { buildPack } from "./practice-pack";
 import { courseExercises } from "./review-source";
 
 const A1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
+const A2 = COURSES.find((c) => c.slug === "tieng-anh-a2")!;
 const lesson = A1.modules[0].lessons[0];
 const parts = LESSON_PARTS[A1.slug][lesson.slug];
 /** The same lesson, not learned part by part. */
@@ -16,13 +17,14 @@ const having = (l: Lesson) => ({ ...A1, modules: A1.modules.map((m, i) => (i ? m
 
 describe("what a lesson's short sessions are made of", () => {
   const p = packParts(A1, lesson)!;
+  const hear = p.hear!;
 
   it("is nothing for a lesson without them", () => {
     expect(packParts(A1, whole)).toBeUndefined();
   });
 
   it("goes by the names of its texts", () => {
-    expect(p.names).toEqual({ talk: p.talk.scene.title, hear: p.hear.scene.title, read: p.read.title, own: p.own.title });
+    expect(p.names).toEqual({ talk: p.talk.scene.title, hear: hear.scene.title, read: p.read.title, own: p.own.title });
   });
 
   it("has the conversation with its recording, a time for every line, the people by their short names", () => {
@@ -34,7 +36,7 @@ describe("what a lesson's short sessions are made of", () => {
     expect(p.talk.scene.real).toBeUndefined();
     // the people of the passage are others
     expect(p.talk.scene.picture).toMatch(/^\/du-lieu\/tranh\/chao-hoi-va-gioi-thieu\./);
-    expect(p.hear.scene.picture).toBeUndefined();
+    expect(hear.scene.picture).toBeUndefined();
   });
 
   it("asks every question about the lines it belongs to, none left out", () => {
@@ -43,12 +45,12 @@ describe("what a lesson's short sessions are made of", () => {
       [6, 11, "a1-1-d1"],
       [6, 11, "a1-1-d2"],
     ]);
-    expect(p.hear.asks.map((a) => [a.from, a.to, a.exercise.id])).toEqual([
+    expect(hear.asks.map((a) => [a.from, a.to, a.exercise.id])).toEqual([
       [0, 6, "a1-1-h1"],
       [6, 10, "a1-1-h2"],
     ]);
-    expect(p.hear.scene).toMatchObject({ real: true, title: parts.hear.title });
-    expect(p.hear.scene.sound!.src).toMatch(/voa/);
+    expect(hear.scene).toMatchObject({ real: true, title: parts.hear!.title });
+    expect(hear.scene.sound!.src).toMatch(/voa/);
   });
 
   it("has the five words from the bank, with their sound, meaning and example", () => {
@@ -66,15 +68,20 @@ describe("what a lesson's short sessions are made of", () => {
     expect(tapped.has("look")).toBe(false);
   });
 
-  it("says what every word of its texts means, but for names and the smallest words of the grammar", () => {
-    const small = new Set(
-      "i i'm you you're he he's she she's it it's its we we're they they're my your his her our their me him us them this that these those is isn't are aren't am was were be do does don't doesn't did a an the and but or so of to in on at for from with by not no yes there have has had can can't".split(" "),
-    );
-    const silent = A1.modules
+  const SMALL =
+    "i i'm you you're he he's she she's it it's its we we're they they're my your his her our their me him us them this that these those is isn't are aren't am was were be do does don't doesn't did a an the and but or so of to in on at for from with by not no yes there have has had can can't";
+  // taught in A1 with the grammar, or by the lessons of A2 themselves
+  const SMALL_A2 = `${SMALL} when what where why how who as a.m been will won't they'll we'll i'll you'll i've we've hasn't haven't didn't weren't wasn't couldn't can't i'd out goes shall going`.replace("a.m", "m");
+  it.each([
+    [A1, SMALL],
+    [A2, SMALL_A2],
+  ])("says what every word of its texts means, but for names and the smallest words of the grammar: $slug", (course, words) => {
+    const small = new Set(words.split(" "));
+    const silent = course.modules
       .flatMap((m) => m.lessons)
       .filter((l) => l.parts)
       .flatMap((l) =>
-        packParts(A1, l)!
+        packParts(course, l)!
           .read.glossed.flat()
           .filter((x) => !x.vi)
           .flatMap((x) => x.t.replace(/\S+@\S+/g, "").match(/\p{L}+(?:['’-]\p{L}+)*/gu) ?? [])
@@ -82,6 +89,26 @@ describe("what a lesson's short sessions are made of", () => {
           .map((w) => `${l.slug}: ${w}`),
       );
     expect(silent).toEqual([]);
+  });
+
+  it("explains a word as its own text means it, where the course's meaning would mislead", () => {
+    const lessons = new Map(A2.modules.flatMap((m) => m.lessons).map((l) => [l.slug, l]));
+    for (const [slug, meanings] of Object.entries(IN_TEXT)) {
+      const pieces = packParts(A2, lessons.get(slug)!)!.read.glossed.flat();
+      const tapped = new Map(pieces.flatMap((x) => (x.vi ? [[x.t.toLowerCase(), x.vi] as const] : [])));
+      const silent = pieces.flatMap((x) => (x.vi ? [] : [x.t.toLowerCase()])).join(" ");
+      for (const [words, vi] of Object.entries(meanings)) {
+        if (vi) expect(tapped.get(words), `${slug}: ${words}`).toBe(vi);
+        else expect(silent, `${slug}: ${words}`).toContain(words);
+      }
+    }
+  });
+
+  it("knows the words of the levels below", () => {
+    const text = packParts(A2, A2.modules[0].lessons[0])!.read.glossed.flat();
+    // "restaurant" is a word of A1, "arrive" one of A2
+    expect(text.find((x) => x.t === "restaurant")?.vi).toBe("nhà hàng");
+    expect(text.find((x) => x.t === "arrived")).toMatchObject({ w: "arrive", vi: "đến nơi" });
   });
 
   it("lets the words of the reading text be tapped, its glossary among them", () => {
@@ -110,6 +137,6 @@ describe("what a lesson's short sessions are made of", () => {
   });
 
   it("says what a message means once it was answered", () => {
-    expect(p.hear.message.exercise.meaning).toEqual({ en: parts.hear.message.audioText, vi: parts.hear.messageVi });
+    expect(hear.message.exercise.meaning).toEqual({ en: parts.hear!.message.audioText, vi: parts.hear!.messageVi });
   });
 });

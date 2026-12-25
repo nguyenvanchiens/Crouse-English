@@ -30,7 +30,7 @@ import {
 import { currentLevel, lessonsOf, REVIEW_HREF } from "@/lib/learn-path";
 import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
 import { getOwn, isWritten, setOwn, type OwnText } from "@/lib/own-text";
-import { PARTS, partToOpen } from "@/lib/parts";
+import { partsOf, partToOpen } from "@/lib/parts";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
 import { buildPart } from "@/lib/practice-parts";
 import { progress, useProgress } from "@/lib/progress";
@@ -65,7 +65,7 @@ export const MIXED = "tron";
  */
 function partOf(pack: PracticePack | null, courses: Course[], state: ProgressState, asked: string | null): LessonPart | null {
   if (!pack?.parts || asked === MIXED) return null;
-  const named = PARTS.find((p) => p === asked);
+  const named = partsOf({ parts: pack.parts.names }).find((p) => p === asked);
   if (named) return named;
   const course = courses.find((c) => c.slug === pack.course);
   const lesson = course && lessonsOf(course).find((l) => l.slug === pack.lesson);
@@ -280,7 +280,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
 
   /** What the part leaves behind besides being done (see lib/part-marks). */
   function leaves(): string[] {
-    const scene = part === "talk" || part === "hear" ? pack?.parts?.[part].scene : undefined;
+    const scene = part === "talk" || part === "hear" ? pack?.parts?.[part]?.scene : undefined;
     return [
       ...marks.current,
       ...(scene && heardWhole(scene, heard.current) ? [`heard:${part}`] : []),

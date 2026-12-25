@@ -1,7 +1,7 @@
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { askedLessons } from "@/lib/course-utils";
 import { lessonsOf, type StudyStep } from "@/lib/learn-path";
-import { MARKS_OF, PARTS } from "@/lib/part-marks";
+import { MARKS_OF, partsOf } from "@/lib/part-marks";
 import { COVER_AFTER, COVER_ANYWAY, lessonKey, type ProgressState } from "@/lib/progress-core";
 
 /*
@@ -50,13 +50,13 @@ export function watchOf(start: ProgressState, fail: Fail) {
     const f = fateOf(course, lesson);
     if (f.closed) return null;
     if (!lesson.parts) return f.sessions >= COVER_AFTER ? null : `${f.sessions} sessions`;
-    return PARTS.filter((p) => !f.played.has(p) && !f.later.has(p)).join(", ") || null;
+    return partsOf(lesson).filter((p) => !f.played.has(p) && !f.later.has(p)).join(", ") || null;
   };
   /** The parts to offer once more: put aside, or done without being heard, said or written. */
   const owes = (course: Course, lesson: Lesson): LessonPart[] => {
     const f = fateOf(course, lesson);
-    if (f.closed || !lesson.parts) return [];
-    return PARTS.filter((p) => !f.again.has(p) && (f.played.has(p) ? MARKS_OF[p].some((m) => !f.marks.has(m)) : f.later.has(p)));
+    if (f.closed) return [];
+    return partsOf(lesson).filter((p) => !f.again.has(p) && (f.played.has(p) ? MARKS_OF[p].some((m) => !f.marks.has(m)) : f.later.has(p)));
   };
 
   const said = new Set<string>();
@@ -88,7 +88,8 @@ export function watchOf(start: ProgressState, fail: Fail) {
 
       if (f.closed) failOnce("led back into a lesson gone through", where);
       if (part && !owed && (f.played.has(part) || f.later.has(part))) fail("a part offered twice", where);
-      const before = part ? PARTS.slice(0, PARTS.indexOf(part)).filter((p) => !f.played.has(p) && !f.later.has(p)) : [];
+      const its = partsOf(lesson);
+      const before = part ? its.slice(0, its.indexOf(part)).filter((p) => !f.played.has(p) && !f.later.has(p)) : [];
       if (before.length > 0) failOnce("led past something never done", `${lesson.title}: ${before.join(", ")}`);
       const all = asked(course);
       for (const l of all.slice(0, all.findIndex((x) => x.slug === lesson.slug))) {
@@ -126,6 +127,6 @@ export function watchOf(start: ProgressState, fail: Fail) {
       fateOf(course, lesson).closed = true;
     },
     /** The parts of a lesson never played, in their order. */
-    unplayed: (course: Course, lesson: Lesson): LessonPart[] => PARTS.filter((p) => !fateOf(course, lesson).played.has(p)),
+    unplayed: (course: Course, lesson: Lesson): LessonPart[] => partsOf(lesson).filter((p) => !fateOf(course, lesson).played.has(p)),
   };
 }

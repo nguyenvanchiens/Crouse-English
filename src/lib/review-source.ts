@@ -49,7 +49,9 @@ export function courseWords(course: Course): CourseWords {
 /** What its short sessions ask besides its exercises and can ask again by itself: what to answer, a message's question. */
 export function saidIn(course: Course, lesson: Lesson): Exercise[] {
   const parts = lesson.parts && LESSON_PARTS[course.slug]?.[lesson.slug];
-  return parts ? [...parts.talk.replies, { ...parts.hear.message, meaning: { en: parts.hear.message.audioText, vi: parts.hear.messageVi } }] : [];
+  if (!parts) return [];
+  const { talk, hear } = parts;
+  return [...talk.replies, ...(hear ? [{ ...hear.message, meaning: { en: hear.message.audioText, vi: hear.messageVi } }] : [])];
 }
 
 /** The lessons' own exercises: a chapter review repeats some of them, and a final test keeps its own. */

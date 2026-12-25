@@ -521,21 +521,22 @@ describe("the real lessons' packs", async () => {
 
 describe("the path of lessons", async () => {
   const courses = (await getCourses()).filter((c) => c.status === "open");
-  const [a1, a2] = ["a1", "a2"].map((l) => courses.find((c) => c.slug === `tieng-anh-${l}`)!);
+  const [a1, b1] = ["a1", "b1"].map((l) => courses.find((c) => c.slug === `tieng-anh-${l}`)!);
   const first = a1.modules[0].lessons[0];
   const finish = (s: ProgressState, lesson: string, course = a1, part?: LessonPart) =>
     applyFinishSession(s, { course: course.slug, lesson, accuracy: 90, correct: 9, bestCombo: 4, words: [], xp: 10, ...(part ? { part, marks: [] } : {}) }, at("2026-12-23"));
 
   it("moves on after two sessions, or a lesson finished in full", () => {
-    const [one, two] = a2.modules[0].lessons;
-    let s = finish(emptyState(), one.slug, a2);
-    expect(isCovered(s, a2, one)).toBe(false);
+    // a course whose lessons have no parts
+    const [one, two] = b1.modules[0].lessons;
+    let s = finish(emptyState(), one.slug, b1);
+    expect(isCovered(s, b1, one)).toBe(false);
     expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: one.slug } });
-    s = finish(s, one.slug, a2);
-    expect(isCovered(s, a2, one)).toBe(true);
+    s = finish(s, one.slug, b1);
+    expect(isCovered(s, b1, one)).toBe(true);
     expect(studyStep(courses, s)).toMatchObject({ kind: "lesson", lesson: { slug: two.slug } });
-    const full: ProgressState = { ...emptyState(), lessons: { [`${a2.slug}/${one.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
-    expect(isCovered(full, a2, one)).toBe(true);
+    const full: ProgressState = { ...emptyState(), lessons: { [`${b1.slug}/${one.slug}`]: { done: true, score: 80, completedAt: "2026-12-20T00:00:00Z" } } };
+    expect(isCovered(full, b1, one)).toBe(true);
   });
 
   it("goes through every part of a lesson that has them, though it is behind the learner after two", () => {
