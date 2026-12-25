@@ -29,7 +29,7 @@ export function SearchField({ label, hint, value, onChange }: { label: string; h
         autoCapitalize="none"
         autoComplete="off"
         spellCheck={false}
-        className="focus-quiet min-h-10 w-full min-w-0 bg-transparent text-lg max-sm:placeholder:text-base"
+        className="focus-quiet min-h-10 w-full min-w-0 bg-transparent text-lg max-sm:placeholder:text-base max-[22rem]:placeholder:text-sm"
       />
     </label>
   );

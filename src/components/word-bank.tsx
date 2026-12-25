@@ -204,7 +204,7 @@ export function WordBank({ courseSlug, topics }: { courseSlug: string; topics: W
 
       <div hidden={searching}>
         <p role="status" className={`mt-5 font-semibold ${ready ? "" : "invisible"}`}>
-          Bạn đã thêm {added}/{topics.length} chủ đề vào lịch ôn.
+          {added > 0 ? `Đang ôn ${added}/${topics.length} chủ đề.` : "Mở một chủ đề để thêm vào lịch ôn."}
         </p>
         <p className="text-ink-soft">
           Thêm một chủ đề thì từ của chủ đề đó vào dần các lượt luyện {SHORT}, mỗi lượt vài từ. Muốn nhanh hơn, mở{" "}
