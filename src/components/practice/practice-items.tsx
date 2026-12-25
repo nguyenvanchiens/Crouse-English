@@ -35,8 +35,12 @@ function Syllables({ word }: { word: PackWord }) {
   );
 }
 
+/** A longer tip is told when it is of use: after a wrong answer. */
+const TIP_LETTERS = 60;
+
 /** A new word: heard, seen with its stress and meaning, and its example, before it is asked. */
 export function TeachView({ word }: { word: PackWord }) {
+  const tip = word.tip && word.tip.length <= TIP_LETTERS ? word.tip : null;
   return (
     <div className="mx-auto w-full max-w-md">
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
@@ -68,6 +72,8 @@ export function TeachView({ word }: { word: PackWord }) {
           </span>
         </button>
       )}
+      {/* only where there is room for it: the word itself comes first */}
+      {tip && <p className="-mb-4 mt-3 hidden px-4 text-sm text-ink-soft [@media(min-height:44rem)]:block">Mẹo: {tip}</p>}
     </div>
   );
 }
