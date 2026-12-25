@@ -56,11 +56,11 @@ export default lesson({
   exercises: [
     mc("b1-n20-1", "When I was a child, I ___ a dog called Mit.", ["would have", "used to have", "was having", "use to have"], 1, "Have (sở hữu) là trạng thái, nên dùng used to have, không dùng would. Ở câu khẳng định phải có d: used to."),
     mc("b1-n20-2", "One night in 2010, a big storm ___ the roof of our house.", ["would damage", "used to damage", "damaged", "has damaged"], 2, "One night in 2010 là một lần duy nhất trong quá khứ, nên dùng quá khứ đơn: damaged."),
-    fill("b1-n20-3", "Every afternoon after school, we ___ fly kites in the rice fields. (hay, thường, một từ)", ["would", "'d"], "Hành động lặp lại trong quá khứ, cần một từ: would + V. (Used to cũng đúng nghĩa nhưng là hai từ.)"),
+    fill("b1-n20-3", "When we were children, every afternoon after school we ___ fly kites in the rice fields. (hay, thường, một từ)", ["would", "'d"], "Hành động lặp lại trong quá khứ, cần một từ: would + V. (Used to cũng đúng nghĩa nhưng là hai từ.)"),
     fill("b1-n20-4", "My grandfather ___ to be a teacher before he retired. (use)", ["used"], "Be là trạng thái, nên dùng used to be; would không dùng được ở đây."),
     reorder("b1-n20-5", "My grandmother would tell us ghost stories.", "Would + V: việc bà kể chuyện lặp lại nhiều lần ngày trước."),
     reorder("b1-n20-6", "Did you use to live in the countryside?", "Câu hỏi với used to: Did + chủ ngữ + use to + V (không có d sau use)."),
-    listen("b1-n20-7", "My mother would wake us up at five every morning.", ["Sáng mai mẹ tôi sẽ đánh thức chúng tôi lúc năm giờ.", "Ngày trước sáng nào mẹ tôi cũng đánh thức chúng tôi lúc năm giờ.", "Nếu được, mẹ tôi sẽ đánh thức chúng tôi lúc năm giờ."], 1, "Would + every morning: thói quen lặp lại trong quá khứ."),
+    listen("b1-n20-7", "My mother would wake us up at five every morning.", ["Từ mai sáng nào mẹ cũng sẽ gọi chúng tôi dậy lúc năm giờ.", "Hồi đó sáng nào mẹ cũng gọi chúng tôi dậy lúc năm giờ.", "Nếu được, mẹ tôi sẽ đánh thức chúng tôi lúc năm giờ."], 1, "Would + every morning: thói quen lặp lại trong quá khứ."),
     listen("b1-n20-8", "She isn't used to working at night yet.", ["Cô ấy từng làm việc ban đêm.", "Cô ấy không muốn làm việc ban đêm nữa.", "Cô ấy vẫn chưa quen làm việc ban đêm."], 2, "Isn't used to + V-ing: chưa quen với việc gì. Yet: vẫn chưa."),
     correct("b1-n20-9", "When I was young, I would have a red bicycle.", ["When I was young, I used to have a red bicycle.", "When I was young, I had a red bicycle."], "Have (sở hữu) là trạng thái nên không dùng would; dùng used to have hoặc had."),
     correct("b1-n20-10", "Last Tet, we would visit my aunt in Can Tho.", "Last Tet, we visited my aunt in Can Tho.", "Last Tet là một lần duy nhất, nên dùng quá khứ đơn, không dùng would."),
@@ -127,11 +127,11 @@ Still, there is one thing I can't get used to: I rarely see a river here. Whenev
       ["nostalgic", "hoài niệm, nhớ về ngày xưa"],
     ],
     questions: [
-      mc("b1-n20-r1", "What is the text mainly about?", ["How to stay safe during a flood", "The writer's childhood summers in a village and getting used to city life", "Why Ho Chi Minh City is better than the countryside", "The writer's grandparents' fishing business"], 1, "Bài có hai nửa: những mùa hè tuổi thơ ở nhà ông bà gần Hội An và quá trình người viết dần quen với cuộc sống ở TP Hồ Chí Minh."),
+      mc("b1-n20-r1", "What is the text mainly about?", ["How a village family stayed safe during a flood", "A village childhood and a new life in the city", "Why city life is much better than village life", "How the writer's grandfather became a fisherman"], 1, "Bài có hai nửa: những mùa hè tuổi thơ ở nhà ông bà gần Hội An và quá trình người viết dần quen với cuộc sống ở TP Hồ Chí Minh."),
       fill("b1-n20-r2", "Before he got old, the writer's grandfather used to be a ___.", ["fisherman"], "Đoạn hai: My grandfather used to be a fisherman."),
       mc("b1-n20-r3", "Which of these happened only once?", ["The grandfather got up before the sun.", "The children gathered in the grandmother's yard.", "The writer called home almost every evening.", "The family spent two nights in the village school."], 3, "Trận lụt là sự việc một lần, nên người viết kể bằng quá khứ đơn (spent). Các việc còn lại là thói quen lặp lại."),
-      mc("b1-n20-r4", "What is the writer used to now?", ["Riding to work through heavy traffic", "Seeing the river every day", "Living in a quiet flat", "Calling home every evening"], 0, "These days I'm used to riding to work through heavy traffic. Căn hộ thì ồn, và người viết hiếm khi thấy sông."),
-      mc("b1-n20-r5", "What can we guess about the grandfather from the flood story?", ["He was afraid of water.", "He was calm and strong in difficult times.", "He wanted to move to the city.", "He was angry with his neighbours."], 1, "Ông không phàn nàn lần nào và lặng lẽ dọn nhà khi nước rút, nên ta đoán ông là người điềm tĩnh, mạnh mẽ."),
+      mc("b1-n20-r4", "What is the writer used to now?", ["Riding through heavy traffic", "Seeing the river every day", "Living in a very quiet flat", "Calling home every evening"], 0, "These days I'm used to riding to work through heavy traffic. Căn hộ thì ồn, và người viết hiếm khi thấy sông."),
+      mc("b1-n20-r5", "What can we guess about the grandfather from the flood story?", ["He was afraid of deep water.", "He stayed calm in hard times.", "He wanted to live in the city.", "He was angry with his family."], 1, "Ông không phàn nàn lần nào và lặng lẽ dọn nhà khi nước rút, nên ta đoán ông là người điềm tĩnh, mạnh mẽ."),
     ],
   }),
   task: task({

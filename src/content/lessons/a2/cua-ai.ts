@@ -60,7 +60,7 @@ export default lesson({
     reorder("a2-n12-6", "Can you lend me your pen?", "Lend + người (tân ngữ me) + vật: lend me your pen."),
     listen("a2-n12-7", "Is this wallet yours?", ["Đây có phải ví của bạn không?", "Đây có phải ví của anh ấy không?", "Bạn có ví không?"], 0, "Yours là của bạn."),
     listen("a2-n12-8", "Those glasses are hers, not his.", ["Cặp kính đó là của anh ấy, không phải của cô ấy.", "Cặp kính đó là của cô ấy, không phải của anh ấy.", "Cặp kính đó là của họ."], 1, "Hers là của cô ấy, his là của anh ấy."),
-    correct("a2-n12-9", "Please give this book to she.", ["Please give this book to her."], "Sau giới từ to phải dùng tân ngữ: her, không dùng she."),
+    correct("a2-n12-9", "Please give this book to she.", ["Please give this book to her.", "Please give her this book."], "Sau giới từ to phải dùng tân ngữ: her, không dùng she."),
     correct("a2-n12-10", "Is this umbrella your?", ["Is this umbrella yours?", "Is this your umbrella?"], "Your luôn cần danh từ theo sau (your umbrella). Đứng một mình ở cuối câu thì dùng yours."),
     fill("a2-n12-11", "Is this notebook ___? It has your name on it.", ["yours"], "Đứng một mình ở cuối câu, thay cho your notebook: yours. Không có dấu '."),
     fill("a2-n12-12", "___ shoes are these? Are they Lan's?", ["Whose", "whose"], "Hỏi của ai: Whose + danh từ + are these? Không viết Who's (= who is)."),
@@ -96,7 +96,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a2-n12-d1", "Cái ô trên bàn là của ai?", "It isn't mine. Mine is black. I think it's Lan's.", ["Của David", "Của chị Hạnh", "Của anh Tuấn", "Của Lan"], 3, "I think it's Lan's: David nghĩ là của Lan. Ô của David màu đen."),
-    mc("a2-n12-d2", "Sau cuộc trò chuyện, David sẽ mang cái ví đi đâu?", ["Đến quầy lễ tân", "Đến phòng ông Phan, ngay cạnh phòng của David", "Về nhà, vì đó là ví của anh ấy", "Đưa cho Lan"], 1, "David nghĩ cái ví belongs to Mr Phan, chị Hạnh nhờ Can you take it to him? His office is next to yours, và David trả lời Sure."),
+    mc("a2-n12-d2", "Sau cuộc trò chuyện, David sẽ mang cái ví đi đâu?", ["Xuống quầy lễ tân", "Sang phòng ông Phan", "Về nhà của mình", "Sang chỗ của Lan"], 1, "David nghĩ cái ví belongs to Mr Phan, chị Hạnh nhờ Can you take it to him? His office is next to yours, và David trả lời Sure."),
     mc("a2-n12-d3", "Cái điện thoại màu đen là của ai?", ["Của chị Hạnh", "Của Nam", "Của David"], 1, "The white one is mine, and the black one is Nam's."),
   ],
   reading: reading({
@@ -128,11 +128,11 @@ Mai, Reception`,
       ["charity shop", "cửa hàng từ thiện"],
     ],
     questions: [
-      mc("a2-n12-r1", "Thông báo này viết để làm gì?", ["Mời mọi người dự tiệc công ty", "Báo có đồ bỏ quên sau bữa tiệc và nhờ chủ đến nhận", "Nhắc mọi người dọn phòng họp", "Giới thiệu một cửa hàng từ thiện"], 1, "We found a lot of things in the meeting room... If something is yours, please take it."),
-      mc("a2-n12-r2", "Vì sao mọi người nghĩ cái ô đỏ là của chị Hoa?", ["Vì chị hay mang một cái ô màu đỏ", "Vì trên ô có tên chị", "Vì chị ngồi gần chỗ để ô"], 0, "We think it's Hoa's, because she always brings a red one."),
+      mc("a2-n12-r1", "Thông báo này viết để làm gì?", ["Mời mọi người đến dự tiệc của công ty", "Nhờ mọi người đến nhận đồ bỏ quên", "Nhắc mọi người dọn sạch phòng họp", "Giới thiệu một cửa hàng từ thiện"], 1, "We found a lot of things in the meeting room... If something is yours, please take it."),
+      mc("a2-n12-r2", "Vì sao mọi người nghĩ cái ô đỏ là của chị Hoa?", ["Vì chị hay mang ô đỏ", "Vì trên ô có tên chị", "Vì chị ngồi gần chỗ để ô"], 0, "We think it's Hoa's, because she always brings a red one."),
       fill("a2-n12-r3", "Chiếc ví đen là của Đức: The black wallet is ___. (của anh ấy)", ["his", "Duc's"], "Đại từ sở hữu của he là his. Cũng có thể nói Duc's."),
       mc("a2-n12-r4", "Hai cục sạc và chiếc khăn xanh là của ai?", ["Của chị Hoa", "Của anh Long", "Chưa ai biết", "Của chị Mai"], 2, "We don't know whose they are: chưa biết là của ai."),
-      mc("a2-n12-r5", "Nếu không ai đến nhận trước thứ Sáu thì sao?", ["Đồ sẽ được đem cho cửa hàng từ thiện", "Chị Mai giữ lại", "Đồ bị vứt đi"], 0, "After that, we'll give the things to a charity shop."),
+      mc("a2-n12-r5", "Nếu không ai đến nhận trước thứ Sáu thì sao?", ["Đồ sẽ được đem đi từ thiện", "Chị Mai sẽ giữ lại dùng", "Đồ sẽ bị vứt đi hết sau bữa tiệc"], 0, "After that, we'll give the things to a charity shop."),
     ],
   }),
   task: task({

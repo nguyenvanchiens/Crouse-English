@@ -55,7 +55,7 @@ export default lesson({
   exercises: [
     mc("a2-n04-1", "My father ___ in 1965.", ["born", "is born", "borned", "was born"], 3, "Nói về năm sinh trong quá khứ luôn dùng was born."),
     mc("a2-n04-2", "They got married ___ 12 June 1990.", ["on", "in", "at"], 0, "Có ngày cụ thể (12 June) thì dùng on."),
-    fill("a2-n04-3", "___ she finished university, she moved to Ho Chi Minh City. (học xong rồi mới chuyển đi)", ["After", "after", "When", "when"], "Việc học xong xảy ra trước, việc chuyển đi xảy ra sau: After she finished university... (When cũng đúng). Theo sau là một mệnh đề đầy đủ."),
+    fill("a2-n04-3", "___ she finished university, she moved to Ho Chi Minh City. (học xong rồi mới chuyển đi)", ["After", "after", "When", "when", "Once", "As soon as"], "Việc học xong xảy ra trước, việc chuyển đi xảy ra sau: After she finished university... (When cũng đúng). Theo sau là một mệnh đề đầy đủ."),
     fill("a2-n04-4", "I was born ___ 1998.", ["in"], "Chỉ có năm thì dùng in."),
     reorder("a2-n04-5", "She was born in a small village.", "Chủ ngữ + was born + nơi sinh."),
     reorder("a2-n04-6", "When did your parents get married?", "When + did + chủ ngữ + get married, động từ get giữ nguyên mẫu vì đã có did."),
@@ -96,7 +96,7 @@ export default lesson({
     B("Yes. He still tells me stories about his years at the school.", "Vâng. Ông vẫn hay kể cho tôi nghe chuyện những năm ông dạy ở trường."),
   ),
   dialogueQuestions: [
-    listenQ("a2-n04-d1", "Ông của Lan làm nghề gì?", "He was a teacher. He taught maths for thirty years.", ["Bác sĩ", "Kỹ sư", "Giáo viên dạy toán", "Nông dân"], 2, "He was a teacher. He taught maths: ông là giáo viên dạy toán."),
+    listenQ("a2-n04-d1", "Ông của Lan làm nghề gì?", "He was a teacher. He taught maths for thirty years.", ["Bác sĩ", "Kỹ sư", "Giáo viên", "Nông dân"], 2, "He was a teacher. He taught maths: ông là giáo viên dạy toán."),
     mc("a2-n04-d2", "Khi bố của Lan ra đời, ông của Lan bao nhiêu tuổi?", ["Hai mươi lăm tuổi", "Hai mươi tám tuổi", "Ba mươi tuổi", "Bốn mươi tuổi"], 1, "Ông sinh năm 1940 (born in nineteen forty), bố Lan sinh năm 1968, nên lúc đó ông hai mươi tám tuổi. Hai mươi lăm là tuổi ông lúc cưới."),
     listenQ("a2-n04-d3", "Ông của Lan nghỉ hưu năm nào?", "No, he stopped work in two thousand. Before that, he was the head teacher of his school.", ["1965", "1968", "2000", "2010"], 2, "He stopped work in two thousand: ông thôi đi làm, tức là nghỉ hưu, năm 2000. 1965 là năm ông cưới, 1968 là năm bố Lan sinh."),
   ],
@@ -119,11 +119,11 @@ Mrs Pham died in 2022. Today, the library has five thousand books, and her readi
       ["meets", "họp, gặp nhau (meet)"],
     ],
     questions: [
-      mc("a2-n04-r1", "Mục đích chính của bài viết là gì?", ["Giới thiệu cuộc đời cô Liên, người được lấy tên đặt cho thư viện mới", "Mời học sinh vào câu lạc bộ đọc sách", "Kể về một ngôi làng ở Thanh Hóa", "Quảng cáo sách mới của thư viện"], 0, "Thư viện mới mang tên cô Liên, và bài viết kể lại cuộc đời cô: Here is her story."),
+      mc("a2-n04-r1", "Mục đích chính của bài viết là gì?", ["Kể về cuộc đời của cô Liên", "Mời học sinh đến đọc sách", "Kể về một làng ở Thanh Hóa", "Quảng cáo sách của thư viện"], 0, "Thư viện mới mang tên cô Liên, và bài viết kể lại cuộc đời cô: Here is her story."),
       fill("a2-n04-r2", "Hoàn thành câu theo bài đọc: Mrs Pham was born ___ 2 September 1950.", ["on"], "Có ngày cụ thể thì dùng on: on 2 September 1950."),
-      mc("a2-n04-r3", "Sau khi học xong phổ thông, cô Liên làm gì?", ["Về dạy ở làng", "Lên Hà Nội học trường sư phạm", "Đi làm ở thư viện", "Lập gia đình"], 1, "After she finished school, she moved to Hanoi and studied at a teachers' college."),
+      mc("a2-n04-r3", "Sau khi học xong phổ thông, cô Liên làm gì?", ["Về quê dạy học cho trẻ em", "Lên Hà Nội học sư phạm", "Đi làm ở một thư viện", "Lập gia đình rồi ở nhà"], 1, "After she finished school, she moved to Hanoi and studied at a teachers' college."),
       mc("a2-n04-r4", "Cô Liên lập câu lạc bộ đọc sách khi nào?", ["Năm 1974, khi mới về trường", "Trước khi nghỉ hưu năm 2009", "Sau khi nghỉ hưu", "Năm 2022"], 1, "Before she retired in 2009, she started a small reading club."),
-      mc("a2-n04-r5", "Ngày nay câu lạc bộ đọc sách ra sao?", ["Đã đóng cửa", "Chỉ có hai mươi cuốn sách cũ", "Vẫn họp vào chiều thứ Sáu hằng tuần", "Mỗi tháng họp một lần"], 2, "Her reading club still meets every Friday afternoon. Hai mươi cuốn sách là lúc câu lạc bộ mới thành lập."),
+      mc("a2-n04-r5", "Ngày nay câu lạc bộ đọc sách ra sao?", ["Đã đóng cửa từ năm 2022", "Chỉ có hai mươi cuốn sách cũ", "Vẫn họp vào chiều thứ Sáu", "Mỗi tháng họp một lần"], 2, "Her reading club still meets every Friday afternoon. Hai mươi cuốn sách là lúc câu lạc bộ mới thành lập."),
     ],
   }),
   task: task({

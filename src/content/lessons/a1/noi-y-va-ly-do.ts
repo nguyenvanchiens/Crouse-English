@@ -54,7 +54,7 @@ export default lesson({
     mc("a1-n18-1", "I'm sleepy ___ I go to bed at one o'clock every night.", ["so", "because", "but", "or"], 1, "Đi ngủ lúc một giờ sáng là lý do, nên dùng because. So đứng trước kết quả, nên “I'm sleepy so I go to bed at one” sai nghĩa."),
     mc("a1-n18-2", "Chọn câu đúng:", ["Because it's rainy, so I take a taxi.", "It's rainy, so I take a taxi.", "It's rainy, because I take a taxi.", "So it's rainy, I take a taxi."], 1, "Mưa là lý do, đi taxi là kết quả: It's rainy, so I take a taxi. Không dùng cả because lẫn so trong một câu như “vì… nên…” của tiếng Việt."),
     fill("a1-n18-3", "Is your new teacher from England ___ America?", ["or"], "Hỏi để người nghe chọn một trong hai thì dùng or."),
-    fill("a1-n18-4", "We stay at home ___ it's very cold. (lý do)", ["because"], "It's very cold là lý do của việc ở nhà, nên dùng because. So phải đứng trước kết quả."),
+    fill("a1-n18-4", "We stay at home ___ it's very cold. (lý do)", ["because", "as", "since"], "It's very cold là lý do của việc ở nhà, nên dùng because. So phải đứng trước kết quả."),
     reorder("a1-n18-5", "It's cold, so I drink hot tea.", "Vế lý do (It's cold) đứng trước, so đứng trước kết quả (I drink hot tea)."),
     reorder("a1-n18-6", "I like milk, but my son doesn't.", "But nối hai ý trái ngược. Vế sau rút gọn thành my son doesn't (không thích sữa) để khỏi lặp lại like milk."),
     listen("a1-n18-7", "I walk to work because my office is near my house.", ["Tôi đi bộ đi làm vì văn phòng gần nhà.", "Văn phòng gần nhà nên tôi đi xe máy đi làm.", "Tôi đi bộ đi làm nhưng văn phòng xa nhà."], 0, "Walk to work là đi bộ đi làm; because my office is near my house là vì văn phòng gần nhà."),
@@ -124,7 +124,7 @@ My wife thinks it's a bad idea because the traffic is bad. What do you think? Do
       mc("a1-n18-r2", "Vì sao Đức rời nhà lúc bảy giờ?", ["Vì anh ấy bắt đầu làm việc lúc bảy giờ", "Vì buổi sáng đường rất đông", "Vì anh ấy phải bắt xe buýt"], 1, "The streets are very busy, so I leave home at seven: đường đông là lý do, rời nhà sớm là kết quả."),
       mc("a1-n18-r3", "Những ngày mưa, Đức đi làm bằng gì?", ["Xe đạp", "Ô tô", "Xe buýt"], 2, "On rainy days, I don't ride my bike, so I take the bus."),
       fill("a1-n18-r4", "Hoàn thành câu theo bài đọc: In winter, it's cold, ___ I still enjoy my bike rides.", ["but"], "Trời lạnh nhưng Đức vẫn thích đạp xe: hai ý trái ngược nên dùng but."),
-      mc("a1-n18-r5", "Vợ Đức nghĩ gì về việc anh ấy đi xe đạp?", ["Đó là ý hay vì đi xe đạp rẻ", "Đó không phải ý hay vì đường đông xe", "Anh ấy nên đi làm bằng xe máy"], 1, "My wife thinks it's a bad idea because the traffic is bad."),
+      mc("a1-n18-r5", "Vợ Đức nghĩ gì về việc anh ấy đi xe đạp?", ["Rất hay, vì đi xe đạp rẻ", "Không hay, vì đường đông", "Tạm được, nếu trời không mưa"], 1, "My wife thinks it's a bad idea because the traffic is bad."),
     ],
   }),
   task: task({

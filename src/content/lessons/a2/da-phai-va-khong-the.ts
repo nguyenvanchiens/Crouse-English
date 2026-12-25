@@ -66,7 +66,7 @@ export default lesson({
     reorder("a2-n20-8", "Nobody was able to answer the question.", "Nobody làm chủ ngữ, đi với động từ khẳng định: Nobody was able to..., không thêm not."),
     reorder("a2-n20-9", "My grandmother couldn't use a computer.", "Couldn't + động từ nguyên mẫu (use), dùng cho mọi chủ ngữ, không thêm s."),
     listen("a2-n20-10", "I had to stay at home because I was ill.", ["Tôi phải ở nhà vì tôi bị ốm.", "Tôi muốn ở nhà vì tôi mệt.", "Tôi không cần ở nhà dù bị ốm."], 0, "Had to là đã phải. Ill là ốm."),
-    listenQ("a2-n20-11", "Người nói đã mua được gì?", "The supermarket was closed, so I couldn't buy anything there. But I was able to get some milk at a small shop.", ["Không mua được gì cả", "Một ít sữa ở một cửa hàng nhỏ", "Đồ ở siêu thị", "Bánh mì ở siêu thị"], 1, "I couldn't buy anything there (ở siêu thị), nhưng I was able to get some milk at a small shop: mua được sữa ở cửa hàng nhỏ."),
+    listenQ("a2-n20-11", "Người nói đã mua được gì?", "The supermarket was closed, so I couldn't buy anything there. But I was able to get some milk at a small shop.", ["Không mua được gì cả", "Một ít sữa", "Đồ ở siêu thị", "Một ít bánh mì"], 1, "I couldn't buy anything there (ở siêu thị), nhưng I was able to get some milk at a small shop: mua được sữa ở cửa hàng nhỏ."),
     correct("a2-n20-12", "I must finish the report last night.", ["I had to finish the report last night."], "Must không có dạng quá khứ. Đã phải làm gì thì dùng had to."),
     correct("a2-n20-13", "She couldn't went to school yesterday.", ["She couldn't go to school yesterday.", "She could not go to school yesterday."], "Sau couldn't là động từ nguyên mẫu: couldn't go, không phải couldn't went."),
     correct("a2-n20-14", "I didn't buy nothing at the market.", ["I didn't buy anything at the market.", "I bought nothing at the market."], "Tiếng Anh chỉ phủ định một lần: didn't + anything, hoặc bought + nothing."),
@@ -101,9 +101,9 @@ export default lesson({
     B("Thanks, Sarah. And happy birthday!", "Cảm ơn Sarah. Và chúc mừng sinh nhật nhé!"),
   ),
   dialogueQuestions: [
-    listenQ("a2-n20-d1", "Vì sao Nam không gọi được cho ai?", "No, I couldn't. My phone was dead, and I couldn't find a charger anywhere.", ["Vì anh ấy quên số điện thoại", "Vì điện thoại hết pin và không tìm được dây sạc", "Vì ở sân bay không có sóng", "Vì anh ấy đang ngủ"], 1, "My phone was dead: điện thoại hết pin. I couldn't find a charger anywhere: không tìm thấy dây sạc ở đâu cả."),
-    mc("a2-n20-d2", "Sarah có giận Nam không?", ["Có, cô ấy rất giận vì Nam không gọi", "Không, cô ấy thông cảm và còn để phần bánh sinh nhật cho Nam", "Có, cô ấy không mời Nam lần sau nữa", "Bài hội thoại không cho biết gì"], 1, "Sarah nói Poor you! và cho biết there's some birthday cake for you: cô ấy thông cảm, không giận."),
-    mc("a2-n20-d3", "Ở sân bay, Nam đã ăn gì?", ["Không ăn gì cả", "Một bữa ở quán cà phê", "Một ít bánh mì một chị tốt bụng cho", "Bánh sinh nhật"], 2, "Nothing at first, nhưng sau đó a kind woman gave me some bread. Bánh sinh nhật là phần Sarah để dành ở văn phòng."),
+    listenQ("a2-n20-d1", "Vì sao Nam không gọi được cho ai?", "No, I couldn't. My phone was dead, and I couldn't find a charger anywhere.", ["Vì anh ấy quên số điện thoại", "Vì điện thoại đã hết pin", "Vì ở sân bay không có sóng", "Vì lúc đó anh ấy đang ngủ"], 1, "My phone was dead: điện thoại hết pin. I couldn't find a charger anywhere: không tìm thấy dây sạc ở đâu cả."),
+    mc("a2-n20-d2", "Sarah có giận Nam không?", ["Có, vì Nam không gọi báo trước", "Không, còn để phần bánh cho Nam", "Có, lần sau sẽ không mời Nam nữa", "Bài hội thoại không cho biết gì"], 1, "Sarah nói Poor you! và cho biết there's some birthday cake for you: cô ấy thông cảm, không giận."),
+    mc("a2-n20-d3", "Ở sân bay, Nam đã ăn gì?", ["Không ăn được gì cả", "Một bữa ở quán cà phê", "Bánh mì người ta cho", "Bánh sinh nhật của Sarah"], 2, "Nothing at first, nhưng sau đó a kind woman gave me some bread. Bánh sinh nhật là phần Sarah để dành ở văn phòng."),
   ],
   reading: reading({
     title: "Blog: Thứ Ba tồi tệ nhất của tôi",
@@ -120,11 +120,11 @@ At lunchtime there was nothing to eat in the hotel, so somebody ordered pizza fo
       ["ordered", "đã gọi, đặt (order)"],
     ],
     questions: [
-      mc("a2-n20-r1", "Bài blog kể về điều gì?", ["Một ngày làm việc khó khăn vì tòa nhà bị mất điện", "Một khách sạn mới gần văn phòng", "Cách gọi pizza qua điện thoại", "Một chuyến công tác"], 0, "Last Tuesday was the worst day of my working life. At eight o'clock there was a power cut in our building."),
-      mc("a2-n20-r2", "Vì sao người viết phải đi bộ lên tầng mười tám?", ["Vì muốn tập thể dục", "Vì thang máy dừng do mất điện", "Vì thang máy quá đông"], 1, "There was a power cut... The lifts stopped, so I had to walk up."),
+      mc("a2-n20-r1", "Bài blog kể về điều gì?", ["Một ngày làm việc bị mất điện", "Một khách sạn mới gần văn phòng", "Cách gọi pizza qua điện thoại", "Một chuyến công tác xa nhà"], 0, "Last Tuesday was the worst day of my working life. At eight o'clock there was a power cut in our building."),
+      mc("a2-n20-r2", "Vì sao người viết phải đi bộ lên tầng mười tám?", ["Vì muốn tập thể dục", "Vì thang máy mất điện", "Vì thang máy quá đông"], 1, "There was a power cut... The lifts stopped, so I had to walk up."),
       fill("a2-n20-r3", "Hoàn thành câu theo bài đọc: At the hotel, we were ___ to use their Wi-Fi.", ["able"], "We were able to use their Wi-Fi: một lần cụ thể đã làm được."),
       mc("a2-n20-r4", "Vì sao họ không làm việc ở quán cà phê?", ["Vì quán đóng cửa", "Vì quán không có Wi-Fi", "Vì quán hết chỗ ngồi", "Vì quán quá đắt"], 2, "We couldn't find anywhere to sit, because the café was full."),
-      mc("a2-n20-r5", "Có điện lại rồi, vì sao mọi người vẫn ở khách sạn?", ["Vì máy tính vẫn hỏng", "Vì thang máy chưa chạy và không ai muốn leo lại mười tám tầng", "Vì quản lý không cho về", "Vì trời mưa to"], 1, "The lifts didn't work until the next morning. Nobody wanted to walk up eighteen floors again."),
+      mc("a2-n20-r5", "Có điện lại rồi, vì sao mọi người vẫn ở khách sạn?", ["Vì máy tính ở văn phòng vẫn còn hỏng", "Vì không ai muốn leo lại mười tám tầng", "Vì quản lý không cho ai về văn phòng", "Vì lúc đó ngoài trời đang mưa to"], 1, "The lifts didn't work until the next morning. Nobody wanted to walk up eighteen floors again."),
     ],
   }),
   task: task({

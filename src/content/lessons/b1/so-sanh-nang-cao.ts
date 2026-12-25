@@ -64,17 +64,17 @@ export default lesson({
   exercises: [
     mc("b1-n12-1", "This flat is ___ bigger than the old one.", ["very", "more", "much", "many"], 2, "Trước so sánh hơn, dùng much, far, a lot hoặc a bit. Không dùng very một mình (phải là very much)."),
     mc("b1-n12-2", "The more you practise, ___.", ["the more better you speak", "you speak better", "better you speak", "the better you speak"], 3, "Cấu trúc càng… càng…: the + so sánh hơn + chủ ngữ + động từ. Better đã là so sánh hơn, không thêm more."),
-    fill("b1-n12-3", "My new flat is eighty square metres and my old one was forty, so the new one is ___ as big.", ["twice"], "Tám mươi so với bốn mươi là gấp đôi: twice as + tính từ + as."),
+    fill("b1-n12-3", "My new flat is eighty square metres and my old one was forty, so the new one is ___ as big.", ["twice", "two times"], "Tám mươi so với bốn mươi là gấp đôi: twice as + tính từ + as."),
     fill("b1-n12-4", "The bus is not ___ fast as the train.", ["as", "so"], "Không bằng: not as… as. Sau not, dùng so cũng được, nhưng as phổ biến hơn."),
     reorder("b1-n12-5", "The rent was far higher than we expected.", "Far đứng ngay trước so sánh hơn higher để nhấn mạnh “cao hơn nhiều”. Sau than có thể là cả một mệnh đề: than we expected (so với chúng tôi dự tính)."),
     reorder("b1-n12-6", "My brother is a bit taller than me.", "A bit đứng trước taller: cao hơn một chút."),
     listen("b1-n12-7", "The more I read, the more words I learn.", ["Tôi đọc nhiều nhưng không nhớ được từ nào.", "Tôi cần đọc nhiều hơn để học từ mới.", "Càng đọc nhiều, tôi càng học được nhiều từ."], 2, "The more…, the more…: càng… càng…"),
-    listen("b1-n12-8", "This hotel isn't as comfortable as the one we stayed in last year.", ["Khách sạn này không thoải mái bằng khách sạn năm ngoái chúng tôi ở.", "Khách sạn này thoải mái hơn khách sạn năm ngoái.", "Năm ngoái chúng tôi cũng ở khách sạn này.", "Khách sạn này thoải mái gấp đôi khách sạn năm ngoái."], 0, "Not as… as: không… bằng."),
+    listen("b1-n12-8", "This hotel isn't as comfortable as the one we stayed in last year.", ["Khách sạn này không thoải mái bằng khách sạn năm ngoái.", "Khách sạn này thoải mái hơn nhiều so với khách sạn năm ngoái.", "Năm ngoái chúng tôi cũng ở khách sạn này.", "Khách sạn này thoải mái gấp đôi khách sạn năm ngoái."], 0, "Not as… as: không… bằng."),
     correct("b1-n12-9", "It was so a beautiful day that we went to the beach.", "It was such a beautiful day that we went to the beach.", "Trước cụm a + tính từ + danh từ (a beautiful day) dùng such, không dùng so. So chỉ đứng trước tính từ đứng một mình: The day was so beautiful that…"),
     correct("b1-n12-10", "This phone is very cheaper than my old one.", ["This phone is much cheaper than my old one.", "This phone is far cheaper than my old one.", "This phone is a lot cheaper than my old one.", "This phone is a bit cheaper than my old one.", "This phone is cheaper than my old one.", "This phone is very much cheaper than my old one."], "Không dùng very một mình trước so sánh hơn (very much cheaper thì được). Dùng much, far hoặc a lot (hơn nhiều), hay a bit (hơn một chút)."),
-    fill("b1-n12-11", "A train ticket costs two hundred thousand dong and a plane ticket costs six hundred thousand, so the plane is ___ as expensive as the train.", ["three times"], "Sáu trăm so với hai trăm là gấp ba: three times as + tính từ + as."),
+    fill("b1-n12-11", "A train ticket costs two hundred thousand dong and a plane ticket costs six hundred thousand, so the plane is ___ as expensive as the train.", ["three times", "3 times"], "Sáu trăm so với hai trăm là gấp ba: three times as + tính từ + as."),
     fill("b1-n12-12", "It was ___ hot day that we stayed inside until the evening.", ["such a"], "Trước cụm a + tính từ + danh từ (a hot day) dùng such: such a hot day that…"),
-    correct("b1-n12-13", "The bus isn't as faster as the train.", "The bus isn't as fast as the train.", "Trong cấu trúc as… as, tính từ giữ nguyên dạng gốc (fast), không dùng dạng so sánh hơn faster."),
+    correct("b1-n12-13", "The bus isn't as faster as the train.", ["The bus isn't as fast as the train.", "The bus isn't faster than the train."], "Trong cấu trúc as… as, tính từ giữ nguyên dạng gốc (fast), không dùng dạng so sánh hơn faster."),
     reorder("b1-n12-14", "The weather was so bad that we stayed at home.", "So + tính từ đứng một mình (so bad), rồi that + mệnh đề chỉ kết quả."),
   ],
   speaking: [
@@ -104,7 +104,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("b1-n12-d1", "How big is the living room in the first flat?", "The first one is much bigger. The living room is almost twice as big as ours.", ["About the same size as theirs", "Almost twice as big as theirs", "Half as big as theirs", "Three times as big as theirs"], 1, "The living room is almost twice as big as ours: rộng gần gấp đôi."),
-    mc("b1-n12-d2", "What is the problem with the second flat?", ["It is far from Quan's office.", "It isn't as bright as the first one.", "The rent is much higher."], 1, "Thảo nói: The second one isn't as bright as the first… It only has one small window."),
+    mc("b1-n12-d2", "What is the problem with the second flat?", ["It is further from Quan's office.", "It isn't as bright as the first one.", "It has a much higher rent than the first."], 1, "Thảo nói: The second one isn't as bright as the first… It only has one small window."),
     listenQ("b1-n12-d3", "What can we guess about Quan and Thao?", "That's true. And the less we spend on rent, the more we can save for a car.", ["They already have two cars.", "They want to sell their car.", "They don't have a car at the moment.", "They plan to buy a flat next year."], 2, "Câu suy luận: Thảo muốn để dành tiền mua ô tô, nghĩa là hiện giờ hai vợ chồng chưa có xe."),
   ],
   reading: reading({
@@ -125,11 +125,11 @@ So which choice is better? Experts say there is no single answer. It depends on 
       ["hard to beat", "khó có gì tốt hơn"],
     ],
     questions: [
-      mc("b1-n12-r1", "What is the article mainly about?", ["How to find a cheap flat in Hanoi", "Two families' different choices about where to live", "Traffic problems in the suburbs", "Why schools in the city centre are better"], 1, "Bài báo so sánh lựa chọn nơi ở của hai gia đình: trung tâm và ngoại ô."),
+      mc("b1-n12-r1", "What is the article mainly about?", ["How to find a cheap flat in the centre of Hanoi", "Two families who chose different places to live", "Why the roads to the suburbs are always so busy", "Why schools in the city centre are better"], 1, "Bài báo so sánh lựa chọn nơi ở của hai gia đình: trung tâm và ngoại ô."),
       mc("b1-n12-r2", "How does Minh get to work?", ["He walks there in ten minutes.", "He drives for almost an hour.", "He takes a bus for thirty minutes."], 0, "Minh can walk to work in ten minutes."),
-      fill("b1-n12-r3", "Hung and Mai's house is ___ as big as their old flat.", ["twice"], "Their house is twice as big as their old flat: rộng gấp đôi."),
+      fill("b1-n12-r3", "Hung and Mai's house is ___ as big as their old flat.", ["twice", "two times"], "Their house is twice as big as their old flat: rộng gấp đôi."),
       mc("b1-n12-r4", "What is the main disadvantage of Minh and Lan's flat?", ["It is far from the school.", "It has no windows.", "It is noisy until late at night.", "It is more expensive to heat."], 2, "The only problem is the noise. The streets are busy until midnight."),
-      mc("b1-n12-r5", "Which statement would Lan probably agree with?", ["Saving time is more important to her than saving money.", "The suburbs are better for children.", "Quiet streets matter more than anything.", "Rent in the centre is too cheap."], 0, "Câu suy luận: Lan chấp nhận tiền thuê cao hơn nhiều vì tiết kiệm được thời gian (we save so much time that it's worth it)."),
+      mc("b1-n12-r5", "Which statement would Lan probably agree with?", ["Saving time matters more than saving money.", "The suburbs are a better place for children.", "Quiet streets matter more than anything else.", "The rent in the city centre is far too low."], 0, "Câu suy luận: Lan chấp nhận tiền thuê cao hơn nhiều vì tiết kiệm được thời gian (we save so much time that it's worth it)."),
     ],
   }),
   task: task({

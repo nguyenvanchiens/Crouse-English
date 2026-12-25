@@ -62,7 +62,7 @@ export default parts({
     questions: [
       mc("a1-n21-h1", "Anna bị làm sao?", ["Cô ấy bị sốt", "Cô ấy bị ho", "Cô ấy bị đau đầu"], 1, "Bác sĩ hỏi Do you have a cough?, Anna ho mấy tiếng rồi đáp Yes. I have a cough. Cô ấy còn bị đau họng (a sore throat). Người Mỹ nói I have a cough, người Anh hay nói I've got a cough."),
       mc("a1-n21-h2", "Anna bắt đầu thấy không khỏe từ khi nào?", ["Từ sáng nay", "Từ tối qua", "Từ hôm kia"], 0, "Bác sĩ hỏi When did you start feeling sick?, Anna đáp This morning: từ sáng nay."),
-      mc("a1-n21-h3", "Bác sĩ dặn Anna uống gì?", ["Thuốc ho", "Trà nóng", "Thật nhiều nước"], 2, "Bác sĩ nói I want you to drink lots of water: uống thật nhiều nước. Rest in bed là nằm nghỉ trên giường."),
+      mc("a1-n21-h3", "Bác sĩ dặn Anna uống gì?", ["Thuốc ho", "Trà nóng", "Nhiều nước"], 2, "Bác sĩ nói I want you to drink lots of water: uống thật nhiều nước. Rest in bed là nằm nghỉ trên giường."),
     ],
     message: listenQ(
       "a1-n21-m1",

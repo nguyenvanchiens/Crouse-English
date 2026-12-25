@@ -75,7 +75,7 @@ const homQua = lesson({
     fill("a2-1-4", "I ___ a new phone two days ago. (buy)", ["bought"], "Buy là động từ bất quy tắc: buy → bought."),
     reorder("a2-1-5", "What did you buy at the market?", "Từ để hỏi + did + chủ ngữ + động từ nguyên mẫu: What did you buy...?"),
     reorder("a2-1-6", "My mother made a birthday cake.", "Make là động từ bất quy tắc: make → made."),
-    listen("a2-1-7", "I finished work at six yesterday.", ["Hôm nay tôi làm xong việc lúc sáu giờ.", "Hôm qua tôi làm xong việc lúc sáu giờ.", "Hôm qua tôi bắt đầu làm việc lúc sáu giờ."], 1),
+    listen("a2-1-7", "I finished work at six yesterday.", ["Hôm nay tôi làm xong việc lúc sáu giờ.", "Hôm qua tôi làm xong việc lúc sáu giờ.", "Hôm qua tôi bắt đầu làm việc lúc sáu giờ."], 1, "Finished là quá khứ của finish (làm xong), yesterday là hôm qua."),
     listen("a2-1-8", "Did you call your mother last night?", ["Tối nay bạn sẽ gọi cho mẹ chứ?", "Mẹ bạn có gọi cho bạn tối qua không?", "Tối qua bạn có gọi cho mẹ không?"], 2, "Did you call...? là câu hỏi quá khứ: bạn có gọi... không."),
     correct("a2-1-9", "We didn't saw the film last night.", "We didn't see the film last night.", "Đã có didn't báo quá khứ thì động từ chính về nguyên mẫu: didn't see, không phải didn't saw."),
     correct("a2-1-10", "Last Sunday my father cook dinner for us.", ["Last Sunday my father cooked dinner for us.", "My father cooked dinner for us last Sunday."], "Có last Sunday là chuyện đã qua, động từ phải chia quá khứ: cook → cooked."),
@@ -95,7 +95,7 @@ const homQua = lesson({
     "Last weekend I didn't go far. On Saturday morning I cleaned my flat, and then I went to the market with my mother. We bought some fruit and fish. In the evening my friends came to my house and we watched a film. It was a quiet but nice weekend.",
   ),
   dialogueQuestions: [
-    listenQ("a2-1-d1", "Vì sao Lan về quê cuối tuần vừa rồi?", "I went back to my hometown. My cousin got married on Saturday.", ["Để thăm ông bà", "Để đi đám cưới em họ", "Để dọn nhà", "Để đi du lịch"], 1, "My cousin got married on Saturday: em họ của Lan cưới vào thứ Bảy."),
+    listenQ("a2-1-d1", "Vì sao Lan về quê cuối tuần vừa rồi?", "I went back to my hometown. My cousin got married on Saturday.", ["Để thăm ông bà bị ốm", "Để đi ăn cưới", "Để dọn lại nhà", "Để đi du lịch"], 1, "My cousin got married on Saturday: em họ của Lan cưới vào thứ Bảy."),
     mc("a2-1-d2", "Điều nào đúng về cuối tuần của hai người?", ["Cả hai đều về quê", "Lan đi xa, còn Mark ở nhà", "Mark đi xem phim ở rạp, còn Lan ở nhà", "Cả hai đều ở nhà"], 1, "Lan về quê ăn cưới em họ (I went back to my hometown), còn Mark nói I didn't go out: anh ấy ở nhà dọn dẹp và xem phim. Phải ghép lời của cả hai người mới trả lời được."),
     listenQ("a2-1-d3", "Bạn của Mark kể cho anh ấy về bộ phim khi nào?", "An old Vietnamese film. My friend told me about it two weeks ago.", ["Hôm qua", "Tuần trước", "Hai tuần trước", "Hai tháng trước"], 2, "Two weeks ago là hai tuần trước."),
   ],
@@ -116,7 +116,7 @@ We came back home at five. I was tired, but it was a great day. Next time I want
       ["bowl", "cái bát"],
     ],
     questions: [
-      mc("a2-1-r1", "Bài blog chủ yếu kể về điều gì?", ["Một ngày đi chơi ở làng gốm Bát Tràng", "Cách làm cốc gốm ở nhà", "Một nhà hàng mới bên bờ sông", "Kế hoạch cho Chủ nhật tuần sau"], 0, "Cả bài kể lại những việc hai vợ chồng đã làm ở Bát Tràng vào Chủ nhật tuần trước."),
+      mc("a2-1-r1", "Bài blog chủ yếu kể về điều gì?", ["Một ngày đi chơi ở làng gốm", "Cách làm cốc gốm ngay ở nhà", "Một nhà hàng mới bên bờ sông", "Kế hoạch cho Chủ nhật tuần sau"], 0, "Cả bài kể lại những việc hai vợ chồng đã làm ở Bát Tràng vào Chủ nhật tuần trước."),
       mc("a2-1-r2", "Hai vợ chồng đến Bát Tràng bằng gì?", ["Xe máy", "Xe buýt", "Taxi"], 1, "We took the bus to Bat Trang."),
       mc("a2-1-r3", "Chiếc cốc của ai đẹp?", ["Của người viết", "Của người phụ nữ trẻ", "Của chồng người viết"], 2, "My cup was terrible, but my husband's cup was beautiful!"),
       fill("a2-1-r4", "Sau bữa trưa, người viết mua sáu cái bát màu xanh cho mẹ: I ___ six blue bowls for my mother. (buy)", ["bought"], "Buy là động từ bất quy tắc: buy → bought."),
@@ -222,7 +222,7 @@ const keHoach = lesson({
     fill("a2-2-4", "Would you like ___ come with us?", ["to"], "Would like + to + động từ."),
     reorder("a2-2-5", "Who are you going to invite?", "Câu hỏi với going to: từ để hỏi + are + chủ ngữ + going to + động từ nguyên mẫu."),
     reorder("a2-2-6", "What time are you meeting Lan?", "Hiện tại tiếp diễn cho một cuộc hẹn đã sắp xếp: What time + are you + meeting...?"),
-    listen("a2-2-7", "Sorry, I can't. I'm working on Saturday.", ["Xin lỗi, mình không đi được. Thứ Bảy mình phải làm việc.", "Xin lỗi, thứ Bảy mình rảnh.", "Mình rất muốn đi vào thứ Bảy."], 0),
+    listen("a2-2-7", "Sorry, I can't. I'm working on Saturday.", ["Xin lỗi, thứ Bảy mình phải làm việc.", "Xin lỗi, thứ Bảy mình phải đi chơi xa.", "Mình đi được, vì thứ Bảy mình rảnh."], 0, "Sorry, I can't là từ chối; I'm working on Saturday là lý do: thứ Bảy đã có việc."),
     listen("a2-2-8", "Are you free tomorrow evening?", ["Tối nay bạn có rảnh không?", "Sáng mai bạn có rảnh không?", "Tối mai bạn có rảnh không?"], 2, "Tomorrow evening là tối mai."),
     correct("a2-2-9", "She going to buy a new bike next month.", ["She's going to buy a new bike next month.", "She is going to buy a new bike next month."], "Going to luôn cần to be đứng trước. She đi với is: She's going to buy..."),
     correct("a2-2-10", "Would you like come to my house for dinner?", "Would you like to come to my house for dinner?", "Sau would like phải có to trước động từ: Would you like to come...?"),
@@ -242,7 +242,7 @@ const keHoach = lesson({
     "This weekend I'm going to stay in the city. On Saturday morning I'm going to clean my room and wash my clothes. In the afternoon I'm meeting my old friend Hanh at a café. On Sunday I'm having lunch with my parents. I'm not going to work at the weekend.",
   ),
   dialogueQuestions: [
-    mc("a2-2-d1", "Sarah đã có kế hoạch cho thứ Bảy, vì sao cô ấy vẫn nhận lời đi dã ngoại?", ["Vì cô ấy hủy việc dọn nhà", "Vì buổi dã ngoại chuyển sang Chủ nhật", "Vì cô ấy chỉ bận buổi sáng, còn buổi dã ngoại vào buổi chiều", "Vì Minh hứa giúp cô ấy dọn nhà"], 2, "Sarah định dọn nhà on Saturday morning, còn buổi dã ngoại là on Saturday afternoon, nên hai việc không trùng nhau."),
+    mc("a2-2-d1", "Sarah đã có kế hoạch cho thứ Bảy, vì sao cô ấy vẫn nhận lời đi dã ngoại?", ["Vì cô ấy hủy việc dọn nhà", "Vì buổi dã ngoại chuyển sang Chủ nhật", "Vì buổi chiều cô ấy rảnh", "Vì Minh hứa giúp cô ấy dọn nhà"], 2, "Sarah định dọn nhà on Saturday morning, còn buổi dã ngoại là on Saturday afternoon, nên hai việc không trùng nhau."),
     listenQ("a2-2-d2", "Mọi người hẹn gặp nhau ở đâu, lúc mấy giờ?", "We're meeting at the park gate at three.", ["Ở cổng công viên, lúc ba giờ", "Ở quán cà phê, lúc ba giờ", "Ở cổng công viên, lúc hai giờ"], 0, "At the park gate at three: ở cổng công viên lúc ba giờ."),
     listenQ("a2-2-d3", "Vì sao Minh không đi xem phim tối Chủ nhật được?", "Sorry, I can't. I'm having dinner with my parents on Sunday.", ["Vì Minh phải đi làm", "Vì Minh không thích xem phim", "Vì Minh ăn tối với bố mẹ", "Vì Minh bị ốm"], 2, "I'm having dinner with my parents on Sunday: Minh đã có hẹn ăn tối với bố mẹ."),
   ],
@@ -271,11 +271,11 @@ Hoa`,
       ["book", "đặt (phòng, vé)"],
     ],
     questions: [
-      mc("a2-2-r1", "Hoa viết email này để làm gì?", ["Thông báo kế hoạch chuyến đi Ba Vì của cả nhóm", "Mời mọi người dự tiệc sinh nhật", "Xin nghỉ phép cuối tuần", "Hỏi ý kiến về khách sạn"], 0, "Our team is going to go on a trip to Ba Vi next weekend! Here is the plan."),
+      mc("a2-2-r1", "Hoa viết email này để làm gì?", ["Báo kế hoạch đi chơi Ba Vì", "Mời mọi người dự sinh nhật", "Xin nghỉ phép hai ngày cuối tuần", "Hỏi mọi người thích khách sạn nào"], 0, "Our team is going to go on a trip to Ba Vi next weekend! Here is the plan."),
       mc("a2-2-r2", "Cả nhóm rời văn phòng khi nào?", ["Bảy giờ sáng thứ Sáu", "Bảy giờ sáng thứ Bảy", "Bốn giờ chiều Chủ nhật"], 1, "We're leaving the office at seven o'clock on Saturday morning."),
       mc("a2-2-r3", "Tối thứ Bảy mọi người sẽ làm gì?", ["Đi bộ trong vườn quốc gia", "Thăm trang trại bò sữa", "Ăn tiệc nướng ở khách sạn"], 2, "In the evening we're having a barbecue at the hotel."),
       fill("a2-2-r4", "Muốn đưa gia đình đi cùng thì phải báo cho Hoa muộn nhất vào thứ mấy? Please tell me by ___.", ["Wednesday"], "Please tell me by Wednesday: báo trước hoặc muộn nhất vào thứ Tư."),
-      mc("a2-2-r5", "Vì sao mọi người nên mang áo ấm?", ["Vì trên núi ban đêm thường lạnh", "Vì khách sạn không có chăn", "Vì trời sẽ mưa"], 0, "It's often cold in the mountains at night."),
+      mc("a2-2-r5", "Vì sao mọi người nên mang áo ấm?", ["Vì ban đêm trên núi lạnh", "Vì khách sạn không có chăn", "Vì hôm đó trời sẽ mưa to"], 0, "It's often cold in the mountains at night."),
     ],
   }),
   dialogue: dialogue(
@@ -369,7 +369,7 @@ const soSanh = lesson({
     reorder("a2-3-5", "Where can I try it on?", "Try on là cụm động từ; đại từ it đứng giữa try và on."),
     reorder("a2-3-6", "It's the most expensive shop in town.", "Tính từ dài dùng the most."),
     listen("a2-3-7", "How much are these shoes?", ["Đôi giày này cỡ bao nhiêu?", "Đôi giày này bao nhiêu tiền?", "Bạn có đôi giày nào rẻ hơn không?"], 1, "How much hỏi về giá tiền."),
-    listen("a2-3-8", "Do you have it in a bigger size?", ["Bạn có cỡ nhỏ hơn không?", "Bạn có màu khác không?", "Bạn có cỡ lớn hơn không?"], 2),
+    listen("a2-3-8", "Do you have it in a bigger size?", ["Bạn có cỡ nhỏ hơn không?", "Bạn có màu khác không?", "Bạn có cỡ lớn hơn không?"], 2, "Bigger là lớn hơn (big → bigger), size là cỡ."),
     correct("a2-3-9", "My new flat is more bigger than my old flat.", ["My new flat is bigger than my old flat.", "My new flat is bigger than my old one."], "Big là tính từ ngắn, đã thêm -er thì không dùng more: bigger than."),
     correct("a2-3-10", "This is the most cheap hotel in Da Lat.", "This is the cheapest hotel in Da Lat.", "Cheap là tính từ ngắn nên so sánh nhất là the cheapest, không dùng the most."),
     fill("a2-3-11", "My new phone is ___ than my old one. The camera is really good. (good)", ["better"], "Good là bất quy tắc: good → better → the best. Có than nên dùng so sánh hơn: better than."),
@@ -388,7 +388,7 @@ const soSanh = lesson({
     "I usually shop at the market and at the supermarket near my office. The market is cheaper than the supermarket, and the fruit is fresher. But the supermarket is cleaner and more comfortable. Online shopping is the easiest, but it isn't as fun as the market. I think the market is the best.",
   ),
   dialogueQuestions: [
-    listenQ("a2-3-d1", "Lúc đầu du khách chê cái áo khoác vì sao?", "Hmm, it's more expensive than the jacket in the other shop.", ["Vì nó đắt hơn áo ở cửa hàng kia", "Vì nó không ấm", "Vì màu không đẹp", "Vì nó quá rộng"], 0, "More expensive than the jacket in the other shop: đắt hơn áo ở cửa hàng kia."),
+    listenQ("a2-3-d1", "Lúc đầu du khách chê cái áo khoác vì sao?", "Hmm, it's more expensive than the jacket in the other shop.", ["Vì giá cao hơn cửa hàng kia", "Vì nó không ấm bằng áo cũ", "Vì màu của nó không đẹp", "Vì nó rộng hơn cỡ cần mua"], 0, "More expensive than the jacket in the other shop: đắt hơn áo ở cửa hàng kia."),
     mc("a2-3-d2", "Cuối cùng du khách mua áo màu gì, giá bao nhiêu?", ["Màu xanh, bốn trăm nghìn đồng", "Màu đen, ba trăm năm mươi nghìn đồng", "Màu đen, bốn trăm nghìn đồng", "Màu xanh, ba trăm năm mươi nghìn đồng"], 1, "I'll take the black one, và người bán giảm còn three hundred and fifty thousand."),
     listenQ("a2-3-d3", "Du khách trả tiền bằng cách nào?", "Can I pay by card? Sorry, cash only.", ["Bằng thẻ", "Chuyển khoản qua điện thoại", "Bằng tiền mặt"], 2, "Cash only: cửa hàng chỉ nhận tiền mặt."),
   ],
@@ -413,9 +413,9 @@ For me, the market isn't as comfortable as the supermarket, but its food is the 
       ["online shopping", "mua sắm trên mạng"],
     ],
     questions: [
-      mc("a2-3-r1", "Bài blog chủ yếu nói về điều gì?", ["Mỗi người trong gia đình thích mua sắm ở một nơi khác nhau", "Cách nấu ăn với rau tươi", "Một siêu thị mới mở trong thành phố", "Cách mua giày trên mạng"], 0, "Bài lần lượt kể mẹ thích chợ, người viết thích siêu thị, anh trai thích mua trên mạng."),
+      mc("a2-3-r1", "Bài blog chủ yếu nói về điều gì?", ["Mỗi người thích mua sắm một nơi", "Cách nấu những món có rau tươi", "Một siêu thị mới mở trong phố", "Cách chọn mua giày trên mạng"], 0, "Bài lần lượt kể mẹ thích chợ, người viết thích siêu thị, anh trai thích mua trên mạng."),
       mc("a2-3-r2", "Theo mẹ người viết, rau ở chợ thế nào so với ở siêu thị?", ["Đắt hơn nhưng tươi hơn", "Tươi hơn và rẻ hơn", "Rẻ hơn nhưng không tươi bằng"], 1, "The vegetables there are fresher and cheaper than in the supermarket."),
-      mc("a2-3-r3", "Người viết thích siêu thị vì sao?", ["Vì siêu thị rẻ nhất thành phố", "Vì người bán hay cho thêm rau thơm", "Vì siêu thị mát hơn, dễ chịu hơn và món hàng nào cũng ghi giá"], 2, "It's cooler and more comfortable, and every product has a price on it."),
+      mc("a2-3-r3", "Người viết thích siêu thị vì sao?", ["Vì siêu thị rẻ nhất thành phố", "Vì người bán hay cho rau thơm", "Vì siêu thị mát và có ghi giá"], 2, "It's cooler and more comfortable, and every product has a price on it."),
       fill("a2-3-r4", "Anh trai người viết nghĩ mua sắm trên mạng là cách dễ nhất: it's the ___ way.", ["easiest"], "Easy tận cùng bằng -y: easy → the easiest."),
       mc("a2-3-r5", "Chuyện gì xảy ra với đôi giày anh trai mua trên mạng?", ["Giày bị hỏng", "Giày không đúng cỡ", "Giày đến muộn một tháng", "Giày đắt hơn ở cửa hàng"], 1, "They were the wrong size: giày sai cỡ."),
     ],
@@ -521,7 +521,7 @@ const hoiDuong = lesson({
     mc("a2-4-1", "The train goes ___ a long tunnel under the mountain.", ["across", "through", "over", "past"], 1, "Đi bên trong một đường hầm có hai đầu là through. Across dùng cho bề mặt như con đường, cây cầu."),
     mc("a2-4-2", "How long ___ it take to get to the airport?", ["is", "do", "does", "takes"], 2, "It là ngôi thứ ba số ít nên dùng does: How long does it take...? Không nói How long is it take."),
     fill("a2-4-3", "Walk ___ the river for about five minutes, and you'll see the bridge. (đi men theo bờ sông)", ["along"], "Đi dọc theo bờ sông là along the river."),
-    fill("a2-4-4", "It ___ me thirty minutes to get to work by bus. (take)", ["takes"], "It takes + người + thời gian: It takes me thirty minutes. It là ngôi thứ ba số ít nên take thêm -s."),
+    fill("a2-4-4", "I live near my office now, so it only ___ me ten minutes to get to work. (take)", ["takes"], "It takes + người + thời gian: It only takes me ten minutes. It là ngôi thứ ba số ít nên take thêm -s."),
     fill("a2-4-5", "Excuse me, does this bus ___ to the airport? (go)", ["go"], "Câu hỏi với does thì động từ chính về nguyên mẫu: does this bus go, không phải goes."),
     fill("a2-4-6", "When you get ___ of a taxi in Vietnam, always look behind you for motorbikes.", ["out"], "Xuống taxi, ô tô là get out of. Cụm out of không bỏ of được, và ở đây of đã có sẵn trong câu."),
     reorder("a2-4-7", "How long does it take to get there?", "How long + does + it + take + to + động từ? Hỏi đi mất bao lâu."),
@@ -541,12 +541,12 @@ const hoiDuong = lesson({
   freeSpeaking: free(
     "How do you get to work or school every day?",
     "Tả thành tiếng 4–5 câu về chặng đường bạn đi làm hoặc đi học: đi bằng gì, đi qua những đâu (dùng ít nhất ba giới từ chuyển động) và mất bao lâu.",
-    "I go to work by motorbike every day. First I ride along To Lich River. Then I go over a small bridge and past a big market. My office is in a tall building, so I park under it. It takes me about twenty-five minutes. When it rains, I take the bus, and it takes forty minutes.",
+    "I go to work by motorbike every day. First I ride along the To Lich River. Then I go over a small bridge and past a big market. My office is in a tall building, so I park under it. It takes me about twenty-five minutes. When it rains, I take the bus, and it takes forty minutes.",
   ),
   dialogueQuestions: [
     listenQ("a2-4-d1", "Chuyến tàu tiếp theo đi Huế chạy lúc mấy giờ, ở sân ga nào?", "At ten fifteen, from platform two.", ["Mười giờ, sân ga số hai", "Mười giờ mười lăm, sân ga số hai", "Mười giờ mười lăm, sân ga số mười hai", "Hai giờ mười lăm, sân ga số mười"], 1, "At ten fifteen, from platform two: lúc mười giờ mười lăm, ở sân ga số hai."),
     mc("a2-4-d2", "Qua chiếc vé Tom mua, ta biết điều gì về chuyến đi của anh ấy?", ["Tom sẽ ở lại Huế luôn", "Tom sẽ quay lại Đà Nẵng", "Tom sẽ đi tiếp ra Hà Nội", "Tom chưa quyết định có đi hay không"], 1, "Tom chọn Return, please: vé khứ hồi, tức là anh ấy sẽ quay về Đà Nẵng. Nếu ở lại Huế, anh ấy sẽ mua vé một chiều (single)."),
-    listenQ("a2-4-d3", "Vì sao nhân viên khuyên Tom đi taxi từ ga Huế?", "You can, but it takes about forty minutes on foot. A taxi only takes ten minutes.", ["Vì taxi rẻ hơn xe buýt", "Vì đi bộ mất khoảng bốn mươi phút, còn taxi chỉ mất mười phút", "Vì ở Huế không có xe buýt", "Vì đường đi bộ rất nguy hiểm"], 1, "It takes about forty minutes on foot. A taxi only takes ten minutes: đi bộ lâu hơn nhiều."),
+    listenQ("a2-4-d3", "Vì sao nhân viên khuyên Tom đi taxi từ ga Huế?", "You can, but it takes about forty minutes on foot. A taxi only takes ten minutes.", ["Vì taxi ở Huế rẻ hơn xe buýt", "Vì đi taxi nhanh hơn đi bộ", "Vì ở Huế không có xe buýt", "Vì đường đi bộ rất nguy hiểm"], 1, "It takes about forty minutes on foot. A taxi only takes ten minutes: đi bộ lâu hơn nhiều."),
   ],
   reading: reading({
     title: "Email: Từ sân bay Nội Bài về khách sạn",
@@ -556,7 +556,7 @@ Welcome to Hanoi! Here is the easiest way to get from Noi Bai Airport to our hot
 
 Take bus number 86. It leaves from outside the arrivals hall every twenty minutes, and you can buy a ticket on the bus. A single ticket costs forty-five thousand dong. The bus goes over Nhat Tan Bridge, along the Red River and into the city centre. It takes about fifty minutes, but if the traffic is bad, it takes more than an hour.
 
-Get off at the Opera House. Then walk past the Opera House and along Trang Tien Street. Turn right into Hang Bai Street. Our hotel is the tall white building on your left. It takes about ten minutes on foot.
+Get off at the Opera House. Then walk past the Opera House and along Trang Tien Street. Turn left into Hang Bai Street. Our hotel is the tall white building on your left. It takes about ten minutes on foot.
 
 A taxi is faster, about thirty-five minutes, but it costs about three hundred thousand dong.
 
@@ -570,7 +570,7 @@ Lotus Hotel`,
       ["faster", "nhanh hơn"],
     ],
     questions: [
-      mc("a2-4-r1", "Khách sạn viết email này để làm gì?", ["Chỉ cho khách cách đi từ sân bay về khách sạn", "Quảng cáo dịch vụ taxi", "Giới thiệu Nhà hát Lớn", "Báo giá phòng khách sạn"], 0, "Here is the easiest way to get from Noi Bai Airport to our hotel."),
+      mc("a2-4-r1", "Khách sạn viết email này để làm gì?", ["Chỉ đường từ sân bay về khách sạn", "Quảng cáo dịch vụ taxi của khách sạn", "Giới thiệu Nhà hát Lớn cho du khách", "Báo giá phòng khách sạn tháng này"], 0, "Here is the easiest way to get from Noi Bai Airport to our hotel."),
       mc("a2-4-r2", "Xe buýt số 86 bao lâu có một chuyến?", ["Năm mươi phút một chuyến", "Hai mươi phút một chuyến", "Mỗi tiếng một chuyến"], 1, "It leaves... every twenty minutes. Năm mươi phút là thời gian xe chạy về trung tâm."),
       fill("a2-4-r3", "Hoàn thành câu theo bài đọc: The bus goes ___ Nhat Tan Bridge.", ["over"], "Xe chạy trên cầu, vượt qua sông: over the bridge."),
       mc("a2-4-r4", "Xuống xe buýt rồi, khách đi bộ về khách sạn mất bao lâu?", ["Khoảng mười phút", "Khoảng ba mươi lăm phút", "Khoảng năm mươi phút"], 0, "It takes about ten minutes on foot."),
@@ -685,9 +685,9 @@ const sucKhoe = lesson({
     correct("a2-5-9", "You must to wear a helmet on a motorbike.", ["You must wear a helmet on a motorbike.", "You have to wear a helmet on a motorbike."], "Sau must không có to: must wear. Nếu muốn giữ to thì phải đổi sang have to wear."),
     correct("a2-5-10", "My son is a fever.", ["My son has a fever.", "My son has got a fever.", "My son's got a fever."], "Nói bệnh dùng have + a + tên bệnh, không dùng to be. My son đi với has: My son has a fever."),
     fill("a2-5-11", "___ I have to bring my passport to the clinic? (trợ động từ)", ["Do", "do"], "Câu hỏi với have to cần trợ động từ do / does như động từ thường: Do I have to...? I đi với do."),
-    fill("a2-5-12", "Tomorrow is a holiday, so we ___ go to work. (không bắt buộc)", ["don't have to", "do not have to", "don't need to", "do not need to"], "Ngày nghỉ thì không cần đi làm: don't have to (hoặc don't need to). Mustn't là bị cấm, sai nghĩa ở đây."),
+    fill("a2-5-12", "Tomorrow is a holiday, so we ___ go to work. (không bắt buộc)", ["don't have to", "do not have to", "don't need to", "do not need to", "needn't", "need not"], "Ngày nghỉ thì không cần đi làm: don't have to (hoặc don't need to). Mustn't là bị cấm, sai nghĩa ở đây."),
     reorder("a2-5-13", "What should I do about my cough?", "Câu hỏi xin lời khuyên: What + should + chủ ngữ + động từ nguyên mẫu? Không cần do trước should."),
-    correct("a2-5-14", "My father have to take his medicine twice a day.", ["My father has to take his medicine twice a day."], "My father là ngôi thứ ba số ít nên dùng has to, không dùng have to."),
+    correct("a2-5-14", "My father have to take his medicine twice a day.", ["My father has to take his medicine twice a day.", "My father must take his medicine twice a day."], "My father là ngôi thứ ba số ít nên dùng has to, không dùng have to."),
   ],
   speaking: [
     say("I have a headache and a fever.", "Tôi bị đau đầu và sốt."),
@@ -700,9 +700,9 @@ const sucKhoe = lesson({
     "I'm sorry you're ill. I think you should stay in bed and rest today. You should drink a lot of warm water and eat some hot soup. You shouldn't go out in the rain. You don't have to go to work tomorrow. If you have a fever, you should see a doctor.",
   ),
   dialogueQuestions: [
-    mc("a2-5-d1", "Người khách bị những triệu chứng gì?", ["Đau họng, ho nhiều và đau đầu", "Sốt và đau bụng", "Đau họng và sốt", "Ho và đau bụng"], 0, "Khách hỏi thuốc trị sore throat, rồi nói: No, but I have a bad cough and a headache. Khách không bị sốt."),
+    mc("a2-5-d1", "Người khách bị những triệu chứng gì?", ["Đau họng, ho và đau đầu", "Sốt, ho và đau bụng", "Đau họng, đau đầu và sốt", "Đau bụng, ho và đau họng"], 0, "Khách hỏi thuốc trị sore throat, rồi nói: No, but I have a bad cough and a headache. Khách không bị sốt."),
     listenQ("a2-5-d2", "Dược sĩ dặn điều gì khi dùng thuốc?", "Do I have to take it after meals? Yes, you do. And you mustn't drink alcohol with it.", ["Uống trước bữa ăn và có thể uống rượu bia", "Uống sau bữa ăn và không được uống rượu bia", "Không cần uống sau bữa ăn"], 1, "Yes, you do: phải uống sau bữa ăn. You mustn't drink alcohol: không được uống rượu bia."),
-    listenQ("a2-5-d3", "Vì sao người khách thấy khó làm theo lời khuyên không nói nhiều?", "That's hard. I have to give a presentation tomorrow!", ["Vì anh ấy phải gọi điện cho sếp", "Vì anh ấy có lớp học tiếng Anh", "Vì ngày mai anh ấy phải thuyết trình"], 2, "I have to give a presentation tomorrow: mai anh ấy phải thuyết trình."),
+    listenQ("a2-5-d3", "Vì sao người khách thấy khó làm theo lời khuyên không nói nhiều?", "That's hard. I have to give a presentation tomorrow!", ["Vì anh ấy phải gọi điện cho sếp", "Vì anh ấy có lớp học tiếng Anh", "Vì mai anh ấy phải thuyết trình"], 2, "I have to give a presentation tomorrow: mai anh ấy phải thuyết trình."),
   ],
   reading: reading({
     title: "Thông báo: Mùa cảm cúm ở văn phòng",
@@ -728,11 +728,11 @@ The HR team`,
       ["HR team", "phòng nhân sự"],
     ],
     questions: [
-      mc("a2-5-r1", "Thông báo này viết cho ai và để làm gì?", ["Cho nhân viên, đưa lời khuyên trong mùa cảm cúm", "Cho bác sĩ, mời đến làm việc", "Cho khách hàng, báo văn phòng đóng cửa", "Cho quản lý, xin nghỉ phép"], 0, "To all staff... Here is some advice from the company doctor."),
+      mc("a2-5-r1", "Thông báo này viết cho ai và để làm gì?", ["Cho nhân viên: khuyên giữ sức khỏe", "Cho bác sĩ: mời đến làm việc ở công ty", "Cho khách hàng: báo văn phòng đóng cửa", "Cho quản lý: xin nghỉ phép vì bị cúm"], 0, "To all staff... Here is some advice from the company doctor."),
       mc("a2-5-r2", "Nếu bị sốt, nhân viên phải làm gì?", ["Đến văn phòng và đeo khẩu trang", "Ở nhà nghỉ và gọi cho quản lý trước chín giờ", "Mang giấy của bác sĩ đến công ty ngay hôm đó"], 1, "You mustn't come to the office. Stay at home and rest... you have to call your manager before nine o'clock."),
       mc("a2-5-r3", "Nghỉ ốm một hoặc hai ngày thì có cần giấy của bác sĩ không?", ["Có, luôn luôn cần", "Chỉ cần nếu bị sốt", "Không cần"], 2, "You don't have to bring a doctor's note for one or two days: không bắt buộc."),
       fill("a2-5-r4", "Nếu chỉ bị ho hoặc đau họng, bạn nên đeo khẩu trang: you ___ wear a mask.", ["should"], "Lời khuyên dùng should: you should wear a mask."),
-      mc("a2-5-r5", "Muốn gặp bác sĩ Lan thì làm thế nào?", ["Đến phòng 204 vào sáng thứ Ba hoặc thứ Năm, không cần hẹn trước", "Gọi điện đặt lịch trước một ngày", "Gửi email cho phòng nhân sự"], 0, "Dr Lan is in Room 204 every Tuesday and Thursday morning. You don't have to make an appointment."),
+      mc("a2-5-r5", "Muốn gặp bác sĩ Lan thì làm thế nào?", ["Đến phòng 204 đúng buổi, khỏi hẹn", "Gọi điện đặt lịch trước một ngày", "Gửi email cho phòng nhân sự trước"], 0, "Dr Lan is in Room 204 every Tuesday and Thursday morning. You don't have to make an appointment."),
     ],
   }),
   dialogue: dialogue(
@@ -834,7 +834,7 @@ const banDaTung = lesson({
     fill("a2-6-4", "A: Have you ever been to Japan? B: Yes, I ___.", ["have"], "Trả lời ngắn lặp lại trợ động từ have."),
     reorder("a2-6-5", "Have you ever been abroad?", "Câu hỏi trải nghiệm: Have + chủ ngữ + ever + V3. Abroad đứng cuối, không có to."),
     reorder("a2-6-6", "I have never tried Indian food.", "Never đứng giữa have và quá khứ phân từ."),
-    listen("a2-6-7", "I've never seen snow.", ["Tôi chưa bao giờ thấy tuyết.", "Tôi đã từng thấy tuyết.", "Tôi muốn được thấy tuyết."], 0),
+    listen("a2-6-7", "I've never seen snow.", ["Tôi chưa bao giờ thấy tuyết.", "Tôi đã từng thấy tuyết.", "Tôi muốn được thấy tuyết."], 0, "I've never + V3: chưa bao giờ làm việc gì."),
     listen("a2-6-8", "Has he ever worked abroad?", ["Anh ấy có muốn làm việc ở nước ngoài không?", "Anh ấy đã từng làm việc ở nước ngoài chưa?", "Anh ấy đang làm việc ở nước ngoài à?"], 1, "Has he ever...? hỏi về trải nghiệm: đã từng... chưa."),
     correct("a2-6-9", "I have seen that film last week.", ["I saw that film last week.", "I have seen that film."], "Có thời gian cụ thể last week thì dùng quá khứ đơn: I saw that film last week. Nếu muốn giữ have seen thì phải bỏ last week."),
     correct("a2-6-10", "Have you ever eat bun bo Hue?", "Have you ever eaten bun bo Hue?", "Sau have dùng quá khứ phân từ: eat → ate → eaten."),
@@ -856,7 +856,7 @@ const banDaTung = lesson({
   dialogueQuestions: [
     mc("a2-6-d1", "Trước chuyến này, Emma đã từng đến những nước nào?", ["Nhật Bản và Hàn Quốc", "Thái Lan và Campuchia", "Singapore và Thái Lan", "Chưa từng đến nước châu Á nào"], 1, "I've been to Thailand and Cambodia: Thái Lan và Campuchia."),
     listenQ("a2-6-d2", "Hướng dẫn viên đi Singapore khi nào?", "Yes, I have. I went to Singapore two years ago.", ["Hai năm trước", "Năm ngoái", "Hai tháng trước"], 0, "Two years ago: hai năm trước. Câu có thời gian cụ thể nên dùng quá khứ đơn went."),
-    mc("a2-6-d3", "Ai thích sầu riêng hơn, vì sao?", ["Emma, vì cô ấy đã ăn ở Bangkok", "Hướng dẫn viên, vì anh ấy đã ăn nhiều lần và rất mê, còn Emma không thích mùi của nó", "Cả hai đều không thích", "Emma, vì ở Anh có nhiều sầu riêng"], 1, "Emma nói I didn't like the smell, còn hướng dẫn viên nói I've eaten it many times, and I love it. Phải so sánh lời của hai người."),
+    mc("a2-6-d3", "Ai thích sầu riêng hơn, vì sao?", ["Emma, vì cô ấy đã ăn ở Bangkok", "Hướng dẫn viên, vì Emma chê mùi", "Cả hai thích như nhau, vì nó thơm", "Emma, vì ở Anh có nhiều sầu riêng"], 1, "Emma nói I didn't like the smell, còn hướng dẫn viên nói I've eaten it many times, and I love it. Phải so sánh lời của hai người."),
   ],
   reading: reading({
     title: "Hồ sơ trên ứng dụng tìm bạn luyện tiếng Anh",
@@ -881,7 +881,7 @@ Have you ever been to Ninh Binh? Write to me, and I'll tell you about the best p
     ],
     questions: [
       mc("a2-6-r1", "Tuấn viết bài này để làm gì?", ["Tìm một người bạn để luyện tiếng Anh", "Quảng cáo tour du lịch Ninh Bình", "Kể về chuyến đi Nhật Bản", "Xin việc làm hướng dẫn viên"], 0, "I'm looking for a friend to practise English with."),
-      mc("a2-6-r2", "Điều nào đúng về Tuấn?", ["Anh ấy đã từng đi Nhật Bản", "Anh ấy chưa bao giờ ra nước ngoài", "Anh ấy đã từng thấy tuyết"], 1, "I've never travelled abroad. Năm ngoái anh suýt đi Nhật nhưng không đi được, và anh chưa bao giờ thấy tuyết."),
+      mc("a2-6-r2", "Điều nào đúng về Tuấn?", ["Anh ấy đã từng đi Nhật Bản", "Anh ấy chưa bao giờ đi nước ngoài", "Anh ấy đã nhìn thấy tuyết một lần"], 1, "I've never travelled abroad. Năm ngoái anh suýt đi Nhật nhưng không đi được, và anh chưa bao giờ thấy tuyết."),
       mc("a2-6-r3", "Vì sao năm ngoái Tuấn không đi Nhật được?", ["Vì anh ấy bận dẫn khách", "Vì vé máy bay quá đắt", "Vì thị thực không đến kịp"], 2, "My visa didn't arrive in time: thị thực không đến kịp."),
       fill("a2-6-r4", "Những vị khách từ Mumbai dạy Tuấn nấu cà ri cách đây bao lâu? They taught him ___ years ago. (viết bằng chữ)", ["two"], "Some guests from Mumbai taught me to cook it two years ago."),
       mc("a2-6-r5", "Món nào Tuấn chưa từng ăn nhưng muốn ăn thử?", ["Cà ri Ấn Độ", "Pho mát Pháp", "Sushi Nhật Bản"], 1, "I've never eaten French cheese, but I'd like to try it."),
@@ -962,16 +962,16 @@ export const tiengAnhA2: Course = {
   finalTest: finalBank(
     [
       // Chương 1: chuyện đã qua
-      mc("a2-f01", "A: ___ did you stay in Nha Trang? B: For five days.", ["When", "How long", "Where", "Who"], 1, "Câu trả lời For five days là một khoảng thời gian, nên câu hỏi là How long."),
+      mc("a2-f01", "A: ___ did you stay in Nha Trang? B: For five days.", ["When", "How long", "How far", "How often"], 1, "Câu trả lời For five days là một khoảng thời gian, nên câu hỏi là How long."),
       fill("a2-f02", "When I was a child, I ___ to walk to school every morning. (use)", ["used"], "Thói quen ngày xưa, câu khẳng định: used to + động từ nguyên mẫu."),
       reorder("a2-f03", "What did your sister buy at the market?", "Từ để hỏi + did + chủ ngữ + động từ nguyên mẫu: What did your sister buy...?"),
       listenQ("a2-f04", "Ông của người nói nghỉ hưu khi nào?", "My grandfather was born in nineteen fifty. He became a teacher after he finished university, and he stopped work when he was sixty.", ["Khi ông học xong đại học", "Năm một nghìn chín trăm năm mươi", "Khi ông sáu mươi tuổi", "Khi ông bắt đầu làm giáo viên"], 2, "He stopped work when he was sixty: ông thôi đi làm, tức là nghỉ hưu, khi sáu mươi tuổi. Năm 1950 là năm ông sinh ra."),
       correct("a2-f05", "My brother was play computer games when I got home.", ["My brother was playing computer games when I got home.", "When I got home, my brother was playing computer games."], "Việc đang diễn ra thì bị việc khác chen ngang: quá khứ tiếp diễn was + V-ing (was playing). Không ghép was với động từ nguyên mẫu."),
       // Chương 2: dự định và tương lai
       mc("a2-f06", "I'm not sure yet, but I ___ go to the party. It depends on my work.", ["will", "won't", "might", "am going to"], 2, "Người nói chưa chắc chắn (I'm not sure yet) nên dùng might. Will, won't và am going to đều nghe như đã chắc."),
-      fill("a2-f07", "Your bag looks heavy. ___ I carry it for you?", ["shall", "can", "could", "may"], "Đề nghị làm giúp người khác: Shall I...? (Can I...?, Could I...? hoặc May I...? cũng đúng)."),
+      fill("a2-f07", "Your bag looks heavy. ___ I carry it for you?", ["shall", "can", "could", "may", "should"], "Đề nghị làm giúp người khác: Shall I...? (Can I...?, Could I...? hoặc May I...? cũng đúng)."),
       reorder("a2-f08", "Are you going to take the train to Hue?", "Câu hỏi với going to: Are + chủ ngữ + going to + động từ nguyên mẫu?"),
-      listenQ("a2-f09", "Vì sao Mai hỏi người gọi có muốn để lại lời nhắn không?", "Hello, this is Mai from Sen Travel. I'm afraid Mr Vu isn't available right now. Would you like to leave a message?", ["Vì ông Vũ đang không nghe máy được", "Vì đường dây bị hỏng", "Vì người gọi nói quá nhanh"], 0, "Mr Vu isn't available right now: lúc này ông Vũ không nghe máy được, nên Mai đề nghị ghi lại lời nhắn."),
+      listenQ("a2-f09", "Vì sao người gọi chưa nói chuyện được với ông Vũ?", "Hello, this is Mai from Sen Travel. I'm afraid Mr Vu isn't available right now. Would you like to leave a message?", ["Vì lúc này ông Vũ không nghe máy được", "Vì ông Vũ không còn làm ở Sen Travel", "Vì người gọi bấm nhầm số của Sen Travel"], 0, "Mr Vu isn't available right now: lúc này ông Vũ không nghe máy được, nên Mai đề nghị ghi lại lời nhắn."),
       correct("a2-f10", "If you will study hard, you'll pass the exam.", ["If you study hard, you'll pass the exam.", "You'll pass the exam if you study hard."], "Điều kiện loại 1: vế if dùng hiện tại đơn dù nói về tương lai (If you study hard), will chỉ đứng ở vế kết quả."),
       // Chương 3: mua sắm và đồ vật
       mc("a2-f11", "Hurry up! We don't have ___ time. The film starts in five minutes.", ["much", "many", "a few"], 0, "Time không đếm được, câu phủ định nên dùng much. Many và a few đi với danh từ đếm được."),
@@ -983,7 +983,7 @@ export const tiengAnhA2: Course = {
       mc("a2-f16", "A: Is the new bookshop far from here? B: No, it only takes five minutes ___.", ["by foot", "on foot", "in foot"], 1, "Đi bộ là on foot. By chỉ dùng với phương tiện: by bus, by taxi."),
       fill("a2-f17", "Have you finished your report ___? I need it before lunch. (hỏi đã làm xong hay chưa)", ["yet"], "Câu hỏi “đã... chưa?” ở hiện tại hoàn thành dùng yet ở cuối câu."),
       reorder("a2-f18", "Have you ever been to Phu Quoc?", "Câu hỏi trải nghiệm: Have + chủ ngữ + ever + V3?"),
-      listenQ("a2-f19", "Ngày mai người nghe phải làm gì?", "You don't have to come to the office tomorrow. But you mustn't forget the online meeting at nine.", ["Phải đến văn phòng lúc chín giờ", "Không cần đến văn phòng, nhưng phải tham gia cuộc họp trực tuyến lúc chín giờ", "Không cần làm gì cả", "Phải gọi điện cho sếp lúc chín giờ"], 1, "Don't have to come là không cần đến văn phòng; mustn't forget the online meeting là không được quên cuộc họp trực tuyến."),
+      listenQ("a2-f19", "Ngày mai người nghe phải làm gì?", "You don't have to come to the office tomorrow. But you mustn't forget the online meeting at nine.", ["Đến văn phòng họp lúc chín giờ", "Họp trực tuyến lúc chín giờ", "Nghỉ cả ngày, không phải làm gì", "Gọi điện cho sếp lúc chín giờ"], 1, "Don't have to come là không cần đến văn phòng; mustn't forget the online meeting là không được quên cuộc họp trực tuyến."),
       correct("a2-f20", "I have already see this film.", ["I have already seen this film."], "Hiện tại hoàn thành: have + quá khứ phân từ. See → saw → seen: I have already seen this film."),
     ],
     FINAL_EXTRA_TIENG_ANH_A2,

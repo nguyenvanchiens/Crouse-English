@@ -134,7 +134,7 @@ Nam`,
     ],
     questions: [
       mc("a1-n20-r1", "Linh nhắn tin cho Nam để làm gì?", ["Để nhờ Nam mua quà sinh nhật cho Mai", "Để rủ Nam đi ăn trưa nhân sinh nhật Mai", "Để mời Nam đến ăn tối ở nhà Mai"], 1, "Linh viết It's Mai's birthday on Sunday. Let's have lunch together! Chủ nhật là sinh nhật Mai, Linh rủ Nam cùng đi ăn trưa."),
-      mc("a1-n20-r2", "Linh muốn mọi người ăn ở đâu?", ["Ở nhà hàng mới cạnh rạp chiếu phim", "Ở nhà của Hoa và Minh", "Ở căn hộ mới của Mai"], 0, "We can eat at the new restaurant next to the cinema: nhà hàng mới, ngay cạnh rạp chiếu phim."),
+      mc("a1-n20-r2", "Linh muốn mọi người ăn ở đâu?", ["Ở nhà hàng mới", "Ở nhà Hoa và Minh", "Ở căn hộ của Mai"], 0, "We can eat at the new restaurant next to the cinema: nhà hàng mới, ngay cạnh rạp chiếu phim."),
       mc("a1-n20-r3", "Vì sao Nam không đến được lúc mười hai giờ?", ["Vì Nam phải đi mua quà cho Mai", "Vì Nam đi xem phim với bạn", "Vì Nam làm việc đến một giờ"], 2, "I work on Sunday morning, and I finish at one o'clock: sáng Chủ nhật Nam đi làm, đến một giờ mới xong."),
       mc("a1-n20-r4", "Nam đề nghị gặp nhau lúc mấy giờ?", ["1:00", "2:00", "12:00"], 1, "What about two o'clock? là “hai giờ thì sao?”. Mười hai giờ là giờ Linh hẹn, một giờ là lúc Nam làm việc xong."),
       mc("a1-n20-r5", "Nam: Can we go at ___ time?", ["other", "others", "another"], 2, "Một giờ khác là số ít nên dùng another. Other cần một từ đứng trước mới đi được với danh từ số ít, còn others không đứng trước danh từ."),

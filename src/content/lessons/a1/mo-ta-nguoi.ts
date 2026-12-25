@@ -64,7 +64,7 @@ export default lesson({
     reorder("a1-n12-6", "What does your new teacher look like?", "What does + chủ ngữ + look like? Tính từ new đứng trước teacher."),
     listen("a1-n12-7", "He's tall and he's got short curly hair.", ["Anh ấy cao và có mái tóc xoăn ngắn.", "Anh ấy thấp và có mái tóc xoăn ngắn.", "Anh ấy cao và có mái tóc thẳng dài."], 0, "Tall là cao; short curly hair là tóc xoăn ngắn."),
     listen("a1-n12-8", "Has she got brown eyes?", ["Cô ấy có mắt xanh không?", "Cô ấy có mắt nâu không?", "Cô ấy có đeo kính không?"], 1, "Has she got…? là câu hỏi về cái cô ấy có; brown eyes là mắt nâu."),
-    correct("a1-n12-9", "My grandmother has got a long white hair.", ["My grandmother has got long white hair.", "My grandmother's got long white hair."], "Hair (mái tóc) là danh từ không đếm được nên không dùng a. A hair chỉ là một sợi tóc."),
+    correct("a1-n12-9", "My grandmother has got a long white hair.", ["My grandmother has got long white hair.", "My grandmother's got long white hair.", "My grandmother has long white hair."], "Hair (mái tóc) là danh từ không đếm được nên không dùng a. A hair chỉ là một sợi tóc."),
     correct("a1-n12-10", "What does your sister look?", ["What does your sister look like?"], "Hỏi ngoại hình phải có like ở cuối: What does + chủ ngữ + look like?"),
     fill("a1-n12-11", "My brother ___ tall and slim.", ["is", "'s", "looks"], "Chiều cao và dáng người là tính từ, nên dùng to be: is tall. Has chỉ đi với danh từ (has short hair)."),
     fill("a1-n12-12", "___ your father got a beard? No, he hasn't.", ["Has", "has"], "Câu trả lời No, he hasn't cho biết câu hỏi dùng has got: Has + chủ ngữ + got…?"),

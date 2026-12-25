@@ -63,10 +63,10 @@ export default lesson({
     listen("b1-n14-7", "All the rooms have been cleaned.", ["Các phòng sẽ được dọn vào ngày mai.", "Chưa phòng nào được dọn.", "Tất cả các phòng đã được dọn xong.", "Bạn phải tự dọn phòng của mình."], 2, "Have been cleaned: đã được dọn, và bây giờ đã sạch."),
     listen("b1-n14-8", "Mobile phones must be switched off during the exam.", ["Điện thoại di động phải được tắt trong giờ thi.", "Bạn có thể dùng điện thoại trong giờ thi.", "Điện thoại sẽ được trả lại sau giờ thi."], 0, "Must be + V3: bắt buộc phải được làm."),
     correct("b1-n14-9", "The new bridge will be build next year.", "The new bridge will be built next year.", "Sau be luôn là V3. V3 của build là built."),
-    correct("b1-n14-10", "My bike has stolen from the car park.", "My bike has been stolen from the car park.", "Chiếc xe không tự lấy trộm được, nên cần bị động: has been + V3. Thiếu been là thiếu mảnh be."),
+    correct("b1-n14-10", "My bike has stolen from the car park.", ["My bike has been stolen from the car park.", "My bike was stolen from the car park."], "Chiếc xe không tự lấy trộm được, nên cần bị động: has been + V3. Thiếu been là thiếu mảnh be."),
     fill("b1-n14-11", "The new lifts haven't ___ yet, so please use the stairs. (inspect)", ["been inspected"], "Hiện tại hoàn thành bị động ở thể phủ định: haven't been + V3. Thang máy không tự kiểm tra được, nên cần cả been lẫn inspected."),
     fill("b1-n14-12", "We ___ our kitchen painted last month. (thuê thợ làm)", ["had", "got"], "Thuê người khác làm: have / get + đồ vật + V3. Việc đã xảy ra tháng trước nên dùng quá khứ had hoặc got."),
-    correct("b1-n14-13", "The car park must is cleaned every week.", "The car park must be cleaned every week.", "Sau must, be giữ nguyên là be, không chia thành is: must be + V3."),
+    correct("b1-n14-13", "The car park must is cleaned every week.", ["The car park must be cleaned every week.", "The car park is cleaned every week."], "Sau must, be giữ nguyên là be, không chia thành is: must be + V3."),
     reorder("b1-n14-14", "Has the broken lift been repaired?", "Câu hỏi ở hiện tại hoàn thành bị động: Has + chủ ngữ + been + V3. Tính từ broken đứng trước danh từ lift."),
   ],
   speaking: [

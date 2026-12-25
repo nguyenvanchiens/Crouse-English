@@ -67,7 +67,7 @@ export default lesson({
     reorder("a2-n02-5", "Who did you go with?", "Who + did + chủ ngữ + go, và giới từ with nằm ở cuối câu."),
     reorder("a2-n02-6", "How did you get to the island?", "How hỏi về cách đi lại. Get to + nơi chốn nghĩa là đến được nơi đó."),
     listen("a2-n02-7", "We left early and took a lot of photos.", ["Chúng tôi đến muộn và chụp nhiều ảnh.", "Chúng tôi rời đi sớm và mua nhiều quà.", "Chúng tôi rời đi sớm và chụp rất nhiều ảnh."], 2, "Left là quá khứ của leave (rời đi), took là quá khứ của take (chụp ảnh: take photos)."),
-    listen("a2-n02-8", "How was your holiday?", ["Kỳ nghỉ của bạn thế nào?", "Bạn đi nghỉ ở đâu?", "Bạn đi nghỉ bao lâu?"], 0, "How was...? hỏi cảm nhận: thế nào. Câu này dùng was vì là động từ to be."),
+    listen("a2-n02-8", "How was your holiday?", ["Kỳ nghỉ của bạn thế nào?", "Kỳ nghỉ của bạn ở đâu?", "Kỳ nghỉ của bạn bao lâu?"], 0, "How was...? hỏi cảm nhận: thế nào. Câu này dùng was vì là động từ to be."),
     correct("a2-n02-9", "Where you stayed in Da Lat?", ["Where did you stay in Da Lat?"], "Câu hỏi quá khứ với động từ thường cần did đứng trước chủ ngữ, và động từ chính về nguyên mẫu: Where did you stay?"),
     correct("a2-n02-10", "What did you bought for your mother?", ["What did you buy for your mother?"], "Có did thì động từ nghỉ: buy, không phải bought. Quá khứ chỉ đánh dấu một lần."),
     fill("a2-n02-11", "A: Who did you go ___? B: With my sister and her husband.", ["with"], "Hỏi đi cùng ai: Who did you go with? Giới từ with đứng ở cuối câu hỏi."),
@@ -104,8 +104,8 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a2-n02-d1", "Gia đình Hương đến Phú Quốc bằng cách nào?", "We flew from Hanoi. The flight took two hours.", ["Đi tàu hỏa", "Đi máy bay", "Đi xe khách", "Đi ô tô riêng"], 1, "We flew: chúng tôi bay, tức là đi máy bay. Chuyến bay mất hai tiếng."),
-    mc("a2-n02-d2", "Vì sao David nói “Oh, thank you!”?", ["Vì Hương mời anh ấy đi Phú Quốc", "Vì Hương mang quà lưu niệm về cho cả nhóm, trong đó có anh ấy", "Vì Hương hỏi thăm kỳ nghỉ của anh ấy", "Vì Hương đặt khách sạn giúp anh ấy"], 1, "Ngay trước đó Hương nói I brought some souvenirs for the team. David làm cùng nhóm nên anh ấy cảm ơn: món quà có cả phần của anh."),
-    mc("a2-n02-d3", "Kỳ nghỉ Tết, David đã làm gì?", ["Đi Phú Quốc cùng Hương", "Về Mỹ thăm gia đình", "Ở lại Hà Nội và ngủ thật nhiều"], 2, "David nói: I didn't go anywhere. I stayed in Hanoi and slept a lot!"),
+    mc("a2-n02-d2", "Vì sao David nói “Oh, thank you!”?", ["Vì Hương mời anh ấy đi Phú Quốc", "Vì Hương mang quà về cho cả nhóm", "Vì Hương hỏi thăm kỳ nghỉ của anh ấy", "Vì Hương đặt khách sạn giúp anh ấy"], 1, "Ngay trước đó Hương nói I brought some souvenirs for the team. David làm cùng nhóm nên anh ấy cảm ơn: món quà có cả phần của anh."),
+    mc("a2-n02-d3", "Kỳ nghỉ Tết, David đã làm gì?", ["Đi Phú Quốc cùng Hương", "Về Mỹ thăm gia đình", "Ở lại Hà Nội và ngủ"], 2, "David nói: I didn't go anywhere. I stayed in Hanoi and slept a lot!"),
   ],
   reading: reading({
     title: "Blog du lịch: bốn ngày ở Hà Giang",
@@ -125,8 +125,8 @@ What did I like best? The people. They were very friendly and always smiled at u
       ["owner", "chủ nhà"],
     ],
     questions: [
-      mc("a2-n02-r1", "Bài blog chủ yếu kể về điều gì?", ["Cách thuê xe máy ở Hà Nội", "Chuyến đi Hà Giang bốn ngày của tác giả", "Một phiên chợ ở Đồng Văn", "Các món ăn của người vùng núi"], 1, "Câu đầu tiên đã nói ý chính: Last October, my friend Tuan and I went to Ha Giang for four days."),
-      mc("a2-n02-r2", "Tác giả và bạn đi từ Hà Nội đến Hà Giang bằng gì?", ["Xe máy", "Máy bay", "Xe khách đi đêm", "Tàu hỏa"], 2, "We took a night bus from Hanoi: họ đi xe khách đêm. Xe máy là thuê ở Hà Giang."),
+      mc("a2-n02-r1", "Bài blog chủ yếu kể về điều gì?", ["Cách thuê xe máy đi từ Hà Nội", "Bốn ngày đi chơi ở Hà Giang", "Một phiên chợ lớn ở Đồng Văn", "Các món ăn của người vùng núi"], 1, "Câu đầu tiên đã nói ý chính: Last October, my friend Tuan and I went to Ha Giang for four days."),
+      mc("a2-n02-r2", "Tác giả và bạn đi từ Hà Nội đến Hà Giang bằng gì?", ["Xe máy", "Máy bay", "Xe khách", "Tàu hỏa"], 2, "We took a night bus from Hanoi: họ đi xe khách đêm. Xe máy là thuê ở Hà Giang."),
       mc("a2-n02-r3", "Vì sao ngày thứ ba họ không đi xa?", ["Vì xe máy bị hỏng", "Vì trời mưa cả buổi sáng", "Vì họ quá mệt", "Vì họ ở homestay cả ngày"], 1, "It rained all morning, so we didn't ride far."),
       fill("a2-n02-r4", "Hoàn thành câu theo bài đọc: On the third day, they ___ a Sunday market. (visit)", ["visited"], "Kể chuyện đã qua nên dùng quá khứ: visit → visited."),
       mc("a2-n02-r5", "Tác giả thích điều gì nhất trong chuyến đi?", ["Những con đèo", "Bữa tối ở homestay", "Người dân thân thiện", "Chợ phiên"], 2, "What did I like best? The people. They were very friendly."),

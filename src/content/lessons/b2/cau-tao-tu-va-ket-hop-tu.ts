@@ -78,7 +78,7 @@ export default lesson({
     correct("b2-n20-11", "The manager was very unpatient with the new staff.", ["The manager was very impatient with the new staff."], "Trước p dùng im-: impatient."),
     correct("b2-n20-12", "The success of the project depends on the reliable of the team.", ["The success of the project depends on the reliability of the team."], "Sau the… of cần danh từ: reliability."),
     listen("b2-n20-13", "I'm afraid there's been a misunderstanding about the price.", ["Tôi e là đã có sự hiểu lầm về giá.", "Tôi e là giá đã bị tăng lên.", "Tôi không hiểu tại sao giá lại như vậy.", "Tôi sợ là chúng ta đã thương lượng sai giá."], 0, "Misunderstanding: mis (sai) + understand (hiểu) + -ing (danh từ) = sự hiểu lầm."),
-    listen("b2-n20-14", "She took responsibility for the mistake and apologised to the client.", ["Cô ấy đổ lỗi cho khách hàng.", "Cô ấy được giao trách nhiệm sửa lỗi cho khách.", "Cô ấy nhận trách nhiệm về lỗi đó và xin lỗi khách hàng.", "Khách hàng xin lỗi cô ấy vì lỗi đó."], 2, "Take responsibility for: nhận trách nhiệm về điều gì."),
+    listen("b2-n20-14", "She took responsibility for the mistake and apologised to the client.", ["Cô ấy đổ lỗi cho khách hàng và không xin lỗi.", "Cô ấy được giao trách nhiệm sửa lỗi cho khách.", "Cô ấy nhận lỗi về mình và xin lỗi khách hàng.", "Khách hàng xin lỗi cô ấy vì lỗi đó."], 2, "Take responsibility for: nhận trách nhiệm về điều gì."),
   ],
   speaking: [
     say("We need to make a decision before the end of the week.", "Chúng ta cần đưa ra quyết định trước cuối tuần."),
@@ -110,7 +110,7 @@ export default lesson({
   dialogueQuestions: [
     mc("b2-n20-d1", "Why is “the reliable of our service” wrong?", ["Reliable is spelt incorrectly.", "A noun is needed after “the”.", "The sentence needs a negative prefix.", "Reliable should be an adverb."], 1, "Mark nói: After “the”, you need a noun: “the reliability”."),
     listenQ("b2-n20-d2", "Which verb does Mark say goes with “deadline”?", "Perfect. And instead of “finish the deadline”, say “meet the deadline”.", ["Finish", "Make", "Do", "Meet"], 3, "Meet the deadline: kịp hạn chót. Finish the deadline là lỗi dịch từ tiếng Việt."),
-    mc("b2-n20-d3", "What can we infer about Mark as a team leader?", ["He is impatient with new staff.", "He rewrites his colleagues' work himself.", "He gives clear, specific feedback and explains the rules.", "He thinks Ha's proposal should not be sent."], 2, "Câu suy luận: Mark khen trước (It's good), rồi chỉ từng lỗi và giải thích vì sao (After “the”, you need a noun; Before p, we usually use im-). Anh không viết lại hộ và vẫn để Hà tự gửi."),
+    mc("b2-n20-d3", "What can we infer about Mark as a team leader?", ["He is impatient with people who make mistakes.", "He likes to rewrite his colleagues' work himself.", "He explains why something needs to be changed.", "He thinks that Ha's proposal should not be sent."], 2, "Câu suy luận: Mark khen trước (It's good), rồi chỉ từng lỗi và giải thích vì sao (After “the”, you need a noun; Before p, we usually use im-). Anh không viết lại hộ và vẫn để Hà tự gửi."),
   ],
   reading: reading({
     title: "What employers really look for",
@@ -135,10 +135,10 @@ None of this means that qualifications are unimportant. A good degree still open
       ["job description", "bản mô tả công việc"],
     ],
     questions: [
-      mc("b2-n20-r1", "What is the main idea of the article?", ["Technical skills are the most important thing for employers.", "Recruiters increasingly value personal qualities such as reliability and communication, not only qualifications.", "Graduates in Vietnam send too many job applications.", "Top students always get the best jobs."], 1, "Bài cho thấy kiến thức kỹ thuật xếp thấp hơn dự kiến; nhà tuyển dụng coi trọng độ tin cậy, giao tiếp, tinh thần trách nhiệm và sự linh hoạt."),
+      mc("b2-n20-r1", "What is the main idea of the article?", ["Recruiters still look at technical skills before anything else.", "Recruiters care about personal qualities, not only degrees.", "Recruiters receive too many applications from new graduates.", "Recruiters almost always give the best jobs to top students."], 1, "Bài cho thấy kiến thức kỹ thuật xếp thấp hơn dự kiến; nhà tuyển dụng coi trọng độ tin cậy, giao tiếp, tinh thần trách nhiệm và sự linh hoạt."),
       mc("b2-n20-r2", "What did the head of recruitment at the logistics company say he could not easily teach?", ["Software skills", "English", "Reliability", "Flexibility"], 2, "What we can't easily teach is reliability."),
       fill("b2-n20-r3", "Recruiters said that good ___ also means listening. (COMMUNICATE)", ["communication"], "Sau good cần danh từ: communicate → communication, đúng như trong bài."),
-      mc("b2-n20-r4", "What can we infer about the bank manager's attitude to mistakes?", ["He never forgives staff who make mistakes.", "He prefers staff who hide small mistakes.", "He thinks mistakes only happen to inexperienced staff.", "He accepts mistakes if people are honest about them and suggest a solution."], 3, "Câu suy luận: ông nói nhân viên thiếu kinh nghiệm không phải vấn đề, vấn đề là thiếu trách nhiệm; nếu mắc lỗi thì hãy nhận, giải thích và đề xuất cách sửa."),
+      mc("b2-n20-r4", "What can we infer about the bank manager's attitude to mistakes?", ["He never forgives staff who make a mistake.", "He would rather not be told about small mistakes.", "He thinks only inexperienced staff make mistakes.", "He accepts mistakes if people admit and fix them."], 3, "Câu suy luận: ông nói nhân viên thiếu kinh nghiệm không phải vấn đề, vấn đề là thiếu trách nhiệm; nếu mắc lỗi thì hãy nhận, giải thích và đề xuất cách sửa."),
       mc("b2-n20-r5", "Which phrase from the text means “to tell people about a worry”?", ["Raise concerns", "Meet deadlines", "Take responsibility", "Make mistakes"], 0, "Raise a concern: nêu ra một mối lo ngại."),
     ],
   }),

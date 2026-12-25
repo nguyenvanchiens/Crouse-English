@@ -120,11 +120,11 @@ Message three: Good afternoon. This is Blue Sky Dental Clinic. We'd like to remi
       ["appointment", "cuộc hẹn, lịch hẹn"],
     ],
     questions: [
-      mc("a2-n08-r1", "Đây là gì?", ["Ba tin nhắn thoại người khác để lại cho Minh", "Ba email quảng cáo", "Một cuộc họp qua điện thoại", "Ba tin nhắn Minh gửi cho bạn bè"], 0, "You have three new messages: có ba lời nhắn mới, cả ba đều để lại cho Minh."),
-      mc("a2-n08-r2", "Theo tin nhắn thứ nhất, khách sạn có vấn đề gì?", ["Hết phòng hoàn toàn", "Chỉ còn hai phòng, không phải ba", "Giá phòng tăng", "Khách sạn đóng cửa thứ Sáu"], 1, "We only have two rooms for next Friday, not three."),
+      mc("a2-n08-r1", "Đây là gì?", ["Ba tin nhắn thoại gửi cho Minh", "Ba email quảng cáo gửi cho Minh", "Một cuộc họp qua điện thoại", "Ba tin nhắn Minh gửi bạn bè"], 0, "You have three new messages: có ba lời nhắn mới, cả ba đều để lại cho Minh."),
+      mc("a2-n08-r2", "Theo tin nhắn thứ nhất, khách sạn có vấn đề gì?", ["Đã hết sạch phòng", "Chỉ còn hai phòng", "Giá phòng vừa tăng", "Phải đóng cửa thứ Sáu"], 1, "We only have two rooms for next Friday, not three."),
       fill("a2-n08-r3", "Hoàn thành lời nhắn của chị Hoa: Could you call me back before ___ o'clock today?", ["five", "5"], "Chị Hoa nhờ Minh gọi lại trước năm giờ chiều nay."),
-      mc("a2-n08-r4", "Jack nhờ Minh việc gì?", ["Ra sân bay đón anh ấy", "Đặt vé máy bay khác", "Gọi cho phòng khám", "Báo cho Lan là anh ấy không đến họp được"], 3, "I can't come to the meeting at two. Could you tell Lan, please?"),
-      mc("a2-n08-r5", "Phòng khám gọi để làm gì?", ["Nhắc lịch hẹn lúc chín giờ sáng mai", "Hủy cuộc hẹn", "Hỏi Minh có đau răng không", "Đổi sang bác sĩ khác"], 0, "We'd like to remind you about your appointment with Dr Tran tomorrow at nine a.m."),
+      mc("a2-n08-r4", "Jack nhờ Minh việc gì?", ["Ra sân bay đón anh ấy về", "Đặt cho anh ấy vé máy bay khác", "Gọi cho phòng khám giúp anh ấy", "Báo cho Lan là anh ấy vắng họp"], 3, "I can't come to the meeting at two. Could you tell Lan, please?"),
+      mc("a2-n08-r5", "Phòng khám gọi để làm gì?", ["Nhắc Minh về lịch hẹn ngày mai", "Hủy cuộc hẹn của Minh ngày mai", "Hỏi xem Minh có đau răng không", "Đổi lịch của Minh sang bác sĩ khác"], 0, "We'd like to remind you about your appointment with Dr Tran tomorrow at nine a.m."),
     ],
   }),
   task: task({

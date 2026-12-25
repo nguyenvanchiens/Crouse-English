@@ -60,7 +60,7 @@ export default lesson({
     mc("a1-n17-1", "Kate is my aunt. ___ husband is a doctor.", ["His", "She", "Her"], 2, "Kate là nữ nên “chồng của cô ấy” là her husband. Người Việt hay chọn his vì nghĩ đến người chồng, nhưng tính từ sở hữu đổi theo người sở hữu (Kate), không theo danh từ đứng sau."),
     mc("a1-n17-2", "Chọn câu đúng:", ["This is the phone of Lan.", "This is Lan's phone.", "This is Lan phone.", "This is phone Lan's."], 1, "Với người có tên, dùng 's: Lan's phone. The phone of Lan là dịch từng chữ “điện thoại của Lan”; thiếu 's hoặc đặt sai chỗ đều sai."),
     fill("a1-n17-3", "She is my sister. ___ name is Hoa.", ["Her", "her"], "Chủ ngữ là she (nữ) nên dùng her."),
-    fill("a1-n17-4", "My brother ___ two daughters. (have)", ["has"], "My brother là he nên dùng has, không dùng have."),
+    fill("a1-n17-4", "My brother ___ two daughters. (have)", ["has", "has got"], "My brother là he nên dùng has, không dùng have."),
     reorder("a1-n17-5", "My parents have three children.", "Tính từ sở hữu my đứng trước danh từ; my parents là they nên dùng have; child có số nhiều bất quy tắc là children."),
     reorder("a1-n17-6", "What is your mother's name?", "Hỏi tên người thân: What + is + your mother's + name? Sở hữu 's đứng ngay sau người sở hữu (mother), rồi mới đến vật (name)."),
     listen("a1-n17-7", "That is Nam's phone.", ["Đây là điện thoại của Nam.", "Đó là điện thoại của Nam.", "Đó là Nam và điện thoại của anh ấy."], 1, "That là cái ở xa (đó, kia); Nam's phone là điện thoại của Nam: 's sau tên người chỉ sở hữu."),
@@ -83,8 +83,8 @@ export default lesson({
     "This is my family. My father is a driver, and my mother is a nurse. I have a sister. Her name is Lan. She's a student. We have a small house and two cats.",
   ),
   dialogueQuestions: [
-    listenQ("a1-n17-d1", "Mẹ của Mai làm nghề gì?", "Is your mother a teacher? Yes, she is. And my father is a doctor.", ["Bác sĩ", "Giáo viên", "Y tá"], 1, "Anna hỏi Is your mother a teacher? và Mai trả lời Yes, she is. Người làm bác sĩ là bố của Mai."),
-    mc("a1-n17-d2", "Cô gái tên Linh trong ảnh là ai?", ["Em gái của Mai", "Bạn của em trai Mai", "Bạn của Mai"], 1, "Anna hỏi Is that girl your sister?, Mai đáp No, she isn't. She's my brother's friend: Linh là bạn của em trai Mai. Bạn của Mai thì phải là my friend."),
+    listenQ("a1-n17-d1", "Mẹ của Mai làm nghề gì?", "Is your mother a teacher? Yes, she is. And my father is a doctor.", ["Bác sĩ", "Giáo viên", "Sinh viên"], 1, "Anna hỏi Is your mother a teacher? và Mai trả lời Yes, she is. Người làm bác sĩ là bố của Mai."),
+    mc("a1-n17-d2", "Cô gái tên Linh trong ảnh là ai?", ["Em gái út của Mai", "Bạn của em trai Mai", "Bạn học của Mai"], 1, "Anna hỏi Is that girl your sister?, Mai đáp No, she isn't. She's my brother's friend: Linh là bạn của em trai Mai. Bạn của Mai thì phải là my friend."),
     mc("a1-n17-d3", "Cái ô này có lẽ là của ai?", ["Của Anna", "Của Mai", "Của Tom"], 2, "Mai hỏi is this your umbrella?, Anna đáp No, it isn't, vì ô của cô ở trong túi. Rồi Anna đoán: Maybe it's Tom's umbrella (có lẽ đó là ô của Tom)."),
   ],
   reading: reading({
@@ -116,7 +116,7 @@ Mai`,
       mc("a1-n17-r2", "Bố của Mai làm nghề gì?", ["Giáo viên", "Bác sĩ", "Sinh viên"], 1, "This is my father, Binh. He's a doctor."),
       fill("a1-n17-r3", "Hoàn thành câu theo bài đọc: Nam and Duc are Mai's ___.", ["brothers"], "These are my two brothers, Nam and Duc. Hai người nên brother thêm -s."),
       mc("a1-n17-r4", "Bà của Mai có một ngôi nhà nhỏ ở đâu?", ["Hà Nội", "Đà Nẵng", "Nam Định"], 2, "She isn't in Hanoi. She has a small house in Nam Dinh."),
-      mc("a1-n17-r5", "Mai muốn Anna làm gì?", ["Gọi điện cho Mai", "Gửi ảnh gia đình của Anna", "Đến thăm bà của Mai"], 1, "Please send me a photo of them! Them ở đây là gia đình của Anna."),
+      mc("a1-n17-r5", "Mai muốn Anna làm gì?", ["Gọi điện cho Mai tối nay", "Gửi ảnh gia đình Anna", "Đến thăm bà của Mai"], 1, "Please send me a photo of them! Them ở đây là gia đình của Anna."),
     ],
   }),
   dialogue: dialogue(

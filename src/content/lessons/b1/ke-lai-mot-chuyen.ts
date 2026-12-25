@@ -60,7 +60,7 @@ export default lesson({
     reorder("b1-1-5", "Who were you waiting for?", "Câu hỏi ở quá khứ tiếp diễn: Who + were + you + V-ing, giới từ for đứng cuối câu."),
     reorder("b1-1-6", "Someone was knocking on the door.", "Câu kể ở quá khứ tiếp diễn: chủ ngữ + was + V-ing. Someone là số ít nên đi với was."),
     listen("b1-1-7", "What were you doing at eight last night?", ["Tối nay lúc tám giờ bạn định làm gì?", "Tối qua lúc tám giờ bạn đang làm gì?", "Tối qua bạn đi ngủ lúc mấy giờ?"], 1, "Were you doing: hỏi việc đang diễn ra tại một thời điểm trong quá khứ."),
-    listen("b1-1-8", "At first I was nervous, but in the end I enjoyed the trip.", ["Tôi luôn thấy hồi hộp mỗi khi đi du lịch.", "Cuối chuyến đi tôi lại thấy lo lắng.", "Lúc đầu tôi hồi hộp, nhưng cuối cùng tôi rất thích chuyến đi."], 2),
+    listen("b1-1-8", "At first I was nervous, but in the end I enjoyed the trip.", ["Lúc đầu tôi rất thích chuyến đi, nhưng cuối cùng tôi lại hồi hộp.", "Lúc đầu tôi hồi hộp, và đến cuối chuyến đi tôi vẫn còn lo.", "Lúc đầu tôi hồi hộp, nhưng cuối cùng tôi rất thích chuyến đi."], 2, "At first là lúc đầu, in the end là cuối cùng: cảm xúc đổi từ hồi hộp sang thích."),
     correct("b1-1-9", "I was take a shower when the lights went out.", "I was taking a shower when the lights went out.", "Ở thì quá khứ tiếp diễn, was + V-ing (không dùng động từ nguyên mẫu): was taking. Việc đang làm dở (đang tắm) là cảnh nền, việc mất điện chen vào dùng quá khứ đơn."),
     correct("b1-1-10", "Yesterday my sister buy a new laptop.", "Yesterday my sister bought a new laptop.", "Đã có yesterday thì động từ vẫn phải chia ở quá khứ đơn. Buy là động từ bất quy tắc: buy, bought, bought."),
     fill("b1-1-11", "I ___ along the beach when I found an old gold ring in the sand. (walk)", ["was walking"], "Đi dạo là cảnh nền đang diễn ra, việc tìm thấy chiếc nhẫn chen vào: was walking."),
@@ -80,7 +80,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("b1-1-d1", "Why did the car stop?", "Yes. While we were going up the pass, the car stopped. I realised that the engine was too hot.", ["The engine was too hot.", "They had no petrol.", "It was raining too hard.", "A tyre was flat."], 0, "Lan nói: I realised that the engine was too hot."),
-    mc("b1-1-d2", "Who helped Lan and her friends?", ["A mechanic from a garage", "A farmer who was working near the road", "Tom, her colleague", "A police officer"], 1, "Tiệm sửa xe không nghe máy; một bác nông dân đang làm ruộng gần đường đã đến giúp."),
+    mc("b1-1-d2", "Who helped Lan and her friends?", ["A mechanic from a garage nearby", "A farmer from a field nearby", "A friend who lived in Da Lat", "A police officer on the pass"], 1, "Tiệm sửa xe không nghe máy; một bác nông dân đang làm ruộng gần đường đã đến giúp."),
     mc("b1-1-d3", "What can we guess about the farmer?", ["He worked at the garage that Lan called.", "He was going to Da Lat too.", "He knew quite a lot about cars.", "He was a friend of Tom's."], 2, "Không ai nói thẳng điều này, nhưng bác nông dân sửa xong chiếc xe chết máy chỉ trong hai mươi phút, nên ta đoán bác khá rành về xe."),
   ],
   reading: reading({
@@ -105,10 +105,10 @@ Since that night, I always keep a small torch in my uniform pocket. I also think
       ["head nurse", "y tá trưởng"],
     ],
     questions: [
-      mc("b1-1-r1", "What is Thu's story mainly about?", ["A storm that damaged a hospital in Hai Phong", "How the staff and patients got through a power cut at the hospital", "Why Thu decided to become a nurse", "An old patient who was afraid of the dark"], 1, "Cả bài kể lại đêm mất điện ở bệnh viện và cách Thu cùng đồng nghiệp xử lý."),
+      mc("b1-1-r1", "What is Thu's story mainly about?", ["A storm that badly damaged a hospital in Hai Phong", "A night when the lights went out in a hospital", "Why Thu decided to become a nurse in a hospital", "An old patient who was very afraid of the dark"], 1, "Cả bài kể lại đêm mất điện ở bệnh viện và cách Thu cùng đồng nghiệp xử lý."),
       mc("b1-1-r2", "What was Hanh doing when the lights went out?", ["Checking the patients on the third floor", "Opening the curtains in room twelve", "Making tea in the staff room", "Starting the generator"], 2, "Đoạn hai dựng cảnh nền: my colleague Hanh was making tea in the staff room. Đó là việc đang diễn ra lúc mất điện."),
       fill("b1-1-r3", "Thu and Hanh used the ___ on their phones to see in the dark.", ["torches", "torch"], "Đoạn bốn: Hanh and I turned on the torches on our phones."),
-      mc("b1-1-r4", "What can we guess about the old man in room twelve?", ["He had lived through much harder times than a power cut.", "He worked at the hospital as a doctor.", "He could not see the storm from his bed.", "He was a member of Hanh's family."], 0, "Ông nói I lived through the war. A bit of darkness is nothing. Ta suy ra ông đã trải qua những lúc khó khăn hơn nhiều, nên mất điện chẳng làm ông sợ."),
+      mc("b1-1-r4", "What can we guess about the old man in room twelve?", ["He had lived through much harder times.", "He was once a doctor at the hospital.", "He could not see the storm from his bed.", "He was a member of Hanh's family."], 0, "Ông nói I lived through the war. A bit of darkness is nothing. Ta suy ra ông đã trải qua những lúc khó khăn hơn nhiều, nên mất điện chẳng làm ông sợ."),
       mc("b1-1-r5", "What does Thu do now because of that night?", ["She always works on the third floor.", "She keeps a small torch in her pocket.", "She never works on Friday evenings.", "She visits the old man every week."], 1, "Đoạn cuối: Since that night, I always keep a small torch in my uniform pocket."),
     ],
   }),

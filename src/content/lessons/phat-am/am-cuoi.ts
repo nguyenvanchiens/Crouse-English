@@ -80,8 +80,8 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("pa-n05-d1", "Linh gọi sữa nóng hay sữa lạnh, và gọi thêm món gì?", "Hot or cold milk? Cold, please. And a small cake.", ["Sữa nóng và một cái bánh nhỏ", "Sữa lạnh và một cái bánh nhỏ", "Sữa lạnh và một bát cơm"], 1, "Linh trả lời “Cold, please. And a small cake.” Cold kết thúc bằng cụm /ld/, cake bằng /k/."),
-    mc("pa-n05-d2", "Linh phải trả bao nhiêu tiền?", ["Mười hai bảng năm mươi xu", "Hai mươi bảng", "Năm bảng mười hai xu"], 0, "Anh phục vụ nói “That's twelve pounds fifty.” Twelve kết thúc bằng cụm /lv/."),
-    mc("pa-n05-d3", "Vì sao Linh cần đồ ăn nhanh?", ["Vì cô ấy rất đói", "Vì quán sắp đóng cửa", "Vì cô ấy phải về chỗ làm lúc hai giờ"], 2, "Linh nói “I need to be back at work at two.”"),
+    mc("pa-n05-d2", "Linh phải trả bao nhiêu tiền?", ["12,50 bảng", "12,15 bảng", "5,12 bảng"], 0, "Anh phục vụ nói “That's twelve pounds fifty.” Twelve kết thúc bằng cụm /lv/."),
+    mc("pa-n05-d3", "Vì sao Linh cần đồ ăn nhanh?", ["Vì cô ấy rất đói bụng", "Vì quán sắp đóng cửa", "Vì cô ấy sắp vào làm"], 2, "Linh nói “I need to be back at work at two.”"),
   ],
   reading: reading({
     title: "Quán cà phê của Jack",
@@ -96,7 +96,7 @@ Students get a free cake with every lunch. Just show your student card.
 We open at seven and close at six. There are twelve tables inside and six desks with computers at the back. Come in and relax!`,
     glossary: [["next to", "ngay cạnh"], ["fresh", "tươi"], ["bowl", "bát, tô"], ["juice", "nước ép"], ["relax", "thư giãn"]],
     questions: [
-      mc("pa-n05-r1", "Bài đọc này là gì?", ["Lời giới thiệu một quán cà phê", "Một lá thư xin việc", "Một công thức nấu ăn"], 0, "Bài nói về vị trí, thực đơn, giá và giờ mở cửa của Jack's Café."),
+      mc("pa-n05-r1", "Bài đọc này là gì?", ["Lời giới thiệu một quán", "Một lá thư xin việc ở quán", "Một công thức nấu ăn"], 0, "Bài nói về vị trí, thực đơn, giá và giờ mở cửa của Jack's Café."),
       mc("pa-n05-r2", "Quán nằm ở đâu?", ["Đối diện trường học", "Ngay cạnh bến xe buýt", "Trong một khách sạn"], 1, "“We are next to the bus stop on King Street.” Next to nghĩa là ngay cạnh; next đứng một mình nghĩa là tiếp theo."),
       fill("pa-n05-r3", "A cup of coffee is ___ pounds. (giá)", ["two", "2"], "“A cup of coffee is two pounds.”"),
       mc("pa-n05-r4", "Học sinh, sinh viên được gì khi ăn trưa ở quán?", ["Một cốc cà phê miễn phí", "Giảm một nửa giá", "Một cái bánh miễn phí"], 2, "“Students get a free cake with every lunch.”"),

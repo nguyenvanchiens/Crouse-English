@@ -76,7 +76,7 @@ export default lesson({
   dialogueQuestions: [
     listenQ("pa-n10-d1", "Vì sao tối qua Minh ngủ không ngon?", "Not really. The people next door had a party.", ["Vì nhà bên cạnh mở tiệc", "Vì Minh làm việc muộn", "Vì trời quá nóng"], 0, "“The people next door had a party.” Next door nghe như /neks dɔː/: /t/ bị lược."),
     mc("pa-n10-d2", "Emma thường mua gì cho mẹ vào dịp Giáng sinh?", ["Một hộp cà phê", "Một chiếc bánh mì kẹp", "Một cái túi xách"], 2, "Emma nói “I usually buy my mum a handbag.” Handbag khi nói nhanh nghe như /ˈhæm.bæɡ/."),
-    mc("pa-n10-d3", "Quán cà phê mới ở đâu?", ["Rất xa văn phòng", "Ngay góc phố gần đó", "Ở nhà bên cạnh"], 1, "“No, it's just around the corner.” Just around nối âm: jus‿taround."),
+    mc("pa-n10-d3", "Quán cà phê mới ở đâu?", ["Rất xa văn phòng", "Ngay góc phố", "Ở nhà bên cạnh"], 1, "“No, it's just around the corner.” Just around nối âm: jus‿taround."),
   ],
   reading: reading({
     title: "Vì sao tiếng Anh nói nhanh khó nghe",
@@ -89,11 +89,11 @@ Some sounds also get lost. In "next door", most people drop the t. Small words l
 So do not listen for every word. Listen for the strong words, and the small ones will come.`,
     glossary: [["run into each other", "chạy liền vào nhau"], ["join", "nối lại"], ["get lost", "bị mất"], ["drop", "bỏ, lược đi"], ["weak", "yếu, nhẹ"]],
     questions: [
-      mc("pa-n10-r1", "Bài viết giải thích điều gì?", ["Vì sao tiếng Anh nói nhanh khó nghe, và nên nghe thế nào", "Cách viết đúng chính tả các từ nhỏ", "Vì sao tiếng Việt có thanh điệu"], 0, "Bài nói về nối âm, âm lướt, lược âm và khuyên tập trung nghe từ được nhấn."),
+      mc("pa-n10-r1", "Bài viết giải thích điều gì?", ["Vì sao nói nhanh thì khó nghe", "Cách viết đúng các từ nhỏ", "Vì sao tiếng Việt có thanh điệu"], 0, "Bài nói về nối âm, âm lướt, lược âm và khuyên tập trung nghe từ được nhấn."),
       mc("pa-n10-r2", "Theo bài, “an apple” nghe giống gì?", ["“an” và “apple” tách rời", "“a napple”", "“a papple”"], 1, "“the sounds join: an apple sounds like a napple”. Âm /n/ cuối của an chạy sang apple."),
       mc("pa-n10-r3", "Theo bài, “I am” thường nghe như thế nào?", ["“I wam”", "“I ram”", "“I yam”"], 2, "Giữa /aɪ/ và /æ/ có âm lướt /j/: I‿y‿am."),
       fill("pa-n10-r4", "In “next door”, most people drop the ___. (một chữ cái)", ["t"], "“In next door, most people drop the t.” /t/ kẹp giữa /s/ và /d/ nên bị lược."),
-      mc("pa-n10-r5", "Lời khuyên cuối bài là gì?", ["Tập trung nghe các từ được nhấn mạnh", "Cố nghe rõ từng từ nhỏ", "Chỉ nghe tiếng Anh nói chậm"], 0, "“Listen for the strong words, and the small ones will come.”"),
+      mc("pa-n10-r5", "Lời khuyên cuối bài là gì?", ["Chú ý các từ được nhấn", "Cố nghe rõ từng từ nhỏ", "Chỉ nghe người nói chậm"], 0, "“Listen for the strong words, and the small ones will come.”"),
     ],
   }),
   exercises: [

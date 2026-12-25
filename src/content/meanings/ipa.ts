@@ -99,7 +99,7 @@ export const EXERCISES: Record<string, [en: string, vi: string]> = {
   "pa-f03": ["I live in a big house near the river.", "Tôi sống trong một ngôi nhà lớn gần con sông."],
   "pa-f04": ["These three things are very cheap.", "Ba món đồ này rất rẻ."],
   "pa-f05": ["Ten sheep are eating grass on the hill.", "Mười con cừu đang ăn cỏ trên đồi."],
-  "pa-f13": ["Let's cross the street at the traffic lights.", "Mình qua đường ở chỗ đèn giao thông nhé."],
+  "pa-f13": ["Don't run across the street! There are a lot of cars.", "Đừng chạy ngang qua đường! Có rất nhiều xe."],
   "pa-f14": ["Would you like a glass of orange juice?", "Bạn có muốn uống một cốc nước cam không?"],
   "pa-f15": ["She needs a big green bin.", "Cô ấy cần một cái thùng rác lớn màu xanh lá."],
   "pa-f16": ["Why does the boy cry?", "Tại sao cậu bé khóc?"],

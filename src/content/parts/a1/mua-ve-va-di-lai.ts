@@ -58,7 +58,7 @@ export default parts({
     questions: [
       mc("a1-n22-h1", "Trận đấu bắt đầu lúc mấy giờ?", ["11 giờ", "7 giờ", "7 giờ rưỡi"], 1, "Ashley hỏi What time is the game?, Anna đáp 7 o'clock: bảy giờ. Đừng nhầm seven (7, hai âm tiết) với eleven (11, ba âm tiết)."),
       mc("a1-n22-h2", "Anna đã có vé chưa?", ["Chưa có", "Có rồi", "Ashley mua giúp rồi"], 0, "Ashley hỏi Do you have a ticket?, Anna đáp No, not yet: chưa, tớ chưa có."),
-      mc("a1-n22-h3", "Anna đi xem trận đấu bằng gì?", ["Taxi", "Xe đạp", "Tàu điện ngầm (Metro)"], 2, "Ashley khuyên You ought to take the Metro: cậu nên đi tàu điện ngầm. Anna đáp Good idea: ý hay đấy. Vậy là cô đi tàu điện ngầm, không gọi taxi nữa. Faster than là nhanh hơn: tàu điện ngầm nhanh hơn cả taxi lẫn xe đạp."),
+      mc("a1-n22-h3", "Anna đi xem trận đấu bằng gì?", ["Xe taxi", "Xe đạp", "Tàu điện ngầm"], 2, "Ashley khuyên You ought to take the Metro: cậu nên đi tàu điện ngầm. Anna đáp Good idea: ý hay đấy. Vậy là cô đi tàu điện ngầm, không gọi taxi nữa. Faster than là nhanh hơn: tàu điện ngầm nhanh hơn cả taxi lẫn xe đạp."),
     ],
     message: listenQ(
       "a1-n22-m1",

@@ -111,8 +111,8 @@ export default lesson({
     B("Good to know. I'll reply to Ms Lee and tell her that you're back.", "Thế thì tốt ạ. Em sẽ trả lời chị Lee và báo là anh đã về."),
   ),
   dialogueQuestions: [
-    listenQ("b1-n17-d1", "What did Ms Lee say?", "Yes. Ms Lee from the Singapore office called. She said she was waiting for your report.", ["She was waiting for Mr Brown's report.", "She was coming to the office.", "She had already sent the report.", "She was angry with Mai."], 0, "She said she was waiting for your report: chị Lee đang chờ báo cáo của ông Brown."),
-    mc("b1-n17-d2", "Why does Mr Brown probably say “Oh no” when he hears about Ms Lee's call?", ["He doesn't like Ms Lee.", "He has lost her phone number.", "He hasn't finished the report yet.", "He wanted to call her first."], 2, "Bài không nói thẳng, nhưng ông Brown phản ứng “Ôi không” rồi vội hỏi chị Lee cần báo cáo khi nào. Điều đó cho thấy ông chưa làm xong báo cáo."),
+    listenQ("b1-n17-d1", "What did Ms Lee say?", "Yes. Ms Lee from the Singapore office called. She said she was waiting for your report.", ["She was waiting for Mr Brown's report.", "She was coming to the office on Friday.", "She had already sent Mr Brown the report.", "She was angry because nobody had called."], 0, "She said she was waiting for your report: chị Lee đang chờ báo cáo của ông Brown."),
+    mc("b1-n17-d2", "Why does Mr Brown probably say “Oh no” when he hears about Ms Lee's call?", ["He doesn't like talking to Ms Lee.", "He has lost her phone number again.", "He hasn't finished the report yet.", "He wanted to be the first to call."], 2, "Bài không nói thẳng, nhưng ông Brown phản ứng “Ôi không” rồi vội hỏi chị Lee cần báo cáo khi nào. Điều đó cho thấy ông chưa làm xong báo cáo."),
     mc("b1-n17-d3", "What did the director say about the office move?", ["The office was moving to Thu Thiem.", "She hadn't made a decision yet.", "The move was cancelled."], 1, "The director told us that she hadn't made a decision yet. Chuyện chuyển sang Thủ Thiêm chỉ là lời Nam thì thầm."),
   ],
   reading: reading({
@@ -138,11 +138,11 @@ That evening, we all arrived in the car park at a quarter to five. Nobody wanted
       ["passes through","đi qua, truyền qua"],
     ],
     questions: [
-      mc("b1-n17-r1", "What is the story mainly about?", ["A company trip that was cancelled", "A game that shows how a message changes when it passes through many people", "A manager who gave everyone a free dinner", "Why the bus left late"], 1, "Cả bài kể trò chơi truyền tin và bài học người hướng dẫn rút ra."),
+      mc("b1-n17-r1", "What is the story mainly about?", ["A company trip that was cancelled because of rain", "A game that shows how easily a message changes", "A manager who paid for everybody's dinner", "A bus that left the beach four hours late"], 1, "Cả bài kể trò chơi truyền tin và bài học người hướng dẫn rút ra."),
       mc("b1-n17-r2", "What did Quan tell Mai?", ["That the bus was leaving at nine", "That there was no bus", "That dinner was free", "That the bus would leave at five"], 0, "Quan was laughing so much that he told Mai the bus was leaving at nine."),
       fill("b1-n17-r3", "The trainer told them to write important information ___.", ["down"], "She told us to write important information down."),
-      mc("b1-n17-r4", "Why did everyone arrive on time that evening?", ["The manager told them that dinner was free.", "The game had shown them how easily a message can go wrong.", "The trainer drove the bus.", "They wanted to stay at the beach."], 1, "Sau trò chơi, ai cũng thấy tin nhắn dễ bị sai lệch, nên họ không tin lời đồn và có mặt đúng giờ theo tin gốc."),
-      mc("b1-n17-r5", "What was the original message about?", ["The time and place to meet the bus", "Where to have dinner", "The rules of the game"], 0, "The bus will leave at five, so please be in the car park by a quarter to five."),
+      mc("b1-n17-r4", "Why did everyone arrive on time that evening?", ["The manager had told them that dinner was free.", "They knew how easily a message can go wrong.", "The trainer went from room to room to call them.", "They were tired of spending the day at the beach."], 1, "Sau trò chơi, ai cũng thấy tin nhắn dễ bị sai lệch, nên họ không tin lời đồn và có mặt đúng giờ theo tin gốc."),
+      mc("b1-n17-r5", "What was the original message about?", ["When and where to meet the bus", "When and where to have dinner", "When and how to play the game"], 0, "The bus will leave at five, so please be in the car park by a quarter to five."),
     ],
   }),
   task: task({

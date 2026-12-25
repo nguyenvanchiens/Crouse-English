@@ -7,7 +7,7 @@ export const FINAL_EXTRA_PHAT_AM_IPA: Exercise[][] = [
     // chương 1: bảng IPA, nguyên âm ngắn, dài, nguyên âm đôi, phụ âm, những âm người Việt hay lẫn
     mc("pa-f11", "Phiên âm /ʃuː/ là của từ nào?", ["show", "she", "shoe", "shy"], 2, "Shoe /ʃuː/ có /uː/ dài, môi chúm tròn. Show /ʃəʊ/ có /əʊ/, she /ʃiː/ có /iː/, shy /ʃaɪ/ có /aɪ/."),
     mc("pa-f12", "Cặp phụ âm nào đặt lưỡi, môi giống hệt nhau, chỉ khác ở chỗ cổ họng có rung hay không?", ["/f/ và /θ/", "/f/ và /v/", "/s/ và /ʃ/", "/m/ và /n/"], 1, "/f/ và /v/ đều là răng trên chạm môi dưới; /f/ vô thanh, /v/ hữu thanh (fan /fæn/, van /væn/). Các cặp còn lại khác nhau ở chỗ đặt lưỡi hoặc môi."),
-    fill("pa-f13", "Let's cross the ___ at the traffic lights. (đường phố, bắt đầu bằng ba phụ âm /str/)", ["street"], "Street /striːt/ chỉ có một âm tiết: xì /s/ rồi trượt thẳng sang /t/ và /r/, không chèn “ơ” thành “xờ-trít”."),
+    fill("pa-f13", "Don't run across the ___! There are a lot of cars. (đường phố, bắt đầu bằng ba phụ âm /str/)", ["street"], "Street /striːt/ chỉ có một âm tiết: xì /s/ rồi trượt thẳng sang /t/ và /r/, không chèn “ơ” thành “xờ-trít”."),
     fill("pa-f14", "Would you like a glass of orange ___? (nước ép, bắt đầu bằng /dʒ/)", ["juice"], "Juice /dʒuːs/: /dʒ/ có cổ họng rung, không phải “giu”; /uː/ kéo dài và cuối từ xì rõ /s/."),
     reorder("pa-f15", "She needs a big green bin.", "Needs và green có /iː/ dài (/niːdz/, /ɡriːn/), còn big và bin có /ɪ/ ngắn (/bɪɡ/, /bɪn/). Tính từ kích cỡ big đứng trước màu sắc green."),
     reorder("pa-f16", "Why does the boy cry?", "Why /waɪ/ và cry /kraɪ/ trượt “a-i”, boy /bɔɪ/ trượt “o-i”. Câu hỏi Why + does + chủ ngữ + động từ nguyên mẫu."),

@@ -236,7 +236,7 @@ export const EXERCISES: Record<string, [en: string, vi: string]> = {
   "a2-4-1": ["The train goes through a long tunnel under the mountain.", "Tàu đi xuyên qua một đường hầm dài dưới lòng núi."],
   "a2-4-2": ["How long does it take to get to the airport?", "Đi đến sân bay mất bao lâu?"],
   "a2-4-3": ["Walk along the river for about five minutes, and you'll see the bridge.", "Đi bộ dọc bờ sông khoảng năm phút là bạn sẽ thấy cây cầu."],
-  "a2-4-4": ["It takes me thirty minutes to get to work by bus.", "Tôi đi xe buýt đến chỗ làm mất ba mươi phút."],
+  "a2-4-4": ["I live near my office now, so it only takes me ten minutes to get to work.", "Bây giờ tôi ở gần văn phòng nên chỉ mất mười phút để đến chỗ làm."],
   "a2-4-5": ["Excuse me, does this bus go to the airport?", "Xin lỗi, xe buýt này có đi sân bay không ạ?"],
   "a2-4-6": ["When you get out of a taxi in Vietnam, always look behind you for motorbikes.", "Khi xuống taxi ở Việt Nam, luôn nhớ nhìn ra sau xem có xe máy không."],
   "a2-4-7": ["How long does it take to get there?", "Đến đó mất bao lâu?"],

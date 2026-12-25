@@ -96,8 +96,8 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a2-n11-d1", "Đôi giày cỡ ba mươi tám có vấn đề gì?", "Hmm, they're too tight. Do you have a bigger size?", ["Rộng quá", "Chật quá", "Đắt quá", "Không đẹp"], 1, "They're too tight: chật quá, nên chị Hà hỏi cỡ lớn hơn."),
-    mc("a2-n11-d2", "Vì sao chị Hà không mua đôi giày màu trắng?", ["Vì đôi đó chật", "Vì chị không thích màu trắng", "Vì đôi đó đắt quá và chị không mang đủ tiền"], 2, "They're too expensive for me. I don't have enough money today."),
-    mc("a2-n11-d3", "Hôm nay chị Hà không mang đủ tiền, vậy vì sao chị vẫn mua được giày?", ["Vì người bán cho chị nợ", "Vì đôi màu đen đang giảm giá, rẻ hơn đôi trắng một nửa", "Vì chị trả bằng thẻ", "Vì chị mua đôi trắng cỡ nhỏ hơn"], 1, "Đôi trắng giá một triệu hai, chị không đủ tiền. Đôi đen are on sale, only six hundred thousand: rẻ hơn hẳn, nên chị mua được (I'll take them)."),
+    mc("a2-n11-d2", "Vì sao chị Hà không mua đôi giày màu trắng?", ["Vì chị đi đôi đó bị chật", "Vì chị không thích màu trắng", "Vì chị không mang đủ tiền"], 2, "They're too expensive for me. I don't have enough money today."),
+    mc("a2-n11-d3", "Cuối cùng chị Hà vẫn mua được giày nhờ đâu?", ["Người bán cho chị mua nợ", "Đôi màu đen đang giảm giá", "Cửa hàng cho chị trả bằng thẻ", "Chị chọn đôi trắng cỡ nhỏ hơn"], 1, "Đôi trắng giá một triệu hai, chị không đủ tiền. Đôi đen are on sale, only six hundred thousand: rẻ hơn hẳn, nên chị mua được (I'll take them)."),
   ],
   reading: reading({
     title: "Nhận xét về một homestay trên mạng",
@@ -124,7 +124,7 @@ Will we go back? Maybe. It's cheap, and the breakfast is great, but ask for a qu
       mc("a2-n11-r2", "Người viết khen điều gì?", ["Phòng rộng và yên tĩnh", "Đường phố bên ngoài yên tĩnh", "Có nhiều chỗ để đồ", "Khu vườn đẹp và chủ nhà tốt bụng"], 3, "The garden was really beautiful, and the owner, Mrs Nguyen, was very kind."),
       fill("a2-n11-r3", "Hoàn thành câu theo bài đọc: There wasn't enough ___ for a table.", ["space"], "Enough đứng trước danh từ: enough space, không đủ chỗ."),
       mc("a2-n11-r4", "Vì sao họ nghe thấy mọi thứ từ phòng bên cạnh?", ["Vì tường quá mỏng", "Vì cửa sổ luôn mở", "Vì phòng bên có trẻ con", "Vì giường không êm"], 0, "The walls were too thin, so we heard everything from the next room."),
-      mc("a2-n11-r5", "Theo người viết, homestay này không hợp với ai?", ["Người lớn tuổi, vì có quá nhiều bậc thang", "Trẻ em", "Người thích cà phê", "Khách đi một mình"], 0, "There were also too many steps up to our room, so the homestay isn't good for older people."),
+      mc("a2-n11-r5", "Theo người viết, homestay này không hợp với ai?", ["Người lớn tuổi", "Các em nhỏ", "Người thích cà phê", "Khách đi một mình"], 0, "There were also too many steps up to our room, so the homestay isn't good for older people."),
     ],
   }),
   task: task({

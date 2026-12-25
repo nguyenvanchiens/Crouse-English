@@ -68,7 +68,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     mc("pa-n04-d1", "Cuối cùng anh Tom đi vừa đôi giày cỡ bao nhiêu?", ["Bốn mươi ba", "Bốn mươi bốn", "Bốn mươi hai"], 1, "Cỡ bốn mươi ba hơi chật (a bit tight), cỡ bốn mươi bốn thì vừa (These are perfect)."),
-    listenQ("pa-n04-d2", "Cuối cùng anh Tom trả bao nhiêu tiền?", "Six hundred and fifty. That's my best price.", ["Sáu trăm nghìn đồng", "Bảy trăm nghìn đồng", "Sáu trăm năm mươi nghìn đồng"], 2, "Chị Thảo chốt giá “six hundred and fifty” (thousand dong) và anh Tom đồng ý."),
+    listenQ("pa-n04-d2", "Cuối cùng anh Tom trả bao nhiêu tiền?", "Six hundred and fifty. That's my best price.", ["600.000 đồng", "700.000 đồng", "650.000 đồng"], 2, "Chị Thảo chốt giá “six hundred and fifty” (thousand dong) và anh Tom đồng ý."),
     mc("pa-n04-d3", "Đôi giày làm bằng gì?", ["Da", "Vải", "Nhựa"], 0, "Anh Tom hỏi “Are they leather?” và chị Thảo trả lời “Yes, they are.”"),
   ],
   reading: reading({

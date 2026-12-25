@@ -60,7 +60,7 @@ export default lesson({
     reorder("b1-n06-5", "You must be very proud of her.", "Must be + tính từ: lời đoán lịch sự về cảm xúc của người khác."),
     reorder("b1-n06-6", "You can't be serious about this.", "Can't be + tính từ: đoán gần như chắc chắn là không đúng. Câu này nghĩa là “Chắc bạn đùa thôi, không thể nào bạn nói thật được”."),
     listen("b1-n06-7", "Someone's knocking. It might be the postman.", ["Có người gõ cửa. Có lẽ là người đưa thư.", "Có người gõ cửa. Chắc chắn là người đưa thư.", "Người đưa thư không bao giờ gõ cửa."], 0, "Might: chỉ là một khả năng, không chắc chắn."),
-    listen("b1-n06-8", "She can't be hungry. She's just had lunch.", ["Cô ấy chắc là đói lắm vì chưa ăn trưa.", "Cô ấy không được phép ăn trưa.", "Cô ấy không thể đói được. Cô ấy vừa ăn trưa xong."], 2, "Can't be: không thể nào, dựa trên bằng chứng vừa ăn trưa."),
+    listen("b1-n06-8", "She can't be hungry. She's just had lunch.", ["Cô ấy chắc là đói lắm. Cô ấy vẫn chưa ăn trưa.", "Cô ấy không được ăn trưa vì vừa mới ăn sáng xong.", "Cô ấy không thể đói được. Cô ấy vừa ăn trưa xong."], 2, "Can't be: không thể nào, dựa trên bằng chứng vừa ăn trưa."),
     correct("b1-n06-9", "She mustn't be the manager. She looks too young.", ["She can't be the manager. She looks too young.", "She couldn't be the manager. She looks too young."], "Mustn't nghĩa là “cấm, không được phép”. Đoán rằng điều gì đó gần như chắc chắn sai thì dùng can't."),
     correct("b1-n06-10", "He must to be at home. His car is outside.", "He must be at home. His car is outside.", "Sau must là động từ nguyên mẫu không có to: must be."),
     fill("b1-n06-11", "Minh isn't answering his phone. He must ___ right now. (drive)", ["be driving"], "Đoán việc đang diễn ra ngay lúc này: must + be + V-ing, nên điền be driving."),
@@ -93,9 +93,9 @@ export default lesson({
     A("Poor girl. She must be looking for it everywhere. Let's give it back.", "Tội nghiệp. Chắc bạn ấy đang tìm khắp nơi. Mình trả lại cho bạn ấy thôi."),
   ),
   dialogueQuestions: [
-    listenQ("b1-n06-d1", "Why does Ha think the phone isn't Mr Vu's?", "It can't be his. He always uses a black phone, and this one is pink.", ["He wasn't at the meeting.", "His phone is a different colour.", "He has already gone home."], 1, "Ông Vũ luôn dùng điện thoại màu đen, còn chiếc này màu hồng, nên Hà nói It can't be his."),
-    mc("b1-n06-d2", "Who does the phone most probably belong to?", ["Mr Vu", "Linh", "Tuan", "The new intern"], 3, "Câu suy luận: ông Vũ dùng điện thoại đen, Linh đang nghỉ phép, Hà đoán It could be the new intern's, rồi cả hai nói về chủ nhân là her và nghe thấy cô ấy chạy về. Vậy gần như chắc đó là điện thoại của bạn thực tập sinh mới."),
-    listenQ("b1-n06-d3", "What makes Tuan think the owner is coming?", "Wait, I can hear someone running down the corridor. That must be her.", ["The phone stops ringing.", "The owner's mother calls again.", "The new intern sends a message.", "He hears someone running in the corridor."], 3, "Tuấn nghe thấy có người chạy ngoài hành lang nên đoán: That must be her."),
+    listenQ("b1-n06-d1", "Why does Ha think the phone isn't Mr Vu's?", "It can't be his. He always uses a black phone, and this one is pink.", ["He wasn't at the meeting that day.", "His phone is a different colour.", "He went home with his phone already."], 1, "Ông Vũ luôn dùng điện thoại màu đen, còn chiếc này màu hồng, nên Hà nói It can't be his."),
+    mc("b1-n06-d2", "Who does the phone most probably belong to?", ["Mr Vu from the meeting", "Linh, who is on holiday", "Tuan, who found it", "The new intern"], 3, "Câu suy luận: ông Vũ dùng điện thoại đen, Linh đang nghỉ phép, Hà đoán It could be the new intern's, rồi cả hai nói về chủ nhân là her và nghe thấy cô ấy chạy về. Vậy gần như chắc đó là điện thoại của bạn thực tập sinh mới."),
+    listenQ("b1-n06-d3", "What makes Tuan think the owner is coming?", "Wait, I can hear someone running down the corridor. That must be her.", ["The phone on the table suddenly stops ringing.", "The owner's mother calls the phone again.", "The new intern sends him a short message.", "He hears someone running in the corridor."], 3, "Tuấn nghe thấy có người chạy ngoài hành lang nên đoán: That must be her."),
   ],
   reading: reading({
     title: "The mystery of the empty fridge",
@@ -119,11 +119,11 @@ Hoa laughed. Her sister must be the only person in the world who still remembers
       ["plant pot", "chậu cây"],
     ],
     questions: [
-      mc("b1-n06-r1", "What is the story mainly about?", ["A thief who breaks into a flat", "A woman who finds signs of unexpected visitors at home", "A family trip to Hai Phong", "How to keep your home safe at night"], 1, "Cả câu chuyện là Hoa về nhà, thấy dấu vết của người lạ, rồi đoán xem là ai."),
-      mc("b1-n06-r2", "Why did Hoa decide that the visitor couldn't be a thief?", ["The front door was locked.", "Nothing was missing from the fridge.", "The visitor had washed their hands and left a clean towel."], 2, "Hoa nghĩ: Thieves don't wash their hands and leave a clean towel by the sink!"),
+      mc("b1-n06-r1", "What is the story mainly about?", ["A thief who breaks into a flat in Hanoi", "A woman who finds visitors in her home", "A family who go on a trip to Hai Phong", "A sister who forgets to lock the door"], 1, "Cả câu chuyện là Hoa về nhà, thấy dấu vết của người lạ, rồi đoán xem là ai."),
+      mc("b1-n06-r2", "Why did Hoa decide that the visitor couldn't be a thief?", ["The front door was still locked.", "The fridge was still full of food.", "There was a clean towel by the sink."], 2, "Hoa nghĩ: Thieves don't wash their hands and leave a clean towel by the sink!"),
       fill("b1-n06-r3", "Hoa thought the small pink shoes might belong to her ___.", ["niece"], "They might be my niece's: có lẽ là của cháu gái cô ấy."),
       mc("b1-n06-r4", "How did the visitors get into the house?", ["Hoa had left the door open.", "A neighbour let them in.", "They used a key under a plant pot.", "They came in through a window."], 2, "Tin nhắn của chị gái: I used the spare key under the plant pot."),
-      mc("b1-n06-r5", "What can we infer about the spare key?", ["It has been under the plant pot for a long time.", "Hoa's sister hid it there that morning.", "Hoa uses it every day.", "Hoa gave it to her niece."], 0, "Câu suy luận: chị gái là người duy nhất vẫn còn nhớ chỗ để chìa, nghĩa là chiếc chìa đã nằm đó từ rất lâu."),
+      mc("b1-n06-r5", "What can we infer about the spare key?", ["It has been in the same place for years.", "Hoa's sister hid it there that morning.", "Hoa uses it whenever she comes home.", "Hoa gave it to her niece as a present."], 0, "Câu suy luận: chị gái là người duy nhất vẫn còn nhớ chỗ để chìa, nghĩa là chiếc chìa đã nằm đó từ rất lâu."),
     ],
   }),
   task: task({

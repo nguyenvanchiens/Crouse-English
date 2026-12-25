@@ -66,7 +66,7 @@ export default lesson({
     mc("b1-n16-1", "The printer isn't working because it has ___ ink.", ["run out", "run out of", "run off", "run out with"], 1, "Run out of + thứ bị hết: run out of ink. Thiếu of là lỗi người Việt hay mắc."),
     mc("b1-n16-2", "They offered Minh a better salary, but he ___ because he didn't want to move.", ["turned down it", "turned off it", "turned it off", "turned it down"], 3, "Turn down là từ chối, và đại từ it phải đứng giữa: turned it down. Turn off là tắt (máy, đèn)."),
     fill("b1-n16-3", "Don't worry about the children. My sister is looking ___ them this weekend. (trông nom)", ["after"], "Look after: trông nom, chăm sóc. Không tách được nên them đứng sau cả cụm."),
-    fill("b1-n16-4", "The meeting was on Monday, but the client was ill, so we put ___ until Thursday. (hoãn nó)", ["it off"], "Put off là cụm tách được: đại từ it bắt buộc đứng giữa, put it off."),
+    fill("b1-n16-4", "The meeting was on Monday, but the client was ill, so we put ___ until Thursday. (hoãn nó)", ["it off", "it back"], "Put off là cụm tách được: đại từ it bắt buộc đứng giữa, put it off."),
     reorder("b1-n16-5", "She looks after her grandmother.", "Look after không tách được: tân ngữ her grandmother đứng sau cả cụm."),
     reorder("b1-n16-6", "We have run out of coffee.", "Run out of là một khối ba chữ, đứng liền nhau trước thứ bị hết."),
     listen("b1-n16-7", "We've put the meeting off until next Friday.", ["Chúng tôi đã hủy cuộc họp vào thứ Sáu tới.", "Chúng tôi đã hoãn cuộc họp đến thứ Sáu tuần sau.", "Chúng tôi đã tổ chức cuộc họp vào thứ Sáu.", "Chúng tôi đã kết thúc cuộc họp trước thứ Sáu."], 1, "Put off là hoãn lại, không phải hủy (cancel)."),
@@ -107,8 +107,8 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("b1-n16-d1", "Why does the client want to change the date of the training?", "Yes, I saw it. Their manager is ill, so they've asked to move it to next Wednesday.", ["Their manager is ill.", "The room is not ready.", "The trainer is busy."], 0, "Their manager is ill: quản lý bên khách hàng bị ốm."),
-    mc("b1-n16-d2", "What will Duy probably do about the lunch?", ["Cancel it completely", "Call the restaurant and move the booking to Wednesday", "Ask Mai to pay for it", "Order lunch for Friday anyway"], 1, "Câu suy luận: Duy nói I'll deal with the restaurant và tin rằng họ đổi ngày được, nên anh sẽ liên hệ nhà hàng để dời đặt cơm sang thứ Tư."),
-    mc("b1-n16-d3", "Why did Lam most likely turn down the job?", ["The salary was too low.", "He wanted to look after the new project.", "He didn't want to leave a team he likes or move his young family.", "Ms Do told him not to go."], 2, "Câu suy luận: Mai không nói thẳng lý do, nhưng nhắc rằng anh rất hợp với mọi người ở đây và con còn nhỏ."),
+    mc("b1-n16-d2", "What will Duy probably do about the lunch?", ["Cancel it and order nothing", "Move it to next Wednesday", "Ask Mai to pay for all of it", "Order it for Friday anyway"], 1, "Câu suy luận: Duy nói I'll deal with the restaurant và tin rằng họ đổi ngày được, nên anh sẽ liên hệ nhà hàng để dời đặt cơm sang thứ Tư."),
+    mc("b1-n16-d3", "Why did Lam most likely turn down the job?", ["The salary was lower than the one he has now.", "He wanted to look after the new project.", "He is happy here, and his children are small.", "Ms Do asked him not to leave the company."], 2, "Câu suy luận: Mai không nói thẳng lý do, nhưng nhắc rằng anh rất hợp với mọi người ở đây và con còn nhỏ."),
   ],
   reading: reading({
     title: "Advice column: living with a messy flatmate",
@@ -136,11 +136,11 @@ Thu`,
       ["notice", "thông báo trước (khi chuyển đi)"],
     ],
     questions: [
-      mc("b1-n16-r1", "What is the main purpose of Thu's reply?", ["To tell Kim Anh to move out immediately", "To give Kim Anh practical steps for dealing with her flatmate", "To explain how to find a cheap flat in Hanoi", "To say that the flatmate is a bad person"], 1, "Cả thư trả lời đưa ra từng bước cụ thể: chọn lúc bình tĩnh để nói chuyện, cùng đặt quy tắc, rồi mới tính đến chuyện chuyển nhà."),
+      mc("b1-n16-r1", "What is the main purpose of Thu's reply?", ["To tell Kim Anh that she should move out at once", "To give Kim Anh some practical things to try", "To explain how to find a cheap flat in Hanoi", "To say that the flatmate is a bad person"], 1, "Cả thư trả lời đưa ra từng bước cụ thể: chọn lúc bình tĩnh để nói chuyện, cùng đặt quy tắc, rồi mới tính đến chuyện chuyển nhà."),
       mc("b1-n16-r2", "Why does the flatmate keep putting off the conversation?", ["She says she is too tired.", "She is always at work.", "She doesn't speak to Kim Anh any more.", "She wants to move out."], 0, "She always says she is too tired and puts the conversation off."),
       fill("b1-n16-r3", "Thu suggests making a weekly cleaning ___ and sticking it on the fridge.", ["plan"], "Many flatmates make a weekly cleaning plan… stick it on the fridge."),
       mc("b1-n16-r4", "According to Thu, why should Kim Anh explain her feelings instead of listing complaints?", ["Her flatmate is too tired to listen to a list.", "The landlord prefers it.", "People listen more when they don't feel attacked.", "It is quicker."], 2, "People listen more when they don't feel attacked."),
-      mc("b1-n16-r5", "Why does Thu suggest looking at other flats “quietly”?", ["Flats in Hanoi are very cheap at the moment.", "The landlord does not allow it.", "Her flatmate has already found a new flat.", "Kim Anh may not need to move, so there is no reason to start a fight."], 3, "Câu suy luận: Thu nói You may never need them, nên tìm nhà một cách lặng lẽ để không làm căng thẳng thêm với bạn cùng nhà."),
+      mc("b1-n16-r5", "Why does Thu suggest looking at other flats “quietly”?", ["Flats in Hanoi are very cheap at the moment.", "The landlord does not want people to leave.", "Her flatmate has already found a new flat.", "She may not have to move out in the end."], 3, "Câu suy luận: Thu nói You may never need them, nên tìm nhà một cách lặng lẽ để không làm căng thẳng thêm với bạn cùng nhà."),
     ],
   }),
   task: task({

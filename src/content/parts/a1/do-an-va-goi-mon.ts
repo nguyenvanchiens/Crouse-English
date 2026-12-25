@@ -44,7 +44,7 @@ export default parts({
     ],
     questions: [
       mc("a1-5-h1", "Anna chỉ tiêu được bao nhiêu tiền?", ["15 đô la", "60 đô la", "50 đô la"], 2, "Pete hỏi How much money can you spend?, Anna đáp I can only spend fifty dollars: tớ chỉ tiêu được 50 đô la. Fifty (50) nhấn âm đầu, còn fifteen (15) nhấn âm sau và kéo dài."),
-      mc("a1-5-h2", "Anna hỏi Pete điều gì về tôm?", ["Tôm bao nhiêu tiền", "Cần bao nhiêu tôm cho 5 người", "Hôm nay có tôm không"], 1, "Anna hỏi How much do I need for five people?: năm người ăn thì cần bao nhiêu. How much ở đây hỏi số lượng, không phải hỏi giá. Sau đó Pete gọi người làm cùng, bảo lấy cho cô a pound of shrimp (gần nửa cân tôm)."),
+      mc("a1-5-h2", "Anna hỏi Pete điều gì về tôm?", ["Tôm bao nhiêu tiền", "Cần mua bao nhiêu tôm", "Hôm nay có tôm không"], 1, "Anna hỏi How much do I need for five people?: năm người ăn thì cần bao nhiêu. How much ở đây hỏi số lượng, không phải hỏi giá. Sau đó Pete gọi người làm cùng, bảo lấy cho cô a pound of shrimp (gần nửa cân tôm)."),
     ],
     message: listenQ(
       "a1-5-m1",

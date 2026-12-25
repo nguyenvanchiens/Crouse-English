@@ -56,7 +56,7 @@ export default lesson({
   exercises: [
     mc("a1-n14-1", "The café is ___ the bank and the bookshop.", ["in front", "between", "next"], 1, "Có hai nơi được nối bằng and nên dùng cấu trúc between… and."),
     mc("a1-n14-2", "Chọn câu hỏi đúng:", ["Where is the museum?", "Where the museum is?", "The museum is where?"], 0, "Câu hỏi với where phải đảo is lên trước chủ ngữ."),
-    fill("a1-n14-3", "The pharmacy is ___ the hospital. (ở bên kia đường)", ["opposite"], "Đối diện, bên kia đường là opposite, không thêm of hay to."),
+    fill("a1-n14-3", "The pharmacy is ___ the hospital. (ở bên kia đường)", ["opposite", "across from"], "Đối diện, bên kia đường là opposite, không thêm of hay to."),
     fill("a1-n14-4", "My office is ___ Nguyen Trai Street. (giới từ đi với tên đường)", ["on", "in"], "Tên đường không có số nhà thường đi với on; người Anh cũng hay dùng in."),
     reorder("a1-n14-5", "How do I get to the museum?", "Câu hỏi đường lịch sự: How do I get to + nơi chốn?"),
     reorder("a1-n14-6", "Take the second street on the left.", "Câu mệnh lệnh chỉ đường: Take + the second street + on the left."),
@@ -67,7 +67,7 @@ export default lesson({
     fill("a1-n14-11", "Excuse me, how do I ___ to the station?", ["get", "go"], "Hỏi đường lịch sự: How do I get to + nơi chốn? (How do I go to… cũng hiểu được, nhưng get to tự nhiên hơn.)"),
     fill("a1-n14-12", "The bank is between the school ___ the park.", ["and"], "Between luôn đi với and: between… and…, không dùng with."),
     reorder("a1-n14-13", "Is there a pharmacy near here?", "Hỏi gần đây có gì không: Is there + a + nơi chốn + near here?"),
-    correct("a1-n14-14", "My office is in twenty-five Hai Ba Trung Street.", ["My office is at twenty-five Hai Ba Trung Street.", "My office's at twenty-five Hai Ba Trung Street."], "Địa chỉ có số nhà dùng at; in dùng với thành phố, khu vực; on dùng với tên đường không có số nhà."),
+    correct("a1-n14-14", "My office is in twenty-five Hai Ba Trung Street.", ["My office is at twenty-five Hai Ba Trung Street.", "My office's at twenty-five Hai Ba Trung Street.", "My office is at 25 Hai Ba Trung Street."], "Địa chỉ có số nhà dùng at; in dùng với thành phố, khu vực; on dùng với tên đường không có số nhà."),
   ],
   freeSpeaking: free(
     "Where do you live, and what is near your house?",
@@ -127,8 +127,8 @@ Khoa`,
       mc("a1-n14-r1", "Khoa viết email này để làm gì?", ["Để chỉ đường cho Sam đến nhà mình", "Để giới thiệu các nhà hàng ngon ở Huế", "Để hỏi Sam mấy giờ đến bến xe"], 0, "Here are the directions from the bus station: Khoa chỉ đường từ bến xe đến nhà mình."),
       mc("a1-n14-r2", "Đến bệnh viện lớn thì Sam phải làm gì?", ["Rẽ phải", "Rẽ trái", "Đi thẳng qua bệnh viện"], 1, "Turn left at the big hospital: rẽ trái ở chỗ bệnh viện lớn."),
       fill("a1-n14-r3", "Nhà Khoa ở số bốn mươi hai đường Lê Lợi: My building is ___ forty-two Le Loi Street.", ["at"], "Địa chỉ có số nhà dùng at."),
-      mc("a1-n14-r4", "Tòa nhà của Khoa nằm ở đâu?", ["Ngay cạnh bệnh viện lớn", "Đối diện một công viên đẹp", "Giữa một hiệu thuốc và một quán cà phê nhỏ"], 2, "Between a pharmacy and a small café. Đối diện công viên là quán cà phê, không phải tòa nhà."),
-      mc("a1-n14-r5", "Khoa tả Huế thế nào?", ["Không lớn, nhưng rất cổ kính và đẹp", "Lớn, đông đúc và ồn ào", "Nhỏ và không có nhiều nhà hàng"], 0, "Hue is not a big city, but it's very old and beautiful."),
+      mc("a1-n14-r4", "Tòa nhà của Khoa nằm ở đâu?", ["Cạnh một bệnh viện lớn", "Đối diện bến xe khách", "Cạnh một hiệu thuốc"], 2, "Between a pharmacy and a small café: tòa nhà nằm giữa một hiệu thuốc và một quán cà phê nhỏ."),
+      mc("a1-n14-r5", "Khoa tả Huế thế nào?", ["Không lớn, cổ kính và đẹp", "Lớn, đông đúc và ồn ào", "Nhỏ, buồn và ít nhà hàng"], 0, "Hue is not a big city, but it's very old and beautiful."),
     ],
   }),
   task: task({

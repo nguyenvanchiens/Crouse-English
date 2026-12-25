@@ -108,8 +108,8 @@ export default lesson({
     B("It's Tuan. See you on Thursday. Thank you!", "Tôi tên Tuấn. Hẹn gặp chị thứ Năm. Cảm ơn chị!"),
   ),
   dialogueQuestions: [
-    listenQ("a1-n06-d1", "Vì sao anh Tuấn không đến vào thứ Ba?", "Sorry, I have a meeting on Tuesday. What about Thursday?", ["Anh ấy có một cuộc họp", "Phòng khám đóng cửa", "Anh ấy đi công tác"], 0, "I have a meeting on Tuesday: thứ Ba anh Tuấn có cuộc họp."),
-    mc("a1-n06-d2", "Vì sao anh Tuấn không nhận giờ hẹn mười giờ kém mười lăm?", ["Anh ấy có cuộc họp lúc mười giờ", "Anh ấy bắt đầu làm việc lúc chín giờ", "Anh ấy thích đi buổi tối"], 1, "Anh Tuấn nói: I start work at nine. Chín giờ bốn mươi lăm thì anh đang ở chỗ làm."),
+    listenQ("a1-n06-d1", "Vì sao anh Tuấn không đến vào thứ Ba?", "Sorry, I have a meeting on Tuesday. What about Thursday?", ["Anh ấy có cuộc họp", "Phòng khám đóng cửa", "Anh ấy đi công tác"], 0, "I have a meeting on Tuesday: thứ Ba anh Tuấn có cuộc họp."),
+    mc("a1-n06-d2", "Vì sao anh Tuấn không nhận giờ hẹn mười giờ kém mười lăm?", ["Anh ấy có cuộc họp lúc mười giờ", "Lúc đó anh ấy phải làm việc", "Anh ấy chỉ thích đi buổi tối"], 1, "Anh Tuấn nói: I start work at nine. Chín giờ bốn mươi lăm thì anh đang ở chỗ làm."),
     listenQ("a1-n06-d3", "Lịch hẹn cuối cùng của anh Tuấn là khi nào?", "OK. Your appointment is on Thursday, the twelfth of May, at half past four.", ["Thứ Năm, 20 tháng Năm, lúc 4:15", "Thứ Sáu, 12 tháng Năm, lúc 4:15", "Thứ Năm, 12 tháng Năm, lúc 4:30"], 2, "On Thursday, the twelfth of May, at half past four: thứ Năm, ngày mười hai tháng Năm, lúc bốn giờ rưỡi. Ngày 20 phải là the twentieth, còn 4:15 là quarter past four."),
   ],
   reading: reading({
@@ -135,11 +135,11 @@ Please note: the centre is closed for one week at Tet.`,
       ["free", "miễn phí"],
     ],
     questions: [
-      mc("a1-n06-r1", "Bài đọc này là gì?", ["Quảng cáo một khóa học tiếng Anh trực tuyến", "Thông báo giờ mở cửa và lịch học của một trung tâm", "Thư xin nghỉ học của một học viên"], 1, "Bài đọc nói giờ mở cửa, lịch các lớp và câu lạc bộ của Sunshine English Centre."),
+      mc("a1-n06-r1", "Bài đọc này là gì?", ["Quảng cáo khóa học trực tuyến", "Thông báo của một trung tâm", "Thư xin nghỉ học của học viên"], 1, "Bài đọc nói giờ mở cửa, lịch các lớp và câu lạc bộ của Sunshine English Centre."),
       mc("a1-n06-r2", "Vào ngày thường, trung tâm mở cửa lúc mấy giờ?", ["7:15", "7:30", "9:00"], 1, "We open at half past seven in the morning: bảy giờ rưỡi sáng."),
       mc("a1-n06-r3", "Lớp cho người mới bắt đầu học lúc mấy giờ?", ["6:45 tối", "7:15 tối", "7:45 tối"], 0, "At quarter to seven là bảy giờ kém mười lăm, tức 6:45. To là “kém”, nên đừng chọn 7:15."),
       fill("a1-n06-r4", "Câu lạc bộ nói tiếng Anh vào sáng thứ Bảy: The speaking club is ___ Saturday mornings.", ["on"], "Có tên thứ đi kèm buổi thì dùng on: on Saturday mornings (các sáng thứ Bảy)."),
-      mc("a1-n06-r5", "Trung tâm đóng cửa vào lúc nào?", ["Chủ nhật và một tuần dịp Tết", "Thứ Bảy và cả tháng Chín", "Chỉ vào tối thứ Sáu"], 0, "We are closed on Sundays; the centre is closed for one week at Tet."),
+      mc("a1-n06-r5", "Trung tâm đóng cửa vào lúc nào?", ["Chủ nhật và một tuần Tết", "Thứ Bảy và cả tháng Chín", "Tối thứ Sáu và các ngày lễ"], 0, "We are closed on Sundays; the centre is closed for one week at Tet."),
     ],
   }),
   task: task({

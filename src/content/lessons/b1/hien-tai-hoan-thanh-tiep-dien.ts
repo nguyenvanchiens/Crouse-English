@@ -120,7 +120,7 @@ If you've been thinking about starting a sport, my advice is simple: start slowl
       ["race", "cuộc thi chạy, cuộc đua"],
     ],
     questions: [
-      mc("b1-n04-r1", "What is the main purpose of the post?", ["To sell running shoes to readers", "To share how running has changed the writer's life", "To complain about the writer's doctor", "To invite readers to a race next Sunday"], 1, "Cả bài kể người viết bắt đầu chạy bộ ra sao và cuộc sống thay đổi thế nào."),
+      mc("b1-n04-r1", "What is the main purpose of the post?", ["To sell a new kind of running shoe to readers", "To say how running has changed the writer", "To complain about the advice that a doctor gave", "To ask readers to come to a race next Sunday"], 1, "Cả bài kể người viết bắt đầu chạy bộ ra sao và cuộc sống thay đổi thế nào."),
       mc("b1-n04-r2", "When does the writer usually run on weekdays?", ["After work in the evening", "At lunchtime with colleagues", "Early in the morning before work"], 2, "My alarm goes off at half past five, and I run around the lake near my flat before work."),
       fill("b1-n04-r3", "The writer's running group at work meets every ___ morning.", ["Saturday"], "We meet every Saturday morning."),
       mc("b1-n04-r4", "Which change has the writer noticed?", ["The writer feels less stressed and sleeps better.", "The writer has started to enjoy rainy mornings.", "The writer now works fewer hours.", "The writer no longer needs an alarm."], 0, "I feel much less stressed than before, and I sleep better too."),

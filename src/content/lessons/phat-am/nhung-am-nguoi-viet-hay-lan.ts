@@ -73,8 +73,8 @@ export default lesson({
     B("Perfect. Save me a chair next to you!", "Tuyệt. Giữ cho mình một cái ghế cạnh bạn nhé!"),
   ),
   dialogueQuestions: [
-    listenQ("pa-n09-d1", "Bữa tối của cả nhóm ở đâu?", "The team is having dinner at a new restaurant on Spring Street.", ["Ở một nhà hàng mới trên phố Spring", "Ở nhà của Sarah", "Ở căng tin văn phòng"], 0, "“at a new restaurant on Spring Street”. Spring và street đều có cụm đầu /spr/, /str/, đọc liền không chèn “ơ”."),
-    mc("pa-n09-d2", "Minh có cần mặc com-lê không?", ["Có, phải mặc com-lê", "Không, mặc quần jeans cũng được", "Phải mặc áo sơ mi trắng"], 1, "Sarah nói “Jeans are fine. It's not a fancy place.”"),
+    listenQ("pa-n09-d1", "Bữa tối của cả nhóm ở đâu?", "The team is having dinner at a new restaurant on Spring Street.", ["Ở nhà hàng trên phố Spring", "Ở nhà của Sarah gần ga", "Ở căng tin của văn phòng"], 0, "“at a new restaurant on Spring Street”. Spring và street đều có cụm đầu /spr/, /str/, đọc liền không chèn “ơ”."),
+    mc("pa-n09-d2", "Minh có cần mặc com-lê không?", ["Có, phải mặc com-lê", "Không, jeans cũng được", "Phải mặc áo sơ mi trắng"], 1, "Sarah nói “Jeans are fine. It's not a fancy place.”"),
     mc("pa-n09-d3", "Hai người sẽ đến nhà hàng bằng gì?", ["Đi taxi", "Đi bộ từ văn phòng", "Đi tàu"], 2, "Sarah nói “Let's take the train together after work.” Train bắt đầu bằng cụm /tr/."),
   ],
   reading: reading({
@@ -90,10 +90,10 @@ Third, I put a small vowel in street, so it sounded like "suh-treet". My teacher
 I practise these words for five minutes every morning, and now my friends understand me.`,
     glossary: [["mix up", "lẫn lộn"], ["hold my nose", "bịt mũi"], ["round", "tròn"], ["tongue", "cái lưỡi"], ["slide", "trượt"]],
     questions: [
-      mc("pa-n09-r1", "Bài viết chủ yếu kể về điều gì?", ["Quê hương Hải Phòng của Hoa", "Ba âm Hoa từng đọc sai và cách Hoa sửa", "Cách học từ vựng mỗi sáng"], 1, "Mỗi đoạn kể một âm Hoa từng đọc sai (light, rice, street) và cách sửa."),
+      mc("pa-n09-r1", "Bài viết chủ yếu kể về điều gì?", ["Quê hương Hải Phòng của Hoa", "Ba âm Hoa từng đọc sai", "Cách Hoa học từ vựng mỗi sáng"], 1, "Mỗi đoạn kể một âm Hoa từng đọc sai (light, rice, street) và cách sửa."),
       mc("pa-n09-r2", "Hoa bịt mũi khi luyện để làm gì?", ["Để kiểm tra mình đang đọc /n/ hay /l/", "Để đọc /r/ cho tròn môi", "Để không chèn nguyên âm vào street"], 0, "“I hold my nose when I practise: n stops, but l does not.” Bịt mũi thì /n/ bị tắc."),
       fill("pa-n09-r3", "An English r has ___ lips. (tròn)", ["round"], "“An English r has round lips, and the tongue does not touch anything.”"),
-      mc("pa-n09-r4", "Lúc đầu Hoa đọc street nghe như thế nào?", ["Thiếu âm /t/ ở cuối", "Giống từ night", "Có thêm một nguyên âm nhỏ: “suh-treet”"], 2, "“I put a small vowel in street, so it sounded like suh-treet.”"),
+      mc("pa-n09-r4", "Lúc đầu Hoa đọc street nghe như thế nào?", ["Thiếu âm /t/ ở cuối từ", "Giống hệt từ night", "Thừa một nguyên âm"], 2, "“I put a small vowel in street, so it sounded like suh-treet.”"),
       mc("pa-n09-r5", "Mỗi sáng Hoa luyện bao lâu?", ["Năm phút", "Mười lăm phút", "Một tiếng"], 0, "“I practise these words for five minutes every morning.”"),
     ],
   }),

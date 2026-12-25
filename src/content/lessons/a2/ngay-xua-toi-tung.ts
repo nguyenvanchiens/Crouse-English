@@ -53,11 +53,11 @@ export default lesson({
   exercises: [
     mc("a2-n03-1", "When I was a child, I ___ climb trees in my village.", ["use to", "was use to", "used to", "uses to"], 2, "Câu khẳng định nói về thói quen ngày xưa: used to + động từ nguyên mẫu."),
     mc("a2-n03-2", "Chọn câu đúng.", ["I used to go to Da Lat three times last year.", "I went to Da Lat three times last year.", "I didn't went to Da Lat last year."], 1, "Có số lần cụ thể (three times) và thời điểm (last year) thì dùng quá khứ đơn, không dùng used to."),
-    fill("a2-n03-3", "My grandfather ___ smoke, but he stopped ten years ago.", ["used to"], "Ông từng có thói quen hút thuốc, giờ đã bỏ: used to smoke. Thói quen ngày xưa, bây giờ không còn, thì dùng used to."),
+    fill("a2-n03-3", "My grandfather ___ smoke, but he stopped ten years ago. (hai từ)", ["used to"], "Ông từng có thói quen hút thuốc, giờ đã bỏ: used to smoke. Thói quen ngày xưa, bây giờ không còn, thì dùng used to."),
     fill("a2-n03-4", "Did you ___ to walk to school?", ["use"], "Trong câu hỏi đã có did, nên dùng use to, không có d."),
     reorder("a2-n03-5", "I didn't use to like vegetables.", "Phủ định: didn't use to + động từ nguyên mẫu."),
     reorder("a2-n03-6", "Did you use to live in the countryside?", "Nghi vấn: Did + chủ ngữ + use to + động từ nguyên mẫu."),
-    listen("a2-n03-7", "There used to be a big tree in front of my house.", ["Trước nhà tôi ngày xưa từng có một cái cây to.", "Trước nhà tôi sẽ có một cái cây to.", "Trước nhà tôi bây giờ có một cái cây to."], 0, "There used to be nghĩa là ngày xưa từng có, bây giờ không còn."),
+    listen("a2-n03-7", "There used to be a big tree in front of my house.", ["Trước nhà tôi ngày xưa có một cái cây to.", "Trước nhà tôi sẽ có một cái cây to.", "Trước nhà tôi bây giờ có một cái cây to."], 0, "There used to be nghĩa là ngày xưa từng có, bây giờ không còn."),
     listen("a2-n03-8", "She didn't use to be shy.", ["Ngày xưa cô ấy rất nhút nhát.", "Bây giờ cô ấy không còn nhút nhát.", "Ngày xưa cô ấy đâu có nhút nhát."], 2, "Didn't use to be: ngày xưa không phải như vậy. Hàm ý là bây giờ cô ấy lại nhút nhát."),
     correct("a2-n03-9", "Did your father used to smoke?", ["Did your father use to smoke?"], "Câu hỏi đã có did báo quá khứ, nên used to bỏ chữ d thành use to."),
     correct("a2-n03-10", "My sister use to be very shy, but now she is very friendly.", ["My sister used to be very shy, but now she is very friendly.", "My sister used to be very shy, but now she's very friendly."], "Câu khẳng định nói về ngày xưa phải là used to, có chữ d. Chữ d không nghe rõ khi nói nhưng khi viết thì không được thiếu."),
@@ -95,7 +95,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("a2-n03-d1", "Hồi nhỏ Lan đi học bằng gì?", "No, I didn't. I used to ride my bike to school with the children next door.", ["Đi bộ", "Đi xe đạp", "Đi xe buýt", "Được bố mẹ chở"], 1, "I used to ride my bike to school: ngày xưa Lan hay đạp xe đi học cùng con nhà hàng xóm."),
-    mc("a2-n03-d2", "Vì sao bây giờ trẻ con trong làng không thể bơi ở chỗ Lan bơi ngày xưa?", ["Vì nước sông quá lạnh", "Vì con sông không còn nữa, ở đó giờ là một con đường lớn", "Vì trẻ con bây giờ không biết bơi", "Vì Lan không cho"], 1, "There used to be a small river (ngày xưa có, giờ không còn), rồi Lan nói Now there's a big road there. Ghép hai câu này mới ra câu trả lời."),
+    mc("a2-n03-d2", "Vì sao bây giờ trẻ con trong làng không thể bơi ở chỗ Lan bơi ngày xưa?", ["Vì nước sông bây giờ quá lạnh", "Vì con sông đó không còn nữa", "Vì trẻ con giờ không biết bơi", "Vì người lớn không cho bơi"], 1, "There used to be a small river (ngày xưa có, giờ không còn), rồi Lan nói Now there's a big road there. Ghép hai câu này mới ra câu trả lời."),
     mc("a2-n03-d3", "Lan thường về quê vào dịp nào?", ["Mỗi cuối tuần", "Dịp Tết", "Mỗi mùa hè"], 1, "I usually go back at Tet: Lan thường về quê vào dịp Tết."),
   ],
   reading: reading({
@@ -116,11 +116,11 @@ Now the lake isn't there. There's a big shopping centre in its place, and the st
       ["misses", "nhớ, tiếc nhớ (miss)"],
     ],
     questions: [
-      mc("a2-n03-r1", "Bài đọc chủ yếu nói về điều gì?", ["Cuộc sống ở Hà Nội hồi ông của tác giả còn nhỏ, so với bây giờ", "Cách bắt cá ở hồ", "Một trung tâm thương mại mới ở Hà Nội", "Chuyến đi chơi của hai ông cháu"], 0, "Bài kể ngày xưa (used to) rồi so với bây giờ (Now the lake isn't there...)."),
+      mc("a2-n03-r1", "Bài đọc chủ yếu nói về điều gì?", ["Hà Nội hồi ông còn nhỏ và bây giờ", "Cách bắt cá ở một cái hồ gần nhà", "Một trung tâm thương mại mới mở", "Một chuyến đi chơi của hai ông cháu"], 0, "Bài kể ngày xưa (used to) rồi so với bây giờ (Now the lake isn't there...)."),
       mc("a2-n03-r2", "Ngày xưa người Hà Nội chủ yếu đi lại bằng gì?", ["Ô tô", "Xe máy", "Xe đạp", "Xe buýt"], 2, "People used to ride bicycles everywhere. Xe máy là chuyện bây giờ."),
-      mc("a2-n03-r3", "Buổi tối, gia đình ông thường làm gì?", ["Xem ti vi", "Ngồi ngoài trời nói chuyện với hàng xóm", "Đi bắt cá", "Đi dạo phố"], 1, "They used to sit outside and talk with the neighbours, vì nhà không có ti vi."),
+      mc("a2-n03-r3", "Buổi tối, gia đình ông thường làm gì?", ["Quây quần xem ti vi trong nhà", "Ra ngồi ngoài nói chuyện", "Cùng nhau ra hồ bắt cá", "Đạp xe đi dạo phố phường"], 1, "They used to sit outside and talk with the neighbours, vì nhà không có ti vi."),
       fill("a2-n03-r4", "Hoàn thành câu theo bài đọc: There used to be a small ___ near his house.", ["lake"], "There used to be a small lake near his house: gần nhà ông ngày xưa có một cái hồ nhỏ."),
-      mc("a2-n03-r5", "Bây giờ ở chỗ cái hồ ngày xưa có gì?", ["Một khu chợ", "Một trường học", "Một trung tâm thương mại lớn", "Một công viên"], 2, "There's a big shopping centre in its place."),
+      mc("a2-n03-r5", "Bây giờ ở chỗ cái hồ ngày xưa có gì?", ["Một khu chợ đông người", "Một ngôi trường mới xây", "Một trung tâm mua sắm", "Một công viên rất rộng"], 2, "There's a big shopping centre in its place."),
     ],
   }),
   task: task({

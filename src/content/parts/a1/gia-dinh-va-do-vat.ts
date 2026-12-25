@@ -47,7 +47,7 @@ export default parts({
       { to: 12, ask: ["a1-2-h2"] },
     ],
     questions: [
-      mc("a1-2-h1", "Thứ đầu tiên Anna lấy từ trong túi ra là gì?", ["Một cái bút", "Một quyển sách to", "Một cái hộp to"], 1, "Anna tưởng mình lấy ra cái bút, nhưng Pete nói It is not a pen, rồi It is a big book: đó là một quyển sách to."),
+      mc("a1-2-h1", "Thứ đầu tiên Anna lấy từ trong túi ra là gì?", ["Một cái bút màu đỏ", "Một quyển sách to", "Một cái hộp to"], 1, "Anna tưởng mình lấy ra cái bút, nhưng Pete nói It is not a pen, rồi It is a big book: đó là một quyển sách to."),
       mc("a1-2-h2", "Anna nhắc đi nhắc lại điều gì?", ["Tớ không biết bút ở đâu", "Đây không phải túi của tớ", "Tớ biết là tớ có bút"], 2, "Anna nói mấy lần I know I have a pen: tớ biết là tớ có bút. Nhưng cô toàn lấy ra thứ khác: cái gối, tấm bản đồ, rồi cái đèn."),
     ],
     message: listenQ(

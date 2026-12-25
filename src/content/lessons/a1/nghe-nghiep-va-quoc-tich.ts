@@ -130,11 +130,11 @@ Questions? Ask Ms Pham, our manager. Her phone number is 0903 456 789.`,
       ["manager", "người quản lý"],
     ],
     questions: [
-      mc("a1-n04-r1", "Bài đọc này là gì?", ["Một thông báo giới thiệu đồng nghiệp mới", "Một quảng cáo tuyển nhân viên", "Một email xin nghỉ phép"], 0, "Câu đầu tiên: Welcome to our new colleagues! Bài giới thiệu những người mới vào công ty."),
+      mc("a1-n04-r1", "Bài đọc này là gì?", ["Lời chào đồng nghiệp mới", "Quảng cáo tuyển nhân viên", "Email xin nghỉ phép một tuần"], 0, "Câu đầu tiên: Welcome to our new colleagues! Bài giới thiệu những người mới vào công ty."),
       mc("a1-n04-r2", "Linh làm nghề gì?", ["Kỹ sư", "Kế toán", "Giáo viên"], 1, "She's from Hue, and she's an accountant."),
       mc("a1-n04-r3", "Ông Sato là người nước nào, bao nhiêu tuổi?", ["Người Hàn Quốc, 42 tuổi", "Người Nhật, 24 tuổi", "Người Nhật, 42 tuổi"], 2, "He's Japanese... he's forty-two: người Nhật, bốn mươi hai tuổi."),
       fill("a1-n04-r4", "Tom và Emma là người Anh: They're ___.", ["English", "British"], "Người Anh là English, viết hoa chữ cái đầu và không có a, an."),
-      mc("a1-n04-r5", "Nếu có câu hỏi, nhân viên mới hỏi ai?", ["Chị Linh", "Bà Phạm, người quản lý", "Ông Sato"], 1, "Questions? Ask Ms Pham, our manager."),
+      mc("a1-n04-r5", "Nếu có câu hỏi, nhân viên mới hỏi ai?", ["Chị Linh, kế toán", "Bà Phạm, quản lý", "Ông Sato, kỹ sư"], 1, "Questions? Ask Ms Pham, our manager."),
     ],
   }),
   task: task({

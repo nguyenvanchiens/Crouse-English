@@ -55,7 +55,7 @@ export default parts({
     ],
     questions: [
       mc("a1-n20-h1", "Nghe Marsha rủ, Anna trả lời thế nào?", ["Nhận lời ngay", "Xin lỗi vì không đi được", "Hẹn Marsha sang tuần sau"], 1, "Anna nói Sorry, I can't come with you: xin lỗi, tớ không đi cùng cậu được."),
-      mc("a1-n20-h2", "Tối thứ Bảy, Anna sẽ làm gì?", ["Đi dự tiệc với Marsha", "Đi lấy bằng lái xe", "Ở nhà một mình"], 0, "Biết bữa tiệc vào buổi tối, Anna đổi ý: I can come with you to the party on Saturday night. Vậy là tối thứ Bảy Anna đi cùng Marsha."),
+      mc("a1-n20-h2", "Tối thứ Bảy, Anna sẽ làm gì?", ["Đi dự một bữa tiệc", "Đi lấy bằng lái xe", "Ở nhà một mình"], 0, "Biết bữa tiệc vào buổi tối, Anna đổi ý: I can come with you to the party on Saturday night. Vậy là tối thứ Bảy Anna đi cùng Marsha."),
     ],
     message: listenQ(
       "a1-n20-m1",

@@ -68,8 +68,8 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("pa-n03-d1", "Nam và Kate hẹn gặp nhau lúc mấy giờ, ở đâu?", "At nine. We can meet near the bridge.", ["Chín giờ, gần cây cầu", "Chín giờ, ở nhà Kate", "Mười giờ, gần cây cầu"], 0, "“At nine. We can meet near the bridge.” Near /nɪə/ trượt “i-ơ”."),
-    mc("pa-n03-d2", "Vì sao Kate nên mang áo khoác?", ["Vì trời rất lạnh", "Vì buổi chiều trời hay mưa", "Vì hai người đi thuyền"], 1, "Nam nói “It often rains in the afternoon.”"),
-    mc("pa-n03-d3", "Kate còn muốn làm gì ở phố cổ?", ["Mua một chiếc điện thoại", "Ăn trưa gần sông", "Chụp ảnh bên những con thuyền"], 2, "Kate nói “I'd like a photo by the boats, too.”"),
+    mc("pa-n03-d2", "Vì sao Kate nên mang áo khoác?", ["Vì trời Chủ nhật sẽ rất lạnh", "Vì buổi chiều hay có mưa", "Vì hai người sẽ đi thuyền"], 1, "Nam nói “It often rains in the afternoon.”"),
+    mc("pa-n03-d3", "Kate còn muốn làm gì ở phố cổ?", ["Mua một chiếc điện thoại", "Ăn trưa ở gần sông", "Chụp ảnh bên thuyền"], 2, "Kate nói “I'd like a photo by the boats, too.”"),
   ],
   reading: reading({
     title: "Tin nhắn của Nam",
@@ -85,10 +85,10 @@ See you soon,
 Nam`,
     glossary: [["gate", "cổng"], ["light", "đèn, ánh đèn"], ["boat ride", "chuyến đi thuyền"], ["bus stop", "bến xe buýt"]],
     questions: [
-      mc("pa-n03-r1", "Nam viết tin nhắn này để làm gì?", ["Mời Kate đi ăn tối", "Chào đón và dặn dò Kate khi đến Hội An", "Xin lỗi vì đến muộn"], 1, "Nam chào mừng Kate, chỉ nhà mình và dặn mang áo khoác, gọi điện khi đến bến xe."),
+      mc("pa-n03-r1", "Nam viết tin nhắn này để làm gì?", ["Mời Kate đi ăn tối ở phố cổ", "Chào và dặn Kate vài điều", "Xin lỗi Kate vì đến muộn"], 1, "Nam chào mừng Kate, chỉ nhà mình và dặn mang áo khoác, gọi điện khi đến bến xe."),
       mc("pa-n03-r2", "Nhà của Nam trông thế nào?", ["Nhà màu nâu, cổng màu trắng", "Nhà màu trắng, cổng màu nâu", "Nhà màu nâu, cổng màu đen", "Nhà màu trắng, không có cổng"], 0, "“It's a brown house with a white gate.” Brown /braʊn/ có /aʊ/, white /waɪt/ có /aɪ/."),
       fill("pa-n03-r3", "You can take a boat ride for ___ dollars. (số tiền)", ["five", "5"], "“You can take a boat ride for five dollars.”"),
-      mc("pa-n03-r4", "Buổi tối ở phố cổ có gì?", ["Chợ đêm và nhạc sống", "Nhiều xe buýt và taxi", "Đèn trên cây và thuyền trên sông"], 2, "“There are lights in the trees and boats on the river.”"),
+      mc("pa-n03-r4", "Buổi tối ở phố cổ có gì?", ["Chợ đêm và nhạc sống", "Nhiều xe buýt và taxi", "Đèn trên cây và thuyền"], 2, "“There are lights in the trees and boats on the river.”"),
       mc("pa-n03-r5", "Nam dặn Kate gọi điện cho mình khi nào?", ["Khi Kate ở bến xe buýt", "Trước khi Kate lên máy bay", "Khi trời mưa"], 0, "“Phone me from the bus stop, and I can meet you there.”"),
     ],
   }),

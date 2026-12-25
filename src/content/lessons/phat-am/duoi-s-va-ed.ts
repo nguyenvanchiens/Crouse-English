@@ -68,8 +68,8 @@ export default lesson({
     B("What a busy family! Mine just relaxes.", "Gia đình anh bận rộn thật! Nhà tôi thì chỉ nghỉ ngơi thôi."),
   ),
   dialogueQuestions: [
-    listenQ("pa-n06-d1", "Con trai của Sarah làm gì vào cuối tuần?", "No. He watches football on TV and plays games.", ["Chơi đàn piano", "Xem bóng đá và chơi điện tử", "Nấu bữa trưa"], 1, "“He watches football on TV and plays games.” Watches có âm tiết /ɪz/, plays kết thúc bằng /z/."),
-    mc("pa-n06-d2", "Vợ của Hùng thường làm gì?", ["Rửa bát", "Trông bọn trẻ", "Sửa đèn, đồng hồ và xe đạp"], 2, "Hùng nói “She fixes lamps, clocks and bikes.” Rửa bát là việc của Hùng, trông bọn trẻ là việc của mẹ Hùng."),
+    listenQ("pa-n06-d1", "Con trai của Sarah làm gì vào cuối tuần?", "No. He watches football on TV and plays games.", ["Chơi đàn piano", "Xem bóng đá", "Nấu bữa trưa"], 1, "“He watches football on TV and plays games.” Watches có âm tiết /ɪz/, plays kết thúc bằng /z/."),
+    mc("pa-n06-d2", "Vợ của Hùng thường làm gì?", ["Rửa bát đĩa", "Trông bọn trẻ", "Sửa đồ đạc"], 2, "Hùng nói “She fixes lamps, clocks and bikes.” Rửa bát là việc của Hùng, trông bọn trẻ là việc của mẹ Hùng."),
     mc("pa-n06-d3", "Ai đến thăm nhà Hùng vào Chủ nhật?", ["Mẹ của Hùng", "Sarah", "Con gái của Sarah"], 0, "“She visits us on Sundays and watches the children.” She ở đây là mẹ của Hùng."),
   ],
   reading: reading({
@@ -83,8 +83,8 @@ And me? I teach English to two kids next door. They practise the -ed words with 
 What happens in your house on Sundays?`,
     glossary: [["whole", "cả, toàn bộ"], ["guitar", "đàn ghi-ta"], ["next door", "nhà bên cạnh"], ["practise", "luyện tập"], ["laugh", "cười"]],
     questions: [
-      mc("pa-n06-r1", "Bài viết kể về điều gì?", ["Một chuyến đi chơi xa của gia đình Mai", "Những việc mỗi người trong nhà Mai làm vào Chủ nhật", "Công việc của bố Mai ở văn phòng"], 1, "Mỗi đoạn kể việc của một người trong nhà vào ngày Chủ nhật."),
-      mc("pa-n06-r2", "Bố của Mai làm gì vào Chủ nhật?", ["Rửa xe ô tô và sửa chiếc xe đạp cũ", "Nấu bữa trưa", "Đọc sách và xem phim"], 0, "“He washes the car and fixes his old bike.”"),
+      mc("pa-n06-r1", "Bài viết kể về điều gì?", ["Một chuyến đi chơi xa của cả nhà", "Việc của từng người vào Chủ nhật", "Công việc của bố Mai ở văn phòng"], 1, "Mỗi đoạn kể việc của một người trong nhà vào ngày Chủ nhật."),
+      mc("pa-n06-r2", "Bố của Mai làm gì vào Chủ nhật?", ["Rửa xe và sửa xe đạp", "Nấu bữa trưa cho cả nhà", "Đọc sách và xem phim"], 0, "“He washes the car and fixes his old bike.”"),
       fill("pa-n06-r3", "My mother makes fish ___ and rice. (món canh, súp)", ["soup"], "“She makes fish soup and rice.”"),
       mc("pa-n06-r4", "Trong các từ của bài, từ nào có đuôi -s đọc là /ɪz/?", ["plays", "reads", "washes", "gets"], 2, "Wash tận cùng bằng /ʃ/ nên washes đọc /ˈwɒʃ.ɪz/. Plays, reads đọc /z/; gets đọc /s/."),
       mc("pa-n06-r5", "Ai “hát” theo khi Nam chơi đàn?", ["Chị Lan", "Con chó", "Mẹ của Mai"], 1, "“He plays the guitar in his room, and our dog sings with him!”"),

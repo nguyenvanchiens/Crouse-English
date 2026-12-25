@@ -66,7 +66,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("pa-n02-d1", "Con cừu nhồi bông giá bao nhiêu?", "The sheep is three dollars and the ship is six.", ["Sáu đô", "Ba đô", "Mười đô"], 1, "“The sheep is three dollars”: con cừu ba đô, con tàu sáu đô."),
-    mc("pa-n02-d2", "Cuối cùng vị khách mua gì?", ["Chỉ mua con tàu", "Chỉ mua con cừu", "Mua cả con tàu và con cừu"], 2, "Vị khách nói “I'll take the ship and the sheep”."),
+    mc("pa-n02-d2", "Cuối cùng vị khách mua gì?", ["Chỉ con tàu", "Chỉ con cừu", "Cả hai món"], 2, "Vị khách nói “I'll take the ship and the sheep”."),
   ],
   reading: reading({
     title: "Quảng cáo chuyến tàu Hạ Long",
@@ -79,7 +79,7 @@ In the afternoon, the ship stops at a small island. There are birds and a little
 Tickets are forty dollars for adults and twenty dollars for children. The ship is often full at the weekend, so book early!`,
     glossary: [["deck", "boong tàu"], ["island", "hòn đảo"], ["feed", "cho ăn"], ["adult", "người lớn"], ["book", "đặt (vé, chỗ)"]],
     questions: [
-      mc("pa-n02-r1", "Đây là loại văn bản gì?", ["Quảng cáo một chuyến đi tàu", "Thư gửi bạn bè", "Thực đơn nhà hàng"], 0, "Bài giới thiệu chuyến tàu, giờ chạy, giá vé và khuyên đặt vé sớm: đó là một quảng cáo."),
+      mc("pa-n02-r1", "Đây là loại văn bản gì?", ["Quảng cáo chuyến đi", "Thư gửi một người bạn", "Thực đơn của nhà hàng"], 0, "Bài giới thiệu chuyến tàu, giờ chạy, giá vé và khuyên đặt vé sớm: đó là một quảng cáo."),
       mc("pa-n02-r2", "Tàu quay về lúc mấy giờ?", ["Chín giờ sáng", "Năm giờ chiều", "Bốn giờ chiều", "Mười hai giờ trưa"], 1, "“It comes back at five.” Chín giờ là giờ tàu chạy."),
       fill("pa-n02-r3", "Tea and ___ are free. (pho mát)", ["cheese"], "Cheese /tʃiːz/ có /iː/ dài, giống sheep."),
       mc("pa-n02-r4", "Trên đảo, trẻ em có thể làm gì?", ["Câu cá", "Bơi ở biển", "Cho cừu ăn"], 2, "“Children can feed the sheep.”"),

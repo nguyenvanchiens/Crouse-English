@@ -97,7 +97,7 @@ export default lesson({
     B("Great. See you at the gym on Friday!", "Hay quá. Hẹn gặp anh ở phòng tập vào thứ Sáu nhé!"),
   ),
   dialogueQuestions: [
-    listenQ("a1-n08-d1", "Nam ăn sáng ở đâu?", "At a small café. I eat pho there every day.", ["Ở nhà", "Ở một quán cà phê nhỏ", "Ở công ty"], 1, "At a small café: ở một quán cà phê nhỏ, ngày nào anh cũng ăn phở ở đó."),
+    listenQ("a1-n08-d1", "Nam ăn sáng ở đâu?", "At a small café. I eat pho there every day.", ["Ở nhà với vợ", "Ở quán cà phê", "Ở công ty"], 1, "At a small café: ở một quán cà phê nhỏ, ngày nào anh cũng ăn phở ở đó."),
     listenQ("a1-n08-d2", "Nam đi tập gym bao lâu một lần?", "Twice a week, on Tuesdays and Fridays.", ["Hai lần một tuần", "Ba lần một tuần", "Mỗi ngày"], 0, "Twice a week là hai lần một tuần. Ba lần một tuần là David."),
     mc("a1-n08-d3", "Vợ David làm gì sau khi tan làm lúc bốn giờ?", ["Đi tập gym", "Đi chợ", "Dạy tiếng Anh ở nhà"], 1, "David nói At four o'clock. Then she goes to the market: bốn giờ cô ấy tan làm, sau đó cô ấy đi chợ."),
   ],
@@ -127,7 +127,7 @@ Hoa`,
       mc("a1-n08-r2", "Cả nhà ăn sáng lúc mấy giờ?", ["6:00", "6:30", "7:15"], 1, "Have breakfast at half past six: sáu giờ rưỡi. Sáu giờ là lúc cả nhà thức dậy."),
       mc("a1-n08-r3", "Con trai chị Hoa đi học lúc mấy giờ?", ["7:00", "7:45", "7:15"], 2, "Our son goes to school at quarter past seven: bảy giờ mười lăm. Bảy giờ là giờ chồng chị đi làm."),
       fill("a1-n08-r4", "Cả nhà đi chợ hai lần một tuần: We go to the market ___ a week.", ["twice", "two times"], "Hai lần là twice."),
-      mc("a1-n08-r5", "Chủ nhật, gia đình chị Hoa làm gì?", ["Đi chợ", "Về quê thăm bố mẹ chị Hoa", "Ở nhà nấu ăn"], 1, "On Sundays, we visit my parents in the countryside."),
+      mc("a1-n08-r5", "Chủ nhật, gia đình chị Hoa làm gì?", ["Cùng nhau đi chợ", "Về quê thăm bố mẹ", "Ở nhà nấu món ngon"], 1, "On Sundays, we visit my parents in the countryside."),
     ],
   }),
   task: task({
