@@ -77,8 +77,8 @@ export function wonBadges(before: ProgressState, after: ProgressState, told: rea
 
 const UNIT: Record<string, string> = { lessons: "bài", streak: "ngày", words: "từ", goal: "lần", days: "ngày", perfect: "lần", certificate: "khóa" };
 
-/** The badge to go for after this one, "Thói quen thép, 7/30 ngày"; null at the end of its ladder. */
+/** The badge to go for after this one, "Thói quen thép, 7/30 ngày", the count on one line; null at the end of its ladder. */
 export function nextLine(badge: Badge, all: readonly Badge[]): string | null {
   const next = all.find((b) => !b.earned && family(b) === family(badge));
-  return next ? `${next.name}, ${next.have}/${next.need} ${UNIT[family(next)]}` : null;
+  return next ? `${next.name}, ${next.have}/${next.need}\u00a0${UNIT[family(next)]}` : null;
 }

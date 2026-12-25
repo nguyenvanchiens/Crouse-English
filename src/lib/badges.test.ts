@@ -33,11 +33,11 @@ describe("what comes after a badge", () => {
   const next = (s: ProgressState, id: string) => nextLine(badges(s).find((b) => b.id === id)!, badges(s));
 
   it("is the next of its family, with how far it is", () => {
-    expect(next(daily(7), "streak-7")).toBe("Thói quen thép, 7/30 ngày");
-    expect(next(daily(3), "streak-3")).toBe("Một tuần trọn vẹn, 3/7 ngày");
-    expect(next(daily(7), "lessons-1")).toBe("Bước đầu tiên, 0/1 bài");
-    expect(next(daily(7), "words-50")).toBe("50 từ trong đầu, 0/50 từ");
-    expect(next(daily(7), "goal-1")).toBe("Đúng hẹn, 0/1 lần");
+    expect(next(daily(7), "streak-7")).toBe("Thói quen thép, 7/30\u00a0ngày");
+    expect(next(daily(3), "streak-3")).toBe("Một tuần trọn vẹn, 3/7\u00a0ngày");
+    expect(next(daily(7), "lessons-1")).toBe("Bước đầu tiên, 0/1\u00a0bài");
+    expect(next(daily(7), "words-50")).toBe("50 từ trong đầu, 0/50\u00a0từ");
+    expect(next(daily(7), "goal-1")).toBe("Đúng hẹn, 0/1\u00a0lần");
   });
 
   it("is nothing at the end of a ladder", () => {
