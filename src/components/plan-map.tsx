@@ -153,7 +153,7 @@ export function PlanMap({ input, goals }: { input: PlanInput; goals: Record<stri
   return (
     <div className="space-y-12">
       <header>
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Bản đồ lộ trình tới C1</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Bản đồ lộ trình tới C1</h1>
         <p className="mt-4 max-w-3xl text-lg">
           Giống mục lục của một cuốn sách: {stages.length} chặng đi theo thứ tự, mỗi chặng chia thành chương và bài. Nhìn vào là biết học để được gì, mình
           đang ở đâu và phía trước còn gì.

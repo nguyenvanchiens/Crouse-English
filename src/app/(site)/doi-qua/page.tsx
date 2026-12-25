@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function RewardsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-      <h1 className="font-display text-5xl font-extrabold leading-tight">Đổi quà</h1>
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Đổi quà</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
         Mỗi bài học, mỗi từ nhớ được và mỗi ngày học đều đặn đều mang lại điểm. Dùng điểm để đổi quà cho hồ sơ học của bạn, hoặc
         thẻ đóng băng để giữ chuỗi ngày học. Điểm lưu trên trình duyệt bạn đang dùng.

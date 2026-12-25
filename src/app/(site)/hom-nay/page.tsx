@@ -10,7 +10,7 @@ export default async function TodayPage() {
   const input = await loadPlanInput();
   if (!input) notFound();
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
       {/* the day to show comes from ?ngay=, read in the browser */}
       <Suspense fallback={<div className="clay h-96 animate-pulse bg-card" aria-hidden />}>
         <TodayPlan input={input} />

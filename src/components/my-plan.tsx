@@ -116,7 +116,7 @@ export function MyPlan({ input }: { input: PlanInput }) {
     <div className="space-y-14">
       <header>
         <p className="font-semibold text-ink-soft">Xin chào, {session.user}</p>
-        <h1 className="mt-1 font-display text-5xl font-extrabold leading-tight">Lộ trình của tôi: tới C1</h1>
+        <h1 className="mt-1 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Lộ trình của tôi: tới C1</h1>
         <div className="clay mt-6 p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold">Mình đang ở đâu</h2>
           <p className="mt-2 text-lg">

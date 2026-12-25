@@ -26,8 +26,8 @@ function CatalogSkeleton({ count }: { count: number }) {
 export default async function CoursesPage() {
   const courses = await getCourseSummaries();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="font-display text-5xl font-extrabold leading-tight">Khóa học tiếng Anh</h1>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Khóa học tiếng Anh</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
         Chọn khóa theo mục tiêu và trình độ. Chưa biết mình ở đâu? Làm bài kiểm tra trình độ, 5–20 phút.
       </p>

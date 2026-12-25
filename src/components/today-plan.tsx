@@ -201,7 +201,7 @@ export function TodayPlan({ input }: { input: PlanInput }) {
         <p className="font-semibold text-ink-soft">
           {dateVi(view)} · Ngày thứ {dayNo} của lộ trình
         </p>
-        <h1 className="mt-1 font-display text-5xl font-extrabold leading-tight">
+        <h1 className="mt-1 font-display text-4xl font-extrabold leading-tight sm:text-5xl">
           {live ? "Hôm nay học gì" : view === addDayKey(today, 1) ? "Ngày mai học gì" : `Ngày ${dayNo} học gì`}
         </h1>
         {!live && (

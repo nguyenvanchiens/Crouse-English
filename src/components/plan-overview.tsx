@@ -86,7 +86,7 @@ export function PlanOverview({ input }: { input: PlanInput }) {
   return (
     <div className="space-y-12">
       <header>
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Tổng quan</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Tổng quan</h1>
         <p className="mt-3 max-w-3xl text-lg">
           {today < PLAN_START ? (
             <>Lộ trình bắt đầu ngày <strong>{dmy(PLAN_START)}</strong>.</>

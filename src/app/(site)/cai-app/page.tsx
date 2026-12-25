@@ -33,7 +33,7 @@ const FAQ = [
 
 export default function InstallPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
       <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Cài app lên điện thoại</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
         Cài Crouse English lên màn hình chính: có biểu tượng riêng, mở toàn màn hình như ứng dụng, xem lại được trang đã mở khi không có mạng. Miễn phí, không cần

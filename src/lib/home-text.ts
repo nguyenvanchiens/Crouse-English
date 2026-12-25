@@ -26,8 +26,8 @@ export function calledBy(name: string | null): string {
 /** How many days ago somebody last studied; null for who never has. */
 const daysSince = ({ streak }: ProgressState, today: string): number | null => (streak.lastDay === null ? null : dayNumber(today) - dayNumber(streak.lastDay));
 
-/** After so many days without study somebody is not only behind: they are coming back. */
-const AWAY = 4;
+/** After so many days without study somebody is not only behind: they are coming back (lib/done-text says so too). */
+export const AWAY = 4;
 export const wasAway = (state: ProgressState, today: string): boolean => (daysSince(state, today) ?? 0) >= AWAY;
 
 /** Which of these days have study on them; the last one is known even where the days have no keys of their own (see studyDays). */

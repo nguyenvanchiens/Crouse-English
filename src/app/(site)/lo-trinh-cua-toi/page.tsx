@@ -9,7 +9,7 @@ export default async function MyPlanPage() {
   const input = await loadPlanInput();
   if (!input) notFound();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       <MyPlan input={input} />
     </div>
   );

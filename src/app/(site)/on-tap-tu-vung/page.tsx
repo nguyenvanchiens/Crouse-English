@@ -28,8 +28,8 @@ export default async function VocabReviewPage() {
     }
   }
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <h1 className="font-display text-5xl font-extrabold leading-tight">Ôn từ vựng</h1>
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Ôn từ vựng</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
         Từ bạn đã gặp trong bài học và lượt luyện nhanh sẽ quay lại đúng lúc sắp quên. Nhớ thì lâu dần mới gặp lại: 1, 2, 4, 7, 15, 30, 60
         rồi 120 ngày; quên thì gặp lại ngay hôm sau. Mỗi ngày chỉ cần vài phút.

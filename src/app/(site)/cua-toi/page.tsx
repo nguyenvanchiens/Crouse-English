@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Khóa học của tôi | Crouse Engl
 export default async function MyCoursesPage() {
   const courses = await getCourseSummaries();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="font-display text-5xl font-extrabold leading-tight">Khóa học của tôi</h1>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Khóa học của tôi</h1>
       <MyCourses courses={courses} />
     </div>
   );

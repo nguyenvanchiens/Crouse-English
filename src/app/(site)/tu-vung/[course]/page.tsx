@@ -24,11 +24,11 @@ export default async function CourseWordBankPage(props: PageProps<"/tu-vung/[cou
   // A1 teaches some of them in the short parts of its lessons
   const someTaught = flattenLessons(course).some(({ lesson }) => lesson.extras?.length);
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       <p className="font-semibold text-ink-soft">
         <Link href="/tu-vung" className="-my-2 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-tangerine-deep">Kho từ vựng</Link> / {course.level}
       </p>
-      <h1 className="mt-2 font-display text-5xl font-extrabold leading-tight">Từ vựng {course.level}</h1>
+      <h1 className="mt-2 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Từ vựng {course.level}</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
         {n} từ thêm cho khóa {course.title}, chia theo {course.wordBank.length} chủ đề.{" "}
         {someTaught

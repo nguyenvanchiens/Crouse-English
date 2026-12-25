@@ -81,7 +81,7 @@ export function StudyCalendar({ input }: { input: PlanInput }) {
   return (
     <div className="space-y-12">
       <header>
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Lịch học tới C1</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Lịch học tới C1</h1>
         <p className="mt-3 max-w-3xl text-lg">
           Từng ngày, từ <strong>{dmy(fromKey)}</strong> đến khi đạt C1. Dự kiến xong lộ trình vào khoảng <strong>{dmy(finish)}</strong>, sau khoảng{" "}
           {Math.round(daysBetween(fromKey, finish) / 30.4)} tháng.

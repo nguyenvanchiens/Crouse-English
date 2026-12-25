@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default async function PlacementPage() {
   const [questions, courses] = await Promise.all([getPlacementTest(), getCourseSummaries()]);
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
       <PlacementTest bank={questions} courses={courses} />
     </div>
   );

@@ -50,7 +50,7 @@ export function LevelStrip({ courses, state }: { courses: Course[]; state: Progr
       {below && left?.test && (
         <p className="mt-1 text-sm">
           Cấp {below.level} chưa qua. {testLine(left)}.{" "}
-          <Link href={lessonHref(below.slug, left.test.slug)} className="inline-block py-1 font-semibold underline underline-offset-4">
+          <Link href={lessonHref(below.slug, left.test.slug)} className="-my-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
             {left.best === null ? "Làm thử" : "Làm lại"} bài kiểm tra {below.level}
           </Link>
         </p>

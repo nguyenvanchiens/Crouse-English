@@ -250,6 +250,8 @@ export interface Graded {
   /** pairs: the words mixed up */
   missed?: PackWord[];
 }
+/** The words of a sentence said aloud that were not made out. */
+export const notHeard = ({ heard = [] }: Graded): string[] => heard.filter((h) => !h.matched).map((h) => h.word.replace(/[.,!?;:]+$/, ""));
 
 /** A spoken sentence passes with this share of its words heard. */
 export const SPEAK_PASS = 70;

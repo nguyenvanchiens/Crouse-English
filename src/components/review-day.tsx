@@ -80,7 +80,7 @@ export function ReviewDay({ bank, input }: { bank: ReviewBank; input: PlanInput 
   if (days.length === 0) {
     return (
       <div>
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Ôn lại ngày đã học</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Ôn lại ngày đã học</h1>
         <div className="mt-8">
           <EmptyState title="Chưa có ngày nào để ôn" body="Học xong các việc của một ngày (tích Đã ôn chủ điểm ngữ pháp, hoặc học xong một bài), ngày đó sẽ hiện ở đây để ôn lại.">
             <Link href="/hom-nay" className="btn btn-primary">Hôm nay học gì</Link>
@@ -97,7 +97,7 @@ export function ReviewDay({ bank, input }: { bank: ReviewBank; input: PlanInput 
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Ôn lại ngày đã học</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Ôn lại ngày đã học</h1>
         <p className="mt-3 max-w-3xl text-lg">
           Kiểm tra xem bạn còn nắm được những gì đã học trong một ngày: tự nhớ lại các điểm chính trước, rồi làm vài câu hỏi rút từ chính các bài của ngày đó
           (thứ tự đáp án được xáo lại mỗi lần).

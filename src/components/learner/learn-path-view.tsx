@@ -231,7 +231,7 @@ export function LearnPathView({ course, state, step, children }: { course: Cours
     <section aria-labelledby="path-title" className="clay overflow-hidden p-5 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="path-title" className="font-display text-2xl font-extrabold">Lộ trình {course.title}</h2>
-        <Link href={`/khoa-hoc/${course.slug}`} className="text-sm font-semibold underline underline-offset-4">
+        <Link href={`/khoa-hoc/${course.slug}`} className="-my-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
           Xem giáo trình
         </Link>
       </div>

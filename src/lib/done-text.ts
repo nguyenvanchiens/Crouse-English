@@ -1,5 +1,6 @@
 import type { LessonPart } from "@/content/types";
 import { rewardById } from "@/content/rewards";
+import { AWAY } from "./home-text";
 import { inAppBrowser } from "./in-app";
 import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, lessonKey, studyDays, type ProgressState } from "./progress-core";
 import { POINTS } from "./points";
@@ -83,8 +84,6 @@ export function weekMarks(state: ProgressState, today: string): { day: string; m
 
 /** From so many days a longest chain is worth telling to who lost it. */
 const LONG_CHAIN = 3;
-/** After so many days without study somebody is coming back, as the home page has it. */
-const AWAY = 4;
 
 /** The days in a row that are said to be something. */
 const GREAT: Record<number, string> = { 7: "Một tuần trọn vẹn!", 14: "Tròn hai tuần!", 30: "Một tháng!", 50: "Nửa đường tới 100 ngày rồi!", 100: "Một trăm ngày!" };

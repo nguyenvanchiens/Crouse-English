@@ -7,6 +7,7 @@ import {
   buildable,
   distractors,
   grade,
+  notHeard,
   isRetry,
   isScored,
   itemAudio,
@@ -281,6 +282,13 @@ describe("checking answers", () => {
     const sp = pick("speak");
     expect(grade(sp, { kind: "speech", heard: "nice to meet you" }).ok).toBe(true);
     expect(grade(sp, { kind: "speech", heard: "nice" }).ok).toBe(false);
+  });
+
+  it("names the words of a spoken sentence that were not made out, also where it was good enough", () => {
+    const said = (heard: string) => notHeard(grade({ id: "x", kind: "speak", sentence: { en: "My cousin lives in Hue, near the river.", vi: "" } }, { kind: "speech", heard }));
+    expect(said("my cousin lives in hue near the river")).toEqual([]);
+    expect(said("my cosy lives in hue near the liver")).toEqual(["cousin", "river"]);
+    expect(notHeard(grade(pick("meaning"), { kind: "choice", index: 0 }))).toEqual([]);
   });
 
   it("the lesson's exercises, each its own way", () => {

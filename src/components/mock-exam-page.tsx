@@ -26,9 +26,9 @@ export async function MockExamPage({ level }: { level: Level }) {
   if (!course) notFound();
   const titles = Object.fromEntries(flattenLessons(course).map(({ lesson }) => [lesson.slug, lesson.title]));
   return (
-    <div className="mx-auto max-w-4xl space-y-14 px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-4xl space-y-14 px-4 py-10 sm:px-6 sm:py-16">
       <header>
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Thi thử {level} ở nhà</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Thi thử {level} ở nhà</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
           telc là một tổ chức thi ngôn ngữ của Đức, cho tải miễn phí một đề mẫu {level}. Đề có đủ nghe, đọc, viết và nói, nên cho bạn biết rõ
           hơn bài kiểm tra cuối khóa. Cả đề mất {exam.lasts}.

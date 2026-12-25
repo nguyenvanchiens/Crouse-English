@@ -14,6 +14,7 @@ import {
   isRetry,
   isScored,
   itemVoice,
+  notHeard,
   questionId,
   readsInstead,
   retriesOf,
@@ -457,6 +458,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const primaryLabel = card || graded ? "Tiếp tục" : "Kiểm tra";
   const primaryOff = !card && graded === null && (answer === null || item.kind === "pairs" || item.kind === "speak");
   const word = "word" in item ? item.word : null;
+  const unclear = graded ? notHeard(graded) : [];
   const label = labelOf(item, pack !== null) ?? (left && index === left.index ? { text: "Tiếp từ chỗ bạn dừng", tone: "border-ink/25 bg-card" } : null);
   const ownFoot = OWN_FOOT.has(item.kind) && !graded;
   const desk: Desk = {
@@ -565,7 +567,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
                 {happy ? <CheckCircle2 className="size-9 shrink-0 fill-card text-leaf short:size-7" aria-hidden /> : <XCircle className="size-9 shrink-0 fill-card text-tangerine-deep short:size-7" aria-hidden />}
                 <div className="min-w-0">
                   <p className={`font-display text-2xl font-extrabold leading-tight short:text-lg ${happy ? "text-leaf-ink" : "text-tangerine-ink"}`}>
-                    {item.kind === "pairs" ? (graded.ok ? "Ghép đúng hết!" : "Ghép xong rồi!") : graded.ok ? praise : item.kind === "speak" ? "Chưa rõ lắm" : "Đáp án đúng:"}
+                    {item.kind === "pairs" ? (graded.ok ? "Ghép đúng hết!" : "Ghép xong rồi!") : graded.ok ? (unclear.length > 0 ? "Gần đủ rồi!" : praise) : item.kind === "speak" ? "Chưa rõ lắm" : "Đáp án đúng:"}
                   </p>
                   {/* a word: the word, its sound and meaning say it all; anything else: the right answer */}
                   {word ? (
@@ -580,6 +582,11 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
                         {graded.answer}
                       </p>
                     )
+                  )}
+                  {graded.ok && unclear.length > 0 && (
+                    <p>
+                      Máy chưa nghe rõ: <strong lang="en">{unclear.join(", ")}</strong>
+                    </p>
                   )}
                   {graded.missed && graded.missed.length > 0 && (
                     <p>

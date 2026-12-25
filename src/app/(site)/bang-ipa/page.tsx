@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function IpaPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="font-display text-5xl font-extrabold leading-tight">Bảng phiên âm IPA</h1>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Bảng phiên âm IPA</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
         44 âm của tiếng Anh-Anh. Bấm vào một ô để nghe từ ví dụ và xem cách đặt lưỡi, môi. Học thuộc bảng này, bạn tự đọc được
         phiên âm của mọi từ trong từ điển.
