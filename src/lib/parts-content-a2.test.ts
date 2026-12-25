@@ -11,7 +11,7 @@ import { normalize } from "./scoring";
  */
 
 const course = COURSES.find((c) => c.slug === "tieng-anh-a2")!;
-const inCourse = course.modules.flatMap((m, i) => m.lessons.filter((l) => !l.review && !l.final && !l.late).map((l) => ({ l, chapter: i + 1 })));
+const inCourse = course.modules.flatMap((m, i) => m.lessons.filter((l) => !l.review && !l.final).map((l) => ({ l, chapter: i + 1 })));
 const bank = new Set((course.wordBank ?? []).flatMap((t) => t.words.map((w) => w.word)));
 
 const count = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;

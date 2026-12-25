@@ -14,6 +14,7 @@ import loiMoiVaDeNghi from "./loi-moi-va-de-nghi";
 import ngayXuaToiTung from "./ngay-xua-toi-tung";
 import quaKhuTiepDien from "./qua-khu-tiep-dien";
 import quaVaKhongDu from "./qua-va-khong-du";
+import quickHayQuickly from "./quick-hay-quickly";
 import soSanhVaMuaSam from "./so-sanh-va-mua-sam";
 import sucKhoeVaLoiKhuyen from "./suc-khoe-va-loi-khuyen";
 import tieuSu from "./tieu-su";
@@ -37,6 +38,7 @@ export const PARTS_A2: Record<string, LessonParts> = {
   "qua-va-khong-du": quaVaKhongDu,
   "cua-ai": cuaAi,
   "toi-cung-vay": toiCungVay,
+  "quick-hay-quickly": quickHayQuickly,
   "hoi-duong-va-di-lai": hoiDuongVaDiLai,
   "suc-khoe-va-loi-khuyen": sucKhoeVaLoiKhuyen,
   "da-phai-va-khong-the": daPhaiVaKhongThe,

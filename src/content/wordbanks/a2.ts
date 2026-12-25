@@ -577,6 +577,9 @@ const topics: WordTopic[] = [
       word("practise", "/ˈpræk.tɪs/", "luyện tập", "You should practise speaking every day.", "prac|tise", 0, "Động từ theo sau thêm -ing: practise speaking, không nói practise to speak. Danh từ viết là practice, đọc giống hệt."),
       word("report", "/rɪˈpɔːt/", "bản báo cáo", "My boss wants the report before lunch.", "re|port", 1, "Nhấn âm sau và giữ âm /t/ ở cuối. “Làm báo cáo” tiếng Anh nói là write a report."),
       word("truck", "/trʌk/", "xe tải (cách nói của người Mỹ)", "The truck is too big for this street.", "truck", 0, "Cùng là xe tải, người Anh hay nói lorry, người Mỹ nói truck."),
+      word("empty", "/ˈemp.ti/", "trống, vắng (không có ai, không có gì)", "The bus is almost empty on Sunday mornings.", "emp|ty", 0, "Chữ p đọc rất nhẹ, gần như chỉ khép môi. Ngược lại với empty: đông người là crowded, đầy là full."),
+      word("song", "/sɒŋ/", "bài hát", "Do you know any Vietnamese songs?", "song", 0, "Song là danh từ, sing là động từ: hát một bài là sing a song."),
+      word("beautifully", "/ˈbjuː.tɪ.fəl.i/", "rất hay, rất đẹp (cách làm)", "She plays the piano beautifully.", "beau|ti|ful|ly", 0, "Nhấn âm đầu: BIU-ti-fờ-li. Tả người, vật thì dùng beautiful (a beautiful song), tả cách làm thì thêm -ly: She sings beautifully."),
     ],
   },
 ];

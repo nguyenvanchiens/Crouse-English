@@ -17,11 +17,15 @@ import nCauTuongThuat from "../lessons/b1/cau-tuong-thuat";
 import nTinTucVaSuViec from "../lessons/b1/tin-tuc-va-su-viec";
 import nBiDongMoiThi from "../lessons/b1/bi-dong-moi-thi";
 import nMenhDeQuanHe from "../lessons/b1/menh-de-quan-he";
+import nMyselfVaEachOther from "../lessons/b1/myself-va-each-other";
 import nSoSanhNangCao from "../lessons/b1/so-sanh-nang-cao";
 import nCumDongTuThongDung from "../lessons/b1/cum-dong-tu-thong-dung";
 import { FINAL_EXTRA_TIENG_ANH_B1 } from "../banks/final-tieng-anh-b1";
 import { chapter, finalBank } from "../review";
-import type { Course } from "../types";
+import type { Course, Lesson } from "../types";
+
+/** Added in December 2026, when people were already learning this course: who is past its place is not sent back for it. */
+const late = (l: Lesson): Lesson => ({ ...l, late: true });
 
 export const tiengAnhB1: Course = {
   slug: "tieng-anh-b1",
@@ -55,7 +59,7 @@ export const tiengAnhB1: Course = {
     chapter(1, "Kể chuyện và trải nghiệm", [nKeLaiMotChuyen, nDaDuocBaoLau, nQuaKhuHoanThanh, nWouldVaUsedTo, nHienTaiHoanThanhTiepDien]),
     chapter(2, "Kế hoạch, quy định, suy đoán và giả định", [nTuongLaiTiepDienHoanThanh, nDongTuTheoSau, nQuyDinhVaMucDich, nSuyDoanHienTai, nNeuThi]),
     chapter(3, "Công việc và giao tiếp", [nCongViecVaPhongVan, nBayToYKien, nCauHoiDuoi, nCauHoiGianTiep, nCauTuongThuat]),
-    chapter(4, "Tin tức, mô tả và đời sống", [nTinTucVaSuViec, nBiDongMoiThi, nMenhDeQuanHe, nSoSanhNangCao, nCumDongTuThongDung]),
+    chapter(4, "Tin tức, mô tả và đời sống", [nTinTucVaSuViec, nBiDongMoiThi, nMenhDeQuanHe, late(nMyselfVaEachOther), nSoSanhNangCao, nCumDongTuThongDung]),
   ],
   finalTest: finalBank(
     [
