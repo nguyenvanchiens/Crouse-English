@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Check, Gamepad2, Layers, Star } from "lucide-react";
+import { Check, ChevronRight, Gamepad2, Layers, Star } from "lucide-react";
 import { homePictures } from "@/content/pictures";
 import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
 import { asksAnything } from "@/lib/due";
-import { calledBy, hasPartsNews, PARTS_NEWS, streakNote } from "@/lib/home-text";
+import { calledBy, hasPartsNews, learnedLine, PARTS_NEWS, streakNote } from "@/lib/home-text";
 import { keepFiles } from "@/lib/keep-files";
 import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
@@ -84,6 +84,19 @@ function Greeting({ state, today }: { state: ProgressState; today: string }) {
         <FreezeOffer state={state} today={today} onBought={() => title.current?.focus({ preventScroll: true })} className="short:sm:col-start-2 short:sm:row-span-2 short:sm:row-start-1 short:sm:max-w-96 short:sm:self-center" />
       </div>
     </div>
+  );
+}
+
+/** What has been learned so far, close under the day's card, and the way to all of it; nothing before the first word. */
+function Learned({ courses, state }: { courses: Course[]; state: ProgressState }) {
+  const line = learnedLine(courses, state);
+  if (line === null) return null;
+  return (
+    <Link href="/cua-toi" className="-mt-3 mb-3 flex min-h-11 w-fit items-center gap-1 px-1 text-[0.9375rem] font-bold tabular-nums hover:underline hover:underline-offset-4 sm:text-base">
+      <span className="sr-only">Bạn đã học: </span>
+      {line}
+      <ChevronRight className="size-5 shrink-0" aria-hidden />
+    </Link>
   );
 }
 
@@ -181,6 +194,7 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
       <div className="mt-3 grid items-start gap-6 sm:mt-5 short:mt-3 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="min-w-0 space-y-6">
           <TodayCard courses={courses} next={next} state={state} />
+          <Learned courses={courses} state={state} />
           <News course={course} state={state} />
           <div className="space-y-6 lg:hidden">
             <QuestCard state={state} today={today} />

@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "./content";
-import { calledBy, chainToSave, FREEZE, hasPartsNews, headerDays, keptText, numberOf, placeOf, resumeText, sentencesOf, sessionOf, streakNote, wasAway } from "./home-text";
+import { calledBy, chainToSave, FREEZE, hasPartsNews, headerDays, keptText, learnedLine, numberOf, placeOf, resumeText, sentencesOf, sessionOf, streakNote, wasAway } from "./home-text";
 import { courseStanding, lessonsOf, studyStep, type StudyStep } from "./learn-path";
 import { MARKS_OF, PARTS } from "./part-marks";
+import { grewLine } from "./part-text";
 import { addDays, applyBuyReward, applyCompleteLesson, applyFarmWelcome, applyFinishSession, applyGameRound, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
 import type { Item, Outcome } from "./practice";
 import { saveSession, sessionKey, type SessionNow } from "./session-store";
@@ -205,6 +206,38 @@ describe("what stands for a learner in the site's header", () => {
 
   it("who has enrolled and finished nothing keeps the flame to be lit", () => {
     expect(headerDays(emptyState(), TODAY)).toMatchObject({ look: "chain", count: 0 });
+  });
+});
+
+describe("what has been learned, under the day's card", () => {
+  const line = (s: ProgressState) => learnedLine(all, s);
+  /** The number at the end of what a session tells of the learner's growing total. */
+  const told = (s: ProgressState, lesson: Lesson, part: LessonPart) => Number(grewLine(s, A1, lesson, part)?.match(/: (\d+)/)?.[1]);
+
+  it("nothing for who has met no word, whatever else they have done", () => {
+    expect(line(emptyState())).toBeNull();
+    expect(line(applyGameRound(emptyState(), 10, now))).toBeNull();
+    expect(line(cover(emptyState(), A1))).toBeNull();
+  });
+
+  it("the words alone from the first session on", () => {
+    expect(line(came([0], 4))).toBe("4 từ");
+  });
+
+  it("then the lessons behind the learner and what they read, each once there is any", () => {
+    expect(line(done(came([0], 4), second, ["read"]))).toBe("4 từ · 1 bài đọc");
+    const three = study(A1).filter((l) => l.parts).slice(0, 3);
+    expect(line(cover(came([0], 4), A1, three))).toBe("4 từ · 3 bài đã qua · 3 bài đọc");
+    // lessons without parts have nothing to read
+    expect(line(cover(came([0], 4), A2, study(A2).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
+  });
+
+  it("says the numbers that the end of a session and the learner's own page say", () => {
+    const s = cover(cover(cover(came([3, 0], 5), A1, study(A1).slice(0, 7)), A2, study(A2).slice(0, 2)), IPA, study(IPA).slice(0, 1));
+    const last = study(A1).slice(0, 7).filter((l) => l.parts).at(-1)!;
+    const behind = all.reduce((n, c) => n + courseStanding(c, s).covered, 0);
+    expect(behind).toBe(10);
+    expect(line(s)).toBe(`${told(s, first, "words")} từ · ${behind} bài đã qua · ${told(s, last, "read")} bài đọc`);
   });
 });
 

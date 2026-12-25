@@ -1,11 +1,11 @@
 import { rewardById } from "@/content/rewards";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { askedLessons } from "./course-utils";
-import { lessonsOf, type StudyStep } from "./learn-path";
+import { courseStanding, lessonsOf, type StudyStep } from "./learn-path";
 import { PART_NAMES } from "./part-text";
 import { partToOpen } from "./parts";
 import { canBuy } from "./points";
-import { dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
+import { dayNumber, daysStudied, displayStreak, lastDays, lessonKey, studyDays, type ProgressState } from "./progress-core";
 import { loadSession, sessionKey } from "./session-store";
 import { chapterNumber, levelName } from "./step-text";
 
@@ -95,6 +95,18 @@ export function headerDays(state: ProgressState, today: string): { look: "kept" 
     label: `Chuỗi ${chain} ngày học, hôm nay ${kept ? "đã" : "chưa"} học. Về trang học của tôi`,
     title: kept ? "Hôm nay đã học" : "Hôm nay chưa học: học vài phút để giữ chuỗi",
   };
+}
+
+/**
+ * What has been learned over all courses, under the day's card: "58 từ · 5 bài đã qua · 5 bài đọc", counted as the end
+ * of a session (grewLine) and the learner's own page count. Null before the first word.
+ */
+export function learnedLine(courses: Course[], state: ProgressState): string | null {
+  const words = Object.keys(state.srs).length;
+  if (words === 0) return null;
+  const behind = courses.reduce((n, c) => n + courseStanding(c, state).covered, 0);
+  const read = courses.flatMap((c) => lessonsOf(c).filter((l) => l.parts && state.parts[lessonKey(c.slug, l.slug)]?.includes("read"))).length;
+  return [`${words} từ`, behind > 0 && `${behind} bài đã qua`, read > 0 && `${read} bài đọc`].filter(Boolean).join(" · ");
 }
 
 /** "Bài 8/26", counted as the learner's progress is: a lesson added once they were past its place has no number in it. */
