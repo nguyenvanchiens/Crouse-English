@@ -26,6 +26,7 @@ export function packWord(course: Course, w: VocabWord, withExample: boolean): Pa
     ...(exVi ? { exVi } : {}),
     ...(withExample && w.syllables?.length > 1 ? { syl: w.syllables, st: w.stress } : {}),
     ...(pic ? { pic } : {}),
+    ...(withExample && w.tip ? { tip: w.tip } : {}),
     ...(course.goal === "phat-am" ? { gb: true } : {}),
   };
 }

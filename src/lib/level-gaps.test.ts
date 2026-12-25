@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Course, Lesson, LessonPart, VocabWord } from "@/content/types";
-import { getCourse, summarizeCourse } from "./content";
+import { getCourse, getCourses, summarizeCourse } from "./content";
+import { lessonsOf } from "./learn-path";
 import { levelGaps } from "./level-gaps";
 import { applyCompleteLesson, applyFinishSession, emptyState, type ProgressState } from "./progress-core";
 
@@ -112,11 +113,6 @@ describe("what a course learned part by part still lacks", () => {
     expect(levelGaps(full(emptyState(), "a"), drilled).find((g) => g.part === "drill")).toMatchObject({ done: 1, of: 4, href: "/luyen/c/b?phan=drill" });
   });
 
-  it("nothing for a course whose lessons have no parts", () => {
-    const plain: Course = { ...C, modules: C.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, parts: undefined })) })) };
-    expect(levelGaps(emptyState(), plain)).toEqual([]);
-  });
-
   it("says the same of a course trimmed for a page as of the whole one", async () => {
     const a1 = (await getCourse("tieng-anh-a1"))!;
     const [first, second] = a1.modules[0].lessons;
@@ -125,5 +121,45 @@ describe("what a course learned part by part still lacks", () => {
     expect(whole.map((g) => g.part)).toEqual(["words", "talk", "hear", "read", "own"]);
     expect(whole[3].done).toBe(2);
     expect(levelGaps(s, summarizeCourse(a1))).toEqual(whole);
+  });
+});
+
+describe("what a course without parts still lacks: lessons in full", () => {
+  const plain: Course = { ...C, modules: C.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, parts: undefined })) })) };
+  const passed = (c: Course) => applyCompleteLesson(emptyState(), c.slug, lessonsOf(c).find((l) => l.final)!.slug, 90, now, "final");
+  /** Its row: how many lessons, of how many, and where it leads. */
+  const row = (s: ProgressState) => levelGaps(s, plain).map((g) => [g.done, g.of, g.href]);
+
+  it("one row for the four things that only the full lesson has, to the first conversation not done", () => {
+    expect(levelGaps(["a", "b", "d"].reduce(full, passed(plain)), plain)).toEqual([
+      { name: "Hội thoại, bài đọc, nói và viết", done: 3, of: 4, text: "Đã học đầy đủ 3/4 bài", href: "/hoc/c/moi?buoc=hoi-thoai" },
+    ]);
+  });
+
+  it("counts lessons done in full, not short sessions, reviews or the test", () => {
+    const practised = ["a", "a", "b", "b"].reduce((s, slug) => did(s, slug, "words", [], WORDS[slug]), passed(plain));
+    expect(row(practised)).toEqual([[0, 4, "/hoc/c/a?buoc=hoi-thoai"]]);
+    expect(row(applyCompleteLesson(practised, "c", "on-tap-chuong-1", 90, now, "review"))).toEqual([[0, 4, "/hoc/c/a?buoc=hoi-thoai"]]);
+  });
+
+  it("leads to the first one missing, also before some that are done", () => {
+    expect(row(["a", "d", "moi"].reduce(full, passed(plain)))).toEqual([[3, 4, "/hoc/c/b?buoc=hoi-thoai"]]);
+  });
+
+  it("nothing once every lesson was done in full", () => {
+    expect(levelGaps(["a", "b", "d", "moi"].reduce(full, passed(plain)), plain)).toEqual([]);
+  });
+
+  it("in every course of the site that has no parts, of the whole course as of its outline", async () => {
+    const courses = (await getCourses()).filter((c) => c.status === "open" && !lessonsOf(c).some((l) => l.parts));
+    expect(courses.length).toBeGreaterThanOrEqual(4);
+    for (const c of courses) {
+      const lessons = lessonsOf(c).filter((l) => !l.review && !l.final);
+      const after = (n: number) => lessons.slice(0, n).reduce((s, l) => applyCompleteLesson(s, c.slug, l.slug, 90, now), passed(c));
+      const three = levelGaps(after(3), c);
+      expect(three, c.slug).toMatchObject([{ text: `Đã học đầy đủ 3/${lessons.length} bài`, href: `/hoc/${c.slug}/${lessons[3].slug}?buoc=hoi-thoai` }]);
+      expect(levelGaps(after(3), summarizeCourse(c)), c.slug).toEqual(three);
+      expect(levelGaps(after(lessons.length), c), c.slug).toEqual([]);
+    }
   });
 });

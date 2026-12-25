@@ -1,6 +1,60 @@
 "use client";
 
-/** The offer to put Crouse on the home screen, and what else keeps progress safe on this device; nothing when there is none to make. */
+import Link from "next/link";
+import { useState } from "react";
+import { isOwnApp } from "@/lib/in-app";
+import { answerOffer, install, offerAnswered, offerFor, offerText, useInstall } from "@/lib/install-prompt";
+import { useProgress } from "@/lib/progress";
+import { daysStudied } from "@/lib/progress-core";
+
+const BUTTON = "btn btn-ghost min-h-11 px-4 py-2 text-base";
+const QUIET = "min-h-11 px-2 font-semibold underline underline-offset-4";
+
+/** The offer to put Crouse on the home screen, where Safari does not forget what was learned; nothing when there is none to make. */
 export function InstallOffer() {
-  return null;
+  const { state, ready } = useProgress();
+  const offered = useInstall() === "ready";
+  const [stage, setStage] = useState<"offer" | "asking" | "coming" | "failed" | "closed">("offer");
+  if (!ready || stage === "closed") return null;
+
+  const { userAgent, maxTouchPoints } = navigator;
+  const offer =
+    stage === "offer"
+      ? offerFor({ userAgent, touchPoints: maxTouchPoints, ownApp: isOwnApp(), days: daysStudied(state), ready: offered, answered: offerAnswered() })
+      : "install";
+  if (!offer) return null;
+
+  const close = () => {
+    answerOffer();
+    setStage("closed");
+    // what was pressed is gone: back to the day's card
+    document.getElementById("today-title")?.focus({ preventScroll: true });
+  };
+  const accept = async () => {
+    answerOffer();
+    setStage("asking");
+    const outcome = await install();
+    if (outcome === "dismissed") close();
+    else setStage(outcome === "accepted" ? "coming" : "failed");
+  };
+
+  return (
+    <div className="clay-soft flex flex-wrap items-center justify-end gap-2 p-4">
+      <p role="status" className="min-w-56 flex-1 font-medium">
+        {stage === "coming"
+          ? "Đang cài. Xong là máy có biểu tượng Crouse, lần sau bạn mở từ đó nhé."
+          : stage === "failed"
+            ? "Chưa cài được từ đây. Bạn làm theo từng bước nhé."
+            : offerText(offer, window.matchMedia("(pointer: coarse)").matches)}
+      </p>
+      {stage === "failed" && <Link href="/cai-app" className={BUTTON}>Xem cách cài</Link>}
+      {(stage === "offer" || stage === "asking") && (
+        <>
+          <button type="button" onClick={close} className={QUIET}>Không cần</button>
+          {offer === "install" && <button type="button" onClick={accept} disabled={stage === "asking"} className={BUTTON}>Cài</button>}
+          {offer === "safari" && <Link href="/cai-app#iphone" onClick={answerOffer} className={BUTTON}>Xem cách làm</Link>}
+        </>
+      )}
+    </div>
+  );
 }

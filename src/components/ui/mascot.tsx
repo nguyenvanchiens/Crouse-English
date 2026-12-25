@@ -24,10 +24,14 @@ const POSES: Record<Pose, typeof book> = {
   "level-a1": a1, "level-a2": a2, "level-b1": b1, "level-b2": b2, "level-c1": c1, "level-ipa": ipa,
 };
 
-/** The buffalo calf, a decoration: the words beside it say everything. Its size comes from the class (a height, the width follows). */
+/**
+ * The buffalo calf, a decoration: the words beside it say everything. Its size comes from the class (a height, the width follows).
+ * The calves of the levels wait until they are near: a page fetches the other pictures of every page it links to, the farm
+ * those of the home page and of the courses.
+ */
 export function Mascot({ pose, className = "" }: { pose: Pose; className?: string }) {
   const img = POSES[pose];
   // a plain img: the static export has no image optimiser, and the files are already small
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={img.src} width={img.width} height={img.height} alt="" draggable={false} decoding="async" className={`w-auto max-w-none select-none ${className}`} />;
+  return <img src={img.src} width={img.width} height={img.height} alt="" draggable={false} decoding="async" loading={pose.startsWith("level-") ? "lazy" : undefined} className={`w-auto max-w-none select-none ${className}`} />;
 }

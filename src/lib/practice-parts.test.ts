@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LessonPart } from "@/content/types";
 import { freshWords } from "./new-words";
-import { clipsIn, grade, heardWhole, isScored, itemWords, readsInstead, retriesOf, returnsAtOnce, seeded, silent, summarize, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
+import { clipsIn, grade, heardWhole, isScored, itemWords, readsInstead, retriesOf, returnsAtOnce, seeded, silent, summarize, withAgain, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
 import { buildPart } from "./practice-parts";
 import { END_SECONDS, secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import type { SessionContext } from "./practice-build";
@@ -103,6 +103,8 @@ describe("a lesson's conversation", () => {
     expect(grade(scene, { kind: "choice", index: (right + 1) % 3 })).toMatchObject({ ok: false, answer: "b" });
     const board = retriesOf(items[0], { kind: "pairs", missed: itemWords(items[0]).slice(0, 1) }, seeded(1))[0];
     expect(returnsAtOnce(board)).toBe(false);
+    const at = items.indexOf(scene);
+    expect(withAgain(items, at, [again]).slice(at, at + 3)).toEqual([scene, again, items[at + 1]]);
     const answered = items.filter(isScored).map((item) => ({ item, ok: false, retry: false }));
     const s = summarize(answered);
     expect(s.exercises.map((x) => x.key)).toEqual(asks(items).filter((id) => id.startsWith("p")).map((id) => `c/${id}`));

@@ -153,6 +153,12 @@ export function reviewText(r: ReviewPlan): { title: string; note: string | null 
   return { title, note: notes.length > 0 ? notes.join(" ") : null };
 }
 
+/** A review put first for who comes back after some days: what they still know, not what waits. Null when it asks no word they learned. */
+export function restartText(r: ReviewPlan): StepText | null {
+  const words = r.words + r.taught;
+  return words > 0 ? { kicker: "Khởi động lại", title: "Xem bạn còn nhớ bao nhiêu", note: `${words} từ bạn từng học. Từ nào quên, hôm nay học lại từ đó.`, action: REVIEW_NOW } : null;
+}
+
 /** What a lesson's practice still needs, once it was practised at least once; null when it is behind the learner. */
 export function needsText(needs: ReturnType<typeof lessonNeeds>, met: number, total: number): string | null {
   switch (needs) {

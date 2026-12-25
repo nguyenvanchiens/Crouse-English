@@ -59,7 +59,7 @@ export default lesson({
   ],
   exercises: [
     mc("a1-n16-1", "We ___ at the beach last Sunday.", ["are", "was", "were"], 2, "We đi với were; last Sunday là quá khứ nên không dùng are."),
-    mc("a1-n16-2", "Chọn cách nói đúng cho “tối qua”:", ["last night", "yesterday night", "the last night"], 0, "Người bản xứ nói last night, không nói yesterday night. The last night lại là “đêm cuối cùng” (của chuyến đi), không phải “tối qua”."),
+    { ...mc("a1-n16-2", "Chọn cách nói đúng cho “tối qua”:", ["last night", "yesterday night", "the last night"], 0, "Người bản xứ nói last night, không nói yesterday night. The last night lại là “đêm cuối cùng” (của chuyến đi), không phải “tối qua”."), notFirst: true },
     fill("a1-n16-3", "I ___ at home last night. I was at a party. (be)", ["wasn't", "was not"], "I đi với was; phủ định là wasn't."),
     fill("a1-n16-4", "There ___ a lot of people at the concert. (be)", ["were"], "A lot of people là số nhiều nên dùng there were."),
     reorder("a1-n16-5", "How was your trip to Da Nang?", "Hỏi cảm nhận về việc đã qua: How + was + danh từ số ít? Trip là số ít nên dùng was."),

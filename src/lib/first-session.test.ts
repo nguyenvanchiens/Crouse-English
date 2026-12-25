@@ -4,8 +4,11 @@ import { getCourses } from "./content";
 import { isScored, seeded, type Item, type PracticePack } from "./practice";
 import { buildSession, sessionsBefore, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
+import { sessionSeconds } from "./practice-time";
 import { emptyState, suggestedGoal } from "./progress-core";
 import { questsFor } from "./quests";
+import { normalize } from "./scoring";
+import { wordBook } from "./word-book";
 
 const TODAY = "2026-12-23";
 const ctx = (over: Partial<SessionContext> = {}): SessionContext => ({ srs: {}, today: TODAY, seen: [], tts: true, stt: true, sessions: 0, rng: seeded(7), ...over });
@@ -37,8 +40,25 @@ describe("the first session of a lesson teaches before it tests", async () => {
     each({ tts: false, stt: false }, (items, _p, name) => expect(items.filter(typed).length, name).toBe(0));
   });
 
-  it("is no longer for the grammar point it adds: at most sixteen screens", () => {
-    each({}, (items, _p, name) => expect(items.length, name).toBeLessThanOrEqual(16));
+  it("is no longer for the grammar point it adds: at most sixteen screens, and three more where it ends with the learner's own sentences", () => {
+    each({}, (items, p, name) => expect(items.length, name).toBeLessThanOrEqual(p.parts?.own.first ? 19 : 16));
+  });
+
+  it("asks nothing its lesson keeps for later, as an exercise or as a sentence to build; the sessions after it do", () => {
+    const keeping = packs.filter((p) => p.exercises.some((x) => x.notFirst));
+    expect(keeping.map((p) => p.lesson)).toContain("chao-hoi-va-gioi-thieu");
+    for (const p of keeping) {
+      const asked = (sessions: number) =>
+        new Set(Array.from({ length: 40 }, (_, i) => buildSession(p, ctx({ sessions, rng: seeded(i + 1) }))).flat().flatMap((x) => (x.kind === "exercise" ? [x.exercise.id] : x.kind === "build" ? [normalize(x.sentence.en)] : [])));
+      const [first, next] = [asked(0), asked(1)];
+      for (const { id, meaning } of p.exercises.filter((x) => x.notFirst)) {
+        expect([id, normalize(meaning?.en ?? "")].filter((x) => first.has(x)), p.lesson).toEqual([]);
+        expect(next.has(id), id).toBe(true);
+      }
+      // enough is left to draw from, on a device without a voice as well
+      const left = p.exercises.filter((x) => !x.notFirst && (x.kind === "multiple-choice" || x.kind === "reorder"));
+      expect(left.length, p.lesson).toBeGreaterThanOrEqual(4);
+    }
   });
 
   it("from the second session on, brings typing back and shows the point only when asked", () => {
@@ -62,6 +82,98 @@ describe("the first session of a lesson teaches before it tests", async () => {
     expect(p.tip!.points.join(" ")).toContain("**am**");
     expect(p.tip!.example).toEqual({ en: "Are you a teacher?", vi: "Bạn có phải là giáo viên không?" });
     expect(p.tip!.mistake).toMatchObject({ wrong: "I from Vietnam.", right: "I'm from Vietnam." });
+  });
+});
+
+describe("the very first session of all: the first lesson's", async () => {
+  const courses = await getCourses();
+  const pack = buildPack(courses.find((c) => c.slug === "tieng-anh-a1")!, "chao-hoi-va-gioi-thieu", courses)!;
+  /** `n` of them, a quarter on each kind of device: that can speak and listen, only one of these, or neither. */
+  const sessions = (n: number, over: Partial<SessionContext> = {}) =>
+    Array.from({ length: n }, (_, i) => buildSession(pack, ctx({ words: true, tts: i % 2 === 0, stt: i % 4 < 2, rng: seeded(i + 1), ...over })));
+  const all = sessions(2000);
+  const own = (x: Item) => x.kind === "frame" || x.kind === "tell";
+
+  it("does not ask how a name is spelled, which it has not taught; the sessions after it do", () => {
+    const spelling = (items: Item[]) =>
+      items.some((x) => (x.kind === "exercise" && x.exercise.id === "a1-1-6") || (x.kind === "build" && /spell/i.test([x.sentence.en, ...x.tiles].join(" "))));
+    expect(all.filter(spelling).length).toBe(0);
+    expect(sessions(100, { sessions: 1 }).some(spelling)).toBe(true);
+  });
+
+  it("asks no word before showing it, but the where of Where are you from?, left over once the others stand", () => {
+    const names = ["lan", "minh", "tom", "hoa", "vietnam", "hanoi", "japan"];
+    /** The words of some texts, a plural as its singular. */
+    const wordsOf = (texts: (string | undefined)[]) => (texts.join(" ").toLowerCase().match(/\p{L}+/gu) ?? []).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
+    const shown = (x: Item) => (x.kind === "teach" ? [x.word.w, x.word.ex] : x.kind === "tip" ? [...x.tip.points.slice(0, 3), x.tip.example?.en, x.tip.mistake?.right] : []);
+    const asked = (x: Item) => {
+      if (x.kind === "pairs") return x.pairs.map((p) => p.word.w);
+      if (x.kind === "build") return [x.sentence.en];
+      if (x.kind === "frame") return [x.frame.before, x.frame.after];
+      if (x.kind !== "exercise") return isScored(x) && "word" in x ? [x.word.w] : [];
+      const e = x.exercise;
+      return e.kind === "multiple-choice" ? [e.prompt, ...e.options] : e.kind === "listen-choose" ? [e.audioText] : e.kind === "reorder" ? e.words : [];
+    };
+    const strange = new Set<string>();
+    for (const items of all) {
+      const met = new Set(names);
+      for (const x of items) {
+        for (const w of wordsOf(asked(x))) if (!met.has(w)) strange.add(w);
+        for (const w of wordsOf(shown(x))) met.add(w);
+      }
+    }
+    expect([...strange]).toEqual(["where"]);
+  });
+
+  it("ends with two sentences about oneself to finish, then to say: nothing of it is right or wrong", () => {
+    for (const items of all) {
+      const end = items.slice(-3);
+      expect(end).toMatchObject([
+        { kind: "frame", n: 0, frame: { before: "My name is" }, only: [0, 2] },
+        { kind: "frame", n: 2, frame: { before: "I'm" }, only: [0, 2] },
+        { kind: "tell", only: [0, 2] },
+      ]);
+      expect(end.some(isScored)).toBe(false);
+      expect(items.filter(own).length).toBe(3);
+      // each its own step of the bar at the top
+      expect(new Set(items.map((x) => x.id)).size).toBe(items.length);
+    }
+    // after the sentence to say, on the thousand devices that can listen
+    expect(all.filter((items) => items.at(-4)!.kind === "speak").length).toBe(1000);
+  });
+
+  it("asks for them once: the next sessions do not, nor the first of who began with another part", () => {
+    expect(sessions(100, { sessions: 1 }).flat().filter(own).length).toBe(0);
+    expect(sessions(100, { seen: ["a1-1-d3"] }).flat().filter(own).length).toBe(0);
+  });
+
+  it("asks for them as well where old words wait, in place of what else it says and builds: five minutes stay five minutes", () => {
+    const old = "bread: bánh mì, ship: con tàu, green: xanh lá, dog: con chó, seven: bảy, milk: sữa, chair: cái ghế, sun: mặt trời, fish: con cá, king: nhà vua, road: con đường, bird: con chim".split(", ").map((x) => {
+      const [w, vi] = x.split(": ");
+      return { word: { w, ipa: "", vi }, key: `phat-am-ipa/${w}` };
+    });
+    const book = wordBook([{ course: pack.course, lists: [pack.words] }, { course: "phat-am-ipa", lists: [old.map((x) => x.word)] }]);
+    for (const n of [1, 3, 5, 7, 12]) {
+      const some = old.slice(0, n);
+      const due = sessions(80, { book, srs: Object.fromEntries(some.map((x) => [x.key, { box: 1, due: TODAY }])) });
+      const never = sessions(80, { book, taught: some });
+      for (const items of [...due, ...never]) {
+        const words = items.flatMap((x) => (x.kind === "pairs" ? x.pairs.map((p) => p.key) : "key" in x ? [x.key] : []));
+        expect(words.some((k) => k.startsWith("phat-am-ipa/"))).toBe(true);
+        expect(items.slice(-3).filter(own).length, `${n} words`).toBe(3);
+        expect(items.length).toBeLessThanOrEqual(19);
+        expect(items.filter((x) => x.kind === "exercise").length).toBeGreaterThanOrEqual(2);
+        expect(Math.round(sessionSeconds(items) / 60), `${n} words`).toBe(5);
+      }
+    }
+  });
+
+  it("takes the five minutes it promises", () => {
+    const seconds = sessions(1000, { tts: true, stt: true }).map(sessionSeconds);
+    expect(Math.min(...seconds)).toBeGreaterThanOrEqual(298);
+    expect(Math.max(...seconds)).toBeLessThanOrEqual(312);
+    // on a device that cannot listen there is one sentence less to say
+    for (const items of all) expect(Math.round(sessionSeconds(items) / 60)).toBe(5);
   });
 });
 
@@ -90,20 +202,23 @@ describe("how many sessions came before", () => {
 
 describe("pictures for a beginner's words", async () => {
   const a1 = (await getCourses()).find((c) => c.slug === "tieng-anh-a1")!;
-  const words = new Set(a1.modules.flatMap((m) => m.lessons).flatMap((l) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))).map((w) => w.word.toLowerCase()));
+  /** Each lesson with all the words it teaches, those of its listening and reading parts too. */
+  const lessons = practiceParams([a1])
+    .map(({ lesson }) => buildPack(a1, lesson)!)
+    .filter((p) => !p.review)
+    .map((p) => ({ lesson: p.lesson, words: [...p.words, ...p.parts!.extra.hear, ...p.parts!.extra.read] }));
 
-  it("each is for a word A1 teaches, and most of the first chapter's words have one", () => {
-    expect(Object.keys(WORD_PICS).filter((w) => !words.has(w))).toEqual([]);
-    const pack = buildPack(a1, "chao-hoi-va-gioi-thieu")!;
-    expect(pack.words.find((w) => w.w === "teacher")!.pic).toBe(WORD_PICS.teacher);
-    expect(pack.words.filter((w) => w.pic).length).toBeGreaterThanOrEqual(5);
+  it("each is for a word A1 teaches, and is on that word's card", () => {
+    const drawn = new Map(lessons.flatMap((l) => l.words).map((w) => [w.w.toLowerCase(), w.pic]));
+    expect(Object.keys(WORD_PICS).filter((w) => drawn.get(w) !== WORD_PICS[w])).toEqual([]);
   });
 
-  it("never gives two words of one lesson the same picture", () => {
-    for (const { course, lesson } of practiceParams([a1])) {
-      if (course !== a1.slug) continue;
-      const pics = buildPack(a1, lesson)!.words.flatMap((w) => (w.pic ? [w.pic] : []));
+  it("are never the same for two words of one lesson, and every lesson has two or more", () => {
+    expect(lessons.length).toBe(22);
+    for (const { lesson, words } of lessons) {
+      const pics = words.flatMap((w) => (w.pic ? [w.pic] : []));
       expect(new Set(pics).size, lesson).toBe(pics.length);
+      expect(pics.length, lesson).toBeGreaterThanOrEqual(lesson === "chao-hoi-va-gioi-thieu" ? 5 : 2);
     }
   });
 

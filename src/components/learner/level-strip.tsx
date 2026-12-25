@@ -8,7 +8,7 @@ import type { ProgressState } from "@/lib/progress-core";
 import { testLine, whereLine } from "@/lib/step-text";
 
 const LOOK: Record<LevelMark["state"], { tone: string; said: string }> = {
-  passed: { tone: "border-ink bg-leaf text-card", said: "đã qua bài kiểm tra cuối khóa" },
+  passed: { tone: "border-ink bg-leaf", said: "đã qua bài kiểm tra cuối khóa" },
   placed: { tone: "border-ink bg-leaf-soft", said: "đã vững, theo bài kiểm tra ở cấp cao hơn hoặc bài xếp trình độ" },
   current: { tone: "border-ink bg-tangerine shadow-[0_4px_0_0_var(--color-ink)]", said: "đang học" },
   open: { tone: "border-dashed border-ink bg-card", said: "chưa qua bài kiểm tra cuối khóa" },

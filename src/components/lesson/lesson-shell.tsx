@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Flame, List, Lock, PartyPopper, X, Zap } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Check, Flame, List, PartyPopper, X, Zap } from "lucide-react";
 import type { Course, Exercise, Lesson, Level, Step } from "@/content/types";
 import type { LessonContext } from "@/lib/content";
 import { FINAL_PER_CHAPTER } from "@/content/review";
@@ -14,6 +15,8 @@ import { canPractice, courseStanding, lessonHref, levelOpened, practiceHref, ste
 import { clearDraft, loadDraft, saveDraft, type ExerciseProgress, type LessonDraft, type TalkDraft } from "@/lib/lesson-draft";
 import { lessonOutcome } from "@/lib/lesson-outcome";
 import type { LessonScenes } from "@/lib/lesson-scenes";
+import { hush } from "@/lib/lesson-sound";
+import { askedStep, canOpen, stepsOpen } from "@/lib/lesson-steps";
 import { practisedLine, SHORT } from "@/lib/part-text";
 import { certificateLine, passLine, stepText } from "@/lib/step-text";
 import { Confetti } from "@/components/practice/confetti";
@@ -30,6 +33,7 @@ import { PersistNotice } from "@/components/ui/persist-notice";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { FinalResult } from "./final-result";
 import { LessonSidebar } from "./lesson-sidebar";
+import { StepBar } from "./step-bar";
 import { StepExercise, type ExerciseResult } from "./step-exercise";
 import { StepDialogue } from "./step-dialogue";
 import { StepLecture } from "./step-lecture";
@@ -53,7 +57,7 @@ const STEP_LABEL: Record<Step["type"], string> = {
 };
 const STEP_HINT: Record<Step["type"], string> = {
   lecture: "Đọc bài giảng rồi bấm “Tôi đã đọc xong” để tiếp tục.",
-  dialogue: "Nghe và đóng vai hội thoại, rồi trả lời các câu hỏi hoặc bấm “Đã luyện xong hội thoại”.",
+  dialogue: "Trả lời hết các câu hỏi để tiếp tục.",
   reading: "Đọc bài rồi trả lời hết các câu hỏi để tiếp tục.",
   task: "Viết bài, xem bài mẫu và tự chấm để hoàn thành.",
   video: "Xem video rồi bấm “Đã xem xong” để tiếp tục.",
@@ -82,8 +86,28 @@ interface Finished {
   again: number;
 }
 
-/** `courses`: on a level test, the open courses' outlines, to say what a pass opens. `scenes`: of a lesson learned by ear. */
-export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext; courses?: Course[]; scenes?: LessonScenes }) {
+interface LessonProps {
+  ctx: LessonContext;
+  /** on a level test, the open courses' outlines, to say what a pass opens */
+  courses?: Course[];
+  /** of a lesson learned by ear */
+  scenes?: LessonScenes;
+}
+
+/** A full lesson, a chapter's review or a level's test. The step to open may be in the address, read in the browser. */
+export function LessonShell(props: LessonProps) {
+  return (
+    <Suspense fallback={<LessonPage {...props} asked={null} />}>
+      <AskedLesson {...props} />
+    </Suspense>
+  );
+}
+
+function AskedLesson(props: LessonProps) {
+  return <LessonPage {...props} asked={useSearchParams().get("buoc")} />;
+}
+
+function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked: string | null }) {
   useStudyTimer();
   const { course, module: currentModule, lesson } = ctx;
   const { state, ready } = useProgress();
@@ -103,7 +127,11 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
     const items = drawn ? resolveDrawn(bank, drawn) : null;
     return items ? [{ type: "exercise", items }] : lesson.steps;
   }, [bank, drawn, lesson.steps]);
-  const [stepIndex, setStepIndex] = useState(draft?.stepIndex ?? 0);
+  const open = stepsOpen(state, course, lesson);
+  const askedFor = askedStep(steps, asked, open);
+  /** null until the learner goes to a step themselves */
+  const [goneTo, setGoneTo] = useState<number | null>(null);
+  const stepIndex = goneTo ?? askedFor ?? draft?.stepIndex ?? 0;
   const [completed, setCompleted] = useState<boolean[]>(() => draft?.completed ?? lesson.steps.map(() => false));
   const [results, setResults] = useState<LessonDraft["results"]>(draft?.results ?? {});
   const [exerciseProgress, setExerciseProgress] = useState<Record<number, ExerciseProgress>>(draft?.exerciseProgress ?? {});
@@ -118,17 +146,20 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
   const stepsRef = useRef<HTMLOListElement>(null);
 
   // the step row scrolls sideways on a phone: keep the current step in view, and show the new step from its top
-  // (also on `ready`: the row only renders then, and a lesson reopened from a draft starts on a later step)
-  const shownStep = useRef(stepIndex);
+  // (also on `ready`: the row only renders then, and a lesson may open on a later step)
+  const shownStep = useRef<number | null>(null);
   useEffect(() => {
     const row = stepsRef.current;
     const current = row?.querySelector<HTMLElement>("[aria-current=step]");
-    if (!row || !current) return;
-    const left = row.scrollLeft + current.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
-    row.scrollTo({ left, behavior: shownStep.current === stepIndex ? "instant" : "smooth" });
-    if (shownStep.current !== stepIndex && row.getBoundingClientRect().top < 80) row.scrollIntoView({ block: "start" });
+    if (!row || !current || shownStep.current === stepIndex) return;
+    const opening = shownStep.current === null;
     shownStep.current = stepIndex;
-  }, [stepIndex, ready]);
+    const left = row.scrollLeft + current.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+    row.scrollTo({ left, behavior: opening ? "instant" : "smooth" });
+    // who came for one step has it before their eyes at once
+    if (opening && askedFor !== null) row.scrollIntoView({ block: "start", behavior: "instant" });
+    else if (!opening && row.getBoundingClientRect().top < 80) row.scrollIntoView({ block: "start" });
+  }, [stepIndex, ready, askedFor]);
 
   // Opening a lesson of an open course puts that course in "Khóa học của tôi".
   useEffect(() => {
@@ -163,8 +194,8 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
     finishRef.current?.scrollIntoView({ block: "start" });
   }, [finished]);
 
-  // Keep the lesson in progress across reloads; nothing is saved before the first step is touched.
-  const touched = stepIndex > 0 || completed.some(Boolean) || Object.keys(exerciseProgress).length > 0 || Object.keys(taskProgress).length > 0 || Object.keys(talk).length > 0;
+  // Keep the lesson in progress across reloads; nothing is saved by only looking at the step it opens on.
+  const touched = goneTo !== null || completed.some(Boolean) || Object.keys(exerciseProgress).length > 0 || Object.keys(taskProgress).length > 0 || Object.keys(talk).length > 0;
   useEffect(() => {
     if (finished || !touched) return;
     saveDraft(course.slug, lesson.slug, { stepIndex, completed, results, exerciseProgress, taskProgress, ...(drawn ? { drawn } : {}), ...(Object.keys(talk).length > 0 ? { talk } : {}) });
@@ -173,10 +204,20 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
   const standing = courseStanding(course, state);
   const marks = state.parts[lessonKey(course.slug, lesson.slug)] ?? [];
   const wasDone = state.lessons[lessonKey(course.slug, lesson.slug)]?.done === true;
-  const hintOf = (step: Step) => (scenes && step.type === "dialogue" ? TALK_HINT : STEP_HINT[step.type]);
+  const hintOf = (step: Step) => {
+    const hint = scenes && step.type === "dialogue" ? TALK_HINT : STEP_HINT[step.type];
+    // where a step can be left out, the way on is open before it is done
+    return open ? hint.replace("để tiếp tục", "để xong bước này") : hint;
+  };
   const practisedParts = practisedLine(state, course, lesson);
   const picture = scenes?.talk.scene.picture;
   const streak = displayStreak(state.streak, todayKey(), state.rewards.freezes);
+
+  /** To a step. The address names none after that: opened again, the lesson goes on where it was left. */
+  function goTo(k: number) {
+    setGoneTo(k);
+    if (asked !== null) window.history.replaceState(null, "", window.location.pathname);
+  }
 
   function markComplete(i: number, result?: ExerciseResult) {
     setCompleted((c) => c.map((v, k) => (k === i ? true : v)));
@@ -219,7 +260,7 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
 
   function restart() {
     setFinished(null);
-    setStepIndex(0);
+    goTo(0);
     setCompleted(lesson.steps.map(() => false));
     if (lesson.final) setDrawn(drawTest());
     setResults({});
@@ -254,7 +295,16 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
             />
           );
         }
-        return <StepDialogue step={step} done={completed[i]} accent={accent} {...quiz} />;
+        return (
+          <StepDialogue
+            step={step}
+            accent={accent}
+            known={wasDone || completed[i]}
+            shown={talk.shown === true}
+            onShown={() => setTalk((t) => ({ ...t, shown: true }))}
+            {...quiz}
+          />
+        );
       case "reading":
         return <StepReading step={step} {...quiz} />;
       case "task":
@@ -366,20 +416,19 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
     }
 
     const step = steps[stepIndex];
-    const isLast = stepIndex === steps.length - 1;
     return (
       <>
         {/* one row that scrolls sideways on a phone (wrapping took three lines), the current step kept in view */}
         {/* relative: the buttons' sr-only labels are absolute and would otherwise escape the row's clipping and widen the page */}
         <ol ref={stepsRef} className="relative -mx-4 mb-6 flex scroll-mt-24 snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden" aria-label="Các bước của bài">
           {steps.map((s, k) => {
-            const reachable = k === 0 || completed[k - 1];
+            const reachable = canOpen(completed, k, open);
             return (
               <li key={k} className="shrink-0 snap-start">
                 <button
                   type="button"
                   disabled={!reachable}
-                  onClick={() => setStepIndex(k)}
+                  onClick={() => goTo(k)}
                   aria-current={k === stepIndex ? "step" : undefined}
                   className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border-2 px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:border-ink/25 disabled:text-ink-soft ${
                     k === stepIndex ? "border-ink bg-ink text-card" : completed[k] ? "border-ink bg-leaf-soft" : "border-ink bg-card"
@@ -403,39 +452,22 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
 
         <div key={stepIndex}>{renderStep(step, stepIndex)}</div>
 
-        {/* stays at the bottom of the screen: a lecture is long, and the way on should not be at its very end */}
-        <div data-over-page="all" className="sticky bottom-0 z-20 -mx-4 mt-10 border-t-[2.5px] border-ink bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
-          {!completed[stepIndex] && <p className="mb-2 text-sm text-ink-soft sm:hidden">{hintOf(step)}</p>}
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              className="btn btn-ghost px-4"
-              disabled={stepIndex === 0}
-              onClick={() => setStepIndex(stepIndex - 1)}
-              aria-label="Bước trước"
-            >
-              <ChevronLeft className="size-5" aria-hidden />
-              <span className="hidden sm:inline">Bước trước</span>
-            </button>
-            <p className="hidden flex-1 text-right text-sm text-ink-soft sm:block">{!completed[stepIndex] && hintOf(step)}</p>
-            <button
-              type="button"
-              className="btn btn-primary flex-1 sm:flex-none"
-              disabled={!completed[stepIndex]}
-              onClick={() => (isLast ? finishLesson(lessonScore()) : setStepIndex(stepIndex + 1))}
-            >
-              {!completed[stepIndex] && <Lock className="size-4" aria-hidden />}
-              {isLast ? "Hoàn thành bài học" : "Tiếp tục"}
-              {completed[stepIndex] && !isLast && <ChevronRight className="size-5" aria-hidden />}
-            </button>
-          </div>
-        </div>
+        <StepBar
+          names={steps.map((s) => STEP_LABEL[s.type])}
+          completed={completed}
+          at={stepIndex}
+          open={open}
+          wasFull={wasDone}
+          hint={hintOf(step)}
+          onStep={goTo}
+          onFinish={() => finishLesson(lessonScore())}
+        />
       </>
     );
   }
 
   return (
-    <>
+    <div className="learning contents">
       <header inert={menuOpen} className="sticky top-0 z-30 border-b-[2.5px] border-ink bg-card">
         <div className="flex items-center gap-3 px-4 py-3 sm:px-6">
           <Link href={`/khoa-hoc/${course.slug}`} className="btn btn-ghost min-h-11 px-3 text-base" aria-label="Thoát bài học">
@@ -504,10 +536,13 @@ export function LessonShell({ ctx, courses = [], scenes }: { ctx: LessonContext;
             // eslint-disable-next-line @next/next/no-img-element
             <img src={picture} alt="" width={800} height={450} decoding="async" className="mb-5 h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-56" />
           )}
-          <VoiceSettings compact accents={[accent]} />
+          {/* a voice is tried with nothing else being said */}
+          <div onClickCapture={hush}>
+            <VoiceSettings compact accents={[accent]} />
+          </div>
           {body()}
         </main>
       </div>
-    </>
+    </div>
   );
 }

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Course } from "@/content/types";
+import { Mascot } from "@/components/ui/mascot";
 import { contentHours, formatHours, lessonTotal } from "@/lib/course-utils";
+import { levelPose } from "@/lib/mascot";
+import { CourseTitle } from "./course-title";
 import { GOAL_META, LEVEL_LABEL, LEVEL_TONE } from "./goal-meta";
 
 export function CourseCard({ course }: { course: Course }) {
@@ -10,10 +13,11 @@ export function CourseCard({ course }: { course: Course }) {
   // the A1–C1 path wears its level's colour, the same one as on the home page's level line
   const level = course.goal === "lo-trinh" ? LEVEL_TONE[course.level] : null;
   const open = course.status === "open";
+  const pose = levelPose(course);
   return (
     <Link
       href={`/khoa-hoc/${course.slug}`}
-      className={`clay group flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1 ${level?.soft ?? meta.tone}`}
+      className={`clay group relative flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1 ${level?.soft ?? meta.tone}`}
     >
       <div className="flex items-center justify-between gap-3">
         {level ? (
@@ -26,8 +30,12 @@ export function CourseCard({ course }: { course: Course }) {
           </span>
         )}
         {!open && <span className="rounded-full border-2 border-ink bg-card px-3 py-1 text-sm font-semibold">Sắp ra mắt</span>}
+        {/* over the card's corner: it takes no height of its own */}
+        {pose && <Mascot pose={pose} className="absolute right-5 top-3 h-20" />}
       </div>
-      <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight">{course.title}</h3>
+      <h3 className="mt-5 text-balance font-display text-2xl font-extrabold leading-tight">
+        <CourseTitle title={course.title} />
+      </h3>
       <p className="mt-2 text-ink">{course.summary}</p>
       <div className="mt-auto pt-6">
        <div className="flex items-center justify-between gap-3 border-t-2 border-ink/10 pt-4">

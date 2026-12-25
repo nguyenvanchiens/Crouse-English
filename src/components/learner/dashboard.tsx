@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Check, Gamepad2, Layers, Star } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Check, ChevronRight, Gamepad2, Layers, Star } from "lucide-react";
 import { homePictures } from "@/content/pictures";
 import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
 import { asksAnything } from "@/lib/due";
-import { calledBy, partsNews, streakNote } from "@/lib/home-text";
+import { calledBy, learnedLine, partsNews, streakNote } from "@/lib/home-text";
 import { keepFiles } from "@/lib/keep-files";
 import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
@@ -20,9 +20,12 @@ import { warmReview } from "@/lib/review-data";
 import type { ReviewIndex } from "@/lib/review-source";
 import { addSeen, getSeen } from "@/lib/seen";
 import { reviewText } from "@/lib/step-text";
+import { useToday } from "@/lib/use-today";
 import { LearnPathView } from "./learn-path-view";
 import { LevelStrip } from "./level-strip";
+import { FreezeOffer, HomeOffer } from "./offers";
 import { BadgeShelf, DailyGoal, WeekChart } from "./progress-widgets";
+import { Sentences } from "./sentences";
 import { TodayCard } from "./today-card";
 
 /** Whether the learner has done anything yet: a returning learner gets the dashboard instead of the pitch. */
@@ -34,15 +37,34 @@ export const isReturning = (s: ProgressState) =>
   s.placement !== null ||
   s.points.earned > 0;
 
-/** The top of the page in two lines: who it greets, with their points where the site's header has no room for them, and their days in a row. */
+/**
+ * Tells the day's card how much stands between the learner's name and the card (--above): its picture gives way to that,
+ * so that its button stays on the first screen of a phone.
+ */
+function useAbove() {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const page = el?.closest("section");
+    if (!el || !page) return;
+    const watch = new ResizeObserver(() => page.style.setProperty("--above", `${el.offsetHeight}px`));
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  return ref;
+}
+
+/** The top of the page: who it greets, with their points where the site's header has no room for them, what their days of study come to, and what still saves the chain. */
 function Greeting({ state, today }: { state: ProgressState; today: string }) {
   const { kept, text } = streakNote(state, today);
   const points = balance(state.points);
+  const title = useRef<HTMLHeadingElement>(null);
+  const above = useAbove();
   return (
-    <div>
+    <div className="short:sm:grid short:sm:grid-cols-[minmax(0,1fr)_auto] short:sm:gap-x-6">
       <div className="flex min-h-11 items-center justify-between gap-3">
         {/* the hand waves where there is room for it: it wraps out of sight of the one line */}
-        <h1 id="dash-title" className="flex h-[1.5em] min-w-0 flex-wrap items-center gap-x-2 overflow-hidden font-display text-[1.375rem] font-extrabold leading-[1.5] min-[22rem]:text-2xl sm:text-4xl short:text-2xl">
+        <h1 id="dash-title" ref={title} tabIndex={-1} className="focus-quiet flex h-[1.5em] min-w-0 flex-wrap items-center gap-x-2 overflow-hidden font-display text-[1.375rem] font-extrabold leading-[1.5] min-[22rem]:text-2xl sm:text-4xl short:text-2xl">
           <span className="max-w-full truncate">Chào {calledBy(state.learnerName)}!</span>
           <span aria-hidden>👋</span>
         </h1>
@@ -54,11 +76,28 @@ function Greeting({ state, today }: { state: ProgressState; today: string }) {
           </Link>
         )}
       </div>
-      <p role="status" className="flex items-start gap-1.5 text-balance text-[0.9375rem] font-medium text-ink-soft sm:text-base">
-        {kept && <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden />}
-        {text}
-      </p>
+      <div ref={above} className="short:sm:contents">
+        <p role="status" className="flex items-start gap-1.5 text-[0.9375rem] font-medium text-ink-soft sm:text-base short:sm:col-start-1">
+          {kept && <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden />}
+          <Sentences text={text} />
+        </p>
+        {/* beside the greeting on a phone held sideways, where a line more would push the day's button off the screen */}
+        <FreezeOffer state={state} today={today} onBought={() => title.current?.focus({ preventScroll: true })} className="short:sm:col-start-2 short:sm:row-span-2 short:sm:row-start-1 short:sm:max-w-96 short:sm:self-center" />
+      </div>
     </div>
+  );
+}
+
+/** What has been learned so far, close under the day's card, and the way to all of it; nothing before the first word. */
+function Learned({ courses, state }: { courses: Course[]; state: ProgressState }) {
+  const line = learnedLine(courses, state);
+  if (line === null) return null;
+  return (
+    <Link href="/cua-toi" className="-mt-3 mb-3 flex min-h-11 w-fit items-center gap-1 px-1 text-[0.9375rem] font-bold tabular-nums hover:underline hover:underline-offset-4 sm:text-base">
+      <span className="sr-only">Bạn đã học: </span>
+      {line}
+      <ChevronRight className="size-5 shrink-0" aria-hidden />
+    </Link>
   );
 }
 
@@ -136,7 +175,7 @@ function ShortTiles({ next }: { next: NextStep }) {
  * thing to do on their first screen; wide screens put the path in the middle and the rest beside it.
  */
 export function Dashboard({ courses, files, state }: { courses: Course[]; files: ReviewIndex; state: ProgressState }) {
-  const today = todayKey();
+  const today = useToday();
   // the old words the next session asks, fetched before it is opened
   const start = useRef(state);
   useEffect(() => void warmReview(files, start.current, todayKey()), [files]);
@@ -158,6 +197,8 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
       <div className="mt-3 grid items-start gap-6 sm:mt-5 short:mt-3 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="min-w-0 space-y-6">
           <TodayCard courses={courses} next={next} state={state} />
+          <Learned courses={courses} state={state} />
+          <HomeOffer state={state} today={today} />
           <News course={course} state={state} />
           <div className="space-y-6 lg:hidden">
             <QuestCard state={state} today={today} />

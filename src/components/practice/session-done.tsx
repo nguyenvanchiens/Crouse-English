@@ -1,25 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock, Flame, Headphones, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Trophy } from "lucide-react";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
+import { wonBadges, type Badge } from "@/lib/badges";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, inGoogle, isBehind, justPassed, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
-import { PART_POSE, resultPose } from "@/lib/mascot";
+import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
 import { comingText, grewLine, onlyRead, partEnd, partMarks } from "@/lib/part-text";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
-import { cardOf, displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
+import { cardOf, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
+import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
+import { addSeen, getSeen } from "@/lib/seen";
 import { tomorrowOf } from "@/lib/tomorrow";
 import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
-import { Reminder } from "./reminder";
+import { GoalStep, RemindStep } from "./done-ask";
+import { BadgeStep } from "./done-badges";
+import { OwnWords } from "./done-own";
 
 export interface DoneInfo {
   summary: SessionSummary;
@@ -67,9 +73,22 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 /** What a screen says first: in one line on the narrowest phone too. */
 const HEADLINE = "font-display text-3xl font-extrabold leading-tight min-[360px]:text-4xl short:text-3xl";
+/** The same when it counts words. */
+const COUNTING = "font-display text-[1.75rem] font-extrabold leading-tight min-[360px]:text-3xl min-[400px]:text-4xl short:text-3xl";
 /** The quiet ways on: two of them side by side on the narrowest phone too. */
 const LINK = "min-h-11 py-2.5 text-[0.9375rem] font-semibold underline underline-offset-4 min-[360px]:text-base";
 const MAIN = "btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto";
+
+/** The calf before the sun: a height, and the size of the disc. */
+function Calf({ pose, height, sun, children }: { pose: Pose; height: string; sun: string; children?: ReactNode }) {
+  return (
+    <div className="practice-pop relative mx-auto w-fit">
+      <span aria-hidden className={`absolute inset-x-1/2 bottom-0 -translate-x-1/2 rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] ${sun}`} />
+      <Mascot pose={pose} className={`relative ${height}`} />
+      {children}
+    </div>
+  );
+}
 
 /** What was practised, and what it is made of. */
 interface DoneProps {
@@ -92,13 +111,12 @@ interface DoneProps {
 /** Where the lesson stands after the session: what it still needs, or that it is now behind the learner. */
 function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   const key = lessonKey(pack.course, pack.lesson);
-  const behind = (s: ProgressState) => s.lessons[key]?.done === true || s.practiced[key]?.covered === true;
-  if (behind(info.before)) return null;
-  if (behind(info.after)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold text-card">Đã qua bài này!</p>;
+  if (justPassed(info.before, info.after, pack)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold">Đã qua bài này!</p>;
+  if (isBehind(info.after, pack)) return null;
   const keys = pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w));
   // a word met in another course under its own card counts, as it does for passing the lesson
   const met = keys.filter((k) => cardOf(info.after.srs, k) !== undefined).length;
-  return <p className="mt-2 font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
+  return <p className="mt-2 text-balance font-semibold">{practiceLine(info.after.practiced[key], met, keys.length)}</p>;
 }
 
 /** After a part of a lesson: its place among the five, and what it added to, over the course. */
@@ -124,7 +142,7 @@ function PartLines({ of: { course, lesson }, part, info, onAgain }: { of: { cour
 /** Words listed on the result screen, at most: a review asks more than fit. */
 const WORDS_SHOWN = 15;
 
-function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAgain: () => void }) {
+function ResultStep({ pack, of, part, info, book, won, onAgain, children }: DoneProps & { won: Badge[]; onAgain: () => void; children: ReactNode }) {
   const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
   const points = useCountUp(gained);
   const accuracy = useCountUp(info.summary.accuracy);
@@ -132,32 +150,42 @@ function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAga
   // the forgotten ones first
   const words = info.summary.words.map((w) => ({ ...w, word: book.get(w.key)?.w })).sort((a, b) => Number(a.ok) - Number(b.ok));
   const wrong = info.summary.exercises.filter((x) => !x.ok).length;
-  const done = of && part ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect) : { title: perfect ? "Không sai câu nào!" : "Hoàn thành!", under: pack?.title ?? "Ôn bài cũ" };
+  const reviewed = !pack || pack.review;
+  const done =
+    of && part
+      ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect)
+      : { title: reviewTitle(reviewed ? info.summary.words : [], perfect), under: pack?.title ?? "Ôn bài cũ" };
   const pose = resultPose(info.summary);
+  const bonus = bonusLine(info.before, info.after);
   return (
     <div className="mx-auto w-full max-w-md text-center">
       <Confetti />
-      <div className="practice-pop relative mx-auto w-fit">
-        <span aria-hidden className="absolute inset-x-1/2 bottom-0 size-32 -translate-x-1/2 rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] short:size-16" />
-        <Mascot pose={part && pose !== "fist" ? PART_POSE[part] : pose} className="relative h-40 pb-3 short:h-24 short:pb-2" />
+      <Calf pose={part && pose !== "fist" ? PART_POSE[part] : pose} height="h-40 pb-3 short:h-24 short:pb-2" sun="size-32 short:size-16">
         {perfect && (
           <span aria-hidden className="absolute -right-4 bottom-0 grid size-12 place-items-center rounded-full border-[2.5px] border-ink bg-card short:size-9">
             <Trophy className="size-6 fill-sun short:size-5" />
           </span>
         )}
-      </div>
-      <h1 className={`mt-5 short:mt-3 ${HEADLINE}`}>{done.title}</h1>
+      </Calf>
+      <h1 className={`mt-5 short:mt-3 ${reviewed && !perfect ? COUNTING : HEADLINE}`}>{done.title}</h1>
       <p className="mt-1 text-balance text-lg leading-snug text-ink-soft">{done.under}</p>
+      {pack && info.own && info.own.length > 0 && <OwnWords lead={ownLead(part, info.after.parts[lessonKey(pack.course, pack.lesson)] ?? [])} sentences={info.own} />}
       {of && part && <PartLines of={of} part={part} info={info} onAgain={onAgain} />}
       {pack && !of?.lesson.parts && <LessonLine pack={pack} info={info} />}
+      {won.length > 0 && (
+        <p className="mt-2.5">
+          Huy hiệu mới: <strong className="font-bold">{won.map((b) => b.name).join(", ")}</strong>
+        </p>
+      )}
       <dl className="mt-6 grid grid-cols-3 gap-2 min-[360px]:gap-3 short:mt-4">
         <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-4 shrink-0 fill-sun text-ink min-[360px]:size-5" aria-hidden />}>+{points}</Stat>
         <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-4 shrink-0 text-leaf min-[360px]:size-5" aria-hidden />}>{accuracy}%</Stat>
         <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-4 shrink-0 text-grape min-[360px]:size-5" aria-hidden />}>{clock(info.seconds)}</Stat>
       </dl>
+      {bonus && <p className="mt-3 text-balance font-semibold">{bonus}</p>}
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
-          <p className="text-sm font-semibold text-ink-soft">{pack ? "Từ vừa luyện" : `Nhớ ${words.filter((w) => w.ok).length}/${words.length} từ`}</p>
+          <p className="text-sm font-semibold text-ink-soft">{!reviewed ? "Từ vừa luyện" : perfect ? `Nhớ ${words.length}/${words.length} từ` : "Từ vừa ôn"}</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-2">
             {words.slice(0, WORDS_SHOWN).map((w) => (
               <li key={w.key} lang="en" className={`flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold ${w.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft"}`}>
@@ -171,6 +199,7 @@ function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAga
         </div>
       )}
       {wrong > 0 && <p className="mt-2 text-sm text-ink-soft">{wrong} câu làm sai sẽ được hỏi lại trong vài ngày tới.</p>}
+      {children}
     </div>
   );
 }
@@ -223,40 +252,62 @@ function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) 
   );
 }
 
+/** How each of the last seven days is drawn, and read out. */
+const DAY: Record<DayMark, { look: string; says: string }> = {
+  studied: { look: "border-ink bg-tangerine", says: "đã học" },
+  saved: { look: "border-ink bg-sky-deep", says: "thẻ đóng băng giữ chuỗi" },
+  none: { look: "border-ink/20 bg-card", says: "chưa học" },
+};
+
+/** The days in a row, or, to who does not come every day, how many there have been; and the last seven of them. */
 function StreakStep({ info, children }: { info: DoneInfo; children: ReactNode }) {
   const today = todayKey();
-  const streak = displayStreak(info.after.streak, today, info.after.rewards.freezes);
-  const shown = useCountUp(streak, 700);
-  const days = lastDays(today, 7);
-  const lit = Math.min(streak, 7);
+  const { chain, title, line } = chainText(info.after, today);
+  const shown = useCountUp(chain ?? 0, 700);
+  const note = cardNote(info.after, today);
   return (
     <div className="mx-auto w-full max-w-md text-center">
-      <div className="flame-rise relative mx-auto size-36 short:size-28 sm:size-44">
-        <Flame className="flame-flicker size-full fill-tangerine text-tangerine-deep drop-shadow-[0_6px_0_var(--color-ink)]" strokeWidth={1.5} aria-hidden />
-        <span className="absolute inset-x-0 bottom-5 font-display text-5xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl sm:bottom-7 sm:text-6xl">{shown}</span>
-      </div>
-      <h1 className={`mt-2 ${HEADLINE}`}>{streak} ngày liên tiếp!</h1>
-      <p className="mt-1.5 text-balance text-lg leading-snug">
-        {streak === 1 ? "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!" : `Giữ vững phong độ! Mai học tiếp để lên ${streak + 1} ngày.`}
-      </p>
+      {chain === null ? (
+        <Calf pose="wave" height="h-36 pb-2.5 short:h-24 short:pb-2 sm:h-44" sun="size-28 short:size-16 sm:size-36" />
+      ) : (
+        <div className="flame-rise relative mx-auto size-36 short:size-28 sm:size-44">
+          <Flame className="flame-flicker size-full fill-tangerine text-tangerine-deep drop-shadow-[0_6px_0_var(--color-ink)]" strokeWidth={1.5} aria-hidden />
+          <span className="absolute inset-x-0 bottom-5 font-display text-5xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl sm:bottom-7 sm:text-6xl">{shown}</span>
+        </div>
+      )}
+      <h1 className={`${chain === null ? "mt-4" : "mt-2"} ${HEADLINE}`}>{title}</h1>
+      <p className="mt-1.5 text-balance text-lg leading-snug">{line}</p>
       <ol className="mx-auto mt-6 grid max-w-sm grid-cols-7 gap-2 short:mt-4" aria-label="Bảy ngày gần đây">
-        {days.map((d, i) => {
-          const on = i >= 7 - lit;
-          const isToday = d === today;
-          const [y, m, dd] = d.split("-").map(Number);
+        {weekMarks(info.after, today).map(({ day, mark }) => {
+          const [y, m, d] = day.split("-").map(Number);
           return (
-            <li key={d} className="flex flex-col items-center gap-1">
-              <span className="text-xs font-bold text-ink-soft">{WEEKDAY[new Date(y, m - 1, dd).getDay()]}</span>
+            <li key={day} className="flex flex-col items-center gap-1">
+              <span className="text-xs font-bold text-ink-soft">{WEEKDAY[new Date(y, m - 1, d).getDay()]}</span>
               <span
-                className={`grid size-9 place-items-center rounded-full border-2 ${on ? "border-ink bg-tangerine" : "border-ink/20 bg-card"} ${isToday ? "practice-pop [animation-delay:500ms]" : ""}`}
-                aria-label={on ? "đã học" : "chưa học"}
+                role="img"
+                aria-label={DAY[mark].says}
+                className={`grid size-9 place-items-center rounded-full border-2 ${DAY[mark].look} ${day === today ? "practice-pop [animation-delay:500ms]" : ""}`}
               >
-                {on && <Check className="size-5 text-card" strokeWidth={3.5} aria-hidden />}
+                {mark === "studied" && <Check className="size-5 text-card" strokeWidth={3.5} aria-hidden />}
+                {mark === "saved" && <Snowflake className="size-5" aria-hidden />}
               </span>
             </li>
           );
         })}
       </ol>
+      {note && (
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-ink bg-sky-deep px-4 py-2.5 text-left short:mt-3">
+          <Snowflake className="size-6 shrink-0" aria-hidden />
+          <div className="min-w-0">
+            <p className="text-balance font-semibold leading-snug">{note.text}</p>
+            {note.offer && (
+              <Link href="/doi-qua#shop-freeze" className="-mb-2.5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                Đổi thẻ
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
       {children}
     </div>
   );
@@ -283,49 +334,12 @@ function QuestStep({ info, children }: { info: DoneInfo; children: ReactNode }) 
   );
 }
 
-const GOALS: [number, string][] = [
-  [5, "Nhẹ nhàng"],
-  [10, "Vừa phải"],
-  [15, "Nghiêm túc"],
-  [20, "Quyết tâm"],
-];
-
-function GoalStep({ value, onChange }: { value: number; onChange: (n: number) => void }) {
-  return (
-    <div className="mx-auto w-full max-w-md">
-      <h1 className="text-center font-display text-3xl font-extrabold leading-tight short:text-2xl">Mỗi ngày bạn muốn học bao lâu?</h1>
-      <p className="mt-2 text-center text-ink-soft">Mục tiêu nhỏ mà đều đặn hiệu quả hơn học dồn. Đổi lúc nào cũng được.</p>
-      <div role="radiogroup" aria-label="Mục tiêu mỗi ngày" className="mt-5 grid gap-2.5 short:mt-3 short:grid-cols-4">
-        {GOALS.map(([g, label]) => (
-          <button
-            key={g}
-            type="button"
-            role="radio"
-            aria-checked={value === g}
-            onClick={() => onChange(g)}
-            className={`flex min-h-14 items-center justify-between rounded-2xl border-[2.5px] px-5 text-lg font-semibold transition-[transform,box-shadow] short:flex-col short:justify-center short:px-2 short:py-1.5 ${
-              value === g ? "translate-y-[2px] border-ink bg-sun shadow-[0_2px_0_0_var(--color-ink)]" : "border-ink bg-card shadow-[0_4px_0_0_var(--color-ink)] hover:bg-sky"
-            }`}
-          >
-            <span className="font-display text-xl font-extrabold">{g} phút</span>
-            <span className="text-ink-soft short:text-sm">{label}</span>
-          </button>
-        ))}
-      </div>
-      <div className="mt-5 short:mt-3">
-        <Reminder />
-      </div>
-    </div>
-  );
-}
-
-type Step = "result" | "streak" | "quests" | "goal";
-
 /**
  * The ways on from a lesson's session: home, which shows what comes first; and straight on to the lesson's next part,
- * or, when it has none, the session once more and what follows the lesson.
+ * or, when it has none, the session once more and what follows the lesson. When such a lesson was just passed (`talk`),
+ * its conversation takes the place of the session once more: no short session has it.
  */
-function AfterLesson({ pack, part, study, onAgain }: { pack: PracticePack; part: LessonPart | null; study: StudyStep | null; onAgain: () => void }) {
+function AfterLesson({ pack, part, study, talk, onAgain }: { pack: PracticePack; part: LessonPart | null; study: StudyStep | null; talk: boolean; onAgain: () => void }) {
   const here = study?.kind === "lesson" && study.course.slug === pack.course && study.lesson.slug === pack.lesson ? study : null;
   return (
     <>
@@ -336,9 +350,15 @@ function AfterLesson({ pack, part, study, onAgain }: { pack: PracticePack; part:
           </Link>
         ) : (
           <>
-            <button type="button" onClick={onAgain} className={LINK}>
-              Luyện thêm một lượt
-            </button>
+            {talk ? (
+              <Link href={`${lessonHref(pack.course, pack.lesson)}?buoc=hoi-thoai`} className={LINK}>
+                Nghe hội thoại của bài này
+              </Link>
+            ) : (
+              <button type="button" onClick={onAgain} className={LINK}>
+                Luyện thêm một lượt
+              </button>
+            )}
             {study && study.kind !== "done" && !here ? (
               <Link href={stepHref(study)} className={LINK}>
                 {stepLink(study, pack)}
@@ -411,56 +431,95 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
   );
 }
 
+/** Under which name lib/seen keeps the badges told of. */
+const BADGES = "badges";
+/** A tap this soon after a screen has come was meant for the one before it: the second of a double tap. */
+const TWICE_MS = 450;
+
 /**
- * After a session, one screen at a time: the result (points, accuracy, time, the words), the streak when it
- * grew today, the day's quests, and once ever the daily goal with a reminder. Each with its button in the
- * same place as the session's, under the thumb. What waits tomorrow is told once, with the streak or else at the end.
+ * After a session, one screen at a time (see doneSteps). Each has its button in the same place as the session's, under
+ * the thumb, and the last one the ways out. What waits tomorrow is told once: with the days, or else at the end.
  */
 export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "study" | "of"> & { courses: Course[]; onAgain: () => void }) {
   const { pack, part, info } = shown;
   const course = pack && courses.find((c) => c.slug === pack.course);
   const lesson = course && lessonsOf(course).find((l) => l.slug === pack.lesson);
   const props: DoneProps = { ...shown, of: lesson ? { course, lesson } : null, study: studyStep(courses, info.after) };
-  const today = todayKey();
-  const streakGrew = info.after.streak.lastDay === today && info.before.streak.lastDay !== today;
-  // the quests come last: they show the goal just picked, and their screen has the way out
-  const [steps] = useState<Step[]>(() => ["result", ...(streakGrew ? (["streak"] as const) : []), ...(!info.before.goalChosen ? (["goal"] as const) : []), "quests"]);
+  const [now] = useState(() => new Date());
+  const [won] = useState(() => wonBadges(info.before, info.after, getSeen(BADGES)));
+  const [steps] = useState(() => doneSteps({ before: info.before, after: info.after, today: todayKey(now), userAgent: navigator.userAgent, answered: reminderAnswered(), badge: won.length > 0 }));
   const [at, setAt] = useState(0);
+  const [hour, setHour] = useState(() => nearestHour(now));
   const [goal, setGoal] = useState(() => suggestedGoal(info.after));
   const step = steps[at];
-  const last = at === steps.length - 1;
   const headingRef = useRef<HTMLDivElement>(null);
+  const cameAt = useRef(0);
   useEffect(() => {
+    cameAt.current = performance.now();
     headingRef.current?.focus({ preventScroll: true });
   }, [at]);
+  const showsBadges = step === (steps.includes("badges") ? "badges" : "result");
+  useEffect(() => {
+    if (showsBadges && won.length > 0) addSeen(BADGES, won.map((b) => b.id));
+  }, [showsBadges, won]);
 
-  const next = () => {
-    if (step === "goal") progress.setDailyGoal(goal);
-    setAt((a) => Math.min(a + 1, steps.length - 1));
+  const next = () => setAt(at + 1);
+  /** A tap in the footer, before its button gets it. */
+  const beforeTap = (e: MouseEvent) => {
+    if (performance.now() - cameAt.current < TWICE_MS) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    // whatever is tapped below the goal sets it: the next screen's button, or a way out
+    if (step === "goal" && (e.target as Element).closest("a, button")) progress.setDailyGoal(goal);
   };
 
-  const tomorrow = <TomorrowCard {...props} />;
+  const told = steps.find((s) => s === "streak") ?? steps.find((s) => s === "quests") ?? "result";
+  const tomorrow = step === told && <TomorrowCard {...props} />;
+  const talk = pack !== null && !pack.review && !lesson?.parts && justPassed(info.before, info.after, pack);
+  const google = inGoogle(navigator.userAgent, navigator.maxTouchPoints);
 
   return (
-    <div className="flex h-dvh flex-col bg-sky">
+    <div className="learning flex h-dvh flex-col bg-sky">
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
-          {step === "result" && <ResultStep {...props} onAgain={onAgain} />}
+          {step === "result" && <ResultStep {...props} won={showsBadges ? won : []} onAgain={onAgain}>{tomorrow}</ResultStep>}
           {step === "streak" && <StreakStep info={info}>{tomorrow}</StreakStep>}
-          {step === "quests" && <QuestStep info={info}>{!steps.includes("streak") && tomorrow}</QuestStep>}
+          {step === "badges" && <BadgeStep won={won} state={info.after} />}
+          {step === "remind" && <RemindStep now={now} value={hour} onChange={setHour} />}
           {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
+          {step === "quests" && <QuestStep info={info}>{tomorrow}</QuestStep>}
         </div>
       </main>
       <footer className="shrink-0 border-t-2 border-ink/15 bg-card pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 short:pb-2 short:pt-2">
-        <div className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
-          {last ? (
+        <div onClickCapture={beforeTap} className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
+          {at === steps.length - 1 ? (
             pack ? (
-              <AfterLesson pack={pack} part={part} study={props.study} onAgain={onAgain} />
+              <AfterLesson pack={pack} part={part} study={props.study} talk={talk} onAgain={onAgain} />
             ) : (
               <AfterReview {...props} onAgain={onAgain} />
             )
+          ) : step === "remind" ? (
+            <>
+              <button type="button" onClick={next} className={LINK}>
+                Để sau
+              </button>
+              <a
+                href={remindHref(hour, { android: google, origin: window.location.origin, now })}
+                {...(google && { target: "_blank", rel: "noopener noreferrer" })}
+                onClick={() => {
+                  answerReminder();
+                  // the link's own work comes first: this screen, and the link with it, is gone after
+                  setTimeout(next);
+                }}
+                className={MAIN}
+              >
+                Nhắc tôi lúc {hourText(hour)}
+              </a>
+            </>
           ) : (
-            <button type="button" onClick={next} className="btn btn-primary min-h-14 w-full text-lg sm:ml-auto sm:w-auto sm:min-w-56 short:ml-auto short:min-h-12 short:w-auto">
+            <button type="button" onClick={next} className={`${MAIN} sm:ml-auto short:ml-auto`}>
               {step === "goal" ? "Đặt mục tiêu" : "Tiếp tục"}
             </button>
           )}

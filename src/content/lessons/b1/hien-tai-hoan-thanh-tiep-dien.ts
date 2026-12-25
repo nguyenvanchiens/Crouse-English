@@ -78,7 +78,7 @@ export default lesson({
   ),
   dialogue: dialogue(
     "Đến muộn ở quán cà phê",
-    "Hà hẹn Nam ở quán cà phê sau giờ làm. Nam đến muộn hơn bốn mươi phút vì tắc đường. Hai người kể cho nhau nghe dạo này đang bận việc gì.",
+    "Hà hẹn Nam ở quán cà phê sau giờ làm. Nam đến muộn hơn bốn mươi phút. Hai người kể cho nhau nghe dạo này đang bận việc gì.",
     { A: "Hà", B: "Nam" },
     A("Nam! I've been waiting for forty minutes. Where have you been?", "Nam! Tớ đợi bốn mươi phút rồi đấy. Cậu đi đâu thế?"),
     B("I'm so sorry. I've been sitting in traffic since five o'clock.", "Tớ xin lỗi. Tớ bị kẹt xe từ năm giờ đến giờ."),

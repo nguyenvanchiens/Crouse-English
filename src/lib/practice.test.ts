@@ -17,9 +17,12 @@ import {
   sessionXp,
   silent,
   summarize,
+  withAgain,
   type Answer,
   type Item,
   type Outcome,
+  type PackOwn,
+  type PackWord,
   type PracticePack,
 } from "./practice";
 import { NEW_PER_SESSION } from "./due";
@@ -251,6 +254,28 @@ describe("checking answers", () => {
     expect(grade(s, { kind: "text", value: "xyz" }).ok).toBe(false);
   });
 
+  it("a word heard or spelled wrong is explained by its tip on how to say it; one without a tip, or asked by its meaning, is not", () => {
+    const tip = "Nhớ giữ âm /t/ ở cuối, đừng nuốt mất.";
+    const explained = (kind: "listen" | "hear" | "spell" | "meaning" | "recall", word: PackWord) => {
+      const item: Item = kind === "spell" ? { id: "x", kind, word, key: key(word.w) } : { id: "x", kind, word, key: key(word.w), options: ["a", "b"], answer: 0 };
+      const wrong: Answer = kind === "spell" ? { kind: "text", value: "studen" } : { kind: "choice", index: 1 };
+      expect(grade(item, wrong).ok).toBe(false);
+      return grade(item, wrong).explain;
+    };
+    const student = { ...PACK.words[2], tip };
+    for (const kind of ["listen", "hear", "spell"] as const) {
+      expect(explained(kind, student), kind).toBe(`Mẹo: ${tip}`);
+      expect(explained(kind, PACK.words[2]), kind).toBeUndefined();
+    }
+    for (const kind of ["meaning", "recall"] as const) expect(explained(kind, student), kind).toBeUndefined();
+  });
+
+  it("a tip on the use of a word explains nothing to who misheard it", () => {
+    const shown = (tip: string) => grade({ id: "x", kind: "listen", word: { ...PACK.words[2], tip }, key: "x", options: ["a", "b"], answer: 0 }, { kind: "choice", index: 1 }).explain;
+    for (const tip of ["Miệng mở vừa như “e” tiếng Việt; không mở rộng như bad.", "Running gấp đôi chữ n.", "Đọc /kwɪt/ như “quýt” ngắn.", "Trọng âm ở âm tiết đầu: STAM-i-na."]) expect(shown(tip), tip).toBe(`Mẹo: ${tip}`);
+    for (const tip of ["Đứng trước tính từ: very good. Rất thích thì nói I like it very much, không nói I very like it.", "Đi với for khi có người hoặc vật được đợi: wait for the bus.", "Haggle over / about + thứ đang mặc cả.", "Luôn ở dạng số nhiều khi chỉ cái kính đeo mắt."]) expect(shown(tip), tip).toBeUndefined();
+  });
+
   it("a spoken sentence passes with most of its words heard", () => {
     const sp = pick("speak");
     expect(grade(sp, { kind: "speech", heard: "nice to meet you" }).ok).toBe(true);
@@ -284,6 +309,24 @@ describe("checking answers", () => {
     expect(isRetry(again) && !isRetry(r)).toBe(true);
     if (again.kind !== "recall") throw new Error();
     expect(again.options[again.answer]).toBe(r.options[r.answer]);
+  });
+
+  it("what comes back waits at the end of the session, but before the sentences about oneself that a first one ends with", () => {
+    const own: PackOwn = { title: "", ask: [], write: { frames: [] }, check: ["", ""] };
+    const [asked, other, last] = [pick("recall"), pick("spell"), { ...pick("spell"), id: "last" }];
+    const [again] = retriesOf(asked, { kind: "choice", index: -1 }, seeded(3));
+    const [second] = retriesOf(other, { kind: "text", value: "" }, seeded(3));
+    expect(withAgain([asked, other, last], 0, [again])).toEqual([asked, other, last, again]);
+
+    const tell: Item = { id: "tell-1", kind: "tell", own, only: [0] };
+    const frame: Item = { id: "frame-1", kind: "frame", n: 0, frame: { before: "I'm", after: ".", vi: "", sample: "Minh", help: [] }, own, only: [0] };
+    const queue = withAgain([asked, other, frame, tell], 0, [again]);
+    expect(queue).toEqual([asked, other, again, frame, tell]);
+    // a second one after the first
+    expect(withAgain(queue, 1, [second])).toEqual([asked, other, again, second, frame, tell]);
+    // in a lesson's last part, where all the sentences are written, they are no end of their own
+    const { only: _, ...whole } = tell;
+    expect(withAgain([asked, whole], 0, [again])).toEqual([asked, whole, again]);
   });
 
   it("a word heard asks for its meaning once it is known a little, and both can be asked without the sound", () => {
@@ -422,6 +465,16 @@ describe("the real lessons' packs", async () => {
     expect(pack(line).sentences.map((s) => s.en)).not.toContain(line);
     // or its meaning says it here in other words than in the lesson
     expect(pack("They're forty dollars.").sentences).toContainEqual({ en: "They're forty dollars.", vi: "Chúng giá bốn mươi đô la." });
+  });
+
+  it("a lesson's own words bring their tips on how to say them, those of earlier lessons do not", () => {
+    const a1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
+    const [one, two] = ["chao-hoi-va-gioi-thieu", "gia-dinh-va-do-vat"].map((slug) => buildPack(a1, slug)!);
+    expect(one.words.find((w) => w.w === "student")!.tip).toBe("Nhớ giữ âm /t/ ở cuối, đừng nuốt mất.");
+    // a word without a tip has no empty one
+    expect(one.words.find((w) => w.w === "name")).not.toHaveProperty("tip");
+    expect(two.earlier.find((w) => w.w === "student")).toBeDefined();
+    expect(two.earlier.filter((w) => w.tip)).toEqual([]);
   });
 
   it("the table of built sentences names those of the packs, each with other orders of the same words", () => {

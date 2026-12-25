@@ -347,15 +347,23 @@ const UNSCORED: ReadonlySet<ItemKind> = new Set(["teach", "tip", "lines", "text"
 /** Whether an item is answered (and counted). */
 export const isScored = (item: Item): boolean => !UNSCORED.has(item.kind);
 
+/** The English sentence an exercise is about, where it has one. */
+export const sentenceOf = (x: Exercise): string | undefined => x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
+
 function gradeExercise(x: Exercise, a: Answer): Graded {
   let ok = false;
   if ((x.kind === "multiple-choice" || x.kind === "listen-choose") && a.kind === "choice") ok = checkChoice(x.answer, a.index);
   else if (x.kind === "fill-blank" && a.kind === "text") ok = checkFillBlank(x.answers, a.value);
   else if (x.kind === "correct" && a.kind === "text") ok = checkCorrection(x.answers, a.value);
   else if (x.kind === "reorder" && a.kind === "tiles") ok = rightOrder(x, a.words);
-  const say = x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
-  return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say };
+  return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say: sentenceOf(x) };
 }
+
+/** A tip on how a word sounds or is spelled; the others are about its use. */
+const ON_SOUND = /\/[^/\s][^/]*\/|(^|[^\p{L}])(âm|đọc|nhấn|nuốt|chữ|viết|vần|lưỡi|môi|miệng)(?!\p{L})/iu;
+
+/** Why a word was heard or spelled wrong: how it is said. */
+const byTip = ({ tip }: PackWord): Pick<Graded, "explain"> => (tip && ON_SOUND.test(tip) ? { explain: `Mẹo: ${tip}` } : {});
 
 /** Checks an answer. */
 export function grade(item: Item, a: Answer): Graded {
@@ -369,7 +377,8 @@ export function grade(item: Item, a: Answer): Graded {
       const ok = a.kind === "choice" && checkChoice(item.answer, a.index);
       const w = item.word;
       const byMeaning = item.kind === "meaning" || item.kind === "hear";
-      return { ok, answer: byMeaning ? w.vi : w.w, meaning: byMeaning ? undefined : w.vi, say: w.w };
+      const byEar = item.kind === "listen" || item.kind === "hear";
+      return { ok, answer: byMeaning ? w.vi : w.w, meaning: byMeaning ? undefined : w.vi, say: w.w, ...(byEar ? byTip(w) : {}) };
     }
     case "pairs":
       return {
@@ -379,7 +388,7 @@ export function grade(item: Item, a: Answer): Graded {
       };
     case "spell": {
       const ok = a.kind === "text" && checkFillBlank([item.word.w], a.value);
-      return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w };
+      return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w, ...byTip(item.word) };
     }
     case "build": {
       const ok = a.kind === "tiles" && checkCorrection([...waysToSay(item.sentence.en), ...(item.sentence.also ?? [])], a.words.join(" "));
@@ -414,7 +423,7 @@ export const questionId = (item: Item): string => (isRetry(item) ? item.id.slice
 export const returnsAtOnce = (again: Item): boolean => again.kind === "scene";
 
 /**
- * What a wrong answer brings back at the end of the session (or right away, see returnsAtOnce): the same question, its
+ * What a wrong answer brings back at the end of the session (or right away, see withAgain): the same question, its
  * options in a new order. A board of pairs brings back only the words mixed up on it, each on its own; a sentence said
  * aloud nothing.
  */
@@ -443,6 +452,16 @@ export function retriesOf(item: Item, a: Answer, rng: Rng): Item[] {
     default:
       return [{ ...item, id }];
   }
+}
+
+/**
+ * The queue of a session with what the answer to its `index`th item brings back (see retriesOf): right after it, or at
+ * the end. The learner's own sentences, where a lesson's first session closes with them, stay the last thing it asks.
+ */
+export function withAgain(queue: readonly Item[], index: number, again: readonly Item[]): Item[] {
+  const own = queue.findIndex((x) => "only" in x && x.only !== undefined);
+  const at = again.some(returnsAtOnce) ? index + 1 : own > index ? own : queue.length;
+  return [...queue.slice(0, at), ...again, ...queue.slice(at)];
 }
 
 /** The words an item asks, for the spaced review. */

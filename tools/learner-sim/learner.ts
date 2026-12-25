@@ -1,6 +1,6 @@
 import type { Course, LessonPart, Level } from "@/content/types";
 import { isWritten, type OwnText } from "@/lib/own-text";
-import { heardWhole, isRetry, isScored, retriesOf, returnsAtOnce, type Answer, type Item, type Outcome, type PracticePack } from "@/lib/practice";
+import { heardWhole, isRetry, isScored, retriesOf, withAgain, type Answer, type Item, type Outcome, type PracticePack } from "@/lib/practice";
 import { lessonKey, type ProgressState } from "@/lib/progress-core";
 import type { Rng } from "@/lib/test-draw";
 
@@ -98,7 +98,7 @@ export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false,
   /** Plays a session as practice-session.tsx does: a wrong answer comes back once, a sentence to say can be dropped, and a part leaves its marks. */
   const play = (items: readonly Item[], { pack, part }: Place, day: number, mistakes: ProgressState["mistakes"]): Played => {
     const [listens, speaks, puts] = [hears, says, writes].map((share) => rng() < share);
-    const screens = items.filter((x) => speaks || x.kind !== "speak");
+    let screens = items.filter((x) => speaks || x.kind !== "speak");
     const outcomes: Outcome[] = [];
     const heard = new Set<number>();
     const marks = new Set<string>();
@@ -107,15 +107,14 @@ export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false,
       if (item.kind === "teach") study(item.key, day);
       if (listens && item.kind === "scene") for (let n = item.from; n < item.to; n++) heard.add(n);
       if (listens && item.kind === "lines") item.scene.lines.forEach((_, n) => heard.add(n));
-      if (speaks && (item.kind === "ask" || item.kind === "tell")) marks.add("said");
+      if (speaks && (item.kind === "ask" || (item.kind === "tell" && !item.only))) marks.add("said");
       if (!isScored(item)) continue;
       const retry = isRetry(item);
       const missed = item.kind === "pairs" ? item.pairs.filter((p) => !askWord(p.key, day)).map((p) => p.key) : undefined;
       const ok = missed ? missed.length === 0 : "word" in item ? askWord(item.key, day) : askLine(retry || (item.kind === "exercise" && item.key in mistakes));
       outcomes.push({ item, ok, retry, missed });
       const answer: Answer = missed ? { kind: "pairs", missed } : { kind: "choice", index: -1 };
-      const again = ok || retry ? [] : retriesOf(item, answer, rng);
-      if (again.length > 0) screens.splice(returnsAtOnce(again[0]) ? i + 1 : screens.length, 0, ...again);
+      if (!ok && !retry) screens = withAgain(screens, i, retriesOf(item, answer, rng));
     }
     if (!pack?.parts || part === null) return { screens, outcomes, marks: [] };
     const { own } = pack.parts;

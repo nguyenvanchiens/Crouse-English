@@ -741,7 +741,7 @@ The HR team`,
   }),
   dialogue: dialogue(
     "Mua thuốc ở hiệu thuốc",
-    "Bạn đi công tác ở Singapore và thấy trong người không khỏe. Bạn vào hiệu thuốc hỏi mua thuốc và xin lời khuyên của dược sĩ.",
+    "Bạn đi công tác ở Singapore và thấy không khỏe. Bạn vào hiệu thuốc hỏi mua thuốc và xin lời khuyên của dược sĩ.",
     { A: "Bạn", B: "Dược sĩ" },
     A("Excuse me, do you have anything for a sore throat?", "Xin lỗi, chị có thuốc gì trị đau họng không?"),
     B("Yes. What's the matter? Do you have a fever, too?", "Có. Anh bị sao vậy? Anh có sốt không?"),

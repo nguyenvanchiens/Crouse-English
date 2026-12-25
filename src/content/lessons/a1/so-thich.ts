@@ -63,7 +63,7 @@ export default lesson({
     mc("a1-n07-2", "Do you like cooking? Yes, I ___.", ["like", "do", "am"], 1, "Câu hỏi bắt đầu bằng Do thì trả lời ngắn Yes, I do."),
     fill("a1-n07-3", "She loves ___ to music. (listen)", ["listening", "to listen"], "Sau love dùng V-ing: listening (to listen cũng đúng)."),
     fill("a1-n07-4", "He enjoys ___ on Sundays. (dance)", ["dancing"], "Dance tận cùng bằng -e câm: bỏ e rồi thêm -ing."),
-    reorder("a1-n07-5", "Does your brother like playing football?", "Your brother là he nên câu hỏi dùng Does, và like giữ nguyên; sau like là V-ing."),
+    { ...reorder("a1-n07-5", "Does your brother like playing football?", "Your brother là he nên câu hỏi dùng Does, và like giữ nguyên; sau like là V-ing."), notFirst: true },
     reorder("a1-n07-6", "My mother really loves cooking.", "Really đứng trước động từ loves để nhấn mạnh; không dùng very trước động từ."),
     listen("a1-n07-7", "I hate getting up early.", ["Tôi ghét dậy sớm.", "Tôi thích dậy sớm.", "Tôi ghét đi ngủ muộn."], 0, "Hate là ghét; get up early là dậy sớm."),
     listen("a1-n07-8", "Does she like reading? No, she doesn't.", ["Cô ấy có thích đọc sách không? Có.", "Cô ấy có thích viết không? Không.", "Cô ấy có thích đọc sách không? Không."], 2, "No, she doesn't là câu trả lời không."),
