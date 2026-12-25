@@ -307,7 +307,8 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
 
   function finish(final: Outcome[]) {
     const summary = summarize(final);
-    const before = state;
+    // as the session began: what its minutes added on the way, the daily goal above all, belongs to its end
+    const before = initial;
     const after = progress.finishSession({
       course: pack?.course ?? null,
       lesson: pack?.lesson ?? null,

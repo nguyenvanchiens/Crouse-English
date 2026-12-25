@@ -128,6 +128,8 @@ export default async function StartHerePage() {
       title: "Kiểm tra cuối khóa và nhận chứng chỉ",
       time: "25 phút",
       body: ["Đề riêng, câu hỏi mới hoàn toàn. Đạt từ 70% là lên cấp tiếp theo. Học đầy đủ mọi bài của cấp nữa thì nhận chứng chỉ."],
+      href: "/thi",
+      link: "Xem các bài kiểm tra",
     },
   ];
 

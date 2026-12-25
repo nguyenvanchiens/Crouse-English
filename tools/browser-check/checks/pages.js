@@ -5,6 +5,7 @@ export default async function pages({ page, as, screen, expect, words, misfits, 
     ["words due", "/on-tap-tu-vung"], ["words due", "/tu-vung"], ["words due", "/khoa-hoc"], ["words due", "/khoa-hoc/tieng-anh-a1"], ["words due", "/hoc/tieng-anh-a1/gia-dinh-cua-toi"],
     ["test failed", "/khoa-hoc/tieng-anh-a1"], ["test failed", "/cua-toi"], ["full lessons only", "/cua-toi"], ["test passed", "/khoa-hoc"], ["test passed", "/cua-toi"],
     ["certificate, test passed", "/hoc/tieng-anh-a1/hoan-thanh"], ["an old heap", "/doi-qua"], ["test passed", "/thi-thu-a1"],
+    ["newcomer", "/thi"], ["test failed", "/thi"], ["test passed", "/thi"],
   ];
   for (const [name, path] of LIST) {
     await screen(360);
@@ -19,4 +20,29 @@ export default async function pages({ page, as, screen, expect, words, misfits, 
       for (const m of await misfits()) expect(false, `${path} for ${name}, ${w}px: ${m}`);
     }
   }
+
+  // the menu leads to the tests, whole above the bar at the bottom; a level's test is open to who has studied nothing
+  await screen(320, 568);
+  await as("newcomer", "/bang-ipa");
+  await page.getByRole("button", { name: "Mở menu" }).click();
+  const covered = await page.evaluate(async () => {
+    const out = [];
+    for (const a of document.querySelectorAll("#site-menu a")) {
+      a.scrollIntoView({ block: "nearest", behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 60));
+      const r = a.getBoundingClientRect();
+      for (const y of [r.top + 4, r.bottom - 4]) if (!a.contains(document.elementFromPoint(r.left + 40, y))) out.push(a.textContent);
+    }
+    return { links: document.querySelectorAll("#site-menu a").length, out };
+  });
+  expect(covered.links > 10, `the menu has only ${covered.links} links`);
+  expect(covered.out.length === 0, `under something else in the menu: ${covered.out.join(", ")}`);
+  await page.locator("#site-menu").getByRole("link", { name: "Thi và kiểm tra" }).click();
+  await page.waitForURL(/\/thi$/);
+  await page.getByRole("link", { name: /^Kiểm tra cuối khóa A1/ }).click();
+  await page.waitForURL(/kiem-tra-cuoi-khoa$/);
+  await page.waitForTimeout(500);
+  const test = await words();
+  facts["a newcomer in the test of A1"] = test.slice(0, 200);
+  expect(/20 câu, khoảng 25 phút/.test(test), `the test of A1 for a newcomer: ${test.slice(0, 200)}`);
 }
