@@ -7,6 +7,7 @@
  *   BASE=http://localhost:3000      the server, the one of `npm run dev` unless given
  *   WRONG=scene,reading             answers these kinds of question wrong
  *   DEAF=1                          "Không nghe được" at the first question by ear
+ *   SKIP=1                          "Bỏ qua" at the sentences about oneself
  *   LEAVE=8                         leaves after so many screens and comes back to the same address
  *
  * `learner`: a name of learners.ts (run make.mjs first). It empties what the browser saved for that address, so never
@@ -18,7 +19,7 @@ import { kit } from "./kit.mjs";
 
 const [out, w, h, typed, learner = ""] = process.argv.slice(2);
 const path = address(typed);
-const { WRONG: wrong = "", DEAF: deaf, LEAVE: leave = "0" } = process.env;
+const { WRONG: wrong = "", DEAF: deaf, SKIP: skip, LEAVE: leave = "0" } = process.env;
 known(learner);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -117,10 +118,16 @@ try {
       note("  asked", await foot());
       await shot("ask-model");
       await press("Tiếp tục");
+    } else if (item.kind === "frame" && skip) {
+      await press("Bỏ qua");
     } else if (item.kind === "frame") {
-      await page.locator("summary").click();
-      await page.waitForTimeout(200);
-      await shot("frame-help");
+      // not every sentence has words to choose from, and some have them open
+      const help = page.locator("main details:not([open]) summary");
+      if (await help.count()) {
+        await help.click();
+        await page.waitForTimeout(200);
+        await shot("frame-help");
+      }
       await page.locator("main input").fill(item.frame.sample);
       await page.locator("main input").press("Enter");
     } else if (item.kind === "compose") {
@@ -141,7 +148,7 @@ try {
       await site.answer(item, right);
       // on after an answer only once it can be read (practice-session.tsx, TWICE_MS)
       await page.waitForTimeout(500);
-      if (item.of) await shot(`${item.of}-graded`);
+      if (item.of || !right) await shot(`${item.of ?? item.kind}-graded`);
       if (await page.locator("footer [role=status]").innerText().catch(() => "")) await onward().click();
     }
   }
