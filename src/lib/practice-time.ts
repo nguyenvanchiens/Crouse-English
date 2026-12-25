@@ -19,8 +19,9 @@ export interface Pace {
 }
 const BEGINNER: Pace = { read: 0.66, write: 6 };
 /**
- * From B1 on, by level: 109, 125 and 143 words read in a minute. No study found gives it by level; adults who learn
- * English read about 95 and native speakers 238 (Brysbaert 2019), so these are careful guesses between the two.
+ * From B1 on, by level: 109, 125 and 143 words read in a minute. No study found gives it by level. Native speakers
+ * read 238; of students after six years of English, those who understood what they read 139, the others 61 (Hirai
+ * 1999, in Brysbaert 2019). So these are careful guesses.
  */
 export const PACES: Partial<Record<string, Pace>> = {
   B1: { read: 0.55, write: 5.5 },

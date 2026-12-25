@@ -190,6 +190,16 @@ describe("a course that changed after another", () => {
     expect(parseState(main(later), null, JSON.stringify(partsCopy(first))).before).toEqual([`${A2}/x`]);
   });
 
+  it("a lesson under way in its parts goes on, when a page opened before the change saves what it knows of the courses", () => {
+    const first = parseState(main(covered(`${A2}/x`)), null, JSON.stringify({ marks: {}, before: [] }));
+    const under = { ...first, practiced: covered(`${A2}/x`, `${A2}/y`).practiced, parts: { [`${A2}/x`]: ["words"], [`${A2}/y`]: ["words", "talk"] } } as ProgressState;
+    const old = JSON.stringify({ ...partsCopy(under), courses: [A1] });
+    const read = parseState(main(under), null, old);
+    // the one behind them before stays there, also when they have gone through a part of it since
+    expect(read.before).toEqual([`${A2}/x`]);
+    expect(read.parts).toEqual(under.parts);
+  });
+
   it("may change once more: what was gone through between the two changes is left behind too", () => {
     // B1 got a lesson first, and its parts some hours later: a page opened in between has written down the first change
     const between = JSON.stringify({ marks: {}, before: ["tieng-anh-b1/x"], courses: ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1"] });
