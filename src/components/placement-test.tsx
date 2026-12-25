@@ -75,7 +75,7 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
   if (stage === "intro") {
     return (
       <div className="clay p-5 sm:p-10">
-        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Kiểm tra trình độ</h1>
+        <h1 className="font-display text-3xl font-extrabold leading-tight min-[22rem]:text-4xl sm:text-5xl">Kiểm tra trình độ</h1>
         <p className="mt-3 text-lg text-ink-soft">
           Bài tự dừng khi đã chắc trình độ của bạn: người mới thường chỉ khoảng <strong>8&nbsp;câu, vài phút</strong>.
         </p>
