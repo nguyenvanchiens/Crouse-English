@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { base, launch } from "../browser-check/browser.mjs";
 
 const [list, folder] = process.argv.slice(2);
-const NAVY = "#14284b", BLUE = "#4db8f5", SKY = "#cdeaff", YELLOW = "#ffc83d", ORANGE = "#ff8a3d", GREEN = "#4fbf67", PURPLE = "#a889e8", RED = "#e8433f", CREAM = "#fff4dc", GREY = "#e3e8f0";
+const NAVY = "#14284b", BLUE = "#4db8f5", YELLOW = "#ffc83d", ORANGE = "#ff8a3d", GREEN = "#4fbf67", RED = "#e8433f", GREY = "#e3e8f0";
 const W = 22; // the outline
 const box = (x, y, w, h, fill, r = 34, more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${NAVY}" stroke-width="${W}" ${more}/>`;
 const text = (x, y, size, fill, s, line = W) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" stroke="${NAVY}" stroke-width="${2 * line}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">${s}</text>`;
