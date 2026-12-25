@@ -352,7 +352,7 @@ export function AskView({ item, desk, tts, stt }: ViewOf<"ask">) {
           {stt ? (
             <>
               <MicButton listening={mic.listening} onPress={mic.start} />
-              <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
+              <p role="status" className="min-h-6 text-center font-semibold text-tangerine-ink">{mic.problem}</p>
             </>
           ) : (
             <p className="text-center text-ink-soft">Nói to câu hỏi của bạn, rồi bấm nút bên dưới.</p>
@@ -362,7 +362,7 @@ export function AskView({ item, desk, tts, stt }: ViewOf<"ask">) {
         <>
           <Turn mine who="Bạn hỏi" en={card.en[0]} vi={card.vi} onHear={tts ? () => speak(card.en[0]) : undefined}>
             {heard && (
-              <p className={`mt-1.5 font-semibold ${right ? "text-leaf" : ""}`}>
+              <p className={`mt-1.5 font-semibold ${right ? "text-leaf-ink" : ""}`}>
                 {right ? "Bạn nói rõ lắm! " : ""}
                 <span className="font-medium text-ink-soft">Máy nghe được: “{heard}”</span>
               </p>
@@ -496,7 +496,7 @@ export function ComposeView({ item, desk }: ViewOf<"compose">) {
       </ol>
       <div>
         <TextBox value={text} onChange={write} onEnter={() => undefined} disabled={false} label="Bài viết của bạn" placeholder="Hi …" lines={6} tone="border-ink" />
-        <p className={`mt-1.5 text-right font-semibold tabular-nums ${n >= minWords ? "text-leaf" : "text-ink-soft"}`}>
+        <p className={`mt-1.5 text-right font-semibold tabular-nums ${n >= minWords ? "text-leaf-ink" : "text-ink-soft"}`}>
           {n}/{minWords} từ
         </p>
       </div>
@@ -535,7 +535,7 @@ export function CompareView({ item, desk }: ViewOf<"compare">) {
               <GapSentence own={own} n={n} value={gaps[n]} onChange={(v) => put(n, v)} small />
               <p className="mt-1 text-ink-soft">
                 Mẫu:{" "}
-                <span lang="en" className="font-semibold text-leaf">{`${f.before} ${f.sample}${f.after}`.trim()}</span>
+                <span lang="en" className="font-semibold text-leaf-ink">{`${f.before} ${f.sample}${f.after}`.trim()}</span>
               </p>
             </li>
           ))}
@@ -587,7 +587,7 @@ export function TellView({ item, desk, tts, stt }: ViewOf<"tell">) {
               <span lang="en">
                 {results[i]
                   ? results[i].map((w, k) => (
-                      <span key={k} className={w.matched ? "text-leaf" : "text-tangerine-deep underline decoration-wavy"}>
+                      <span key={k} className={w.matched ? "text-leaf-ink" : "text-tangerine-ink underline decoration-wavy"}>
                         {w.word}{" "}
                       </span>
                     ))
@@ -603,7 +603,7 @@ export function TellView({ item, desk, tts, stt }: ViewOf<"tell">) {
           </li>
         ))}
       </ol>
-      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
+      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-ink">{mic.problem}</p>
       {!stt ? (
         <Foot side={{ label: "Bỏ qua", onPress: desk.next }} main={{ label: "Tôi đọc rồi", onPress: read }} />
       ) : over ? (

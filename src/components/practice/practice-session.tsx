@@ -443,7 +443,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const tip = pack?.tip && item.kind === "exercise" && item.from === undefined ? pack.tip : null;
 
   return (
-    <div className="flex h-dvh flex-col bg-sky">
+    <div className="learning flex h-dvh flex-col bg-sky">
       <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-5 short:pb-1 short:pt-1.5">
         <button
           type="button"
@@ -469,7 +469,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
         </div>
         <span className="flex w-12 shrink-0 items-center justify-end">
           {combo >= 2 && (
-            <span key={combo} className="practice-pop flex items-center gap-0.5 font-display text-lg font-extrabold text-tangerine-deep" title={`${combo} câu đúng liên tiếp`}>
+            <span key={combo} className="practice-pop flex items-center gap-0.5 font-display text-lg font-extrabold text-tangerine-ink" title={`${combo} câu đúng liên tiếp`}>
               <Flame className="size-5 fill-tangerine" aria-hidden />
               {combo}
               <span className="sr-only"> câu đúng liên tiếp</span>
@@ -534,7 +534,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
               <div className="practice-sheet flex items-start gap-3">
                 {happy ? <CheckCircle2 className="size-9 shrink-0 fill-card text-leaf short:size-7" aria-hidden /> : <XCircle className="size-9 shrink-0 fill-card text-tangerine-deep short:size-7" aria-hidden />}
                 <div className="min-w-0">
-                  <p className={`font-display text-2xl font-extrabold leading-tight short:text-lg ${happy ? "text-leaf" : "text-tangerine-deep"}`}>
+                  <p className={`font-display text-2xl font-extrabold leading-tight short:text-lg ${happy ? "text-leaf-ink" : "text-tangerine-ink"}`}>
                     {item.kind === "pairs" ? (graded.ok ? "Ghép đúng hết!" : "Ghép xong rồi!") : graded.ok ? praise : item.kind === "speak" ? "Chưa rõ lắm" : "Đáp án đúng:"}
                   </p>
                   {/* a word: the word, its sound and meaning say it all; anything else: the right answer */}
@@ -564,7 +564,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
                   )}
                   {/* what was said to the learner has its meaning under it, on its own card */}
                   {!word && graded.meaning && !(item.kind === "exercise" && item.of) && <p className="text-ink-soft">{graded.meaning}</p>}
-                  {!graded.ok && graded.explain && <p className="mt-1 text-sm leading-relaxed short:hidden">{graded.explain}</p>}
+                  {!graded.ok && graded.explain && <p className="mt-1 text-base leading-relaxed short:hidden">{graded.explain}</p>}
                 </div>
               </div>
             )}
@@ -584,7 +584,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
                 }
                 main={{ label: primaryLabel, onPress: onPrimary, disabled: primaryOff }}
                 mainRef={primaryRef}
-                tone={graded && !happy ? "bg-tangerine-deep text-card hover:bg-tangerine-deep" : graded ? "bg-leaf text-card hover:bg-leaf" : "btn-primary"}
+                tone={graded && !happy ? "bg-tangerine-deep text-ink hover:bg-tangerine-deep" : graded ? "bg-leaf text-ink hover:bg-leaf" : "btn-primary"}
               />
             </div>
           )}

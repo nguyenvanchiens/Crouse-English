@@ -262,7 +262,7 @@ export function PlanMap({ input, goals }: { input: PlanInput; goals: Record<stri
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-ink-soft">
-                          <span className={`mr-2 inline-grid min-w-8 place-items-center rounded-full border-2 border-ink px-1.5 text-xs font-extrabold sm:hidden ${s.state === "passed" ? "bg-leaf text-card" : s.state === "current" ? "bg-sun" : "bg-card"}`} aria-hidden>
+                          <span className={`mr-2 inline-grid min-w-8 place-items-center rounded-full border-2 border-ink px-1.5 text-xs font-extrabold sm:hidden ${s.state === "passed" ? "bg-leaf text-ink" : s.state === "current" ? "bg-sun" : "bg-card"}`} aria-hidden>
                             {s.state === "passed" ? "✓" : s.badge}
                           </span>
                           Chặng {i === 0 ? "nền" : i}

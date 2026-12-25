@@ -28,7 +28,7 @@ function Syllables({ word }: { word: PackWord }) {
       {word.syl.map((s, i) => (
         <span key={i}>
           {i > 0 && <span className="px-0.5 text-ink/30">·</span>}
-          <span className={i === word.st ? "font-extrabold text-tangerine-deep" : ""}>{s}</span>
+          <span className={i === word.st ? "font-extrabold text-tangerine-ink" : ""}>{s}</span>
         </span>
       ))}
     </p>
@@ -392,7 +392,7 @@ export function SpeakView({ item, graded, onAnswer }: ViewOf<"speak">) {
           {graded?.heard ? (
             <p lang="en" className="font-display text-2xl font-bold leading-snug short:text-xl">
               {graded.heard.map((h, i) => (
-                <span key={i} className={h.matched ? "text-leaf" : "text-tangerine-deep underline decoration-wavy"}>
+                <span key={i} className={h.matched ? "text-leaf-ink" : "text-tangerine-ink underline decoration-wavy"}>
                   {h.word}{" "}
                 </span>
               ))}
@@ -404,7 +404,7 @@ export function SpeakView({ item, graded, onAnswer }: ViewOf<"speak">) {
         </div>
       </div>
       {graded === null && <MicButton listening={mic.listening} onPress={mic.start} />}
-      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
+      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-ink">{mic.problem}</p>
     </div>
   );
 }
@@ -481,7 +481,7 @@ export function ExerciseView(props: ViewOf<"exercise">) {
           <ItemTitle>Điền từ còn thiếu</ItemTitle>
           <Bubble lang="en">
             {before}
-            <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center text-tangerine-deep ${/^[.,!?;:]/.test(after) ? "" : "mr-1"}`}>{value.trim() || "…"}</span>
+            <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center text-tangerine-ink ${/^[.,!?;:]/.test(after) ? "" : "mr-1"}`}>{value.trim() || "…"}</span>
             {after}
           </Bubble>
           <TextBox value={value} onChange={(v) => onAnswer(v.trim() ? { kind: "text", value: v } : null)} onEnter={onEnter} disabled={graded !== null} label="Từ còn thiếu" placeholder="Gõ từ còn thiếu" tone={boxTone(graded)} />
