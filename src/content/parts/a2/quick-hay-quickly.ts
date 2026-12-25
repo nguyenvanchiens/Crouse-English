@@ -1,0 +1,103 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["nervous", "empty"], read: ["song", "beautifully", "breathe"] },
+  talk: {
+    pieces: [
+      { to: 6, ask: ["a2-n21-d1"] },
+      { to: 9, ask: ["a2-n21-d2"] },
+      { to: 14, ask: ["a2-n21-d3"] },
+    ],
+    replies: [
+      reply(
+        "a2-n21-p1",
+        "How did your driving lesson go?",
+        ["By bus, because it was raining.", "On Tuesday, at half past six.", "Very well! I only made one mistake."],
+        2,
+        "How did … go? hỏi một việc diễn ra thế nào: Buổi học lái xe của bạn thế nào? Đáp: Very well! I only made one mistake. (Tốt lắm! Mình chỉ mắc một lỗi.) By bus, because it was raining đáp cho câu hỏi đi bằng gì, còn On Tuesday, at half past six đáp cho câu hỏi học lúc nào.",
+      ),
+      reply(
+        "a2-n21-p2",
+        "You sing really well!",
+        ["Thank you! I practise every day.", "I'm very well, thanks. And you?", "Oh dear! What's the matter?"],
+        0,
+        "Người kia khen: Bạn hát hay thật đấy! Được khen thì cứ cảm ơn: Thank you! I practise every day. (Cảm ơn bạn! Ngày nào mình cũng tập.) I'm very well, thanks. And you? đáp cho câu hỏi thăm How are you?, còn Oh dear! What's the matter? là lời hỏi han khi ai đó không ổn.",
+      ),
+      reply(
+        "a2-n21-p3",
+        "Sorry, could you speak more slowly, please?",
+        ["Yes, I speak it very well.", "Of course! Is this better?", "Sorry, she isn't here today."],
+        1,
+        "Người kia nhờ: Xin lỗi, bạn nói chậm hơn được không? Hãy đồng ý rồi nói chậm lại: Of course! Is this better? (Được chứ! Thế này đỡ hơn chưa?) Yes, I speak it very well đáp cho câu hỏi bạn có biết một thứ tiếng không, còn Sorry, she isn't here today đáp cho người gọi điện xin gặp ai đó (Could I speak to…?).",
+      ),
+    ],
+  },
+  drill: { title: "Slowly, well, faster, smells good" },
+  read: {},
+  own: {
+    title: "Việc bạn làm giỏi, việc còn dở",
+    ask: [
+      askCard(
+        "TOO FAST?",
+        "Bạn đang ngồi taxi và xe chạy nhanh quá. Hãy nhờ tài xế lái chậm hơn.",
+        [
+          "Could you drive more slowly, please?",
+          "Can you drive more slowly, please?",
+          "Could you go more slowly, please?",
+          "Could you drive slower, please?",
+          "Can you drive slower, please?",
+          "Could you slow down, please?",
+          "Can you slow down, please?",
+          "Please drive more slowly.",
+          "Please drive slower.",
+          "Please slow down.",
+          "Slow down, please.",
+          "Don't drive so fast, please.",
+        ],
+        "Anh lái chậm hơn được không ạ?",
+        "Oh, sorry! My wife always says that, too.",
+        "Ôi, xin lỗi bạn! Vợ tôi lúc nào cũng nói thế.",
+      ),
+      askCard(
+        "SWIM – WELL?",
+        "Một người bạn nước ngoài sắp đi biển với bạn. Hãy hỏi xem bạn ấy bơi có giỏi không.",
+        [
+          "Can you swim well?",
+          "Do you swim well?",
+          "Can you swim very well?",
+          "How well can you swim?",
+          "How well do you swim?",
+          "Are you good at swimming?",
+          "Are you a good swimmer?",
+        ],
+        "Bạn bơi có giỏi không?",
+        "I swim very slowly, but I love it!",
+        "Mình bơi chậm lắm, nhưng mình rất thích!",
+      ),
+    ],
+    write: {
+      prompt: "Nathan, một người bạn nước ngoài, hỏi dạo này bạn đang học hay tập gì mới. Viết cho Nathan một tin nhắn ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn đang học hoặc tập việc gì (tiếng Anh, nấu ăn, bơi…)", "Bây giờ bạn làm việc đó thế nào (còn chậm, còn dở, tốt hơn trước…)", "Hỏi xem Nathan làm việc đó có giỏi không"],
+      model: "Hi Nathan!\nI'm learning to cook. I cook very slowly, and I still make mistakes, but my soup tastes good now. My mum helps me because she cooks better than me. Can you cook well?\nTalk soon!\nPhong",
+      minWords: 25,
+      help: [
+        ["I'm learning to cook.", "Tôi đang học nấu ăn."],
+        ["I'm learning to swim.", "Tôi đang học bơi."],
+        ["I practise every evening.", "Tối nào tôi cũng tập."],
+        ["I speak English slowly.", "Tôi nói tiếng Anh còn chậm."],
+        ["I do it badly, but it's fun.", "Tôi làm việc đó còn dở, nhưng vui."],
+        ["I still make mistakes.", "Tôi vẫn còn mắc lỗi."],
+        ["I do it better now.", "Giờ tôi làm tốt hơn rồi."],
+        ["My friend does it better than me.", "Bạn tôi làm việc đó giỏi hơn tôi."],
+        ["I like it very much.", "Tôi rất thích việc đó."],
+        ["Can you cook well?", "Bạn nấu ăn có giỏi không?"],
+        ["Can you swim well?", "Bạn bơi có giỏi không?"],
+        ["Talk soon!", "Hẹn nói chuyện sau nhé!"],
+      ],
+    },
+    check: [
+      "Tả cách làm một việc, bạn đã dùng đuôi -ly hoặc well chưa (I cook slowly, I cook well, không viết I cook good)?",
+      "Well, slowly, very much đã đứng sau cả thứ bạn làm chưa (I speak English slowly, không viết I speak slowly English)?",
+    ],
+  },
+});

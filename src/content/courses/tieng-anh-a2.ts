@@ -12,10 +12,14 @@ import nVuaMoiDaChua from "../lessons/a2/vua-moi-da-chua";
 import nDieuKienLoai01 from "../lessons/a2/dieu-kien-loai-0-va-1";
 import nQuaKhuTiepDien from "../lessons/a2/qua-khu-tiep-dien";
 import nToiCungVay from "../lessons/a2/toi-cung-vay";
+import nQuickHayQuickly from "../lessons/a2/quick-hay-quickly";
 import nDaPhaiVaKhongThe from "../lessons/a2/da-phai-va-khong-the";
 import { FINAL_EXTRA_TIENG_ANH_A2 } from "../banks/final-tieng-anh-a2";
 import { chapter, finalBank } from "../review";
-import type { Course } from "../types";
+import type { Course, Lesson } from "../types";
+
+/** Added in December 2026, when people were already learning this course: who is past its place is not sent back for it. */
+const late = (l: Lesson): Lesson => ({ ...l, late: true });
 
 const homQua = lesson({
   slug: "hom-qua-ban-lam-gi",
@@ -956,7 +960,7 @@ export const tiengAnhA2: Course = {
   modules: [
     chapter(1, "Chuyện đã qua", [homQua, nKyNghiCuaToi, nNgayXuaToiTung, nQuaKhuTiepDien, nTieuSu]),
     chapter(2, "Dự định và tương lai", [keHoach, nDuDoanTuongLai, nDieuKienLoai01, nLoiMoiVaDeNghi, nGoiDienThoai]),
-    chapter(3, "Mua sắm, đồ vật và cảm nhận", [soSanh, nBaoNhieu, nQuaVaKhongDu, nCuaAi, nToiCungVay]),
+    chapter(3, "Mua sắm, đồ vật và cảm nhận", [soSanh, nBaoNhieu, nQuaVaKhongDu, nCuaAi, nToiCungVay, late(nQuickHayQuickly)]),
     chapter(4, "Ra ngoài và trải nghiệm", [hoiDuong, sucKhoe, nDaPhaiVaKhongThe, banDaTung, nVuaMoiDaChua]),
   ],
   finalTest: finalBank(
