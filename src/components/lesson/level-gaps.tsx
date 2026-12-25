@@ -3,6 +3,7 @@ import { ChevronRight, ClipboardCheck, type LucideIcon } from "lucide-react";
 import { PART_ICONS } from "@/components/learner/part-strip";
 import type { Course } from "@/content/types";
 import { levelGaps } from "@/lib/level-gaps";
+import { mockHref } from "@/lib/mock-exam";
 import type { ProgressState } from "@/lib/progress-core";
 import { levelName } from "@/lib/step-text";
 
@@ -45,8 +46,8 @@ export function LevelGaps({ course, state, heading: Heading, className = "" }: {
   );
 }
 
-/** The way to an exam board's free mock exam: under the contents of A1, and for who has finished it; nothing for another course. */
+/** The way to an exam board's free mock exam: under the contents of a level, and for who has finished it; nothing for the pronunciation course. */
 export function MockExam({ course }: { course: Course }) {
-  if (levelName(course) !== "A1") return null;
-  return <MoreRow href="/thi-thu-a1" icon={ClipboardCheck} name="Thi thử A1 ở nhà" note="Đề mẫu miễn phí, có cả nói và viết" />;
+  const href = mockHref(course);
+  return href && <MoreRow href={href} icon={ClipboardCheck} name={`Thi thử ${course.level} ở nhà`} note="Đề mẫu miễn phí, có cả nói và viết" />;
 }

@@ -10,7 +10,7 @@ import { courseExams } from "@/lib/exams";
 
 export const metadata: Metadata = {
   title: "Thi và kiểm tra tiếng Anh miễn phí | Crouse English",
-  description: "Kiểm tra trình độ, bài kiểm tra cuối khóa từ A1 đến C1, ôn tập từng chương và đề thi thử A1. Miễn phí, làm lại bao nhiêu lần cũng được.",
+  description: "Kiểm tra trình độ, bài kiểm tra cuối khóa từ A1 đến C1, ôn tập từng chương và đề thi thử của mỗi cấp. Miễn phí, làm lại bao nhiêu lần cũng được.",
 };
 
 export default async function ExamsPage() {
@@ -32,8 +32,7 @@ export default async function ExamsPage() {
       <section aria-labelledby="finals" className="mt-10 sm:mt-14">
         <h2 id="finals" className="font-display text-3xl font-extrabold leading-tight">Kiểm tra cuối khóa</h2>
         <p className="mt-2 max-w-2xl text-lg text-ink-soft">Đạt từ {FINAL_PASS}% là qua cấp đó. Chưa đạt thì ôn lại từng chương rồi làm đề khác.</p>
-        {/* the first has the mock exam besides, the last is beside the levels: each has a row of its own */}
-        <ul className="mt-5 grid gap-4 *:first:md:col-span-2 *:last:md:col-span-2 sm:gap-5 md:grid-cols-2">
+        <ul className="mt-5 grid gap-4 sm:gap-5 md:grid-cols-2">
           {courseExams(courses).map((e) => {
             const course = courses.find((c) => c.slug === e.course)!;
             return (
@@ -54,7 +53,7 @@ export default async function ExamsPage() {
                     <ChevronRight className="size-5 transition-transform group-hover:translate-x-1" strokeWidth={2.6} aria-hidden />
                   </span>
                 </Link>
-                <div className="flex flex-col gap-3 border-t-2 border-ink/10 px-4 py-3 sm:px-5 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-col gap-3 border-t-2 border-ink/10 px-4 py-3 sm:px-5">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <p id={`${e.course}-reviews`} className="font-semibold">Ôn chương</p>
                     <ul aria-labelledby={`${e.course}-reviews`} className="flex gap-2">

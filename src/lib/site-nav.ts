@@ -13,7 +13,7 @@ export const NAV: NavItem[] = [
   { href: "/bang-ipa", label: "Bảng IPA" },
   { href: "/tu-vung", label: "Từ vựng" },
   { href: "/tro-choi", label: "Trò chơi" },
-  { href: "/thi", label: "Thi và kiểm tra", also: ["/kiem-tra-trinh-do", "/thi-thu-a1"] },
+  { href: "/thi", label: "Thi và kiểm tra", also: ["/kiem-tra-trinh-do", "/thi-thu-a1", "/thi-thu-a2", "/thi-thu-b1", "/thi-thu-b2", "/thi-thu-c1"] },
   { href: "/cua-toi", label: "Khóa học của tôi" },
   { href: "/doi-qua", label: "Đổi quà" },
 ];

@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MOCK_PASS, MOCK_SKILLS } from "@/content/mock-exam";
+import type { MockExam } from "@/content/mock-exams/types";
 import type { LessonPart } from "@/content/types";
 import { practiceHref } from "@/lib/learn-path";
-import { markKey, mockResult, mostOf, type Marked } from "@/lib/mock-exam";
+import { markKey, mockResult, mostOf, passText, points, shortText, type Marked } from "@/lib/mock-exam";
 import { PART_NAMES } from "@/lib/part-text";
 
-const points = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
-
 /** Where the learner marks the mock exam: how many were right in each part, the points of all, and what to go over. `titles`: of the course's lessons. */
-export function MockScore({ course, titles }: { course: string; titles: Record<string, string> }) {
+export function MockScore({ exam, course, titles }: { exam: MockExam; course: string; titles: Record<string, string> }) {
   const [marked, setMarked] = useState<Marked>({});
-  const { total, left, passed, weak } = mockResult(marked);
+  const result = mockResult(exam, marked);
+  const { total, most, left, passed, weak } = result;
   const set = (key: string, value: string) =>
     setMarked((m) => {
       const rest = Object.fromEntries(Object.entries(m).filter(([k]) => k !== key));
@@ -29,7 +28,7 @@ export function MockScore({ course, titles }: { course: string; titles: Record<s
   return (
     <div className="mt-6 space-y-4">
       <div className="clay divide-y-2 divide-ink/10 px-5 sm:px-6">
-        {MOCK_SKILLS.map((skill) => (
+        {exam.skills.map((skill) => (
           <div key={skill.id} role="group" aria-labelledby={`mark-${skill.id}`} className="py-4">
             <h3 id={`mark-${skill.id}`} className="mb-2 font-display text-lg font-bold">
               {skill.name} <span className="font-sans text-base font-medium text-ink-soft">· tối đa {points(mostOf(skill))} điểm</span>
@@ -55,9 +54,9 @@ export function MockScore({ course, titles }: { course: string; titles: Record<s
       </div>
 
       <div role="status" className={`clay p-5 sm:p-6 ${left === 0 && passed ? "bg-leaf-soft" : "bg-sun-soft"}`}>
-        <p className="font-display text-3xl font-extrabold">{points(total)}/100 điểm</p>
+        <p className="font-display text-3xl font-extrabold">{points(total)}/{points(most)} điểm</p>
         <p className="mt-1 text-lg">
-          {left > 0 ? `Còn ${left} ô chưa chấm. Đạt từ ${MOCK_PASS} điểm.` : passed ? `Bạn đạt đề này: từ ${MOCK_PASS} điểm là đạt.` : `Còn thiếu ${points(MOCK_PASS - total)} điểm để đạt. Xem lại các phần dưới đây, vài tuần sau làm lại.`}
+          {left > 0 ? `Còn ${left} ô chưa chấm. ${passText(exam)}` : passed ? `Bạn đạt đề này. ${passText(exam)}` : `${shortText(result)} Xem lại các phần dưới đây, vài tuần sau làm lại.`}
         </p>
       </div>
 
