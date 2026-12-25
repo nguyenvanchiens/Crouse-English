@@ -7,7 +7,7 @@ import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
 import { wonBadges, type Badge } from "@/lib/badges";
-import { bonusLine, cardNote, chainText, doneSteps, hourText, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, isBehind, justPassed, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
@@ -111,9 +111,8 @@ interface DoneProps {
 /** Where the lesson stands after the session: what it still needs, or that it is now behind the learner. */
 function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   const key = lessonKey(pack.course, pack.lesson);
-  const behind = (s: ProgressState) => s.lessons[key]?.done === true || s.practiced[key]?.covered === true;
-  if (behind(info.before)) return null;
-  if (behind(info.after)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold">Đã qua bài này!</p>;
+  if (justPassed(info.before, info.after, pack)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold">Đã qua bài này!</p>;
+  if (isBehind(info.after, pack)) return null;
   const keys = pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w));
   // a word met in another course under its own card counts, as it does for passing the lesson
   const met = keys.filter((k) => cardOf(info.after.srs, k) !== undefined).length;
@@ -337,9 +336,10 @@ function QuestStep({ info, children }: { info: DoneInfo; children: ReactNode }) 
 
 /**
  * The ways on from a lesson's session: home, which shows what comes first; and straight on to the lesson's next part,
- * or, when it has none, the session once more and what follows the lesson.
+ * or, when it has none, the session once more and what follows the lesson. When such a lesson was just passed (`talk`),
+ * its conversation takes the place of the session once more: no short session has it.
  */
-function AfterLesson({ pack, part, study, onAgain }: { pack: PracticePack; part: LessonPart | null; study: StudyStep | null; onAgain: () => void }) {
+function AfterLesson({ pack, part, study, talk, onAgain }: { pack: PracticePack; part: LessonPart | null; study: StudyStep | null; talk: boolean; onAgain: () => void }) {
   const here = study?.kind === "lesson" && study.course.slug === pack.course && study.lesson.slug === pack.lesson ? study : null;
   return (
     <>
@@ -350,9 +350,15 @@ function AfterLesson({ pack, part, study, onAgain }: { pack: PracticePack; part:
           </Link>
         ) : (
           <>
-            <button type="button" onClick={onAgain} className={LINK}>
-              Luyện thêm một lượt
-            </button>
+            {talk ? (
+              <Link href={`${lessonHref(pack.course, pack.lesson)}?buoc=hoi-thoai`} className={LINK}>
+                Nghe hội thoại của bài này
+              </Link>
+            ) : (
+              <button type="button" onClick={onAgain} className={LINK}>
+                Luyện thêm một lượt
+              </button>
+            )}
             {study && study.kind !== "done" && !here ? (
               <Link href={stepHref(study)} className={LINK}>
                 {stepLink(study, pack)}
@@ -461,6 +467,7 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
 
   const told = steps.find((s) => s === "streak") ?? steps.find((s) => s === "quests") ?? "result";
   const tomorrow = step === told && <TomorrowCard {...props} />;
+  const talk = pack !== null && !pack.review && !lesson?.parts && justPassed(info.before, info.after, pack);
   const android = /Android/i.test(navigator.userAgent);
 
   return (
@@ -479,7 +486,7 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
         <div onClickCapture={keepGoal} className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
           {at === steps.length - 1 ? (
             pack ? (
-              <AfterLesson pack={pack} part={part} study={props.study} onAgain={onAgain} />
+              <AfterLesson pack={pack} part={part} study={props.study} talk={talk} onAgain={onAgain} />
             ) : (
               <AfterReview {...props} onAgain={onAgain} />
             )

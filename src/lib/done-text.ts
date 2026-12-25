@@ -1,7 +1,7 @@
 import type { LessonPart } from "@/content/types";
 import { rewardById } from "@/content/rewards";
 import { inAppBrowser } from "./in-app";
-import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
+import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, lessonKey, studyDays, type ProgressState } from "./progress-core";
 import { POINTS } from "./points";
 import { nearestHour, type ReminderHour } from "./reminder";
 
@@ -111,6 +111,16 @@ export function chainText(state: ProgressState, today: string): { chain: number 
         : "Mai quay lại để lên 2 ngày liên tiếp nhé!";
   return { chain: null, title: `Ngày học thứ ${days}!`, line };
 }
+
+interface LessonAt { course: string; lesson: string }
+
+/** Whether a lesson is behind the learner: done in full, or practised enough. */
+export function isBehind(state: ProgressState, { course, lesson }: LessonAt): boolean {
+  const key = lessonKey(course, lesson);
+  return state.lessons[key]?.done === true || state.practiced[key]?.covered === true;
+}
+
+export const justPassed = (before: ProgressState, after: ProgressState, at: LessonAt): boolean => !isBehind(before, at) && isBehind(after, at);
 
 /** Under the points of a session that was paid for days in a row; two bonuses at once are one sum. */
 export function bonusLine(before: ProgressState, after: ProgressState): string | null {

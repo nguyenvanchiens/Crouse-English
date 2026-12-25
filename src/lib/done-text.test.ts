@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { rewardById } from "@/content/rewards";
-import { bonusLine, cardNote, chainText, doneSteps, hourText, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
+import { getCourses } from "./content";
+import { bonusLine, cardNote, chainText, doneSteps, hourText, justPassed, ownLead, remindChoices, reviewTitle, weekMarks } from "./done-text";
 import { addDays, applyBuyReward, applyDailyGoal, applyFinishSession, applyStudyTime, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
 
 const TODAY = "2026-12-24";
@@ -222,6 +223,25 @@ describe("the streak card", () => {
     expect(note(studied(every(6, 0)))).toEqual({ text: `Lỡ nghỉ một hôm? Thẻ đóng băng giữ chuỗi cho bạn, ${FREEZE.cost} điểm.`, offer: true });
     expect(note(studied(every(6, 0), { card: 1 }))).toBeNull();
     for (const days of [every(5, 0), every(7, 0), threeAWeek]) expect(note(studied(days))).toBeNull();
+  });
+});
+
+describe("a lesson passed in this session", () => {
+  const lesson = { course: "tieng-anh-a2", lesson: "bai-mot" };
+  const again = (s: ProgressState) => applyFinishSession(s, { ...session, ...lesson }, at(0));
+
+  it("is one that was not behind the learner before it", () => {
+    const [one, two, three] = [again(emptyState()), again(again(emptyState())), again(again(again(emptyState())))];
+    expect(justPassed(emptyState(), one, lesson)).toBe(false);
+    expect(justPassed(one, two, lesson)).toBe(true);
+    expect(justPassed(two, three, lesson)).toBe(false);
+  });
+
+  it("has a conversation to hear when it has no parts", async () => {
+    const lessons = (await getCourses()).filter((c) => c.status === "open").flatMap((c) => c.modules.flatMap((m) => m.lessons));
+    const whole = lessons.filter((l) => !l.parts && !l.final && !l.review);
+    expect(whole.length).toBeGreaterThan(50);
+    expect(whole.filter((l) => !l.steps.some((s) => s.type === "dialogue")).map((l) => l.slug)).toEqual([]);
   });
 });
 
