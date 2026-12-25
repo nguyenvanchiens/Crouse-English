@@ -1,287 +1,192 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Eye, EyeOff, Mic, Play, Volume2 } from "lucide-react";
-import type { DialogueStep } from "@/content/types";
-import { matchSpeech } from "@/lib/scoring";
-import { speakRole } from "@/lib/lesson-sound";
-import { listenOnce, stopSpeaking } from "@/lib/sound";
-import { useSpeechSupport, type Accent } from "@/lib/speech";
+import { Eye, EyeOff, Play, Square } from "lucide-react";
+import type { Hear } from "@/components/exercises/listen-choose";
+import { SceneLines } from "@/components/listening/scene-lines";
+import { SceneStage, SlowButton } from "@/components/listening/scene-stage";
+import type { DialogueStep, Exercise } from "@/content/types";
 import type { ExerciseProgress } from "@/lib/lesson-draft";
+import { hush } from "@/lib/lesson-sound";
+import { heardWhole } from "@/lib/practice";
+import { stretchOf } from "@/lib/scene";
+import { speak } from "@/lib/sound";
+import type { Accent } from "@/lib/speech";
+import { sceneOf } from "@/lib/voice-scene";
+import { DialogueRoles } from "./dialogue-roles";
 import { StepExercise, type ExerciseResult } from "./step-exercise";
+import { useVoiceScene } from "./use-voice-scene";
 
-type Mode = "listen" | "A" | "B";
+/** A part of the card under another one. */
+const UNDER = "mt-8 border-t-2 border-ink/15 pt-6";
 
+/**
+ * The conversation of a lesson, read by the device: heard first, with no word of it in the page, not for a screen reader
+ * either; then asked about, read and played. Its lines come once it was heard to its end or its questions are answered,
+ * or when asked for. Where nothing can read it aloud they are there at once, before the questions.
+ */
 export function StepDialogue({
   step,
-  done,
   accent,
+  known,
+  shown,
+  onShown,
   saved,
   onProgress,
   onComplete,
 }: {
   step: DialogueStep;
-  done: boolean;
   /** the English its course teaches */
   accent: Accent;
-  /** progress through the comprehension questions, if the dialogue has them */
+  /** done before: its lines are there from the start */
+  known: boolean;
+  /** its lines have come */
+  shown: boolean;
+  onShown: () => void;
+  /** progress through its questions */
   saved?: ExerciseProgress;
   onProgress?: (p: ExerciseProgress) => void;
-  onComplete: (r?: ExerciseResult) => void;
+  onComplete: (r: ExerciseResult) => void;
 }) {
-  const { tts, stt } = useSpeechSupport();
-  const [showVi, setShowVi] = useState(true);
-  const [mode, setMode] = useState<Mode>("listen");
-  const [playing, setPlaying] = useState<number | null>(null);
-  // role-play state
-  const [turn, setTurn] = useState(0);
-  const [results, setResults] = useState<Record<number, number | null>>({});
-  const [listening, setListening] = useState(false);
-  const stopRef = useRef<(() => void) | null>(null);
-  const cancelled = useRef(false);
-
+  const [scene] = useState(() => sceneOf(step));
+  const heard = useRef(new Set<number>());
+  const player = useVoiceScene(scene, accent, (line) => {
+    heard.current.add(line);
+    if (!shown && heardWhole(scene, heard.current)) onShown();
+  });
+  const { cut } = player;
+  const silent = player.source === "none";
+  // a voice that fails on the way: the text takes over
   useEffect(() => {
-    // reset on (re)mount: StrictMode runs a mount-unmount-mount cycle in development
-    cancelled.current = false;
-    return () => {
-      cancelled.current = true;
-      if (timer.current) clearTimeout(timer.current);
-      stopRef.current?.();
-      stopSpeaking();
-    };
-  }, []);
+    if (cut && !shown) onShown();
+  }, [cut, shown, onShown]);
 
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  /** each playback gets a token; skipping or a newer playback invalidates older callbacks */
-  const playSeq = useRef(0);
-
-  function cancelPlayback() {
-    playSeq.current++;
-    if (timer.current) clearTimeout(timer.current);
-    stopSpeaking();
-    setPlaying(null);
-  }
-
-  function playLine(i: number, then?: () => void) {
-    const token = ++playSeq.current;
-    setPlaying(i);
-    const finish = () => {
-      if (token !== playSeq.current) return;
-      playSeq.current++;
-      if (timer.current) clearTimeout(timer.current);
-      setPlaying(null);
-      if (!cancelled.current) then?.();
-    };
-    const arm = (ms: number) => {
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(finish, ms);
-    };
-    const words = step.lines[i].en.split(/\s+/).length;
-    if (!tts) {
-      arm(1500 + words * 450); // no voice at all: give the learner time to read the line
-      return;
-    }
-    // Some browsers never start or never finish an utterance (no voices, speech blocked).
-    // Wait a few seconds for it to start; once it has started, rely on onend with a generous safety net
-    // so a slow voice is never cut off mid-sentence.
-    arm(4000);
-    speakRole(step.lines[i].en, {
-      second: step.lines[i].speaker === "B",
-      accent,
-      rate: 0.9,
-      onStart: () => token === playSeq.current && arm(5000 + words * 900),
-      onEnd: finish,
-    });
-  }
-
-  function playAll(from = 0) {
-    if (from >= step.lines.length) return;
-    playLine(from, () => playAll(from + 1));
-  }
-
-  /** In role-play, the computer reads the other role's lines until it is the learner's turn. */
-  function advanceTo(i: number, role: "A" | "B") {
-    if (i >= step.lines.length) {
-      setTurn(i);
-      return;
-    }
-    setTurn(i);
-    if (step.lines[i].speaker !== role) playLine(i, () => advanceTo(i + 1, role));
-  }
-
-  function startRole(role: "A" | "B") {
-    cancelPlayback();
-    setMode(role);
-    setResults({});
-    advanceTo(0, role);
-  }
-
-  function sayMyLine() {
-    stopSpeaking(); // never let the microphone hear the computer's voice
-    setListening(true);
-    stopRef.current = listenOnce({
-      onResult: (heard) => setResults((r) => ({ ...r, [turn]: matchSpeech(step.lines[turn].en, heard).percent })),
-      onError: () => setResults((r) => ({ ...r, [turn]: null })),
-      onEnd: () => setListening(false),
-    });
-  }
-
-  function nextTurn() {
-    stopRef.current?.();
-    stopRef.current = null;
-    setListening(false);
-    advanceTo(turn + 1, mode as "A" | "B");
-  }
-
-  const roleName = (sp: "A" | "B") => step.roles[sp];
-  const finishedRole = mode !== "listen" && turn >= step.lines.length;
-  const rolePlaying = mode !== "listen" && !finishedRole;
-  const myTurn = rolePlaying && step.lines[turn].speaker === mode;
-
-  // Each turn swaps the role-play buttons; keep keyboard focus on the current action.
-  const actionRef = useRef<HTMLButtonElement>(null);
+  const seen = known || shown || silent;
+  const [atFirst] = useState(seen);
+  const [showVi, setShowVi] = useState(false);
+  const [follow, setFollow] = useState(false);
+  const list = useRef<HTMLHeadingElement>(null);
+  const asked = useRef(false);
+  // the button that brought the lines is gone: the keyboard goes on at their start
   useEffect(() => {
-    if (mode !== "listen") actionRef.current?.focus({ preventScroll: true });
-  }, [mode, turn, myTurn, finishedRole]);
+    if (shown && asked.current) list.current?.focus();
+  }, [shown]);
 
-  return (
-    <article className="clay p-6 sm:p-8">
-      <h2 className="font-display text-3xl font-extrabold leading-tight">{step.title}</h2>
-      <p className="mt-2 text-lg text-ink-soft">{step.context}</p>
+  /** A question about one line has it said again; the others are about the whole, which is played above them. */
+  const replay = (item: Exercise): Hear => {
+    if (silent || item.kind !== "listen-choose") return null;
+    const at = stretchOf(scene.lines.map((l) => l.en), item.audioText);
+    return (slow) => {
+      setFollow(false);
+      player.setSlow(slow);
+      if (at) return player.play(at.from, at.to + 1);
+      hush();
+      speak(item.audioText, slow ? { rate: 0.5 } : {});
+    };
+  };
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" className="btn btn-primary" onClick={() => {
-            setMode("listen");
-            setResults({});
-            playAll();
-          }} disabled={!tts}>
-          <Play className="size-5" aria-hidden />
-          Nghe cả đoạn
-        </button>
-        <button type="button" className="btn btn-ghost" onClick={() => setShowVi((v) => !v)} aria-pressed={showVi}>
-          {showVi ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
-          {showVi ? "Ẩn nghĩa tiếng Việt" : "Hiện nghĩa tiếng Việt"}
-        </button>
+  const questions = (
+    <section key="questions" className={silent ? UNDER : "mt-6"}>
+      <h3 className="font-display text-xl font-bold">{silent ? "Bạn có hiểu hội thoại không?" : "Bạn nghe được gì?"}</h3>
+      <div className="mt-3">
+        <StepExercise
+          items={step.questions ?? []}
+          saved={saved}
+          onProgress={onProgress}
+          onComplete={(r) => {
+            onShown();
+            onComplete(r);
+          }}
+          hear={replay}
+          flat
+        />
       </div>
+    </section>
+  );
 
-      <ol className="mt-6 space-y-3" aria-label="Lời thoại">
-        {step.lines.map((l, i) => {
-          const current = mode !== "listen" && i === turn;
-          const score = results[i];
-          return (
-            <li
-              key={i}
-              className={`flex gap-3 ${l.speaker === "B" ? "flex-row-reverse text-right" : ""}`}
-            >
-              <span
-                aria-hidden
-                className={`grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink font-display font-bold ${
-                  l.speaker === "A" ? "bg-sun" : "bg-grape-soft"
-                }`}
+  const lines = (
+    <section key="lines" className={silent ? "mt-6" : UNDER}>
+      <h3 ref={list} tabIndex={-1} className="scroll-mt-24 font-display text-xl font-bold">Lời thoại</h3>
+      <p role="status" className="sr-only">{seen && !atFirst ? "Đã hiện lời thoại" : ""}</p>
+      {seen ? (
+        <>
+          <p className="mt-1 text-ink-soft">{silent ? "Chạm vào một câu để xem nghĩa." : "Chạm vào một câu để nghe riêng câu đó và xem nghĩa."}</p>
+          <div className="mb-3 mt-3 flex flex-wrap gap-2.5">
+            {!silent && (
+              <button
+                type="button"
+                className="btn btn-ghost min-h-11 px-4 text-base"
+                onClick={() => {
+                  if (player.playing) return player.stop();
+                  setFollow(true);
+                  player.play();
+                }}
               >
-                {l.speaker}
-              </span>
-              <div
-                className={`max-w-[85%] rounded-2xl border-2 px-4 py-3 ${current ? "border-tangerine-deep bg-sun-soft" : "border-ink bg-card"} ${
-                  playing === i ? "outline outline-3 outline-leaf" : ""
-                }`}
-              >
-                <p className="text-sm font-semibold text-ink-soft">{roleName(l.speaker)}</p>
-                <button
-                  type="button"
-                  onClick={() => playLine(i)}
-                  // during role-play a manual replay would break the turn sequence
-                  disabled={!tts || rolePlaying}
-                  className="mt-1 inline-flex items-start gap-2 text-left font-display text-lg font-bold leading-snug hover:text-tangerine-deep disabled:hover:text-inherit"
-                >
-                  <Volume2 className="mt-1 size-4 shrink-0" aria-hidden />
-                  <span lang="en">{l.en}</span>
-                  <span className="sr-only">, bấm để nghe</span>
-                </button>
-                {showVi && <p className="mt-1 text-ink-soft">{l.vi}</p>}
-                {score !== undefined && (
-                  <p className="mt-1 text-sm font-semibold">{score === null ? "Không nhận được giọng nói" : `Khớp ${score}%`}</p>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      <section className="mt-8 rounded-2xl border-2 border-ink bg-sky p-5" aria-labelledby="roleplay">
-        <h3 id="roleplay" className="font-display text-xl font-bold">Đóng vai</h3>
-        <div aria-live="polite">
-        {!stt ? (
-          <p className="mt-2 text-ink-soft">Trình duyệt này chưa nhận được giọng nói. Hãy đọc to vai của bạn theo từng câu ở trên, dùng Chrome hoặc Edge để được chấm.</p>
-        ) : mode === "listen" ? (
-          <>
-            <p className="mt-2 text-ink-soft">Chọn một vai. Máy đọc vai kia, đến lượt bạn thì bấm “Nói câu của tôi”.</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <button type="button" className="btn btn-ghost" onClick={() => startRole("A")}>Tôi là {step.roles.A}</button>
-              <button type="button" className="btn btn-ghost" onClick={() => startRole("B")}>Tôi là {step.roles.B}</button>
-            </div>
-          </>
-        ) : finishedRole ? (
-          <div className="mt-2">
-            <p className="font-semibold">Xong vai {roleName(mode)}.</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <button ref={actionRef} type="button" className="btn btn-ghost" onClick={() => startRole(mode === "A" ? "B" : "A")}>
-                Đổi vai
+                {player.playing ? <Square className="size-4 fill-ink" aria-hidden /> : <Play className="size-4 fill-ink" aria-hidden />}
+                {player.playing ? "Dừng" : "Nghe, nhìn lời"}
               </button>
-              <button type="button" className="btn btn-ghost" onClick={() => startRole(mode)}>Đóng vai lại</button>
-            </div>
-          </div>
-        ) : myTurn ? (
-          <div className="mt-2">
-            <p>
-              Đến lượt bạn: <strong lang="en">{step.lines[turn].en}</strong>
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <button ref={actionRef} type="button" className="btn btn-primary" onClick={sayMyLine} disabled={listening}>
-                <Mic className="size-5" aria-hidden />
-                {listening ? "Đang nghe…" : "Nói câu của tôi"}
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={nextTurn}>
-                {results[turn] !== undefined ? "Câu tiếp" : "Bỏ qua câu này"}
-              </button>
-            </div>
-            {results[turn] !== undefined && (
-              <p className="mt-2 font-semibold">
-                {results[turn] === null ? "Không nhận được giọng nói, hãy thử lại." : `Khớp ${results[turn]}%`}
-              </p>
             )}
-          </div>
-        ) : (
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <p className="text-ink-soft">Máy đang đọc lời của {roleName(step.lines[turn].speaker)}…</p>
-            <button
-              ref={actionRef}
-              type="button"
-              className="btn btn-ghost min-h-11 px-4 text-base"
-              onClick={() => {
-                cancelPlayback();
-                advanceTo(turn + 1, mode);
-              }}
-            >
-              Bỏ qua
+            <button type="button" className="btn btn-ghost min-h-11 px-4 text-base" onClick={() => setShowVi((v) => !v)}>
+              {showVi ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
+              {showVi ? "Ẩn tiếng Việt" : "Hiện tiếng Việt"}
             </button>
           </div>
-        )}
-        </div>
-      </section>
-
-      {step.questions?.length ? (
-        <section className="mt-8 rounded-2xl border-2 border-ink bg-card p-5 sm:p-6" aria-labelledby="dialogue-check">
-          <h3 id="dialogue-check" className="font-display text-xl font-bold">Bạn có hiểu hội thoại không?</h3>
-          <p className="mb-5 mt-1 text-ink-soft">Trả lời {step.questions.length} câu hỏi để hoàn thành bước này.</p>
-          <StepExercise items={step.questions} saved={saved} onProgress={onProgress} onComplete={(r) => onComplete(r)} flat />
-        </section>
+          {/* the line being said is kept clear of the lesson's header and of its bar, which is higher on a phone */}
+          <div className="[&_[data-line]]:scroll-mt-24 max-sm:[&_[data-line]]:scroll-mb-44">
+            <SceneLines scene={scene} player={player} showVi={showVi} follow={follow} />
+          </div>
+        </>
       ) : (
-        <button type="button" className="btn btn-ghost mt-8" onClick={() => onComplete()} disabled={done}>
-          {done && <Check className="size-5 text-leaf" aria-hidden />}
-          Đã luyện xong hội thoại
-        </button>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-ink-soft">Hiện ra khi bạn đã nghe hết, hoặc đã trả lời các câu hỏi.</p>
+          <button
+            type="button"
+            className="btn btn-ghost min-h-11 px-4 text-base"
+            onClick={() => {
+              asked.current = true;
+              onShown();
+            }}
+          >
+            <Eye className="size-5" aria-hidden />
+            Hiện lời thoại
+          </button>
+        </div>
       )}
+    </section>
+  );
+
+  let note = seen ? "Nghe lại bao nhiêu lần cũng được." : "Nghe trước, chưa cần nhìn chữ. Nghe hết một lần là lời hiện ra.";
+  if (cut) note = "Máy chưa đọc được thành tiếng. Bạn đọc lời thoại bên dưới nhé.";
+
+  return (
+    <article className="clay p-4 sm:p-8">
+      {/* small on a phone: the play button is on the first screen */}
+      <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">{step.title}</h2>
+      <p className="mt-1.5 leading-snug text-ink-soft sm:mt-2 sm:text-lg sm:leading-normal">{step.context}</p>
+      {silent ? (
+        <p className="mt-4 rounded-2xl bg-sky px-4 py-3">
+          Trình duyệt này chưa đọc to được tiếng Anh. Bạn đọc lời thoại rồi trả lời các câu hỏi nhé. Muốn nghe, thử mở bài này bằng Chrome hoặc Safari.
+        </p>
+      ) : (
+        <>
+          <div className="mt-4" onClickCapture={() => setFollow(false)}>
+            <SceneStage scene={scene} player={player} />
+          </div>
+          <div className="mt-2 flex min-h-11 items-center justify-between gap-3">
+            <p className="text-ink-soft">{note}</p>
+            <SlowButton player={player} />
+          </div>
+        </>
+      )}
+      {silent ? [lines, questions] : [questions, lines]}
+      <section className={UNDER}>
+        <h3 className="font-display text-xl font-bold">Đóng vai</h3>
+        {seen ? (
+          <DialogueRoles scene={scene} roles={step.roles} accent={accent} showVi={showVi} />
+        ) : (
+          <p className="mt-2 text-ink-soft">Mở ra khi lời thoại đã hiện: bạn nói một vai, máy nói vai kia.</p>
+        )}
+      </section>
     </article>
   );
 }

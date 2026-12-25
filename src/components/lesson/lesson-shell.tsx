@@ -15,6 +15,7 @@ import { canPractice, courseStanding, lessonHref, levelOpened, practiceHref, ste
 import { clearDraft, loadDraft, saveDraft, type ExerciseProgress, type LessonDraft, type TalkDraft } from "@/lib/lesson-draft";
 import { lessonOutcome } from "@/lib/lesson-outcome";
 import type { LessonScenes } from "@/lib/lesson-scenes";
+import { hush } from "@/lib/lesson-sound";
 import { askedStep, canOpen, stepsOpen } from "@/lib/lesson-steps";
 import { practisedLine, SHORT } from "@/lib/part-text";
 import { certificateLine, passLine, stepText } from "@/lib/step-text";
@@ -56,7 +57,7 @@ const STEP_LABEL: Record<Step["type"], string> = {
 };
 const STEP_HINT: Record<Step["type"], string> = {
   lecture: "Đọc bài giảng rồi bấm “Tôi đã đọc xong” để tiếp tục.",
-  dialogue: "Nghe và đóng vai hội thoại, rồi trả lời các câu hỏi hoặc bấm “Đã luyện xong hội thoại”.",
+  dialogue: "Trả lời hết các câu hỏi để tiếp tục.",
   reading: "Đọc bài rồi trả lời hết các câu hỏi để tiếp tục.",
   task: "Viết bài, xem bài mẫu và tự chấm để hoàn thành.",
   video: "Xem video rồi bấm “Đã xem xong” để tiếp tục.",
@@ -290,7 +291,16 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
             />
           );
         }
-        return <StepDialogue step={step} done={completed[i]} accent={accent} {...quiz} />;
+        return (
+          <StepDialogue
+            step={step}
+            accent={accent}
+            known={wasDone || completed[i]}
+            shown={talk.shown === true}
+            onShown={() => setTalk((t) => ({ ...t, shown: true }))}
+            {...quiz}
+          />
+        );
       case "reading":
         return <StepReading step={step} {...quiz} />;
       case "task":
@@ -522,7 +532,10 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
             // eslint-disable-next-line @next/next/no-img-element
             <img src={picture} alt="" width={800} height={450} decoding="async" className="mb-5 h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-56" />
           )}
-          <VoiceSettings compact accents={[accent]} />
+          {/* a voice is tried with nothing else being said */}
+          <div onClickCapture={hush}>
+            <VoiceSettings compact accents={[accent]} />
+          </div>
           {body()}
         </main>
       </div>

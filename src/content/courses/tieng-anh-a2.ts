@@ -125,7 +125,7 @@ We came back home at five. I was tired, but it was a great day. Next time I want
   }),
   dialogue: dialogue(
     "Sáng thứ Hai ở văn phòng",
-    "Sáng thứ Hai, Mark, đồng nghiệp người Úc, hỏi Lan cuối tuần làm gì. Lan kể chuyện về quê ăn cưới rồi hỏi lại Mark.",
+    "Sáng thứ Hai, Mark, đồng nghiệp người Úc, hỏi Lan cuối tuần làm gì. Lan kể chuyện về quê rồi hỏi lại Mark.",
     { A: "Mark (đồng nghiệp)", B: "Lan" },
     A("Good morning, Lan. What did you do at the weekend?", "Chào Lan. Cuối tuần bạn làm gì?"),
     B("I went back to my hometown. My cousin got married on Saturday.", "Mình về quê. Thứ Bảy em họ mình cưới."),
@@ -737,7 +737,7 @@ The HR team`,
   }),
   dialogue: dialogue(
     "Mua thuốc ở hiệu thuốc",
-    "Bạn đi công tác ở Singapore và bị đau họng, ho. Bạn vào hiệu thuốc hỏi mua thuốc và xin lời khuyên của dược sĩ.",
+    "Bạn đi công tác ở Singapore và thấy không khỏe. Bạn vào hiệu thuốc hỏi mua thuốc và xin lời khuyên của dược sĩ.",
     { A: "Bạn", B: "Dược sĩ" },
     A("Excuse me, do you have anything for a sore throat?", "Xin lỗi, chị có thuốc gì trị đau họng không?"),
     B("Yes. What's the matter? Do you have a fever, too?", "Có. Anh bị sao vậy? Anh có sốt không?"),

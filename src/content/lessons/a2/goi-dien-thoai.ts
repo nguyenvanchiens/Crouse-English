@@ -84,7 +84,7 @@ export default lesson({
   ],
   dialogue: dialogue(
     "Gọi đến khách sạn",
-    "Minh gọi đến khách sạn Sunrise để gặp chị Phạm Thị Hoa (tiếng Anh gọi là Ms Pham), quản lý đặt phòng, nhưng chị Hoa đang họp. Minh để lại lời nhắn và nhờ chị Hoa gọi lại.",
+    "Minh gọi đến khách sạn Sunrise để gặp chị Phạm Thị Hoa (tiếng Anh gọi là Ms Pham), quản lý đặt phòng. Lễ tân nghe máy.",
     { A: "Lễ tân khách sạn Sunrise", B: "Minh, nhân viên công ty ABC" },
     A("Good morning, Sunrise Hotel. How can I help you?", "Chào buổi sáng, khách sạn Sunrise xin nghe. Tôi có thể giúp gì ạ?"),
     B("Hello, this is Minh from ABC Company. Can I speak to Ms Pham, please?", "Alô, tôi là Minh ở công ty ABC. Cho tôi gặp chị Phạm Thị Hoa được không ạ?"),
