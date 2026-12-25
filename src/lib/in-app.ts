@@ -18,5 +18,6 @@ export const inAppBrowser = (userAgent: string): string | null => APPS.find(([re
 /** A link that opens `href` in Chrome from inside another Android app; without Chrome it opens as usual. */
 export function chromeIntent(href: string): string {
   const url = new URL(href);
-  return `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=${url.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+  // Android takes the last "#" for its own
+  return `intent://${url.host}${url.pathname}${url.search}${url.hash}#Intent;scheme=${url.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(href)};end`;
 }
