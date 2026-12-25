@@ -8,6 +8,7 @@ import { EnrollPanel } from "@/components/course/enroll-panel";
 import { GOAL_META, LEVEL_LABEL } from "@/components/course/goal-meta";
 import { LessonPartsNote } from "@/components/course/lesson-parts-note";
 import { Syllabus } from "@/components/course/syllabus";
+import { MockExam } from "@/components/lesson/level-gaps";
 import { COURSE_LINES } from "@/content/course-lines";
 import { getCourse, getCourses } from "@/lib/content";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
@@ -87,6 +88,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
           <div className="mt-6 space-y-4">
             {flattenLessons(course).some((x) => x.lesson.parts) && <LessonPartsNote />}
             <Syllabus course={course} />
+            <MockExam course={course} />
           </div>
         </section>
 

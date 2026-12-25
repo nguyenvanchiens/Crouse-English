@@ -45,7 +45,7 @@ export function LevelGaps({ course, state, heading: Heading, className = "" }: {
   );
 }
 
-/** The way to an exam board's free mock exam, for who has finished A1; nothing for another course. */
+/** The way to an exam board's free mock exam: under the contents of A1, and for who has finished it; nothing for another course. */
 export function MockExam({ course }: { course: Course }) {
   if (levelName(course) !== "A1") return null;
   return <MoreRow href="/thi-thu-a1" icon={ClipboardCheck} name="Thi thử A1 ở nhà" note="Đề mẫu miễn phí, có cả nói và viết" />;
