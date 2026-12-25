@@ -226,7 +226,7 @@ describe("words the learner added", () => {
 });
 
 describe("a lesson's session stays short", () => {
-  it("at most fourteen questions and eighteen screens, with two exercises of the lesson or more, whatever waits", () => {
+  it("at most fourteen questions and eighteen screens (nineteen when it ends with a newcomer's own sentences), with two exercises of the lesson or more, whatever waits", () => {
     for (const { course: c, lesson } of practiceParams(courses).filter((_, i) => i % 4 === 0)) {
       const p = pack(c, lesson);
       const b = bookOf(p);
@@ -235,7 +235,7 @@ describe("a lesson's session stays short", () => {
           const items = buildSession(p, ctx({ srs: piled(n), sessions, book: b, mistakes: n % 2 ? wrongOnes : [], rng: seeded(n + 3) }));
           const name = `${c}/${lesson}, ${n} due, session ${sessions + 1}`;
           expect(items.filter(isScored).length, name).toBeLessThanOrEqual(14);
-          expect(items.length, name).toBeLessThanOrEqual(18);
+          expect(items.length, name).toBeLessThanOrEqual(items.some((x) => x.kind === "tell") ? 19 : 18);
           expect(own(items, p).length, name).toBeGreaterThanOrEqual(2);
         }
     }

@@ -63,7 +63,7 @@ export default lesson({
     correct("a1-n11-10", "Your sister can play the guitar?", ["Can your sister play the guitar?"], "Câu hỏi với can phải đảo can lên đầu câu, không giữ trật tự câu kể như tiếng Việt."),
     fill("a1-n11-11", "___ I borrow your pen, please?", ["Can", "can", "Could", "could", "May", "may"], "Xin phép làm gì: Can I + động từ nguyên mẫu, please?"),
     fill("a1-n11-12", "My son can ___ a bike. (đi xe)", ["ride"], "Đi xe đạp, xe máy là ride a bike, ride a motorbike; lái ô tô mới là drive a car. Sau can, ride giữ nguyên."),
-    reorder("a1-n11-13", "Can you speak more slowly, please?", "Nhờ người khác: Can you + động từ nguyên mẫu? More slowly (chậm hơn) đứng sau speak, please thường đứng cuối câu.", ["Can you please speak more slowly?", "Please can you speak more slowly?"]),
+    { ...reorder("a1-n11-13", "Can you speak more slowly, please?", "Nhờ người khác: Can you + động từ nguyên mẫu? More slowly (chậm hơn) đứng sau speak, please thường đứng cuối câu.", ["Can you please speak more slowly?", "Please can you speak more slowly?"]), notFirst: true },
     correct("a1-n11-14", "Do you can swim?", ["Can you swim?"], "Câu hỏi với can không dùng do: chỉ cần đảo can lên trước chủ ngữ."),
   ],
   freeSpeaking: free(

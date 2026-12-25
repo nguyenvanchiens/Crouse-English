@@ -60,7 +60,7 @@ export default lesson({
     fill("a1-n08-4", "I go to the market ___ a week. (một lần)", ["once", "one time"], "Một lần thường nói là once; one time cũng hiểu được nhưng ít dùng hơn."),
     reorder("a1-n08-5", "How often do you visit your parents?", "How often + do + chủ ngữ + động từ nguyên mẫu?"),
     reorder("a1-n08-6", "What time does your father get up?", "What time + does + chủ ngữ + động từ nguyên mẫu; get up không thêm -s vì đã có does."),
-    listen("a1-n08-7", "When do you have dinner?", ["Bạn ăn tối ở đâu?", "Bạn ăn tối với ai?", "Bạn ăn tối khi nào?"], 2, "When là khi nào; where mới là ở đâu."),
+    { ...listen("a1-n08-7", "When do you have dinner?", ["Bạn ăn tối ở đâu?", "Bạn ăn tối với ai?", "Bạn ăn tối khi nào?"], 2, "When là khi nào; where mới là ở đâu."), notFirst: true },
     listen("a1-n08-8", "She goes to the gym three times a week.", ["Cô ấy đến phòng tập mỗi ngày.", "Cô ấy đến phòng tập ba lần một tuần.", "Cô ấy đến phòng tập ba lần một tháng."], 1, "Three times a week là ba lần một tuần."),
     correct("a1-n08-9", "Where does your mother works?", ["Where does your mother work?"], "Does đã mang -s rồi, nên động từ chính giữ nguyên: work, không phải works."),
     correct("a1-n08-10", "She visits her grandmother two time a month.", ["She visits her grandmother twice a month.", "She visits her grandmother two times a month."], "Hai lần thường nói là twice; nếu dùng time với số từ hai trở lên thì phải thêm -s: two times."),

@@ -64,6 +64,7 @@ export default parts({
       askCard("NAME?", "Có một bạn mới vào lớp. Hãy hỏi tên bạn ấy.", ["What's your name?", "What is your name?"], "Bạn tên là gì?", "My name is Anna.", "Tên tôi là Anna."),
       askCard("COUNTRY?", "Hãy hỏi xem bạn ấy đến từ đâu.", ["Where are you from?", "What country are you from?"], "Bạn đến từ đâu?", "I'm from England. And you?", "Tôi đến từ nước Anh. Còn bạn?"),
     ],
+    first: [0, 2],
     write: {
       frames: [
         frame("My name is ___.", "Tên tôi là …", "Minh"),

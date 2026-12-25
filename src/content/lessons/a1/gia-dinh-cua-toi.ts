@@ -57,7 +57,7 @@ export default lesson({
     word("daughter", "/ˈdɔː.tə/", "con gái", "My uncle has two daughters.", "daugh|ter", 0, "“gh” câm: đọc /ˈdɔː.tə/."),
   ],
   exercises: [
-    mc("a1-n17-1", "Kate is my aunt. ___ husband is a doctor.", ["His", "She", "Her"], 2, "Kate là nữ nên “chồng của cô ấy” là her husband. Người Việt hay chọn his vì nghĩ đến người chồng, nhưng tính từ sở hữu đổi theo người sở hữu (Kate), không theo danh từ đứng sau."),
+    { ...mc("a1-n17-1", "Kate is my aunt. ___ husband is a doctor.", ["His", "She", "Her"], 2, "Kate là nữ nên “chồng của cô ấy” là her husband. Người Việt hay chọn his vì nghĩ đến người chồng, nhưng tính từ sở hữu đổi theo người sở hữu (Kate), không theo danh từ đứng sau."), notFirst: true },
     mc("a1-n17-2", "Chọn câu đúng:", ["This is the phone of Lan.", "This is Lan's phone.", "This is Lan phone.", "This is phone Lan's."], 1, "Với người có tên, dùng 's: Lan's phone. The phone of Lan là dịch từng chữ “điện thoại của Lan”; thiếu 's hoặc đặt sai chỗ đều sai."),
     fill("a1-n17-3", "She is my sister. ___ name is Hoa.", ["Her", "her"], "Chủ ngữ là she (nữ) nên dùng her."),
     fill("a1-n17-4", "My brother ___ two daughters. (have)", ["has", "has got"], "My brother là he nên dùng has, không dùng have."),

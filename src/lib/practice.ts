@@ -347,14 +347,16 @@ const UNSCORED: ReadonlySet<ItemKind> = new Set(["teach", "tip", "lines", "text"
 /** Whether an item is answered (and counted). */
 export const isScored = (item: Item): boolean => !UNSCORED.has(item.kind);
 
+/** The English sentence an exercise is about, where it has one. */
+export const sentenceOf = (x: Exercise): string | undefined => x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
+
 function gradeExercise(x: Exercise, a: Answer): Graded {
   let ok = false;
   if ((x.kind === "multiple-choice" || x.kind === "listen-choose") && a.kind === "choice") ok = checkChoice(x.answer, a.index);
   else if (x.kind === "fill-blank" && a.kind === "text") ok = checkFillBlank(x.answers, a.value);
   else if (x.kind === "correct" && a.kind === "text") ok = checkCorrection(x.answers, a.value);
   else if (x.kind === "reorder" && a.kind === "tiles") ok = rightOrder(x, a.words);
-  const say = x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
-  return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say };
+  return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say: sentenceOf(x) };
 }
 
 /** Checks an answer. */

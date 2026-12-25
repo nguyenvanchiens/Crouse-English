@@ -3,7 +3,7 @@ import type { Exercise, LessonPart } from "@/content/types";
 import { apartFrom, comingWords, dueWords, reviewPlan, TAUGHT_AT_ONCE } from "./due";
 import type { Piece } from "./listen-again";
 import { freshWords } from "./new-words";
-import { buildable, choice, distractors, isScored, sentenceTiles, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
+import { buildable, choice, distractors, isScored, sentenceOf, sentenceTiles, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
 import { secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import { cardOf, exerciseKey, lessonKey, marksOf, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { normalize } from "./scoring";
@@ -21,7 +21,7 @@ import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-b
 
 /** Pairs on a board. */
 export const BOARD = 5;
-/** The most questions a lesson's session asks, and the most screens it has with its cards to read. */
+/** The most questions a lesson's session asks, and the most screens it has with its cards to read; a newcomer's own sentences (firstOwn) come on top. */
 export const MAX_QUESTIONS = 14;
 export const MAX_SCREENS = 18;
 /** A lesson's session asks this many words one by one, new and old together. */
@@ -164,7 +164,8 @@ const byBox = (a: Ask, b: Ask) => a.box - b.box;
  * A session for one lesson. Never empty for a lesson with words or exercises.
  *
  * The first one teaches before it tests: its grammar point comes before the exercises, which are then only picked
- * or put in order. Typing them from memory starts with the second session. A chapter review is mostly exercises.
+ * or put in order, none of them kept for later by the lesson. Typing them from memory starts with the second session.
+ * A chapter review is mostly exercises.
  */
 export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const { rng, tts } = ctx;
@@ -185,6 +186,8 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const places = pack.review ? alone + BOARD : alone + (BOARD - fresh.length) + BOARD + 1;
   const queue = due.slice(0, places);
   queue.push(...taught.slice(0, Math.min(TAUGHT_AT_ONCE, places - queue.length)).map((x) => first(x, !mine.has(x.key))));
+  // nothing of the lesson met before, and no old words that fill the five minutes
+  const roomForOwn = ctx.seen.length === 0 && queue.length === 0;
   // the weakest opens, the next go on the boards, the strongest are asked alone
   queue.sort(byBox);
   const singles = queue.splice(0, 1);
@@ -214,13 +217,14 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
 
   // what is left of the session is for sentences, the lesson's exercises before all
   const isFirst = ctx.sessions === 0 && !pack.review;
+  const lesson = isFirst ? forFirst(pack) : pack;
   const again = isFirst ? undefined : ctx.mistakes?.find((m) => canAsk(m.exercise, tts, m.sound));
-  const heard = pack.exercises.filter((x) => canAsk(x, tts) && exerciseKey(pack.course, x.id) !== again?.key);
+  const heard = lesson.exercises.filter((x) => canAsk(x, tts) && exerciseKey(pack.course, x.id) !== again?.key);
   const picked = isFirst ? heard.filter(isPicked) : [];
   const pool: Exercise[] = [];
   for (const x of freshFirst(picked.length > 0 ? picked : heard, ctx.seen, rng)) if (x.kind !== "correct" || !pool.some((e) => e.kind === "correct")) pool.push(x);
   const tip = isFirst && pack.tip && pool.length > 0 ? [{ id: k.id("tip"), kind: "tip" as const, tip: pack.tip }] : [];
-  const sentence = buildItem(pack, [...fresh, ...singles], rng, k.id);
+  const sentence = buildItem(lesson, [...fresh, ...singles], rng, k.id);
   const speak: Item[] = ctx.stt && pack.speak.length > 0 ? [{ id: k.id("speak"), kind: "speak", sentence: pack.speak[Math.floor(rng() * pack.speak.length)] }] : [];
 
   const asked = [...words, ...boards.flat(), ...spell];
@@ -237,7 +241,27 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   exercises.push(...fit(pool.slice(2), EXERCISES[pack.review ? "review" : isFirst ? "first" : "later"] - 2));
   const [e1, e2, ...rest] = exercises.map((x): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...(pack.british ? { gb: true } : {}) }));
 
-  return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said].filter((x) => x !== undefined);
+  const about = isFirst && roomForOwn ? firstOwn(pack, k.id) : [];
+
+  return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said, ...about].filter((x) => x !== undefined);
+}
+
+/** A lesson as its first session asks it: without what it keeps for later, as an exercise or as a sentence to build. */
+function forFirst(pack: PracticePack): PracticePack {
+  const later = new Set(pack.exercises.filter((x) => x.notFirst).map((x) => normalize(sentenceOf(x) ?? "")));
+  if (later.size === 0) return pack;
+  return { ...pack, exercises: pack.exercises.filter((x) => !x.notFirst), sentences: pack.sentences.filter((s) => !later.has(normalize(s.en))) };
+}
+
+/**
+ * The sentences of its last part that a lesson's very first session already ends with, then said aloud; most lessons
+ * have none. Asked for once: who passed them over, or wrote them in that part, has met something of the lesson by then.
+ */
+function firstOwn(pack: PracticePack, id: (k: string) => string): Item[] {
+  const own = pack.parts?.own;
+  if (!own?.first || !("frames" in own.write)) return [];
+  const { first: only, write } = own;
+  return [...only.map((n): Item => ({ id: id("frame"), kind: "frame", n, frame: write.frames[n], own, only })), { id: id("tell"), kind: "tell", own, only }];
 }
 
 /** Words that would complete a second right sentence out of many a first: "at six (o'clock)", "I'm twenty (years old)". */

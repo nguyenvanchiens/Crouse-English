@@ -61,7 +61,7 @@ export default lesson({
     fill("a1-n12-3", "He ___ got a beard. (phủ định)", ["hasn't", "has not"], "He đi với has got; phủ định là hasn't got."),
     fill("a1-n12-4", "What does your brother look ___?", ["like"], "Hỏi về ngoại hình: What does + chủ ngữ + look like?"),
     reorder("a1-n12-5", "My mother has long black hair.", "Tính từ đứng trước danh từ: long (độ dài) rồi black (màu) rồi hair."),
-    reorder("a1-n12-6", "What does your new teacher look like?", "What does + chủ ngữ + look like? Tính từ new đứng trước teacher."),
+    { ...reorder("a1-n12-6", "What does your new teacher look like?", "What does + chủ ngữ + look like? Tính từ new đứng trước teacher."), notFirst: true },
     listen("a1-n12-7", "He's tall and he's got short curly hair.", ["Anh ấy cao và có mái tóc xoăn ngắn.", "Anh ấy thấp và có mái tóc xoăn ngắn.", "Anh ấy cao và có mái tóc thẳng dài."], 0, "Tall là cao; short curly hair là tóc xoăn ngắn."),
     listen("a1-n12-8", "Has she got brown eyes?", ["Cô ấy có mắt xanh không?", "Cô ấy có mắt nâu không?", "Cô ấy có đeo kính không?"], 1, "Has she got…? là câu hỏi về cái cô ấy có; brown eyes là mắt nâu."),
     correct("a1-n12-9", "My grandmother has got a long white hair.", ["My grandmother has got long white hair.", "My grandmother's got long white hair.", "My grandmother has long white hair."], "Hair (mái tóc) là danh từ không đếm được nên không dùng a. A hair chỉ là một sợi tóc."),

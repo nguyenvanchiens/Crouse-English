@@ -68,7 +68,7 @@ export default lesson({
     reorder("a1-n10-5", "How much are these black trousers?", "Trousers luôn số nhiều nên dùng are và these; màu black đứng trước trousers."),
     reorder("a1-n10-6", "What colour is your new car?", "Hỏi màu: What colour + is + đồ vật? Tính từ new đứng trước danh từ car."),
     listen("a1-n10-7", "They're three hundred thousand dong.", ["Chúng giá ba trăm nghìn đồng.", "Nó giá ba trăm nghìn đồng.", "Chúng giá ba mươi nghìn đồng."], 0, "They're dùng cho số nhiều; three hundred thousand là ba trăm nghìn."),
-    listen("a1-n10-8", "How much is this green T-shirt?", ["Những cái áo phông xanh lá này bao nhiêu tiền?", "Cái áo phông xanh lá này bao nhiêu tiền?", "Cái áo phông xanh da trời này bao nhiêu tiền?"], 1, "Is và this cho biết chỉ có một cái; green là xanh lá cây."),
+    { ...listen("a1-n10-8", "How much is this green T-shirt?", ["Những cái áo phông xanh lá này bao nhiêu tiền?", "Cái áo phông xanh lá này bao nhiêu tiền?", "Cái áo phông xanh da trời này bao nhiêu tiền?"], 1, "Is và this cho biết chỉ có một cái; green là xanh lá cây."), notFirst: true },
     correct("a1-n10-9", "I'd like a dress yellow, please.", ["I'd like a yellow dress, please.", "I would like a yellow dress, please."], "Màu sắc đứng trước danh từ: a yellow dress, không nói a dress yellow như “váy vàng” trong tiếng Việt."),
     correct("a1-n10-10", "This jacket is five hundred thousands dong.", ["This jacket is five hundred thousand dong."], "Sau một con số, thousand không thêm -s: five hundred thousand dong."),
     fill("a1-n10-11", "How much ___ this black jacket?", ["is"], "This black jacket là một món (số ít) nên hỏi giá bằng How much is…?"),
