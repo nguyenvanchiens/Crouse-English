@@ -18,22 +18,6 @@ export function EnrollPanel({ course }: { course: Course }) {
   // a quick practice counts as a start too, and so does its test
   const started = hasBegun(course, state) || standing.best !== null;
 
-  const summary = (
-    <>
-      <p className="font-display text-3xl font-extrabold">Miễn phí</p>
-      <p className="mt-1 text-ink-soft">
-        {lessonParts(lessons.map((x) => x.lesson)).join(", ")}, khoảng {formatHours(contentHours(course))} giờ bài học. Không cần đăng ký tài khoản.
-      </p>
-      {course.goal === "lo-trinh" && (
-        <p className="mt-3 rounded-2xl bg-sky px-4 py-3 text-sm">
-          Theo Cambridge English, cần khoảng <strong>{GUIDED_HOURS[course.level][0]}–{GUIDED_HOURS[course.level][1]} giờ</strong> học
-          và luyện tập (tính từ đầu) để đạt trình độ {course.level}. Khóa này là phần lõi; hãy học thêm theo{" "}
-          <a href="#tu-hoc" className="font-semibold underline underline-offset-4">kế hoạch tự học</a> bên dưới.
-        </p>
-      )}
-    </>
-  );
-
   if (course.status === "soon") {
     return (
       <div className="clay p-6">
@@ -48,14 +32,14 @@ export function EnrollPanel({ course }: { course: Course }) {
 
   if (started) {
     return (
-      <div className="clay p-6">
+      <div className="clay p-5 sm:p-6">
         <p className="font-display text-xl font-bold">{standing.passed ? "Bạn đã qua khóa này" : "Bạn đang học khóa này"}</p>
-        <ProgressBar value={standing.percent} label={`Đã qua ${standing.covered}/${standing.total} bài`} className="mt-4" />
+        <ProgressBar value={standing.percent} label={`Đã qua ${standing.covered}/${standing.total} bài`} className="mt-3" />
         <p className="mt-2 text-ink-soft">
           Đã qua {standing.covered}/{standing.total} bài{standing.full > 0 && standing.full < standing.covered ? `, trong đó ${standing.full} bài học đầy đủ` : ""}.
         </p>
-        {standing.test && <p className="text-ink-soft">{testLine(standing)}.</p>}
-        <div className="mt-5">
+        {standing.best !== null && <p className="text-ink-soft">{testLine(standing)}.</p>}
+        <div className="mt-4">
           <CourseNext course={course} state={state} />
         </div>
       </div>
@@ -64,11 +48,14 @@ export function EnrollPanel({ course }: { course: Course }) {
 
   const first = lessons[0].lesson;
   return (
-    <div className="clay p-6">
-      {summary}
+    <div className="clay p-5 sm:p-6">
+      <p className="font-display text-3xl font-extrabold">Miễn phí</p>
+      <p className="mt-1 text-ink-soft">
+        {lessonParts(lessons.map((x) => x.lesson)).join(", ")}, khoảng {formatHours(contentHours(course))} giờ bài học. Không cần đăng ký tài khoản.
+      </p>
       {standing.next ? (
         <>
-          <Link href={practiceHref(course.slug, standing.next.slug)} className="btn btn-primary mt-6 w-full">
+          <Link href={practiceHref(course.slug, standing.next.slug)} className="btn btn-primary mt-5 w-full">
             <Zap className="size-5 shrink-0" aria-hidden />
             Học thử ngay · {SHORT}
           </Link>
@@ -77,9 +64,16 @@ export function EnrollPanel({ course }: { course: Course }) {
           </Link>
         </>
       ) : (
-        <Link href={lessonHref(course.slug, first.slug)} className="btn btn-primary mt-6 w-full">
+        <Link href={lessonHref(course.slug, first.slug)} className="btn btn-primary mt-5 w-full">
           Bắt đầu học
         </Link>
+      )}
+      {course.goal === "lo-trinh" && (
+        <p className="mt-6 rounded-2xl bg-sky px-4 py-3 text-sm">
+          Theo Cambridge English, cần khoảng <strong>{GUIDED_HOURS[course.level][0]}–{GUIDED_HOURS[course.level][1]} giờ</strong> học
+          và luyện tập (tính từ đầu) để đạt trình độ {course.level}. Khóa này là phần lõi; hãy học thêm theo{" "}
+          <a href="#tu-hoc" className="font-semibold underline underline-offset-4">kế hoạch tự học</a> bên dưới.
+        </p>
       )}
     </div>
   );
