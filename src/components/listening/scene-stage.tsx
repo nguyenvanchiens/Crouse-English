@@ -121,7 +121,7 @@ const statusOf = (scene: Scene, { source, cut, playing }: SceneControl): string 
 const INTRO = "px-3 pt-2 text-[0.9375rem] font-medium leading-snug text-ink-soft max-[22.5rem]:text-sm sm:text-base sm:leading-snug";
 
 /** Slower, and back again. */
-function SlowButton({ player }: { player: SceneControl }) {
+export function SlowButton({ player }: { player: SceneControl }) {
   return (
     <button
       type="button"

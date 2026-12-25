@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { BellRing, Check, Snowflake } from "lucide-react";
 import { chainToSave, FREEZE, homeOffer } from "@/lib/home-text";
-import { inAppBrowser } from "@/lib/in-app";
+import { inAppBrowser, isOwnApp } from "@/lib/in-app";
+import { offerAnswered, offerFor } from "@/lib/install-prompt";
 import { balance } from "@/lib/points";
 import { progress } from "@/lib/progress";
-import type { ProgressState } from "@/lib/progress-core";
+import { daysStudied, type ProgressState } from "@/lib/progress-core";
 import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
 import { InstallOffer } from "./install-offer";
 import { Sentences } from "./sentences";
@@ -89,7 +90,11 @@ function ReminderOffer() {
 
 /** Under the day's card, one offer at a time and the same for the whole visit; none on the day of the streak freeze, which stands under the greeting. */
 export function HomeOffer({ state, today }: { state: ProgressState; today: string }) {
-  const [offer] = useState(() => homeOffer(state, today, !reminderAnswered() && inAppBrowser(navigator.userAgent) === null));
+  const [offer] = useState(() => {
+    const { userAgent, maxTouchPoints } = navigator;
+    const kept = offerFor({ userAgent, touchPoints: maxTouchPoints, ownApp: isOwnApp(), days: daysStudied(state), ready: false, answered: offerAnswered() });
+    return homeOffer(state, today, { askReminder: !reminderAnswered() && inAppBrowser(userAgent) === null, forgets: kept === "safari" });
+  });
   if (offer === "freeze") return null;
   return offer === "reminder" ? <ReminderOffer /> : <InstallOffer />;
 }

@@ -325,7 +325,7 @@ describe("checking answers", () => {
     // a second one after the first
     expect(withAgain(queue, 1, [second])).toEqual([asked, other, again, second, frame, tell]);
     // in a lesson's last part, where all the sentences are written, they are no end of their own
-    const { only: _, ...whole } = tell;
+    const whole: Item = { id: "tell-1", kind: "tell", own };
     expect(withAgain([asked, whole], 0, [again])).toEqual([asked, whole, again]);
   });
 

@@ -16,10 +16,10 @@ import {
   questionId,
   readsInstead,
   retriesOf,
-  returnsAtOnce,
   sessionXp,
   silent,
   summarize,
+  withAgain,
   type Answer,
   type Graded,
   type Item,
@@ -350,7 +350,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     setGraded(g);
     setOutcomes((o) => [...o, { item, ok: g.ok, retry: isRetry(item), missed: a.kind === "pairs" ? a.missed : undefined }]);
     const again = g.ok || isRetry(item) ? [] : retriesOf(item, a, Math.random);
-    if (again.length > 0) setQueue((q) => (returnsAtOnce(again[0]) ? [...q.slice(0, index + 1), ...again, ...q.slice(index + 1)] : [...q, ...again]));
+    if (again.length > 0) setQueue((q) => withAgain(q, index, again));
     // a board played to its end is behind the learner, whatever it brings back
     if (again.length === 0 || item.kind === "pairs") setResolved((r) => r + 1);
     setCombo((c) => (g.ok ? c + 1 : 0));

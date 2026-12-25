@@ -153,7 +153,7 @@ describe("the line about the days of study", () => {
 });
 
 describe("what the home page offers besides the day's card", () => {
-  const offers = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, askReminder);
+  const offers = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, { askReminder, forgets: false });
 
   it("the reminder from the second day of study on, once the first is behind them", () => {
     expect(offers(emptyState())).toBe("install");
@@ -165,6 +165,12 @@ describe("what the home page offers besides the day's card", () => {
 
   it("not once it was answered, nor where the calendar would lead out of the app it is open in", () => {
     expect(offers(came([1]), false)).toBe("install");
+  });
+
+  it("in a browser that may clear what was learned, how to keep it before the reminder, which the first day's end has offered", () => {
+    const forgetful = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, { askReminder, forgets: true });
+    for (const days of [[1, 0], [3], [40, 0]]) expect(forgetful(came(days))).toBe("install");
+    expect(forgetful(withPoints(came([5, 4, 3, 2]), FREEZE.cost))).toBe("freeze");
   });
 
   it("nothing besides a streak freeze, which stands under the greeting that day", () => {
