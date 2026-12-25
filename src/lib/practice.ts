@@ -359,8 +359,11 @@ function gradeExercise(x: Exercise, a: Answer): Graded {
   return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say: sentenceOf(x) };
 }
 
+/** A tip on how a word sounds or is spelled; the others are about its use. */
+const ON_SOUND = /\/[^/\s][^/]*\/|(^|[^\p{L}])(âm|đọc|nhấn|nuốt|chữ|viết|vần|lưỡi|môi|miệng)(?!\p{L})/iu;
+
 /** Why a word was heard or spelled wrong: how it is said. */
-const byTip = ({ tip }: PackWord): Pick<Graded, "explain"> => (tip ? { explain: `Mẹo: ${tip}` } : {});
+const byTip = ({ tip }: PackWord): Pick<Graded, "explain"> => (tip && ON_SOUND.test(tip) ? { explain: `Mẹo: ${tip}` } : {});
 
 /** Checks an answer. */
 export function grade(item: Item, a: Answer): Graded {

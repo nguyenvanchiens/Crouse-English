@@ -270,6 +270,12 @@ describe("checking answers", () => {
     for (const kind of ["meaning", "recall"] as const) expect(explained(kind, student), kind).toBeUndefined();
   });
 
+  it("a tip on the use of a word explains nothing to who misheard it", () => {
+    const shown = (tip: string) => grade({ id: "x", kind: "listen", word: { ...PACK.words[2], tip }, key: "x", options: ["a", "b"], answer: 0 }, { kind: "choice", index: 1 }).explain;
+    for (const tip of ["Miệng mở vừa như “e” tiếng Việt; không mở rộng như bad.", "Running gấp đôi chữ n.", "Đọc /kwɪt/ như “quýt” ngắn.", "Trọng âm ở âm tiết đầu: STAM-i-na."]) expect(shown(tip), tip).toBe(`Mẹo: ${tip}`);
+    for (const tip of ["Đứng trước tính từ: very good. Rất thích thì nói I like it very much, không nói I very like it.", "Đi với for khi có người hoặc vật được đợi: wait for the bus.", "Haggle over / about + thứ đang mặc cả.", "Luôn ở dạng số nhiều khi chỉ cái kính đeo mắt."]) expect(shown(tip), tip).toBeUndefined();
+  });
+
   it("a spoken sentence passes with most of its words heard", () => {
     const sp = pick("speak");
     expect(grade(sp, { kind: "speech", heard: "nice to meet you" }).ok).toBe(true);
