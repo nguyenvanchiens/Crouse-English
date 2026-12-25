@@ -1,5 +1,6 @@
 import { COURSES } from "@/content";
 import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
+import { OFTEN } from "@/content/in-text/often";
 import { LESSON_PARTS } from "@/content/parts";
 import { IN_TEXT, PHRASES } from "@/content/phrases";
 import type { Course, Exercise, Lesson, ScenePiece, VocabWord } from "@/content/types";
@@ -114,7 +115,7 @@ export function packParts(course: Course, plain: Lesson): PackParts | undefined 
     read: {
       title: reading.title,
       paragraphs: reading.paragraphs,
-      glossed: glossText(reading.paragraphs, reading.glossary, [...[IN_TEXT[plain.slug] ?? {}, PHRASES].flatMap((words) => Object.entries(words).map(([w, vi]) => ({ w, vi }))), ...wordsOf(course)]),
+      glossed: glossText(reading.paragraphs, reading.glossary, [...[IN_TEXT[plain.slug] ?? {}, PHRASES, course.level === "B2" || course.level === "C1" ? OFTEN : {}].flatMap((words) => Object.entries(words).map(([w, vi]) => ({ w, vi }))), ...wordsOf(course)]),
       questions: reading.questions,
       ...pace,
       ...(parts.read.statement ? { statement: parts.read.statement } : {}),

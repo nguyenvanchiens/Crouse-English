@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import { LESSON_PARTS } from "@/content/parts";
 import { wordPicture } from "@/content/pictures/words";
+import { OFTEN } from "@/content/in-text/often";
 import { IN_TEXT, PHRASES } from "@/content/phrases";
-import type { Lesson } from "@/content/types";
+import type { Course, Lesson } from "@/content/types";
 import { packParts } from "./pack-parts";
 import { buildPack } from "./practice-pack";
 import { courseExercises, courseWords } from "./review-source";
@@ -11,6 +12,8 @@ import { courseExercises, courseWords } from "./review-source";
 const A1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
 const A2 = COURSES.find((c) => c.slug === "tieng-anh-a2")!;
 const B1 = COURSES.find((c) => c.slug === "tieng-anh-b1")!;
+const B2 = COURSES.find((c) => c.slug === "tieng-anh-b2")!;
+const C1 = COURSES.find((c) => c.slug === "tieng-anh-c1")!;
 const lesson = A1.modules[0].lessons[0];
 const parts = LESSON_PARTS[A1.slug][lesson.slug];
 /** The same lesson, not learned part by part. */
@@ -78,6 +81,8 @@ describe("what a lesson's short sessions are made of", () => {
     [A1, SMALL],
     [A2, SMALL_A2],
     [B1, SMALL_A2],
+    [B2, SMALL_A2],
+    [C1, SMALL_A2],
   ])("says what every word of its texts means, but for names and the smallest words of the grammar: $slug", (course, words) => {
     const small = new Set(words.split(" "));
     const silent = course.modules
@@ -95,7 +100,7 @@ describe("what a lesson's short sessions are made of", () => {
   });
 
   it("explains a word as its own text means it, where the course's meaning would mislead", () => {
-    const lessons = new Map([A2, B1].flatMap((c) => c.modules.flatMap((m) => m.lessons).map((l) => [l.slug, { c, l }] as const)));
+    const lessons = new Map([A2, B1, B2, C1].flatMap((c) => c.modules.flatMap((m) => m.lessons).map((l) => [l.slug, { c, l }] as const)));
     for (const [slug, meanings] of Object.entries(IN_TEXT)) {
       const { c, l } = lessons.get(slug)!;
       const pieces = packParts(c, l)!.read.glossed.flat();
@@ -106,6 +111,18 @@ describe("what a lesson's short sessions are made of", () => {
         else expect(silent, `${slug}: ${words}`).toContain(words);
       }
     }
+  });
+
+  it("tells who reads at B2 and C1 what a word mostly says there, not the one thing it was taught for", () => {
+    const tapped = (courses: Course[]) => new Map(courses.flatMap((c) => c.modules.flatMap((m) => m.lessons).flatMap((l) => (l.parts ? packParts(c, l)!.read.glossed.flat() : []))).flatMap((x) => (x.vi ? [[x.t.toLowerCase(), x.vi] as const] : [])));
+    const high = tapped([B2, C1]);
+    expect(Object.keys(OFTEN).filter((w) => !high.has(w))).toEqual([]);
+    // the words of the levels below know the month
+    expect(OFTEN.may).toBe("có thể, có lẽ");
+    expect(tapped([A1, A2]).get("may")).not.toBe(OFTEN.may);
+    // and none is there that these two levels teach themselves, but for two that they teach as other words: bản án, thành lập
+    const taught = new Set([B2, C1].flatMap((c) => Object.values(courseWords(c).lessons).concat(Object.values(courseWords(c).topics)).flat().map((w) => w.w.toLowerCase())));
+    expect(Object.keys(OFTEN).filter((w) => taught.has(w))).toEqual(["sentence", "found"]);
   });
 
   it("knows the words of the levels below", () => {
