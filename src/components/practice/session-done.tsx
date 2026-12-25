@@ -433,6 +433,8 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
 
 /** Under which name lib/seen keeps the badges told of. */
 const BADGES = "badges";
+/** A tap this soon after a screen has come was meant for the one before it: the second of a double tap. */
+const TWICE_MS = 450;
 
 /**
  * After a session, one screen at a time (see doneSteps). Each has its button in the same place as the session's, under
@@ -451,7 +453,9 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   const [goal, setGoal] = useState(() => suggestedGoal(info.after));
   const step = steps[at];
   const headingRef = useRef<HTMLDivElement>(null);
+  const cameAt = useRef(0);
   useEffect(() => {
+    cameAt.current = performance.now();
     headingRef.current?.focus({ preventScroll: true });
   }, [at]);
   const showsBadges = step === (steps.includes("badges") ? "badges" : "result");
@@ -460,8 +464,14 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   }, [showsBadges, won]);
 
   const next = () => setAt(at + 1);
-  /** Whatever is tapped below the goal sets it: the next screen's button, or a way out. */
-  const keepGoal = (e: MouseEvent) => {
+  /** A tap in the footer, before its button gets it. */
+  const beforeTap = (e: MouseEvent) => {
+    if (performance.now() - cameAt.current < TWICE_MS) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    // whatever is tapped below the goal sets it: the next screen's button, or a way out
     if (step === "goal" && (e.target as Element).closest("a, button")) progress.setDailyGoal(goal);
   };
 
@@ -483,7 +493,7 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
         </div>
       </main>
       <footer className="shrink-0 border-t-2 border-ink/15 bg-card pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 short:pb-2 short:pt-2">
-        <div onClickCapture={keepGoal} className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
+        <div onClickCapture={beforeTap} className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
           {at === steps.length - 1 ? (
             pack ? (
               <AfterLesson pack={pack} part={part} study={props.study} talk={talk} onAgain={onAgain} />

@@ -15,7 +15,8 @@ export type Step = "result" | "streak" | "badges" | "remind" | "goal" | "quests"
 /**
  * The screens after a session, in their order, by the progress `before` and `after` it; the last one has the ways out.
  * The days are told once a day. The first day asks when the learner goes on tomorrow (`answered`: they have said) and for
- * how long, and leaves its quests to the home page. A new `badge` has a screen but on that day: the result names it.
+ * how long, and leaves its quests to the home page. A new `badge` has a screen of its own, except on the first day, when
+ * the result names it.
  */
 export function doneSteps({ before, after, today, userAgent, answered, badge }: { before: ProgressState; after: ProgressState; today: string; userAgent: string; answered: boolean; badge: boolean }): Step[] {
   const days: Step[] = dailyOf(before, today).sessions === 0 ? ["streak"] : [];
