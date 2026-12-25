@@ -178,7 +178,7 @@ describe("a course that changed after another", () => {
   const [A1, A2] = CHANGED_COURSES;
 
   it("leaves its lessons behind who had been through them, and takes none of the other's for one from before", () => {
-    const s = covered(`${A1}/x`, `${A1}/y`, `${A2}/x`, "phat-am-ipa/x");
+    const s = covered(`${A1}/x`, `${A1}/y`, `${A2}/x`, "ielts/x");
     const read = parseState(main(s), null, JSON.stringify({ marks: { [`${A1}/y`]: ["words", "talk"] }, before: [`${A1}/x`] }));
     expect(read.before).toEqual([`${A1}/x`, `${A2}/x`]);
     expect(read.parts).toEqual({ [`${A1}/y`]: ["words", "talk"] });

@@ -254,10 +254,10 @@ describe("a lesson passed in this session", () => {
     expect(justPassed(two, three, lesson)).toBe(false);
   });
 
-  it("has a conversation to hear when it has no parts", async () => {
+  it("has a conversation to hear in the full lesson, whether it has parts or not", async () => {
     const lessons = (await getCourses()).filter((c) => c.status === "open").flatMap((c) => c.modules.flatMap((m) => m.lessons));
-    const whole = lessons.filter((l) => !l.parts && !l.final && !l.review);
-    expect(whole.length).toBeGreaterThan(5);
+    const whole = lessons.filter((l) => !l.final && !l.review);
+    expect(whole.length).toBeGreaterThan(100);
     expect(whole.filter((l) => !l.steps.some((s) => s.type === "dialogue")).map((l) => l.slug)).toEqual([]);
   });
 });

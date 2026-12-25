@@ -3,7 +3,9 @@
     "af_heart": 0.78,
     "af_bella": 0.78,
     "bf_emma": 0.75,
+    "bf_isabella": 0.81,
     "bm_george": 0.88,
+    "bm_fable": 0.88,
     "am_michael": 0.88,
     "am_fenrir": 0.72
   },
@@ -14,6 +16,16 @@
     "tieng-anh-c1": 1.35
   },
   "voices": {
+    "lam-quen-bang-ipa": ["bm_fable", "bf_emma"],
+    "nguyen-am-ngan-va-dai": ["bm_george", "bf_isabella"],
+    "nguyen-am-doi": ["bm_george", "bf_emma"],
+    "phu-am-huu-thanh-vo-thanh": ["bm_fable", "bf_isabella"],
+    "nhung-am-nguoi-viet-hay-lan": ["bf_emma", "bm_fable"],
+    "am-cuoi": ["bf_isabella", "bm_george"],
+    "duoi-s-va-ed": ["bm_george", "bf_emma"],
+    "trong-am-tu": ["bf_isabella", "bm_fable"],
+    "nhan-cau-noi-am-ngu-dieu": ["bf_isabella", "bm_george"],
+    "noi-am-va-giam-am": ["bf_emma", "bm_fable"],
     "chao-hoi-va-gioi-thieu": ["bm_george", "af_heart"],
     "gia-dinh-va-do-vat": ["am_michael", "af_bella"],
     "gia-dinh-cua-toi": ["bf_emma", "af_heart"],
@@ -117,6 +129,16 @@
     "viet-luan-va-tom-tat": ["bf_emma", "am_fenrir"]
   },
   "short": {
+    "lam-quen-bang-ipa": ["bm_george", null, ["bf_isabella", "bm_fable"]],
+    "nguyen-am-ngan-va-dai": ["bm_fable", null, ["bf_emma", "bm_george"]],
+    "nguyen-am-doi": ["bf_isabella", null, ["bf_emma", "bm_fable"]],
+    "phu-am-huu-thanh-vo-thanh": ["bf_emma", null, ["bm_george", "bf_isabella"]],
+    "nhung-am-nguoi-viet-hay-lan": ["bf_isabella", null, ["bm_george", "bf_emma"]],
+    "am-cuoi": ["bm_fable", null, ["bf_emma", "bm_george"]],
+    "duoi-s-va-ed": ["bm_fable", null, ["bf_isabella", "bm_george"]],
+    "trong-am-tu": ["bm_george", null, ["bf_emma", "bm_fable"]],
+    "nhan-cau-noi-am-ngu-dieu": ["bm_fable", null, ["bf_emma", "bf_isabella"]],
+    "noi-am-va-giam-am": ["bm_george", null, ["bf_isabella", "bm_fable"]],
     "chao-hoi-va-gioi-thieu": ["am_michael", "bf_emma", "bf_emma"],
     "gia-dinh-va-do-vat": ["bf_emma", "bm_george", "am_michael"],
     "gia-dinh-cua-toi": ["am_michael", "bf_emma", "af_heart"],

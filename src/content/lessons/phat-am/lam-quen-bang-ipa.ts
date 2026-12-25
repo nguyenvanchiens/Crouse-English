@@ -81,7 +81,7 @@ export default lesson({
   ],
   reading: reading({
     title: "Đọc một mục từ trong từ điển",
-    text: `Every word in a good dictionary has a pronunciation between two slashes. Look at the word banana: /bəˈnɑː.nə/. The dots show the syllables, so banana has three. The small mark ˈ comes before the strong syllable. Here, it is the second one: ba-NA-na. The two dots ː show a long vowel, so the middle a is long.
+    text: `Every word in a good dictionary has a pronunciation between two slashes. Look at the word banana: /bəˈnɑː.nə/. The small mark ˈ and the dot cut it into syllables, so banana has three. The mark ˈ comes before the strong syllable. Here, it is the second one: ba-NA-na. The two dots ː show a long vowel, so the middle a is long.
 
 Some symbols look like letters, for example /p/, /t/ and /s/. Others are new, like /ə/ and /θ/. The symbol /ə/ is a very short, weak sound. You can hear it two times in banana.
 
@@ -89,7 +89,7 @@ My tip: say the word slowly, one syllable at a time. Then say it again at normal
     glossary: [["slash", "dấu gạch chéo"], ["syllable", "âm tiết"], ["strong", "mạnh, được nhấn"], ["normal speed", "tốc độ bình thường"]],
     questions: [
       mc("pa-n01-r1", "Bài đọc chủ yếu nói về điều gì?", ["Cách đọc phiên âm trong từ điển", "Cách viết đúng chính tả từ banana", "Lịch sử của bảng phiên âm IPA"], 0, "Cả bài hướng dẫn đọc phần phiên âm /bəˈnɑː.nə/ của từ banana."),
-      mc("pa-n01-r2", "Theo bài, từ banana có mấy âm tiết?", ["Hai", "Ba", "Bốn"], 1, "“The dots show the syllables, so banana has three.”"),
+      mc("pa-n01-r2", "Theo bài, từ banana có mấy âm tiết?", ["Hai", "Ba", "Bốn"], 1, "“The small mark ˈ and the dot cut it into syllables, so banana has three”: bə, nɑː và nə."),
       mc("pa-n01-r3", "Dấu ˈ đứng trước âm tiết nào của banana?", ["Âm tiết thứ nhất", "Âm tiết thứ ba", "Âm tiết thứ hai"], 2, "“Here, it is the second one: ba-NA-na.”"),
       fill("pa-n01-r4", "The symbol /ə/ is a very short, ___ sound. (yếu, nhẹ)", ["weak"], "Bài viết: “The symbol /ə/ is a very short, weak sound.”"),
       mc("pa-n01-r5", "Người viết khuyên bạn làm gì mỗi ngày?", ["Học thuộc cả bảng IPA", "Đọc to năm từ mới", "Chép mười trang từ điển", "Nghe nhạc tiếng Anh"], 1, "“Say the word slowly… Then say it again at normal speed. Do this with five new words every day.”"),

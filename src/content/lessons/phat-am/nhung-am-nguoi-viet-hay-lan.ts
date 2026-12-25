@@ -33,7 +33,7 @@ export default lesson({
       mistake("Turn off the night, please. (định nói light)", "Turn off the light, please. light /laɪt/", "Ở một số vùng miền Bắc, l và n đọc lẫn nhau. Hãy bịt mũi và đọc light: nếu âm bị tắc, nghĩa là bạn đang đọc /n/."),
       mistake("rice đọc thành “zai”, red đọc thành “zét”", "rice /raɪs/, red /red/: môi hơi tròn, lưỡi cong lên, không chạm, không xì hơi", "Giọng Bắc đọc chữ r tiếng Việt thành /z/. Nhưng /z/ là một âm khác trong tiếng Anh (zoo, zed), nên rice nghe như một từ lạ."),
       mistake("street đọc thành “xờ-trít” (hai âm tiết)", "street /striːt/: một âm tiết, ba phụ âm liền nhau /str/", "Tiếng Việt không có cụm phụ âm đầu nên ta chèn “ơ” cho dễ đọc. Mỗi “ơ” chèn thêm là một âm tiết thừa."),
-      mistake("wine đọc thành vine /vaɪn/, west thành vest", "wine /waɪn/, west /west/: môi tròn, răng không chạm môi", "Tiếng Việt không có chữ w, nên thấy w nhiều bạn dùng âm gần nhất là v. Nhưng vine là cây nho, vest là áo gi-lê."),
+      mistake("wine đọc thành vine /vaɪn/, west thành vest", "wine /waɪn/, west /west/: môi tròn, răng không chạm môi", "Tiếng Việt không có chữ w, nên thấy w nhiều bạn dùng âm gần nhất là v. Nhưng vine là cây nho, vest là áo lót (người Mỹ dùng để gọi áo gi-lê)."),
       tip("Ba phép thử tự làm ở nhà: **bịt mũi** để kiểm tra /l/ (vẫn nói được) và /n/ (bị tắc); **nhìn gương** để thấy môi tròn ở /w/, /r/ và răng chạm môi ở /v/; **đếm âm tiết** bằng ngón tay khi đọc street, spring, class: phải chỉ là một ngón."),
       teacher("Nhiều bạn học viên hỏi tôi: “Em có lẫn âm nào không?” Tôi luôn trả lời: **ghi âm rồi tự nghe**. Các bạn đọc chậm từng cặp light – night, rice – “zice”, cheap – sheep, wine – vine, nhờ một người bạn chỉ vào từ bất kỳ cho mình đọc, xem họ có đoán đúng không. Cặp nào họ đoán sai, đó là cặp các bạn luyện năm phút mỗi ngày. Mỗi người chỉ có hai, ba âm yếu thôi, đừng sửa tất cả cùng lúc."),
       summary(
@@ -69,7 +69,7 @@ export default lesson({
     B("What time does it start?", "Mấy giờ bắt đầu?"),
     A("At seven. Let's take the train together after work.", "Bảy giờ. Tan làm mình đi tàu cùng nhau nhé."),
     B("OK. Is the restaurant near the station?", "Được. Nhà hàng có gần ga không?"),
-    A("Yes. Turn right, walk to the traffic light, and it's on the left.", "Có. Rẽ phải, đi đến đèn giao thông, nhà hàng ở bên trái."),
+    A("Yes. Turn right, walk to the traffic lights, and it's on the left.", "Có. Rẽ phải, đi đến đèn giao thông, nhà hàng ở bên trái."),
     B("Perfect. Save me a chair next to you!", "Tuyệt. Giữ cho mình một cái ghế cạnh bạn nhé!"),
   ),
   dialogueQuestions: [

@@ -150,9 +150,11 @@ describe("what a course without parts still lacks: lessons in full", () => {
     expect(levelGaps(["a", "b", "d", "moi"].reduce(full, passed(plain)), plain)).toEqual([]);
   });
 
-  it("in every course of the site that has no parts, of the whole course as of its outline", async () => {
-    const courses = (await getCourses()).filter((c) => c.status === "open" && !lessonsOf(c).some((l) => l.parts));
-    expect(courses.length).toBeGreaterThanOrEqual(1);
+  it("in every course of the site, had it no parts, of the whole course as of its outline", async () => {
+    const courses = (await getCourses())
+      .filter((c) => c.status === "open")
+      .map((c) => ({ ...c, modules: c.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, parts: undefined })) })) }));
+    expect(courses.length).toBeGreaterThan(5);
     for (const c of courses) {
       const lessons = lessonsOf(c).filter((l) => !l.review && !l.final);
       const after = (n: number) => lessons.slice(0, n).reduce((s, l) => applyCompleteLesson(s, c.slug, l.slug, 90, now), passed(c));

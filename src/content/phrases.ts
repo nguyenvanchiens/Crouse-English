@@ -1,6 +1,7 @@
 import { IN_TEXT_B1 } from "./in-text/b1";
 import { IN_TEXT_B2 } from "./in-text/b2";
 import { IN_TEXT_C1 } from "./in-text/c1";
+import { IN_TEXT_IPA } from "./in-text/ipa";
 
 /**
  * Words of the A1 reading texts that mean something of their own together, and those the course does not teach: a
@@ -365,4 +366,5 @@ export const IN_TEXT: Record<string, Record<string, string>> = {
   ...IN_TEXT_B1,
   ...IN_TEXT_B2,
   ...IN_TEXT_C1,
+  ...IN_TEXT_IPA,
 };

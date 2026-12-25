@@ -5,16 +5,15 @@ export default parts({
   talk: {
     pieces: [
       { to: 5, ask: ["pa-n06-d1"] },
-      { to: 9, ask: ["pa-n06-d2"] },
-      { to: 12, ask: ["pa-n06-d3"] },
+      { to: 12, ask: ["pa-n06-d3", "pa-n06-d2"] },
     ],
     replies: [
       reply(
         "pa-n06-p1",
         "Is that Kate's?",
-        ["No, that's her sister.", "No, I'm not. I'm Anna.", "No, this bag is mine."],
+        ["No, she has long hair.", "No, I'm not. I'm Anna.", "No, this bag is mine."],
         2,
-        "Cái đó là của Kate à? Kate's /keɪts/ có đuôi /s/ nên nghĩa là của Kate. Không có /s/ thì Kate /keɪt/ là chính cô ấy, và khi đó mới đáp that's her sister. Đáp: No, this bag is mine. (Không, cái túi này là của tôi.)",
+        "Cái đó là của Kate à? Kate's /keɪts/ có đuôi /s/ nên nghĩa là của Kate. Không có /s/ thì Kate /keɪt/ là chính cô ấy, và khi đó mới đáp she has long hair. Đáp: No, this bag is mine. (Không, cái túi này là của tôi.)",
       ),
       reply(
         "pa-n06-p2",
@@ -28,7 +27,7 @@ export default parts({
         "The shop closed at six.",
         ["OK. We have an hour.", "Oh no. We're too late.", "Yes. It's on King Street."],
         1,
-        "Cửa hàng đã đóng cửa lúc sáu giờ. Closed /kləʊzd/ một âm tiết, đuôi -ed: việc đã xảy ra. Closes /ˈkləʊ.zɪz/ hai âm tiết: giờ đóng cửa hằng ngày, khi đó mới có thể còn một tiếng. Đáp: Oh no. We're too late. (Ôi, mình đến muộn mất rồi.)",
+        "Cửa hàng đã đóng cửa lúc sáu giờ. Closed /kləʊzd/ một âm tiết, đuôi -ed: việc đã xảy ra. Closes /ˈkləʊ.zɪz/ hai âm tiết: giờ đóng cửa hằng ngày, khi đó mới đáp We have an hour. Đáp: Oh no. We're too late. (Ôi, mình đến muộn mất rồi.)",
       ),
     ],
   },
@@ -51,6 +50,8 @@ export default parts({
           "Are there dogs in your house?",
           "Is there a dog in your house?",
           "Do you have any dogs at home?",
+          "Does your family have a dog?",
+          "Does your family have any dogs?",
         ],
         "Nhà bạn có nuôi chó không?",
         "Yes, one. He only eats and sleeps!",

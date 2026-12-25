@@ -38,7 +38,9 @@ describe("the pieces a review can end with", () => {
     }
     // some passage is made of two moments, and says so
     expect(pieces.some((p) => p.scene.joins?.length)).toBe(true);
-    expect(coursePieces(course("phat-am-ipa"))).toEqual([]);
+    // the pronunciation course has them as well, a course without parts none
+    expect(coursePieces(course("phat-am-ipa")).length).toBeGreaterThan(20);
+    expect(coursePieces({ ...A1, modules: A1.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, parts: undefined })) })) })).toEqual([]);
   });
 });
 

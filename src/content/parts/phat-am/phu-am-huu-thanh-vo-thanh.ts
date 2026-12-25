@@ -70,6 +70,7 @@ export default parts({
           "How much do these shoes cost?",
           "Excuse me, how much are these shoes?",
           "What's the price of these shoes?",
+          "How much is this pair of shoes?",
         ],
         "Đôi giày này bao nhiêu tiền ạ?",
         "They're thirty dollars. I think they're very cheap!",

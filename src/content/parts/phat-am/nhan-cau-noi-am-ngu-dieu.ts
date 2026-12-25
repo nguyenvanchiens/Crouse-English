@@ -21,7 +21,7 @@ export default parts({
         "When's the meeting?",
         ["It's at ten o'clock.", "It's in Room Twelve.", "Yes, it's very important."],
         0,
-        "Khi nào thì họp? Từ để hỏi được nhấn nên nghe rõ nhất. When's /wenz/ hỏi thời gian; where's /weəz/ hỏi nơi chốn, khi đó mới đáp It's in Room Twelve. Đáp: It's at ten o'clock. (Họp lúc mười giờ.)",
+        "Khi nào thì họp? Từ để hỏi quyết định câu trả lời, hãy nghe thật kỹ. When's /wenz/ hỏi thời gian; where's /weəz/ hỏi nơi chốn, khi đó mới đáp It's in Room Twelve. Đáp: It's at ten o'clock. (Họp lúc mười giờ.)",
       ),
       reply(
         "pa-n08-p3",
@@ -50,6 +50,7 @@ export default parts({
           "Are you busy on Tuesday?",
           "Can we meet on Tuesday?",
           "Can you meet me on Tuesday?",
+          "Is Tuesday OK for you?",
         ],
         "Thứ Ba bạn có rảnh không?",
         "Sorry, I work late on Tuesday. How about Thursday?",
@@ -69,6 +70,8 @@ export default parts({
           "What time is the cooking class?",
           "When does the cooking class start?",
           "What time do we start?",
+          "What time does it start?",
+          "When does it start?",
         ],
         "Lớp bắt đầu lúc mấy giờ ạ?",
         "At seven. Please bring a bag, a pen and a big smile!",
@@ -78,7 +81,7 @@ export default parts({
     write: {
       prompt: "Tom, người hàng xóm mới, hỏi Chủ nhật này sang nhà bạn ăn tối được không, nhưng bạn muốn đổi sang ngày khác. Viết trả lời Tom theo ba ý dưới đây. Viết xong, bạn sẽ đọc to cả tin nhắn.",
       points: ["Ngày nào bạn rảnh, chứ không phải Chủ nhật", "Bạn định nấu những món gì (kể ba món)", "Hỏi Tom một câu về chuyện ăn uống"],
-      model: "Hi Tom,\nI'm free on Saturday, not on Sunday. Please come at seven. I want to cook soup, chicken and rice. Do you like hot food?\nSee you on Saturday!\nPhuc",
+      model: "Hi Tom,\nI'm free on Saturday, not on Sunday. Please come at seven. I want to cook soup, chicken and rice. Do you like hot food?\nSee you on Saturday!\nKhoa",
       minWords: 18,
       help: [
         ["I'm free on", "Tôi rảnh vào …"],

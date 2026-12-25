@@ -162,5 +162,5 @@ export function partsNews(state: ProgressState, course: Course): string | null {
   const known = lessonsOf(course).find((l) => l.parts && state.before.includes(lessonKey(course.slug, l.slug)));
   if (!known) return null;
   const parts = partsOf(known);
-  return `Mỗi bài ${course.level} nay học theo ${parts.length} phần ngắn: ${parts.map((p) => PART_NAMES[p].toLowerCase()).join(", ")}. Bài bạn đã qua vẫn là đã qua.`;
+  return `Mỗi bài ${course.goal === "phat-am" ? "phát âm" : course.level} nay học theo ${parts.length} phần ngắn: ${parts.map((p) => PART_NAMES[p].toLowerCase()).join(", ")}. Bài bạn đã qua vẫn là đã qua.`;
 }

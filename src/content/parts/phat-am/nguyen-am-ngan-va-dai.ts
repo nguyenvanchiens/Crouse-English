@@ -69,6 +69,7 @@ export default parts({
           "What time is the next bus?",
           "When is the next bus?",
           "What time does it leave?",
+          "When does it leave?",
         ],
         "Mấy giờ xe buýt chạy ạ?",
         "It leaves at six. Please take a seat.",

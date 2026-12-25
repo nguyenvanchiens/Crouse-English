@@ -44,7 +44,7 @@ describe("the short sessions of a lesson, by name", () => {
     expect(states(done(["words"]), null)).toEqual(["done", "ahead", "ahead", "ahead", "ahead"]);
     expect(partMarks(emptyState(), A1, first)[1]).toEqual({ part: "talk", n: 2, name: "Hội thoại", title: first.parts!.talk, state: "ahead" });
     expect(partMarks(done(["words", "talk"], [], drilled), WITH_DRILL, drilled).map((m) => [m.part, m.state])).toEqual([["words", "done"], ["talk", "done"], ["drill", "now"], ["read", "ahead"], ["own", "ahead"]]);
-    expect(partMarks(emptyState(), IPA, lessonsOf(IPA)[0])).toEqual([]);
+    expect(partMarks(emptyState(), A1, { ...first, parts: undefined })).toEqual([]);
   });
 
   it("what a lesson still has, in a sentence", () => {
@@ -161,9 +161,9 @@ describe("what the full lesson says of the short sessions", () => {
     expect(practisedLine(done([...FIVE]), A1, first)).toBe(said(5));
     expect(practisedLine(done(["words", "talk", "drill"], [], drilled), WITH_DRILL, drilled)).toBe(said(3));
     expect(practisedLine(done(["words"]), A1, second)).toBeNull();
-    const [other] = lessonsOf(IPA);
-    const practised = applyFinishSession(emptyState(), { course: IPA.slug, lesson: other.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, at);
-    expect(practisedLine(practised, IPA, other)).toBeNull();
+    const other = { ...second, parts: undefined };
+    const practised = applyFinishSession(emptyState(), { course: A1.slug, lesson: other.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, at);
+    expect(practisedLine(practised, A1, other)).toBeNull();
   });
 
   it("not what the full lesson itself went through, nor what was heard in it", () => {

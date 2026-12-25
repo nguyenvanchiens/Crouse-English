@@ -51,6 +51,8 @@ export default parts({
           "Do you have any milk?",
           "Do you have some milk?",
           "Do you have milk?",
+          "Is there any milk?",
+          "Some milk, please.",
         ],
         "Cho tôi xin ít sữa được không ạ?",
         "Yes, of course. Would you like hot or cold milk?",
@@ -70,6 +72,7 @@ export default parts({
           "Where can I find a bus stop?",
           "Do you know where the bus stop is?",
           "Can you tell me where the bus stop is?",
+          "How do I get to the bus stop?",
         ],
         "Bến xe buýt ở đâu ạ?",
         "Look, it's over there, next to the bank.",
@@ -79,7 +82,7 @@ export default parts({
     write: {
       prompt: "Bạn sắp sang Anh học ba tuần và ở nhờ nhà cô Rose. Viết cho cô Rose vài câu về mình theo ba ý dưới đây. Viết xong, bạn sẽ đọc to cả tin nhắn.",
       points: ["Bữa sáng bạn thường ăn gì, uống gì", "Bạn thường đi ngủ lúc mấy giờ", "Trong phòng bạn cần có gì"],
-      model: "Dear Rose,\nFor breakfast, I eat bread or rice and drink a glass of cold milk. I go to bed at half past ten. I need a desk and a good light in my room.\nThank you!\nBích",
+      model: "Dear Rose,\nFor breakfast, I eat bread or rice and drink a glass of cold milk. I go to bed at half past ten. I need a desk and a good light in my room.\nThank you!\nTrang",
       minWords: 18,
       help: [
         ["For breakfast, I eat", "Bữa sáng tôi ăn …"],
@@ -98,7 +101,7 @@ export default parts({
     },
     check: [
       "Âm cuối của từng từ đã nghe rõ chưa (rice có tiếng xì /s/, không phải “rai”)?",
-      "Cụm phụ âm cuối đã đủ âm, không bỏ bớt, không chèn “ơ” chưa (milk /mɪlk/, không phải “miu”)?",
+      "Cụm phụ âm cuối đã đọc đủ từng âm, không chèn “ơ” chưa (milk /mɪlk/, không phải “miu”)?",
     ],
   },
 });

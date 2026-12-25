@@ -14,7 +14,7 @@ export default parts({
         "Where's the bear?",
         ["In the fridge, near the milk.", "In the trees, near the river.", "On the top floor, near the lift."],
         1,
-        "Người kia hỏi: Con gấu ở đâu? Bear /beə/ trượt “e-ơ” là con gấu; beer /bɪə/ trượt “i-ơ” là bia. Đáp: In the trees, near the river. (Trong đám cây, gần sông.) In the fridge là chỗ để bia, còn On the top floor chỉ một quán bar /bɑː/.",
+        "Người kia hỏi: Con gấu ở đâu? Bear /beə/ trượt “e-ơ” là con gấu; beer /bɪə/ trượt “i-ơ” là bia. Đáp: In the trees, near the river. (Trong đám cây, gần sông.) In the fridge là chỗ để bia, còn On the top floor là nói quán bar /bɑː/.",
       ),
       reply(
         "pa-n03-p2",
@@ -69,6 +69,7 @@ export default parts({
           "Could I borrow your phone, please?",
           "Can I have your phone, please?",
           "Can I call home on your phone, please?",
+          "Can you lend me your phone, please?",
         ],
         "Tôi dùng điện thoại của anh được không?",
         "No problem. It's old, but it's OK.",
@@ -96,7 +97,7 @@ export default parts({
     },
     check: [
       "Bạn đã trượt từ “ơ” sang “u” chưa (home /həʊm/, phone /fəʊn/, không đọc “hôm”, “phôn”)?",
-      "Bạn đã trượt “ê-i” và giữ âm cuối chưa (train /treɪn/, không đọc “trên”)?",
+      "Bạn đã trượt “ê-i” rồi mới đến âm cuối chưa (train /treɪn/, không đọc “trên”)?",
     ],
   },
 });

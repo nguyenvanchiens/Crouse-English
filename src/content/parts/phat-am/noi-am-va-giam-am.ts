@@ -54,7 +54,7 @@ export default parts({
         ],
         "Bà uống một tách trà nhé?",
         "Oh, what a lovely idea! Thank you.",
-        "Ồ, ý hay quá! Cảm ơn bạn.",
+        "Ồ, ý hay quá! Cảm ơn cháu nhé.",
       ),
       askCard(
         "FAR AWAY?",

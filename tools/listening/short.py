@@ -1,4 +1,4 @@
-"""The short things said one by one in the lessons from A1 to C1, by synthetic voices (voice.py): all of a lesson in one file.
+"""The short things said one by one in the lessons, by synthetic voices (voice.py): all of a lesson in one file.
 
     npx vite-node --config vitest.config.ts tools/listening/short.ts     the texts, from the lessons
     python tools/listening/short.py                                      the sound of every lesson

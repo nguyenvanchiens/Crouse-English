@@ -83,11 +83,11 @@ describe("what a lesson is made of", () => {
     expect(partLines(lesson(30, { steps: [{ type: "vocab", words }] }))).toEqual([]);
   });
 
-  /* The home page and /bat-dau say that a lesson from A1 to C1 has five short parts, and which these are. */
-  it("in five parts: every lesson from A1 to C1, and none of another course", () => {
+  /* The home page and /bat-dau say that every lesson has five short parts, and which these are. */
+  it("in five parts: every lesson of every course", () => {
     const named = (c: Course) => [...new Set(lessonsOf(c).filter((l) => !l.review && !l.final).map((l) => partsOf(l).join(" ")))];
     for (const c of courses) {
-      const parts = c.slug === "tieng-anh-a1" ? "words talk hear read own" : c.goal === "lo-trinh" ? "words talk drill read own" : "";
+      const parts = c.slug === "tieng-anh-a1" ? "words talk hear read own" : "words talk drill read own";
       if (c.status === "open") expect(named(c), c.slug).toEqual([parts]);
     }
   });

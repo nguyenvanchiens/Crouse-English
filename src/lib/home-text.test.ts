@@ -257,8 +257,6 @@ describe("what has been learned, under the day's card", () => {
     expect(line(done(came([0], 4), second, ["read"]))).toBe("4 từ · 1 bài đọc");
     const three = study(A1).filter((l) => l.parts).slice(0, 3);
     expect(line(cover(came([0], 4), A1, three))).toBe("4 từ · 3 bài đã qua · 3 bài đọc");
-    // lessons without parts have nothing to read
-    expect(line(cover(came([0], 4), IPA, study(IPA).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
   });
 
   it("says the numbers that the end of a session and the learner's own page say", () => {
@@ -267,7 +265,7 @@ describe("what has been learned, under the day's card", () => {
     const behind = all.reduce((n, c) => n + courseStanding(c, s).covered, 0);
     expect(behind).toBe(10);
     // of all courses together
-    const read = told(s, last, "read") + told(s, study(A2)[0], "read", A2);
+    const read = told(s, last, "read") + told(s, study(A2)[0], "read", A2) + told(s, study(IPA)[0], "read", IPA);
     expect(line(s)).toBe(`${told(s, first, "words")} từ · ${behind} bài đã qua · ${read} bài đọc`);
   });
 });
@@ -380,8 +378,10 @@ describe("what lessons have more of than before", () => {
     expect(partsNews(behind(A1), A1)).toBe("Mỗi bài A1 nay học theo 5 phần ngắn: từ mới, hội thoại, nghe người thật, bài đọc, nói và viết. Bài bạn đã qua vẫn là đã qua.");
     // lessons behind them on another level are no news here
     expect(partsNews(behind(A1), A2)).toBeNull();
-    // those of this one have no parts
-    expect(partsNews(behind(IPA), IPA)).toBeNull();
+    expect(partsNews(behind(IPA), IPA)).toContain("Mỗi bài phát âm nay học theo 5 phần ngắn: từ mới, hội thoại, luyện câu, bài đọc, nói và viết.");
+    // those of a course whose lessons have no parts
+    const whole = { ...A1, modules: A1.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, parts: undefined })) })) };
+    expect(partsNews(behind(A1), whole)).toBeNull();
     // begun once lessons had them
     expect(partsNews(cover(emptyState(), A1, study(A1).slice(0, 3)), A1)).toBeNull();
     const drilled = { ...A1, level: "A2" as const, modules: A1.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, ...(l.parts ? { parts: { talk: "a", drill: "b", read: "c", own: "d" } } : {}) })) })) };

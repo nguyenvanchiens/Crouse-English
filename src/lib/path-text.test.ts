@@ -107,7 +107,7 @@ describe("the part a lesson's main button leads to", () => {
     expect(part(learn(emptyState(), first, PARTS), first)).toBeNull();
     expect(part(emptyState(), review)).toBeNull();
     expect(part(emptyState(), lessonsOf(A2)[0], A2)).toBe("words");
-    expect(part(emptyState(), lessonsOf(IPA)[0], IPA)).toBeNull();
+    expect(part(emptyState(), lessonsOf(IPA)[0], IPA)).toBe("words");
   });
 
   it("the one the next step asks for, though it was gone through: a conversation never heard", () => {
