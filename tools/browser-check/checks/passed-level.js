@@ -1,6 +1,7 @@
 /**
- * A level passed without one full lesson, on a device that reads aloud: its result leads to the first conversation, which
- * is heard before it is read; the steps open in any order, and the last one alone does not make a full lesson.
+ * A level passed without its lessons, on a device that reads aloud: its result leads to each part left out. The first
+ * lesson opened in full at its conversation, which is heard before it is read; the steps open in any order, and the last
+ * one alone does not make a full lesson.
  */
 export default async function passedLevel({ page, as, goto, screen, main, expect, words, saved, question, tap, misfits, flat, facts }) {
   const COURSE = "tieng-anh-c1";
@@ -48,18 +49,23 @@ export default async function passedLevel({ page, as, goto, screen, main, expect
     await main.getByRole("button", { name: /Câu tiếp|Xem kết quả/ }).click();
     await page.waitForTimeout(80);
   }
-  const row = main.locator("section[aria-labelledby=level-gaps] a");
-  await row.waitFor();
-  facts.row = flat(await row.innerText());
-  expect(/^Hội thoại, bài đọc, nói và viết Đã học đầy đủ 0\/\d+ bài$/.test(facts.row), `what a passed level still lacks: ${facts.row}`);
+  const rows = main.locator("section[aria-labelledby=level-gaps] a");
+  await rows.first().waitFor();
+  facts.rows = (await rows.allInnerTexts()).map(flat);
+  expect(/^Từ mới Đã gặp \d+\/\d+ từ; Hội thoại Đã nghe 0\/\d+ bài; Luyện câu Đã luyện câu 0\/\d+ bài; Bài đọc Đã đọc 0\/\d+ bài; Nói và viết Đã nói và viết 0\/\d+ bài$/.test(facts.rows.join("; ")), `what a passed level still lacks: ${facts.rows.join("; ")}`);
   await fits("the result");
 
-  // its conversation: first for the ear
-  await row.click();
-  await main.getByRole("heading", { name: "Bạn nghe được gì?" }).waitFor();
-  const lesson = new URL(page.url()).pathname.replace("/hoc/", "");
+  // the row of the conversations opens the first lesson's
+  await rows.nth(1).click();
+  await page.waitForURL("**/luyen/**");
+  const lesson = new URL(page.url()).pathname.replace("/luyen/", "");
   facts.lesson = lesson;
-  expect((await words("main [aria-current=step]")).includes("Hội thoại"), `the row opens another step: ${await words("main [aria-current=step]")}`);
+  expect(lesson.startsWith(`${COURSE}/`) && new URL(page.url()).search === "?phan=talk", `the row of the conversations opens ${page.url()}`);
+
+  // the same in the full lesson: first for the ear
+  await goto(`/hoc/${lesson}?buoc=hoi-thoai`);
+  await main.getByRole("heading", { name: "Bạn nghe được gì?" }).waitFor();
+  expect((await words("main [aria-current=step]")).includes("Hội thoại"), `the address opens another step: ${await words("main [aria-current=step]")}`);
   const unheard = await main.evaluate((el) => el.textContent);
   await fits("before it is heard");
   await main.getByRole("button", { name: "Nghe", exact: true }).first().click();

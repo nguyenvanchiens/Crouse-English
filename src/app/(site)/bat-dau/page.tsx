@@ -114,7 +114,7 @@ export default async function StartHerePage() {
       time: `khoảng ${hoursOfLevels(courses)} giờ mỗi cấp`,
       body: [
         `Mỗi bài chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Từ A2, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}, và phần cuối là viết một tin nhắn.`,
-        `Càng lên cao, bài đọc và tin nhắn càng dài: ở B2 và C1, hai phần đó mất chừng 7–8 phút. Hôm nào rảnh, bạn mở thêm bài đầy đủ, khoảng 30–35 phút.`,
+        `Càng lên cao, bài đọc và tin nhắn càng dài: ở B2 và C1, hai phần đó mất chừng 6–7 phút. Hôm nào rảnh, bạn mở thêm bài đầy đủ, khoảng 30–35 phút.`,
       ],
       href: "/khoa-hoc",
       link: "Xem các khóa học",
@@ -208,7 +208,7 @@ export default async function StartHerePage() {
         <div className="mt-5 space-y-2 text-pretty text-lg">
           <p>Theo lịch này, {A1_TAKES.weekdays} là xong A1. Học cả cuối tuần thì {A1_TAKES.two}; mỗi ngày chỉ một lượt thì {A1_TAKES.one}.</p>
           <p>Hôm nào bận, một lượt {SHORT} là đủ để giữ chuỗi ngày học.</p>
-          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu.</p>
+          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu. Từ B1, từ cũ phải ôn đã nhiều, nên hãy giữ hai lượt mỗi ngày: chỉ một lượt thì phần lớn là ôn, và một cấp mất khoảng một năm thay vì bốn tháng.</p>
         </div>
       </section>
 

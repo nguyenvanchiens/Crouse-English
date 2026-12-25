@@ -1,5 +1,6 @@
 import buildLines from "@/content/build-lines.json";
 import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
+import { LESSON_PARTS } from "@/content/parts";
 import type { Course, Lesson, VocabWord } from "@/content/types";
 import { flattenLessons } from "./course-utils";
 import { glossText } from "./gloss";
@@ -164,6 +165,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
         return vi ? [{ en: w.example, vi }] : [];
       }),
       ...exercises.flatMap((x) => (x.meaning ? [x.meaning] : [])),
+      ...(LESSON_PARTS[course.slug]?.[lesson.slug]?.build ?? []).map(([en, vi]) => ({ en, vi })),
     ].flatMap((s) => (buildable(s.en) ? (builtFrom(s) ?? []) : [])),
     (s) => s.en.toLowerCase(),
   );

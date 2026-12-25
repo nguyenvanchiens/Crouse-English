@@ -29,6 +29,7 @@ const EMOJI = /\p{Extended_Pictographic}/u;
 const OTHER_FORMS: Record<string, string> = {
   child: "children", person: "people", woman: "women", man: "men", lose: "lost", choose: "chose", spend: "spent", cut: "cut", catch: "caught",
   cancel: "cancelled", story: "stories", fall: "fell", life: "lives", choice: "choices", smile: "smiled", retire: "retired", rent: "rented", happen: "happened", move: "moved", climb: "climbed", order: "ordered", pack: "packed",
+  transfer: "transferred",
 };
 const standsIn = (text: string, word: string) => new RegExp(`\\b(${word}(s|es|ed|d|r|er|ing)?|${word.replace(/e$/, "")}ing|${OTHER_FORMS[word] ?? word})\\b`, "i").test(text);
 

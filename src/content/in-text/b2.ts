@@ -1238,7 +1238,6 @@ export const IN_TEXT_B2: Record<string, Record<string, string>> = {
     "us dollars": "đô la Mỹ",
     "in line with": "theo đúng, phù hợp với",
     "apply to": "áp dụng cho",
-    "be transferred": "được chuyển khoản",
     "by the end of": "chậm nhất là cuối (tháng)",
     "as a gesture of goodwill": "để tỏ thiện chí",
     offer: "tặng, dành cho",

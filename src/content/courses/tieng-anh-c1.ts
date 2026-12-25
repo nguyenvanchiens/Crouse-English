@@ -392,8 +392,6 @@ const cauChe = lesson({
     say("What I'd like to focus on today is customer feedback.", "Điều tôi muốn tập trung vào hôm nay là phản hồi của khách hàng."),
     say("It was my mother who taught me to love reading.", "Chính mẹ tôi là người đã dạy tôi yêu việc đọc sách."),
     say("I do understand your concerns, but we need to move forward.", "Tôi thực sự hiểu những lo ngại của bạn, nhưng chúng ta cần tiến lên."),
-    say("What matters most is your health.", "Điều quan trọng nhất là sức khỏe của bạn."),
-    say("It was my sister who called you.", "Chính chị tôi là người đã gọi cho bạn."),
   ],
   freeSpeaking: free(
     "Tell me about a time when someone misunderstood the cause of a problem. How did you put them right?",

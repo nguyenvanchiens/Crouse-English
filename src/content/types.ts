@@ -225,6 +225,8 @@ export interface LessonParts {
   };
   /** the lesson's point, practised on its own: short, as "Used to: trước đây từng" */
   drill?: { title: string };
+  /** sentences to build with that point, English then Vietnamese, where the lesson has few that are short enough */
+  build?: [en: string, vi: string][];
   /** the lesson's reading text */
   read: {
     /** a statement in English, as in the exam: True, False, They don't say */

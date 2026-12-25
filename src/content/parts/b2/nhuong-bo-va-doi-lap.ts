@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["budget"], read: ["repay", "approval", "enthusiasm"] },
+  build: [
+    ["He went to work despite feeling ill.", "Anh ấy vẫn đi làm dù thấy không khỏe."],
+    ["Although it was late, nobody was tired.", "Dù đã muộn, không ai thấy mệt."],
+    ["I still like him in spite of everything.", "Dù thế nào đi nữa, tôi vẫn quý anh ấy."],
+  ],
   talk: {
     pieces: [
       { to: 4, ask: ["b2-n18-d1"] },

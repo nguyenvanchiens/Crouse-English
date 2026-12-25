@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["appoint", "swap"], read: ["assess", "extent", "enforce"] },
+  build: [
+    ["The train was late, which annoyed everyone.", "Tàu đến muộn, khiến ai cũng bực mình."],
+    ["This is the school at which we met.", "Đây là ngôi trường nơi chúng tôi gặp nhau."],
+    ["She has two brothers, both of whom teach.", "Cô ấy có hai người anh trai, cả hai đều dạy học."],
+  ],
   talk: {
     // the complaints and who hears them come first; at line 7 the talk turns to what the staff suggest
     pieces: [

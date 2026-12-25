@@ -76,9 +76,6 @@ export default lesson({
     say("She is the person on whom I rely most.", "Cô ấy là người mà tôi dựa vào nhiều nhất."),
     say("I bought three books, none of which I have read yet.", "Tôi đã mua ba cuốn sách, chưa đọc cuốn nào cả."),
     say("The meeting ran late, which meant I missed my bus.", "Cuộc họp kéo dài, vì thế tôi lỡ chuyến xe buýt."),
-    say("The train was late, which annoyed everyone.", "Tàu đến muộn, khiến ai cũng bực mình."),
-    say("The city in which we met has changed.", "Thành phố nơi chúng tôi gặp nhau đã thay đổi."),
-    say("She has two brothers, both of whom teach.", "Cô ấy có hai người anh trai, cả hai đều dạy học."),
   ],
   freeSpeaking: free(
     "Describe an organisation, club or team that you belong to. How does it work, and who are the people in it?",

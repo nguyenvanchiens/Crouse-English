@@ -72,9 +72,6 @@ export default lesson({
     say("She was out of breath because she had been running.", "Cô ấy thở hổn hển vì vừa chạy một lúc lâu."),
     say("How long had you been waiting when the bus finally came?", "Bạn đã đợi bao lâu thì xe buýt mới đến?"),
     say("By next June, I will have been living here for ten years.", "Đến tháng Sáu năm sau là tôi sống ở đây được mười năm."),
-    say("She had been studying for five hours.", "Lúc đó cô ấy đã học năm tiếng liền."),
-    say("His hands were dirty from repairing the car.", "Tay anh ấy bẩn vì sửa xe."),
-    say("We'll have been driving for ten hours.", "Lúc đó chúng tôi sẽ lái xe được mười tiếng rồi."),
   ],
   freeSpeaking: free(
     "Tell me about a time when you were extremely tired. Why were you so tired, and what had you been doing?",

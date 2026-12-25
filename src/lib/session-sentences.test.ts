@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCourses } from "./content";
 import { PARTS } from "./part-marks";
-import { seeded, sentenceOf, type Item, type PracticePack } from "./practice";
+import { buildable, seeded, sentenceOf, type Item, type PracticePack } from "./practice";
 import { buildSession, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
 import { buildPart } from "./practice-parts";
@@ -36,6 +36,15 @@ describe("the sentences of one session", () => {
     const pack = packs.find((p) => p.lesson === "do-an-va-goi-mon")!;
     const found = Array.from({ length: 200 }, (_, seed) => twice(buildPart(pack, "read", ctx(pack, seed)))).flat();
     expect(found).toEqual([]);
+  });
+
+  it("have enough of them to build in a lesson learned part by part: three at least that none of its exercises asks for", () => {
+    const few = packs.filter((p) => p.parts).flatMap((p) => {
+      const asked = new Set(p.exercises.map((x) => normalize(sentenceOf(x) ?? "")));
+      const own = p.sentences.filter((s) => buildable(s.en) && !asked.has(normalize(s.en)));
+      return own.length < 3 ? [`${p.course}/${p.lesson}: ${own.map((s) => s.en).join(" ")}`] : [];
+    });
+    expect(few).toEqual([]);
   });
 
   it("still have one to build", () => {

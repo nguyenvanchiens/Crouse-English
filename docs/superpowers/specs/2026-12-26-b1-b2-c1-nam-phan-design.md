@@ -18,7 +18,7 @@ Từ mới, Hội thoại, Luyện câu, Bài đọc, Nói và viết. Không th
 
 - Chữ ở cấp cao khó và dài hơn, nên một lượt được lên kế hoạch theo tốc độ đọc và viết của từng cấp (`PACES` trong `src/lib/practice-time.ts`). Các con số này là ước lượng thận trọng: 109, 125 và 143 từ một phút cho B1, B2 và C1. Người bản ngữ đọc 238 từ một phút; sinh viên học tiếng Anh sáu năm đọc 139 từ nếu hiểu bài, 61 từ nếu chưa hiểu (Hirai 1999, dẫn lại trong Brysbaert 2019). Chưa tìm được nghiên cứu nào cho số theo từng cấp. Có người học thật thì đo lại.
 - Từ B1, khi phần bắt buộc đã gần đầy lượt thì nhường chỗ theo thứ tự: vài từ lẻ còn lại, một câu bài tập, bảng ghép cặp thứ ba, rồi bảng cuối có từ vừa học. Bốn từ mà mục "Mai có gì?" có thể đã nêu tên thì luôn được hỏi (`sureOf` trong `src/lib/due.ts`). A1 và A2 giữ nguyên như trước.
-- Bộ mô phỏng (`tools/learner-sim/run.ts`) có thêm người học B1, mỗi ngày một và hai lượt. Mỗi ngày một lượt thì B1 mất khoảng 300 ngày, mỗi ngày hai lượt thì khoảng 115 ngày.
+- Bộ mô phỏng (`tools/learner-sim/run.ts`) có thêm người học B1, B2 và C1, mỗi ngày một và hai lượt. Mỗi ngày hai lượt thì mỗi cấp mất khoảng 110–120 ngày. Mỗi ngày một lượt thì B1 mất khoảng 315 ngày, B2 khoảng 380, C1 khoảng 400: từ cũ phải ôn đã nhiều, nên năm lượt thì gần bốn lượt là ôn. Trang Bắt đầu nói rõ điều này và khuyên giữ hai lượt mỗi ngày.
 
 ## 3. Nghĩa của từ trong bài đọc
 

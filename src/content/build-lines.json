@@ -415,5 +415,9 @@
   "Clearly, the project needs more funding.": {"also":["The project clearly needs more funding.","The project needs more funding, clearly."]},
   "It was a surprisingly good result.": {"vi":"Lần đó là một kết quả tốt đến bất ngờ."},
   "Try to paraphrase the question in your introduction.": {"also":["In your introduction, try to paraphrase the question."]},
-  "Always cite your sources in academic writing.": {"also":["In academic writing, always cite your sources."]}
+  "Always cite your sources in academic writing.": {"also":["In academic writing, always cite your sources."]},
+  "He went to work despite feeling ill.": {"also":["Despite feeling ill, he went to work."]},
+  "Although it was late, nobody was tired.": {"also":["Nobody was tired although it was late."]},
+  "I still like him in spite of everything.": {"also":["In spite of everything, I still like him."]},
+  "What matters most is your health.": {"also":["Your health is what matters most."]}
 }

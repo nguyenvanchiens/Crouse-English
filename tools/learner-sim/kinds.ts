@@ -124,9 +124,10 @@ export const KINDS: Record<string, Kind> = {
   [A2_TWO_A_DAY]: { level: "A2", sessions: 2, start: past("A1"), since: 5, firm: true, tested: true },
   [B1_ONE_A_DAY]: { level: "B1", sessions: 1, days: 330, start: past("A1", "A2"), since: 5, firm: true, tested: true },
   [B1_TWO_A_DAY]: { level: "B1", sessions: 2, start: past("A1", "A2"), since: 5, firm: true, tested: true },
-  [B2_ONE_A_DAY]: { level: "B2", sessions: 1, days: 330, start: past("A1", "A2", "B1"), since: 5, firm: true, tested: true },
+  // with so many words behind them, four sessions in five are reviews; at C1 some words wait longer than a week for a while
+  [B2_ONE_A_DAY]: { level: "B2", sessions: 1, days: 410, start: past("A1", "A2", "B1"), since: 5, firm: true, tested: true },
   [B2_TWO_A_DAY]: { level: "B2", sessions: 2, start: past("A1", "A2", "B1"), since: 5, firm: true, tested: true },
-  [C1_ONE_A_DAY]: { level: "C1", sessions: 1, days: 330, start: past("A1", "A2", "B1", "B2"), since: 5, firm: true, tested: true },
+  [C1_ONE_A_DAY]: { level: "C1", sessions: 1, days: 440, start: past("A1", "A2", "B1", "B2"), since: 5, firm: true, tested: true, late: [90, 30] },
   [C1_TWO_A_DAY]: { level: "C1", sessions: 2, start: past("A1", "A2", "B1", "B2"), since: 5, firm: true, tested: true },
   "quick, the pronunciation course first": { sessions: 1, start: () => ({ ...emptyState(), enrolled: ["phat-am-ipa"] }) },
   "quick, every other day": { sessions: 1, away: (d) => d % 2 === 1, waited: 3 }, // left out of one review, a word waits for two days more

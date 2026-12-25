@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["crucial", "outline"], read: ["determine", "pattern", "isolated"] },
+  build: [
+    ["What matters most is your health.", "Điều quan trọng nhất là sức khỏe của bạn."],
+    ["It was my sister who called you.", "Chính chị tôi là người đã gọi cho bạn."],
+    ["I do like your new office.", "Tôi thật sự thích văn phòng mới của bạn."],
+  ],
   talk: {
     pieces: [
       { to: 4, ask: ["c1-3-d1"] },

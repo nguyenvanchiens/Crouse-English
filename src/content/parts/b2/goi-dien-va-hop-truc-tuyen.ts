@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["record", "warehouse"], read: ["recent", "typical", "beforehand"] },
+  build: [
+    ["Can everyone see my screen clearly?", "Mọi người thấy rõ màn hình của tôi chứ?"],
+    ["I'll put you through to Mr Brown.", "Tôi sẽ nối máy cho anh gặp ông Brown."],
+    ["You're breaking up a little.", "Tiếng của bạn hơi bị ngắt quãng."],
+  ],
   talk: {
     // what Mr Brown asks for is repeated and made sure of up to line 10
     pieces: [

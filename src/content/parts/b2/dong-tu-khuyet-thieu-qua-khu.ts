@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["version"], read: ["session", "regular", "common"] },
+  build: [
+    ["She must have forgotten her umbrella.", "Chắc hẳn cô ấy đã quên ô."],
+    ["He can't have read your message.", "Không thể nào anh ấy đã đọc tin nhắn của bạn."],
+    ["You shouldn't have paid for everyone.", "Đáng lẽ bạn không nên trả tiền cho tất cả mọi người."],
+  ],
   talk: {
     pieces: [
       { to: 5, ask: ["b2-n07-d1"] },

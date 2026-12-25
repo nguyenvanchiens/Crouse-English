@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["discuss"], read: ["special", "follow", "international"] },
+  build: [
+    ["I'll be waiting outside the main gate.", "Mình sẽ đứng đợi ngoài cổng chính."],
+    ["Will you be joining us for dinner?", "Bạn sẽ ăn tối cùng bọn mình chứ?"],
+    ["She won't have read my message yet.", "Chắc cô ấy vẫn chưa đọc tin nhắn của mình."],
+  ],
   talk: {
     pieces: [
       { to: 4, ask: ["b1-n15-d1"] },

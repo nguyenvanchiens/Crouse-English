@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["bother", "temporary"], read: ["affect", "fault", "anyway"] },
+  build: [
+    ["Have you been waiting long?", "Bạn đợi lâu chưa?"],
+    ["I'd been hoping to see you there.", "Trước đó mình đã mong gặp bạn ở đấy."],
+    ["He had been driving without his glasses.", "Lúc đó anh ấy đã lái xe mà không đeo kính."],
+  ],
   talk: {
     pieces: [
       { to: 4, ask: ["b2-n17-d1"] },

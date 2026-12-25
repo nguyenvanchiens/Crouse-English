@@ -2,6 +2,11 @@ import { askCard, parts, reply } from "../../builders";
 
 export default parts({
   words: { talk: ["focus", "stock"], read: ["audience", "provide", "approach"] },
+  build: [
+    ["That brings me to my next point.", "Điều đó đưa tôi đến ý tiếp theo."],
+    ["Let me start with a short story.", "Cho phép tôi bắt đầu bằng một câu chuyện ngắn."],
+    ["Does anyone have any questions so far?", "Đến đây có ai có câu hỏi gì không?"],
+  ],
   talk: {
     pieces: [
       { to: 7, ask: ["b2-5-d1"] },
