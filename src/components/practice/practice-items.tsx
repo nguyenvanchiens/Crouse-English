@@ -28,21 +28,26 @@ function Syllables({ word }: { word: PackWord }) {
       {word.syl.map((s, i) => (
         <span key={i}>
           {i > 0 && <span className="px-0.5 text-ink/30">·</span>}
-          <span className={i === word.st ? "font-extrabold text-tangerine-deep" : ""}>{s}</span>
+          <span className={i === word.st ? "font-extrabold text-tangerine-ink" : ""}>{s}</span>
         </span>
       ))}
     </p>
   );
 }
 
+/** A longer tip is told when it is of use: after a wrong answer. */
+const TIP_LETTERS = 60;
+
 /** A new word: heard, seen with its stress and meaning, and its example, before it is asked. */
 export function TeachView({ word }: { word: PackWord }) {
+  const tip = word.tip && word.tip.length <= TIP_LETTERS ? word.tip : null;
   return (
     <div className="mx-auto w-full max-w-md">
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
       <div className="clay mt-3 flex flex-col items-center p-6 text-center sm:p-8 short:flex-row short:gap-5 short:p-4 short:text-left">
         <div className="flex items-center gap-5 short:gap-3">
-          {word.pic && <span aria-hidden className="practice-pop text-7xl leading-none short:text-5xl">{word.pic}</span>}
+          {/* a number is its own picture, in the letters of the site */}
+          {word.pic && <span aria-hidden className="practice-pop font-display text-7xl font-extrabold leading-none short:text-5xl">{word.pic}</span>}
           <Speaker text={word.w} label={`Nghe từ ${word.w}`} big />
         </div>
         <div className="mt-4 short:mt-0">
@@ -68,6 +73,8 @@ export function TeachView({ word }: { word: PackWord }) {
           </span>
         </button>
       )}
+      {/* only where there is room for it: the word itself comes first */}
+      {tip && <p className="-mb-4 mt-3 hidden px-4 text-sm text-ink-soft [@media(min-height:44rem)]:block">Mẹo: {tip}</p>}
     </div>
   );
 }
@@ -153,7 +160,7 @@ export function WordChoiceView({ item, answer, graded, onAnswer, tts }: ItemView
         <>
           <ItemTitle>Từ tiếng Anh nào nghĩa là</ItemTitle>
           <Bubble>
-            {w.pic && <span aria-hidden className="mr-3 text-4xl align-middle short:text-2xl">{w.pic}</span>}“{w.vi}”
+            {w.pic && <span aria-hidden className="mr-3 align-middle font-display text-4xl font-extrabold short:text-2xl">{w.pic}</span>}“{w.vi}”
           </Bubble>
           <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={pick} speakText={(o) => o} grid lang="en" />
         </>
@@ -392,7 +399,7 @@ export function SpeakView({ item, graded, onAnswer }: ViewOf<"speak">) {
           {graded?.heard ? (
             <p lang="en" className="font-display text-2xl font-bold leading-snug short:text-xl">
               {graded.heard.map((h, i) => (
-                <span key={i} className={h.matched ? "text-leaf" : "text-tangerine-deep underline decoration-wavy"}>
+                <span key={i} className={h.matched ? "text-leaf-ink" : "text-tangerine-ink underline decoration-wavy"}>
                   {h.word}{" "}
                 </span>
               ))}
@@ -404,7 +411,7 @@ export function SpeakView({ item, graded, onAnswer }: ViewOf<"speak">) {
         </div>
       </div>
       {graded === null && <MicButton listening={mic.listening} onPress={mic.start} />}
-      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-deep">{mic.problem}</p>
+      <p role="status" className="min-h-6 text-center font-semibold text-tangerine-ink">{mic.problem}</p>
     </div>
   );
 }
@@ -481,7 +488,7 @@ export function ExerciseView(props: ViewOf<"exercise">) {
           <ItemTitle>Điền từ còn thiếu</ItemTitle>
           <Bubble lang="en">
             {before}
-            <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center text-tangerine-deep ${/^[.,!?;:]/.test(after) ? "" : "mr-1"}`}>{value.trim() || "…"}</span>
+            <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center text-tangerine-ink ${/^[.,!?;:]/.test(after) ? "" : "mr-1"}`}>{value.trim() || "…"}</span>
             {after}
           </Bubble>
           <TextBox value={value} onChange={(v) => onAnswer(v.trim() ? { kind: "text", value: v } : null)} onEnter={onEnter} disabled={graded !== null} label="Từ còn thiếu" placeholder="Gõ từ còn thiếu" tone={boxTone(graded)} />

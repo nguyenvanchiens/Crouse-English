@@ -88,7 +88,7 @@ export function RolePlay({ scene, roles }: { scene: Scene; roles: { A: string; B
           </div>
         ))}
         {mine && match !== null && <p className="mt-1.5 font-semibold">{match >= 80 ? `Rất tốt! Khớp ${match}%` : `Khớp ${match}%. Nói lại, hoặc sang câu tiếp.`}</p>}
-        {mine && mic.problem && <p className="mt-1.5 font-semibold text-tangerine-deep">{mic.problem}</p>}
+        {mine && mic.problem && <p className="mt-1.5 font-semibold text-tangerine-ink">{mic.problem}</p>}
       </div>
       <div className="mt-3 flex flex-wrap gap-3">
         {mine ? (

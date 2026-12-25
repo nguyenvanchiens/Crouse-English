@@ -29,7 +29,7 @@ import {
 } from "@/lib/practice";
 import { currentLevel, lessonsOf, REVIEW_HREF } from "@/lib/learn-path";
 import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
-import { getOwn, isWritten, setOwn, type OwnText } from "@/lib/own-text";
+import { getOwn, isWritten, nameIn, nothingToTell, ownIn, setOwn, type OwnText } from "@/lib/own-text";
 import { PARTS, partToOpen } from "@/lib/parts";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
 import { buildPart } from "@/lib/practice-parts";
@@ -49,6 +49,7 @@ import type { Desk } from "./item-ui";
 import { NothingToReview } from "./nothing-to-review";
 import { ItemView, TipCard } from "./practice-items";
 import { SessionDone, type DoneInfo } from "./session-done";
+import { useKeyboardRoom } from "./use-keyboard-room";
 
 const seenKey = (pack: PracticePack) => `practice:${pack.course}/${pack.lesson}`;
 /** The words a lesson teaches, by their cards; a chapter review has none of its own. */
@@ -56,6 +57,10 @@ const ownWordKeys = (pack: PracticePack) => (pack.review ? [] : pack.words.map((
 const hearing = (item: Item) => silent(item) !== item;
 /** Screens with buttons of their own (see foot.tsx); a conversation's question until it is checked. */
 const OWN_FOOT: ReadonlySet<ItemKind> = new Set(["scene", "lines", "text", "ask", "frame", "compose", "compare", "tell"]);
+/** The line over a question; over a conversation it sits on the edge of the stage, where it takes less room from the answers, but off the heads in the drawing. */
+const lineOver = (item: Item) => (item.kind === "scene" ? `relative z-10 max-w-xl px-3 lg:max-w-none short:min-[32rem]:max-w-none ${item.read ? "-mb-3" : "-mb-1"}` : "mb-3 max-w-xl short:mb-1");
+/** Around a question; `fills`: one that shares out the room between the two bars itself, and scrolls only when that is not enough. */
+const roomOf = (fills: boolean) => (fills ? "flex h-full flex-col pt-2 sm:pt-6 short:pt-1.5" : "pb-8 pt-4 sm:pt-10 short:pb-4 short:pt-2");
 
 /** Every session of a lesson learned part by part, mixed: asked for by name, when all its parts are done. */
 export const MIXED = "tron";
@@ -203,6 +208,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const startedAt = useRef(0);
   const gradedAt = useRef(0);
   const sayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const screenRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const itemRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
@@ -211,6 +217,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const tipCloseRef = useRef<HTMLButtonElement>(null);
   const item = queue[index];
   const british = pack?.british ?? false;
+  useKeyboardRoom(screenRef);
 
   useEffect(() => {
     const first = plan[left?.index ?? 0];
@@ -315,13 +322,15 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       for (const clip of recordingsOf(pack)) void loadClip(clip);
     });
     play("level");
-    setDone({ summary, before, after, seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)) });
+    const written = ownIn(queue, own);
+    setDone({ summary, before, after, seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)), ...(written.length > 0 ? { own: written } : {}) });
   }
 
   /** On to the next question of `q`, reading it aloud from this tap when it is heard. */
   function advance(q: Item[], final: Outcome[]) {
     clearTimeout(sayTimer.current);
-    const n = index + 1;
+    let n = index + 1;
+    while (n < q.length && nothingToTell(q[n], own)) n++;
     if (n >= q.length) return finish(final);
     setIndex(n);
     setAnswer(null);
@@ -374,6 +383,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
 
   /** On from a screen without a right answer. */
   function next() {
+    // the name in a sentence of the learner's own is what they are called from here on, unless they have given one
+    const name = item && "own" in item && state.learnerName === null ? nameIn(item.own, own) : null;
+    if (name) progress.setLearnerName(name);
     setResolved((r) => r + 1);
     advance(queue, outcomes);
   }
@@ -443,7 +455,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const tip = pack?.tip && item.kind === "exercise" && item.from === undefined ? pack.tip : null;
 
   return (
-    <div className="flex h-dvh flex-col bg-sky">
+    <div ref={screenRef} className="learning flex h-dvh flex-col bg-sky">
       <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-5 short:pb-1 short:pt-1.5">
         <button
           type="button"
@@ -469,7 +481,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
         </div>
         <span className="flex w-12 shrink-0 items-center justify-end">
           {combo >= 2 && (
-            <span key={combo} className="practice-pop flex items-center gap-0.5 font-display text-lg font-extrabold text-tangerine-deep" title={`${combo} câu đúng liên tiếp`}>
+            <span key={combo} className="practice-pop flex items-center gap-0.5 font-display text-lg font-extrabold text-tangerine-ink" title={`${combo} câu đúng liên tiếp`}>
               <Flame className="size-5 fill-tangerine" aria-hidden />
               {combo}
               <span className="sr-only"> câu đúng liên tiếp</span>
@@ -499,9 +511,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       </div>
 
       <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-        <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className="practice-in focus-quiet mx-auto w-full max-w-4xl px-4 pb-8 pt-4 sm:px-6 sm:pt-10 short:pb-4 short:pt-2">
+        <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className={`practice-in focus-quiet mx-auto w-full max-w-4xl px-4 sm:px-6 ${roomOf(item.kind === "scene")}`}>
           {(label || tip) && (
-            <div className="mx-auto mb-3 flex w-full max-w-xl items-center justify-between gap-3 short:mb-1">
+            <div className={`mx-auto flex w-full shrink-0 items-center justify-between gap-3 ${lineOver(item)}`}>
               {label ? <p className={`inline-flex rounded-full border-2 px-3 py-0.5 text-sm font-bold ${label.tone}`}>{label.text}</p> : <span />}
               {tip && (
                 <button type="button" onClick={openTip} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-leaf-soft px-4 font-semibold hover:bg-sun-soft short:min-h-9">
@@ -518,9 +530,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       </main>
 
       <footer className={`shrink-0 border-t-2 transition-colors duration-200 ${sheet}`}>
-        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col gap-3 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
-          {/* a long explanation scrolls in its own place: the way on stays in sight */}
-          <div role="status" aria-live="polite" className="min-h-0 min-w-0 overflow-y-auto sm:max-h-full sm:flex-1 short:max-h-full short:flex-1">
+        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
+          {/* a long explanation scrolls in its own place: the way on stays in sight; empty, it takes no room */}
+          <div role="status" aria-live="polite" className="mb-3 min-h-0 min-w-0 overflow-y-auto has-[>:only-child:empty]:mb-0 sm:mb-0 sm:max-h-full sm:flex-1 short:mb-0 short:max-h-full short:flex-1">
             <div ref={setNoteSlot} className={ownFoot ? "" : "hidden"} />
             {marksTyped && !graded && (
               <p className="practice-sheet flex items-start gap-3 leading-snug">
@@ -534,7 +546,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
               <div className="practice-sheet flex items-start gap-3">
                 {happy ? <CheckCircle2 className="size-9 shrink-0 fill-card text-leaf short:size-7" aria-hidden /> : <XCircle className="size-9 shrink-0 fill-card text-tangerine-deep short:size-7" aria-hidden />}
                 <div className="min-w-0">
-                  <p className={`font-display text-2xl font-extrabold leading-tight short:text-lg ${happy ? "text-leaf" : "text-tangerine-deep"}`}>
+                  <p className={`font-display text-2xl font-extrabold leading-tight short:text-lg ${happy ? "text-leaf-ink" : "text-tangerine-ink"}`}>
                     {item.kind === "pairs" ? (graded.ok ? "Ghép đúng hết!" : "Ghép xong rồi!") : graded.ok ? praise : item.kind === "speak" ? "Chưa rõ lắm" : "Đáp án đúng:"}
                   </p>
                   {/* a word: the word, its sound and meaning say it all; anything else: the right answer */}
@@ -564,7 +576,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
                   )}
                   {/* what was said to the learner has its meaning under it, on its own card */}
                   {!word && graded.meaning && !(item.kind === "exercise" && item.of) && <p className="text-ink-soft">{graded.meaning}</p>}
-                  {!graded.ok && graded.explain && <p className="mt-1 text-sm leading-relaxed short:hidden">{graded.explain}</p>}
+                  {!graded.ok && graded.explain && <p className="mt-1 text-base leading-relaxed short:hidden">{graded.explain}</p>}
                 </div>
               </div>
             )}
@@ -584,7 +596,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
                 }
                 main={{ label: primaryLabel, onPress: onPrimary, disabled: primaryOff }}
                 mainRef={primaryRef}
-                tone={graded && !happy ? "bg-tangerine-deep text-card hover:bg-tangerine-deep" : graded ? "bg-leaf text-card hover:bg-leaf" : "btn-primary"}
+                tone={graded && !happy ? "bg-tangerine-deep text-ink hover:bg-tangerine-deep" : graded ? "bg-leaf text-ink hover:bg-leaf" : "btn-primary"}
               />
             </div>
           )}

@@ -1,4 +1,8 @@
+import type { Scene } from "@/lib/practice";
+import type { Face } from "@/lib/scene-faces";
 import type { Course } from "../types";
+import briefs from "./briefs.json";
+import cast from "./cast.json";
 import icons from "./icons.json";
 import scenes from "./scenes.json";
 
@@ -10,6 +14,25 @@ import scenes from "./scenes.json";
 
 /** The scene of a lesson's conversation, 16:9. */
 export const scenePicture = (lesson: string): string | null => (scenes as Record<string, string>)[lesson] ?? null;
+
+/** The lesson a drawing or a recording is of: its file is named after it. */
+const lessonOf = (file: string): string => /([^/.]+)\.[^/]+$/.exec(file)?.[1].replace(/^(hoi-thoai|voa)-/, "") ?? "";
+
+/** Who is where in the drawing of a conversation, from left to right. */
+export const facesIn = (picture: string | undefined): readonly Face[] => (cast as Record<string, Face[]>)[lessonOf(picture ?? "")] ?? [];
+
+/** `talk`, `hear`: who and where, in a few words, to stand over a question. `note`: something to know about its lines. */
+interface Brief {
+  talk: string;
+  hear: string;
+  note?: string;
+}
+const briefOf = ({ sound }: Pick<Scene, "sound">): Brief | undefined => (briefs as Record<string, Brief>)[lessonOf(sound?.src ?? "")];
+
+/** What a short session says before a scene, or before a piece of it; the full lesson has the longer text. */
+export const sceneIntro = (scene: Scene): string => briefOf(scene)?.[scene.real ? "hear" : "talk"] ?? scene.context;
+/** What to know about the lines of a conversation. */
+export const sceneNote = (scene: Scene): string | null => (scene.real ? null : (briefOf(scene)?.note ?? null));
 
 /** Where a lesson's icon is: one picture holds all of a course, in rows of `cols` squares. */
 export interface LessonIcon {
