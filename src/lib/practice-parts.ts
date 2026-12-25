@@ -6,6 +6,7 @@ import { canAsk, first, kit, ownBook, type Ask, type SessionContext } from "./pr
 import { END_SECONDS, secondsOf, SESSION_SECONDS } from "./practice-time";
 import { exerciseKey, vocabKey } from "./progress-core";
 import { freshFirst } from "./test-draw";
+import { turned } from "./turned";
 
 /*
  * Puts together the short sessions of a lesson learned part by part, but the first (its words, see practice-build):
@@ -71,10 +72,10 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
   const closes: Slot = { items: [...boardOf(closing), ...alone.map(k.quizByBox)] };
   const more: Slot = { items: boardOf(between), ...(waiting >= THIRD_BOARD_AT ? {} : { want: 1 }) };
 
-  const exercise = (x: Exercise, about: Partial<Extract<Item, { kind: "exercise" }>> = {}): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: x, key: exerciseKey(pack.course, x.id), ...about });
+  const exercise = (x: Exercise, about: Partial<Extract<Item, { kind: "exercise" }>> = {}): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...about });
   const said = ({ exercise: x, sound }: Said, of: "reply" | "message") => exercise(x, { of, ...(sound ? { sound } : tts ? {} : { read: true }) });
   const heard = (scene: Scene, asks: readonly SceneAsk[]): Item[] => [
-    ...asks.map((q, i): Item => ({ id: k.id("scene"), kind: "scene", scene, ...q, ...(i > 0 && asks[i - 1].from === q.from ? { again: true } : {}), ...(scene.sound || tts ? {} : { read: true }) })),
+    ...asks.map((q, i): Item => ({ id: k.id("scene"), kind: "scene", scene, ...q, exercise: turned(q.exercise, rng), ...(i > 0 && asks[i - 1].from === q.from ? { again: true } : {}), ...(scene.sound || tts ? {} : { read: true }) })),
     { id: k.id("lines"), kind: "lines", scene },
   ];
   // a mistake due that this part asks in any case is not asked twice
@@ -94,7 +95,7 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
     read: ({ read }) => {
       const { questions, statement } = read;
       const some = freshFirst(questions, seen, rng).slice(0, READING_QUESTIONS);
-      const ask = (x: Exercise): Item => ({ id: k.id("reading"), kind: "reading", text: read, exercise: x });
+      const ask = (x: Exercise): Item => ({ id: k.id("reading"), kind: "reading", text: read, exercise: turned(x, rng) });
       const [x1, x2] = drill(pack.exercises, 2).map((x) => [exercise(x)]);
       return [
         opens,

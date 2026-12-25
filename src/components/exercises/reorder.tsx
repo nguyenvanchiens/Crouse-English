@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import type { ReorderExercise } from "@/content/types";
-import { checkReorder, chipText, shuffleAvoidingAnswer } from "@/lib/scoring";
+import { chipText, shuffleAvoidingAnswer } from "@/lib/scoring";
 import { speakIfEnglish } from "@/lib/speech";
+import { rightOrder } from "@/lib/ways-to-say";
 import { useDragReorder } from "@/components/ui/use-drag-reorder";
 
 export function Reorder({
@@ -29,10 +30,11 @@ export function Reorder({
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onAnswer(checkReorder(item.words, picked.map(wordAt)));
+        onAnswer(rightOrder(item, picked.map(wordAt)));
       }}
     >
-      <h3 className="mb-5 font-display text-2xl font-bold">{item.prompt}</h3>
+      <h3 className={`font-display text-2xl font-bold ${item.meaning ? "mb-2" : "mb-5"}`}>{item.prompt}</h3>
+      {item.meaning && <p className="mb-5 text-lg">Câu cần xếp: “{item.meaning.vi}”</p>}
       <div
         role="group"
         className="flex min-h-20 flex-wrap items-center gap-2 rounded-2xl border-[2.5px] border-dashed border-ink bg-card p-3"

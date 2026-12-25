@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { reorder } from "@/content/builders";
 import { lessonWithMeanings } from "@/content/meanings";
 import type { LessonPart } from "@/content/types";
 import { getCourses } from "./content";
@@ -245,6 +246,16 @@ describe("checking answers", () => {
     expect(grade(ex("e3"), { kind: "tiles", words: ["where", "are", "you", "from"] }).ok).toBe(true);
     expect(grade(ex("e5"), { kind: "text", value: "My sister is a student" }).ok).toBe(true);
     expect(grade(ex("e5"), { kind: "text", value: "My sister a student." }).ok).toBe(false);
+  });
+
+  it("takes the second right order of a sentence, and no other", () => {
+    const x: Item = { id: "o", kind: "exercise", key: "c/o", exercise: reorder("o", "Chocolate melts if you leave it in the sun.", undefined, ["If you leave chocolate in the sun, it melts."]) };
+    const put = (en: string) => grade(x, { kind: "tiles", words: en.split(" ") }).ok;
+    expect(put("Chocolate melts if you leave it in the sun.")).toBe(true);
+    expect(put("if you leave chocolate in the sun it melts")).toBe(true);
+    expect(put("it melts if you leave chocolate in the sun")).toBe(false);
+    // what is shown as the answer stays the first
+    expect(grade(x, { kind: "tiles", words: [] }).answer).toBe("Chocolate melts if you leave it in the sun.");
   });
 
   it("a wrong item comes back with the same right answer", () => {

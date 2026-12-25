@@ -1,10 +1,10 @@
 import type { AskCard, Exercise, Frame, HelpWord, LessonPart, Level, ListenChooseExercise } from "@/content/types";
 import type { Asked } from "./progress-core";
 import type { Stretch } from "./scene";
-import { checkChoice, checkCorrection, checkFillBlank, checkReorder, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
+import { checkChoice, checkCorrection, checkFillBlank, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
 import type { ClipFile } from "./sound";
 import { shuffled, type Rng } from "./test-draw";
-import { waysToSay } from "./ways-to-say";
+import { rightOrder, waysToSay } from "./ways-to-say";
 
 /*
  * "Luyện nhanh": a session of about five minutes, on one lesson or a review of everything learned, the daily habit
@@ -346,7 +346,7 @@ function gradeExercise(x: Exercise, a: Answer): Graded {
   if ((x.kind === "multiple-choice" || x.kind === "listen-choose") && a.kind === "choice") ok = checkChoice(x.answer, a.index);
   else if (x.kind === "fill-blank" && a.kind === "text") ok = checkFillBlank(x.answers, a.value);
   else if (x.kind === "correct" && a.kind === "text") ok = checkCorrection(x.answers, a.value);
-  else if (x.kind === "reorder" && a.kind === "tiles") ok = checkReorder(x.words, a.words);
+  else if (x.kind === "reorder" && a.kind === "tiles") ok = rightOrder(x, a.words);
   const say = x.meaning?.en ?? (x.kind === "listen-choose" ? x.audioText : x.kind === "reorder" ? x.words.join(" ") : undefined);
   return { ok, answer: correctAnswerText(x), meaning: x.meaning?.vi, explain: x.explain, say };
 }

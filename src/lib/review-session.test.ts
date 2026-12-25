@@ -28,7 +28,8 @@ const wrongOnes: Mistake[] = Object.values(courseExercises(course("tieng-anh-a1"
   .map(({ title, items }) => ({ key: `tieng-anh-a1/${items[1].id}`, exercise: items[1], from: title }));
 const ctx = (over: Partial<SessionContext> = {}): SessionContext => ({ srs: {}, today: TODAY, seen: [], tts: true, stt: true, sessions: 1, rng: seeded(7), book, ...over });
 const asked = (items: Item[]) => new Set(items.filter(isScored).flatMap(itemWords));
-const own = (items: Item[], p: PracticePack) => items.flatMap((x) => (x.kind === "exercise" && p.exercises.includes(x.exercise) ? [x.exercise] : []));
+/** The lesson's exercises among the items; asked, their options stand in another order. */
+const own = (items: Item[], p: PracticePack) => items.flatMap((x) => (x.kind === "exercise" ? p.exercises.filter((e) => e.id === x.exercise.id) : []));
 const words = (x: Item): PackWord[] => (x.kind === "pairs" ? x.pairs.map((p) => p.word) : "word" in x ? [x.word] : []);
 
 describe("a choice", () => {

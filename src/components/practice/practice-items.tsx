@@ -472,7 +472,7 @@ export function ExerciseView(props: ViewOf<"exercise">) {
     case "listen-choose":
       return <ExerciseChoice x={x} answer={answer} graded={graded} onAnswer={onAnswer} tts={props.tts} />;
     case "reorder":
-      return <ReorderExercise words={x.words} graded={graded} onAnswer={onAnswer} />;
+      return <ReorderExercise words={x.words} vi={x.meaning?.vi} graded={graded} onAnswer={onAnswer} />;
     case "fill-blank": {
       const [before, after = ""] = x.prompt.split("___");
       const value = answer?.kind === "text" ? answer.value : "";
@@ -493,12 +493,14 @@ export function ExerciseView(props: ViewOf<"exercise">) {
   }
 }
 
-function ReorderExercise({ words, graded, onAnswer }: { words: string[]; graded: Graded | null; onAnswer: (a: Answer | null) => void }) {
+/** `vi`: what the sentence means, for words that make more than one. */
+function ReorderExercise({ words, vi, graded, onAnswer }: { words: string[]; vi?: string; graded: Graded | null; onAnswer: (a: Answer | null) => void }) {
   const [tiles] = useState(() => shuffleAvoidingAnswer(words).map((i) => chipText(words[i], i === 0)));
   const endMark = /[?!.]$/.exec(words[words.length - 1])?.[0] ?? null;
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
       <ItemTitle>{endMark === "?" ? "Sắp xếp thành câu hỏi đúng" : "Sắp xếp thành câu đúng"}</ItemTitle>
+      {vi && <p className="-mt-3 text-lg short:-mt-1.5 short:text-base">Câu cần xếp: “{vi}”</p>}
       <Tiles tiles={tiles} graded={graded} onAnswer={onAnswer} endMark={endMark} />
     </div>
   );

@@ -7,6 +7,7 @@ import { play } from "@/lib/farm-sfx";
 import { savedPlace, type ExerciseProgress } from "@/lib/lesson-draft";
 import { hush } from "@/lib/lesson-sound";
 import { correctAnswerText, percentScore } from "@/lib/scoring";
+import { turned } from "@/lib/turned";
 import { CorrectSentence } from "@/components/exercises/correct-sentence";
 import { FillBlank } from "@/components/exercises/fill-blank";
 import { ListenChoose, type Hear } from "@/components/exercises/listen-choose";
@@ -14,7 +15,9 @@ import { MultipleChoice } from "@/components/exercises/multiple-choice";
 import { Reorder } from "@/components/exercises/reorder";
 import { SentenceMeaning } from "@/components/ui/sentence-meaning";
 
-function ExerciseItem({ item, locked, onAnswer, hear }: { item: Exercise; locked: boolean; onAnswer: (ok: boolean) => void; hear?: Hear }) {
+/** `drawn`: a test's question, its options turned round already when it was drawn. */
+function ExerciseItem({ item: asked, drawn, locked, onAnswer, hear }: { item: Exercise; drawn: boolean; locked: boolean; onAnswer: (ok: boolean) => void; hear?: Hear }) {
+  const [item] = useState(() => (drawn ? asked : turned(asked, Math.random)));
   switch (item.kind) {
     case "multiple-choice":
       // about something heard: the options are not read aloud over it
@@ -148,7 +151,7 @@ export function StepExercise({
             Nghe lại đoạn này
           </button>
         )}
-        <ExerciseItem key={`${attempt}-${item.id}`} item={item} locked={result !== null} onAnswer={onAnswer} hear={replay} />
+        <ExerciseItem key={`${attempt}-${item.id}`} item={item} drawn={test} locked={result !== null} onAnswer={onAnswer} hear={replay} />
       </div>
       <div role="status" aria-live="polite">
         {result !== null && (

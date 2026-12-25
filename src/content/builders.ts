@@ -106,12 +106,14 @@ export function fill(id: string, prompt: string, answers: string[], explain?: st
   return { kind: "fill-blank", id, prompt, answers, ...(explain ? { explain } : {}) };
 }
 
-export function reorder(id: string, sentence: string, explain?: string): ReorderExercise {
+/** `also`: the same words in other orders that say the same; one that says something else is wrong, the meaning shown tells which. */
+export function reorder(id: string, sentence: string, explain?: string, also: string[] = []): ReorderExercise {
   return {
     kind: "reorder",
     id,
     prompt: "Sắp xếp các từ thành câu hoàn chỉnh",
     words: sentence.split(" "),
+    ...(also.length ? { also: also.map((s) => s.split(" ")) } : {}),
     ...(explain ? { explain } : {}),
   };
 }

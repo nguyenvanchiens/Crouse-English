@@ -44,6 +44,8 @@ export interface ReorderExercise extends ExerciseBase {
   prompt: string;
   /** words in the correct order */
   words: string[];
+  /** other orders of the same words that say the same */
+  also?: string[][];
   explain?: string;
 }
 export interface ListenChooseExercise extends ExerciseBase {

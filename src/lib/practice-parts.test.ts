@@ -94,10 +94,13 @@ describe("a lesson's conversation", () => {
 
   it("brings a question answered wrong back at once, with the words in writing, and files no question about it", () => {
     const scene = items.find((x) => x.kind === "scene")!;
-    const [again] = retriesOf(scene, { kind: "choice", index: 0 }, seeded(1));
+    // the options stand in an order of this session's own
+    const right = "answer" in scene.exercise ? scene.exercise.answer : -1;
+    const [again] = retriesOf(scene, { kind: "choice", index: (right + 1) % 3 }, seeded(1));
     expect(again).toMatchObject({ kind: "scene", from: 0, to: 5, read: true });
     expect(returnsAtOnce(again)).toBe(true);
-    expect(grade(scene, { kind: "choice", index: 1 }).ok).toBe(true);
+    expect(grade(scene, { kind: "choice", index: right }).ok).toBe(true);
+    expect(grade(scene, { kind: "choice", index: (right + 1) % 3 })).toMatchObject({ ok: false, answer: "b" });
     const board = retriesOf(items[0], { kind: "pairs", missed: itemWords(items[0]).slice(0, 1) }, seeded(1))[0];
     expect(returnsAtOnce(board)).toBe(false);
     const answered = items.filter(isScored).map((item) => ({ item, ok: false, retry: false }));
@@ -242,7 +245,7 @@ describe("for who cannot listen now", () => {
     const rest = items.slice(at).flatMap((x) => silent(x) ?? []);
     expect(readsInstead([...items.slice(0, at), ...rest])).toBe(true);
     // a question answered wrong comes back with its words: nobody asked for that
-    const back = retriesOf(items[at], { kind: "choice", index: 0 }, seeded(1));
+    const back = retriesOf(items[at], { kind: "choice", index: -1 }, seeded(1));
     expect(back[0]).toMatchObject({ read: true });
     expect(readsInstead([...items, ...back])).toBe(false);
   });

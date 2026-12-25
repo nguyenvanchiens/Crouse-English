@@ -1,3 +1,6 @@
+import type { ReorderExercise } from "@/content/types";
+import { checkReorder } from "./scoring";
+
 /*
  * The other ways round a sentence can be put with the same words, for "Dịch câu này sang tiếng Anh": who follows the
  * Vietnamese and says the time first is as right as who says it last.
@@ -47,6 +50,9 @@ function turned(en: string): string[] {
   }
   return [];
 }
+
+/** Whether the words are put in an order that is right: the sentence's own, or one of those that say the same. */
+export const rightOrder = (x: Pick<ReorderExercise, "words" | "also">, attempt: string[]): boolean => [x.words, ...(x.also ?? [])].some((w) => checkReorder(w, attempt));
 
 /** A sentence, then the other ways it can be said with the same words. */
 export function waysToSay(en: string): string[] {

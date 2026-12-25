@@ -82,7 +82,7 @@ describe("a review with a piece to hear", () => {
     const items = review({ piece });
     expect(items).toHaveLength(plain.length + 1);
     const last = items.at(-1)!;
-    expect(last).toMatchObject({ kind: "scene", from: 0, to: piece.scene.lines.length, scene: piece.scene, exercise: piece.exercise, lesson: piece.title });
+    expect(last).toMatchObject({ kind: "scene", from: 0, to: piece.scene.lines.length, scene: piece.scene, exercise: { id: piece.exercise.id }, lesson: piece.title });
     expect("read" in last).toBe(false);
     expect(new Set(items.map((x) => x.id)).size).toBe(items.length);
   });

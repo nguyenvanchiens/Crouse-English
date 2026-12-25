@@ -8,6 +8,7 @@ import { secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import { cardOf, exerciseKey, lessonKey, marksOf, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { normalize } from "./scoring";
 import { freshFirst, shuffled, type Rng } from "./test-draw";
+import { turned } from "./turned";
 import { sharesMeaning, wordBook, type KeyedWord, type WordBook } from "./word-book";
 
 /*
@@ -139,7 +140,7 @@ export function kit({ srs, today, tts, rng }: BuildContext, book: WordBook) {
     mistake: ({ key, exercise, from, gb, sound }: Mistake): Item => ({
       id: id("exercise"),
       kind: "exercise",
-      exercise,
+      exercise: turned(exercise, rng),
       key,
       from,
       ...(gb ? { gb } : {}),
@@ -234,7 +235,7 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const mistake = fit(again ? [k.mistake(again)] : []);
   const said = fit(speak);
   exercises.push(...fit(pool.slice(2), EXERCISES[pack.review ? "review" : isFirst ? "first" : "later"] - 2));
-  const [e1, e2, ...rest] = exercises.map((x): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: x, key: exerciseKey(pack.course, x.id), ...(pack.british ? { gb: true } : {}) }));
+  const [e1, e2, ...rest] = exercises.map((x): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...(pack.british ? { gb: true } : {}) }));
 
   return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said].filter((x) => x !== undefined);
 }
@@ -326,7 +327,7 @@ export function buildReview({ piece, ...ctx }: BuildContext & { piece?: Piece | 
   const items = [...opening, ...spread(main, extras).flat(), ...again(false)];
   if (!piece || items.length === 0) return items;
   const { scene, exercise, title } = piece;
-  const heard: Item = { id: k.id("scene"), kind: "scene", scene, from: 0, to: scene.lines.length, exercise, lesson: title, ...(scene.sound || ctx.tts ? {} : { read: true }) };
+  const heard: Item = { id: k.id("scene"), kind: "scene", scene, from: 0, to: scene.lines.length, exercise: turned(exercise, ctx.rng), lesson: title, ...(scene.sound || ctx.tts ? {} : { read: true }) };
   return sessionSeconds(items) + secondsOf(heard) > SESSION_SECONDS ? items : [...items, heard];
 }
 
