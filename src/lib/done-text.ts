@@ -1,9 +1,46 @@
-import { addDays, dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
+import { inAppBrowser } from "./in-app";
+import { addDays, dailyOf, dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
+import { nearestHour, type ReminderHour } from "./reminder";
 
 /*
- * What the end of a session says wherever it depends on numbers: the title after a review, the days in a row or the days
- * there have been.
+ * The screens at the end of a session: which there are, and what they say wherever it depends on numbers, the title after
+ * a review, the days in a row or the days there have been, the hours to be reminded at.
  */
+
+export type Step = "result" | "streak" | "remind" | "goal" | "quests";
+
+/**
+ * The screens after a session, in their order, by the progress `before` and `after` it; the last one has the ways out.
+ * The days are told once a day. The first day asks when the learner goes on tomorrow (`answered`: they have said) and for
+ * how long, and leaves its quests to the home page.
+ */
+export function doneSteps({ before, after, today, userAgent, answered }: { before: ProgressState; after: ProgressState; today: string; userAgent: string; answered: boolean }): Step[] {
+  const days: Step[] = dailyOf(before, today).sessions === 0 ? ["streak"] : [];
+  const goal: Step[] = after.goalChosen ? [] : ["goal"];
+  if (daysStudied(after) > 1) return ["result", ...days, ...goal, "quests"];
+  // the window of another app opens no calendar
+  const hour: Step[] = days.length > 0 && !answered && inAppBrowser(userAgent) === null ? ["remind"] : [];
+  // the hour has buttons of its own, not the ways out: it is never the last
+  return goal.length > 0 ? ["result", ...days, ...hour, ...goal] : ["result", ...hour, ...days];
+}
+
+/** The hours offered to everybody. */
+const OFTEN: { hour: ReminderHour; label: string }[] = [
+  { hour: "07", label: "Sáng" },
+  { hour: "12", label: "Trưa" },
+  { hour: "20", label: "Tối" },
+];
+
+/** The hours offered to be reminded at tomorrow: the usual ones, and the one nearest to `now` when it is none of them. */
+export function remindChoices(now: Date): { hour: ReminderHour; label: string }[] {
+  const hour = nearestHour(now);
+  if (OFTEN.some((o) => o.hour === hour)) return OFTEN;
+  const same = Math.abs(Number(hour) * 60 - (now.getHours() * 60 + now.getMinutes())) <= 60;
+  return [...OFTEN, { hour, label: same ? "Giống hôm nay" : "Gần giờ này" }];
+}
+
+/** "7:00" */
+export const hourText = (hour: ReminderHour): string => `${Number(hour)}:00`;
 
 /** What the end of a review says first. */
 export function reviewTitle(words: readonly { ok: boolean }[], perfect: boolean): string {

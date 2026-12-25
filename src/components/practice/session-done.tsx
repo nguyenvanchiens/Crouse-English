@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Trophy } from "lucide-react";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
-import { chainText, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
+import { chainText, doneSteps, hourText, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
@@ -15,12 +15,13 @@ import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
 import { cardOf, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
+import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { tomorrowOf } from "@/lib/tomorrow";
 import type { Waiting, WordBook } from "@/lib/word-book";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
-import { Reminder } from "./reminder";
+import { GoalStep, RemindStep } from "./done-ask";
 
 export interface DoneInfo {
   summary: SessionSummary;
@@ -138,7 +139,7 @@ function PartLines({ of: { course, lesson }, part, info, onAgain }: { of: { cour
 /** Words listed on the result screen, at most: a review asks more than fit. */
 const WORDS_SHOWN = 15;
 
-function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAgain: () => void }) {
+function ResultStep({ pack, of, part, info, book, onAgain, children }: DoneProps & { onAgain: () => void; children: ReactNode }) {
   const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
   const points = useCountUp(gained);
   const accuracy = useCountUp(info.summary.accuracy);
@@ -187,6 +188,7 @@ function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAga
         </div>
       )}
       {wrong > 0 && <p className="mt-2 text-sm text-ink-soft">{wrong} câu làm sai sẽ được hỏi lại trong vài ngày tới.</p>}
+      {children}
     </div>
   );
 }
@@ -307,44 +309,6 @@ function QuestStep({ info, children }: { info: DoneInfo; children: ReactNode }) 
   );
 }
 
-const GOALS: [number, string][] = [
-  [5, "Nhẹ nhàng"],
-  [10, "Vừa phải"],
-  [15, "Nghiêm túc"],
-  [20, "Quyết tâm"],
-];
-
-function GoalStep({ value, onChange }: { value: number; onChange: (n: number) => void }) {
-  return (
-    <div className="mx-auto w-full max-w-md">
-      <h1 className="text-center font-display text-3xl font-extrabold leading-tight short:text-2xl">Mỗi ngày bạn muốn học bao lâu?</h1>
-      <p className="mt-2 text-center text-ink-soft">Mục tiêu nhỏ mà đều đặn hiệu quả hơn học dồn. Đổi lúc nào cũng được.</p>
-      <div role="radiogroup" aria-label="Mục tiêu mỗi ngày" className="mt-5 grid gap-2.5 short:mt-3 short:grid-cols-4">
-        {GOALS.map(([g, label]) => (
-          <button
-            key={g}
-            type="button"
-            role="radio"
-            aria-checked={value === g}
-            onClick={() => onChange(g)}
-            className={`flex min-h-14 items-center justify-between rounded-2xl border-[2.5px] px-5 text-lg font-semibold transition-[transform,box-shadow] short:flex-col short:justify-center short:px-2 short:py-1.5 ${
-              value === g ? "translate-y-[2px] border-ink bg-sun shadow-[0_2px_0_0_var(--color-ink)]" : "border-ink bg-card shadow-[0_4px_0_0_var(--color-ink)] hover:bg-sky"
-            }`}
-          >
-            <span className="font-display text-xl font-extrabold">{g} phút</span>
-            <span className="text-ink-soft short:text-sm">{label}</span>
-          </button>
-        ))}
-      </div>
-      <div className="mt-5 short:mt-3">
-        <Reminder />
-      </div>
-    </div>
-  );
-}
-
-type Step = "result" | "streak" | "quests" | "goal";
-
 /**
  * The ways on from a lesson's session: home, which shows what comes first; and straight on to the lesson's next part,
  * or, when it has none, the session once more and what follows the lesson.
@@ -436,55 +400,74 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
 }
 
 /**
- * After a session, one screen at a time: the result (points, accuracy, time, the words), the streak when it
- * grew today, the day's quests, and once ever the daily goal with a reminder. Each with its button in the
- * same place as the session's, under the thumb. What waits tomorrow is told once, with the streak or else at the end.
+ * After a session, one screen at a time (see doneSteps). Each has its button in the same place as the session's, under
+ * the thumb, and the last one the ways out. What waits tomorrow is told once: with the days, or else at the end.
  */
 export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "study" | "of"> & { courses: Course[]; onAgain: () => void }) {
   const { pack, part, info } = shown;
   const course = pack && courses.find((c) => c.slug === pack.course);
   const lesson = course && lessonsOf(course).find((l) => l.slug === pack.lesson);
   const props: DoneProps = { ...shown, of: lesson ? { course, lesson } : null, study: studyStep(courses, info.after) };
-  const today = todayKey();
-  const streakGrew = info.after.streak.lastDay === today && info.before.streak.lastDay !== today;
-  // the quests come last: they show the goal just picked, and their screen has the way out
-  const [steps] = useState<Step[]>(() => ["result", ...(streakGrew ? (["streak"] as const) : []), ...(!info.before.goalChosen ? (["goal"] as const) : []), "quests"]);
+  const [now] = useState(() => new Date());
+  const [steps] = useState(() => doneSteps({ before: info.before, after: info.after, today: todayKey(now), userAgent: navigator.userAgent, answered: reminderAnswered() }));
   const [at, setAt] = useState(0);
+  const [hour, setHour] = useState(() => nearestHour(now));
   const [goal, setGoal] = useState(() => suggestedGoal(info.after));
   const step = steps[at];
-  const last = at === steps.length - 1;
   const headingRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, [at]);
 
-  const next = () => {
-    if (step === "goal") progress.setDailyGoal(goal);
-    setAt((a) => Math.min(a + 1, steps.length - 1));
+  const next = () => setAt(at + 1);
+  /** Whatever is tapped below the goal sets it: the next screen's button, or a way out. */
+  const keepGoal = (e: MouseEvent) => {
+    if (step === "goal" && (e.target as Element).closest("a, button")) progress.setDailyGoal(goal);
   };
 
-  const tomorrow = <TomorrowCard {...props} />;
+  const told = steps.find((s) => s === "streak") ?? steps.find((s) => s === "quests") ?? "result";
+  const tomorrow = step === told && <TomorrowCard {...props} />;
+  const android = /Android/i.test(navigator.userAgent);
 
   return (
     <div className="learning flex h-dvh flex-col bg-sky">
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
-          {step === "result" && <ResultStep {...props} onAgain={onAgain} />}
+          {step === "result" && <ResultStep {...props} onAgain={onAgain}>{tomorrow}</ResultStep>}
           {step === "streak" && <StreakStep info={info}>{tomorrow}</StreakStep>}
-          {step === "quests" && <QuestStep info={info}>{!steps.includes("streak") && tomorrow}</QuestStep>}
+          {step === "remind" && <RemindStep now={now} value={hour} onChange={setHour} />}
           {step === "goal" && <GoalStep value={goal} onChange={setGoal} />}
+          {step === "quests" && <QuestStep info={info}>{tomorrow}</QuestStep>}
         </div>
       </main>
       <footer className="shrink-0 border-t-2 border-ink/15 bg-card pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 short:pb-2 short:pt-2">
-        <div className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
-          {last ? (
+        <div onClickCapture={keepGoal} className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
+          {at === steps.length - 1 ? (
             pack ? (
               <AfterLesson pack={pack} part={part} study={props.study} onAgain={onAgain} />
             ) : (
               <AfterReview {...props} onAgain={onAgain} />
             )
+          ) : step === "remind" ? (
+            <>
+              <button type="button" onClick={next} className={LINK}>
+                Để sau
+              </button>
+              <a
+                href={remindHref(hour, { android, origin: window.location.origin, now })}
+                {...(android && { target: "_blank", rel: "noopener noreferrer" })}
+                onClick={() => {
+                  answerReminder();
+                  // the link's own work comes first: this screen, and the link with it, is gone after
+                  setTimeout(next);
+                }}
+                className={MAIN}
+              >
+                Nhắc tôi lúc {hourText(hour)}
+              </a>
+            </>
           ) : (
-            <button type="button" onClick={next} className="btn btn-primary min-h-14 w-full text-lg sm:ml-auto sm:w-auto sm:min-w-56 short:ml-auto short:min-h-12 short:w-auto">
+            <button type="button" onClick={next} className={`${MAIN} sm:ml-auto short:ml-auto`}>
               {step === "goal" ? "Đặt mục tiêu" : "Tiếp tục"}
             </button>
           )}

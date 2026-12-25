@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { rewardById } from "@/content/rewards";
-import { chainText, reviewTitle, weekMarks } from "./done-text";
-import { addDays, applyBuyReward, applyFinishSession, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
+import { chainText, doneSteps, hourText, remindChoices, reviewTitle, weekMarks } from "./done-text";
+import { addDays, applyBuyReward, applyDailyGoal, applyFinishSession, applyStudyTime, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
 
 const TODAY = "2026-12-24";
 const FREEZE = rewardById("freeze")!;
@@ -21,6 +21,69 @@ const every = (from: number, to: number) => Array.from({ length: from - to + 1 }
 /** Three days a week for a month, today among them: the fourteenth day of study. */
 const threeAWeek = every(30, 0).filter((ago) => [0, 2, 4].includes(ago % 7));
 const marks = (s: ProgressState) => weekMarks(s, TODAY).map((d) => d.mark);
+
+describe("the screens after a session", () => {
+  const CHROME = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+  const ZALO = "Mozilla/5.0 (Linux; Android 13; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/128.0.0.0 Mobile Safari/537.36 Zalo android/24100000 ZaloTheme/light ZaloLanguage/vi";
+  /** After one more session today, by who had `before`. */
+  const steps = (before: ProgressState, more: { userAgent?: string; answered?: boolean } = {}) =>
+    doneSteps({ before, after: applyFinishSession(before, session, at(0)), today: TODAY, userAgent: CHROME, answered: false, ...more });
+  const withGoal = (s: ProgressState) => applyDailyGoal(s, 5);
+
+  it("on the first day ask when to go on, and last for how long, and leave the quests to the home page", () => {
+    expect(steps(emptyState())).toEqual(["result", "streak", "remind", "goal"]);
+    // the same day again: nothing is told or asked twice
+    const again = studied([0]);
+    expect(steps(again)).toEqual(["result", "goal"]);
+    expect(steps(withGoal(again))).toEqual(["result"]);
+  });
+
+  it("do not ask for the hour in the window of another app, where no calendar opens, nor who has answered", () => {
+    expect(steps(emptyState(), { userAgent: ZALO })).toEqual(["result", "streak", "goal"]);
+    expect(steps(emptyState(), { answered: true })).toEqual(["result", "streak", "goal"]);
+  });
+
+  it("end the first day on one with the ways out, when the goal was chosen elsewhere before", () => {
+    expect(steps(withGoal(emptyState()))).toEqual(["result", "remind", "streak"]);
+    expect(steps(withGoal(emptyState()), { userAgent: ZALO })).toEqual(["result", "streak"]);
+  });
+
+  it("on later days are the days once, and the quests", () => {
+    const second = withGoal(studied([1]));
+    expect(steps(second)).toEqual(["result", "streak", "quests"]);
+    expect(steps(withGoal(studied([1, 0])))).toEqual(["result", "quests"]);
+    // the goal was closed unanswered on the first day
+    expect(steps(studied([1]))).toEqual(["result", "streak", "goal", "quests"]);
+    // back after a while: no first day a second time
+    expect(steps(withGoal(studied([10])))).toEqual(["result", "streak", "quests"]);
+  });
+
+  it("tell the days though the study timer counted the day before the session was over", () => {
+    const before = applyStudyTime(withGoal(studied([1])), 300, at(0));
+    expect(before.streak.lastDay).toBe(TODAY);
+    expect(steps(before)).toEqual(["result", "streak", "quests"]);
+    const first = applyStudyTime(applyStudyTime(emptyState(), 300, at(0)), 300, at(0));
+    expect(first.streak.lastDay).toBe(TODAY);
+    expect(steps(first)).toEqual(["result", "streak", "remind", "goal"]);
+  });
+});
+
+describe("the hours to be reminded at", () => {
+  const says = (time: string) => remindChoices(new Date(`${TODAY}T${time}:00`)).map(({ hour, label }) => `${label} ${hourText(hour)}`);
+  const THREE = ["Sáng 7:00", "Trưa 12:00", "Tối 20:00"];
+
+  it("are three, and this one when it is none of them", () => {
+    expect(says("21:10")).toEqual([...THREE, "Giống hôm nay 21:00"]);
+    expect(says("17:40")).toEqual([...THREE, "Giống hôm nay 18:00"]);
+    for (const time of ["20:05", "07:20", "12:45"]) expect(says(time)).toEqual(THREE);
+  });
+
+  it("do not call an hour the same as today's when it is only the nearest there is", () => {
+    expect(says("16:00")).toEqual([...THREE, "Gần giờ này 18:00"]);
+    expect(says("09:40")).toEqual([...THREE, "Gần giờ này 8:00"]);
+    expect(says("00:30")).toEqual([...THREE, "Gần giờ này 22:00"]);
+  });
+});
 
 describe("the seven circles", () => {
   it("are the last seven days, today the last, lit where there was study", () => {

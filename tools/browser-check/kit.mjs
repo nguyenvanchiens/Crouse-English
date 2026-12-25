@@ -160,7 +160,7 @@ export function kit(page, { base, learners }) {
       await page.waitForTimeout(1300);
       screens.push(await words("body"));
       expect((await misfits()).length === 0, `the end of a session: ${await misfits()}`);
-      const next = page.getByRole("button", { name: /^(Tiếp tục|Đặt mục tiêu)$/ });
+      const next = page.getByRole("button", { name: /^(Tiếp tục|Đặt mục tiêu|Để sau)$/ });
       if (!(await next.count())) return screens;
       await next.first().click();
     }

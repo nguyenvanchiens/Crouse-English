@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { BellRing, CalendarPlus } from "lucide-react";
-import { calendarFile, googleCalendarUrl, REMINDER_HOURS, type ReminderHour } from "@/lib/reminder";
+import { calendarFile, googleCalendarUrl, nearestHour, REMINDER_HOURS, type ReminderHour } from "@/lib/reminder";
 
 /**
  * A daily reminder in the learner's own calendar: the web cannot send a notification on its own, but the
  * phone's calendar can, at the hour the learner picks. Asked for, never pushed.
  */
 export function Reminder({ compact = false }: { compact?: boolean }) {
-  const [hour, setHour] = useState<ReminderHour>("20");
+  const [hour, setHour] = useState<ReminderHour>(() => nearestHour(new Date()));
   return (
     <div className={compact ? "" : "clay-soft p-5"}>
       <p className="flex items-center gap-2 font-display text-lg font-extrabold">
