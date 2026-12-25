@@ -127,11 +127,11 @@ Still, there is one thing I can't get used to: I rarely see a river here. Whenev
       ["nostalgic", "hoài niệm, nhớ về ngày xưa"],
     ],
     questions: [
-      mc("b1-n20-r1", "What is the text mainly about?", ["How a village family stayed safe during a flood", "A village childhood and a new life in the city", "Why city life is much better than village life", "How the writer's grandfather became a fisherman"], 1, "Bài có hai nửa: những mùa hè tuổi thơ ở nhà ông bà gần Hội An và quá trình người viết dần quen với cuộc sống ở TP Hồ Chí Minh."),
+      mc("b1-n20-r1", "What is the text mainly about?", ["How a village family stayed safe during a flood", "Summers in a village and a new life in the city", "Why city life is much better than village life", "How the writer's grandfather became a fisherman"], 1, "Bài có hai nửa: những mùa hè tuổi thơ ở nhà ông bà gần Hội An và quá trình người viết dần quen với cuộc sống ở TP Hồ Chí Minh."),
       fill("b1-n20-r2", "Before he got old, the writer's grandfather used to be a ___.", ["fisherman"], "Đoạn hai: My grandfather used to be a fisherman."),
       mc("b1-n20-r3", "Which of these happened only once?", ["The grandfather got up before the sun.", "The children gathered in the grandmother's yard.", "The writer called home almost every evening.", "The family spent two nights in the village school."], 3, "Trận lụt là sự việc một lần, nên người viết kể bằng quá khứ đơn (spent). Các việc còn lại là thói quen lặp lại."),
       mc("b1-n20-r4", "What is the writer used to now?", ["Riding through heavy traffic", "Seeing the river every day", "Living in a very quiet flat", "Calling home every evening"], 0, "These days I'm used to riding to work through heavy traffic. Căn hộ thì ồn, và người viết hiếm khi thấy sông."),
-      mc("b1-n20-r5", "What can we guess about the grandfather from the flood story?", ["He was afraid of deep water.", "He stayed calm in hard times.", "He wanted to live in the city.", "He was angry with his family."], 1, "Ông không phàn nàn lần nào và lặng lẽ dọn nhà khi nước rút, nên ta đoán ông là người điềm tĩnh, mạnh mẽ."),
+      mc("b1-n20-r5", "What can we guess about the grandfather from the flood story?", ["He was afraid of deep water.", "He stayed calm in hard times.", "He wanted to live in the city.", "He was angry with his family."], 1, "Ông không phàn nàn lần nào và lặng lẽ dọn nhà khi nước rút, nên ta đoán ông là người giữ được bình tĩnh trong lúc khó khăn."),
     ],
   }),
   task: task({

@@ -21,6 +21,8 @@ interface ExerciseBase {
   /** the full, right English sentence and what it means, shown once the item is checked; added to the lesson
    *  being served from content/meanings (never authored in the lesson files) */
   meaning?: SentenceMeaning;
+  /** has words its lesson has not taught yet: not asked in the lesson's very first session */
+  notFirst?: true;
 }
 export interface MultipleChoiceExercise extends ExerciseBase {
   kind: "multiple-choice";
@@ -230,6 +232,8 @@ export interface LessonParts {
   own: {
     title: string;
     ask: AskCard[];
+    /** the frames, by their number, that the lesson's very first session already ends with */
+    first?: number[];
     write: { frames: Frame[] } | { prompt: string; points: string[]; model: string; minWords: number; /** words for the message */ help: HelpWord[] };
     /** what to look at again in one's own text */
     check: [string, string];

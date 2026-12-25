@@ -64,7 +64,7 @@ export default lesson({
     fill("a1-n16-4", "There ___ a lot of people at the concert. (be)", ["were"], "A lot of people là số nhiều nên dùng there were."),
     reorder("a1-n16-5", "How was your trip to Da Nang?", "Hỏi cảm nhận về việc đã qua: How + was + danh từ số ít? Trip là số ít nên dùng was."),
     reorder("a1-n16-6", "How many people were there at the party?", "How many + danh từ số nhiều + were there + nơi chốn?"),
-    listen("a1-n16-7", "Were you tired after the trip?", ["Trước chuyến đi bạn có mệt không?", "Sau chuyến đi bạn có vui không?", "Sau chuyến đi bạn có mệt không?"], 2, "Were you…? là câu hỏi về quá khứ; tired là mệt."),
+    listen("a1-n16-7", "Were you tired after the trip?", ["Trước chuyến đi bạn có mệt không?", "Sau chuyến đi bạn có vui không?", "Sau chuyến đi bạn có mệt không?"], 2, "Were you…? là câu hỏi về quá khứ; tired là mệt, after the trip là sau chuyến đi."),
     listen("a1-n16-8", "There wasn't a hotel near the beach.", ["Gần bãi biển có một khách sạn.", "Gần bãi biển không có khách sạn.", "Khách sạn ở ngay trên bãi biển."], 1, "There wasn't là đã không có."),
     correct("a1-n16-9", "Last weekend we was at the zoo.", ["Last weekend we were at the zoo."], "We đi với were. Was chỉ đi với I, he, she, it."),
     correct("a1-n16-10", "There was a lot of tourists in Hoi An.", ["There were a lot of tourists in Hoi An."], "A lot of tourists là số nhiều nên dùng there were, không dùng there was."),

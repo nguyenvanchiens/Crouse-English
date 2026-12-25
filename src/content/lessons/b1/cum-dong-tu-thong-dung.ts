@@ -107,7 +107,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("b1-n16-d1", "Why does the client want to change the date of the training?", "Yes, I saw it. Their manager is ill, so they've asked to move it to next Wednesday.", ["Their manager is ill.", "The room is not ready.", "The trainer is busy."], 0, "Their manager is ill: quản lý bên khách hàng bị ốm."),
-    mc("b1-n16-d2", "What will Duy probably do about the lunch?", ["Cancel it and order nothing", "Move it to next Wednesday", "Ask Mai to pay for all of it", "Order it for Friday anyway"], 1, "Câu suy luận: Duy nói I'll deal with the restaurant và tin rằng họ đổi ngày được, nên anh sẽ liên hệ nhà hàng để dời đặt cơm sang thứ Tư."),
+    mc("b1-n16-d2", "What will Duy probably do about the lunch?", ["Cancel it and order nothing", "Move it to next Wednesday", "Ask Mai to pay for all of it", "Order it for Friday anyway"], 1, "Câu suy luận: Duy nói I'll deal with the restaurant và tin rằng họ đổi ngày được, nên anh sẽ liên hệ nhà hàng để dời bữa trưa đã đặt sang thứ Tư tuần sau."),
     mc("b1-n16-d3", "Why did Lam most likely turn down the job?", ["The salary was lower than the one he has now.", "He wanted to look after the new project.", "He is happy here, and his children are small.", "Ms Do asked him not to leave the company."], 2, "Câu suy luận: Mai không nói thẳng lý do, nhưng nhắc rằng anh rất hợp với mọi người ở đây và con còn nhỏ."),
   ],
   reading: reading({
@@ -140,7 +140,7 @@ Thu`,
       mc("b1-n16-r2", "Why does the flatmate keep putting off the conversation?", ["She says she is too tired.", "She is always at work.", "She doesn't speak to Kim Anh any more.", "She wants to move out."], 0, "She always says she is too tired and puts the conversation off."),
       fill("b1-n16-r3", "Thu suggests making a weekly cleaning ___ and sticking it on the fridge.", ["plan"], "Many flatmates make a weekly cleaning plan… stick it on the fridge."),
       mc("b1-n16-r4", "According to Thu, why should Kim Anh explain her feelings instead of listing complaints?", ["Her flatmate is too tired to listen to a list.", "The landlord prefers it.", "People listen more when they don't feel attacked.", "It is quicker."], 2, "People listen more when they don't feel attacked."),
-      mc("b1-n16-r5", "Why does Thu suggest looking at other flats “quietly”?", ["Flats in Hanoi are very cheap at the moment.", "The landlord does not want people to leave.", "Her flatmate has already found a new flat.", "She may not have to move out in the end."], 3, "Câu suy luận: Thu nói You may never need them, nên tìm nhà một cách lặng lẽ để không làm căng thẳng thêm với bạn cùng nhà."),
+      mc("b1-n16-r5", "Why does Thu suggest looking at other flats “quietly”?", ["Flats in Hanoi are very cheap at the moment.", "The landlord does not want people to leave.", "The flatmate has already found a new flat.", "Kim Anh may not have to move out in the end."], 3, "Câu suy luận: Thu nói You may never need them, nên tìm nhà một cách lặng lẽ để không làm căng thẳng thêm với bạn cùng nhà."),
     ],
   }),
   task: task({

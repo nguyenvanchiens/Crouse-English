@@ -368,12 +368,20 @@ function recordActivity(state: ProgressState, now: Date): ProgressState {
   } else {
     next = { ...state, streak: nextStreak(state.streak, today) };
   }
-  let points = award(next.points, `day:${today}`, POINTS.firstOfDay, "Ngày học mới", now);
+  let points = award(next.points, `${DAY_KEY}${today}`, POINTS.firstOfDay, "Ngày học mới", now);
   for (const [days, amount] of Object.entries(POINTS.streak)) {
     if (next.streak.current >= Number(days)) points = award(points, `streak:${days}`, amount, `Chuỗi ${days} ngày học liên tiếp`, now);
   }
   return { ...next, points, bestStreak: Math.max(next.bestStreak, next.streak.current) };
 }
+
+const DAY_KEY = "day:";
+/** The days with study on them, oldest first: each left a key when it was counted (see recordActivity), and none is ever thinned out. */
+export const studyDays = (state: ProgressState): string[] =>
+  state.points.awarded.flatMap((k) => (k.startsWith(DAY_KEY) ? [k.slice(DAY_KEY.length)] : [])).sort();
+
+/** How many days somebody has studied: no fewer than their longest chain, which may be older than those keys. */
+export const daysStudied = (state: ProgressState): number => Math.max(studyDays(state).length, state.bestStreak);
 
 /** Seconds of study on a day. */
 export const studySeconds = (state: ProgressState, day: string): number => state.study[day] ?? 0;

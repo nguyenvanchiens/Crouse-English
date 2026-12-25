@@ -129,7 +129,7 @@ Linh: OK. See you at twelve!`,
       ["have lunch", "ăn trưa"],
     ],
     questions: [
-      mc("a1-n15-r1", "Đây là loại văn bản gì?", ["Cả nhà nhắn tin cho nhau", "Lịch làm việc nhà của cả nhà", "Lời mời cả nhà đi ăn tiệc"], 0, "Bố, mẹ, Linh và Nam nhắn cho nhau xem mỗi người đang ở đâu, đang làm gì."),
+      mc("a1-n15-r1", "Đây là loại văn bản gì?", ["Tin nhắn cả nhà gửi cho nhau", "Lịch làm việc nhà của cả nhà", "Lời mời cả nhà đi ăn tiệc"], 0, "Bố, mẹ, Linh và Nam nhắn cho nhau xem mỗi người đang ở đâu, đang làm gì."),
       mc("a1-n15-r2", "Linh đang làm gì?", ["Đang đi chợ với bà", "Đang học ở thư viện", "Đang dọn phòng ở nhà"], 1, "I'm at the library. I'm studying for my English test."),
       mc("a1-n15-r3", "Mẹ đang ở đâu, với ai?", ["Ở nhà với Nam", "Ở thư viện với Linh", "Ở chợ với bà"], 2, "I'm at the market with Grandma."),
       fill("a1-n15-r4", "Nam không ngủ, Nam đang dọn phòng: I'm ___ my room. (clean)", ["cleaning"], "Hiện tại tiếp diễn: am + V-ing, clean thêm -ing thành cleaning."),

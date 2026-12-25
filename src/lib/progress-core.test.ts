@@ -12,6 +12,7 @@ import {
   applyWoodEarn,
   certificateStatus,
   courseProgress,
+  daysStudied,
   displayStreak,
   emptyState,
   farmCapOf,
@@ -21,6 +22,7 @@ import {
   nextStreak,
   parseState,
   raceCapOf,
+  studyDays,
   todayKey,
   woodCapOf,
 } from "./progress-core";
@@ -115,6 +117,28 @@ describe("displayStreak", () => {
     expect(displayStreak({ current: 0, lastDay: null }, "2026-09-24")).toBe(0);
     expect(displayStreak({ current: 4, lastDay: "2026-09-27" }, "2026-09-24")).toBe(0);
     expect(displayStreak({ current: 4, lastDay: "2026-09-25" }, "2026-09-24")).toBe(4);
+  });
+});
+
+describe("the days studied", () => {
+  /** `days` finished one lesson each, in this order. */
+  const after = (...days: string[]) =>
+    days.reduce((s, d, i) => applyCompleteLesson(s, "c", ["a", "b", "c"][i % 3], null, new Date(`${d}T10:00:00`)), emptyState());
+
+  it("are all of them, whatever lies between, each once and in order", () => {
+    const s = after("2026-09-01", "2026-09-03", "2026-09-03", "2026-09-20");
+    expect(studyDays(s)).toEqual(["2026-09-01", "2026-09-03", "2026-09-20"]);
+    expect(daysStudied(s)).toBe(3);
+  });
+  it("are none before anything was done, also after a visit that left other points", () => {
+    expect(studyDays(emptyState())).toEqual([]);
+    expect(daysStudied(emptyState())).toBe(0);
+    const s = emptyState();
+    expect(studyDays({ ...s, points: { ...s.points, awarded: ["l100:c/a", "quest:2026-09-01:x", "streak:7"] } })).toEqual([]);
+  });
+  it("are never fewer than the longest chain: progress may be older than its record of days", () => {
+    const s = after("2026-09-20");
+    expect(daysStudied({ ...s, bestStreak: 12 })).toBe(12);
   });
 });
 

@@ -123,8 +123,10 @@ for (const x of list) {
   if (x.also) {
     const key = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, "").split(" ").sort().join(" ");
     const sentence = textsOf(q.get("prompt"))[0] ?? "";
+    const now = `[${x.also.map(quoted).join(", ")}]`;
     if (x.also.some((s) => key(s) !== key(sentence))) wrong("a second order does not use the same words");
-    else add("also", `[${x.also.map(quoted).join(", ")}]`);
+    else if (q.get("also")) put(q.get("also"), now);
+    else add("also", now);
   }
   if (x.meaning) {
     const table = files.filter((g) => g.meanings.has(x.id));

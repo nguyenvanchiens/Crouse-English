@@ -685,7 +685,7 @@ const sucKhoe = lesson({
     correct("a2-5-9", "You must to wear a helmet on a motorbike.", ["You must wear a helmet on a motorbike.", "You have to wear a helmet on a motorbike."], "Sau must không có to: must wear. Nếu muốn giữ to thì phải đổi sang have to wear."),
     correct("a2-5-10", "My son is a fever.", ["My son has a fever.", "My son has got a fever.", "My son's got a fever."], "Nói bệnh dùng have + a + tên bệnh, không dùng to be. My son đi với has: My son has a fever."),
     fill("a2-5-11", "___ I have to bring my passport to the clinic? (trợ động từ)", ["Do", "do"], "Câu hỏi với have to cần trợ động từ do / does như động từ thường: Do I have to...? I đi với do."),
-    fill("a2-5-12", "Tomorrow is a holiday, so we ___ go to work. (không bắt buộc)", ["don't have to", "do not have to", "don't need to", "do not need to", "needn't", "need not"], "Ngày nghỉ thì không cần đi làm: don't have to (hoặc don't need to). Mustn't là bị cấm, sai nghĩa ở đây."),
+    fill("a2-5-12", "Tomorrow is a holiday, so we ___ go to work. (không bắt buộc)", ["don't have to", "do not have to", "don't need to", "do not need to", "needn't", "need not", "won't have to", "will not have to", "won't need to", "will not need to"], "Ngày nghỉ thì không cần đi làm: don't have to (hoặc don't need to). Mustn't là bị cấm, sai nghĩa ở đây."),
     reorder("a2-5-13", "What should I do about my cough?", "Câu hỏi xin lời khuyên: What + should + chủ ngữ + động từ nguyên mẫu? Không cần do trước should."),
     correct("a2-5-14", "My father have to take his medicine twice a day.", ["My father has to take his medicine twice a day.", "My father must take his medicine twice a day."], "My father là ngôi thứ ba số ít nên dùng has to, không dùng have to."),
   ],
@@ -732,7 +732,7 @@ The HR team`,
       mc("a2-5-r2", "Nếu bị sốt, nhân viên phải làm gì?", ["Đến văn phòng và đeo khẩu trang", "Ở nhà nghỉ và gọi cho quản lý trước chín giờ", "Mang giấy của bác sĩ đến công ty ngay hôm đó"], 1, "You mustn't come to the office. Stay at home and rest... you have to call your manager before nine o'clock."),
       mc("a2-5-r3", "Nghỉ ốm một hoặc hai ngày thì có cần giấy của bác sĩ không?", ["Có, luôn luôn cần", "Chỉ cần nếu bị sốt", "Không cần"], 2, "You don't have to bring a doctor's note for one or two days: không bắt buộc."),
       fill("a2-5-r4", "Nếu chỉ bị ho hoặc đau họng, bạn nên đeo khẩu trang: you ___ wear a mask.", ["should"], "Lời khuyên dùng should: you should wear a mask."),
-      mc("a2-5-r5", "Muốn gặp bác sĩ Lan thì làm thế nào?", ["Đến phòng 204 đúng buổi, khỏi hẹn", "Gọi điện đặt lịch trước một ngày", "Gửi email cho phòng nhân sự trước"], 0, "Dr Lan is in Room 204 every Tuesday and Thursday morning. You don't have to make an appointment."),
+      mc("a2-5-r5", "Muốn gặp bác sĩ Lan thì làm thế nào?", ["Cứ đến phòng 204, không cần hẹn", "Gọi điện đặt lịch trước một ngày", "Gửi email cho phòng nhân sự trước"], 0, "Dr Lan is in Room 204 every Tuesday and Thursday morning. You don't have to make an appointment."),
     ],
   }),
   dialogue: dialogue(
@@ -856,7 +856,7 @@ const banDaTung = lesson({
   dialogueQuestions: [
     mc("a2-6-d1", "Trước chuyến này, Emma đã từng đến những nước nào?", ["Nhật Bản và Hàn Quốc", "Thái Lan và Campuchia", "Singapore và Thái Lan", "Chưa từng đến nước châu Á nào"], 1, "I've been to Thailand and Cambodia: Thái Lan và Campuchia."),
     listenQ("a2-6-d2", "Hướng dẫn viên đi Singapore khi nào?", "Yes, I have. I went to Singapore two years ago.", ["Hai năm trước", "Năm ngoái", "Hai tháng trước"], 0, "Two years ago: hai năm trước. Câu có thời gian cụ thể nên dùng quá khứ đơn went."),
-    mc("a2-6-d3", "Ai thích sầu riêng hơn, vì sao?", ["Emma, vì cô ấy đã ăn ở Bangkok", "Hướng dẫn viên, vì Emma chê mùi", "Cả hai thích như nhau, vì nó thơm", "Emma, vì ở Anh có nhiều sầu riêng"], 1, "Emma nói I didn't like the smell, còn hướng dẫn viên nói I've eaten it many times, and I love it. Phải so sánh lời của hai người."),
+    mc("a2-6-d3", "Ai thích sầu riêng hơn, vì sao?", ["Emma, vì cô ấy đã ăn ở Bangkok", "Hướng dẫn viên, vì Emma chê mùi", "Cả hai thích như nhau, vì nó thơm", "Emma, vì cô ấy đã ăn nhiều lần"], 1, "Emma nói I didn't like the smell, còn hướng dẫn viên nói I've eaten it many times, and I love it. Phải so sánh lời của hai người."),
   ],
   reading: reading({
     title: "Hồ sơ trên ứng dụng tìm bạn luyện tiếng Anh",

@@ -853,7 +853,7 @@ const nhaNoiChon = lesson({
     fill("a1-6-5", "There ___ a big window in the kitchen.", ["is", "'s"], "A big window là số ít nên dùng there is."),
     reorder("a1-6-6", "How many chairs are there?", "Hỏi số lượng: How many + danh từ số nhiều + are there? Chairs là số nhiều nên dùng are."),
     listen("a1-6-7", "The keys are on the table.", ["Chìa khóa ở dưới bàn.", "Chìa khóa ở trên bàn.", "Chìa khóa ở trong túi."], 1, "On là ở trên bề mặt."),
-    listen("a1-6-8", "Is there a bank near here?", ["Ngân hàng có xa đây không?", "Gần đây có hiệu thuốc không?", "Gần đây có ngân hàng không?"], 2, "Is there...? dùng để hỏi ở đâu đó có cái gì không."),
+    listen("a1-6-8", "Is there a bank near here?", ["Ngân hàng có xa đây không?", "Gần đây có hiệu thuốc không?", "Gần đây có ngân hàng không?"], 2, "Is there...? dùng để hỏi ở đâu đó có cái gì không; bank là ngân hàng."),
     correct("a1-6-9", "I have a cat. A cat is under the sofa.", ["I have a cat. The cat is under the sofa.", "I have a cat. It is under the sofa.", "I have a cat. It's under the sofa."], "Con mèo đã được nhắc đến ở câu trước, người nghe biết là con nào, nên câu sau dùng the cat (hoặc thay bằng it)."),
     correct("a1-6-10", "In my kitchen have a big table.", ["There is a big table in my kitchen.", "There's a big table in my kitchen.", "In my kitchen there is a big table.", "In my kitchen there's a big table.", "My kitchen has a big table.", "I have a big table in my kitchen.", "My kitchen has got a big table."], "Nói ở đâu có cái gì thì dùng there is, không dịch “có” thành have."),
     fill("a1-6-11", "There ___ any pictures in the bedroom. (phủ định)", ["aren't", "are not"], "Any pictures là số nhiều nên phủ định dùng there aren't."),

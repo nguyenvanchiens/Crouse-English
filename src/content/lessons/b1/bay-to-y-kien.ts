@@ -103,7 +103,7 @@ Nguyen Thanh Ha, Ba Dinh, Hanoi`,
       ["public transport", "phương tiện công cộng"],
     ],
     questions: [
-      mc("b1-5-r1", "What is the writer's main opinion?", ["Cars should never be allowed in Hanoi again.", "The streets by the lake are better without cars.", "The shop owners need many more parking spaces.", "Public transport in Hanoi costs too much money."], 1, "Ngay đoạn đầu: In my opinion, it is an excellent idea."),
+      mc("b1-5-r1", "What is the writer's main opinion?", ["Cars should never be allowed in Hanoi again.", "The streets by the lake are better without cars.", "The shop owners need many more parking spaces.", "Public transport in Hanoi costs too much money."], 1, "Ngay đoạn đầu, người viết khen việc không cho ô tô, xe máy vào các phố quanh hồ Hoàn Kiếm vào tối cuối tuần: In my opinion, it is an excellent idea."),
       mc("b1-5-r2", "Why are some shop owners against the plan?", ["They think fewer customers will come.", "They don't want to open on Sundays.", "They think the lake area is too noisy."], 0, "Some shop owners say that their customers will not come if they cannot park nearby."),
       fill("b1-5-r3", "The writer thinks the answer to traffic jams is better public ___.", ["transport"], "As far as I'm concerned, the answer is better public transport."),
       mc("b1-5-r4", "How does the writer feel about the shop owners' worry?", ["It is understandable but not very serious.", "It is the most important problem.", "It is completely silly.", "It is a good reason to cancel the plan."], 0, "I see their point, but I don't think this is a serious problem: người viết công nhận ý của họ nhưng cho rằng vấn đề không lớn."),

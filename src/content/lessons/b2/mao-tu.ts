@@ -66,7 +66,7 @@ export default lesson({
     correct("b2-n14-9", "My sister is accountant at a bank in Hanoi.", ["My sister is an accountant at a bank in Hanoi."], "Nghề nghiệp số ít phải có mạo từ. Accountant bắt đầu bằng nguyên âm /ə/ nên dùng an."),
     correct("b2-n14-10", "I need an advice about my career.", ["I need some advice about my career.", "I need advice about my career.", "I need a piece of advice about my career."], "Advice là danh từ không đếm được: không dùng a/an. Nói some advice, advice, hoặc a piece of advice."),
     fill("b2-n14-11", "This soup is cold, and we've waited forty minutes. I'd like to speak to ___ manager, please.", ["the"], "Ai cũng hiểu đó là người quản lý của chính nhà hàng này, chỉ có một người, nên dùng the."),
-    fill("b2-n14-12", "Could you give me ___ information about the course fees? (một ít)", ["some", "a little", "a bit of"], "Information không đếm được, không dùng an. Muốn nói “một ít” thì dùng some."),
+    fill("b2-n14-12", "Could you give me ___ information about the course fees? (một ít)", ["some", "a little", "a bit of", "a little bit of"], "Information không đếm được, không dùng an. Muốn nói “một ít” thì dùng some."),
     correct("b2-n14-13", "The life in Ho Chi Minh City is very busy.", ["Life in Ho Chi Minh City is very busy."], "Nói về cuộc sống nói chung (danh từ trừu tượng) thì không dùng the, dù có cụm in Ho Chi Minh City phía sau. Tiếng Việt “cuộc sống ở Sài Gòn” khiến học trò nghĩ cần the."),
     reorder("b2-n14-14", "My father is an engineer at a big factory.", "Nghề nghiệp số ít cần an (an engineer); nơi làm việc nhắc lần đầu dùng a (a big factory)."),
   ],
@@ -97,7 +97,7 @@ export default lesson({
     A("That's what friends are for.", "Bạn bè là để giúp nhau mà."),
   ),
   dialogueQuestions: [
-    mc("b2-n14-d1", "Why does Sarah look tired?", ["She has been working late on a new project.", "She goes to see her mother every evening.", "She has just come out of hospital herself.", "She has been travelling a lot for work."], 1, "I go to the hospital every evening after work, so I usually go to bed after midnight. Người phẫu thuật là mẹ cô, không phải cô."),
+    mc("b2-n14-d1", "Why does Sarah look tired?", ["She has been working late on a new project.", "She goes to see her mother every evening.", "She has just come out of hospital herself.", "She has been travelling a lot for work."], 1, "I go to the hospital every evening after work, so I usually go to bed after midnight. Người nằm viện là mẹ cô, không phải cô."),
     listenQ("b2-n14-d2", "What does Phong offer to do?", "Would she like some fruit? I know a shop that sells the best mangoes in town. Then I'll buy a box tomorrow. The shop is on the way to the hospital.", ["Drive Sarah to the hospital", "Take Sarah's place at work", "Speak to her mother's doctor", "Buy fruit for Sarah's mother"], 3, "Phong biết một cửa hàng bán xoài ngon nhất thành phố và hứa mai sẽ mua một hộp mang cho mẹ Sarah."),
     mc("b2-n14-d3", "How does Sarah feel about Phong's offer?", ["Embarrassed, because her mother doesn't like fruit", "Annoyed, because she would rather be left alone", "Grateful, because he is the first one to help", "Surprised, because Phong has never met her mother"], 2, "It's the first time anyone here has offered to help me: cô cảm động và biết ơn."),
   ],
@@ -127,7 +127,7 @@ So what should learners do? First, do not panic. Mistakes with articles rarely s
       mc("b2-n14-r2", "Why do the students know which window the teacher means in \"Open the window\"?", ["The teacher points at it.", "There is only one window in the room.", "The teacher has mentioned it before.", "It is the biggest window."], 1, "Because there is only one in the room: chỉ có một cái nên người nghe biết là cái nào, và dùng the."),
       fill("b2-n14-r3", "When a friend says \"I've found ___ flat\", you have no idea which flat it is.", ["a"], "Người nghe chưa biết căn hộ nào, nhắc lần đầu, nên dùng a."),
       mc("b2-n14-r4", "What does the study of university students suggest?", ["Articles can be learned in a few weeks.", "Students at university no longer make mistakes.", "Reading does not help with articles.", "Learning articles well takes many years."], 3, "Sau sáu năm học, độ chính xác vẫn đang tiếp tục tăng: việc này cần rất nhiều thời gian."),
-      mc("b2-n14-r5", "Why does the writer mention \"go to bed\" and \"in hospital\"?", ["To show that English grammar has no clear rules", "To give examples of mistakes that learners make", "To give expressions to learn as whole units", "To explain why the is used less often today"], 2, "Learn fixed expressions as complete units: đây là các cụm cố định nên học trọn cả cụm."),
+      mc("b2-n14-r5", "Why does the writer mention \"go to bed\" and \"in hospital\"?", ["To show that English grammar has no clear rules", "To give examples of mistakes that learners make", "To give expressions to learn as whole units", "To explain why \"the\" is used less often today"], 2, "Learn fixed expressions as complete units: đây là các cụm cố định nên học trọn cả cụm."),
     ],
   }),
   task: task({

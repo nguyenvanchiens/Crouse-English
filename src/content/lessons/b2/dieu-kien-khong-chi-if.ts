@@ -55,7 +55,7 @@ export default lesson({
   exercises: [
     mc("b2-n06-1", "We won't sign the contract ___ they lower the price.", ["unless", "in case", "otherwise", "as long as"], 0, "Unless = if… not: nếu họ không hạ giá thì chúng ta không ký."),
     mc("b2-n06-2", "Take some cash ___ the card machine isn't working.", ["unless", "provided that", "in case"], 2, "Mang tiền mặt trước để phòng hờ, nên dùng in case."),
-    fill("b2-n06-3", "Save your work regularly. ___, you might lose everything. (nếu không thì)", ["Otherwise", "If not", "Or else"], "Otherwise (hoặc If not) mở đầu mệnh đề kết quả: nếu không làm điều vừa nói thì…"),
+    fill("b2-n06-3", "Save your work regularly. ___, you might lose everything. (nếu không thì)", ["Otherwise", "If not", "Or else", "If you don't", "If you do not"], "Otherwise (hoặc If not) mở đầu mệnh đề kết quả: nếu không làm điều vừa nói thì…"),
     fill("b2-n06-4", "You can borrow my car as long as you ___ it back by six. (bring)", ["bring"], "Sau as long as dùng hiện tại đơn để nói về tương lai, không dùng will bring."),
     reorder("b2-n06-5", "Suppose the client says no?", "Suppose + mệnh đề ở thì hiện tại, đọc lên giọng như một câu hỏi, nghĩa là: nhỡ khách hàng từ chối thì sao?"),
     reorder("b2-n06-6", "Leave now or you'll be late.", "Câu mệnh lệnh + or + kết quả: đi ngay đi, không thì sẽ muộn. Khi viết bằng otherwise thì tách câu: Leave now. Otherwise, you'll be late."),
@@ -124,7 +124,7 @@ If you cannot answer all three, do not sign until you can.`,
       ["renew", "gia hạn"],
     ],
     questions: [
-      mc("b2-n06-r1", "What is the writer's main message?", ["Most contracts are written in order to trick the customer.", "You should understand a contract before you sign it.", "Travel insurance is very often a waste of your money.", "Landlords rarely return the whole of a deposit."], 1, "Cả bài khuyên đọc kỹ điều khoản trước khi ký; đoạn cuối nói rõ công ty không cố lừa khách."),
+      mc("b2-n06-r1", "What is the writer's main message?", ["Most contracts are written in order to trick the customer.", "You should understand a contract before you sign it.", "Travel insurance is very often a waste of your money.", "Landlords rarely return the whole of a deposit."], 1, "Cả bài khuyên đọc kỹ điều khoản trước khi ký; đoạn gần cuối nói rõ công ty không cố lừa khách."),
       fill("b2-n06-r2", "Experts recommend taking dated photos of every room ___ there is an argument later. (phòng khi)", ["in case"], "Chụp ảnh ngay hôm dọn vào để phòng hờ tranh chấp sau này: in case."),
       mc("b2-n06-r3", "According to the text, when might an insurer refuse to pay for medical treatment?", ["If you stay abroad for more than two weeks", "If you bought the policy on the internet", "If the illness turns out to be very serious", "If you did not mention a health problem"], 3, "Bảo hiểm chỉ trả as long as you tell the company about any existing health problems; không khai thì họ có thể từ chối."),
       mc("b2-n06-r4", "What can we infer about taking a laptop to a cheap local repair shop?", ["It may end the warranty on your laptop.", "It is always the best way to save money.", "It is against the law in some countries.", "It usually makes the laptop work faster."], 0, "Bảo hành thường chỉ áp dụng khi sửa ở trung tâm được ủy quyền, nên sửa ở tiệm ngoài có thể mất bảo hành."),

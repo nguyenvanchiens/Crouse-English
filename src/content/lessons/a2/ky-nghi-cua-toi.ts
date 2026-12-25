@@ -105,7 +105,7 @@ export default lesson({
   dialogueQuestions: [
     listenQ("a2-n02-d1", "Gia đình Hương đến Phú Quốc bằng cách nào?", "We flew from Hanoi. The flight took two hours.", ["Đi tàu hỏa", "Đi máy bay", "Đi xe khách", "Đi ô tô riêng"], 1, "We flew: chúng tôi bay, tức là đi máy bay. Chuyến bay mất hai tiếng."),
     mc("a2-n02-d2", "Vì sao David nói “Oh, thank you!”?", ["Vì Hương mời anh ấy đi Phú Quốc", "Vì Hương mang quà về cho cả nhóm", "Vì Hương hỏi thăm kỳ nghỉ của anh ấy", "Vì Hương đặt khách sạn giúp anh ấy"], 1, "Ngay trước đó Hương nói I brought some souvenirs for the team. David làm cùng nhóm nên anh ấy cảm ơn: món quà có cả phần của anh."),
-    mc("a2-n02-d3", "Kỳ nghỉ Tết, David đã làm gì?", ["Đi Phú Quốc cùng Hương", "Về Mỹ thăm gia đình", "Ở lại Hà Nội và ngủ"], 2, "David nói: I didn't go anywhere. I stayed in Hanoi and slept a lot!"),
+    mc("a2-n02-d3", "Kỳ nghỉ Tết, David đã làm gì?", ["Đi Phú Quốc cùng Hương", "Về Mỹ thăm gia đình", "Ở Hà Nội và ngủ nhiều"], 2, "David nói: I didn't go anywhere. I stayed in Hanoi and slept a lot!"),
   ],
   reading: reading({
     title: "Blog du lịch: bốn ngày ở Hà Giang",

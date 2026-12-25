@@ -90,7 +90,7 @@ export default lesson({
     A("Please stop reminding me. Let's just get ready for this trip.", "Thôi đừng nhắc nữa. Mình chuẩn bị cho chuyến này đi."),
   ),
   dialogueQuestions: [
-    listenQ("b2-n15-d1", "How does Duc know that he has booked the hotel?", "Yes, I remember booking it last Monday. I got a confirmation email.", ["Thao reminded him about it.", "The hotel called him on Monday.", "The hotel sent him an email.", "He wrote it down in his diary."], 2, "I got a confirmation email: anh ấy nhận được email xác nhận, nên nhớ chắc là đã đặt (remember booking)."),
+    listenQ("b2-n15-d1", "How does Duc know that he has booked the hotel?", "Yes, I remember booking it last Monday. I got a confirmation email.", ["Thao reminded him about it.", "The hotel called him on Monday.", "He received an email about it.", "He wrote it down in his diary."], 2, "I got a confirmation email: anh ấy nhận được email xác nhận, nên nhớ chắc là đã đặt (remember booking)."),
     mc("b2-n15-d2", "What does Duc suggest Thao should do about the booking website?", ["Call the hotel instead", "Reset her password", "Use his own account", "Book a different hotel"], 1, "Try resetting your password. That worked for me. Try + V-ing: thử một cách xem có được không."),
     mc("b2-n15-d3", "Why does Thao say “Please stop reminding me” at the end?", ["She is embarrassed about her mistake last time.", "She is angry that Duc booked the wrong hotel.", "She is nervous about going on another trip.", "She is tired of hearing about the early flight."], 0, "Câu suy luận: lần trước Thảo quên mang hàng mẫu (I still regret making that mistake), và Đức vừa nhắc lại nét mặt chị trong buổi họp đó. Chị ngượng nên bảo Đức đừng nhắc nữa."),
   ],

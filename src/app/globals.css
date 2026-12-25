@@ -15,6 +15,9 @@
   --color-tangerine: #ff8a3d;
   --color-tangerine-deep: #f06f1c;
   --color-tangerine-soft: #ffe6d5;
+  /* words in orange or green: the plain ones are too light to read on a light ground */
+  --color-tangerine-ink: #a83f08;
+  --color-leaf-ink: #0f6b3c;
   --color-leaf: #23a866;
   --color-leaf-soft: #d6f5e3;
   --color-sun: #ffd43b;
@@ -147,6 +150,16 @@ body {
   }
   .btn-ghost:hover {
     background: var(--color-sun-soft);
+  }
+  /* on a touch screen a button keeps its hover colour after the tap, and an orange deeper than its own says "wrong"
+     where answers are checked */
+  @media (hover: none) {
+    .learning .btn-primary:hover {
+      background: var(--color-tangerine);
+    }
+    .learning .btn-ghost:hover {
+      background: var(--color-card);
+    }
   }
 }
 

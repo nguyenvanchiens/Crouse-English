@@ -44,9 +44,9 @@ export const FINAL_EXTRA_TIENG_ANH_A2: Exercise[][] = [
   ],
   // Chương 4: ra ngoài và trải nghiệm
   [
-    mc("a2-f51", "Tomorrow is a holiday, so the children ___ go to school.", ["mustn't", "have to", "don't have to", "doesn't have to"], 2, "Ngày nghỉ thì không bắt buộc đi học: don't have to (không cần). Mustn't là bị cấm, nghĩa khác hẳn."),
+    mc("a2-f51", "Tomorrow is a holiday, so the children ___ go to school.", ["mustn't", "have to", "don't have to", "doesn't have to"], 2, "Ngày nghỉ thì không bắt buộc đi học: don't have to (không cần). The children là số nhiều nên dùng don't, không dùng doesn't. Mustn't là bị cấm, nghĩa khác hẳn."),
     mc("a2-f52", "My parents ___ to Singapore in 2019.", ["went", "have been", "have gone", "has been"], 0, "Có thời điểm cụ thể (in 2019) thì dùng quá khứ đơn: went, không dùng hiện tại hoàn thành."),
-    fill("a2-f53", "There was a lot of traffic, so I ___ get to the station on time. I missed my train.", ["couldn't", "could not", "wasn't able to", "was not able to", "didn't manage to", "did not manage to"], "Không làm được việc gì trong quá khứ: couldn't + động từ nguyên mẫu (hoặc wasn't able to). I missed my train cho biết là đã không kịp."),
+    fill("a2-f53", "There was a lot of traffic, so I ___ get to the station on time. I missed my train.", ["couldn't", "could not", "wasn't able to", "was not able to", "didn't manage to", "did not manage to", "didn't", "did not"], "Không làm được việc gì trong quá khứ: couldn't + động từ nguyên mẫu (hoặc wasn't able to). I missed my train cho biết là đã không kịp."),
     fill("a2-f54", "My grandmother has ___ been on a plane, so she's a bit worried about her first flight. (chưa bao giờ)", ["never"], "Chưa bao giờ: have / has + never + V3. Never đứng giữa has và been."),
     reorder("a2-f55", "Do I have to take this medicine every day?", "Câu hỏi với have to cần do / does đứng trước chủ ngữ: Do I have to + động từ nguyên mẫu?"),
     reorder("a2-f56", "Has the film started yet?", "Câu hỏi “đã... chưa?”: Has + chủ ngữ + V3 + yet? Yet đứng cuối câu."),

@@ -25,6 +25,8 @@ export interface PackWord {
   st?: number;
   /** a picture of it (A1's words that can be seen) */
   pic?: string;
+  /** how to say it, for a Vietnamese speaker (the lesson's own words) */
+  tip?: string;
   /** said in a British voice (the pronunciation course) */
   gb?: boolean;
 }
@@ -137,6 +139,8 @@ export interface PackRead extends PackText {
 export interface PackOwn {
   title: string;
   ask: (AskCard & { sound?: Cut })[];
+  /** the frames, by their number, that the lesson's very first session already ends with */
+  first?: number[];
   write: { frames: Frame[] } | { prompt: string; points: string[]; model: string; minWords: number; help: HelpWord[] };
   check: [string, string];
 }
@@ -202,14 +206,14 @@ export type Item =
   | { id: string; kind: "reading"; text: PackText; exercise: Exercise }
   /** a cue card: the learner asks, and is answered */
   | { id: string; kind: "ask"; card: PackOwn["ask"][number] }
-  /** a sentence about oneself to finish, the `n`th */
-  | { id: string; kind: "frame"; n: number; frame: Frame; own: PackOwn }
+  /** a sentence about oneself to finish, the `n`th; `only`: at the end of a lesson's first session, these frames and no more */
+  | { id: string; kind: "frame"; n: number; frame: Frame; own: PackOwn; only?: number[] }
   /** a message to write */
   | { id: string; kind: "compose"; own: PackOwn }
   /** what was written, beside the model */
   | { id: string; kind: "compare"; own: PackOwn }
-  /** what was written, said aloud */
-  | { id: string; kind: "tell"; own: PackOwn };
+  /** what was written, said aloud; `only` as with a frame */
+  | { id: string; kind: "tell"; own: PackOwn; only?: number[] };
 
 export type ItemKind = Item["kind"];
 

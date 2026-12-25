@@ -118,7 +118,7 @@ Now the lake isn't there. There's a big shopping centre in its place, and the st
     questions: [
       mc("a2-n03-r1", "Bài đọc chủ yếu nói về điều gì?", ["Hà Nội hồi ông còn nhỏ và bây giờ", "Cách bắt cá ở một cái hồ gần nhà", "Một trung tâm thương mại mới mở", "Một chuyến đi chơi của hai ông cháu"], 0, "Bài kể ngày xưa (used to) rồi so với bây giờ (Now the lake isn't there...)."),
       mc("a2-n03-r2", "Ngày xưa người Hà Nội chủ yếu đi lại bằng gì?", ["Ô tô", "Xe máy", "Xe đạp", "Xe buýt"], 2, "People used to ride bicycles everywhere. Xe máy là chuyện bây giờ."),
-      mc("a2-n03-r3", "Buổi tối, gia đình ông thường làm gì?", ["Quây quần xem ti vi trong nhà", "Ra ngồi ngoài nói chuyện", "Cùng nhau ra hồ bắt cá", "Đạp xe đi dạo phố phường"], 1, "They used to sit outside and talk with the neighbours, vì nhà không có ti vi."),
+      mc("a2-n03-r3", "Buổi tối, gia đình ông thường làm gì?", ["Quây quần xem ti vi trong nhà", "Ra ngoài ngồi nói chuyện", "Cùng nhau ra hồ bắt cá", "Đạp xe đi dạo phố phường"], 1, "They used to sit outside and talk with the neighbours, vì nhà không có ti vi."),
       fill("a2-n03-r4", "Hoàn thành câu theo bài đọc: There used to be a small ___ near his house.", ["lake"], "There used to be a small lake near his house: gần nhà ông ngày xưa có một cái hồ nhỏ."),
       mc("a2-n03-r5", "Bây giờ ở chỗ cái hồ ngày xưa có gì?", ["Một khu chợ đông người", "Một ngôi trường mới xây", "Một trung tâm mua sắm", "Một công viên rất rộng"], 2, "There's a big shopping centre in its place."),
     ],

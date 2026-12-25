@@ -26,6 +26,8 @@ export interface DoneInfo {
   before: ProgressState;
   after: ProgressState;
   seconds: number;
+  /** the learner's own sentences, as written in this session; none when nothing was */
+  own?: string[];
 }
 
 /** A number counting up to its value (at once for reduced motion). */

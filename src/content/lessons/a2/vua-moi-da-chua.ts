@@ -132,7 +132,7 @@ Ha`,
     ],
     questions: [
       mc("a2-n16-r1", "Hà viết thư cho mẹ để làm gì?", ["Mời mẹ đến ăn tối ở nhà mới", "Báo tin chuẩn bị chuyển nhà", "Nhờ mẹ tìm trường mới cho Bin", "Kể cho mẹ về căn hộ cũ"], 1, "Just a quick update about the move: Hà kể việc gì đã xong, việc gì chưa."),
-      mc("a2-n16-r2", "Việc nào đã xong rồi?", ["Dọn dẹp căn hộ mới", "Tìm trường mới cho Bin", "Đặt xe tải chở đồ", "Nói chuyện với công ty mạng"], 2, "I've already booked a small truck for Sunday morning. Ba việc còn lại đều là haven't / hasn't... yet."),
+      mc("a2-n16-r2", "Việc nào đã xong rồi?", ["Dọn dẹp căn hộ mới", "Tìm trường mới cho Bin", "Đặt xe tải chở đồ", "Lắp mạng ở nhà mới"], 2, "I've already booked a small truck for Sunday morning. Ba việc còn lại đều là haven't / hasn't... yet."),
       fill("a2-n16-r3", "Hoàn thành câu theo bài đọc: Khoa has ___ finished packing the kitchen.", ["just"], "Vừa mới xong: has just + V3."),
       mc("a2-n16-r4", "Ngày mai Hà sẽ làm gì?", ["Gọi lại cho công ty mạng", "Dọn căn hộ mới", "Đi mua rèm cửa", "Xếp quần áo vào thùng"], 0, "The internet company hasn't called us back yet. I'll phone them again tomorrow."),
       mc("a2-n16-r5", "Câu nào đúng theo bức thư?", ["Cả nhà đã chuyển sang căn hộ mới", "Họ chưa dọn dẹp căn hộ mới", "Bin đã có trường mới", "Mẹ đã mua rèm cửa rồi"], 1, "We haven't cleaned the new flat yet. Họ sẽ chuyển nhà vào Chủ nhật, và Hà còn đang hỏi mẹ về rèm cửa."),

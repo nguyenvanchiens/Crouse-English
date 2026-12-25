@@ -132,7 +132,7 @@ Mai, Reception`,
       mc("a2-n12-r2", "Vì sao mọi người nghĩ cái ô đỏ là của chị Hoa?", ["Vì chị hay mang ô đỏ", "Vì trên ô có tên chị", "Vì chị ngồi gần chỗ để ô"], 0, "We think it's Hoa's, because she always brings a red one."),
       fill("a2-n12-r3", "Chiếc ví đen là của Đức: The black wallet is ___. (của anh ấy)", ["his", "Duc's"], "Đại từ sở hữu của he là his. Cũng có thể nói Duc's."),
       mc("a2-n12-r4", "Hai cục sạc và chiếc khăn xanh là của ai?", ["Của chị Hoa", "Của anh Long", "Chưa ai biết", "Của chị Mai"], 2, "We don't know whose they are: chưa biết là của ai."),
-      mc("a2-n12-r5", "Nếu không ai đến nhận trước thứ Sáu thì sao?", ["Đồ sẽ được đem đi từ thiện", "Chị Mai sẽ giữ lại dùng", "Đồ sẽ bị vứt đi hết sau bữa tiệc"], 0, "After that, we'll give the things to a charity shop."),
+      mc("a2-n12-r5", "Nếu không ai đến nhận trước thứ Sáu thì sao?", ["Đồ sẽ được đem đi từ thiện", "Chị Mai sẽ giữ lại dùng", "Đồ sẽ bị vứt hết vào thùng rác"], 0, "After that, we'll give the things to a charity shop."),
     ],
   }),
   task: task({

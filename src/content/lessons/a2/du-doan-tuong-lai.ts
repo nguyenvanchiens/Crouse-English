@@ -67,7 +67,7 @@ export default lesson({
     correct("a2-n06-9", "She won't probably call you tonight.", ["She probably won't call you tonight.", "She will probably not call you tonight."], "Probably đứng sau will nhưng đứng trước won't: she'll probably call, she probably won't call."),
     correct("a2-n06-10", "I think it might to be cold tomorrow.", ["I think it might be cold tomorrow."], "Sau might là động từ nguyên mẫu không có to: might be, không phải might to be."),
     fill("a2-n06-11", "A: Will it be cold in Sa Pa next week? B: Yes, it ___. Take a warm jacket.", ["will"], "Trả lời ngắn cho câu hỏi Will...? lặp lại will: Yes, it will. / No, it won't."),
-    fill("a2-n06-12", "He's ill, so he probably ___ come to the meeting.", ["won't", "will not", "can't", "cannot", "isn't going to", "is not going to"], "Probably đứng trước won't: he probably won't come. Nếu là câu khẳng định thì probably đứng sau will: he'll probably come."),
+    fill("a2-n06-12", "He's ill, so he probably ___ come to the meeting.", ["won't", "will not", "can't", "cannot", "isn't going to", "is not going to", "won't be able to", "will not be able to"], "Probably đứng trước won't: he probably won't come. Nếu là câu khẳng định thì probably đứng sau will: he'll probably come."),
     reorder("a2-n06-13", "Will your team win the match?", "Câu hỏi dự đoán: Will + chủ ngữ + động từ nguyên mẫu? Win giữ nguyên mẫu, không thêm s."),
     correct("a2-n06-14", "I think she wills come to the party.", ["I think she will come to the party.", "I think she'll come to the party."], "Will không bao giờ thêm s, dù chủ ngữ là she: she will come."),
   ],

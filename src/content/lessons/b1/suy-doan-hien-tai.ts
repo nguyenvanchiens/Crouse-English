@@ -93,8 +93,8 @@ export default lesson({
     A("Poor girl. She must be looking for it everywhere. Let's give it back.", "Tội nghiệp. Chắc bạn ấy đang tìm khắp nơi. Mình trả lại cho bạn ấy thôi."),
   ),
   dialogueQuestions: [
-    listenQ("b1-n06-d1", "Why does Ha think the phone isn't Mr Vu's?", "It can't be his. He always uses a black phone, and this one is pink.", ["He wasn't at the meeting that day.", "His phone is a different colour.", "He went home with his phone already."], 1, "Ông Vũ luôn dùng điện thoại màu đen, còn chiếc này màu hồng, nên Hà nói It can't be his."),
-    mc("b1-n06-d2", "Who does the phone most probably belong to?", ["Mr Vu from the meeting", "Linh, who is on holiday", "Tuan, who found it", "The new intern"], 3, "Câu suy luận: ông Vũ dùng điện thoại đen, Linh đang nghỉ phép, Hà đoán It could be the new intern's, rồi cả hai nói về chủ nhân là her và nghe thấy cô ấy chạy về. Vậy gần như chắc đó là điện thoại của bạn thực tập sinh mới."),
+    listenQ("b1-n06-d1", "Why does Ha think the phone isn't Mr Vu's?", "It can't be his. He always uses a black phone, and this one is pink.", ["He wasn't at the meeting that day.", "His phone is a different colour.", "He has already taken his phone home."], 1, "Ông Vũ luôn dùng điện thoại màu đen, còn chiếc này màu hồng, nên Hà nói It can't be his."),
+    mc("b1-n06-d2", "Who does the phone most probably belong to?", ["Mr Vu from the meeting", "Linh, who is on holiday", "Ha, who saw it first", "The new intern"], 3, "Câu suy luận: ông Vũ dùng điện thoại đen, Linh đang nghỉ phép, Hà đoán It could be the new intern's, rồi cả hai nói về chủ nhân là her và nghe thấy cô ấy chạy về. Vậy gần như chắc đó là điện thoại của bạn thực tập sinh mới."),
     listenQ("b1-n06-d3", "What makes Tuan think the owner is coming?", "Wait, I can hear someone running down the corridor. That must be her.", ["The phone on the table suddenly stops ringing.", "The owner's mother calls the phone again.", "The new intern sends him a short message.", "He hears someone running in the corridor."], 3, "Tuấn nghe thấy có người chạy ngoài hành lang nên đoán: That must be her."),
   ],
   reading: reading({
