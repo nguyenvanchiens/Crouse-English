@@ -30,8 +30,8 @@ export const { BASE: base = "http://localhost:3000" } = process.env;
 if (!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(base)) throw new Error(`${base} is not a server of this computer`);
 
 const file = join(dirname(fileURLToPath(import.meta.url)), ".out/learners.json");
-/** An address of the site as it was typed: Git Bash on Windows turns "/luyen" into a folder of its own. */
-export const address = (typed) => typed.replace(/^[A-Za-z]:.*?\/Git(?=\/)/, "");
+/** An address of the site as it was typed, with its first "/" or without: Git Bash on Windows turns "/luyen" into a folder of its own. */
+export const address = (typed) => typed.replace(/^[A-Za-z]:.*?\/Git(?=\/)/, "").replace(/^\/*/, "/");
 
 /** The learners of learners.ts, as make.mjs wrote them; `""` has nothing saved. */
 export const learners = { "": { saved: null, parts: null }, ...(existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}) };

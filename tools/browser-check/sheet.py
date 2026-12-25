@@ -1,4 +1,4 @@
-"""The pictures of a walk (walk.mjs) side by side: python tools/browser-check/sheet.py <folder> [columns] [on a sheet]"""
+"""The pictures of walk.mjs or shot.mjs side by side: python tools/browser-check/sheet.py <folder> [columns] [on a sheet]"""
 import glob
 import os
 import sys
@@ -8,7 +8,7 @@ from PIL import Image
 folder = sys.argv[1]
 cols = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 per = int(sys.argv[3]) if len(sys.argv) > 3 else 10
-files = sorted(glob.glob(f"{folder}/[0-9]*.png"))
+files = sorted(f for f in glob.glob(f"{folder}/*.png") if not os.path.basename(f).startswith("sheet-"))
 for k in range(0, len(files), per):
     ims = [Image.open(f).convert("RGB") for f in files[k : k + per]]
     w, h = max(i.width for i in ims) + 12, max(i.height for i in ims) + 12

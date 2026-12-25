@@ -33,6 +33,7 @@ async function run(name) {
   const began = Date.now();
   await check(site).catch((e) => site.failures.push(`stopped: ${String(e.stack ?? e).slice(0, 900)}`));
   await context.close();
+  if (alone(name)) await fetch(`${base}/__swap?to=new`); // the server as it was before
   const failures = [...site.failures, ...site.errors.map((e) => `in the console: ${e}`)];
   if (failures.length > 0) failed++;
   console.log(`${failures.length === 0 ? "ok    " : "FAILED"} ${name}, ${Math.round((Date.now() - began) / 1000)} s\n${JSON.stringify(failures.length === 0 ? site.facts : { failures, facts: site.facts }, null, 1)}`);
