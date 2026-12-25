@@ -56,6 +56,10 @@ const ownWordKeys = (pack: PracticePack) => (pack.review ? [] : pack.words.map((
 const hearing = (item: Item) => silent(item) !== item;
 /** Screens with buttons of their own (see foot.tsx); a conversation's question until it is checked. */
 const OWN_FOOT: ReadonlySet<ItemKind> = new Set(["scene", "lines", "text", "ask", "frame", "compose", "compare", "tell"]);
+/** The line over a question; over a conversation it sits on the edge of the stage, where it takes less room from the answers, but off the heads in the drawing. */
+const lineOver = (item: Item) => (item.kind === "scene" ? `relative z-10 max-w-xl px-3 lg:max-w-none short:min-[32rem]:max-w-none ${item.read ? "-mb-3" : "-mb-1"}` : "mb-3 max-w-xl short:mb-1");
+/** Around a question; `fills`: one that shares out the room between the two bars itself, and scrolls only when that is not enough. */
+const roomOf = (fills: boolean) => (fills ? "flex h-full flex-col pt-2 sm:pt-6 short:pt-1.5" : "pb-8 pt-4 sm:pt-10 short:pb-4 short:pt-2");
 
 /** Every session of a lesson learned part by part, mixed: asked for by name, when all its parts are done. */
 export const MIXED = "tron";
@@ -499,9 +503,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       </div>
 
       <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-        <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className="practice-in focus-quiet mx-auto w-full max-w-4xl px-4 pb-8 pt-4 sm:px-6 sm:pt-10 short:pb-4 short:pt-2">
+        <div ref={itemRef} tabIndex={-1} key={item.id} aria-label={`Câu ${index + 1}`} className={`practice-in focus-quiet mx-auto w-full max-w-4xl px-4 sm:px-6 ${roomOf(item.kind === "scene")}`}>
           {(label || tip) && (
-            <div className="mx-auto mb-3 flex w-full max-w-xl items-center justify-between gap-3 short:mb-1">
+            <div className={`mx-auto flex w-full shrink-0 items-center justify-between gap-3 ${lineOver(item)}`}>
               {label ? <p className={`inline-flex rounded-full border-2 px-3 py-0.5 text-sm font-bold ${label.tone}`}>{label.text}</p> : <span />}
               {tip && (
                 <button type="button" onClick={openTip} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-leaf-soft px-4 font-semibold hover:bg-sun-soft short:min-h-9">
@@ -518,9 +522,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       </main>
 
       <footer className={`shrink-0 border-t-2 transition-colors duration-200 ${sheet}`}>
-        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col gap-3 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
-          {/* a long explanation scrolls in its own place: the way on stays in sight */}
-          <div role="status" aria-live="polite" className="min-h-0 min-w-0 overflow-y-auto sm:max-h-full sm:flex-1 short:max-h-full short:flex-1">
+        <div className="mx-auto flex max-h-[48dvh] w-full max-w-4xl flex-col px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-6 short:max-h-[50dvh] short:flex-row short:items-center short:gap-4 short:pb-2 short:pt-2">
+          {/* a long explanation scrolls in its own place: the way on stays in sight; empty, it takes no room */}
+          <div role="status" aria-live="polite" className="mb-3 min-h-0 min-w-0 overflow-y-auto has-[>:only-child:empty]:mb-0 sm:mb-0 sm:max-h-full sm:flex-1 short:mb-0 short:max-h-full short:flex-1">
             <div ref={setNoteSlot} className={ownFoot ? "" : "hidden"} />
             {marksTyped && !graded && (
               <p className="practice-sheet flex items-start gap-3 leading-snug">

@@ -2,12 +2,13 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BookOpenText, Check, Eye, EyeOff, Mic, Play, RotateCcw, Snail, Square, Volume2 } from "lucide-react";
+import { sceneIntro, sceneNote } from "@/content/pictures";
 import type { Exercise, HelpWord } from "@/content/types";
 import { SceneLines } from "@/components/listening/scene-lines";
-import { SceneStage, SlowButton } from "@/components/listening/scene-stage";
+import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
 import { ownSentences, readAloud, sentencesOf, wordsIn } from "@/lib/own-text";
-import { SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
+import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
 import { matchSpeech } from "@/lib/scoring";
 import { speak, stopSpeaking } from "@/lib/sound";
 import { Foot, type FootButton } from "./foot";
@@ -48,7 +49,11 @@ function Question({ x, answer, graded, onAnswer }: Pick<ViewOf<"scene">, "answer
   );
 }
 
-const TEXT_LINK = "inline-flex min-h-11 items-center gap-1.5 self-start font-semibold underline underline-offset-4";
+/** As high as the room between the session's bars: the stage gives way, the question keeps its place. Side by side where it is wide, or low. */
+const SCENE =
+  "mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col gap-3 lg:max-w-none lg:grid lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[minmax(0,1fr)] lg:items-start lg:gap-x-8 short:min-[32rem]:max-w-none short:min-[32rem]:grid short:min-[32rem]:grid-cols-2 short:min-[32rem]:grid-rows-[minmax(0,1fr)] short:min-[32rem]:items-start short:gap-x-5";
+/** Beside something heard the answers are a little lower than elsewhere, so that all of them stay in sight. */
+const ANSWERS = "flex shrink-0 flex-col gap-3 pb-4 short:gap-2 short:pb-2 [&_ul_button]:min-h-13 [&_ul_button]:py-1.5 [&_ul_button]:leading-snug short:[&_ul_button]:min-h-12 short:min-[32rem]:[&_ul]:grid-cols-1";
 
 /** A piece of a conversation and a question about it: read the question, listen, answer. The words come when asked for. */
 export function SceneView({ item, answer, graded, onAnswer, desk }: ViewOf<"scene">) {
@@ -74,27 +79,32 @@ export function SceneView({ item, answer, graded, onAnswer, desk }: ViewOf<"scen
   } else if (!begun) main = { label: "Nghe", onPress: () => player.play(from, to), disabled: !canHear(player), icon: <Play className="size-5 fill-ink" aria-hidden /> };
   else if (player.playing && answer === null) main = { label: "Dừng", onPress: player.stop, icon: <Square className="size-4 fill-ink" aria-hidden /> };
 
+  const say = written ? (
+    <p>Chạm câu nào, nghe câu đó.</p>
+  ) : begun ? (
+    <button type="button" onClick={() => setShown(true)} className="inline-flex min-h-11 items-center gap-1.5 text-left font-semibold text-ink underline underline-offset-4">
+      <Eye className="size-5 shrink-0" aria-hidden />
+      {graded ? "Xem lời vừa nghe" : "Khó quá, cho xem chữ"}
+    </button>
+  ) : (
+    <p>Đọc câu hỏi trước, rồi bấm Nghe.</p>
+  );
+
   return (
-    <div className={COLUMN}>
-      <SceneStage scene={scene} from={from} to={to} player={player} context={from === 0 && !item.again} />
-      {/* always there, so that the answers stay where they are under a thumb about to tap */}
-      {!silent && (
-        <div className="-my-1.5 flex min-h-11 items-center justify-between gap-3 short:-my-1 short:min-h-9">
-          {written ? (
-            <p className="text-ink-soft">Chạm câu nào, nghe câu đó.</p>
-          ) : begun ? (
-            <button type="button" onClick={() => setShown(true)} className={TEXT_LINK}>
-              <Eye className="size-5" aria-hidden />
-              {graded ? "Xem lời vừa nghe" : "Khó quá, cho xem chữ"}
-            </button>
-          ) : (
-            <p className="text-ink-soft">Đọc câu hỏi trước, rồi bấm Nghe.</p>
-          )}
-          <SlowButton player={player} />
-        </div>
-      )}
-      {written && <SceneLines scene={scene} from={from} to={to} player={player} />}
-      <Question x={item.exercise} answer={answer} graded={graded} onAnswer={onAnswer} />
+    <div className={SCENE}>
+      <SceneStage
+        scene={scene}
+        from={from}
+        to={to}
+        player={player}
+        intro={from === 0 && !item.again && !isRetry(item) ? sceneIntro(scene) : undefined}
+        words={written && <SceneLines scene={scene} from={from} to={to} player={player} follow tight asked={shown} />}
+        say={say}
+        whole
+      />
+      <div className={ANSWERS}>
+        <Question x={item.exercise} answer={answer} graded={graded} onAnswer={onAnswer} />
+      </div>
       {graded === null && <Foot side={side} main={main} />}
     </div>
   );
@@ -123,6 +133,7 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
     !desk.reading,
   );
   const [showVi, setShowVi] = useState(false);
+  const note = sceneNote(scene);
   const ready = canHear(player);
   const whole = far >= all;
   const again: FootButton = { label: "Nghe lại", onPress: () => player.play(), icon: <RotateCcw className="size-5" aria-hidden /> };
@@ -139,8 +150,9 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
   return (
     <div className={COLUMN}>
       {scene.picture && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={scene.picture} alt="" width={800} height={450} decoding="async" className="h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-52 short:hidden" />
+        <div className="@container overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink short:hidden">
+          <SceneDrawing scene={scene} player={player} className="h-36 sm:h-52" />
+        </div>
       )}
       <div>
         <ItemTitle>{ready ? "Nghe lại, nhìn lời" : "Đọc lại cả đoạn"}</ItemTitle>
@@ -159,6 +171,11 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
         )}
       </div>
       <SceneLines scene={scene} player={player} showVi={showVi} follow />
+      {note && (
+        <p className="rounded-2xl bg-sun-soft px-4 py-3">
+          <strong>Để ý:</strong> {note}
+        </p>
+      )}
       {scene.real && <p className="text-sm text-ink-soft">Trích từ Let’s Learn English của VOA Learning English, người Mỹ nói.</p>}
       <Foot side={side} main={main} />
     </div>

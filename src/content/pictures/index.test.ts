@@ -1,9 +1,14 @@
 import { existsSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
+import briefs from "./briefs.json";
+import cast from "./cast.json";
 import icons from "./icons.json";
+import { coursePieces } from "@/lib/lesson-pieces";
+import { packParts } from "@/lib/pack-parts";
 import { PARTS } from "@/lib/part-marks";
-import { homePictures, lessonIcon, partIcon, scenePicture } from "./index";
+import type { Face } from "@/lib/scene-faces";
+import { facesIn, homePictures, lessonIcon, partIcon, sceneIntro, sceneNote, scenePicture } from "./index";
 import scenes from "./scenes.json";
 
 const FOLDER = "public/du-lieu/tranh/";
@@ -58,5 +63,78 @@ describe("the pictures of the lessons", () => {
   it("every part of a lesson has one of its own", () => {
     expect(new Set(PARTS.map((p) => partIcon(p)?.at)).size).toBe(PARTS.length);
     for (const p of PARTS) expect(partIcon(p)?.src).toMatch(/^\/du-lieu\/tranh\/icons-chung\./);
+  });
+});
+
+const heard = COURSES.filter((c) => c.status === "open").flatMap((c) =>
+  c.modules.flatMap((m) =>
+    m.lessons.flatMap((l) => {
+      const parts = packParts(c, l);
+      return parts ? [{ slug: l.slug, talk: parts.talk.scene, hear: parts.hear.scene }] : [];
+    }),
+  ),
+);
+
+describe("who is where in a drawing", () => {
+  const speakers = (lines: { who: string }[]) => [...new Set(lines.map((l) => l.who))].sort();
+
+  it("everybody who speaks in a drawn conversation has a place in it, and nobody else has", () => {
+    const drawn = heard.filter((x) => x.talk.picture);
+    expect(drawn.length).toBeGreaterThan(20);
+    for (const { slug, talk } of drawn) expect(facesIn(talk.picture).map((f) => f.who).sort(), slug).toEqual(speakers(talk.lines));
+    expect(Object.keys(cast).sort()).toEqual(drawn.map((x) => x.slug).sort());
+  });
+
+  it("names them from left to right, inside the drawing", () => {
+    for (const [slug, faces] of Object.entries(cast as Record<string, Face[]>)) {
+      const at = faces.map((f) => f.at);
+      expect(at, slug).toEqual([...at].sort((a, b) => a - b));
+      expect(Math.min(...at), slug).toBeGreaterThan(0);
+      expect(Math.max(...at), slug).toBeLessThan(100);
+    }
+  });
+
+  it("knows how high each face is, but for who is only heard", () => {
+    for (const [slug, faces] of Object.entries(cast as Record<string, Face[]>)) {
+      for (const { who, high, phone } of faces) {
+        if (phone) expect(high, `${slug}: ${who}`).toBeUndefined();
+        else expect(high, `${slug}: ${who}`).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it("nobody is in a drawing that is not there", () => {
+    expect(facesIn(undefined)).toEqual([]);
+    expect(facesIn("/du-lieu/tranh/no-such-lesson.0123456789.webp")).toEqual([]);
+  });
+});
+
+describe("what a short session says before a conversation", () => {
+  it("every lesson learned part by part has a few words for its conversation and for its real people, short enough to stand over a question", () => {
+    expect(heard.length).toBeGreaterThan(20);
+    for (const { slug, talk, hear } of heard) {
+      const { [slug]: brief } = briefs as Record<string, { talk: string; hear: string }>;
+      expect(brief, slug).toBeDefined();
+      expect([sceneIntro(talk), sceneIntro(hear)], slug).toEqual([brief.talk, brief.hear]);
+      for (const text of [brief.talk, brief.hear]) expect(text.length, text).toBeLessThanOrEqual(70);
+    }
+    expect(Object.keys(briefs).sort()).toEqual(heard.map((x) => x.slug).sort());
+  });
+
+  it("a piece that a review ends with is introduced in the same words", () => {
+    const a1 = COURSES.find((c) => c.slug === "tieng-anh-a1")!;
+    const pieces = coursePieces(a1).filter((p) => p.lesson === "mo-ta-nguoi");
+    expect(new Set(pieces.map((p) => p.of))).toEqual(new Set(["talk", "hear"]));
+    for (const p of pieces) expect(sceneIntro(p.scene)).toBe(briefs["mo-ta-nguoi"][p.of]);
+  });
+
+  it("a conversation without them keeps its own introduction", () => {
+    expect(sceneIntro({ title: "", context: "Hai người gặp nhau ở ga.", lines: [] })).toBe("Hai người gặp nhau ở ga.");
+  });
+
+  it("what a long introduction taught besides is kept for the lines, with its conversation only", () => {
+    const taught = heard.filter((x) => sceneNote(x.talk));
+    expect(taught.map((x) => x.slug)).toEqual(["so-tuoi-va-so-dien-thoai", "mua-sam-va-mau-sac"]);
+    for (const { hear } of taught) expect(sceneNote(hear)).toBeNull();
   });
 });
