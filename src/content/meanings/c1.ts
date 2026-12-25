@@ -521,7 +521,7 @@ export const EXAMPLES: Record<string, string> = {
   "Two men are being detained in connection with the robbery.": "Hai người đàn ông đang bị tạm giữ vì liên quan đến vụ cướp.",
   "We have an arrangement whereby my neighbour feeds the cat when I travel.": "Chúng tôi có một thỏa thuận theo đó hàng xóm sẽ cho mèo ăn khi tôi đi xa.",
   "The survey had five hundred respondents, most of whom were under thirty.": "Cuộc khảo sát có năm trăm người trả lời, phần lớn trong số họ dưới ba mươi tuổi.",
-  "The bonus goes to eligible staff only, most of whom work in sales.": "Tiền thưởng chỉ dành cho nhân viên đủ điều kiện, phần lớn trong số họ làm ở bộ phận kinh doanh.",
+  "Only staff with two years' service are eligible for the bonus, most of whom work in sales.": "Chỉ những nhân viên có hai năm thâm niên mới đủ điều kiện nhận thưởng, phần lớn trong số họ làm ở bộ phận kinh doanh.",
   "All employees are entitled to twenty days of paid leave.": "Tất cả nhân viên đều được hưởng hai mươi ngày nghỉ phép có lương.",
   "The council has allocated funds to the schools, all of which need new roofs.": "Hội đồng đã phân bổ kinh phí cho các trường học, tất cả đều cần lợp mái mới.",
   "Lower taxes are an incentive for companies to invest.": "Thuế thấp hơn là động lực để các công ty đầu tư.",

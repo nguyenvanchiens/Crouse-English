@@ -49,7 +49,7 @@ export default lesson({
   words: [
     word("whereby", "/weəˈbaɪ/", "mà theo đó, nhờ đó (trang trọng)", "We have an arrangement whereby my neighbour feeds the cat when I travel.", "where|by", 1),
     word("respondent", "/rɪˈspɒn.dənt/", "người trả lời khảo sát", "The survey had five hundred respondents, most of whom were under thirty.", "re|spon|dent", 1),
-    word("eligible", "/ˈel.ɪ.dʒə.bəl/", "đủ điều kiện, đủ tư cách", "The bonus goes to eligible staff only, most of whom work in sales.", "el|i|gi|ble", 0, "Trọng âm ở âm đầu: EL-i-gi-ble; chữ g đọc /dʒ/."),
+    word("eligible", "/ˈel.ɪ.dʒə.bəl/", "đủ điều kiện, đủ tư cách", "Only staff with two years' service are eligible for the bonus, most of whom work in sales.", "el|i|gi|ble", 0, "Trọng âm ở âm đầu: EL-i-gi-ble; chữ g đọc /dʒ/."),
     word("entitle", "/ɪnˈtaɪ.təl/", "cho quyền, cho phép hưởng", "All employees are entitled to twenty days of paid leave.", "en|ti|tle", 1),
     word("allocate", "/ˈæl.ə.keɪt/", "phân bổ, cấp phát", "The council has allocated funds to the schools, all of which need new roofs.", "al|lo|cate", 0),
     word("incentive", "/ɪnˈsen.tɪv/", "sự khuyến khích, động lực", "Lower taxes are an incentive for companies to invest.", "in|cen|tive", 1),
@@ -76,6 +76,9 @@ export default lesson({
     say("She is the person on whom I rely most.", "Cô ấy là người mà tôi dựa vào nhiều nhất."),
     say("I bought three books, none of which I have read yet.", "Tôi đã mua ba cuốn sách, chưa đọc cuốn nào cả."),
     say("The meeting ran late, which meant I missed my bus.", "Cuộc họp kéo dài, vì thế tôi lỡ chuyến xe buýt."),
+    say("The train was late, which annoyed everyone.", "Tàu đến muộn, khiến ai cũng bực mình."),
+    say("The city in which we met has changed.", "Thành phố nơi chúng tôi gặp nhau đã thay đổi."),
+    say("She has two brothers, both of whom teach.", "Cô ấy có hai người anh trai, cả hai đều dạy học."),
   ],
   freeSpeaking: free(
     "Describe an organisation, club or team that you belong to. How does it work, and who are the people in it?",

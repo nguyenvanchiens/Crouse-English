@@ -115,7 +115,7 @@ export default lesson({
     title: "A four-day week: bold idea or expensive mistake?",
     text: `The idea of a four-day working week has moved from the edges of the business world to the centre of the debate. Several trials in Europe have reported encouraging results, and a number of technology companies in Asia are now testing it. Nevertheless, most managers remain unconvinced. In my view, the four-day week can work well, but only in certain kinds of organisation.
 
-The main benefit is obvious: staff who work fewer days are less tired. In one British trial, the majority of employees said they felt less stressed, and sick days fell significantly. Moreover, companies that offer a shorter week find it easier to attract and keep talented people. In a competitive job market, that alone may justify the change.
+The main benefit is obvious: staff who work fewer days are less tired. In one British trial, many of the employees said they felt less stressed, and sick days fell significantly. Moreover, companies that offer a shorter week find it easier to attract and keep talented people. In a competitive job market, that alone may justify the change.
 
 Interest is growing in Asia, too. A software company in Ho Chi Minh City that introduced a four-day week for its eighty developers last year reported that the number of staff leaving fell by half. Its director admits, however, that the first three months were difficult. Some clients complained that they could not reach anyone on Fridays, and the company eventually had to create a small team that works a different schedule to answer urgent requests.
 

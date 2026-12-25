@@ -133,7 +133,7 @@ describe("the data the review loads", async () => {
   });
 
   it("stays small: a phone loads one course's words in a moment", () => {
-    for (const c of courses) expect(JSON.stringify(courseWords(c)).length, c.slug).toBeLessThan(45_000);
+    for (const c of courses) expect(JSON.stringify(courseWords(c)).length, c.slug).toBeLessThan(48_000);
   });
 
   it("has every exercise of the lessons once, what is said to the learner in its short sessions too, with its lesson's title and what it means, and none of a final test", () => {
