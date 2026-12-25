@@ -220,10 +220,12 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const heard = lesson.exercises.filter((x) => canAsk(x, tts) && exerciseKey(pack.course, x.id) !== again?.key);
   const picked = isFirst ? heard.filter(isPicked) : [];
   const pool: Exercise[] = [];
-  for (const x of freshFirst(picked.length > 0 ? picked : heard, ctx.seen, rng)) if (x.kind !== "correct" || !pool.some((e) => e.kind === "correct")) pool.push(x);
+  for (const x of eachOnce(freshFirst(picked.length > 0 ? picked : heard, ctx.seen, rng))) if (x.kind !== "correct" || !pool.some((e) => e.kind === "correct")) pool.push(x);
   const tip = isFirst && pack.tip && pool.length > 0 ? [{ id: k.id("tip"), kind: "tip" as const, tip: pack.tip }] : [];
-  const sentence = buildItem(lesson, [...fresh, ...singles], rng, k.id);
-  const speak: Item[] = ctx.stt && pack.speak.length > 0 ? [{ id: k.id("speak"), kind: "speak", sentence: pack.speak[Math.floor(rng() * pack.speak.length)] }] : [];
+  const most = EXERCISES[pack.review ? "review" : isFirst ? "first" : "later"];
+  const has = [...pool.slice(0, most), ...(again ? [again.exercise] : [])].map((x) => sentenceOf(x) ?? "");
+  const sentence = buildItem(lesson, [...fresh, ...singles], rng, k.id, has);
+  const speak = ctx.stt ? speakItem(pack, rng, k.id, [...has, ...sentence.map((x) => x.sentence.en)]) : [];
 
   // where old words wait too, they take the places of the third exercise, the sentence to say, then the one to build
   const about = isFirst && ctx.seen.length === 0 ? firstOwn(pack, k.id) : [];
@@ -240,7 +242,7 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   const build = fit(sentence);
   const mistake = fit(again ? [k.mistake(again)] : []);
   const said = fit(speak);
-  exercises.push(...fit(pool.slice(2), EXERCISES[pack.review ? "review" : isFirst ? "first" : "later"] - 2));
+  exercises.push(...fit(pool.slice(2), most - 2));
   const [e1, e2, ...rest] = exercises.map((x): Item => ({ id: k.id("exercise"), kind: "exercise", exercise: turned(x, rng), key: exerciseKey(pack.course, x.id), ...(pack.british ? { gb: true } : {}) }));
 
   return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said, ...about].filter((x) => x !== undefined);
@@ -267,10 +269,33 @@ function firstOwn(pack: PracticePack, id: (k: string) => string): Item[] {
 /** Words that would complete a second right sentence out of many a first: "at six (o'clock)", "I'm twenty (years old)". */
 const COMPLETES = new Set(["o'clock", "years", "old", "if"]);
 
-/** A sentence to build from tiles, one using a word of the session if there is one. */
-export function buildItem(pack: PracticePack, focus: readonly Ask[], rng: Rng, id: (k: string) => string): Item[] {
+/** Without those exercises that ask for the same sentence as one before them. */
+export function eachOnce(xs: readonly Exercise[]): Exercise[] {
+  const met = new Set<string>();
+  return xs.filter((x) => {
+    const en = normalize(sentenceOf(x) ?? "");
+    if (en === "") return true;
+    return !met.has(en) && met.add(en);
+  });
+}
+
+/** Those of `sentences` that nothing else in the session asks for, `has` being its sentences; all of them where none is left. */
+function notYet<T extends { en: string }>(sentences: readonly T[], has: readonly string[]): readonly T[] {
+  const asked = new Set(has.map(normalize));
+  const left = sentences.filter((s) => !asked.has(normalize(s.en)));
+  return left.length > 0 ? left : sentences;
+}
+
+/** A sentence to say aloud, another than those the session has (`has`). */
+export function speakItem(pack: PracticePack, rng: Rng, id: (k: string) => string, has: readonly string[]): Item[] {
+  const some = notYet(pack.speak, has);
+  return some.length > 0 ? [{ id: id("speak"), kind: "speak", sentence: some[Math.floor(rng() * some.length)] }] : [];
+}
+
+/** A sentence to build from tiles, another than those the session has (`has`), one using a word of it if there is one. */
+export function buildItem(pack: PracticePack, focus: readonly Ask[], rng: Rng, id: (k: string) => string, has: readonly string[]): Extract<Item, { kind: "build" }>[] {
   const focusRe = focus.map((x) => new RegExp(`\\b${x.word.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
-  const candidates = shuffled(pack.sentences.filter((s) => buildable(s.en)), rng);
+  const candidates = shuffled(notYet(pack.sentences.filter((s) => buildable(s.en)), has), rng);
   const sentence = candidates.find((s) => focusRe.some((re) => re.test(s.en))) ?? candidates[0];
   if (!sentence) return [];
   const names = new Set(pack.names ?? []);

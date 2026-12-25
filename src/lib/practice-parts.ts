@@ -1,8 +1,8 @@
 import type { Exercise, LessonPart } from "@/content/types";
 import { apartFrom, TAUGHT_AT_ONCE } from "./due";
 import { freshWords } from "./new-words";
-import type { Item, PackParts, PracticePack, Said, Scene, SceneAsk } from "./practice";
-import { buildItem, canAsk, first, isPicked, kit, ownBook, type Ask, type SessionContext } from "./practice-build";
+import { sentenceOf, type Item, type PackParts, type PracticePack, type Said, type Scene, type SceneAsk } from "./practice";
+import { buildItem, canAsk, eachOnce, first, isPicked, kit, ownBook, speakItem, type Ask, type SessionContext } from "./practice-build";
 import { END_SECONDS, secondsOf, SESSION_SECONDS } from "./practice-time";
 import { exerciseKey, vocabKey } from "./progress-core";
 import { freshFirst } from "./test-draw";
@@ -87,21 +87,27 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
   const again = ctx.mistakes?.find((m) => !its.has(m.key) && canAsk(m.exercise, tts, m.sound));
   const draw = (pool: readonly Exercise[], n = pool.length) => freshFirst(pool.filter((x) => canAsk(x, tts) && keyOf(x) !== again?.key), seen, rng).slice(0, n);
   const mistake: Slot = { items: again ? [k.mistake(again)] : [], want: 4 };
-  const speak: Slot = { items: ctx.stt && pack.speak.length > 0 ? [{ id: k.id("speak"), kind: "speak", sentence: pack.speak[Math.floor(rng() * pack.speak.length)] }] : [], want: 3 };
+  /** A sentence to say, another than those the session has. */
+  const speak = (has: readonly string[]): Slot => ({ items: ctx.stt ? speakItem(pack, rng, k.id, has) : [], want: 3 });
+  const sentencesOf = (xs: readonly Exercise[]) => [...xs, ...(again ? [again.exercise] : [])].map((x) => sentenceOf(x) ?? "");
 
   const of: { [P in typeof part]: (p: PackParts) => Slot[] } = {
     talk: ({ talk }) => {
       const replies = freshFirst(talk.replies.map((r) => ({ ...r, id: r.exercise.id })), seen, rng).map((r) => said(r, "reply"));
-      return [opens, { items: cards }, { items: heard(talk.scene, talk.asks) }, { items: replies.slice(0, 1) }, more, { items: replies.slice(1, 2), want: 2 }, mistake, speak, closes];
+      return [opens, { items: cards }, { items: heard(talk.scene, talk.asks) }, { items: replies.slice(0, 1) }, more, { items: replies.slice(1, 2), want: 2 }, mistake, speak(sentencesOf([])), closes];
     },
     hear: ({ hear }) => (hear ? [opens, { items: cards }, { items: heard(hear.scene, hear.asks) }, more, { items: [said(hear.message, "message")] }, mistake, closes] : []),
     drill: () => {
       const typed = draw(pack.exercises.filter((x) => !isPicked(x)));
       const mended = typed.find((x) => x.kind === "correct");
-      const xs = [...draw(pack.exercises.filter(isPicked), DRILLED), ...typed.filter((x) => x.kind !== "correct" || x === mended).slice(0, DRILLED)].map((x): Slot => ({ items: [exercise(x)] }));
+      const picked = draw(pack.exercises.filter(isPicked), DRILLED);
+      const drilled = eachOnce([...picked, ...typed.filter((x) => x.kind !== "correct" || x === mended)]).slice(0, picked.length + DRILLED);
+      const has = sentencesOf(drilled);
+      const build = buildItem(pack, fresh, rng, k.id, has);
+      const xs = drilled.map((x): Slot => ({ items: [exercise(x)] }));
       const last = xs.length === 2 * DRILLED ? [{ ...xs.pop()!, want: 2 }] : [];
       const tip: Item[] = pack.tip ? [{ id: k.id("tip"), kind: "tip", tip: pack.tip }] : [];
-      return [opens, { items: cards }, { items: tip }, ...xs.slice(0, 2), { items: buildItem(pack, fresh, rng, k.id), want: 0 }, ...xs.slice(2, 3), more, ...xs.slice(3), ...last, mistake, speak, closes];
+      return [opens, { items: cards }, { items: tip }, ...xs.slice(0, 2), { items: build, want: 0 }, ...xs.slice(2, 3), more, ...xs.slice(3), ...last, mistake, speak([...has, ...build.map((x) => x.sentence.en)]), closes];
     },
     read: ({ read }) => {
       const { questions, statement } = read;
