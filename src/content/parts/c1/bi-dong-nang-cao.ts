@@ -1,0 +1,121 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: ["accelerate", "consistent", "formerly"] },
+  talk: {
+    // in the order of the talk: the owner (d3) comes before the damage (d2)
+    pieces: [
+      { to: 5, ask: ["c1-n11-d1"] },
+      { to: 9, ask: ["c1-n11-d3"] },
+      { to: 12, ask: ["c1-n11-d2"] },
+    ],
+    replies: [
+      reply(
+        "c1-n11-p1",
+        "The new boss is said to be very strict about punctuality.",
+        [
+          "Great! So we can come in whenever we like.",
+          "Oh no! I never know where to put commas.",
+          "Right. I'd better set two alarms tonight, then.",
+        ],
+        2,
+        "Is said to be là nghe đồn: Nghe nói sếp mới rất khắt khe chuyện giờ giấc. Vậy thì đừng đi muộn: Right. I'd better set two alarms tonight, then. (Được rồi. Thế thì tối nay mình phải đặt hai báo thức.) We can come in whenever we like là hiểu ngược, còn where to put commas là nghe punctuality (sự đúng giờ) thành punctuation (dấu câu).",
+      ),
+      reply(
+        "c1-n11-p2",
+        "We were told there'd be a sea view. We're looking at a car park.",
+        [
+          "I'm so sorry. Let me see what else is free.",
+          "I'm afraid the car park is full this evening.",
+          "How lovely! It must be beautiful at sunset.",
+        ],
+        0,
+        "Khách đang phàn nàn: Người ta bảo phòng nhìn ra biển, vậy mà trước mặt chúng tôi là bãi đỗ xe. Hãy xin lỗi và tìm phòng khác: I'm so sorry. Let me see what else is free. (Tôi rất xin lỗi. Để tôi xem còn phòng nào trống.) The car park is full là tưởng khách cần chỗ đỗ xe, còn It must be beautiful at sunset là chỉ nghe thấy sea view.",
+      ),
+      reply(
+        "c1-n11-p3",
+        "Dan's rumoured to be leaving, but you didn't hear it from me.",
+        [
+          "Good. So he's decided to stay after all.",
+          "Don't worry. I won't say who told me.",
+          "Sorry. Shall I say it again for you?",
+        ],
+        1,
+        "Đây là một lời dặn khéo: Nghe đồn Dan sắp nghỉ việc, nhưng đừng bảo là tôi kể nhé. Hãy hứa giữ kín: Don't worry. I won't say who told me. (Yên tâm. Tôi sẽ không nói là ai kể đâu.) He's decided to stay after all là hiểu ngược, còn Shall I say it again for you? là tưởng người kia nghe không rõ.",
+      ),
+    ],
+  },
+  drill: { title: "Is said to be, to have been" },
+  read: {},
+  own: {
+    title: "Chuyện người ta vẫn đồn",
+    ask: [
+      askCard(
+        "HAUNTED?",
+        "Bạn nghỉ đêm ở một khách sạn cổ trên núi. Hỏi bà chủ xem có đúng là người ta đồn khách sạn này có ma không.",
+        [
+          "Is it true that this hotel is said to be haunted?",
+          "Is it true that the hotel is said to be haunted?",
+          "Is it true that this hotel is supposed to be haunted?",
+          "Is it true that the hotel is supposed to be haunted?",
+          "Is this hotel said to be haunted?",
+          "Is the hotel said to be haunted?",
+          "Is this hotel really supposed to be haunted?",
+          "Is this hotel supposed to be haunted?",
+          "Is it true that this hotel is haunted?",
+          "Is it true that the hotel is haunted?",
+          "Is there supposed to be a ghost here?",
+          "Is there said to be a ghost here?",
+        ],
+        "Có đúng là người ta đồn khách sạn này có ma không ạ?",
+        "Only in room nine. Now, here's your key: number nine!",
+        "Chỉ phòng số chín thôi. Còn đây là chìa khóa của bạn: số chín!",
+      ),
+      askCard(
+        "AGE?",
+        "Trong viện bảo tàng có một chiếc bình cổ không ghi thông tin gì. Hỏi anh hướng dẫn viên xem người ta cho rằng nó bao nhiêu tuổi.",
+        [
+          "How old is it thought to be?",
+          "How old is it believed to be?",
+          "How old is this vase thought to be?",
+          "How old is this vase believed to be?",
+          "How old is the vase thought to be?",
+          "How old is the vase believed to be?",
+          "How old is it estimated to be?",
+          "How old is it said to be?",
+          "How old is it supposed to be?",
+          "How old is this vase supposed to be?",
+          "How old do people think it is?",
+          "How old do experts think it is?",
+        ],
+        "Người ta cho rằng nó bao nhiêu tuổi ạ?",
+        "About two thousand years. So please don't lean on it!",
+        "Khoảng hai nghìn năm. Nên xin bạn đừng tựa vào nó!",
+      ),
+    ],
+    write: {
+      prompt: "Oscar đang viết một cuốn sách về những lời đồn và chuyện kỳ lạ khắp thế giới. Viết cho anh ấy một email về một nơi mà người ở quê bạn, ở trường cũ hoặc ở khu bạn sống hay đồn đại: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Đó là nơi nào (ngôi nhà, cái cây, cây cầu…), người ta đồn gì", "Chuyện gì được cho là đã xảy ra ở đó", "Bạn có tin không, vì sao"],
+      model: "Dear Oscar,\nThe old cinema in my town, which closed twenty years ago, is said to be haunted. A musician is believed to have died there during a storm, and strange music is reported to have been heard ever since. I have walked past it hundreds of times and heard only cats, so I don't believe a word of it. My grandmother, however, still crosses the street!\nBest wishes,\nLoan",
+      minWords: 40,
+      help: [
+        ["There is an old tree near my school.", "Gần trường tôi có một cây cổ thụ."],
+        ["It is said to be haunted.", "Người ta đồn là ở đó có ma."],
+        ["It is said to bring good luck.", "Người ta nói rằng nó đem lại may mắn."],
+        ["It is believed to be", "Người ta tin rằng nó…"],
+        ["more than a hundred years old.", "hơn một trăm năm tuổi."],
+        ["Somebody is believed to have", "Người ta tin rằng có ai đó đã…"],
+        ["hidden some gold there.", "giấu vàng ở đó."],
+        ["Strange lights are reported to have been seen", "Nghe nói từng có người thấy ánh sáng lạ"],
+        ["late at night.", "lúc đêm khuya."],
+        ["I don't believe a word of it because", "Tôi chẳng tin chút nào, vì…"],
+        ["I'm not sure what to believe.", "Tôi không biết nên tin hay không."],
+        ["Best wishes,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Chuyện đã xảy ra từ trước, sau to bạn đã dùng have + quá khứ phân từ chưa (He is said to have died in 1950, không viết He is said to die in 1950)?",
+      "Người hoặc vật bị tác động, bạn đã thêm been chưa (The gold is believed to have been stolen, không viết The gold is believed to have stolen)?",
+    ],
+  },
+});

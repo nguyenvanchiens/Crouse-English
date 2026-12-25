@@ -98,7 +98,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     mc("b2-n14-d1", "Why does Sarah look tired?", ["She has been working late on a new project.", "She goes to see her mother every evening.", "She has just come out of hospital herself.", "She has been travelling a lot for work."], 1, "I go to the hospital every evening after work, so I usually go to bed after midnight. Người nằm viện là mẹ cô, không phải cô."),
-    listenQ("b2-n14-d2", "What does Phong offer to do?", "Would she like some fruit? I know a shop that sells the best mangoes in town. Then I'll buy a box tomorrow. The shop is on the way to the hospital.", ["Drive Sarah to the hospital", "Take Sarah's place at work", "Speak to her mother's doctor", "Buy fruit for Sarah's mother"], 3, "Phong biết một cửa hàng bán xoài ngon nhất thành phố và hứa mai sẽ mua một hộp mang cho mẹ Sarah."),
+    listenQ("b2-n14-d2", "What does Phong offer to do?", "Would she like some fruit? I know a shop that sells the best mangoes in town. That's kind of you. She loves fruit, especially mangoes. Then I'll buy a box tomorrow. The shop is on the way to the hospital.", ["Drive Sarah to the hospital", "Take Sarah's place at work", "Speak to her mother's doctor", "Buy fruit for Sarah's mother"], 3, "Phong biết một cửa hàng bán xoài ngon nhất thành phố và hứa mai sẽ mua một hộp mang cho mẹ Sarah."),
     mc("b2-n14-d3", "How does Sarah feel about Phong's offer?", ["Embarrassed, because her mother doesn't like fruit", "Annoyed, because she would rather be left alone", "Grateful, because he is the first one to help", "Surprised, because Phong has never met her mother"], 2, "It's the first time anyone here has offered to help me: cô cảm động và biết ơn."),
   ],
   reading: reading({

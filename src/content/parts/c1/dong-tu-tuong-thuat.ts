@@ -1,0 +1,121 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["batch", "attribute"], read: ["scale", "authorities", "restore"] },
+  talk: {
+    // d3 needs the accusation of line 4 as well as the promise of line 12
+    pieces: [
+      { to: 6, ask: ["c1-n10-d1"] },
+      { to: 10, ask: ["c1-n10-d2"] },
+      { to: 12, ask: ["c1-n10-d3"] },
+    ],
+    replies: [
+      reply(
+        "c1-n10-p1",
+        "Tom claims he was stuck in traffic. At eleven at night!",
+        [
+          "Good. So he's finally told you the truth.",
+          "I know. I find that hard to believe, too.",
+          "Did he? And did he get his money back?",
+        ],
+        1,
+        "Claims cho thấy người kia không tin: Tom bảo là bị kẹt xe. Mười một giờ đêm cơ đấy! Hãy cùng tỏ ý nghi ngờ: I know. I find that hard to believe, too. (Ừ. Mình cũng thấy khó tin.) He's finally told you the truth là tin hẳn lời Tom, còn Did he get his money back? là hiểu claim thành đòi bồi thường.",
+      ),
+      reply(
+        "c1-n10-p2",
+        "I'm not accusing anybody, but someone's eaten my yoghurt again.",
+        [
+          "Don't look at me! I only eat fruit.",
+          "Thanks! I'd love one. Is it strawberry?",
+          "Well done! You deserve a little treat.",
+        ],
+        0,
+        "Thật ra người kia đang dò xem ai làm: Tôi không buộc tội ai, nhưng lại có người ăn mất sữa chua của tôi. Không phải bạn thì đáp: Don't look at me! I only eat fruit. (Đừng nhìn tôi! Tôi chỉ ăn trái cây thôi.) I'd love one là nhận một lời mời, còn You deserve a little treat là tưởng chính người kia vừa ăn.",
+      ),
+      reply(
+        "c1-n10-p3",
+        "I should point out that the last bus leaves in ten minutes.",
+        [
+          "Where? I can't see any bus from here.",
+          "Never mind. We'll get the one after.",
+          "Is that the time? We'd better run!",
+        ],
+        2,
+        "Người kia nhắc giờ để giục bạn: Phải nói để bạn biết, mười phút nữa là chuyến xe cuối chạy. Hãy đáp: Is that the time? We'd better run! (Muộn thế rồi cơ à? Mình chạy mau thôi!) I can't see any bus là hiểu point out thành chỉ tay vào xe, còn We'll get the one after là quên rằng sau chuyến cuối chẳng còn chuyến nào.",
+      ),
+    ],
+  },
+  drill: { title: "Claim, concede, attribute… to" },
+  read: {},
+  own: {
+    title: "Ai đúng, ai sai?",
+    ask: [
+      askCard(
+        "DELAY – CAUSE?",
+        "Tàu của bạn trễ hai tiếng. Elsie, người đi cùng, vừa nghe nhà ga thông báo. Hỏi cô ấy xem họ cho rằng tàu trễ là do đâu.",
+        [
+          "What do they attribute the delay to?",
+          "What did they attribute the delay to?",
+          "What are they attributing the delay to?",
+          "What is the delay attributed to?",
+          "What do they put the delay down to?",
+          "What are they putting the delay down to?",
+          "What are they blaming the delay on?",
+          "What are they blaming for the delay?",
+          "What do they say caused the delay?",
+          "What do they say is causing the delay?",
+          "What reason did they give for the delay?",
+          "What reason are they giving for the delay?",
+        ],
+        "Họ cho rằng tàu trễ là do đâu?",
+        "Leaves on the line. In the middle of summer!",
+        "Lá rụng trên đường ray. Giữa mùa hè cơ đấy!",
+      ),
+      askCard(
+        "OF WHAT?",
+        "Victor, bạn cùng nhà, đi xa về, nhìn chậu cây chết khô rồi nhìn bạn chằm chằm. Hỏi xem chính xác thì anh ấy đang buộc tội bạn điều gì.",
+        [
+          "What exactly are you accusing me of?",
+          "What are you accusing me of?",
+          "What are you accusing me of, exactly?",
+          "Exactly what are you accusing me of?",
+          "What exactly am I being accused of?",
+          "What am I being accused of?",
+          "What am I accused of?",
+          "What exactly am I accused of?",
+          "So what exactly are you accusing me of?",
+          "So what am I being accused of?",
+          "What am I supposed to have done?",
+          "Are you accusing me of something?",
+        ],
+        "Chính xác thì bạn đang buộc tội mình điều gì?",
+        "Murder! All that poor plant wanted was a glass of water!",
+        "Tội giết cây! Cái cây tội nghiệp ấy chỉ cần một cốc nước thôi mà!",
+      ),
+    ],
+    write: {
+      prompt: "Priya làm chương trình radio “Who's Right?”, chuyên phân xử những vụ cãi nhau nho nhỏ ở nhà, ở lớp, ở chỗ làm. Viết cho cô ấy một email kể một vụ như thế mà bạn biết: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Ai cãi nhau với ai, về chuyện gì", "Mỗi bên khăng khăng điều gì, có ai chịu nhận sai không", "Theo bạn thì ai có lý, vì sao"],
+      model: "Dear Priya,\nMy parents cannot agree about our enormous electricity bill. My mother claims that my father's old fridge is to blame. He dismisses this as nonsense and attributes the problem to her hairdryer. When I pointed out that the fridge runs day and night, he conceded that it was rather noisy, but he maintains that it saves us money. Personally, I believe my mother has a point, because our neighbours pay half as much.\nBest wishes,\nKiet",
+      minWords: 40,
+      help: [
+        ["My parents cannot agree about", "Bố mẹ tôi không thể thống nhất về chuyện…"],
+        ["A friend and I had an argument about", "Tôi và một người bạn đã cãi nhau về…"],
+        ["She claims that", "Cô ấy cứ khẳng định rằng…"],
+        ["it was not her fault.", "đó không phải lỗi của cô ấy."],
+        ["He dismisses this as nonsense.", "Anh ấy gạt đi, cho đó là chuyện vớ vẩn."],
+        ["He attributes the problem to", "Anh ấy cho rằng vấn đề là do…"],
+        ["When I pointed out that", "Khi tôi chỉ ra rằng…"],
+        ["he conceded that", "anh ấy đành thừa nhận rằng…"],
+        ["but he still maintains that", "nhưng anh ấy vẫn một mực cho rằng…"],
+        ["Personally, I believe she has a point,", "Cá nhân tôi thấy cô ấy nói có lý,"],
+        ["What do you think?", "Theo bạn thì sao?"],
+        ["Best wishes,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Sau dismiss, bạn đã dùng as chưa (He dismisses the idea as silly, không viết He dismisses that the idea is silly)?",
+      "Nói về nguyên nhân, sau attribute bạn đã dùng to chưa (She attributes the problem to his fridge, không viết She attributes the problem for his fridge)?",
+    ],
+  },
+});

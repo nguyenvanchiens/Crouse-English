@@ -108,7 +108,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("b2-n10-d1", "What happened to sales in the shops in May?", "There was a sharp fall in May, from nine thousand to just under seven thousand units.", ["They rose steadily to nine thousand units.", "They fell slightly by seven hundred units.", "They levelled off at around seven thousand units.", "They fell sharply to just under seven thousand units."], 3, "A sharp fall… from nine thousand to just under seven thousand: giảm mạnh, xuống còn chưa đến bảy nghìn."),
-    mc("b2-n10-d2", "According to Minh, what was the main reason for the fall?", ["The price increase", "Heavy rain", "Problems with the website", "Fewer shop staff"], 1, "Mainly because of the heavy rain. Việc tăng giá chỉ ảnh hưởng một chút."),
+    mc("b2-n10-d2", "According to Minh, what was the main reason for the fall?", ["The price increase", "Heavy rain", "Problems with the website", "Fewer shop staff"], 1, "Mainly because of the heavy rain: chủ yếu là vì mưa lớn."),
     mc("b2-n10-d3", "What can we infer about the price increase?", ["It caused most of the fall in shop sales.", "It did not seriously hurt demand.", "It will be cancelled next quarter.", "It made online sales fall."], 1, "Câu suy luận: giá tăng ba phần trăm mà nhu cầu chỉ giảm khoảng một phần trăm (Only slightly), và lý do chính của đợt giảm tháng Năm là mưa lớn. Vậy việc tăng giá không ảnh hưởng nhiều."),
   ],
   reading: reading({

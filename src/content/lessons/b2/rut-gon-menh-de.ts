@@ -81,7 +81,7 @@ export default lesson({
     A("We were founded in two thousand and five, and now we have three factories.", "Chúng tôi thành lập năm hai nghìn không trăm linh năm, và giờ đã có ba nhà máy."),
     B("Impressive. Who's the man standing by the window?", "Ấn tượng thật. Người đàn ông đang đứng cạnh cửa sổ là ai vậy?"),
     A("That's Mr Pham, our director. He worked in Korea for ten years, so he knows your market very well.", "Đó là ông Phạm, giám đốc của chúng tôi. Ông ấy làm việc ở Hàn Quốc mười năm nên rất hiểu thị trường của ông."),
-    B("That's useful. Are all the products in this room made here?", "Hay quá. Tất cả sản phẩm trong phòng này đều sản xuất ở đây à?"),
+    B("That's useful. Are all the products in this room made in Vietnam?", "Hay quá. Tất cả sản phẩm trong phòng này đều sản xuất ở Việt Nam à?"),
     A("Most of them, yes. Everything on this shelf comes from our Binh Duong factory.", "Phần lớn là vậy ạ. Mọi thứ trên kệ này đều từ nhà máy Bình Dương của chúng tôi."),
     B("The packaging looks great. What's it made of?", "Bao bì trông đẹp quá. Nó làm bằng gì vậy?"),
     A("Recycled paper. A local team designed it last year.", "Giấy tái chế ạ. Một nhóm trong nước đã thiết kế nó hồi năm ngoái."),
@@ -107,7 +107,7 @@ Today, most of the furniture produced by Mai Lan is made from wood grown on cert
 
 The company's head office, located on the outskirts of Thu Dau Mot, was refurbished last year. Designed by a young Vietnamese architect, the new building uses natural light and ventilation, cutting electricity costs by almost a third. Visitors arriving at the entrance are greeted by the original wooden chair that started it all, displayed in a glass case.
 
-The company is also known for the way it treats its workers. Every year it takes on around forty school leavers from the province and trains them for two years before they join the production line. Many of today's supervisors started as trainees, and staff turnover is less than half the industry average. In a sector where factories often struggle to keep skilled carpenters, this has become one of Mai Lan's biggest advantages.
+The company is also known for the way it treats its workers. Every year it takes on around forty school leavers from the area and trains them for two years before they join the production line. Many of today's supervisors started as trainees, and staff turnover is less than half the industry average. In a sector where factories often struggle to keep skilled carpenters, this has become one of Mai Lan's biggest advantages.
 
 Not everything has gone smoothly. Faced with rising wood prices and strong competition from other countries, Mai Lan had to close one of its four factories in 2023. Nevertheless, the managing director, the daughter of one of the founders, remains optimistic. "Having survived those difficult early years, we are not afraid of challenges," she says. "Our customers want furniture that is beautiful, strong and responsibly made, and that is exactly what we do."`,
     glossary: [

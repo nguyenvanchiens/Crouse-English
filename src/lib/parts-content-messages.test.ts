@@ -2,20 +2,24 @@ import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
 import { PARTS_A2 } from "@/content/parts/a2";
 import { PARTS_B1 } from "@/content/parts/b1";
+import { PARTS_B2 } from "@/content/parts/b2";
+import { PARTS_C1 } from "@/content/parts/c1";
 import type { DialogueStep, LessonParts, ReadingStep, ScenePiece } from "@/content/types";
 import { stretchOf } from "./scene";
 import { normalize } from "./scoring";
 
 /*
  * What the short sessions are made of in the courses that practise sentences and end a lesson with a message
- * (content/parts/a2, b1), checked lesson by lesson:
+ * (content/parts/a2, b1, b2, c1), checked lesson by lesson:
  *   npx vitest run src/lib/parts-content-messages.test.ts -t <lesson>
  */
 
-/** `must`: the words a learner has to write, from and to; `model`: those of the message shown afterwards. */
+/** `must`: the words a learner has to write, from and to; `model`: those of the message shown afterwards; `heard`, `said`: the most words of what is heard, and of an answer to it. */
 const LEVELS = [
-  { slug: "tieng-anh-a2", all: PARTS_A2, must: [20, 30], model: [30, 50] },
-  { slug: "tieng-anh-b1", all: PARTS_B1, must: [30, 35], model: [45, 60] },
+  { slug: "tieng-anh-a2", all: PARTS_A2, must: [20, 30], model: [30, 50], heard: 14, said: 14 },
+  { slug: "tieng-anh-b1", all: PARTS_B1, must: [30, 35], model: [45, 60], heard: 14, said: 14 },
+  { slug: "tieng-anh-b2", all: PARTS_B2, must: [35, 35], model: [55, 70], heard: 18, said: 16 },
+  { slug: "tieng-anh-c1", all: PARTS_C1, must: [40, 40], model: [65, 80], heard: 18, said: 16 },
 ] as const;
 
 const count = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
@@ -49,7 +53,7 @@ function checkPieces(pieces: ScenePiece[], lines: number, ids: string[]) {
   expect(pieces.flatMap((p) => p.ask).sort(), "every question is asked once").toEqual([...ids].sort());
 }
 
-for (const { slug: courseSlug, all, must, model } of LEVELS) {
+for (const { slug: courseSlug, all, must, model, heard, said } of LEVELS) {
   const course = COURSES.find((c) => c.slug === courseSlug)!;
   const inCourse = course.modules.flatMap((m) => m.lessons.filter((l) => !l.review && !l.final).map((l) => ({ l })));
   const bank = new Set((course.wordBank ?? []).flatMap((t) => t.words.map((w) => w.word)));
@@ -117,7 +121,7 @@ for (const { slug: courseSlug, all, must, model } of LEVELS) {
           expect(new Set(x.options.map(normalize)).size, x.id).toBe(3);
           for (const o of [x.audioText, ...x.options]) {
             expect(o, `${x.id} is in English`).not.toMatch(VIETNAMESE);
-            expect(count(o), `${x.id}: short enough to hear once: ${o}`).toBeLessThanOrEqual(14);
+            expect(count(o), `${x.id}: short enough to hear once: ${o}`).toBeLessThanOrEqual(o === x.audioText ? heard : said);
           }
           const right = x.options[x.answer].length;
           const other = Math.max(...x.options.filter((_, i) => i !== x.answer).map((o) => o.length));
@@ -131,8 +135,8 @@ for (const { slug: courseSlug, all, must, model } of LEVELS) {
         expect(talk.length, "words of the conversation").toBeLessThanOrEqual(2);
         expect(read.length, "words of the reading text").toBeLessThanOrEqual(3);
         expect(talk.length + read.length, "words of the lesson's parts").toBeGreaterThanOrEqual(2);
-        const said = d.lines.map((x) => x.en).join(" ");
-        expect(talk.filter((w) => !standsIn(said, w)), "not in the conversation").toEqual([]);
+        const lines = d.lines.map((x) => x.en).join(" ");
+        expect(talk.filter((w) => !standsIn(lines, w)), "not in the conversation").toEqual([]);
         expect(read.filter((w) => !standsIn(r.paragraphs.join(" "), w)), "not in the reading text").toEqual([]);
       });
 

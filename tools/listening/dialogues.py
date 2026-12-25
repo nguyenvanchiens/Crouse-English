@@ -1,4 +1,4 @@
-"""The conversations of the A1, A2 and B1 lessons, said by synthetic voices (voice.py), one for each role.
+"""The conversations of the lessons from A1 to C1, said by synthetic voices (voice.py), one for each role.
 
     npx vite-node --config vitest.config.ts tools/listening/dialogues.ts     the text, from the lessons
     python tools/listening/dialogues.py                                      the sound of every conversation

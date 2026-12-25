@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: ["frequently", "unwilling", "shortage"] },
+  talk: {
+    // d3 is about the way Mark helps from the first line to the last
+    pieces: [
+      { to: 4, ask: ["b2-n20-d1"] },
+      { to: 8, ask: ["b2-n20-d2"] },
+      { to: 12, ask: ["b2-n20-d3"] },
+    ],
+    replies: [
+      reply(
+        "b2-n20-p1",
+        "I'd like to raise a concern about Friday's deadline.",
+        ["Great idea! How many tickets will we need?", "Go ahead. What exactly are you worried about?", "Well done! You really deserve more money."],
+        1,
+        "Raise a concern là nêu một mối lo: Tôi có một điều lo ngại về hạn chót thứ Sáu. Đáp: Go ahead. What exactly are you worried about? (Bạn nói đi. Cụ thể là bạn lo điều gì?) How many tickets will we need? là nghe concern thành concert (buổi hòa nhạc), còn You really deserve more money là tưởng raise nói chuyện tăng lương.",
+      ),
+      reply(
+        "b2-n20-p2",
+        "I'm afraid we're looking for someone a little more experienced.",
+        ["I understand. Thank you for letting me know.", "That's great! When would you like me to start?", "What does she look like? I may have seen her."],
+        0,
+        "Đây là lời từ chối khéo sau phỏng vấn: Rất tiếc, chúng tôi đang tìm người có nhiều kinh nghiệm hơn. Đáp: I understand. Thank you for letting me know. (Tôi hiểu. Cảm ơn đã cho tôi biết.) When would you like me to start? là tưởng mình được nhận, còn What does she look like? là tưởng họ đi tìm người lạc.",
+      ),
+      reply(
+        "b2-n20-p3",
+        "It's a strong proposal, but it's perhaps a little on the long side.",
+        ["Sorry, I only printed it on the front.", "Thanks! So there's nothing I need to change.", "I see. Shall I cut the last two pages?"],
+        2,
+        "On the long side là cách chê nhẹ: Bản đề xuất tốt lắm, nhưng có lẽ hơi dài. Hãy đề nghị rút gọn: I see. Shall I cut the last two pages? (Tôi hiểu. Tôi bỏ hai trang cuối nhé?) So there's nothing I need to change là chỉ nghe thấy lời khen, còn I only printed it là hiểu side thành mặt giấy.",
+      ),
+    ],
+  },
+  drill: { title: "Họ từ và make, do, meet, raise" },
+  read: {},
+  own: {
+    title: "Điểm mạnh của bạn",
+    ask: [
+      askCard(
+        "DECISION?",
+        "Tuần trước bạn gửi bản đề xuất cho ông Cooper, một khách hàng. Gọi điện hỏi xem bên ông ấy đã quyết định chưa.",
+        [
+          "Have you made a decision yet?",
+          "Have you made a decision?",
+          "Have you made your decision yet?",
+          "Have you made a final decision yet?",
+          "Have you reached a decision yet?",
+          "Have you come to a decision yet?",
+          "Have you taken a decision yet?",
+          "Have you been able to make a decision yet?",
+          "Have you made up your mind yet?",
+          "Have you decided yet?",
+          "Have you decided?",
+        ],
+        "Bên ông đã quyết định chưa ạ?",
+        "Yes, we love it! Our director is just looking for a pen.",
+        "Rồi, chúng tôi rất thích! Giám đốc chỉ còn đang tìm bút để ký thôi.",
+      ),
+      askCard(
+        "DEADLINE?",
+        "Thứ Sáu này phải nộp báo cáo mà việc vẫn còn rất nhiều. Hỏi Emily, trưởng nhóm, xem chị ấy có nghĩ là cả nhóm kịp hạn chót không.",
+        [
+          "Do you think we can meet the deadline?",
+          "Do you think we'll meet the deadline?",
+          "Do you think we'll be able to meet the deadline?",
+          "Do you think we can make the deadline?",
+          "Can we meet the deadline?",
+          "Will we meet the deadline?",
+          "Will we be able to meet the deadline?",
+          "Are we going to meet the deadline?",
+          "Can we meet Friday's deadline?",
+          "Do you think we can finish on time?",
+          "Do you think we'll finish on time?",
+          "Can we finish on time?",
+        ],
+        "Chị có nghĩ là mình kịp hạn chót không?",
+        "Yes, if everybody stays out of the karaoke bar!",
+        "Kịp chứ, nếu không ai rủ nhau đi karaoke!",
+      ),
+    ],
+    write: {
+      prompt: "Ms Taylor đang tìm người cho một chương trình tình nguyện mùa hè: hai tuần làm sạch bãi biển trên một hòn đảo. Bạn muốn tham gia. Viết email giới thiệu mình với cô: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Điểm mạnh nhất của bạn, kèm một ví dụ (ở chỗ làm, ở trường, ở nhà)", "Một điều bạn đang cố gắng làm tốt hơn", "Vì sao bạn muốn tham gia"],
+      model: "Dear Ms Taylor,\nI would like to join your summer programme. My greatest strength is my reliability. At work, I always meet my deadlines, and I take responsibility if something goes wrong. I can be a little impatient, but I am making an effort to listen more. I want to take part because I would like to do something useful for the environment.\nYours sincerely,\nThu",
+      minWords: 35,
+      help: [
+        ["I would like to join your summer programme.", "Tôi muốn tham gia chương trình mùa hè của cô."],
+        ["My greatest strength is my reliability.", "Điểm mạnh nhất của tôi là đáng tin cậy."],
+        ["My greatest strength is my patience.", "Điểm mạnh nhất của tôi là sự kiên nhẫn."],
+        ["I always meet my deadlines,", "Tôi luôn làm xong việc đúng hạn,"],
+        ["I take responsibility for my mistakes.", "Tôi nhận trách nhiệm về lỗi của mình."],
+        ["For example, last month I", "Ví dụ, tháng trước tôi…"],
+        ["I can be a little careless, but", "Đôi khi tôi hơi bất cẩn, nhưng…"],
+        ["I can be a little impatient, but", "Đôi khi tôi hơi thiếu kiên nhẫn, nhưng…"],
+        ["I am making an effort to", "tôi đang cố gắng…"],
+        ["I want to take part because", "Tôi muốn tham gia vì…"],
+        ["I would like to do something useful.", "tôi muốn làm một việc có ích."],
+        ["Yours sincerely,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Sau my, the, a, bạn đã dùng danh từ chứ không phải tính từ chưa (My strength is my reliability, không viết My strength is my reliable)?",
+      "Động từ và danh từ đã đi đúng đôi chưa (make an effort, meet a deadline, không viết do an effort, finish a deadline)?",
+    ],
+  },
+});

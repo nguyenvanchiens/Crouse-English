@@ -150,7 +150,7 @@ export const EXERCISES: Record<string, [en: string, vi: string]> = {
   "b2-n06-11": ["Write down the hotel address in case your phone battery dies.", "Hãy ghi lại địa chỉ khách sạn phòng khi điện thoại của bạn hết pin."],
   "b2-n06-12": ["We'll launch the new app on Monday unless the tests show a serious problem.", "Chúng ta sẽ ra mắt ứng dụng mới vào thứ Hai, trừ khi kết quả kiểm thử cho thấy có lỗi nghiêm trọng."],
   "b2-n06-13": ["As long as you finish the report by Friday, you can take Monday off.", "Miễn là bạn hoàn thành báo cáo trước thứ Sáu, bạn có thể nghỉ thứ Hai."],
-  "b2-n06-14": ["Hurry up, otherwise we'll miss the train.", "Nhanh lên, không thì chúng ta sẽ lỡ tàu."],
+  "b2-n06-14": ["Hurry up; otherwise, we'll miss the train.", "Nhanh lên, không thì chúng ta sẽ lỡ tàu."],
   "b2-n07-d1": ["He didn't want to bother her.", "Anh ấy không muốn làm phiền cô ấy."],
   "b2-n07-d3": ["She is kind and tells him what to do next time.", "Cô ân cần và chỉ cho anh lần sau nên làm gì."],
   "b2-n07-r1": ["To look back at the launch and suggest improvements", "Để nhìn lại lần khai trương và đề xuất cải tiến"],

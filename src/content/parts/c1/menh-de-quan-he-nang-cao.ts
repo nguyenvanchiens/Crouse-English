@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["appoint", "swap"], read: ["assess", "extent", "enforce"] },
+  talk: {
+    // the complaints and who hears them come first; at line 7 the talk turns to what the staff suggest
+    pieces: [
+      { to: 6, ask: ["c1-n12-d1"] },
+      { to: 12, ask: ["c1-n12-d2", "c1-n12-d3"] },
+    ],
+    replies: [
+      reply(
+        "c1-n12-p1",
+        "The venue might fall through, in which case we'd have to postpone.",
+        ["Don't worry. I'll help you carry the case.", "Great! I'm so glad the date is settled.", "Then let's keep another weekend free, too."],
+        2,
+        "In which case là nếu vậy thì: Có khi không thuê được chỗ ấy, nếu vậy thì phải hoãn. Hãy tính trước: Then let's keep another weekend free, too. (Vậy mình để trống thêm một cuối tuần nữa nhé.) Carry the case là hiểu case thành cái vali, còn the date is settled là bỏ sót chữ might.",
+      ),
+      reply(
+        "c1-n12-p2",
+        "He's the kind of colleague without whose advice we'd all manage perfectly well.",
+        ["Oh dear. Does he always tell you what to do?", "What a pity he's leaving. Who'll advise you now?", "Then let's invite him to advise our team, too."],
+        0,
+        "Nghe như khen, nhưng là mỉa: Không có lời khuyên của anh ta thì bọn mình vẫn ổn cả. Hãy thông cảm: Oh dear. Does he always tell you what to do? (Ôi trời. Lúc nào anh ta cũng chỉ bảo mọi người à?) What a pity và let's invite him đều là tưởng người kia khen thật.",
+      ),
+      reply(
+        "c1-n12-p3",
+        "We've read your proposal, some parts of which we found rather ambitious.",
+        ["Thank you. We're delighted that you like our proposal.", "I see. Which parts strike you as unrealistic?", "Of course. We can easily make it more ambitious."],
+        1,
+        "Rather ambitious là lời chê lịch sự: Chúng tôi đã đọc đề xuất và thấy vài phần hơi tham vọng, tức là khó làm được. Hãy hỏi cho rõ: I see. Which parts strike you as unrealistic? (Vâng. Anh chị thấy phần nào chưa thực tế ạ?) We're delighted và more ambitious đều là tưởng mình được khen.",
+      ),
+    ],
+  },
+  drill: { title: "To whom, whereby, most of which" },
+  read: {},
+  own: {
+    title: "Đón một người mới đến",
+    ask: [
+      askCard(
+        "PROBLEM – REPORT?",
+        "Bạn vừa dọn vào một tòa chung cư thì thấy trong phòng có mấy thứ bị hỏng. Hỏi người đàn ông ngồi ở quầy dưới sảnh xem có ai để bạn báo sự cố không.",
+        [
+          "Is there someone to whom I can report a problem?",
+          "Is there anyone to whom I can report a problem?",
+          "Is there someone I can report a problem to?",
+          "Is there anyone I can report a problem to?",
+          "Is there somebody I can report a problem to?",
+          "Is there someone I can speak to about a problem?",
+          "Is there anyone I can talk to about a problem?",
+          "To whom should I report a problem?",
+          "Who should I report a problem to?",
+          "Who can I report a problem to?",
+          "Who do I report a problem to?",
+          "Could you tell me who I should report a problem to?",
+        ],
+        "Có ai để tôi báo sự cố không ạ?",
+        "That would be me. What's broken this time?",
+        "Là tôi đây. Lần này lại hỏng cái gì thế?",
+      ),
+      askCard(
+        "COOKING – SYSTEM?",
+        "Emma ở chung nhà với bạn, và tối nào cũng chỉ mình bạn nấu ăn. Đề nghị với cô ấy một cách sắp xếp mới, theo đó hai người thay phiên nhau nấu.",
+        [
+          "How about a system whereby we take turns to cook?",
+          "How about a system whereby we take turns cooking?",
+          "How about a system where we take turns to cook?",
+          "How about a system where we take turns cooking?",
+          "How about an arrangement whereby we take turns to cook?",
+          "Could we have a system whereby we take turns to cook?",
+          "Could we set up a system whereby we take turns to cook?",
+          "Could we agree on a system whereby we take turns to cook?",
+          "Why don't we have a system whereby we take turns to cook?",
+          "Why don't we have an arrangement whereby we take turns to cook?",
+          "Why don't we take turns to cook?",
+          "Shall we take turns to cook?",
+        ],
+        "Hay là mình sắp xếp lại: hai đứa thay phiên nhau nấu ăn nhé?",
+        "Deal! But I must warn you: I can only make toast.",
+        "Nhất trí! Nhưng mình nói trước: mình chỉ biết nướng bánh mì thôi đấy.",
+      ),
+    ],
+    write: {
+      prompt: "Mr Fraser, một người Scotland, sắp đến sống, làm việc hoặc học ở chỗ bạn (khu phố, công ty, lớp học…). Viết cho ông ấy một email chào đón: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Ông ấy sẽ gặp những ai, cần gì thì tìm ai", "Một quy ước ở chỗ bạn, vì sao có quy ước ấy", "Nếu có chuyện trục trặc thì nên làm gì"],
+      model: "Dear Mr Fraser,\nWelcome to our evening class! There are fifteen of us, most of whom come straight from work. If you have any questions, ask Mrs Sau, who has been here the longest. We have an arrangement whereby one person brings snacks for everybody each week, because nobody has time for dinner before class. Our teacher is sometimes held up in traffic, in which case we simply begin without her.\nSee you on Monday,\nThuan",
+      minWords: 40,
+      help: [
+        ["Welcome to our neighbourhood!", "Chào mừng ông đến với khu phố của chúng tôi!"],
+        ["There are about twenty of us, most of whom", "Chúng tôi có khoảng hai mươi người, phần lớn…"],
+        ["have been here for years.", "đã ở đây nhiều năm."],
+        ["come straight from work.", "đi làm về là đến thẳng đây."],
+        ["The person to whom you can turn is", "Người mà ông có thể tìm đến là…"],
+        ["a colleague on whom we all rely.", "một đồng nghiệp mà ai cũng trông cậy."],
+        ["We have an arrangement whereby", "Chúng tôi có một quy ước, theo đó…"],
+        ["everyone takes turns to", "mọi người thay phiên nhau…"],
+        ["because it saves time and money.", "vì như thế đỡ tốn thời gian và tiền bạc."],
+        ["Something may go wrong, in which case", "Có thể sẽ có trục trặc, nếu vậy thì…"],
+        ["just give me a call.", "ông cứ gọi cho tôi."],
+        ["Kind regards,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Ngay sau giới từ, bạn đã dùng whom hoặc which chưa (a friend on whom I rely, không viết a friend on who I rely)?",
+      "Sau dấu phẩy, bạn đã viết of whom, of which thay cho of them chưa (ten people, most of whom live nearby, không viết ten people, most of them live nearby)?",
+    ],
+  },
+});

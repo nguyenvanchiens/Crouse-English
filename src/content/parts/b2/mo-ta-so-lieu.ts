@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["unit", "roughly"], read: ["complicated", "compare", "remain"] },
+  talk: {
+    // the explanation of d3 names the answer of d2 (the rain): d2 comes before it, in the first piece
+    pieces: [
+      { to: 6, ask: ["b2-n10-d1", "b2-n10-d2"] },
+      { to: 12, ask: ["b2-n10-d3"] },
+    ],
+    replies: [
+      reply(
+        "b2-n10-p1",
+        "So we had just under a thousand visitors in June?",
+        ["Yes, nine hundred and eighty, to be exact.", "Yes, a thousand and fifty, to be exact.", "Yes, I think they'll all arrive in June."],
+        0,
+        "Just under là hụt một chút: Vậy là tháng Sáu mình có gần một nghìn khách? Con số phải nhỏ hơn một nghìn: Yes, nine hundred and eighty, to be exact. (Vâng, chính xác là chín trăm tám mươi.) A thousand and fifty là just over, nhỉnh hơn một nghìn, còn they'll all arrive là nói về khách sắp đến.",
+      ),
+      reply(
+        "b2-n10-p2",
+        "Well, this month's figures could be better, couldn't they?",
+        ["Thanks! I'm delighted with the figures, too.", "I know. Let's hope next month is better.", "Yes, I'm feeling much better today, thanks."],
+        1,
+        "Could be better là cách nói giảm của người Anh: Số liệu tháng này chưa tốt lắm nhỉ? Tức là kém, nên hãy thừa nhận: I know. Let's hope next month is better. (Vâng. Mong là tháng sau khá hơn.) I'm delighted là tưởng mình được khen, còn I'm feeling much better là đáp lời hỏi thăm sức khỏe.",
+      ),
+      reply(
+        "b2-n10-p3",
+        "It would be nice to see last year's figures next to these.",
+        ["I'm glad you like it. It took me hours.", "How kind of you! I'd love to come.", "Of course. I'll send you both this afternoon."],
+        2,
+        "Nghe như điều ước, nhưng đây là lời nhờ: Có số liệu năm ngoái đặt cạnh số này để xem thì hay quá. Hãy nhận làm: Of course. I'll send you both this afternoon. (Vâng. Chiều nay tôi gửi cả hai ạ.) I'm glad you like it là đáp lời khen, còn I'd love to come là nhận lời mời.",
+      ),
+    ],
+  },
+  drill: { title: "Rise, fall đi với by, to, of" },
+  read: {},
+  own: {
+    title: "Những con số của bạn",
+    ask: [
+      askCard(
+        "HOW MUCH?",
+        "Kế toán vừa báo với bạn là sang năm tiền thuê văn phòng sẽ tăng. Hỏi xem tăng thêm bao nhiêu.",
+        [
+          "How much will the rent go up by?",
+          "How much will the rent go up?",
+          "How much will it go up by?",
+          "How much will it go up?",
+          "How much is the rent going up by?",
+          "How much is it going up by?",
+          "How much will the rent increase by?",
+          "How much will it increase by?",
+          "How much will the rent rise by?",
+          "How much will it rise by?",
+          "By how much will the rent go up?",
+          "By how much?",
+        ],
+        "Tiền thuê sẽ tăng thêm bao nhiêu?",
+        "By just over ten per cent. You and I may have to share a desk!",
+        "Hơn mười phần trăm một chút. Có khi tôi với bạn phải ngồi chung một bàn đấy!",
+      ),
+      askCard(
+        "PEAK – WHEN?",
+        "Bạn sắp mở quầy kem đầu tiên của mình. Hỏi một chủ quầy kem lâu năm xem doanh số của họ thường đạt đỉnh vào lúc nào.",
+        [
+          "When do your sales peak?",
+          "When do sales peak?",
+          "When do your sales usually peak?",
+          "When do sales usually peak?",
+          "When do your ice cream sales peak?",
+          "In which month do your sales peak?",
+          "Which month do your sales peak in?",
+          "What month do your sales peak?",
+          "What time of year do your sales peak?",
+          "When are your sales at their peak?",
+          "When are you busiest?",
+          "When is your busiest time?",
+        ],
+        "Doanh số của anh chị đạt đỉnh vào lúc nào?",
+        "In July. In January, I eat most of the ice cream myself!",
+        "Tháng Bảy. Còn tháng Giêng thì phần lớn kem là tôi tự ăn!",
+      ),
+    ],
+    write: {
+      prompt: "Dr Allen, một nhà nghiên cứu người Anh, muốn biết thói quen hằng ngày của người Việt Nam đang thay đổi ra sao. Viết cho ông một email kể về chính bạn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Một con số của bạn đã thay đổi trong năm qua (giờ ngủ, giờ xem điện thoại, tiền ăn…)", "Vì sao nó tăng hoặc giảm", "Bạn nghĩ sang năm nó sẽ thế nào"],
+      model: "Dear Dr Allen,\nI'd like to tell you about my screen time. Last January, I spent about six hours a day on my phone. The figure has fallen steadily since then, to just over three hours, mainly because I go running in the evenings now. I expect it to remain stable next year, although it always rises slightly during the holidays.\nYours sincerely,\nHanh",
+      minWords: 35,
+      help: [
+        ["I'd like to tell you about", "Tôi muốn kể với ông về…"],
+        ["A year ago, I spent", "Một năm trước, tôi dành…"],
+        ["four hours a day on my phone.", "bốn tiếng mỗi ngày cho điện thoại."],
+        ["The figure has risen steadily to", "Con số đó đã tăng đều, lên đến…"],
+        ["It has fallen sharply to", "Nó đã giảm mạnh, xuống còn…"],
+        ["roughly six hours a night", "khoảng sáu tiếng mỗi đêm"],
+        ["just under two million dong a month", "chưa đến hai triệu đồng mỗi tháng"],
+        ["mainly because food is more expensive.", "chủ yếu vì đồ ăn đắt hơn."],
+        ["mainly because I go to bed earlier.", "chủ yếu vì tôi đi ngủ sớm hơn."],
+        ["I expect it to rise slightly next year.", "Tôi nghĩ sang năm nó sẽ tăng nhẹ."],
+        ["It's likely to remain stable.", "Nhiều khả năng nó sẽ giữ nguyên."],
+        ["Yours sincerely,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Mức thay đổi đã đi với by, con số còn lại đã đi với to chưa (từ sáu xuống bốn tiếng: It fell by two hours, không viết It fell to two hours)?",
+      "Sau rise và fall, bạn đã dùng trạng từ có đuôi -ly chưa (It rose slightly, không viết It rose slight)?",
+    ],
+  },
+});

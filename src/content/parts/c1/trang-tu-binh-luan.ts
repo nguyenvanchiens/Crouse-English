@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["apparently"], read: ["excessive", "conclude", "merely"] },
+  talk: {
+    // d3 says who gets the job: it comes last
+    pieces: [
+      { to: 6, ask: ["c1-n15-d1"] },
+      { to: 11, ask: ["c1-n15-d2", "c1-n15-d3"] },
+    ],
+    replies: [
+      reply(
+        "c1-n15-p1",
+        "Presumably, you'll need a lift to the airport tomorrow morning.",
+        ["No, thanks. I'd rather take the stairs.", "If it's no trouble, that would be wonderful.", "Yes, thanks. My flight landed an hour ago."],
+        1,
+        "Presumably là đoán có cơ sở, ở đây là để ngỏ ý giúp: Chắc sáng mai bạn cần người chở ra sân bay nhỉ? Hãy nhận lời: If it's no trouble, that would be wonderful. (Nếu không phiền thì tốt quá.) Take the stairs là hiểu a lift (đi nhờ xe) thành thang máy, còn landed an hour ago là nói chuyến bay đã xong.",
+      ),
+      reply(
+        "c1-n15-p2",
+        "He's supposedly an expert, but he had to ask me how to switch it on.",
+        ["That was kind of him. Was it easy after that?", "Of course. Just press the green button on the left.", "Some expert! Where on earth did they find him?"],
+        2,
+        "Supposedly cho thấy người nói không tin lắm: Nghe bảo anh ta là chuyên gia, thế mà phải hỏi mình cách bật máy. Hãy hùa theo: Some expert! Where on earth did they find him? (Chuyên gia gì mà lạ! Họ kiếm đâu ra thế?) That was kind of him là nhầm ai hỏi ai, còn Just press the green button là tưởng mình được hỏi.",
+      ),
+      reply(
+        "c1-n15-p3",
+        "Frankly, I was hoping to have a reply to my complaint before now.",
+        ["I do apologise. I'll look into it straight away.", "Not at all. Please take as long as you need.", "You're welcome. I'm glad the reply was helpful."],
+        0,
+        "Frankly báo trước một lời nói thẳng, ở đây là lời trách: Nói thật, tôi mong được trả lời khiếu nại từ trước rồi kia. Hãy xin lỗi: I do apologise. I'll look into it straight away. (Tôi thành thật xin lỗi. Tôi sẽ xem ngay.) Take as long as you need là tưởng người kia xin thêm thời gian, còn You're welcome là đáp lời cảm ơn.",
+      ),
+    ],
+  },
+  drill: { title: "Arguably, presumably, admittedly" },
+  read: {},
+  own: {
+    title: "Bạn chắc đến mức nào?",
+    ask: [
+      askCard(
+        "LUNCH?",
+        "Bạn hỏi mua vé đi thuyền cả ngày ra đảo. Vé khá đắt, nên bạn đoán là đã gồm bữa trưa. Hỏi lại cô bán vé cho chắc.",
+        [
+          "Presumably, the price includes lunch?",
+          "Presumably, lunch is included?",
+          "Presumably, lunch is included in the price?",
+          "Presumably, that includes lunch?",
+          "The price presumably includes lunch?",
+          "I assume the price includes lunch?",
+          "I assume lunch is included?",
+          "The price includes lunch, doesn't it?",
+          "Does the price include lunch?",
+          "Does that include lunch?",
+          "Is lunch included in the price?",
+          "Is lunch included?",
+        ],
+        "Chắc là giá này đã gồm bữa trưa rồi chứ ạ?",
+        "Of course! You just have to catch the fish first.",
+        "Tất nhiên rồi! Chỉ cần bạn câu được cá trước đã.",
+      ),
+      askCard(
+        "YOUR OPINION?",
+        "Bạn nấu thử một món mới cho Jack, bạn cùng nhà. Anh ấy nhai rất chậm và không nói gì. Hỏi xem thật lòng anh ấy thấy món này thế nào.",
+        [
+          "Honestly, what do you think of it?",
+          "Honestly, what do you think?",
+          "What do you honestly think of it?",
+          "What do you honestly think?",
+          "What do you really think of it?",
+          "What do you really think?",
+          "Frankly, what do you think of it?",
+          "What's your honest opinion?",
+          "What's your honest opinion of it?",
+          "Be honest. What do you think of it?",
+          "Tell me honestly, what do you think of it?",
+          "Tell me honestly, what do you think?",
+        ],
+        "Thật lòng thì bạn thấy món này thế nào?",
+        "Frankly? It's arguably the best thing you've ever burnt.",
+        "Nói thẳng nhé? Trong những món bạn từng làm cháy, có thể nói đây là món ngon nhất.",
+      ),
+    ],
+    write: {
+      prompt: "Một tạp chí tiếng Anh trên mạng đăng bài “Cash will disappear within ten years” (Tiền mặt sẽ biến mất trong mười năm nữa) và mời bạn đọc viết thư về. Viết cho Ms Reid, biên tập viên: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn có tin là tiền mặt sẽ biến mất không, chắc đến mức nào", "Điều bạn phải thừa nhận là phía bên kia nói đúng", "Bạn đoán vài năm tới mọi người quanh bạn sẽ trả tiền thế nào"],
+      model: "Dear Ms Reid,\nI read your article about the end of cash with interest. Frankly, I'm not sure it will happen so soon. Admittedly, my friends and I now pay for almost everything by phone. However, my grandmother, who sells vegetables at the market, clearly trusts notes more than any app. Presumably, younger people will stop carrying money within a few years, while their parents may well keep some at home.\nKind regards,\nCuong",
+      minWords: 40,
+      help: [
+        ["I read your article with interest.", "Tôi đã đọc bài viết và thấy rất đáng quan tâm."],
+        ["Frankly, I'm not sure that", "Nói thẳng là tôi không chắc…"],
+        ["Cash will undoubtedly", "Tiền mặt chắc chắn sẽ…"],
+        ["Arguably, cash is still", "Có thể nói tiền mặt vẫn…"],
+        ["Admittedly, paying by phone is", "Phải thừa nhận là trả tiền bằng điện thoại…"],
+        ["faster and safer.", "nhanh và an toàn hơn."],
+        ["However,", "Tuy nhiên,"],
+        ["older people clearly prefer", "người lớn tuổi rõ ràng thích…"],
+        ["Presumably, most shops here will", "Chắc là phần lớn cửa hàng ở đây sẽ…"],
+        ["in a few years' time.", "trong vài năm nữa."],
+        ["It may well take longer.", "Rất có thể sẽ phải lâu hơn thế."],
+        ["Kind regards,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Sau trạng từ ở đầu câu, bạn đã đặt dấu phẩy và bỏ that chưa (Clearly, people like cash, không viết Clearly that people like cash)?",
+      "Sau câu có admittedly, bạn đã nối bằng but hoặc however chưa (Admittedly, it's slow, but it's safe, không viết Admittedly, it's slow, so it's safe)?",
+    ],
+  },
+});

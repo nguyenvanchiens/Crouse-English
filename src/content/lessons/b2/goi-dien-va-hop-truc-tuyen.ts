@@ -79,7 +79,7 @@ export default lesson({
   freeSpeaking: free(
     "During an important video call with a foreign client, your connection keeps failing. What do you say and do?",
     "Kể bạn sẽ nói gì khi mạng chập chờn giữa cuộc gọi quan trọng: báo sự cố, xin lỗi, đề nghị một giải pháp bằng Would it be possible… hoặc Would you mind…, và hỏi lại phần mình bị lỡ.",
-    "First, I would apologise and tell the client what was happening, for example, sorry, I think my connection is very weak, so you might be breaking up on my side. Then I would turn off my camera, because that usually helps. If it still didn't work, I would ask, would it be possible to continue by phone for a few minutes? When the sound came back, I would say, sorry, I didn't quite catch the last part, would you mind going over it again?",
+    "First, I would apologise and tell the client what was happening, for example, sorry, I think my connection is very weak, so I might be breaking up on your side. Then I would turn off my camera, because that usually helps. If it still didn't work, I would ask, would it be possible to continue by phone for a few minutes? When the sound came back, I would say, sorry, I didn't quite catch the last part, would you mind going over it again?",
   ),
   dialogue: dialogue(
     "Cuộc gọi video với khách hàng Anh",

@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: ["soften", "refusal", "adopt"] },
+  talk: {
+    // one of the options of d2 is about the logo of the last two lines: d2 is asked when that has been heard
+    pieces: [
+      { to: 7, ask: ["c1-5-d1"] },
+      { to: 12, ask: ["c1-5-d2", "c1-5-d3"] },
+    ],
+    replies: [
+      reply(
+        "c1-5-p1",
+        "I couldn't help hearing your son's drums last night. Rather late, wasn't it?",
+        ["Thank you. He'll be so pleased that you enjoyed it.", "I'm so sorry. We'll make sure he stops earlier.", "Yes, it was. You ought to go to bed sooner."],
+        1,
+        "Đây là lời phàn nàn khéo: Tối qua tôi cứ nghe tiếng trống của con trai bạn. Hơi khuya rồi, phải không? Hãy xin lỗi: I'm so sorry. We'll make sure he stops earlier. (Tôi xin lỗi. Chúng tôi sẽ bảo cháu nghỉ sớm hơn.) He'll be so pleased là tưởng được khen, còn You ought to go to bed sooner thì quá thô lỗ.",
+      ),
+      reply(
+        "c1-5-p2",
+        "Oh, marvellous. The lift's broken again, and I'm only on the ninth floor.",
+        ["What a nuisance! Let me help you with the bags.", "That's great news! When are you moving in?", "Never mind. We can take the lift together."],
+        0,
+        "Marvellous ở đây là nói mỉa: Ôi, tuyệt chưa. Thang máy lại hỏng, mà mình thì “chỉ” ở tầng chín. Hãy chia sẻ: What a nuisance! Let me help you with the bags. (Phiền thật! Để mình xách đồ giúp cho.) That's great news! là tưởng người kia khoe căn hộ mới, còn take the lift là bỏ sót chữ broken.",
+      ),
+      reply(
+        "c1-5-p3",
+        "With respect, I'd have thought finishing by Friday was a little optimistic.",
+        ["Good point. Let's try to finish a day earlier, then.", "Excellent. I'm glad we both feel so sure about Friday.", "Fair enough. What date would be more realistic?"],
+        2,
+        "With respect và I'd have thought báo trước một ý ngược lại: Tôi e rằng xong trước thứ Sáu là hơi lạc quan, tức là không kịp đâu. Hãy bàn ngày khác: Fair enough. What date would be more realistic? (Cũng phải. Ngày nào thì thực tế hơn ạ?) Aim for Wednesday thì càng gấp hơn, còn we both feel so sure là hiểu ngược ý.",
+      ),
+    ],
+  },
+  drill: { title: "You might want to, worth + V-ing" },
+  read: {},
+  own: {
+    title: "Góp ý sao cho khéo",
+    ask: [
+      askCard(
+        "WEDDING DATE?",
+        "Anna khoe với bạn tấm thiệp cưới cô ấy vừa in thử. Trên thiệp ghi ngày 31 tháng 6. Nhắc khéo để cô ấy xem lại ngày.",
+        [
+          "You might want to check the date again.",
+          "You might want to double-check the date.",
+          "You might want to have another look at the date.",
+          "You might want to look at the date again.",
+          "It might be worth checking the date again.",
+          "It might be worth double-checking the date.",
+          "I wonder whether the date is right.",
+          "I wonder if the date is right.",
+          "I'm not sure the date is quite right.",
+          "I'm not sure that's quite the right date.",
+          "Perhaps you could check the date again.",
+          "Are you sure the date is right?",
+        ],
+        "Có lẽ bạn nên xem lại ngày một chút.",
+        "The 31st of June! Thank goodness I've only printed one.",
+        "Ngày 31 tháng 6! May quá, mình mới in có một tấm.",
+      ),
+      askCard(
+        "CHANGE – COLOURS?",
+        "Sếp nhìn tấm áp phích bạn thiết kế rồi chỉ nói: “It's certainly colourful.” Hỏi lại cho rõ, thật khéo, xem có phải chị ấy muốn bạn sửa màu sắc không.",
+        [
+          "Just to be clear, would you like me to change the colours?",
+          "Would you like me to change the colours?",
+          "Should I take that to mean you'd like me to change the colours?",
+          "Should I take that to mean you want me to change the colours?",
+          "Do you mean you'd like me to change the colours?",
+          "Do you mean I should change the colours?",
+          "Does that mean you'd like me to change the colours?",
+          "Does that mean I should change the colours?",
+          "Are you saying I should change the colours?",
+          "Do you want me to change the colours?",
+          "Do you think I should change the colours?",
+          "Should I change the colours?",
+        ],
+        "Em hỏi lại cho rõ ạ: chị muốn em sửa màu sắc phải không?",
+        "Perhaps just a little. My eyes are still recovering.",
+        "Một chút thôi cũng được. Mắt chị vẫn còn hoa lên đây này.",
+      ),
+    ],
+    write: {
+      prompt: "Daniel, một người bạn Anh, sắp mở quán cà phê ở khu bạn sống. Anh ấy định để sách khắp quán, mười giờ sáng mới mở cửa, bán 120.000 đồng một ly và bật nhạc rock cả ngày. Viết cho Daniel một email góp ý thật khéo: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Điều bạn thích ở kế hoạch này", "Điều bạn thấy chưa ổn, vì sao (nghĩ đến người ở khu bạn)", "Daniel có thể thay đổi thế nào"],
+      model: "Hi Daniel,\nThank you for telling me about your plan. I love the idea of a café full of books. I'm not entirely convinced by the opening hours, though. Most people around here have their coffee before seven, so ten o'clock might be too late for them. It might be worth opening at six and closing for a while after lunch. Perhaps you could try that for a month.\nI can't wait for my first cup!\nLoc",
+      minWords: 40,
+      help: [
+        ["Thank you for telling me about your plan.", "Cảm ơn bạn đã kể cho tôi về kế hoạch của bạn."],
+        ["I really like the idea of", "Tôi rất thích ý tưởng…"],
+        ["I'm not entirely convinced by", "Tôi vẫn còn băn khoăn về…"],
+        ["the opening hours, though.", "giờ mở cửa thôi."],
+        ["I wonder whether people here would pay", "Tôi không chắc người ở đây chịu trả…"],
+        ["The music might be a little too loud", "Nhạc có lẽ hơi ồn quá…"],
+        ["because most people around here", "vì phần lớn mọi người quanh đây…"],
+        ["You might want to open earlier.", "Có lẽ bạn nên mở cửa sớm hơn."],
+        ["It might be worth", "Có lẽ nên…"],
+        ["lowering the price a little.", "giảm giá một chút."],
+        ["Perhaps you could try it for a month.", "Hay là bạn cứ làm thử một tháng xem sao."],
+        ["Best of luck,", "Chúc bạn may mắn,"],
+      ],
+    },
+    check: [
+      "Sau It might be worth, động từ đã có đuôi -ing chưa (worth opening earlier, không viết worth to open earlier)?",
+      "Mỗi lời góp ý, bạn đã làm mềm vừa đủ chưa (The price might be too high, không viết Maybe the price could perhaps be a bit too high)?",
+    ],
+  },
+});
