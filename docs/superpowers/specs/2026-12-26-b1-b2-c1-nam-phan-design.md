@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-26
 - **Yêu cầu:** "làm tiếp B1 đi, xong merge vào master cho tôi nhé"; "làm đủ luôn hết nhé"; "bạn cứ làm hết các phần mà chưa làm đi". Ràng buộc còn hiệu lực: "đừng sửa gì vào game nông trại nhé".
-- **Trạng thái:** B1 xong ngày 2026-12-26. B2 và C1 làm tiếp theo cùng cách, cấp nào xong thì lên trang cấp đó.
+- **Trạng thái:** B1, rồi B2 và C1 cùng đề thi thử cho cả năm cấp lên trang ngày 2026-12-26. 29 hội thoại của B2 và C1 chưa có tranh lúc lên trang (danh sách `TO_DRAW` trong `src/content/pictures/index.test.ts`), vẽ xong bài nào thì thêm bài đó.
 - Đọc trước: `2026-12-25-a2-nam-phan-va-menu-thi-design.md`. Tài liệu này chỉ ghi phần thêm và phần khác đi.
 
 ## 1. Năm phần, giống A2
