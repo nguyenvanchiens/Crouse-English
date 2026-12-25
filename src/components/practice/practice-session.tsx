@@ -29,7 +29,7 @@ import {
 } from "@/lib/practice";
 import { currentLevel, lessonsOf, REVIEW_HREF } from "@/lib/learn-path";
 import { HEARD_AGAIN, pieceToHear } from "@/lib/listen-again";
-import { getOwn, isWritten, setOwn, type OwnText } from "@/lib/own-text";
+import { getOwn, isWritten, nameIn, nothingToTell, ownIn, setOwn, type OwnText } from "@/lib/own-text";
 import { PARTS, partToOpen } from "@/lib/parts";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
 import { buildPart } from "@/lib/practice-parts";
@@ -49,6 +49,7 @@ import type { Desk } from "./item-ui";
 import { NothingToReview } from "./nothing-to-review";
 import { ItemView, TipCard } from "./practice-items";
 import { SessionDone, type DoneInfo } from "./session-done";
+import { useKeyboardRoom } from "./use-keyboard-room";
 
 const seenKey = (pack: PracticePack) => `practice:${pack.course}/${pack.lesson}`;
 /** The words a lesson teaches, by their cards; a chapter review has none of its own. */
@@ -207,6 +208,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const startedAt = useRef(0);
   const gradedAt = useRef(0);
   const sayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const screenRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const itemRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
@@ -215,6 +217,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const tipCloseRef = useRef<HTMLButtonElement>(null);
   const item = queue[index];
   const british = pack?.british ?? false;
+  useKeyboardRoom(screenRef);
 
   useEffect(() => {
     const first = plan[left?.index ?? 0];
@@ -319,13 +322,15 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       for (const clip of recordingsOf(pack)) void loadClip(clip);
     });
     play("level");
-    setDone({ summary, before, after, seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)) });
+    const written = ownIn(queue, own);
+    setDone({ summary, before, after, seconds: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)), ...(written.length > 0 ? { own: written } : {}) });
   }
 
   /** On to the next question of `q`, reading it aloud from this tap when it is heard. */
   function advance(q: Item[], final: Outcome[]) {
     clearTimeout(sayTimer.current);
-    const n = index + 1;
+    let n = index + 1;
+    while (n < q.length && nothingToTell(q[n], own)) n++;
     if (n >= q.length) return finish(final);
     setIndex(n);
     setAnswer(null);
@@ -378,6 +383,9 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
 
   /** On from a screen without a right answer. */
   function next() {
+    // the name in a sentence of the learner's own is what they are called from here on, unless they have given one
+    const name = item && "own" in item && state.learnerName === null ? nameIn(item.own, own) : null;
+    if (name) progress.setLearnerName(name);
     setResolved((r) => r + 1);
     advance(queue, outcomes);
   }
@@ -447,7 +455,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const tip = pack?.tip && item.kind === "exercise" && item.from === undefined ? pack.tip : null;
 
   return (
-    <div className="learning flex h-dvh flex-col bg-sky">
+    <div ref={screenRef} className="learning flex h-dvh flex-col bg-sky">
       <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-5 short:pb-1 short:pt-1.5">
         <button
           type="button"

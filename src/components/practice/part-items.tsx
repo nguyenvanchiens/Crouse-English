@@ -7,7 +7,7 @@ import type { Exercise, HelpWord } from "@/content/types";
 import { SceneLines } from "@/components/listening/scene-lines";
 import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
-import { ownSentences, readAloud, sentencesOf, wordsIn } from "@/lib/own-text";
+import { aloudLabel, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
 import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
 import { matchSpeech } from "@/lib/scoring";
 import { speak, stopSpeaking } from "@/lib/sound";
@@ -408,10 +408,10 @@ export function AskView({ item, desk, tts, stt }: ViewOf<"ask">) {
 }
 
 /** Words to write with, folded until they are needed. */
-function HelpWords({ words, onPick }: { words: HelpWord[]; onPick: (en: string) => void }) {
+function HelpWords({ words, open = false, onPick }: { words: HelpWord[]; open?: boolean; onPick: (en: string) => void }) {
   if (words.length === 0) return null;
   return (
-    <details className="rounded-2xl border-2 border-ink/15 bg-card">
+    <details open={open} className="rounded-2xl border-2 border-ink/15 bg-card">
       <summary className="min-h-11 cursor-pointer px-4 py-2.5 font-semibold">Từ cần dùng</summary>
       <ul className="flex flex-wrap gap-2 px-4 pb-4 pt-1">
         {words.map(([en, vi]) => (
@@ -469,24 +469,30 @@ const useGaps = (own: PackOwn, desk: ViewOf<"frame">["desk"]) => {
 
 /** A sentence about oneself to finish. */
 export function FrameView({ item, desk }: ViewOf<"frame">) {
-  const { own, n, frame } = item;
+  const { own, n, frame, only } = item;
   const { gaps, put } = useGaps(own, desk);
   const empty = gaps[n].trim() === "";
+  const those = only ?? gaps.map((_, i) => i);
+  const at = those.indexOf(n);
+  // this one is among them: the button waits for it
+  const toSay = those.filter((i) => i === n || gaps[i].trim() !== "").length;
+  const label = at + 1 < those.length ? "Câu tiếp" : only ? aloudLabel(toSay) : "So với bài mẫu";
   return (
     <div className={COLUMN}>
       <div className="flex items-baseline justify-between gap-3">
         <ItemTitle>{own.title}</ItemTitle>
         <p className="shrink-0 font-bold tabular-nums text-ink-soft">
-          Câu {n + 1}/{gaps.length}
+          Câu {at + 1}/{those.length}
         </p>
       </div>
       <div className="rounded-[1.25rem] border-[2.5px] border-ink bg-card px-5 py-4 short:py-2">
         <GapSentence own={own} n={n} value={gaps[n]} onChange={(v) => put(n, v)} onEnter={() => !empty && desk.next()} autoFocus />
         <p className="mt-1 text-ink-soft">{frame.vi}</p>
       </div>
-      <HelpWords words={frame.help} onPick={(en) => put(n, en)} />
-      {n === 0 && <p className="text-sm text-ink-soft">Những gì bạn viết chỉ lưu trên máy này.</p>}
-      <Foot side={{ label: "Bỏ qua", onPress: desk.next }} main={{ label: n + 1 < gaps.length ? "Câu tiếp" : "So với bài mẫu", onPress: desk.next, disabled: empty }} />
+      {/* on the first day most of these are new: a tap finishes the sentence */}
+      <HelpWords words={frame.help} open={only !== undefined} onPick={(en) => put(n, en)} />
+      {at === 0 && <p className="text-sm text-ink-soft">Những gì bạn viết chỉ lưu trên máy này.</p>}
+      <Foot side={{ label: "Bỏ qua", onPress: desk.next }} main={{ label, onPress: desk.next, disabled: empty }} />
     </div>
   );
 }
@@ -572,22 +578,25 @@ export function CompareView({ item, desk }: ViewOf<"compare">) {
   );
 }
 
-/** What was written, said aloud, a sentence at a time. */
+/** What was written, said aloud, a sentence at a time. At the end of a first session it is not yet the lesson's last part. */
 export function TellView({ item, desk, tts, stt }: ViewOf<"tell">) {
-  const { own } = item;
-  const mine = "frames" in own.write ? ownSentences(own, desk.own).map((s) => s.en) : sentencesOf(desk.own.text ?? "");
+  const { own, only } = item;
+  const mine = toldIn(item, desk.own);
   const model = "frames" in own.write ? own.write.frames.map((f) => `${f.before} ${f.sample}${f.after}`.trim()) : sentencesOf(own.write.model);
   const sentences = mine.length > 0 ? mine : model;
   const [at, setAt] = useState(0);
   const [results, setResults] = useState<Record<number, { word: string; matched: boolean }[]>>({});
+  const said = () => {
+    if (!only) desk.mark("said");
+  };
   const mic = useMic((text) => {
     if (!text.trim()) return;
-    desk.mark("said");
+    said();
     setResults((r) => ({ ...r, [at]: readAloud(sentences[at], text) }));
     setAt((i) => Math.min(i + 1, sentences.length - 1));
   });
   const read = () => {
-    desk.mark("said");
+    said();
     desk.next();
   };
   const over = sentences.every((_, i) => results[i] !== undefined);

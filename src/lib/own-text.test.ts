@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { PackOwn } from "./practice";
-import { getOwn, isWritten, ownSentences, parseOwn, readAloud, sentencesOf, setOwn, wordsIn } from "./own-text";
+import type { Item, PackOwn } from "./practice";
+import { aloudLabel, getOwn, isWritten, nameIn, nothingToTell, ownIn, ownSentences, parseOwn, readAloud, sentencesOf, setOwn, toldIn, wordsIn } from "./own-text";
 
 const frames: PackOwn = {
   title: "Đôi điều về bạn",
@@ -26,6 +26,11 @@ describe("the learner's own sentences", () => {
     expect(ownSentences(frames, {})).toEqual([]);
   });
 
+  it("a full stop typed into the gap does not stand twice, and nothing else is taken away", () => {
+    expect(ownSentences(frames, { gaps: ["Mai.", "", "tea,"] }).map((s) => s.en)).toEqual(["My name is Mai.", "Can I have tea, please?"]);
+    expect(ownSentences(frames, { gaps: ["", "Dr. Lan."] }).map((s) => s.en)).toEqual(["Dr. Lan. is my friend."]);
+  });
+
   it("a message is cut into its sentences, to be read aloud one by one", () => {
     expect(sentencesOf("Hi Emma!\nMy flat is small.  It's near a park, too. \n\nSee you,\nHoa")).toEqual(["Hi Emma!", "My flat is small.", "It's near a park, too.", "See you,", "Hoa"]);
     expect(sentencesOf("  ")).toEqual([]);
@@ -41,6 +46,66 @@ describe("the learner's own sentences", () => {
     expect(isWritten(message, { text: "Hi Emma! OK." })).toBe(false);
     expect(wordsIn("Hi  Emma,\n it's me")).toBe(4);
     expect(wordsIn("")).toBe(0);
+  });
+});
+
+describe("what is said aloud at the end", () => {
+  const tell = (own: PackOwn, only?: number[]): Extract<Item, { kind: "tell" }> => ({ id: "tell-1", kind: "tell", own, ...(only ? { only } : {}) });
+  const others: Item[] = [{ id: "tip-0", kind: "tip", tip: { title: "", points: [] } }];
+
+  it("is every sentence written, or of these frames alone", () => {
+    const written = { gaps: ["Mai", "Lan", "tea"] };
+    expect(toldIn(tell(frames), written)).toEqual(["My name is Mai.", "Lan is my friend.", "Can I have tea, please?"]);
+    expect(toldIn(tell(frames, [0, 2]), written)).toEqual(["My name is Mai.", "Can I have tea, please?"]);
+    expect(toldIn(tell(frames, [0, 2]), { gaps: ["", "Lan", "tea"] })).toEqual(["Can I have tea, please?"]);
+  });
+
+  it("of a message, its sentences", () => {
+    expect(toldIn(tell(message), { text: "Hi Emma! My flat is small." })).toEqual(["Hi Emma!", "My flat is small."]);
+    expect(toldIn(tell(message), {})).toEqual([]);
+  });
+
+  it("is left out at the end of a first session in which nothing was written; the last part has the model to read", () => {
+    expect(nothingToTell(tell(frames, [0, 2]), { gaps: ["", "Lan", " "] })).toBe(true);
+    expect(nothingToTell(tell(frames, [0, 2]), { gaps: ["Mai"] })).toBe(false);
+    expect(nothingToTell(tell(frames), {})).toBe(false);
+    expect(nothingToTell(others[0], {})).toBe(false);
+  });
+
+  it("a session leaves the learner's own sentences behind, or none", () => {
+    expect(ownIn([...others, tell(frames, [0, 2])], { gaps: ["Mai", "Lan"] })).toEqual(["My name is Mai."]);
+    expect(ownIn([...others, tell(frames)], {})).toEqual([]);
+    expect(ownIn(others, { gaps: ["Mai"] })).toEqual([]);
+  });
+
+  it("the button before it says how many there will be", () => {
+    expect([1, 2, 3].map(aloudLabel)).toEqual(["Đọc to câu này", "Đọc to hai câu", "Đọc to ba câu"]);
+  });
+});
+
+describe("the learner's name", () => {
+  it("is what was written after My name is, without the full stop typed after it", () => {
+    for (const gap of ["Mai", " Mai  ", "Mai.", "Mai ."]) expect(nameIn(frames, { gaps: [gap] }), gap).toBe("Mai");
+  });
+
+  it("stays as it was written otherwise", () => {
+    expect(nameIn(frames, { gaps: ["mai"] })).toBe("mai");
+    expect(nameIn(frames, { gaps: ["Nguyễn Thị Bích Ngọc"] })).toBe("Nguyễn Thị Bích Ngọc");
+    expect(nameIn(frames, { gaps: ["J.R. Lan"] })).toBe("J.R. Lan");
+  });
+
+  it("is not known from an empty gap, a full stop alone, another frame or a message", () => {
+    expect(nameIn(frames, {})).toBeNull();
+    expect(nameIn(frames, { gaps: ["  ", "Lan"] })).toBeNull();
+    expect(nameIn(frames, { gaps: ["."] })).toBeNull();
+    expect(nameIn(message, { gaps: ["Mai"], text: "My name is Mai." })).toBeNull();
+    const surname: PackOwn = { ...frames, write: { frames: [{ before: "My surname is", after: ".", vi: "Họ của tôi là…", sample: "Tran", help: [] }] } };
+    expect(nameIn(surname, { gaps: ["Tran"] })).toBeNull();
+  });
+
+  it("is found wherever its frame stands among the others", () => {
+    const later: PackOwn = { ...frames, write: { frames: [{ before: "I'm from", after: ".", vi: "", sample: "Hue", help: [] }, { before: "My name is", after: ".", vi: "", sample: "Minh", help: [] }] } };
+    expect(nameIn(later, { gaps: ["Hue", "Mai"] })).toBe("Mai");
   });
 });
 

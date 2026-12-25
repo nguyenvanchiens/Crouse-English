@@ -1,4 +1,4 @@
-import type { PackOwn } from "./practice";
+import type { Item, PackOwn } from "./practice";
 import { matchSpeech, normalize } from "./scoring";
 
 /*
@@ -72,7 +72,9 @@ export function sentencesOf(text: string): string[] {
   });
 }
 
-const filled = ({ before, after }: { before: string; after: string }, gap: string) => `${before} ${gap.trim()}${after}`.trim();
+/** A sentence with its gap filled in; the full stop some type at the end of the gap does not stand before the sentence's own. */
+const filled = ({ before, after }: { before: string; after: string }, gap: string) =>
+  `${before} ${/^[.,!?]/.test(after) ? gap.replace(/[\s.,!?]+$/, "").trim() : gap.trim()}${after}`.trim();
 
 /** The frames with what was written in them, each beside the model's. `n`: which frame it is. */
 export function ownSentences(own: PackOwn, { gaps = [] }: OwnText): { n: number; en: string; model: string }[] {
@@ -83,6 +85,30 @@ export function ownSentences(own: PackOwn, { gaps = [] }: OwnText): { n: number;
 /** Whether all of it was written: every frame, or as many words as were asked for. */
 export function isWritten(own: PackOwn, { gaps = [], text = "" }: OwnText): boolean {
   return "frames" in own.write ? own.write.frames.every((_, n) => (gaps[n] ?? "").trim() !== "") : wordsIn(text) >= own.write.minWords;
+}
+
+type Tell = Extract<Item, { kind: "tell" }>;
+/** The learner's own sentences on the screen where they are said: of its frames, or of the message. */
+export function toldIn({ own, only }: Pick<Tell, "own" | "only">, text: OwnText): string[] {
+  if (!("frames" in own.write)) return sentencesOf(text.text ?? "");
+  return ownSentences(own, text).flatMap((s) => (!only || only.includes(s.n) ? [s.en] : []));
+}
+/** A first session in which nothing was written has nothing to say aloud; a lesson's last part has the model then. */
+export const nothingToTell = (item: Item, text: OwnText): boolean => item.kind === "tell" && item.only !== undefined && toldIn(item, text).length === 0;
+/** What the learner wrote in a session, for its end. */
+export function ownIn(queue: readonly Item[], text: OwnText): string[] {
+  const tell = queue.find((x): x is Tell => x.kind === "tell");
+  return tell ? toldIn(tell, text) : [];
+}
+
+const COUNT = ["", "một", "hai", "ba", "bốn", "năm"];
+/** The button that leads to the `n` sentences to say aloud. */
+export const aloudLabel = (n: number): string => (n === 1 ? "Đọc to câu này" : `Đọc to ${COUNT[n] ?? n} câu`);
+
+/** What the learner is called, once "My name is ___." is filled in; without the full stop typed after it. */
+export function nameIn(own: PackOwn, { gaps = [] }: OwnText): string | null {
+  const n = "frames" in own.write ? own.write.frames.findIndex((f) => f.before === "My name is") : -1;
+  return (gaps[n] ?? "").replace(/[\s.]+$/, "").trim() || null;
 }
 
 const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
