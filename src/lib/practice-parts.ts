@@ -113,7 +113,7 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
       const { questions, statement } = read;
       const some = freshFirst(questions, seen, rng).slice(0, READING_QUESTIONS);
       const ask = (x: Exercise): Item => ({ id: k.id("reading"), kind: "reading", text: read, exercise: turned(x, rng) });
-      const [x1, x2] = draw(pack.exercises, 2).map((x) => [exercise(x)]);
+      const [x1, x2] = eachOnce(draw(pack.exercises)).slice(0, 2).map((x) => [exercise(x)]);
       return [
         opens,
         { items: cards },

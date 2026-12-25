@@ -92,23 +92,30 @@ export function kit(page, { base, learners }) {
     for (const w of wanted) await tiles.nth((await tiles.allInnerTexts()).findIndex((t) => bare(t) === bare(w))).click();
   };
   const onward = () => page.locator("footer button").last();
+  let tappedAt = 0;
+  /** Taps a button at the foot of a session, not so soon after the one before that the page takes it for a double tap. */
+  const footTap = async (button = onward()) => {
+    await page.waitForTimeout(Math.max(0, 480 - (Date.now() - tappedAt)));
+    await button.click();
+    tappedAt = Date.now();
+  };
 
   /** Answers one question of a quick session, right or wrong. */
   const answer = async (item, right) => {
     const x = item.exercise ?? {};
     const pick = (n, of) => main.locator("ul button").nth(right ? n : (n + 1) % of).click();
     const write = (text) => main.locator("input,textarea").first().fill(right ? text : "zzz");
-    if (item.kind === "speak") return page.getByRole("button", { name: "Chưa tiện nói" }).click();
-    if (["teach", "tip", "text", "compare"].includes(item.kind)) return onward().click();
+    if (item.kind === "speak") return footTap(page.getByRole("button", { name: "Chưa tiện nói" }));
+    if (["teach", "tip", "text", "compare"].includes(item.kind)) return footTap();
     // the parts of a lesson: what is heard, said and written; only the questions about it are marked
-    const press = (name) => page.locator("footer").getByRole("button", { name, exact: true }).click();
+    const press = (name) => footTap(page.locator("footer").getByRole("button", { name, exact: true }));
     const has = (name) => page.locator("footer").getByRole("button", { name, exact: true }).count();
     if (item.kind === "lines") return (await has("Bỏ qua")) ? press("Bỏ qua") : press("Tiếp tục");
     if (item.kind === "ask") return press("Tôi hỏi rồi").then(() => press("Tiếp tục"));
-    if (item.kind === "tell") return (await has("Tôi đọc rồi")) ? press("Tôi đọc rồi") : onward().click();
+    if (item.kind === "tell") return (await has("Tôi đọc rồi")) ? press("Tôi đọc rồi") : footTap();
     if (item.kind === "frame" || item.kind === "compose") {
       await main.locator("input,textarea").first().fill(item.frame?.sample ?? "Hi Lan,\nI live in a small flat. It is near the park. I like my room.");
-      return onward().click();
+      return footTap();
     }
     if (item.kind === "scene" && (await has("Nghe"))) await press("Nghe");
     if (item.kind === "pairs") {
@@ -129,7 +136,7 @@ export function kit(page, { base, learners }) {
       } else if (x.kind === "multiple-choice" || x.kind === "listen-choose") await pick(x.answer, x.options.length);
       else if (x.kind === "reorder") await tap(right ? x.words : x.words.slice(-1));
       else await write(x.answers[0]);
-      await (item.kind === "scene" ? press("Kiểm tra") : onward().click());
+      await (item.kind === "scene" ? press("Kiểm tra") : footTap());
     }
     await page.waitForFunction(() => document.querySelector("footer [role=status]")?.textContent, undefined, { timeout: 5000 });
   };
@@ -148,7 +155,7 @@ export function kit(page, { base, learners }) {
       if (await page.locator("footer [role=status]").innerText().catch(() => "")) {
         // a tap this soon after the answer is taken for the second of a double tap
         await page.waitForTimeout(480);
-        await onward().click();
+        await footTap();
       }
     }
     throw new Error("the session does not end");
@@ -171,5 +178,5 @@ export function kit(page, { base, learners }) {
     throw new Error("the end screens do not end");
   };
 
-  return { page, base, learners, failures, errors, facts, expect, main, flat, goto, screen, words, saved, swap, noBars, as, misfits, question, bare, tap, answer, play, ending };
+  return { page, base, learners, failures, errors, facts, expect, main, flat, goto, screen, words, saved, swap, noBars, as, misfits, question, bare, tap, footTap, answer, play, ending };
 }

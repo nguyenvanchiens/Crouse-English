@@ -24,6 +24,21 @@ export default async function carry({ page, base, as, expect, words, saved, scre
   const [download] = await Promise.all([page.waitForEvent("download"), button("Lưu thành tệp").click()]);
   const file = await download.path();
   facts.file = download.suggestedFilename();
+  // the page was open while a lesson was learned in another tab: what is sent away now has it too
+  const tab = await page.context().newPage();
+  await tab.goto(`${base}/offline`);
+  const was = await tab.evaluate(() => {
+    const was = localStorage.getItem("ce:progress:v1");
+    const now = JSON.parse(was);
+    localStorage.setItem("ce:progress:v1", JSON.stringify({ ...now, xp: (now.xp ?? 0) + 40, learnerName: "Mai" }));
+    return was;
+  });
+  await page.waitForTimeout(700);
+  await button("Chép link").click();
+  await page.waitForTimeout(300);
+  expect((await page.evaluate(() => navigator.clipboard.readText())) !== link, "what was learned in another tab stays behind");
+  await tab.evaluate((was) => localStorage.setItem("ce:progress:v1", was), was);
+  await tab.close();
   const sent = { main: await saved(), parts: await saved("ce:parts:v1"), home: await home(page) };
 
   // another browser, nobody there: the link

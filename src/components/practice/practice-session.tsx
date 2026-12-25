@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Bell, BellOff, CheckCircle2, Flame, Keyboard, X, XCircle } from "lucide-react";
 import type { Course, LessonPart } from "@/content/types";
 import { play, setMuted, useSoundOn } from "@/lib/farm-sfx";
@@ -96,7 +96,7 @@ function labelOf(item: Item, inLesson: boolean): { text: string; tone: string } 
   return null;
 }
 
-/** A second tap this soon after "Kiểm tra" is not meant for the button that has just come in its place. */
+/** A second tap this soon after the one before is not meant for the button that has just come in its place. */
 const TWICE_MS = 450;
 /** How long a word about the bell stays. */
 const NOTE_MS = 3000;
@@ -216,6 +216,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const [bellNote, setBellNote] = useState(false);
   const startedAt = useRef(0);
   const gradedAt = useRef(0);
+  const tappedAt = useRef(-TWICE_MS);
   const sayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const screenRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
@@ -381,11 +382,22 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     if (a && (a.kind === "pairs" || a.kind === "speech")) check(a);
   }
 
+  /** A tap in the footer, a screen's own buttons too, before its button gets it. */
+  function beforeTap(e: MouseEvent) {
+    if (!(e.target as Element).closest("footer button")) return;
+    // by when it was made: a busy phone hands it on late
+    if (e.timeStamp - tappedAt.current >= TWICE_MS) tappedAt.current = e.timeStamp;
+    else {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }
+
   function onPrimary() {
     if (!item) return;
     if (!isScored(item)) return next();
     if (graded) {
-      // tapped twice: the answer is read first
+      // so too after an answer that a tile or a spoken sentence has checked by itself: it is read first
       if (Date.now() - gradedAt.current >= TWICE_MS) advance(queue, outcomes);
       return;
     }
@@ -466,7 +478,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const tipHelps = pack?.tip && item.kind === "exercise" && item.from === undefined;
 
   return (
-    <div ref={screenRef} className="learning flex h-dvh flex-col bg-sky">
+    <div ref={screenRef} onClickCapture={beforeTap} className="learning flex h-dvh flex-col bg-sky">
       <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center gap-3 px-4 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-5 [@media(max-height:44rem)]:pb-1 [@media(max-height:44rem)]:pt-1.5">
         <button
           type="button"

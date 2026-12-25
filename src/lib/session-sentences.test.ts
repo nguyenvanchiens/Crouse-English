@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getCourses } from "./content";
+import { PARTS } from "./part-marks";
 import { seeded, sentenceOf, type Item, type PracticePack } from "./practice";
 import { buildSession, type SessionContext } from "./practice-build";
 import { buildPack, practiceParams } from "./practice-pack";
@@ -22,11 +23,18 @@ describe("the sentences of one session", () => {
   it("are each asked once: one to put in order, to fill in or to correct is not there to build or to say too", () => {
     expect(packs.length).toBeGreaterThan(100);
     const found = packs.flatMap((pack) =>
-      [1, 2, 3, 4].flatMap((seed) => {
+      [1, 2, 3, 4, 5, 6, 7, 8].flatMap((seed) => {
         const now = ctx(pack, seed);
-        return [...twice(buildSession(pack, now)), ...(pack.parts ? twice(buildPart(pack, "drill", { ...now, rng: seeded(seed) })) : [])].map((s) => `${pack.course}/${pack.lesson}: ${s}`);
+        const parts = pack.parts ? PARTS.filter((p) => p !== "words") : [];
+        return [...twice(buildSession(pack, now)), ...parts.flatMap((p) => twice(buildPart(pack, p, { ...now, rng: seeded(seed) })))].map((s) => `${pack.course}/${pack.lesson}: ${s}`);
       }),
     );
+    expect(found).toEqual([]);
+  });
+
+  it("are not asked twice by two exercises of a lesson either, where two have the same one", () => {
+    const pack = packs.find((p) => p.lesson === "do-an-va-goi-mon")!;
+    const found = Array.from({ length: 200 }, (_, seed) => twice(buildPart(pack, "read", ctx(pack, seed)))).flat();
     expect(found).toEqual([]);
   });
 

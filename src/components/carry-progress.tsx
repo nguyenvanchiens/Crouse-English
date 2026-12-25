@@ -6,7 +6,7 @@ import { ArrowLeftRight, Copy, Download, ExternalLink, FolderOpen, Send } from "
 import { carryLink, carryText, choose, hasLearned, isBehind, linkIn, putBack, readCarried, replaced, sameLearner, sendAs, summaryOf, type Carried, type Summary } from "@/lib/carry";
 import { copyText } from "@/lib/copy-text";
 import { CARRY_PATH, chromeIntent, inAppBrowser } from "@/lib/in-app";
-import { todayKey } from "@/lib/progress-core";
+import { todayKey, type ProgressState } from "@/lib/progress-core";
 import { useProgress } from "@/lib/progress";
 import { PersistNotice } from "@/components/ui/persist-notice";
 
@@ -93,7 +93,7 @@ export function CarryProgress() {
             Link này không còn đủ, có thể đã bị cắt bớt khi gửi. Hãy gửi lại, hoặc dùng tệp thay cho link.{mine && " Tiến độ ở đây vẫn nguyên."}
           </p>
         )}
-        {done && mine ? <Settled now={summaryOf(state, todayKey())} /> : <Give now={mine ? summaryOf(state, todayKey()) : null} />}
+        {done && mine ? <Settled now={summaryOf(state, todayKey())} /> : <Give from={state} now={mine ? summaryOf(state, todayKey()) : null} />}
         <Before />
         {!(done && mine) && <Take open={(given) => open(given, true)} />}
       </div>
@@ -107,20 +107,22 @@ const Heading = ({ children, ref }: { children: ReactNode; ref?: React.Ref<HTMLH
   </h1>
 );
 
-/** This device's own progress, to be sent away. */
-function Give({ now }: { now: Summary | null }) {
-  /** made beforehand: a phone opens its "share" only at the tap itself */
+/** This device's own progress (`from`, told by `now`), to be sent away. */
+function Give({ from, now }: { from: ProgressState; now: Summary | null }) {
+  /** made beforehand: a phone opens its "share" only at the tap itself; and again when more is learned in another tab */
   const [made, setMade] = useState<{ link: string; file: File } | null>(null);
   const [said, setSaid] = useState("");
   const there = now !== null;
   useEffect(() => {
     if (!there) return;
+    let late = false;
     const today = new Date();
     const origin = window.location.origin;
     void Promise.all([carryLink(origin), carryText(origin, today)]).then(([link, text]) => {
-      if (link && text) setMade({ link, file: new File([text], `crouse-${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}.txt`, { type: "text/plain" }) });
+      if (link && text && !late) setMade({ link, file: new File([text], `crouse-${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}.txt`, { type: "text/plain" }) });
     });
-  }, [there]);
+    return () => void (late = true);
+  }, [there, from]);
 
   if (!now)
     return (

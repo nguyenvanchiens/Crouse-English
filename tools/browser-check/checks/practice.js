@@ -1,5 +1,5 @@
 /** A review from the home page to its end, one question not heard on the way; then a lesson practised until it is behind the learner. */
-export default async function practice({ page, as, screen, expect, saved, question, play, ending, flat, facts }) {
+export default async function practice({ page, as, screen, expect, saved, question, play, footTap, ending, flat, facts }) {
   await screen(360);
   await as("words due", "/");
   await page.getByRole("link", { name: "Ôn ngay · 5 phút" }).click();
@@ -11,7 +11,7 @@ export default async function practice({ page, as, screen, expect, saved, questi
       if (deaf) expect(item.kind !== "hear" && item.kind !== "listen", "a question by ear after \"Không nghe được\"");
       if (deaf || item.kind !== "hear") return false;
       deaf = true;
-      await page.getByRole("button", { name: "Không nghe được" }).click();
+      await footTap(page.getByRole("button", { name: "Không nghe được" }));
       await page.waitForTimeout(150);
       const now = await question();
       expect(now.kind !== "hear" && now.key === item.key, "the word not heard is not asked by reading");

@@ -37,8 +37,7 @@ let n = 0;
 const shot = async (name) => page.screenshot({ path: `${out}/${String(n++).padStart(2, "0")}-${name}.png` });
 const note = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1).padStart(6), ...x);
 const foot = async () => (await page.locator("footer button").allInnerTexts()).map(site.flat).join(" | ");
-const onward = () => page.locator("footer button").last();
-const press = (name) => page.locator("footer").getByRole("button", { name, exact: true }).click();
+const press = (name) => site.footTap(page.locator("footer").getByRole("button", { name, exact: true }));
 try {
   await site.as(learner, path);
   const ready = async () => {
@@ -64,7 +63,7 @@ try {
     if (!hears && (await cannot.count())) {
       hears = true;
       await shot(`${item.kind}-by-ear`);
-      await cannot.click();
+      await site.footTap(cannot);
       note("cannot listen now");
       continue;
     }
@@ -87,7 +86,7 @@ try {
       await page.waitForTimeout(500);
       note("  graded", await foot());
       await shot("scene-graded");
-      await onward().click();
+      await site.footTap();
     } else if (item.kind === "lines") {
       await page.waitForTimeout(1500);
       note("  lines", await foot());
@@ -111,7 +110,7 @@ try {
       await press("Kiểm tra");
       await page.waitForTimeout(500);
       await shot("reading-graded");
-      await onward().click();
+      await site.footTap();
     } else if (item.kind === "ask") {
       await press("Tôi hỏi rồi");
       await page.waitForTimeout(400);
@@ -138,7 +137,7 @@ try {
     } else if (item.kind === "compare") {
       await press("Tiếp tục");
     } else if (item.kind === "tell") {
-      await onward().click().catch(() => undefined);
+      await site.footTap().catch(() => undefined);
       await page.waitForTimeout(600);
       note("  tell", await foot());
       await shot("tell-after");
@@ -149,7 +148,7 @@ try {
       // on after an answer only once it can be read (practice-session.tsx, TWICE_MS)
       await page.waitForTimeout(500);
       if (item.of || !right) await shot(`${item.of ?? item.kind}-graded`);
-      if (await page.locator("footer [role=status]").innerText().catch(() => "")) await onward().click();
+      if (await page.locator("footer [role=status]").innerText().catch(() => "")) await site.footTap();
     }
   }
   for (let i = 0; i < 6; i++) {

@@ -233,7 +233,7 @@ const keHoach = lesson({
     fill("a2-2-11", "___ you going to visit your parents at Tet? (be)", ["Are", "are"], "Câu hỏi với going to đưa to be lên trước chủ ngữ. You đi với are: Are you going to...?"),
     fill("a2-2-12", "I'm ___ Lan at the café at seven. We booked a table yesterday. (meet)", ["meeting"], "Cuộc hẹn đã sắp xếp (có giờ, có người, đã đặt bàn) dùng hiện tại tiếp diễn: I'm meeting Lan at seven."),
     reorder("a2-2-13", "My parents are going to buy a new car.", "Chủ ngữ số nhiều đi với are: My parents are going to + động từ nguyên mẫu."),
-    correct("a2-2-14", "Are you going to staying at home on Sunday?", ["Are you going to stay at home on Sunday?"], "Sau going to là động từ nguyên mẫu: going to stay, không phải going to staying."),
+    correct("a2-2-14", "Are you going to staying at home on Sunday?", ["Are you going to stay at home on Sunday?", "Are you staying at home on Sunday?"], "Sau going to là động từ nguyên mẫu: going to stay, không phải going to staying."),
   ],
   speaking: [
     say("I'm going to visit my parents this weekend.", "Cuối tuần này tôi định về thăm bố mẹ."),
