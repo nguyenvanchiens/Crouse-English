@@ -17,6 +17,8 @@ const lessons = COURSES.filter((c) => c.status === "open").flatMap((c) => c.modu
 
 /** Conversations still without their drawing: every screen does without, until it is drawn. */
 const TO_DRAW = [
+  "lam-quen-bang-ipa", "nguyen-am-ngan-va-dai", "nguyen-am-doi", "phu-am-huu-thanh-vo-thanh", "nhung-am-nguoi-viet-hay-lan",
+  "am-cuoi", "duoi-s-va-ed", "trong-am-tu", "nhan-cau-noi-am-ngu-dieu", "noi-am-va-giam-am",
   "tiec-nuoi-va-gia-dinh", "to-v-hay-v-ing", "thuyet-trinh", "mo-ta-so-lieu", "tu-noi-nang-cao",
   "nhuong-bo-va-doi-lap", "rut-gon-menh-de", "dam-phan-va-thuyet-phuc", "mao-tu", "nho-va-sai-bao",
   "cau-tao-tu-va-ket-hop-tu", "than-phien-va-xu-ly", "noi-tu-nhien", "tinh-luoc-va-thay-the", "tuong-lai-nang-cao",

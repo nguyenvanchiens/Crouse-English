@@ -7,7 +7,7 @@ import { partsOf } from "./parts";
 import { applyCompleteLesson, applyFinishSession, applyLeaveMarks, applyPutAside, emptyState, type ProgressState } from "./progress-core";
 
 const courses = (await getCourses()).filter((c) => c.status === "open").map(outlineCourse);
-const [A1, IPA] = ["tieng-anh-a1", "phat-am-ipa"].map((s) => courses.find((c) => c.slug === s)!);
+const A1 = courses.find((c) => c.slug === "tieng-anh-a1")!;
 const lessons = lessonsOf(A1).filter((l) => l.parts);
 const [first, second] = lessons;
 /** The parts of a lesson of A1. */
