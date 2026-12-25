@@ -8,7 +8,6 @@ export const A1: MockExam = {
   page: "https://www.telc.net/en/language-examinations/certificate-exams/english/telc-english-a1/",
   lasts: "khoảng một tiếng rưỡi",
   file: { mb: 8, closed: "trang 30 và 31: đáp án và lời file nghe in ở đó" },
-  numbers: "Số trang là số in ở góc trên của đề. Trong ứng dụng đọc PDF, cộng thêm 2.",
   skills: [
     {
       id: "words",

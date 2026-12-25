@@ -5,27 +5,31 @@ import { MOCK_EXAMS } from "@/content/mock-exams";
 import type { MockExam } from "@/content/mock-exams/types";
 import type { Level } from "@/content/types";
 import { flattenLessons, suggestCourseSlug } from "./course-utils";
-import { markKey, mockHref, mockResult, mostOf, passText, shortText } from "./mock-exam";
+import { byYourself, markKey, mockHref, mockResult, mostOf, passText, shortText } from "./mock-exam";
 import { partsOf } from "./part-marks";
 
 const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1"];
-const exams = LEVELS.flatMap((l) => MOCK_EXAMS[l] ?? []);
+const exams = LEVELS.map((l) => MOCK_EXAMS[l]);
 const courseOf = (level: Level) => COURSES.find((c) => c.slug === suggestCourseSlug(level))!;
 const every = (exam: MockExam, n: (of: number) => number) => Object.fromEntries(exam.skills.flatMap((s) => s.marks.map((m) => [markKey(s, m), n(m.of)])));
-const A1 = MOCK_EXAMS.A1!;
+const { A1 } = MOCK_EXAMS;
 
 describe("the points of the mock exams", () => {
   /** by the booklets: the most of each skill, and what passes */
-  const BOOKLETS: Partial<Record<Level, { most: Record<string, number>; pass: number[] }>> = {
+  const BOOKLETS: Record<Level, { most: Record<string, number>; pass: number[] }> = {
     A1: { most: { words: 15, listening: 17, replies: 14, reading: 24, writing: 10, speaking: 20 }, pass: [60] },
+    A2: { most: { words: 13, listening: 24, reading: 24, writing: 12, speaking: 27 }, pass: [60] },
+    B1: { most: { reading: 75, words: 30, listening: 75, writing: 45, speaking: 75 }, pass: [135, 45] },
+    B2: { most: { reading: 75, words: 30, listening: 75, writing: 45, speaking: 75 }, pass: [135, 45] },
+    C1: { most: { reading: 48, words: 22, listening: 48, writing: 48, speaking: 48 }, pass: [99, 29] },
   };
 
   it("are those of the booklets", () => {
     for (const exam of exams) {
-      expect(Object.fromEntries(exam.skills.map((s) => [s.id, mostOf(s)])), exam.level).toEqual(BOOKLETS[exam.level]?.most);
-      expect(exam.pass.map((p) => p.need), exam.level).toEqual(BOOKLETS[exam.level]?.pass);
+      expect(Object.fromEntries(exam.skills.map((s) => [s.id, mostOf(s)])), exam.level).toEqual(BOOKLETS[exam.level].most);
+      expect(exam.pass.map((p) => p.need), exam.level).toEqual(BOOKLETS[exam.level].pass);
       expect(exam.pass.flatMap((p) => p.skills).sort(), exam.level).toEqual(exam.skills.map((s) => s.id).sort());
-      const most = Object.values(BOOKLETS[exam.level]!.most).reduce((a, b) => a + b, 0);
+      const most = Object.values(BOOKLETS[exam.level].most).reduce((a, b) => a + b, 0);
       expect(mockResult(exam, every(exam, (of) => of)), exam.level).toEqual({ total: most, most, left: 0, passed: true, short: [], weak: [] });
     }
   });
@@ -59,6 +63,15 @@ describe("the points of the mock exams", () => {
   it("one rule for the whole is said without a name", () => {
     expect(passText(A1)).toBe("Từ 60/100 điểm là đạt.");
     expect(shortText(mockResult(A1, { "words/1-10": 7 }))).toBe("Còn thiếu 49,5 điểm để đạt.");
+  });
+
+  it("tells how many points are the learner's own judgement", () => {
+    expect(byYourself(A1)).toBe(20);
+    for (const exam of exams) {
+      const open = exam.skills.filter((s) => s.id === "writing" || s.id === "speaking");
+      expect(byYourself(exam), exam.level).toBeGreaterThan(0);
+      expect(byYourself(exam), exam.level).toBeLessThanOrEqual(open.reduce((n, s) => n + mostOf(s), 0));
+    }
   });
 
   it("what is weak comes with the most points to win first", () => {
@@ -95,7 +108,7 @@ describe("what the page of a mock exam says of the course", () => {
     expect(mockHref(courseOf("A1"))).toBe("/thi-thu-a1");
     expect(mockHref(COURSES.find((c) => c.goal === "phat-am")!)).toBeNull();
     for (const level of LEVELS) {
-      expect(MOCK_EXAMS[level]?.level, level).toBe(level);
+      expect(MOCK_EXAMS[level].level).toBe(level);
       expect(existsSync(`src/app/(site)${mockHref(courseOf(level))}/page.tsx`), level).toBe(true);
     }
   });

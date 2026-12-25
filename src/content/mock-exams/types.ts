@@ -37,8 +37,6 @@ export interface MockExam {
   lasts: string;
   /** the ZIP: how big, and the pages to leave closed until the marking */
   file: { mb: number; closed: string };
-  /** how the page numbers below are found in the PDF */
-  numbers: string;
   skills: readonly MockSkill[];
   /** the points to pass; `name` where parts of the exam are passed each on its own: "phần nói" */
   pass: readonly { skills: readonly MockSkillId[]; need: number; name?: string }[];

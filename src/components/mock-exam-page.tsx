@@ -7,7 +7,7 @@ import { MOCK_BUTTON } from "@/content/mock-exams/types";
 import type { Level } from "@/content/types";
 import { getCourses } from "@/lib/content";
 import { flattenLessons, suggestCourseSlug } from "@/lib/course-utils";
-import { passText } from "@/lib/mock-exam";
+import { byYourself, passText, points } from "@/lib/mock-exam";
 
 export const mockMetadata = (level: Level): Metadata => ({
   title: `Thi thử ${level} ở nhà | Crouse English`,
@@ -20,7 +20,7 @@ const H2 = "font-display text-3xl font-extrabold";
 export async function MockExamPage({ level }: { level: Level }) {
   const course = (await getCourses()).find((c) => c.slug === suggestCourseSlug(level));
   const exam = MOCK_EXAMS[level];
-  if (!course || !exam) notFound();
+  if (!course) notFound();
   const titles = Object.fromEntries(flattenLessons(course).map(({ lesson }) => [lesson.slug, lesson.title]));
   return (
     <div className="mx-auto max-w-4xl space-y-14 px-4 py-16 sm:px-6">
@@ -39,7 +39,7 @@ export async function MockExamPage({ level }: { level: Level }) {
             Mở trang của telc, bấm nút <strong lang="en">{MOCK_BUTTON}</strong>.
           </li>
           <li>Bạn được một file ZIP khoảng {exam.file.mb} MB. Mở ra có đề thi (PDF) và file nghe (MP3). Làm trên máy tính là tiện nhất.</li>
-          <li>Lấy giấy để ghi câu trả lời. Chưa mở {exam.file.closed}.</li>
+          <li>Lấy giấy để ghi câu trả lời, và không dùng từ điển. Chưa mở {exam.file.closed}.</li>
         </ol>
         <a href={exam.page} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
           <ExternalLink className="size-5" aria-hidden />
@@ -49,7 +49,10 @@ export async function MockExamPage({ level }: { level: Level }) {
 
       <section aria-labelledby="order">
         <h2 id="order" className={H2}>Làm theo thứ tự này</h2>
-        <p className="mt-3 text-lg text-ink-soft">{exam.numbers}</p>
+        <p className="mt-3 text-lg text-ink-soft">
+          Số trang là số in ở góc trên của đề. Trong ứng dụng đọc PDF, cộng thêm 2. Không có thời gian làm liền cả đề thì mỗi hôm làm một phần
+          cũng được, miễn là từng phần làm một mạch, đúng giờ.
+        </p>
         <ol className="mt-6 space-y-4">
           {exam.skills.map((s, i) => (
             <li key={s.id} className="clay flex gap-4 p-5 sm:p-6">
@@ -83,6 +86,9 @@ export async function MockExamPage({ level }: { level: Level }) {
         <h2 id="score" className={H2}>Tự chấm điểm</h2>
         <p className="mt-3 text-lg text-ink-soft">
           {exam.marking} {passText(exam)} Điểm bạn chọn không được lưu lại.
+        </p>
+        <p className="mt-3 text-lg text-ink-soft">
+          Trong đó {points(byYourself(exam))} điểm là bạn tự đánh giá, nên kết quả chỉ gần đúng: vừa đủ điểm thì nên ôn thêm rồi mới đi thi thật.
         </p>
         <MockScore exam={exam} course={course.slug} titles={titles} />
       </section>

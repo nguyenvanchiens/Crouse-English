@@ -11,6 +11,9 @@ export const markKey = (skill: MockSkill, mark: MockMark): string => `${skill.id
 const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 export const mostOf = (skill: MockSkill): number => sum(skill.marks.map((m) => m.of * m.each));
 
+/** How many of its points the learner gives by judging: where there is no answer to count. */
+export const byYourself = ({ skills }: MockExam): number => sum(skills.flatMap((s) => s.marks.filter((m) => m.levels).map((m) => m.of * m.each)));
+
 /** The page of the mock exam of a course's level; the pronunciation course has none. */
 export const mockHref = (course: Course): string | null => (course.goal === "lo-trinh" ? `/thi-thu-${course.level.toLowerCase()}` : null);
 
