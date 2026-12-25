@@ -1,0 +1,103 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: [] },
+  talk: {
+    pieces: [
+      { to: 5, ask: ["pa-n07-d1", "pa-n07-d2"] },
+      { to: 13, ask: ["pa-n07-d3"] },
+    ],
+    replies: [
+      reply(
+        "pa-n07-p1",
+        "Do you like the dessert?",
+        ["Yes, she's at her desk now.", "Yes! I love banana cake.", "No. There are no trees there."],
+        1,
+        "Bạn có thích món tráng miệng này không? Dessert /dɪˈzɜːt/ nhấn âm sau. Desert /ˈdez.ət/ nhấn âm đầu là sa mạc, khi đó mới nói There are no trees there. Đáp: Yes! I love banana cake. (Có chứ! Tôi rất thích bánh chuối.)",
+      ),
+      reply(
+        "pa-n07-p2",
+        "Where's the photographer?",
+        ["It's on the wall over there.", "It's at half past nine.", "He's in the lobby now."],
+        2,
+        "Anh thợ chụp ảnh đâu rồi? Photographer /fəˈtɒɡ.rə.fə/ nhấn âm thứ hai, chỉ người. Photograph /ˈfəʊ.tə.ɡrɑːf/ nhấn âm đầu là bức ảnh, khi đó mới đáp It's on the wall over there. Đáp: He's in the lobby now. (Anh ấy đang ở sảnh.)",
+      ),
+      reply(
+        "pa-n07-p3",
+        "My sister is fifteen.",
+        ["Which school does she go to?", "Does she have any children?", "Oh, what floor is that on?"],
+        0,
+        "Em gái tôi mười lăm tuổi. Fifteen /ˌfɪfˈtiːn/ nhấn âm sau, kéo dài /iː/ và có /n/ ở cuối. Fifty /ˈfɪf.ti/ nhấn âm đầu là năm mươi, khi đó mới hỏi chuyện con cái. Đáp: Which school does she go to? (Em ấy học trường nào?)",
+      ),
+    ],
+  },
+  drill: { title: "Nhấn âm nào, âm nào đọc nhẹ" },
+  read: {},
+  own: {
+    title: "Nơi bạn sống có gì hay?",
+    ask: [
+      askCard(
+        "HOTEL?",
+        "Bạn vừa xuống tàu ở một thành phố lạ, trời đã tối. Hãy hỏi cô nhân viên nhà ga xem gần đây có chỗ nào để ngủ lại không. Nhớ nhấn vào âm thứ hai.",
+        [
+          "Is there a hotel near here?",
+          "Excuse me, is there a hotel near here?",
+          "Is there a good hotel near here?",
+          "Is there a hotel nearby?",
+          "Is there a hotel around here?",
+          "Is there a hotel near the station?",
+          "Are there any hotels near here?",
+          "Do you know a hotel near here?",
+          "Do you know a good hotel?",
+          "Where can I find a hotel?",
+        ],
+        "Gần đây có khách sạn nào không ạ?",
+        "The Park Hotel is very nice. It's near the university.",
+        "Khách sạn Park tốt lắm. Nó ở gần trường đại học.",
+      ),
+      askCard(
+        "PHOTOGRAPH?",
+        "Trong viện bảo tàng, bạn muốn chụp ảnh mà không biết có được phép không. Hãy hỏi bác bảo vệ. Nhớ nhấn âm đầu, âm giữa đọc thật nhẹ.",
+        [
+          "Can I take a photograph here?",
+          "Can I take photographs here?",
+          "Can I take a photograph?",
+          "Can I take photographs?",
+          "Could I take a photograph here?",
+          "May I take a photograph here?",
+          "Can I take a photo here?",
+          "Can I take photos here?",
+          "Can I take pictures here?",
+          "Is it OK to take photographs here?",
+        ],
+        "Tôi chụp ảnh ở đây được không ạ?",
+        "Yes, of course. The garden is beautiful, too.",
+        "Được chứ, tất nhiên rồi. Khu vườn cũng đẹp lắm.",
+      ),
+    ],
+    write: {
+      prompt: "Daniel, bạn học cùng lớp tiếng Anh trên mạng, sắp sang Việt Nam và muốn ghé nơi bạn sống. Viết cho Daniel vài câu theo ba ý dưới đây. Viết xong, bạn sẽ đọc to cả tin nhắn.",
+      points: ["Bạn sống ở đâu, nơi ấy thế nào", "Daniel nên đi xem gì, làm gì ở đó", "Daniel nên ở đâu, ăn hay uống món gì"],
+      model: "Hi Daniel!\nI live in Da Nang. It's a beautiful city near the mountains. You can visit the museum and take photographs of the bridges. Stay at a hotel near the beach, and try our coffee!\nMai Chi",
+      minWords: 20,
+      help: [
+        ["I live in", "Mình sống ở …"],
+        ["It's a beautiful city.", "Đó là một thành phố đẹp."],
+        ["It's a quiet village.", "Đó là một ngôi làng yên tĩnh."],
+        ["You can visit", "Bạn có thể đến thăm …"],
+        ["the museum.", "viện bảo tàng."],
+        ["the market.", "khu chợ."],
+        ["You can take photographs of", "Bạn có thể chụp ảnh …"],
+        ["the river.", "dòng sông."],
+        ["Stay at a hotel near", "Hãy ở một khách sạn gần …"],
+        ["the station.", "nhà ga."],
+        ["Try our coffee.", "Hãy thử cà phê ở đây."],
+        ["Try our banana cake.", "Hãy thử bánh chuối ở đây."],
+      ],
+    },
+    check: [
+      "Mỗi từ dài đã có một âm đọc to và dài hơn hẳn, đúng chỗ chưa (ho-TEL, không phải “hô-ten”)?",
+      "Các âm không nhấn đã co lại thành /ə/ chưa (banana là bơ-NAA-nơ, không phải ba tiếng mạnh như nhau)?",
+    ],
+  },
+});

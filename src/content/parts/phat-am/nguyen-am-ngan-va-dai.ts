@@ -1,0 +1,102 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: [] },
+  talk: {
+    pieces: [
+      { to: 6, ask: ["pa-n02-d1"] },
+      { to: 12, ask: ["pa-n02-d2"] },
+    ],
+    replies: [
+      reply(
+        "pa-n02-p1",
+        "Can you see that ship?",
+        ["Yes. It's eating some grass.", "Yes. It's singing in a tree.", "Yes. It's full of people."],
+        2,
+        "Người kia hỏi: Bạn có thấy con tàu kia không? Ship /ʃɪp/ đọc ngắn là con tàu, sheep /ʃiːp/ kéo dài là con cừu. Đáp: Yes. It's full of people. (Có. Trên tàu đông người lắm.) Chỉ con cừu mới eating some grass (ăn cỏ).",
+      ),
+      reply(
+        "pa-n02-p2",
+        "Is this your cap?",
+        ["Yes. I wear it in the sun.", "Yes. My tea is still in it.", "Yes. Her name is Mimi."],
+        0,
+        "Người kia hỏi: Mũ này của bạn à? Cap /kæp/ hạ cằm, há rộng là mũ lưỡi trai; cup /kʌp/ gần “ă” là cái tách. Đáp: Yes. I wear it in the sun. (Ừ. Mình đội khi trời nắng.) Her name is Mimi là nói về con mèo, cat /kæt/.",
+      ),
+      reply(
+        "pa-n02-p3",
+        "Do you walk every day?",
+        ["Yes, from nine to five at a bank.", "Yes, in the park near my house.", "Yes, we phone each other at night."],
+        1,
+        "Câu hỏi là: Ngày nào bạn cũng đi bộ à? Walk /wɔːk/ tròn môi là đi bộ; work /wɜːk/ môi không tròn là làm việc. Đáp: Yes, in the park near my house. (Ừ, ở công viên gần nhà mình.) From nine to five là giờ làm việc.",
+      ),
+    ],
+  },
+  drill: { title: "Nguyên âm ngắn và dài" },
+  read: {},
+  own: {
+    title: "Chuyến đi biển của bạn",
+    ask: [
+      askCard(
+        "SIT HERE?",
+        "Trên xe buýt còn một ghế trống, nhưng có cái túi ở trên. Hãy hỏi chị ngồi bên cạnh xem bạn ngồi đó được không. Nhớ đọc /ɪ/ thật ngắn.",
+        [
+          "Can I sit here, please?",
+          "Can I sit here?",
+          "Could I sit here, please?",
+          "May I sit here, please?",
+          "Excuse me, can I sit here?",
+          "Is it OK to sit here?",
+          "Can I sit down here, please?",
+          "Is this seat free?",
+          "Excuse me, is this seat free?",
+          "Can I have this seat, please?",
+        ],
+        "Tôi ngồi đây được không ạ?",
+        "Please sit down. I can move my bag.",
+        "Mời bạn ngồi. Để mình dịch cái túi ra.",
+      ),
+      askCard(
+        "BUS – WHAT TIME?",
+        "Bạn vừa mua vé xe buýt ra biển. Hãy hỏi anh bán vé xem mấy giờ xe chạy. Nhớ đọc /ʌ/ trong bus thật ngắn.",
+        [
+          "What time does the bus leave?",
+          "When does the bus leave?",
+          "What time does the bus go?",
+          "When does the bus go?",
+          "What time is the bus?",
+          "When is the bus?",
+          "What time does the next bus leave?",
+          "What time is the next bus?",
+          "When is the next bus?",
+          "What time does it leave?",
+        ],
+        "Mấy giờ xe buýt chạy ạ?",
+        "It leaves at six. Please take a seat.",
+        "Sáu giờ xe chạy. Mời bạn ngồi.",
+      ),
+    ],
+    write: {
+      prompt: "Bạn sắp đi biển cùng gia đình và muốn đặt phòng ở một khách sạn nhỏ. Viết cho khách sạn một tin nhắn: có lời chào, lời kết và đủ ba ý dưới đây. Viết xong, bạn sẽ đọc to tin nhắn của mình.",
+      points: ["Nhà bạn đi mấy người, cần mấy giường", "Mấy giờ bạn đến", "Hỏi khách sạn một điều (phòng, bữa sáng, bãi biển…)"],
+      model: "Hello,\nThere are three people in my family, and we need two big beds. We arrive at six in the evening. Can we see the sea from our room?\nThank you!\nQuang",
+      minWords: 15,
+      help: [
+        ["There are three people in my family.", "Gia đình tôi có ba người."],
+        ["There are six of us.", "Chúng tôi có sáu người."],
+        ["We need two big beds.", "Chúng tôi cần hai giường lớn."],
+        ["I need a room with one bed.", "Tôi cần một phòng có một giường."],
+        ["We arrive at", "Chúng tôi đến lúc …"],
+        ["six in the evening.", "sáu giờ tối."],
+        ["three in the afternoon.", "ba giờ chiều."],
+        ["Can we see the sea from our room?", "Từ phòng có nhìn thấy biển không ạ?"],
+        ["Is breakfast free?", "Bữa sáng có miễn phí không ạ?"],
+        ["Is there a bus to the beach?", "Có xe buýt ra bãi biển không ạ?"],
+        ["Thank you!", "Xin cảm ơn!"],
+      ],
+    },
+    check: [
+      "Âm /ɪ/ đã ngắn, âm /iː/ đã kéo dài chưa (six /sɪks/ ngắn, three /θriː/ dài)?",
+      "Bạn có há miệng rộng cho /æ/ và chỉ mở vừa cho /e/ không (family /ˈfæm.əl.i/, bed /bed/)?",
+    ],
+  },
+});

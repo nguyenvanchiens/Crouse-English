@@ -25,6 +25,7 @@ import { PARTS_A2 } from "./a2";
 import { PARTS_B1 } from "./b1";
 import { PARTS_B2 } from "./b2";
 import { PARTS_C1 } from "./c1";
+import { PARTS_IPA } from "./phat-am";
 
 /*
  * What the short sessions of a lesson need on top of the lesson (see lib/parts): by course and lesson. A lesson that is
@@ -60,4 +61,5 @@ export const LESSON_PARTS: Record<string, Record<string, LessonParts>> = {
   "tieng-anh-b1": PARTS_B1,
   "tieng-anh-b2": PARTS_B2,
   "tieng-anh-c1": PARTS_C1,
+  "phat-am-ipa": PARTS_IPA,
 };

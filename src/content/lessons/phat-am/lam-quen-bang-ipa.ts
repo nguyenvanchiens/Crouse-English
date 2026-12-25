@@ -65,7 +65,7 @@ export default lesson({
     B("Let me check the dictionary. It's tough.", "Để mình tra từ điển. Từ này là tough."),
     A("Tough? I think it's though.", "Tough à? Mình cứ nghĩ là though."),
     B("No. Though starts with a soft th, and tough ends with an f sound.", "Không. Though bắt đầu bằng âm th mềm, còn tough kết thúc bằng âm f."),
-    A("And what does this small mark mean?", "Thế cái dấu nhỏ này nghĩa là gì?"),
+    A("And in banana, what does this small mark mean?", "Thế trong từ banana, cái dấu nhỏ này nghĩa là gì?"),
     B("That symbol shows the stress. Say that syllable louder.", "Ký hiệu đó chỉ trọng âm. Đọc âm tiết đó to hơn."),
     A("What about the two dots after the vowel?", "Còn hai chấm sau nguyên âm thì sao?"),
     B("They mean a long vowel, like in sheep.", "Chúng nghĩa là nguyên âm dài, như trong từ sheep."),

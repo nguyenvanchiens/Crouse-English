@@ -1,0 +1,103 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: [] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["pa-n08-d1"] },
+      { to: 8, ask: ["pa-n08-d2"] },
+      { to: 12, ask: ["pa-n08-d3"] },
+    ],
+    replies: [
+      reply(
+        "pa-n08-p1",
+        "Is it Thursday today?",
+        ["Yes. Tomorrow is Wednesday.", "Yes. Tomorrow is Friday.", "Yes, please. Some cold water."],
+        1,
+        "Hôm nay là thứ Năm à? Thursday /ˈθɜːz.deɪ/ bắt đầu bằng /θ/ thò lưỡi. Tuesday /ˈtʃuːz.deɪ/ bắt đầu bằng /tʃ/ là thứ Ba, khi đó mai mới là Wednesday. Đáp: Yes. Tomorrow is Friday. (Vâng. Mai là thứ Sáu.)",
+      ),
+      reply(
+        "pa-n08-p2",
+        "When's the meeting?",
+        ["It's at ten o'clock.", "It's in Room Twelve.", "Yes, it's very important."],
+        0,
+        "Khi nào thì họp? Từ để hỏi được nhấn nên nghe rõ nhất. When's /wenz/ hỏi thời gian; where's /weəz/ hỏi nơi chốn, khi đó mới đáp It's in Room Twelve. Đáp: It's at ten o'clock. (Họp lúc mười giờ.)",
+      ),
+      reply(
+        "pa-n08-p3",
+        "You're new here, aren't you?",
+        ["Yes, it is. It's very nice.", "Yes, you are. Please come in!", "Yes, I am. It's my first day."],
+        2,
+        "Bạn là người mới ở đây, phải không? Đuôi aren't you /ɑːnt ju/ hỏi về bạn nên đáp bằng I. Nghe ra isn't it /ˈɪz.ənt ɪt/ thì mới đáp Yes, it is. Đáp: Yes, I am. It's my first day. (Vâng. Hôm nay là ngày đầu của tôi.)",
+      ),
+    ],
+  },
+  drill: { title: "Từ nhấn, từ lướt, lên và xuống" },
+  read: {},
+  own: {
+    title: "Bữa tối với hàng xóm",
+    ask: [
+      askCard(
+        "TUESDAY?",
+        "Bạn muốn rủ Lucy, cô bạn cùng lớp yoga, đi ăn vào thứ Ba. Hãy hỏi xem hôm đó cô ấy có rảnh không. Câu hỏi Có/Không thì nhớ lên giọng ở cuối.",
+        [
+          "Are you free on Tuesday?",
+          "Are you free this Tuesday?",
+          "Are you free next Tuesday?",
+          "Do you have time on Tuesday?",
+          "Do you have any time on Tuesday?",
+          "Do you have free time on Tuesday?",
+          "Are you busy on Tuesday?",
+          "Can we meet on Tuesday?",
+          "Can you meet me on Tuesday?",
+        ],
+        "Thứ Ba bạn có rảnh không?",
+        "Sorry, I work late on Tuesday. How about Thursday?",
+        "Tiếc quá, thứ Ba mình làm về muộn. Thứ Năm được không?",
+      ),
+      askCard(
+        "WHAT TIME?",
+        "Bạn vừa đăng ký một lớp nấu ăn và muốn đến đúng giờ. Hãy hỏi cô nhân viên xem lớp bắt đầu lúc mấy giờ. Câu có từ để hỏi thì nhớ xuống giọng ở cuối.",
+        [
+          "What time does the class start?",
+          "What time does the class begin?",
+          "What time is the class?",
+          "When does the class start?",
+          "When does the class begin?",
+          "When is the class?",
+          "What time does the cooking class start?",
+          "What time is the cooking class?",
+          "When does the cooking class start?",
+          "What time do we start?",
+        ],
+        "Lớp bắt đầu lúc mấy giờ ạ?",
+        "At seven. Please bring a bag, a pen and a big smile!",
+        "Bảy giờ. Bạn nhớ mang theo một cái túi, một cây bút và một nụ cười thật tươi nhé!",
+      ),
+    ],
+    write: {
+      prompt: "Tom, người hàng xóm mới, hỏi Chủ nhật này sang nhà bạn ăn tối được không, nhưng bạn muốn đổi sang ngày khác. Viết trả lời Tom theo ba ý dưới đây. Viết xong, bạn sẽ đọc to cả tin nhắn.",
+      points: ["Ngày nào bạn rảnh, chứ không phải Chủ nhật", "Bạn định nấu những món gì (kể ba món)", "Hỏi Tom một câu về chuyện ăn uống"],
+      model: "Hi Tom,\nI'm free on Saturday, not on Sunday. Please come at seven. I want to cook soup, chicken and rice. Do you like hot food?\nSee you on Saturday!\nPhuc",
+      minWords: 18,
+      help: [
+        ["I'm free on", "Tôi rảnh vào …"],
+        ["Saturday, not on Sunday.", "thứ Bảy, chứ không phải Chủ nhật."],
+        ["Friday, not on Sunday.", "thứ Sáu, chứ không phải Chủ nhật."],
+        ["Please come at seven.", "Mời bạn đến lúc bảy giờ."],
+        ["I want to cook", "Tôi muốn nấu …"],
+        ["soup, chicken and rice.", "canh, thịt gà và cơm."],
+        ["fish, eggs and vegetables.", "cá, trứng và rau."],
+        ["Do you like hot food?", "Bạn có thích món cay không?"],
+        ["Do you eat fish?", "Bạn có ăn cá không?"],
+        ["What do you want to drink?", "Bạn muốn uống gì?"],
+        ["See you on Saturday!", "Hẹn gặp bạn thứ Bảy nhé!"],
+        ["See you on Friday!", "Hẹn gặp bạn thứ Sáu nhé!"],
+      ],
+    },
+    check: [
+      "Các từ nhỏ đã đọc nhẹ và nhanh, không mạnh đều như từ chính chưa (I WANT to COOK: to chỉ còn /tə/)?",
+      "Câu kể đã xuống giọng, câu hỏi Có/Không đã lên giọng ở cuối chưa (Do you like hot food: giọng lên ở food)?",
+    ],
+  },
+});

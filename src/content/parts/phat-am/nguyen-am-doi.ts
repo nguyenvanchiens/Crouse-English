@@ -1,0 +1,102 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: [] },
+  talk: {
+    pieces: [
+      { to: 5, ask: ["pa-n03-d1"] },
+      { to: 9, ask: ["pa-n03-d2"] },
+      { to: 12, ask: ["pa-n03-d3"] },
+    ],
+    replies: [
+      reply(
+        "pa-n03-p1",
+        "Where's the bear?",
+        ["In the fridge, near the milk.", "In the trees, near the river.", "On the top floor, near the lift."],
+        1,
+        "Người kia hỏi: Con gấu ở đâu? Bear /beə/ trượt “e-ơ” là con gấu; beer /bɪə/ trượt “i-ơ” là bia. Đáp: In the trees, near the river. (Trong đám cây, gần sông.) In the fridge là chỗ để bia, còn On the top floor chỉ một quán bar /bɑː/.",
+      ),
+      reply(
+        "pa-n03-p2",
+        "Is there any soap?",
+        ["Yes, it's next to the shower.", "Yes, it's hot. Have a bowl!", "Yes, there's one on the corner."],
+        0,
+        "Người kia hỏi: Có xà phòng không? Soap /səʊp/ trượt “ơ-u” là xà phòng; soup /suːp/ là món súp. Đáp: Yes, it's next to the shower. (Có, ở cạnh vòi hoa sen.) Have a bowl! là mời ăn súp, còn on the corner là chỗ một cửa hàng (shop).",
+      ),
+      reply(
+        "pa-n03-p3",
+        "Can you pass me the paper, please?",
+        ["Sorry, the bank isn't open.", "Here you are. And some salt, too?", "Here you are. And a pen, too?"],
+        2,
+        "Người kia nhờ: Đưa giúp mình tờ giấy với. Paper /ˈpeɪ.pə/ trượt “ê-i” là giấy; pepper /ˈpep.ə/ chỉ có “e” ngắn là hạt tiêu. Đáp: Here you are. And a pen, too? (Của bạn đây. Lấy cả bút nhé?) Có thêm muối (salt) thì hợp với hạt tiêu.",
+      ),
+    ],
+  },
+  drill: { title: "Tám nguyên âm đôi" },
+  read: {},
+  own: {
+    title: "Khi bạn vắng nhà",
+    ask: [
+      askCard(
+        "BOAT RIDE – HOW MUCH?",
+        "Buổi tối ở Hội An, bạn muốn đi thuyền trên sông. Hãy hỏi chị lái thuyền giá một chuyến. Nhớ trượt “ơ-u” khi đọc boat.",
+        [
+          "How much is a boat ride?",
+          "How much is the boat ride?",
+          "How much is one boat ride?",
+          "How much is a boat trip?",
+          "How much does a boat ride cost?",
+          "How much is a ride?",
+          "How much is it?",
+          "Excuse me, how much is a boat ride?",
+          "What's the price of a boat ride?",
+        ],
+        "Đi thuyền một chuyến bao nhiêu tiền ạ?",
+        "Only five dollars. The next boat goes at nine.",
+        "Chỉ năm đô thôi. Chuyến tiếp theo chạy lúc chín giờ.",
+      ),
+      askCard(
+        "PHONE?",
+        "Điện thoại của bạn hết pin mà bạn phải gọi về nhà. Hãy hỏi mượn điện thoại của anh đồng nghiệp. Nhớ trượt /əʊ/, đừng đọc “phôn”.",
+        [
+          "Can I use your phone, please?",
+          "Can I use your phone?",
+          "Could I use your phone, please?",
+          "Could I use your phone?",
+          "May I use your phone, please?",
+          "Can I borrow your phone, please?",
+          "Can I borrow your phone?",
+          "Could I borrow your phone, please?",
+          "Can I have your phone, please?",
+          "Can I call home on your phone, please?",
+        ],
+        "Tôi dùng điện thoại của anh được không?",
+        "No problem. It's old, but it's OK.",
+        "Được chứ. Máy cũ rồi nhưng vẫn dùng tốt.",
+      ),
+    ],
+    write: {
+      prompt: "Bạn sắp vắng nhà vài hôm. Viết cho chị Joan, hàng xóm người Úc, một tin nhắn để nhờ một việc nhỏ: có lời chào, lời kết và đủ ba ý dưới đây. Viết xong, bạn sẽ đọc to tin nhắn của mình.",
+      points: ["Bạn đi đâu, hôm nào đi", "Nhờ chị Joan một việc (cho mèo ăn, tưới cây…)", "Khi nào bạn về"],
+      model: "Hi Joan,\nI'm going to Nha Trang by train on Friday. Can you give my cat some rice? She's at home alone. I'm back on Sunday night. Phone me any time!\nThank you!\nThu",
+      minWords: 18,
+      help: [
+        ["I'm going to", "Tôi sắp đi …"],
+        ["by train", "bằng tàu hỏa"],
+        ["on Friday.", "vào thứ Sáu."],
+        ["I'm not at home this weekend.", "Cuối tuần này tôi không có nhà."],
+        ["Can you give my cat some rice?", "Chị cho con mèo nhà tôi ăn ít cơm nhé?"],
+        ["Can you water my roses?", "Chị tưới giúp tôi mấy cây hoa hồng nhé?"],
+        ["Can you close my gate at night?", "Buổi tối chị đóng cổng giúp tôi nhé?"],
+        ["I'm back on Sunday night.", "Tối Chủ nhật tôi về."],
+        ["I'm home again on", "Tôi về đến nhà vào …"],
+        ["Phone me any time!", "Chị cứ gọi cho tôi bất cứ lúc nào!"],
+        ["Thank you!", "Cảm ơn chị!"],
+      ],
+    },
+    check: [
+      "Bạn đã trượt từ “ơ” sang “u” chưa (home /həʊm/, phone /fəʊn/, không đọc “hôm”, “phôn”)?",
+      "Bạn đã trượt “ê-i” và giữ âm cuối chưa (train /treɪn/, không đọc “trên”)?",
+    ],
+  },
+});

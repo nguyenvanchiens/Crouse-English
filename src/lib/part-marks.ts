@@ -20,6 +20,7 @@ export const COURSE_PARTS: Readonly<Record<string, readonly LessonPart[]>> = {
   "tieng-anh-b1": ["words", "talk", "drill", "read", "own"],
   "tieng-anh-b2": ["words", "talk", "drill", "read", "own"],
   "tieng-anh-c1": ["words", "talk", "drill", "read", "own"],
+  "phat-am-ipa": ["words", "talk", "drill", "read", "own"],
 };
 
 /**
@@ -27,7 +28,7 @@ export const COURSE_PARTS: Readonly<Record<string, readonly LessonPart[]>> = {
  * (Lesson.late). What was behind a learner then is remembered (see parseState). A course that changed again has a second
  * entry, with what changed after a "#": the first alone says that its learner has not been here since.
  */
-export const CHANGED_COURSES: readonly string[] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1", "tieng-anh-b1#parts", "tieng-anh-b2", "tieng-anh-c1"];
+export const CHANGED_COURSES: readonly string[] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1", "tieng-anh-b1#parts", "tieng-anh-b2", "tieng-anh-c1", "phat-am-ipa"];
 
 /** The course an entry of CHANGED_COURSES is about. */
 export const courseChanged = (change: string): string => change.split("#")[0];

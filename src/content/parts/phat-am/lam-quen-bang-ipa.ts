@@ -1,0 +1,102 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: [] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["pa-n01-d1"] },
+      { to: 8, ask: ["pa-n01-d2"] },
+      { to: 12, ask: ["pa-n01-d3"] },
+    ],
+    replies: [
+      reply(
+        "pa-n01-p1",
+        "How's your cough today?",
+        ["Very good, but a bit hot.", "Much better. I can sleep now.", "On my desk, near the window."],
+        1,
+        "Người kia hỏi thăm: Hôm nay bạn đỡ ho chưa? Cough /kɒf/ (cơn ho) chỉ có một âm tiết; coffee /ˈkɒf.i/ (cà phê) có hai. Đáp: Much better. I can sleep now. (Đỡ nhiều rồi. Giờ mình ngủ được rồi.) A bit hot là nói về cà phê.",
+      ),
+      reply(
+        "pa-n01-p2",
+        "Where's the stress?",
+        ["On the bed, near the hat.", "In room nine, after lunch.", "On the first syllable."],
+        2,
+        "Bạn học hỏi: Trọng âm ở đâu? Stress /stres/ mở đầu bằng tiếng xì /s/ là trọng âm; dress /dres/ là cái váy. Đáp: On the first syllable. (Ở âm tiết thứ nhất.) On the bed là chỗ để váy, còn In room nine là chỗ làm bài thi (test).",
+      ),
+      reply(
+        "pa-n01-p3",
+        "How do you pronounce this word?",
+        ["Let me check the dictionary.", "It means very difficult.", "You write it with G and H."],
+        0,
+        "Người kia hỏi: Từ này đọc thế nào? Pronounce /prəˈnaʊns/ là phát âm. Chưa chắc thì đáp: Let me check the dictionary. (Để mình tra từ điển.) It means very difficult là nói nghĩa của từ, còn You write it with G and H là nói cách viết.",
+      ),
+    ],
+  },
+  drill: { title: "Đọc phiên âm trong từ điển" },
+  read: {},
+  own: {
+    title: "Từ khó đọc của bạn",
+    ask: [
+      askCard(
+        "DICTIONARY?",
+        "Trong lớp, bạn gặp một từ mới. Cô bạn ngồi cạnh có một cuốn từ điển. Hãy hỏi mượn. Nhớ nhấn âm đầu DIC.",
+        [
+          "Can I use your dictionary, please?",
+          "Can I use your dictionary?",
+          "Can I borrow your dictionary, please?",
+          "Can I borrow your dictionary?",
+          "Could I use your dictionary, please?",
+          "Could I borrow your dictionary, please?",
+          "May I use your dictionary, please?",
+          "Can I see your dictionary, please?",
+          "Can I look at your dictionary, please?",
+          "Can I have your dictionary, please?",
+        ],
+        "Mình dùng từ điển của bạn được không?",
+        "Sure, here it is. Is it a tough word?",
+        "Được chứ, của bạn đây. Từ ấy khó à?",
+      ),
+      askCard(
+        "THROUGH THE PARK?",
+        "Bạn muốn đi bộ xuyên qua công viên cho gần. Hãy hỏi bác bảo vệ ở cổng xem có được không. Nhớ để đầu lưỡi giữa hai răng khi đọc /θ/.",
+        [
+          "Can I walk through the park?",
+          "Can I walk through the park, please?",
+          "Can I go through the park?",
+          "Can I go through the park, please?",
+          "Could I walk through the park?",
+          "May I walk through the park?",
+          "Is it OK to walk through the park?",
+          "Excuse me, can I walk through the park?",
+          "Excuse me, can I go through the park?",
+        ],
+        "Tôi đi bộ xuyên qua công viên được không ạ?",
+        "Yes, you can. It closes at six, though.",
+        "Được chứ. Nhưng sáu giờ là công viên đóng cửa đấy.",
+      ),
+    ],
+    write: {
+      prompt: "Cô Baker, cô giáo tiếng Anh mới của bạn, muốn biết một chút về bạn trước buổi học đầu tiên. Viết cho cô một tin nhắn: có lời chào, lời kết và đủ ba ý dưới đây. Viết xong, bạn sẽ đọc to tin nhắn của mình.",
+      points: ["Bạn học tiếng Anh vào lúc nào", "Bạn tra từ mới ở đâu", "Từ nào bạn thấy khó đọc"],
+      model: "Hello Ms Baker,\nI learn English at night, after work. I check new words in the dictionary on my phone. The word vegetable is tough, though. How do you pronounce it?\nThank you!\nLan Anh",
+      minWords: 15,
+      help: [
+        ["I learn English at night.", "Tôi học tiếng Anh vào buổi tối."],
+        ["I learn English in the morning.", "Tôi học tiếng Anh vào buổi sáng."],
+        ["after work", "sau giờ làm"],
+        ["I check new words", "Tôi tra từ mới …"],
+        ["in the dictionary on my phone.", "trong từ điển trên điện thoại."],
+        ["I look at the symbols first.", "Tôi nhìn ký hiệu trước."],
+        ["The word", "Từ …"],
+        ["is tough for me.", "khó đối với tôi."],
+        ["Long words are tough, though.", "Nhưng từ dài thì khó."],
+        ["How do you pronounce it?", "Từ ấy đọc thế nào ạ?"],
+        ["Thank you!", "Cảm ơn cô!"],
+      ],
+    },
+    check: [
+      "Bạn có đọc theo phiên âm, không theo mặt chữ không (tough /tʌf/, chữ gh đọc là /f/)?",
+      "Từ dài đã đủ âm tiết và nhấn đúng chỗ chưa (dictionary /ˈdɪk.ʃən.ər.i/: bốn âm tiết, nhấn DIC)?",
+    ],
+  },
+});

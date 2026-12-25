@@ -1,0 +1,102 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: [] },
+  talk: {
+    pieces: [
+      { to: 3, ask: ["pa-n09-d1"] },
+      { to: 7, ask: ["pa-n09-d2"] },
+      { to: 12, ask: ["pa-n09-d3"] },
+    ],
+    replies: [
+      reply(
+        "pa-n09-p1",
+        "What a beautiful night!",
+        ["Thanks. It's from Hoi An.", "Yes. Look at all the stars!", "Yes. It can fly so high!"],
+        1,
+        "Người kia khen: Đêm nay đẹp quá! Night /naɪt/ có hơi ra mũi là ban đêm; light /laɪt/ là cái đèn. Đáp: Yes. Look at all the stars! (Ừ. Nhiều sao quá kìa!) It's from Hoi An là nói cái đèn, It can fly là nói con diều (kite).",
+      ),
+      reply(
+        "pa-n09-p2",
+        "Can I wash it here?",
+        ["Yes, but turn the sound down.", "Yes, it looks good on you.", "Yes, the soap is over there."],
+        2,
+        "Người kia hỏi: Mình giặt nó ở đây được không? Wash /wɒʃ/ chỉ xì ở cuối là giặt; watch /wɒtʃ/ chạm lưỡi rồi mới xì là xem. Đáp: Yes, the soap is over there. (Được, xà phòng ở đằng kia.) Turn the sound down (vặn nhỏ tiếng) là khi xem.",
+      ),
+      reply(
+        "pa-n09-p3",
+        "How's the bread?",
+        ["Very fresh. Try some!", "Very soft. I sleep well.", "Very happy. It sings a lot."],
+        0,
+        "Người kia hỏi: Bánh mì thế nào? Bread /bred/ có cụm /br/ đọc liền là bánh mì; mất /r/ thì thành bed /bed/, cái giường. Đáp: Very fresh. Try some! (Còn mới lắm. Bạn ăn thử đi!) I sleep well là nói giường, It sings là nói con chim (bird).",
+      ),
+    ],
+  },
+  drill: { title: "L và n, r và z, ch và sh" },
+  read: {},
+  own: {
+    title: "Bữa trưa của bạn",
+    ask: [
+      askCard(
+        "LIGHT?",
+        "Trời tối dần, trong phòng nhìn không rõ. Hãy nhờ anh bạn đứng gần cửa bật đèn lên. Nhớ đọc /l/, đừng đọc thành /n/.",
+        [
+          "Can you turn on the light, please?",
+          "Can you turn the light on, please?",
+          "Could you turn on the light, please?",
+          "Could you turn the light on, please?",
+          "Can you turn on the light?",
+          "Can you turn on the lights, please?",
+          "Can you switch on the light, please?",
+          "Please turn on the light.",
+          "Turn on the light, please.",
+        ],
+        "Bạn bật đèn lên giúp mình được không?",
+        "No problem. Is that all right now?",
+        "Được chứ. Thế này đã được chưa?",
+      ),
+      askCard(
+        "SPRING STREET?",
+        "Bạn hẹn ăn tối trên phố Spring mà chưa biết phố đó ở đâu. Hãy hỏi một chị đi đường. Nhớ đọc liền, đừng chèn “ơ”.",
+        [
+          "Excuse me, where is Spring Street?",
+          "Where is Spring Street?",
+          "Where's Spring Street?",
+          "Excuse me, where's Spring Street?",
+          "Is Spring Street near here?",
+          "Excuse me, is Spring Street near here?",
+          "How do I get to Spring Street?",
+          "Excuse me, how do I get to Spring Street?",
+          "How can I get to Spring Street?",
+          "Which way is Spring Street?",
+        ],
+        "Xin lỗi, phố Spring ở đâu ạ?",
+        "It's very near. Turn right at the traffic light.",
+        "Gần lắm. Đến chỗ đèn giao thông thì rẽ phải.",
+      ),
+    ],
+    write: {
+      prompt: "Ryan, một người bạn nước ngoài, sắp sang Việt Nam làm việc. Ryan hỏi ở đây bạn ăn trưa thế nào, đi làm mặc gì. Viết cho Ryan một tin nhắn: có lời chào, lời kết và đủ ba ý dưới đây. Viết xong, bạn sẽ đọc to tin nhắn của mình.",
+      points: ["Buổi trưa bạn thường ăn gì", "Bạn ăn ở đâu", "Đi làm hoặc đi học, bạn mặc gì"],
+      model: "Hi Ryan,\nI usually have rice and chicken for lunch. There's a small restaurant on my street. I wear jeans and a white shirt to work.\nSee you on Wednesday!\nHanh",
+      minWords: 20,
+      help: [
+        ["I usually have rice and chicken for lunch.", "Bữa trưa tôi thường ăn cơm gà."],
+        ["I often eat rice noodles.", "Tôi hay ăn bún, ăn phở."],
+        ["I have lunch at home.", "Tôi ăn trưa ở nhà."],
+        ["There's a small restaurant", "Có một quán ăn nhỏ …"],
+        ["on my street.", "trên phố nhà tôi."],
+        ["near the traffic lights.", "gần chỗ đèn giao thông."],
+        ["I wear jeans and a white shirt", "Tôi mặc quần jeans và áo sơ mi trắng …"],
+        ["I wear a blue dress", "Tôi mặc váy xanh …"],
+        ["to work.", "khi đi làm."],
+        ["to school.", "khi đi học."],
+        ["See you soon!", "Hẹn sớm gặp bạn!"],
+      ],
+    },
+    check: [
+      "Khi đọc /r/, lưỡi bạn có tránh chạm và không xì hơi không (rice /raɪs/, không đọc “zai”)?",
+      "Cụm phụ âm đầu đã đọc liền chưa (street /striːt/ một âm tiết, không đọc “xờ-trít”)?",
+    ],
+  },
+});
