@@ -156,7 +156,7 @@ try {
     await page.waitForTimeout(1500);
     note("end", (await page.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 260));
     await shot("end");
-    const next = page.getByRole("button", { name: /^(Tiếp tục|Đặt mục tiêu)$/ });
+    const next = page.getByRole("button", { name: /^(Tiếp tục|Đặt mục tiêu|Để sau)$/ });
     if (!(await next.count())) break;
     await next.first().click();
   }
