@@ -94,7 +94,7 @@ function LessonLine({ pack, info }: { pack: PracticePack; info: DoneInfo }) {
   const key = lessonKey(pack.course, pack.lesson);
   const behind = (s: ProgressState) => s.lessons[key]?.done === true || s.practiced[key]?.covered === true;
   if (behind(info.before)) return null;
-  if (behind(info.after)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold text-card">Đã qua bài này!</p>;
+  if (behind(info.after)) return <p className="mx-auto mt-3 w-fit rounded-full border-2 border-ink bg-leaf px-4 py-1 font-display text-lg font-extrabold">Đã qua bài này!</p>;
   const keys = pack.review ? [] : pack.words.map((w) => vocabKey(pack.course, w.w));
   // a word met in another course under its own card counts, as it does for passing the lesson
   const met = keys.filter((k) => cardOf(info.after.srs, k) !== undefined).length;
@@ -442,7 +442,7 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
   const tomorrow = <TomorrowCard {...props} />;
 
   return (
-    <div className="flex h-dvh flex-col bg-sky">
+    <div className="learning flex h-dvh flex-col bg-sky">
       <main className="flex-1 overflow-y-auto">
         <div ref={headingRef} tabIndex={-1} key={step} className="practice-in focus-quiet px-4 pb-8 pt-10 sm:px-6 sm:pt-16 short:pt-4">
           {step === "result" && <ResultStep {...props} onAgain={onAgain} />}

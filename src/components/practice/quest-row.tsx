@@ -45,7 +45,7 @@ export function QuestRow({ q, from }: { q: Quest; from?: number }) {
         </span>
       </span>
       {done ? (
-        <span className={`shrink-0 rounded-full border-2 border-ink bg-leaf px-2 py-0.5 text-sm font-extrabold text-card ${fresh ? "practice-pop [animation-delay:900ms]" : ""}`}>+{q.reward}</span>
+        <span className={`shrink-0 rounded-full border-2 border-ink bg-leaf px-2 py-0.5 text-sm font-extrabold ${fresh ? "practice-pop [animation-delay:900ms]" : ""}`}>+{q.reward}</span>
       ) : (
         <span className="shrink-0 rounded-full border-2 border-ink/20 px-2 py-0.5 text-sm font-bold text-ink-soft">+{q.reward}</span>
       )}
