@@ -19,6 +19,12 @@ export const COURSE_PARTS: Readonly<Record<string, readonly LessonPart[]>> = {
   "tieng-anh-a2": ["words", "talk", "drill", "read", "own"],
 };
 
+/**
+ * The courses that changed once people had begun them, in the order they did: their lessons got parts, or one was added
+ * (Lesson.late). What was behind a learner then is remembered (see parseState).
+ */
+export const CHANGED_COURSES: readonly string[] = [...Object.keys(COURSE_PARTS), "tieng-anh-b1"];
+
 /** The parts of a lesson; none for one that is practised as a whole. */
 export const partsOf = ({ parts }: Pick<Lesson, "parts">): readonly LessonPart[] => (parts ? PARTS.filter((p) => p === "words" || parts[p] !== undefined) : []);
 

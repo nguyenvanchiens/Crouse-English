@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { courseStanding, coursePath, stepAfter, stepHref, studyStep } from "./learn-path";
-import { COURSE_PARTS } from "./part-marks";
+import { CHANGED_COURSES, COURSE_PARTS } from "./part-marks";
 import { partsDone, partsOf, partToDo, partToOpen, PARTS } from "./parts";
 import { applyCompleteLesson, applyFinishSession, applyLeaveMarks, applyPutAside, applySkipRest, certificateStatus, courseProgress, emptyState, lastCompletedAt, parseState, partsCopy, savedState, type ProgressState } from "./progress-core";
 
@@ -171,14 +171,14 @@ describe("a learner from before the parts", () => {
   });
 });
 
-describe("a course whose lessons got parts after those of another", () => {
+describe("a course that changed after another", () => {
   // saved while only A1 had parts: nothing says so
   const covered = (...keys: string[]): ProgressState => ({ ...emptyState(), practiced: Object.fromEntries(keys.map((k) => [k, { n: 3, best: 90, at: at(0).toISOString(), covered: true }])) });
   const main = (s: ProgressState) => JSON.stringify(savedState(s));
-  const [A1, A2] = Object.keys(COURSE_PARTS);
+  const [A1, A2] = CHANGED_COURSES;
 
   it("leaves its lessons behind who had been through them, and takes none of the other's for one from before", () => {
-    const s = covered(`${A1}/x`, `${A1}/y`, `${A2}/x`, "tieng-anh-b1/x");
+    const s = covered(`${A1}/x`, `${A1}/y`, `${A2}/x`, "tieng-anh-c1/x");
     const read = parseState(main(s), null, JSON.stringify({ marks: { [`${A1}/y`]: ["words", "talk"] }, before: [`${A1}/x`] }));
     expect(read.before).toEqual([`${A1}/x`, `${A2}/x`]);
     expect(read.parts).toEqual({ [`${A1}/y`]: ["words", "talk"] });

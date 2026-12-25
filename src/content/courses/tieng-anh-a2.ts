@@ -954,6 +954,7 @@ export const tiengAnhA2: Course = {
   },
   faqs: [
     { q: "Mình chưa học khóa A1 thì có vào thẳng A2 được không?", a: "Được, nếu bạn đã dùng được động từ to be và thì hiện tại đơn. Nếu chưa chắc, hãy làm bài kiểm tra trình độ trước." },
+    { q: "Học xong khóa này có thi được chứng chỉ A2 (KET, bậc 2) không?", a: "Khóa dạy gần hết phần ngữ pháp của đề A2. Còn bốn điểm đề hay hỏi mà ở đây học trong khóa B1: for và since (bài 2), to V hay V-ing (bài 7), câu bị động (bài 16), who, which, that (bài 18). Học thêm bốn bài đó, rồi làm vài đề mẫu trước khi thi." },
     { q: "Học xong A2 thì học gì tiếp?", a: "Bạn học tiếp khóa B1: Tự tin trò chuyện, để kể chuyện dài hơn và bày tỏ quan điểm. Mỗi cấp có chứng chỉ riêng." },
   ],
   status: "open",

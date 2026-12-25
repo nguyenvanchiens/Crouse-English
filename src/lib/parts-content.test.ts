@@ -3,7 +3,7 @@ import clips from "@/content/audio/clips.json";
 import { COURSES } from "@/content";
 import { LESSON_PARTS } from "@/content/parts";
 import type { DialogueStep, LessonParts, ReadingStep, ScenePiece } from "@/content/types";
-import { COURSE_PARTS, partsOf } from "./part-marks";
+import { CHANGED_COURSES, COURSE_PARTS, partsOf } from "./part-marks";
 import { stretchOf } from "./scene";
 import { normalize } from "./scoring";
 
@@ -48,6 +48,11 @@ function checkPieces(pieces: ScenePiece[], lines: number, ids: string[]) {
 describe("the courses learned part by part", () => {
   it("are those that have the content for it", () => {
     expect(Object.keys(LESSON_PARTS)).toEqual(Object.keys(COURSE_PARTS));
+  });
+
+  it("are remembered by what was behind a learner when they changed, and so is every course that got a lesson later", () => {
+    const later = COURSES.filter((c) => c.modules.some((m) => m.lessons.some((l) => l.late))).map((c) => c.slug);
+    expect([...new Set([...Object.keys(COURSE_PARTS), ...later])].filter((c) => !CHANGED_COURSES.includes(c))).toEqual([]);
   });
 
   it.each(Object.entries(COURSE_PARTS))("%s: every lesson has the parts its course is said to have, with short names", (slug, parts) => {

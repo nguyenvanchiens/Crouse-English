@@ -2,7 +2,7 @@ import type { Course, Lesson, LessonPart, Level } from "@/content/types";
 import { FINAL_PASS, FINAL_SLUG } from "@/content/review";
 import { TAUGHT_BEFORE } from "@/content/twins";
 import { askedLessons, isLevel } from "./course-utils";
-import { COURSE_PARTS, PARTS, withLater, withPart, withSkip } from "./part-marks";
+import { CHANGED_COURSES, PARTS, withLater, withPart, withSkip } from "./part-marks";
 import { RACE } from "@/content/race";
 import { emptyDaily, questKey, questsFor } from "./quests";
 import {
@@ -164,9 +164,9 @@ export const reviewCopy = ({ mistakes, reviews, tests }: ProgressState): Pick<Pr
 
 /**
  * The parts of the lessons, kept apart only: such a page would save the progress without them, and they would be gone;
- * with the courses that had parts then. `savedState` is the progress as it is saved, without them.
+ * with the courses that had changed by then. `savedState` is the progress as it is saved, without them.
  */
-export const partsCopy = ({ parts, before }: ProgressState): { marks: ProgressState["parts"]; before: string[]; courses: string[] } => ({ marks: parts, before, courses: Object.keys(COURSE_PARTS) });
+export const partsCopy = ({ parts, before }: ProgressState): { marks: ProgressState["parts"]; before: string[]; courses: string[] } => ({ marks: parts, before, courses: [...CHANGED_COURSES] });
 export function savedState(state: ProgressState): Omit<ProgressState, "parts" | "before"> {
   const saved: Partial<ProgressState> = { ...state };
   delete saved.parts;
@@ -174,7 +174,7 @@ export function savedState(state: ProgressState): Omit<ProgressState, "parts" | 
   return saved as Omit<ProgressState, "parts" | "before">;
 }
 
-/** The lessons behind a learner who comes from before lessons had parts: done in full, practised enough, a test passed. */
+/** The lessons behind a learner who comes from before a course changed: done in full, practised enough, a test passed. */
 const behind = ({ lessons, practiced }: ProgressState): string[] => [
   ...new Set([
     ...Object.entries(lessons).flatMap(([k, l]) => (l.done && (!k.endsWith(`/${FINAL_SLUG}`) || (l.score ?? 0) >= FINAL_PASS) ? [k] : [])),
@@ -185,15 +185,15 @@ const behind = ({ lessons, practiced }: ProgressState): string[] => [
 /**
  * The progress saved; `copy` is what was kept of the review, used when the progress was saved without it, and `parts`
  * what was kept of the lessons' parts: without it this learner comes from before there were any, and in a course it
- * does not name, from before that one had them.
+ * does not name, from before that one changed.
  */
 export function parseState(raw: string | null, copy: string | null = null, parts: string | null = null): ProgressState {
   const state = parseMain(raw, copy);
   const kept = savedRecord(parts);
   if (kept === null) return { ...state, before: behind(state) };
-  // the first course to have them did not say so
-  const known = kept.courses === undefined ? Object.keys(COURSE_PARTS).slice(0, 1) : strings(kept.courses);
-  const later = Object.keys(COURSE_PARTS).filter((c) => !known.includes(c));
+  // the first of them did not say so
+  const known = kept.courses === undefined ? CHANGED_COURSES.slice(0, 1) : strings(kept.courses);
+  const later = CHANGED_COURSES.filter((c) => !known.includes(c));
   return {
     ...state,
     parts: isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {},
