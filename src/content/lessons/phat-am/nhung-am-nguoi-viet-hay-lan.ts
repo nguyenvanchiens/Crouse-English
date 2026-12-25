@@ -74,7 +74,7 @@ export default lesson({
   ),
   dialogueQuestions: [
     listenQ("pa-n09-d1", "Bữa tối của cả nhóm ở đâu?", "The team is having dinner at a new restaurant on Spring Street.", ["Ở nhà hàng trên phố Spring", "Ở nhà của Sarah gần ga", "Ở căng tin của văn phòng"], 0, "“at a new restaurant on Spring Street”. Spring và street đều có cụm đầu /spr/, /str/, đọc liền không chèn “ơ”."),
-    mc("pa-n09-d2", "Minh có cần mặc com-lê không?", ["Có, phải mặc com-lê", "Không, jeans cũng được", "Phải mặc áo sơ mi trắng"], 1, "Sarah nói “Jeans are fine. It's not a fancy place.”"),
+    mc("pa-n09-d2", "Minh có cần mặc com-lê không?", ["Có, phải mặc com-lê", "Không, jeans cũng được", "Không, nhưng phải mặc sơ mi trắng"], 1, "Sarah nói “Jeans are fine. It's not a fancy place.”"),
     mc("pa-n09-d3", "Hai người sẽ đến nhà hàng bằng gì?", ["Đi taxi", "Đi bộ từ văn phòng", "Đi tàu"], 2, "Sarah nói “Let's take the train together after work.” Train bắt đầu bằng cụm /tr/."),
   ],
   reading: reading({

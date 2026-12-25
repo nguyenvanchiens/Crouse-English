@@ -4,7 +4,7 @@ import type { PlacementQuestion } from "../types";
 export const PLACEMENT_EXTRA_HIGH: PlacementQuestion[] = [
   // ---- B2 ----
   // grammar
-  { id: "p89", level: "B2", skill: "grammar", prompt: "If we had left ten minutes earlier, we ___ the train.", options: ["would catch", "would have caught", "will have caught", "would had caught"], answer: 1 },
+  { id: "p89", level: "B2", skill: "grammar", prompt: "We missed the train. If we had left ten minutes earlier, we ___ it.", options: ["would catch", "would have caught", "will have caught", "would had caught"], answer: 1 },
   { id: "p90", level: "B2", skill: "grammar", prompt: "The author is said ___ the whole novel in just three weeks.", options: ["to write", "writing", "to have written", "having written"], answer: 2 },
   { id: "p91", level: "B2", skill: "grammar", prompt: "The ground is wet everywhere. It ___ during the night.", options: ["must have rained", "should have rained", "must rain", "can't have rained"], answer: 0 },
   { id: "p92", level: "B2", skill: "grammar", prompt: "My brother, ___ lives in Canada, is coming to visit us next month.", options: ["that", "which", "who", "whose"], answer: 2 },
@@ -60,6 +60,6 @@ export const PLACEMENT_EXTRA_HIGH: PlacementQuestion[] = [
   {
     id: "p120", level: "C1", skill: "reading",
     passage: "The pilot scheme, which allowed staff at the regional office to work a four-day week, was intended to run for six months. Managers had expected output to fall; instead, it held steady, and sick leave dropped noticeably. The picture was less rosy in customer services, where the team struggled to cover the phones on Fridays and complaints about waiting times rose. The report therefore recommends extending the scheme, but only to departments that do not need to be available to the public throughout the week.",
-    prompt: "Báo cáo đề xuất điều gì?", options: ["Dừng chương trình vì khiếu nại của khách tăng", "Áp dụng tuần bốn ngày cho tất cả các bộ phận", "Mở rộng, trừ bộ phận phải trực khách cả tuần", "Tuyển thêm người trực điện thoại vào thứ Sáu"], answer: 2,
+    prompt: "Báo cáo đề xuất điều gì?", options: ["Dừng chương trình vì khiếu nại của khách tăng", "Áp dụng tuần bốn ngày cho tất cả các bộ phận", "Mở rộng, trừ bộ phận phải phục vụ khách cả tuần", "Tuyển thêm người trực điện thoại vào thứ Sáu"], answer: 2,
   },
 ];

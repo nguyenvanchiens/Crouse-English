@@ -83,7 +83,7 @@ And me? I teach English to two kids next door. They practise the -ed words with 
 What happens in your house on Sundays?`,
     glossary: [["whole", "cả, toàn bộ"], ["guitar", "đàn ghi-ta"], ["next door", "nhà bên cạnh"], ["practise", "luyện tập"], ["laugh", "cười"]],
     questions: [
-      mc("pa-n06-r1", "Bài viết kể về điều gì?", ["Một chuyến đi chơi xa của cả nhà", "Việc của từng người vào Chủ nhật", "Công việc của bố Mai ở văn phòng"], 1, "Mỗi đoạn kể việc của một người trong nhà vào ngày Chủ nhật."),
+      mc("pa-n06-r1", "Bài viết kể về điều gì?", ["Một chuyến đi chơi xa của cả nhà", "Việc của từng người vào Chủ nhật", "Công việc của bố Mai ở văn phòng"], 1, "Cả bài lần lượt kể bố, mẹ, Nam, Lan và Mai làm gì vào ngày Chủ nhật."),
       mc("pa-n06-r2", "Bố của Mai làm gì vào Chủ nhật?", ["Rửa xe và sửa xe đạp", "Nấu bữa trưa cho cả nhà", "Đọc sách và xem phim"], 0, "“He washes the car and fixes his old bike.”"),
       fill("pa-n06-r3", "My mother makes fish ___ and rice. (món canh, súp)", ["soup"], "“She makes fish soup and rice.”"),
       mc("pa-n06-r4", "Trong các từ của bài, từ nào có đuôi -s đọc là /ɪz/?", ["plays", "reads", "washes", "gets"], 2, "Wash tận cùng bằng /ʃ/ nên washes đọc /ˈwɒʃ.ɪz/. Plays, reads đọc /z/; gets đọc /s/."),

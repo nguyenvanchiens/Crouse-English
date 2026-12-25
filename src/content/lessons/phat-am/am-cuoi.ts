@@ -81,7 +81,7 @@ export default lesson({
   dialogueQuestions: [
     listenQ("pa-n05-d1", "Linh gọi sữa nóng hay sữa lạnh, và gọi thêm món gì?", "Hot or cold milk? Cold, please. And a small cake.", ["Sữa nóng và một cái bánh nhỏ", "Sữa lạnh và một cái bánh nhỏ", "Sữa lạnh và một bát cơm"], 1, "Linh trả lời “Cold, please. And a small cake.” Cold kết thúc bằng cụm /ld/, cake bằng /k/."),
     mc("pa-n05-d2", "Linh phải trả bao nhiêu tiền?", ["12,50 bảng", "12,15 bảng", "5,12 bảng"], 0, "Anh phục vụ nói “That's twelve pounds fifty.” Twelve kết thúc bằng cụm /lv/."),
-    mc("pa-n05-d3", "Vì sao Linh cần đồ ăn nhanh?", ["Vì cô ấy rất đói bụng", "Vì quán sắp đóng cửa", "Vì cô ấy sắp vào làm"], 2, "Linh nói “I need to be back at work at two.”"),
+    mc("pa-n05-d3", "Vì sao Linh cần đồ ăn được mang ra nhanh?", ["Vì cô ấy rất đói bụng", "Vì quán sắp đóng cửa", "Vì cô ấy sắp vào làm"], 2, "Linh nói “I need to be back at work at two.”"),
   ],
   reading: reading({
     title: "Quán cà phê của Jack",
