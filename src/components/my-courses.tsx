@@ -64,7 +64,7 @@ function FirstStep({ courses, state }: { courses: Course[]; state: ProgressState
       <div className="col-span-2 sm:col-span-1">
         <p className="mt-3 max-w-xl font-medium">
           {placed && "Bài kiểm tra trình độ gợi ý cấp này. "}
-          Học xong một lượt, ở đây sẽ có bài đang học, từ đã nhớ và chuỗi ngày học của bạn.
+          Học xong một lượt, ở đây sẽ có bài đang học, số từ đã gặp và chuỗi ngày học của bạn.
         </p>
         <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap">
           <Link href={stepHref(step)} className="btn btn-primary min-h-14 px-4 min-[22rem]:text-lg sm:px-6">
