@@ -38,6 +38,17 @@ export function studiedOf(state: ProgressState, days: string[]): string[] {
 
 const chainOf = (state: ProgressState, today: string): number => displayStreak(state.streak, today, state.rewards.freezes);
 
+/**
+ * What the home page offers besides the day's card, one thing at a time: a streak freeze on the day it can still save
+ * the chain, the daily reminder from the second day of study on where it can be asked for (`askReminder`), else the
+ * site's own place on the phone.
+ */
+export function homeOffer(state: ProgressState, today: string, askReminder: boolean): "freeze" | "reminder" | "install" {
+  if (chainToSave(state, today) !== null) return "freeze";
+  const before = daysStudied(state) - (state.streak.lastDay === today ? 1 : 0);
+  return askReminder && before > 0 ? "reminder" : "install";
+}
+
 /** The sentences of a line, to break it between them where it takes two. */
 export const sentencesOf = (text: string): string[] => text.match(/\S.*?[.!](?=\s|$)/g) ?? [text];
 

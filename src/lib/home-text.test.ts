@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "./content";
-import { calledBy, chainToSave, FREEZE, hasPartsNews, headerDays, keptText, learnedLine, numberOf, placeOf, resumeText, sentencesOf, sessionOf, streakNote, wasAway } from "./home-text";
+import { calledBy, chainToSave, FREEZE, hasPartsNews, headerDays, homeOffer, keptText, learnedLine, numberOf, placeOf, resumeText, sentencesOf, sessionOf, streakNote, wasAway } from "./home-text";
 import { courseStanding, lessonsOf, studyStep, type StudyStep } from "./learn-path";
 import { MARKS_OF, PARTS } from "./part-marks";
 import { grewLine } from "./part-text";
@@ -149,6 +149,28 @@ describe("the line about the days of study", () => {
     expect(read[0]).toBe("Học hôm nay để bắt đầu chuỗi ngày học.");
     expect(read.slice(1).filter((text) => /chuỗi/i.test(text))).toEqual([]);
     expect(read.at(-1)).toBe("Xong ngày học thứ 14. Hẹn gặp lại!");
+  });
+});
+
+describe("what the home page offers besides the day's card", () => {
+  const offers = (s: ProgressState, askReminder = true) => homeOffer(s, TODAY, askReminder);
+
+  it("the reminder from the second day of study on, once the first is behind them", () => {
+    expect(offers(emptyState())).toBe("install");
+    expect(offers(applyFarmWelcome(emptyState(), 20, now))).toBe("install");
+    // the first day's end has just offered it
+    expect(offers(came([0]))).toBe("install");
+    for (const days of [[1], [1, 0], [3], [40, 0], [5, 4, 3, 2, 1, 0]]) expect(offers(came(days))).toBe("reminder");
+  });
+
+  it("not once it was answered, nor where the calendar would lead out of the app it is open in", () => {
+    expect(offers(came([1]), false)).toBe("install");
+  });
+
+  it("nothing besides a streak freeze, which stands under the greeting that day", () => {
+    const missedOne = withPoints(came([5, 4, 3, 2]), FREEZE.cost);
+    expect([true, false].map((ask) => offers(missedOne, ask))).toEqual(["freeze", "freeze"]);
+    expect(offers(applyBuyReward(missedOne, FREEZE, now))).toBe("reminder");
   });
 });
 

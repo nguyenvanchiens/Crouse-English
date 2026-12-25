@@ -22,7 +22,7 @@ import { addSeen, getSeen } from "@/lib/seen";
 import { reviewText } from "@/lib/step-text";
 import { LearnPathView } from "./learn-path-view";
 import { LevelStrip } from "./level-strip";
-import { FreezeOffer } from "./offers";
+import { FreezeOffer, HomeOffer } from "./offers";
 import { BadgeShelf, DailyGoal, WeekChart } from "./progress-widgets";
 import { Sentences } from "./sentences";
 import { TodayCard } from "./today-card";
@@ -195,6 +195,7 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
         <div className="min-w-0 space-y-6">
           <TodayCard courses={courses} next={next} state={state} />
           <Learned courses={courses} state={state} />
+          <HomeOffer state={state} today={today} />
           <News course={course} state={state} />
           <div className="space-y-6 lg:hidden">
             <QuestCard state={state} today={today} />

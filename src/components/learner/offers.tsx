@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Snowflake } from "lucide-react";
-import { chainToSave, FREEZE } from "@/lib/home-text";
+import { BellRing, Check, Snowflake } from "lucide-react";
+import { chainToSave, FREEZE, homeOffer } from "@/lib/home-text";
+import { inAppBrowser } from "@/lib/in-app";
 import { balance } from "@/lib/points";
 import { progress } from "@/lib/progress";
 import type { ProgressState } from "@/lib/progress-core";
+import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
+import { InstallOffer } from "./install-offer";
 import { Sentences } from "./sentences";
 
 /**
@@ -42,4 +45,50 @@ export function FreezeOffer({ state, today, onBought, className }: { state: Prog
       </div>
     </div>
   );
+}
+
+/** The daily reminder in the phone's calendar, asked once, at the hour the learner is here. */
+function ReminderOffer() {
+  const [now] = useState(() => new Date());
+  const [answer, setAnswer] = useState<"set" | "no" | null>(null);
+  if (answer === "no") return null;
+  const hour = nearestHour(now);
+  // Apple's devices take the calendar file; Google's calendar, open to the rest, also reaches the phone from a computer
+  const google = !/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  const reply = (given: "set" | "no") => {
+    answerReminder();
+    setAnswer(given);
+    // what was pressed is gone: back to the day's card
+    document.getElementById("today-title")?.focus({ preventScroll: true });
+  };
+  return (
+    <div className="clay-soft flex flex-wrap items-center justify-end gap-x-3 gap-y-2 p-4">
+      <p role="status" className="flex min-w-60 flex-1 items-start gap-2 font-medium">
+        {answer === "set" ? <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden /> : <BellRing className="mt-0.5 size-5 shrink-0 text-tangerine-deep" aria-hidden />}
+        <span className="text-balance">{answer === "set" ? "Lịch đã mở: bấm Lưu là xong." : `Muốn điện thoại nhắc bạn học lúc ${hour}:00?`}</span>
+      </p>
+      {answer === null && (
+        <>
+          <button type="button" onClick={() => reply("no")} className="min-h-11 px-3 font-semibold underline underline-offset-4">
+            Không cần
+          </button>
+          <a
+            href={remindHref(hour, { android: google, origin: window.location.origin, now })}
+            {...(google ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            onClick={() => reply("set")}
+            className="btn btn-ghost min-h-11 px-5 py-2 text-base"
+          >
+            Nhắc tôi
+          </a>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Under the day's card, one offer at a time and the same for the whole visit; none on the day of the streak freeze, which stands under the greeting. */
+export function HomeOffer({ state, today }: { state: ProgressState; today: string }) {
+  const [offer] = useState(() => homeOffer(state, today, !reminderAnswered() && inAppBrowser(navigator.userAgent) === null));
+  if (offer === "freeze") return null;
+  return offer === "reminder" ? <ReminderOffer /> : <InstallOffer />;
 }
