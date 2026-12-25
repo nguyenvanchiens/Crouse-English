@@ -123,9 +123,9 @@ The opening ceremony starts at nine and will be shown live on local TV. Come ear
     ],
     questions: [
       mc("b1-n14-r1", "What is the blog post mainly about?", ["A fire in the city centre last week", "The reopening of a renovated market", "How to rent a stall at a market", "A new television programme"], 1, "Bài blog kể về việc chợ Hòa Bình được cải tạo sau vụ cháy và sắp mở cửa lại. Chuyện người bà chỉ là phần minh họa."),
-      mc("b1-n14-r2", "Which part of the market has NOT been finished yet?", ["The roof", "The fire alarms", "The car park", "The stalls"], 2, "The car park still hasn't been completed… will be opened in July."),
+      mc("b1-n14-r2", "Which part of the market has NOT been finished yet?", ["The roof", "The fire alarms", "The car park", "The stalls"], 2, "The car park still hasn't been completed… wait until July, when the car park is supposed to open."),
       fill("b1-n14-r3", "Traders from the old market will ___ offered their old places in the new market.", ["be"], "Tương lai bị động: will be + V3 (offered)."),
-      mc("b1-n14-r4", "What will happen to plastic bags?", ["They will be sold at every stall.", "They won't be given out for free.", "They will be collected by the council."], 1, "Plastic bags will not be given out for free."),
+      mc("b1-n14-r4", "What will happen to plastic bags?", ["They will be sold at every stall.", "They won't be given out for free.", "They will be collected by the council."], 1, "Plastic bags won't be given out for free any more."),
       mc("b1-n14-r5", "Why has Mrs Bui probably had a new sign made?", ["She is moving to another city.", "She wants to sell flowers instead of fruit.", "The council paid for all the signs.", "She is sure that she will sell at the new market."], 3, "Câu suy luận: bà Bùi biết tiểu thương cũ sẽ được giữ chỗ, nên không đợi thư chính thức mà đã làm biển hiệu mới cho sạp."),
     ],
   }),

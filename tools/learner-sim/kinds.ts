@@ -68,32 +68,31 @@ const halfWay = (courses: Course[]): ProgressState => {
   });
 };
 
-/** A1 learned part by part, a session a day, and its test passed yesterday: the older a word, the longer until it is asked again. */
-const pastA1 = (courses: Course[]): ProgressState => {
-  const a1 = courses.find((c) => c.slug === suggestCourseSlug("A1"))!;
-  const lessons = lessonsOf(a1).filter((l) => !l.final);
-  const words = [...wordsOf(a1, lessons), ...lessons.flatMap((l) => (l.extras ?? []).map((w) => vocabKey(a1.slug, w)))];
-  const all = [...new Set(words)];
-  const cardOf = (i: number) => {
-    const age = Math.round(210 * (1 - i / all.length));
-    let [box, days] = [1, 0];
-    while (box < SRS_INTERVALS.length && days + SRS_INTERVALS[box - 1] <= age) days += SRS_INTERVALS[box++ - 1];
-    return { box, due: addDays(YESTERDAY, 1 + ((7 * i) % SRS_INTERVALS[box - 1])) };
-  };
-  return applyCompleteLesson(
-    {
+/** These levels learned part by part, a session a day, and the test of each passed, the last one yesterday: the older a word, the longer until it is asked again. */
+const past =
+  (...levels: string[]) =>
+  (courses: Course[]): ProgressState => {
+    const behind = levels.map((l) => courses.find((c) => c.slug === suggestCourseSlug(l))!);
+    const studied = (c: Course) => lessonsOf(c).filter((l) => !l.final);
+    const all = [...new Set(behind.flatMap((c) => [...wordsOf(c, studied(c)), ...studied(c).flatMap((l) => (l.extras ?? []).map((w) => vocabKey(c.slug, w)))]))];
+    const cardOf = (i: number) => {
+      const age = Math.round(210 * levels.length * (1 - i / all.length));
+      let [box, days] = [1, 0];
+      while (box < SRS_INTERVALS.length && days + SRS_INTERVALS[box - 1] <= age) days += SRS_INTERVALS[box++ - 1];
+      return { box, due: addDays(YESTERDAY, 1 + ((7 * i) % SRS_INTERVALS[box - 1])) };
+    };
+    const lessons = behind.flatMap((c) => studied(c).map((l) => ({ key: lessonKey(c.slug, l.slug), l })));
+    const learned: ProgressState = {
       ...emptyState(),
       srs: Object.fromEntries(all.map((k, i) => [k, cardOf(i)])),
-      practiced: Object.fromEntries(lessons.map((l, i) => [lessonKey(a1.slug, l.slug), practised(COVER_AFTER, addDays(YESTERDAY, i - lessons.length))])),
-      parts: Object.fromEntries(lessons.filter((l) => l.parts).map((l) => [lessonKey(a1.slug, l.slug), partsOf(l).flatMap((p) => [p, ...MARKS_OF[p]])])),
-    },
-    a1.slug,
-    lessonsOf(a1).find((l) => l.final)!.slug,
-    88,
-    new Date(YESTERDAY + HOUR),
-    "final",
-  );
-};
+      practiced: Object.fromEntries(lessons.map(({ key }, i) => [key, practised(COVER_AFTER, addDays(YESTERDAY, i - lessons.length))])),
+      parts: Object.fromEntries(lessons.filter(({ l }) => l.parts).map(({ key, l }) => [key, partsOf(l).flatMap((p) => [p, ...MARKS_OF[p]])])),
+    };
+    return behind.reduce(
+      (state, c, i) => applyCompleteLesson(state, c.slug, lessonsOf(c).find((l) => l.final)!.slug, 88, new Date(addDays(YESTERDAY, 1 + i - behind.length) + HOUR), "final"),
+      learned,
+    );
+  };
 
 /**
  * The words added to the lessons are taught in their parts. Who goes through a lesson without these meets them later,
@@ -111,12 +110,16 @@ export const ONE_A_DAY = "quick, 1 a day";
 export const TWO_A_DAY = "quick, 2 a day";
 export const A2_ONE_A_DAY = "A2, 1 a day";
 export const A2_TWO_A_DAY = "A2, 2 a day";
+export const B1_ONE_A_DAY = "B1, 1 a day";
+export const B1_TWO_A_DAY = "B1, 2 a day";
 
 export const KINDS: Record<string, Kind> = {
   [ONE_A_DAY]: { sessions: 1, days: 240, tested: true },
   [TWO_A_DAY]: { sessions: 2, tested: true },
-  [A2_ONE_A_DAY]: { level: "A2", sessions: 1, days: 300, start: pastA1, since: 5, firm: true, tested: true },
-  [A2_TWO_A_DAY]: { level: "A2", sessions: 2, start: pastA1, since: 5, firm: true, tested: true },
+  [A2_ONE_A_DAY]: { level: "A2", sessions: 1, days: 300, start: past("A1"), since: 5, firm: true, tested: true },
+  [A2_TWO_A_DAY]: { level: "A2", sessions: 2, start: past("A1"), since: 5, firm: true, tested: true },
+  [B1_ONE_A_DAY]: { level: "B1", sessions: 1, days: 300, start: past("A1", "A2"), since: 5, firm: true, tested: true },
+  [B1_TWO_A_DAY]: { level: "B1", sessions: 2, start: past("A1", "A2"), since: 5, firm: true, tested: true },
   "quick, the pronunciation course first": { sessions: 1, start: () => ({ ...emptyState(), enrolled: ["phat-am-ipa"] }) },
   "quick, every other day": { sessions: 1, away: (d) => d % 2 === 1, waited: 3 }, // left out of one review, a word waits for two days more
   "quick, 65% right": { sessions: 1, ...SLOW },

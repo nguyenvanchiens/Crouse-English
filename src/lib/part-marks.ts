@@ -17,13 +17,18 @@ export const PARTS: readonly LessonPart[] = ["words", "talk", "hear", "drill", "
 export const COURSE_PARTS: Readonly<Record<string, readonly LessonPart[]>> = {
   "tieng-anh-a1": ["words", "talk", "hear", "read", "own"],
   "tieng-anh-a2": ["words", "talk", "drill", "read", "own"],
+  "tieng-anh-b1": ["words", "talk", "drill", "read", "own"],
 };
 
 /**
  * The courses that changed once people had begun them, in the order they did: their lessons got parts, or one was added
- * (Lesson.late). What was behind a learner then is remembered (see parseState).
+ * (Lesson.late). What was behind a learner then is remembered (see parseState). A course that changed again has a second
+ * entry, with what changed after a "#": the first alone says that its learner has not been here since.
  */
-export const CHANGED_COURSES: readonly string[] = [...Object.keys(COURSE_PARTS), "tieng-anh-b1"];
+export const CHANGED_COURSES: readonly string[] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1", "tieng-anh-b1#parts"];
+
+/** The course an entry of CHANGED_COURSES is about. */
+export const courseChanged = (change: string): string => change.split("#")[0];
 
 /** The parts of a lesson; none for one that is practised as a whole. */
 export const partsOf = ({ parts }: Pick<Lesson, "parts">): readonly LessonPart[] => (parts ? PARTS.filter((p) => p === "words" || parts[p] !== undefined) : []);

@@ -130,7 +130,7 @@ Linh`,
     questions: [
       mc("b1-n08-r1", "What is the email mainly about?", ["The history of a famous bridge in Hoi An", "Advice for a friend on visiting Hoi An", "How to open a guesthouse in an old town", "Anna's daily life and work in Germany"], 1, "Linh viết thư khuyên Tom nên đến Hội An và kể lại chuyến đi cuối tuần của mình để làm ví dụ."),
       mc("b1-n08-r2", "Who cooked breakfast every morning?", ["Linh's friend from Germany", "The woman at the tailor's shop", "The owner of the guesthouse"], 2, "The owner, whose name was Mrs Dang, cooked breakfast for us every morning."),
-      fill("b1-n08-r3", "Cao lau is a noodle dish which you can only find in ___.", ["Hoi An"], "Her cao lau, which is a noodle dish you can only find in Hoi An…"),
+      fill("b1-n08-r3", "Cao lau is a noodle dish which you can only find in ___.", ["Hoi An"], "Her cao lau, a noodle dish you can only find in Hoi An…"),
       mc("b1-n08-r4", "What surprised the writer and Anna?", ["The low price of the paper lanterns", "The number of tourists in the old town", "The owner's ability to speak German", "The speed at which clothes were made"], 3, "Both were ready the next evening, which surprised us: chỉ sau một ngày là váy và áo đã may xong, nhanh đến mức cả hai ngạc nhiên. Which trong câu này thay cho cả vế trước."),
       mc("b1-n08-r5", "Why does the writer suggest bringing an empty suitcase?", ["The guesthouse has no cupboards for clothes.", "Visitors will want to buy a lot of things.", "Suitcases are very expensive in the town.", "Airlines only allow very light bags."], 1, "Câu suy luận: Hội An có tiệm may đồ lấy ngay và nhiều thứ để mua, nên khách sẽ cần chỗ đựng đồ mang về."),
     ],

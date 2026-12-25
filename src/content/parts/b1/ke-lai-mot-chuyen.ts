@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["fix"], read: ["shift", "finally", "calm"] },
+  talk: {
+    // d3 asks about the farmer who is the answer of d2, and both need line 8: d2 first, in one piece
+    pieces: [
+      { to: 4, ask: ["b1-1-d1"] },
+      { to: 12, ask: ["b1-1-d2", "b1-1-d3"] },
+    ],
+    replies: [
+      reply(
+        "b1-1-p1",
+        "Who were you talking to when I saw you yesterday?",
+        ["About our trip to Hue next month.", "My old teacher. She looked so well!", "At the bus stop, just after lunch."],
+        1,
+        "Người kia hỏi: Hôm qua lúc mình thấy bạn, bạn đang nói chuyện với ai thế? Hỏi Who thì đáp một người: My old teacher. She looked so well! (Cô giáo cũ của mình. Trông cô khỏe lắm!) About our trip to Hue là nói về chuyện gì, còn At the bus stop là nói ở đâu.",
+      ),
+      reply(
+        "b1-1-p2",
+        "We were having a picnic when it suddenly started to rain.",
+        ["Good idea! Shall I bring some drinks?", "No, thanks. I've already had lunch.", "Oh no! So what did you all do?"],
+        2,
+        "Người kia đang kể: Bọn mình đang đi dã ngoại thì trời bỗng đổ mưa. Hãy tỏ ra quan tâm và hỏi tiếp: Oh no! So what did you all do? (Ôi không! Thế mọi người làm gì?) Good idea! Shall I bring some drinks? đáp cho lời rủ đi chơi, còn No, thanks đáp cho lời mời ăn.",
+      ),
+      reply(
+        "b1-1-p3",
+        "You'll never guess who I saw at the airport!",
+        ["I don't know! Tell me! Who was it?", "No, I haven't. I always take the train.", "Don't worry. You'll see him again soon."],
+        0,
+        "You'll never guess… mở đầu một chuyện bất ngờ: Đố bạn biết mình thấy ai ở sân bay! Người kia đang chờ bạn hỏi: I don't know! Tell me! Who was it? (Chịu thôi! Kể đi! Ai thế?) No, I haven't đáp cho câu hỏi Have you ever…?, còn You'll see him again soon là lời an ủi.",
+      ),
+    ],
+  },
+  drill: { title: "Quá khứ tiếp diễn và quá khứ đơn" },
+  read: {},
+  own: {
+    title: "Chuyện hai người gặp nhau",
+    ask: [
+      askCard(
+        "BOSS – PARK?",
+        "Một đồng nghiệp kể: năm giờ sáng nay, cô ấy thấy ông sếp của bạn trong công viên. Hãy hỏi xem lúc đó ông ấy đang làm gì.",
+        [
+          "What was he doing there?",
+          "What was he doing?",
+          "What was he doing in the park?",
+          "What was he doing there so early?",
+          "What was he doing in the park so early?",
+          "What was he doing there at five in the morning?",
+          "What was he doing at that time?",
+          "What was he doing when you saw him?",
+          "What was my boss doing?",
+          "What was my boss doing there?",
+          "What was my boss doing in the park?",
+          "What was my boss doing when you saw him?",
+        ],
+        "Ông ấy đang làm gì ở đó thế?",
+        "He was singing to the ducks, and they loved it!",
+        "Ông ấy đang hát cho đàn vịt nghe, mà chúng thích mê!",
+      ),
+      askCard(
+        "IN THE END?",
+        "Một người bạn kể: tháng trước anh ấy bị lạc trên núi, rồi điện thoại hết pin. Kể đến đó, anh ấy dừng lại uống nước. Hãy hỏi xem cuối cùng thì sao.",
+        [
+          "What happened in the end?",
+          "So what happened in the end?",
+          "What did you do in the end?",
+          "What happened next?",
+          "What happened then?",
+          "What happened after that?",
+          "And then what happened?",
+          "What did you do?",
+          "What did you do next?",
+          "What did you do then?",
+          "How did you get home?",
+          "How did you get home in the end?",
+        ],
+        "Cuối cùng thì sao?",
+        "I followed a cow. She was going home too!",
+        "Mình đi theo một con bò. Nó cũng đang trên đường về nhà!",
+      ),
+    ],
+    write: {
+      prompt: "Olivia, một người bạn nước ngoài, nhắn tin hỏi bạn: “How did you meet your best friend?” Nghĩ đến một người bạn thân (hoặc vợ, chồng, một đồng nghiệp), rồi viết cho Olivia một tin nhắn: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Lúc đó bạn đang ở đâu, đang làm gì", "Hai người gặp nhau thế nào", "Vì sao bạn quý người ấy"],
+      model: "Hi Olivia!\nI met my best friend Nga in 2015. I was waiting for a bus when it suddenly started to rain. While I was looking for my umbrella, Nga came and shared hers with me. We talked so much that we missed our bus! I like her because she always makes me laugh.\nLove,\nBinh",
+      minWords: 30,
+      help: [
+        ["It was a few years ago.", "Đó là chuyện mấy năm trước."],
+        ["I was waiting for", "Lúc đó tôi đang đợi…"],
+        ["I was working at", "Lúc đó tôi đang làm việc ở…"],
+        ["We were studying at", "Lúc đó chúng tôi đang học ở…"],
+        ["While I was looking for", "Trong lúc tôi đang tìm…"],
+        ["when she said hello.", "thì cô ấy chào tôi."],
+        ["when he came to help me.", "thì anh ấy đến giúp tôi."],
+        ["After that, we became friends.", "Sau đó, chúng tôi trở thành bạn."],
+        ["I like her because", "Tôi quý cô ấy vì…"],
+        ["I like him because", "Tôi quý anh ấy vì…"],
+        ["we can talk about anything.", "chuyện gì chúng tôi cũng nói với nhau được."],
+        ["Love,", "Thân mến,"],
+      ],
+    },
+    check: [
+      "Việc đang diễn ra lúc đó, bạn đã viết đủ was hoặc were và V-ing chưa (I was waiting for a bus, không viết I was wait for a bus)?",
+      "Các việc nối tiếp nhau, bạn đã chia hết ở quá khứ đơn chưa (She came and shared her umbrella, không viết She come and share her umbrella)?",
+    ],
+  },
+});

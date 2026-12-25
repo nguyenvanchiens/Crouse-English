@@ -22,6 +22,7 @@ import thanhPhoCuaToi from "./a1/thanh-pho-cua-toi";
 import thoiGianVaLichHen from "./a1/thoi-gian-va-lich-hen";
 import toiCoThe from "./a1/toi-co-the";
 import { PARTS_A2 } from "./a2";
+import { PARTS_B1 } from "./b1";
 
 /*
  * What the short sessions of a lesson need on top of the lesson (see lib/parts): by course and lesson. A lesson that is
@@ -54,4 +55,5 @@ export const LESSON_PARTS: Record<string, Record<string, LessonParts>> = {
     "cuoi-tuan-vua-roi": cuoiTuanVuaRoi,
   },
   "tieng-anh-a2": PARTS_A2,
+  "tieng-anh-b1": PARTS_B1,
 };

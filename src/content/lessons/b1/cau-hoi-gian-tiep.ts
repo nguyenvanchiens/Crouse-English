@@ -83,7 +83,7 @@ export default lesson({
   dialogue: dialogue(
     "Hỏi thông tin ở quầy lễ tân",
     "Chị Hương vừa nhận phòng ở một khách sạn tại Singapore và hỏi nhân viên lễ tân vài thông tin cần thiết cho chuyến công tác.",
-    { A: "Chị Hương (khách)", B: "Nhân viên lễ tân" },
+    { A: "Chị Hương (khách)", B: "Lễ tân" },
     A("Excuse me, could you tell me what time breakfast starts?", "Xin lỗi, anh có thể cho tôi biết mấy giờ bắt đầu bữa sáng không?"),
     B("Of course. Breakfast starts at half past six on the second floor.", "Dạ vâng. Bữa sáng bắt đầu lúc sáu rưỡi ở tầng hai."),
     A("Thank you. Do you know if the hotel has a gym?", "Cảm ơn anh. Anh có biết khách sạn có phòng tập không?"),
@@ -93,7 +93,7 @@ export default lesson({
     A("Yes, please. And could you tell me whether I can pay for a taxi by card?", "Vâng, làm ơn. Và anh có thể cho tôi biết đi taxi có trả bằng thẻ được không?"),
     B("Most taxis here accept cards, but you should ask the driver before you get in.", "Hầu hết taxi ở đây nhận thẻ, nhưng chị nên hỏi tài xế trước khi lên xe."),
     A("Good idea. One more thing. Do you know when the swimming pool closes?", "Ý hay đấy. Còn một việc nữa. Anh có biết mấy giờ bể bơi đóng cửa không?"),
-    B("I'm not sure exactly, but I'll check and call your room.", "Tôi không chắc chính xác, nhưng tôi sẽ kiểm tra rồi gọi lên phòng chị."),
+    B("I'm not sure exactly, but I'll check and call your room.", "Tôi không nhớ chính xác, nhưng tôi sẽ kiểm tra rồi gọi lên phòng chị."),
     A("Thank you so much. You've been very helpful.", "Cảm ơn anh nhiều. Anh đã giúp tôi rất nhiều."),
   ),
   dialogueQuestions: [
@@ -109,7 +109,7 @@ I saw your advertisement for evening English courses on your website, and I am w
 
 I work in a bank from Monday to Friday, so I can only study after six o'clock. Next year my bank is opening a branch in Singapore, and I hope to work there for a while. I can read emails in English quite well, but I get nervous in meetings, so I mainly want to practise speaking. Could you tell me which days the evening classes take place? I would also like to know how many students there are in each class, because I learn better in small groups.
 
-My company may pay for part of the course. Do you know if you can send the invoice directly to my company? I also wonder whether there is a test before the course starts. My English is not bad, but I haven't used it much since I left university, so I am not sure which level I should choose.
+My company may pay for part of the course. I'd like to ask if you can send the invoice directly to my company. I also wonder whether there is a test before the course starts. My English is not bad, but I haven't used it much since I left university, so I am not sure which level I should choose.
 
 Finally, could you tell me whether I can try one lesson before I pay? I would like to see if the teaching style suits me.
 

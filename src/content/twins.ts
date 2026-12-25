@@ -14,5 +14,5 @@ export const TAUGHT_BEFORE: Record<string, Record<string, readonly string[]>> = 
   "tieng-anh-b1": {
     "tieng-anh-a2": ["suddenly", "happen", "forget", "practise", "project", "advice", "reception", "platform", "reply", "owner", "rent", "product", "alcohol"],
   },
-  "tieng-anh-b2": { "tieng-anh-a1": ["signature"] },
+  "tieng-anh-b2": { "tieng-anh-a1": ["signature"], "tieng-anh-b1": ["connection", "flexible", "technician"] },
 };

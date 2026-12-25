@@ -11,7 +11,7 @@ import { saveSession, sessionKey, type SessionNow } from "./session-store";
 
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
 const by = (slug: string) => all.find((c) => c.slug === slug)!;
-const [A1, A2, B1, C1, IPA] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1", "tieng-anh-c1", "phat-am-ipa"].map(by);
+const [A1, A2, B1, B2, C1, IPA] = ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1", "tieng-anh-b2", "tieng-anh-c1", "phat-am-ipa"].map(by);
 const study = (c: Course) => lessonsOf(c).filter((l) => !l.final);
 const [first, second] = study(A1);
 const TODAY = "2026-12-24";
@@ -257,7 +257,7 @@ describe("what has been learned, under the day's card", () => {
     const three = study(A1).filter((l) => l.parts).slice(0, 3);
     expect(line(cover(came([0], 4), A1, three))).toBe("4 từ · 3 bài đã qua · 3 bài đọc");
     // lessons without parts have nothing to read
-    expect(line(cover(came([0], 4), B1, study(B1).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
+    expect(line(cover(came([0], 4), C1, study(C1).slice(0, 2)))).toBe("4 từ · 2 bài đã qua");
   });
 
   it("says the numbers that the end of a session and the learner's own page say", () => {
@@ -317,8 +317,8 @@ describe("a session left unfinished today", () => {
     const onA2 = tested(cover(emptyState(), A1), A1, 80);
     expect(sessionOf(step(onA2), onA2)).toBe(of(study(A2)[0], "words", A2));
     // no parts there
-    const onB1 = tested(cover(onA2, A2), A2, 80);
-    expect(sessionOf(step(onB1), onB1)).toBe(of(study(B1)[0], null, B1));
+    const onB2 = tested(cover(tested(cover(onA2, A2), A2, 80), B1), B1, 80);
+    expect(sessionOf(step(onB2), onB2)).toBe(of(study(B2)[0], null, B2));
   });
 
   it("a chapter gone over is a session of its own; the test is none; the end of the way opens the review", () => {

@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["accept"], read: ["detail", "directly", "level"] },
+  talk: {
+    // d2 is about everything the guest asks for, from the gym to the pool: it comes last
+    pieces: [
+      { to: 4, ask: ["b1-n11-d1"] },
+      { to: 11, ask: ["b1-n11-d3", "b1-n11-d2"] },
+    ],
+    replies: [
+      reply(
+        "b1-n11-p1",
+        "Excuse me, do you know what time the bank closes?",
+        ["About half an hour by bus.", "Opposite the post office.", "At half past four, I think."],
+        2,
+        "Người kia lịch sự hỏi giờ: Xin lỗi, bạn có biết mấy giờ ngân hàng đóng cửa không? Hãy cho biết giờ: At half past four, I think. (Bốn rưỡi thì phải.) About half an hour by bus đáp cho câu hỏi đi đến đó mất bao lâu, còn Opposite the post office đáp cho câu hỏi ngân hàng ở đâu.",
+      ),
+      reply(
+        "b1-n11-p2",
+        "Would you mind telling me how you heard about this course?",
+        ["Not at all. I saw an advert online.", "Yes, please. That's very kind of you.", "I don't mind. You can choose for me."],
+        0,
+        "Would you mind…? hỏi bạn có phiền không: Bạn vui lòng cho biết bạn biết đến khóa học này qua đâu? Không phiền thì đáp: Not at all. I saw an advert online. (Được chứ ạ. Tôi thấy quảng cáo trên mạng.) Yes, please là nhận một lời mời, còn I don't mind. You can choose for me là để người kia chọn giúp.",
+      ),
+      reply(
+        "b1-n11-p3",
+        "I was wondering if this seat was taken.",
+        ["Yes, I'll take it. How much is it?", "No, it's free. Please, sit down.", "Oh no! Did you call the police?"],
+        1,
+        "Nghe như câu kể, nhưng đây là lời hỏi khéo để xin ngồi: Không biết ghế này đã có ai ngồi chưa ạ? Ghế trống thì mời: No, it's free. Please, sit down. (Chưa, ghế trống đấy. Mời bạn ngồi.) I'll take it là nói khi mua đồ, còn Did you call the police? là hỏi người vừa bị lấy cắp đồ.",
+      ),
+    ],
+  },
+  drill: { title: "Could you tell me…? Do you know…?" },
+  read: {},
+  own: {
+    title: "Hỏi mua một món đồ cũ",
+    ask: [
+      askCard(
+        "CASH MACHINE?",
+        "Bạn đang ở một thành phố lạ và cần rút tiền. Lịch sự hỏi một người đi đường xem máy rút tiền gần nhất ở đâu.",
+        [
+          "Could you tell me where the nearest cash machine is?",
+          "Excuse me, could you tell me where the nearest cash machine is?",
+          "Can you tell me where the nearest cash machine is?",
+          "Do you know where the nearest cash machine is?",
+          "Excuse me, do you know where the nearest cash machine is?",
+          "Would you mind telling me where the nearest cash machine is?",
+          "Could you tell me where I can find a cash machine?",
+          "Do you know where I can find a cash machine?",
+          "Do you know if there's a cash machine near here?",
+          "Could you tell me if there's a cash machine near here?",
+          "Could you tell me where the nearest ATM is?",
+          "Do you know where the nearest ATM is?",
+        ],
+        "Bạn có thể cho tôi biết máy rút tiền gần nhất ở đâu không?",
+        "There's one in the supermarket. Come with me, I'm going there, too!",
+        "Trong siêu thị có một cái. Đi với tôi đi, tôi cũng đang đến đó đây!",
+      ),
+      askCard(
+        "MY DOG?",
+        "Bạn gọi điện cho một khách sạn ở biển để đặt phòng. Lịch sự hỏi xem bạn có được mang chó theo không.",
+        [
+          "Could you tell me if I can bring my dog?",
+          "Could you tell me whether I can bring my dog?",
+          "Can you tell me if I can bring my dog?",
+          "Do you know if I can bring my dog?",
+          "I'd like to know if I can bring my dog.",
+          "I'd like to know whether I can bring my dog.",
+          "I was wondering if I could bring my dog.",
+          "I wonder if I can bring my dog.",
+          "Could you tell me if dogs are allowed?",
+          "Do you know if dogs are allowed?",
+          "Would it be OK if I brought my dog?",
+          "Can I bring my dog?",
+        ],
+        "Cho tôi hỏi tôi có được mang chó theo không ạ?",
+        "Dogs are always welcome. They never complain about the breakfast!",
+        "Khách sạn luôn chào đón các chú chó. Chẳng chú nào chê bữa sáng bao giờ!",
+      ),
+    ],
+    write: {
+      prompt: "Mrs Palmer, một cô giáo người Anh, sắp về nước và muốn bán lại đồ trong nhà: xe đạp, bàn ghế, quạt, sách… Bạn thích một món. Viết cho cô một email lịch sự: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn muốn mua món gì, vì sao", "Hai điều bạn muốn biết về món đồ (giá, dùng bao lâu rồi, còn tốt không…)", "Hỏi xem lúc nào bạn đến xem được"],
+      model: "Dear Mrs Palmer,\nI'm interested in your bike because I want to cycle to work. Could you tell me how much it costs? I'm quite short, so I'd also like to know if it's easy to ride. I wonder whether I could come and see it on Saturday.\nThank you for your help.\nBest wishes,\nNga",
+      minWords: 35,
+      help: [
+        ["I'm interested in", "Tôi quan tâm đến…"],
+        ["because I need one for my room.", "vì phòng tôi đang cần một cái."],
+        ["Could you tell me", "Cô có thể cho tôi biết…"],
+        ["how much it costs?", "giá bao nhiêu không ạ?"],
+        ["how old it is?", "nó dùng được bao lâu rồi không ạ?"],
+        ["I'd also like to know if", "Tôi cũng muốn biết…"],
+        ["it still works well.", "nó còn dùng tốt không."],
+        ["I wonder whether I could come and see it", "Không biết tôi có thể đến xem…"],
+        ["on Saturday morning.", "vào sáng thứ Bảy được không ạ."],
+        ["after six o'clock.", "sau sáu giờ được không ạ."],
+        ["Thank you for your help.", "Cảm ơn cô đã giúp đỡ."],
+        ["Best wishes,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Sau how much, where, when…, chủ ngữ đã đứng trước động từ chưa (Could you tell me how much it costs, không viết how much does it cost)?",
+      "Câu hỏi có hay không, bạn đã thêm if hoặc whether chưa (I'd like to know if it works, không viết I'd like to know does it work)?",
+    ],
+  },
+});

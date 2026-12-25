@@ -2,7 +2,7 @@ import type { Course, Lesson, LessonPart, Level } from "@/content/types";
 import { FINAL_PASS, FINAL_SLUG } from "@/content/review";
 import { TAUGHT_BEFORE } from "@/content/twins";
 import { askedLessons, isLevel } from "./course-utils";
-import { CHANGED_COURSES, PARTS, withLater, withPart, withSkip } from "./part-marks";
+import { CHANGED_COURSES, courseChanged, PARTS, withLater, withPart, withSkip } from "./part-marks";
 import { RACE } from "@/content/race";
 import { emptyDaily, questKey, questsFor } from "./quests";
 import {
@@ -184,8 +184,8 @@ const behind = ({ lessons, practiced }: ProgressState): string[] => [
 
 /**
  * The progress saved; `copy` is what was kept of the review, used when the progress was saved without it, and `parts`
- * what was kept of the lessons' parts: without it this learner comes from before there were any, and in a course it
- * does not name, from before that one changed.
+ * what was kept of the lessons' parts: without it this learner comes from before there were any, and in a course whose
+ * change it does not name, from before that change.
  */
 export function parseState(raw: string | null, copy: string | null = null, parts: string | null = null): ProgressState {
   const state = parseMain(raw, copy);
@@ -197,7 +197,7 @@ export function parseState(raw: string | null, copy: string | null = null, parts
   return {
     ...state,
     parts: isRecord(kept.marks) ? Object.fromEntries(Object.entries(kept.marks).map(([k, v]) => [k, strings(v)])) : {},
-    before: [...new Set([...strings(kept.before), ...behind(state).filter((k) => later.some((c) => k.startsWith(`${c}/`)))])],
+    before: [...new Set([...strings(kept.before), ...behind(state).filter((k) => later.some((c) => k.startsWith(`${courseChanged(c)}/`)))])],
   };
 }
 

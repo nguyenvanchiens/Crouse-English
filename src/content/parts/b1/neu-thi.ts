@@ -1,0 +1,107 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["even"], read: ["chance", "normal", "support"] },
+  talk: {
+    // d3 is about Nam in the whole talk: that he hasn't got a lot of money is only said in line 10
+    pieces: [
+      { to: 4, ask: ["b1-3-d1"] },
+      { to: 7, ask: ["b1-3-d2"] },
+      { to: 12, ask: ["b1-3-d3"] },
+    ],
+    replies: [
+      reply(
+        "b1-3-p1",
+        "What will you do if the shop's closed?",
+        ["I went home and ordered it online.", "I'd buy a little house by the sea.", "I'll try the one near the station."],
+        2,
+        "Đây là chuyện có thể xảy ra thật: Nếu cửa hàng đóng cửa thì bạn làm thế nào? Đáp bằng will: I'll try the one near the station. (Mình sẽ thử cửa hàng gần nhà ga.) I went home and ordered it online là chuyện đã qua, còn I'd buy a little house by the sea là chuyện mơ mộng.",
+      ),
+      reply(
+        "b1-3-p2",
+        "If I were you, I'd see a doctor.",
+        ["You're right. I'll call one this afternoon.", "Really? I didn't know you were a doctor.", "Oh dear! What did the doctor say to you?"],
+        0,
+        "If I were you, I'd… là lời khuyên: Nếu là bạn, mình sẽ đi khám. Nghe theo thì đáp: You're right. I'll call one this afternoon. (Bạn nói đúng. Chiều nay mình sẽ gọi bác sĩ.) I didn't know you were a doctor hiểu nhầm người kia là bác sĩ, còn What did the doctor say to you? là hỏi người vừa đi khám về.",
+      ),
+      reply(
+        "b1-3-p3",
+        "I wish I could come to your party.",
+        ["Great! See you at eight o'clock, then.", "Oh, what a pity! Maybe next time, then.", "You're welcome. I'm glad you enjoyed it."],
+        1,
+        "I wish I could… ở đây là từ chối khéo: Ước gì mình đến dự tiệc của bạn được, tức là không đến được. Hãy đáp: Oh, what a pity! Maybe next time, then. (Ôi, tiếc quá! Vậy để dịp khác nhé.) See you at eight o'clock là nói với người sẽ đến, còn I'm glad you enjoyed it là với người đã dự tiệc.",
+      ),
+    ],
+  },
+  drill: { title: "Điều kiện loại 1, loại 2 và wish" },
+  read: {},
+  own: {
+    title: "Nếu được thay đổi một điều",
+    ask: [
+      askCard(
+        "MISS THE TRAIN?",
+        "Sáng mai bạn và Jack đi chuyến tàu sáu giờ, mà Jack hay dậy muộn. Hỏi Jack xem nếu lỡ tàu thì hai bạn làm thế nào.",
+        [
+          "What will we do if we miss the train?",
+          "What are we going to do if we miss the train?",
+          "What shall we do if we miss the train?",
+          "What should we do if we miss the train?",
+          "What do we do if we miss the train?",
+          "What will happen if we miss the train?",
+          "What happens if we miss the train?",
+          "What if we miss the train?",
+          "If we miss the train, what will we do?",
+          "If we miss the train, what shall we do?",
+          "If we miss the train, what should we do?",
+        ],
+        "Nếu lỡ tàu thì mình làm thế nào?",
+        "We'll take the next one. And I'll buy the coffee!",
+        "Thì mình đi chuyến sau. Và mình sẽ mời cà phê!",
+      ),
+      askCard(
+        "A YEAR OFF?",
+        "Bạn đang nói chuyện vui với một đồng nghiệp người nước ngoài. Hỏi xem nếu được nghỉ làm hẳn một năm thì cô ấy sẽ làm gì.",
+        [
+          "What would you do if you had a year off?",
+          "What would you do if you had a year off work?",
+          "What would you do if you had one year off?",
+          "What would you do if you got a year off?",
+          "What would you do if you could take a year off?",
+          "What would you do if you had a whole year off?",
+          "What would you do if you didn't have to work for a year?",
+          "What would you do with a year off?",
+          "If you had a year off, what would you do?",
+          "If you had a year off work, what would you do?",
+          "If you could take a year off, what would you do?",
+        ],
+        "Nếu được nghỉ một năm thì bạn sẽ làm gì?",
+        "I'd sleep for a month. Then I'd start to think about it!",
+        "Mình sẽ ngủ một tháng đã. Rồi mới bắt đầu nghĩ xem làm gì!",
+      ),
+    ],
+    write: {
+      prompt: "Chloe, một người bạn nước ngoài, nhắn tin hỏi bạn: “If you could change one thing in your life, what would it be?” Viết tin nhắn trả lời Chloe: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Một điều bạn ước khác với bây giờ", "Nếu được như thế, bạn sẽ làm gì, vì sao", "Một việc bạn sẽ làm thật trong tuần này nếu có thời gian (hoặc nếu trời đẹp)"],
+      model: "Hi Chloe!\nI wish I had more free time. I work six days a week, so I'm often too tired to go out. If I had Saturdays off, I'd learn to swim because I love the sea. If I finish early this Friday, I'll take my daughter to the park. What about you?\nTalk soon!\nHanh",
+      minWords: 30,
+      help: [
+        ["I wish I had more free time.", "Ước gì tôi có nhiều thời gian rảnh hơn."],
+        ["I wish I lived near the sea.", "Ước gì tôi sống gần biển."],
+        ["I wish I could speak", "Ước gì tôi nói được…"],
+        ["If I had more money,", "Nếu có nhiều tiền hơn,"],
+        ["If I lived there,", "Nếu sống ở đó,"],
+        ["I'd learn to", "tôi sẽ học…"],
+        ["I'd visit my parents more often", "tôi sẽ về thăm bố mẹ nhiều hơn"],
+        ["because I love", "vì tôi rất thích…"],
+        ["If I have time this week,", "Nếu tuần này có thời gian,"],
+        ["If the weather is nice on Sunday,", "Nếu Chủ nhật trời đẹp,"],
+        ["I'll go for a walk.", "tôi sẽ đi dạo."],
+        ["Talk soon!", "Hẹn nói chuyện sau nhé!"],
+      ],
+    },
+    check: [
+      "Điều ước và chuyện tưởng tượng, động từ đã lùi về quá khứ chưa (I wish I had a car, không viết I wish I have a car)?",
+      "Vế có if đã bỏ will và would chưa (If it rains, I'll stay at home, không viết If it will rain, I'll stay at home)?",
+    ],
+  },
+});

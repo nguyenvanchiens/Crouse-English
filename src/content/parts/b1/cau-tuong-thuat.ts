@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["else", "technician"], read: ["middle", "original", "real"] },
+  talk: {
+    // what d2 asks is said by line 4; the director's words come only in line 13
+    pieces: [
+      { to: 4, ask: ["b1-n17-d1", "b1-n17-d2"] },
+      { to: 14, ask: ["b1-n17-d3"] },
+    ],
+    replies: [
+      reply(
+        "b1-n17-p1",
+        "What did the doctor tell you to do?",
+        ["It was my knee. I fell off my bike.", "To stay in bed and rest for a few days.", "At ten, but I had to wait for an hour."],
+        1,
+        "Người kia hỏi: Bác sĩ bảo bạn làm gì? Hãy kể lại lời dặn: To stay in bed and rest for a few days. (Nằm nghỉ vài ngày.) It was my knee. I fell off my bike là nói bạn đau ở đâu, còn At ten, but I had to wait for an hour là nói giờ khám.",
+      ),
+      reply(
+        "b1-n17-p2",
+        "Linh told me you were looking for me.",
+        ["No, thank you. I'm just looking.", "Really? Have you looked under the desk?", "Yes! Have you got a minute to help me?"],
+        2,
+        "Người kia nói: Linh bảo là bạn đang tìm mình. Họ đến xem bạn cần gì, nên hãy nói luôn: Yes! Have you got a minute to help me? (Đúng rồi! Bạn giúp mình một lát được không?) I'm just looking là nói với người bán hàng, còn Have you looked under the desk? là hỏi người đang tìm đồ.",
+      ),
+      reply(
+        "b1-n17-p3",
+        "I asked Tom to join us, but he said he had to work.",
+        ["What a pity! Maybe he can come next time.", "Oh, good for him! When does he start?", "Great! Tell him we're meeting at seven."],
+        0,
+        "Người kia kể: Mình rủ Tom đi cùng, nhưng anh ấy nói phải đi làm. Hãy tỏ ý tiếc: What a pity! Maybe he can come next time. (Tiếc quá! Có khi lần sau anh ấy đi được.) When does he start? hỏi về việc làm mới, còn Tell him we're meeting at seven chỉ hợp khi Tom nhận lời.",
+      ),
+    ],
+  },
+  drill: { title: "Tường thuật: said, told, asked" },
+  read: {},
+  own: {
+    title: "Lời khuyên bạn nhớ mãi",
+    ask: [
+      askCard(
+        "COMING – WHEN?",
+        "Tối nay Daniel đến nhà bạn ăn cơm. Người bạn cùng nhà vừa nói chuyện với anh ấy qua điện thoại. Hãy hỏi xem Daniel có nói mấy giờ đến không.",
+        [
+          "Did he say when he was coming?",
+          "Did he say what time he was coming?",
+          "Did he say when he would come?",
+          "Did he say what time he would come?",
+          "Did he say when he's coming?",
+          "Did he tell you when he was coming?",
+          "Did he say what time he's coming?",
+          "Did Daniel say when he was coming?",
+          "Did Daniel say what time he was coming?",
+          "When did he say he was coming?",
+          "What time did he say he was coming?",
+          "What time is he coming?",
+        ],
+        "Anh ấy có nói bao giờ đến không?",
+        "He said he'd be here at six. He also asked what we were cooking!",
+        "Anh ấy nói sáu giờ sẽ có mặt. Anh ấy còn hỏi mình nấu món gì nữa đấy!",
+      ),
+      askCard(
+        "CALL BACK?",
+        "Bạn gọi điện cho Anna, nhưng cô ấy đang họp. Hãy nhờ người đồng nghiệp nghe máy nhắn cô ấy gọi lại cho bạn.",
+        [
+          "Could you tell her to call me back, please?",
+          "Could you ask her to call me back, please?",
+          "Can you tell her to call me back, please?",
+          "Can you ask her to call me back, please?",
+          "Could you tell Anna to call me back, please?",
+          "Could you ask Anna to call me back, please?",
+          "Can you tell Anna to call me back, please?",
+          "Can you ask Anna to call me back, please?",
+          "Could you please tell her to call me back?",
+          "Could you please ask her to call me back?",
+          "Please tell her to call me back.",
+          "Please ask her to call me back.",
+        ],
+        "Bạn nhắn cô ấy gọi lại cho tôi được không ạ?",
+        "Of course. She said the meeting was nearly over. But that was an hour ago!",
+        "Được chứ. Cô ấy bảo cuộc họp sắp xong rồi. Nhưng đấy là một tiếng trước!",
+      ),
+    ],
+    write: {
+      prompt: "Thứ Hai tới, Rosie, một người bạn nước ngoài, bắt đầu công việc mới và đang rất lo. Cô ấy hỏi bạn: “What's the best advice anyone has ever given you?” Viết tin nhắn trả lời Rosie: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Ai đã khuyên bạn, vào lúc nào", "Người ấy nói gì, bảo bạn làm gì hoặc đừng làm gì", "Bạn có nghe theo không, vì sao"],
+      model: "Hi Rosie,\nMy aunt gave me some good advice when I started my first job. She told me not to be afraid of mistakes. She said that everybody made them and that I would learn from them. I was still nervous, but I listened to her because she was always right.\nGood luck on Monday!\nTam",
+      minWords: 35,
+      help: [
+        ["When I was at school,", "Hồi tôi còn đi học,"],
+        ["When I started my first job,", "Khi tôi bắt đầu đi làm,"],
+        ["my mother told me to", "mẹ bảo tôi hãy…"],
+        ["a friend told me not to", "một người bạn bảo tôi đừng…"],
+        ["He said that I could", "Ông ấy nói rằng tôi có thể…"],
+        ["She said that everything would be fine.", "Bà ấy nói rằng mọi chuyện sẽ ổn."],
+        ["I followed the advice because", "Tôi nghe theo lời khuyên ấy vì…"],
+        ["I didn't listen at first, but", "Lúc đầu tôi không nghe, nhưng…"],
+        ["and it really helped me.", "và điều đó giúp tôi rất nhiều."],
+        ["I still remember those words.", "Tôi vẫn nhớ những lời ấy."],
+        ["Don't worry too much!", "Đừng lo quá nhé!"],
+        ["Good luck with your new job!", "Chúc bạn may mắn với công việc mới!"],
+      ],
+    },
+    check: [
+      "Có người nghe đứng ngay sau thì bạn đã dùng told chưa (She told me that…, không viết She said me that…)?",
+      "Kể lại lời đã nói, bạn đã lùi thì và đổi người chưa (She said she would help me, không viết She said I will help you)?",
+    ],
+  },
+});

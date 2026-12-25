@@ -544,7 +544,7 @@ describe("old things first", () => {
     expect(open(emptyState())).toBe(`/luyen/${A1.slug}/${study(A1)[0].slug}?phan=words`);
     expect(open(applyPlacement(emptyState(), "A1", "A2", 50, at("2026-12-01")))).toBe(`/luyen/${A2.slug}/${study(A2)[0].slug}?phan=words`);
     // a level whose lessons are not learned part by part
-    expect(open(applyPlacement(emptyState(), "A2", "B1", 60, at("2026-12-01")))).toBe(`/luyen/${B1.slug}/${study(B1)[0].slug}`);
+    expect(open(applyPlacement(emptyState(), "B1", "B2", 60, at("2026-12-01")))).toBe(`/luyen/${B2.slug}/${study(B2)[0].slug}`);
     expect(open(due(22))).toBe(REVIEW_HREF);
     expect(open(cover(emptyState(), A1, study(A1)))).toBe(REVIEW_HREF);
     const weak = A1.modules[1].lessons.find((l) => l.review)!;

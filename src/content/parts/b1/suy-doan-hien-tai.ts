@@ -1,0 +1,107 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["during", "corridor"], read: ["police", "hide", "curious"] },
+  talk: {
+    // what d2 explains names the steps in the corridor, the answer of d3: d3 is asked first
+    pieces: [
+      { to: 5, ask: ["b1-n06-d1"] },
+      { to: 9, ask: ["b1-n06-d3", "b1-n06-d2"] },
+    ],
+    replies: [
+      reply(
+        "b1-n06-p1",
+        "Who's that man with Sarah?",
+        ["She must be in the meeting room by now.", "I'm not sure. He might be her brother.", "He's feeling much better now, thanks."],
+        1,
+        "Người kia hỏi: Người đàn ông đi với Sarah là ai thế? Không chắc thì đoán bằng might: I'm not sure. He might be her brother. (Mình không chắc. Có lẽ là anh trai cô ấy.) She must be in the meeting room đáp cho câu hỏi Where's Sarah?, còn He's feeling much better đáp cho câu hỏi thăm How is he?",
+      ),
+      reply(
+        "b1-n06-p2",
+        "I've been on my feet since six this morning.",
+        ["They look nice! Where did you buy them?", "You must get up earlier tomorrow, then.", "You must be exhausted. Come and sit down."],
+        2,
+        "Be on your feet là đứng, đi lại suốt: Mình chưa được ngồi phút nào từ sáu giờ sáng. Người kia than mệt, nên hãy chia sẻ: You must be exhausted. Come and sit down. (Chắc bạn mệt lử rồi. Lại đây ngồi đi.) They look nice! là khen đôi giày, còn You must get up earlier là bảo ai đó dậy sớm hơn.",
+      ),
+      reply(
+        "b1-n06-p3",
+        "Guess what! I've just won five thousand pounds!",
+        ["You can't be serious! That's fantastic!", "What a pity! Better luck next time.", "You mustn't be so serious. Relax!"],
+        0,
+        "Người kia khoe: Đoán xem! Mình vừa trúng năm nghìn bảng! Nghe tin vui khó tin thì reo lên: You can't be serious! That's fantastic! (Không thể nào! Tuyệt quá!) What a pity! Better luck next time là an ủi người không gặp may, còn You mustn't be so serious là bảo ai đó đừng căng thẳng quá.",
+      ),
+    ],
+  },
+  drill: { title: "Must, might, can't: đoán hiện tại" },
+  read: {},
+  own: {
+    title: "Giờ này họ đang làm gì?",
+    ask: [
+      askCard(
+        "WHERE?",
+        "Cả nhóm hẹn nhau lúc bảy giờ mà Emma vẫn chưa đến, gọi cũng không nghe máy. Hỏi một người bạn xem cô ấy có thể đang ở đâu.",
+        [
+          "Where could she be?",
+          "Where can she be?",
+          "Where could Emma be?",
+          "Where can Emma be?",
+          "Where might she be?",
+          "Where is she?",
+          "Where's Emma?",
+          "Where do you think she is?",
+          "Where do you think Emma is?",
+          "Where do you think she could be?",
+          "Do you know where she is?",
+          "Do you know where Emma is?",
+        ],
+        "Cô ấy có thể đang ở đâu nhỉ?",
+        "She might be stuck in traffic. Or she could still be in bed!",
+        "Có lẽ cô ấy đang kẹt xe. Mà có khi vẫn còn nằm trên giường!",
+      ),
+      askCard(
+        "DOING – WHAT?",
+        "Nửa đêm rồi mà nhà hàng xóm vẫn ầm ĩ. Hỏi bạn cùng nhà xem họ có thể đang làm gì.",
+        [
+          "What could they be doing?",
+          "What can they be doing?",
+          "What are they doing?",
+          "What are they doing in there?",
+          "What are they doing next door?",
+          "What are the neighbours doing?",
+          "What could the neighbours be doing?",
+          "What do you think they're doing?",
+          "What do you think they are doing?",
+          "What do you think they could be doing?",
+          "What do you think the neighbours are doing?",
+        ],
+        "Họ có thể đang làm gì nhỉ?",
+        "They must be having a party. And they didn't invite us!",
+        "Chắc là họ đang mở tiệc. Thế mà chẳng mời bọn mình!",
+      ),
+    ],
+    write: {
+      prompt: "Nina, một người bạn ở Anh, nhắn tin rủ bạn chơi trò đoán: “What are your family and friends doing right now? Just guess!” Viết tin nhắn trả lời Nina: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Một người thân hoặc người bạn giờ này chắc đang làm gì, vì sao bạn đoán vậy", "Một người nữa có lẽ đang ở đâu, làm gì", "Đoán xem chính Nina đang làm gì"],
+      model: "Hi Nina!\nIt's ten at night here, so my parents must be sleeping. My brother can't be asleep because he never goes to bed before midnight. He might be watching football with his friends. It's only afternoon in London, so you must be at work. Am I right?\nWrite soon!\nLam",
+      minWords: 30,
+      help: [
+        ["It's nine at night here,", "Ở đây đang là chín giờ tối,"],
+        ["so my parents must be", "nên bố mẹ tôi chắc đang…"],
+        ["My best friend might be", "Bạn thân của tôi có lẽ đang…"],
+        ["watching TV", "xem ti vi"],
+        ["having dinner", "ăn tối"],
+        ["working late", "làm việc muộn"],
+        ["because it's very late.", "vì đã muộn lắm rồi."],
+        ["because she always goes to bed early.", "vì cô ấy luôn đi ngủ sớm."],
+        ["He can't be asleep yet.", "Chắc chắn anh ấy chưa ngủ đâu."],
+        ["You must be at work now.", "Giờ này chắc bạn đang ở chỗ làm."],
+        ["Am I right?", "Tôi đoán có đúng không?"],
+        ["Write soon!", "Sớm viết cho tôi nhé!"],
+      ],
+    },
+    check: [
+      "Đoán việc đang diễn ra, bạn đã viết đủ be và đuôi -ing chưa (He might be working, không viết He might working)?",
+      "Đoán một điều chắc là không đúng, bạn đã dùng can't chưa (She can't be asleep, không viết She mustn't be asleep)?",
+    ],
+  },
+});

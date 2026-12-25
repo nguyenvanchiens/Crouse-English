@@ -1,0 +1,106 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["actually"], read: ["conversation", "confused", "fact"] },
+  talk: {
+    // d2 needs the rain (line 5) and the talk about boats (lines 7 to 9), and what it explains touches d3: d3 is asked first
+    pieces: [
+      { to: 4, ask: ["b1-n19-d1"] },
+      { to: 12, ask: ["b1-n19-d3", "b1-n19-d2"] },
+    ],
+    replies: [
+      reply(
+        "b1-n19-p1",
+        "The traffic was awful this morning, wasn't it?",
+        ["Yes, it was! I was half an hour late.", "Yes, I was. I had a really bad cold.", "No, thanks. I'm going home by train."],
+        0,
+        "Người kia chỉ muốn bắt chuyện và mong bạn tán thành: Sáng nay đường tắc kinh khủng, nhỉ? Đáp theo đuôi wasn't it: Yes, it was! I was half an hour late. (Ừ, kinh thật! Mình muộn mất nửa tiếng.) Yes, I was đáp cho câu hỏi về chính bạn (Were you ill?), còn No, thanks là từ chối lời mời đi nhờ xe.",
+      ),
+      reply(
+        "b1-n19-p2",
+        "You don't drink coffee, do you?",
+        ["Yes, I do. I only drink tea.", "No, I don't. I have two cups a day.", "No, I don't. It keeps me awake."],
+        2,
+        "Người kia hỏi: Bạn không uống cà phê, phải không? Tiếng Anh đáp theo sự thật, không uống thì nói No: No, I don't. It keeps me awake. (Ừ, mình không uống. Uống vào mất ngủ.) Yes, I do nghĩa là có uống, trái với I only drink tea, còn No, I don't lại trái với I have two cups a day.",
+      ),
+      reply(
+        "b1-n19-p3",
+        "You couldn't help me with these bags, could you?",
+        ["Don't worry. It wasn't your fault at all.", "Of course! Where would you like them?", "No, I couldn't. They were much too heavy."],
+        1,
+        "You couldn't…, could you? không phải lời trách mà là lời nhờ rất lịch sự: Bạn giúp mình xách mấy cái túi này được không? Nhận lời thì nói: Of course! Where would you like them? (Được chứ! Bạn muốn để ở đâu?) It wasn't your fault là an ủi người mắc lỗi, còn They were much too heavy là kể chuyện đã qua.",
+      ),
+    ],
+  },
+  drill: { title: "Câu hỏi đuôi: isn't it? do you?" },
+  read: {},
+  own: {
+    title: "Bắt chuyện với hàng xóm",
+    ask: [
+      askCard(
+        "MONDAY – CLOSED?",
+        "Thứ Hai này bạn định đi bảo tàng, nhưng hình như thứ Hai bảo tàng đóng cửa. Hỏi lại Tom cho chắc.",
+        [
+          "The museum is closed on Mondays, isn't it?",
+          "The museum's closed on Mondays, isn't it?",
+          "The museum is closed on Monday, isn't it?",
+          "The museum closes on Mondays, doesn't it?",
+          "The museum isn't open on Mondays, is it?",
+          "The museum isn't open on Monday, is it?",
+          "The museum doesn't open on Mondays, does it?",
+          "It's closed on Mondays, isn't it?",
+          "It's closed on Monday, isn't it?",
+          "It isn't open on Mondays, is it?",
+          "It doesn't open on Mondays, does it?",
+          "Is the museum closed on Mondays?",
+        ],
+        "Thứ Hai bảo tàng đóng cửa, phải không?",
+        "That's right. But the coffee shop next door is open, and I love their cakes!",
+        "Đúng rồi. Nhưng quán cà phê bên cạnh vẫn mở, mà bánh ở đó thì ngon tuyệt!",
+      ),
+      askCard(
+        "SPICY FOOD?",
+        "Bạn đang gọi món cho cả nhóm, và bạn nhớ là Anna không ăn được đồ cay. Hỏi lại cô ấy cho chắc.",
+        [
+          "You can't eat spicy food, can you?",
+          "You don't eat spicy food, do you?",
+          "You don't like spicy food, do you?",
+          "You can't have spicy food, can you?",
+          "You can't eat anything spicy, can you?",
+          "You don't eat anything spicy, do you?",
+          "You don't like hot food, do you?",
+          "Can you eat spicy food?",
+          "Do you eat spicy food?",
+          "Do you like spicy food?",
+        ],
+        "Bạn không ăn được đồ cay, phải không?",
+        "Not at all! A bowl of soup once made me cry.",
+        "Không ăn được chút nào! Có lần một bát canh làm mình khóc đấy.",
+      ),
+    ],
+    write: {
+      prompt: "Lâu rồi bạn chưa nói chuyện với Oliver, anh hàng xóm người nước ngoài. Viết cho Oliver một tin nhắn để bắt chuyện: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Thời tiết mấy hôm nay thế nào, bạn thấy ra sao", "Một điều bạn nhớ về Oliver, hỏi lại cho chắc (thích ăn gì, hay chơi môn gì…)", "Rủ Oliver cuối tuần này cùng làm gì đó, vì sao"],
+      model: "Hi Oliver!\nIt's really hot this week, isn't it? I can't sleep because my room is like an oven. You like iced coffee, don't you? There's a new café near our building, and my friends say it's lovely and cool inside. Let's go there on Sunday, shall we?\nSee you!\nSon",
+      minWords: 35,
+      help: [
+        ["It's really hot this week, isn't it?", "Tuần này nóng thật, nhỉ?"],
+        ["It rained all day yesterday, didn't it?", "Hôm qua mưa cả ngày, nhỉ?"],
+        ["I can't sleep well because", "Tôi ngủ không ngon vì…"],
+        ["I feel great because", "Tôi thấy rất khỏe khoắn vì…"],
+        ["You like coffee, don't you?", "Anh thích cà phê, phải không?"],
+        ["You play football, don't you?", "Anh hay chơi bóng đá, phải không?"],
+        ["You don't eat meat, do you?", "Anh không ăn thịt, phải không?"],
+        ["There's a new coffee shop near here,", "Gần đây có một quán cà phê mới,"],
+        ["and my friends say it's lovely.", "và bạn tôi bảo ở đó rất dễ chịu."],
+        ["Let's go there on Sunday, shall we?", "Chủ nhật mình đến đó nhé?"],
+        ["Let's have dinner together, shall we?", "Mình ăn tối cùng nhau nhé?"],
+        ["See you!", "Hẹn gặp anh!"],
+      ],
+    },
+    check: [
+      "Đuôi đã khớp với động từ và chủ ngữ của câu chính chưa (You like tea, don't you, không viết You like tea, isn't it)?",
+      "Một bên có not thì bên kia đã bỏ not chưa (You don't eat meat, do you, không viết You don't eat meat, don't you)?",
+    ],
+  },
+});

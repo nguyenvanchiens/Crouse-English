@@ -1,0 +1,102 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { read: ["exercise", "simple", "embarrassing"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["b1-n04-d1"] },
+      { to: 7, ask: ["b1-n04-d2"] },
+      { to: 12, ask: ["b1-n04-d3"] },
+    ],
+    replies: [
+      reply(
+        "b1-n04-p1",
+        "Your hands are really dirty! What have you been doing?",
+        ["I've been very well, thanks. And you?", "I've been fixing my bike. It broke down.", "I'm an engineer at a very small company."],
+        1,
+        "Người kia thấy tay bạn bẩn nên hỏi: Bạn vừa làm gì thế? Đáp bằng việc bạn vừa làm: I've been fixing my bike. It broke down. (Nãy giờ mình sửa xe. Nó bị hỏng.) I've been very well, thanks đáp cho lời hỏi thăm How have you been?, còn I'm an engineer đáp cho câu hỏi về nghề nghiệp, What do you do?",
+      ),
+      reply(
+        "b1-n04-p2",
+        "Sorry I'm late! Have you been waiting long?",
+        ["No, I've never been there before.", "Yes, it's almost two metres long.", "No, not at all. I've just got here."],
+        2,
+        "Người kia đến muộn nên áy náy hỏi: Bạn đợi lâu chưa? Đáp cho lịch sự: No, not at all. I've just got here. (Không, có lâu đâu. Mình cũng vừa đến thôi.) I've never been there before đáp cho câu hỏi đã từng đến đâu chưa, còn it's almost two metres long là nói chiều dài. Long trong câu hỏi là lâu.",
+      ),
+      reply(
+        "b1-n04-p3",
+        "Where are you? I've been calling you all morning!",
+        ["Sorry! I left my phone in the car.", "You're welcome! Call me any time.", "I'm from Da Nang. Where are you from?"],
+        0,
+        "Người kia đang trách: Bạn ở đâu thế? Mình gọi cho bạn suốt cả buổi sáng! Hãy xin lỗi và nói lý do: Sorry! I left my phone in the car. (Xin lỗi! Mình để quên điện thoại trong xe.) You're welcome! đáp cho lời cảm ơn, còn I'm from Da Nang đáp cho câu hỏi Where are you from?",
+      ),
+    ],
+  },
+  drill: { title: "Hiện tại hoàn thành tiếp diễn" },
+  read: {},
+  own: {
+    title: "Dạo này bạn học thế nào",
+    ask: [
+      askCard(
+        "VIETNAMESE?",
+        "Ở nhà một cô bạn, bạn nói chuyện với chồng cô ấy, một người Pháp nói tiếng Việt rất giỏi. Hãy hỏi xem anh ấy học tiếng Việt được bao lâu rồi.",
+        [
+          "How long have you been learning Vietnamese?",
+          "How long have you been studying Vietnamese?",
+          "How long have you been learning it?",
+          "How long have you been studying it?",
+          "How long have you studied Vietnamese?",
+          "How long have you been speaking Vietnamese?",
+          "How long have you been taking Vietnamese lessons?",
+        ],
+        "Anh học tiếng Việt được bao lâu rồi?",
+        "For three years. My wife's mother is a very strict teacher!",
+        "Ba năm rồi. Mẹ vợ tôi là một cô giáo rất nghiêm!",
+      ),
+      askCard(
+        "RUN?",
+        "Một đồng nghiệp bước vào thang máy, mặt đỏ bừng, thở không ra hơi. Hãy hỏi xem có phải cô ấy vừa chạy không.",
+        [
+          "Have you been running?",
+          "Have you just been running?",
+          "Have you been for a run?",
+          "Have you been jogging?",
+          "Have you been running this morning?",
+          "Have you just run here?",
+          "Have you run here?",
+          "Have you run to work?",
+          "Did you run here?",
+          "Did you run to work?",
+          "Were you running?",
+        ],
+        "Bạn vừa chạy à?",
+        "Yes! A little dog has been following me since the bus stop!",
+        "Ừ! Có con chó nhỏ cứ đi theo mình từ bến xe buýt đến giờ!",
+      ),
+    ],
+    write: {
+      prompt: "Tuần sau, Mr Reed bắt đầu dạy tiếng Anh cho bạn qua mạng. Thầy muốn biết dạo này bạn học thế nào. Viết cho thầy một email: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Bạn học tiếng Anh được bao lâu rồi", "Dạo này bạn luyện tập thế nào, đã làm được những gì", "Điều gì vẫn khó với bạn, vì sao"],
+      model: "Dear Mr Reed,\nI've been learning English for two years. Lately, I've been practising on my phone every evening, and I've finished forty lessons. I can read quite well now, but listening is still hard because people speak so fast. I've been watching short films to get better.\nBest wishes,\nDuyen",
+      minWords: 30,
+      help: [
+        ["I've been learning English for", "Tôi học tiếng Anh được…"],
+        ["I started when I was at school.", "Tôi bắt đầu học từ hồi còn đi học."],
+        ["Lately, I've been practising", "Dạo này tôi luyện tập…"],
+        ["every evening after work.", "mỗi tối sau giờ làm."],
+        ["I've been listening to English songs.", "Dạo này tôi hay nghe bài hát tiếng Anh."],
+        ["I've finished ten lessons.", "Tôi đã học xong mười bài."],
+        ["I've learnt a lot of new words.", "Tôi đã học được nhiều từ mới."],
+        ["Speaking is still hard", "Nói vẫn còn khó"],
+        ["because I'm shy.", "vì tôi hay ngại."],
+        ["because people speak so fast.", "vì mọi người nói nhanh quá."],
+        ["so I'd like to practise more.", "nên tôi muốn luyện thêm."],
+        ["Best wishes,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Việc kéo dài đến bây giờ, bạn đã viết đủ have been chưa (I've been learning for two years, không viết I'm learning for two years)?",
+      "Có con số đếm được, bạn đã dùng have và V3 chưa (I've finished ten lessons, không viết I've been finishing ten lessons)?",
+    ],
+  },
+});

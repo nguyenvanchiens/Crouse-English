@@ -15,8 +15,8 @@ describe("what the full lesson plays of a lesson learned by ear", () => {
 
   it("is nothing in a lesson that is not", () => {
     expect(lessonScenes(A1, lesson("on-tap-chuong-1"))).toBeUndefined();
-    const b1 = COURSES.find((c) => c.slug === "tieng-anh-b1")!;
-    expect(lessonScenes(b1, b1.modules[0].lessons[0])).toBeUndefined();
+    const b2 = COURSES.find((c) => c.slug === "tieng-anh-b2")!;
+    expect(lessonScenes(b2, b2.modules[0].lessons[0])).toBeUndefined();
   });
 
   it("knows the lines each question is about: those it says again, else the piece it is asked after", () => {

@@ -190,6 +190,16 @@ describe("a course that changed after another", () => {
     expect(parseState(main(later), null, JSON.stringify(partsCopy(first))).before).toEqual([`${A2}/x`]);
   });
 
+  it("may change once more: what was gone through between the two changes is left behind too", () => {
+    // B1 got a lesson first, and its parts some hours later: a page opened in between has written down the first change
+    const between = JSON.stringify({ marks: {}, before: ["tieng-anh-b1/x"], courses: ["tieng-anh-a1", "tieng-anh-a2", "tieng-anh-b1"] });
+    const s = covered(`${A2}/x`, "tieng-anh-b1/x", "tieng-anh-b1/y");
+    const read = parseState(main(s), null, between);
+    expect(read.before).toEqual(["tieng-anh-b1/x", "tieng-anh-b1/y"]);
+    const later = { ...read, practiced: covered("tieng-anh-b1/x", "tieng-anh-b1/y", "tieng-anh-b1/z").practiced };
+    expect(parseState(main(later), null, JSON.stringify(partsCopy(read))).before).toEqual(["tieng-anh-b1/x", "tieng-anh-b1/y"]);
+  });
+
   it("changes nothing for who begins today, nor for who comes from before all of them", () => {
     expect(parseState(null, null, null).before).toEqual([]);
     expect(parseState(main(covered(`${A1}/x`, `${A2}/x`, "tieng-anh-b1/x"))).before).toEqual([`${A1}/x`, `${A2}/x`, "tieng-anh-b1/x"]);

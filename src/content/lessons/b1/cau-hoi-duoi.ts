@@ -96,7 +96,7 @@ export default lesson({
     B("Some people do, actually! You aren't afraid of boats, are you?", "Thật ra cũng có người bị đấy! Bạn không sợ đi thuyền chứ?"),
     A("No, I'm not. I grew up by the sea. You can swim, can't you?", "Không, mình không sợ. Mình lớn lên ở gần biển mà. Bạn biết bơi, phải không?"),
     B("Yes, I can, but not very well! Don't forget your hat, will you? The sun is very strong there.", "Có, nhưng bơi không giỏi lắm! Đừng quên mang mũ nhé. Nắng ở đó gắt lắm."),
-    A("I won't. It's going to be a gorgeous weekend, isn't it?", "Mình sẽ không quên. Cuối tuần này chắc sẽ tuyệt lắm, nhỉ?"),
+    A("I won't. Saturday's going to be gorgeous, isn't it?", "Mình sẽ không quên. Thứ Bảy trời sẽ đẹp tuyệt, nhỉ?"),
     B("Yes, it is. I'm really glad you're coming with us.", "Chắc chắn rồi. Mình rất vui vì bạn đi cùng mọi người."),
   ),
   dialogueQuestions: [

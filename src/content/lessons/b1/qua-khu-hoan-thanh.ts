@@ -92,8 +92,8 @@ export default lesson({
     B("A little. But I was relieved because she had prepared everything very well.", "Một chút ạ. Nhưng em thấy nhẹ nhõm vì chị ấy đã chuẩn bị mọi thứ rất kỹ."),
   ),
   dialogueQuestions: [
-    listenQ("b1-n03-d1", "Why was Phong late for the airport?", "I had forgotten my passport, so I went back home to get it.", ["His taxi had broken down.", "He had left his passport at home.", "He had got up too late.", "He had gone to the wrong airport."], 1, "Phong nói: I had forgotten my passport, so I went back home to get it."),
-    mc("b1-n03-d2", "Why didn't Phong miss his flight?", ["The flight had been moved two hours later.", "His colleague had checked in for him.", "He had bought a ticket for a later flight."], 0, "The airline had delayed the flight by two hours: chuyến bay bị lùi hai tiếng, nên quầy thủ tục vẫn mở."),
+    listenQ("b1-n03-d1", "Why was Phong late getting to the airport?", "I had forgotten my passport, so I went back home to get it.", ["His taxi had broken down.", "He had left his passport at home.", "He had got up too late.", "He had gone to the wrong airport."], 1, "Phong nói: I had forgotten my passport, so I went back home to get it."),
+    mc("b1-n03-d2", "Why didn't Phong miss his flight?", ["The plane was leaving two hours late.", "His colleague had checked in for him.", "He had bought a ticket for a later flight."], 0, "The airline had delayed the flight by two hours: chuyến bay bị lùi hai tiếng, nên quầy thủ tục vẫn mở."),
     mc("b1-n03-d3", "Why was Phong only a little upset about the meeting?", ["He had not wanted to give the presentation anyway.", "The meeting had been moved to the next day.", "His colleague had told him that he could come late.", "His colleague had prepared everything very well."], 3, "Phong nói: A little. But I was relieved because she had prepared everything very well. Đồng nghiệp đã chuẩn bị mọi thứ rất tốt nên anh thấy nhẹ nhõm và chỉ hơi bực."),
   ],
   reading: reading({
@@ -106,7 +106,7 @@ Mr Pham, now forty-six, remembered the evening immediately. "I'd taken my girlfr
 
 The builder, Mr Le Van Toan, had seen the address on the student card, but the card was more than twenty years old. He wasn't sure if the family still lived there. "I almost gave up," he said. "Then an old lady at the market told me that the Phams had never moved."
 
-Nobody knows exactly how the wallet got under the floor. Mr Toan believes it fell through a gap between two boards. Mr Pham has another idea. "That evening the cinema was full, and I couldn't find a seat downstairs, so a friend who worked there let us watch from the projection room," he said. "I'd completely forgotten that until last week."
+Nobody knows exactly how the wallet got under the floor. Mr Le believes it fell through a gap between two boards. Mr Pham has another idea. "That evening the cinema was full, and I couldn't find a seat downstairs, so a friend who worked there let us watch from the projection room," he said. "I'd completely forgotten that until last week."
 
 The wallet also held two old notes worth fifty thousand dong. At the time, that was enough for two cinema tickets and dinner.
 
@@ -123,8 +123,8 @@ And the woman in the photo? "She's in the kitchen," Mr Pham laughed. "We got mar
       mc("b1-n03-r1", "What is the article mainly about?", ["A cinema that closed down after twenty years", "A man who got his lost wallet back years later", "How to keep your wallet safe at the cinema", "A builder who found some money and kept it"], 1, "Cả bài kể chuyện ông Phạm nhận lại chiếc ví đã mất hơn hai mươi năm trước."),
       mc("b1-n03-r2", "Where did the builders find the wallet?", ["Behind a seat downstairs", "At the old police station", "Under some wooden boards", "In a bag at the market"], 2, "Đoạn hai: they had taken up the floor of the projection room and found the wallet under the old wooden boards."),
       fill("b1-n03-r3", "Back in 2004, Mr Pham thought that someone had ___ his wallet.", ["stolen"], "Đoạn ba: I thought someone had stolen it. Steal có V3 là stolen."),
-      mc("b1-n03-r4", "How did Mr Toan know that the Pham family still lived at the address?", ["Mr Pham had called the cinema.", "An old lady at the market told him.", "The police gave him a phone number.", "He saw Mr Pham's name on the door."], 1, "Đoạn bốn: an old lady at the market told me that the Phams had never moved."),
-      mc("b1-n03-r5", "Who is the woman in the photo?", ["Mr Toan's mother", "The friend who worked at the cinema", "The old lady at the market", "Mr Pham's wife"], 3, "Bài không nói thẳng, nhưng ông Phạm từng đưa bạn gái đi xem phim, cưới hai năm sau đó, và nói She's in the kitchen. Ta suy ra người trong ảnh nay là vợ ông."),
+      mc("b1-n03-r4", "How did Mr Le know that the Pham family still lived at the address?", ["Mr Pham had called the cinema.", "An old lady at the market told him.", "The police gave him a phone number.", "He saw Mr Pham's name on the door."], 1, "Đoạn bốn: an old lady at the market told me that the Phams had never moved."),
+      mc("b1-n03-r5", "Who is the woman in the photo?", ["Mr Le's mother", "The friend who worked at the cinema", "The old lady at the market", "Mr Pham's wife"], 3, "Bài không nói thẳng, nhưng ông Phạm từng đưa bạn gái đi xem phim, cưới hai năm sau đó, và nói She's in the kitchen. Ta suy ra người trong ảnh nay là vợ ông."),
     ],
   }),
   task: task({

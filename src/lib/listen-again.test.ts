@@ -38,7 +38,7 @@ describe("the pieces a review can end with", () => {
     }
     // some passage is made of two moments, and says so
     expect(pieces.some((p) => p.scene.joins?.length)).toBe(true);
-    expect(coursePieces(course("tieng-anh-b1"))).toEqual([]);
+    expect(coursePieces(course("tieng-anh-b2"))).toEqual([]);
   });
 });
 

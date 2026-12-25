@@ -85,8 +85,8 @@ describe("progress store cross-tab sync", () => {
   it("remembers from its first change on which lessons were behind the learner when their course changed", async () => {
     const { store, writes } = browser();
     const { emptyState, PARTS_KEY, savedState, STORAGE_KEY } = await import("./progress-core");
-    const { CHANGED_COURSES } = await import("./part-marks");
-    const last = CHANGED_COURSES.at(-1)!;
+    const { CHANGED_COURSES, courseChanged } = await import("./part-marks");
+    const last = courseChanged(CHANGED_COURSES.at(-1)!);
     const at = "2026-12-20T08:00:00.000Z";
     // as saved while only the first course had parts
     store.set(STORAGE_KEY, JSON.stringify(savedState({ ...emptyState(), practiced: { [`${last}/x`]: { n: 3, best: 90, at, covered: true } } })));

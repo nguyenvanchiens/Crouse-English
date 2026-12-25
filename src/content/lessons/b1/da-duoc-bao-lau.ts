@@ -79,7 +79,7 @@ export default lesson({
     text: `This week, our reporter Linh visited Mr Tran Van Duc, who has run a tiny bookshop on Dinh Le Street in Hanoi since 1985.
 
 Linh: Mr Tran, how long have you worked in this shop?
-Mr Tran: For almost forty years. I opened it when I was twenty-five. It's only three metres wide, but it's my whole world.
+Mr Tran: For more than forty years. I opened it when I was twenty-five. It's only three metres wide, but it's my whole world.
 
 Linh: Has the street changed much since then?
 Mr Tran: Oh, a lot. When I started, there were about twenty bookshops here. Now there are five. Many people buy books online, and young people read on their phones.
@@ -103,7 +103,7 @@ Mr Tran: Love your customers more than your books. Books are easy to find. A sho
       ["grown", "tăng lên"],
     ],
     questions: [
-      mc("b1-2-r1", "What is the interview mainly about?", ["A new bookshop that has just opened in Hanoi", "A man who has run a bookshop for forty years", "Why most people now prefer to buy books online", "How to build a good website for a small shop"], 1, "Cả bài phỏng vấn ông Đức về hiệu sách ông mở từ năm 1985 đến nay."),
+      mc("b1-2-r1", "What is the interview mainly about?", ["A new bookshop that has just opened in Hanoi", "A man who has run a bookshop for over forty years", "Why most people now prefer to buy books online", "How to build a good website for a small shop"], 1, "Cả bài phỏng vấn ông Đức về hiệu sách ông mở từ năm 1985 đến nay."),
       fill("b1-2-r2", "Mr Tran hasn't taken a long holiday since his daughter's ___.", ["wedding"], "Ông nói My last long holiday was for my daughter's wedding in 2010. Từ đám cưới đến giờ ông chưa nghỉ dài ngày lần nào."),
       mc("b1-2-r3", "How many bookshops are there on Dinh Le Street now?", ["About twenty", "Forty", "Three", "Five"], 3, "Ông nói: When I started, there were about twenty bookshops here. Now there are five."),
       mc("b1-2-r4", "Why did Mr Tran keep a copy of the new history book for Ms Nguyen?", ["She had already paid for it on the website.", "He was sure that she would want to read it.", "It was the last book that he had in the shop.", "Her students had asked him to keep one for her."], 1, "Bà Nguyễn là khách quen từ năm mười tám tuổi và dạy lịch sử; ông nói I didn't even need to ask. Ta suy ra ông hiểu rõ sở thích của bà."),

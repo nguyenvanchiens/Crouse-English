@@ -7,7 +7,7 @@ import { build, stop } from "esbuild";
 import { REVIEWS_IN_A_ROW } from "@/lib/due";
 import { PARTS } from "@/lib/part-marks";
 import { SESSION_SECONDS } from "@/lib/practice-time";
-import { A2_ONE_A_DAY, A2_TWO_A_DAY, AT, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
+import { A2_ONE_A_DAY, A2_TWO_A_DAY, AT, B1_ONE_A_DAY, B1_TWO_A_DAY, DAYS, daysOf, EACH, KINDS, ONE_A_DAY, TWO_A_DAY, type Kind } from "./kinds";
 import type { AtTest, Look, SessionKind, Story, Took } from "./sim";
 import type { Job, Lived } from "./worker";
 
@@ -183,7 +183,7 @@ const clock = SESSIONS.flatMap((kind) => {
 console.log("\nHow long a session takes, in minutes: as it is put together, and played, with the questions that come back");
 console.table(Object.fromEntries(clock));
 
-const reports = [ONE_A_DAY, TWO_A_DAY, A2_ONE_A_DAY, A2_TWO_A_DAY].flatMap((name) => {
+const reports = [ONE_A_DAY, TWO_A_DAY, A2_ONE_A_DAY, A2_TWO_A_DAY, B1_ONE_A_DAY, B1_TWO_A_DAY].flatMap((name) => {
   const tests = testsOf(lived.get(name) ?? []);
   return tests.length > 0 ? [[name, untilTheTest(tests)] as const] : [];
 });

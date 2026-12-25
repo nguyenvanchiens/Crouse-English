@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["silk", "dish"], read: ["useful", "measure", "colourful"] },
+  talk: {
+    // d2 is about the whole talk, up to what Sarah says of Minh in the last line
+    pieces: [
+      { to: 3, ask: ["b1-n08-d1"] },
+      { to: 10, ask: ["b1-n08-d3", "b1-n08-d2"] },
+    ],
+    replies: [
+      reply(
+        "b1-n08-p1",
+        "Who's the woman who's talking to your brother?",
+        ["That's my boss. She's from Canada.", "She's telling him about her holiday.", "My brother? He's a taxi driver."],
+        0,
+        "Người kia hỏi: Người phụ nữ đang nói chuyện với anh trai bạn là ai? Hãy cho biết cô ấy là ai: That's my boss. She's from Canada. (Đó là sếp mình, người Canada.) She's telling him about her holiday là nói hai người đang nói chuyện gì, còn He's a taxi driver là nói về anh trai bạn.",
+      ),
+      reply(
+        "b1-n08-p2",
+        "I'm looking for someone who can speak Japanese.",
+        ["Oh, really? How long did you live there?", "Yes, please. I'd love to learn it.", "My sister can. Shall I give you her number?"],
+        2,
+        "Người kia nói: Mình đang tìm người biết tiếng Nhật. Đó là lời nhờ khéo, nên hãy giúp: My sister can. Shall I give you her number? (Chị mình biết đấy. Mình cho bạn số của chị nhé?) How long did you live there? là hỏi người từng sống ở Nhật, còn I'd love to learn it đáp cho lời mời học.",
+      ),
+      reply(
+        "b1-n08-p3",
+        "This is the restaurant where I first met my husband.",
+        ["Nice to meet you, too. I'm Hoa.", "How lovely! How long ago was that?", "Is he late? Let's order without him."],
+        1,
+        "Người kia kể: Đây là nhà hàng nơi mình gặp chồng mình lần đầu. Nghe chuyện vui thì hãy hỏi thêm: How lovely! How long ago was that? (Hay quá! Chuyện đó lâu chưa?) Nice to meet you, too là lời khi mới làm quen, còn Let's order without him chỉ hợp khi hai bạn đang đợi chồng cô ấy.",
+      ),
+    ],
+  },
+  drill: { title: "Who, which, that, where, whose" },
+  read: {},
+  own: {
+    title: "Bức ảnh bạn thích",
+    ask: [
+      askCard(
+        "SHOP – UMBRELLAS?",
+        "Trời sắp mưa mà bạn không mang ô. Hãy hỏi một người đi đường xem gần đây có cửa hàng nào bán ô không.",
+        [
+          "Is there a shop near here that sells umbrellas?",
+          "Is there a shop that sells umbrellas near here?",
+          "Is there a shop around here that sells umbrellas?",
+          "Is there a shop near here which sells umbrellas?",
+          "Is there a shop which sells umbrellas near here?",
+          "Is there a shop near here where I can buy an umbrella?",
+          "Is there a place near here where I can buy an umbrella?",
+          "Do you know a shop that sells umbrellas?",
+          "Do you know a shop near here that sells umbrellas?",
+          "Do you know a place where I can buy an umbrella?",
+          "Do you know where I can buy an umbrella?",
+          "Where can I buy an umbrella near here?",
+        ],
+        "Gần đây có cửa hàng nào bán ô không ạ?",
+        "Try the shop on the corner. But hurry, it closes in five minutes!",
+        "Bạn thử cửa hàng ở góc phố xem. Nhưng nhanh lên, năm phút nữa là họ đóng cửa đấy!",
+      ),
+      askCard(
+        "MAN – CRYING?",
+        "Một người bạn cho bạn xem ảnh cưới. Trong ảnh có một người đàn ông đang khóc. Hãy hỏi xem người đó là ai.",
+        [
+          "Who's the man who's crying?",
+          "Who is the man who is crying?",
+          "Who's the man that's crying?",
+          "Who is the man that is crying?",
+          "Who's that man who's crying?",
+          "Who's the man who's crying in this photo?",
+          "Who's the man crying?",
+          "Who's that man crying?",
+          "Who's the one who's crying?",
+          "Who's that man?",
+          "Who's the man in this photo?",
+          "Who's crying in this photo?",
+        ],
+        "Người đàn ông đang khóc là ai vậy?",
+        "That's my dad. He cried more than anyone, but he says it was the wind!",
+        "Bố mình đấy. Bố khóc nhiều nhất, thế mà cứ bảo là tại gió!",
+      ),
+    ],
+    write: {
+      prompt: "Ella, một người bạn nước ngoài mới quen, muốn biết thêm về gia đình và bạn bè của bạn. Bạn gửi cho Ella một bức ảnh mà bạn thích. Viết tin nhắn đi kèm bức ảnh: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Ảnh được chụp ở đâu, vào dịp nào", "Một hai người trong ảnh là ai", "Vì sao bạn thích bức ảnh này"],
+      model: "Hi Ella,\nHere's the photo that I told you about. It was taken last summer in the village where I grew up. The woman who's laughing is my sister, and the boy next to her is a friend whose dog ate our lunch! I love this photo because we were all so happy that day.\nWrite soon!\nTrung",
+      minWords: 35,
+      help: [
+        ["This is a photo that I really like.", "Đây là bức ảnh mà tôi rất thích."],
+        ["It was taken in the town where", "Ảnh được chụp ở thị trấn nơi…"],
+        ["on the day when", "vào cái ngày mà…"],
+        ["The man who's wearing a hat is", "Người đàn ông đội mũ là…"],
+        ["The woman who's sitting next to me is", "Người phụ nữ ngồi cạnh tôi là…"],
+        ["The child who's laughing is", "Đứa trẻ đang cười là…"],
+        ["a friend who always helps me.", "một người bạn luôn giúp đỡ tôi."],
+        ["a friend whose family", "một người bạn có gia đình…"],
+        ["I love this photo because", "Tôi rất thích bức ảnh này vì…"],
+        ["we were all so happy.", "lúc đó ai cũng rất vui."],
+        ["It was a day that I'll never forget.", "Đó là một ngày mà tôi không bao giờ quên."],
+        ["Write soon!", "Nhớ viết cho tôi nhé!"],
+      ],
+    },
+    check: [
+      "Sau who, which, that bạn có thêm thừa he, she, it không (the man who lives next door, không viết the man who he lives next door)?",
+      "Nói về nơi xảy ra sự việc, bạn đã dùng where chưa (the village where I was born, không viết the village which I was born)?",
+    ],
+  },
+});

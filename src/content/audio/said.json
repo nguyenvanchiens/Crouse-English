@@ -812,28 +812,28 @@
   "said": "ef469ea6"
  },
  "du-doan-tuong-lai": {
-  "src": "/du-lieu/nghe/cau-ngan-du-doan-tuong-lai.6b98125b.mp3",
-  "bytes": 125588,
+  "src": "/du-lieu/nghe/cau-ngan-du-doan-tuong-lai.356ffb00.mp3",
+  "bytes": 126164,
   "cuts": {
    "a2-n06-p1": [
     0.1,
-    3.56
+    3.64
    ],
    "a2-n06-p2": [
-    4.11,
-    6.94
+    4.19,
+    7.03
    ],
    "a2-n06-p3": [
-    7.49,
-    11.08
+    7.58,
+    11.16
    ],
    "ask-0": [
-    11.63,
-    15.64
+    11.71,
+    15.73
    ],
    "ask-1": [
-    16.19,
-    20.67
+    16.28,
+    20.76
    ]
   },
   "said": "3aaedf7f"
@@ -1215,5 +1215,572 @@
    ]
   },
   "said": "eddf8ab1"
+ },
+ "ke-lai-mot-chuyen": {
+  "src": "/du-lieu/nghe/cau-ngan-ke-lai-mot-chuyen.f4a74e2c.mp3",
+  "bytes": 133652,
+  "cuts": {
+   "b1-1-p1": [
+    0.1,
+    4.22
+   ],
+   "b1-1-p2": [
+    4.77,
+    9.42
+   ],
+   "b1-1-p3": [
+    9.97,
+    13.64
+   ],
+   "ask-0": [
+    14.19,
+    17.67
+   ],
+   "ask-1": [
+    18.22,
+    22.02
+   ]
+  },
+  "said": "99ca778e"
+ },
+ "da-duoc-bao-lau": {
+  "src": "/du-lieu/nghe/cau-ngan-da-duoc-bao-lau.f88a0a3e.mp3",
+  "bytes": 123860,
+  "cuts": {
+   "b1-2-p1": [
+    0.1,
+    2.92
+   ],
+   "b1-2-p2": [
+    3.47,
+    6.33
+   ],
+   "b1-2-p3": [
+    6.88,
+    11.48
+   ],
+   "ask-0": [
+    12.03,
+    15.88
+   ],
+   "ask-1": [
+    16.43,
+    20.37
+   ]
+  },
+  "said": "44d8f4a4"
+ },
+ "qua-khu-hoan-thanh": {
+  "src": "/du-lieu/nghe/cau-ngan-qua-khu-hoan-thanh.c4731bc4.mp3",
+  "bytes": 137396,
+  "cuts": {
+   "b1-n03-p1": [
+    0.1,
+    3.11
+   ],
+   "b1-n03-p2": [
+    3.66,
+    7.41
+   ],
+   "b1-n03-p3": [
+    7.96,
+    12.38
+   ],
+   "ask-0": [
+    12.93,
+    16.9
+   ],
+   "ask-1": [
+    17.45,
+    22.63
+   ]
+  },
+  "said": "2953a2ae"
+ },
+ "would-va-used-to": {
+  "src": "/du-lieu/nghe/cau-ngan-would-va-used-to.896c4972.mp3",
+  "bytes": 142580,
+  "cuts": {
+   "b1-n20-p1": [
+    0.1,
+    2.62
+   ],
+   "b1-n20-p2": [
+    3.17,
+    8.05
+   ],
+   "b1-n20-p3": [
+    8.6,
+    12.49
+   ],
+   "ask-0": [
+    13.04,
+    17.54
+   ],
+   "ask-1": [
+    18.09,
+    23.51
+   ]
+  },
+  "said": "a7aff1f8"
+ },
+ "hien-tai-hoan-thanh-tiep-dien": {
+  "src": "/du-lieu/nghe/cau-ngan-hien-tai-hoan-thanh-tiep-dien.d9bd7b47.mp3",
+  "bytes": 140420,
+  "cuts": {
+   "b1-n04-p1": [
+    0.1,
+    4.26
+   ],
+   "b1-n04-p2": [
+    4.81,
+    8.25
+   ],
+   "b1-n04-p3": [
+    8.8,
+    12.34
+   ],
+   "ask-0": [
+    12.89,
+    18.09
+   ],
+   "ask-1": [
+    18.64,
+    23.15
+   ]
+  },
+  "said": "c7538310"
+ },
+ "tuong-lai-tiep-dien-hoan-thanh": {
+  "src": "/du-lieu/nghe/cau-ngan-tuong-lai-tiep-dien-hoan-thanh.030aed01.mp3",
+  "bytes": 138116,
+  "cuts": {
+   "b1-n15-p1": [
+    0.1,
+    3.47
+   ],
+   "b1-n15-p2": [
+    4.02,
+    7.48
+   ],
+   "b1-n15-p3": [
+    8.03,
+    11.68
+   ],
+   "ask-0": [
+    12.23,
+    16.75
+   ],
+   "ask-1": [
+    17.3,
+    22.76
+   ]
+  },
+  "said": "9badfd5e"
+ },
+ "dong-tu-theo-sau": {
+  "src": "/du-lieu/nghe/cau-ngan-dong-tu-theo-sau.e74ff7a5.mp3",
+  "bytes": 125588,
+  "cuts": {
+   "b1-n07-p1": [
+    0.1,
+    3.28
+   ],
+   "b1-n07-p2": [
+    3.83,
+    7.58
+   ],
+   "b1-n07-p3": [
+    8.13,
+    11.06
+   ],
+   "ask-0": [
+    11.61,
+    15.11
+   ],
+   "ask-1": [
+    15.66,
+    20.67
+   ]
+  },
+  "said": "c635a5fc"
+ },
+ "quy-dinh-va-muc-dich": {
+  "src": "/du-lieu/nghe/cau-ngan-quy-dinh-va-muc-dich.92b1a0d3.mp3",
+  "bytes": 129764,
+  "cuts": {
+   "b1-n21-p1": [
+    0.1,
+    3.62
+   ],
+   "b1-n21-p2": [
+    4.17,
+    7.31
+   ],
+   "b1-n21-p3": [
+    7.86,
+    11.02
+   ],
+   "ask-0": [
+    11.57,
+    16.13
+   ],
+   "ask-1": [
+    16.68,
+    21.38
+   ]
+  },
+  "said": "6d063579"
+ },
+ "suy-doan-hien-tai": {
+  "src": "/du-lieu/nghe/cau-ngan-suy-doan-hien-tai.13398729.mp3",
+  "bytes": 124004,
+  "cuts": {
+   "b1-n06-p1": [
+    0.1,
+    2.55
+   ],
+   "b1-n06-p2": [
+    3.1,
+    6.52
+   ],
+   "b1-n06-p3": [
+    7.07,
+    10.97
+   ],
+   "ask-0": [
+    11.52,
+    15.98
+   ],
+   "ask-1": [
+    16.53,
+    20.42
+   ]
+  },
+  "said": "7a0b860a"
+ },
+ "neu-thi": {
+  "src": "/du-lieu/nghe/cau-ngan-neu-thi.4775743f.mp3",
+  "bytes": 125444,
+  "cuts": {
+   "b1-3-p1": [
+    0.1,
+    3.04
+   ],
+   "b1-3-p2": [
+    3.59,
+    6.77
+   ],
+   "b1-3-p3": [
+    7.32,
+    10.4
+   ],
+   "ask-0": [
+    10.95,
+    15.51
+   ],
+   "ask-1": [
+    16.06,
+    20.65
+   ]
+  },
+  "said": "a4996796"
+ },
+ "cong-viec-va-phong-van": {
+  "src": "/du-lieu/nghe/cau-ngan-cong-viec-va-phong-van.0a08d322.mp3",
+  "bytes": 126020,
+  "cuts": {
+   "b1-n22-p1": [
+    0.1,
+    3.51
+   ],
+   "b1-n22-p2": [
+    4.06,
+    7.01
+   ],
+   "b1-n22-p3": [
+    7.56,
+    10.63
+   ],
+   "ask-0": [
+    11.18,
+    15.9
+   ],
+   "ask-1": [
+    16.45,
+    20.74
+   ]
+  },
+  "said": "e6c600f3"
+ },
+ "bay-to-y-kien": {
+  "src": "/du-lieu/nghe/cau-ngan-bay-to-y-kien.cd6bd950.mp3",
+  "bytes": 128900,
+  "cuts": {
+   "b1-5-p1": [
+    0.1,
+    3.09
+   ],
+   "b1-5-p2": [
+    3.64,
+    7.46
+   ],
+   "b1-5-p3": [
+    8.01,
+    11.68
+   ],
+   "ask-0": [
+    12.23,
+    16.71
+   ],
+   "ask-1": [
+    17.26,
+    21.23
+   ]
+  },
+  "said": "bfebd243"
+ },
+ "cau-hoi-duoi": {
+  "src": "/du-lieu/nghe/cau-ngan-cau-hoi-duoi.5dfa783f.mp3",
+  "bytes": 136676,
+  "cuts": {
+   "b1-n19-p1": [
+    0.1,
+    3.71
+   ],
+   "b1-n19-p2": [
+    4.26,
+    6.99
+   ],
+   "b1-n19-p3": [
+    7.54,
+    10.97
+   ],
+   "ask-0": [
+    11.52,
+    17.88
+   ],
+   "ask-1": [
+    18.43,
+    22.51
+   ]
+  },
+  "said": "661b899e"
+ },
+ "cau-hoi-gian-tiep": {
+  "src": "/du-lieu/nghe/cau-ngan-cau-hoi-gian-tiep.160b0f24.mp3",
+  "bytes": 135524,
+  "cuts": {
+   "b1-n11-p1": [
+    0.1,
+    3.73
+   ],
+   "b1-n11-p2": [
+    4.28,
+    8.14
+   ],
+   "b1-n11-p3": [
+    8.69,
+    11.85
+   ],
+   "ask-0": [
+    12.4,
+    17.2
+   ],
+   "ask-1": [
+    17.75,
+    22.34
+   ]
+  },
+  "said": "ca02c598"
+ },
+ "cau-tuong-thuat": {
+  "src": "/du-lieu/nghe/cau-ngan-cau-tuong-thuat.424a06d3.mp3",
+  "bytes": 159716,
+  "cuts": {
+   "b1-n17-p1": [
+    0.1,
+    3.09
+   ],
+   "b1-n17-p2": [
+    3.64,
+    7.18
+   ],
+   "b1-n17-p3": [
+    7.73,
+    12.91
+   ],
+   "ask-0": [
+    13.46,
+    19.44
+   ],
+   "ask-1": [
+    19.99,
+    26.37
+   ]
+  },
+  "said": "3f7245df"
+ },
+ "tin-tuc-va-su-viec": {
+  "src": "/du-lieu/nghe/cau-ngan-tin-tuc-va-su-viec.196ded0a.mp3",
+  "bytes": 126740,
+  "cuts": {
+   "b1-6-p1": [
+    0.1,
+    2.23
+   ],
+   "b1-6-p2": [
+    2.78,
+    5.69
+   ],
+   "b1-6-p3": [
+    6.24,
+    9.46
+   ],
+   "ask-0": [
+    10.01,
+    14.81
+   ],
+   "ask-1": [
+    15.36,
+    20.86
+   ]
+  },
+  "said": "f9bf130c"
+ },
+ "bi-dong-moi-thi": {
+  "src": "/du-lieu/nghe/cau-ngan-bi-dong-moi-thi.9d52e52d.mp3",
+  "bytes": 151364,
+  "cuts": {
+   "b1-n14-p1": [
+    0.1,
+    3.6
+   ],
+   "b1-n14-p2": [
+    4.15,
+    6.9
+   ],
+   "b1-n14-p3": [
+    7.45,
+    11.68
+   ],
+   "ask-0": [
+    12.23,
+    17.88
+   ],
+   "ask-1": [
+    18.43,
+    24.96
+   ]
+  },
+  "said": "11b6c081"
+ },
+ "menh-de-quan-he": {
+  "src": "/du-lieu/nghe/cau-ngan-menh-de-quan-he.04e07755.mp3",
+  "bytes": 146180,
+  "cuts": {
+   "b1-n08-p1": [
+    0.1,
+    3.24
+   ],
+   "b1-n08-p2": [
+    3.79,
+    7.58
+   ],
+   "b1-n08-p3": [
+    8.13,
+    12.34
+   ],
+   "ask-0": [
+    12.89,
+    18.09
+   ],
+   "ask-1": [
+    18.64,
+    24.11
+   ]
+  },
+  "said": "2c828fd5"
+ },
+ "myself-va-each-other": {
+  "src": "/du-lieu/nghe/cau-ngan-myself-va-each-other.c3d7ddf4.mp3",
+  "bytes": 131924,
+  "cuts": {
+   "b1-n23-p1": [
+    0.1,
+    2.81
+   ],
+   "b1-n23-p2": [
+    3.36,
+    6.37
+   ],
+   "b1-n23-p3": [
+    6.92,
+    10.33
+   ],
+   "ask-0": [
+    10.88,
+    16.34
+   ],
+   "ask-1": [
+    16.89,
+    21.72
+   ]
+  },
+  "said": "8e05133a"
+ },
+ "so-sanh-nang-cao": {
+  "src": "/du-lieu/nghe/cau-ngan-so-sanh-nang-cao.98484124.mp3",
+  "bytes": 132932,
+  "cuts": {
+   "b1-n12-p1": [
+    0.1,
+    2.64
+   ],
+   "b1-n12-p2": [
+    3.19,
+    7.05
+   ],
+   "b1-n12-p3": [
+    7.6,
+    10.57
+   ],
+   "ask-0": [
+    11.12,
+    16.22
+   ],
+   "ask-1": [
+    16.77,
+    21.89
+   ]
+  },
+  "said": "24ecc098"
+ },
+ "cum-dong-tu-thong-dung": {
+  "src": "/du-lieu/nghe/cau-ngan-cum-dong-tu-thong-dung.fb9fc5d6.mp3",
+  "bytes": 143876,
+  "cuts": {
+   "b1-n16-p1": [
+    0.1,
+    2.87
+   ],
+   "b1-n16-p2": [
+    3.42,
+    9.4
+   ],
+   "b1-n16-p3": [
+    9.95,
+    12.89
+   ],
+   "ask-0": [
+    13.44,
+    17.75
+   ],
+   "ask-1": [
+    18.3,
+    23.72
+   ]
+  },
+  "said": "8918841a"
  }
 }

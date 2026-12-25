@@ -1,0 +1,103 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["discuss"], read: ["special", "follow", "international"] },
+  talk: {
+    pieces: [
+      { to: 4, ask: ["b1-n15-d1"] },
+      { to: 7, ask: ["b1-n15-d2"] },
+      { to: 10, ask: ["b1-n15-d3"] },
+    ],
+    replies: [
+      reply(
+        "b1-n15-p1",
+        "Can I ring you at about eight tonight?",
+        ["Yes, I did, but nobody answered.", "I'll be driving then. Nine's better.", "Sorry, I was having a shower then."],
+        1,
+        "Người kia hỏi: Khoảng tám giờ tối nay mình gọi cho bạn được không? Giờ đó bận thì nói lý do rồi hẹn giờ khác: I'll be driving then. Nine's better. (Lúc đó mình đang lái xe. Chín giờ thì hơn.) Yes, I did đáp cho câu hỏi đã gọi chưa, còn I was having a shower là nói chuyện đã qua.",
+      ),
+      reply(
+        "b1-n15-p2",
+        "Excuse me, will you be using this chair?",
+        ["Yes, please. That's very kind of you.", "No, it isn't. It's a little too low.", "No, please take it. I'm on my own."],
+        2,
+        "Người kia hỏi: Xin lỗi, bạn có dùng cái ghế này không ạ? Hỏi thế là muốn xin cái ghế, nên hãy mời họ lấy: No, please take it. I'm on my own. (Không, bạn cứ lấy đi. Tôi ngồi một mình.) Yes, please là nhận một lời mời, còn It's a little too low là chê ghế thấp.",
+      ),
+      reply(
+        "b1-n15-p3",
+        "Will you have fixed my bike by five o'clock?",
+        ["I'm afraid not. Is six all right?", "No problem. I'll start it at five.", "Yes, I got here at about five."],
+        0,
+        "By five là chậm nhất lúc năm giờ: Đến năm giờ anh sửa xong xe cho tôi chưa? Không kịp thì xin thêm giờ: I'm afraid not. Is six all right? (E là chưa ạ. Sáu giờ được không?) I'll start it at five là năm giờ mới bắt đầu sửa, còn I got here at about five là nói mình đến lúc nào.",
+      ),
+    ],
+  },
+  drill: { title: "Will be doing và will have done" },
+  read: {},
+  own: {
+    title: "Đêm giao thừa sắp tới",
+    ask: [
+      askCard(
+        "MEETING ROOM?",
+        "Hai giờ chiều nay bạn cần phòng họp. Hãy hỏi khéo một đồng nghiệp xem lúc đó anh ấy có dùng phòng không.",
+        [
+          "Will you be using the meeting room at two?",
+          "Will you be using the meeting room at two o'clock?",
+          "Will you be using the meeting room at two this afternoon?",
+          "Will you be using the meeting room this afternoon?",
+          "Will you be using the room at two?",
+          "Will you be in the meeting room at two?",
+          "Will you need the meeting room at two?",
+          "Will you be needing the meeting room at two?",
+          "Are you using the meeting room at two?",
+          "Are you going to use the meeting room at two?",
+          "Are you going to be using the meeting room at two?",
+          "Do you need the meeting room at two?",
+        ],
+        "Hai giờ chiều nay anh có dùng phòng họp không?",
+        "No, it's all yours. But please leave me some biscuits!",
+        "Không, phòng là của bạn đấy. Nhưng nhớ để phần tôi ít bánh quy nhé!",
+      ),
+      askCard(
+        "TOMORROW?",
+        "Sáng mai một người bạn bay đi Phú Quốc nghỉ mát. Hãy hỏi xem giờ này ngày mai bạn ấy sẽ đang làm gì.",
+        [
+          "What will you be doing this time tomorrow?",
+          "What will you be doing at this time tomorrow?",
+          "What will you be doing tomorrow at this time?",
+          "This time tomorrow, what will you be doing?",
+          "What are you going to be doing this time tomorrow?",
+          "Where will you be this time tomorrow?",
+          "Where will you be at this time tomorrow?",
+        ],
+        "Giờ này ngày mai bạn sẽ đang làm gì?",
+        "I'll be lying on the beach, and you'll be sitting in a meeting. Sorry!",
+        "Mình sẽ đang nằm trên bãi biển, còn bạn thì đang ngồi họp. Xin lỗi nhé!",
+      ),
+    ],
+    write: {
+      prompt: "Sophie, một đồng nghiệp cũ người nước ngoài, nhắn tin hỏi bạn: “What will you be doing at midnight on New Year's Eve?” Viết tin nhắn kể cho Sophie nghe về đêm giao thừa sắp tới: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Lúc nửa đêm bạn sẽ đang ở đâu, làm gì", "Trước lúc đó bạn sẽ làm xong những việc gì", "Bạn mong điều gì nhất, vì sao"],
+      model: "Hi Sophie!\nAt midnight, I'll be watching the fireworks with my family near the river. By then, we'll have cleaned the whole house and cooked too much food! I'm looking forward to the next morning because all my cousins will be there. What about you?\nHappy New Year!\nAn",
+      minWords: 30,
+      help: [
+        ["At midnight, I'll be", "Lúc nửa đêm, tôi sẽ đang…"],
+        ["watching the fireworks.", "xem pháo hoa."],
+        ["having dinner with my family.", "ăn tối cùng gia đình."],
+        ["I'll be working, so", "Tôi sẽ đang làm việc, nên…"],
+        ["I'll be sleeping!", "Tôi sẽ đang ngủ!"],
+        ["By then, I'll have", "Đến lúc đó, tôi đã…"],
+        ["cleaned the house.", "dọn xong nhà cửa."],
+        ["cooked a big meal.", "nấu xong một bữa thật nhiều món."],
+        ["I'm looking forward to", "Tôi đang mong được…"],
+        ["seeing my friends", "gặp lại bạn bè"],
+        ["because we haven't met for ages.", "vì lâu lắm rồi chúng tôi không gặp nhau."],
+        ["Happy New Year!", "Chúc mừng năm mới!"],
+      ],
+    },
+    check: [
+      "Việc sẽ đang diễn ra lúc đó, bạn đã viết đủ will be và V-ing chưa (I'll be watching TV, không viết I'll watching TV)?",
+      "Việc sẽ xong trước lúc đó, sau will have đã là V3 chưa (I'll have cooked dinner, không viết I'll have cook dinner)?",
+    ],
+  },
+});

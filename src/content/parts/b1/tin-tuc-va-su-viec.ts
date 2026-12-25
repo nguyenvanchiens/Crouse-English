@@ -1,0 +1,108 @@
+import { askCard, parts, reply } from "../../builders";
+
+export default parts({
+  words: { talk: ["nearby", "cancel"], read: ["fire", "destroy", "cause"] },
+  talk: {
+    // the sentence played again for d1 begins with the answer of d3, so d3 is asked first
+    pieces: [
+      { to: 5, ask: ["b1-6-d3", "b1-6-d1"] },
+      { to: 12, ask: ["b1-6-d2"] },
+    ],
+    replies: [
+      reply(
+        "b1-6-p1",
+        "When was this bridge built?",
+        ["By a company from Japan, I think.", "It took almost three years to build.", "About ten years ago, I think."],
+        2,
+        "Người kia hỏi: Cây cầu này được xây khi nào? When hỏi thời điểm, nên đáp: About ten years ago, I think. (Hình như khoảng mười năm trước.) By a company from Japan đáp cho câu hỏi ai xây, còn It took almost three years to build đáp cho câu hỏi xây mất bao lâu.",
+      ),
+      reply(
+        "b1-6-p2",
+        "This cake wasn't bought in a shop, you know.",
+        ["Wow! You're a really good cook!", "Really? Which shop sells it?", "Sorry! I'll go and buy one now."],
+        0,
+        "Người kia khoe khéo: Bánh này không phải mua ở tiệm đâu nhé. Ý là bánh nhà làm, nên hãy khen: Wow! You're a really good cook! (Ôi! Bạn khéo tay thật đấy!) Which shop sells it? là bỏ sót chữ wasn't, còn Sorry! I'll go and buy one now chỉ hợp khi ai đó trách bạn quên mua bánh.",
+      ),
+      reply(
+        "b1-6-p3",
+        "My bike was stolen from outside the office!",
+        ["Great! How much did you sell it for?", "Oh no! Have you told the police?", "That's kind! Who gave it to you?"],
+        1,
+        "Người kia báo tin xấu: Xe đạp của mình để ngoài văn phòng bị lấy trộm rồi! Hãy hỏi han: Oh no! Have you told the police? (Ôi không! Bạn báo công an chưa?) How much did you sell it for? là nghe stolen thành sold (đã bán), còn Who gave it to you? là hỏi về một món quà.",
+      ),
+    ],
+  },
+  drill: { title: "Bị động: is made, was built" },
+  read: {},
+  own: {
+    title: "Món ăn bạn thích nhất",
+    ask: [
+      askCard(
+        "BUILT – WHEN?",
+        "Bạn đang tham quan một tòa lâu đài cổ. Hãy hỏi hướng dẫn viên xem lâu đài được xây khi nào.",
+        [
+          "When was it built?",
+          "When was this castle built?",
+          "When was the castle built?",
+          "What year was it built?",
+          "What year was it built in?",
+          "What year was this castle built?",
+          "What year was the castle built?",
+          "In what year was it built?",
+          "How long ago was it built?",
+          "How old is it?",
+          "How old is this castle?",
+          "How old is the castle?",
+        ],
+        "Lâu đài này được xây khi nào ạ?",
+        "It was built eight hundred years ago. And there's still no lift!",
+        "Nó được xây từ tám trăm năm trước. Và đến giờ vẫn chưa có thang máy!",
+      ),
+      askCard(
+        "ANYONE HURT?",
+        "Đồng nghiệp kể sáng nay có hai chiếc xe buýt đâm nhau ở gần công ty. Hãy hỏi xem có ai bị thương không.",
+        [
+          "Was anyone hurt?",
+          "Was anyone injured?",
+          "Was anybody hurt?",
+          "Was anybody injured?",
+          "Did anyone get hurt?",
+          "Did anybody get hurt?",
+          "Was anyone hurt in the accident?",
+          "Was anyone injured in the accident?",
+          "Was anybody hurt in the accident?",
+          "Was anybody injured in the accident?",
+          "Were any people hurt?",
+          "Were any people injured?",
+        ],
+        "Có ai bị thương không?",
+        "Luckily, nobody was injured. But everyone was late for work, even the boss!",
+        "May quá, không ai bị thương cả. Nhưng ai cũng đi làm muộn, kể cả sếp!",
+      ),
+    ],
+    write: {
+      prompt: "Mrs Turner, cô giáo tiếng Anh của bạn, muốn làm một cuốn sách nhỏ về món ăn mà các học viên yêu thích. Viết cho cô một email ngắn về một món: có lời chào, lời kết và đủ ba ý dưới đây.",
+      points: ["Đó là món gì, được làm từ những gì", "Món đó thường được ăn khi nào, ăn kèm với gì", "Vì sao bạn thích món đó"],
+      model: "Dear Mrs Turner,\nMy favourite food is my mother's fish soup. It is made with tomatoes and fresh vegetables, and it is served with rice or noodles. It is often eaten in summer because it's light. I love it because it makes me think of home. I was taught to cook it when I was only ten.\nBest wishes,\nThuy",
+      minWords: 35,
+      help: [
+        ["My favourite food is", "Món tôi thích nhất là…"],
+        ["It is made with", "Món này được nấu với…"],
+        ["It is made from rice.", "Món này được làm từ gạo."],
+        ["It is served with", "Món này được ăn kèm với…"],
+        ["It is usually eaten in the morning.", "Món này thường được ăn vào buổi sáng."],
+        ["It is often eaten at Tet", "Món này hay được ăn vào dịp Tết"],
+        ["because it's quick and cheap.", "vì nó vừa nhanh vừa rẻ."],
+        ["I love it because", "Tôi rất thích món này vì…"],
+        ["it makes me think of home.", "nó làm tôi nhớ nhà."],
+        ["I was taught to cook it by", "Người dạy tôi nấu món này là…"],
+        ["When I'm tired,", "Những lúc mệt,"],
+        ["Best wishes,", "Trân trọng,"],
+      ],
+    },
+    check: [
+      "Trước made, eaten, served bạn đã viết đủ is, are hoặc was chưa (It is made with fish, không viết It made with fish)?",
+      "Sau is, are, was đã là quá khứ phân từ chưa (It is eaten with rice, không viết It is eat with rice)?",
+    ],
+  },
+});

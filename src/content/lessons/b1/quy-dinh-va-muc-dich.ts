@@ -92,7 +92,7 @@ export default lesson({
     B("Officially at half past eight. The system isn't very strict, but you'd better not test it in your first month.", "Chính thức là tám rưỡi. Hệ thống không chặt lắm, nhưng tốt nhất anh đừng thử nó trong tháng đầu."),
     A("I'll be early, then. Can I use my own laptop?", "Vậy tôi sẽ đến sớm. Tôi dùng laptop riêng được không?"),
     B("You mustn't connect personal laptops to the network. It's a security regulation. We'll give you one so that you can access all the project files.", "Anh không được kết nối laptop cá nhân vào mạng. Đó là quy định bảo mật. Công ty sẽ cấp cho anh một máy để anh truy cập được mọi tài liệu dự án."),
-    A("Great. HR also said I needed to submit some documents.", "Tốt quá. Phòng nhân sự cũng bảo tôi cần nộp một số giấy tờ."),
+    A("Great. Your colleague also said I needed to submit some documents.", "Tốt quá. Đồng nghiệp của chị cũng bảo tôi cần nộp một số giấy tờ."),
     B("Yes. We need a copy of your passport and your degree in order to apply for your work permit. The procedure takes about three weeks.", "Vâng. Chúng tôi cần bản sao hộ chiếu và bằng cấp của anh để xin giấy phép lao động. Thủ tục mất khoảng ba tuần."),
     A("Do I need to do anything else?", "Tôi có cần làm gì thêm không?"),
     B("No, you needn't worry about the rest. Just don't let your visa expire before then.", "Không, anh không cần lo phần còn lại. Chỉ đừng để thị thực hết hạn trước lúc đó là được."),

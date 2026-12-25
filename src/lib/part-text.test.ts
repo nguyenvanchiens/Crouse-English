@@ -7,7 +7,7 @@ import { partsOf } from "./parts";
 import { applyCompleteLesson, applyFinishSession, applyLeaveMarks, applyPutAside, emptyState, type ProgressState } from "./progress-core";
 
 const courses = (await getCourses()).filter((c) => c.status === "open").map(outlineCourse);
-const [A1, B1] = ["tieng-anh-a1", "tieng-anh-b1"].map((s) => courses.find((c) => c.slug === s)!);
+const [A1, B2] = ["tieng-anh-a1", "tieng-anh-b2"].map((s) => courses.find((c) => c.slug === s)!);
 const lessons = lessonsOf(A1).filter((l) => l.parts);
 const [first, second] = lessons;
 /** The parts of a lesson of A1. */
@@ -44,7 +44,7 @@ describe("the short sessions of a lesson, by name", () => {
     expect(states(done(["words"]), null)).toEqual(["done", "ahead", "ahead", "ahead", "ahead"]);
     expect(partMarks(emptyState(), A1, first)[1]).toEqual({ part: "talk", n: 2, name: "Hội thoại", title: first.parts!.talk, state: "ahead" });
     expect(partMarks(done(["words", "talk"], [], drilled), WITH_DRILL, drilled).map((m) => [m.part, m.state])).toEqual([["words", "done"], ["talk", "done"], ["drill", "now"], ["read", "ahead"], ["own", "ahead"]]);
-    expect(partMarks(emptyState(), B1, lessonsOf(B1)[0])).toEqual([]);
+    expect(partMarks(emptyState(), B2, lessonsOf(B2)[0])).toEqual([]);
   });
 
   it("what a lesson still has, in a sentence", () => {
@@ -152,9 +152,9 @@ describe("what the full lesson says of the short sessions", () => {
     expect(practisedLine(done([...FIVE]), A1, first)).toBe(said(5));
     expect(practisedLine(done(["words", "talk", "drill"], [], drilled), WITH_DRILL, drilled)).toBe(said(3));
     expect(practisedLine(done(["words"]), A1, second)).toBeNull();
-    const [other] = lessonsOf(B1);
-    const practised = applyFinishSession(emptyState(), { course: B1.slug, lesson: other.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, at);
-    expect(practisedLine(practised, B1, other)).toBeNull();
+    const [other] = lessonsOf(B2);
+    const practised = applyFinishSession(emptyState(), { course: B2.slug, lesson: other.slug, accuracy: 90, correct: 5, bestCombo: 1, words: [], xp: 10 }, at);
+    expect(practisedLine(practised, B2, other)).toBeNull();
   });
 
   it("not what the full lesson itself went through, nor what was heard in it", () => {
