@@ -1054,6 +1054,33 @@
   },
   "said": "fa123590"
  },
+ "quick-hay-quickly": {
+  "src": "/du-lieu/nghe/cau-ngan-quick-hay-quickly.06b54cf2.mp3",
+  "bytes": 105428,
+  "cuts": {
+   "a2-n21-p1": [
+    0.1,
+    3.0
+   ],
+   "a2-n21-p2": [
+    3.55,
+    5.73
+   ],
+   "a2-n21-p3": [
+    6.28,
+    9.63
+   ],
+   "ask-0": [
+    10.18,
+    13.57
+   ],
+   "ask-1": [
+    14.12,
+    17.3
+   ]
+  },
+  "said": "297af962"
+ },
  "hoi-duong-va-di-lai": {
   "src": "/du-lieu/nghe/cau-ngan-hoi-duong-va-di-lai.3ae64665.mp3",
   "bytes": 152372,
