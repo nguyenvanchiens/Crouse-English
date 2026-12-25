@@ -42,7 +42,7 @@ describe("hunting in the lands", () => {
   });
 
   it("puts every pack on open ground in its land, and leaves out a boss felled today", () => {
-    for (const id of ["forest", "beach"] as const) {
+    for (const id of ["forest", "beach", "peaks"] as const) {
       const walls = regionWalls(id);
       const mobs = spawnMobs(id, [], walls, sizeOf(id));
       expect(mobs.length).toBe(CAMPS[id].reduce((s, c) => s + c.n, 0) + BOSS_CAMPS[id].length);

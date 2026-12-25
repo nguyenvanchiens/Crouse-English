@@ -81,6 +81,25 @@ export const CAMPS: Record<RegionId, Camp[]> = {
     { id: "b-pirate-1", monster: "pirate", x: 1300, y: 640, n: 3, lv: 12, roam: 50 },
     { id: "b-pirate-2", monster: "pirate", x: 470, y: 560, n: 3, lv: 13, roam: 50 },
   ],
+  peaks: [
+    // ice slimes sliding about the frozen lake, by the way in
+    { id: "p-slime-1", monster: "iceslime", x: 430, y: 760, n: 4, lv: 13, roam: 70 },
+    { id: "p-slime-2", monster: "iceslime", x: 560, y: 840, n: 3, lv: 14, roam: 60 },
+    // frost bats over the lower slopes
+    { id: "p-bat-1", monster: "icebat", x: 1220, y: 900, n: 3, lv: 14, roam: 80 },
+    { id: "p-bat-2", monster: "icebat", x: 700, y: 1050, n: 3, lv: 15, roam: 80 },
+    // snowmen throwing snowballs round the igloos and the middle slope
+    { id: "p-snow-1", monster: "snowman", x: 820, y: 560, n: 3, lv: 15, roam: 50 },
+    { id: "p-snow-2", monster: "snowman", x: 1120, y: 640, n: 3, lv: 16, roam: 50 },
+    // frost wolves stalking the east and the west
+    { id: "p-wolf-1", monster: "frostwolf", x: 1380, y: 700, n: 3, lv: 16, roam: 60 },
+    { id: "p-wolf-2", monster: "frostwolf", x: 300, y: 540, n: 3, lv: 17, roam: 60 },
+    // ice golems guarding the high ground, by the cave and below the summit
+    { id: "p-golem-1", monster: "icegolem", x: 1240, y: 430, n: 3, lv: 17, roam: 50 },
+    { id: "p-golem-2", monster: "icegolem", x: 1560, y: 560, n: 3, lv: 18, roam: 50 },
+    { id: "p-golem-3", monster: "icegolem", x: 620, y: 250, n: 2, lv: 18, roam: 40 },
+    { id: "p-wolf-3", monster: "frostwolf", x: 1080, y: 250, n: 3, lv: 19, roam: 50 },
+  ],
 };
 
 export const BOSS_CAMPS: Record<RegionId, BossCamp[]> = {
@@ -92,6 +111,11 @@ export const BOSS_CAMPS: Record<RegionId, BossCamp[]> = {
     { id: "hydra", monster: "hydra", x: 280, y: 520, lv: 12, prize: 120 },
     { id: "kingcrab", monster: "kingcrab", x: 1840, y: 690, lv: 13, prize: 150 },
     { id: "kraken", monster: "kraken", x: 720, y: 690, lv: 15, prize: 200 },
+  ],
+  peaks: [
+    // the yeti in the ice cave's mouth, the frost giant on the summit
+    { id: "yeti", monster: "yeti", x: 1480, y: 250, lv: 18, prize: 260 },
+    { id: "frostgiant", monster: "frostgiant", x: 880, y: 150, lv: 21, prize: 340 },
   ],
 };
 
