@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { PLACEMENT_QUESTIONS } from "@/content/placement";
 import type { Course, Lesson } from "@/content/types";
 import { getCourses } from "./content";
 import { lessonsOf } from "./learn-path";
 import { hoursOfLevels, levelRows, partLines } from "./pitch";
+import { DONT_KNOW, PLACEMENT_LEVELS, placementSettled, scorePlacement } from "./placement";
+import { seeded } from "./practice";
+import { drawPlacement, resolveDrawn } from "./test-draw";
 
 const courses = await getCourses();
 const course = (slug: string): Course => courses.find((c) => c.slug === slug)!;
@@ -73,5 +77,28 @@ describe("what a lesson is made of", () => {
     const inParts = (c: Course) => lessonsOf(c).filter((l) => !l.review && !l.final).map((l) => l.parts !== undefined);
     expect(new Set(inParts(course("tieng-anh-a1")))).toEqual(new Set([true]));
     for (const c of courses.filter((c) => c.slug !== "tieng-anh-a1")) expect(inParts(c).filter(Boolean), c.slug).toEqual([]);
+  });
+});
+
+/* "người mới thường chỉ khoảng 8 câu": what the level test and the home page tell a beginner */
+describe("how long the level test takes a beginner", () => {
+  /** How many questions are asked of who knows this share of A1, a third of it of A2, and guesses the rest or says so; and where they are placed. */
+  const taken = (seed: number, knows: number, guesses: boolean) => {
+    const rng = seeded(seed);
+    const questions = resolveDrawn(PLACEMENT_QUESTIONS, drawPlacement(PLACEMENT_QUESTIONS, PLACEMENT_LEVELS, [], rng))!;
+    const share: Partial<Record<string, number>> = { A1: knows, A2: knows / 3 };
+    const answers: Record<string, number> = {};
+    for (const q of questions) {
+      if (placementSettled(questions, answers)) break;
+      answers[q.id] = rng() < (share[q.level] ?? 0) ? q.answer : guesses ? Math.floor(rng() * q.options.length) : DONT_KNOW;
+    }
+    return { asked: Object.keys(answers).length, start: scorePlacement(questions, answers).startLevel };
+  };
+
+  it("five questions when nothing is known, and at most eight for three beginners in four", () => {
+    expect(taken(1, 0, false)).toEqual({ asked: 5, start: "A1" });
+    const beginners = Array.from({ length: 300 }, (_, i) => taken(i, (i % 12) / 20, i % 2 === 0)).filter((x) => x.start === "A1");
+    expect(beginners.length).toBeGreaterThan(150);
+    expect(beginners.filter((x) => x.asked <= 8).length / beginners.length).toBeGreaterThan(0.75);
   });
 });

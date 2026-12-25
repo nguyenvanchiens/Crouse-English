@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import type { Course, PlacementQuestion } from "@/content/types";
-import { suggestCourseSlug } from "@/lib/course-utils";
+import { contentHours, formatHours, suggestCourseSlug } from "@/lib/course-utils";
 import { DONT_KNOW, PLACEMENT_LEVELS, placementSettled, scorePlacement, type PlacementResult } from "@/lib/placement";
 import { progress, useProgress } from "@/lib/progress";
 import { POINTS } from "@/lib/points";
@@ -74,21 +74,26 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
 
   if (stage === "intro") {
     return (
-      <div className="clay p-8 sm:p-10">
-        <h1 className="font-display text-5xl font-extrabold leading-tight">Kiểm tra trình độ tiếng Anh</h1>
-        <p className="mt-4 text-lg text-ink-soft">
-          Từ vựng, ngữ pháp, nghe và đọc hiểu, đi từ A1 lên C1. Bài <strong>tự dừng khi đã chắc trình độ của bạn</strong>: người mới thường chỉ cần khoảng 8 câu, vài phút; người đã khá làm nhiều hơn, tối đa {PER_ATTEMPT} câu, khoảng 20 phút.
+      <div className="clay p-5 sm:p-10">
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Kiểm tra trình độ</h1>
+        <p className="mt-3 text-lg text-ink-soft">
+          Bài tự dừng khi đã chắc trình độ của bạn: người mới thường chỉ khoảng <strong>8&nbsp;câu, vài phút</strong>.
         </p>
-        <p className="mt-3 text-ink-soft">Mỗi câu chỉ trả lời một lần, không quay lại câu trước. Làm lại lần sau là bộ câu hỏi khác.</p>
         <p className="mt-3 rounded-2xl border-2 border-ink bg-sun-soft px-4 py-3">
-          Câu nào không biết thì bấm <strong>Tôi không biết</strong>, đừng đoán. Đoán trúng làm kết quả cao hơn sức thật, và bạn sẽ được xếp vào khóa quá khó.
+          Câu nào không biết, bấm <strong>Tôi không biết</strong>, đừng đoán.
         </p>
+        {/* what can wait stands under the button: on a phone it must be seen without scrolling */}
+        <button type="button" className="btn btn-primary mt-5 text-lg" onClick={start}>Bắt đầu kiểm tra</button>
         {ready && state.placement && (
-          <p className="mt-4 rounded-2xl bg-sky px-4 py-3">
+          <p className="mt-6 rounded-2xl bg-sky px-4 py-3">
             Lần trước hệ thống gợi ý bạn bắt đầu từ cấp <strong>{state.placement.startLevel}</strong> ({LEVEL_LABEL[state.placement.startLevel].toLowerCase()}).
           </p>
         )}
-        <button type="button" className="btn btn-primary mt-8 text-lg" onClick={start}>Bắt đầu</button>
+        <div className="mt-6 space-y-3 text-ink-soft">
+          <p>Có từ vựng, ngữ pháp, nghe và đọc hiểu, đi dần từ A1 lên C1. Người đã khá làm nhiều hơn, tối đa {PER_ATTEMPT} câu, khoảng 20 phút.</p>
+          <p>Mỗi câu chỉ trả lời một lần, không quay lại câu trước. Đoán trúng làm kết quả cao hơn sức thật, và bạn sẽ được xếp vào khóa quá khó.</p>
+          <p>Làm lại lần sau là bộ câu hỏi khác.</p>
+        </div>
       </div>
     );
   }
@@ -140,12 +145,12 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
             <h2 className="mb-4 font-display text-3xl font-extrabold">Khóa học gợi ý cho bạn</h2>
             <CourseCard course={suggested} />
             {result.startLevel === "A1" && pronunciation && (
-              <p className="mt-4 rounded-2xl border-2 border-ink bg-leaf-soft px-4 py-3">
-                Mới bắt đầu thì nên học khóa{" "}
-                <Link href={`/khoa-hoc/${pronunciation.slug}`} className="font-semibold underline underline-offset-4">
+              <p className="mt-5 text-ink-soft">
+                Muốn luyện riêng phát âm, có khóa{" "}
+                <Link href={`/khoa-hoc/${pronunciation.slug}`} className="inline-block font-semibold text-ink underline underline-offset-4">
                   {pronunciation.title}
                 </Link>{" "}
-                trước (khoảng 5 giờ bài học), để phát âm đúng ngay từ đầu.
+                (khoảng {formatHours(contentHours(pronunciation))} giờ bài học), học lúc nào cũng được.
               </p>
             )}
           </div>
