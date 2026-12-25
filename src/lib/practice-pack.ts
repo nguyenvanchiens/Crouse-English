@@ -1,3 +1,4 @@
+import buildLines from "@/content/build-lines.json";
 import { exampleMeaning, lessonWithMeanings } from "@/content/meanings";
 import type { Course, Lesson, VocabWord } from "@/content/types";
 import { flattenLessons } from "./course-utils";
@@ -60,8 +61,18 @@ export function practiceParams(courses: Course[]): { course: string; lesson: str
   return courses.flatMap((c) => flattenLessons(c).filter((x) => hasPractice(c, x.lesson)).map((x) => ({ course: c.slug, lesson: x.lesson.slug })));
 }
 
-/** Not asked to be built from their meaning: it leaves out a word of the sentence, which only the line before gives. */
-export const NOT_ALONE: ReadonlySet<string> = new Set(["They're forty dollars.", "It's six pounds fifty.", "At twenty to nine.", "My mother is cooking dinner now."]);
+/**
+ * Sentences built from their meaning alone, by their English: `vi`, a meaning that says all of it where the lesson's
+ * leaves out what only the line before gives (when it happened, how many); `also`, the other right orders of its words
+ * beyond those a rule finds (see ways-to-say); `never`, not asked at all.
+ */
+export const BUILD_LINES = buildLines as Readonly<Record<string, { vi?: string; also?: string[] } | { never: true }>>;
+/** The sentence as it is asked; null when it is not. */
+function builtFrom(s: PackSentence): PackSentence | null {
+  const line = BUILD_LINES[s.en] ?? {};
+  if ("never" in line) return null;
+  return { en: s.en, vi: line.vi ?? s.vi, ...(line.also ? { also: line.also } : {}) };
+}
 
 /** Most earlier words carried for review and wrong options. */
 const EARLIER_MAX = 60;
@@ -153,7 +164,7 @@ export function buildPack(course: Course, lessonSlug: string, courses: readonly 
         return vi ? [{ en: w.example, vi }] : [];
       }),
       ...exercises.flatMap((x) => (x.meaning ? [x.meaning] : [])),
-    ].filter((s) => buildable(s.en) && !NOT_ALONE.has(s.en)),
+    ].flatMap((s) => (buildable(s.en) ? (builtFrom(s) ?? []) : [])),
     (s) => s.en.toLowerCase(),
   );
 

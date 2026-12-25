@@ -24,13 +24,13 @@ const WHEN = [
   `on (?:weekdays|weekends|${DAY}s?(?: ${PART})?)`,
   `at (?:(?:a )?(?:quarter|half|five|ten|twenty|twenty-five) (?:past|to) )?${HOUR}(?: (?:o'clock|fifteen|thirty|forty-five))?`,
 ].join("|");
-/** Somebody or something, and what they do: "See you on Monday" cannot begin with its day. */
-const STATEMENT = "(?:(?:i|you|he|she|it|we|they|there)(?:'\\w+)?|my|your|his|her|our|their|the|an?|this|these) .+?";
-/** What the time belongs to is only a part of these: "My class is on Friday", "This is the phone I bought last week". */
-const BOUND = /\b(?:is|are|am|was|were|until|till|before|after|since|by)$|'(?:s|re|m)$|^this is\b|\b(?:that|unless|if|until|who|where|which|because|when|regarding)\b/i;
+/** Somebody or something, and what they do, in one piece: "See you on Monday" cannot begin with its day. */
+const STATEMENT = "(?:(?:i|you|he|she|it|we|they|there)(?:'\\w+)?|my|your|his|her|our|their|the|an?|this|these) [^,]+?";
+/** What the time belongs to is only a part of these: "My class is on Friday", "This is the phone I bought last week", "I promise to call you tonight". */
+const BOUND = /\b(?:is|are|am|was|were|until|till|before|after|since|by)$|'(?:s|re|m)$|^this is\b|\b(?:that|unless|if|until|who|where|which|because|when|regarding|looking forward|promise)\b/i;
 
-const THERE = "there(?:'s|'re| is| are| was| were| isn't| aren't| wasn't| weren't) .+?";
-const WHERE = "(?:in|on|at|near|next to|behind|under|opposite|in front of) (?:the|my|your|his|her|our|their|this|an?) .+?";
+const THERE = "there(?:'s|'re| is| are| was| were| isn't| aren't| wasn't| weren't) [^,]+?";
+const WHERE = "(?:in|on|at|near|next to|behind|under|opposite|in front of) (?:the|my|your|his|her|our|their|this|an?) [^,]+?";
 
 const inOrder = (first: string, last: string) => new RegExp(`^(${first}),? (${last})([.!]?)$`, "i");
 /** `body`: which of the two halves the sentence itself is. */
@@ -54,10 +54,11 @@ function turned(en: string): string[] {
 /** Whether the words are put in an order that is right: the sentence's own, or one of those that say the same. */
 export const rightOrder = (x: Pick<ReorderExercise, "words" | "also">, attempt: string[]): boolean => [x.words, ...(x.also ?? [])].some((w) => checkReorder(w, attempt));
 
-/** A sentence, then the other ways it can be said with the same words. */
+/** A sentence, then the other ways it can be said with the same words, as far as a rule can tell (the rest: build-lines.json). */
 export function waysToSay(en: string): string[] {
   const [, body, end] = /^please (.+?)([.!]?)$/i.exec(en) ?? [];
-  if (body) return [en, `${body} please${end}`];
+  // at the end of two halves it would ask for the second; "Please find attached" is always said so
+  if (body) return /,|^find attached/i.test(body) ? [en] : [en, `${body} please${end}`];
   const [, asked, mark] = /^(.+?),? please([.?!]?)$/i.exec(en) ?? [];
   if (asked) return REQUEST.test(asked) ? [en, `please ${asked}${mark}`] : [en];
   return [en, ...turned(en)];

@@ -86,7 +86,7 @@ export default lesson({
     "Minh được công ty cử ra sân bay Nội Bài đón ông Brown, một khách hàng người Anh mà anh chưa gặp bao giờ. Minh gọi điện cho chị Hương, trưởng phòng, hỏi ông Brown trông thế nào.",
     { A: "Minh", B: "Chị Hương" },
     A("Hi, Huong. I'm at the airport. What does Mr Brown look like?", "Chào chị Hương. Em đang ở sân bay. Ông Brown trông thế nào ạ?"),
-    B("He's tall and slim.", "Ông ấy cao và dong dỏng."),
+    B("He's tall and slim.", "Ông ấy cao và mảnh khảnh."),
     A("Has he got a beard?", "Ông ấy có râu không ạ?"),
     B("Yes, he has. He's got a short grey beard.", "Có. Ông ấy có bộ râu ngắn màu bạc."),
     A("What colour is his hair?", "Tóc ông ấy màu gì ạ?"),

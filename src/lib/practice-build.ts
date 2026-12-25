@@ -240,6 +240,9 @@ export function buildSession(pack: PracticePack, ctx: SessionContext): Item[] {
   return [...words, ...boards[0], ...mistake, ...tip, e1, ...build, ...boards[1], e2, ...spell, ...rest, ...said].filter((x) => x !== undefined);
 }
 
+/** Words that would complete a second right sentence out of many a first: "at six (o'clock)", "I'm twenty (years old)". */
+const COMPLETES = new Set(["o'clock", "years", "old", "if"]);
+
 /** A sentence to build from tiles, one using a word of the session if there is one. */
 function buildItem(pack: PracticePack, focus: readonly Ask[], rng: Rng, id: (k: string) => string): Item[] {
   const focusRe = focus.map((x) => new RegExp(`\\b${x.word.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
@@ -252,7 +255,7 @@ function buildItem(pack: PracticePack, focus: readonly Ask[], rng: Rng, id: (k: 
   // wrong tiles: never a first word (a name there is lower-cased like any other) nor one with a capital
   const extra = distractors(
     "",
-    pack.sentences.flatMap((s) => sentenceTiles(s.en, names).slice(1)).filter((t) => !own.has(t.toLowerCase()) && !/^[A-Z]/.test(t)),
+    pack.sentences.flatMap((s) => sentenceTiles(s.en, names).slice(1)).filter((t) => !own.has(t.toLowerCase()) && !/^[A-Z]/.test(t) && !COMPLETES.has(t)),
     Math.min(3, Math.max(2, 10 - tiles.length)),
     rng,
   );

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { reorder } from "@/content/builders";
-import { lessonWithMeanings } from "@/content/meanings";
 import type { LessonPart } from "@/content/types";
 import { getCourses } from "./content";
 import { coursePath, isCovered, studyStep } from "./learn-path";
@@ -25,7 +24,7 @@ import {
 } from "./practice";
 import { NEW_PER_SESSION } from "./due";
 import { buildSession, type SessionContext } from "./practice-build";
-import { buildPack, NOT_ALONE, practiceParams } from "./practice-pack";
+import { BUILD_LINES, buildPack, practiceParams } from "./practice-pack";
 import {
   applyDailyGoal,
   applyFinishSession,
@@ -217,6 +216,25 @@ describe("checking answers", () => {
     expect(built("Now is a good time.", "is a good time now")).toBe(false);
   });
 
+  it("moves no word out of the half of the sentence it belongs to", () => {
+    const built = (en: string, words: string) => grade({ id: "b", kind: "build", sentence: { en, vi: "" }, tiles: [] }, { kind: "tiles", words: words.split(" ") }).ok;
+    expect(built("Please turn on the light, it's dark tonight.", "turn on the light it's dark tonight please")).toBe(false);
+    expect(built("Please find attached the updated price list.", "find attached the updated price list please")).toBe(false);
+    expect(built("There's coffee in the cupboard, too.", "in the cupboard too there's coffee")).toBe(false);
+    expect(built("I'm sorry, she isn't available right now.", "right now I'm sorry she isn't available")).toBe(false);
+    // next week goes with seeing, tonight with calling
+    expect(built("I'm looking forward to seeing you next week.", "next week I'm looking forward to seeing you")).toBe(false);
+    expect(built("I promise to call you tonight.", "tonight I promise to call you")).toBe(false);
+  });
+
+  it("takes the other right orders a sentence carries", () => {
+    const sentence = { en: "The food here is very good.", vi: "Đồ ăn ở đây rất ngon.", also: ["The food is very good here."] };
+    const built = (words: string) => grade({ id: "b", kind: "build", sentence, tiles: [] }, { kind: "tiles", words: words.split(" ") });
+    expect(built("the food is very good here").ok).toBe(true);
+    expect(built("the food here is very good")).toMatchObject({ ok: true, answer: sentence.en });
+    expect(built("the food is here very good").ok).toBe(false);
+  });
+
   const items = buildSession(PACK, ctx());
   const pick = <K extends Item["kind"]>(k: K) => items.find((x) => x.kind === k) as Extract<Item, { kind: K }>;
 
@@ -396,20 +414,60 @@ describe("the real lessons' packs", async () => {
   });
 
   it("asks no sentence to be built whose meaning alone does not say all of it", () => {
-    const line = "They're forty dollars.";
-    const shopping = a1.modules.flatMap((m) => m.lessons).find((l) => l.steps.some((s) => s.type === "dialogue" && s.lines.some((x) => x.en === line)))!;
-    expect(buildPack(a1, shopping.slug)!.sentences.map((s) => s.en)).not.toContain(line);
-    // the list names sentences of the courses, not ones changed since
-    const all = new Set(
-      courses.flatMap((c) =>
-        c.modules.flatMap((m) =>
-          m.lessons
-            .map(lessonWithMeanings)
-            .flatMap((l) => l.steps.flatMap((s) => (s.type === "dialogue" ? s.lines.map((x) => x.en) : s.type === "exercise" ? s.items.flatMap((x) => (x.meaning ? [x.meaning.en] : [])) : []))),
-        ),
-      ),
-    );
-    expect([...NOT_ALONE].filter((en) => !all.has(en))).toEqual([]);
+    const line = "It's six pounds fifty.";
+    const pack = (en: string) => {
+      const lesson = a1.modules.flatMap((m) => m.lessons).find((l) => l.steps.some((s) => s.type === "dialogue" && s.lines.some((x) => x.en === en)))!;
+      return buildPack(a1, lesson.slug)!;
+    };
+    expect(pack(line).sentences.map((s) => s.en)).not.toContain(line);
+    // or its meaning says it here in other words than in the lesson
+    expect(pack("They're forty dollars.").sentences).toContainEqual({ en: "They're forty dollars.", vi: "Chúng giá bốn mươi đô la." });
+  });
+
+  it("the table of built sentences names those of the packs, each with other orders of the same words", () => {
+    const built = new Map(practiceParams(courses).flatMap(({ course, lesson }) => buildPack(courses.find((c) => c.slug === course)!, lesson, courses)!.sentences.map((s) => [s.en, s] as const)));
+    const words = (s: string) => sentenceTiles(s).map((t) => t.toLowerCase()).sort();
+    const missing: string[] = [];
+    const wrong: string[] = [];
+    for (const [en, x] of Object.entries(BUILD_LINES)) {
+      if ("never" in x) {
+        if (built.has(en)) wrong.push(`${en}: asked all the same`);
+        continue;
+      }
+      const s = built.get(en);
+      if (!s) {
+        missing.push(en);
+        continue;
+      }
+      if (x.vi) expect(s.vi).toBe(x.vi);
+      expect(s.also).toEqual(x.also);
+      for (const other of x.also ?? []) {
+        // a word may be left over, none may be missing among the tiles but one that says "if"
+        const spare = words(en);
+        const more = words(other).filter((w) => {
+          const i = spare.indexOf(w);
+          if (i >= 0) spare.splice(i, 1);
+          return i < 0;
+        });
+        if (more.some((w) => w !== "if")) wrong.push(`${en} / ${other}: ${more}`);
+        const known = grade({ id: "b", kind: "build", sentence: { en, vi: "" }, tiles: [] }, { kind: "tiles", words: sentenceTiles(other) });
+        if (known.ok) wrong.push(`${en} / ${other}: taken without the table`);
+      }
+    }
+    expect(missing).toEqual([]);
+    expect(wrong).toEqual([]);
+  });
+
+  it("no wrong tile completes another right sentence", () => {
+    for (const { course, lesson } of practiceParams(courses)) {
+      const p = buildPack(courses.find((c) => c.slug === course)!, lesson, courses)!;
+      for (let seed = 1; seed <= 4; seed++) {
+        const build = buildSession(p, ctx({ rng: seeded(seed) })).find((x) => x.kind === "build");
+        if (build?.kind !== "build") continue;
+        const own = sentenceTiles(build.sentence.en, new Set(p.names ?? [])).map((t) => t.toLowerCase());
+        expect(build.tiles.filter((t) => ["o'clock", "years", "old", "if"].includes(t) && !own.includes(t)), build.sentence.en).toEqual([]);
+      }
+    }
   });
 
   it("a chapter review practises its chapter's words", () => {

@@ -466,7 +466,7 @@ export const EXAMPLES: Record<string, string> = {
   "Fifty is only an approximation; the real number may be higher.": "Năm mươi chỉ là con số ước chừng; con số thật có thể cao hơn.",
   "Words like stuff are too imprecise for a formal report.": "Những từ như \"stuff\" quá mơ hồ đối với một báo cáo trang trọng.",
   "Can you give me a ballpark figure for the cost?": "Anh có thể cho tôi con số ước tính sơ bộ về chi phí không?",
-  "The project will take six months or thereabouts.": "Dự án sẽ mất khoảng sáu tháng hoặc xấp xỉ như vậy.",
+  "The project will take six months or thereabouts.": "Dự án sẽ mất sáu tháng hoặc xấp xỉ như vậy.",
   "Negative inversion adds weight to a formal argument.": "Đảo ngữ phủ định tăng sức nặng cho một lập luận trang trọng.",
   "The speaker placed great emphasis on transparency.": "Diễn giả đặc biệt nhấn mạnh vào tính minh bạch.",
   "Seldom have I met such a dedicated team.": "Hiếm khi tôi gặp được một đội ngũ tận tâm đến vậy.",

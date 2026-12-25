@@ -43,6 +43,8 @@ export interface PackTip {
 export interface PackSentence {
   en: string;
   vi: string;
+  /** where it is built from tiles: other right orders of its words, beyond those a rule finds */
+  also?: string[];
 }
 /** What one lesson gives to its sessions, built at build time from the lesson (see practice-pack.ts). */
 export interface PracticePack {
@@ -380,7 +382,7 @@ export function grade(item: Item, a: Answer): Graded {
       return { ok, answer: item.word.w, meaning: item.word.vi, say: item.word.w };
     }
     case "build": {
-      const ok = a.kind === "tiles" && checkCorrection(waysToSay(item.sentence.en), a.words.join(" "));
+      const ok = a.kind === "tiles" && checkCorrection([...waysToSay(item.sentence.en), ...(item.sentence.also ?? [])], a.words.join(" "));
       return { ok, answer: item.sentence.en, meaning: item.sentence.vi, say: item.sentence.en };
     }
     case "speak": {
