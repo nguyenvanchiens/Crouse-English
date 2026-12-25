@@ -1,3 +1,5 @@
+import { IN_TEXT_B1 } from "./in-text/b1";
+
 /**
  * Words of the A1 reading texts that mean something of their own together, and those the course does not teach: a
  * learner who taps one is told what all of them say (lib/gloss). A text's own glossary comes before these, and these
@@ -358,4 +360,5 @@ export const IN_TEXT: Record<string, Record<string, string>> = {
     "living room": "phòng khách",
     love: "thương yêu (viết cuối thư)",
   },
+  ...IN_TEXT_B1,
 };

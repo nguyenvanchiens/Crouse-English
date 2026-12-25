@@ -82,7 +82,7 @@ export default parts({
       prompt: "Lâu rồi bạn chưa nói chuyện với Oliver, anh hàng xóm người nước ngoài. Viết cho Oliver một tin nhắn để bắt chuyện: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Thời tiết mấy hôm nay thế nào, bạn thấy ra sao", "Một điều bạn nhớ về Oliver, hỏi lại cho chắc (thích ăn gì, hay chơi môn gì…)", "Rủ Oliver cuối tuần này cùng làm gì đó, vì sao"],
       model: "Hi Oliver!\nIt's really hot this week, isn't it? I can't sleep because my room is like an oven. You like iced coffee, don't you? There's a new café near our building, and my friends say it's lovely and cool inside. Let's go there on Sunday, shall we?\nSee you!\nSon",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["It's really hot this week, isn't it?", "Tuần này nóng thật, nhỉ?"],
         ["It rained all day yesterday, didn't it?", "Hôm qua mưa cả ngày, nhỉ?"],

@@ -111,14 +111,13 @@ export default lesson({
     title: "City centre or suburbs? Two families, two choices",
     text: `Every year, thousands of young families in Hanoi face the same question: should we stay in the city centre or move out to the suburbs? We talked to two families who made very different choices.
 
-Minh and Lan rent a small flat in Hoan Kiem, the oldest district in the city. The flat is only forty square metres, but it is a lot more convenient than their old one. Minh can walk to work in ten minutes, and their daughter's school is just around the corner. "The rent is far higher than in the suburbs," says Lan, "but we save so much time that it's worth it. I'd rather pay more and have dinner with my family every evening." The only real problem is the noise. The street below their window is busy until midnight, and their daughter often falls asleep with headphones on.
+Minh and Lan rent a small flat in Hoan Kiem, the oldest part of the city. The flat is only forty square metres, but it is a lot more convenient than their old one. Minh can walk to work in ten minutes, and their daughter's school is just around the corner. "The rent is far higher than in the suburbs," says Lan, "but we save so much time that it's worth it. I'd rather pay more and have dinner with my family every evening." The only real problem is the noise. The street below their window is busy until midnight, and their daughter often falls asleep with headphones on.
 
 Hung and Mai moved to a new housing area on the edge of the city last year. Their house is twice as big as their old flat, and it has a small garden where their two sons play football after school. The rent is slightly lower, too. However, Hung now spends almost an hour driving to work every morning. "The further you live from the centre, the more time you spend in traffic," he laughs. Mai works from home three days a week, so the journey is less of a problem for her. At the weekend, the whole family enjoys the quiet streets and the fresh air.
 
 So which choice is better? Experts say there is no single answer. It depends on what matters most to you: time, space or money. For families who hate long journeys, the centre is the obvious choice. For those who need more room, the suburbs are hard to beat.`,
     glossary: [
       ["face", "đối mặt với"],
-      ["district", "quận"],
       ["square metre", "mét vuông"],
       ["worth it", "đáng (công, tiền)"],
       ["matter", "quan trọng, có ý nghĩa"],

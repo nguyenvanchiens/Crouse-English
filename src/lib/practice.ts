@@ -1,5 +1,6 @@
 import type { AskCard, Exercise, Frame, HelpWord, Lesson, Level, ListenChooseExercise } from "@/content/types";
 import type { Sprite } from "@/content/pictures";
+import type { Pace } from "./practice-time";
 import type { Asked } from "./progress-core";
 import type { Stretch } from "./scene";
 import { checkChoice, checkCorrection, checkFillBlank, chipText, correctAnswerText, matchSpeech, normalize } from "./scoring";
@@ -127,6 +128,8 @@ export interface PackText {
   paragraphs: string[];
   /** each paragraph again, in pieces: those with a meaning can be tapped */
   glossed: GlossPiece[][];
+  /** how fast it is read, when that is not a beginner's pace */
+  pace?: Pace;
 }
 /** A piece of a text; `vi`: what it means, `w`: the word it is a form of, when it is written otherwise; `hard`: from the text's own glossary. */
 export interface GlossPiece {
@@ -148,6 +151,8 @@ export interface PackOwn {
   first?: number[];
   write: { frames: Frame[] } | { prompt: string; points: string[]; model: string; minWords: number; help: HelpWord[] };
   check: [string, string];
+  /** how fast it is written, when that is not a beginner's pace */
+  pace?: Pace;
 }
 export interface PackParts {
   names: NonNullable<Lesson["parts"]>;

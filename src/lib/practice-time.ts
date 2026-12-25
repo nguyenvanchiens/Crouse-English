@@ -4,7 +4,7 @@ import type { Cut, Item, Scene } from "./practice";
 /*
  * How long the screens of a session take, in seconds: the one table for what fits in a session, for the minutes the
  * site names, and for the made-up learners of tools/learner-sim. Measured on the site's own screens and recordings;
- * for reading and writing, the pace of a beginner.
+ * for reading and writing, the pace of the level.
  */
 
 /** A session is about five minutes long, its end screens with it. */
@@ -12,9 +12,21 @@ export const SESSION_SECONDS = 300;
 export const END_SECONDS = 16;
 
 const count = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
-/** A beginner reads a hundred words in 66 seconds, and writes ten in a minute. */
-const reading = (text: string) => count(text) * 0.66;
-const WRITTEN = 6;
+/** Seconds a word. A beginner reads a hundred words in 66 seconds, and writes ten in a minute. */
+export interface Pace {
+  read: number;
+  write: number;
+}
+const BEGINNER: Pace = { read: 0.66, write: 6 };
+/**
+ * From B1 on, by level: 109, 125 and 143 words read in a minute. No study found gives it by level; adults who learn
+ * English read about 95 and native speakers 238 (Brysbaert 2019), so these are careful guesses between the two.
+ */
+export const PACES: Partial<Record<string, Pace>> = {
+  B1: { read: 0.55, write: 5.5 },
+  B2: { read: 0.48, write: 5 },
+  C1: { read: 0.42, write: 4.7 },
+};
 /** The device's voice: a pause, then about two words a second. */
 const spoken = (text: string) => 0.7 + count(text) * 0.45;
 /** To press the button, and what follows the last word. */
@@ -66,17 +78,17 @@ export function secondsOf(item: Item): number {
     case "lines":
       return PRESS + heardFor(item.scene);
     case "text":
-      return reading(item.text.paragraphs.join(" "));
+      return count(item.text.paragraphs.join(" ")) * (item.text.pace ?? BEGINNER).read;
     case "reading":
       return 14;
     case "ask":
       return 20;
     case "frame":
-      return 10 + count(item.frame.sample) * WRITTEN;
+      return 10 + count(item.frame.sample) * BEGINNER.write;
     case "compose": {
       // most write more than they must, and less than the message shown afterwards
-      const { write } = item.own;
-      return "model" in write ? 10 + ((write.minWords + count(write.model)) / 2) * WRITTEN : 0;
+      const { write, pace = BEGINNER } = item.own;
+      return "model" in write ? 10 + ((write.minWords + count(write.model)) / 2) * pace.write : 0;
     }
     case "compare":
       return 20;

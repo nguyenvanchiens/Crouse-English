@@ -83,7 +83,7 @@ export default parts({
       prompt: "Julia, một người bạn nước ngoài, nhắn cho bạn: “I think we all spend too much time on our phones. What do you think?” Viết tin nhắn trả lời Julia: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Bạn có đồng ý với Julia không", "Vì sao bạn nghĩ vậy (kể chuyện của chính bạn)", "Một điểm bạn thấy đúng ở ý kiến ngược lại"],
       model: "Hi Julia!\nI agree with you. I often look at my phone in bed, so I'm always tired in the morning. However, I don't think phones are all bad. Although I use mine too much, it helps me to learn English and talk to my parents. What about your friends?\nTake care!\nOanh",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["I agree with you", "Tôi đồng ý với bạn"],
         ["I'm not so sure.", "Tôi không chắc lắm."],

@@ -108,7 +108,7 @@ The builder, Mr Le Van Toan, had seen the address on the student card, but the c
 
 Nobody knows exactly how the wallet got under the floor. Mr Le believes it fell through a gap between two boards. Mr Pham has another idea. "That evening the cinema was full, and I couldn't find a seat downstairs, so a friend who worked there let us watch from the projection room," he said. "I'd completely forgotten that until last week."
 
-The wallet also held two old notes worth fifty thousand dong. At the time, that was enough for two cinema tickets and dinner.
+The wallet also held three old notes, fifty thousand dong in all. At the time, that was enough for two cinema tickets and dinner.
 
 And the woman in the photo? "She's in the kitchen," Mr Pham laughed. "We got married two years after that evening. She still says that I owe her dinner."`,
     glossary: [

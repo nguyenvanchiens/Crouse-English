@@ -84,7 +84,7 @@ export default parts({
       prompt: "Thứ Hai tới, Rosie, một người bạn nước ngoài, bắt đầu công việc mới và đang rất lo. Cô ấy hỏi bạn: “What's the best advice anyone has ever given you?” Viết tin nhắn trả lời Rosie: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Ai đã khuyên bạn, vào lúc nào", "Người ấy nói gì, bảo bạn làm gì hoặc đừng làm gì", "Bạn có nghe theo không, vì sao"],
       model: "Hi Rosie,\nMy aunt gave me some good advice when I started my first job. She told me not to be afraid of mistakes. She said that everybody made them and that I would learn from them. I was still nervous, but I listened to her because she was always right.\nGood luck on Monday!\nTam",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["When I was at school,", "Hồi tôi còn đi học,"],
         ["When I started my first job,", "Khi tôi bắt đầu đi làm,"],

@@ -15,7 +15,7 @@ import { normalize } from "./scoring";
 /** `must`: the words a learner has to write, from and to; `model`: those of the message shown afterwards. */
 const LEVELS = [
   { slug: "tieng-anh-a2", all: PARTS_A2, must: [20, 30], model: [30, 50] },
-  { slug: "tieng-anh-b1", all: PARTS_B1, must: [30, 35], model: [45, 60] },
+  { slug: "tieng-anh-b1", all: PARTS_B1, must: [30, 30], model: [45, 60] },
 ] as const;
 
 const count = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;

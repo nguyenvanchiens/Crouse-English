@@ -84,7 +84,7 @@ export default parts({
       prompt: "Mrs Turner, cô giáo tiếng Anh của bạn, muốn làm một cuốn sách nhỏ về món ăn mà các học viên yêu thích. Viết cho cô một email ngắn về một món: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Đó là món gì, được làm từ những gì", "Món đó thường được ăn khi nào, ăn kèm với gì", "Vì sao bạn thích món đó"],
       model: "Dear Mrs Turner,\nMy favourite food is my mother's fish soup. It is made with tomatoes and fresh vegetables, and it is served with rice or noodles. It is often eaten in summer because it's light. I love it because it makes me think of home. I was taught to cook it when I was only ten.\nBest wishes,\nThuy",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["My favourite food is", "Món tôi thích nhất là…"],
         ["It is made with", "Món này được nấu với…"],

@@ -3,7 +3,7 @@ import type { LessonPart } from "@/content/types";
 import { freshWords } from "./new-words";
 import { clipsIn, drawingsIn, grade, heardWhole, isScored, itemWords, readsInstead, retriesOf, returnsAtOnce, seeded, silent, summarize, withAgain, type Item, type PackWord, type PracticePack, type Scene } from "./practice";
 import { buildPart } from "./practice-parts";
-import { END_SECONDS, secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
+import { END_SECONDS, PACES, secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import type { SessionContext } from "./practice-build";
 import { vocabKey, type SrsCard } from "./progress-core";
 import { wordBook, type KeyedWord } from "./word-book";
@@ -171,6 +171,43 @@ describe("the learner's own words", () => {
       const items = buildPart({ ...pack, parts: { ...pack.parts!, own: { ...pack.parts!.own, write } } }, "own", ctx(cards(due, OWN)));
       expect(sessionSeconds(items), String(due)).toBeLessThanOrEqual(SESSION_SECONDS * 1.2);
       expect(kinds(items).filter((k) => ["ask", "compose", "compare", "tell"].includes(k)), String(due)).toEqual(["ask", "ask", "compose", "compare", "tell"]);
+    }
+  });
+});
+
+describe("a level above the first two", () => {
+  const LONG = [Array.from({ length: 340 }, (_, i) => `w${i}`).join(" ")];
+  const read = { ...pack.parts!.read, paragraphs: LONG };
+  const at = (level?: string) => (level ? { pace: PACES[level] } : {});
+
+  it("reads and writes faster than a beginner, and slower than the next", () => {
+    const text = (level?: string) => secondsOf({ id: "t", kind: "text", text: { ...read, ...at(level) } });
+    const own = { ...pack.parts!.own, write: { prompt: "", points: [], model: LONG[0], minWords: 40, help: [] } };
+    const compose = (level?: string) => secondsOf({ id: "c", kind: "compose", own: { ...own, ...at(level) } });
+    for (const f of [text, compose]) {
+      const [beginner, b1, b2, c1] = [f(), f("B1"), f("B2"), f("C1")];
+      expect(beginner).toBeGreaterThan(b1);
+      expect(b1).toBeGreaterThan(b2);
+      expect(b2).toBeGreaterThan(c1);
+    }
+    // nobody is taken to read as fast as a native speaker does, 238 words a minute
+    expect((60 * 340) / text("C1")).toBeLessThan(160);
+  });
+  it("asks the four words that waited longest in a full session too, also two that cannot stand on one board", () => {
+    const alike = { ...pack, parts: { ...pack.parts!, read: { ...read, paragraphs: [`${LONG[0]} ${LONG[0]}`], ...at("B1") } } };
+    const same = [word("lately", "dạo này, gần đây"), word("recently", "gần đây, mới đây"), word("before", "trước đây"), word("yet", "chưa")];
+    const book = wordBook([{ course: "c", lists: [pack.words, pack.parts!.extra.read] }, { course: "d", lists: [same] }]);
+    for (let seed = 0; seed < 12; seed++) {
+      const srs = { ...cards(0, OWN), ...Object.fromEntries(same.map((w) => [vocabKey("d", w.w), card(2, "2026-12-20")])) };
+      const items = buildPart(alike, "read", ctx(srs, { rng: seeded(seed), book }));
+      expect(askedWords(items).filter((k) => k.startsWith("d/")).sort(), String(seed)).toEqual(same.map((w) => vocabKey("d", w.w)).sort());
+    }
+  });
+  it("reads a long text in the time of a session: the exercises after it give way", () => {
+    for (const due of [0, 3, 8, 20]) {
+      const items = buildPart({ ...pack, parts: { ...pack.parts!, read: { ...read, ...at("B1") } } }, "read", ctx(cards(due, OWN)));
+      expect(sessionSeconds(items), String(due)).toBeLessThanOrEqual(SESSION_SECONDS * 1.25);
+      expect(kinds(items).filter((k) => k === "text" || k === "reading"), String(due)).toEqual(["text", "reading", "reading", "reading"]);
     }
   });
 });

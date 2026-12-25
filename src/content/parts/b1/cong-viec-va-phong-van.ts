@@ -83,7 +83,7 @@ export default parts({
       prompt: "Bạn vừa vào một câu lạc bộ tiếng Anh. Mr Scott, thầy phụ trách, muốn biết đôi điều về những người thân thiết với mỗi thành viên. Viết cho thầy một email ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Bạn kể về nhóm nào (gia đình, bạn thân, lớp học, đồng nghiệp…), có mấy người", "Họ giống và khác nhau ở điểm nào", "Vì sao bạn quý họ"],
       model: "Dear Mr Scott,\nI'd like to tell you about my two best friends, Hai and Thao. Both of them love music, but neither of them can sing. Each of us has a different job, so we only meet on Sundays. I love them because they always listen to me.\nBest wishes,\nQuan",
-      minWords: 35,
+      minWords: 30,
       help: [
         ["I'd like to tell you about", "Tôi muốn kể với thầy về…"],
         ["my two best friends.", "hai người bạn thân nhất của tôi."],
