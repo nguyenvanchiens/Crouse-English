@@ -12,9 +12,6 @@
 /nhac-hoc/*
   Content-Type: text/calendar; charset=utf-8
 
-# these have their content's hash in their name: a new version is a new file, so a browser never has to ask again
-/_next/static/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/du-lieu/*
-  Cache-Control: public, max-age=31536000, immutable
+# No long Cache-Control for the files named by their content (/_next/static/*, /du-lieu/*): a rule here also covers the
+# 404 of a file that is not there yet while a new version is going out, and a browser would then keep that for as long.
+# The service worker keeps those files; without it a browser asks whether they changed, which is cheap.
