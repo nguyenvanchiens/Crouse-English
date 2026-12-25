@@ -156,7 +156,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
   const rng = seeded(seed);
   const mind = mindOf(learner, rng);
   let state = start(summaries);
-  mind.knew(Object.keys(state.srs), since);
+  mind.knew(state.srs, since);
 
   let day = 0;
   let now = new Date(0);

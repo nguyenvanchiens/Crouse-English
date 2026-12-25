@@ -81,7 +81,7 @@ export default parts({
     write: {
       prompt: "Daniel, một người bạn nước ngoài, rủ bạn mỗi tuần gặp nhau trên mạng một buổi để cùng luyện nói. Viết cho Daniel một tin nhắn ngắn: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Tuần này bạn có nhiều việc không (việc làm, việc nhà, bài vở…)", "Hôm nào bạn có thời gian, nhiều hay ít", "Hỏi xem Daniel có bao nhiêu thời gian rảnh"],
-      model: "Hi Daniel!\nThat's a great idea! I have a lot of work this week, so I don't have much free time. But I have plenty of time on Sunday morning. How much free time do you have at the weekend?\nTalk to you soon!\nPhuong",
+      model: "Hi Daniel!\nThat's a great idea! I have a lot of work this week, so I don't have much free time. But I have plenty of time on Sunday morning. How much free time do you have?\nTalk to you soon!\nPhuong",
       minWords: 25,
       help: [
         ["That's a great idea!", "Ý hay quá!"],

@@ -75,7 +75,7 @@ export default parts({
     write: {
       prompt: "Mrs Wilson, cô giáo tiếng Anh mới của bạn, muốn biết đôi điều về từng học viên. Viết cho cô một email ngắn kể về cuộc đời bạn: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Bạn sinh ra ở đâu, năm nào", "Một hai việc lớn trong đời bạn (học xong, đi làm, chuyển nhà…)", "Bây giờ bạn sống ở đâu, làm gì"],
-      model: "Dear Mrs Wilson,\nI was born in Vinh in 1992. After I finished school, I worked in a factory. When I was twenty-five, I moved to Hanoi and became a taxi driver. Now I live near West Lake, and I still love my job.\nBest wishes,\nPhong",
+      model: "Dear Mrs Wilson,\nI was born in Vinh in 1992. After I finished school, I worked in a factory. When I was twenty-five, I became a taxi driver. Now I live in Hanoi, and I still love my job.\nBest wishes,\nPhong",
       minWords: 20,
       help: [
         ["I was born in", "Tôi sinh ra ở… (hoặc sinh năm…)"],

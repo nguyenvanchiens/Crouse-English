@@ -78,7 +78,7 @@ export default parts({
     write: {
       prompt: "George, một người bạn nước ngoài, nhắn tin hỏi bạn: “How was your week?” Viết tin nhắn kể cho George nghe về tuần vừa rồi: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Một việc bạn đã phải làm", "Một việc bạn không làm được, vì sao", "Một việc bạn đã làm được"],
-      model: "Hi George!\nIt was a busy week! I had to work late on Tuesday and Thursday. I couldn't see my friends because I was too tired. But I was able to visit my parents on Sunday. What about you?\nHave a good week!\nKien",
+      model: "Hi George!\nIt was a busy week! I had to work late on Tuesday. I couldn't see my friends because I was too tired. But I was able to visit my parents on Sunday. What about you?\nHave a good week!\nKien",
       minWords: 25,
       help: [
         ["It was a busy week!", "Tuần vừa rồi bận lắm!"],

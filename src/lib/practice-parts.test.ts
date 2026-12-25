@@ -163,6 +163,14 @@ describe("the learner's own words", () => {
     const longer = buildPart({ ...pack, parts: { ...pack.parts!, own: { ...pack.parts!.own, write } } }, "own", ctx(cards(5, OWN)));
     expect(kinds(longer).filter((k) => ["frame", "compose", "compare", "tell"].includes(k))).toEqual(["compose", "compare", "tell"]);
   });
+  it("a message of forty words leaves out the exercises and the third board before it runs over five minutes and a bit", () => {
+    const write = { prompt: "Viết tin nhắn.", points: ["một", "hai", "ba"], model: Array.from({ length: 42 }, (_, i) => `w${i}`).join(" "), minWords: 25, help: [] };
+    for (const due of [0, 3, 8, 20, 40]) {
+      const items = buildPart({ ...pack, parts: { ...pack.parts!, own: { ...pack.parts!.own, write } } }, "own", ctx(cards(due, OWN)));
+      expect(sessionSeconds(items), String(due)).toBeLessThanOrEqual(SESSION_SECONDS * 1.2);
+      expect(kinds(items).filter((k) => ["ask", "compose", "compare", "tell"].includes(k)), String(due)).toEqual(["ask", "ask", "compose", "compare", "tell"]);
+    }
+  });
 });
 
 describe("every part", () => {
@@ -297,6 +305,12 @@ describe("the seconds a screen takes", () => {
     const spoken = secondsOf({ ...scene, scene: { ...talk, sound: undefined } });
     expect(spoken).toBeGreaterThan(15);
     expect(spoken).toBeLessThan(60);
+  });
+  it("count a message as half-way between the fewest words asked for and the one shown afterwards", () => {
+    const write = (words: number, minWords: number) => ({ prompt: "", points: [], model: Array.from({ length: words }, () => "word").join(" "), minWords, help: [] });
+    const compose = (words: number, minWords: number) => secondsOf({ id: "c", kind: "compose", own: { ...pack.parts!.own, write: write(words, minWords) } });
+    expect(compose(40, 20)).toBe(compose(30, 30));
+    expect(compose(40, 20)).toBeGreaterThan(150);
   });
 });
 

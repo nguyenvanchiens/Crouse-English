@@ -121,14 +121,16 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
     },
     own: ({ own }) => {
       const typed = draw(pack.exercises.filter((x) => x.kind === "fill-blank" || x.kind === "correct"), 2).map((x) => [exercise(x)]);
+      // a whole message takes most of the five minutes: what else is asked gives way to it
+      const long = !("frames" in own.write);
       const write: Item[] = "frames" in own.write ? own.write.frames.map((frame, n) => ({ id: k.id("frame"), kind: "frame", n, frame, own })) : [{ id: k.id("compose"), kind: "compose", own }];
       return [
         opens,
-        { items: typed[0] ?? [] },
+        { items: typed[0] ?? [], ...(long ? { want: 2 } : {}) },
         { items: typed[1] ?? [], want: 2 },
         mistake,
         { items: own.ask.map((card) => ({ id: k.id("ask"), kind: "ask", card })) },
-        more,
+        long ? { ...more, want: 1 } : more,
         closes,
         { items: [...write, { id: k.id("compare"), kind: "compare", own }, { id: k.id("tell"), kind: "tell", own }] },
       ];

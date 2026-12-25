@@ -329,3 +329,19 @@ MADE = {
         ("yesterday", {"days": "yesterday"}),
     ],
 }
+
+
+def file_of(key: str) -> str:
+    """The name of the file with the picture of <lesson>/<word> alone."""
+    return "made-" + key.replace("/", "--").replace("'", "")
+
+
+def made() -> list:
+    """What made.mjs is to draw: the name of each file, and how."""
+    return [[file_of(f"{lesson}/{word}"), how] for lesson, words in MADE.items() for word, how in words]
+
+
+if __name__ == "__main__":
+    import json
+
+    print(json.dumps(made(), ensure_ascii=False))

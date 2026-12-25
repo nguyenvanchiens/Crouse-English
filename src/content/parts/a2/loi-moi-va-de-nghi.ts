@@ -82,7 +82,7 @@ export default parts({
     write: {
       prompt: "Martin, một đồng nghiệp người nước ngoài, sẽ chuyển nhà vào thứ Bảy này. Viết cho Martin một tin nhắn: có lời chào, lời kết và đủ ba ý dưới đây.",
       points: ["Đề nghị giúp Martin một việc", "Gợi ý gặp nhau lúc mấy giờ, ở đâu", "Rủ Martin cùng làm gì đó khi xong việc"],
-      model: "Hi Martin!\nI'm free on Saturday, so I'll help you carry your boxes. Shall we meet at your flat at nine o'clock? When we finish, why don't we have lunch together? I know a good place near the market.\nSee you on Saturday!\nQuang",
+      model: "Hi Martin!\nI'm free on Saturday, so I'll help you carry your boxes. Shall we meet at your flat at nine o'clock? When we finish, why don't we have lunch together? I know a good place.\nSee you on Saturday!\nQuang",
       minWords: 20,
       help: [
         ["I'm free on Saturday.", "Thứ Bảy mình rảnh."],

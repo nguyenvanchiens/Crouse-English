@@ -45,6 +45,8 @@ export interface Learner {
   /** the progress they come with, and how many days ago they last studied */
   start?: (courses: Course[]) => ProgressState;
   since?: number;
+  /** they know the words they come with as well as their cards say; if not, little better than new ones */
+  firm?: true;
   /** the level they learn, whose test ends their story; A1 if not said */
   level?: Level;
 }
@@ -69,7 +71,7 @@ const SLIP = 0.05;
 /** Of the exercises a learner would get wrong, how many go right once they were shown the answer. */
 const LEARNED = 0.5;
 
-export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false, hears = 1, says = 1, writes = 1 }: Learner, rng: Rng) {
+export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false, hears = 1, says = 1, writes = 1, firm }: Learner, rng: Rng) {
   const memory = new Map<string, { half: number; at: number }>();
   /** what they wrote about themselves, kept on their device */
   const written = new Map<string, OwnText>();
@@ -125,9 +127,9 @@ export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false,
     return { screens, outcomes, marks: [...marks] };
   };
 
-  /** Words they learned before, last asked `since` days ago. */
-  const knew = (keys: readonly string[], since: number) => {
-    for (const k of keys) memory.set(k, { half: half * 2, at: -since });
+  /** Words they learned before, with their cards, last asked `since` days ago. */
+  const knew = (cards: ProgressState["srs"], since: number) => {
+    for (const [k, { box }] of Object.entries(cards)) memory.set(k, { half: firm ? half * gain ** box : half * 2, at: -since });
   };
   /** The words they were taught or asked, however long ago. */
   const met = () => [...memory.keys()];

@@ -1,7 +1,7 @@
 """
 Makes the site's pictures out of what the image generator gave back (prompts.py: what each was asked for, paint.py: how).
 
-    python tools/pictures/cut.py <folder of the raw pictures> scenes mascots icons      what to make, any of them
+    python tools/pictures/cut.py <folder of the raw pictures> scenes mascots icons words      what to make, any of them
     python tools/pictures/cut.py <folder> holes mascot-listen level-b1                  numbers the white closed in by a figure
 
 The raw pictures are big and not kept with the site: they are in raw/ here on the machine they were drawn on, out of git.
@@ -10,6 +10,7 @@ inside a figure is background to be cut away too. Writes:
 
     public/du-lieu/tranh/<lesson>.<hash>.webp    the scene of a lesson's conversation, and src/content/pictures/scenes.json
     public/du-lieu/tranh/icons-<course>.<hash>.webp    the icons of a course's lessons in one picture, and icons.json there
+    public/du-lieu/tranh/tu-<lesson>.<hash>.webp    the pictures of a lesson's new words in one, and words.json there
     src/assets/mascot/<pose>.webp                the calf without its background
 """
 import hashlib, io, json, os, sys
@@ -17,7 +18,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-from prompts import ICONS, LATER, sheets
+from prompts import ICONS, LATER, sheets, word_sheets
+from words import COURSE, MADE, WORDS, file_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -38,6 +40,8 @@ SPECK = 150
 # an icon is a sticker: a square of CELL with MARGIN empty on every side, so that no neighbour shows, and a white edge
 # around the figure, so that it stands out on any colour and the white inside it needs no cutting
 CELL, MARGIN, EDGE = 128, 3, 4
+# that of a word is shown bigger: 96 pixels wide on the card that teaches it, twice as many on a phone's screen
+WORD_CELL = 192
 # parts of one icon are this near to each other on a sheet, at full size; what is smaller than CRUMB is dirt
 NEAR, CRUMB = 14, 40
 # open to the paper through a gap, though its inside is white
@@ -185,21 +189,22 @@ def mended(key, im, figure):
     return im, figure
 
 
-def sticker(im, figure):
+def sticker(im, figure, cell=CELL):
     """One icon with its white edge, in the middle of its square."""
+    margin, thick = round(MARGIN * cell / CELL), round(EDGE * cell / CELL)
     ys, xs = np.where(figure)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    inner = CELL - 2 * (MARGIN + EDGE)
-    edge = EDGE * max(y1 - y0, x1 - x0) / inner
+    inner = cell - 2 * (margin + thick)
+    edge = thick * max(y1 - y0, x1 - x0) / inner
     pad = int(np.ceil(edge)) + 2
     mine = np.pad(figure[y0:y1, x0:x1], pad)
     paint = np.full((*mine.shape, 4), 255, "uint8")
     paint[pad:-pad, pad:-pad, :3] = np.where(figure[y0:y1, x0:x1, None], np.asarray(im)[y0:y1, x0:x1], 255)
     paint[..., 3] = ((edge + 0.5 - ndimage.distance_transform_edt(~mine)).clip(0, 1) * 255).astype("uint8")
-    scale = (CELL - 2 * MARGIN) / (max(y1 - y0, x1 - x0) + 2 * edge)
+    scale = (cell - 2 * margin) / (max(y1 - y0, x1 - x0) + 2 * edge)
     small = shrink(Image.fromarray(paint, "RGBA"), (round(mine.shape[1] * scale), round(mine.shape[0] * scale)))
-    square = Image.new("RGBA", (CELL, CELL))
-    square.paste(small, ((CELL - small.width) // 2, (CELL - small.height) // 2))
+    square = Image.new("RGBA", (cell, cell))
+    square.paste(small, ((cell - small.width) // 2, (cell - small.height) // 2))
     return square
 
 
@@ -222,6 +227,32 @@ def icons(folder):
     table("icons.json", rows)
 
 
+def words(folder):
+    """The pictures of the words of A1, lesson by lesson: those of the sheets kept, and those of made.mjs."""
+    drawn = {}
+    for name, (_, of) in word_sheets().items():
+        if name in KEPT:
+            im = raw(folder, name)
+            drawn |= {key: sticker(im, figure, WORD_CELL) for key, figure in zip(of, nine(im))}
+    for key in [f"{lesson}/{word}" for lesson, all_ in MADE.items() for word, _ in all_]:
+        im = Image.open(os.path.join(folder, f"{file_of(key)}.png")).convert("RGB")
+        parts, border, _ = regions(im)
+        drawn[key] = sticker(im, ~np.isin(parts, list(border)), WORD_CELL)
+    rows = {}
+    for lesson in dict.fromkeys([*WORDS, *MADE]):
+        of = [w for w, _ in WORDS.get(lesson, []) + MADE.get(lesson, []) if f"{lesson}/{w}" in drawn]
+        if not of:
+            continue
+        cols = int(np.ceil(np.sqrt(len(of))))
+        lines = -(-len(of) // cols)
+        sheet = Image.new("RGBA", (cols * WORD_CELL, lines * WORD_CELL))
+        for i, w in enumerate(of):
+            sheet.paste(drawn[f"{lesson}/{w}"], (i % cols * WORD_CELL, i // cols * WORD_CELL))
+        rows[lesson] = {"src": named(f"tu-{lesson}", sheet, quality=82), "cols": cols, "rows": lines, "of": of}
+        print(lesson, len(of), "words,", os.path.getsize(os.path.join(ROOT, "public", rows[lesson]["src"][1:])) // 1024, "KB")
+    table("words.json", {COURSE: rows})
+
+
 def holes(folder, names):
     font = ImageFont.load_default(44)
     for n in names:
@@ -241,4 +272,4 @@ if __name__ == "__main__":
         holes(folder, what[1:])
     else:
         for w in what:
-            {"scenes": scenes, "mascots": mascots, "icons": icons}[w](folder)
+            {"scenes": scenes, "mascots": mascots, "icons": icons, "words": words}[w](folder)
