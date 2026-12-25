@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Be_Vietnam_Pro } from "next/font/google";
+import { KeepSafe } from "@/components/keep-safe";
 import { ServiceWorker } from "@/components/service-worker";
 import { GoalToast } from "@/components/learner/goal-toast";
+import { EARLY_OFFER } from "@/lib/early-offer";
 import { IN_APP_FLAG } from "@/lib/in-app";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -53,14 +55,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="vi"
       data-scroll-behavior="smooth"
       className={`${baloo.variable} ${beVietnam.variable} h-full antialiased`}
-      // the two flags below set data-learner and data-in-app before React reads the page
+      // the flags below set data-learner and data-in-app before React reads the page
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: LEARNER_FLAG }} />
         <script dangerouslySetInnerHTML={{ __html: IN_APP_FLAG }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_OFFER }} />
         {children}
         <GoalToast />
+        <KeepSafe />
         <ServiceWorker />
       </body>
     </html>
