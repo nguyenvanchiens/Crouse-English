@@ -5,7 +5,7 @@ import { courseStanding, isCovered, lessonsOf, levelOpened, studyStep } from "./
 import { applyCompleteLesson, applyFinishSession, applyPlacement, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
 import type { ReviewPlan } from "./due";
 import { MARKS_OF, PARTS } from "./part-marks";
-import { afterTest, certificateLine, lessonProgress, lessonStatus, passLine, practiceLine, reviewText, stepButton, stepLink, stepText, testLine, whereLine, wordCount } from "./step-text";
+import { afterTest, certificateLine, lessonProgress, lessonStatus, passLine, practiceLine, restartText, reviewText, stepButton, stepLink, stepText, testLine, whereLine, wordCount } from "./step-text";
 
 const all = (await getCourses()).filter((c) => c.status === "open").map(summarizeCourse);
 const by = (level: string) => all.find((c) => c.goal === "lo-trinh" && c.level === level)!;
@@ -276,6 +276,14 @@ describe("how a review is called", () => {
     expect(plan({ words: 10, taught: 8 }).title).toBe("Ôn 18 từ đã học");
     expect(plan({ taught: 8 }).title).toBe("Ôn 8 từ đã học");
     expect(plan({ added: 4 }).title).toBe("Học 4 từ mới");
+  });
+
+  it("to who comes back after some days it asks what they still know, and says nothing of what waits", () => {
+    const plan = (p: Partial<ReviewPlan>) => restartText({ words: 0, mistakes: 0, taught: 0, added: 0, left: 0, ...p });
+    const text = plan({ words: 20, taught: 6, mistakes: 3, added: 1, left: 17 });
+    expect(text).toEqual({ kicker: "Khởi động lại", title: "Xem bạn còn nhớ bao nhiêu", note: "26 từ bạn từng học. Từ nào quên, hôm nay học lại từ đó.", action: "Ôn ngay · 5 phút" });
+    // sentences done wrong and new words are nothing to have kept in mind
+    expect(plan({ mistakes: 3, added: 4 })).toBeNull();
   });
 });
 

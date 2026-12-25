@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, Gamepad2, Layers, Star } from "lucide-react";
 import { homePictures } from "@/content/pictures";
 import type { Course } from "@/content/types";
@@ -34,10 +34,40 @@ export const isReturning = (s: ProgressState) =>
   s.placement !== null ||
   s.points.earned > 0;
 
-/** The top of the page in two lines: who it greets, with their points where the site's header has no room for them, and their days in a row. */
+/**
+ * Tells the day's card how much stands between the learner's name and the card (--above): its picture gives way to that,
+ * so that its button stays on the first screen of a phone.
+ */
+function useAbove() {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const page = el?.closest("section");
+    if (!el || !page) return;
+    const watch = new ResizeObserver(() => page.style.setProperty("--above", `${el.offsetHeight}px`));
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  return ref;
+}
+
+/** A line that breaks between its sentences where it takes two. */
+const Sentences = ({ text }: { text: string }) => (
+  <span>
+    {(text.match(/\S[^.!]*[.!]/g) ?? [text]).map((sentence, i) => (
+      <Fragment key={sentence}>
+        {i > 0 && " "}
+        <span className="inline-block">{sentence}</span>
+      </Fragment>
+    ))}
+  </span>
+);
+
+/** The top of the page: who it greets, with their points where the site's header has no room for them, and what their days of study come to. */
 function Greeting({ state, today }: { state: ProgressState; today: string }) {
   const { kept, text } = streakNote(state, today);
   const points = balance(state.points);
+  const above = useAbove();
   return (
     <div>
       <div className="flex min-h-11 items-center justify-between gap-3">
@@ -54,10 +84,12 @@ function Greeting({ state, today }: { state: ProgressState; today: string }) {
           </Link>
         )}
       </div>
-      <p role="status" className="flex items-start gap-1.5 text-balance text-[0.9375rem] font-medium text-ink-soft sm:text-base">
-        {kept && <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden />}
-        {text}
-      </p>
+      <div ref={above}>
+        <p role="status" className="flex items-start gap-1.5 text-[0.9375rem] font-medium text-ink-soft sm:text-base">
+          {kept && <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden />}
+          <Sentences text={text} />
+        </p>
+      </div>
     </div>
   );
 }

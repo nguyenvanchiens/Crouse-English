@@ -5,14 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, RotateCcw, Trophy, Zap } from "lucide-react";
 import { scenePicture } from "@/content/pictures";
 import type { Course, Lesson } from "@/content/types";
-import { keptText, placeOf, resumeText, sessionOf } from "@/lib/home-text";
+import { Mascot } from "@/components/ui/mascot";
+import { keptText, placeOf, resumeText, sessionOf, wasAway } from "@/lib/home-text";
 import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type NextStep, type StudyStep } from "@/lib/learn-path";
 import { draftStep } from "@/lib/lesson-draft";
 import { comingText, partMarks, partName, textOf } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { certificateStatus, todayKey, type ProgressState } from "@/lib/progress-core";
 import { sessionKey } from "@/lib/session-store";
-import { lessonProgress, levelName, REVIEW_ACTION, REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
+import { lessonProgress, levelName, restartText, REVIEW_ACTION, REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
 import { PartStrip } from "./part-strip";
 
 type LessonStep = Extract<StudyStep, { kind: "lesson" }>;
@@ -143,7 +144,8 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
   };
 
   const later = reviewFirst ? null : pastTest(courses, state, study);
-  const text = reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : stepText(study);
+  const restart = reviewFirst && wasAway(state, today) ? restartText(next.review) : null;
+  const text = restart ?? (reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : stepText(study));
   const Icon = reviewFirst || study.kind === "done" ? RotateCcw : study.kind === "test" ? Trophy : Zap;
   const main = (
     <Link href={reviewFirst ? REVIEW_HREF : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
@@ -181,7 +183,7 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
     const picture = scene === lost ? null : scene;
     return (
       <section aria-labelledby="today-title" className="clay overflow-hidden bg-sun">
-        <div className={`grid grid-rows-[minmax(0,1fr)_auto_auto] sm:min-h-0 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-rows-none ${picture ? "min-h-[min(calc(100svh-13rem),29rem)] min-[22rem]:min-h-[min(calc(100svh-11.5rem),29rem)]" : ""}`}>
+        <div className={`grid grid-rows-[minmax(0,1fr)_auto_auto] sm:min-h-0 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-rows-none ${picture ? "min-h-[min(calc(100svh-10rem-var(--above,1.5rem)),29rem)]" : ""}`}>
           {picture && (
             <div className="relative [container-type:size] sm:col-start-2 sm:row-start-1 sm:aspect-video sm:self-start short:hidden">
               <div className="absolute inset-0 overflow-hidden border-b-[2.5px] border-ink bg-sky-deep sm:rounded-bl-clay sm:border-l-[2.5px] [@container(max-height:3.5rem)]:hidden">
@@ -226,9 +228,14 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
       {/* on a phone held sideways the buttons are beside the text: under it they would be off its first screen */}
       <div className="short:sm:grid short:sm:grid-cols-[minmax(0,1fr)_17rem] short:sm:gap-x-6">
         <div>
-          {kicker}
-          {title("text-3xl sm:text-4xl")}
-          {text.note && <p className="relative mt-2 text-pretty font-medium">{text.note}</p>}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              {kicker}
+              {title("text-3xl sm:text-4xl")}
+            </div>
+            {restart && <Mascot pose="wave" className="relative -my-1 ml-2 hidden h-24 self-center min-[22rem]:block sm:row-span-2 short:hidden" />}
+            {text.note && <p className="relative col-span-2 row-start-2 mt-2 text-pretty font-medium sm:col-span-1">{text.note}</p>}
+          </div>
           {!reviewFirst && study.kind === "lesson" && <LessonProgress course={study.course} lesson={study.lesson} state={state} />}
         </div>
         <div className={`relative mt-5 grid content-start gap-3 short:sm:mt-1 short:sm:grid-cols-1 ${reviewFirst ? "" : "sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
