@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "./content";
-import { calledBy, hasPartsNews, headerDays, keptText, numberOf, placeOf, resumeText, sessionOf, streakNote, wasAway } from "./home-text";
+import { calledBy, chainToSave, FREEZE, hasPartsNews, headerDays, keptText, numberOf, placeOf, resumeText, sentencesOf, sessionOf, streakNote, wasAway } from "./home-text";
 import { courseStanding, lessonsOf, studyStep, type StudyStep } from "./learn-path";
 import { MARKS_OF, PARTS } from "./part-marks";
-import { addDays, applyCompleteLesson, applyFarmWelcome, applyFinishSession, applyGameRound, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
+import { addDays, applyBuyReward, applyCompleteLesson, applyFarmWelcome, applyFinishSession, applyGameRound, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
 import type { Item, Outcome } from "./practice";
 import { saveSession, sessionKey, type SessionNow } from "./session-store";
 
@@ -39,6 +39,8 @@ const studied = (s: ProgressState, daysAgo: number, words = 2) =>
 const came = (daysAgo: number[], words = 2) => daysAgo.reduce((s, ago) => studied(s, ago, words), emptyState());
 /** The same with streak freezes in hand. */
 const withCards = (s: ProgressState, freezes: number): ProgressState => ({ ...s, rewards: { ...s.rewards, freezes } });
+/** The same with so many points to spend. */
+const withPoints = (s: ProgressState, points: number): ProgressState => ({ ...s, points: { ...s.points, earned: 1000, spent: 1000 - points } });
 
 describe("where a lesson is", () => {
   it("its level, its chapter, its place among all that is asked of the learner but the test", () => {
@@ -123,6 +125,7 @@ describe("the line about the days of study", () => {
     expect(new Set([...read].map((text) => text.replace(/\d+/g, "n")))).toEqual(
       new Set([
         "Học hôm nay để giữ chuỗi n ngày.",
+        "Hôm qua bạn nghỉ. Chuỗi n ngày vẫn giữ được.",
         "Mừng bạn trở lại! n ngày học và n từ vẫn còn đây.",
         "Mừng bạn trở lại! Hôm qua bạn đã học n từ.",
         "Mừng bạn trở lại! Hôm trước bạn đã học n từ.",
@@ -145,6 +148,46 @@ describe("the line about the days of study", () => {
     expect(read[0]).toBe("Học hôm nay để bắt đầu chuỗi ngày học.");
     expect(read.slice(1).filter((text) => /chuỗi/i.test(text))).toEqual([]);
     expect(read.at(-1)).toBe("Xong ngày học thứ 14. Hẹn gặp lại!");
+  });
+});
+
+describe("a line that breaks between its sentences", () => {
+  it("is cut after a sentence, and not within a number", () => {
+    expect(sentencesOf("Hôm qua bạn nghỉ. Chuỗi 6 ngày vẫn giữ được.")).toEqual(["Hôm qua bạn nghỉ.", "Chuỗi 6 ngày vẫn giữ được."]);
+    expect(sentencesOf("Mừng bạn trở lại! 20 ngày học vẫn còn đây.")).toEqual(["Mừng bạn trở lại!", "20 ngày học vẫn còn đây."]);
+    expect(sentencesOf("Đã đổi thẻ đóng băng. Bạn còn 1.070 điểm.")).toEqual(["Đã đổi thẻ đóng băng.", "Bạn còn 1.070 điểm."]);
+  });
+});
+
+describe("a chain that a streak freeze would still save", () => {
+  /** So many days in a row, the last of them `ago` days ago, and just the price of a freeze. */
+  const chain = (length: number, ago = 2) => withPoints(came(Array.from({ length }, (_, i) => ago + length - 1 - i)), FREEZE.cost);
+  const saves = (s: ProgressState) => chainToSave(s, TODAY);
+
+  it("is one on the day after a single day missed, and on no other", () => {
+    expect([0, 1, 2, 3, 4, 9].map((ago) => saves(chain(6, ago)))).toEqual([null, null, 6, null, null, null]);
+  });
+
+  it("of three days or more, by its own length and not the best one ever", () => {
+    expect([1, 2, 3, 4].map((length) => saves(chain(length)))).toEqual([null, null, 3, 4]);
+    expect(saves({ ...chain(4), bestStreak: 12 })).toBe(4);
+  });
+
+  it("for who can pay the price in the shop and has none in hand", () => {
+    expect(saves(withPoints(chain(6), FREEZE.cost - 1))).toBeNull();
+    expect(saves(withPoints(chain(6), FREEZE.cost + 1))).toBe(6);
+    expect(saves(withCards(chain(6), 1))).toBeNull();
+  });
+
+  it("the greeting says so, and that today keeps it once the freeze is bought", () => {
+    const missed = chain(6);
+    expect(streakNote(missed, TODAY)).toEqual({ kept: false, text: "Hôm qua bạn nghỉ. Chuỗi 6 ngày vẫn giữ được." });
+    const bought = applyBuyReward(missed, FREEZE, now);
+    expect(saves(bought)).toBeNull();
+    expect(streakNote(bought, TODAY)).toEqual({ kept: false, text: "Học hôm nay để giữ chuỗi 6 ngày." });
+    expect(streakNote(studied(bought, 0), TODAY).text).toBe("Đã giữ chuỗi 7 ngày. Mai học tiếp nhé!");
+    // who cannot buy it is not told of it
+    expect(streakNote(withPoints(missed, FREEZE.cost - 1), TODAY).text).toBe("7 ngày qua bạn đã học 5 ngày. Thêm hôm nay nhé!");
   });
 });
 

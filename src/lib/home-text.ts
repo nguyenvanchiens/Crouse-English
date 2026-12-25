@@ -1,8 +1,10 @@
+import { rewardById } from "@/content/rewards";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { askedLessons } from "./course-utils";
 import { lessonsOf, type StudyStep } from "./learn-path";
 import { PART_NAMES } from "./part-text";
 import { partToOpen } from "./parts";
+import { canBuy } from "./points";
 import { dayNumber, daysStudied, displayStreak, lastDays, studyDays, type ProgressState } from "./progress-core";
 import { loadSession, sessionKey } from "./session-store";
 import { chapterNumber, levelName } from "./step-text";
@@ -36,6 +38,24 @@ export function studiedOf(state: ProgressState, days: string[]): string[] {
 
 const chainOf = (state: ProgressState, today: string): number => displayStreak(state.streak, today, state.rewards.freezes);
 
+/** The sentences of a line, to break it between them where it takes two. */
+export const sentencesOf = (text: string): string[] => text.match(/\S.*?[.!](?=\s|$)/g) ?? [text];
+
+/** What keeps a chain over one missed day, as the rewards shop sells it. */
+export const FREEZE = rewardById("freeze")!;
+/** The shortest chain worth its price. */
+const WORTH_SAVING = 3;
+
+/**
+ * The chain that a freeze bought today would still save: on the day after a single day missed, for who has none in hand
+ * and the points for one. Null on every other day: a freeze would change nothing then.
+ */
+export function chainToSave(state: ProgressState, today: string): number | null {
+  const { points, rewards, streak } = state;
+  const affordable = rewards.freezes === 0 && canBuy(points, rewards, FREEZE) === "ok";
+  return affordable && streak.current >= WORTH_SAVING && daysSince(state, today) === 2 ? streak.current : null;
+}
+
 /** What the learner's days of study come to, `kept` once today is one of them: what they have, never what they lost. */
 export function streakNote(state: ProgressState, today: string): { kept: boolean; text: string } {
   if (state.streak.lastDay !== today) return { kept: false, text: beforeStudy(state, today) };
@@ -48,6 +68,8 @@ function beforeStudy(state: ProgressState, today: string): string {
   const [chain, days] = [chainOf(state, today), daysStudied(state)];
   if (chain > 1) return `Học hôm nay để giữ chuỗi ${chain} ngày.`;
   if (days === 0) return "Học hôm nay để bắt đầu chuỗi ngày học.";
+  const stopped = chainToSave(state, today);
+  if (stopped !== null) return `Hôm qua bạn nghỉ. Chuỗi ${stopped} ngày vẫn giữ được.`;
   const words = Object.keys(state.srs).length;
   const week = studiedOf(state, lastDays(today, 7)).length;
   // none in the week though not away: the phone's clock was ahead that day

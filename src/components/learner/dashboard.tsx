@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, Gamepad2, Layers, Star } from "lucide-react";
 import { homePictures } from "@/content/pictures";
 import type { Course } from "@/content/types";
@@ -22,7 +22,9 @@ import { addSeen, getSeen } from "@/lib/seen";
 import { reviewText } from "@/lib/step-text";
 import { LearnPathView } from "./learn-path-view";
 import { LevelStrip } from "./level-strip";
+import { FreezeOffer } from "./offers";
 import { BadgeShelf, DailyGoal, WeekChart } from "./progress-widgets";
+import { Sentences } from "./sentences";
 import { TodayCard } from "./today-card";
 
 /** Whether the learner has done anything yet: a returning learner gets the dashboard instead of the pitch. */
@@ -51,28 +53,17 @@ function useAbove() {
   return ref;
 }
 
-/** A line that breaks between its sentences where it takes two. */
-const Sentences = ({ text }: { text: string }) => (
-  <span>
-    {(text.match(/\S[^.!]*[.!]/g) ?? [text]).map((sentence, i) => (
-      <Fragment key={sentence}>
-        {i > 0 && " "}
-        <span className="inline-block">{sentence}</span>
-      </Fragment>
-    ))}
-  </span>
-);
-
-/** The top of the page: who it greets, with their points where the site's header has no room for them, and what their days of study come to. */
+/** The top of the page: who it greets, with their points where the site's header has no room for them, what their days of study come to, and what still saves the chain. */
 function Greeting({ state, today }: { state: ProgressState; today: string }) {
   const { kept, text } = streakNote(state, today);
   const points = balance(state.points);
+  const title = useRef<HTMLHeadingElement>(null);
   const above = useAbove();
   return (
-    <div>
+    <div className="short:sm:grid short:sm:grid-cols-[minmax(0,1fr)_auto] short:sm:gap-x-6">
       <div className="flex min-h-11 items-center justify-between gap-3">
         {/* the hand waves where there is room for it: it wraps out of sight of the one line */}
-        <h1 id="dash-title" className="flex h-[1.5em] min-w-0 flex-wrap items-center gap-x-2 overflow-hidden font-display text-[1.375rem] font-extrabold leading-[1.5] min-[22rem]:text-2xl sm:text-4xl short:text-2xl">
+        <h1 id="dash-title" ref={title} tabIndex={-1} className="focus-quiet flex h-[1.5em] min-w-0 flex-wrap items-center gap-x-2 overflow-hidden font-display text-[1.375rem] font-extrabold leading-[1.5] min-[22rem]:text-2xl sm:text-4xl short:text-2xl">
           <span className="max-w-full truncate">Chào {calledBy(state.learnerName)}!</span>
           <span aria-hidden>👋</span>
         </h1>
@@ -84,11 +75,13 @@ function Greeting({ state, today }: { state: ProgressState; today: string }) {
           </Link>
         )}
       </div>
-      <div ref={above}>
-        <p role="status" className="flex items-start gap-1.5 text-[0.9375rem] font-medium text-ink-soft sm:text-base">
+      <div ref={above} className="short:sm:contents">
+        <p role="status" className="flex items-start gap-1.5 text-[0.9375rem] font-medium text-ink-soft sm:text-base short:sm:col-start-1">
           {kept && <Check className="mt-1 size-4 shrink-0 text-leaf" strokeWidth={3.5} aria-hidden />}
           <Sentences text={text} />
         </p>
+        {/* beside the greeting on a phone held sideways, where a line more would push the day's button off the screen */}
+        <FreezeOffer state={state} today={today} onBought={() => title.current?.focus({ preventScroll: true })} className="short:sm:col-start-2 short:sm:row-span-2 short:sm:row-start-1 short:sm:max-w-96 short:sm:self-center" />
       </div>
     </div>
   );
