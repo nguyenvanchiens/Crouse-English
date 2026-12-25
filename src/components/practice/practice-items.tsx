@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Lightbulb, Volume2, X } from "lucide-react";
 import type { Exercise } from "@/content/types";
 import { play } from "@/lib/farm-sfx";
@@ -12,7 +12,7 @@ import { Rich } from "@/components/ui/rich";
 import { SoundsWhole } from "@/components/ui/sounds-whole";
 import { SpriteView } from "@/components/ui/sprite";
 import { ExerciseTitle } from "./exercise-title";
-import { boxTone, Bubble, ItemTitle, Options, OPTION_TONE, Speaker, TextBox, typing, type ItemViewProps, type ViewOf } from "./item-ui";
+import { boxTone, Bubble, fitting, ItemTitle, Options, OPTION_TONE, Speaker, TextBox, typing, type ItemViewProps, type ViewOf } from "./item-ui";
 import { sayItem } from "./item-sound";
 import { AskView, CompareView, ComposeView, FrameView, LinesView, MicButton, ReadingView, SaidView, SceneView, TellView, TextView } from "./part-items";
 import { useMic } from "./use-mic";
@@ -42,15 +42,10 @@ function Syllables({ word }: { word: PackWord }) {
 const TIP_LETTERS = 60;
 
 /** A new word: heard, seen with its stress and meaning, and its example, before it is asked. */
-/** How wide a letter of the site's font for headings is, against its height; "businesswoman" has wide ones. */
-const LETTER = 0.58;
-
 export function TeachView({ word }: { word: PackWord }) {
   const tip = word.tip && word.tip.length <= TIP_LETTERS ? word.tip : null;
-  // one long word takes the width of the card, at most
-  const longest = Math.max(...word.w.split(/[\s-]/).map((x) => x.length));
   return (
-    <div className="mx-auto w-full max-w-md @container" style={{ "--fit": `calc((100cqw - 3rem) / ${(LETTER * longest).toFixed(2)})` } as CSSProperties}>
+    <div className="mx-auto w-full max-w-md @container" style={fitting(word.w, 3)}>
       <p className="inline-flex items-center rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-extrabold uppercase tracking-wide">Từ mới</p>
       <div className="clay mt-3 flex flex-col items-center p-6 text-center sm:p-8 short:flex-row short:gap-5 short:p-4 short:text-left">
         <div className="flex items-center gap-5 short:gap-3">
@@ -158,10 +153,10 @@ export function WordChoiceView({ item, answer, graded, onAnswer, tts }: ItemView
       {item.kind === "meaning" && (
         <>
           <ItemTitle>Chọn nghĩa đúng</ItemTitle>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 @container" style={fitting(w.w, 4.5)}>
             {tts && <Speaker text={w.w} label={`Nghe từ ${w.w}`} />}
             <div>
-              <p lang="en" className="font-display text-4xl font-extrabold leading-none short:text-3xl">{w.w}</p>
+              <p lang="en" className="font-display text-[length:min(2.25rem,var(--fit))] font-extrabold leading-none short:text-[length:min(1.875rem,var(--fit))]">{w.w}</p>
               <p className="mt-1 text-ink-soft">{w.ipa}</p>
             </div>
           </div>
@@ -271,10 +266,10 @@ export function PairsView({ item, graded, onAnswer }: ItemViewProps) {
       <div className="grid grid-cols-2 gap-x-3 gap-y-3 short:gap-y-2" style={{ gridTemplateRows: `repeat(${pairs.length}, auto)` }}>
         <ul className="row-span-full grid grid-rows-subgrid" aria-label="Từ tiếng Anh">
           {left.map((i, k) => (
-            <li key={i}>
+            <li key={i} className="@container" style={fitting(pairs[i].word.w, 1.85)}>
               <button type="button" lang="en" disabled={matched.includes(i) || graded !== null} aria-pressed={pickL === i} onClick={() => tapL(i)} className={`${cell} ${tone("l", i)}`}>
                 <kbd aria-hidden className="hidden size-6 shrink-0 place-items-center rounded-md border-2 border-current font-sans text-xs opacity-50 sm:grid">{k + 1}</kbd>
-                {pairs[i].word.w}
+                <span className="text-[length:min(1.125rem,var(--fit))] short:text-[length:min(1rem,var(--fit))]">{pairs[i].word.w}</span>
               </button>
             </li>
           ))}
