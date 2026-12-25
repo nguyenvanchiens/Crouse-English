@@ -13,7 +13,7 @@ describe("the menu", () => {
   it("has a way to the tests, on a wide screen as well, marked on each page of theirs", () => {
     expect(NAV.find((n) => n.href === "/thi")?.label).toBe("Thi và kiểm tra");
     expect(NAV_INLINE.map((n) => n.href)).toContain("/thi");
-    for (const p of ["/thi", "/kiem-tra-trinh-do", "/thi-thu-a1"]) expect(on(p), p).toEqual(["/thi"]);
+    for (const p of ["/thi", "/kiem-tra-trinh-do", "/thi-thu-a1", "/thi-thu-c1"]) expect(on(p), p).toEqual(["/thi"]);
   });
 
   it("marks one entry on a page, on the pages under it too, and none on another", () => {
