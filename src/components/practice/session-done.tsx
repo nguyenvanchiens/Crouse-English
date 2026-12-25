@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock, Flame, Headphones, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import { Check, Clock, Flame, Headphones, RotateCcw, Snowflake, Star, Target, Trophy } from "lucide-react";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
+import { chainText, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
-import { PART_POSE, resultPose } from "@/lib/mascot";
+import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
 import { comingText, grewLine, onlyRead, partEnd, partMarks } from "@/lib/part-text";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
-import { cardOf, displayStreak, lastDays, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
+import { cardOf, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { tomorrowOf } from "@/lib/tomorrow";
@@ -67,9 +68,22 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 /** What a screen says first: in one line on the narrowest phone too. */
 const HEADLINE = "font-display text-3xl font-extrabold leading-tight min-[360px]:text-4xl short:text-3xl";
+/** The same when it counts words. */
+const COUNTING = "font-display text-[1.75rem] font-extrabold leading-tight min-[360px]:text-3xl min-[400px]:text-4xl short:text-3xl";
 /** The quiet ways on: two of them side by side on the narrowest phone too. */
 const LINK = "min-h-11 py-2.5 text-[0.9375rem] font-semibold underline underline-offset-4 min-[360px]:text-base";
 const MAIN = "btn btn-primary min-h-14 w-full text-lg sm:w-auto sm:min-w-56 short:min-h-12 short:w-auto";
+
+/** The calf before the sun: a height, and the size of the disc. */
+function Calf({ pose, height, sun, children }: { pose: Pose; height: string; sun: string; children?: ReactNode }) {
+  return (
+    <div className="practice-pop relative mx-auto w-fit">
+      <span aria-hidden className={`absolute inset-x-1/2 bottom-0 -translate-x-1/2 rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] ${sun}`} />
+      <Mascot pose={pose} className={`relative ${height}`} />
+      {children}
+    </div>
+  );
+}
 
 /** What was practised, and what it is made of. */
 interface DoneProps {
@@ -132,21 +146,23 @@ function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAga
   // the forgotten ones first
   const words = info.summary.words.map((w) => ({ ...w, word: book.get(w.key)?.w })).sort((a, b) => Number(a.ok) - Number(b.ok));
   const wrong = info.summary.exercises.filter((x) => !x.ok).length;
-  const done = of && part ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect) : { title: perfect ? "Không sai câu nào!" : "Hoàn thành!", under: pack?.title ?? "Ôn bài cũ" };
+  const reviewed = !pack || pack.review;
+  const done =
+    of && part
+      ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect)
+      : { title: reviewTitle(reviewed ? info.summary.words : [], perfect), under: pack?.title ?? "Ôn bài cũ" };
   const pose = resultPose(info.summary);
   return (
     <div className="mx-auto w-full max-w-md text-center">
       <Confetti />
-      <div className="practice-pop relative mx-auto w-fit">
-        <span aria-hidden className="absolute inset-x-1/2 bottom-0 size-32 -translate-x-1/2 rounded-full border-[3px] border-ink bg-sun shadow-[0_6px_0_0_var(--color-ink)] short:size-16" />
-        <Mascot pose={part && pose !== "fist" ? PART_POSE[part] : pose} className="relative h-40 pb-3 short:h-24 short:pb-2" />
+      <Calf pose={part && pose !== "fist" ? PART_POSE[part] : pose} height="h-40 pb-3 short:h-24 short:pb-2" sun="size-32 short:size-16">
         {perfect && (
           <span aria-hidden className="absolute -right-4 bottom-0 grid size-12 place-items-center rounded-full border-[2.5px] border-ink bg-card short:size-9">
             <Trophy className="size-6 fill-sun short:size-5" />
           </span>
         )}
-      </div>
-      <h1 className={`mt-5 short:mt-3 ${HEADLINE}`}>{done.title}</h1>
+      </Calf>
+      <h1 className={`mt-5 short:mt-3 ${reviewed && !perfect ? COUNTING : HEADLINE}`}>{done.title}</h1>
       <p className="mt-1 text-balance text-lg leading-snug text-ink-soft">{done.under}</p>
       {of && part && <PartLines of={of} part={part} info={info} onAgain={onAgain} />}
       {pack && !of?.lesson.parts && <LessonLine pack={pack} info={info} />}
@@ -157,7 +173,7 @@ function ResultStep({ pack, of, part, info, book, onAgain }: DoneProps & { onAga
       </dl>
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
-          <p className="text-sm font-semibold text-ink-soft">{pack ? "Từ vừa luyện" : `Nhớ ${words.filter((w) => w.ok).length}/${words.length} từ`}</p>
+          <p className="text-sm font-semibold text-ink-soft">{!reviewed ? "Từ vừa luyện" : perfect ? `Nhớ ${words.length}/${words.length} từ` : "Từ vừa ôn"}</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-2">
             {words.slice(0, WORDS_SHOWN).map((w) => (
               <li key={w.key} lang="en" className={`flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold ${w.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft"}`}>
@@ -223,35 +239,43 @@ function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) 
   );
 }
 
+/** How each of the last seven days is drawn, and read out. */
+const DAY: Record<DayMark, { look: string; says: string }> = {
+  studied: { look: "border-ink bg-tangerine", says: "đã học" },
+  saved: { look: "border-ink bg-sky-deep", says: "thẻ đóng băng giữ chuỗi" },
+  none: { look: "border-ink/20 bg-card", says: "chưa học" },
+};
+
+/** The days in a row, or, to who does not come every day, how many there have been; and the last seven of them. */
 function StreakStep({ info, children }: { info: DoneInfo; children: ReactNode }) {
   const today = todayKey();
-  const streak = displayStreak(info.after.streak, today, info.after.rewards.freezes);
-  const shown = useCountUp(streak, 700);
-  const days = lastDays(today, 7);
-  const lit = Math.min(streak, 7);
+  const { chain, title, line } = chainText(info.after, today);
+  const shown = useCountUp(chain ?? 0, 700);
   return (
     <div className="mx-auto w-full max-w-md text-center">
-      <div className="flame-rise relative mx-auto size-36 short:size-28 sm:size-44">
-        <Flame className="flame-flicker size-full fill-tangerine text-tangerine-deep drop-shadow-[0_6px_0_var(--color-ink)]" strokeWidth={1.5} aria-hidden />
-        <span className="absolute inset-x-0 bottom-5 font-display text-5xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl sm:bottom-7 sm:text-6xl">{shown}</span>
-      </div>
-      <h1 className={`mt-2 ${HEADLINE}`}>{streak} ngày liên tiếp!</h1>
-      <p className="mt-1.5 text-balance text-lg leading-snug">
-        {streak === 1 ? "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!" : `Giữ vững phong độ! Mai học tiếp để lên ${streak + 1} ngày.`}
-      </p>
+      {chain === null ? (
+        <Calf pose="wave" height="h-36 pb-2.5 short:h-24 short:pb-2 sm:h-44" sun="size-28 short:size-16 sm:size-36" />
+      ) : (
+        <div className="flame-rise relative mx-auto size-36 short:size-28 sm:size-44">
+          <Flame className="flame-flicker size-full fill-tangerine text-tangerine-deep drop-shadow-[0_6px_0_var(--color-ink)]" strokeWidth={1.5} aria-hidden />
+          <span className="absolute inset-x-0 bottom-5 font-display text-5xl font-extrabold text-card [text-shadow:0_3px_0_var(--color-ink)] short:bottom-4 short:text-4xl sm:bottom-7 sm:text-6xl">{shown}</span>
+        </div>
+      )}
+      <h1 className={`${chain === null ? "mt-4" : "mt-2"} ${HEADLINE}`}>{title}</h1>
+      <p className="mt-1.5 text-balance text-lg leading-snug">{line}</p>
       <ol className="mx-auto mt-6 grid max-w-sm grid-cols-7 gap-2 short:mt-4" aria-label="Bảy ngày gần đây">
-        {days.map((d, i) => {
-          const on = i >= 7 - lit;
-          const isToday = d === today;
-          const [y, m, dd] = d.split("-").map(Number);
+        {weekMarks(info.after, today).map(({ day, mark }) => {
+          const [y, m, d] = day.split("-").map(Number);
           return (
-            <li key={d} className="flex flex-col items-center gap-1">
-              <span className="text-xs font-bold text-ink-soft">{WEEKDAY[new Date(y, m - 1, dd).getDay()]}</span>
+            <li key={day} className="flex flex-col items-center gap-1">
+              <span className="text-xs font-bold text-ink-soft">{WEEKDAY[new Date(y, m - 1, d).getDay()]}</span>
               <span
-                className={`grid size-9 place-items-center rounded-full border-2 ${on ? "border-ink bg-tangerine" : "border-ink/20 bg-card"} ${isToday ? "practice-pop [animation-delay:500ms]" : ""}`}
-                aria-label={on ? "đã học" : "chưa học"}
+                role="img"
+                aria-label={DAY[mark].says}
+                className={`grid size-9 place-items-center rounded-full border-2 ${DAY[mark].look} ${day === today ? "practice-pop [animation-delay:500ms]" : ""}`}
               >
-                {on && <Check className="size-5 text-card" strokeWidth={3.5} aria-hidden />}
+                {mark === "studied" && <Check className="size-5 text-card" strokeWidth={3.5} aria-hidden />}
+                {mark === "saved" && <Snowflake className="size-5" aria-hidden />}
               </span>
             </li>
           );

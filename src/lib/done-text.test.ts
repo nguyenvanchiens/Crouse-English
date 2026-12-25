@@ -1,0 +1,115 @@
+import { describe, expect, it } from "vitest";
+import { rewardById } from "@/content/rewards";
+import { chainText, reviewTitle, weekMarks } from "./done-text";
+import { addDays, applyBuyReward, applyFinishSession, daysStudied, emptyState, studyDays, type ProgressState, type SessionInput } from "./progress-core";
+
+const TODAY = "2026-12-24";
+const FREEZE = rewardById("freeze")!;
+const at = (ago: number) => new Date(`${addDays(TODAY, -ago)}T20:00:00`);
+const session: SessionInput = { course: "tieng-anh-a1", lesson: "chao-hoi", accuracy: 80, correct: 8, bestCombo: 3, words: [], xp: 10 };
+
+/** A session on each of these days, by how long ago they are; `card`: one bought on the evening of that day. */
+const studied = (ago: number[], { card, from = emptyState() }: { card?: number; from?: ProgressState } = {}): ProgressState =>
+  [...ago]
+    .sort((a, b) => b - a)
+    .reduce((s, d) => {
+      const next = applyFinishSession(s, session, at(d));
+      return d === card ? applyBuyReward({ ...next, points: { ...next.points, earned: next.points.earned + FREEZE.cost } }, FREEZE, at(d)) : next;
+    }, from);
+const every = (from: number, to: number) => Array.from({ length: from - to + 1 }, (_, i) => from - i);
+
+/** Three days a week for a month, today among them: the fourteenth day of study. */
+const threeAWeek = every(30, 0).filter((ago) => [0, 2, 4].includes(ago % 7));
+const marks = (s: ProgressState) => weekMarks(s, TODAY).map((d) => d.mark);
+
+describe("the seven circles", () => {
+  it("are the last seven days, today the last, lit where there was study", () => {
+    expect(weekMarks(studied([0]), TODAY).map((d) => d.day)).toEqual(every(6, 0).map((ago) => addDays(TODAY, -ago)));
+    expect(marks(studied([0]))).toEqual(["none", "none", "none", "none", "none", "none", "studied"]);
+    expect(marks(studied(threeAWeek))).toEqual(["none", "none", "studied", "none", "studied", "none", "studied"]);
+    // the days before one that was missed stay: they were studied
+    expect(marks(studied([...every(7, 2), 0]))).toEqual(["studied", "studied", "studied", "studied", "studied", "none", "studied"]);
+    expect(marks(studied(every(29, 0)))).toEqual(Array(7).fill("studied"));
+  });
+
+  it("a day saved by a card is neither: it was not studied, and it did not break the chain", () => {
+    const s = studied([...every(7, 2), 0], { card: 2 });
+    expect(s.streak.current).toBe(7);
+    expect(s.rewards.freezes).toBe(0);
+    expect(marks(s)).toEqual(["studied", "studied", "studied", "studied", "studied", "saved", "studied"]);
+    // and it stays one while the chain goes on
+    expect(marks(studied([...every(9, 4), 2, 1, 0], { card: 4 }))).toEqual(["studied", "studied", "studied", "saved", "studied", "studied", "studied"]);
+  });
+
+  it("a day missed before the chain began is only empty, whatever cards were used since", () => {
+    expect(marks(studied([6, 4, 3, 1, 0], { card: 3 }))).toEqual(["studied", "none", "studied", "studied", "saved", "studied", "studied"]);
+  });
+
+  it("show no fewer days than the chain, for progress saved before the days left their keys", () => {
+    const old: ProgressState = { ...emptyState(), streak: { current: 11, lastDay: addDays(TODAY, -1) }, bestStreak: 11 };
+    const s = studied([0], { from: old });
+    expect(studyDays(s)).toHaveLength(1);
+    expect(marks(s)).toEqual(Array(7).fill("studied"));
+    const short = studied([0], { from: { ...old, streak: { current: 3, lastDay: addDays(TODAY, -1) }, bestStreak: 3 } });
+    expect(marks(short)).toEqual(["none", "none", "none", "studied", "studied", "studied", "studied"]);
+  });
+});
+
+describe("what the screen of the days says", () => {
+  const says = (s: ProgressState) => chainText(s, TODAY);
+
+  it("on the very first day, and on the next", () => {
+    expect(says(studied([0]))).toEqual({ chain: 1, title: "1 ngày liên tiếp!", line: "Ngày đầu tiên của chuỗi. Mai quay lại để lên 2 ngày nhé!" });
+    expect(says(studied([1, 0]))).toEqual({ chain: 2, title: "2 ngày liên tiếp!", line: "Giữ vững phong độ! Mai học tiếp để lên 3 ngày." });
+  });
+
+  it("to who does not come every day: the days studied, and how many of the week", () => {
+    const s = studied(threeAWeek);
+    expect(daysStudied(s)).toBe(14);
+    expect(says(s)).toEqual({ chain: null, title: "Ngày học thứ 14!", line: "7 ngày qua bạn đã học 3 ngày." });
+    expect(says(studied([...every(7, 2), 0]))).toEqual({ chain: null, title: "Ngày học thứ 7!", line: "7 ngày qua bạn đã học 6 ngày." });
+  });
+
+  it("to who comes back after four days or more: the longest chain, when it was one", () => {
+    const line = "Chuỗi dài nhất của bạn: 20 ngày. Mai học tiếp để nối chuỗi mới.";
+    expect(says(studied([...every(29, 10), 0]))).toEqual({ chain: null, title: "Ngày học thứ 21!", line });
+    expect(says(studied([...every(23, 4), 0])).line).toBe(line);
+    expect(says(studied([...every(22, 3), 0])).line).toBe("7 ngày qua bạn đã học 5 ngày.");
+    // Saturdays and Sundays: two days are no chain to speak of
+    expect(says(studied([14, 13, 7, 6, 0]))).toEqual({ chain: null, title: "Ngày học thứ 5!", line: "7 ngày qua bạn đã học 2 ngày." });
+    expect(says(studied([10, 0]))).toEqual({ chain: null, title: "Ngày học thứ 2!", line: "Mai quay lại để lên 2 ngày liên tiếp nhé!" });
+  });
+
+  it("to who has a chain from before the days left their keys", () => {
+    const old: ProgressState = { ...emptyState(), streak: { current: 11, lastDay: addDays(TODAY, -9) }, bestStreak: 11 };
+    expect(says(studied([0], { from: old }))).toEqual({ chain: null, title: "Ngày học thứ 11!", line: "Chuỗi dài nhất của bạn: 11 ngày. Mai học tiếp để nối chuỗi mới." });
+  });
+
+  it("nobody who has studied on another day reads that this is the first", () => {
+    for (const days of [threeAWeek, [10, 0], [2, 0], [...every(29, 10), 0], every(29, 0)]) {
+      const { title, line } = says(studied(days));
+      expect(`${title} ${line}`, days.join(" ")).not.toMatch(/đầu tiên|^1 ngày/);
+    }
+  });
+});
+
+describe("the title after a review", () => {
+  const words = (ok: number, missed: number) => Array.from({ length: ok + missed }, (_, i) => ({ ok: i < ok }));
+
+  it("is how many of the words were remembered", () => {
+    expect(reviewTitle(words(23, 3), false)).toBe("Bạn còn nhớ 23/26 từ!");
+    expect(reviewTitle(words(1, 4), false)).toBe("Bạn còn nhớ 1/5 từ!");
+    // every word right, an exercise wrong
+    expect(reviewTitle(words(26, 0), false)).toBe("Bạn còn nhớ 26/26 từ!");
+  });
+
+  it("is that nothing was wrong, when nothing was", () => {
+    expect(reviewTitle(words(26, 0), true)).toBe("Không sai câu nào!");
+    expect(reviewTitle([], true)).toBe("Không sai câu nào!");
+  });
+
+  it("does not count out that no word was remembered, nor words where there were none", () => {
+    expect(reviewTitle(words(0, 5), false)).toBe("Bạn đã ôn lại 5 từ!");
+    expect(reviewTitle([], false)).toBe("Hoàn thành!");
+  });
+});
