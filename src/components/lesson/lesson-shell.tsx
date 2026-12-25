@@ -204,7 +204,11 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
   const standing = courseStanding(course, state);
   const marks = state.parts[lessonKey(course.slug, lesson.slug)] ?? [];
   const wasDone = state.lessons[lessonKey(course.slug, lesson.slug)]?.done === true;
-  const hintOf = (step: Step) => (scenes && step.type === "dialogue" ? TALK_HINT : STEP_HINT[step.type]);
+  const hintOf = (step: Step) => {
+    const hint = scenes && step.type === "dialogue" ? TALK_HINT : STEP_HINT[step.type];
+    // where a step can be left out, the way on is open before it is done
+    return open ? hint.replace("để tiếp tục", "để xong bước này") : hint;
+  };
   const practisedParts = practisedLine(state, course, lesson);
   const picture = scenes?.talk.scene.picture;
   const streak = displayStreak(state.streak, todayKey(), state.rewards.freezes);
