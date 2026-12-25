@@ -62,7 +62,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
         </div>
       </aside>
 
-      <div className="space-y-16">
+      <div className="space-y-16 max-sm:pt-4">
         <section aria-labelledby="outcomes">
           <h2 id="outcomes" className="font-display text-3xl font-extrabold">Học xong bạn làm được</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
