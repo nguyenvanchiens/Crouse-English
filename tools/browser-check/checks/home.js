@@ -10,7 +10,12 @@ export default async function home({ page, learners, as, screen, expect, words, 
       expect(JSON.stringify(shown) === JSON.stringify(card), `${name}: ${JSON.stringify(shown)}, not ${JSON.stringify(card)}`);
       facts[name] = `${shown.title} → ${shown.href}`;
     } else {
-      expect(await page.getByRole("link", { name: /Học thử ngay/ }).first().isVisible(), `${name}: no way to try a lesson`);
+      const ways = await page.locator("main ul").first().getByRole("link").evaluateAll((all) => all.map((a) => ({ to: a.getAttribute("href"), end: a.getBoundingClientRect().bottom })));
+      expect(/^\/luyen\/tieng-anh-a1\/chao-hoi-va-gioi-thieu \/luyen\/tieng-anh-a2\/\S+ \/kiem-tra-trinh-do$/.test(ways.map((w) => w.to).join(" ")), `${name}: the ways in are ${JSON.stringify(ways)}`);
+      // the whole question is on the first screen of a phone, above the bar at the bottom
+      const bar = await page.evaluate(() => Math.min(innerHeight, ...[...document.querySelectorAll("nav")].filter((n) => getComputedStyle(n).position === "fixed" && n.offsetHeight).map((n) => n.getBoundingClientRect().top)));
+      expect(ways.every((w) => w.end <= bar), `${name}: an answer is below the first screen, ${JSON.stringify({ bar, ways })}`);
+      expect(!(await page.locator("header").getByRole("link", { name: /Bắt đầu/ }).count()), `${name}: a second way in in the header`);
       expect(!(await page.locator("#today-title").count()), `${name}: a learning page for who has not begun`);
     }
     // the whole course's path, not only today's chapter

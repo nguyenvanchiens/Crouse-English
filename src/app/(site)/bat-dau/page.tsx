@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { levelStarts, LevelStart } from "@/components/learner/level-start";
+import { answersOf, LevelStart } from "@/components/learner/level-start";
 import { NextStep } from "@/components/next-step";
 import { FaqItem } from "@/components/ui/faq-item";
 import { LessonIcon } from "@/components/ui/lesson-icon";
@@ -175,7 +175,7 @@ export default async function StartHerePage() {
 
       <NextStep courses={courses}>
         <div className="max-w-xl">
-          <LevelStart options={levelStarts(courses)} />
+          <LevelStart answers={answersOf(courses)} />
         </div>
       </NextStep>
 

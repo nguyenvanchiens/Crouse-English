@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Check, Zap } from "lucide-react";
 import { getCourses, summarizeCourse } from "@/lib/content";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { lessonsOf } from "@/lib/learn-path";
@@ -10,11 +9,16 @@ import { SITE_URL, siteLd } from "@/lib/site";
 import { FirstLesson } from "@/components/learner/first-lesson";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
 import { LevelRoad } from "@/components/learner/level-road";
-import { firstPractice, levelStarts, LevelStart } from "@/components/learner/level-start";
+import { answersOf, firstPractice, LevelStart } from "@/components/learner/level-start";
 import { FaqItem } from "@/components/ui/faq-item";
 import { Mascot } from "@/components/ui/mascot";
 
-const PROMISES = ["Không cần tài khoản", "Chấm ngay từng câu", "Nhắc học mỗi ngày"];
+/** What a newcomer has to know of the way, and no more. */
+const AFTER = [
+  `Bạn học một lượt, khoảng ${SHORT}: nghe, chọn nghĩa, ghép câu, đọc to.`,
+  "Lần sau mở trang, bấm nút lớn màu cam. Trang tự chọn bài kế tiếp và nhắc lại từ sắp quên.",
+  "Cứ vậy bạn đi dần từ A1 lên C1, không phải tự xếp lịch.",
+];
 
 /** `hours`: how many hours of lessons a level has, "11,5–13". */
 const FAQS = [
@@ -54,45 +58,29 @@ export default async function Home() {
         {SITE_URL && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd(SITE_URL)).replace(/</g, "\\u003c") }} />}
         {/* Hero: a returning learner sees their dashboard here instead */}
         <HomeGate courses={summaries} files={reviewFiles(courses).index}>
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pb-20 lg:pt-16">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-card px-3.5 py-1 text-[0.9375rem] font-semibold">
-              <span className="size-2.5 rounded-full bg-leaf" aria-hidden />
-              Miễn phí trọn lộ trình A1–C1
-            </p>
-            {/* on a phone the calf waves beside the two short lines of the title; on a computer it stands on the level card */}
-            <div className="relative mt-5">
-              <h1 className="max-w-[19rem] text-balance font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:max-w-none sm:pr-36 sm:text-6xl lg:pr-0 lg:text-[4.25rem]">
-                Mỗi ngày 5&nbsp;phút, tiếng Anh tiến bộ thật.
-              </h1>
-              <Mascot pose="wave" className="absolute bottom-0 right-0 h-[4.75rem] min-[380px]:h-24 sm:h-32 lg:hidden" />
-            </div>
-            <p className="mt-5 max-w-xl text-lg text-ink-soft">
-              Học như chơi game: chọn nghĩa, ghép câu, nghe và đọc to, chấm ngay từng câu. Lộ trình từ mất gốc đến đi làm,
-              giảng bằng tiếng Việt.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <Link href={tryNow} className="btn btn-primary min-h-14 text-lg">
-                <Zap className="size-5 fill-sun" aria-hidden />
-                Học thử ngay · {SHORT}
-              </Link>
-              <Link href="/kiem-tra-trinh-do" className="btn btn-ghost min-h-14 text-lg">
-                Kiểm tra trình độ
-              </Link>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] font-semibold text-ink-soft">
-              {PROMISES.map((p) => (
-                <li key={p} className="flex items-center gap-1.5">
-                  <Check className="size-4 shrink-0 text-leaf" strokeWidth={3} aria-hidden />
-                  {p}
+        <section className="mx-auto grid max-w-6xl gap-x-14 gap-y-6 px-4 pb-14 pt-6 sm:px-6 lg:grid-cols-[1.08fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-y-9 lg:pb-20 lg:pt-16">
+          {/* on a phone: what this is, the one question, then what comes after it */}
+          <div className="relative">
+            <h1 className="max-w-[17rem] text-balance font-display text-[2rem] font-extrabold leading-[1.08] tracking-tight min-[380px]:max-w-[19rem] sm:max-w-none sm:pr-36 sm:text-6xl lg:pr-0 lg:text-[4rem]">
+              Học tiếng Anh từ con số&nbsp;0
+            </h1>
+            <p className="mt-2 max-w-xl text-lg text-ink-soft lg:mt-5">Miễn phí, không cần tài khoản.</p>
+            <Mascot pose="wave" className="absolute right-0 top-0 h-[4.75rem] min-[380px]:h-24 sm:h-32 lg:hidden" />
+          </div>
+          <div className="relative mx-auto w-full max-w-xl lg:row-span-2 lg:max-w-none lg:pt-24">
+            <Mascot pose="wave" className="absolute right-8 top-0 hidden h-[6.375rem] lg:block" />
+            <LevelStart answers={answersOf(courses)} />
+          </div>
+          <div className="mt-4 lg:mt-0">
+            <h2 className="font-display text-2xl font-extrabold leading-tight">Rồi sau đó?</h2>
+            <ol className="mt-4 grid max-w-xl gap-4">
+              {AFTER.map((line, i) => (
+                <li key={line} className="flex gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun font-display font-extrabold" aria-hidden>{i + 1}</span>
+                  <span className="text-pretty pt-0.5 text-lg leading-snug">{line}</span>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none lg:pt-24">
-            <Mascot pose="wave" className="absolute right-8 top-0 hidden h-[6.375rem] lg:block" />
-            <LevelStart options={levelStarts(courses)} />
+            </ol>
           </div>
         </section>
         </HomeGate>
