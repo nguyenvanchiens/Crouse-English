@@ -136,13 +136,11 @@ export const C1: MockExam = {
     ["correspond to", "khớp với, đúng với"],
     ["argumentative text", "bài nêu ý kiến, có lý lẽ"],
     ["justify", "nêu lý do cho ý kiến của mình"],
-    ["appropriate", "phù hợp"],
     ["pros and cons", "mặt lợi và mặt hại"],
     ["for inspiration", "để lấy ý"],
     ["bullet points", "các ý ngắn, mỗi ý một gạch đầu dòng"],
     ["refer to", "nhìn vào, xem lại (ghi chú)"],
     ["well structured", "có bố cục rõ ràng"],
-    ["highlight", "làm nổi bật"],
     ["follow-up question", "câu hỏi thêm về điều vừa nghe"],
   ],
 };

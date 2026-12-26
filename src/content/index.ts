@@ -17,13 +17,18 @@ import wordsA2 from "./wordbanks/a2";
 import wordsB1 from "./wordbanks/b1";
 import wordsB2 from "./wordbanks/b2";
 import wordsC1 from "./wordbanks/c1";
+import moreA1 from "./wordbanks/more-a1";
+import moreA2 from "./wordbanks/more-a2";
+import moreB1 from "./wordbanks/more-b1";
+import moreB2 from "./wordbanks/more-b2";
+import moreC1 from "./wordbanks/more-c1";
 
 const WORD_BANKS: Record<string, WordTopic[]> = {
-  "tieng-anh-a1": wordsA1,
-  "tieng-anh-a2": wordsA2,
-  "tieng-anh-b1": wordsB1,
-  "tieng-anh-b2": wordsB2,
-  "tieng-anh-c1": wordsC1,
+  "tieng-anh-a1": [...wordsA1, ...moreA1],
+  "tieng-anh-a2": [...wordsA2, ...moreA2],
+  "tieng-anh-b1": [...wordsB1, ...moreB1],
+  "tieng-anh-b2": [...wordsB2, ...moreB2],
+  "tieng-anh-c1": [...wordsC1, ...moreC1],
 };
 
 /** A lesson that is learned part by part knows what its short sessions are called and which words they add. */

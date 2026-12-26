@@ -98,7 +98,6 @@ export const A2: MockExam = {
     ["headline", "tiêu đề bài báo"],
     ["instructions", "lời hướng dẫn"],
     ["point", "ý cần viết"],
-    ["topic", "đề tài để nói chuyện"],
     ["examiner", "người hỏi và chấm phần nói"],
     ["suggest", "gợi ý, rủ làm gì"],
     ["reason", "lý do"],

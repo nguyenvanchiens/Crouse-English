@@ -284,6 +284,8 @@ export interface Course {
   finalTest?: Exercise[];
   /** extra vocabulary by topic, learned through the spaced-repetition review rather than in lessons */
   wordBank?: WordTopic[];
+  /** the same bank on a page that shows progress (summarizeCourse): spelled only, its topics in the order they are learned */
+  bank?: TopicOutline[];
   /** what to do outside the course to actually reach the level */
   selfStudy?: SelfStudyPlan;
 }
@@ -296,6 +298,14 @@ export interface WordTopic {
   words: VocabWord[];
   /** added later (see Lesson.late): the games keep the words they had */
   late?: boolean;
+}
+
+/** A topic of a word bank as a page carries it: one string weighs less than half of the same words in a list. */
+export interface TopicOutline {
+  id: string;
+  title: string;
+  /** its words, "|" between them */
+  words: string;
 }
 
 export interface StudyResource {

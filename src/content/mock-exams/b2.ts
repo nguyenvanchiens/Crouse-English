@@ -131,7 +131,6 @@ export const B2: MockExam = {
     ["suitable", "phù hợp"],
     ["missing", "còn thiếu"],
     ["aspect", "một mặt, một ý của đề tài"],
-    ["appropriate", "phù hợp, đúng mực"],
     ["reference line", "dòng tiêu đề của thư"],
     ["salutation", "lời chào đầu thư"],
     ["introduction and close", "câu mở đầu và câu kết thư"],
