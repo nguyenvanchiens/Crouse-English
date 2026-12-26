@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCourses, summarizeCourse } from "@/lib/content";
 import { suggestCourseSlug } from "@/lib/course-utils";
-import { lessonsOf } from "@/lib/learn-path";
+import { LEVEL_ORDER, lessonsOf } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
 import { A1_TAKES, ALL_TAKE, LEVEL_HOURS, levelRows } from "@/lib/pitch";
 import { reviewFiles } from "@/lib/review-source";
@@ -17,7 +17,7 @@ import { Mascot } from "@/components/ui/mascot";
 const AFTER = [
   `Bạn học một lượt, khoảng ${SHORT}: nghe, chọn nghĩa, ghép câu, đọc to.`,
   "Lần sau mở trang, bấm nút lớn màu cam. Trang tự chọn bài kế tiếp và nhắc lại từ sắp quên.",
-  `Mỗi ngày 3 lượt thì ${A1_TAKES.three} xong cấp đầu (A1), ${ALL_TAKE} đi hết 5 cấp tới C1. Trang luôn chỉ cho bạn thấy mình đang ở đâu.`,
+  "Tiến độ của bạn hiện ngay đầu trang này, từ lượt đầu tiên.",
 ];
 
 /** `hours`: how many hours of lessons a level has, "11,5–13". */
@@ -81,6 +81,18 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
+            <h2 className="mt-8 font-display text-2xl font-extrabold leading-tight">Đường tới C1</h2>
+            <ol className="mt-4 flex max-w-xl items-center" aria-label="Năm cấp, từ dễ tới khó">
+              {LEVEL_ORDER.map((level, i) => (
+                <li key={level} className="flex flex-1 items-center last:flex-none">
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-full border-[2.5px] border-ink font-display text-lg font-extrabold ${i === 0 ? "bg-tangerine" : "bg-card"}`}>{level}</span>
+                  {i < LEVEL_ORDER.length - 1 && <span aria-hidden className="mx-1 h-1 flex-1 rounded-full bg-ink/20" />}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 max-w-xl text-pretty text-lg leading-snug">
+              Mỗi ngày 3 lượt, khoảng 18 phút: {A1_TAKES.three} xong A1, {ALL_TAKE} tới bài thi C1.
+            </p>
           </div>
         </section>
         </HomeGate>

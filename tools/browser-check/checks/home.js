@@ -12,6 +12,11 @@ export default async function home({ page, learners, as, screen, expect, words, 
       // where they are on the way to C1, and when they would be there: sooner with more a day
       const road = page.locator("section[aria-labelledby=road-title]");
       expect(await road.isVisible(), `${name}: no road to C1`);
+      // and it is said at the top of a phone, with the day's button still on the first screen
+      const line = await page.locator('a[href="#road-title"]').boundingBox();
+      expect(line && line.y + line.height < 330, `${name}: how far they are is not at the top, ${JSON.stringify(line)}`);
+      const button = await link.boundingBox();
+      expect(button.y + button.height <= 740 - 66, `${name}: the day's button is below the first screen, ${JSON.stringify(button)}`);
       const when = () => road.locator("dd").last().innerText();
       await road.getByRole("button", { name: /12 phút/ }).click();
       const slow = await when();

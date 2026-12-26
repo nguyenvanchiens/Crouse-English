@@ -37,7 +37,7 @@ export function RoadCard({ courses, state, today }: { courses: Course[]; state: 
   return (
     <section aria-labelledby="road-title" className="clay p-5 sm:p-7">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="road-title" className="font-display text-2xl font-extrabold">Đường tới C1</h2>
+        <h2 id="road-title" className="scroll-mt-24 font-display text-2xl font-extrabold">Đường tới C1</h2>
         {road && <p className="shrink-0 font-semibold text-ink-soft">Cấp {road.place}/{road.levels}</p>}
       </div>
       <div className="mt-4">

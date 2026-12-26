@@ -27,6 +27,7 @@ import { LearnPathView } from "./learn-path-view";
 import { FreezeOffer, HomeOffer } from "./offers";
 import { BadgeShelf, DailyGoal, WeekChart } from "./progress-widgets";
 import { RoadCard } from "./road-card";
+import { RoadLine } from "./road-line";
 import { Sentences } from "./sentences";
 import { TodayCard } from "./today-card";
 
@@ -56,8 +57,8 @@ function useAbove() {
   return ref;
 }
 
-/** The top of the page: who it greets, with their points where the site's header has no room for them, what their days of study come to, and what still saves the chain. */
-function Greeting({ state, today }: { state: ProgressState; today: string }) {
+/** The top of the page: who it greets, with their points where the site's header has no room for them, what their days of study come to, what still saves the chain, and on a phone how far they are on the way to C1. */
+function Greeting({ courses, state, today }: { courses: Course[]; state: ProgressState; today: string }) {
   const { kept, text } = streakNote(state, today);
   const points = balance(state.points);
   const title = useRef<HTMLHeadingElement>(null);
@@ -85,6 +86,7 @@ function Greeting({ state, today }: { state: ProgressState; today: string }) {
         </p>
         {/* beside the greeting on a phone held sideways, where a line more would push the day's button off the screen */}
         <FreezeOffer state={state} today={today} onBought={() => title.current?.focus({ preventScroll: true })} className="short:sm:col-start-2 short:sm:row-span-2 short:sm:row-start-1 short:sm:max-w-96 short:sm:self-center" />
+        <RoadLine courses={courses} state={state} />
       </div>
     </div>
   );
@@ -201,7 +203,7 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
 
   return (
     <section aria-labelledby="dash-title" className="mx-auto max-w-6xl px-4 pb-16 pt-3 sm:px-6 sm:pt-6 lg:pt-8 short:pt-2">
-      <Greeting state={state} today={today} />
+      <Greeting courses={courses} state={state} today={today} />
       <div className="mt-3 grid items-start gap-6 sm:mt-5 short:mt-3 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="min-w-0 space-y-6">
           <TodayCard courses={courses} next={next} state={state} />

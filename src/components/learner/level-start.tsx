@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CircleHelp, MessageCircle, Sprout, type LucideIcon } from "lucide-react";
 import type { Course, Level } from "@/content/types";
+import { CARRY_PATH } from "@/lib/in-app";
 import { practiceHref } from "@/lib/learn-path";
 
 /** The quick practice of a level's first lesson, where a newcomer of that level starts. */
@@ -49,6 +50,10 @@ export function LevelStart({ answers }: { answers: Answer[] }) {
       </ul>
       <Link href="/khoa-hoc" className="-mb-2 mt-3 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold underline underline-offset-4">
         Đã khá rồi? Tự chọn cấp B1, B2, C1
+      </Link>
+      {/* an iPhone gives the installed app a memory of its own: whoever studied in Safari is a newcomer there */}
+      <Link href={CARRY_PATH} className="mt-3 hidden min-h-11 items-center text-[0.9375rem] font-semibold underline underline-offset-4 [@media(display-mode:standalone)]:flex">
+        Đã học trên trình duyệt? Mang tiến độ sang app
       </Link>
     </div>
   );
