@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import type { Course } from "@/content/types";
 import { dailyOf, type ProgressState } from "@/lib/progress-core";
-import { PACES, roadOf, todayText, USUAL, whenText, type Pace } from "@/lib/road";
+import { PACES, percentOf, roadOf, todayText, USUAL, whenText, type Pace } from "@/lib/road";
 import { LevelStrip } from "./level-strip";
 
 const KEY = "ce:pace:v1";
@@ -25,7 +25,7 @@ export function RoadCard({ courses, state, today }: { courses: Course[]; state: 
   const [pace, setPace] = useState(savedPace);
   const road = roadOf(courses, state, pace);
   const done = dailyOf(state, today).sessions;
-  const percent = road ? Math.floor(100 * road.share) : 100;
+  const percent = road ? percentOf(road.share) : 100;
   const pick = (p: Pace) => {
     setPace(p);
     try {

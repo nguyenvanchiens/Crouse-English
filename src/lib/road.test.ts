@@ -4,7 +4,7 @@ import type { Level } from "@/content/types";
 import { topicsIn } from "./bank";
 import { lessonsOf } from "./learn-path";
 import { emptyState as fresh, lessonKey, vocabKey, type ProgressState } from "./progress-core";
-import { DAYS, PACES, roadOf, shareOf, todayText, whenText } from "./road";
+import { DAYS, PACES, percentOf, roadOf, shareOf, todayText, whenText } from "./road";
 
 const levelOf = (level: Level) => COURSES.find((c) => c.goal === "lo-trinh" && c.level === level)!;
 const testDone = (level: Level, score: number): ProgressState["lessons"] => {
@@ -37,6 +37,9 @@ describe("the road to C1", () => {
     expect(shareOf(a1, words)).toBeGreaterThan(shareOf(a1, lesson));
     const all = { ...fresh(), lessons: { ...Object.fromEntries(lessonsOf(a1).map((l) => [lessonKey(a1.slug, l.slug), { done: true, score: 100, completedAt: at }])), ...testDone("A1", 60) } };
     expect(shareOf(a1, all)).toBeLessThan(1);
+  });
+  it("the first session already shows, and only the test makes it whole", () => {
+    expect([0, 0.004, 0.31, 0.995, 1].map(percentOf)).toEqual([0, 1, 31, 99, 100]);
   });
   it("says what is left of the day", () => {
     expect([0, 1, 3, 5].map((n) => todayText(n, 3))).toEqual(["Hôm nay cần 3 lượt. Bấm nút cam ở trên để bắt đầu.", "Xong 1 lượt, còn 2 lượt nữa là đủ hôm nay.", "Hôm nay đủ rồi. Mai học tiếp nhé!", "Hôm nay đủ rồi. Mai học tiếp nhé!"]);

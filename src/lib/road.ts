@@ -37,6 +37,9 @@ export function shareOf(course: Course, state: ProgressState): number {
   return all === 0 ? 0 : Math.min(0.99, (wayDone(course, state) * PARTS + met / BUNCH) / all);
 }
 
+/** The share as it is shown: the first session of a level already moves it. */
+export const percentOf = (share: number): number => Math.min(share < 1 ? 99 : 100, Math.ceil(100 * share));
+
 export interface Road {
   /** the level being studied, its place among all, and how much of it is done */
   at: Course;
