@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "duoi-s-va-ed",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Ba cách đọc -s và ba cách đọc -ed",
     blocks: [
-      p("Một học trò kể với sếp người Anh: “Yesterday I walk to the office”, dù trong email cậu ấy đã viết đúng **walked**. Vấn đề không nằm ở ngữ pháp mà ở miệng: tiếng Việt không có đuôi chia động từ, nên khi nói ta hay **bỏ mất -s và -ed**, hoặc ngược lại đọc thừa thành một âm tiết mới. Tin vui cho các bạn là cả hai đuôi đều theo quy tắc rất rõ, dựa vào **âm cuối** của từ gốc."),
+      p("Nhiều người viết email thì đúng **walked**, nhưng đến lúc kể bằng miệng lại thành “Yesterday I walk to the office”. Vấn đề không nằm ở ngữ pháp mà ở miệng: tiếng Việt không có đuôi chia động từ, nên khi nói ta hay **bỏ mất -s và -ed**, hoặc ngược lại đọc thừa thành một âm tiết mới. Tin vui cho các bạn là cả hai đuôi đều theo quy tắc rất rõ, dựa vào **âm cuối** của từ gốc."),
       p("Trước hết cần nhớ: quy tắc dựa vào **âm**, không dựa vào **chữ cái**. Âm **vô thanh** là âm cổ không rung: /p/ /t/ /k/ /f/ /θ/ /s/ /ʃ/ /tʃ/. Âm **hữu thanh** là âm cổ rung: /b/ /d/ /ɡ/ /v/ /ð/ /z/ /ʒ/ /dʒ/ /m/ /n/ /ŋ/ /l/ và mọi nguyên âm."),
       table(
         ["Đuôi -s đọc là", "Khi từ gốc tận cùng bằng âm", "Ví dụ"],
@@ -30,7 +30,7 @@ export default lesson({
       mistake("He play football every Sunday.", "He plays /pleɪz/ football every Sunday.", "Tiếng Việt không chia động từ nên ta quên -s ở ngôi thứ ba. Khi nói, nhớ đọc ra âm /z/ ở cuối plays, cổ rung nhẹ."),
       mistake("boxes đọc thành “bóc” hoặc “bóc-x”", "boxes /ˈbɒk.sɪz/, hai âm tiết", "Box đã tận cùng bằng /s/ (chữ x đọc /ks/) nên phải thêm hẳn âm tiết /ɪz/. Bỏ đi thì người nghe tưởng chỉ có một cái hộp."),
       tip("Đặt tay lên cổ, đọc âm cuối của từ gốc: nếu cổ rung thì đuôi đọc /z/ hoặc /d/, không rung thì đọc /s/ hoặc /t/. Nhìn **âm**, đừng nhìn chữ: **laughs** đọc /lɑːfs/ vì gh đọc là /f/, **fixes** đọc /ˈfɪk.sɪz/ vì x là /ks/. Quy tắc -s cũng áp dụng cho **'s** sở hữu: Kate's /keɪts/, John's /dʒɒnz/."),
-      teacher("Tôi dạy quy tắc này cho học trò ở mọi lứa tuổi, và cái bẫy lớn nhất luôn là **đọc thừa âm tiết**: walked thành “uốc-kịt”, cooked thành “cúc-kịt”. Các bạn chỉ cần nhớ hai câu: **-ed chỉ thành âm tiết mới sau /t/ và /d/**, **-s chỉ thành âm tiết mới sau các âm xì, âm rít** (/s/ /z/ /ʃ/ /ʒ/ /tʃ/ /dʒ/). Mỗi tối, các bạn nói to ba câu về thói quen của người thân (My mother cooks…, My father watches…), rồi đọc to mười động từ -ed trong bảng. Mỗi lần đọc, tự hỏi: đuôi của mình là /s/, /z/, /ɪz/ hay /t/, /d/, /ɪd/?"),
+      habit("Nói to ba câu về thói quen của người thân (**My mother cooks…, My father watches…**), rồi đọc mười động từ đuôi -ed trong bài. Trước mỗi từ, tự hỏi: đuôi này là /s/, /z/, /ɪz/ hay /t/, /d/, /ɪd/? Cái bẫy là đọc thừa âm tiết: cooked chỉ có một âm tiết /kʊkt/, không phải “cúc-kịt”."),
       summary(
         "Cách đọc đuôi dựa vào **âm cuối** của từ gốc, không dựa vào chữ cái.",
         "Đuôi -s: /ɪz/ sau /s/ /z/ /ʃ/ /ʒ/ /tʃ/ /dʒ/; /s/ sau âm vô thanh còn lại; /z/ sau âm hữu thanh và nguyên âm.",

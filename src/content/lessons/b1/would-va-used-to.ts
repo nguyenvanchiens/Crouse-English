@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "would-va-used-to",
@@ -33,7 +33,7 @@ export default lesson({
       mistake("I'm used to get up early.", "I'm used to getting up early.", "Người học thấy to là nghĩ ngay đến to + động từ nguyên mẫu. Trong be used to, to là giới từ, giống look forward to, nên theo sau là V-ing."),
       mistake("When I was a child, I was used to swim in the river.", "When I was a child, I used to swim in the river.", "Muốn nói thói quen cũ, nay không còn, thì dùng used to + V, không có was. Thêm was vào là thành “đã quen với”, khi đó phải là swimming, và nghĩa cũng khác."),
       tip("Mẹo nhớ: **có be hoặc get đứng trước thì là “quen”, sau đó là V-ing**; không có be / get thì là “từng”, sau đó là V. Would kể chuyện cần **mốc thời gian quá khứ** đi kèm (when I was a child, every summer), nếu không người nghe dễ hiểu là “sẽ”. Mẹo phát âm: used to đọc liền là **/ˈjuːs.tə/**, âm /s/ chứ không phải /z/; would khi kể gần như luôn rút gọn thành **'d** (we'd /wiːd/), giữ rõ âm /d/ cuối."),
-      teacher("Khi đứng lớp, tôi hay thấy học trò kể chuyện tuổi thơ bằng một chuỗi used to, used to, used to, nghe như đọc danh sách. Các bạn chỉ cần **dùng used to một lần ở câu đầu**, sau đó chuyển sang 'd, câu chuyện lập tức có hồn. Bài tập tôi hay giao: viết năm câu về nơi bạn từng sống theo mạch used to, would, one day, rồi thêm hai câu về hiện tại: một câu **I'm used to…** và một câu **I'm still getting used to…** Viết về chính đời mình thì cấu trúc bám rất lâu."),
+      habit("Viết năm câu về nơi bạn từng sống theo mạch **used to, would, one day**: mở đầu bằng used to, kể tiếp việc hay làm bằng 'd (đừng dùng với be, have), rồi one day với quá khứ đơn. Thêm hai câu về hiện tại: **I'm used to…** và **I'm still getting used to…**"),
       summary(
         "**used to + V**: thói quen **và** trạng thái trong quá khứ, nay không còn (I used to live in Hue).",
         "**would / 'd + V**: chỉ cho **hành động lặp lại** trong quá khứ, không dùng cho trạng thái; wouldn't trong chuyện xưa thường là “không chịu”.",

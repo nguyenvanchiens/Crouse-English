@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useEffect, useMemo, useState, useSyncExternalStore, type SyntheticEvent } from "react";
+import { memo, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode, type SyntheticEvent } from "react";
 import { Check, ChevronDown, Plus, Volume2 } from "lucide-react";
 import type { VocabWord, WordTopic } from "@/content/types";
 import { SHORT } from "@/lib/part-text";
@@ -60,6 +60,7 @@ const keepInSight = ({ currentTarget: topic }: SyntheticEvent<HTMLDetailsElement
 interface TopicProps {
   courseSlug: string;
   topic: WordTopic;
+  icon: ReactNode;
   /** the level's colour */
   tone: string;
   /** in the learner's review */
@@ -69,12 +70,12 @@ interface TopicProps {
 }
 
 /** A topic as one row; its words, and the button that adds it to the review, unfold under it. */
-const Topic = memo(function Topic({ courseSlug, topic, tone, on, ready, tts }: TopicProps) {
+const Topic = memo(function Topic({ courseSlug, topic, icon, tone, on, ready, tts }: TopicProps) {
   return (
     <details name="topics" onToggle={keepInSight} className="clay-soft group scroll-mt-24">
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-[1.25rem] px-4 py-2.5 hover:bg-sun-soft sm:px-5 [&::-webkit-details-marker]:hidden">
-        <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink font-display text-xl font-extrabold ${tone}`}>
-          {topic.title[0]}
+        <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink ${tone}`}>
+          {icon}
         </span>
         <span className="min-w-0 flex-1">
           <h2 id={`topic-${topic.id}`} className="scroll-mt-28 text-pretty font-display text-lg font-bold leading-tight">
@@ -126,9 +127,9 @@ const handedOn = () => new URLSearchParams(window.location.search).get("tim") ??
 
 /**
  * The topics of one level's words, one row each, and a field to look for a word in all of them. Each topic can be added to
- * (or taken out of) the spaced-repetition review.
+ * (or taken out of) the spaced-repetition review. `icons`: each topic's picture, by its id, drawn with the page.
  */
-export function WordBank({ courseSlug, topics }: { courseSlug: string; topics: WordTopic[] }) {
+export function WordBank({ courseSlug, topics, icons }: { courseSlug: string; topics: WordTopic[]; icons: Record<string, ReactNode> }) {
   const { state, ready } = useProgress();
   const { tts } = useSpeechSupport();
   const level = bankLevels.find((l) => l.slug === courseSlug)!.level;
@@ -213,7 +214,7 @@ export function WordBank({ courseSlug, topics }: { courseSlug: string; topics: W
         </p>
         <div className="mt-5 space-y-2">
           {topics.map((t) => (
-            <Topic key={t.id} courseSlug={courseSlug} topic={t} tone={LEVEL_TONE[level].strong} on={ready && state.topics.includes(topicKey(courseSlug, t.id))} ready={ready} tts={tts} />
+            <Topic key={t.id} courseSlug={courseSlug} topic={t} icon={icons[t.id]} tone={LEVEL_TONE[level].strong} on={ready && state.topics.includes(topicKey(courseSlug, t.id))} ready={ready} tts={tts} />
           ))}
         </div>
       </div>

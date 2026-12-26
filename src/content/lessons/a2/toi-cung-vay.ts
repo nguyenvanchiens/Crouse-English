@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "toi-cung-vay",
@@ -42,7 +42,7 @@ export default lesson({
       mistake("A: I don't like spicy food. B: Me too.", "A: I don't like spicy food. B: Me neither.", "Tiếng Việt nói “tôi cũng vậy” cho cả hai trường hợp. Tiếng Anh thì câu phủ định phải đáp Me neither hoặc Neither do I."),
       mistake("A: I went to the concert. B: So do I.", "A: I went to the concert. B: So did I.", "Trợ động từ phải theo thì của câu người kia: went là quá khứ nên dùng did."),
       mistake("A: I can't swim. B: Neither I can.", "A: I can't swim. B: Neither can I.", "Sau So và Neither, trợ động từ đứng trước chủ ngữ, giống như câu hỏi: So do I, Neither can I."),
-      teacher("Khi đứng lớp, tôi hay chơi trò “tìm người giống mình”: mỗi bạn nói một câu về sở thích, ví dụ I don't like coffee, bạn nào giống thì phải đáp ngay Neither do I, bạn nào khác thì đáp Really? I do. Lúc đầu cả lớp toàn nói Me too cho mọi câu, rồi chỉ sau mười phút là quen. **Các bạn đừng học thuộc bảng, hãy nghe trợ động từ trong câu người kia rồi lặp lại nó.** Còn với -ed và -ing, mỗi tối các bạn tả ba thứ trong ngày: một thứ boring, một thứ interesting, một thứ tiring, rồi nói mình cảm thấy thế nào bằng -ed."),
+      habit("**Nghe trợ động từ của người kia rồi lặp lại nó**: I can swim → So **can** I; I don't smoke → Neither **do** I. Câu không có thì mượn do, did: I went → So **did** I. Mở một hội thoại, dừng sau mỗi câu có I và thử đáp. Với -ed, -ing, tả một việc trong ngày: The meeting was **boring**, so I was **bored**."),
       summary(
         "-ed tả người cảm thấy (I'm bored, she's interested); -ing tả cái gây ra cảm giác (a boring film, an interesting job).",
         "Interested in + danh từ / V-ing: I'm interested in history.",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "vua-moi-da-chua",
@@ -39,7 +39,7 @@ export default lesson({
       mistake("I didn't finish my report yet.", "I haven't finished my report yet.", "Tiếng Việt không chia thì, “chưa làm xong” nghe như quá khứ nên người Việt dùng didn't. Trong tiếng Anh-Anh, đi với yet là hiện tại hoàn thành: haven't + V3."),
       mistake("I have finished my homework yet.", "I have already finished my homework.", "Yet hầu như chỉ dùng trong câu phủ định và câu hỏi (câu khẳng định trang trọng have yet to lại mang nghĩa “vẫn chưa”). Câu khẳng định “đã... rồi” dùng already."),
       mistake("I've just seen him yesterday.", "I saw him yesterday.", "Có thời điểm cụ thể (yesterday) thì không dùng hiện tại hoàn thành, dù trong đầu bạn nghĩ “vừa mới”. Chuyển sang quá khứ đơn."),
-      teacher("Học viên Việt Nam may mắn hơn người nước khác ở bài này, vì chúng ta đã có sẵn thói quen hỏi “**...chưa?**” mỗi ngày. Tôi dặn các bạn: **mỗi lần định hỏi “chưa” bằng tiếng Việt, hãy nói thầm câu tiếng Anh với yet**. Have you eaten yet? Have you finished yet? Have they arrived yet? Và mỗi tối, trước khi ngủ, liệt kê ba việc hôm nay đã làm rồi với already, ba việc chưa làm với haven't... yet. Một tháng thôi, cấu trúc này sẽ là của các bạn."),
+      habit("Khi định hỏi “…chưa?” về việc trong ngày, nói thầm câu tiếng Anh có **yet**: Have you eaten **yet**? Have they arrived **yet**? Buổi tối, kể ba việc đã xong với **already** và ba việc chưa làm với **haven't… yet**."),
       summary(
         "Việc vừa xảy ra, kết quả còn liên quan đến bây giờ: have / has + V3.",
         "Just (vừa mới) và already (đã... rồi) đứng giữa have và V3: I've just arrived, she's already left.",

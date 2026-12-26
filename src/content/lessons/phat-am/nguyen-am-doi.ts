@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nguyen-am-doi",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Tám nguyên âm đôi và cách trượt âm",
     blocks: [
-      p("Khách nước ngoài hỏi số điện thoại, học trò tôi đáp “My phôn number is…”. Người nghe vẫn hiểu, nhưng nghe ngay ra giọng Việt. Lý do là từ **phone** /fəʊn/ có một **nguyên âm đôi**, còn chúng ta lại đọc thành một âm “ô” phẳng lì."),
+      p("Khách nước ngoài hỏi số điện thoại, nhiều người Việt đáp “My phôn number is…”. Người nghe vẫn hiểu, nhưng nghe ngay ra giọng Việt. Lý do là từ **phone** /fəʊn/ có một **nguyên âm đôi**, còn chúng ta lại đọc thành một âm “ô” phẳng lì."),
       p("Nguyên âm đôi là **hai nguyên âm nối liền trong một âm tiết**: miệng bắt đầu ở vị trí của âm thứ nhất rồi **trượt** sang vị trí của âm thứ hai. Âm đầu rõ và dài hơn, âm sau nhẹ, như cái đuôi. Nếu hàm và môi không chuyển động khi các bạn đọc, tức là các bạn chưa trượt."),
       table(
         ["Âm", "Trượt từ… sang…", "Ví dụ", "Gần với tiếng Việt"],
@@ -28,7 +28,7 @@ export default lesson({
       mistake("late đọc thành “lết”, take đọc thành “tếch”", "late /leɪt/, take /teɪk/: kéo “ê” rồi trượt sang “i”, giữ phụ âm cuối", "Người Việt vừa đọc /eɪ/ thành “ê” ngắn, vừa nuốt âm cuối. Late mà đọc thành “lết” thì người nghe khó phân biệt với let /let/."),
       mistake("now và no đọc giống nhau", "now /naʊ/ (mở rộng miệng, “ao”), no /nəʊ/ (“ơ-u”)", "Khi hai nguyên âm đôi đều bị đọc thành một âm đơn, now và no nghe như nhau. Hãy mở miệng rộng ở đầu /aʊ/."),
       tip("Đặt **một ngón tay lên cằm** khi đọc day, my, now, go. Nếu cằm và môi **di chuyển** trong lúc đọc, các bạn đang trượt đúng. Lúc mới tập, hãy đọc chậm và phóng đại độ trượt: “ê… i”, “ơ… u”, rồi nhanh dần cho đến khi thành một âm tiết."),
-      teacher("Tôi dạy nguyên âm đôi bằng một câu các bạn nói hằng ngày: **“Hello! How are you? Is it time to go home now?”** Trong câu đó có /əʊ/ (hello, go, home), /aʊ/ (how, now), /aɪ/ (time) đủ cả. Các bạn thu âm giọng mình, nghe lại xem hello có còn là “hê-lô” không, home có còn là “hôm” không. Tự nghe giọng mình là cách sửa nhanh nhất mà tôi biết."),
+      habit("Ghi âm câu này: **“Hello! How are you? Is it time to go home now?”** Nghe lại và dò từng âm: /əʊ/ trong hello, go, home; /aʊ/ trong how, now; /aɪ/ trong time. Nếu hello nghe như “hê-lô”, home nghe như “hôm” thì đọc lại, cho miệng chuyển hẳn từ âm đầu sang âm sau."),
       summary(
         "Nguyên âm đôi là hai âm **trượt** liền nhau trong một âm tiết: âm đầu rõ, âm sau nhẹ.",
         "/əʊ/ (phone, go, home) bắt đầu bằng “ơ” rồi tròn môi thành “u”, không phải “ô” phẳng.",

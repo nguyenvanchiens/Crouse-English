@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "@/content";
-import { filterCourses, flattenLessons, isGoal, isLevel, lessonParts, lessonTotal, suggestCourseSlug } from "./course-utils";
+import { filterCourses, flattenLessons, isLevel, lessonParts, lessonTotal, suggestCourseSlug } from "./course-utils";
 import { courseStanding } from "./learn-path";
 import { emptyState } from "./progress-core";
 
@@ -15,9 +15,7 @@ describe("filterCourses", () => {
 
 describe("guards", () => {
   it("accepts only known values", () => {
-    expect(isGoal("toeic")).toBe(true);
-    expect(isGoal("math")).toBe(false);
-    expect(isGoal(null)).toBe(false);
+    expect(isLevel(null)).toBe(false);
     expect(isLevel("B2")).toBe(true);
     expect(isLevel("b2")).toBe(false);
   });

@@ -6,6 +6,7 @@ import { flattenLessons } from "@/lib/course-utils";
 import { getCourse, getCourses, openOutlines } from "@/lib/content";
 import { buildPack, hasPractice, practiceParams } from "@/lib/practice-pack";
 import { reviewFiles } from "@/lib/review-source";
+import { practiceMeta } from "@/lib/site-map";
 
 export async function generateStaticParams() {
   return practiceParams(await getCourses());
@@ -15,8 +16,7 @@ export async function generateMetadata(props: PageProps<"/luyen/[course]/[lesson
   const { course, lesson } = await props.params;
   const c = await getCourse(course);
   const l = c && flattenLessons(c).find((x) => x.lesson.slug === lesson)?.lesson;
-  // a practice screen repeats its lesson's content: the lesson page is the one to find
-  return c && l && hasPractice(c, l) ? { title: `Luyện nhanh: ${l.title} | ${c.title}`, robots: { index: false } } : {};
+  return c && l && hasPractice(c, l) ? practiceMeta(c, l) : {};
 }
 
 export default async function PracticePage(props: PageProps<"/luyen/[course]/[lesson]">) {

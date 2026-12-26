@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../builders";
 import nNgheNghiepVaQuocTich from "../lessons/a1/nghe-nghiep-va-quoc-tich";
 import nThoiGianVaLichHen from "../lessons/a1/thoi-gian-va-lich-hen";
 import nSoThich from "../lessons/a1/so-thich";
@@ -65,7 +65,7 @@ const chaoHoi = lesson({
       mistake("I from Vietnam.", "I'm from Vietnam.", "Tiếng Việt nói “Tôi từ Việt Nam” hay “Tôi người Việt Nam” mà không cần chữ “là”. Tiếng Anh thì câu nào cũng phải có động từ, nên không được bỏ to be."),
       mistake("She are my friend.", "She is my friend.", "Chữ “là” trong tiếng Việt không bao giờ đổi theo người nói, nên người Việt quen dùng một dạng cho tất cả. Trong tiếng Anh, he, she, it luôn đi với is."),
       mistake("Yes, I'm.", "Yes, I am.", "Dạng viết tắt không đứng ở cuối câu. Trả lời ngắn phải dùng dạng đầy đủ: Yes, I am. Yes, she is. Riêng câu phủ định thì viết tắt được: No, I'm not."),
-      teacher("Khi đứng lớp, tôi thấy bỏ to be là lỗi “lì” nhất của người Việt, kể cả người đã học lên đại học. Cách chữa của tôi rất đơn giản: các bạn **mỗi sáng đứng trước gương nói ba câu về mình**, một câu về tên, một câu về nghề, một câu về quê, và gõ nhẹ ngón tay lên bàn mỗi khi nói am, is, are. Tay gõ mà miệng chưa nói ra to be là biết ngay mình vừa bỏ sót. Làm liền hai tuần, to be sẽ tự bật ra."),
+      habit("Mỗi sáng nói to ba câu về mình: tên, nghề, quê. Mỗi lần nói **am, is, are** thì gõ nhẹ ngón tay xuống bàn. Nói hết câu mà tay chưa gõ là bạn vừa bỏ sót to be, một lỗi rất dễ mắc vì tiếng Việt nói “tôi người Huế” vẫn được."),
       summary(
         "**To be** có ba dạng: I **am**; he, she, it **is**; you, we, they **are**.",
         "Câu tiếng Anh chuẩn không bỏ to be: **I'm from Vietnam**, không nói I from Vietnam.",
@@ -213,7 +213,7 @@ const giaDinh = lesson({
       ex("What's this? It's a box.", "Đây là cái gì? Đó là một cái hộp.", "Trả lời câu hỏi với this hoặc that, ta dùng it: It's a box."),
       ex("Are those your keys? Yes, they are.", "Kia có phải chìa khóa của bạn không? Đúng vậy.", "Trả lời câu hỏi có these hoặc those, ta dùng they: Yes, they are."),
       mistake("These is my notebooks.", "These are my notebooks.", "Tiếng Việt chỉ có một chữ “là” cho mọi trường hợp. Tiếng Anh thì these và those là số nhiều, phải đi với are."),
-      teacher("Học viên người Việt của tôi hay sai số nhiều không phải vì không biết quy tắc, mà vì tai không nghe thấy âm -s. Tiếng Việt không có âm cuối /s/ hay /z/, nên miệng cũng lười đọc. Vì vậy tôi luôn dặn các bạn **đọc âm -s thật rõ, thậm chí hơi quá lên**: books, bags, phones. Riêng -es đọc thành một âm tiết riêng /ɪz/: boxes /ˈbɒk.sɪz/. Miệng quen đọc thì tay hết quên viết. Bài tập nhỏ mỗi ngày: các bạn nhìn quanh phòng, chỉ tay và nói to: this pen, these books, that window, those chairs."),
+      habit("Nhìn quanh phòng, chỉ tay và nói cả câu: **This is a pen. These are my books. That is a door. Those are chairs.** Đuôi -s phải nghe thấy rõ, thà hơi quá còn hơn nuốt mất; riêng boxes đọc thành hai âm tiết /ˈbɒk.sɪz/."),
       summary(
         "Danh từ số ít đếm được luôn cần một từ đứng trước. Nói “một”: **a** (trước âm phụ âm) hoặc **an** (trước âm nguyên âm): a bag, an umbrella, an hour.",
         "Từ hai vật trở lên thì thêm **-s/-es** hoặc dùng dạng bất quy tắc: two books, two boxes, three children.",
@@ -365,7 +365,7 @@ const soTuoi = lesson({
       p("Số điện thoại được đọc **từng chữ số một**, ngắt nghỉ theo nhóm. Số 0 thường đọc là **oh** (kiểu Anh) hoặc zero. Hai chữ số giống nhau đứng liền nhau có thể đọc là **double**: 55 là double five."),
       ex("What's your phone number? It's oh nine oh four, double five six, seven eight one.", "Số điện thoại của bạn là gì? Là 0904 556 781.", "Ngắt nghỉ sau mỗi nhóm số giúp người nghe kịp ghi lại."),
       ex("What's your email address? It's lan dot nguyen at gmail dot com.", "Địa chỉ email của bạn là gì? Là lan.nguyen@gmail.com.", "Dấu chấm đọc là dot, @ đọc là at. Tên riêng lạ thì đánh vần từng chữ cái như đã học ở bài Chào hỏi và giới thiệu."),
-      teacher("Tôi chưa gặp lớp nào không nhầm 13 với 30. Cách luyện của tôi: các bạn viết hai số lên hai tờ giấy, nhờ người nhà đọc ngẫu nhiên, mình giơ đúng tờ. Khi nghe điện thoại mà không chắc, các bạn **đừng ngại hỏi lại**: Sorry, is that thirteen or thirty? Người bản xứ cũng hỏi lại như vậy, chẳng có gì xấu hổ. Trong công việc, đọc lại con số cho người kia xác nhận là thói quen của người chuyên nghiệp."),
+      habit("Ghi âm từng cặp **thirteen – thirty, fourteen – forty, fifteen – fifty**, rồi nghe lại xem có phân biệt được không. Ngoài đời, nghe không chắc thì cứ hỏi: **Sorry, is that thirteen or thirty?** Đọc lại con số để người kia xác nhận là chuyện bình thường, kể cả trong công việc."),
       summary(
         "13 đến 19 thêm **-teen** và nhấn âm sau (thir-TEEN); số tròn chục thêm **-ty** và nhấn âm trước (THIR-ty).",
         "Viết đúng chính tả: **forty** không có chữ u; **fifteen, fifty** không viết fiveteen, fivety.",
@@ -515,7 +515,7 @@ const motNgay = lesson({
       ex("He is never late.", "Anh ấy không bao giờ đến muộn.", "Với to be, trạng từ đứng sau is, am, are."),
       p("Để hỏi giờ, dùng **What time is it?** Để nói làm việc gì lúc mấy giờ, dùng **at** trước giờ. Giờ chẵn thêm o'clock, giờ rưỡi là half past. Cách nói giờ dễ nhất là đọc giờ rồi đọc phút: 7:15 là **seven fifteen**, 9:40 là **nine forty**."),
       ex("What time do you have lunch? At half past twelve.", "Bạn ăn trưa lúc mấy giờ? Lúc mười hai giờ rưỡi.", "Câu hỏi What time do you...? các bạn học như một cụm để dùng ngay; bài Hỏi đáp về thói quen sẽ giải thích cách đặt câu hỏi có từ để hỏi với do, does."),
-      teacher("Học viên cũ của tôi gọi mẹo này là “con rắn -s”: he, she, it giống con rắn, đi đâu cũng kêu “sss”. Nhưng con rắn chỉ có **một cái đuôi**: câu đã có does hay doesn't thì đuôi -s nằm ở đó rồi, động từ chính không thêm nữa. Mỗi tối, các bạn hãy kể ba việc mình làm trong ngày, rồi kể lại y như vậy về một người trong nhà: I cook dinner, rồi My mother cooks dinner. Đổi chủ ngữ mà tự nghe thấy tiếng -s bật ra là các bạn đã nắm bài."),
+      habit("Nhớ mẹo **“con rắn -s”**: he, she, it đi đâu cũng kêu “sss”. Nhưng con rắn chỉ có một cái đuôi: câu đã có does hay doesn't thì động từ chính thôi không thêm -s. Kể ba việc bạn làm mỗi ngày, rồi kể lại y như vậy về một người trong nhà: I cook dinner. **My mother cooks dinner.**"),
       summary(
         "Hiện tại đơn nói về thói quen: I, you, we, they **work**; he, she, it **works**.",
         "Phủ định và câu hỏi dùng **don't, doesn't, Do, Does**; đã có does hay doesn't thì động từ về nguyên mẫu: She **doesn't work**.",
@@ -667,7 +667,7 @@ const doAn = lesson({
       ex("How much is it? It's thirty thousand dong.", "Bao nhiêu tiền vậy? Ba mươi nghìn đồng.", "Khi nói giá tiền, thousand không thêm -s: thirty thousand."),
       tip("Thêm **please** vào cuối câu để lịch sự hơn. Câu “Give me a coffee” nghe khá cộc lốc với người bản xứ. Lưu ý: khi gọi đồ uống ở quán, người ta vẫn nói **a coffee**, **two teas** với nghĩa một cốc, hai tách: I'd like two teas, please. Cách nói đầy đủ two cups of tea cũng đúng."),
       mistake("I'd like a bread.", "I'd like some bread.", "Bread không đếm được nên không dùng a. Muốn đếm, dùng đơn vị: a loaf of bread (một ổ bánh mì), a slice of bread (một lát bánh mì)."),
-      teacher("Hồi mới đi dạy, tôi tưởng học viên chỉ cần thuộc quy tắc đếm được và không đếm được. Về sau tôi hiểu: người Việt vốn nghĩ theo cái bát, cái cốc, chỉ cần dịch thẳng ra là đúng. Vì vậy lời khuyên của tôi là **gặp danh từ mới, học luôn cả cái đựng nó**. Đừng học water, hãy học a glass of water; đừng học rice, hãy học a bowl of rice. Lần tới đi ăn, các bạn nhẩm bằng tiếng Anh món mình gọi, cho đến khi câu tự bật ra mà không cần nghĩ."),
+      habit("Gặp tên đồ ăn, thức uống không đếm được, **học luôn cả cái đựng nó**: a glass of water, a bowl of rice, a cup of tea. Tiếng Việt cũng nói “một cốc nước”, “một bát cơm”, nên bạn đã quen sẵn. Lần tới đi ăn, nhẩm bằng tiếng Anh những món mình gọi."),
       summary(
         "Danh từ **không đếm được** (water, rice, bread, milk) không đi với a, an và không thêm -s.",
         "Đếm bằng đồ đựng: **a cup of** tea, **two bowls of** rice; -s thêm vào đồ đựng, không thêm vào món.",
@@ -824,7 +824,7 @@ const nhaNoiChon = lesson({
       ex("My bag is on the chair, not under it.", "Túi của tôi ở trên ghế, không phải ở dưới ghế.", "It thay cho the chair để khỏi lặp lại danh từ."),
       mistake("The bank is in front the school.", "The bank is in front of the school.", "Tiếng Việt nói “trước trường”, “cạnh ghế” mà không cần từ nối, nên người Việt hay bỏ of hoặc to. In front of và next to là cụm cố định, phải đủ cả cụm."),
       tip("**In front of** nghĩa là ngay phía trước, không phải “đối diện” bên kia đường. Đối diện là **opposite**: The bank is opposite the school."),
-      teacher("Bài tập tôi hay giao cho các bạn học viên và thấy hiệu quả nhất là **tả căn phòng các bạn đang ngồi**, ngay bây giờ, bằng năm câu: There is a desk next to the window. There are two books on the desk. Mỗi đồ vật một câu, có there is hoặc there are, có giới từ. Tối nay tả phòng ngủ, mai tả bếp, ngày kia tả phòng khách. Chỉ một tuần, các bạn sẽ không còn buột miệng “In my room have...” nữa."),
+      habit("Tả căn phòng bạn đang ngồi bằng năm câu: **There is a desk next to the window. There are two books on the desk.** Câu nào cũng có there is hoặc there are, và một giới từ. Hôm sau đổi sang phòng khác. Đừng mở đầu kiểu dịch từng chữ: In my room have…"),
       summary(
         "Nói ở đâu đó có cái gì: **there is** + danh từ số ít hoặc không đếm được, **there are** + danh từ số nhiều.",
         "Không dịch “có” thành have khi nói về sự tồn tại: **There is a bed in my room.**",
@@ -963,11 +963,6 @@ export const tiengAnhA1: Course = {
     "Người mất gốc hoặc đã quên gần hết kiến thức phổ thông",
     "Người muốn học lại tiếng Anh từ đầu một cách bài bản",
   ],
-  teacher: {
-    name: "Cô Hà My",
-    initials: "HM",
-    bio: "Người dẫn dắt khóa A1. Giải thích từng bước bằng tiếng Việt, chú trọng sửa phát âm cho người mới bắt đầu.",
-  },
   faqs: [
     { q: "Mình mất gốc hoàn toàn thì học được không?", a: "Được. Khóa A1 bắt đầu từ động từ to be và những câu chào hỏi đầu tiên." },
     { q: "Học xong A1 thì học gì tiếp?", a: "Bạn học tiếp khóa A2: Giao tiếp hằng ngày. Mỗi cấp có chứng chỉ riêng." },

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../builders";
 import nGoiDienVaHopTrucTuyen from "../lessons/b2/goi-dien-va-hop-truc-tuyen";
 import nDieuKienKhongChiIf from "../lessons/b2/dieu-kien-khong-chi-if";
 import nDongTuKhuyetThieuQuaKhu from "../lessons/b2/dong-tu-khuyet-thieu-qua-khu";
@@ -52,7 +52,7 @@ const vietEmail = lesson({
       mistake("Dear Mr John,", "Dear Mr Smith,", "Người Việt quen gọi “anh Minh”, “chị Lan” bằng tên riêng. Trong tiếng Anh, Mr/Ms đi với họ (surname). Nếu muốn gọi tên riêng thì bỏ Mr: Dear John,"),
       tip("Khi nhờ người khác làm gì, **Would you mind** đi với **V-ing**: Would you mind checking this? Nếu đồng ý giúp, người ta trả lời “Not at all”, nghĩa là “Không phiền gì cả”."),
       tip("Khi không biết tên người nhận, dùng **Dear Sir or Madam** hoặc tốt hơn là **Dear Hiring Manager / Dear Customer Service Team**. Không viết “Dear Sir/Madam Lan”."),
-      teacher("Khi chữa email cho học trò, tôi thấy lỗi lớn nhất không phải ngữ pháp mà là **giọng điệu**. Trước khi bấm gửi, hãy đọc to email lên và tự hỏi: **nếu sếp nói với mình câu này, mình có thấy khó chịu không?** Nếu có, hãy đổi câu mệnh lệnh thành Could you… hoặc I would appreciate it if you could… Mỗi ngày viết lại một email cũ theo cách lịch sự hơn, chỉ một tháng là tay bạn tự viết đúng."),
+      habit("Trước khi bấm gửi, tìm mọi câu nhờ vả trong email. Câu nào mở đầu bằng động từ (Send me…) hoặc bằng I want, I need thì đổi thành **Could you…** hoặc **I would appreciate it if you could…** Muốn luyện thêm, lấy một email cũ và viết lại cho lịch sự hơn."),
       summary(
         "Email có bốn phần: **tiêu đề** nói đúng việc, **câu mở** nêu lý do viết, **thân thư** mỗi đoạn một ý, **câu cuối** nói rõ người nhận cần làm gì và trước khi nào.",
         "Chọn văn phong theo người nhận: **Dear Mr/Ms + họ** cho đối tác, khách hàng mới; **Hi + tên** cho đồng nghiệp đã quen.",
@@ -184,7 +184,7 @@ const hopThaoLuan = lesson({
   lecture: {
     title: "Suy đoán về quá khứ và xen ngang lịch sự",
     blocks: [
-      p("Chín giờ sáng, cuộc họp online với khách hàng Úc đã bắt đầu mà anh Tuấn chưa vào. Sếp hỏi: **Where's Tuan?** Nhiều bạn sẽ trả lời “Maybe he forget” hoặc chỉ nói “I don't know”. Người đi làm chuyên nghiệp sẽ nói: **He might have forgotten. He must have had a problem with his internet connection.** Đó chính là cách **suy đoán về quá khứ**, một kỹ năng dùng hằng ngày trong họp hành."),
+      p("Chín giờ sáng, cuộc họp online với khách hàng Úc đã bắt đầu mà anh Tuấn chưa vào. Sếp hỏi: **Where's Tuan?** Nhiều bạn sẽ trả lời “Maybe he forget” hoặc chỉ nói “I don't know”. Người đi làm chuyên nghiệp sẽ nói: **He can't have forgotten. He must have had a problem with his internet connection.** Đó chính là cách **suy đoán về quá khứ**, một kỹ năng dùng hằng ngày trong họp hành."),
       p("Ở B1, bài **Chắc là, có lẽ, không thể nào**, các bạn đã đoán về hiện tại với **must be, might be, can't be**. Hôm nay ta lùi về quá khứ: tiếng Anh dùng **modal + have + V3** để suy đoán về việc đã xảy ra. Mức độ chắc chắn vẫn thể hiện qua việc chọn **must**, **might/may/could** hay **can't**."),
       table(
         ["Cấu trúc", "Mức độ chắc chắn", "Ví dụ"],
@@ -195,7 +195,7 @@ const hopThaoLuan = lesson({
       ex("The client hasn't replied. They must have been busy.", "Khách hàng chưa trả lời. Chắc hẳn họ đã rất bận.", "Been là V3 của be, nên must have been = chắc hẳn đã (ở trạng thái)."),
       ex("Tom can't have finished the report already. He only started an hour ago.", "Tom không thể nào đã làm xong báo cáo rồi. Anh ấy mới bắt đầu một tiếng trước.", "Câu thứ hai là bằng chứng. Người bản xứ gần như luôn đưa lý do sau lời suy đoán."),
       ex("She might have sent it to the wrong address.", "Có thể cô ấy đã gửi nhầm địa chỉ.", "Might have, may have và could have gần như cùng nghĩa: có thể đã, nhưng chưa chắc."),
-      mistake("He must missed the train.", "He must have missed the train.", "Tiếng Việt chỉ cần thêm chữ “đã” là thành quá khứ, nên học trò hay quên “have”. Khi suy đoán về quá khứ phải có đủ “have + V3”."),
+      mistake("He must missed the train.", "He must have missed the train.", "Tiếng Việt chỉ cần thêm chữ “đã” là thành quá khứ, nên người học hay quên “have”. Khi suy đoán về quá khứ phải có đủ “have + V3”."),
       mistake("She mustn't have seen the message.", "She can't have seen the message.", "Trong tiếng Anh Anh, phủ định của “must have” khi suy đoán là “can't have”; mustn't thường mang nghĩa “cấm”. Người Mỹ có dùng must not have để đoán phủ định, nhưng khóa này theo chuẩn Anh và dùng can't have."),
       mistake("He must have went home.", "He must have gone home.", "Sau have luôn là V3 (quá khứ phân từ), không phải V2. Tiếng Việt không chia động từ nên người Việt hay lẫn went và gone; hãy học động từ bất quy tắc theo bộ ba: go, went, gone."),
       tip("Khi nói nhanh, **have** trong cấu trúc này đọc nhẹ thành /əv/: **must have** nghe như “must-tợv” /ˈmʌs.təv/, **might have** nghe như /ˈmaɪ.təv/. Đừng nhấn mạnh chữ have, hãy nhấn vào động từ chính: He must've **missed** it."),
@@ -210,7 +210,7 @@ const hopThaoLuan = lesson({
         ["Chốt việc cần làm", "So, to sum up, we've agreed to… / Who's going to take care of this?"],
       ),
       tip("Khi không nghe rõ, đừng nói **What?**. Hãy nói **Sorry, could you say that again?** hoặc **Sorry, I didn't quite catch that.**"),
-      teacher("Khi dạy người đi làm, tôi thấy cái bẫy lớn nhất trong họp không phải là thiếu từ, mà là **sợ nói sai nên im lặng**. Người nước ngoài không đánh giá bạn vì một lỗi ngữ pháp, nhưng họ sẽ nghĩ bạn không có ý kiến nếu bạn ngồi im cả buổi. Hãy thuộc lòng ba câu: **Sorry to interrupt, but…**, **Could you clarify that?** và **I'd like to suggest that…** Trước mỗi cuộc họp, tự đặt mục tiêu nói ít nhất một câu. Nói được một câu hôm nay, tuần sau bạn sẽ nói được năm câu."),
+      habit("Học thuộc ba câu để không ngồi im cả buổi họp: **Sorry to interrupt, but… / Could you clarify that? / I'd like to suggest that…** Trước mỗi cuộc họp, đặt mục tiêu nói ít nhất một câu. Lỡ sai một chỗ ngữ pháp thường không sao, còn im lặng suốt buổi dễ bị hiểu là không có ý kiến."),
       summary(
         "Suy đoán về quá khứ: **modal + have + V3**. **Must have** (chắc hẳn đã), **might / may / could have** (có thể đã), **can't have** (không thể nào đã).",
         "Phủ định của must have khi đoán là **can't have** (theo tiếng Anh Anh). Mustn't thường nghĩa là cấm; người Mỹ có dùng must not have để đoán.",
@@ -368,7 +368,7 @@ const tuongThuat = lesson({
         ["Việc đã qua, không còn đúng", "He said he was in Da Nang that week.", "Bây giờ anh ấy không còn ở Đà Nẵng, nên phải lùi."],
       ),
       tip("**Refuse** và **deny** đã mang nghĩa phủ định, đừng thêm not: He refused to sign (anh ấy từ chối ký), không viết refused not to sign. Còn khi muốn kể một lời dặn **đừng** làm gì, đặt not trước to: warned us **not to** sign, advised me **not to** wait."),
-      teacher("Khi chữa biên bản họp cho học viên, tôi thường khoanh tròn mọi chữ said rồi hỏi: **người ấy đang làm gì khi nói câu này?** Hứa thì là promise, xin lỗi là apologise for, thừa nhận là admit, khuyên là advise. Chép động từ vào sổ phải chép **cả khối**: không ghi suggest, mà ghi **suggest doing / suggest that we do**. Mỗi tối, hãy kể lại ba câu ai đó nói với bạn trong ngày bằng ba động từ khác nhau. Sau hai tuần, chữ said sẽ tự nhường chỗ."),
+      habit("Kể lại ba câu ai đó nói hôm nay mà **không dùng said**. Tự hỏi người ấy đang làm gì khi nói: hứa là promise, xin lỗi là apologise for, thừa nhận là admit, khuyên là advise. Khi ghi vào sổ, ghi cả khối: không ghi suggest, mà ghi **suggest doing / suggest that we do**."),
       summary(
         "Động từ tường thuật tóm **ý định** của người nói: promise, refuse, admit, apologise, suggest… thay cho một loạt said.",
         "**Agree, refuse, offer, promise + to V**; **advise, remind, warn, persuade + người + to V**.",
@@ -522,11 +522,11 @@ const tiecNuoi = lesson({
         ["Quá khứ", "We cut the budget.", "I wish we hadn't cut the budget."],
         ["Phàn nàn về người khác", "The supplier keeps changing the date.", "I wish the supplier would stop changing the date."],
       ),
-      mistake("If I would have known, I would have told you.", "If I had known, I would have told you.", "Động từ tiếng Việt không đổi dạng ở vế “nếu”, nên học trò hay đặt would have vào cả hai vế. Trong câu điều kiện loại 3, vế if phải là had + V3, would have chỉ nằm ở vế chính."),
+      mistake("If I would have known, I would have told you.", "If I had known, I would have told you.", "Động từ tiếng Việt không đổi dạng ở vế “nếu”, nên người học hay đặt would have vào cả hai vế. Trong câu điều kiện loại 3, vế if phải là had + V3, would have chỉ nằm ở vế chính."),
       mistake("I wish I didn't send that email yesterday.", "I wish I hadn't sent that email yesterday.", "Tiếc nuối về quá khứ phải dùng wish + had + V3. Wish + quá khứ đơn chỉ dùng cho hiện tại. Tiếng Việt không đổi thì nên người học chỉ nhìn chữ yesterday mà quên lùi thì."),
       mistake("If we had knew the price, we would have ordered more.", "If we had known the price, we would have ordered more.", "Sau had phải là V3. Know, knew, known là bộ ba bất quy tắc người Việt hay lẫn nhất."),
       tip("Khi nói nhanh, **would have** được đọc gần như **would've** /ˈwʊd.əv/, và **had** rút gọn thành **'d**: **If I'd known, I would've called.** Trong vế if, 'd là had chứ không phải would."),
-      teacher("Với những học trò hay rối, tôi có một mẹo: trước khi nói, hãy **nói ra thực tế** trước đã. “Thực tế: mình không kiểm thử, dự án trễ.” Rồi **đảo ngược cả hai vế và lùi thì**: If we had tested it, we wouldn't have been late. Mỗi ngày làm như vậy với năm câu, chỉ sau một tuần bạn sẽ ít nhầm hẳn. Và nhớ: câu tiếc nuối dùng để **rút kinh nghiệm**, đừng dùng để đổ lỗi cho đồng nghiệp trong cuộc họp."),
+      habit("Nói **sự thật** trước: “Mình không kiểm thử, nên dự án trễ.” Rồi **đảo nghĩa cả hai vế và lùi thì**: If we had tested the app, the project wouldn't have been late. Làm với hai ba chuyện có thật trong tuần. Khi họp, dùng câu này để rút kinh nghiệm, đừng dùng để đổ lỗi."),
       summary(
         "Loại 3, điều không có thật trong quá khứ: **If + had + V3, would have + V3**. Would have chỉ nằm ở vế chính, không bao giờ ở vế if.",
         "Câu hỗn hợp, nguyên nhân quá khứ và kết quả hiện tại: **If + had + V3, would + V** (thường có now).",
@@ -679,7 +679,7 @@ const thuyetTrinh = lesson({
         ["Bỏ qua chi tiết thừa", "I won't go through every number, but…"],
       ),
       tip("Ngừng một nhịp **sau** mỗi cụm dẫn dắt và **sau** câu hỏi tu từ: **That brings me to costs.** (ngừng) **So why are costs rising?** (ngừng) Câu hỏi bắt đầu bằng why, what, how thường **xuống giọng** ở cuối, không lên giọng như câu hỏi Yes/No."),
-      teacher("Tôi đã ngồi nghe rất nhiều bài thuyết trình của học viên. Bài nào cũng đủ ý, nhưng bài hay là bài **người nghe luôn biết mình đang ở đâu**. Trước mỗi buổi thuyết trình, hãy viết sẵn năm câu: câu nêu trọng tâm, câu nêu bố cục, hai câu chuyển ý và câu kết, rồi tập nói to trước gương. Nội dung bạn có thể quên một chút, nhưng năm câu ấy sẽ giữ bạn không lạc. Và đừng đọc slide: slide để người nghe nhìn, còn bạn nói cho họ biết **hình ấy có nghĩa là gì**."),
+      habit("Trước khi thuyết trình, viết sẵn năm câu: câu nêu trọng tâm, câu nêu bố cục, hai câu chuyển ý và câu kết, rồi tập nói to. Nội dung quên một chút vẫn được; năm câu ấy giúp **người nghe luôn biết bạn đang ở đâu**. Và đừng đọc slide, hãy nói hình trên đó có nghĩa là gì."),
       summary(
         "Nêu trọng tâm và bố cục ngay đầu: **What I'd like to focus on today is…**, **My talk is divided into three parts.**",
         "Chuyển ý bằng **Moving on to…**, **That brings me to…**; có to sau move on.",
@@ -807,7 +807,7 @@ const damPhan = lesson({
   lecture: {
     title: "Ngôn ngữ mềm, đề xuất và nhượng bộ",
     blocks: [
-      p("Anh Nam, trưởng nhóm mua hàng ở TP.HCM, ngồi đàm phán với một nhà cung cấp Singapore. Anh mở lời: **Your price is too high. We want ten per cent discount.** Không khí lập tức căng thẳng, và đối phương không nhượng bộ đồng nào. Cùng yêu cầu ấy, nếu anh nói **We were wondering if you could be a little more flexible on price**, cuộc nói chuyện đã khác hẳn. Trong đàm phán, **cách nói** quyết định không kém **điều bạn nói**."),
+      p("Anh Nam, trưởng nhóm mua hàng ở TP.HCM, ngồi đàm phán với một nhà cung cấp Singapore. Anh mở lời: **Your price is too high. We want a ten per cent discount.** Không khí lập tức căng thẳng, và đối phương không nhượng bộ đồng nào. Cùng yêu cầu ấy, nếu anh nói **We were wondering if you could be a little more flexible on price**, cuộc nói chuyện đã khác hẳn. Trong đàm phán, **cách nói** quyết định không kém **điều bạn nói**."),
       p("Người Việt khi đàm phán bằng tiếng Anh hay dùng câu quá thẳng như **We want a lower price.** Người nghe có thể thấy bạn thiếu thiện chí. Hãy **nói giảm, nói mềm** bằng cách dùng thì quá khứ tiếp diễn, động từ khuyết thiếu và từ giảm nhẹ."),
       table(
         ["Câu thẳng", "Câu mềm hơn"],
@@ -838,7 +838,7 @@ const damPhan = lesson({
         ["Chốt thỏa thuận", "So, to confirm, we've agreed on… / I'll put that in writing and send it to you today."],
       ),
       tip("Đừng từ chối bằng **No.** trơn. Hãy mở đầu bằng **I see your point, but…** hoặc **I'm afraid we can't…, but we could…** để giữ không khí hợp tác."),
-      teacher("Học trò đi làm hay hỏi tôi: nói mềm như vậy có bị coi là yếu thế không? Không đâu. Kinh nghiệm của tôi là **mềm ở lời, chắc ở điều kiện**. Bạn có thể nói rất lịch sự, nhưng mỗi lần nhượng bộ phải đổi lấy một điều: **We could…, if you…** Trước mỗi buổi đàm phán, hãy viết ra ba câu đề xuất có điều kiện và một câu từ chối lịch sự, rồi tập nói đến khi trôi chảy. Chuẩn bị kỹ thì lúc căng thẳng bạn mới không quay về câu cộc lốc."),
+      habit("**Mềm ở lời, chắc ở điều kiện**: mỗi lần nhượng bộ phải đổi lấy một điều, theo mẫu **If you…, we could…** Trước buổi đàm phán, viết ra ba đề xuất có điều kiện và một câu từ chối lịch sự, rồi tập nói to, để lúc căng thẳng không buột ra câu cộc lốc."),
       summary(
         "Làm mềm yêu cầu: **I was wondering if + S + could…**, **Would you be willing to + V?**, thêm **a little, slightly**.",
         "Sau I was wondering if là **trật tự câu kể**: if you could, không phải if could you.",
@@ -1028,11 +1028,6 @@ export const tiengAnhB2: Course = {
     "Người đi làm cần dùng tiếng Anh với đồng nghiệp, khách hàng hoặc đối tác nước ngoài",
     "Người đã học xong B1 muốn nâng tiếng Anh lên mức làm việc chuyên nghiệp",
   ],
-  teacher: {
-    name: "Thầy Michael Grant",
-    initials: "MG",
-    bio: "Người dẫn dắt khóa B2. Chú trọng tiếng Anh công việc: họp, email, thuyết trình và xử lý tình huống.",
-  },
   faqs: [
     { q: "Mình cần trình độ nào để học khóa B2?", a: "Bạn nên nắm chắc ngữ pháp B1 như thì hiện tại hoàn thành, câu bị động và câu điều kiện loại 1, 2. Nếu chưa chắc, hãy làm bài kiểm tra xếp lớp trước." },
     { q: "Học xong B2 thì học gì tiếp?", a: "Bạn học tiếp khóa C1 để luyện diễn đạt tinh tế và học thuật hơn." },

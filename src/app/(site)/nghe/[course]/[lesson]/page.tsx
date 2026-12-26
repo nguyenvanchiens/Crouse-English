@@ -48,11 +48,11 @@ export default async function RealPassagePage(props: PageProps<"/nghe/[course]/[
       </article>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {next && (
-          <Link href={realHref(next)} className="btn btn-primary">
+          <Link href={realHref(next)} className="btn btn-primary text-balance text-center">
             Nghe đoạn tiếp: {next.title}
           </Link>
         )}
-        <Link href={`/hoc/${ctx.course.slug}/${ctx.lesson.slug}`} className="btn btn-ghost">
+        <Link href={`/hoc/${ctx.course.slug}/${ctx.lesson.slug}`} className="btn btn-ghost text-balance text-center">
           Học bài {ctx.course.level}: {ctx.lesson.title}
         </Link>
       </div>

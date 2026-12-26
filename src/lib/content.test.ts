@@ -70,7 +70,43 @@ function checkItem(e: Exercise) {
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
+const unquoted = (text: string) => text.replace(/“[^”]*”/g, " ");
+/** Nobody teaches these lessons in a classroom: whoever explains has no pupils, no marking, no "in my experience". */
+const NARRATOR =
+  /học trò|đứng lớp|(lớp|học viên|mẹo|kinh nghiệm|lời khuyên|cách luyện) (của )?tôi(?!\p{L})|(?<!\p{L})tôi (hay|thường|luôn|vẫn|dạy|dặn|giao|khuyên|bảo|chọn|cho từ|có một (mẹo|bài)|(thấy|gặp|chưa) (các bạn|người|nhiều|lỗi|lớp|học|ai)) |(kể|nói) với tôi|hỏi tôi|chấm bài|chữa (bài|email|biên bản)/iu;
+const PROMISE = /sẽ tự|tự (nhiên )?bật|không bao giờ (quên|sai|còn)|(một|hai|ba|vài|mấy) (tuần|tháng) (là|sau|thôi)|sau (một|hai|ba|vài|mấy) (tuần|tháng)|hết quên/iu;
+const EXPLAINING = new Set(["body", "why", "points", "note", "explain", "tip"]);
+
+/** Every sentence that explains something in a step, wherever it stands. */
+function explanations(x: unknown, key = ""): string[] {
+  if (typeof x === "string") return EXPLAINING.has(key) ? [x] : [];
+  if (Array.isArray(x)) return x.flatMap((y) => explanations(y, key));
+  return x && typeof x === "object" ? Object.entries(x).flatMap(([k, v]) => explanations(v, k)) : [];
+}
+
 describe("content integrity", () => {
+  it("writes Vietnamese accents as whole letters", async () => {
+    // a mark stored apart from its letter ("ê" + "´") is drawn beside it by many fonts, and no search finds the word
+    const files = (import.meta as unknown as { glob: (p: string, o: object) => Record<string, () => Promise<string>> }).glob("../content/**/*.ts", { query: "?raw", import: "default" });
+    const texts = await Promise.all(Object.entries(files).map(async ([file, load]) => [file, await load()] as const));
+    expect(texts.length).toBeGreaterThan(150);
+    const loose = texts.flatMap(([file, text]) => text.split("\n").filter((line) => line.normalize("NFC") !== line).map((line) => `${file}: ${line.trim().slice(0, 100)}`));
+    expect(loose).toEqual([]);
+  });
+  it("explains without a teacher who does not exist", () => {
+    let read = 0;
+    const found: string[] = [];
+    for (const c of COURSES) {
+      for (const l of c.modules.flatMap((m) => m.lessons)) {
+        for (const text of l.steps.flatMap((s) => explanations(s))) {
+          read++;
+          if (NARRATOR.test(unquoted(text))) found.push(`${c.slug}/${l.slug}: ${text.slice(0, 120)}`);
+        }
+      }
+    }
+    expect(read).toBeGreaterThan(4000);
+    expect(found).toEqual([]);
+  });
   it("has unique course slugs and lesson slugs per course", () => {
     expect(new Set(COURSES.map((c) => c.slug)).size).toBe(COURSES.length);
     for (const c of COURSES) {
@@ -156,12 +192,15 @@ function followsFormat(l: Lesson, course: string) {
   expect(lec.blocks.some((b) => b.kind === "table")).toBe(true);
   expect(lec.blocks.filter((b) => b.kind === "mistake").length).toBeGreaterThanOrEqual(2);
   expect(lec.blocks.some((b) => b.kind === "tip")).toBe(true);
-  expect(lec.blocks.some((b) => b.kind === "teacher"), "teacher block").toBe(true);
+  expect(lec.blocks.filter((b) => b.kind === "habit"), "one thing to do on one's own").toHaveLength(1);
   for (const b of lec.blocks) {
     if (b.kind === "table") for (const row of b.rows) expect(row.length).toBe(b.headers.length);
-    if (b.kind !== "text" && b.kind !== "tip" && b.kind !== "teacher" && b.kind !== "summary") expect(JSON.stringify(b)).not.toContain("**");
-    // the teacher is a course persona: no invented length of career
-    if (b.kind === "teacher") expect(b.body, "teacher block claims years of teaching").not.toMatch(/\d+ năm|năm mươi năm|nửa thế kỷ|mấy chục năm|chục năm/i);
+    if (b.kind !== "text" && b.kind !== "tip" && b.kind !== "habit" && b.kind !== "summary") expect(JSON.stringify(b)).not.toContain("**");
+    if (b.kind === "habit") {
+      expect(b.body.length, "a habit is read in a moment").toBeLessThanOrEqual(340);
+      expect(unquoted(b.body), "a habit speaks to the learner, not of a teacher").not.toMatch(/(?<!\p{L})tôi(?!\p{L})/iu);
+      expect(unquoted(b.body), "a habit promises no result").not.toMatch(PROMISE);
+    }
   }
 
   if (vocab.type !== "vocab") throw new Error("vocab step");
@@ -230,7 +269,6 @@ describe("A1 to C1 path", () => {
       ["tieng-anh-c1", "C1"],
     ]);
     expect(path.every((c) => c.status === "open")).toBe(true);
-    expect(new Set(path.map((c) => c.teacher.name)).size, "each level has its own teacher").toBe(5);
   });
 
   it("puts the pronunciation course first as step 0", () => {

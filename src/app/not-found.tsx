@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/game/battle";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { TabBar } from "@/components/site/tab-bar";
+
+export const metadata: Metadata = { title: "Không tìm thấy trang | Crouse English" };
 
 /** Outside the (site) group, so it brings the site's header and footer itself: a lost visitor keeps the menu. */
 export default function NotFound() {

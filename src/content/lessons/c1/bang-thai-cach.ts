@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "bang-thai-cach",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Thể giả định sau động từ, tính từ và trong thành ngữ cố định",
     blocks: [
-      p("Hãy đọc câu này trong một biên bản họp: **The director insisted that he be present.** Nhiều học viên giỏi của tôi đã sửa thành he is present hoặc he was present, vì nghĩ người viết quên chia động từ. Thật ra đây là **thể giả định** (subjunctive): sau một số động từ và tính từ mang nghĩa yêu cầu, đề nghị, tầm quan trọng, động từ trong mệnh đề that giữ nguyên **dạng nguyên mẫu**, bất kể chủ ngữ là ai và thì của câu chính là gì."),
+      p("Hãy đọc câu này trong một biên bản họp: **The director insisted that he be present.** Nhiều người giỏi tiếng Anh vẫn muốn sửa thành he is present hoặc he was present, vì nghĩ người viết quên chia động từ. Thật ra đây là **thể giả định** (subjunctive): sau một số động từ và tính từ mang nghĩa yêu cầu, đề nghị, tầm quan trọng, động từ trong mệnh đề that giữ nguyên **dạng nguyên mẫu**, bất kể chủ ngữ là ai và thì của câu chính là gì."),
       table(
         ["Nhóm", "Từ thường gặp", "Cấu trúc", "Ví dụ"],
         ["Động từ", "insist, recommend, demand, suggest, propose, request, require", "V + that + S + V nguyên mẫu", "The doctor recommended that she rest."],
@@ -18,8 +18,8 @@ export default lesson({
       p("Ba điều cần nhớ khi dùng thể giả định: động từ **không thêm -s** dù chủ ngữ là he, she, it; động từ be luôn là **be**, không phải is, are, was; và phủ định chỉ cần đặt **not** trước động từ, không mượn do, does, did."),
       ex("The committee demanded that the report be rewritten.", "Ủy ban yêu cầu viết lại bản báo cáo.", "Be rewritten là bị động ở thể giả định: be + V3."),
       ex("It is essential that every employee complete the safety training.", "Điều thiết yếu là mọi nhân viên phải hoàn thành khóa huấn luyện an toàn.", "Complete không thêm -s dù chủ ngữ là every employee."),
-      mistake("We recommend that he took more rest.", "We recommend that he take more rest. / We recommend that he should take more rest.", "Học viên lẫn với cấu trúc lùi thì của wish và It's time (I wish he took…) nên đổi take thành took. Câu chính ở hiện tại (recommend) mà động từ sau that lại ở quá khứ là sai trong mọi biến thể tiếng Anh. Dùng nguyên mẫu take (trang trọng) hoặc should take."),
-      mistake("The board demanded the director to resign immediately.", "The board demanded that the director resign immediately. / The board demanded that the director should resign immediately.", "Tiếng Việt nói “yêu cầu ai làm gì”, nên học viên dùng demand + người + to V giống ask. Demand không có mẫu này: dùng demand that + S + V nguyên mẫu (hoặc should + V). Trong văn trang trọng, dù câu chính ở quá khứ, động từ sau that vẫn ở nguyên mẫu, không lùi thì."),
+      mistake("We recommend that he took more rest.", "We recommend that he take more rest. / We recommend that he should take more rest.", "Người học lẫn với cấu trúc lùi thì của wish và It's time (I wish he took…) nên đổi take thành took. Câu chính ở hiện tại (recommend) mà động từ sau that lại ở quá khứ là sai trong mọi biến thể tiếng Anh. Dùng nguyên mẫu take (trang trọng) hoặc should take."),
+      mistake("The board demanded the director to resign immediately.", "The board demanded that the director resign immediately. / The board demanded that the director should resign immediately.", "Tiếng Việt nói “yêu cầu ai làm gì”, nên người học dùng demand + người + to V giống ask. Demand không có mẫu này: dùng demand that + S + V nguyên mẫu (hoặc should + V). Trong văn trang trọng, dù câu chính ở quá khứ, động từ sau that vẫn ở nguyên mẫu, không lùi thì."),
       p("Người Anh thường thay thể giả định bằng **should + V nguyên mẫu**: The doctor recommended that he should take more rest. Trong văn thân mật, tiếng Anh-Anh còn chấp nhận **động từ chia bình thường**: The doctor recommended that he took more rest; It is important that she doesn't miss it. Tất cả đều đúng. Thể giả định (nguyên mẫu) nghe trang trọng hơn, là chuẩn trong văn học thuật và tiếng Anh Mỹ; khi viết trang trọng, hãy dùng nguyên mẫu hoặc should."),
       tip("Coi chừng **insist** và **suggest** có hai nghĩa. Khi nghĩa là **yêu cầu**, dùng thể giả định: She insisted that he stay. Khi nghĩa là **khẳng định một sự thật** hoặc **ngụ ý**, chia động từ bình thường: He insisted that he was innocent (anh ta khăng khăng rằng mình vô tội)."),
       p("Thể giả định còn sống sót trong một số **thành ngữ cố định**. Không cần phân tích ngữ pháp, chỉ cần học thuộc như một khối:"),
@@ -32,8 +32,8 @@ export default lesson({
         ["suffice it to say", "chỉ cần nói rằng", "Suffice it to say, the meeting didn't go well."],
       ),
       ex("If need be, we can postpone the launch by a week.", "Nếu cần, chúng ta có thể lùi buổi ra mắt một tuần.", "Không nói if need is hay if needed be. Thành ngữ là cụm cố định, không chia động từ."),
-      mistake("It is important that she don't miss the interview.", "It is important that she not miss the interview. / It is important that she should not miss the interview.", "Học viên biết thể giả định dùng nguyên mẫu nên đổi doesn't thành don't. Nhưng thể giả định phủ định không mượn do: chỉ cần not + V nguyên mẫu, hoặc should not. (Tiếng Anh-Anh thân mật cũng chấp nhận động từ chia bình thường, nhưng khi đó phải chia đúng: she doesn't miss.)"),
-      teacher("Nói thật với các bạn, khi đứng lớp tôi thấy thể giả định là thứ học viên Việt **nhận ra khi đọc** nhưng **không dám dùng khi viết**, vì sợ bị chấm là quên chia động từ. Tôi dặn hai điều. Một: khi viết bài luận hay email trang trọng, cứ mạnh dạn viết It is essential that everyone be... Hai: nếu vẫn thấy chưa yên tâm, dùng lối **should** của người Anh, vừa đúng vừa an toàn. Mỗi ngày đặt ba câu với recommend, insist và It is vital that, đọc to lên cho quen tai."),
+      mistake("It is important that she don't miss the interview.", "It is important that she not miss the interview. / It is important that she should not miss the interview.", "Người học biết thể giả định dùng nguyên mẫu nên đổi doesn't thành don't. Nhưng thể giả định phủ định không mượn do: chỉ cần not + V nguyên mẫu, hoặc should not. (Tiếng Anh-Anh thân mật cũng chấp nhận động từ chia bình thường, nhưng khi đó phải chia đúng: she doesn't miss.)"),
+      habit("Mỗi ngày đặt ba câu với **recommend, insist** và **It is vital that**, đọc to cho quen tai: It is vital that everyone **be** on time. Nếu ngại người đọc tưởng bạn quên chia động từ, dùng lối **should** của người Anh: It is vital that everyone should be on time. Cả hai đều đúng."),
       summary(
         "Văn trang trọng và tiếng Anh Mỹ: sau **insist, recommend, demand, suggest, propose, request, require** + that, động từ ở **dạng nguyên mẫu**, không thêm -s, be giữ nguyên là be.",
         "Sau **It is essential / vital / crucial / important / imperative that** cũng dùng động từ nguyên mẫu.",

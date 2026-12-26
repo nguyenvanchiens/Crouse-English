@@ -45,11 +45,6 @@ export const tiengAnhB1: Course = {
     "Người đã học xong A2 hoặc đã nói được những câu giao tiếp hằng ngày",
     "Người đi làm cần tự tin trò chuyện, phỏng vấn và thảo luận bằng tiếng Anh",
   ],
-  teacher: {
-    name: "Thầy Quang Huy",
-    initials: "QH",
-    bio: "Người dẫn dắt khóa B1. Chú trọng luyện phản xạ nói và kể chuyện bằng tiếng Anh.",
-  },
   faqs: [
     { q: "Làm sao biết mình đủ trình độ để học B1?", a: "Nếu bạn đã dùng được thì hiện tại, quá khứ đơn và nói được những câu giao tiếp hằng ngày, bạn có thể học B1. Bạn cũng có thể làm bài kiểm tra trình độ miễn phí để chắc chắn." },
     { q: "Học xong B1 thì học gì tiếp?", a: "Bạn học tiếp khóa B2: Tiếng Anh công việc, tập trung vào viết email, họp, thuyết trình và đàm phán. Mỗi cấp có chứng chỉ riêng." },

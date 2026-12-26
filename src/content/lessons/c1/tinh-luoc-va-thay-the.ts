@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tinh-luoc-va-thay-the",
@@ -16,7 +16,7 @@ export default lesson({
         ["guess", "I guess so.", "I guess not.", "(thân mật, hay gặp ở Mỹ)"],
       ),
       ex("Is the director coming to the dinner? — I'm afraid not. She's still in Singapore.", "Giám đốc có đến bữa tối không? — Tiếc là không. Bà ấy vẫn đang ở Singapore.", "I'm afraid not là cách lịch sự để báo một tin không vui, không phải là “tôi sợ”."),
-      mistake("Will it rain tomorrow? — I don't hope so.", "Will it rain tomorrow? — I hope not.", "Tiếng Việt nói “tôi không mong vậy”, nên học viên dịch thẳng thành I don't hope so. Với hope và be afraid, tiếng Anh chỉ đặt not ở cuối: I hope not, I'm afraid not."),
+      mistake("Will it rain tomorrow? — I don't hope so.", "Will it rain tomorrow? — I hope not.", "Tiếng Việt nói “tôi không mong vậy”, nên người học dịch thẳng thành I don't hope so. Với hope và be afraid, tiếng Anh chỉ đặt not ở cuối: I hope not, I'm afraid not."),
       p("Kỹ thuật thứ hai: **do so** thay cho cả một cụm động từ, hay gặp trong văn viết trang trọng, email công việc và báo cáo. Còn **one / ones** thay cho một danh từ đếm được đã nhắc trước đó."),
       ex("The board asked all departments to cut costs, and most of them did so within a month.", "Hội đồng quản trị yêu cầu mọi phòng ban cắt giảm chi phí, và phần lớn đã làm vậy trong vòng một tháng.", "Did so thay cho cut costs. Trong văn nói, người ta thường chỉ nói did."),
       ex("These chairs are too low. Have you got any higher ones?", "Mấy chiếc ghế này thấp quá. Anh có chiếc nào cao hơn không?", "Ones thay cho chairs. Đây chính là chữ “cái, chiếc” của tiếng Việt: cái màu xanh là the blue one."),
@@ -33,8 +33,8 @@ export default lesson({
       p("Kỹ thuật thứ tư: **tỉnh lược sau trợ động từ**. Khi động từ chính đã rõ, người bản xứ dừng ở trợ động từ, hoặc ở **to** nếu là động từ nguyên mẫu có to."),
       ex("I haven't finished the report yet, but Minh has.", "Tôi chưa làm xong báo cáo, nhưng Minh thì xong rồi.", "Has thay cho has finished the report."),
       ex("Would you like to join us for lunch? — I'd love to.", "Anh có muốn ăn trưa cùng chúng tôi không? — Tôi rất muốn.", "Giữ lại to, không nói I'd love. Chữ to là dấu hiệu cho người nghe biết có động từ bị lược đi."),
-      mistake("Have you sent the invoice? — Yes, I sent.", "Have you sent the invoice? — Yes, I have.", "Tiếng Việt trả lời “Rồi, tôi gửi rồi”, nên học viên giữ động từ và bỏ trợ động từ. Tiếng Anh làm ngược lại: giữ trợ động từ, bỏ động từ chính."),
-      teacher("Khi đứng lớp, tôi hay thấy học viên giỏi ngữ pháp nói **quá đủ**, vì sợ thiếu là sai. Tôi dặn: mỗi khi định lặp lại nguyên cụm từ người kia vừa nói, hãy dừng lại và tự hỏi **“Mình có thể dừng ở trợ động từ không?”**. Mỗi tối, lấy năm câu hỏi Yes/No trong ngày và tập trả lời chỉ bằng trợ động từ: Yes, I have. No, she didn't. I hope so. Làm đủ hai tuần, miệng các bạn sẽ tự gọn lại."),
+      mistake("Have you sent the invoice? — Yes, I sent.", "Have you sent the invoice? — Yes, I have.", "Tiếng Việt trả lời “Rồi, tôi gửi rồi”, nên người học giữ động từ và bỏ trợ động từ. Tiếng Anh làm ngược lại: giữ trợ động từ, bỏ động từ chính."),
+      habit("Trước khi lặp lại nguyên cụm người kia vừa nói, tự hỏi: **dừng ở trợ động từ được không?** Nhớ lại năm câu hỏi Yes/No trong ngày và trả lời thật gọn: **Yes, I have. No, she didn't. I hope so. I'm afraid not.** Nói đủ cả câu không sai, nhưng nghe nặng nề."),
       summary(
         "**So / not** thay cho cả mệnh đề sau think, hope, expect, believe, be afraid: I hope not, I'm afraid so. Không nói I don't hope so.",
         "**Do so** thay cho cả cụm động từ (hợp văn trang trọng); **one / ones** thay danh từ đếm được. Danh từ không đếm được thì chỉ cần bỏ đi.",

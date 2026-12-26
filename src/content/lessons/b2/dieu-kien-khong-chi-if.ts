@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "dieu-kien-khong-chi-if",
@@ -19,7 +19,7 @@ export default lesson({
       ),
       p("Quy tắc về thì giống hệt câu điều kiện với if: sau **unless, provided that, as long as, in case** ta dùng **hiện tại đơn** để nói về tương lai, không dùng will. Riêng **otherwise** không mở đầu mệnh đề điều kiện mà mở đầu **mệnh đề kết quả**, nên phía sau nó dùng will, may, would… bình thường. Về dấu câu, viết **. Otherwise,** hoặc **; otherwise,** chứ không nối hai mệnh đề chỉ bằng một dấu phẩy."),
       ex("Unless we receive the payment by Friday, we will stop the delivery.", "Nếu đến thứ Sáu chúng tôi không nhận được thanh toán, chúng tôi sẽ ngừng giao hàng.", "Unless = if… not. Câu này tương đương: If we don't receive the payment by Friday…"),
-      mistake("Unless you don't hurry, you'll miss the train.", "Unless you hurry, you'll miss the train.", "Tiếng Việt nói “trừ khi… không thì…” rất quen miệng, nên học trò thêm don't vào sau unless. Nhưng unless đã mang sẵn nghĩa phủ định; thêm not nữa là phủ định hai lần, câu thành ngược nghĩa."),
+      mistake("Unless you don't hurry, you'll miss the train.", "Unless you hurry, you'll miss the train.", "Tiếng Việt nói “trừ khi… không thì…” rất quen miệng, nên người học thêm don't vào sau unless. Nhưng unless đã mang sẵn nghĩa phủ định; thêm not nữa là phủ định hai lần, câu thành ngược nghĩa."),
       ex("I'll bring my laptop in case the projector doesn't work.", "Tôi sẽ mang theo máy tính xách tay phòng khi máy chiếu không chạy.", "Tôi mang máy tính dù thế nào đi nữa. In case nói về việc làm trước để đề phòng."),
       table(
         ["Câu", "Ý nghĩa thật"],
@@ -30,9 +30,9 @@ export default lesson({
       ex("We need to leave now. Otherwise, we'll be late for the meeting.", "Chúng ta phải đi ngay bây giờ. Nếu không thì sẽ trễ họp mất.", "Otherwise = nếu không làm điều vừa nói. Otherwise là trạng từ, nên đặt nó đầu câu mới (sau dấu chấm) hoặc sau dấu chấm phẩy, và có dấu phẩy phía sau: We need to leave now; otherwise, we'll be late. Muốn nối gọn trong một câu thì dùng or: Leave now or you'll be late."),
       p("**Suppose / supposing** dùng để đưa ra một giả thiết rồi hỏi tiếp, rất hay gặp khi bàn phương án dự phòng. Dùng **hiện tại** khi tình huống hoàn toàn có thể xảy ra, dùng **quá khứ** khi nó khó xảy ra hoặc chỉ là tưởng tượng."),
       ex("Supposing you lost your job tomorrow, what would you do?", "Giả sử ngày mai bạn mất việc, bạn sẽ làm gì?", "Lost là quá khứ giả định, đi với would ở vế sau, giống câu điều kiện loại 2."),
-      mistake("Suppose if the client says no, what will we do?", "Suppose the client says no, what will we do?", "Dịch từng chữ “giả sử nếu” nên học trò đặt cả suppose lẫn if. Suppose đã làm nhiệm vụ của if, chỉ dùng một trong hai."),
+      mistake("Suppose if the client says no, what will we do?", "Suppose the client says no, what will we do?", "Dịch từng chữ “giả sử nếu” nên người học đặt cả suppose lẫn if. Suppose đã làm nhiệm vụ của if, chỉ dùng một trong hai."),
       tip("Mẹo nhớ nhanh: **unless = if not**; **in case = chuẩn bị trước cho chắc**; **as long as = miễn là**; **otherwise = không thì…**. Khi làm bài, hãy thử thay unless bằng if… not. Nếu câu vẫn đúng nghĩa thì bạn đã chọn đúng."),
-      teacher("Có một bẫy mà lớp nào tôi cũng thấy học trò rơi vào: nhầm **in case** với **if**. Tôi hay bảo các bạn tự hỏi một câu: **việc này làm bây giờ, hay chỉ làm khi chuyện kia xảy ra?** Làm ngay bây giờ để phòng hờ thì dùng in case, chờ chuyện xảy ra mới làm thì dùng if. Mỗi sáng trước khi ra khỏi nhà, hãy tự nói một câu với in case: **I'm taking a raincoat in case it rains.** Nói mãi thành quen, lúc cần sẽ tự bật ra đúng."),
+      habit("Phân biệt in case với if bằng một câu hỏi: **làm ngay bây giờ, hay chờ chuyện kia xảy ra mới làm?** Làm ngay để phòng hờ thì dùng in case; chờ xảy ra mới làm thì dùng if. Trước khi ra khỏi nhà, tự nói một câu: **I'm taking a raincoat in case it rains.**"),
       summary(
         "**Unless = if… not.** Không thêm not sau unless: Unless you hurry, không phải Unless you don't hurry.",
         "**In case** = làm ngay bây giờ để phòng hờ; **if** = chỉ làm khi chuyện đó xảy ra.",

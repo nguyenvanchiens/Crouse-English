@@ -84,8 +84,8 @@ export type LectureBlock =
   | { kind: "example"; en: string; vi: string; note?: string }
   | { kind: "tip"; body: string }
   | { kind: "mistake"; wrong: string; right: string; why: string }
-  /** a veteran teacher's advice from years in the classroom; may contain **bold** */
-  | { kind: "teacher"; body: string }
+  /** "Tự luyện": one thing to do on one's own with what the lesson taught; may contain **bold** */
+  | { kind: "habit"; body: string }
   /** "Ghi nhớ": the lesson's key points, closing the lecture; items may contain **bold** */
   | { kind: "summary"; points: string[] };
 
@@ -277,7 +277,6 @@ export interface Course {
   summary: string;
   outcomes: string[];
   audience: string[];
-  teacher: { name: string; bio: string; initials: string };
   faqs: { q: string; a: string }[];
   status: "open" | "soon";
   modules: Module[];

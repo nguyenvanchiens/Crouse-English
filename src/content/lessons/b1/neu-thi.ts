@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "neu-thi",
@@ -38,7 +38,7 @@ export default lesson({
       ),
       ex("If only I spoke Korean! I'd understand my new colleagues.", "Giá mà tôi nói được tiếng Hàn! Tôi sẽ hiểu các đồng nghiệp mới.", "Thực tế: bây giờ tôi không nói được tiếng Hàn. Spoke là quá khứ về hình thức nhưng nói về hiện tại, giống mệnh đề if loại 2."),
       mistake("I wish I can speak English well.", "I wish I could speak English well.", "Tiếng Việt nói “ước gì tôi có thể nói” mà không đổi gì ở động từ, nên người học giữ can. Sau wish, điều ước ở hiện tại phải lùi một thì: can thành could, have thành had, am thành were."),
-      teacher("Khi chấm bài, tôi thấy người học sai câu điều kiện không phải vì không thuộc công thức, mà vì **không hỏi mình đang nghĩ gì**. Trước khi nói, hãy tự hỏi: “Chuyện này có thể xảy ra thật không?” Có thì dùng loại một, không thì lùi thì dùng loại hai. Mỗi tối, các bạn viết ba câu If I were you… để khuyên một người bạn. Lời khuyên có thật thì câu văn cũng nhớ lâu."),
+      habit("Trước khi nói, tự hỏi: **chuyện này có thể xảy ra thật không?** Có thì loại 1, không thì loại 2, động từ sau if lùi về quá khứ. Rồi viết ba câu **If I were you, I'd…** để khuyên một người bạn đang phân vân."),
       summary(
         "Chuyện **có thể xảy ra thật**: If + hiện tại đơn, will + V. Khi nói về tương lai, không đặt will trong mệnh đề if (ngoại lệ: lời nhờ lịch sự If you will wait here, …).",
         "Chuyện **không có thật, tưởng tượng**: If + quá khứ đơn, would + V.",

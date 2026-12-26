@@ -14,7 +14,6 @@ export const toeic: Course = {
     "Làm quen bẫy thường gặp trong đề",
   ],
   audience: ["Người có điểm TOEIC thử từ 350 trở lên", "Sinh viên cần chuẩn đầu ra tiếng Anh"],
-  teacher: { name: "Cô Thanh Tâm", initials: "TT", bio: "Người dẫn dắt khóa luyện thi TOEIC (đang soạn)." },
   faqs: [{ q: "Khóa có luyện Speaking và Writing không?", a: "Khóa này tập trung vào Listening và Reading." }],
   status: "soon",
   modules: [

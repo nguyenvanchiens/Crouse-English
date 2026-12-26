@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "suy-doan-hien-tai",
@@ -32,7 +32,7 @@ export default lesson({
       mistake("He mustn't be at home. His car isn't here.", "He can't be at home. His car isn't here.", "Người Việt nghĩ ngược của must là mustn't. Nhưng mustn't nghĩa là “cấm, không được phép”. Trong tiếng Anh-Anh, đoán phủ định dùng can't. (Tiếng Anh-Mỹ đôi khi nghe must not với nghĩa đoán; bài này dùng can't.)"),
       mistake("She maybe is at the office.", "She may be at the office. / Maybe she is at the office.", "Maybe (một từ) là trạng từ, thường đứng đầu câu. May be (hai từ) là động từ khuyết thiếu + be, đứng sau chủ ngữ. Tiếng Việt chỉ có một chữ “có lẽ” nên người Việt hay trộn hai cách."),
       mistake("You must to be tired.", "You must be tired.", "Sau must, might, could, can't là động từ nguyên mẫu không có to."),
-      teacher("Khi đứng lớp, tôi thấy người học Việt Nam chỉ biết must với nghĩa “phải”, nên nghe câu **You must be Lan's mother** thì tưởng người ta đang ra lệnh. Thật ra đó là câu đoán rất lịch sự: “Chắc chị là mẹ của Lan.” Bài tập mỗi ngày tôi giao cho các bạn: ngồi quán cà phê, nhìn người qua đường và thầm đoán bằng ba mức. **She must be a teacher. He might be a tourist. They can't be students.** Luyện năm phút mỗi ngày, phản xạ sẽ tự đến."),
+      habit("Ngồi quán cà phê, nhìn người qua đường và đoán thầm bằng ba mức: **She must be a teacher. He might be a tourist. They can't be students.** Must ở đây là “chắc là”, không phải “phải”: You must be Lan's mother là một lời đoán lịch sự, không phải mệnh lệnh."),
       summary(
         "must + V: chắc hẳn là (gần như chắc chắn đúng); can't + V: không thể nào (gần như chắc chắn sai).",
         "might / may / could + V: có lẽ, chỉ là một khả năng.",

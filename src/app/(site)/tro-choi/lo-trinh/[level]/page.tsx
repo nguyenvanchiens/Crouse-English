@@ -13,7 +13,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/tro-choi/lo-trinh/[level]">): Promise<Metadata> {
   const { level } = await props.params;
-  return { title: `Lộ trình trò chơi ${level.toUpperCase()} | Crouse English` };
+  return {
+    title: `Lộ trình trò chơi ${level.toUpperCase()} | Crouse English`,
+    description: `Trò chơi theo từng bài của khóa tiếng Anh ${level.toUpperCase()}, chơi lần lượt từ bài đầu đến bài cuối. Miễn phí, chơi ngay trên trình duyệt.`,
+  };
 }
 
 export default async function PathPage(props: PageProps<"/tro-choi/lo-trinh/[level]">) {

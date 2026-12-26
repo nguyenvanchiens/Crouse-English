@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "noi-y-va-ly-do",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Từ nối and, but, or, so, because",
     blocks: [
-      p("Đến bài này, các bạn đã nói được nhiều câu ngắn: I get up at six. I'm sleepy. I drink coffee. Câu nào cũng đúng, nhưng nói liền ba câu như vậy nghe giống người máy. Khi đồng nghiệp hỏi **Why are you late?** hay **Tea or coffee?**, bạn cần nối các ý lại và nói lý do. Chỉ với năm từ nhỏ **and, but, or, so, because**, câu của bạn sẽ tự nhiên hơn hẳn: I get up at six, **so** I'm sleepy, **but** I drink coffee."),
+      p("Đến bài này, các bạn đã nói được nhiều câu ngắn: I get up at six. I'm sleepy. I drink coffee. Câu nào cũng đúng, nhưng nói liền ba câu như vậy nghe giống người máy. Khi đồng nghiệp hỏi **Why are you late?** hay **Tea or coffee?**, bạn cần nối các ý lại và nói lý do. Chỉ với năm từ nhỏ **and, but, or, so, because**, câu của bạn sẽ tự nhiên hơn hẳn: I get up at six **and** I'm sleepy, **so** I drink coffee."),
       table(
         ["Từ nối", "Nghĩa", "Dùng để", "Ví dụ"],
         ["and", "và", "thêm một ý cùng chiều", "I get up at six and I have breakfast at home."],
@@ -31,7 +31,7 @@ export default lesson({
       ex("Why are you late? Because the traffic is bad.", "Sao bạn đến muộn? Vì đường đông quá.", "Trả lời miệng ngắn gọn bằng Because… là tự nhiên. Khi viết thì nối thành một câu: I'm late because the traffic is bad."),
       mistake("I'm tired. Because I work late.", "I'm tired because I work late.", "Khi viết, vế because không đứng một mình thành một câu riêng, vì nó chỉ là lý do của câu trước. Bỏ dấu chấm và nối hai vế lại."),
       tip("Khi nói, **and, but, or** đọc rất nhẹ: and gần như /ən/, but là /bət/, or là /ə/. Còn **because** nhấn âm sau: /bɪˈkɒz/, và khi nói nhanh người Anh hay rút thành /kəz/. Các bạn không cần đọc to những từ này, nhưng đừng bỏ chúng đi."),
-      teacher("Bài tập tôi giao cho các lớp A1 gọi là **“ba câu thành một”**. Mỗi tối, các bạn viết ba câu ngắn thật về ngày hôm nay, rồi nối chúng lại thành một hoặc hai câu dài bằng and, but, so hoặc because. Ví dụ: I'm hungry. It's late. I eat noodles. thành **It's late and I'm hungry, so I eat noodles.** Viết xong, đọc to. Sau hai tuần, các bạn sẽ thấy mình nói chuyện trôi chảy hơn hẳn, dù vẫn chỉ dùng ngữ pháp rất đơn giản."),
+      habit("Viết ba câu ngắn về một ngày bình thường của bạn, rồi nối bằng and, but, so hoặc because. Ví dụ: “I work late. I'm tired. I don't cook.” thành **I work late and I'm tired, so I don't cook.** Đọc to cả câu."),
       summary(
         "**and** thêm ý, **but** nối ý trái ngược, **or** nêu lựa chọn.",
         "**because** đứng trước lý do, **so** đứng trước kết quả: I stay at home **because** it's cold. It's cold, **so** I stay at home.",
@@ -58,10 +58,10 @@ export default lesson({
     reorder("a1-n18-5", "It's cold, so I drink hot tea.", "Vế lý do (It's cold) đứng trước, so đứng trước kết quả (I drink hot tea)."),
     reorder("a1-n18-6", "I like milk, but my son doesn't.", "But nối hai ý trái ngược. Vế sau rút gọn thành my son doesn't (không thích sữa) để khỏi lặp lại like milk."),
     listen("a1-n18-7", "I walk to work because my office is near my house.", ["Tôi đi bộ đi làm vì văn phòng gần nhà.", "Văn phòng gần nhà nên tôi đi xe máy đi làm.", "Tôi đi bộ đi làm nhưng văn phòng xa nhà."], 0, "Walk to work là đi bộ đi làm; because my office is near my house là vì văn phòng gần nhà."),
-    listen("a1-n18-8", "It's rainy today, so I don't walk to work.", ["Hôm nay trời mưa nhưng tôi vẫn đi bộ đi làm.", "Hôm nay trời mưa nên tôi không đi bộ đi làm.", "Tôi không đi làm vì hôm nay trời mưa."], 1, "So đứng trước kết quả: trời mưa nên không đi bộ. Người nói vẫn đi làm, chỉ là không đi bộ."),
+    listen("a1-n18-8", "My office is far, so I don't walk to work.", ["Văn phòng ở xa nhưng tôi vẫn đi bộ đi làm.", "Văn phòng ở xa nên tôi không đi bộ đi làm.", "Tôi không đi làm vì văn phòng ở xa."], 1, "So đứng trước kết quả: văn phòng xa nên không đi bộ. Người nói vẫn đi làm, chỉ là không đi bộ."),
     correct("a1-n18-9", "Because I'm sleepy, so I drink coffee.", ["Because I'm sleepy, I drink coffee.", "I'm sleepy, so I drink coffee.", "I drink coffee because I'm sleepy."], "Tiếng Anh không dùng cả because và so trong một câu. Bỏ một trong hai từ."),
     correct("a1-n18-10", "I take a taxi so it's rainy.", ["I take a taxi because it's rainy.", "It's rainy, so I take a taxi.", "Because it's rainy, I take a taxi."], "Trời mưa là lý do, đi taxi là kết quả. So phải đứng trước kết quả, nên ở đây dùng because (đứng trước lý do), hoặc đổi thứ tự: It's rainy, so I take a taxi."),
-    fill("a1-n18-11", "It's very cold today, ___ I wear a jacket. (nối kết quả)", ["so"], "I wear a jacket là kết quả của trời lạnh, nên dùng so; trước so thường có dấu phẩy."),
+    fill("a1-n18-11", "My office is very cold, ___ I wear a jacket at work. (nối kết quả)", ["so"], "I wear a jacket là kết quả của việc văn phòng lạnh, nên dùng so; trước so thường có dấu phẩy."),
     fill("a1-n18-12", "I love coffee, ___ I never drink it at night. (ý trái ngược)", ["but"], "Thích cà phê nhưng không bao giờ uống buổi tối: hai ý trái ngược nên dùng but."),
     reorder("a1-n18-13", "My office is near my house, so I walk to work.", "Vế đầu là lý do (văn phòng gần nhà), so đứng trước kết quả (tôi đi bộ đi làm)."),
     correct("a1-n18-14", "My father likes tea, so my mother likes coffee.", ["My father likes tea, but my mother likes coffee.", "My father likes tea, and my mother likes coffee."], "Bố thích trà không phải lý do để mẹ thích cà phê, nên không dùng so. Hai ý khác nhau thì dùng but (hoặc and nếu chỉ kể thêm)."),

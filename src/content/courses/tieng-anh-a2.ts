@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../builders";
 import nKyNghiCuaToi from "../lessons/a2/ky-nghi-cua-toi";
 import nNgayXuaToiTung from "../lessons/a2/ngay-xua-toi-tung";
 import nTieuSu from "../lessons/a2/tieu-su";
@@ -53,7 +53,7 @@ const homQua = lesson({
       mistake("I didn't went to school.", "I didn't go to school.", "Đã có didn't báo quá khứ rồi thì động từ chính giữ nguyên mẫu. Người Việt hay đổi cả hai vì sợ thiếu dấu hiệu quá khứ."),
       mistake("Yesterday I go to the market.", "Yesterday I went to the market.", "Tiếng Việt có “hôm qua” là đủ, động từ không đổi. Tiếng Anh có yesterday vẫn phải chia động từ ở quá khứ."),
       mistake("I was go to the market.", "I went to the market.", "Nhiều người nghĩ was nghĩa là “đã” nên ghép was với động từ. Was chỉ là quá khứ của to be; muốn nói “đã đi” thì chỉ cần went."),
-      teacher("Khi đứng lớp, tôi thấy học viên người Việt thuộc quy tắc rất nhanh, nhưng mở miệng ra vẫn “Yesterday I go”, vì trong đầu vẫn nghĩ bằng tiếng Việt. Cách chữa của tôi: **tối nào trước khi ngủ, các bạn hãy nói to năm câu về những việc mình đã làm trong ngày**, bắt đầu bằng I woke up..., I had..., I went... Làm đều ba tuần, miệng các bạn sẽ tự bật ra went, had, bought mà không cần nghĩ. Và nhớ đọc rõ âm cuối: worked mà nuốt mất /t/ thì người nghe tưởng các bạn nói work, tức là chuyện hằng ngày chứ không phải chuyện hôm qua."),
+      habit("Trước khi ngủ, nói to năm câu về những việc đã làm trong ngày: **I woke up… I worked… I watched…** Nhớ đọc rõ âm cuối: worked mà nuốt mất /t/ thì người nghe hiểu thành work, tức là chuyện hằng ngày chứ không phải chuyện đã qua."),
       summary(
         "Kể chuyện đã qua thì động từ phải đổi sang quá khứ, kể cả khi câu đã có yesterday, last week, ago.",
         "Động từ có quy tắc thêm -ed (worked, played); động từ bất quy tắc phải thuộc (go → went, buy → bought).",
@@ -201,7 +201,7 @@ const keHoach = lesson({
       tip("Khi từ chối, người bản xứ thường nói **Sorry** và kèm một lý do ngắn. Chỉ nói “No” nghe rất cộc."),
       mistake("I going to visit my parents.", "I'm going to visit my parents.", "Tiếng Việt nói “tôi định đi” không cần động từ to be, nên người Việt hay bỏ am / is / are. Trong tiếng Anh, going to luôn cần to be đứng trước."),
       mistake("Would you like go to the cinema?", "Would you like to go to the cinema?", "Sau would like phải có to trước động từ. Người Việt hay quên vì câu “bạn có muốn đi” không có từ nối nào."),
-      teacher("Học viên hay hỏi tôi: will và going to khác nhau thế nào, sao mỗi sách nói một kiểu? Tôi đúc kết cho các bạn dễ nhớ: **đã nghĩ từ trước thì going to, đã hẹn đã đặt thì -ing, vừa nghĩ ra thì will**. Chọn nhầm một chút người nghe vẫn hiểu. Cái làm các bạn nghe cứng nhắc là đáp lời mời bằng “Yes, I like” hay một chữ “No”. Các bạn hãy học thuộc hai câu nhận lời và hai câu từ chối trong bài như học số điện thoại, rồi dùng ngay lần tới có người rủ đi cà phê."),
+      habit("Nhớ nhanh: **đã nghĩ từ trước thì going to, đã hẹn đã đặt thì -ing, vừa nghĩ ra thì will**. Chọn lệch một chút người nghe vẫn hiểu. Nói to cho thuộc câu đáp lời rủ: **I'd love to!** hoặc **Sorry, I can't. I'm working on Saturday.** Đừng đáp “Yes, I like” hay một chữ “No”."),
       summary(
         "Dự định đã nghĩ từ trước: am / is / are + going to + động từ nguyên mẫu. Không được bỏ to be.",
         "Cuộc hẹn đã sắp xếp (có giờ, có người, có vé): hiện tại tiếp diễn kèm thời gian, như I'm meeting Lan at seven.",
@@ -346,7 +346,7 @@ const soSanh = lesson({
       mistake("This phone is more cheaper.", "This phone is cheaper.", "Tiếng Việt nói “rẻ hơn” chỉ có một từ “hơn”, nên người Việt thấy more và -er đều là “hơn” rồi dùng cả hai. Đã thêm -er thì không dùng more nữa."),
       mistake("It's the most good restaurant.", "It's the best restaurant.", "Good là bất quy tắc: good → better → the best. Không ghép most với good."),
       mistake("This bag is cheaper that bag.", "This bag is cheaper than that bag.", "Tiếng Việt nói “rẻ hơn cái kia” không cần từ nối, nên người Việt hay quên than. Trong tiếng Anh, có vật đem ra so thì phải có than."),
-      teacher("Ở chợ Việt Nam ai cũng quen câu “bớt chút đi chị”, nên học viên của tôi nhớ chữ cheaper rất nhanh. Cái bẫy nằm ở tính từ dài. Mẹo tôi hay dạy: **vỗ tay đếm âm tiết**. Một tiếng (cheap, big) hoặc hai tiếng tận cùng bằng -y (easy, happy) thì thêm -er; phần lớn từ hai tiếng khác (bor-ing, fa-mous) và mọi từ ba tiếng trở lên (ex-pen-sive, beau-ti-ful) thì dùng more. Mẹo này đúng với hầu hết các từ, nhưng nhớ vài ngoại lệ hay gặp: **quiet, simple, narrow, clever** thường thêm -er (quieter, simpler, narrower, cleverer). Còn good và bad phải thuộc như thuộc tên người nhà: better, the best; worse, the worst. Lần tới đi siêu thị, các bạn hãy thầm so sánh hai món hàng bằng tiếng Anh trước khi bỏ vào giỏ."),
+      habit("**Vỗ tay đếm âm tiết** để chọn -er hay more. Một tiếng (cheap, big) hoặc hai tiếng đuôi -y (easy, happy) thì thêm -er. Phần lớn từ hai tiếng khác (bor-ing, fa-mous) và từ ba tiếng trở lên (ex-pen-sive) thì dùng more. Ngoại lệ: quiet, simple, clever thường thêm -er; tired, bored, fun dùng more; good và bad thì học thuộc."),
       summary(
         "Tính từ ngắn thêm -er / the -est (cheap → cheaper → the cheapest); tính từ dài dùng more / the most.",
         "Đã thêm -er thì không dùng more: không nói more cheaper.",
@@ -497,11 +497,11 @@ const hoiDuong = lesson({
       ),
       p("Muốn hỏi đi mất bao lâu: **How long does it take (to get to...)?** Trả lời: **It takes (me) about + thời gian**. It là chủ ngữ giả, nên dùng does và takes. Nói phương tiện nói chung thì dùng **by bus, by train, by taxi** (không có a, the), riêng đi bộ là **on foot**."),
       ex("How long does it take to get to the airport? It takes about forty minutes by bus.", "Đến sân bay mất bao lâu? Đi xe buýt mất khoảng bốn mươi phút.", "Muốn nói riêng về mình, chèn me vào sau takes: It takes me twenty minutes to walk to work."),
-      mistake("We got out the taxi near the lake.", "We got out of the taxi near the lake.", "Tiếng Việt nói “ra khỏi xe” chỉ cần hai chữ, nên học trò hay bỏ of. Out of là một cụm, không bỏ of được."),
+      mistake("We got out the taxi near the lake.", "We got out of the taxi near the lake.", "Tiếng Việt nói “ra khỏi xe” chỉ cần hai chữ, nên người học hay bỏ of. Out of là một cụm, không bỏ of được."),
       mistake("I go to work by foot.", "I go to work on foot.", "Tiếng Việt nói “đi bằng xe buýt”, “đi bằng chân” cùng một kiểu, nên người Việt dùng by cho cả đi bộ. Đi bộ là on foot, các phương tiện khác mới dùng by."),
       mistake("How long it takes to get there?", "How long does it take to get there?", "Tiếng Việt hỏi “mất bao lâu?” chỉ cần thêm từ để hỏi. Câu hỏi tiếng Anh ở hiện tại đơn cần does đứng trước chủ ngữ, và động từ về nguyên mẫu: take."),
       mistake("Go straight and turn to left.", "Go straight and turn left.", "Turn left là cách nói tự nhiên nhất. Nếu muốn dùng to thì phải có the: turn to the left. Không nói turn to left."),
-      teacher("Khi đứng lớp, tôi thấy học viên chỉ đường rất hay chỉ dùng một chữ “go”: go, go, go, rồi khua tay. Người nghe mất phương hướng. Tôi bảo các bạn: **mỗi bước chỉ đường nên có một giới từ chuyển động**: go along..., go across..., go past... Về nhà, các bạn mở bản đồ trên điện thoại, chọn đường từ nhà mình đến chỗ làm, rồi nói to từng bước bằng tiếng Anh, có ít nhất ba giới từ trong bảng. Cuối cùng thêm một câu It takes me about... Làm vài lần là các bạn tả được cả chặng đường cho khách nước ngoài."),
+      habit("Mở bản đồ trên điện thoại, chọn đường từ nhà đến chỗ làm rồi nói to từng bước. **Mỗi đoạn đường có một giới từ chuyển động**: go along…, go across…, go past…; riêng chỗ rẽ chỉ cần turn left, turn right. Cuối cùng thêm một câu: **It takes me about…**"),
       summary(
         "Giới từ chuyển động trả lời “đi đường nào”: along (dọc theo), across (băng qua), through (xuyên qua), past (đi ngang qua), into, out of, over, under.",
         "Across là qua bề mặt từ bên này sang bên kia (đường, cầu); through là đi bên trong (đường hầm, rừng).",
@@ -657,7 +657,7 @@ const sucKhoe = lesson({
       mistake("You should to rest.", "You should rest.", "Người Việt quen với want to, need to nên thêm to cả sau should. Sau should, must không có to."),
       mistake("I am headache.", "I have a headache.", "Dịch từng chữ “tôi bị đau đầu” nên dùng to be. Tiếng Anh dùng have + tên bệnh."),
       mistake("He have to work today.", "He has to work today.", "Tiếng Việt không chia động từ theo ngôi, nên người Việt hay quên. He, she, it đi với has to."),
-      teacher("Khi đứng lớp, cặp từ tôi phải chữa nhiều nhất là **mustn't** và **don't have to**. Học viên dịch cả hai là “không phải” nên dùng lẫn lộn. Tôi dạy thế này: mustn't là **tấm biển cấm**, như biển cấm hút thuốc; don't have to là **được miễn**, như Chủ nhật được miễn đi làm. Gặp câu nào các bạn cũng tự hỏi: đây là biển cấm hay được miễn? Thêm một điều nữa: khuyên người lớn tuổi hay sếp mà nói You should... thì nghe hơi thẳng. Thêm I think phía trước cho mềm: I think you should rest."),
+      habit("Mustn't là **biển cấm**: You mustn't smoke here. Don't have to là **được miễn**: You don't have to work on Sunday. Nói to hai điều cấm, hai điều được miễn ở chỗ làm hay ở trường. Với người lớn tuổi hay sếp, thêm I think cho mềm: **I think you should rest.**"),
       summary(
         "Nói bệnh: have + a + tên bệnh (I have a headache, a sore throat), không nói I am headache.",
         "Should / shouldn't để khuyên; sau should và must không có to.",
@@ -811,7 +811,7 @@ const banDaTung = lesson({
       mistake("I have visited Hue last year.", "I visited Hue last year.", "Tiếng Việt dùng “đã” cho mọi chuyện đã qua, nên người Việt tưởng have + V3 là “đã”. Có thời gian cụ thể (last year) thì phải dùng quá khứ đơn."),
       mistake("I haven't never seen snow.", "I've never seen snow.", "“Chưa bao giờ” nghe như câu phủ định nên nhiều người nghĩ phải thêm not. Never đã mang nghĩa phủ định, thêm not là phủ định hai lần."),
       mistake("I have been to abroad.", "I have been abroad.", "Tiếng Việt nói “ra nước ngoài” nên người Việt hay thêm to. Abroad đã có nghĩa là “ở nước ngoài”, không cần giới từ."),
-      teacher("Tôi hay bảo các bạn học viên: thì hiện tại hoàn thành giống như **lật cuốn album cuộc đời**, chỉ hỏi có tấm ảnh đó hay không, chưa hỏi chụp lúc nào. Hễ có ai hỏi “khi nào”, “năm nào”, các bạn gấp album lại và kể bằng quá khứ đơn như ở bài Hôm qua bạn làm gì. Bài tập mỗi ngày tôi giao: viết ba câu I've never... về những điều các bạn chưa từng làm và ba câu Have you ever...? để hỏi bạn bè. Đó là bộ câu mở chuyện dễ nhất khi gặp người nước ngoài."),
+      habit("Hình dung **cuốn album cuộc đời**: chỉ hỏi có tấm ảnh đó hay không thì dùng Have you ever…?; hỏi chụp khi nào, ở đâu thì gấp album lại và kể bằng quá khứ đơn. Viết ba câu **I've never…** về điều bạn chưa từng làm và ba câu **Have you ever…?** để hỏi bạn bè."),
       summary(
         "Trải nghiệm trong đời, không nói khi nào: have / has + V3 (I've been to Hue).",
         "Hỏi: Have you ever + V3? Trả lời ngắn: Yes, I have. / No, I haven't.",
@@ -947,11 +947,6 @@ export const tiengAnhA2: Course = {
     "Người đã học xong A1 hoặc nắm được thì hiện tại đơn và động từ to be",
     "Người muốn tự tin xử lý các tình huống giao tiếp hằng ngày khi đi làm, đi du lịch",
   ],
-  teacher: {
-    name: "Cô Ngọc Anh",
-    initials: "NA",
-    bio: "Người dẫn dắt khóa A2. Giải thích ngữ pháp bằng tình huống đời thường của người đi làm.",
-  },
   faqs: [
     { q: "Mình chưa học khóa A1 thì có vào thẳng A2 được không?", a: "Được, nếu bạn đã dùng được động từ to be và thì hiện tại đơn. Nếu chưa chắc, hãy làm bài kiểm tra trình độ trước." },
     { q: "Học xong khóa này có thi được chứng chỉ A2 (KET, bậc 2) không?", a: "Khóa dạy gần hết phần ngữ pháp của đề A2. Còn bốn điểm đề hay hỏi mà ở đây học trong khóa B1: for và since (bài “Đã… được bao lâu rồi”), to V hay V-ing (bài “Động từ theo sau là gì?”), câu bị động (bài “Tin tức và sự việc”), who, which, that (bài “Người mà, cái mà”). Học thêm bốn bài đó, rồi làm vài đề mẫu trước khi thi." },

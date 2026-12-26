@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { MyCourses } from "@/components/my-courses";
 import { getCourseSummaries } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Khóa học của tôi | Crouse English" };
+export const metadata: Metadata = {
+  title: "Khóa học của tôi | Crouse English",
+  description: "Các khóa bạn đang học, bài học tiếp theo và chứng chỉ đã nhận.",
+  robots: { index: false },
+};
 
 export default async function MyCoursesPage() {
   const courses = await getCourseSummaries();

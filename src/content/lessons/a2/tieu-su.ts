@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tieu-su",
@@ -31,10 +31,10 @@ export default lesson({
       ex("After he left school, he worked in a factory.", "Học hết phổ thông, anh ấy vào làm ở một nhà máy.", "Leave school là học xong phổ thông, không phải “rời khỏi trường” theo nghĩa đen."),
       ex("When I was twenty-two, I got my first job.", "Năm hai mươi hai tuổi, tôi có công việc đầu tiên.", "Tiếng Việt nói “năm hai mươi hai tuổi”. Tiếng Anh nói When I was twenty-two, hoặc at the age of twenty-two."),
       ex("My grandparents got married before the war.", "Ông bà tôi cưới nhau trước chiến tranh.", "Before ở đây đi với một danh từ: before the war."),
-      mistake("I born in 1995.", "I was born in 1995.", "Tiếng Việt “tôi sinh năm…” không có chữ nào tương ứng với was, nên học trò hay bỏ. Tiếng Anh bắt buộc phải có was / were trước born."),
+      mistake("I born in 1995.", "I was born in 1995.", "Tiếng Việt “tôi sinh năm…” không có chữ nào tương ứng với was, nên người học hay bỏ. Tiếng Anh bắt buộc phải có was / were trước born."),
       mistake("She got married on 2010.", "She got married in 2010.", "Chỉ có năm thì dùng in. Có ngày cụ thể mới dùng on: on 12 June 2010."),
-      mistake("After finish university, I moved to Hanoi.", "After I finished university, I moved to Hanoi.", "“After finish” là sai: sau after không dùng động từ nguyên mẫu. Tiếng Việt “sau khi tốt nghiệp” không cần chủ ngữ nên học trò hay viết thiếu. Hãy dùng mệnh đề đầy đủ: After I finished university..., hoặc dùng V-ing: After finishing university..."),
-      teacher("Bài tập tôi hay giao cho các lớp A2 là: **viết một tiểu sử năm câu về ông bà hoặc bố mẹ mình**, có năm sinh, năm cưới, công việc, và ít nhất một câu với before, after hay when. Rồi đọc to lên. Tôi nghe rất nhiều bạn đọc năm như đọc số điện thoại, “one nine nine eight”. Người bản xứ nghe sẽ khựng lại ngay. Các bạn hãy tập đọc năm sinh của từng người trong nhà cho trơn miệng trước đã."),
+      mistake("After finish university, I moved to Hanoi.", "After I finished university, I moved to Hanoi.", "“After finish” là sai: sau after không dùng động từ nguyên mẫu. Tiếng Việt “sau khi tốt nghiệp” không cần chủ ngữ nên người học hay viết thiếu. Hãy dùng mệnh đề đầy đủ: After I finished university..., hoặc dùng V-ing: After finishing university..."),
+      habit("Viết tiểu sử năm câu về ông bà hoặc bố mẹ: năm sinh, năm cưới, công việc, và ít nhất một câu có before, after hoặc when. Rồi đọc to, để ý cách đọc năm: 1998 là **nineteen ninety-eight**, không đọc từng số như đọc số điện thoại."),
       summary(
         "Năm sinh luôn có was / were: I was born in 1995, không nói I born.",
         "Năm và tháng dùng in (in 1998, in May); ngày cụ thể dùng on (on 5 May 1998).",

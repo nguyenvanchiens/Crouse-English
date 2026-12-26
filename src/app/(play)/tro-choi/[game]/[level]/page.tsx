@@ -16,7 +16,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/tro-choi/[game]/[level]">): Promise<Metadata> {
   const { game, level } = await props.params;
-  return { title: `${GAME_NAMES[game] ?? "Trò chơi"} ${level.toUpperCase()} | Crouse English` };
+  const name = GAME_NAMES[game] ?? "Trò chơi";
+  return {
+    title: `${name} ${level.toUpperCase()} | Crouse English`,
+    description: `Trò chơi “${name}” với từ và câu tiếng Anh ${level.toUpperCase()}, lấy từ chính bài học. Miễn phí, chơi ngay trên trình duyệt.`,
+  };
 }
 
 export default async function GamePage(props: PageProps<"/tro-choi/[game]/[level]">) {

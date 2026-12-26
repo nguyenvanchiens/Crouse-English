@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "mua-ve-va-di-lai",
@@ -40,7 +40,7 @@ export default lesson({
         ["21.05", "twenty-one oh five", "five past nine in the evening"],
       ),
       p("Trên loa nhà ga hay trong bản tin thời tiết, bạn sẽ còn nghe chữ **will** (nói gọn là 'll): The train **will** arrive at ten. It **will** be sunny tomorrow. Lúc này chỉ cần nghe ra và hiểu là “sẽ”; cách dùng will bạn học ở khóa A2. Còn khi tự nói về chuyến đi đã định, cứ dùng **I'm going…** Câu “I will go to Oxford tomorrow” không sai ngữ pháp, nhưng nghe như bạn vừa mới quyết định, trong khi vé đã nằm trong túi."),
-      teacher("Ở quầy vé, nhiều bạn học viên của tôi chỉ nói đúng hai chữ: Oxford, tomorrow. Người bán vé vẫn hiểu. Nhưng gọi điện, viết email hay đi thi thì hai chữ ấy không đủ: thẻ của giám khảo chỉ ghi **TRAIN – TIME?**, còn câu hỏi thì các bạn phải tự dựng. Cách tôi cho cả lớp luyện: mở một trang bán vé tàu, chọn một chuyến bất kỳ rồi nói to bốn câu: **I'm going to Hue on Saturday. What time does the train leave? What time does it arrive? How much is a ticket?** Mỗi ngày một chuyến, chỉ sau một tuần là bốn câu ấy tự bật ra."),
+      habit("Mở một trang bán vé tàu, chọn một chuyến bất kỳ và nói to: **I'm going to Hue on Saturday.** Rồi tự hỏi, tự đáp theo giờ và giá trên trang đó: **What time does the train leave? It leaves at… What time does it arrive? It arrives at… How much is a ticket? It's…** Giờ từ 13 trở lên thì nhớ **trừ 12**."),
       summary(
         "Việc đã sắp xếp dùng **am / is / are + V-ing** và một thời điểm sắp tới: I'm **going** to Oxford **tomorrow**.",
         "Giờ tàu, giờ xe dùng **hiện tại đơn**: The train **leaves** at ten. What time **does** it **arrive**?",

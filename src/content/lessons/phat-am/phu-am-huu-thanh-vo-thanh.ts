@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "phu-am-huu-thanh-vo-thanh",
@@ -8,7 +8,7 @@ export default lesson({
     title: "Các cặp phụ âm và hai âm /θ/, /ð/",
     blocks: [
       p("Trong cuộc họp, một kỹ sư người Việt nói “I sink so” thay cho **I think so** (tôi nghĩ vậy). Đồng nghiệp người Anh mỉm cười, vì sink là chìm. Phụ âm tiếng Anh có nhiều âm không có trong tiếng Việt, và nhiều cặp âm chỉ khác nhau ở **một chi tiết nhỏ**: dây thanh có rung hay không."),
-      p("Phụ âm **vô thanh** chỉ có hơi đi ra, dây thanh **không rung**. Phụ âm **hữu thanh** có cùng vị trí môi và lưỡi, nhưng dây thanh **rung**. Vì vậy chúng đi thành từng cặp: miệng đặt y hệt nhau, chỉ khác ở cổ họng. Phần lớn các cặp có **cặp từ tối thiểu**, tức hai từ chỉ khác nhau đúng một âm; riêng /ʃ/–/ʒ/ và /θ/–/ð/ hầu như không có cặp thông dụng, nên tôi cho từ ví dụ."),
+      p("Phụ âm **vô thanh** chỉ có hơi đi ra, dây thanh **không rung**. Phụ âm **hữu thanh** có cùng vị trí môi và lưỡi, nhưng dây thanh **rung**. Vì vậy chúng đi thành từng cặp: miệng đặt y hệt nhau, chỉ khác ở cổ họng. Phần lớn các cặp có **cặp từ tối thiểu**, tức hai từ chỉ khác nhau đúng một âm; riêng /ʃ/–/ʒ/ và /θ/–/ð/ hầu như không có cặp thông dụng, nên trong bảng là từ ví dụ."),
       table(
         ["Vô thanh", "Hữu thanh", "Cặp từ tối thiểu hoặc từ ví dụ"],
         ["/p/", "/b/", "pig – big"],
@@ -29,7 +29,7 @@ export default lesson({
       p("Người miền Bắc thường đọc “s” và “x” giống nhau, nên **/ʃ/** (she) dễ bị đọc thành **/s/** (see). Với /ʃ/, môi hơi chu tròn ra trước, lưỡi lùi lại, như khi ra hiệu “suỵt”. Người miền Nam lại hay đọc chữ “v” gần như “d” hoặc “gi”, nên very nghe như “ye-ry”. Với **/v/**, **răng trên phải chạm môi dưới** và cổ họng rung."),
       ex("She sells sea shells on the seashore.", "Cô ấy bán vỏ sò trên bờ biển.", "Câu luyện lưỡi nổi tiếng: she, shells, shore có /ʃ/ môi chu tròn; sells, sea có /s/ môi dẹt."),
       mistake("very đọc thành “ye-ry”, video đọc thành “dì-đêu”", "very /ˈver.i/, video /ˈvɪd.i.əʊ/: răng trên chạm môi dưới", "Trong giọng miền Nam, chữ “v” thường được đọc gần với “d” hoặc “gi”. Tiếng Anh thì bắt buộc môi dưới chạm răng trên, nếu không very sẽ không còn là very."),
-      teacher("Tôi luôn bảo học trò: **hãy để lưỡi ra ngoài khi nói th**, đừng xấu hổ. Người Việt ngại thò lưỡi vì thấy không lịch sự, nhưng trong tiếng Anh đó là điều bắt buộc. Mỗi sáng các bạn đứng trước gương đọc năm lần: **“I think this is the third thing.”** Nhìn thấy đầu lưỡi thì đúng, không thấy thì làm lại."),
+      habit("Đứng trước gương, đọc chậm năm lần: **“I think this is the third thing.”** Mỗi chữ th phải nhìn thấy đầu lưỡi giữa hai hàm răng; không thấy thì đọc lại. Lúc đầu có thể hơi ngại, nhưng thò đầu lưỡi chính là cách đọc đúng của /θ/ và /ð/."),
       summary(
         "Cặp vô thanh và hữu thanh đặt miệng giống nhau, chỉ khác **dây thanh có rung** hay không.",
         "Phép thử: đặt tay lên cổ, /s/ im lặng, /z/ rung.",

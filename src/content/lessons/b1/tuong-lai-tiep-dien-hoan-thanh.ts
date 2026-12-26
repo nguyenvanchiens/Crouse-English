@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tuong-lai-tiep-dien-hoan-thanh",
@@ -30,7 +30,7 @@ export default lesson({
       mistake("By the time you will arrive, I will have left.", "By the time you arrive, I will have left.", "Giống mệnh đề if trong câu điều kiện loại 1 mà bạn đã học ở A2 (cuối chương này, bài Nếu… thì… sẽ ôn lại), sau by the time dùng hiện tại đơn dù đang nói về tương lai. Người Việt nghĩ “tương lai thì phải có will” nên thêm will ở cả hai vế."),
       mistake("By Friday, I will have finish the project.", "By Friday, I will have finished the project.", "Sau will have phải là V3. Người Việt nói nhanh hay nuốt đuôi -ed nên viết cũng quên luôn."),
       tip("Mẹo phân biệt: nghĩ tới **một bức ảnh chụp** tại thời điểm tương lai. Trong ảnh việc **đang làm dở** thì dùng will be + V-ing. Trong ảnh việc **đã xong xuôi** thì dùng will have + V3. Khi nói, will have rút gọn thành **I'll have**, đọc lướt như /aɪl əv/."),
-      teacher("Khi đứng lớp, tôi thấy người học hiểu hai thì này rất nhanh nhưng lại ít khi dám dùng, cứ quay về will cho an toàn. Tôi giao cho các bạn bài này: **mỗi sáng viết hai câu về ngày hôm đó**, một câu “At three this afternoon, I'll be…” và một câu “By tonight, I'll have…”. Tối về đối chiếu xem mình nói có đúng không. Vừa luyện ngữ pháp, vừa luyện sắp xếp công việc."),
+      habit("Mỗi sáng viết hai câu về ngày hôm đó: **At three this afternoon, I'll be…** và **By tonight, I'll have…** Tối về xem mình đoán có đúng không. Câu đầu tả việc đang dở ở một thời điểm, câu sau tả việc đã xong trước một mốc."),
       summary(
         "Will be + V-ing: việc sẽ đang diễn ra tại một thời điểm trong tương lai (this time tomorrow, at eight tomorrow).",
         "Will have + V3: việc sẽ xong trước một mốc trong tương lai (by Friday, by the end of the year).",

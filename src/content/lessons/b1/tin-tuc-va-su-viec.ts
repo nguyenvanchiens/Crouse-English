@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tin-tuc-va-su-viec",
@@ -31,7 +31,7 @@ export default lesson({
       mistake("The thief was arrest yesterday.", "The thief was arrested yesterday.", "Tiếng Việt động từ không đổi dạng, “bị bắt” vẫn là “bắt”, nên người học quên thêm -ed. Sau was / were phải là V3 (arrested), không dùng động từ nguyên mẫu."),
       mistake("The accident was happened at night.", "The accident happened at night.", "Người học thấy tai nạn là chuyện “không ai muốn”, giống như bị làm gì đó, nên thêm was. Nhưng happen là nội động từ, không có tân ngữ, nên không bao giờ dùng ở dạng bị động."),
       mistake("This house built in 1990.", "This house was built in 1990.", "Tiếng Việt nói “Ngôi nhà này xây năm 1990” mà không cần chữ “được”, nên người học bỏ luôn be. Tiếng Anh bắt buộc phải có was / were trước V3."),
-      teacher("Có một bài tập tôi giao cho mọi lớp và chưa bao giờ thấy thừa: **mỗi sáng đọc một mẩu tin tiếng Anh ngắn, gạch chân mọi cụm be + V3**, rồi tự hỏi “Ai làm việc này, và vì sao bài báo không nói ra?” Làm vậy một tuần, các bạn sẽ thấy câu bị động không còn là công thức trong sách, mà là cách người bản xứ kể chuyện hằng ngày."),
+      habit("Đọc một mẩu tin tiếng Anh ngắn, gạch chân mọi cụm **be + V3**, rồi tự hỏi: ai làm việc này, và vì sao bài báo không nói ra? Thường là vì không ai biết, hoặc vì việc đã xảy ra quan trọng hơn người làm."),
       summary(
         "Câu bị động: **be + V3**. Hiện tại đơn: am / is / are + V3; quá khứ đơn: was / were + V3.",
         "Dùng bị động khi **sự việc quan trọng hơn người làm**; chỉ thêm **by** khi người làm là thông tin đáng chú ý.",

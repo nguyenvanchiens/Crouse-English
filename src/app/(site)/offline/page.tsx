@@ -14,6 +14,7 @@ export default function OfflinePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-1 items-center px-4 py-20 sm:px-6">
       <EmptyState
+        heading="h1"
         title="Không có kết nối mạng"
         body="Trang này chưa được lưu trên máy. Đã luyện nhanh trên máy này thì vẫn ôn từ cũ được, những trang từng mở khi có mạng cũng vậy. Tiến độ học vẫn lưu trên máy và không mất."
       >

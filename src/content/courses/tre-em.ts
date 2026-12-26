@@ -10,7 +10,6 @@ export const treEm: Course = {
   summary: "Khóa đang soạn: trẻ học từ vựng và câu ngắn qua trò chơi, bài hát và truyện tranh.",
   outcomes: ["Từ vựng về gia đình, trường học, con vật", "Nghe và hát theo bài hát tiếng Anh", "Tự tin nói câu ngắn"],
   audience: ["Trẻ từ 6 đến 12 tuổi", "Phụ huynh muốn con học tiếng Anh tại nhà"],
-  teacher: { name: "Cô Mai Linh", initials: "ML", bio: "Người dẫn dắt khóa tiếng Anh trẻ em (đang soạn)." },
   faqs: [{ q: "Phụ huynh có cần ngồi cùng con không?", a: "Không bắt buộc. Bài học được thiết kế để trẻ tự học." }],
   status: "soon",
   modules: [

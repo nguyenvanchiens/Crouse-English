@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "than-phien-va-xu-ly",
@@ -23,9 +23,9 @@ export default lesson({
       ex("We regret that your order was delayed due to a technical problem.", "Chúng tôi lấy làm tiếc vì đơn hàng của quý khách bị chậm do sự cố kỹ thuật."),
       mistake("I want you to give me my money back now.", "I would like a full refund, please.", "Dịch thẳng “Tôi muốn anh trả lại tiền” nghe như ra lệnh. Trong khiếu nại trang trọng, dùng I would like hoặc I would be grateful if you could…"),
       mistake("I'm afraid of we can't accept returns after thirty days.", "I'm afraid we can't accept returns after thirty days.", "I'm afraid of + danh từ nghĩa là “sợ cái gì”. Khi báo tin không vui, sau I'm afraid là cả một mệnh đề, không có of."),
-      mistake("We apologise for send you the wrong invoice.", "We apologise for sending you the wrong invoice.", "For là giới từ nên động từ sau nó phải ở dạng V-ing. Tiếng Việt không chia động từ nên học trò hay để nguyên mẫu."),
+      mistake("We apologise for send you the wrong invoice.", "We apologise for sending you the wrong invoice.", "For là giới từ nên động từ sau nó phải ở dạng V-ing. Tiếng Việt không chia động từ nên người học hay để nguyên mẫu."),
       tip("Khi viết thư phản hồi khiếu nại, nhớ công thức **“Cảm ơn, xin lỗi, giải thích ngắn, giải pháp”**: Thank you for… / We apologise for… / This was due to… / We will… Đừng bao giờ chỉ xin lỗi mà không nói bạn sẽ **làm gì** tiếp theo."),
-      teacher("Khi dạy các lớp cho nhân viên khách sạn và hãng hàng không, bài học tôi dặn đi dặn lại là: **người đang giận không cần nghe bạn giỏi ngữ pháp, họ cần thấy bạn hiểu họ**. Vì vậy câu đầu tiên luôn là ghi nhận: “I completely understand how frustrating this must be.” Luyện thế này: mỗi tuần tự viết **một thư khiếu nại** về một chuyện có thật (đồ ăn giao chậm, máy giặt hỏng), rồi đổi vai, tự viết **thư trả lời** của công ty. Viết được cả hai chiều thì bạn xử lý tình huống nào cũng vững."),
+      habit("Viết **một thư khiếu nại** về chuyện có thật (đồ ăn giao chậm, máy giặt hỏng), rồi đổi vai, viết **thư trả lời** của công ty. Ngay sau câu cảm ơn mở đầu, thêm một câu ghi nhận: **I completely understand how frustrating this must be.** Người đang giận cần được hiểu trước, rồi mới nghe giải thích."),
       summary(
         "Khiếu nại mở đầu bằng I am writing to complain about…; nêu yêu cầu bằng I would like… chứ không phải I want you to…",
         "Dùng bị động để nêu sự việc mà không chỉ tay vào người: The wrong item was delivered.",
@@ -54,7 +54,7 @@ export default lesson({
     reorder("b2-n16-6", "Your order was sent to the wrong address.", "Câu bị động giúp công ty nhận lỗi mà không đổ cho một nhân viên cụ thể."),
     listen("b2-n16-7", "I'm afraid the item you ordered is out of stock.", ["Tôi e là mặt hàng quý khách đặt đã hết hàng.", "Tôi sợ mặt hàng quý khách đặt bị hỏng.", "Mặt hàng quý khách đặt sẽ về vào tuần sau."], 0, "I'm afraid ở đây không phải “tôi sợ” mà là “tôi e rằng”, báo tin không vui."),
     listen("b2-n16-8", "As a gesture of goodwill, we would like to offer you a free night.", ["Để tỏ thiện chí, chúng tôi xin giảm cho quý khách nửa giá phòng.", "Để giữ phòng, quý khách cần trả trước cho chúng tôi một đêm.", "Rất tiếc, chúng tôi không thể hoàn tiền phòng cho quý khách.", "Để tỏ thiện chí, chúng tôi xin tặng quý khách một đêm miễn phí."], 3, "As a gesture of goodwill: để thể hiện thiện chí, thường đi kèm một món đền bù."),
-    correct("b2-n16-9", "I am writing to complain for the poor service at your restaurant.", ["I am writing to complain about the poor service at your restaurant."], "Complain đi với about (phàn nàn về điều gì). Tiếng Việt “phàn nàn vì…” dễ khiến học trò dùng for."),
+    correct("b2-n16-9", "I am writing to complain for the poor service at your restaurant.", ["I am writing to complain about the poor service at your restaurant."], "Complain đi với about (phàn nàn về điều gì). Tiếng Việt “phàn nàn vì…” dễ khiến người học dùng for."),
     correct("b2-n16-10", "The parcel was deliver to the wrong address.", ["The parcel was delivered to the wrong address."], "Câu bị động là be + V3: was delivered. Người Việt hay nuốt âm cuối nên viết cũng quên đuôi -ed."),
     fill("b2-n16-11", "Thank you for ___ this matter to our attention. (bring)", ["bringing"], "Thank you for + V-ing, vì for là giới từ. Bring something to someone's attention: báo cho ai biết một vấn đề."),
     fill("b2-n16-12", "If you return the item within thirty days, we will give you a full ___. (tiền hoàn lại)", ["refund"], "A full refund: hoàn lại toàn bộ tiền. Refund vừa là danh từ vừa là động từ."),

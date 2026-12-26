@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, GraduationCap, Lightbulb, ListChecks, TriangleAlert, Volume2 } from "lucide-react";
+import { Check, Dumbbell, Lightbulb, ListChecks, TriangleAlert, Volume2 } from "lucide-react";
 import type { LectureBlock, LectureStep, LessonMedia } from "@/content/types";
 import { LessonMediaCard } from "./lesson-media";
 import { Rich } from "@/components/ui/rich";
@@ -119,12 +119,12 @@ function Block({ block, tts }: { block: LectureBlock; tts: boolean }) {
           </ul>
         </section>
       );
-    case "teacher":
+    case "habit":
       return (
         <aside className="rounded-2xl border-[2.5px] border-ink bg-grape-soft px-5 py-4">
           <p className="flex items-center gap-2 font-display font-bold">
-            <GraduationCap className="size-5" aria-hidden />
-            Kinh nghiệm của thầy cô
+            <Dumbbell className="size-5" aria-hidden />
+            Tự luyện
           </p>
           <p className="mt-2 leading-relaxed">
             <Rich text={block.body} />

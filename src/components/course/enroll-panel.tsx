@@ -28,9 +28,7 @@ export function EnrollPanel({ course }: { course: Course }) {
     );
   }
 
-  if (!ready) return <div className="clay h-56 animate-pulse bg-card" aria-hidden />;
-
-  if (started) {
+  if (ready && started) {
     return (
       <div className="clay p-5 sm:p-6">
         <p className="font-display text-xl font-bold">{standing.passed ? "Bạn đã qua khóa này" : "Bạn đang học khóa này"}</p>
@@ -46,9 +44,12 @@ export function EnrollPanel({ course }: { course: Course }) {
     );
   }
 
+  // what a newcomer is offered is in the page as it is sent; a learner sees an outline until their progress is read
   const first = lessons[0].lesson;
   return (
-    <div className="clay p-5 sm:p-6">
+    <>
+    {!ready && <div className="clay hidden h-56 animate-pulse bg-card learner:block" aria-hidden />}
+    <div className={`clay p-5 sm:p-6 ${ready ? "" : "learner:hidden"}`}>
       <p className="font-display text-3xl font-extrabold">Miễn phí</p>
       <p className="mt-1 text-ink-soft">
         {lessonParts(lessons.map((x) => x.lesson)).join(", ")}, khoảng {formatHours(contentHours(course))} giờ bài học. Không cần đăng ký tài khoản.
@@ -76,5 +77,6 @@ export function EnrollPanel({ course }: { course: Course }) {
         </p>
       )}
     </div>
+    </>
   );
 }

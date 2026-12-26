@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "viet-luan-va-tom-tat",
@@ -33,7 +33,7 @@ export default lesson({
       mistake("In conclusion, public transport is good. Another benefit is that it creates jobs.", "In conclusion, public transport reduces congestion and pollution, so it deserves greater investment.", "Văn nghị luận tiếng Việt quen “mở rộng vấn đề” ở kết bài, nên nhiều bạn đưa thêm ý mới vào đoạn cuối. Bài luận tiếng Anh không làm vậy: kết bài chỉ khẳng định lại và tóm tắt, không thêm lập luận mới."),
       p("Để **tránh đạo văn**: giữ nguyên câu chữ thì đặt trong ngoặc kép và ghi nguồn; diễn đạt lại vẫn phải ghi nguồn (According to a 2016 study in the BMJ…). Chỉ đổi vài từ mà giữ nguyên khung câu gốc (**patchwriting**) vẫn bị coi là đạo văn. Để bài **liền mạch**, dùng **this / these + danh từ tóm ý** (this increase, these findings) thay cho việc lặp lại cả câu trước."),
       tip("Mẹo **gập sách**: đọc đoạn gốc hai lần, gập sách lại, viết theo trí nhớ, rồi mở ra so sánh. Thấy chuỗi **ba bốn từ liền nhau** giống hệt bản gốc (trừ thuật ngữ) thì viết lại. Cuối cùng hỏi thêm: bản của mình có **mất** thành phần nghĩa nào không (tiền bạc, thời gian, phạm vi some / most, độ chắc chắn may / will)?"),
-      teacher("Khi chấm bài luận C1, tôi thấy người Việt không thiếu ý mà thiếu **thói quen đánh giá**. Bài nào cũng “mặt lợi… mặt hại… tóm lại cả hai đều quan trọng”. Mỗi tuần, các bạn chọn hai bài báo tiếng Anh cùng chủ đề, gộp chúng trong **đúng ba câu** (điểm chung, điểm khác, kết luận của từng tác giả), rồi viết thêm **một câu đánh giá** có rào đón: The second argument seems more convincing because… Tự kiểm tra: “Nếu hai tác giả đọc bản của mình, họ có thấy ý mình bị bóp méo không?”."),
+      habit("Chọn hai bài báo tiếng Anh cùng chủ đề, gộp lại trong **đúng ba câu** (điểm chung, điểm khác, kết luận của từng tác giả). Rồi xuống dòng viết **một câu đánh giá** có rào đón: The second argument seems more convincing because… Kiểm lại: hai tác giả đọc bản của bạn có thấy ý họ bị méo không?"),
       summary(
         "Diễn đạt lại C1: **danh từ hóa**, **đổi góc nhìn**, **thay từ giữ văn phong**; kết hợp ít nhất hai kỹ thuật và không đánh rơi thành phần nghĩa nào (cannot afford có ý tiền bạc).",
         "Giữ nguyên phạm vi và mức chắc chắn của câu gốc (some, may); thay từ phải giữ **kết hợp từ** (take action, không grab measures).",

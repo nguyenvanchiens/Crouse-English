@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "so-thich",
@@ -37,7 +37,7 @@ export default lesson({
       ),
       mistake("Do you like cooking? Yes, I like.", "Do you like cooking? Yes, I do.", "Tiếng Việt trả lời “Có, tôi thích”, nên người Việt hay đáp Yes, I like. Tiếng Anh không để like đứng trơ trọi ở cuối; câu trả lời ngắn chỉ cần Yes, I do."),
       tip("Đuôi **-ing** đọc là /ɪŋ/: kết thúc bằng âm mũi ở cuống lưỡi, gần giống vần “inh” của tiếng Việt, nhưng **không bật thành /k/**: swimming là /ˈswɪm.ɪŋ/, không phải “xuy-mink”."),
-      teacher("Nhiều bạn học viên hỏi tôi: sao nói mãi vẫn quên -ing? Tôi luôn trả lời: vì các bạn học quy tắc mà không học **cả cụm**. Các bạn hãy viết ra năm sở thích thật của chính mình dưới dạng cụm hoàn chỉnh: **I love cooking. I enjoy walking. I hate waiting.** Dán lên tủ lạnh, mỗi lần mở tủ đọc to một câu. Câu nói về chính mình thì nhớ lâu gấp mười câu trong sách."),
+      habit("Viết năm câu thật về mình, học nguyên cả cụm chứ không học riêng quy tắc: **I love cooking. I enjoy walking. I hate waiting.** Dò xem động từ thứ hai đã có **-ing** chưa, rồi dán lên tủ lạnh, mỗi lần mở tủ đọc to một câu."),
       summary(
         "Công thức: **like / love / enjoy / hate + V-ing**: I love reading. Không để hai động từ nguyên mẫu đứng liền nhau (không nói like read).",
         "Với **he, she, it**, động từ chính vẫn thêm -s: she likes cooking, my father enjoys fishing.",

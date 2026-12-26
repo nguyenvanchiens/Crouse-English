@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cuoi-tuan-vua-roi",
@@ -36,7 +36,7 @@ export default lesson({
       ex("There were a lot of people at the market last Sunday.", "Chủ nhật vừa rồi chợ rất đông người.", "Tiếng Việt nói “chợ đông người”, tiếng Anh nói có nhiều người ở chợ: there were a lot of people."),
       ex("What was the weather like? It was sunny and hot.", "Thời tiết hôm đó thế nào? Trời nắng và nóng.", "What ... like? giống câu What does he look like? ở bài Mô tả một người, dùng để hỏi một thứ như thế nào."),
       tip("Trong câu khẳng định, **was** và **were** đọc nhẹ: /wəz/, /wə/. Trong câu trả lời ngắn thì đọc mạnh: **Yes, I was** /wɒz/. Wasn't đọc là /ˈwɒz.ənt/, nhớ giữ âm /t/ cuối để không lẫn với was."),
-      teacher("Sáng thứ Hai nào đi dạy tôi cũng hỏi các bạn học viên một câu: **How was your weekend?** Và lần nào cũng có người trả lời “It is good”. Các bạn hãy tập cho mình phản xạ: nghe **How was…?** thì miệng trả lời bằng **It was…**. Tối chủ nhật, trước khi ngủ, viết ba câu về cuối tuần của mình: một câu với **was**, một câu với **were**, một câu với **there was/were**. Nhỏ thôi nhưng đều đặn, đó là cách người lớn tuổi như tôi đã học ngoại ngữ."),
+      habit("Tối Chủ nhật, viết ba câu về cuối tuần của mình: một câu với **was**, một câu với **were**, một câu với **there was** hoặc **there were**. Khi có người hỏi **How was your weekend?**, đáp bằng **It was…**, đừng đáp It is."),
       summary(
         "Quá khứ của to be: **I, he, she, it + was**; **you, we, they + were**.",
         "Phủ định **wasn't / weren't**; câu hỏi đảo lên đầu: Were you at home? Yes, I was.",

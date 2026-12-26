@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nghe-nghiep-va-quoc-tich",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "a/an với nghề nghiệp, quốc tịch và câu hỏi Wh- với to be",
     blocks: [
-      p("Gặp một người nước ngoài lần đầu, ở sân bay hay trong buổi họp với đối tác, hai câu bạn gần như chắc chắn sẽ được hỏi là **Bạn làm nghề gì?** và **Bạn là người nước nào?** Bài này giúp bạn trả lời hai câu đó cho đúng, và tự hỏi lại người khác bằng các từ để hỏi **What, Where, Who, How**."),
+      p("Gặp một người nước ngoài lần đầu, ở sân bay hay trong buổi họp với đối tác, hai câu bạn gần như chắc chắn sẽ được hỏi là **Bạn làm nghề gì?** và **Bạn là người nước nào?** Bài này giúp bạn trả lời hai câu đó cho đúng, và hỏi lại người khác bằng các từ để hỏi **What, Where, Who, How**."),
       p("Tiếng Việt nói “Tôi là bác sĩ”, không cần chữ “một”. Tiếng Anh thì khác: khi nói nghề của **một người**, bắt buộc phải có **a** hoặc **an** trước tên nghề. Khi nói về **nhiều người**, bỏ a/an và thêm **-s** vào tên nghề."),
       table(
         ["Chủ ngữ", "Cấu trúc", "Ví dụ"],
@@ -42,7 +42,7 @@ export default lesson({
       ex("Where are your colleagues from? They're from Japan. They're Japanese.", "Đồng nghiệp của bạn đến từ đâu? Họ đến từ Nhật Bản. Họ là người Nhật.", "Nhiều người nên dùng are và they're; quốc tịch Japanese không thêm -s."),
       ex("Who is the woman in the photo? She's my aunt. She's a nurse.", "Người phụ nữ trong ảnh là ai? Đó là cô tôi. Cô ấy là y tá."),
       ex("How are your children? They're fine, thanks.", "Các con bạn thế nào? Các cháu khỏe, cảm ơn bạn.", "How hỏi về sức khỏe, tình trạng, không hỏi về nghề nghiệp."),
-      teacher("Khi đứng lớp, tôi thấy học viên Việt mình mắc lỗi **I am doctor** nhiều đến mức tôi phải đặt ra một luật: **cứ nói nghề là phải nghe thấy chữ a hoặc an**. Mỗi sáng các bạn thử nói to ba câu về ba người trong nhà: My father is a..., My mother is a..., I'm a... Nói đủ một tuần, cái miệng sẽ tự nhớ chữ a thay cho cái đầu."),
+      habit("Nói về nghề của người trong nhà: **My father is a… My mother is a… I'm a…** Trước tên nghề phải nghe thấy **a** hoặc **an**; không nghe thấy thì nói lại cả câu. I am doctor là lỗi rất hay gặp, vì tiếng Việt nói “tôi là bác sĩ”, không có chữ nào ứng với a."),
       summary(
         "Nói nghề của một người phải có **a** hoặc **an**: I'm **a** doctor. He's **an** engineer.",
         "Nhiều người thì bỏ a, an và thêm -s: They're **nurses**.",

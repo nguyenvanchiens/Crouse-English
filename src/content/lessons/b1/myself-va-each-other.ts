@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "myself-va-each-other",
@@ -55,7 +55,7 @@ export default lesson({
       ),
       mistake("I feel myself tired.", "I feel tired.", "Câu này dịch từng chữ từ “tôi thấy mình mệt”. Sau feel, tiếng Anh đi thẳng tới tính từ: feel tired, feel happy, feel better."),
       tip("Mẹo nhớ mặt chữ: một người thì đuôi **-self**, nhiều người thì đuôi **-selves**, giống như shelf thành shelves. Không có chữ hisself hay theirselves: phải là **him**self, **them**selves. Khi nói, nhấn vào phần đuôi: my-SELF, your-SELF, them-SELVES."),
-      teacher("Có lần lớp tôi liên hoan và mời một cô giáo người Úc. Một bạn muốn mời cô “cứ tự nhiên” nên nói: Please eat by yourself. Cô ngơ ngác, vì câu ấy nghĩa là “mời cô ăn một mình”. Câu bạn ấy cần chỉ có hai chữ: **Help yourself!** Còn đây là bài tập nhỏ: tối nay, các bạn nói to hai việc hôm nay **mình tự làm**, ví dụ I cooked dinner **myself**, rồi một việc mà người trong nhà **làm cho nhau**, với **each other**. Nói về chuyện thật của mình thì nhớ lâu hơn học thuộc cái bảng."),
+      habit("Mời khách “cứ tự nhiên” thì nói **Help yourself!** Đừng nói Please eat by yourself, vì câu đó nghĩa là “mời ăn một mình”. Tối nay nói to hai việc bạn **tự làm** (I cooked dinner **myself**) và một việc người trong nhà **làm cho nhau** (We help **each other**)."),
       summary(
         "Người làm và người chịu là một: dùng **myself, yourself, himself, herself, itself, ourselves, yourselves, themselves** (He cut himself).",
         "Học cả cụm: **enjoy yourself**, **help yourself** (cứ tự nhiên), **introduce yourself**, **teach yourself**. Từ hai người thì dùng yourselves.",

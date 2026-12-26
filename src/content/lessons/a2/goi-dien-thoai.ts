@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "goi-dien-thoai",
@@ -36,7 +36,7 @@ export default lesson({
       mistake("Hello, I am Lan. Can I speak to Mr Tran?", "Hello, this is Lan. Can I speak to Mr Tran, please?", "Tiếng Việt nói “Alô, tôi là Lan” nên người Việt dịch thẳng thành I am Lan. Trên điện thoại, người bản xứ xưng tên bằng this is hoặc it's."),
       mistake("Could you to call me back?", "Could you call me back?", "Can, could, would là động từ khuyết thiếu: theo sau là động từ nguyên mẫu, không có to."),
       mistake("Can you call back me later?", "Can you call me back later?", "Tiếng Việt nói “gọi lại cho tôi” nên người học hay đặt me ở cuối. Với call back, đại từ phải chen vào giữa: call me back, call him back."),
-      teacher("Khi đứng lớp, tôi thấy học viên sợ điện thoại không phải vì kém ngữ pháp mà vì **sợ không nghe kịp**. Mẹo của tôi: thuộc lòng câu **Sorry, could you repeat that, please?** và **Could you speak more slowly, please?** Có hai câu này trong túi, các bạn không bao giờ bị “đứng hình”. Mỗi tối, các bạn hãy tự đóng vai cả hai người trong một cuộc gọi, nói to thành tiếng từ lời chào đến lời tạm biệt. Làm vậy một tuần là các bạn nhấc máy tự tin hẳn."),
+      habit("Học thuộc hai câu để không bị khựng khi nghe không kịp: **Sorry, could you repeat that, please? Could you speak more slowly, please?** Rồi tự đóng cả hai vai của một cuộc gọi ngắn, nói to từ lời chào đến lời tạm biệt."),
       summary(
         "Xưng tên qua điện thoại: This is Lan hoặc It's Lan, không nói I am Lan.",
         "Xin gặp: Can I speak to..., please?; người gọi leave a message, người nghe take a message.",

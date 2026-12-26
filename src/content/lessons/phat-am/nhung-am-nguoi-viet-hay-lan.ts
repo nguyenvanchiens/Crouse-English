@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nhung-am-nguoi-viet-hay-lan",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "L và n, r và z, ch và sh, w và v, cụm phụ âm đầu",
     blocks: [
-      p("Một bạn lập trình viên kể với tôi: họp trực tuyến với khách hàng ở Úc, cậu ấy nói “I'll fix the night” và cả phòng im lặng. Cậu ấy định nói **light** (đèn), nhưng giọng quê cậu ấy lẫn **l** với **n**. Mỗi vùng miền của Việt Nam có vài cặp âm hay đọc giống nhau, và khi nói tiếng Anh, thói quen đó đi theo chúng ta. Bài này gom những cặp hay lẫn nhất để các bạn tự tìm ra “âm yếu” của mình."),
+      p("Hình dung một buổi họp trực tuyến với khách hàng ở Úc: một lập trình viên nói “I'll fix the night” và cả phòng im lặng. Cậu ấy định nói **light** (đèn), nhưng giọng quê cậu ấy lẫn **l** với **n**. Mỗi vùng miền của Việt Nam có vài cặp âm hay đọc giống nhau, và khi nói tiếng Anh, thói quen đó đi theo chúng ta. Bài này gom những cặp hay lẫn nhất để các bạn tự tìm ra “âm yếu” của mình."),
       p("Nguyên nhân nằm ở tiếng Việt: ở một số vùng miền Bắc, **l** và **n** đọc lẫn nhau; giọng Bắc đọc **r, d, gi** đều thành /z/; giọng Nam đọc **v** và **gi** gần như /j/ (“dạ”); chữ **ch** tiếng Việt chỉ chạm rồi mở, không xì hơi như /tʃ/; và tiếng Việt **không có cụm phụ âm đầu**, mỗi tiếng chỉ mở đầu bằng một phụ âm."),
       table(
         ["Cặp dễ lẫn", "Ai hay lẫn", "Cách phân biệt", "Cặp từ để luyện"],
@@ -35,7 +35,7 @@ export default lesson({
       mistake("street đọc thành “xờ-trít” (hai âm tiết)", "street /striːt/: một âm tiết, ba phụ âm liền nhau /str/", "Tiếng Việt không có cụm phụ âm đầu nên ta chèn “ơ” cho dễ đọc. Mỗi “ơ” chèn thêm là một âm tiết thừa."),
       mistake("wine đọc thành vine /vaɪn/, west thành vest", "wine /waɪn/, west /west/: môi tròn, răng không chạm môi", "Tiếng Việt không có chữ w, nên thấy w nhiều bạn dùng âm gần nhất là v. Nhưng vine là cây nho, vest là áo lót (người Mỹ dùng để gọi áo gi-lê)."),
       tip("Ba phép thử tự làm ở nhà: **bịt mũi** để kiểm tra /l/ (vẫn nói được) và /n/ (bị tắc); **nhìn gương** để thấy môi tròn ở /w/, /r/ và răng chạm môi ở /v/; **đếm âm tiết** bằng ngón tay khi đọc street, spring, class: phải chỉ là một ngón."),
-      teacher("Nhiều bạn học viên hỏi tôi: “Em có lẫn âm nào không?” Tôi luôn trả lời: **ghi âm rồi tự nghe**. Các bạn đọc chậm từng cặp light – night, rice – “zice”, cheap – sheep, wine – vine, nhờ một người bạn chỉ vào từ bất kỳ cho mình đọc, xem họ có đoán đúng không. Cặp nào họ đoán sai, đó là cặp các bạn luyện năm phút mỗi ngày. Mỗi người chỉ có hai, ba âm yếu thôi, đừng sửa tất cả cùng lúc."),
+      habit("Tìm âm yếu của riêng bạn: ghi âm từng cặp **light – night, rip – zip, cheap – sheep, jet – yet, wine – vine**, vài tiếng sau nghe lại xem cặp nào khó phân biệt. Chọn một cặp để luyện trước; khi đã nghe ra khác nhau thì sang cặp tiếp theo, đừng sửa mọi âm cùng lúc."),
       summary(
         "/l/ hơi ra hai bên lưỡi, /n/ hơi ra mũi: **bịt mũi** để kiểm tra. light khác night.",
         "/r/ tiếng Anh môi hơi tròn, lưỡi không chạm, không xì: rice không phải “zai”.",

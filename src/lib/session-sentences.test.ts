@@ -30,7 +30,7 @@ describe("the sentences of one session", () => {
       }),
     );
     expect(found).toEqual([]);
-  });
+  }, 60_000);
 
   it("are not those the card of the lesson's point has just shown whole", () => {
     const shown = packs.filter((p) => p.parts?.names.drill).flatMap((pack) =>

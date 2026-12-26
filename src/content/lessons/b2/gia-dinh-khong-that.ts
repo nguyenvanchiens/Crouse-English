@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "gia-dinh-khong-that",
@@ -18,16 +18,16 @@ export default lesson({
       p("**Would rather** có hai mẫu. Khi nói về **chính mình**, dùng **would rather + V nguyên mẫu** (có thể thêm **than + V**). Khi muốn **người khác** làm gì, dùng **would rather + S + quá khứ đơn**. Phủ định: **I'd rather not + V** và **I'd rather you didn't + V**."),
       ex("I'd rather work late tonight than come in on Saturday.", "Tôi thà làm muộn tối nay còn hơn phải đi làm vào thứ Bảy.", "Cùng một chủ ngữ nên dùng nguyên mẫu: work, come. Không dùng to."),
       ex("Would you rather I sent the report today or tomorrow?", "Anh muốn tôi gửi báo cáo hôm nay hay ngày mai?", "Khác chủ ngữ (you và I) nên dùng quá khứ: sent, dù đang nói về tương lai."),
-      mistake("I'd rather you won't tell anyone.", "I'd rather you didn't tell anyone.", "Vì đang nói chuyện sau này nên học trò dùng will. Nhưng sau would rather + một người khác, dạng chuẩn là lùi về quá khứ: didn't tell. (Trong văn nói thân mật đôi khi nghe I'd rather you don't…, nhưng khi viết hãy dùng quá khứ.)"),
+      mistake("I'd rather you won't tell anyone.", "I'd rather you didn't tell anyone.", "Vì đang nói chuyện sau này nên người học dùng will. Nhưng sau would rather + một người khác, dạng chuẩn là lùi về quá khứ: didn't tell. (Trong văn nói thân mật đôi khi nghe I'd rather you don't…, nhưng khi viết hãy dùng quá khứ.)"),
       p("**It's time to + V** nói chung chung là đến giờ làm gì. **It's time + S + động từ dạng quá khứ** (thường là quá khứ đơn; cũng có thể quá khứ tiếp diễn: It's time we were leaving) thì mang ý **lẽ ra phải làm rồi, đang muộn**. Thêm **high** hoặc **about** là nhấn mạnh thêm, thường có ý phàn nàn."),
       ex("It's about time the company fixed the air conditioning.", "Đã đến lúc công ty phải sửa điều hòa rồi đấy.", "Có ý chê: lẽ ra phải sửa từ lâu."),
-      mistake("It's time we go home.", "It's time we went home.", "Tiếng Việt “đến lúc mình về rồi” không có dấu hiệu thì nào, nên học trò dùng hiện tại. Sau It's time + chủ ngữ, động từ ở dạng quá khứ (thường là quá khứ đơn: went; hoặc quá khứ tiếp diễn: were going). Nếu không muốn chia thì, dùng It's time to go home."),
+      mistake("It's time we go home.", "It's time we went home.", "Tiếng Việt “đến lúc mình về rồi” không có dấu hiệu thì nào, nên người học dùng hiện tại. Sau It's time + chủ ngữ, động từ ở dạng quá khứ (thường là quá khứ đơn: went; hoặc quá khứ tiếp diễn: were going). Nếu không muốn chia thì, dùng It's time to go home."),
       p("**As if / as though** dùng thì quá khứ khi điều đó **không có thật**. Khi điều đó **có thể thật**, ta dùng thì bình thường, thường sau **look, seem, sound**. Trong văn trang trọng, dùng **were** cho mọi ngôi."),
       ex("She speaks English as if she were a native speaker.", "Cô ấy nói tiếng Anh cứ như người bản xứ.", "Thực tế cô ấy không phải người bản xứ. Văn nói hằng ngày cũng chấp nhận was."),
       ex("It looks as if the meeting is going to run late.", "Có vẻ như cuộc họp sẽ kéo dài quá giờ.", "Điều này rất có thể xảy ra nên dùng thì bình thường, không lùi thì."),
       mistake("I wish I can speak Japanese.", "I wish I could speak Japanese.", "Ước về hiện tại thì lùi một thì: can thành could, am thành were, have thành had. Nhớ phân biệt với bài Tiếc nuối: ước về quá khứ thì dùng had + V3."),
       tip("Mẹo nhớ: **lùi thì là lùi xa khỏi sự thật**. Hễ thấy **wish, would rather + người khác, it's time + chủ ngữ, as if (không thật)**, hãy lùi động từ một bậc: hiện tại thành quá khứ. Viết bốn cụm này lên một tấm thẻ và gọi chúng là **bốn chiếc chìa khóa lùi thì**."),
-      teacher("Khi chấm bài, tôi thấy học trò không sai vì không biết quy tắc, mà vì **tai chưa quen**. Câu **It's time we went** nghe lạ tai nên nhiều bạn sửa thành **go**. Cách chữa duy nhất là nghe và nói thật nhiều. Tôi khuyên các bạn mỗi ngày tự nói về bản thân một câu **I wish…**, một câu **I'd rather…** và một câu **It's time I…** Ví dụ: **It's time I started exercising.** Nói to, nói thật lòng về đời mình, cấu trúc sẽ bám vào trí nhớ lâu hơn bất kỳ bảng công thức nào."),
+      habit("Nói ba câu thật về mình: **I wish I… / I'd rather you… / It's time I…** Ví dụ: It's time I **started** exercising. Động từ ở quá khứ nghe lạ tai nên dễ bị “sửa” thành hiện tại; đọc to nhiều lần để quen với dạng đúng."),
       summary(
         "Quá khứ giả định: lùi động từ một thì để nói điều không có thật hoặc chỉ là mong muốn ở hiện tại.",
         "wish + quá khứ đơn (can thành could, am thành were): ước điều trái với hiện tại.",

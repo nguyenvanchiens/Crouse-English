@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "hien-tai-hoan-thanh-tiep-dien",
@@ -30,7 +30,7 @@ export default lesson({
       mistake("I'm learning English for three years.", "I've been learning English for three years.", "Tiếng Việt chỉ nói “tôi học tiếng Anh ba năm rồi”, không đổi động từ, nên người Việt hay dùng hiện tại tiếp diễn. Việc bắt đầu từ quá khứ và kéo dài đến giờ cần have been + V-ing."),
       mistake("I've been knowing her since high school.", "I've known her since high school.", "Know, like, want, believe, own là động từ chỉ trạng thái, thường không dùng dạng tiếp diễn. Với chúng, dùng hiện tại hoàn thành đơn. (Want đôi khi có dạng tiếp diễn để nói mong muốn đã ấp ủ lâu: I've been wanting to tell you.)"),
       mistake("I've been drinking three cups of coffee today.", "I've drunk three cups of coffee today.", "Có con số cụ thể (three cups) là nói kết quả, nên dùng hiện tại hoàn thành đơn."),
-      teacher("Các bạn hay hỏi tôi: “Vậy I've lived here for five years và I've been living here for five years khác gì nhau?” Với những động từ như live, work, study, hai câu gần như **cùng nghĩa**, đừng lo chọn sai. Cái bẫy thật sự nằm ở hai chỗ: quên **been**, và dùng thì này với động từ trạng thái như know. Cách luyện của tôi: các bạn mỗi sáng tự hỏi mình một câu **How long have I been…?** rồi trả lời thành tiếng. I've been working at this company for two years. I've been reading this book since Sunday."),
+      habit("Mỗi sáng tự hỏi một câu **How long have I been…?** rồi trả lời thành tiếng: I've been working at this company for two years. Với live, work, study thì nói I've lived hay I've been living đều được, đừng lo. Chỗ cần để ý là đừng quên **been**, và đừng dùng thì này với động từ trạng thái như know."),
       summary(
         "**have / has been + V-ing**: việc bắt đầu trong quá khứ, kéo dài liên tục đến bây giờ; nhấn mạnh **quá trình**.",
         "Dùng cả khi thấy **dấu vết** của hoạt động vừa diễn ra: Your eyes are red. Have you been crying?",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Check, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { FaqItem } from "@/components/ui/faq-item";
 import { Mascot } from "@/components/ui/mascot";
 import { CourseTitle } from "@/components/course/course-title";
@@ -14,6 +14,7 @@ import { getCourse, getCourses } from "@/lib/content";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
 import { levelPose } from "@/lib/mascot";
 import { partsOf } from "@/lib/part-marks";
+import { realIndex } from "@/lib/real-index";
 import type { StudyResource } from "@/content/types";
 import Link from "next/link";
 
@@ -26,7 +27,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/khoa-hoc/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const course = await getCourse(slug);
-  return course ? { title: `${course.title} | Crouse English`, description: course.summary } : {};
+  return course ? { title: `${course.title} | Crouse English`, description: course.summary, ...(course.status === "soon" ? { robots: { index: false } } : {}) } : {};
 }
 
 export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
@@ -36,6 +37,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
   const meta = GOAL_META[course.goal];
   const pose = levelPose(course);
   const inParts = flattenLessons(course).find((x) => x.lesson.parts);
+  const passages = realIndex([course]).length;
 
   return (
     <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-6 px-4 pb-14 pt-6 sm:gap-y-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -119,6 +121,18 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
             </ul>
             <h3 className="mt-6 font-display text-xl font-bold">Tài liệu miễn phí nên dùng</h3>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {passages > 0 && (
+                <li className="sm:col-span-2">
+                  <Link href="/nghe" className="clay-soft group flex h-full flex-col bg-sun-soft p-4 hover:bg-sun">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="font-display text-lg font-bold leading-snug underline-offset-4 group-hover:underline">Luyện nghe ngay trên Crouse English</span>
+                      <ArrowRight className="mt-1 size-4 shrink-0" aria-hidden />
+                    </span>
+                    <span className="mt-1 w-fit rounded-full bg-card px-2 py-0.5 text-sm font-semibold">{RESOURCE_KIND.listening}</span>
+                    <span className="mt-2">{passages} đoạn ngắn người Mỹ nói thật ở cấp {course.level}: nghe trước, trả lời câu hỏi, rồi xem lời và nghĩa tiếng Việt. Nên nghe hết ở đây rồi mới sang các trang dưới.</span>
+                  </Link>
+                </li>
+              )}
               {course.selfStudy.resources.map((r) => (
                 <li key={r.url}>
                   {/* the whole card is the link: an easy target on a phone */}
@@ -136,17 +150,6 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
             </ul>
           </section>
         )}
-
-        <section aria-labelledby="teacher" className="clay flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
-          <span className="grid size-20 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-sun font-display text-2xl font-extrabold">
-            {course.teacher.initials}
-          </span>
-          <div>
-            <h2 id="teacher" className="font-display text-2xl font-extrabold">{course.teacher.name}</h2>
-            <p className="mt-1 text-ink-soft">{course.teacher.bio}</p>
-            <p className="mt-2 text-sm text-ink-soft">Đây là nhân vật dẫn dắt của khóa học, không phải một giáo viên có thật.</p>
-          </div>
-        </section>
 
         <section aria-labelledby="faq">
           <h2 id="faq" className="font-display text-3xl font-extrabold">Câu hỏi thường gặp</h2>

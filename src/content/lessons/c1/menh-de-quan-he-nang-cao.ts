@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "menh-de-quan-he-nang-cao",
@@ -35,7 +35,7 @@ export default lesson({
       p("Văn trang trọng còn dùng **which** như một từ hạn định đứng trước danh từ để nối cả ý phía trước: **at which point** (đến lúc đó thì), **in which case** (nếu vậy thì), **by which time** (đến lúc ấy thì). Các cụm **the extent to which** (mức độ mà) và **the way in which** (cách mà) cũng rất hay gặp trong bài luận và báo cáo."),
       ex("The client may reject the design, in which case we will have to start again.", "Khách hàng có thể từ chối bản thiết kế, nếu vậy thì chúng ta sẽ phải làm lại từ đầu.", "In which case thay cho if that happens. Luôn có dấu phẩy phía trước, và which ở đây thay cho cả vế the client may reject the design."),
       tip("Mẹo chọn giới từ: tách mệnh đề ra thành một câu riêng. “I spoke **to** the man” thì viết **to whom**; “I work **for** the company” thì viết **for which**. Còn với lượng từ, hãy thử thay bằng **of them**: nếu “most of them” đúng thì “most of whom/which” cũng đúng."),
-      teacher("Khi chấm bài viết, tôi thấy học viên thường mắc một trong hai tật: hoặc sợ không dám dùng, hoặc dùng quá tay đến mức câu nào cũng có **to whom**. Mỗi đoạn văn trang trọng chỉ cần **một hai câu** như vậy là đủ tạo ấn tượng. Cách luyện của tôi: mỗi ngày lấy hai câu ngắn trong bài báo, ví dụ “We interviewed ten people. None of them agreed.”, rồi gộp lại bằng **none of whom**. Làm đều một tháng, các bạn sẽ viết được mà không cần nghĩ."),
+      habit("Tìm trong bài báo hai câu ngắn mà câu sau nhắc lại người hay vật ở câu trước, rồi gộp lại: “We interviewed ten people. None of them agreed.” thành **We interviewed ten people, none of whom agreed.** Đừng lạm dụng: mỗi đoạn văn trang trọng chỉ cần một hai câu như vậy."),
       summary(
         "Giới từ đứng trước thì chỉ dùng **which** (vật) hoặc **whom** (người), không bao giờ dùng that hay who.",
         "Đã đưa giới từ lên trước thì **bỏ giới từ ở cuối**: the hotel in which we stayed.",

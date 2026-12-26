@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "lam-quen-bang-ipa",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "IPA là gì và cách đọc phiên âm trong từ điển",
     blocks: [
-      p("Buổi đầu tiên của lớp phát âm, tôi thường viết lên bảng ba từ: **though**, **through**, **tough**. Chữ viết gần như giống hệt nhau, nhưng cách đọc thì khác hẳn. Nếu chỉ nhìn mặt chữ để đoán cách đọc, các bạn sẽ đoán sai rất nhiều lần. Đó là lý do chúng ta cần **IPA**."),
+      p("Hãy nhìn ba từ này: **though**, **through**, **tough**. Chữ viết gần như giống hệt nhau, nhưng cách đọc thì khác hẳn. Nếu chỉ nhìn mặt chữ để đoán cách đọc, các bạn sẽ đoán sai rất nhiều lần. Đó là lý do chúng ta cần **IPA**."),
       p("**IPA** (International Phonetic Alphabet) là bảng ký hiệu phiên âm quốc tế: mỗi ký hiệu chỉ ghi **một âm**, và mỗi âm chỉ có **một ký hiệu**. Tiếng Việt viết sao đọc vậy, nên người Việt quen đọc theo chữ. Tiếng Anh thì không: cùng một cụm chữ “ough” có thể đọc bốn, năm kiểu. Biết IPA, các bạn mở từ điển ra là tự đọc đúng một từ mới, không cần chờ ai đọc mẫu."),
       table(
         ["Từ", "IPA", "Âm chính cần để ý"],
@@ -37,7 +37,7 @@ export default lesson({
       mistake("Wednesday đọc theo mặt chữ thành “oét-nét-đây” /ˈwed.nes.deɪ/", "Wednesday /ˈwenz.deɪ/: hai âm tiết, chữ “d” đầu và chữ “e” thứ hai không đọc", "Người Việt quen đánh vần theo mặt chữ vì tiếng Việt viết sao đọc vậy. Tiếng Anh có nhiều chữ câm; chỉ phiên âm mới cho biết âm nào thực sự được đọc."),
       mistake("comfortable đọc từng chữ rõ như nhau và nhấn nhầm: com-for-TA-ble", "comfortable /ˈkʌmf.tə.bəl/: thường đọc ba âm tiết, nhấn âm đầu COMF, các âm sau rất nhẹ", "Từ điển Oxford ghi cách ba âm tiết trước, cách bốn âm tiết /ˈkʌm.fə.tə.bəl/ cũng có, nhưng trọng âm vẫn ở đầu, không bao giờ nhấn -TA-. Tiếng Việt không có trọng âm từ và không có chữ câm, nên người Việt đọc mỗi chữ thành một tiếng rõ ràng. Dấu chấm trong phiên âm cho biết có mấy âm tiết, dấu ˈ cho biết âm nào phải nhấn."),
       tip("Trang **Bảng IPA** (/bang-ipa) của Crouse English có đủ 44 âm. Mỗi âm có ba từ ví dụ: **bấm vào từ để nghe**, rồi nhại lại ngay. Hãy để ý phần mẹo phát âm và **cặp từ dễ nhầm** ở mỗi âm. Mỗi ngày chỉ cần học ba đến bốn âm, đừng cố nuốt cả bảng trong một buổi."),
-      teacher("Khi đứng lớp, tôi thấy học trò nào **chịu tra phiên âm** thì nói tiếng Anh rõ hơn hẳn người chỉ nghe rồi bắt chước. Các bạn hãy tập thói quen: gặp từ mới, trước khi đọc thành tiếng thì **nhìn phiên âm, đếm dấu chấm, tìm dấu ˈ, xem có dấu ː không**, rồi mới mở miệng. Lúc đầu chậm, nhưng một tháng sau các bạn sẽ tự đọc được bất kỳ từ nào trong từ điển."),
+      habit("Gặp từ mới, **nhìn phiên âm trước**: đếm âm tiết (chỗ tách là dấu chấm, hoặc ˈ, ˌ ở giữa từ), tìm dấu ˈ để biết nhấn ở đâu, xem có dấu ː để kéo dài không, rồi mới đọc thành tiếng. Thử ngay với ba từ bạn mới tra."),
       summary(
         "IPA ghi **âm**, không ghi chữ: mỗi ký hiệu là một âm. Gặp từ mới, hãy xem phiên âm trước khi đọc.",
         "**ˈ** đặt trước âm tiết nhấn chính, **ˌ** trước âm tiết nhấn phụ, **ː** là nguyên âm kéo dài, **dấu chấm** tách các âm tiết.",

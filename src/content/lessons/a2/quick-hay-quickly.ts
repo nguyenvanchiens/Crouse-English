@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "quick-hay-quickly",
@@ -30,7 +30,7 @@ export default lesson({
       mistake("He drives careful.", "He drives carefully.", "“Người cẩn thận” và “lái cẩn thận” chung một chữ, nên nhiều bạn để nguyên careful. Careful tả người: He's a careful driver. Tả cách lái thì thêm -ly: carefully."),
       mistake("I like very much coffee.", "I like coffee very much.", "Trong “rất thích cà phê”, chữ “rất” dính liền với “thích”, nên ta đặt very much ngay sau like. Tiếng Anh nói thứ mình thích trước (like coffee), rồi mới đến very much."),
       mistake("This soup smells well.", "This soup smells good.", "Vừa học xong well, nhiều bạn dùng luôn cho cả smell, taste, look. Ở đây ta nói món canh thế nào, không nói ai làm gì, nên dùng tính từ good. Chỉ khi well nghĩa là “khỏe” mới nói I feel well."),
-      teacher("Trên lớp tôi hay cho chơi trò đoán cách làm. Một bạn bốc một mảnh giấy, ví dụ **slowly**, rồi mở sách, uống nước, đi ra cửa, việc gì cũng thật chậm. Cả lớp nhìn và nói to: You're opening the book **slowly**! Ở nhà các bạn chơi một mình cũng được: lúc rửa bát, lúc xuống cầu thang, cứ **có một việc thì tự hỏi “mình đang làm thế nào?”** rồi trả lời thành câu: I'm washing the dishes quickly. Mỗi ngày năm câu thôi, đuôi -ly sẽ tự đến."),
+      habit("Lúc rửa bát hay xuống cầu thang, tự hỏi “mình đang làm việc này **thế nào**?” rồi trả lời bằng cả câu: **I'm washing the dishes quickly.** Tả cách làm một việc thì dùng trạng từ (quickly, slowly), tả người hay vật thì dùng tính từ (a careful driver)."),
       summary(
         "Tả người, vật: tính từ (a careful driver). Tả cách làm: tính từ + -ly (drive carefully); đuôi -y đổi thành -ily (easily, happily).",
         "Good → well. Fast, hard, late, early giữ nguyên: work hard, get up early.",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "thoi-gian-va-lich-hen",
@@ -44,7 +44,7 @@ export default lesson({
       ex("I drink tea in the morning, but at night I only drink water.", "Tôi uống trà vào buổi sáng, nhưng ban đêm tôi chỉ uống nước.", "Nói in the morning, in the afternoon, in the evening, nhưng lại là at night."),
       ex("The class starts on Monday morning.", "Lớp học bắt đầu vào sáng thứ Hai.", "Có tên thứ đi kèm thì dùng on, dù có chữ morning."),
       mistake("in Monday / at May", "on Monday / in May", "Tiếng Việt chỉ dùng một chữ “vào” cho mọi trường hợp: vào thứ Hai, vào tháng Năm, vào lúc sáu giờ. Tiếng Anh tách thành ba giới từ, nên phải học theo nhóm."),
-      teacher("Tôi dạy các bạn học viên nhớ in, on, at bằng hình **cái phễu**: miệng phễu rộng là **in** (tháng, năm), giữa phễu là **on** (ngày), đáy phễu nhọn là **at** (giờ). Mỗi tối trước khi ngủ, các bạn thử nói lịch của ngày mai bằng tiếng Anh, một câu thôi: I have a meeting on Tuesday at nine. Ba tháng sau các bạn sẽ không cần nghĩ nữa."),
+      habit("Nhớ in, on, at bằng hình **cái phễu**: miệng rộng là **in** (tháng, năm), giữa là **on** (ngày), đáy nhọn là **at** (giờ). Tối nay nói lịch của ngày mai bằng một câu có đủ ngày và giờ: I have a meeting **on** Tuesday **at** nine."),
       summary(
         "Nói giờ: **past** cho nửa giờ đầu (ten past seven), **to** cho nửa giờ sau (quarter to eight là 7:45). Quarter là mười lăm phút, half là ba mươi phút.",
         "Ngày nói bằng **số thứ tự**: the first, the fifth, the twelfth of May.",

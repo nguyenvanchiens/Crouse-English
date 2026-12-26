@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cum-dong-tu-thong-dung",
@@ -43,7 +43,7 @@ export default lesson({
       p("Cụm động từ mang sắc thái **thân mật, tự nhiên**, rất hợp khi nói chuyện, nhắn tin hay viết email cho đồng nghiệp. Trong thông báo chính thức hoặc thư gửi khách hàng, người ta hay dùng động từ một chữ: **postpone** thay cho put off, **discover** thay cho find out, **refuse** thay cho turn down. Cũng nhớ lại bài Động từ theo sau: look forward to + V-ing và give up + V-ing, chữ to và up ở đây không kéo theo động từ nguyên mẫu."),
       ex("Because of the storm, the conference has been postponed. / They've put the conference off because of the storm.", "Vì cơn bão, hội nghị đã bị hoãn lại.", "Câu đầu dùng trong thông báo chính thức, câu sau dùng khi kể với đồng nghiệp."),
       tip("Khi nói, **nhấn giọng vào tiểu từ**, không nhấn vào động từ: put it OFF, turn it DOWN, sort it OUT. Với cụm ba thành phần, nhấn vào chữ giữa: run OUT of, come UP with, put UP with."),
-      teacher("Lỗi tôi gặp nhiều nhất trong bài viết của học viên là đặt đại từ sai chỗ: put off it, turn down it. Cách sửa nhanh nhất là **học thuộc nguyên cụm có đại từ**, như học một câu: put it off, turn it down, look after them, deal with it. Mỗi tối, hãy nghĩ lại một việc bạn đã hoãn, đã từ chối hay đã xử lý trong ngày và nói một câu về nó. Sau vài tuần, những cụm này sẽ tự bật ra khi bạn cần."),
+      habit("Học **nguyên cụm có sẵn đại từ**: put it off, turn it down, look after them, deal with it. Nhờ vậy bạn nhớ luôn chỗ đặt it, khỏi viết put off it. Rồi nghĩ lại một việc bạn vừa hoãn, từ chối hay xử lý trong ngày và nói một câu về nó."),
       summary(
         "Nghĩa của cụm động từ thường không đoán được từ từng chữ: put off là hoãn, turn down là từ chối.",
         "Cụm tách được (put off, set up, turn down, sort out): đại từ bắt buộc đứng giữa, put it off.",

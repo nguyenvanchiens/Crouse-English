@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nguyen-am-ngan-va-dai",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Sáu cặp nguyên âm người Việt hay nhầm",
     blocks: [
-      p("Một học trò của tôi đi phỏng vấn ở cảng, muốn nói “Tôi từng làm việc trên một con tàu” nhưng lại nói thành “Tôi từng làm việc trên một con cừu”. Lỗi nằm ở một nguyên âm: **ship** /ʃɪp/ (con tàu) và **sheep** /ʃiːp/ (con cừu). Trong tiếng Anh, đổi một nguyên âm là đổi cả nghĩa của từ."),
+      p("Hình dung bạn đi phỏng vấn ở cảng, muốn nói “Tôi từng làm việc trên một con tàu” nhưng người ta lại nghe thành “Tôi từng làm việc trên một con cừu”. Lỗi nằm ở một nguyên âm: **ship** /ʃɪp/ (con tàu) và **sheep** /ʃiːp/ (con cừu). Trong tiếng Anh, đổi một nguyên âm là đổi cả nghĩa của từ."),
       p("Tiếng Việt cũng có cặp ngắn, dài (như “ă” và “a”), nhưng người Việt ít khi để ý đến chúng khi học tiếng Anh. Trong tiếng Anh, âm dài có dấu **ː** và phải được kéo dài rõ rệt. Quan trọng hơn: âm ngắn và âm dài còn khác nhau cả **khẩu hình miệng**, không chỉ khác độ dài. Bảng dưới có năm cặp ngắn – dài, cộng thêm cặp **/æ/ – /e/**: cả hai đều ngắn, nhưng người Việt nhầm nhiều nhất."),
       table(
         ["Cặp âm", "Từ ví dụ", "Khẩu hình miệng"],
@@ -27,7 +27,7 @@ export default lesson({
       mistake("bad đọc thành “bét”, nghe như bed", "bad /bæd/: miệng mở rộng, giữ âm /d/ ở cuối", "Tiếng Việt không có /æ/ nên người Việt thay bằng “e”, lại thêm thói quen nuốt phụ âm cuối. Kết quả là bad, bed, bat, bet nghe như nhau."),
       mistake("cart đọc thành “các” ngắn, hoặc cuộn lưỡi đọc cả chữ r", "cart /kɑːt/: há to, kéo dài /ɑː/, không đọc chữ r", "Thấy chữ “ar” người Việt hay đọc ngắn như “a” tiếng Việt, nên cart nghe như cut hay cat. Trong tiếng Anh-Anh, chữ r sau nguyên âm không đọc; nó chỉ báo hiệu nguyên âm dài."),
       tip("Luyện trước **gương**: với /iː/ môi phải kéo sang hai bên như cười; với /uː/ môi phải chu tròn; với /æ/ phải thấy **cằm hạ xuống**. Nếu miệng không thay đổi giữa hai âm của một cặp, nghĩa là các bạn đang đọc hai âm giống nhau."),
-      teacher("Tôi hay cho học trò luyện theo **cặp từ tối thiểu**: ship và sheep, full và fool, bad và bed, cut và cart. Các bạn đọc chậm từng cặp, rồi nhờ người thân chỉ vào một từ bất kỳ để mình đọc, xem họ có đoán đúng không. Mỗi ngày năm phút thôi. Khi tai các bạn nghe ra sự khác biệt, miệng các bạn sẽ theo kịp."),
+      habit("Chép tám từ **ship, sheep, full, fool, bad, bed, cut, cart** ra giấy theo thứ tự lộn xộn, đọc và ghi âm. Vài tiếng sau nghe lại, viết ra từ mình nghe được rồi so với tờ giấy. Cặp nào sai thì luyện thêm."),
       summary(
         "Âm dài có dấu **ː**, nhưng ngắn và dài còn khác cả **khẩu hình**: /iː/ môi căng như cười, /ɪ/ thả lỏng.",
         "Năm cặp ngắn – dài: /ɪ/–/iː/, /ʊ/–/uː/, /ʌ/–/ɑː/, /ɒ/–/ɔː/, /ə/–/ɜː/.",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "loi-moi-va-de-nghi",
@@ -32,13 +32,13 @@ export default lesson({
       mistake("Let's to go home.", "Let's go home.", "Nhiều người quen want to, need to nên thêm to sau Let's. Sau Let's, Shall we, Why don't we đều là động từ nguyên mẫu không có to."),
       mistake("I help you carry it.", "I'll help you carry it.", "Tiếng Việt “để tôi giúp” không cần chia thì. Tiếng Anh muốn đề nghị giúp ngay lúc nói thì phải có will: I'll help you."),
       mistake("A: Would you like some tea? B: Yes, I like.", "A: Would you like some tea? B: Yes, please.", "Yes, I like nghĩa là tôi thích (nói chung), không phải nhận lời mời. Nhận đồ ăn, đồ uống thì nói Yes, please."),
-      teacher("Có một cái bẫy văn hóa mà khi đứng lớp tôi thấy học viên mắc rất nhiều: người Việt được mời thường **từ chối lần đầu cho khách sáo**, đợi mời lần hai mới nhận. Với người nói tiếng Anh, **No, thanks nghĩa là không thật**, và họ sẽ không mời lại đâu. Thế là các bạn ngồi nhìn người ta uống cà phê một mình. Muốn thì nói Yes, please ngay từ đầu, thế là lịch sự rồi."),
+      habit("Người Việt hay từ chối lần đầu cho phải phép rồi đợi mời lại. Người nói tiếng Anh nghe **No, thanks** là hiểu bạn từ chối thật, có thể không mời lại. Muốn thì nói **Yes, please** ngay. Nhìn quanh bếp, tự hỏi năm lần **Would you like some…?** rồi đáp to một trong hai câu."),
       summary(
         "Mời: Would you like + danh từ? (some tea) hoặc Would you like to + động từ? (to join us).",
         "Rủ: Let's + V, Shall we + V?, Why don't we + V?; sau cả ba không có to.",
         "Đề nghị giúp ngay lúc nói: Shall I + V? hoặc I'll + V.",
         "Nhận lời: Yes, please. / That's a good idea!; từ chối: No, thanks. / I'd love to, but...",
-        "Muốn thì nhận ngay lần mời đầu: với người nói tiếng Anh, No, thanks là không thật.",
+        "Muốn thì nhận ngay lần mời đầu: người nói tiếng Anh nghe No, thanks là hiểu bạn từ chối thật.",
       ),
     ],
   },

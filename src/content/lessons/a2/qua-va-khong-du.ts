@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "qua-va-khong-du",
@@ -30,7 +30,7 @@ export default lesson({
       mistake("The view here is too beautiful!", "The view here is really beautiful!", "Tiếng Việt khen “Đẹp quá!”, nên người Việt dịch thành too beautiful. Nhưng too nghĩa là đẹp tới mức có vấn đề. Khen thì dùng really, very hoặc so."),
       mistake("He isn't enough old to drive.", "He isn't old enough to drive.", "Tiếng Việt nói “đủ lớn” (đủ đứng trước), nên người học đặt enough trước tính từ. Tiếng Anh ngược lại: tính từ + enough."),
       mistake("There is too much people here.", "There are too many people here.", "People là danh từ đếm được số nhiều, nên dùng too many và are."),
-      teacher("Tôi đã chứng kiến không ít lần học viên khen chủ nhà người nước ngoài “Your house is too big!” và chủ nhà ngẩn người, tưởng mình bị chê. Nên các bạn nhớ kỹ: **too là lời phàn nàn, very là lời khen**. Cách luyện của tôi: mỗi ngày nhìn quanh và nói ba câu than phiền nhỏ bằng too, ba câu bằng not enough. Ví dụ: My coffee is too sweet. My desk isn't big enough. Nói thành tiếng, nhanh và vui, như đang càu nhàu thật."),
+      habit("Khen nhà người ta mà nói Your house is too big! thì chủ nhà tưởng bị chê: **too là lời phàn nàn**, khen thì dùng very hoặc really. Nhìn quanh và than phiền vài câu cho quen: **My coffee is too sweet. My desk isn't big enough.** Nói thành tiếng, như đang càu nhàu thật."),
       summary(
         "Too + tính từ thường là quá mức, gây vấn đề (trừ câu cố định You're too kind); muốn khen thì dùng very, really hoặc so.",
         "Enough đứng sau tính từ, trước danh từ: big enough, enough money.",

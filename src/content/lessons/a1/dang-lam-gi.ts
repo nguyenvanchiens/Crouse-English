@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "dang-lam-gi",
@@ -37,7 +37,7 @@ export default lesson({
       ),
       ex("I usually go to work by motorbike, but today I'm taking the bus.", "Tôi thường đi làm bằng xe máy, nhưng hôm nay tôi đi xe buýt.", "Usually báo hiệu thói quen (hiện tại đơn), today báo hiệu việc khác thường đang diễn ra (tiếp diễn)."),
       mistake("Every day I am going to work at seven.", "Every day I go to work at seven.", "Tiếng Việt dùng chữ “đang” khá thoải mái, nên có bạn dùng -ing cho cả thói quen. Có every day, usually, always là thói quen: dùng hiện tại đơn."),
-      teacher("Khi đứng lớp, tôi hay giao một bài tập mà bạn học viên nào làm cũng tiến bộ: các bạn ngồi ở quán cà phê hay trên xe buýt, nhìn quanh và nói thầm **She's talking on the phone. He's reading a newspaper. They're waiting for the bus.** Mỗi câu tự hỏi hai điều: đã có **am/is/are** chưa, động từ đã có **-ing** chưa. Thiếu một trong hai là phải nói lại. Làm vậy mười phút mỗi ngày, chỉ một tuần là hết quên."),
+      habit("Ngồi ở quán cà phê hay trên xe buýt, nhìn quanh và nói thầm: **She's talking on the phone. He's reading a newspaper. They're waiting for the bus.** Mỗi câu dò hai thứ: đã có **am/is/are** chưa, động từ đã có **-ing** chưa. Thiếu một thì nói lại."),
       summary(
         "**am / is / are + V-ing** cho việc đang diễn ra lúc nói: I'm cooking dinner.",
         "Luôn đủ hai phần: không nói I watching TV, cũng không nói she is work.",

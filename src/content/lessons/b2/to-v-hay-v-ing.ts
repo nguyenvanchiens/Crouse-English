@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "to-v-hay-v-ing",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Động từ đổi nghĩa khi đi với to V hay V-ing",
     blocks: [
-      p("Một anh học trò của tôi khoe với đồng nghiệp người Anh: **I stopped to check emails at night.** Anh định nói “Tôi đã bỏ thói quen kiểm tra email buổi tối”, nhưng câu tiếng Anh lại có nghĩa “Buổi tối tôi dừng việc đang làm lại để kiểm tra email”, tức là ngược hẳn. Chỉ đổi **checking** thành **to check** mà nghĩa khác hoàn toàn. Có một nhóm động từ như vậy: **remember, forget, stop, try, regret, mean**. Ở trình độ B2, dùng sai chúng là lỗi người bản xứ nhận ra ngay."),
+      p("Hình dung bạn khoe với đồng nghiệp người Anh: **I stopped to check emails at night.** Bạn định nói “Tôi đã bỏ thói quen kiểm tra email buổi tối”, nhưng câu tiếng Anh lại có nghĩa “Buổi tối tôi dừng việc đang làm để kiểm tra email”, tức là ngược hẳn. Chỉ đổi **checking** thành **to check** mà nghĩa khác hoàn toàn. Có một nhóm động từ như vậy: **remember, forget, stop, try, regret, mean**. Ở trình độ B2, dùng sai chúng là lỗi người bản xứ nhận ra ngay."),
       table(
         ["Động từ", "+ to V", "+ V-ing"],
         ["remember", "nhớ để làm (việc chưa làm): Remember to call her.", "nhớ là đã làm: I remember calling her."],
@@ -23,11 +23,11 @@ export default lesson({
       ex("On the way to Da Lat, we stopped to take some photos.", "Trên đường lên Đà Lạt, chúng tôi dừng xe để chụp vài tấm ảnh.", "Stop to V: dừng việc đang làm (lái xe) để làm việc khác (chụp ảnh)."),
       ex("If you can't sleep, try drinking warm milk before bed.", "Nếu mất ngủ, bạn thử uống sữa ấm trước khi ngủ xem sao.", "Try V-ing: thử một cách để xem có hiệu quả không."),
       ex("We regret to inform you that the event has been cancelled.", "Chúng tôi rất tiếc phải thông báo rằng sự kiện đã bị hủy.", "Regret to inform / to announce / to say: mẫu câu trang trọng trong thông báo."),
-      mistake("I stopped to smoke last year and I feel much better now.", "I stopped smoking last year and I feel much better now.", "Tiếng Việt “dừng hút thuốc” và “dừng lại để hút thuốc” đều có chữ “dừng”, nên học trò hay nhầm. Muốn nói bỏ thuốc thì dùng stop + V-ing. Stop to smoke nghĩa là dừng lại để châm điếu thuốc."),
+      mistake("I stopped to smoke last year and I feel much better now.", "I stopped smoking last year and I feel much better now.", "Tiếng Việt “dừng hút thuốc” và “dừng lại để hút thuốc” đều có chữ “dừng”, nên người học hay nhầm. Muốn nói bỏ thuốc thì dùng stop + V-ing. Stop to smoke nghĩa là dừng lại để châm điếu thuốc."),
       mistake("The TV isn't working. Try to turn it off and on again.", "The TV isn't working. Try turning it off and on again.", "Tiếng Việt “thử” và “cố” khác nhau, nhưng tiếng Anh cùng dùng try. Nhớ quy tắc: “thử xem sao” là try + V-ing; “cố gắng” là try + to V."),
       mistake("Don't forget locking the door when you leave.", "Don't forget to lock the door when you leave.", "Việc khóa cửa chưa xảy ra, nên dùng to V. Forget + V-ing gần như chỉ dùng trong câu “I'll never forget + V-ing”."),
       tip("Mẹo ghi nhớ: **to** giống như **mũi tên chỉ về phía trước**. Thấy việc sắp làm, việc chưa xảy ra, mục đích thì dùng **to V**. Còn **-ing** giống **cuốn phim quay lại**: việc đã làm, thói quen đã có, một cách thử nghiệm."),
-      teacher("Đừng học nhóm động từ này bằng cách chép bảng rồi đọc thuộc. Tôi luôn bảo học trò **tự đặt cho mỗi động từ hai câu về chính đời mình**, một câu to V, một câu V-ing, rồi dán lên gương: “I must remember to call Mum on Sunday.”, “I remember going to the beach with my father.” **Câu có kỷ niệm của bạn thì không bao giờ quên**. Còn khi viết email trang trọng, hãy nhớ riêng mẫu **We regret to inform you…**, thư từ chối và thông báo hủy nào cũng có nó."),
+      habit("Đừng chép bảng rồi học thuộc. Với mỗi động từ, **đặt hai câu về chính mình**, một câu to V, một câu V-ing: I must remember **to call** Mum on Sunday. I remember **going** to the beach with my father. Riêng thư trang trọng, nhớ cả cụm **We regret to inform you…**"),
       summary(
         "to V nhìn về phía trước (việc chưa làm, mục đích); V-ing nhìn lại (việc đã làm hoặc đang làm).",
         "remember / forget to V: nhớ, quên làm việc sắp tới; remember V-ing, never forget V-ing: nhớ lại việc đã làm.",

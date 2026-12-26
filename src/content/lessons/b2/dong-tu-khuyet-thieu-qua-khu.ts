@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "dong-tu-khuyet-thieu-qua-khu",
@@ -18,7 +18,7 @@ export default lesson({
       ),
       ex("We should have booked the tickets earlier. Now they're sold out.", "Lẽ ra chúng ta nên đặt vé sớm hơn. Giờ thì hết vé rồi.", "Sự thật là đã không đặt sớm. Khi dùng để trách hay tiếc, should have + V3 nói ngược với sự thật. Ngoại lệ: should have còn diễn tả điều được kỳ vọng (The parcel should have arrived by now: lẽ ra giờ này gói hàng phải đến rồi)."),
       ex("You shouldn't have shouted at the waiter. It wasn't his fault.", "Lẽ ra anh không nên quát người phục vụ. Đâu phải lỗi của anh ấy."),
-      mistake("You should told me earlier.", "You should have told me earlier.", "Tiếng Việt chỉ cần thêm chữ “lẽ ra” hay “đã” là thành quá khứ, nên học trò đổi động từ sang quá khứ ngay sau should. Nhưng sau động từ khuyết thiếu không bao giờ có V2; muốn lùi về quá khứ phải dùng have + V3."),
+      mistake("You should told me earlier.", "You should have told me earlier.", "Tiếng Việt chỉ cần thêm chữ “lẽ ra” hay “đã” là thành quá khứ, nên người học đổi động từ sang quá khứ ngay sau should. Nhưng sau động từ khuyết thiếu không bao giờ có V2; muốn lùi về quá khứ phải dùng have + V3."),
       mistake("I failed the exam. I must have studied harder.", "I failed the exam. I should have studied harder.", "Chữ “lẽ ra phải” khiến nhiều bạn dịch thành must have. Nhưng must have + V3 nghĩa là “chắc hẳn đã”, dùng để suy đoán. Đã trượt mà đoán “chắc hẳn đã học chăm hơn” thì vô lý. Muốn tiếc hoặc tự trách, dùng should have."),
       p("**Could have + V3** có hai cách dùng hay gặp. Thứ nhất là **lời trách nhẹ**: người kia có khả năng làm mà không làm. Thứ hai là nói về **một khả năng đã không thành hiện thực**, cả chuyện tốt lẫn chuyện xấu. Ngữ cảnh sẽ cho bạn biết đó là trách hay là tiếc. Ngoài ra, could have + V3 còn dùng để **đoán về quá khứ** khi chưa chắc: **He could have taken the train, I'm not sure.** (Có thể anh ấy đã đi tàu, tôi không chắc.)"),
       ex("You could have told me the meeting was cancelled!", "Lẽ ra anh có thể báo tôi là cuộc họp bị hủy chứ!", "Lời trách: anh hoàn toàn có thể báo, nhưng anh đã không báo."),
@@ -29,9 +29,9 @@ export default lesson({
         ["I needn't have taken a taxi. The office was only five minutes away.", "Có", "Đã đi taxi, hóa ra phí tiền."],
         ["I didn't need to take a taxi because Nam gave me a lift.", "Không", "Không cần nên đã không đi."],
       ),
-      mistake("I needn't to have bought so much food.", "I needn't have bought so much food.", "Need khi làm động từ khuyết thiếu (needn't) đi thẳng với have, không có to. Học trò lẫn với động từ thường need to nên chen to vào giữa."),
+      mistake("I needn't to have bought so much food.", "I needn't have bought so much food.", "Need khi làm động từ khuyết thiếu (needn't) đi thẳng với have, không có to. Người học lẫn với động từ thường need to nên chen to vào giữa."),
       tip("Khi nói, **should have** rút gọn thành **should've** /ˈʃʊd.əv/, **could have** thành **could've** /ˈkʊd.əv/. Vì nghe giống “should of” nên có người viết sai thành **should of**. Đừng bao giờ viết như vậy. Thêm một điều thú vị: khi được tặng quà, người Anh hay nói **Oh, you shouldn't have!** Đây là lời cảm ơn khách sáo, không phải lời trách."),
-      teacher("Tôi hay giao cho học trò một bài tập rất đơn giản: tối nào trước khi ngủ cũng viết **ba câu rút kinh nghiệm** về ngày hôm đó, một câu với should have, một câu với shouldn't have, một câu với needn't have. Ví dụ: **I should have left home earlier. I shouldn't have drunk so much coffee. I needn't have brought my umbrella.** Chỉ mất hai phút, nhưng sau một tháng các bạn sẽ dùng cấu trúc này tự nhiên như nói tiếng mẹ đẻ. Điều quan trọng hơn: **luôn tự hỏi sự thật là gì**, vì khi dùng để trách hay tiếc, cấu trúc này thường nói ngược với điều đã xảy ra."),
+      habit("Cuối ngày viết ba câu rút kinh nghiệm: **I should have left home earlier. I shouldn't have drunk so much coffee. I needn't have brought my umbrella.** Sau mỗi câu, tự nói ra sự thật: should have left earlier nghĩa là đã đi muộn, needn't have brought nghĩa là đã mang mà không cần."),
       summary(
         "Động từ khuyết thiếu + have + V3 nói về quá khứ: must/might/can't have dùng để đoán; should/could have dùng để trách, tiếc và thường ngược với điều đã xảy ra.",
         "should have + V3: lẽ ra nên làm (nhưng đã không làm); shouldn't have + V3: lẽ ra không nên làm (nhưng đã làm).",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "moi-ru-va-dap-loi",
@@ -41,7 +41,7 @@ export default lesson({
       ex("I'm sorry, but I can't come on Friday. Oh, what a pity! What about another day?", "Xin lỗi, thứ Sáu mình không đến được. Ôi, tiếc quá! Hôm khác thì sao?", "Another là an + other viết liền: another day là một hôm khác, another time là một lúc khác."),
       mistake("What about other day?", "What about another day?", "Tiếng Việt chỉ nói “hôm khác”, không có chữ “một”, nên nhiều bạn dịch thẳng thành other day. Ở đây là một hôm, số ít, nên phải dùng another. Trong another đã có sẵn an, vì vậy cũng không nói an another day."),
       tip("Chữ **l** trong would câm: đọc là /wʊd/. Khi người Anh nói nhanh, **Would you** dính vào nhau thành /ˈwʊdʒ.u/, âm /dʒ/ ở giữa giống âm đầu của chữ job. Nghe thấy cả cụm **Would you like** ở đầu câu là bạn biết ngay: người ta đang mời mình."),
-      teacher("Khi đứng lớp, tôi hay thấy các bạn thuộc câu mời, nhưng đến lúc **được mời** thì đứng im, vì còn bận dịch trong đầu. Cách chữa rất đơn giản: mỗi tối, các bạn mở lịch tuần sau, chọn một ngày rồi tự mời mình một câu, ví dụ Would you like to have lunch with me on Tuesday? Sau đó đáp hai lần: một lần nhận lời (**Yes, I'd love to. What time?**), một lần từ chối đủ ba bước (**I'm sorry, I can't. I'm busy on Tuesday. What about Friday?**). Làm đều một tuần, câu đáp sẽ bật ra trước khi các bạn kịp dịch."),
+      habit("Mở lịch tuần sau, chọn một ngày rồi tự mời mình: **Would you like to have lunch with me on Tuesday?** Đáp hai lần. Nhận lời: **Yes, I'd love to. What time?** Từ chối đủ ba bước: **I'm sorry, I can't. I'm busy on Tuesday. What about Friday?** Tập sẵn như vậy, lúc được mời thật bạn đỡ phải dịch trong đầu."),
       summary(
         "Mời: **Would you like to + động từ?** (Do you like…? chỉ hỏi sở thích). Rủ cùng làm: **Let's + động từ**, không có to.",
         "**Are you doing anything on Saturday?** là hỏi bạn có bận gì không. Đang rảnh thì đáp **No, nothing. Why?**",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "toi-co-the",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Can và can't: khả năng và xin phép",
     blocks: [
-      p("Đi phỏng vấn xin việc, câu đầu tiên người ta hỏi thường là **Can you speak English?** Vào văn phòng mới, bạn cần hỏi **Can I use this computer?** Chỉ với một chữ **can**, bạn nói được hai việc: mình **biết làm gì** (khả năng) và mình **có được phép làm gì không** (xin phép)."),
+      p("Đi phỏng vấn xin việc, bạn rất dễ gặp câu **Can you speak English?** Vào văn phòng mới, bạn cần hỏi **Can I use this computer?** Chỉ với một chữ **can**, bạn nói được hai việc: mình **biết làm gì** (khả năng) và mình **có được phép làm gì không** (xin phép)."),
       p("Quy tắc rất dễ: **can + động từ nguyên mẫu**. Can giữ nguyên với mọi chủ ngữ, không thêm -s, không có to phía sau. Phủ định là **can't** (viết đầy đủ là cannot, viết liền). Câu hỏi thì đảo **can** lên trước chủ ngữ."),
       table(
         ["Chủ ngữ", "Khẳng định", "Phủ định", "Câu hỏi", "Trả lời ngắn"],
@@ -21,7 +21,7 @@ export default lesson({
       p("Dùng **Can I…?** để xin phép. Dùng **You can…** để cho phép và **You can't…** để nói điều không được làm. Muốn nhờ người khác, dùng **Can you…?**"),
       ex("Can I sit here? Yes, of course.", "Tôi ngồi đây được không? Được chứ, bạn cứ ngồi."),
       ex("You can't park here.", "Bạn không được đỗ xe ở đây.", "Ở đây can't không nói về khả năng mà là lệnh cấm: xe vẫn đỗ được, nhưng không được phép."),
-      ex("Sorry, can you say that again, please?", "Xin lỗi, bạn nói lại được không?", "Câu cứu cánh khi nghe không kịp. Muốn người ta nói chậm lại thì hỏi: Can you speak more slowly, please? (more slowly là chậm hơn, vì người kia đang nói nhanh)."),
+      ex("Sorry, can you say that again, please?", "Xin lỗi, bạn nói lại được không?", "Câu gỡ bí khi nghe không kịp. Muốn người ta nói chậm lại thì hỏi: Can you speak more slowly, please? (more slowly là chậm hơn, vì người kia đang nói nhanh)."),
       mistake("You can speak English?", "Can you speak English?", "Tiếng Việt hỏi bằng cách thêm “không” ở cuối câu, trật tự từ giữ nguyên. Tiếng Anh phải đảo can lên đầu câu."),
       table(
         ["Câu", "Can đọc là", "Cách nghe"],
@@ -30,7 +30,7 @@ export default lesson({
         ["Yes, I can.", "/kæn/", "đọc mạnh vì đứng cuối câu"],
       ),
       tip("Âm /t/ cuối can't vẫn có nhưng thường rất nhẹ (lưỡi chạm lợi rồi dừng, không bật hơi), nên đừng chờ nghe chữ t. Hãy nghe **nguyên âm**: câu khẳng định đọc lướt **/kən/** như “cần” rất nhẹ, còn câu phủ định kéo dài và nhấn mạnh **/kɑːnt/** như “caaan”."),
-      teacher("Khi đứng lớp, tôi thấy học viên người Việt nhầm can và can't nhiều hơn bất cứ cặp từ nào, vì các bạn cố nghe âm /t/ mà người ta chỉ đọc rất nhẹ. Mỗi tối, các bạn nói to ba câu về mình: **I can…**, **I can't…**, **Can I…?** Câu khẳng định đọc nhẹ can và nhấn vào động từ; câu phủ định thì nhấn chính chữ can't. Nói đúng nhịp thì tự khắc sẽ nghe ra."),
+      habit("Ghi âm ba câu về mình: **I can… I can't… Can I…?** Câu khẳng định nhấn vào động từ, câu phủ định nhấn vào can't. Nghe lại, chỉ để ý nguyên âm: can phải ngắn, nhẹ /kən/, can't phải dài, mạnh /kɑːnt/. Hai chữ dài như nhau thì nói lại."),
       summary(
         "**Can + động từ nguyên mẫu** với mọi chủ ngữ: she can swim (không nói cans, không nói can to).",
         "Phủ định là **can't**; câu hỏi đảo can lên đầu: Can you drive? Yes, I can. / No, I can't.",

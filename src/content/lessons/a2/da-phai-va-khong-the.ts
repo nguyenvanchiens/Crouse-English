@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "da-phai-va-khong-the",
@@ -36,7 +36,7 @@ export default lesson({
       mistake("I must work late yesterday.", "I had to work late yesterday.", "Must không có dạng quá khứ. Kể chuyện đã phải làm gì thì dùng had to."),
       mistake("I didn't see nobody at the station.", "I didn't see anybody at the station.", "Tiếng Việt nói “không thấy ai cả” có hai chữ phủ định vẫn đúng. Tiếng Anh chỉ phủ định một lần: didn't + anybody, hoặc I saw nobody."),
       mistake("The road was closed, but we could find another way.", "The road was closed, but we were able to find another way.", "Một lần cụ thể đã làm được sau khi gặp khó khăn thì dùng was / were able to. Could chỉ nói khả năng chung, hoặc dùng ở dạng phủ định couldn't."),
-      teacher("Học viên của tôi hay hỏi: sao “tôi không ăn gì cả” lại không nói I didn't eat nothing, trong khi tiếng Việt có hai chữ “không” vẫn đúng? Tôi bảo: **tiếng Anh chuẩn chỉ cho phép một chữ phủ định trong một câu**. Có not rồi thì dùng any-, chưa có not thì dùng no-. Bài luyện tôi giao: tối nay kể lại một ngày tệ nhất của bạn trong năm câu, có một câu couldn't, một câu had to, một câu was able to và một câu nothing hoặc nobody. Kể thành tiếng, như đang kể cho đồng nghiệp nghe."),
+      habit("Kể lại một ngày tệ, như đang kể cho đồng nghiệp nghe: một câu **couldn't**, một câu **had to**, một câu **was able to** và một câu có **nothing** hoặc **nobody**. Rồi dò lại: không động từ nào đi với hai chữ phủ định. Đã có not thì dùng any-: I **didn't** eat **anything**."),
       summary(
         "Couldn't / could + động từ nguyên mẫu: không thể / có thể trong quá khứ (I couldn't sleep).",
         "Had to + động từ nguyên mẫu là quá khứ của have to và must; câu hỏi và phủ định dùng did: Did you have to...? We didn't have to...",

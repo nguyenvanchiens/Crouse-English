@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "mua-sam-va-mau-sac",
@@ -40,7 +40,7 @@ export default lesson({
       ex("What colour is your new jacket? It's dark green.", "Áo khoác mới của bạn màu gì? Màu xanh lá đậm.", "Hỏi màu: What colour + is/are + đồ vật? Dark nghĩa là đậm, light nghĩa là nhạt."),
       ex("Can I try on this yellow dress, please?", "Cho tôi mặc thử chiếc váy vàng này được không?", "Can I try it on? và Can I try on…? tạm học như một cụm để xin mặc thử; cách dùng can sẽ học ở bài Tôi có thể…"),
       tip("Người Việt chỉ có một chữ “xanh” cho cả hai màu. Tiếng Anh tách hẳn: **blue** là xanh da trời, xanh nước biển; **green** là xanh lá cây. Nói nhầm hai từ này, người bán sẽ đưa bạn sai món."),
-      teacher("Tôi hay dặn các bạn học viên: đi đường thấy gì thì **tả nhẩm bằng tiếng Anh**, và luôn theo thứ tự màu trước, đồ vật sau. A red car. A black bag. Two white shirts. Đó là cách rẻ nhất để sửa thói quen nói “áo đỏ” theo kiểu tiếng Việt. Và khi hỏi giá, hãy **nhìn món đồ trước**: một cái thì this và is, hai ống hay một đôi thì these và are."),
+      habit("Đi đường thấy gì thì tả nhẩm, **màu trước, đồ vật sau**: a red car, a black bag, two white shirts. Khi hỏi giá, nhìn món đồ trước: một cái thì **How much is this?**; vài cái, một đôi hay một cái quần thì **How much are these?**"),
       summary(
         "Màu sắc và tính từ đứng **trước** danh từ: a red shirt, không nói a shirt red.",
         "Tính từ **không thêm -s**: two red dresses.",

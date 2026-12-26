@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cau-tao-tu-va-ket-hop-tu",
@@ -19,7 +19,7 @@ export default lesson({
       p("Làm bài cấu tạo từ theo **ba bước**. **Một**: nhìn chữ xung quanh để biết từ loại: sau **the, a, his, of** cần danh từ; sau **be, seem, very** hoặc trước danh từ cần tính từ; bổ nghĩa cho động từ cần trạng từ. **Hai**: đọc ý cả câu xem có cần **nghĩa phủ định** hoặc **số nhiều** không. **Ba**: soát chính tả: bỏ e (create → creative), y thành i (happy → happiness), gấp đôi phụ âm (begin → beginner)."),
       ex("The client will make a final decision next week.", "Khách hàng sẽ đưa ra quyết định cuối cùng vào tuần sau.", "Đề cho DECIDE. Sau a final cần danh từ: decision. Đổi -de thành -sion."),
       ex("Her presentation was very impressive.", "Bài thuyết trình của cô ấy rất ấn tượng.", "Đề cho IMPRESS. Sau very cần tính từ: impressive."),
-      mistake("The success of the project depends on the reliable of the team.", "The success of the project depends on the reliability of the team.", "Tiếng Việt chỉ cần thêm “sự”, từ gốc giữ nguyên, nên học trò để nguyên tính từ reliable sau the. Sau the… of phải là danh từ: reliability."),
+      mistake("The success of the project depends on the reliable of the team.", "The success of the project depends on the reliability of the team.", "Tiếng Việt chỉ cần thêm “sự”, từ gốc giữ nguyên, nên người học để nguyên tính từ reliable sau the. Sau the… of phải là danh từ: reliability."),
       table(
         ["Tiền tố", "Dùng khi", "Ví dụ"],
         ["un-", "phổ biến nhất", "unhappy, unemployed, unreliable, unlikely"],
@@ -28,7 +28,7 @@ export default lesson({
         ["dis-", "nhiều động từ và một số tính từ", "dishonest, disagree, dissatisfied"],
         ["mis-", "làm sai, hiểu sai", "misunderstand, mislead, misuse"],
       ),
-      mistake("The manager was very unpatient with the new staff.", "The manager was very impatient with the new staff.", "Học trò quen un- nên gắn vào mọi tính từ. Trước p và m dùng im-, trước l dùng il-, trước r dùng ir-: impatient, illegal, irresponsible. Không có quy tắc tuyệt đối, nên học cả từ."),
+      mistake("The manager was very unpatient with the new staff.", "The manager was very impatient with the new staff.", "Người học quen un- nên gắn vào mọi tính từ. Trước p và m dùng im-, trước l dùng il-, trước r dùng ir-: impatient, illegal, irresponsible. Không có quy tắc tuyệt đối, nên học cả từ."),
       ex("Many customers were dissatisfied with the new booking system.", "Nhiều khách hàng không hài lòng với hệ thống đặt chỗ mới.", "Dis + satisfied: giữ cả hai chữ s. Lỗi chính tả dissatisfied rất hay gặp trong bài thi."),
       p("**Kết hợp từ** là những từ người bản xứ quen dùng cùng nhau, không theo logic dịch nghĩa. Tiếng Việt nói “làm quyết định, hoàn thành hạn chót, đưa ra lo ngại”, nhưng tiếng Anh nói **make** a decision, **meet** a deadline, **raise** a concern. Hãy học **cả cụm**, đừng học từ lẻ."),
       table(
@@ -44,7 +44,7 @@ export default lesson({
       mistake("We must do a decision by Friday.", "We must make a decision by Friday.", "“Làm quyết định” dịch từng chữ thành do. Tiếng Anh dùng make (hoặc take, reach) a decision. Do thường đi với công việc, nhiệm vụ: do the work, do research."),
       mistake("We worked all weekend to finish the deadline.", "We worked all weekend to meet the deadline.", "Hạn chót không phải thứ để “hoàn thành”; ta đáp ứng nó: meet the deadline. Nếu lỡ hạn thì nói miss the deadline."),
       tip("Ghi từ mới theo **cả họ từ** và đánh dấu trọng âm: reLY, reLIable, reliaBIlity. Hậu tố **-ity, -ion, -ic** kéo trọng âm về âm tiết **ngay trước nó**: ABle → aBIlity, deCIDE → deCIsion. Đọc to cả họ từ vài lần để tai quen với chuyện trọng âm dịch chuyển."),
-      teacher("Khi chữa bài viết, tôi thấy học trò mất điểm vì **từ loại** nhiều hơn vì từ vựng: biết từ reliable nhưng đặt vào chỗ cần reliability. Bài tập tôi giao mỗi ngày: chọn **năm từ** trong email hoặc bài báo vừa đọc, viết ra **cả họ từ** (danh từ, tính từ, động từ, trạng từ, dạng phủ định), rồi đặt một câu công việc với từ khó nhất. Với kết hợp từ, mỗi tuần **gom mười cụm** từ email của đồng nghiệp nước ngoài vào một trang sổ riêng. Sau vài tháng, bạn sẽ viết như người bản xứ mà không cần tra từ điển."),
+      habit("Chọn năm từ trong một email hay bài báo vừa đọc, tự viết ra **cả họ từ** (rely, reliable, reliability, reliably, unreliable), rồi tra từ điển xem từ nào mình tự chế. Đặt một câu với từ khó nhất. Gặp cụm hay thì chép nguyên cụm vào một trang sổ riêng, đừng chép chữ rời."),
       summary(
         "Xác định từ loại từ chữ xung quanh: sau the / a / of là danh từ, sau be / very hoặc trước danh từ là tính từ, bổ nghĩa động từ là trạng từ.",
         "Hậu tố danh từ: -tion, -ment, -ness, -ity, -ance / -ence; tính từ: -ful, -less, -ous, -ive, -able, -al; trạng từ: -ly.",

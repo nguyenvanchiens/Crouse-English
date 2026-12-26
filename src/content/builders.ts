@@ -26,8 +26,8 @@ export const table = (headers: string[], ...rows: string[][]): LectureBlock => (
 export const ex = (en: string, vi: string, note?: string): LectureBlock => ({ kind: "example", en, vi, ...(note ? { note } : {}) });
 export const tip = (body: string): LectureBlock => ({ kind: "tip", body });
 export const mistake = (wrong: string, right: string, why: string): LectureBlock => ({ kind: "mistake", wrong, right, why });
-/** "Kinh nghiệm của thầy cô": classroom-proven advice in the teacher's voice */
-export const teacher = (body: string): LectureBlock => ({ kind: "teacher", body });
+/** "Tự luyện": one thing to do on one's own with what the lesson taught. No invented classroom, no promised result (content.test) */
+export const habit = (body: string): LectureBlock => ({ kind: "habit", body });
 /** "Ghi nhớ": 3–6 key points that close the lecture */
 export const summary = (...points: string[]): LectureBlock => ({ kind: "summary", points });
 

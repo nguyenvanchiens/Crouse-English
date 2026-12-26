@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nhan-cau-noi-am-ngu-dieu",
@@ -43,7 +43,7 @@ export default lesson({
       mistake("It's a nice day, isn't it? đọc lên giọng ở cuối, như đang hỏi thật", "It's a nice day, ↘isn't it? khi chỉ muốn người kia đồng ý", "Người Việt hay lên giọng ở mọi câu hỏi. Với câu hỏi đuôi để bắt chuyện, lên giọng nghe như bạn không chắc trời có đẹp không."),
       mistake("Where do you live? lên giọng ở cuối", "Where do you ↘LIVE? xuống giọng", "Câu hỏi Wh- mà lên giọng nghe như bạn đang hỏi lại vì chưa nghe rõ (“Sorry, ↗WHERE?”). Hỏi bình thường thì xuống giọng."),
       tip("Đừng mang **thanh điệu** tiếng Việt vào từng từ: không đọc “ready” thành “ré-đì”. Giọng chỉ lên hoặc xuống ở **từ nhấn chính**. Cách luyện: **ngân nga giai điệu** của câu bằng “ừm ừm” trước, rồi mới nói thành lời; khi đọc bài, vẽ mũi tên ↗ ↘ trên từ nhấn chính."),
-      teacher("Khi đứng lớp, tôi thấy nhịp và giai điệu là bước cuối để các bạn nói **nghe như người thật**, chứ không như đọc từ điển. Bài tập tôi giao nhiều nhất là **nói đuổi**: mở một đoạn ghi âm ngắn, nghe một câu, dừng lại, rồi nói theo đúng chỗ nhấn và đúng giọng lên xuống. Mỗi ngày mười phút. Một mẹo nhỏ: hãy **gõ ngón tay** ở mỗi từ nhấn; nếu các bạn gõ vào cả to, the, a thì câu của các bạn đang bị đều quá."),
+      habit("Tập **nhại câu**: mở trang Luyện nghe, nghe từng câu rồi nói theo đúng chỗ nhấn và đúng giọng lên xuống. Vừa nói vừa gõ ngón tay ở mỗi từ nhấn. Nếu tay gõ cả vào to, the, a thì bạn đang đọc quá đều."),
       summary(
         "Nhấn **từ nội dung**, đọc nhẹ **từ chức năng**: I WANT tə GO tə ðə MARket.",
         "Mỗi cụm ý có **một từ nhấn chính**, thường là từ nội dung cuối cùng mang thông tin mới.",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cau-tuong-thuat",
@@ -46,7 +46,7 @@ export default lesson({
       mistake("She told that she would come.", "She said that she would come.", "Khi tường thuật lời nói, tell phải có người nghe theo sau: told me, told us. Không có người nghe thì phải dùng said. (Tell the truth / a lie / a joke / a story là cụm cố định, không cần người nghe.)"),
       mistake("He asked me where did I live.", "He asked me where I lived.", "Người học giữ nguyên trật tự câu hỏi trực tiếp. Trong câu tường thuật, phần sau asked là câu kể: chủ ngữ trước, động từ sau, không có did."),
       tip("Mẹo nhớ: **tell ai, say gì**. Khi kể lại lời nói, tell có “ai” đi liền sau (trừ tell the truth, tell a joke…), say thì đi thẳng vào nội dung. Mẹo phát âm: said đọc là **/sed/**, vần với red, không đọc thành /seɪd/ như say + d."),
-      teacher("Lỗi tôi gặp nhiều nhất ở bài này không phải là quên lùi thì, mà là **quên đổi người**: học viên kể “He said I will call you”, nghe như chính mình hứa gọi. Cách luyện tôi hay giao: mỗi tối, kể lại cho người nhà ba câu mà đồng nghiệp hoặc bạn bè đã nói với bạn trong ngày, bằng tiếng Anh. Mỗi câu tự kiểm ba thứ: **động từ lùi chưa, đại từ đổi chưa, từ chỉ thời gian có cần đổi không**."),
+      habit("Kể lại bằng tiếng Anh ba câu mà ai đó nói với bạn hôm nay. Mỗi câu dò ba thứ: **động từ đã lùi thì chưa, đại từ đã đổi chưa, từ chỉ thời gian có cần đổi không**. Đại từ rất dễ quên: He said I will call you nghe như chính bạn sẽ gọi; đúng ra là He said he would call me."),
       summary(
         "**Tell + người** (told me, told us); **say** không có người nghe ngay sau (said that…, said to me). Kể lời nhờ, lời khuyên: **told me (not) to + V**.",
         "Động từ tường thuật ở quá khứ thì lùi thì: hiện tại → quá khứ, hiện tại hoàn thành và quá khứ đơn → **had + V3**, will / can → **would / could**.",

@@ -182,7 +182,7 @@ export function IpaChart({ sounds }: { sounds: IpaSound[] }) {
                 {g.title} <span className="text-lg font-bold text-ink-soft">({items.length})</span>
               </h2>
               <p className="text-ink-soft">{g.note}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-2">
                 {items.map((x) => {
                   const active = x === selected;
                   // beside the chart the first sound is shown before any was tapped
@@ -194,8 +194,8 @@ export function IpaChart({ sounds }: { sounds: IpaSound[] }) {
                         data-sound
                         onClick={(e) => open(x, e.currentTarget)}
                         aria-pressed={active}
-                        aria-label={`Âm /${x.symbol}/, ví dụ ${x.examples[0].word}`}
-                        className={`flex h-20 w-20 flex-col items-center justify-center rounded-2xl border-[2.5px] border-ink transition-transform hover:-translate-y-0.5 ${
+                        aria-label={`${x.symbol} ${x.examples[0].word}: xem âm này`}
+                        className={`flex h-20 w-full flex-col items-center justify-center rounded-2xl border-[2.5px] border-ink transition-transform hover:-translate-y-0.5 ${
                           active ? "bg-ink text-card" : `bg-card hover:bg-sun-soft ${first ? "lg:bg-ink lg:text-card lg:hover:bg-ink" : ""}`
                         }`}
                       >

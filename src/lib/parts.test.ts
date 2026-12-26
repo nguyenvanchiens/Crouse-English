@@ -16,7 +16,6 @@ const C: Course = {
   summary: "",
   outcomes: [],
   audience: [],
-  teacher: { name: "", bio: "", initials: "" },
   faqs: [],
   status: "open",
   modules: [

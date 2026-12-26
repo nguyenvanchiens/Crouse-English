@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tu-de-nham-va-ngon-ngu-uoc-luong",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Từ “quen mặt mà lạ nghĩa” và ngôn ngữ ước lượng",
     blocks: [
-      p("Chị Hoa, trưởng phòng nhân sự một công ty phần mềm, gửi email cho đối tác ở London: **We are hiring ten freshers. Our shipper will send you the contracts.** Phía bên kia hỏi lại: sao công ty lại tuyển sinh viên năm nhất, và bên nào là bên gửi hàng? Cùng tuần đó, anh Tuấn viết trong báo cáo **From the client's email, I implied that they were unhappy**, và báo cáo **The meeting will last forty-seven minutes**. Không câu nào sai ngữ pháp. Vấn đề nằm ở **nghĩa của từ** và ở **độ chính xác không hợp hoàn cảnh**."),
+      p("Chị Hoa, trưởng phòng nhân sự một công ty phần mềm, gửi email cho đối tác ở London: **We are hiring ten freshers. Our shipper will send you the contracts.** Phía bên kia hỏi lại: sao công ty lại tuyển sinh viên năm nhất, và bên nào là bên gửi hàng? Cùng tuần đó, anh Tuấn viết trong báo cáo **From the client's email, I implied that they were unhappy**, rồi nhắn đối tác **The meeting will last forty-seven minutes**. Không câu nào sai ngữ pháp. Vấn đề nằm ở **nghĩa của từ** và ở **độ chính xác không hợp hoàn cảnh**."),
       p("Với người Việt, từ dễ nhầm đến từ ba nguồn. Một là **từ tiếng Anh đã Việt hóa**: vào tiếng Việt, chúng đổi nghĩa, rồi người học mang nghĩa mới quay lại tiếng Anh. Hai là **cặp từ cùng gốc trông na ná**, mà từ điển Anh-Việt thường dịch giống hệt nhau. Ba là **từ Hán Việt có một nghĩa rộng** (đề cập, tăng cường, áp dụng) nhưng tiếng Anh phải chọn từ khác nhau tùy kết hợp."),
       table(
         ["Người Việt nói", "Người bản xứ hiểu là", "Nên nói"],
@@ -32,7 +32,7 @@ export default lesson({
       ),
       ex("The principal aim of the policy is to protect small farmers, but the principle behind it is fairness.", "Mục tiêu chính của chính sách là bảo vệ nông dân nhỏ, còn nguyên tắc đằng sau nó là sự công bằng.", "Principal là tính từ “chính” (hoặc danh từ “hiệu trưởng”); principle là danh từ “nguyên tắc”. Hai từ đọc giống hệt nhau /ˈprɪn.sə.pəl/, nên lỗi chỉ lộ ra khi viết."),
       ex("We meet on alternate Mondays, so the next meeting is a fortnight from today.", "Chúng tôi họp cách tuần vào thứ hai, nên cuộc họp tới là hai tuần nữa kể từ hôm nay.", "Alternate Mondays: thứ hai cách tuần. Từ điển hay dịch cả alternate và alternative là “thay thế”, nên người học viết an alternate plan khi muốn nói phương án dự phòng; trong tiếng Anh-Anh, dùng an alternative plan."),
-      mistake("From the client's email, I implied that they were unhappy.", "From the client's email, I inferred that they were unhappy.", "Từ điển dịch cả imply và infer là “ngụ ý, suy ra”, nên học viên dùng lẫn. Người viết email là người imply (hàm ý); người đọc là người infer (suy ra). Nói I implied là nhận mình đã ngầm nói điều đó."),
+      mistake("From the client's email, I implied that they were unhappy.", "From the client's email, I inferred that they were unhappy.", "Từ điển dịch cả imply và infer là “ngụ ý, suy ra”, nên người học dùng lẫn. Người viết email là người imply (hàm ý); người đọc là người infer (suy ra). Nói I implied là nhận mình đã ngầm nói điều đó."),
       p("Nguồn nhầm thứ ba là **dịch một từ Hán Việt thành một từ tiếng Anh cố định**. “Đề cập” lúc là **mention** (nhắc qua), lúc là **raise** (nêu ra để bàn), lúc là **address** (giải quyết, bàn đến); còn **refer to** vừa là nhắc tới vừa là “tra cứu” hay “chuyển ai đến”, nên không dùng được ở mọi chỗ. “Tăng cường” cũng không phải lúc nào cũng là strengthen: kết hợp từ quyết định từ đúng."),
       table(
         ["Tiếng Việt", "Kết hợp", "Tiếng Anh tự nhiên"],
@@ -52,7 +52,7 @@ export default lesson({
       ex("The renovation will cost in the region of three billion dong.", "Việc cải tạo sẽ tốn khoảng ba tỷ đồng.", "In the region of là cách ước lượng trang trọng, hợp với báo cáo và thư từ công việc. Trong nói chuyện thường ngày, dùng about three billion là đủ."),
       mistake("The repairs will cost about approximately five million dong.", "The repairs will cost approximately five million dong.", "Tiếng Việt quen chồng từ: “khoảng chừng tầm năm triệu”. Tiếng Anh chỉ đặt một từ ước lượng trước một con số. Riêng give or take là cụm đuôi đứng sau con số, nên about forty, give or take vẫn tự nhiên."),
       tip("Khi nói nhanh, **sort of** đọc liền thành /ˈsɔː.təv/, **kind of** thành /ˈkaɪn.dəv/. Hãy nghe ra chúng, nhưng **đừng viết sorta, kinda** trong email. Với **-ish**, trọng âm vẫn ở từ gốc: **SEV**enish. Còn **principal** và **principle** đọc giống hệt nhau, nên chỉ có mắt mới bắt được lỗi: soát kỹ khi viết."),
-      teacher("Nhiều bạn học viên hỏi tôi: sao em tra từ điển rồi mà vẫn dùng sai? Câu trả lời là **những từ bạn tưởng đã biết thì bạn không bao giờ tra**, và từ điển Anh-Việt hay dịch hai từ khác nhau bằng cùng một chữ. Tôi khuyên mỗi bạn giữ một trang sổ tên là **“Từ đã lừa tôi”**, và với mỗi từ Hán Việt hay dùng (đề cập, tăng cường, áp dụng), ghi ba kết hợp tiếng Anh đúng. Mẹo nhớ imply / infer: **I**mply là người nói **I**n ra lời, in**F**er là người nghe **F**igure out. Trước khi gửi báo cáo, soát mọi cụm ước lượng thân mật và đổi sang approximately."),
+      habit("Giữ một trang sổ tên là **“Từ đã lừa tôi”** cho những từ bạn tưởng đã biết nên không tra. Với mỗi từ Hán Việt hay dùng (đề cập, tăng cường, áp dụng), ghi ba kết hợp tiếng Anh đúng. Trước khi gửi báo cáo, soát các từ ước lượng thân mật (or so, -ish) và đổi sang **approximately**."),
       summary(
         "**Từ Việt hóa đổi nghĩa**: shipper là bên gửi hàng (người giao là **courier**); fresher là sinh viên năm nhất (nhân viên mới là **graduate, junior**); làm OT là **work overtime**.",
         "**Cặp từ C1**: imply (người nói) / **infer** (người nghe); **principal** (chính) / principle (nguyên tắc); continual / continuous; **disinterested** (khách quan) / uninterested; historic / historical; respectively / respectfully.",

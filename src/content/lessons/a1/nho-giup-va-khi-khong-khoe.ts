@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nho-giup-va-khi-khong-khoe",
@@ -37,7 +37,7 @@ export default lesson({
       mistake("You should to stay in bed.", "You should stay in bed.", "Quen miệng với want to, would like to nên nhiều bạn thêm to cả sau should. Should giống can: động từ theo sau đứng một mình, không có to và không thêm -s (she should stay in bed)."),
       mistake("I drink this medicine after dinner.", "I take this medicine after dinner.", "Tiếng Việt uống nước hay uống thuốc đều là “uống”. Tiếng Anh tách hai việc: drink water nhưng take medicine, kể cả khi đó là thuốc nước."),
       tip("Ba chỗ mắt thấy một đằng, miệng phải đọc một nẻo: **ch** trong headache đọc là /k/ (/ˈhed.eɪk/), **gh** trong cough đọc là /f/ (/kɒf/, y như phần đầu của coffee), và **l** trong should không đọc (/ʃʊd/)."),
-      teacher("Các bạn học viên của tôi hay hỏi thăm nhau bằng câu **What's your problem?** Ý thì tốt, nhưng người bản xứ nghe như bị gây sự: “Anh có vấn đề gì à?”. Hãy hỏi **What's the matter?** hoặc **What's the problem?** Còn đây là bài tập mỗi sáng tôi giao cho các bạn: đọc to ba câu cứu hộ **Can you help me, please? Can you say that again, please? What does this word mean?** Lúc cuống, ta chỉ nói ra được câu miệng đã quen, nên hãy tập cho miệng quen từ những hôm không cuống."),
+      habit("Đọc to ba câu phòng thân mỗi sáng cho quen miệng: **Can you help me, please? Can you say that again, please? What does this word mean?** Khi hỏi thăm người khác, nói **What's the matter?** Đừng nói What's your problem?, vì nghe như đang gây sự."),
       summary(
         "Nhờ giúp: **Can you help me, please?** (đáp: Of course). Người ta hỏi **Can I help you?** thì đáp **Yes, please** hoặc No, thank you.",
         "Không biết nghĩa: **What does … mean?** Chưa nghe rõ: **Can you say that again, please?**",

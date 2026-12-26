@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "mo-ta-so-lieu",
@@ -39,11 +39,11 @@ export default lesson({
       ),
       ex("The number of visitors fell by a third, to about two million.", "Lượng khách giảm một phần ba, xuống còn khoảng hai triệu.", "By a third là mức giảm, to about two million là con số còn lại. Một câu dùng được cả hai."),
       mistake("There was an increase by ten per cent.", "There was an increase of ten per cent.", "By đi với động từ (increased by). Khi đã đổi sang danh từ (an increase), phải dùng of."),
-      mistake("Sales were risen in May.", "Sales rose in May.", "Tiếng Việt hay nói “doanh số được tăng lên” nên học trò dùng bị động. Rise và fall là nội động từ, không có dạng bị động. Nếu có người làm cho giá tăng, dùng raise: The company raised its prices."),
+      mistake("Sales were risen in May.", "Sales rose in May.", "Tiếng Việt hay nói “doanh số được tăng lên” nên người học dùng bị động. Rise và fall là nội động từ, không có dạng bị động. Nếu có người làm cho giá tăng, dùng raise: The company raised its prices."),
       p("Không phải lúc nào cũng cần con số chính xác. Người bản xứ rất hay dùng từ **xấp xỉ**: **about, around, roughly, approximately** (khoảng), **just over** (nhỉnh hơn một chút), **just under** (hụt một chút), **nearly, almost** (gần), **well over** (hơn hẳn). Khi nói về **tương lai của số liệu** (dự báo), dùng **be expected to / be likely to / be forecast to + V**: **Sales are expected to rise slightly next year.** Cách nói này cho thấy bạn đang dự đoán, không phải hứa chắc."),
       ex("Just under half of the staff said they preferred working from home.", "Gần một nửa (hụt một chút) số nhân viên nói họ thích làm việc ở nhà hơn.", "Just under half: khoảng bốn mươi tám, bốn mươi chín phần trăm."),
       tip("Chú ý trọng âm: danh từ **increase** nhấn âm đầu /ˈɪn.kriːs/, động từ **increase** nhấn âm sau /ɪnˈkriːs/. Và **per cent** /pə ˈsent/ nhấn vào **cent**, nhớ bật âm /t/ ở cuối."),
-      teacher("Học trò của tôi thi IELTS, ai cũng thuộc mấy chục động từ tăng giảm, nhưng khi viết vẫn sai giới từ. Tôi luôn dặn: **viết xong một câu có con số, hãy hỏi lại con số đó là “mức thay đổi” hay “chỗ dừng lại”**. Mức thay đổi thì by, chỗ dừng lại thì to. Mỗi sáng mở một biểu đồ bất kỳ trên báo, giá xăng, tỷ giá, số ca bệnh, và nói to ba câu mô tả nó. Một tháng sau các bạn sẽ nói về số liệu trôi chảy như đọc bản tin."),
+      habit("Viết xong một câu có con số, hỏi lại: đó là **mức thay đổi** hay **chỗ dừng lại**? The price rose **by** $5 là tăng thêm 5 đô; The price rose **to** $5 là tăng lên đến 5 đô. Mở một biểu đồ bất kỳ trên báo, giá xăng hay tỷ giá, và nói to ba câu mô tả nó."),
       summary(
         "Một ý có hai cách nói: động từ + trạng từ (rose sharply) hoặc There was + tính từ + danh từ (a sharp rise).",
         "Động từ đi với trạng từ đuôi -ly (increased sharply); danh từ đi với tính từ (a sharp increase).",

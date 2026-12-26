@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "dieu-kien-loai-0-va-1",
@@ -22,11 +22,11 @@ export default lesson({
       ex("If she has time, she might call you tonight.", "Nếu có thời gian, tối nay có thể cô ấy sẽ gọi cho bạn.", "Chưa chắc chắn thì dùng might ở vế chính, như bạn đã học ở bài Dự đoán tương lai."),
       p("**Dấu phẩy**: mệnh đề if đứng đầu câu thì có dấu phẩy ngăn cách; mệnh đề if đứng sau thì không cần: If it rains, I'll stay at home. / I'll stay at home if it rains. **Unless** nghĩa là “trừ khi”, tức là **if… not**: Unless you hurry, you'll miss the bus = If you don't hurry, you'll miss the bus."),
       tip("Mẹo nhớ: **sau if không có will**. Will chỉ đứng ở vế kết quả. Khi nói, I'll, you'll, it'll đọc lướt thành một âm: /aɪl/, /juːl/, /ˈɪt.əl/. Nhớ đọc âm /l/ ở cuối, nếu không người nghe sẽ tưởng bạn nói I, you, it (chuyện hiện tại)."),
-      mistake("If it will rain tomorrow, we'll stay at home.", "If it rains tomorrow, we'll stay at home.", "Tiếng Việt nói “nếu mai trời sẽ mưa” cũng được, nên học trò hay đưa will vào vế if. Trong tiếng Anh, vế if dùng hiện tại đơn dù nói về tương lai."),
+      mistake("If it will rain tomorrow, we'll stay at home.", "If it rains tomorrow, we'll stay at home.", "Tiếng Việt nói “nếu mai trời sẽ mưa” cũng được, nên người học hay đưa will vào vế if. Trong tiếng Anh, vế if dùng hiện tại đơn dù nói về tương lai."),
       mistake("If I have time, I call you tonight.", "If I have time, I'll call you tonight.", "Tiếng Việt “có thời gian thì tối nay tôi gọi” không cần chữ “sẽ”. Nhưng đây là một lần cụ thể ở tương lai, nên vế chính cần will."),
       mistake("Unless you don't hurry, you'll miss the bus.", "Unless you hurry, you'll miss the bus.", "Unless đã mang nghĩa “nếu không” rồi. Thêm don't nữa là phủ định hai lần, câu mang nghĩa ngược lại."),
       p("Đôi khi bạn sẽ nghe người bán hàng hay lễ tân nói **If you'll wait here, I'll call the manager.** Đây là cách **nhờ lịch sự**, nghĩa là “Phiền anh chị đợi ở đây”. Đó là trường hợp đặc biệt; ở trình độ này, cứ nhớ quy tắc chính: **sau if không dùng will**."),
-      teacher("Nhiều bạn học viên hỏi tôi: làm sao phân biệt loại 0 và loại 1 cho nhanh? Tôi bảo: **thử thay if bằng “hễ… là…”**. Câu tiếng Việt vẫn đúng và lúc nào cũng đúng thì dùng loại 0, như “hễ đun nước đến một trăm độ là nước sôi”. Còn nếu chỉ nói về một lần cụ thể, như “nếu mai mưa”, thì dùng loại 1 với will. Mỗi sáng xem dự báo thời tiết, các bạn hãy tự nói hai câu: If it rains today, I'll... và If it's sunny, I'll... Chỉ vài tuần là miệng sẽ tự bỏ will khỏi vế if."),
+      habit("Phân biệt nhanh: thay if bằng **“hễ… là…”**. Câu vẫn đúng và lúc nào cũng đúng, như “hễ đun đến 100 độ là nước sôi”, thì dùng loại 0. Nói về một lần cụ thể, như “nếu mai mưa”, thì dùng loại 1 với will. Sáng mai thử mỗi loại một câu: **If I go to bed late, I… If it rains today, I'll…**"),
       summary(
         "Loại 0 (sự thật, hễ… là…): If + hiện tại đơn, hiện tại đơn. If you heat ice, it melts.",
         "Loại 1 (khả năng có thật ở tương lai): If + hiện tại đơn, will / won't + V. If it rains, I'll stay at home.",

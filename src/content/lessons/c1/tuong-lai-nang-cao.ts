@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tuong-lai-nang-cao",
@@ -35,7 +35,7 @@ export default lesson({
       ex("Nobody at the launch party could have guessed that the app was to change the way millions of people paid for their coffee.", "Không ai trong buổi tiệc ra mắt có thể đoán rằng ứng dụng ấy rồi sẽ thay đổi cách hàng triệu người trả tiền cà phê.", "Was to + V: người kể nhìn lại và biết điều đó đã xảy ra. Rất hay gặp trong tiểu sử và bài báo kể chuyện."),
       mistake("We were to have launched the app in May, and it was a great success.", "We launched the app in May, and it was a great success.", "Was to have + V3 luôn hàm ý kế hoạch không thành. Người Việt hay nghĩ “have + V3” chỉ là “đã”, nên dùng cho cả việc đã xảy ra. Nếu việc diễn ra đúng kế hoạch, chỉ cần quá khứ đơn hoặc was to + V."),
       tip("Ba câu hỏi để chọn đúng: **Bao giờ?** (ngay tức khắc: about to, on the point of; theo lịch: due to) → **Ai quyết định?** (cơ quan, sếp: be to; báo chí dự báo: set to, poised to) → **Có thành không?** (kể lại quá khứ: was to + V là có, was to have + V3 là không). Riêng **bound to** chỉ trả lời câu hỏi “chắc đến mức nào?”."),
-      teacher("Khi đứng lớp, tôi thấy cấu trúc bị bỏ quên nhiều nhất là **be to**. Học trò đọc The President is to visit Vietnam rồi dịch “Tổng thống là để thăm Việt Nam”; gặp You are to wait here thì tưởng là lời mời. Cách luyện của tôi: mỗi sáng đọc năm tiêu đề trên BBC hoặc Reuters, gạch chân mọi chữ **set to**, **poised to**, **to + động từ** ngay sau danh từ (tiêu đề bỏ be: Minister to resign), rồi tự dịch theo giọng bản tin thời sự. Khi đọc tiểu sử, săn thêm **was to** và **was to have**. Một tháng thôi, các bạn sẽ nghe ra cả những điều người viết không nói thẳng."),
+      habit("Khi lướt báo The Guardian, chép tiêu đề có **set to, poised to** hoặc **to + động từ** bị bỏ be (Minister to resign = The minister **is** to resign), rồi dịch theo giọng bản tin. Đọc tiểu sử thì tìm thêm **was to** và **was to have**. Nhớ: You are to wait here là chỉ thị, không phải lời mời."),
       summary(
         "**About to / on the point of**: ngay tức khắc, không kèm mốc thời gian xa. **Was about to / on the point of… when**: vừa định… thì…",
         "**On the verge / brink of** + danh từ hoặc V-ing, không đi với to; brink nghiêng về khoảnh khắc kịch tính, thường là nguy hiểm, nhưng cũng có on the brink of a breakthrough.",

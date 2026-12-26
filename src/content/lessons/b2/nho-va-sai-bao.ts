@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "nho-va-sai-bao",
@@ -19,7 +19,7 @@ export default lesson({
       ),
       ex("I'll have my assistant send you the contract this afternoon.", "Chiều nay tôi sẽ bảo trợ lý gửi hợp đồng cho anh.", "Have + người + V nguyên mẫu: trợ lý làm theo phân công, không cần thuyết phục. Không có to."),
       ex("Could you get someone from IT to look at my laptop?", "Anh nhờ ai đó bên IT xem giúp máy tính của tôi được không?", "Get + người + to V: phải nhờ, phải thuyết phục người ta làm. Có to."),
-      mistake("I'll have my assistant to send you the contract.", "I'll have my assistant send you the contract.", "Tiếng Việt “bảo ai làm gì” khiến học trò nghĩ phải có to như ask someone to do. Nhưng have, make, let + người đi thẳng với động từ nguyên mẫu."),
+      mistake("I'll have my assistant to send you the contract.", "I'll have my assistant send you the contract.", "Tiếng Việt “bảo ai làm gì” khiến người học nghĩ phải có to như ask someone to do. Nhưng have, make, let + người đi thẳng với động từ nguyên mẫu."),
       mistake("I got the technician fix my laptop.", "I got the technician to fix my laptop.", "Ngược lại, get + người thì phải có to. Mẹo: get là “nhờ được”, cần một bước thuyết phục, nên có thêm to."),
       p("**Make** là bắt buộc, **let** là cho phép, cả hai đi với **V nguyên mẫu không to**. Khi đổi sang bị động, **make** lấy lại to: **be made to + V**. **Let** không có dạng bị động; muốn nói “được cho phép” thì dùng **be allowed to + V**."),
       ex("The new staff were made to repeat the safety training.", "Nhân viên mới bị bắt học lại khóa an toàn lao động.", "Chủ động: They made the new staff repeat… Bị động: were made to repeat, to xuất hiện trở lại."),
@@ -28,7 +28,7 @@ export default lesson({
       p("**Have / get + vật + V3** còn dùng cho **chuyện không may xảy ra với mình** do người khác gây ra, không phải mình thuê: **I had my phone stolen on the bus.** Mẫu này chia được ở mọi thì: **We're having** the carpets cleaned. **I've just had** my car serviced. **You should get** your eyes tested. Muốn nói ai làm thì thêm **by**: I had the contract checked **by a lawyer**."),
       ex("She had her bag stolen at the airport.", "Cô ấy bị mất cắp túi ở sân bay.", "Không ai thuê kẻ trộm cả: đây là nghĩa “bị”, rất hay gặp khi kể chuyện."),
       tip("Hỏi một câu: **sau động từ sai khiến là vật hay người?** Vật thì **V3** (have the car serviced). Người thì xem động từ: **have, make, let + V nguyên mẫu**, còn **get + to V**. Câu thần chú: **“get cần to, ba bạn kia không”**. Khi nói, **had it done** đọc liền /hæd ɪt dʌn/; bật rõ /d/ cuối của had."),
-      teacher("Nhiều bạn học viên hỏi tôi: dùng have hay get thì sếp người nước ngoài thấy lịch sự hơn? Thật ra cả hai đều tự nhiên; **have** nghe trang trọng hơn một chút, hợp với email. Cái cần tránh là **make** khi nói về đồng nghiệp: I'll make Minh send you the file nghe như bạn ép Minh. Hãy nói **I'll have Minh send it** hoặc **I'll ask Minh to send it**. Mỗi tối, viết lại ba việc bạn đã nhờ hoặc thuê người làm trong ngày bằng ba mẫu khác nhau, chỉ hai tuần là quen tay."),
+      habit("Viết ba việc bạn đã nhờ hoặc thuê người làm gần đây bằng ba mẫu khác nhau: **I had my bike repaired. I got my brother to help me. I had a colleague check the figures.** Với đồng nghiệp, đừng dùng make: I'll make Minh send it nghe như ép buộc; hãy nói **I'll ask Minh to send it**."),
       summary(
         "**have / get + vật + V3**: thuê, nhờ người làm (I had my laptop repaired), hoặc chuyện không may (I had my phone stolen).",
         "**have + người + V nguyên mẫu**: giao việc; **get + người + to V**: nhờ được, thuyết phục được.",

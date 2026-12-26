@@ -7,12 +7,12 @@ import { levelPose } from "@/lib/mascot";
 import { CourseTitle } from "./course-title";
 import { GOAL_META, LEVEL_LABEL, LEVEL_TONE } from "./goal-meta";
 
+/** A course that is open: its level, what it is for, how long it is. */
 export function CourseCard({ course }: { course: Course }) {
   const meta = GOAL_META[course.goal];
   const Icon = meta.icon;
   // the A1–C1 path wears its level's colour, the same one as on the home page's level line
   const level = course.goal === "lo-trinh" ? LEVEL_TONE[course.level] : null;
-  const open = course.status === "open";
   const pose = levelPose(course);
   return (
     <Link
@@ -29,27 +29,20 @@ export function CourseCard({ course }: { course: Course }) {
             <Icon className="size-6" aria-hidden />
           </span>
         )}
-        {!open && <span className="rounded-full border-2 border-ink bg-card px-3 py-1 text-sm font-semibold">Sắp ra mắt</span>}
         {/* over the card's corner: it takes no height of its own */}
         {pose && <Mascot pose={pose} className="absolute right-5 top-3 h-20" />}
       </div>
-      <h3 className="mt-5 text-balance font-display text-2xl font-extrabold leading-tight">
+      <h2 className="mt-5 text-balance font-display text-2xl font-extrabold leading-tight">
         <CourseTitle title={course.title} />
-      </h3>
+      </h2>
       <p className="mt-2 text-ink">{course.summary}</p>
       <div className="mt-auto pt-6">
        <div className="flex items-center justify-between gap-3 border-t-2 border-ink/10 pt-4">
         <p className="text-[0.9375rem] font-semibold">
-          {open ? (
-            <>
-              {lessonTotal(course)} bài · {formatHours(contentHours(course))} giờ
-              <span className="text-ink-soft"> · {LEVEL_LABEL[course.level]}</span>
-            </>
-          ) : (
-            <span className="text-ink-soft">Trình độ {course.level}, {LEVEL_LABEL[course.level].toLowerCase()}</span>
-          )}
+          {lessonTotal(course)} bài · {formatHours(contentHours(course))} giờ
+          <span className="text-ink-soft"> · {LEVEL_LABEL[course.level]}</span>
         </p>
-        {open && <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />}
+        <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
        </div>
       </div>
     </Link>
@@ -75,12 +68,3 @@ export function CourseSoonRow({ course }: { course: Course }) {
   );
 }
 
-export function CourseGrid({ courses }: { courses: Course[] }) {
-  return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {courses.map((c) => (
-        <CourseCard key={c.slug} course={c} />
-      ))}
-    </div>
-  );
-}

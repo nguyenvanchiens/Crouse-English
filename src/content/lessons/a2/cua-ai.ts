@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cua-ai",
@@ -31,7 +31,7 @@ export default lesson({
       mistake("This book is my.", "This book is mine.", "My luôn cần danh từ theo sau (my book). Đứng một mình ở cuối câu thì dùng mine."),
       mistake("the car of my father", "my father's car", "Người Việt dịch từng chữ “xe của bố tôi”. Với người, tiếng Anh dùng 's và đặt người sở hữu lên trước: my father's car."),
       mistake("Is this bag her's?", "Is this bag hers?", "Đại từ sở hữu không có dấu ': hers, yours, ours, theirs. Chỉ tên người và danh từ mới dùng 's."),
-      teacher("Có một bài tập tôi hay cho học viên làm, và lớp nào làm đều cũng tiến bộ rõ: cầm một đồ vật trong nhà lên, hỏi to **Whose is this?**, rồi tự trả lời **It's mine.**, **It's my mum's.**, **It's theirs.** Làm với mười đồ vật mỗi tối. Miệng quen rồi thì các bạn sẽ không bao giờ nói “This is my” hay “help I” nữa. Ngữ pháp này phải thuộc bằng miệng, không phải bằng mắt."),
+      habit("Cầm từng món đồ trong nhà lên, hỏi to **Whose is this?** rồi tự trả lời: **It's mine. It's my mum's.** Gặp đôi giày thì hỏi **Whose shoes are these?** Làm với mười món. Lỡ nói This is my thì sửa ngay: my phải có danh từ đi sau, đứng một mình thì dùng mine."),
       summary(
         "Chủ ngữ dùng I, he, she, we, they; sau động từ và giới từ dùng me, him, her, us, them.",
         "My, your, her + danh từ; mine, yours, hers đứng một mình, không có danh từ theo sau.",

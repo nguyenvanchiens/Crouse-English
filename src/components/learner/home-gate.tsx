@@ -33,11 +33,12 @@ function DashboardSkeleton() {
  */
 export function HomeGate({ courses, files, children }: { courses: Course[]; files: ReviewIndex; children: ReactNode }) {
   const { state, ready } = useProgress();
-  if (ready) return isReturning(state) ? <Dashboard courses={courses} files={files} state={state} /> : <>{children}</>;
+  if (ready && isReturning(state)) return <Dashboard courses={courses} files={files} state={state} />;
+  // one <div> before and after the progress is read: the pitch a phone was sent stays, instead of being built again
   return (
     <>
-      <div className="learner:hidden">{children}</div>
-      <DashboardSkeleton />
+      <div className={ready ? undefined : "learner:hidden"}>{children}</div>
+      {ready ? null : <DashboardSkeleton />}
     </>
   );
 }
@@ -45,6 +46,6 @@ export function HomeGate({ courses, files, children }: { courses: Course[]; file
 /** The rest of the pitch (levels, courses, questions): a learner who has started has their dashboard instead. */
 export function PitchOnly({ children }: { children: ReactNode }) {
   const { state, ready } = useProgress();
-  if (ready) return isReturning(state) ? null : <>{children}</>;
-  return <div className="learner:hidden">{children}</div>;
+  if (ready && isReturning(state)) return null;
+  return <div className={ready ? undefined : "learner:hidden"}>{children}</div>;
 }

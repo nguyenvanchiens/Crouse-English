@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "goi-dien-va-hop-truc-tuyen",
@@ -20,7 +20,7 @@ export default lesson({
       ex("Would it be possible to move our call to Thursday morning?", "Liệu có thể dời cuộc gọi của chúng ta sang sáng thứ Năm không?", "Không cần chủ ngữ người: câu chỉ hỏi việc đó có khả thi không, nên người nghe dễ từ chối mà không mất mặt."),
       ex("Do you mind if I record the meeting? ~ Not at all, go ahead.", "Anh có phiền nếu tôi ghi âm cuộc họp không? ~ Không phiền gì cả, anh cứ ghi đi.", "Mind nghĩa là “thấy phiền”. Trả lời No hoặc Not at all mới là đồng ý."),
       mistake("Would you mind to send me the link?", "Would you mind sending me the link?", "Người Việt quen mẫu “nhờ ai làm gì” nên gắn to vào sau mọi động từ. Mind luôn đi với V-ing: would you mind sending, do you mind waiting."),
-      mistake("Do you mind if I share my screen? ~ Yes, of course.", "Do you mind if I share my screen? ~ No, not at all. Go ahead.", "Tiếng Việt đáp “Vâng, được ạ” để đồng ý, nên học trò buột miệng Yes. Nhưng câu hỏi là “anh có thấy phiền không”, nên Yes nghĩa là “có, tôi thấy phiền”. Muốn đồng ý hãy nói No, not at all hoặc No, go ahead."),
+      mistake("Do you mind if I share my screen? ~ Yes, of course.", "Do you mind if I share my screen? ~ No, not at all. Go ahead.", "Tiếng Việt đáp “Vâng, được ạ” để đồng ý, nên người học buột miệng Yes. Nhưng câu hỏi là “anh có thấy phiền không”, nên Yes nghĩa là “có, tôi thấy phiền”. Muốn đồng ý hãy nói No, not at all hoặc No, go ahead."),
       table(
         ["Việc cần làm", "Câu nên dùng"],
         ["Hỏi lại khi không nghe rõ", "Sorry, I didn't quite catch that. / Could you go over that again?"],
@@ -35,7 +35,7 @@ export default lesson({
       ex("Will you be joining the call with the Osaka team tomorrow?", "Mai anh có tham gia cuộc gọi với nhóm Osaka không?", "Chỉ hỏi lịch của người ta. Will you join the call…? lại nghe như đang mời hoặc nhờ anh ấy tham gia."),
       mistake("You are mute.", "You're on mute.", "Dịch từng chữ “bạn đang tắt tiếng” thành You are mute là một lỗi khá buồn cười: tính từ mute nghĩa là không nói được. Phải nói on mute: đang ở chế độ tắt tiếng."),
       tip("Câu lịch sự chỉ thật sự lịch sự khi **giọng đi xuống nhẹ nhàng ở cuối** và nhấn vào từ chính: Would you MIND sending… / Would it be POSsible… Nói đều đều, nhanh và cụt thì câu dài đến đâu cũng nghe như ra lệnh. Âm /t/ cuối trong **mute** /mjuːt/ phải bật ra, nếu không người nghe dễ hiểu thành **mew** (tiếng mèo kêu)."),
-      teacher("Khi đứng lớp, tôi hay thấy học trò giỏi ngữ pháp vẫn đứng hình khi mạng chập chờn hoặc khi muốn xen vào, chỉ vì chưa có sẵn câu trong miệng. Tôi dặn các bạn viết **năm câu cứu cánh** ra một tờ giấy dán cạnh màn hình: **Sorry, I didn't quite catch that. You're breaking up. Sorry to interrupt, but… Would you mind…? Would it be possible to…?** Trước mỗi cuộc họp, đọc to một lượt. Chỉ sau hai tuần, các câu ấy sẽ tự bật ra đúng lúc. Và nhớ: **xen vào lịch sự không phải là bất lịch sự**, im lặng suốt buổi mới làm đối tác nghĩ bạn không có ý kiến."),
+      habit("Viết năm câu gỡ bí ra giấy, dán cạnh màn hình: **Sorry, I didn't quite catch that. You're breaking up. Sorry to interrupt, but… Would you mind…? Would it be possible to…?** Trước mỗi cuộc họp, đọc to một lượt. Xen vào bằng những câu này không phải là bất lịch sự."),
       summary(
         "Nhờ khéo: **Would you mind + V-ing?**, **I was wondering if you could…**, **Would it be possible to + V?**",
         "Xin phép: **Do you mind if I + hiện tại**, **Would you mind if I + quá khứ**. Đồng ý thì trả lời **No, not at all / No, go ahead**.",

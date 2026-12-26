@@ -1,5 +1,8 @@
-import type { Course, LectureStep, Level } from "@/content/types";
+import type { Metadata } from "next";
+import type { Course, LectureStep, Lesson, Level, Module } from "@/content/types";
+import { finalQuestions } from "./final-test";
 import { grammarIndex } from "./grammar";
+import { SHORT } from "./part-text";
 import { realIndex } from "./real-index";
 import { realHref } from "./real-list";
 
@@ -26,6 +29,41 @@ export function grammarLine({ title, blocks }: LectureStep, level: Level): strin
   const example = blocks.find((b) => b.kind === "example");
   return `${title} (${level}): giảng bằng tiếng Việt, có ví dụ và bài tập chấm ngay.${example ? ` Ví dụ: ${example.en.replaceAll("**", "")}` : ""}`;
 }
+
+/** A page's title: what it is about, then where it belongs, unless a list of results has no room for both. */
+export const headTitle = (about: string, where: string): string => (`${about} | ${where}`.length <= 65 ? `${about} | ${where}` : about);
+
+/** "tiếng Anh A1", or "phát âm tiếng Anh" for the course of sounds. */
+const subject = (course: Course): string => (course.goal === "phat-am" ? "phát âm tiếng Anh" : `tiếng Anh ${course.level}`);
+const inTitle = (course: Course): string => (course.goal === "phat-am" ? "Phát âm IPA" : `Tiếng Anh ${course.level}`);
+
+/** What a lesson, a chapter's review or a level's test says of itself under its link. */
+export function lessonLine(course: Course, chapter: Module, lesson: Lesson): string {
+  if (lesson.final) return `Bài kiểm tra cuối khóa ${subject(course)}: ${finalQuestions(course)} câu, khoảng ${lesson.minutes} phút, chấm điểm ngay, làm lại bao nhiêu lần cũng được. Miễn phí.`;
+  const questions = lesson.steps.reduce((n, s) => n + (s.type === "exercise" ? s.items.length : 0), 0);
+  if (lesson.review) return `Ôn tập chương “${chapter.title}” của khóa ${subject(course)}: ${questions} câu, chấm ngay từng câu. Miễn phí.`;
+  const lecture = lesson.steps.find((s) => s.type === "lecture");
+  const words = lesson.steps.reduce((n, s) => n + (s.type === "vocab" ? s.words.length : 0), 0);
+  return `${lecture?.type === "lecture" ? lecture.title : lesson.title}: bài học ${subject(course)} giảng bằng tiếng Việt, ${words} từ mới, hội thoại có tiếng, ${questions} câu bài tập chấm ngay. Miễn phí.`;
+}
+
+/**
+ * What a lesson's page tells search engines and those a link to it is sent to. Its explanation is a page of the grammar
+ * handbook too, the one to be found; a lesson of a course without content is not to be found at all.
+ */
+export function lessonMeta(course: Course, chapter: Module, lesson: Lesson): Metadata {
+  const title = headTitle(lesson.title, inTitle(course));
+  if (course.status === "soon" || lesson.steps.length === 0) return { title, robots: { index: false } };
+  const explained = lesson.steps.some((s) => s.type === "lecture");
+  return { title, description: lessonLine(course, chapter, lesson), ...(explained ? { alternates: { canonical: `/ngu-phap/${course.slug}/${lesson.slug}` } } : {}) };
+}
+
+/** The quick practice of a lesson, where a link to it is sent; a search engine is to find the lesson instead, whose content it repeats. */
+export const practiceMeta = (course: Course, lesson: Lesson): Metadata => ({
+  title: headTitle(`Luyện nhanh: ${lesson.title}`, inTitle(course)),
+  description: `Luyện nhanh ${SHORT} ${subject(course)} theo bài “${lesson.title}”: từ mới, nghe, ghép câu và nói, chấm ngay từng câu. Miễn phí, không cần tài khoản.`,
+  robots: { index: false },
+});
 
 /** The same for the words of a level: how many, and the first topics. */
 export function wordBankLine({ level, wordBank = [] }: Course): string {

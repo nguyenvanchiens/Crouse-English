@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cong-viec-va-phong-van",
@@ -39,7 +39,7 @@ export default lesson({
       mistake("Most of people in my company are young.", "Most people in my company are young.", "Người Việt dịch từng chữ “phần lớn của mọi người” nên chèn of. Most of chỉ dùng khi sau nó có the, my, these hoặc đại từ: most of the people, most of them. Nói chung chung thì most + danh từ, không có of."),
       mistake("Don't worry, we still have few days before the deadline.", "Don't worry, we still have a few days before the deadline.", "Tiếng Việt “ít ngày” và “vài ngày” nghe gần nhau nên người học hay bỏ a. Few không có a nghĩa là gần như không còn ngày nào, nên câu trấn an lại nghe như đang báo động. Muốn nói tích cực thì phải có a."),
       tip("Phát âm: **either** đọc /ˈaɪ.ðə/ hoặc /ˈiː.ðə/, **neither** đọc /ˈnaɪ.ðə/ hoặc /ˈniː.ðə/; cả hai cách đều đúng, chỉ cần giữ một cách trong cả câu. Âm th ở giữa là /ð/ có rung: đặt đầu lưỡi giữa hai hàm răng, đừng đọc thành /d/ hay /z/. **Each** /iːtʃ/ phải bật âm /tʃ/ ở cuối, đừng đọc thành “ít”. **Every** /ˈev.ri/ chỉ có hai âm tiết, không đọc “e-vơ-ri”."),
-      teacher("Khi tôi chấm bài nói ở phần mô tả đồng nghiệp, lỗi tôi gặp nhiều nhất không phải là từ vựng mà là **every of** và **most of people**. Mẹo của tôi rất đơn giản: trước of luôn phải có một con số hoặc một từ như each, both, most, none, và sau of luôn phải có the, my, these hoặc them. Hãy tập mô tả nhóm của bạn bằng năm câu, mỗi câu một từ trong bài: each, every, both, neither, a few. Nói to, chậm, và nghe xem động từ đã chia đúng chưa."),
+      habit("Tả nhóm của bạn bằng năm câu, mỗi câu một từ: **each, every, both, neither, a few**. Rồi dò chữ of: trước of có thể là each, both, neither, none, a few hay một con số, không bao giờ là every; sau of là the, my, us, them. Nói **most of the people**, không nói most of people."),
       summary(
         "**Each / every** + danh từ số ít, động từ số ít. Có of thì dùng **each of** hoặc **every one of**, không bao giờ nói every of.",
         "Hai người hoặc hai thứ: **both** (cả hai, động từ số nhiều), **either** (cái nào cũng được), **neither** (không cái nào). Cặp đi kèm: both… and, either… or, neither… nor.",

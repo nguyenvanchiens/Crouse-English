@@ -66,7 +66,10 @@ export function CarryProgress() {
     return (
       <>
         <Heading>Mang tiến độ sang máy khác</Heading>
-        <div className="clay mt-8 h-64 animate-pulse" aria-hidden />
+        {/* a screen tall: the footer is not seen first and then pushed away */}
+        <div className="mt-4 min-h-dvh" aria-hidden>
+          <div className="clay h-64 animate-pulse" />
+        </div>
       </>
     );
 

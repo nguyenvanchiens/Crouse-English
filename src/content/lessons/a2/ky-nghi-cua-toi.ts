@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "ky-nghi-cua-toi",
@@ -36,10 +36,10 @@ export default lesson({
         ["drive", "drove", "lái xe"],
       ),
       tip("Học động từ bất quy tắc theo **nhóm cùng vần** thì nhanh thuộc hơn nhiều: **sleep – slept, leave – left, spend – spent** (đều kết thúc bằng /t/); **bring – brought, buy – bought** (đều có vần “ought”, đọc là /ɔːt/). Đọc brought là /brɔːt/, không đọc thành “brao”."),
-      mistake("Where you went last summer?", "Where did you go last summer?", "Tiếng Việt hỏi “Bạn đã đi đâu?” mà không cần trợ động từ, nên học trò hay bỏ did. Câu hỏi quá khứ trong tiếng Anh bắt buộc có did đứng trước chủ ngữ."),
+      mistake("Where you went last summer?", "Where did you go last summer?", "Tiếng Việt hỏi “Bạn đã đi đâu?” mà không cần trợ động từ, nên người học hay bỏ did. Câu hỏi quá khứ trong tiếng Anh bắt buộc có did đứng trước chủ ngữ."),
       mistake("How long did you stayed there?", "How long did you stay there?", "Đã có did báo quá khứ rồi thì động từ chính phải về nguyên mẫu. Quá khứ chỉ đánh dấu một lần."),
       mistake("I went to Nha Trang in holiday.", "I went to Nha Trang on holiday.", "Dịch từng chữ “trong kỳ nghỉ” sẽ ra in. Tiếng Anh nói đi nghỉ là on holiday."),
-      teacher("Khi đứng lớp, tôi thấy nhiều học viên thuộc làu bảng động từ bất quy tắc, nhưng cứ đặt câu hỏi là quên did. Vì thế tôi dặn các bạn một câu: **“Có did thì động từ nghỉ”**. Mỗi tối trước khi ngủ, các bạn hãy tự hỏi mình năm câu về ngày hôm đó: Where did I go? What did I eat? Who did I talk to?... rồi tự trả lời bằng động từ quá khứ. Làm đều một tuần là miệng tự quen."),
+      habit("Nhớ một câu: **có did thì động từ nghỉ**, trở về nguyên mẫu. Tối nay tự hỏi rồi tự trả lời: Where **did** I **go**? What **did** I **eat**? Who **did** I **talk** to? Câu trả lời khẳng định thì không còn did, động từ lại chia ở quá khứ: I **went** to the market."),
       summary(
         "Hỏi chuyện đã qua: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu? (Where did you go?)",
         "Có did thì động từ nghỉ: nói How long did you stay?, không nói did you stayed.",

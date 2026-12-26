@@ -31,11 +31,6 @@ export const phatAmIpa: Course = {
     "Người mới bắt đầu muốn phát âm đúng ngay từ đầu",
     "Người đã học lâu nhưng nói người nước ngoài khó nghe",
   ],
-  teacher: {
-    name: "Cô Thu Hà",
-    initials: "TH",
-    bio: "Người dẫn dắt khóa Bước 0. Chú trọng cách đặt lưỡi, môi cho từng âm và những âm người Việt hay đọc sai.",
-  },
   faqs: [
     { q: "Có bắt buộc học khóa này trước A1 không?", a: "Không bắt buộc. Bạn có thể vào thẳng A1: mỗi từ trong bài đều có phiên âm và nút nghe. Khóa này dành cho lúc bạn muốn luyện riêng từng âm." },
     { q: "Học xong khóa này thì học gì?", a: "Bạn vào thẳng khóa A1: Nền tảng. Trong suốt lộ trình, bạn có thể mở lại bảng IPA bất cứ lúc nào." },

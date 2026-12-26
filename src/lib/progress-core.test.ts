@@ -32,7 +32,6 @@ import { RACE } from "@/content/race";
 const lesson = (slug: string) => ({ slug, title: slug, minutes: 5, steps: [] });
 const course: Course = {
   slug: "c", title: "C", level: "A1", goal: "lo-trinh", summary: "", outcomes: [], audience: [],
-  teacher: { name: "", bio: "", initials: "" },   
   faqs: [], status: "open",
   modules: [
     { id: "m1", title: "M1", lessons: [lesson("a"), lesson("b")] },

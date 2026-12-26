@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "hoi-dap-hang-ngay",
@@ -33,7 +33,7 @@ export default lesson({
       mistake("I every day drink coffee.", "I drink coffee every day.", "Tiếng Việt nói “tôi ngày nào cũng uống cà phê”, nên người Việt hay nhét every day vào giữa. Cụm tần suất thường đứng ở cuối câu (hoặc đầu câu), không chen giữa chủ ngữ và động từ như always, usually."),
       ex("How often does your son play badminton? Every Saturday.", "Con trai bạn chơi cầu lông bao lâu một lần? Thứ Bảy nào cũng chơi."),
       tip("Trong câu hỏi, **do** và **does** được đọc rất nhẹ và nhanh, gần như dính vào từ sau: What do you do? nghe như /wɒt də jə duː/. Bạn không cần đọc to do, nhưng đừng bỏ nó đi."),
-      teacher("Có một bài tập tôi giao cho mọi lớp A1: mỗi bạn hỏi **năm câu** về thói quen của một người thân rồi ghi lại câu trả lời. Where does my mother go every morning? What time does my father have dinner? Hỏi về người thật thì các bạn phải dùng **does** thật, và chỉ sau một tuần, lỗi quên does giảm hẳn."),
+      habit("Viết năm câu hỏi về thói quen của một người thân rồi tự trả lời: **Where does my mother go every morning? What time does my father have dinner?** Dò lại từng câu hỏi: đã có **does** chưa, và động từ phía sau đã bỏ -s chưa?"),
       summary(
         "Công thức: **Từ để hỏi + do / does + chủ ngữ + động từ nguyên mẫu?** Where do you live?",
         "**Does** đi với he, she, it. Đã có does thì động từ **không thêm -s**: What time does he get up?",

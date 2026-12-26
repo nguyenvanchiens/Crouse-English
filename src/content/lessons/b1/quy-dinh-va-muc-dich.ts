@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "quy-dinh-va-muc-dich",
@@ -35,7 +35,7 @@ export default lesson({
       mistake("I went to the bank for open an account.", "I went to the bank to open an account.", "Tiếng Việt nói “để mở” hoặc “đi ngân hàng cho mở tài khoản”, nên người Việt hay dịch “để” thành for. Trước động từ, mục đích dùng to + V. For chỉ đi với danh từ: I went to the bank for a loan. Cũng đừng viết for to open."),
       mistake("I set two alarms so that to wake up on time.", "I set two alarms to wake up on time. / I set two alarms so that I wake up on time.", "So that phải theo sau bởi một mệnh đề có chủ ngữ và động từ, không bao giờ đi với to. Người Việt coi so that là một chữ “để” nên ghép luôn với to."),
       tip("Phát âm: **have to** đọc /ˈhæf.tə/, **has to** /ˈhæs.tə/, **had to** /ˈhæt.tə/: âm v, z, d bị biến thành âm vô thanh vì đứng trước /t/. **Supposed to** đọc /səˈpəʊs.tə/, âm d gần như mất, nên nhiều người viết nhầm thành suppose to. Còn **'d better** nói nhanh nghe gần như you better, nhưng khi viết luôn giữ 'd hoặc had."),
-      teacher("Khi đứng lớp, tôi để ý học viên làm IT hay đọc quy định công ty bằng tiếng Anh nhưng không phân biệt được **don't have to** và **mustn't**. Một bạn từng mang laptop riêng vào phòng server vì tưởng biển ghi “không bắt buộc”. Cách tôi khuyên: mỗi lần gặp một quy định, hãy tự hỏi “nếu làm thì sao?”. Nếu làm vẫn được, đó là **don't have to**. Nếu làm là vi phạm, đó là **mustn't**. Rồi thêm một vế lý do bằng **to** hoặc **so that** để câu có sức thuyết phục."),
+      habit("Gặp một quy định, xếp vào một trong ba ô: không làm là vi phạm thì **have to**; không làm cũng được thì **don't have to**; làm là vi phạm thì **mustn't**. Chọn ba quy định ở chỗ làm, nói lại bằng tiếng Anh, thêm lý do với **to** hoặc **so that**: We have to lock our screens so that nobody can read our emails."),
       summary(
         "Must: người nói tự thấy cần hoặc quy định viết; have to: bắt buộc từ bên ngoài; quá khứ của cả hai là had to.",
         "Don't have to / don't need to / needn't: không cần. Mustn't: cấm. Đừng dịch “không phải” thành don't have to khi muốn nói cấm.",

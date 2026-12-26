@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LessonShell } from "@/components/lesson/lesson-shell";
 import { getAllLessonParams, getCourses, getLesson, openOutlines } from "@/lib/content";
 import { lessonScenes } from "@/lib/lesson-scenes";
+import { lessonMeta } from "@/lib/site-map";
 
 export async function generateStaticParams() {
   return getAllLessonParams();
@@ -11,7 +12,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/hoc/[course]/[lesson]">): Promise<Metadata> {
   const { course, lesson } = await props.params;
   const ctx = await getLesson(course, lesson);
-  return ctx ? { title: `${ctx.lesson.title} | ${ctx.course.title}` } : {};
+  return ctx ? lessonMeta(ctx.course, ctx.module, ctx.lesson) : {};
 }
 
 export default async function LessonPage(props: PageProps<"/hoc/[course]/[lesson]">) {

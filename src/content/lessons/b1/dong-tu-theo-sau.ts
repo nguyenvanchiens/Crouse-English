@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "dong-tu-theo-sau",
@@ -33,7 +33,7 @@ export default lesson({
       mistake("I enjoy to cook Vietnamese food.", "I enjoy cooking Vietnamese food.", "Tiếng Việt không đổi hình thức động từ nên người Việt hay chọn đại to V. Enjoy luôn đi với V-ing."),
       mistake("I look forward to hear from you.", "I look forward to hearing from you.", "Chữ to ở đây là giới từ, không phải to của động từ nguyên mẫu, nên theo sau phải là V-ing. Đây là lỗi rất hay gặp trong email công việc."),
       mistake("She decided going home early.", "She decided to go home early.", "Decide luôn đi với to V."),
-      teacher("Khi đứng lớp, tôi chưa thấy ai nhớ được danh sách này bằng cách chép một trăm lần. Cách hiệu quả là **học động từ kèm luôn cái đuôi**: đừng học enjoy, hãy học **enjoy doing**; đừng học decide, hãy học **decide to do**. Các bạn viết vào sổ tay đúng như vậy. Mỗi khi viết email, trước khi gửi hãy dò lại những chữ look forward to, thank you for, interested in, xem sau chúng đã là V-ing chưa. Thói quen nhỏ này giúp các bạn tránh một lỗi mà sếp nước ngoài nhìn thấy ngay."),
+      habit("Ghi động từ vào sổ **kèm luôn phần đi sau**: không ghi enjoy, decide mà ghi **enjoy doing**, **decide to do**. Trước khi gửi email, dò lại ba cụm look forward to, thank you for, interested in: sau chúng phải là danh từ hoặc V-ing."),
       summary(
         "to + V sau want, decide, hope, plan, promise, refuse, agree, need, manage, would like.",
         "V-ing sau enjoy, avoid, finish, mind, suggest, consider, keep, practise, delay, risk, give up.",

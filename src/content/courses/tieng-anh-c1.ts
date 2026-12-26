@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../builders";
 import nTinhLuocVaThayThe from "../lessons/c1/tinh-luoc-va-thay-the";
 import nTuongLaiNangCao from "../lessons/c1/tuong-lai-nang-cao";
 import nCauTaoTu from "../lessons/c1/cau-tao-tu";
@@ -58,7 +58,7 @@ const noiTuNhien = lesson({
       mistake("Plastic waste causes a serious threat to marine life.", "Plastic waste poses a serious threat to marine life.", "Tiếng Việt nói “gây ra mối đe dọa” nên người Việt chọn cause. Người bản xứ gần như luôn nói pose a threat, pose a risk, pose a challenge; cause thường đi với problems, damage, delays."),
       tip("Mẹo phát âm: trong cụm động từ, trọng âm thường rơi vào **tiểu từ**: bring a**BOUT**, fall **THROUGH**, play **DOWN**. Với fell through, đặt đầu lưỡi giữa hai hàm răng cho âm /θ/, đừng đọc thành “phen tru”. Khi nói come across as, nối âm liền: /kʌm.əˈkrɒs.əz/."),
       tip("Mỗi lần gặp một từ mới, hãy ghi **cả cụm** đi kèm: không ghi threat, mà ghi **pose a serious threat to**; không ghi disappointed, mà ghi **bitterly disappointed**. Khi không chắc, tra từ điển kết hợp từ (collocation dictionary) trước khi viết email quan trọng."),
-      teacher("Khi đứng lớp, tôi hay gặp một nghịch lý: học viên giỏi ngữ pháp nhất lại thường nói cứng nhất, vì các bạn quen dịch từng chữ từ tiếng Việt. Cách chữa của tôi rất đơn giản. **Mỗi tuần chọn hai cụm động từ và ba kết hợp từ mạnh** trong bài báo mình đọc, chép lại nguyên câu chứa chúng, rồi đặt thêm hai câu về chính đời mình: công việc, gia đình, chuyến đi gần nhất. Cuối tuần, lấy một email mình đã viết, tìm những chỗ đang dịch từng chữ như cause a threat hay very disappointed, và tự hỏi: người bản xứ sẽ nói gì ở đây? Làm đều đặn, các bạn sẽ nghe chính mình khác hẳn."),
+      habit("Mỗi tuần chọn **hai cụm động từ và ba kết hợp từ mạnh** trong một bài báo, chép cả câu chứa chúng, rồi đặt thêm câu về công việc hay gia đình mình. Cuối tuần, mở một email cũ, tìm chỗ dịch từng chữ như cause a threat hay heavily disappointed và thay bằng **pose a threat, bitterly disappointed**."),
       summary(
         "Cụm động từ C1 thường mang **nghĩa trừu tượng**: bring about (gây ra), fall through (đổ bể), set out (trình bày; bắt tay làm), play down (xem nhẹ), live up to (đáp ứng kỳ vọng).",
         "Fall through là **nội động từ**: không có bị động, không viết was fallen through.",
@@ -180,7 +180,7 @@ const daoNgu = lesson({
   lecture: {
     title: "Đảo ngữ phủ định",
     blocks: [
-      p("Bạn nghe một bài phát biểu tốt nghiệp và diễn giả mở đầu: “Never before have we faced such a challenge.” Hay bạn đọc một bài IELTS Writing điểm cao: “Not only does tourism create jobs, but it also...” Nhiều học viên Việt nhìn thấy trợ động từ đứng trước chủ ngữ thì tưởng là câu hỏi. Thật ra đó là **đảo ngữ**, công cụ để người viết đặt sức nặng vào ý mình muốn nói."),
+      p("Bạn nghe một bài phát biểu tốt nghiệp và diễn giả mở đầu: “Never before have we faced such a challenge.” Hay bạn đọc một bài IELTS Writing điểm cao: “Not only does tourism create jobs, but it also...” Nhiều người nhìn thấy trợ động từ đứng trước chủ ngữ thì tưởng là câu hỏi. Thật ra đó là **đảo ngữ**, công cụ để người viết đặt sức nặng vào ý mình muốn nói."),
       p("Khi một trạng từ hoặc cụm từ mang nghĩa phủ định hoặc hạn chế (**never**, **rarely**, **seldom**, **hardly**, **little**, **not only**, **only after**) được đưa lên đầu câu, trợ động từ phải đứng **trước** chủ ngữ, giống cấu trúc câu hỏi. Cách này tạo sức nặng và kịch tính, thường gặp trong văn viết, diễn văn và bài thi IELTS."),
       table(
         ["Cấu trúc", "Câu thường", "Câu đảo ngữ"],
@@ -202,7 +202,7 @@ const daoNgu = lesson({
       mistake("Hardly had I sat down than the phone rang.", "Hardly had I sat down when the phone rang.", "Tiếng Việt chỉ có một cách nói “vừa... thì...”, nên người Việt hay trộn hai cặp. Hãy học thuộc theo cặp: Hardly/Scarcely đi với when, No sooner đi với than."),
       tip("Mẹo nhớ: hãy coi nửa sau của câu đảo ngữ như một **câu hỏi**. Từ câu hỏi Have I ever seen such chaos?, chỉ cần thay ever bằng Never đặt lên đầu: **Never have I seen such chaos.** Khi đọc thành tiếng, nhấn mạnh vào từ phủ định đầu câu rồi ngừng rất nhẹ sau từ đó."),
       tip("Về **register** (văn phong): đảo ngữ nghe trang trọng và mạnh. Trong bài luận hay bài phát biểu, dùng vài lần là đủ gây ấn tượng. Trong trò chuyện thường ngày, dùng quá nhiều sẽ nghe như đang **đọc diễn văn**."),
-      teacher("Cái bẫy tôi gặp nhiều nhất ở học viên giỏi là thế này: các bạn đảo được trợ động từ, nhưng quên trả động từ chính về nguyên mẫu, thành ra viết Only then did I realised. Cách tự kiểm tra của tôi: cứ thấy **did** đứng trước chủ ngữ thì đưa mắt tìm ngay động từ phía sau, nó phải ở dạng nguyên mẫu trơn, không đuôi -ed, không đuôi -s. Mỗi tối, các bạn lấy ba câu bình thường mình đã nói trong ngày, viết lại thành ba câu đảo ngữ với Never, Rarely và Not only. Một tháng sau, cấu trúc này sẽ tự bật ra khi các bạn cần nhấn mạnh."),
+      habit("Thấy **do, does, did** đứng trước chủ ngữ thì nhìn ngay động từ phía sau: phải là nguyên mẫu. Only then did I **realise**, không viết realised. Viết ba câu về hôm nay, lần lượt có **never, rarely, not only**, rồi đưa từ ấy lên đầu câu và đảo trợ động từ."),
       summary(
         "Từ phủ định hoặc hạn chế đứng đầu câu (Never, Rarely, Seldom, Little, Not only, Under no circumstances) thì **trợ động từ đứng trước chủ ngữ**, như câu hỏi.",
         "Hiện tại đơn và quá khứ đơn phải **mượn do/does/did**, động từ chính về nguyên mẫu: Only then did I realise, không viết did I realised.",
@@ -353,7 +353,7 @@ const cauChe = lesson({
       mistake("She does works hard.", "She does work hard.", "Sau do/does/did nhấn mạnh, động từ trở về nguyên mẫu."),
       tip("**Fronting**: đưa tân ngữ lên đầu câu để tạo tương phản, ví dụ: Some of his ideas I agree with; others I find unrealistic. Cách này gặp cả trong bài luận lẫn **văn nói hằng ngày** khi muốn đối lập: That film I really liked, but the book was boring."),
       tip("Mẹo phát âm: khi nói, sức nặng của câu nhấn mạnh nằm ở **giọng**. Với do nhấn mạnh, đọc to và dài từ did: I **DID** send the email. Với câu chẻ, nhấn vào phần được làm nổi bật: It was **LINH** who sent it. Nếu đọc đều đều như câu thường, người nghe sẽ không nhận ra bạn đang sửa thông tin."),
-      teacher("Người Việt mình vốn ngại nói thẳng “không phải thế”, nên nhiều bạn cứ im lặng khi bị hiểu nhầm trong cuộc họp. Tôi dặn các bạn: câu chẻ chính là cách **sửa sai mà không gây mất lòng**, vì nó nhắm vào thông tin chứ không nhắm vào người. Các bạn hãy thuộc lòng hai khung câu: It wasn't X that..., it was Y, và What I meant was... Tập nói to mỗi khung mười lần cho quen miệng, để đến lúc cần, câu tự ra chứ không phải nghĩ."),
+      habit("Câu chẻ giúp **sửa hiểu lầm mà không gây mất lòng** khi bạn nhấn vào sự việc chứ không vào người. Nói to mỗi khung vài lần với chuyện công việc của bạn: **It wasn't the price that worried us, it was the deadline. / What I meant was that we needed more time.**"),
       summary(
         "**It-cleft**: It + be + phần nhấn mạnh + who/that + phần còn lại. Phần nhấn mạnh là chủ ngữ thì phải giữ who/that; là tân ngữ thì văn nói có thể bỏ that.",
         "**Wh-cleft**: What + mệnh đề + is + phần nhấn mạnh (What we need is more time); không thêm it sau mệnh đề What.",
@@ -508,7 +508,7 @@ const lapLuan = lesson({
       ex("Compelling as the argument may sound, it rests on a single, rather small survey.", "Lập luận ấy nghe thuyết phục đến đâu thì cũng chỉ dựa trên một khảo sát duy nhất, lại khá nhỏ.", "Tính từ + as + S + may + V (may sound, may seem) là cách nhượng bộ rồi phản bác rất hay gặp trong bài luận."),
       tip("Mẹo nhớ: **albeit = although it is/was**, nên sau albeit thường chỉ còn phần còn lại: albeit slowly, albeit briefly, albeit a small one. **Much as** thì đọc như “dù rất”: Much as I love my job... Còn **Tired as she was** thì nhớ theo nghĩa “mệt đến mấy”: tính từ lên đầu, as đứng ngay sau."),
       tip("Phát âm: **albeit** có ba âm tiết /ɔːlˈbiː.ɪt/, nhấn âm giữa, đừng đọc thành “al-bait”. **Notwithstanding** /ˌnɒt.wɪθˈstæn.dɪŋ/ nhấn vào stand. Trong câu Much as I'd like to, nhấn vào **much** để người nghe biết một lời phản bác sắp tới."),
-      teacher("Khi chấm bài luận của học viên, lỗi tôi gặp nhiều nhất ở trình độ này không phải là sai ngữ pháp, mà là **nhồi cấu trúc**: một đoạn năm câu có cả albeit, notwithstanding, much as và granted. Giám khảo nhìn là biết bạn đang trình diễn. Cách tập của tôi: lấy một câu although các bạn đã viết, **viết lại theo ba cách** (Much as..., Granted..., tính từ + as...), đọc to cả ba và chọn cách hợp giọng đoạn văn nhất. Trong bài thật, hai ba cấu trúc đặt đúng chỗ là đủ. Và trước khi phản bác, luôn tự hỏi: người phản đối mình đúng ở điểm nào? Thừa nhận đúng điểm đó, bài của các bạn sẽ chín chắn hơn hẳn."),
+      habit("Lấy ba câu although trong bài luận cũ, **đổi mỗi câu sang cấu trúc hợp với nó**: có like, understand thì Much as…; có be + tính từ thì tính từ + as…; còn lại thì Granted, …, but… Cả bài chỉ cần hai ba cấu trúc như vậy. Trước khi phản bác, tự hỏi người phản đối đúng ở điểm nào và thừa nhận điểm đó."),
       summary(
         "**Much as + S + V** và **tính từ + as + S + V** (Tired as she was) là mệnh đề nhượng bộ: vế sau không thêm but.",
         "**Albeit** thường + tính từ, trạng từ, cụm danh từ hoặc cụm giới từ (albeit slowly, albeit a small one); tránh mệnh đề đầy đủ.",
@@ -635,7 +635,7 @@ const tinhTe = lesson({
   lecture: {
     title: "Nói giảm, làm mềm lời nói và hàm ý",
     blocks: [
-      p("Một học viên của tôi làm ở công ty kiểm toán nhận email của sếp người Anh: “Perhaps you might like to have another look at the figures.” Bạn ấy tưởng là lời gợi ý, để đến tuần sau mới xem. Hôm sau sếp hỏi sao chưa sửa. Thực ra câu đó là **yêu cầu sửa ngay**, chỉ được nói rất nhẹ nhàng. Bài này giúp bạn đọc được cái ý nằm dưới lớp chữ, và tự mình nói được như vậy."),
+      p("Hình dung bạn làm ở công ty kiểm toán và nhận email của sếp người Anh: “Perhaps you might like to have another look at the figures.” Bạn tưởng là lời gợi ý, định tuần sau mới xem. Hôm sau sếp hỏi sao chưa sửa. Thực ra câu đó là **yêu cầu sửa ngay**, chỉ được nói rất nhẹ nhàng. Bài này giúp bạn đọc được cái ý nằm dưới lớp chữ, và tự mình nói được như vậy."),
       p("Người bản xứ, nhất là người Anh, hiếm khi nói thẳng “Tôi không đồng ý” hay “Ý tưởng này tệ”. Họ dùng **nói giảm** (understatement) và **làm mềm** lời nói. Hiểu sai hàm ý là nguyên nhân của rất nhiều hiểu lầm trong môi trường làm việc quốc tế."),
       table(
         ["Câu nói", "Nghĩa đen", "Hàm ý thực sự"],
@@ -657,7 +657,7 @@ const tinhTe = lesson({
       mistake("I think maybe perhaps this could possibly be a little wrong.", "This may not be entirely accurate.", "Vì sợ thất lễ, người Việt hay chồng nhiều lớp làm mềm lên một câu, nghe thành rụt rè và khó hiểu. Một lớp làm mềm đặt đúng chỗ là đủ lịch sự."),
       p("Lớp nghĩa ngầm cuối cùng là **mỉa mai** (sarcasm): người nói dùng một lời khen quá mức so với tình huống, kèm giọng kéo dài hoặc đều đều, để nói điều ngược lại. Máy in hỏng lần thứ ba trong tuần, đồng nghiệp thở dài: “Oh, **brilliant**. Just what I needed.” Nghĩa thật là: bực quá. Dấu hiệu để nhận ra: lời khen **không khớp** với sự việc, và ngữ điệu **không vui**. Trong email không có giọng nói nên mỉa mai rất dễ bị hiểu lầm; vì vậy đừng viết mỉa mai trong thư công việc."),
       tip("Khi nghe phản hồi, hãy chú ý **ngữ điệu** và các khung câu làm mềm. Trong tiếng Anh-Anh, quite good thường chỉ có nghĩa là **tạm được**, không phải “khá tốt” như người Việt hay hiểu."),
-      teacher("Tôi hay nói với học viên: tiếng Việt mình cũng có nói giảm, như “để em xem lại” thay cho “không”, hay “cũng được” khi thật ra chưa hài lòng. Vậy nên các bạn **không thiếu sự tinh tế, chỉ thiếu vốn câu**. Mỗi khi nghe một người bản xứ nhận xét, hãy ghi câu họ nói vào sổ, bên cạnh ghi hai cột: nghĩa đen và điều họ thực sự muốn nói. Sau vài tháng, cuốn sổ ấy sẽ quý hơn bất kỳ cuốn sách ngữ pháp nào."),
+      habit("Tiếng Việt cũng nói giảm: “để em xem lại” nhiều khi có nghĩa là “không”. Vậy bạn không thiếu sự tinh tế, chỉ thiếu **vốn câu**. Khi nghe hay đọc một lời nhận xét bằng tiếng Anh, chép nguyên câu vào sổ và ghi hai cột: nghĩa đen, và điều người ta thật sự muốn nói."),
       summary(
         "Người Anh hay **nói giảm**: It's not ideal nghĩa là có vấn đề đáng kể; not exactly cheap nghĩa là đắt; I'm not entirely convinced nghĩa là tôi không đồng ý.",
         "Lời gợi ý của cấp trên (Perhaps you might like to..., You might want to...) thường là **yêu cầu**: hãy làm ngay, đừng để sau.",
@@ -811,7 +811,7 @@ const hocThuat = lesson({
       ex("Nguyen (2021) claims that online learning widens inequality, but her sample was limited to a single province.", "Nguyen (2021) cho rằng học trực tuyến làm gia tăng bất bình đẳng, nhưng mẫu nghiên cứu của bà chỉ giới hạn trong một tỉnh.", "Claims báo hiệu người viết giữ khoảng cách, và vế sau lập tức chỉ ra điểm yếu của bằng chứng."),
       mistake("According to Smith (2019) argues that tourism damages coral reefs.", "Smith (2019) argues that tourism damages coral reefs.", "Người Việt hay viết “Theo Smith cho rằng...”, trộn hai cách dẫn nguồn. Chọn một: According to Smith (2019), tourism damages... hoặc Smith (2019) argues that..."),
       tip("Mẹo phát âm: khi danh từ hóa, trọng âm thường **dịch chuyển**. Với đuôi -tion, trọng âm rơi vào âm tiết ngay trước nó: inˈvestigate thành investiˈgation, imˈplement (động từ) thành implemenˈtation. Với -sis cũng đổi: ˈanalyse thành aˈnalysis. Đọc sai trọng âm khi thuyết trình là lỗi người Việt rất hay mắc."),
-      teacher("Tôi vẫn dặn các bạn nghiên cứu sinh một cách tự sửa rất hiệu quả: viết bản nháp đầu tiên thoải mái như đang nói, rồi **sửa ba lượt, mỗi lượt chỉ tìm một thứ**. Lượt một, tìm I think và thay bằng một cấu trúc It khách quan. Lượt hai, tìm những câu có hai ba động từ nối nhau bằng so, and, because, rồi thử danh từ hóa một vế. Lượt ba, soát từng chỗ dẫn nguồn: đúng khung chưa, động từ dẫn có khớp với độ mạnh của bằng chứng không. Sửa một lúc mọi thứ thì rối; sửa từng lượt thì bài sạch mà các bạn còn nhớ lâu. Và đừng danh từ hóa mọi thứ: mục tiêu là rõ ràng, không phải phức tạp."),
+      habit("Viết bản nháp thoải mái như đang nói, rồi **sửa ba lượt, mỗi lượt chỉ tìm một thứ**. Lượt một: thay I think bằng cấu trúc It khách quan. Lượt hai: tìm câu nối bằng so, and, because rồi thử danh từ hóa một vế. Lượt ba: soát từng chỗ dẫn nguồn. Đừng danh từ hóa mọi thứ: đích là rõ ràng, không phải phức tạp."),
       summary(
         "**Danh từ hóa** gói cả mệnh đề vào một cụm danh từ (the failure of the scheme); câu sau mở bằng **This + danh từ** để nối ý. Đừng nhồi quá nhiều danh từ liền nhau.",
         "Dùng đúng danh từ: analysis, failure, emergence, availability; không viết the analyse, the fail.",
@@ -975,11 +975,6 @@ export const tiengAnhC1: Course = {
     "Người đã ở trình độ B2 muốn vượt qua giai đoạn “chững lại”",
     "Người đi làm và nghiên cứu sinh cần tiếng Anh cho họp, đàm phán, thuyết trình và viết báo cáo",
   ],
-  teacher: {
-    name: "Cô Diệu Linh",
-    initials: "DL",
-    bio: "Người dẫn dắt khóa C1. Chú trọng văn phong học thuật, lập luận và sắc thái diễn đạt.",
-  },
   faqs: [
     { q: "Làm sao biết mình đủ trình độ để học C1?", a: "Bạn nên hoàn thành khóa B2 hoặc làm bài kiểm tra đầu vào. Nếu bạn đọc hiểu báo tiếng Anh mà không cần tra từ liên tục, bạn đã sẵn sàng." },
     { q: "Khóa này có giúp mình thi IELTS hay chứng chỉ C1 quốc tế không?", a: "Khóa dạy ngữ pháp, từ vựng và kỹ năng ở trình độ C1, có cả bài đọc dài và bài viết kiểu IELTS Writing Task 2, nên rất có ích khi bạn ôn thi. Tuy vậy, đây không phải khóa luyện đề và không cam kết điểm số." },

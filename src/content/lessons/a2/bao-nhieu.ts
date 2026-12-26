@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "bao-nhieu",
@@ -37,8 +37,8 @@ export default lesson({
       mistake("I have many works today.", "I have a lot of work today.", "Tiếng Việt nói “nhiều việc” như đếm từng việc một, nên người Việt thêm -s vào work. Work (công việc nói chung) không đếm được; muốn đếm thì dùng tasks hoặc jobs. Câu khẳng định lại dùng a lot of tự nhiên hơn many."),
       mistake("Don't worry, we have a lot time.", "Don't worry, we have a lot of time.", "Nói nhanh, người Việt hay nuốt mất of. A lot of, lots of, plenty of đều có of, không bỏ được."),
       mistake("How many money do you spend on coffee?", "How much money do you spend on coffee?", "Tiếng Việt đếm được “một nghìn, hai nghìn” nên người Việt tưởng money đếm được. Money không đếm được; thứ đếm được là dong, dollars."),
-      mistake("The news are very good today.", "The news is very good today.", "Tiếng Việt “tin tức” nghe như nhiều tin, và news có chữ s ở cuối, nên học trò dùng are. News không đếm được, luôn đi với is."),
-      teacher("Nhiều bạn học viên đi làm hỏi tôi: sao sếp nước ngoài nói “We have plenty of time” mà mình chỉ nghĩ ra “We have many time”? Vì các bạn dịch chữ “nhiều” trước rồi mới nghĩ đến danh từ. Tôi dạy ngược lại: **nhìn danh từ trước**. Thấy time, money, work là bật ngay much, a little, plenty of; thấy meetings, emails, days là bật many, a few. Mỗi tối, các bạn hãy nói ba câu về ngày làm việc của mình: hôm nay có bao nhiêu cuộc họp, bao nhiêu email, còn bao nhiêu thời gian rảnh. Một tháng là thành phản xạ."),
+      mistake("The news are very good today.", "The news is very good today.", "Tiếng Việt “tin tức” nghe như nhiều tin, và news có chữ s ở cuối, nên người học dùng are. News không đếm được, luôn đi với is."),
+      habit("**Nhìn danh từ trước, chọn từ chỉ số lượng sau.** Time, money, work: much, a little; meetings, emails: many, a few. Câu khẳng định nói “nhiều” thì nhóm nào cũng dùng a lot of. Nói ba câu về hôm nay: có bao nhiêu cuộc họp, bao nhiêu email, còn bao nhiêu thời gian rảnh."),
       summary(
         "Time, money, work, information, news, homework, traffic không đếm được: không a/an, không -s, động từ số ít.",
         "How many + danh từ đếm được số nhiều; How much + danh từ không đếm được.",

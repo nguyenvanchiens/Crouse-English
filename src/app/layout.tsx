@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Be_Vietnam_Pro } from "next/font/google";
+import localFont from "next/font/local";
 import { KeepSafe } from "@/components/keep-safe";
 import { ServiceWorker } from "@/components/service-worker";
 import { GoalToast } from "@/components/learner/goal-toast";
@@ -8,16 +8,19 @@ import { IN_APP_FLAG } from "@/lib/in-app";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const baloo = Baloo_2({
-  variable: "--font-baloo",
-  subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700", "800"],
-});
+// Baloo 2 and Be Vietnam Pro, one file a weight with every letter of English and Vietnamese (made by
+// tools/fonts/make.py). Google's own cut takes three files a weight and finds đ, ơ, ư, ă last: on a slow phone
+// Vietnamese words were drawn twice.
+const baloo = localFont({ src: "../fonts/baloo-2.woff2", weight: "500 800", variable: "--font-baloo" });
 
-const beVietnam = Be_Vietnam_Pro({
+const beVietnam = localFont({
+  src: [
+    { path: "../fonts/be-vietnam-pro-400.woff2", weight: "400" },
+    { path: "../fonts/be-vietnam-pro-500.woff2", weight: "500" },
+    { path: "../fonts/be-vietnam-pro-600.woff2", weight: "600" },
+    { path: "../fonts/be-vietnam-pro-700.woff2", weight: "700" },
+  ],
   variable: "--font-be-vietnam",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -29,7 +32,8 @@ export const metadata: Metadata = {
   icons: { apple: "/icons/apple-touch-icon.png" },
   // the card shown when a link is shared on Facebook, Zalo…: each page's own title and description, and a picture
   // once the site's address is known (it needs a full one)
-  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
+  // "./": each page names itself as the one to keep, however it was reached (?utm…, ?phan=…)
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL), alternates: { canonical: "./" } } : {}),
   openGraph: {
     type: "website",
     siteName: "Crouse English",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "bi-dong-moi-thi",
@@ -33,7 +33,7 @@ export default lesson({
       mistake("This form must be fill in before Friday.", "This form must be filled in before Friday.", "Sau be luôn là V3. Nhiều bạn nhớ quy tắc “sau must là động từ nguyên mẫu” nên dùng fill, nhưng động từ nguyên mẫu ở đây chính là be."),
       mistake("I had my hair cutting yesterday. (ý là đi tiệm)", "I had my hair cut yesterday.", "Mẫu thuê người làm là have + đồ vật + V3 (cut), không dùng V-ing. Cũng đừng rút thành I cut my hair: hiểu chặt chẽ là tự tay cắt (văn nói thân mật đôi khi vẫn nói vậy khi đi tiệm), còn had my hair cut thì rõ nghĩa."),
       tip("Sau **can, must, should, will**, chữ be **luôn giữ nguyên là be**: must be done, will be done. Không bao giờ viết must is done hay will been done. Khi nói nhanh, been đọc nhẹ thành /bɪn/, đừng kéo dài thành “biiin”."),
-      teacher("Tôi có một mẹo để các bạn kiểm tra câu bị động: **đếm xem có đủ hai mảnh chưa**, một mảnh be đã chia (is, has been, will be, must be) và một mảnh V3. Thiếu một mảnh là sai. Các bạn hãy chụp ảnh ba tấm biển thông báo bằng tiếng Anh ở sân bay, khách sạn hay siêu thị, rồi gạch chân hai mảnh đó. Nhìn thật nhiều là tự khắc viết đúng."),
+      habit("Dò câu bị động bằng cách **đếm đủ hai mảnh**: be đã chia (is, has been, must be) và V3. Thử với ba tấm biển tiếng Anh ngoài phố, trên mạng. Biển hay bỏ be: Pets not allowed. Bạn nói lại cho đủ: Pets **are** not allowed."),
       summary(
         "Bị động = be (chia theo thì) + V3. Phần V3 không bao giờ đổi.",
         "Hiện tại hoàn thành: has / have been + V3. Tương lai: will be + V3.",

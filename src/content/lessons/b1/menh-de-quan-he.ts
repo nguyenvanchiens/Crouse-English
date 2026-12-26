@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "menh-de-quan-he",
@@ -34,7 +34,7 @@ export default lesson({
       ex("My mother, who is sixty, still goes to work every day.", "Mẹ tôi, năm nay sáu mươi tuổi, vẫn đi làm hằng ngày.", "Tôi chỉ có một mẹ, nên who is sixty chỉ là thông tin thêm, đặt giữa hai dấu phẩy. Không viết My mother, that is sixty."),
       ex("Da Lat, which is famous for its flowers, is cool all year round.", "Đà Lạt, nơi nổi tiếng với hoa, mát mẻ quanh năm."),
       ex("He passed the exam, which surprised everyone.", "Anh ấy thi đỗ, điều đó làm mọi người bất ngờ.", "Which ở đây thay cho cả vế trước (việc anh ấy thi đỗ), không thay cho một danh từ. Trước which luôn có dấu phẩy."),
-      teacher("Tôi vẫn nhớ một học viên làm hướng dẫn viên du lịch, mỗi lần giới thiệu đều nói một chuỗi câu ngắn: “This is a temple. It is old. People built it in 1070.” Tôi chỉ dạy anh ấy ghép lại: **This is a temple which people built in 1070.** Khách nghe thấy chuyên nghiệp hơn hẳn. Lời khuyên của tôi: mỗi ngày các bạn lấy hai câu ngắn có chung một danh từ và **ghép thành một câu** bằng who, which, where hay whose. Làm đều tay một tháng, câu nói của các bạn sẽ dài và mượt hơn rất nhiều."),
+      habit("Lấy hai câu ngắn có chung một danh từ và **ghép thành một câu** bằng who, which, where hoặc whose: This is a temple. It was built in 1070. → **This is a temple which was built in 1070.** Ghép xong, dò lại xem có còn thừa chữ it không."),
       summary(
         "who cho người, which cho vật, that cho cả người lẫn vật, where cho nơi chốn, whose + danh từ chỉ sở hữu.",
         "Mệnh đề quan hệ đứng ngay sau danh từ mà nó bổ nghĩa.",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "thanh-pho-cua-toi",
@@ -33,7 +33,7 @@ export default lesson({
       p("Để **tả thành phố** của mình, các bạn dùng to be cùng tính từ như ở bài Mô tả một người, và nhớ tính từ đứng **trước** danh từ như ở bài Mua sắm và màu sắc: **Hanoi is a big city. It's busy and noisy.** Thêm there is/there are để nói có gì ở đó: There are a lot of lakes."),
       ex("Hoi An is a small town. It's old and very beautiful.", "Hội An là một thị trấn nhỏ. Nó cổ kính và rất đẹp.", "Small đứng trước town; old và beautiful đứng sau it's."),
       tip("Left và right đều kết thúc bằng âm /t/, nhưng người Việt hay nuốt mất. Đọc **left** /left/ đọc /f/ rồi đóng /t/; đọc **right** /raɪt/ tròn môi ở /r/, đừng đọc thành “rai”. Không rõ âm cuối thì người nghe dễ đi nhầm hướng."),
-      teacher("Học viên của tôi thuộc bảng giới từ rất nhanh nhưng đứng trước người nước ngoài thì cứng họng. Cách tôi luyện cho các bạn: mỗi sáng đi làm, tự nói về con đường mình đi qua, kiểu **The pharmacy is next to the bank. The school is opposite the park.** Còn khi chỉ đường mà không chắc, cứ nói chậm, chỉ tay, và kết thúc bằng **It's on your left**. Người hỏi đường cần câu rõ ràng, không cần câu dài."),
+      habit("Trên đường đi làm, tự nói về những nơi mình đi qua: **The pharmacy is next to the bank. The school is opposite the park.** Khi chỉ đường cho người khác, nói chậm, chỉ tay, và chốt bằng một câu ngắn: **It's on your left.**"),
       summary(
         "Hỏi nơi chốn: **Where is the…?** (is đứng trước chủ ngữ). Trả lời: It's…",
         "**in** + thành phố, quận; **on** + tên đường; **at** + địa chỉ có số nhà.",

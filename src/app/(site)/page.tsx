@@ -6,6 +6,7 @@ import { lessonsOf } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
 import { A1_TAKES, hoursOfLevels, levelRows } from "@/lib/pitch";
 import { reviewFiles } from "@/lib/review-source";
+import { SITE_URL, siteLd } from "@/lib/site";
 import { FirstLesson } from "@/components/learner/first-lesson";
 import { HomeGate, PitchOnly } from "@/components/learner/home-gate";
 import { LevelRoad } from "@/components/learner/level-road";
@@ -50,6 +51,7 @@ export default async function Home() {
   const tryNow = firstPractice(courses, "A1") ?? "/khoa-hoc";
   return (
     <>
+        {SITE_URL && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd(SITE_URL)).replace(/</g, "\\u003c") }} />}
         {/* Hero: a returning learner sees their dashboard here instead */}
         <HomeGate courses={summaries} files={reviewFiles(courses).index}>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pb-20 lg:pt-16">

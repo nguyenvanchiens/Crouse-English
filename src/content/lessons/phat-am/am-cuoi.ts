@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "am-cuoi",
@@ -42,7 +42,7 @@ export default lesson({
       mistake("school đọc thành “xờ-cun” hoặc “xờ-kiu”", "school /skuːl/, đầu lưỡi chạm lợi ở cuối", "Tiếng Việt không có âm cuối /l/ nên ta thay bằng “n” hoặc “u”, lại còn chèn “xờ” vào cụm /sk/. Giữ lưỡi chạm lợi ở cuối từ, và đọc /sk/ liền một hơi."),
       mistake("students đọc thành “xờ-tiu-đần”", "students /ˈstjuː.dənts/, kết thúc bằng /ts/", "Âm /ts/ ở cuối cho biết có nhiều học sinh. Bỏ nó đi thì vừa sai phát âm vừa sai ngữ pháp số nhiều."),
       tip("Mẹo luyện: đặt tay lên cổ và đọc **rice – rise**. Với rise, cổ phải rung ở cuối và nguyên âm dài hơn. Với cụm cuối, hãy đọc chậm từng âm rồi nhanh dần: **nek – neks – nekst**."),
-      teacher("Khi đứng lớp, tôi thấy âm cuối là chỗ người Việt mất điểm nhiều nhất, kể cả người đã học lâu. Tôi hay bảo các bạn: **đọc chậm mà đủ âm còn hơn đọc nhanh mà nuốt âm**. Mỗi ngày các bạn lấy mười từ trong bài, ghi âm giọng mình, rồi nghe lại xem có nghe thấy âm cuối không. Nếu chính các bạn còn không nghe thấy, thì người bản xứ cũng không nghe thấy đâu."),
+      habit("Lấy mười từ trong bài, ghi âm, rồi nghe lại và chỉ để ý **âm cuối**: có nghe thấy nó không? Từ nào không nghe thấy thì đọc lại thật chậm. Đọc chậm mà đủ âm vẫn dễ hiểu hơn đọc nhanh mà nuốt âm."),
       summary(
         "**Âm cuối mang nghĩa**: rice, rise, ride, right chỉ khác nhau ở âm cuối.",
         "/t/ và /k/ cuối từ **phải có**: đóng lưỡi ở đúng vị trí của âm, không được bỏ; ở cuối câu có thể bật nhẹ để người nghe rõ hơn.",

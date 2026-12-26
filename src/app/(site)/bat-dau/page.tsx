@@ -8,11 +8,12 @@ import { LessonIcon } from "@/components/ui/lesson-icon";
 import { Mascot } from "@/components/ui/mascot";
 import type { LessonPart } from "@/content/types";
 import { GUIDED_HOURS, contentHours, formatHours } from "@/lib/course-utils";
-import { getCourseSummaries } from "@/lib/content";
+import { getCourseSummaries, getCourses } from "@/lib/content";
 import type { Pose } from "@/lib/mascot";
 import { COURSE_PARTS } from "@/lib/part-marks";
 import { PART_NAMES, SHORT } from "@/lib/part-text";
 import { A1_TAKES, hoursOfLevels } from "@/lib/pitch";
+import { realIndex } from "@/lib/real-index";
 
 export const metadata: Metadata = {
   title: "Bắt đầu từ đâu? Hướng dẫn học cho người mới | Crouse English",
@@ -98,6 +99,7 @@ function WeekRow({ sign, day, name, what }: { sign: ReactNode; day: string; name
 
 export default async function StartHerePage() {
   const courses = await getCourseSummaries();
+  const passages = realIndex(await getCourses()).length;
   const pronunciation = courses.find((c) => c.goal === "phat-am");
   const path = courses.filter((c) => c.goal === "lo-trinh");
 
@@ -134,6 +136,14 @@ export default async function StartHerePage() {
   ];
 
   const beside: (Stage & { pose: Pose })[] = [
+    {
+      pose: "listen",
+      title: "Luyện nghe người thật",
+      time: "vài phút mỗi đoạn",
+      body: [`${passages} đoạn ngắn người Mỹ nói chuyện thật, xếp theo cấp. Nghe trước, trả lời câu hỏi, rồi xem lời và nghĩa tiếng Việt. Chọn đoạn ở cấp bạn đang học.`],
+      href: "/nghe",
+      link: "Mở trang luyện nghe",
+    },
     {
       pose: "cards",
       title: "Từ vựng và tự học",
@@ -202,7 +212,7 @@ export default async function StartHerePage() {
             sign={<Mascot pose="book" className="h-12" />}
             day="Cuối tuần"
             name="Bài đầy đủ"
-            what="Rảnh thì mở bài đầy đủ của tuần, khoảng 25 phút: giảng ngữ pháp, thêm bài tập. Hoặc nghe, đọc ngoài khóa."
+            what="Rảnh thì mở bài đầy đủ của tuần, khoảng 25 phút: giảng ngữ pháp, thêm bài tập. Hoặc vào Luyện nghe, nghe vài đoạn người Mỹ nói thật."
           />
         </ul>
         <div className="mt-5 space-y-2 text-pretty text-lg">

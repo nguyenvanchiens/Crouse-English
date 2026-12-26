@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "qua-khu-tiep-dien",
@@ -31,9 +31,9 @@ export default lesson({
       p("Hai việc dài **cùng diễn ra song song** thì cả hai đều dùng quá khứ tiếp diễn: **While I was cooking, my husband was washing the dishes.** Lưu ý: các động từ chỉ **trạng thái**, không phải hành động, như **know, like, love, want, need, understand, have** (nghĩa là có, sở hữu), thường **không** dùng dạng -ing. Hãy dùng quá khứ đơn: I knew the answer, không nói I was knowing."),
       tip("Trong câu nói, **was** đọc nhẹ /wəz/ và **were** đọc nhẹ /wə/; hãy nhấn vào động từ chính: I was COOKing. Nhưng **wasn't** /ˈwɒz.ənt/, **weren't** /wɜːnt/ và câu trả lời ngắn **Yes, I was** /wɒz/ thì đọc rõ, không đọc nhẹ."),
       mistake("I was cook dinner when you called.", "I was cooking dinner when you called.", "Người Việt coi was là chữ “đang” nên ghép thẳng với động từ nguyên mẫu. Quá khứ tiếp diễn cần cả was và đuôi -ing."),
-      mistake("They was playing football when it started to rain.", "They were playing football when it started to rain.", "Tiếng Việt không chia động từ theo ngôi, nên học trò hay dùng was cho mọi chủ ngữ. They, we, you đi với were."),
+      mistake("They was playing football when it started to rain.", "They were playing football when it started to rain.", "Tiếng Việt không chia động từ theo ngôi, nên người học hay dùng was cho mọi chủ ngữ. They, we, you đi với were."),
       mistake("I was knowing her phone number.", "I knew her phone number.", "Chữ “đang” trong tiếng Việt đi với động từ nào cũng được, nhưng know là động từ trạng thái, không dùng -ing. Dùng quá khứ đơn: I knew."),
-      teacher("Khi đứng lớp, tôi hay cho học viên chơi trò “nhân chứng”: tôi hỏi **What were you doing at seven last night?**, rồi cả lớp lần lượt trả lời, và người sau phải kể lại câu của người trước: Lan was cooking, Minh was watching football... Trò chơi nhỏ mà luyện được cả was / were lẫn đuôi -ing. Về nhà, tối nào các bạn cũng thử nói hai câu: một câu có **when** (I was washing the dishes when my mum called) và một câu có **while**. Nhớ là việc chen ngang dùng quá khứ đơn, đừng cho cả hai vế cùng -ing."),
+      habit("Chơi trò **nhân chứng**: What were you doing at seven last night? Trả lời cho mình rồi cho từng người trong nhà: **I was cooking. My parents were watching TV.** Thêm một câu có **when**: I was washing the dishes when my mum **called**. Việc chen ngang dùng quá khứ đơn, đừng để cả hai vế cùng -ing."),
       summary(
         "Quá khứ tiếp diễn: was / were + V-ing, cho việc đang diễn ra ở một thời điểm trong quá khứ.",
         "I, he, she, it đi với was; you, we, they đi với were. Không được bỏ đuôi -ing.",

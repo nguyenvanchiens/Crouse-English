@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cau-hoi-gian-tiep",
@@ -34,7 +34,7 @@ export default lesson({
       mistake("Do you know what time does the train leave?", "Do you know what time the train leaves?", "Đã có Do ở cụm mở đầu thì phần sau không được có does nữa. Bỏ does và nhớ trả lại đuôi -s cho động từ: leaves."),
       mistake("Can you tell me is the shop open?", "Can you tell me if the shop is open?", "Tiếng Việt nói “cho tôi hỏi cửa hàng có mở không” mà không cần từ nối. Tiếng Anh bắt buộc có if hoặc whether cho câu hỏi Có / Không."),
       tip("Nhìn cụm mở đầu để chọn dấu câu: **Could you tell me…? / Do you know…?** là câu hỏi, nên có dấu hỏi. **I wonder… / I'd like to know…** là câu kể, nên kết thúc bằng dấu chấm. Khi nói, hãy **lên giọng nhẹ ở cuối** câu Could you tell me… để nghe mềm mại."),
-      teacher("Khi đứng lớp, tôi thấy cả những người giỏi ngữ pháp vẫn nói “Could you tell me where is…” vì miệng chạy nhanh hơn đầu. Cách chữa của tôi rất đơn giản: **nói câu kể trước trong đầu**, “the bank is”, rồi mới gắn cụm Could you tell me where vào phía trước. Mỗi ngày, các bạn lấy năm câu hỏi thường gặp, đi chợ, đi ngân hàng, hỏi đường, rồi tự đổi sang câu gián tiếp và đọc to. Một tuần là quen miệng."),
+      habit("Muốn khỏi lỡ miệng nói Could you tell me where is…, **nghĩ câu kể trước**: the bank is. Rồi mới gắn phần đầu vào: **Could you tell me where the bank is?** Lấy năm câu hỏi hay dùng khi đi chợ, đi ngân hàng, hỏi đường, đổi hết sang câu gián tiếp và đọc to."),
       summary(
         "Could you tell me / Do you know + từ để hỏi + chủ ngữ + động từ: Could you tell me where the bank is?",
         "Phần câu hỏi phía sau không đảo ngữ, bỏ do / does / did và chia lại động từ (leaves, called).",

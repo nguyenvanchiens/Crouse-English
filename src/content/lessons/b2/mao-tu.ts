@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "mao-tu",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Khi nào dùng the, khi nào không dùng mạo từ",
     blocks: [
-      p("Nếu phải chọn **một** lỗi mà người Việt ở trình độ nào cũng mắc, tôi chọn **mạo từ**. Tiếng Việt không có a, an, the: ta nói “Tôi thích âm nhạc”, “Chị ấy là giáo viên”, “Mặt trời mọc” mà chẳng cần thêm gì. Vì vậy khi viết tiếng Anh, học trò hoặc **bỏ quên mạo từ**, hoặc **thêm the vào khắp nơi** cho chắc. Bài này giúp bạn có một cách nghĩ rõ ràng thay vì đoán mò."),
+      p("Có một lỗi mà người Việt ở trình độ nào cũng dễ mắc: **mạo từ**. Tiếng Việt không có a, an, the: ta nói “Tôi thích âm nhạc”, “Chị ấy là giáo viên”, “Mặt trời mọc” mà chẳng cần thêm gì. Vì vậy khi viết tiếng Anh, người học hoặc **bỏ quên mạo từ**, hoặc **thêm the vào khắp nơi** cho chắc. Bài này giúp bạn có một cách nghĩ rõ ràng thay vì đoán mò."),
       table(
         ["Dùng", "Khi nào", "Ví dụ"],
         ["a / an", "Danh từ đếm được số ít, nhắc lần đầu, hoặc “một cái nào đó”; nghề nghiệp", "She is an engineer. I bought a laptop."],
@@ -30,11 +30,11 @@ export default lesson({
         ["It's late. I'm going to bed. (đi ngủ)", "Your phone is under the bed. (cái giường)"],
       ),
       ex("My father has been in hospital since Monday.", "Bố tôi nằm viện từ thứ Hai.", "Tiếng Anh-Anh nói in hospital. Người Mỹ thường nói in the hospital, cả hai đều được chấp nhận."),
-      mistake("The life is short, so enjoy it.", "Life is short, so enjoy it.", "Tiếng Việt nói “cuộc sống”, “cuộc đời” nên học trò tưởng phải có mạo từ. Danh từ trừu tượng nói chung (life, love, success) không dùng the."),
+      mistake("The life is short, so enjoy it.", "Life is short, so enjoy it.", "Tiếng Việt nói “cuộc sống”, “cuộc đời” nên người học tưởng phải có mạo từ. Danh từ trừu tượng nói chung (life, love, success) không dùng the."),
       mistake("She is teacher at a high school.", "She is a teacher at a high school.", "Tiếng Việt nói “Cô ấy là giáo viên” không cần “một”. Tiếng Anh gần như luôn có a/an trước nghề nghiệp ở số ít. Ngoại lệ: chức danh chỉ một người giữ, sau be, become, appoint, elect hoặc as, thường không có mạo từ: She became captain; As chairman, he…"),
       mistake("I love the music, especially the jazz.", "I love music, especially jazz.", "Thích âm nhạc nói chung thì không có the. Chỉ nói “I love the music in this film” khi đó là âm nhạc cụ thể."),
       tip("Mẹo **“chỉ tay được không?”**: nếu bạn có thể chỉ tay hoặc nói thêm “cái đó, cái mà…” thì thường dùng **the**. Nếu bạn đang nói về cả một loại, chung chung khắp thế giới, thì bỏ mạo từ và dùng **số nhiều** hoặc **danh từ không đếm được**: **Dogs are loyal**, không phải **The dogs are loyal**."),
-      teacher("Nói thật với các bạn, mạo từ là thứ **tôi chưa thấy học trò nào học xong trong một buổi**. Nó chỉ vào đầu bằng cách đọc thật nhiều và để ý. Cách tôi hay giao bài: mỗi ngày chép lại **một đoạn tin tiếng Anh ngắn**, rồi khoanh tròn mọi a, an, the và mọi danh từ đứng trơn không mạo từ, tự giải thích từng chỗ. Sau một tháng, tai và mắt bạn sẽ tự thấy “câu này thiếu cái gì đó”. Và đừng quá sợ: sai mạo từ ít khi làm người ta hiểu nhầm, nhưng **dùng đúng thì câu của bạn nghe chuyên nghiệp hẳn lên**."),
+      habit("Chép một đoạn tin tiếng Anh ngắn, khoanh mọi **a, an, the** và mọi danh từ đứng trơn không mạo từ, rồi tự giải thích từng chỗ. Mạo từ ngấm dần nhờ đọc và để ý, không học xong trong một buổi. Dùng sai ít khi làm người ta hiểu nhầm, nên đừng vì sợ sai mà ngại nói."),
       summary(
         "a/an: danh từ đếm được số ít nhắc lần đầu, và hầu như luôn có trước nghề nghiệp: She is a teacher (trừ chức danh duy nhất: She became captain).",
         "the: người nghe biết rõ cái nào (đã nhắc, có cụm xác định đi kèm, chỉ có một), so sánh nhất, số thứ tự.",
@@ -67,7 +67,7 @@ export default lesson({
     correct("b2-n14-10", "I need an advice about my career.", ["I need some advice about my career.", "I need advice about my career.", "I need a piece of advice about my career."], "Advice là danh từ không đếm được: không dùng a/an. Nói some advice, advice, hoặc a piece of advice."),
     fill("b2-n14-11", "This soup is cold, and we've waited forty minutes. I'd like to speak to ___ manager, please.", ["the"], "Ai cũng hiểu đó là người quản lý của chính nhà hàng này, chỉ có một người, nên dùng the."),
     fill("b2-n14-12", "Could you give me ___ information about the course fees? (một ít)", ["some", "a little", "a bit of", "a little bit of"], "Information không đếm được, không dùng an. Muốn nói “một ít” thì dùng some."),
-    correct("b2-n14-13", "The life in Ho Chi Minh City is very busy.", ["Life in Ho Chi Minh City is very busy."], "Nói về cuộc sống nói chung (danh từ trừu tượng) thì không dùng the, dù có cụm in Ho Chi Minh City phía sau. Tiếng Việt “cuộc sống ở Sài Gòn” khiến học trò nghĩ cần the."),
+    correct("b2-n14-13", "The life in Ho Chi Minh City is very busy.", ["Life in Ho Chi Minh City is very busy."], "Nói về cuộc sống nói chung (danh từ trừu tượng) thì không dùng the, dù có cụm in Ho Chi Minh City phía sau. Tiếng Việt “cuộc sống ở Sài Gòn” khiến người học nghĩ cần the."),
     reorder("b2-n14-14", "My father is an engineer at a big factory.", "Nghề nghiệp số ít cần an (an engineer); nơi làm việc nhắc lần đầu dùng a (a big factory)."),
   ],
   speaking: [

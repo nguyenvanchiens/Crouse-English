@@ -157,7 +157,12 @@ function Profile({ state }: { state: ProgressState }) {
 /** The learner's own page: the way on first, then what they have gathered. */
 export function MyCourses({ courses }: { courses: Course[] }) {
   const { state, ready } = useProgress();
-  if (!ready) return <div className="clay mt-6 h-96 animate-pulse bg-card sm:mt-10 sm:h-64" aria-hidden />;
+  if (!ready)
+    return (
+      <div className="mt-6 min-h-dvh sm:mt-10" aria-hidden>
+        <div className="clay h-96 animate-pulse bg-card sm:h-64" />
+      </div>
+    );
 
   const today = todayKey();
   const mine = myCourses(courses, state);

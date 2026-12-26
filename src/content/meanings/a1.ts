@@ -139,7 +139,7 @@ export const EXERCISES: Record<string, [en: string, vi: string]> = {
   "a1-n18-6": ["I like milk, but my son doesn't.", "Tôi thích sữa, nhưng con trai tôi thì không."],
   "a1-n18-9": ["Because I'm sleepy, I drink coffee.", "Vì buồn ngủ nên tôi uống cà phê."],
   "a1-n18-10": ["I take a taxi because it's rainy.", "Tôi đi taxi vì trời mưa."],
-  "a1-n18-11": ["It's very cold today, so I wear a jacket.", "Hôm nay trời rất lạnh nên tôi mặc áo khoác."],
+  "a1-n18-11": ["My office is very cold, so I wear a jacket at work.", "Văn phòng tôi rất lạnh nên ở chỗ làm tôi mặc áo khoác."],
   "a1-n18-12": ["I love coffee, but I never drink it at night.", "Tôi rất thích cà phê, nhưng tôi không bao giờ uống vào buổi tối."],
   "a1-n18-13": ["My office is near my house, so I walk to work.", "Văn phòng tôi gần nhà nên tôi đi bộ đi làm."],
   "a1-n18-14": ["My father likes tea, but my mother likes coffee.", "Bố tôi thích trà, còn mẹ tôi thích cà phê."],

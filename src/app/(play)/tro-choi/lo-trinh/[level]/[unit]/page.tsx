@@ -15,7 +15,10 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/tro-choi/lo-trinh/[level]/[unit]">): Promise<Metadata> {
   const { level, unit } = await props.params;
   const u = await loadUnit(level.toUpperCase() as Level, unit);
-  return { title: `${u?.unit.title ?? "Bài"} · Trò chơi ${level.toUpperCase()} | Crouse English` };
+  return {
+    title: `${u?.unit.title ?? "Bài"} · Trò chơi ${level.toUpperCase()} | Crouse English`,
+    description: `Trò chơi ngắn với từ và câu tiếng Anh ${level.toUpperCase()} của bài “${u?.unit.title ?? "Bài"}”. Miễn phí, chơi ngay trên trình duyệt.`,
+  };
 }
 
 export default async function UnitPage(props: PageProps<"/tro-choi/lo-trinh/[level]/[unit]">) {

@@ -36,6 +36,7 @@ export function CompletionView({ course }: { course: Course }) {
     return (
       <main className="flex flex-1 items-center px-4 py-16 sm:px-6">
         <EmptyState
+          heading="h1"
           title="Còn một bước: bài kiểm tra cuối khóa"
           body={`Bạn đã học đầy đủ ${p.done} bài của khóa ${course.title}. Đạt từ ${FINAL_PASS}% bài kiểm tra là nhận chứng chỉ.`}
         >
@@ -50,12 +51,13 @@ export function CompletionView({ course }: { course: Course }) {
     return (
       <main className="flex flex-1 items-center px-4 py-16 sm:px-6">
         <EmptyState
+          heading="h1"
           title="Chứng chỉ cần học đầy đủ cả khóa"
           body={`Bạn đã học đầy đủ ${full}/${total} bài của khóa ${course.title}.${covered > full ? ` ${covered - full} bài mới luyện nhanh, mở bài đầy đủ để học nốt các bước.` : ""}`}
         >
           <div className="w-full max-w-sm"><ProgressBar value={(100 * full) / total} label={`Đã học đầy đủ ${full}/${total} bài`} /></div>
           {p.nextLesson && (
-            <Link href={`/hoc/${course.slug}/${p.nextLesson.slug}`} className="btn btn-primary">Học tiếp: {p.nextLesson.title}</Link>
+            <Link href={`/hoc/${course.slug}/${p.nextLesson.slug}`} className="btn btn-primary text-balance text-center">{full === 0 ? "Bắt đầu" : "Học tiếp"}: {p.nextLesson.title}</Link>
           )}
         </EmptyState>
       </main>
@@ -70,6 +72,7 @@ export function CompletionView({ course }: { course: Course }) {
     return (
       <main className="flex flex-1 items-center px-4 py-16 sm:px-6">
         <EmptyState
+          heading="h1"
           title={`Còn một bước: đạt ${FINAL_PASS}% bài kiểm tra cuối khóa`}
           body={`Điểm tốt nhất của bạn hiện là ${cert.finalScore}%. Ôn lại các chương rồi làm lại bài kiểm tra để nhận chứng chỉ.`}
         >

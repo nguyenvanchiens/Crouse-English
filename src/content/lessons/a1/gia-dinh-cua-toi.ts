@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "gia-dinh-cua-toi",
@@ -37,7 +37,7 @@ export default lesson({
       p("Tiếng Việt nói “tôi” ở mọi vị trí: tôi yêu mẹ, mẹ yêu tôi. Tiếng Anh thì khi người đứng **sau động từ** hoặc **sau giới từ** (for, with, to), ta đổi sang **đại từ tân ngữ**: I thành **me**, he thành **him**, she thành **her**, we thành **us**, they thành **them** (you và it giữ nguyên). Vì vậy nói **for me**, **with her**, không nói for I, with she."),
       ex("Nam is my brother. I love him.", "Nam là em trai tôi. Tôi rất thương em ấy.", "Him đứng sau động từ love. Lưu ý her vừa là “của cô ấy” (her name) vừa là tân ngữ (with her)."),
       tip("**His** đọc /hɪz/, âm /ɪ/ ngắn, khác với **he's** /hiːz/ kéo dài. Còn **'s** sau tên đọc theo âm cuối của tên: **Nam's** /z/, **Kate's** /s/, **Rose's** /ɪz/. Đừng nuốt mất âm này, vì không có nó người nghe không biết bạn nói “của Nam”."),
-      teacher("Bài tập tôi giao cho mọi lớp mới: các bạn mở ảnh gia đình trên điện thoại, chỉ vào từng người và nói **hai câu**: This is my aunt. Her name is Mai. Rồi thêm một câu với has: She has two sons. Khi nói, các bạn tự hỏi: người này là nam hay nữ? Nam thì **his**, nữ thì **her**, nhiều người thì **their**. Làm mỗi tối năm phút, một tuần sau his và her sẽ không còn lẫn nữa."),
+      habit("Mở ảnh gia đình trên điện thoại, chỉ từng người và nói hai câu: **This is my aunt. Her name is Mai.** Ai có con thì thêm: She has two sons. Nhớ: nam thì **his**, nữ thì **her**, nhiều người thì **their**."),
       summary(
         "Tính từ sở hữu đứng **trước** danh từ: **my brother**, không nói brother my.",
         "**His** cho nam, **her** cho nữ, **their** cho nhiều người: She is my sister. **Her** name is Hoa.",

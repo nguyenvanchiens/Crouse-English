@@ -98,7 +98,7 @@ export const SELF_STUDY: Record<string, SelfStudyPlan> = {
     weeklyHours: 4,
     routine: [
       "Mỗi ngày 10 phút ở trang Ôn từ vựng và thêm dần các chủ đề trong kho từ vựng A1.",
-      "Ba buổi mỗi tuần, mỗi buổi 20 phút: một bài nghe A1 của British Council hoặc một tập Let's Learn English trên VOA.",
+      "Ba buổi mỗi tuần, mỗi buổi 20 phút: vài đoạn ở trang Luyện nghe, rồi một bài nghe A1 của British Council hoặc một tập Let's Learn English trên VOA.",
       "Hai buổi mỗi tuần: một bài đọc A1 của British Council, đọc to một đoạn.",
       "Mỗi tuần: viết lại nhiệm vụ thực hành của bài vừa học và tự sửa theo tiêu chí, nói to câu trả lời nói tự do hai lần.",
     ],
@@ -115,7 +115,7 @@ export const SELF_STUDY: Record<string, SelfStudyPlan> = {
     weeklyHours: 5,
     routine: [
       "Mỗi ngày 10–15 phút ôn từ vựng, thêm 1–2 chủ đề A2 mỗi tuần.",
-      "Ba buổi mỗi tuần: một bài nghe A2 của British Council hoặc một tin mức 1 trên News in Levels.",
+      "Ba buổi mỗi tuần: vài đoạn ở trang Luyện nghe, rồi một bài nghe A2 của British Council hoặc một tin mức 1 trên News in Levels.",
       "Hai buổi mỗi tuần: một bài đọc A2 hoặc một tin mức dễ trên Breaking News English.",
       "Mỗi tuần: nộp bài viết thực hành lên Write & Improve, sửa theo nhận xét rồi nộp lại.",
     ],
@@ -132,7 +132,7 @@ export const SELF_STUDY: Record<string, SelfStudyPlan> = {
     weeklyHours: 6,
     routine: [
       "Mỗi ngày 15 phút ôn từ vựng và kho từ vựng B1.",
-      "Ba buổi mỗi tuần: một tập 6 Minute English, nghe không nhìn chữ trước rồi mới đọc bản ghi.",
+      "Ba buổi mỗi tuần: một đoạn ở trang Luyện nghe và một tập 6 Minute English, nghe không nhìn chữ trước rồi mới đọc lời.",
       "Hai buổi mỗi tuần: một bài đọc B1 của British Council hoặc Breaking News English mức 3–4.",
       "Mỗi tuần: một bài viết 100–150 từ trên Write & Improve và 20 phút luyện nói trên Speak & Improve.",
     ],
@@ -149,7 +149,7 @@ export const SELF_STUDY: Record<string, SelfStudyPlan> = {
     weeklyHours: 7,
     routine: [
       "Mỗi ngày 15 phút ôn từ vựng và kho từ vựng B2.",
-      "Ba buổi mỗi tuần: một bài nói TED có phụ đề tiếng Anh, sau đó tóm tắt thành tiếng trong một phút.",
+      "Ba buổi mỗi tuần: một đoạn ở trang Luyện nghe, rồi một bài nói TED có phụ đề tiếng Anh, sau đó tóm tắt thành tiếng trong một phút.",
       "Hai buổi mỗi tuần: một bài đọc B2 của British Council, ghi lại 5 kết hợp từ hay.",
       "Mỗi tuần: một bài viết 150–200 từ trên Write & Improve và 30 phút trên Speak & Improve.",
     ],
@@ -167,7 +167,7 @@ export const SELF_STUDY: Record<string, SelfStudyPlan> = {
     weeklyHours: 8,
     routine: [
       "Mỗi ngày 20–30 phút đọc mở rộng: một tiểu thuyết trên Project Gutenberg hoặc một bài Long Read.",
-      "Ba buổi mỗi tuần: một bài TED không phụ đề, ghi chú ý chính và lập luận như khi nghe giảng.",
+      "Ba buổi mỗi tuần: một đoạn ở trang Luyện nghe và một bài TED không phụ đề, ghi chú ý chính và lập luận như khi nghe giảng.",
       "Mỗi tuần: một bài luận 250 từ trở lên trên Write & Improve, viết lại sau khi sửa.",
       "Mỗi tuần: 30 phút luyện nói trên Speak & Improve và ôn kho từ vựng C1.",
     ],

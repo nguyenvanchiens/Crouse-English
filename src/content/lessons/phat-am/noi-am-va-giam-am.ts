@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "noi-am-va-giam-am",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Khi các từ chạy liền vào nhau",
     blocks: [
-      p("Đồng nghiệp người Anh hỏi “Did you eat?”, và một học trò của tôi đứng ngẩn ra, vì cậu ấy nghe thấy “di-giu-ít”. Cậu ấy biết cả ba từ, nhưng chưa bao giờ nghe chúng **chạy liền vào nhau**. Trong tiếng Việt, mỗi tiếng đứng riêng, có ranh giới rõ ràng. Trong tiếng Anh nói tự nhiên, các từ **nối vào nhau**, có âm **bị lược**, có âm **biến đổi** cho dễ nói. Biết các hiện tượng này, các bạn vừa nghe ra tiếng Anh nhanh, vừa nói trôi chảy hơn."),
+      p("Đồng nghiệp người Anh hỏi “Did you eat?”, còn bạn đứng ngẩn ra vì chỉ nghe thấy “di-giu-ít”. Cả ba từ bạn đều biết, nhưng chưa bao giờ nghe chúng **chạy liền vào nhau**. Trong tiếng Việt, mỗi tiếng đứng riêng, có ranh giới rõ ràng. Trong tiếng Anh nói tự nhiên, các từ **nối vào nhau**, có âm **bị lược**, có âm **biến đổi** cho dễ nói. Biết các hiện tượng này, bạn vừa nghe ra tiếng Anh nhanh, vừa nói trôi chảy hơn."),
       table(
         ["Hiện tượng", "Xảy ra khi", "Ví dụ", "Nghe gần như"],
         ["Nối phụ âm – nguyên âm", "từ trước tận cùng bằng phụ âm, từ sau bắt đầu bằng nguyên âm", "turn it off, an apple", "/tɜː.nɪ.tɒf/, /ə.ˈnæp.əl/"],
@@ -36,7 +36,7 @@ export default lesson({
       mistake("I can swim, đọc can thật mạnh /kæn/", "I can swim, đọc /aɪ kən ˈswɪm/", "Đọc can mạnh và dài dễ bị nghe thành can't /kɑːnt/. Câu khẳng định thì can đọc nhẹ, nhấn vào swim; can't thì luôn đọc mạnh."),
       mistake("turn it off đọc tách rời: “tơn. ít. óp”", "turn‿it‿off đọc liền: /tɜː.nɪ.tɒf/", "Người Việt ngậm âm cuối rồi dừng, nên từng từ bị cắt rời. Hãy để âm cuối của từ trước chạy sang nguyên âm của từ sau."),
       tip("Khi đọc một đoạn văn, hãy cầm bút **đánh dấu ‿** ở mọi chỗ phụ âm cuối gặp nguyên âm đầu, và **gạch bỏ** những /t/, /d/ kẹp giữa hai phụ âm. Rồi đọc theo dấu của mình. Luyện **từ cuối lên**: off → it‿off → turn‿it‿off, để câu dài vẫn liền một hơi."),
-      teacher("Tôi luôn dặn học trò: **nghe trước, nói sau**. Lược âm và đồng hóa xảy ra tự nhiên khi các bạn nói nhanh và thả lỏng; đừng cố ép miệng. Việc các bạn cần làm ngay là **nối âm** và **dùng dạng yếu**, vì chúng làm câu trôi hẳn. Mỗi ngày, chọn một câu trong phim hay podcast, nghe năm lần, viết lại đúng những gì nghe được (cả chỗ nối, chỗ nuốt), rồi nói đuổi theo."),
+      habit("Chọn một câu trong phim hay podcast có phụ đề tiếng Anh. Tắt phụ đề, nghe vài lần rồi **viết lại đúng những gì tai nghe được**, kể cả chỗ nối và chỗ nuốt. Bật phụ đề lên so, rồi nói theo. Tập **nối âm** và **dạng yếu** trước; lược âm và đồng hóa chưa cần cố."),
       summary(
         "**Nối âm**: phụ âm cuối chạy sang nguyên âm đầu của từ sau: turn‿it‿off, hold‿on.",
         "Hai nguyên âm gặp nhau thì chen **/j/** (I‿y‿am) hoặc **/w/** (go‿w‿on); chữ r cuối từ hiện ra trước nguyên âm (far‿r‿away).",

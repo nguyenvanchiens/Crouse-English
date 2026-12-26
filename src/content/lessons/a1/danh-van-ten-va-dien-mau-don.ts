@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "danh-van-ten-va-dien-mau-don",
@@ -52,7 +52,7 @@ export default lesson({
       ex("Are you married? No, I'm single.", "Bạn đã kết hôn chưa? Chưa, tôi còn độc thân.", "Tiếng Việt đáp “chưa”, tiếng Anh chỉ cần No. Mẫu đơn và giám khảo thi nói hay hỏi điều này, nhưng ngoài đời đó là chuyện riêng: mới quen một người nước ngoài thì đừng hỏi ngay."),
       mistake("I married.", "I'm married.", "Tiếng Việt nói “Tôi kết hôn rồi”, không có chữ “là”, nên nhiều bạn bỏ mất am. Married ở đây chỉ tình trạng của một người, cũng như single, nên phải đứng sau am, is, are: I'm married, she's single."),
       ex("I would like to come to your class, please.", "Tôi muốn xin vào học lớp của anh chị ạ.", "Đây là câu thứ ba cần thuộc, dùng khi đăng ký học hoặc xin vào câu lạc bộ. Bạn chỉ việc thay phần cuối: your English class (lớp tiếng Anh), your swimming class (lớp bơi). Khi nói, người ta rút gọn thành I'd like to come…"),
-      teacher("Khi đứng lớp, tôi hay gặp những bạn hát bài A, B, C rất trôi chảy, nhưng đến lúc đánh vần tên mình thì khựng lại ở chữ thứ hai. Thuộc bài hát chưa phải là thuộc từng chữ. Các bạn thử cách này: chọn năm người quen, ghi âm mình đánh vần tên từng người, chỉ đọc chữ cái thôi; vài hôm sau mở lên nghe, viết ra giấy rồi so với tên thật. Chữ nào viết sai là chữ ấy đọc chưa rõ, hoặc tai chưa quen. Còn khi nghe người khác đánh vần mà không chắc, đừng đoán, hãy hỏi lại: **Sorry, is that E or I?** (Xin lỗi, chữ E hay chữ I ạ?)."),
+      habit("Chọn năm người quen, ghi âm mình đánh vần tên từng người, chỉ đọc chữ cái. Vài hôm sau mở lên nghe, viết ra giấy rồi so với tên thật. Chữ nào viết sai là chữ bạn đọc chưa rõ hoặc tai chưa quen. Nghe người khác đánh vần mà không chắc thì hỏi lại: **Sorry, is that E or I?**"),
       summary(
         "Khi nghe đánh vần: “i” là **E**, “ai” là **I**, “ây” là **A**, “a” kéo dài là **R**, “chi” là **G**, “chây” là **J**.",
         "**Surname** là họ, **first name** là tên: chị Phạm Thị Mai có surname là Pham, first name là Mai.",

@@ -1,7 +1,7 @@
 "use client";
 
 import { Volume2 } from "lucide-react";
-import { pickVoice, rankVoices, setVoicePref, speak, useVoices, type Accent } from "@/lib/speech";
+import { pickVoice, rankVoices, setVoicePref, speak, useSpeechSupport, useVoices, type Accent } from "@/lib/speech";
 
 const ACCENT_VI: Record<Accent, string> = { GB: "Anh–Anh (khóa phát âm, bảng IPA)", US: "Anh–Mỹ (các khóa học khác)" };
 const ACCENT_SHORT: Record<Accent, string> = { GB: "Anh–Anh", US: "Anh–Mỹ" };
@@ -15,7 +15,10 @@ const label = (v: SpeechSynthesisVoice) => `${v.name.replace(/\s*\(English.*$/, 
  */
 export function VoiceSettings({ accents = ["GB", "US"], compact = false }: { accents?: Accent[]; compact?: boolean }) {
   const { voices, prefs } = useVoices();
-  if (voices.length === 0) return compact ? null : <p className="text-ink-soft">Trình duyệt chưa cho biết các giọng đọc của máy. Mở lại trang này sau khi đã bấm nghe một từ.</p>;
+  const { tts } = useSpeechSupport();
+  // a device names its voices a moment after the page is there: their place is kept, or the lesson under it would jump
+  if (voices.length === 0 && compact) return tts ? <div aria-hidden className="mb-6 h-12" /> : null;
+  if (voices.length === 0) return <p className="text-ink-soft">Trình duyệt chưa cho biết các giọng đọc của máy. Mở lại trang này sau khi đã bấm nghe một từ.</p>;
   const current = accents.map((a) => pickVoice(voices, a, prefs[a]));
 
   const body = (

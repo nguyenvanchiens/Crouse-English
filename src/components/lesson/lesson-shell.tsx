@@ -333,8 +333,13 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
     }
   }
 
+  // an explanation is the same for everyone: it is in the page as it is sent, for a newcomer to read (and a search engine to find) before
+  // the page wakes up; whoever has progress sees an outline until the step they were at is known, and questions, turned round by chance, wait too
+  const sent = steps[0]?.type === "lecture";
+  const outline = (only = "") => <div className={`clay h-96 animate-pulse bg-card ${only}`} aria-hidden />;
+
   function body() {
-    if (!ready) return <div className="clay h-96 animate-pulse bg-card" aria-hidden />;
+    if (!ready && !sent) return outline();
 
     if (course.status === "soon" || lesson.steps.length === 0) {
       return (
@@ -418,6 +423,9 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
     const step = steps[stepIndex];
     return (
       <>
+      {!ready && outline("hidden learner:block")}
+      {/* no box of its own: the bar at the bottom sticks to the screen along the whole of <main> */}
+      <div className={ready ? "contents" : "contents learner:hidden"}>
         {/* one row that scrolls sideways on a phone (wrapping took three lines), the current step kept in view */}
         {/* relative: the buttons' sr-only labels are absolute and would otherwise escape the row's clipping and widen the page */}
         <ol ref={stepsRef} className="relative -mx-4 mb-6 flex scroll-mt-24 snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden" aria-label="Các bước của bài">
@@ -462,6 +470,7 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
           onStep={goTo}
           onFinish={() => finishLesson(lessonScore())}
         />
+      </div>
       </>
     );
   }
@@ -533,9 +542,9 @@ function LessonPage({ ctx, courses = [], scenes, asked }: LessonProps & { asked:
               {ready && practisedParts && <p className="text-ink-soft">{practisedParts}</p>}
             </div>
           )}
-          {picture && ready && stepIndex === 0 && !finished && (
+          {picture && (ready || sent) && stepIndex === 0 && !finished && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={picture} alt="" width={800} height={450} decoding="async" className="mb-5 h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-56" />
+            <img src={picture} alt="" width={800} height={450} decoding="async" className={`mb-5 h-36 w-full rounded-[1.25rem] border-[2.5px] border-ink object-cover object-[50%_30%] sm:h-56 ${ready ? "" : "learner:hidden"}`} />
           )}
           {/* a voice is tried with nothing else being said */}
           <div onClickCapture={hush}>

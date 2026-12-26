@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cac-thi-hoan-thanh-tiep-dien",
@@ -32,7 +32,7 @@ export default lesson({
       mistake("We had been knowing each other for years before we worked together.", "We had known each other for years before we worked together.", "Know, believe, own, have (sở hữu), like là động từ chỉ trạng thái, không dùng ở dạng tiếp diễn. Người Việt dịch “đã quen nhau” theo khuôn “đã đang” nên thêm -ing. Với các động từ này, dùng had + V3."),
       mistake("Next month I will be working here for five years.", "Next month I will have been working here for five years.", "Câu tiếng Việt “tháng sau tôi làm ở đây được năm năm” không có chữ nào tương ứng với have been. Nhưng muốn nói thời lượng tính đến mốc tương lai, tiếng Anh bắt buộc dùng will have been + V-ing."),
       tip("Khi nói nhanh, **had been** rút thành **I'd been** /aɪd bɪn/, còn **will have been** thành **I'll have been** /aɪl əv bɪn/, chữ have chỉ còn /əv/. Chữ **been** trong các thì này đọc nhẹ /bɪn/, trọng âm dồn vào động từ chính: I'd been **wait**ing for ages."),
-      teacher("Khi đứng lớp, tôi hay thấy học viên tránh hẳn thì này vì sợ câu dài. Mẹo của tôi là **đi từ dấu vết ngược về nguyên nhân**. Mỗi khi thấy ai ướt, mệt, khàn giọng, hãy tự hỏi thầm bằng tiếng Anh: **What had they been doing?** rồi tự trả lời: **He had been playing football. She had been crying.** Còn với thì tương lai, hãy tính thử bao giờ bạn tròn năm năm đi làm, tròn mười năm học tiếng Anh, và nói thành câu: **By June, I'll have been learning English for ten years.** Mỗi ngày ba câu như vậy, một tuần là miệng quen ngay."),
+      habit("**Đi từ dấu vết ngược về nguyên nhân**: nhớ lại lần bạn gặp ai đó ướt sũng, mệt lả hay khàn giọng, tự hỏi **What had he been doing?** rồi trả lời: He had been playing football. Với tương lai, tính xem bao giờ bạn tròn năm năm ở chỗ làm hiện nay và nói: **By June, I'll have been working here for five years.**"),
       summary(
         "**Had been + V-ing**: việc kéo dài liên tục đến một mốc quá khứ (for, since, how long), hoặc là nguyên nhân của dấu vết nhìn thấy lúc đó: She was tired because she had been running.",
         "**Will have been + V-ing**: thời lượng tính đến một mốc tương lai, thường có **by** + mốc và **for** + khoảng: By June, I'll have been working here for ten years.",

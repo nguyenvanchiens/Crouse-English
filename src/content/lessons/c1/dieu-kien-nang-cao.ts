@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "dieu-kien-nang-cao",
@@ -21,15 +21,15 @@ export default lesson({
       ex("Were the government to raise taxes, many small businesses would struggle.", "Nếu chính phủ tăng thuế, nhiều doanh nghiệp nhỏ sẽ gặp khó khăn.", "Were to nhấn mạnh đây chỉ là giả định, người nói không cho rằng việc này sắp xảy ra."),
       ex("Had I known about the traffic, I would have left earlier.", "Nếu tôi biết trước chuyện kẹt xe thì tôi đã đi sớm hơn."),
       mistake("Hadn't I known the truth, I would have signed the contract.", "Had I not known the truth, I would have signed the contract.", "Trong đảo ngữ điều kiện, không dùng dạng rút gọn phủ định. Not phải tách ra, đứng sau chủ ngữ: Had I not, Should you not, Were it not."),
-      mistake("Had we have known about the strike, we would have ordered earlier.", "Had we known about the strike, we would have ordered earlier.", "Tiếng Việt “nếu đã biết” khiến học viên nghĩ phải giữ cả cụm have known. Nhưng khi đảo ngữ, had đã được đưa lên đầu và chính là trợ động từ của quá khứ hoàn thành; sau chủ ngữ chỉ còn V3. Tương tự, sau Should luôn là động từ nguyên mẫu: Should you need, không viết Should you needed hay Should you will need."),
+      mistake("Had we have known about the strike, we would have ordered earlier.", "Had we known about the strike, we would have ordered earlier.", "Tiếng Việt “nếu đã biết” khiến người học nghĩ phải giữ cả cụm have known. Nhưng khi đảo ngữ, had đã được đưa lên đầu và chính là trợ động từ của quá khứ hoàn thành; sau chủ ngữ chỉ còn V3. Tương tự, sau Should luôn là động từ nguyên mẫu: Should you need, không viết Should you needed hay Should you will need."),
       ex("Had I accepted the offer from Singapore, I would be earning twice as much now.", "Nếu hồi đó tôi nhận lời mời làm việc ở Singapore thì giờ tôi đã kiếm được gấp đôi.", "Đảo ngữ cũng dùng được trong câu điều kiện hỗn hợp: vế đảo nói về quá khứ (Had + S + V3), vế chính nói về hiện tại (would + V)."),
       p("**But for** và **if it weren't for / if it hadn't been for** đều nghĩa là “nếu không có, nếu không nhờ”. **But for** chỉ đi với **danh từ**; hai cấu trúc với if đi với danh từ nhưng chia theo thời gian: weren't cho hiện tại, hadn't been cho quá khứ."),
       ex("If it weren't for my parents, I wouldn't be where I am today.", "Nếu không có bố mẹ, tôi đã không có được ngày hôm nay.", "Có thể viết đảo ngữ: Were it not for my parents... Trong văn nói thân mật, người ta còn nói If it wasn't for..."),
-      mistake("But for you helped me, I would have failed.", "But for your help, I would have failed.", "But for là giới từ, chỉ đi với danh từ hoặc cụm danh từ, không đi với mệnh đề. Tiếng Việt “nếu không nhờ anh giúp” có động từ, nên học viên hay ghép nguyên cả mệnh đề vào."),
+      mistake("But for you helped me, I would have failed.", "But for your help, I would have failed.", "But for là giới từ, chỉ đi với danh từ hoặc cụm danh từ, không đi với mệnh đề. Tiếng Việt “nếu không nhờ anh giúp” có động từ, nên người học hay ghép nguyên cả mệnh đề vào."),
       p("**Supposing**, **suppose** (giả sử) và **what if** (nếu… thì sao) mở đầu một tình huống giả định, rất hay dùng khi bàn kế hoạch, cân nhắc rủi ro. Có thể dùng thì hiện tại cho khả năng thật, thì quá khứ cho giả định xa."),
       ex("Supposing the client rejects our offer, what's our plan B?", "Giả sử khách hàng từ chối đề nghị của mình, phương án dự phòng là gì?"),
       tip("Mẹo nhớ ba từ đảo ngữ điều kiện: **S-W-H**, tức là **Should, Were, Had**. Chỉ ba từ này được đứng đầu thay cho if. Không bao giờ đảo với will, would hay do."),
-      teacher("Khi chữa email tiếng Anh thương mại cho học viên, tôi hay thấy các bạn viết rất lễ phép bằng tiếng Việt, nhưng sang tiếng Anh lại cụt lủn: If you need, call me. Tôi dặn các bạn: hãy học thuộc **một câu mẫu** cho mỗi cấu trúc, như Should you need anything, please let me know, rồi dùng nó ngay trong email tuần này. Ngữ pháp nâng cao chỉ trở thành của mình khi mình **dùng nó cho việc thật**, không phải khi làm đúng bài tập."),
+      habit("Với mỗi cấu trúc, học thuộc **một câu mẫu** dùng được ngay, như **Should you need anything, please let me know**, rồi đưa vào email tuần này, thay cho “If you need, call me”, vừa cụt vừa thiếu tân ngữ. Cấu trúc nâng cao chỉ thành của bạn khi dùng cho việc thật."),
       summary(
         "**If + were to + V** cho giả định rất xa; **If + should + V** cho khả năng nhỏ, nói lịch sự.",
         "Chỉ ba từ được đảo lên thay cho if: **Should, Were, Had**. Phủ định tách not ra sau chủ ngữ: **Had I not known**, không viết Hadn't I known.",

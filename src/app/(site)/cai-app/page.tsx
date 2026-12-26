@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstallButton } from "@/components/install-app";
+import { FaqItem } from "@/components/ui/faq-item";
 import { CARRY_PATH } from "@/lib/in-app";
 
 export const metadata: Metadata = {
@@ -84,10 +85,7 @@ export default function InstallPage() {
         <h2 id="faq-title" className="font-display text-2xl font-extrabold">Câu hỏi thường gặp</h2>
         <div className="mt-4 space-y-3">
           {FAQ.map((f) => (
-            <details key={f.q} className="clay px-5 py-1">
-              <summary className="flex min-h-12 cursor-pointer items-center font-semibold">{f.q}</summary>
-              <p className="pb-4 text-ink-soft">{f.a}</p>
-            </details>
+            <FaqItem key={f.q} q={f.q} a={f.a} />
           ))}
         </div>
       </section>

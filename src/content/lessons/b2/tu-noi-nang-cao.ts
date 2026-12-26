@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "tu-noi-nang-cao",
@@ -40,11 +40,11 @@ export default lesson({
         ["Thừa nhận rồi phản bác", "While it is true that…, … / I'm not convinced that…", "While it is true that the system is expensive, it will save money in the long run."],
         ["Kết luận", "Overall, … / On balance, I believe…", "On balance, I believe the benefits outweigh the costs."],
       ),
-      mistake("Although the room was small, but it was very clean.", "Although the room was small, it was very clean.", "Tiếng Việt nói “Mặc dù… nhưng…” nên học trò hay dùng cả although lẫn but. Tiếng Anh chỉ dùng một trong hai: Although A, B hoặc A, but B."),
+      mistake("Although the room was small, but it was very clean.", "Although the room was small, it was very clean.", "Tiếng Việt nói “Mặc dù… nhưng…” nên người học hay dùng cả although lẫn but. Tiếng Anh chỉ dùng một trong hai: Although A, B hoặc A, but B."),
       mistake("The hotel is near the beach. On the other hand, it has a big pool.", "The hotel is near the beach. Moreover, it has a big pool.", "“Mặt khác” trong tiếng Việt thường mang nghĩa bổ sung, nhưng On the other hand trong tiếng Anh luôn chỉ sự đối lập. Muốn thêm ý, dùng moreover hoặc furthermore."),
       mistake("The flight was delayed, therefore we missed the meeting.", "The flight was delayed. Therefore, we missed the meeting.", "Therefore là trạng từ, không nối hai câu bằng dấu phẩy được. Hãy tách câu, dùng dấu chấm phẩy, hoặc đổi sang liên từ so: …delayed, so we missed…"),
       tip("Mẹo nhớ nhanh: **liên từ** (and, but, so, whereas, although) thì **đi được với dấu phẩy**. **Trạng từ liên kết** (however, moreover, therefore…) thì **cần dấu chấm hoặc chấm phẩy đứng trước**. Đọc to câu văn: chỗ nào bạn phải ngừng hẳn hơi thì đó là chỗ của dấu chấm."),
-      teacher("Khi đứng lớp, tôi thấy học trò giỏi thường mắc một tật: **thấy moreover, therefore sang trọng quá nên câu nào cũng nhét vào**. Một đoạn văn năm câu mà có bốn từ nối thì đọc như bài diễn văn. Mỗi đoạn, **một hai từ nối là đủ**, và phải đúng chức năng. Cách luyện của tôi: viết xong một email, lấy bút tô tất cả từ nối, rồi tự hỏi từng từ một: “Ý sau là **thêm**, **ngược lại** hay **hệ quả** của ý trước?” Trả lời được thì giữ, không trả lời được thì xóa."),
+      habit("Viết xong một email, tô màu từ nối rồi hỏi từng từ: ý sau là **thêm vào, ngược lại** hay **hệ quả** của ý trước? Từ nối khớp câu trả lời thì giữ, không khớp thì đổi hoặc bỏ. Mỗi đoạn một hai từ là đủ; câu nào cũng moreover, therefore thì đọc như diễn văn."),
       summary(
         "whereas là liên từ: nối hai mệnh đề trong cùng một câu bằng dấu phẩy (A, whereas B hoặc Whereas A, B).",
         "however, nevertheless, moreover, therefore, as a result là trạng từ liên kết: cần dấu chấm hoặc chấm phẩy đứng trước, dấu phẩy phía sau.",

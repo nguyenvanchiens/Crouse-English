@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "cau-hoi-duoi",
@@ -38,7 +38,7 @@ export default lesson({
       mistake("He went home early, wasn't he?", "He went home early, didn't he?", "Người học quen nghĩ “quá khứ là was”. Nhưng went là động từ thường, không có be, nên đuôi phải mượn did: didn't he."),
       mistake("She never drinks coffee, doesn't she?", "She never drinks coffee, does she?", "Tiếng Việt không có câu nào mà chữ “không bao giờ” làm thay đổi phần đuôi. Trong tiếng Anh, never đã là phủ định, nên đuôi phải khẳng định."),
       mistake("You don't eat pork, do you? – No, I eat it.", "You don't eat pork, do you? – Yes, I do.", "Người Việt đáp “Không, tôi có ăn” để bác lại ý người hỏi. Tiếng Anh trả lời theo sự thật: có ăn thì Yes, I do; không ăn thì No, I don't. Nói No mà lại có ăn thì người nghe sẽ hiểu ngược hẳn."),
-      teacher("Nhiều bạn học viên hỏi tôi: “Em nói …, right? cho nhanh có được không?” Trong giao tiếp thân mật, right? vẫn dùng được. Nhưng nếu chỉ biết mỗi right?, các bạn sẽ không bắt kịp khi người khác nói nhanh isn't it, don't you, have you, và bài thi nói cũng sẽ mất điểm. Cách tôi hay cho học trò luyện: mỗi ngày chọn năm câu khẳng định về những thứ quanh mình, như The coffee is cold, Nam has left, và thêm đuôi thành tiếng, **một lần lên giọng, một lần xuống giọng**. Chỉ vài tuần là đuôi tự bật ra."),
+      habit("Nói năm câu khẳng định về những thứ quanh mình (The coffee is cold. Nam has left.) rồi thêm đuôi thành tiếng: **lên giọng khi hỏi thật, xuống giọng khi chờ người kia đồng tình**. Lúc thân mật có thể nói right? cho nhanh, nhưng vẫn nên quen isn't it, don't you, have you để nghe kịp người khác."),
       summary(
         "Câu chính **khẳng định** thì đuôi **phủ định**, câu chính **phủ định** thì đuôi **khẳng định**.",
         "Đuôi lặp lại trợ động từ hoặc động từ khuyết thiếu của câu chính; không có trợ động từ thì mượn **do / does / did**.",

@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "so-sanh-nang-cao",
@@ -41,7 +41,7 @@ export default lesson({
       mistake("The more I practise, the more I am confident.", "The more I practise, the more confident I am.", "Tính từ phải đi liền với the more: the more confident. Tiếng Việt nói “càng tự tin” nên ta dễ để tính từ lạc ra cuối câu."),
       mistake("My salary is twice more than his.", "My salary is twice as high as his.", "Với twice, three times, dùng cấu trúc as… as. Đừng dịch từng chữ “gấp đôi hơn”."),
       tip("Hai câu rút gọn rất hay dùng, học thuộc như thành ngữ: **The sooner, the better** (càng sớm càng tốt) và **The more, the merrier** (càng đông càng vui). Khi nói, nhấn giọng vào hai từ so sánh: the SOONer, the BETter."),
-      teacher("Khi đứng lớp, tôi thấy chữ “very” là cái bẫy lớn nhất của người Việt khi so sánh. Tôi dặn các bạn: **hễ thấy đuôi -er hoặc chữ more, đừng để very đứng một mình, hãy thay bằng much**. Mỗi tối, các bạn thử so sánh hai thứ quen thuộc, hai quán cà phê, hai chiếc xe máy, hai thành phố, bằng ba mức: a bit, much, twice as… as. Nói to thành tiếng, chỉ năm phút thôi, nhưng làm đều đặn."),
+      habit("So sánh hai thứ quen thuộc, hai quán cà phê hay hai chiếc xe máy, mỗi câu một mặt: **a bit cheaper, much quieter, twice as big as…** Thấy đuôi -er hoặc chữ more thì đừng để very đứng một mình phía trước, hãy dùng much: much better, không nói very better."),
       summary(
         "Hơn nhiều: much / far / a lot + so sánh hơn. Hơn một chút: a bit / a little / slightly. Không dùng very một mình trước so sánh hơn (very much better thì được).",
         "Càng… càng…: the + so sánh hơn…, the + so sánh hơn…; tính từ đi liền với the more (the more confident).",

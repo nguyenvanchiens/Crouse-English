@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TopicIcon } from "@/components/course/topic-icon";
 import { WordBank } from "@/components/word-bank";
 import { getCourse, getCourses } from "@/lib/content";
 import { flattenLessons } from "@/lib/course-utils";
@@ -35,7 +36,7 @@ export default async function CourseWordBankPage(props: PageProps<"/tu-vung/[cou
           ? "Một số từ được dạy trong phần nghe và phần đọc của bài; số còn lại hãy học song song với khóa."
           : "Đây là những từ không có trong bài học; hãy học song song với khóa."}
       </p>
-      <WordBank courseSlug={course.slug} topics={course.wordBank} />
+      <WordBank courseSlug={course.slug} topics={course.wordBank} icons={Object.fromEntries(course.wordBank.map((t) => [t.id, <TopicIcon key={t.id} id={t.id} />]))} />
     </div>
   );
 }

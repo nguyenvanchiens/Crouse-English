@@ -1,4 +1,4 @@
-import { A, B, correct, dialogue, ex, fill, free, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, teacher, tip, word } from "../../builders";
+import { A, B, correct, dialogue, ex, fill, free, habit, lesson, listen, listenQ, mc, mistake, p, reading, reorder, say, summary, table, task, tip, word } from "../../builders";
 
 export default lesson({
   slug: "trong-am-tu",
@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Trọng âm từ và nguyên âm yếu /ə/",
     blocks: [
-      p("Một học trò của tôi hỏi đường ở London: “Where is the HÔ-TEN?”, đọc đều từng tiếng như tiếng Việt, và người Anh ngẩn ra. Họ quen nghe **ho-TEL**. Tiếng Việt dùng **thanh điệu**: mỗi âm tiết có dấu riêng và mạnh ngang nhau. Tiếng Anh không có thanh điệu mà có **trọng âm**: trong mỗi từ có một âm tiết được đọc **to hơn, dài hơn và cao hơn**, các âm tiết còn lại đọc nhẹ đi. Sai trọng âm thì dù các bạn đọc đúng từng âm, người nghe vẫn khó nhận ra từ."),
+      p("Hỏi đường ở London mà nói “Where is the HÔ-TEN?”, đọc đều từng tiếng như tiếng Việt, thì người Anh dễ ngẩn ra. Họ quen nghe **ho-TEL**. Tiếng Việt dùng **thanh điệu**: mỗi âm tiết có dấu riêng và mạnh ngang nhau. Tiếng Anh không có thanh điệu mà có **trọng âm**: trong mỗi từ có một âm tiết được đọc **to hơn, dài hơn và cao hơn**, các âm tiết còn lại đọc nhẹ đi. Sai trọng âm thì dù các bạn đọc đúng từng âm, người nghe vẫn khó nhận ra từ."),
       table(
         ["Ký hiệu trong từ điển", "Ý nghĩa", "Ví dụ"],
         ["ˈ (dấu phẩy trên)", "trọng âm chính, đặt trước âm tiết được nhấn", "hotel /həʊˈtel/: ho-TEL"],
@@ -31,7 +31,7 @@ export default lesson({
       mistake("banana đọc thành “ba-na-na”, ba tiếng mạnh như nhau", "banana /bəˈnɑː.nə/: bơ-NAA-nơ", "Tiếng Việt đọc mỗi âm tiết rõ ràng như nhau. Tiếng Anh chỉ nhấn một âm, hai âm còn lại co thành /ə/ rất nhẹ."),
       mistake("photographer nhấn âm đầu giống photograph: PHO-to-gra-pher", "photographer /fəˈtɒɡ.rə.fə/: pho-TOG-ra-pher", "Người Việt hay giữ nguyên trọng âm của từ gốc. Nhưng khi thêm đuôi, trọng âm có thể dịch chuyển: PHOtograph, phoTOGrapher, photoGRAPHic."),
       tip("Mẹo kiểm tra: vừa đọc vừa **vỗ tay thật mạnh** ở âm tiết được nhấn, các âm khác chỉ gõ nhẹ ngón tay. Khi học một từ mới từ hai âm tiết trở lên, hãy tra từ điển và nhìn **dấu ˈ** trước tiên, rồi mới học nghĩa."),
-      teacher("Nhiều học trò của tôi phát âm từng âm rất chuẩn mà người nước ngoài vẫn không hiểu, và lần nào nguyên nhân cũng là trọng âm. Tôi nói với các bạn điều tôi rút ra từ những giờ đứng lớp: **người bản xứ nhận ra từ nhờ trọng âm trước, nhờ từng âm sau**. Vì thế khi ghi từ mới vào sổ, các bạn hãy viết hoa âm tiết được nhấn ngay bên cạnh, ví dụ ho-TEL, ba-NA-na, in-for-MA-tion. Làm đều như vậy ba tháng, tai và miệng các bạn sẽ tự quen."),
+      habit("Khi ghi từ mới vào sổ, viết hoa luôn âm tiết được nhấn: **ho-TEL, ba-NA-na, in-for-MA-tion**. Lúc đọc, vỗ tay thật mạnh đúng vào âm tiết viết hoa. Nhấn sai chỗ thì người nghe khó nhận ra từ, dù từng âm đều đúng."),
       summary(
         "Mỗi từ nhiều âm tiết có **một âm nhấn chính**: to hơn, dài hơn, cao hơn các âm còn lại.",
         "Âm tiết không nhấn thường co lại thành **/ə/**: banana /bəˈnɑː.nə/, không phải “ba-na-na”.",
