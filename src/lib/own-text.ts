@@ -135,3 +135,12 @@ export function readAloud(sentence: string, heard: string): { word: string; matc
   let at = 0;
   return written.map((word, i) => ({ word, matched: found.slice(at, (at += said[i].length)).every((w) => w.matched) }));
 }
+
+const LOOK = "Thấy chỗ nào cần sửa thì sửa luôn. Bài của bạn không cần giống bài mẫu.";
+
+/** What is said of a message the learner wrote, beside the model: `least` words were asked for. */
+export function messageNote(text: string, least: number): string {
+  const n = wordsIn(text);
+  if (n === 0) return "Bạn chưa viết câu nào. Đọc bài mẫu, rồi viết thử nhé.";
+  return n < least ? `Bài của bạn mới có ${n}/${least} từ. Đọc bài mẫu, rồi viết thêm cho đủ ý nhé.` : LOOK;
+}

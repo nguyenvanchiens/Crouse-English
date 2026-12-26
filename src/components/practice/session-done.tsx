@@ -196,9 +196,12 @@ function ResultStep({ pack, bunch, of, part, info, book, won, onAgain, children 
           Huy hiệu mới: <strong className="font-bold">{won.map((b) => b.name).join(", ")}</strong>
         </p>
       )}
-      <dl className="mt-6 grid grid-cols-3 gap-2 min-[360px]:gap-3 short:mt-4">
+      <dl className={`mt-6 grid ${info.summary.scored > 0 ? "grid-cols-3" : "grid-cols-2"} gap-2 min-[360px]:gap-3 short:mt-4`}>
         <Stat label="Điểm" tone="bg-sun" icon={<Star className="size-4 shrink-0 fill-sun text-ink min-[360px]:size-5" aria-hidden />}>+{points}</Stat>
-        <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-4 shrink-0 text-leaf min-[360px]:size-5" aria-hidden />}>{accuracy}%</Stat>
+        {/* where nothing was asked there is no score: what was said and written is not graded */}
+        {info.summary.scored > 0 && (
+          <Stat label="Chính xác" tone="bg-leaf-soft" icon={<Target className="size-4 shrink-0 text-leaf min-[360px]:size-5" aria-hidden />}>{accuracy}%</Stat>
+        )}
         <Stat label="Thời gian" tone="bg-sky-deep" icon={<Clock className="size-4 shrink-0 text-grape min-[360px]:size-5" aria-hidden />}>{clock(info.seconds)}</Stat>
       </dl>
       {bonus && <p className="mt-3 text-balance font-semibold">{bonus}</p>}

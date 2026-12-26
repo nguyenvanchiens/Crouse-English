@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import { Check, ClipboardList, Lightbulb } from "lucide-react";
 import type { TaskStep } from "@/content/types";
+import { AskAi } from "@/components/ask-ai";
+import { AI_WRITING, askToCorrect } from "@/lib/ask-ai";
 
 export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
@@ -103,6 +105,7 @@ export function StepTask({
               {step.model}
             </p>
           </div>
+          <AskAi {...AI_WRITING} text={askToCorrect(text, step.prompt)} />
           <fieldset>
             <legend className="font-semibold">Tự chấm bài của bạn</legend>
             <ul className="mt-2 space-y-2">

@@ -7,7 +7,9 @@ import type { Exercise, HelpWord } from "@/content/types";
 import { SceneLines } from "@/components/listening/scene-lines";
 import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
-import { aloudLabel, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
+import { AskAi } from "@/components/ask-ai";
+import { AI_WRITING, askToCorrect } from "@/lib/ask-ai";
+import { aloudLabel, messageNote, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
 import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
 import { takenFrom } from "@/lib/scene-credit";
 import { matchSpeech } from "@/lib/scoring";
@@ -532,18 +534,21 @@ export function ComposeView({ item, desk }: ViewOf<"compose">) {
   );
 }
 
+/** Enough written for somebody to say something about. */
+const isLong = (text: string) => wordsIn(text) >= 5;
+
 /** What was written, open to be changed, beside how it can be said. */
 export function CompareView({ item, desk }: ViewOf<"compare">) {
   const { own } = item;
   const { gaps, put } = useGaps(own, desk);
   const [ticked, setTicked] = useState<readonly number[]>([]);
   const message = "frames" in own.write ? null : own.write;
-  const nothing = message ? wordsIn(desk.own.text ?? "") === 0 : gaps.every((g) => !g.trim());
+  const note = message ? messageNote(desk.own.text ?? "", message.minWords) : messageNote(gaps.join(" "), 1);
   return (
     <div className={COLUMN}>
       <div>
         <ItemTitle>So bài của bạn với bài mẫu</ItemTitle>
-        <p className="mt-1 text-ink-soft">{nothing ? "Bạn chưa viết câu nào. Đọc bài mẫu, rồi viết thử nhé." : "Thấy chỗ nào cần sửa thì sửa luôn. Bài của bạn không cần giống bài mẫu."}</p>
+        <p className="mt-1 text-ink-soft">{note}</p>
       </div>
       {message ? (
         <>
@@ -552,6 +557,7 @@ export function CompareView({ item, desk }: ViewOf<"compare">) {
             <p className="text-sm font-bold">Bài mẫu</p>
             <p lang="en" className="mt-1 whitespace-pre-line font-medium leading-relaxed">{message.model}</p>
           </div>
+          {isLong(desk.own.text ?? "") && <AskAi {...AI_WRITING} text={askToCorrect(desk.own.text ?? "", [message.prompt, ...message.points].join(" "))} />}
         </>
       ) : (
         <ul className="space-y-3">

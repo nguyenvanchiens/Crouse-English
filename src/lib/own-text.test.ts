@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Item, PackOwn } from "./practice";
-import { aloudLabel, getOwn, isWritten, nameIn, nothingToTell, ownIn, ownSentences, parseOwn, readAloud, sentencesOf, setOwn, toldIn, wordsIn } from "./own-text";
+import { messageNote, aloudLabel, getOwn, isWritten, nameIn, nothingToTell, ownIn, ownSentences, parseOwn, readAloud, sentencesOf, setOwn, toldIn, wordsIn } from "./own-text";
 
 const frames: PackOwn = {
   title: "Đôi điều về bạn",
@@ -179,5 +179,13 @@ describe("the text is kept on the device", () => {
     });
     expect(() => setOwn("a/one", { text: "Hi" })).not.toThrow();
     expect(getOwn("a/zero")).toEqual({});
+  });
+});
+
+describe("what is said of a message beside the model", () => {
+  it("nothing written, too short by so many words, or long enough", () => {
+    expect(messageNote("", 40)).toBe("Bạn chưa viết câu nào. Đọc bài mẫu, rồi viết thử nhé.");
+    expect(messageNote("My name is Lan. I live in Hue.", 40)).toBe("Bài của bạn mới có 8/40 từ. Đọc bài mẫu, rồi viết thêm cho đủ ý nhé.");
+    expect(messageNote("one two three", 3)).toBe("Thấy chỗ nào cần sửa thì sửa luôn. Bài của bạn không cần giống bài mẫu.");
   });
 });

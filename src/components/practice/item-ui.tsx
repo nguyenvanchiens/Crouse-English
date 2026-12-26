@@ -205,6 +205,14 @@ export function TextBox({
     // a phone opens its keyboard only for a tap: focusing here helps a keyboard, and does nothing harmful on a phone
     if (window.matchMedia("(pointer: fine)").matches) ref.current?.focus({ preventScroll: true });
   }, []);
+  const tall = multiline || lines !== undefined;
+  // as high as what is written: a third line would be out of sight
+  useEffect(() => {
+    const box = ref.current;
+    if (!box || !tall) return;
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight + box.offsetHeight - box.clientHeight}px`;
+  }, [value, tall]);
   const common = {
     ref,
     lang: "en",
@@ -225,7 +233,7 @@ export function TextBox({
     },
     className: `w-full rounded-2xl border-[2.5px] bg-card px-4 py-3 font-sans text-xl disabled:opacity-100 short:py-2 ${tone}`,
   };
-  return multiline || lines ? <textarea rows={lines ?? 2} {...common} /> : <input type="text" enterKeyHint="done" {...common} />;
+  return tall ? <textarea rows={lines ?? 2} {...common} /> : <input type="text" enterKeyHint="done" {...common} />;
 }
 
 export const boxTone = (graded: Graded | null) => (graded === null ? "border-ink" : graded.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft");

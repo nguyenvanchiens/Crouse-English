@@ -12,7 +12,9 @@ import { MockExam } from "@/components/lesson/level-gaps";
 import { COURSE_LINES } from "@/content/course-lines";
 import { getCourse, getCourses, outlineCourse } from "@/lib/content";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
+import { AI_TALK, askToTalk } from "@/lib/ask-ai";
 import { LEVEL_HOURS } from "@/lib/pitch";
+import { AskAi } from "@/components/ask-ai";
 import { levelPose } from "@/lib/mascot";
 import { partsOf } from "@/lib/part-marks";
 import { realIndex } from "@/lib/real-index";
@@ -122,6 +124,11 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
             <ul className="mt-3 list-disc space-y-2 pl-6 text-lg">
               {course.selfStudy.routine.map((r) => <li key={r}>{r}</li>)}
             </ul>
+            {course.goal === "lo-trinh" && (
+              <div className="mt-6 max-w-2xl">
+                <AskAi {...AI_TALK} text={askToTalk(course.level)} />
+              </div>
+            )}
             <h3 className="mt-6 font-display text-xl font-bold">Tài liệu miễn phí nên dùng</h3>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {passages > 0 && (
