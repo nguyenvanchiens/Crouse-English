@@ -2,7 +2,7 @@
 export default async function pages({ page, as, screen, expect, words, misfits, facts }) {
   const LIST = [
     ["newcomer", "/bat-dau"], ["newcomer", "/luyen/on-tap"], ["newcomer", "/on-tap-tu-vung"], ["newcomer", "/kiem-tra-trinh-do"], ["a word of their own", "/on-tap-tu-vung"],
-    ["words due", "/on-tap-tu-vung"], ["words due", "/tu-vung"], ["words due", "/khoa-hoc"], ["words due", "/khoa-hoc/tieng-anh-a1"], ["words due", "/hoc/tieng-anh-a1/gia-dinh-cua-toi"],
+    ["words due", "/on-tap-tu-vung"], ["words due", "/tu-vung"], ["words due", "/tu-vung/tieng-anh-a1"], ["newcomer", "/tu-vung/tieng-anh-c1"], ["words due", "/tu-vung/tieng-anh-b1/dat-troi-song-bien"], ["newcomer", "/luyen/tu-moi"], ["words due", "/khoa-hoc"], ["words due", "/khoa-hoc/tieng-anh-a1"], ["words due", "/hoc/tieng-anh-a1/gia-dinh-cua-toi"],
     ["test failed", "/khoa-hoc/tieng-anh-a1"], ["test failed", "/cua-toi"], ["full lessons only", "/cua-toi"], ["test passed", "/khoa-hoc"], ["test passed", "/cua-toi"],
     ["certificate, test passed", "/hoc/tieng-anh-a1/hoan-thanh"], ["an old heap", "/doi-qua"], ["test passed", "/thi-thu-a1"],
     ["newcomer", "/thi-thu-a2"], ["newcomer", "/thi-thu-b1"], ["newcomer", "/thi-thu-b2"], ["newcomer", "/thi-thu-c1"],

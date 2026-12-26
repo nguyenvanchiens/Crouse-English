@@ -6,7 +6,7 @@ export interface ReviewWord {
   key: string;
   /**
    * where it comes from: a lesson (reviewed once the lesson is done, or the word met in a quick practice),
-   * a word-bank topic (once added) or the learner's own list (always)
+   * a word-bank topic (once met in a session of new words, while the topic is not taken out) or the learner's own list (always)
    */
   source: { lesson: string } | { topic: string } | { custom: true };
   course: string;
@@ -42,7 +42,7 @@ function interleave<T>(a: T[], b: T[]): T[] {
 }
 
 export interface ReviewPlan {
-  /** every word the learner has met: from done lessons, quick practice, added topics and their own list; once each */
+  /** every word the learner has met: from done lessons, quick practice and their own list; once each */
   learned: ReviewWord[];
   /** words already in the box whose day has come */
   dueOld: ReviewWord[];
@@ -57,7 +57,7 @@ export function buildReviewPlan(words: ReviewWord[], state: ProgressState, today
   // a word met in a quick practice has its card already, lesson done or not; a word in two lessons comes once
   const courseLearned = words.filter((w) => {
     const met =
-      "lesson" in w.source ? state.lessons[w.source.lesson]?.done || state.srs[w.key] !== undefined : "topic" in w.source ? state.topics.includes(w.source.topic) : true;
+      "lesson" in w.source ? state.lessons[w.source.lesson]?.done || state.srs[w.key] !== undefined : "topic" in w.source ? state.topics.includes(w.source.topic) && state.srs[w.key] !== undefined : true;
     if (!met || seen.has(w.key)) return false;
     seen.add(w.key);
     return true;

@@ -80,3 +80,8 @@ describe("a text whose words can be tapped", () => {
     ]);
   });
 });
+
+it("leaves an e-mail address whole, whatever words it is made of", () => {
+  const text = "Write to hoa@mail.com. The mail comes on Monday.";
+  expect(glossText([text], [], [{ w: "mail", vi: "thư" }])[0]).toEqual([{ t: "Write to hoa@mail.com. The " }, { t: "mail", vi: "thư" }, { t: " comes on Monday." }]);
+});

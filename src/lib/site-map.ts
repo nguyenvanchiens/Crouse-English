@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import type { Course, LectureStep, Lesson, Level, Module } from "@/content/types";
+import type { Course, LectureStep, Lesson, Level, Module, WordTopic } from "@/content/types";
 import { finalQuestions } from "./final-test";
 import { grammarIndex } from "./grammar";
+import { topicHref } from "./next-step";
 import { SHORT } from "./part-text";
 import { realIndex } from "./real-index";
 import { realHref } from "./real-list";
@@ -18,7 +19,7 @@ export const sitePaths = (courses: Course[]): string[] => {
   return [
     ...SITE_PAGES,
     ...open.map((c) => `/khoa-hoc/${c.slug}`),
-    ...open.filter((c) => c.wordBank?.length).map((c) => `/tu-vung/${c.slug}`),
+    ...open.filter((c) => c.wordBank?.length).flatMap((c) => [`/tu-vung/${c.slug}`, ...c.wordBank!.map((t) => topicHref(c.slug, t.id))]),
     ...grammarIndex(courses).map((e) => `/ngu-phap/${e.courseSlug}/${e.lessonSlug}`),
     ...realIndex(courses).map(realHref),
   ];
@@ -70,3 +71,9 @@ export function wordBankLine({ level, wordBank = [] }: Course): string {
   const topics = wordBank.slice(0, 3).map((t) => t.title[0].toLowerCase() + t.title.slice(1));
   return `${wordBank.reduce((n, t) => n + t.words.length, 0)} từ vựng tiếng Anh ${level} theo ${wordBank.length} chủ đề, có phiên âm, nghĩa tiếng Việt và ví dụ: ${topics.join(", ")}…`;
 }
+
+/** The page of one topic: its title, and its first words under it. */
+export const topicMeta = ({ level }: Course, { title, words }: WordTopic): Metadata => ({
+  title: headTitle(`Từ vựng ${level}: ${title}`, "Crouse English"),
+  description: `${words.length} từ tiếng Anh ${level} về chủ đề “${title}”, có phiên âm, tiếng đọc, nghĩa và ví dụ kèm bản dịch: ${words.slice(0, 5).map((w) => w.word).join(", ")}… Miễn phí.`,
+});

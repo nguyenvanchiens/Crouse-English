@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { Course } from "@/content/types";
 import { isReturning } from "@/components/learner/dashboard";
 import { TodayCard } from "@/components/learner/today-card";
-import { nextStep } from "@/lib/learn-path";
+import { nextStep } from "@/lib/next-step";
 import { useProgress } from "@/lib/progress";
 import { todayKey } from "@/lib/progress-core";
 

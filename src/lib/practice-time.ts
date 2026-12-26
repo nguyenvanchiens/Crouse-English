@@ -67,6 +67,7 @@ export function secondsOf(item: Item): number {
     case "pairs":
       return 5 * item.pairs.length;
     case "spell":
+    case "gap":
       return 13;
     case "build":
       return 16;

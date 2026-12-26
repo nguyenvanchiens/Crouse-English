@@ -1,3 +1,6 @@
+import type { Course } from "@/content/types";
+import type { BankTopic } from "./bank";
+import { bunchOf, type Ahead, type Bunch } from "./bunch";
 import { suggestCourseSlug } from "./course-utils";
 import { dueMistakes } from "./due";
 import type { Piece } from "./listen-again";
@@ -59,8 +62,11 @@ const courseOf = (key: string): string => key.slice(0, key.indexOf("/"));
 /** The courses some keys belong to, of those with files. */
 const coursesOf = (keys: readonly string[], index: ReviewIndex): string[] => [...new Set(keys.map(courseOf))].filter((c) => c in index);
 
+/** One file, once; null when it did not come in time. */
+export const loadOne = <T>(url: string): Promise<T | null> => within<T>(url);
+
 /** Several courses' files, those that load, and whether one did not. */
-async function loadAll<T>(courses: readonly string[], url: (course: string) => string): Promise<{ found: Record<string, T>; missing: boolean }> {
+export async function loadAll<T>(courses: readonly string[], url: (course: string) => string): Promise<{ found: Record<string, T>; missing: boolean }> {
   const files = await Promise.all(courses.map(async (c) => [c, await within<T>(url(c))] as const));
   return { found: Object.fromEntries(files.flatMap(([c, f]) => (f ? [[c, f]] : []))), missing: files.some(([, f]) => f === null) };
 }
@@ -72,7 +78,7 @@ const learnedIn = (state: ProgressState): string[] => [
   ...state.topics,
 ];
 /** Courses whose words a review of everything asks: those met. */
-const metCourses = (state: ProgressState, index: ReviewIndex): string[] => coursesOf([...Object.keys(state.srs), ...learnedIn(state)], index);
+export const metCourses = (state: ProgressState, index: ReviewIndex): string[] => coursesOf([...Object.keys(state.srs), ...learnedIn(state)], index);
 /** Courses with something the learner can hear again: a lesson behind them, or a part of one with something to hear. The latest level first, as `index` goes from A1 up. */
 const heardCourses = (state: ProgressState, index: ReviewIndex): string[] => {
   const inParts = Object.entries(state.parts).flatMap(([k, marks]) => (marks.includes("talk") || marks.includes("hear") ? [k] : []));
@@ -83,6 +89,22 @@ const heardCourses = (state: ProgressState, index: ReviewIndex): string[] => {
 const besideOwn = (state: ProgressState, index: ReviewIndex): string[] =>
   state.custom.length > 0 && metCourses(state, index).length === 0 ? [suggestCourseSlug("A1")].filter((c) => c in index) : [];
 
+/** What a course's file says of its word bank, as the pages have it (see bank.ts). */
+const topicsOf = ({ bank = [], topics }: CourseWords): BankTopic[] => bank.map(({ id, title }) => ({ id, title, words: topics[id].map((w) => w.w) }));
+
+/** The outlines with the words that a lesson's texts teach, which only the files know. */
+const withExtras = (courses: Course[], words: Record<string, CourseWords>): Course[] =>
+  courses.map((c) => {
+    const extras = words[c.slug]?.extras;
+    return extras ? { ...c, modules: c.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => (extras[l.slug] ? { ...l, extras: extras[l.slug] } : l)) })) } : c;
+  });
+
+/** What is asked of the new words to come, their bank aside. */
+export type Asking = Omit<Ahead, "courses" | "banks">;
+/** The new words to come, for a page that has the courses' outlines only; of a course whose file is not among `words`, none. */
+export const bunchFrom = (words: Record<string, CourseWords>, courses: Course[], ask: Asking): Bunch | null =>
+  bunchOf({ ...ask, courses: withExtras(courses, words), banks: Object.fromEntries(Object.entries(words).map(([c, w]) => [c, topicsOf(w)])) });
+
 export interface SessionData {
   book: WordBook;
   /** exercises done wrong and due, the longest waiting first */
@@ -91,10 +113,32 @@ export interface SessionData {
   gone: string[];
   /** words met but never asked, for the progress as it is now or once the session is over */
   waiting: (state: ProgressState) => Waiting;
+  /** the new words to come (see bunch.ts), the same way; `courses`: the outlines */
+  ahead: (courses: Course[], ask: Asking) => Bunch | null;
+  /** where the words of some topics are with their examples: what the next session of new words loads */
+  topicFiles: (bunch: Bunch | null) => string[];
   /** something due could not be loaded */
   missing: boolean;
   /** what a review, or a chapter's practice, can end with, by course (see listen-again.ts); without them it ends as it is */
   pieces: Record<string, Piece[]>;
+}
+
+/** What comes after a session, from the words it has loaded. */
+export function toCome(book: WordBook, words: Record<string, CourseWords>, level: string | null): Pick<SessionData, "waiting" | "ahead" | "topicFiles"> {
+  const spelled = Object.fromEntries(Object.entries(words).map(([c, w]) => [c, spelledIn(w)]));
+  const keyed = (keys: string[]): KeyedWord[] =>
+    keys.flatMap((key) => {
+      const word = book.get(key);
+      return word ? [{ key, word }] : [];
+    });
+  return {
+    waiting: (now) => {
+      const { taught, added } = neverAsked(now, spelled, level);
+      return { taught: keyed(taught), added: keyed(added) };
+    },
+    ahead: (courses, ask) => bunchFrom(words, courses, ask),
+    topicFiles: (bunch) => [...new Set((bunch?.words ?? []).flatMap((x) => words[x.course]?.bank?.find((t) => t.id === x.topic)?.file ?? []))],
+  };
 }
 
 /**
@@ -127,30 +171,25 @@ export async function sessionData(index: ReviewIndex, state: ProgressState, toda
     ),
   );
   const book = wordBook([...own, ...partsOf(state, { ...words.found, ...beside.found })]);
-  const spelled = Object.fromEntries(Object.entries(words.found).map(([c, w]) => [c, spelledIn(w)]));
-  const keyed = (keys: string[]): KeyedWord[] =>
-    keys.flatMap((key) => {
-      const word = book.get(key);
-      return word ? [{ key, word }] : [];
-    });
   return {
     book,
+    ...toCome(book, words.found, level),
     mistakes: wrong.flatMap((k) => bank.get(k) ?? []),
     // a file that did not load does not say so
     gone: wrong.filter((k) => !bank.has(k) && (courseOf(k) in exercises.found || !(courseOf(k) in index))),
-    waiting: (now) => {
-      const { taught, added } = neverAsked(now, spelled, level);
-      return { taught: keyed(taught), added: keyed(added) };
-    },
     missing: words.missing || exercises.missing,
     pieces: pieces.found,
   };
 }
 
-/** Fetches ahead the files the next review needs, so that it opens at once; then, or after the wait, says which they are. */
-export async function warmReview(index: ReviewIndex, state: ProgressState, today: string): Promise<string[]> {
+/**
+ * Fetches ahead the files the next review needs, so that it opens at once, and those of the new words to come: the words
+ * of the `level` under way, and their `topics`' files. Then, or after the wait, says which they are.
+ */
+export async function warmReview(index: ReviewIndex, state: ProgressState, today: string, level: string | null = null, topics: readonly string[] = []): Promise<string[]> {
   const files = [
-    ...[...metCourses(state, index), ...besideOwn(state, index)].map((c) => index[c].words),
+    ...new Set([...metCourses(state, index), ...besideOwn(state, index), ...(level && level in index ? [level] : [])].map((c) => index[c].words)),
+    ...topics,
     ...coursesOf(dueMistakes(state.mistakes, addDays(today, 1)), index).map((c) => index[c].exercises),
     ...heardCourses(state, index).map((c) => index[c].pieces!),
   ];

@@ -190,6 +190,8 @@ export type Item =
   | { id: string; kind: "listen"; word: PackWord; key: string; options: string[]; answer: number; old?: boolean }
   /** the word is heard: pick its meaning */
   | { id: string; kind: "hear"; word: PackWord; key: string; options: string[]; answer: number; old?: boolean }
+  /** what its example means, and the example without the word (see gapOf): pick the word */
+  | { id: string; kind: "gap"; word: PackWord; key: string; prompt: string; options: string[]; answer: number; old?: boolean }
   /** words and meanings to match */
   | { id: string; kind: "pairs"; pairs: { key: string; word: PackWord }[] }
   /** the meaning (and the sound): type the word */
@@ -300,6 +302,19 @@ export function choice(right: string, wrong: string[], rng: Rng): { options: str
   return { options, answer: options.indexOf(right) };
 }
 
+/** Where a word was taken out of its example. */
+export const GAP = "___";
+
+/**
+ * A word's example with the word taken out: null unless the word stands in it once, just as it is written, and the
+ * example's meaning is there to be shown with it and does not name the word itself ("nhạc jazz").
+ */
+export function gapOf({ w, ex, exVi }: PackWord): string | null {
+  if (!ex || !exVi || ` ${normalize(exVi)} `.includes(` ${normalize(w)} `)) return null;
+  const parts = ex.split(new RegExp(`(?<![A-Za-z'’-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z'’-])`));
+  return parts.length === 2 ? parts.join(GAP) : null;
+}
+
 /** The English an item is about, read aloud when it opens (listening) or once it is checked. */
 export function itemAudio(item: Item): string | null {
   switch (item.kind) {
@@ -396,6 +411,10 @@ export function grade(item: Item, a: Answer): Graded {
       const byEar = item.kind === "listen" || item.kind === "hear";
       return { ok, answer: byMeaning ? w.vi : w.w, meaning: byMeaning ? undefined : w.vi, say: w.w, ...(byEar ? byTip(w) : {}) };
     }
+    case "gap": {
+      const w = item.word;
+      return { ok: a.kind === "choice" && checkChoice(item.answer, a.index), answer: w.w, meaning: w.vi, say: w.ex };
+    }
     case "pairs":
       return {
         ok: a.kind === "pairs" && a.missed.length === 0,
@@ -452,7 +471,8 @@ export function retriesOf(item: Item, a: Answer, rng: Rng): Item[] {
     case "meaning":
     case "recall":
     case "listen":
-    case "hear": {
+    case "hear":
+    case "gap": {
       const right = item.options[item.answer];
       return [{ ...item, id, ...choice(right, item.options.filter((_, i) => i !== item.answer), rng) }];
     }
@@ -487,6 +507,7 @@ export function itemWords(item: Item): string[] {
     case "recall":
     case "listen":
     case "hear":
+    case "gap":
     case "spell":
       return [item.key];
     case "pairs":

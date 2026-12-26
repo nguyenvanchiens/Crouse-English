@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
+import type { Course } from "@/content/types";
 import { dueMistakes } from "@/lib/due";
-import { todayKey } from "@/lib/progress-core";
+import { flashWords, type FlashWords } from "@/lib/flash-words";
+import { todayKey, type ProgressState } from "@/lib/progress-core";
 import { progress, useProgress } from "@/lib/progress";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PersistNotice } from "@/components/ui/persist-notice";
@@ -12,15 +14,51 @@ import { PronounceCard } from "@/components/pronounce-card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { REVIEW_HREF } from "@/lib/learn-path";
 import { buildReviewPlan, type ReviewWord } from "@/lib/review-queue";
+import type { ReviewIndex } from "@/lib/review-source";
 import { stopSpeaking } from "@/lib/speech";
 import { REVIEW_NOW } from "@/lib/step-text";
 import { useStudyTimer } from "@/lib/use-study-timer";
 
-export type { ReviewWord };
+const waiting = <div className="clay mt-10 h-72 animate-pulse bg-card" aria-hidden />;
 
-export function VocabReview({ words }: { words: ReviewWord[] }) {
-  useStudyTimer();
+/** The learner's word cards; the words are fetched for the courses they have met (`files`). */
+export function VocabReview({ files, courses }: { files: ReviewIndex; courses: Course[] }) {
   const { state, ready } = useProgress();
+  const [run, setRun] = useState(0);
+  return ready ? <Loader key={run} files={files} courses={courses} initial={state} onAgain={() => setRun(run + 1)} /> : waiting;
+}
+
+/** `initial`: the progress as the page opened, whose courses are the ones to load. */
+function Loader({ files, courses, initial, onAgain }: { files: ReviewIndex; courses: Course[]; initial: ProgressState; onAgain: () => void }) {
+  const { state } = useProgress();
+  // the progress changes with each card, the words to load do not
+  const [opened] = useState(initial);
+  const [data, setData] = useState<FlashWords | null>(null);
+  useEffect(() => {
+    let live = true;
+    void flashWords(files, opened, courses).then((d) => {
+      if (live) setData(d);
+    });
+    return () => {
+      live = false;
+    };
+  }, [files, courses, opened]);
+  if (!data) return waiting;
+  if (data.missing && data.words.length === 0 && state.custom.length === 0) {
+    return (
+      <div className="clay mt-10 p-8">
+        <p className="font-display text-2xl font-bold">Chưa tải được sổ từ</p>
+        <p className="mt-2 text-ink-soft">Mạng đang yếu hoặc bị ngắt. Từ bạn đã học vẫn còn nguyên trên máy này.</p>
+        <button type="button" onClick={onAgain} className="btn btn-primary mt-6">Thử lại</button>
+      </div>
+    );
+  }
+  return <Cards {...data} />;
+}
+
+function Cards({ words, inFull }: FlashWords) {
+  useStudyTimer();
+  const { state } = useProgress();
   // the session is fixed when it starts, so answering a card doesn't reshuffle the queue under the learner
   const [session, setSession] = useState<ReviewWord[] | null>(null);
   const [i, setI] = useState(0);
@@ -28,15 +66,13 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
   // points earned at the start of this session, to show what the session brought
   const [earnedAtStart, setEarnedAtStart] = useState(0);
 
-  if (!ready) return <div className="clay mt-10 h-72 animate-pulse bg-card" aria-hidden />;
-
   const today = todayKey();
   const { learned, queue } = buildReviewPlan(words, state, today);
 
   if (learned.length === 0) {
     return (
       <div className="mt-10">
-        <EmptyState title="Chưa có từ nào để ôn" body="Làm một lượt luyện nhanh, học xong một bài, thêm một chủ đề trong kho từ vựng, hoặc tự thêm từ của bạn ở mục bên dưới, từ sẽ xuất hiện ở đây.">
+        <EmptyState title="Chưa có từ nào để ôn" body="Làm một lượt luyện nhanh, học 8 từ mới trong kho từ vựng, hoặc tự thêm từ của bạn ở mục bên dưới, từ sẽ xuất hiện ở đây.">
           <Link href="/khoa-hoc" className="btn btn-primary">Chọn khóa học</Link>
           <Link href="/tu-vung" className="btn btn-ghost">Mở kho từ vựng</Link>
           <a href="#tu-cua-toi" className="btn btn-ghost">Thêm từ của bạn</a>
@@ -53,7 +89,7 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
         <PersistNotice />
         <p className="font-display text-2xl font-bold">{queue.length > 0 ? "Hôm nay có từ cần ôn" : waits ? "Hôm nay có câu cần làm lại" : "Hôm nay bạn đã ôn xong"}</p>
         <p className="mt-2 text-ink-soft">
-          Sổ từ của bạn có {learned.length} từ, từ các bài đã học, lượt luyện nhanh, chủ đề đã thêm và từ bạn tự thêm.
+          Sổ từ của bạn có {learned.length} từ, từ các bài đã học, lượt luyện nhanh, kho từ vựng và từ bạn tự thêm.
           {queue.length > 0 && " Một lượt ôn hỏi các từ sắp quên trước và cả những câu bạn từng làm sai."}
           {queue.length === 0 && mistakes > 0 && ` Hôm nay không có từ nào tới lượt, còn ${mistakes} câu bạn từng làm sai chờ làm lại.`}
         </p>
@@ -64,8 +100,8 @@ export function VocabReview({ words }: { words: ReviewWord[] }) {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => {
-                  setSession(queue);
+                onClick={async () => {
+                  setSession(await inFull(queue));
                   setEarnedAtStart(state.points.earned);
                   setI(0);
                   setRemembered(0);

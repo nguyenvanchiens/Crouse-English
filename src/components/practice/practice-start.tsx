@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { Course } from "@/content/types";
-import { nextStep, practiceStart } from "@/lib/learn-path";
+import { nextStep, practiceStart } from "@/lib/next-step";
 import { useProgress } from "@/lib/progress";
 import { todayKey } from "@/lib/progress-core";
 

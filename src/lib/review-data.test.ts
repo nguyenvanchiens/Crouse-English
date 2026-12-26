@@ -285,17 +285,16 @@ describe("a lesson's session and the words never asked", () => {
   const pack = buildPack(A2, A2.modules[0].lessons[0].slug, courses)!;
   const done = { [lessonKey(A1.slug, lesson1.slug)]: { done: true, score: 90, completedAt: "2026-12-01T00:00:00.000Z" } };
 
-  it("gets those of lessons done in full in any course, and those the learner added", async () => {
-    const topic = A1.wordBank![0];
+  it("gets those of lessons done in full in any course, and the learner's own", async () => {
     const f = fresh();
     let s: ProgressState = { ...emptyState(), srs: due(words1.slice(0, 2), addDays(TODAY, 9)), lessons: done };
-    s = applyAddCustomWord(applyToggleTopic(s, `${A1.slug}/${topic.id}`), { word: "gadget", meaning: "đồ công nghệ" }, new Date());
+    s = applyAddCustomWord(applyToggleTopic(s, `${A1.slug}/${A1.wordBank![0].id}`), { word: "gadget", meaning: "đồ công nghệ" }, new Date());
     const d = await sessionData(f, s, TODAY, pack);
     expect(asked).toEqual([f[A1.slug].words]);
     const { taught, added } = d.waiting(s);
     expect(taught.map((x) => x.key)).toEqual(words1.slice(2));
     expect(taught[0].word.vi).toBeTruthy();
-    expect(added.slice(0, 2).map((x) => x.key)).toEqual(["tu-cua-toi/gadget", vocabKey(A1.slug, topic.words[0].word)]);
+    expect(added.map((x) => x.key)).toEqual(["tu-cua-toi/gadget"]);
     // and tells them anew once some were asked
     expect(d.waiting({ ...s, srs: { ...s.srs, ...due([words1[2]]) } }).taught.map((x) => x.key)).toEqual(words1.slice(3));
   });
@@ -327,7 +326,7 @@ describe("a lesson's session and the words never asked", () => {
 });
 
 describe("what a review loads", () => {
-  it("every course met: its words due, and those of its finished lessons and added topics never asked", async () => {
+  it("every course met: its words due, those of its finished lessons never asked and the learner's own; a topic's have their own sessions", async () => {
     const topic = A2.wordBank![0];
     const f = fresh();
     let s: ProgressState = { ...emptyState(), srs: due(words1.slice(0, 2)), lessons: { [lessonKey(A1.slug, lesson1.slug)]: { done: true, score: 90, completedAt: "2026-12-01T00:00:00.000Z" } } };
@@ -337,7 +336,7 @@ describe("what a review loads", () => {
     expect(new Set(asked)).toEqual(new Set([f[A1.slug].words, f[A2.slug].words]));
     const { taught, added } = d.waiting(s);
     expect(taught.map((x) => x.key)).toEqual(words1.slice(2));
-    expect(added.slice(0, 2).map((x) => x.key)).toEqual(["tu-cua-toi/gadget", vocabKey(A2.slug, topic.words[0].word)]);
+    expect(added.map((x) => x.key)).toEqual(["tu-cua-toi/gadget"]);
     expect(d.book.get("tu-cua-toi/gadget")!.vi).toBe("đồ công nghệ");
   });
 

@@ -1,6 +1,7 @@
 import { COURSES } from "@/content";
 import { lessonWithMeanings } from "@/content/meanings";
 import { PLACEMENT_QUESTIONS } from "@/content/placement";
+import { inOrder } from "@/content/wordbanks/order";
 import type { Course, Lesson, LessonMedia, Module, PlacementQuestion, VocabWord } from "@/content/types";
 import { filterCourses, flattenLessons, type CourseFilter } from "./course-utils";
 
@@ -47,7 +48,8 @@ export function summarizeCourse(course: Course): Course {
         steps: l.steps.flatMap((s) => (s.type === "vocab" ? [{ type: "vocab" as const, words: s.words.map(wordOnly) }] : [])),
       })),
     })),
-    wordBank: course.wordBank?.map((t) => ({ ...t, words: t.words.map(wordOnly) })),
+    wordBank: undefined,
+    ...(course.wordBank ? { bank: inOrder(course).map(({ id, title, words }) => ({ id, title, words: words.map((w) => w.word).join("|") })) } : {}),
   };
 }
 
@@ -64,6 +66,7 @@ export function outlineCourse(course: Course): Course {
     finalTest: undefined,
     selfStudy: undefined,
     wordBank: undefined,
+    bank: undefined,
     modules: course.modules.map((m) => ({
       ...m,
       lessons: m.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, ...marksOf(l), steps: [] })),
@@ -79,7 +82,7 @@ export function outlineCourse(course: Course): Course {
  */
 export function aroundLesson(ctx: LessonContext): LessonContext {
   const { lesson } = ctx;
-  const course = lesson.final ? { ...summarizeCourse(ctx.course), wordBank: undefined } : outlineCourse(ctx.course);
+  const course = lesson.final ? { ...summarizeCourse(ctx.course), bank: undefined } : outlineCourse(ctx.course);
   const films = new Set(flattenLessons(ctx.course).flatMap((x) => (x.lesson.media?.kind === "youtube" ? [x.lesson.slug] : [])));
   const film = { media: { kind: "youtube" } as LessonMedia };
   const modules = course.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => (l.slug === lesson.slug ? lesson : { ...l, ...(films.has(l.slug) ? film : {}) })) }));

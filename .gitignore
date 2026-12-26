@@ -42,3 +42,6 @@ next-env.d.ts
 
 # what a browser driven from an editor leaves behind
 /.playwright-mcp/
+
+# lists and exams of others, for tools/word-bank/measure
+/tools/word-bank/measure/.data/

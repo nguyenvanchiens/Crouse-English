@@ -1,3 +1,4 @@
+import { BUNCH, type Bunch } from "./bunch";
 import { asksAnything, dueMistakes, dueWords, NAMED, needsReview, reviewPlan, sureOf, waitingFor } from "./due";
 import type { StudyStep } from "./learn-path";
 import { freshWords } from "./new-words";
@@ -11,8 +12,8 @@ import type { KeyedWord, Waiting, WordBook } from "./word-book";
  * is read from the queue the sessions ask from.
  */
 export interface Tomorrow {
-  /** what opens the day: a review of old words, a lesson, or the level's test */
-  kind: "review" | "lesson" | "test";
+  /** what opens the day: a review of old words, new ones from the word bank, a lesson, or the level's test */
+  kind: "review" | "bunch" | "lesson" | "test";
   /** the first words learned before that are asked */
   again: string[];
   /** how many more of them a review asks; a lesson's session has no fixed number */
@@ -25,6 +26,8 @@ export interface Tomorrow {
   added: number;
   /** the lesson studied next, which opens the day or follows its review; null when it is a whole lesson just practised that opens it, or none is left */
   next: Coming | null;
+  /** new words from the word bank, which open the day or follow its review: how many, of which topic, and the first of them */
+  bunch: { count: number; topic: string; words: string[] } | null;
 }
 
 /** A word the learner may still add before then: written like no other. */
@@ -43,10 +46,12 @@ interface AfterSession {
   waiting: Waiting;
   /** something due did not load: what comes first is not known */
   missing: boolean;
+  /** the new words to come, for so much waiting (see SessionData.ahead) */
+  ahead: (reviewFirst: boolean, waiting: number) => Bunch | null;
 }
 
 /** Tomorrow, as things stand when a session ends; null when nothing waits, or when it cannot be told. */
-export function tomorrowOf({ state, book, study, pack, today, waiting, missing }: AfterSession): Tomorrow | null {
+export function tomorrowOf({ state, book, study, pack, today, waiting, missing, ahead }: AfterSession): Tomorrow | null {
   if (missing) return null;
   const day = addDays(today, 1);
   const words = dueWords(state.srs, day, (k) => book.get(k) !== undefined).map((key): KeyedWord => ({ key, word: book.get(key)! }));
@@ -58,17 +63,21 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing }
       ? comingOf(study.lesson, part, pack !== null && pack.course === study.course.slug && pack.lesson === study.lesson.slug)
       : null;
   const load = { words: words.length, mistakes: dueMistakes(state.mistakes, day).length, taught: taught.length, added: added.length };
-  if (needsReview(waitingFor(load), state.reviews.run) || !study || study.kind === "done") {
+  const reviewFirst = needsReview(waitingFor(load), state.reviews.run);
+  const coming = ahead(reviewFirst, waitingFor(load));
+  const bunch = coming?.now ? { count: Math.min(BUNCH, coming.words.length), topic: coming.topic.title, words: coming.words.slice(0, NAMED).map((x) => x.w) } : null;
+  if (!reviewFirst && bunch) return { kind: "bunch", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch };
+  if (reviewFirst || !study || study.kind === "done") {
     const plan = reviewPlan(load);
     if (!asksAnything(plan)) return null;
     const again = named([...words, ...taught.slice(0, plan.taught)].slice(0, NAMED));
-    return { kind: "review", again, more: plan.words + plan.taught - again.length, mistakes: plan.mistakes, fresh: [], added: plan.added, next };
+    return { kind: "review", again, more: plan.words + plan.taught - again.length, mistakes: plan.mistakes, fresh: [], added: plan.added, next, bunch };
   }
   // the test asks none of them
-  if (study.kind === "test") return { kind: "test", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null };
+  if (study.kind === "test") return { kind: "test", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch };
 
   // another lesson's new words are not known here: its title stands for them
-  if (pack === null || !next?.same) return { kind: "lesson", again: named(sureOf(words, taught)), more: 0, mistakes: 0, fresh: [], added: 0, next };
+  if (pack === null || !next?.same) return { kind: "lesson", again: named(sureOf(words, taught)), more: 0, mistakes: 0, fresh: [], added: 0, next, bunch };
   /** What the session teaches, with these words of the learner's own waiting. */
   const teach = (theirs: KeyedWord[]) => freshWords(pack, next.part, { srs: state.srs, due: words, taught, added: theirs });
   const most = teach([]);
@@ -80,5 +89,5 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing }
   const fresh = [...sure.own, ...sure.extra].map((x) => x.word.w);
   const taken = teach(added).added.length;
   const opens = next.part ? next : null;
-  return !opens && again.length + fresh.length + taken === 0 ? null : { kind: "lesson", again, more: 0, mistakes: 0, fresh, added: taken, next: opens };
+  return !opens && again.length + fresh.length + taken === 0 ? null : { kind: "lesson", again, more: 0, mistakes: 0, fresh, added: taken, next: opens, bunch };
 }

@@ -81,6 +81,8 @@ export interface ProgressState {
   parts: Record<string, string[]>;
   /** the lessons that were behind the learner when lessons got their short sessions: nothing leads them back into those */
   before: string[];
+  /** the sessions of new words from the word bank (/luyen/tu-moi) */
+  bunch: BunchRecord;
 }
 
 /**
@@ -91,6 +93,8 @@ export interface ProgressState {
 export interface PracticeRecord { n: number; best: number; first?: string; at: string; covered: boolean }
 /** Review sessions: how many, the best share right, when last, and how many in a row with no lesson between. */
 export interface ReviewRecord { n: number; best: number; at: string; run: number }
+/** Sessions of new words: when the last one was, and the topics (topicKey) the learner took out of their review, whose words are not brought on. */
+export interface BunchRecord { at: string; off: string[] }
 /**
  * A level test taken: when, its score, and the chapters to go over before the next, as the slugs of their reviews;
  * `revised` are those practised since.
@@ -131,6 +135,7 @@ export function emptyState(): ProgressState {
     tests: {},
     parts: {},
     before: [],
+    bunch: { at: "", off: [] },
   };
 }
 
@@ -242,6 +247,7 @@ function parseMain(raw: string | null, copy: string | null): ProgressState {
       : {},
     parts: {},
     before: [],
+    bunch: isRecord(data.bunch) ? { at: isIsoDate(data.bunch.at) ? data.bunch.at : "", off: strings(data.bunch.off) } : base.bunch,
     streak:
       isRecord(streak) && Number.isInteger(streak.current) && (streak.current as number) >= 0
         ? { current: streak.current as number, lastDay: typeof streak.lastDay === "string" ? streak.lastDay : null }
@@ -575,10 +581,12 @@ export function applyPlacement(
 // ---- spaced repetition (Leitner boxes) for vocabulary ----
 
 /**
- * Days until the next review after a correct answer, by the box the card moves into. The last two let a word
- * known for a month out of the way of the ones still being learned.
+ * Days until the next review after a correct answer, by the box the card moves into: each a little more
+ * than twice the one before, less than Anki's 2.5. With the word bank on the way there are 5,600 words to keep: made-up
+ * learners (tools/learner-sim/whole.ts) meet them all in 442 hours like this and in 521 with 1, 2, 4, 7, 15, 30, 60, 120,
+ * and would recall 97 in 100 of them against 99.
  */
-export const SRS_INTERVALS = [1, 2, 4, 7, 15, 30, 60, 120];
+export const SRS_INTERVALS = [1, 3, 7, 16, 35, 80, 180, 365];
 
 /** Days until an exercise done wrong is asked again: after the mistake, then after a right answer. */
 export const MISTAKE_DAYS = [2, 7];
@@ -666,8 +674,12 @@ export interface SessionInput {
   /** the part of the lesson this was, and what it left (see lib/part-marks) */
   part?: LessonPart;
   marks?: readonly string[];
+  /** of a session of new words: the topics (topicKey) they are from, and the words (their keys) the learner said they know */
+  bunch?: { topics: readonly string[]; known: readonly string[] };
   xp: number;
 }
+/** A word the learner knew before it was taught, and then got right: asked again after SRS_INTERVALS[3] days, 16. */
+const KNOWN_BOX = 4;
 
 /** A lesson is behind the learner after this many sessions, its words all met and one session this good… */
 export const COVER_AFTER = 2;
@@ -676,7 +688,7 @@ export const COVER_BEST = 60;
 export const COVER_ANYWAY = 4;
 
 /**
- * A finished quick-practice session, on a lesson or a review: a day of study (the streak), its words and
+ * A finished quick-practice session, on a lesson, on new words or a review: a day of study (the streak), its words and
  * exercises filed for their next day, today's counts and quests, and its points (capped a day). A lesson's
  * also keeps the lesson's practice record and puts the course in "my courses".
  */
@@ -684,10 +696,13 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
   const today = todayKey(now);
   const next = recordActivity(s.course === null ? state : applyEnroll(state, s.course), now);
   let srs = next.srs;
-  for (const w of s.words) srs = practiceCard(srs, w.key, w.ok, today);
+  for (const w of s.words) {
+    const known = w.ok && s.bunch?.known.includes(w.key) && cardOf(srs, w.key) === undefined;
+    srs = known ? { ...srs, [w.key]: { box: KNOWN_BOX, due: addDays(today, SRS_INTERVALS[KNOWN_BOX - 1]) } } : practiceCard(srs, w.key, w.ok, today);
+  }
   let mistakes = next.mistakes;
   for (const x of s.exercises ?? []) mistakes = mistakeCard(mistakes, x.key, x.ok, today);
-  let { practiced, reviews, tests, parts } = next;
+  let { practiced, reviews, tests, parts, topics, bunch } = next;
   if (s.course !== null && s.lesson !== null) {
     const key = lessonKey(s.course, s.lesson);
     if (s.part) parts = { ...parts, [key]: withPart(marksOf(next, key), s.part, s.marks) };
@@ -699,6 +714,11 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
     practiced = { ...practiced, [key]: { n, best, first: prev?.first ?? prev?.at ?? now.toISOString(), at: now.toISOString(), covered } };
     reviews = { ...reviews, run: 0 };
     tests = tickChapter(tests, s.course, s.lesson);
+  } else if (s.bunch) {
+    const from = s.bunch.topics;
+    topics = [...new Set([...topics, ...from])];
+    bunch = { at: now.toISOString(), off: bunch.off.filter((t) => !from.includes(t)) };
+    reviews = { ...reviews, run: 0 };
   } else {
     reviews = { n: reviews.n + 1, best: Math.max(reviews.best, Math.round(s.accuracy)), at: now.toISOString(), run: reviews.run + 1 };
   }
@@ -715,6 +735,8 @@ export function applyFinishSession(state: ProgressState, s: SessionInput, now: D
       reviews,
       tests,
       parts,
+      topics,
+      bunch,
       daily: {
         day: today,
         sessions: d.sessions + 1,
@@ -862,10 +884,11 @@ export function topicKey(courseSlug: string, topicId: string): string {
   return `${courseSlug}/${topicId}`;
 }
 
-/** Adds (or removes) a word-bank topic from the learner's review. */
+/** Adds (or removes) a word-bank topic from the learner's review; one removed is not brought on again by the way through the courses. */
 export function applyToggleTopic(state: ProgressState, key: string): ProgressState {
-  const topics = state.topics.includes(key) ? state.topics.filter((t) => t !== key) : [...state.topics, key];
-  return { ...state, topics };
+  const on = state.topics.includes(key);
+  const off = state.bunch.off.filter((t) => t !== key);
+  return { ...state, topics: on ? state.topics.filter((t) => t !== key) : [...state.topics, key], bunch: { ...state.bunch, off: on ? [...off, key] : off } };
 }
 
 // ---- the learner's own vocabulary cards ----

@@ -662,7 +662,7 @@ describe("a finished session in the progress", () => {
   it("does not move a word on twice in a day", () => {
     const srs = practiceCard({}, "w", true, "2026-12-23");
     expect(practiceCard(srs, "w", true, "2026-12-23")).toBe(srs);
-    expect(practiceCard(srs, "w", true, "2026-12-24")).toEqual({ w: { box: 2, due: "2026-12-26" } });
+    expect(practiceCard(srs, "w", true, "2026-12-24")).toEqual({ w: { box: 2, due: "2026-12-27" } });
     expect(practiceCard(srs, "w", false, "2026-12-23")).toEqual({ w: { box: 0, due: "2026-12-24" } });
   });
 

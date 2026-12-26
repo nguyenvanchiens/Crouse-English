@@ -22,7 +22,7 @@ const input = (over: Partial<SessionInput> = {}): SessionInput => ({ course: "a"
 const finish = (s: ProgressState, over: Partial<SessionInput>, day = DAY, h = 10) => applyFinishSession(s, input(over), at(day, h));
 
 describe("a word's days", () => {
-  it("grow from one day to four months while it is remembered, then stay there", () => {
+  it("grow from one day to a year while it is remembered, then stay there", () => {
     let srs: Record<string, SrsCard> = {};
     let day = DAY;
     const gaps: number[] = [];
@@ -32,7 +32,7 @@ describe("a word's days", () => {
       gaps.push(Math.round((Date.parse(next) - Date.parse(day)) / 86_400_000));
       day = next;
     }
-    expect(gaps).toEqual([1, 2, 4, 7, 15, 30, 60, 120, 120, 120]);
+    expect(gaps).toEqual([1, 3, 7, 16, 35, 80, 180, 365, 365, 365]);
     expect(SRS_INTERVALS.length).toBe(8);
   });
 });
@@ -73,7 +73,7 @@ describe("a review session", () => {
     expect(s.streak).toEqual({ current: 1, lastDay: DAY });
     expect(s.practiced).toEqual({});
     expect(s.enrolled).toEqual([]);
-    expect(s.srs).toEqual({ "a/hello": { box: 3, due: addDays(DAY, 4) }, "b/book": { box: 0, due: addDays(DAY, 1) } });
+    expect(s.srs).toEqual({ "a/hello": { box: 3, due: addDays(DAY, 7) }, "b/book": { box: 0, due: addDays(DAY, 1) } });
     expect(s.reviews).toMatchObject({ n: 1, best: 100, run: 1 });
     expect(s.daily).toMatchObject({ sessions: 1, correct: 14, perfect: 1, words: 1 });
     expect(s.points.earned).toBeGreaterThan(10);

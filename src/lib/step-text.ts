@@ -1,5 +1,7 @@
 import { FINAL_PASS } from "@/content/review";
 import type { Course, Lesson, LessonPart, Level } from "@/content/types";
+import { topicsIn } from "./bank";
+import { bankMet } from "./bunch";
 import type { ReviewPlan } from "./due";
 import { finalQuestions } from "./final-test";
 import { courseStanding, currentLevel, hasBegun, isCovered, isDone, lessonNeeds, levelOpened, nextCourse, practiceCount, studyStep, wordsMet, type CourseStanding, type StudyStep } from "./learn-path";
@@ -213,7 +215,8 @@ export function whereLine(courses: Course[], state: ProgressState): { now: strin
   const course = studyStep(courses, state)?.course;
   if (!course) return null;
   const standing = courseStanding(course, state);
-  const now = `Đang học ${spokenName(course)}: đã qua ${standing.covered}/${standing.total} bài.`;
+  const { met, total } = bankMet(course, topicsIn(course), state);
+  const now = `Đang học ${spokenName(course)}: đã qua ${standing.covered}/${standing.total} bài${total > 0 ? `, gặp ${met}/${total} từ theo chủ đề` : ""}.`;
   if (course.goal !== "phat-am") return { now, then: `${testLine(standing)}.${standing.passed ? "" : ` ${passLine(course, levelOpened(courses, course, state))}.`}` };
   const level = currentLevel(courses, state);
   return { now, then: level ? `Xong là ${hasBegun(level, state) ? "học tiếp" : "tới"} ${level.level}.` : "" };

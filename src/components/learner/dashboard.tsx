@@ -7,10 +7,12 @@ import { homePictures } from "@/content/pictures";
 import type { Course } from "@/content/types";
 import { QuestRow } from "@/components/practice/quest-row";
 import { Reminder } from "@/components/practice/reminder";
+import { bunchText, metLine } from "@/lib/bunch-text";
 import { asksAnything } from "@/lib/due";
 import { calledBy, learnedLine, partsNews, streakNote } from "@/lib/home-text";
 import { keepFiles } from "@/lib/keep-files";
-import { nextStep, REVIEW_HREF, topicsHref, type NextStep } from "@/lib/learn-path";
+import { REVIEW_HREF } from "@/lib/learn-path";
+import { BUNCH_HREF, nextStep, topicsHref, type NextStep } from "@/lib/next-step";
 import { SHORT } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { balance } from "@/lib/points";
@@ -145,15 +147,21 @@ function QuestCard({ state, today }: { state: ProgressState; today: string }) {
 function ShortTiles({ next }: { next: NextStep }) {
   const { course } = next.study;
   const due = asksAnything(next.review);
+  const { bunch } = next;
   const { title, note } = reviewText(next.review);
+  const tile = due
+    ? { href: REVIEW_HREF, title, note: note ?? `Một lượt ${SHORT}, gồm cả từ của các bài cũ` }
+    : bunch && !bunch.now
+      ? { href: BUNCH_HREF, title: bunchText(bunch).title, note: metLine(bunch) }
+      : { href: topicsHref(course), title: "Từ vựng theo chủ đề", note: "Hôm nay chưa có từ nào đến lượt ôn" };
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
       {!next.reviewFirst && (
-        <Link href={due ? REVIEW_HREF : topicsHref(course)} className="clay flex items-center gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5">
+        <Link href={tile.href} className="clay flex items-center gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5">
           <Layers className="size-9 shrink-0 text-tangerine-deep" aria-hidden />
           <span>
-            <span className="block font-display text-xl font-extrabold">{due ? title : "Thêm chủ đề từ vựng"}</span>
-            <span className="block text-ink-soft">{due ? (note ?? `Một lượt ${SHORT}, gồm cả từ của các bài cũ`) : "Hôm nay chưa có từ nào đến lượt ôn"}</span>
+            <span className="block font-display text-xl font-extrabold">{tile.title}</span>
+            <span className="block text-ink-soft">{tile.note}</span>
           </span>
         </Link>
       )}

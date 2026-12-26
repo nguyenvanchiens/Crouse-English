@@ -12,6 +12,7 @@ import { MockExam } from "@/components/lesson/level-gaps";
 import { COURSE_LINES } from "@/content/course-lines";
 import { getCourse, getCourses, outlineCourse } from "@/lib/content";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
+import { LEVEL_HOURS } from "@/lib/pitch";
 import { levelPose } from "@/lib/mascot";
 import { partsOf } from "@/lib/part-marks";
 import { realIndex } from "@/lib/real-index";
@@ -103,7 +104,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
             <h2 id="word-bank" className="font-display text-3xl font-extrabold">Kho từ vựng {course.level}</h2>
             <p className="mt-3 text-lg">
               Ngoài từ trong bài, khóa có thêm <strong>{course.wordBank.reduce((n, t) => n + t.words.length, 0)} từ</strong> chia theo{" "}
-              {course.wordBank.length} chủ đề, có phiên âm, nghĩa, ví dụ và lịch ôn lặp lại ngắt quãng.
+              {course.wordBank.length} chủ đề. Chúng được xen vào giữa các bài, mỗi lượt 8 từ, nên bạn không phải tự nhớ để học.
             </p>
             <Link href={`/tu-vung/${course.slug}`} className="btn btn-primary mt-5">Mở kho từ vựng</Link>
           </section>
@@ -113,7 +114,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
           <section id="tu-hoc" aria-labelledby="self-study" className="scroll-mt-24">
             <h2 id="self-study" className="font-display text-3xl font-extrabold">Kế hoạch tự học ngoài khóa</h2>
             <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-              Bài học của khóa khoảng {formatHours(contentHours(course))} giờ. Để thật sự đạt {course.level}, Cambridge English ước tính cần
+              {course.goal === "lo-trinh" ? `Học trên trang, cả từ mới và ôn, mất khoảng ${LEVEL_HOURS} giờ.` : `Bài học của khóa khoảng ${formatHours(contentHours(course))} giờ.`} Để thật sự đạt {course.level}, Cambridge English ước tính cần
               khoảng {GUIDED_HOURS[course.level][0]}–{GUIDED_HOURS[course.level][1]} giờ học và luyện tập tính từ đầu, nên hãy dành thêm
               khoảng <strong className="text-ink">{course.selfStudy.weeklyHours} giờ mỗi tuần</strong> cho việc nghe, đọc, nói và viết thật.
             </p>

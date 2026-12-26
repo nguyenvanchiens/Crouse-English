@@ -4,7 +4,7 @@ import type { Course, Lesson } from "@/content/types";
 import { getCourses } from "./content";
 import { lessonsOf } from "./learn-path";
 import { partsOf } from "./part-marks";
-import { hoursOfLevels, levelRows, partLines } from "./pitch";
+import { levelRows, partLines } from "./pitch";
 import { DONT_KNOW, PLACEMENT_LEVELS, placementSettled, scorePlacement } from "./placement";
 import { seeded } from "./practice";
 import { drawPlacement, resolveDrawn } from "./test-draw";
@@ -42,17 +42,6 @@ describe("the levels, as someone who has not begun sees them", () => {
   it("leave out one that cannot be studied yet", () => {
     const soon = courses.map((c): Course => (c.level === "C1" ? { ...c, status: "soon" } : c));
     expect(levelRows(soon).map((r) => r.level)).toEqual(["A1", "A2", "B1", "B2", null]);
-  });
-});
-
-describe("how many hours of lessons a level has", () => {
-  it("from the shortest to the longest, the pronunciation course not counted", () => {
-    const short = long("tieng-anh-a1", [lesson(120)]);
-    const longer = long("tieng-anh-a2", [lesson(150)]);
-    expect(hoursOfLevels([longer, long("phat-am-ipa", [lesson(30)]), short])).toBe("2–2,5");
-  });
-  it("one number when all are as long", () => {
-    expect(hoursOfLevels([long("tieng-anh-a1", [lesson(120)]), long("tieng-anh-a2", [lesson(120)])])).toBe("2");
   });
 });
 

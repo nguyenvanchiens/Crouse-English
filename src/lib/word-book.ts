@@ -10,18 +10,26 @@ import { normalize } from "./scoring";
  * and gets its meaning, its sound and the words around it for the wrong answers.
  */
 
+/** A topic of a word bank in a course's file: where the same words are with their examples. */
+export interface TopicFile {
+  id: string;
+  title: string;
+  file: string;
+}
+
 /** Every word a course teaches, by lesson and by topic of its word bank (built by review-source.ts). */
 export interface CourseWords {
+  /** its topics in the order they are learned; none without a word bank */
+  bank?: TopicFile[];
   lessons: Record<string, PackWord[]>;
   topics: Record<string, PackWord[]>;
   /** words of its bank that a lesson learned part by part teaches besides its own (Lesson.extras) */
   extras: Record<string, string[]>;
 }
 
-/** The same words, as they are written only. */
+/** The words of its lessons, as they are written only. */
 export interface CourseSpelling {
   lessons: Record<string, readonly string[]>;
-  topics: Record<string, readonly string[]>;
   extras: Record<string, readonly string[]>;
 }
 
@@ -119,26 +127,20 @@ export interface KeyedWord {
 export interface Waiting<T = KeyedWord> {
   /** taught in lessons done in full, the latest lesson's first: what was just learned is asked before it fades */
   taught: T[];
-  /**
-   * to be taught: those added by the learner, their own and their topics' by turns, so neither waits for the other to
-   * run out; then those that the lessons behind them have left
-   */
+  /** to be taught: the learner's own words, then those that the lessons behind them have left (a topic's: see bunch.ts) */
   added: T[];
 }
 
-export const spelledIn = ({ lessons, topics, extras }: CourseWords): CourseSpelling => {
-  const spelled = (lists: Record<string, PackWord[]>) => Object.fromEntries(Object.entries(lists).map(([id, l]) => [id, l.map((w) => w.w)]));
-  return { lessons: spelled(lessons), topics: spelled(topics), extras };
-};
+export const spelledIn = ({ lessons, extras }: CourseWords): CourseSpelling => ({
+  lessons: Object.fromEntries(Object.entries(lessons).map(([id, l]) => [id, l.map((w) => w.w)])),
+  extras,
+});
 
 /** Whether a lesson is behind the learner and nothing that teaches its words will lead back into it; `parts`: those it is learned in, if it is. */
 function goneThrough(state: ProgressState, key: string, parts: readonly LessonPart[]): boolean {
   if (state.lessons[key]?.done) return true;
   return state.practiced[key]?.covered === true && (parts.length === 0 || state.before.includes(key) || taughtThrough(marksOf(state, key), parts));
 }
-
-const byTurns = <T>(a: readonly T[], b: readonly T[]): T[] =>
-  Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [...a.slice(i, i + 1), ...b.slice(i, i + 1)]).flat();
 
 /**
  * The keys of the words met but never asked, one of each spelling: a word asked under another course was asked.
@@ -160,7 +162,6 @@ export function neverAsked(state: ProgressState, words: Record<string, CourseSpe
       return record?.done ? [{ at: record.completedAt, keys: l.map((w) => vocabKey(c, w)) }] : [];
     }),
   );
-  const topics = courses.flatMap(([c, { topics }]) => Object.entries(topics).flatMap(([id, l]) => (state.topics.includes(topicKey(c, id)) ? l.map((w) => vocabKey(c, w)) : [])));
   const on = level === null ? undefined : words[level];
   const left = Object.entries(on?.lessons ?? {}).flatMap(([slug, own]) => {
     const extras = on!.extras[slug];
@@ -168,6 +169,6 @@ export function neverAsked(state: ProgressState, words: Record<string, CourseSpe
   });
   return {
     taught: once(done.sort((a, b) => b.at.localeCompare(a.at)).flatMap((l) => l.keys)),
-    added: once([...byTurns(state.custom.map((c) => customWordKey(c.word)), topics), ...left]),
+    added: once([...state.custom.map((c) => customWordKey(c.word)), ...left]),
   };
 }

@@ -24,7 +24,21 @@ export interface SessionNow {
   /** what its part leaves (see lib/part-marks), and the lines of its conversation heard to their end */
   marks: string[];
   heard: number[];
+  /** a session of new words: what it teaches (see lib/bunch) */
+  bunch?: BunchPick;
 }
+
+/** The new words of a session, as they were chosen. */
+export interface BunchPick {
+  /** the topics they are in (topicKey) */
+  topics: string[];
+  /** the keys of the new ones, and of those the learner says they know */
+  fresh: string[];
+  known: string[];
+}
+
+/** The key of a session of new words: there is one at a time. */
+export const BUNCH_SESSION = "tu-moi";
 
 /** Which session it is: of a lesson (`part`: one of its short sessions), or a review. */
 export const sessionKey = (lesson: { course: string; lesson: string } | null, part: LessonPart | null): string => (lesson ? `${lesson.course}/${lesson.lesson}/${part ?? "all"}` : "review");
@@ -56,7 +70,8 @@ export function loadSession(key: string, day: string): SessionNow | null {
       [now.index, now.resolved, now.combo, now.seconds].every((n) => Number.isInteger(n) && (n as number) >= 0) &&
       (now.index as number) < (now.queue as unknown[]).length &&
       Array.isArray(now.marks) &&
-      Array.isArray(now.heard);
+      Array.isArray(now.heard) &&
+      (key !== BUNCH_SESSION || (isRecord(now.bunch) && [now.bunch.topics, now.bunch.fresh, now.bunch.known].every((l) => Array.isArray(l) && l.every((x) => typeof x === "string"))));
     return whole ? (now as unknown as SessionNow) : null;
   } catch {
     return null;

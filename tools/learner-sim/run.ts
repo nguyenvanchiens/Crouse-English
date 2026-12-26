@@ -35,6 +35,8 @@ const LONGEST: Record<string, number> = { A1: 1.2 * SESSION_SECONDS, A2: 1.25 * 
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(process.env.SITE ?? join(here, "../.."));
+/** A session of new words shows eight of them and asks each three times: "6 phút" on the button (bunch-text.ts). */
+const LONGEST_BUNCH = 1.27 * SESSION_SECONDS;
 const only = process.argv.slice(2);
 const kinds = Object.entries(KINDS).filter(([name]) => only.length === 0 || only.some((w) => name.includes(w)));
 
@@ -47,6 +49,8 @@ const minutes = (seconds: number) => one(seconds / 60);
 const percent = (part: number, of: number) => `${Math.round((100 * part) / of)}%`;
 /** "207-213", or "4" when they are all the same. */
 const range = (xs: readonly number[]): string => [...new Set([Math.min(...xs), Math.max(...xs)])].join("-");
+/** The first and the last of some shares, as "480/626". */
+const range2 = (xs: readonly string[]): string => [...new Set([...xs].sort())].filter((_, i, all) => i === 0 || i === all.length - 1).join("-");
 const planned = (took: readonly Took[]) => took.map(([x]) => x);
 const played = (took: readonly Took[]) => took.map(([, x]) => x);
 const tookOf = (stories: readonly Story[], kind?: SessionKind) => stories.flatMap((s) => (kind ? (s.took[kind] ?? []) : Object.values(s.took).flat()));
@@ -125,6 +129,7 @@ function untilTheTest(tests: readonly AtTest[]) {
     days: spread(tests.map((t) => t.day)),
     reviews: percent(sum(reviews), sum(sessions)),
     "words met": `${range(tests.map((t) => t.words - t.left.length))} of ${tests[0].words}`,
+    "words by topic": range2(tests.map((t) => t.bank)),
     "a session, minutes": `${minutes(within(planned(took), 0.5))}, played ${minutes(within(played(took), 0.5))}`,
     "a day, minutes": minutes(mean(tests.map((t, i) => seconds[i] / t.days))),
     "in all, hours": one(mean(seconds) / 3600),
@@ -172,12 +177,13 @@ for (const [name, kind] of kinds) {
 }
 
 const everyone = [...lived.values()].flat();
-const SESSIONS: SessionKind[] = [...PARTS, "lesson", "chapter", "review"];
+const SESSIONS: SessionKind[] = [...PARTS, "lesson", "chapter", "bunch", "review"];
 const clock = SESSIONS.flatMap((kind) => {
   const took = tookOf(everyone, kind);
   if (took.length === 0) return [];
   const longest = within(planned(took), 0.9);
-  for (const [level, most] of Object.entries(LONGEST)) {
+  for (const [level, usual] of Object.entries(LONGEST)) {
+    const most = kind === "bunch" ? Math.max(usual, LONGEST_BUNCH) : usual;
     const its = tookOf(kinds.flatMap(([name, x]) => (levelOf(x) === level ? (lived.get(name) ?? []) : [])), kind);
     if (its.length > 0 && within(planned(its), 0.9) > most) broken.push(`${level}: a session of "${kind}" takes ${minutes(within(planned(its), 0.9))} minutes, for 9 in 10 of them within`);
   }

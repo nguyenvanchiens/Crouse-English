@@ -91,7 +91,8 @@ describe("what the page of a mock exam says of the course", () => {
     }
   });
 
-  it("explains only words no level up to there teaches, each once", () => {
+  it("explains only words no level up to there teaches, or that mean something else in an exam, each once", () => {
+    const ELSE = ["point", "aspect", "justify", "gap"];
     for (const exam of exams) {
       const taught = new Set(
         LEVELS.slice(0, LEVELS.indexOf(exam.level) + 1).map(courseOf).flatMap((c) => [
@@ -99,7 +100,7 @@ describe("what the page of a mock exam says of the course", () => {
           ...(c.wordBank ?? []).flatMap((t) => t.words.map((w) => w.word.toLowerCase())),
         ]),
       );
-      expect(exam.words.filter(([en]) => taught.has(en)), exam.level).toEqual([]);
+      expect(exam.words.filter(([en]) => taught.has(en) && !ELSE.includes(en)), exam.level).toEqual([]);
       expect(new Set(exam.words.map(([en]) => en)).size, exam.level).toBe(exam.words.length);
     }
   });

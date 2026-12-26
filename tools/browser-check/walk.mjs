@@ -8,6 +8,7 @@
  *   WRONG=scene,reading             answers these kinds of question wrong
  *   DEAF=1                          "Không nghe được" at the first question by ear
  *   SKIP=1                          "Bỏ qua" at the sentences about oneself
+ *   KNOWN=2                         of new words, taps so many away as known
  *   LEAVE=8                         leaves after so many screens and comes back to the same address
  *
  * `learner`: a name of learners.ts (run make.mjs first). It empties what the browser saved for that address, so never
@@ -19,7 +20,7 @@ import { kit } from "./kit.mjs";
 
 const [out, w, h, typed, learner = ""] = process.argv.slice(2);
 const path = address(typed);
-const { WRONG: wrong = "", DEAF: deaf, SKIP: skip, LEAVE: leave = "0" } = process.env;
+const { WRONG: wrong = "", DEAF: deaf, SKIP: skip, LEAVE: leave = "0", KNOWN: knows = "0" } = process.env;
 known(learner);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -40,6 +41,11 @@ const foot = async () => (await page.locator("footer button").allInnerTexts()).m
 const press = (name) => site.footTap(page.locator("footer").getByRole("button", { name, exact: true }));
 try {
   await site.as(learner, path);
+  if (path.includes("tu-moi")) {
+    await page.waitForTimeout(800);
+    await shot("choose");
+    note("offered", (await site.chooseWords(+knows, () => shot("chosen"))).join(", "));
+  }
   const ready = async () => {
     await page.waitForSelector('main [tabindex="-1"]', { timeout: 60000 });
     await page.addStyleTag({ content: "nextjs-portal{display:none}::-webkit-scrollbar{display:none}" });

@@ -1,171 +1,86 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode, type SyntheticEvent } from "react";
-import { Check, ChevronDown, Plus, Volume2 } from "lucide-react";
-import type { VocabWord, WordTopic } from "@/content/types";
-import { SHORT } from "@/lib/part-text";
-import { topicKey } from "@/lib/progress-core";
-import { progress, useProgress } from "@/lib/progress";
-import { NEW_PER_DAY } from "@/lib/review-queue";
-import { speak, useSpeechSupport } from "@/lib/speech";
-import { bankLevels, wordFinder } from "@/lib/word-search";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Check, ChevronRight, Zap } from "lucide-react";
+import type { Course } from "@/content/types";
 import { LEVEL_TONE } from "@/components/course/goal-meta";
 import { SearchField } from "@/components/ui/search-field";
+import { WordTable } from "@/components/word-table";
+import { topicsIn } from "@/lib/bank";
+import { bankMet, BUNCH } from "@/lib/bunch";
+import { metLine } from "@/lib/bunch-text";
+import { bunchHref, topicHref } from "@/lib/next-step";
+import { useProgress } from "@/lib/progress";
+import { topicKey } from "@/lib/progress-core";
+import type { PackWord } from "@/lib/practice";
+import { loadOne } from "@/lib/review-data";
+import type { CourseWords } from "@/lib/word-book";
+import { bankLevels, wordFinder } from "@/lib/word-search";
 
-/** Words with their sound, meaning and example: a table from sm up, on a phone each word a small card. */
-function Words({ words, tts }: { words: VocabWord[]; tts: boolean }) {
-  return (
-    <table className="w-full border-collapse text-left max-sm:block">
-      <thead className="max-sm:sr-only">
-        <tr className="border-b-2 border-ink">
-          <th scope="col" className="py-2 pr-3 font-display">Từ</th>
-          <th scope="col" className="py-2 pr-3 font-display">Phiên âm</th>
-          <th scope="col" className="py-2 pr-3 font-display">Nghĩa</th>
-          <th scope="col" className="py-2 font-display">Ví dụ</th>
-        </tr>
-      </thead>
-      <tbody className="max-sm:block">
-        {words.map((w) => (
-          <tr key={w.word} className="border-b border-ink/15 align-top last:border-0 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-3 max-sm:py-2.5">
-            <td className="py-1 pr-3 max-sm:p-0">
-              <button
-                type="button"
-                onClick={() => speak(w.word)}
-                disabled={!tts}
-                className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 font-semibold hover:bg-sun-soft hover:text-tangerine-deep max-sm:font-display max-sm:text-lg"
-              >
-                <Volume2 className="size-4 shrink-0" aria-hidden />
-                <span lang="en">{w.word}</span>
-                <span className="sr-only">, bấm để nghe</span>
-              </button>
-            </td>
-            <td className="py-3 pr-3 text-ink-soft max-sm:p-0">{w.ipa}</td>
-            <td className="py-3 pr-3 max-sm:w-full max-sm:p-0 max-sm:font-medium">{w.meaning}</td>
-            <td lang="en" className="py-3 text-ink-soft max-sm:w-full max-sm:p-0 max-sm:pt-0.5 max-sm:text-[0.9375rem]">{w.example}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** A long topic above that shut as this one opened may have pulled it off the screen. */
-const keepInSight = ({ currentTarget: topic }: SyntheticEvent<HTMLDetailsElement>) => {
-  if (!topic.open) return;
-  const { top } = topic.getBoundingClientRect();
-  if (top < 80 || top > window.innerHeight - 150) topic.scrollIntoView({ behavior: "instant" });
-};
-
-interface TopicProps {
-  courseSlug: string;
-  topic: WordTopic;
-  icon: ReactNode;
-  /** the level's colour */
-  tone: string;
-  /** in the learner's review */
-  on: boolean;
-  ready: boolean;
-  tts: boolean;
-}
-
-/** A topic as one row; its words, and the button that adds it to the review, unfold under it. */
-const Topic = memo(function Topic({ courseSlug, topic, icon, tone, on, ready, tts }: TopicProps) {
-  return (
-    <details name="topics" onToggle={keepInSight} className="clay-soft group scroll-mt-24">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-[1.25rem] px-4 py-2.5 hover:bg-sun-soft sm:px-5 [&::-webkit-details-marker]:hidden">
-        <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink ${tone}`}>
-          {icon}
-        </span>
-        <span className="min-w-0 flex-1">
-          <h2 id={`topic-${topic.id}`} className="scroll-mt-28 text-pretty font-display text-lg font-bold leading-tight">
-            {topic.title}
-          </h2>
-          <span className="flex items-center gap-3 text-sm text-ink-soft">
-            {topic.words.length} từ
-            {on && (
-              <span className="flex items-center gap-1 font-bold text-leaf-ink">
-                <Check className="size-4" strokeWidth={3} aria-hidden />
-                Đang ôn
-              </span>
-            )}
-          </span>
-        </span>
-        <ChevronDown className="size-5 shrink-0 text-ink-soft transition-transform group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="border-t-2 border-ink/10 px-4 py-4 sm:px-6">
-        <button
-          type="button"
-          className={`max-sm:w-full ${on ? "btn btn-ghost" : "btn btn-primary"}`}
-          onClick={() => progress.toggleTopic(topicKey(courseSlug, topic.id))}
-          disabled={!ready}
-          aria-pressed={on}
-        >
-          {on ? <Check className="size-5" aria-hidden /> : <Plus className="size-5" aria-hidden />}
-          {on ? "Đã thêm vào lịch ôn" : "Thêm vào lịch ôn"}
-        </button>
-        <div className="mt-3">
-          <Words words={topic.words} tts={tts} />
-        </div>
-      </div>
-    </details>
-  );
-});
-
-/** Opens a topic and brings it to the top of the screen, by its heading's id ("topic-gia-dinh"). */
-function openTopic(id: string) {
-  const topic = document.getElementById(id)?.closest("details");
-  if (!topic) return;
-  topic.open = true;
-  topic.scrollIntoView({ behavior: "instant" });
-  topic.querySelector("summary")?.focus({ preventScroll: true });
-}
-
+/** What the search finds among the words that the lessons teach. */
+const IN_LESSONS = "lessons";
 const still = () => () => undefined;
 /** What another level's page was asked for, handed on in the address. */
 const handedOn = () => new URLSearchParams(window.location.search).get("tim") ?? "";
 
 /**
- * The topics of one level's words, one row each, and a field to look for a word in all of them. Each topic can be added to
- * (or taken out of) the spaced-repetition review. `icons`: each topic's picture, by its id, drawn with the page.
+ * The topics of one level's words in the order they are learned, each a link to its page with how many of its words were
+ * met; the next eight to learn; and a field to look for a word in all of them and in the lessons, whose words are fetched once something is
+ * typed. `icons`: each topic's picture, by its id, drawn with the page.
  */
-export function WordBank({ courseSlug, topics, icons }: { courseSlug: string; topics: WordTopic[]; icons: Record<string, ReactNode> }) {
+export function WordBank({ course, words: file, icons }: { course: Course; words: string; icons: Record<string, ReactNode> }) {
   const { state, ready } = useProgress();
-  const { tts } = useSpeechSupport();
-  const level = bankLevels.find((l) => l.slug === courseSlug)!.level;
-  const added = topics.filter((t) => state.topics.includes(topicKey(courseSlug, t.id))).length;
+  const router = useRouter();
+  const { level, slug } = course;
+  const topics = topicsIn(course);
+  const left = topics.map((t) => ({ ...t, ...bankMet(course, [t], state), off: state.bunch.off.includes(topicKey(slug, t.id)) }));
+  const next = left.find((t) => !t.off && t.met < t.total);
 
   const asked = useSyncExternalStore(still, handedOn, () => "");
   const [typed, setTyped] = useState<string | null>(null);
   const query = typed ?? asked;
   const searching = query.trim() !== "";
-  const find = useMemo(() => wordFinder(topics), [topics]);
-  const found = useMemo(() => find(query), [find, query]);
+  const [all, setAll] = useState<CourseWords | "failed" | null>(null);
+  useEffect(() => {
+    if (!searching || (all !== null && all !== "failed")) return;
+    let live = true;
+    void loadOne<CourseWords>(file).then((f) => {
+      if (live) setAll(f ?? "failed");
+    });
+    return () => {
+      live = false;
+    };
+    // asked for again with each letter while it did not come
+  }, [searching, query, file, all]);
+  const find = useMemo(
+    () => {
+      if (all === null || all === "failed") return null;
+      const listed = (words: PackWord[]) => words.map((w) => ({ word: w.w, ipa: w.ipa, meaning: w.vi }));
+      const taught = { id: IN_LESSONS, title: "Từ dạy trong bài học", words: listed(Object.values(all.lessons).flat()) };
+      return wordFinder([...(all.bank ?? []).map(({ id, title }) => ({ id, title, words: listed(all.topics[id]) })), taught]);
+    },
+    [all],
+  );
+  const found = useMemo(() => (find && searching ? find(query) : []), [find, searching, query]);
   const count = found.reduce((n, t) => n + t.words.length, 0);
 
-  // a link to a topic, from another page or on this one
+  // a link of before to a topic on this page ("#topic-gia-dinh"): it has a page of its own now
   useEffect(() => {
-    const go = () => openTopic(window.location.hash.slice(1));
-    go();
-    window.addEventListener("hashchange", go);
-    return () => window.removeEventListener("hashchange", go);
-  }, []);
-  // from what was found to the whole topic: once the rows are back on the page
-  const [goTo, setGoTo] = useState<{ id: string } | null>(null);
-  useEffect(() => {
-    if (goTo) openTopic(goTo.id);
-  }, [goTo]);
+    const id = window.location.hash.replace(/^#topic-/, "");
+    if (topics.some((t) => t.id === id)) router.replace(topicHref(slug, id));
+  }, [router, slug, topics]);
 
   return (
     <div className="mt-6">
       <SearchField label="Tìm một từ" hint="Tìm một từ (Anh hoặc Việt)" value={query} onChange={setTyped} />
       <p role="status" className={searching ? "mt-5 text-lg font-semibold" : ""}>
-        {searching && (count > 0 ? `Thấy ${count} từ.` : `Không thấy từ này trong ${level}.`)}
+        {searching && (find ? (count > 0 ? `Thấy ${count} từ.` : `Không thấy từ này trong ${level}.`) : all === "failed" ? "Chưa tải được danh sách từ. Kiểm tra mạng rồi gõ lại nhé." : "Đang tìm…")}
       </p>
 
-      {searching && count === 0 && (
+      {searching && find && count === 0 && (
         <>
-          <p className="mt-1 text-ink-soft">Đây là kho từ thêm: nhiều từ dạy trong bài học không nằm ở đây.</p>
           <p className="mt-4 flex flex-wrap items-center gap-2">
             <span className="mr-1 max-sm:w-full">Tìm ở cấp khác:</span>
             {bankLevels
@@ -188,35 +103,45 @@ export function WordBank({ courseSlug, topics, icons }: { courseSlug: string; to
             <h2 id={`found-${t.id}`} className="min-w-0 font-display text-lg font-bold leading-tight">
               {t.title}
             </h2>
-            <button
-              type="button"
-              onClick={() => {
-                setTyped("");
-                setGoTo({ id: `topic-${t.id}` });
-              }}
-              className="min-h-11 shrink-0 font-semibold underline underline-offset-4 hover:text-tangerine-deep"
-            >
-              Mở chủ đề
-            </button>
+            {t.id !== IN_LESSONS && (
+              <Link href={topicHref(slug, t.id)} className="inline-flex min-h-11 shrink-0 items-center font-semibold underline underline-offset-4 hover:text-tangerine-deep">
+                Mở chủ đề
+              </Link>
+            )}
           </div>
-          <Words words={t.words} tts={tts} />
+          <WordTable words={t.words} />
         </section>
       ))}
 
       <div hidden={searching}>
-        <p role="status" className={`mt-5 font-semibold ${ready ? "" : "invisible"}`}>
-          {added > 0 ? `Đang ôn ${added}/${topics.length} chủ đề.` : "Mở một chủ đề để thêm vào lịch ôn."}
-        </p>
-        <p className="text-ink-soft">
-          Thêm một chủ đề thì từ của chủ đề đó vào dần các lượt luyện {SHORT}, mỗi lượt vài từ. Muốn nhanh hơn, mở{" "}
-          <Link href="/on-tap-tu-vung" className="font-semibold text-ink underline underline-offset-4">Ôn từ vựng</Link> và ôn bằng thẻ từ, mỗi ngày
-          tối đa {NEW_PER_DAY} từ mới.
-        </p>
-        <div className="mt-5 space-y-2">
-          {topics.map((t) => (
-            <Topic key={t.id} courseSlug={courseSlug} topic={t} icon={icons[t.id]} tone={LEVEL_TONE[level].strong} on={ready && state.topics.includes(topicKey(courseSlug, t.id))} ready={ready} tts={tts} />
-          ))}
+        <div className={`mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 ${ready ? "" : "invisible"}`}>
+          {next && (
+            <Link href={bunchHref(slug, next.id)} className="btn btn-primary max-sm:w-full">
+              <Zap className="size-5 fill-sun" aria-hidden />
+              Học {Math.min(BUNCH, next.total - next.met)} từ mới
+            </Link>
+          )}
+          <p className="font-semibold">{metLine({ course, ...bankMet(course, topics, state) })}</p>
         </div>
+        <ul className="mt-5 grid gap-2 lg:grid-cols-2">
+          {left.map((t) => (
+            <li key={t.id}>
+              <Link href={topicHref(slug, t.id)} className="clay-soft flex min-h-16 items-center gap-3 px-4 py-2.5 hover:bg-sun-soft sm:px-5">
+                <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink ${LEVEL_TONE[level].strong}`}>
+                  {icons[t.id]}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-pretty font-display text-lg font-bold leading-tight">{t.title}</span>
+                  <span className="flex items-center gap-1.5 text-sm text-ink-soft">
+                    {ready && t.met === t.total && <Check className="size-4 text-leaf" strokeWidth={3} aria-hidden />}
+                    {ready && t.off ? `${t.words.length} từ, đã bỏ khỏi lịch học` : ready && t.met > 0 ? `Đã gặp ${t.met}/${t.total} từ` : `${t.words.length} từ`}
+                  </span>
+                </span>
+                <ChevronRight className="size-5 shrink-0 text-ink-soft" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

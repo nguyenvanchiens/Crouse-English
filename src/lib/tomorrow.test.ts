@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LessonPart } from "@/content/types";
+import type { Bunch } from "./bunch";
 import { getCourses, outlineCourse } from "./content";
 import { dueWords } from "./due";
 import { lessonsOf, studyStep } from "./learn-path";
@@ -37,11 +38,32 @@ const cards = (keys: string[], card: (i: number) => SrsCard): Record<string, Srs
 const own = pack.words.map((w) => vocabKey(B2.slug, w.w));
 const wrong = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [exerciseKey(B2.slug, `x${i}`), { box: 0, due: NEXT }]));
 const none: Waiting = { taught: [], added: [] };
-const read = (s: ProgressState, p: PracticePack | null = pack, waiting = none, missing = false) => tomorrowOf({ state: s, book, study: studyStep(outline, s), pack: p, today: TODAY, waiting, missing });
+const read = (s: ProgressState, p: PracticePack | null = pack, waiting = none, missing = false, ahead: (reviewFirst: boolean, waiting: number) => Bunch | null = () => null) => tomorrowOf({ state: s, book, study: studyStep(outline, s), pack: p, today: TODAY, waiting, missing, ahead });
 /** Words never asked, as the loader gives them. */
 const never = (from: number, n: number) => OLD.slice(from, from + n).map((key) => ({ key, word: book.get(key)! }));
 
 describe("what waits tomorrow", () => {
+  describe("with new words from the word bank to come", () => {
+    const topic = { id: "gia-dinh", title: "Gia đình" };
+    const bunch = (n: number, now = true): Bunch => ({ now, words: Array.from({ length: n }, (_, i) => ({ key: `k/w${i}`, w: `w${i}`, course: B2.slug, topic: topic.id })), course: B2, topic, met: 0, total: 40 });
+    it("they open the day, the first four by name", () => {
+      expect(read(after(), pack, none, false, () => bunch(23))).toEqual({ kind: "bunch", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch: { count: 8, topic: "Gia đình", words: ["w0", "w1", "w2", "w3"] } });
+      expect(read(after(), pack, none, false, () => bunch(3))!.bunch).toEqual({ count: 3, topic: "Gia đình", words: ["w0", "w1", "w2"] });
+      // also after the last level, where only reviews are left otherwise
+      expect(tomorrowOf({ state: after(), book, study: { kind: "done", course: B2 }, pack: null, today: TODAY, waiting: none, missing: false, ahead: () => bunch(9) })).toMatchObject({ kind: "bunch" });
+    });
+    it("or follow the review that opens it: they are asked for with what waits then", () => {
+      const heard: [boolean, number][] = [];
+      const s = after({ srs: cards(OLD.slice(0, 24), () => ({ box: 1, due: NEXT })) });
+      const told = read(s, pack, none, false, (first, waiting) => (heard.push([first, waiting]), bunch(23)));
+      expect(told).toMatchObject({ kind: "review", more: 20, bunch: { count: 8 } });
+      expect(heard).toEqual([[true, 24]]);
+    });
+    it("are not named when it is not their turn", () => {
+      expect(read(after(), pack, none, false, () => bunch(23, false))).toMatchObject({ kind: "lesson", bunch: null });
+    });
+  });
+
   it("names the first of tomorrow's old words, the weakest first, whatever course they come from", () => {
     const srs = {
       ...cards(OLD.slice(0, 5), (i) => ({ box: 3 - Math.min(i, 3), due: TODAY })),
@@ -107,7 +129,7 @@ describe("what waits tomorrow", () => {
       practiced: { [lessonKey(A1.slug, first.slug)]: { n: parts.length, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: parts.length > 1 } },
       srs: { ...cards(p.words.map((w) => vocabKey(A1.slug, w.w)), () => ({ box: 3, due: "2027-01-05" })), ...srs },
     });
-    const told = (s: ProgressState, from: PracticePack | null) => tomorrowOf({ state: s, book: bookOf(p), study: studyStep([outlineCourse(A1)], s), pack: from, today: TODAY, waiting: none, missing: false });
+    const told = (s: ProgressState, from: PracticePack | null) => tomorrowOf({ state: s, book: bookOf(p), study: studyStep([outlineCourse(A1)], s), pack: from, today: TODAY, waiting: none, missing: false, ahead: () => null });
     const talk = { title: first.title, part: "talk", text: first.parts!.talk };
     expect(told(done(["words"]), p)).toMatchObject({ kind: "lesson", next: { ...talk, same: true } });
     // told after a review, or before one
@@ -128,12 +150,12 @@ describe("what waits tomorrow", () => {
 
   it("the level test when that is what comes next, with no word it would not ask", () => {
     const s = after({ practiced: covered(study.length), srs: cards(own, () => ({ box: 1, due: NEXT })) });
-    expect(read(s)).toEqual({ kind: "test", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null });
+    expect(read(s)).toEqual({ kind: "test", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch: null });
   });
 
   it("only mistakes, for who has nothing left to study", () => {
     const s = after({ mistakes: wrong(2) });
-    expect(tomorrowOf({ state: s, book, study: { kind: "done", course: B2 }, pack: null, today: TODAY, waiting: none, missing: false })).toEqual({ kind: "review", again: [], more: 0, mistakes: 2, fresh: [], added: 0, next: null });
+    expect(tomorrowOf({ state: s, book, study: { kind: "done", course: B2 }, pack: null, today: TODAY, waiting: none, missing: false, ahead: () => null })).toEqual({ kind: "review", again: [], more: 0, mistakes: 2, fresh: [], added: 0, next: null, bunch: null });
     // a lesson's session may have no place for one: none is named
     expect(read(after({ mistakes: wrong(2) }))).toMatchObject({ kind: "lesson", mistakes: 0 });
   });
@@ -155,7 +177,7 @@ describe("what waits tomorrow", () => {
     const met = cards(p.words.map((w) => vocabKey(B2.slug, w.w)), () => ({ box: 3, due: "2027-01-05" }));
     const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(B2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: { ...met, ...cards(OLD.slice(0, 2), () => ({ box: 1, due: NEXT })) } };
     expect(studyStep(outline, s)).toMatchObject({ kind: "lesson", lesson: { slug: p.lesson } });
-    expect(tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [], added: never(80, 5) }, missing: false })).toMatchObject({ kind: "lesson", added: 0 });
+    expect(tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [], added: never(80, 5) }, missing: false, ahead: () => null })).toMatchObject({ kind: "lesson", added: 0 });
   });
 
   it("nor calls a word new after a chapter's practice that a full lesson has taught: it is asked with the old ones", () => {
@@ -163,7 +185,7 @@ describe("what waits tomorrow", () => {
     const p = packOf(study[chapter].slug);
     const [one, two, three, ...rest] = p.words.map((word) => ({ key: vocabKey(B2.slug, word.w), word }));
     const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(B2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: cards(rest.map((x) => x.key), () => ({ box: 3, due: "2027-01-05" })) };
-    const told = tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [one, two], added: [] }, missing: false });
+    const told = tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [one, two], added: [] }, missing: false, ahead: () => null });
     expect(told).toMatchObject({ kind: "lesson", again: [one.word.w, two.word.w], fresh: [three.word.w] });
   });
 
@@ -171,7 +193,7 @@ describe("what waits tomorrow", () => {
     const twin = vocabKey(A1.slug, pack.words[0].w);
     const with2 = wordBook([{ course: B2.slug, lists: [pack.words] }, { course: A1.slug, lists: [[{ ...pack.words[0], vi: "nghĩa khác" }], ...listsOf(courseWords(A1))] }]);
     const srs = { [twin]: { box: 0, due: NEXT }, [OLD[0]]: { box: 1, due: NEXT } };
-    const told = (s: ProgressState) => tomorrowOf({ state: s, book: with2, study: studyStep(outline, s), pack, today: TODAY, waiting: none, missing: false })!;
+    const told = (s: ProgressState) => tomorrowOf({ state: s, book: with2, study: studyStep(outline, s), pack, today: TODAY, waiting: none, missing: false, ahead: () => null })!;
     const t = told(after({ srs }));
     expect(t.again).toEqual([pack.words[0].w, with2.get(OLD[0])!.w]);
     expect(t.fresh).toEqual(pack.words.slice(1, 4).map((w) => w.w));
@@ -224,7 +246,7 @@ describe("what waits tomorrow", () => {
           const old = new Set([...dueWords(s.srs, NEXT, (k) => words.get(k) !== undefined), ...waiting.taught.map((x) => x.key)]);
           // told after the lesson itself, or after a review, which does not know the lesson's words
           for (const from of [lesson, null]) {
-            const t = tomorrowOf({ state: s, book: words, study: studyStep(outline, s), pack: from, today: TODAY, waiting, missing: false });
+            const t = tomorrowOf({ state: s, book: words, study: studyStep(outline, s), pack: from, today: TODAY, waiting, missing: false, ahead: () => null });
             if (!t) continue;
             // as it was, and with a word of their own that goes before the topics' ones
             for (const added of [waiting.added, [{ key: vocabKey(CUSTOM_COURSE, extra.w), word: extra }, ...waiting.added]]) {

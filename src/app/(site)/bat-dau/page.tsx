@@ -12,7 +12,7 @@ import { getCourseSummaries, getCourses } from "@/lib/content";
 import type { Pose } from "@/lib/mascot";
 import { COURSE_PARTS } from "@/lib/part-marks";
 import { PART_NAMES, SHORT } from "@/lib/part-text";
-import { A1_TAKES, hoursOfLevels } from "@/lib/pitch";
+import { A1_TAKES, LEVEL_HOURS } from "@/lib/pitch";
 import { realIndex } from "@/lib/real-index";
 
 export const metadata: Metadata = {
@@ -32,13 +32,13 @@ const LESSON_STEPS = [
 
 const A1_PARTS = COURSE_PARTS["tieng-anh-a1"];
 
-/** A week of A1 at two short sessions a day: each day one part of the lesson, and a review. */
-const WEEK: { day: string; part: LessonPart; what: string }[] = [
-  { day: "Thứ Hai", part: "words", what: "Nghe và đọc to từng từ, rồi dùng ngay trong câu." },
-  { day: "Thứ Ba", part: "talk", what: "Nghe một cuộc nói chuyện, rồi chọn câu đáp lại." },
-  { day: "Thứ Tư", part: "hear", what: "Nghe một đoạn ngắn giọng người thật, trích từ VOA." },
-  { day: "Thứ Năm", part: "read", what: "Đọc một bài ngắn, chạm vào từ chưa nhớ để xem nghĩa." },
-  { day: "Thứ Sáu", part: "own", what: "Tự nói, tự viết vài câu về mình, rồi so với bài mẫu." },
+/** A lesson of A1, part by part. */
+const A_LESSON: { step: string; part: LessonPart; what: string }[] = [
+  { step: "Phần 1", part: "words", what: "Nghe và đọc to từng từ, rồi dùng ngay trong câu." },
+  { step: "Phần 2", part: "talk", what: "Nghe một cuộc nói chuyện, rồi chọn câu đáp lại." },
+  { step: "Phần 3", part: "hear", what: "Nghe một đoạn ngắn giọng người thật, trích từ VOA." },
+  { step: "Phần 4", part: "read", what: "Đọc một bài ngắn, chạm vào từ chưa nhớ để xem nghĩa." },
+  { step: "Phần 5", part: "own", what: "Tự nói, tự viết vài câu về mình, rồi so với bài mẫu." },
 ];
 
 const FAQS = [
@@ -113,7 +113,7 @@ export default async function StartHerePage() {
     },
     {
       title: "Học khóa đúng cấp, lần lượt từng bài",
-      time: `khoảng ${hoursOfLevels(courses)} giờ mỗi cấp`,
+      time: `khoảng ${LEVEL_HOURS} giờ mỗi cấp, cả từ mới và ôn`,
       body: [
         `Mỗi bài chia thành ${A1_PARTS.length} phần ngắn, mỗi phần khoảng ${SHORT}. A1 có: ${A1_PARTS.map((p) => PART_NAMES[p]).join(", ")}. Từ A2, ${PART_NAMES.drill} thay cho ${PART_NAMES.hear}, và phần cuối là viết một tin nhắn.`,
         `Càng lên cao, bài đọc và tin nhắn càng dài: ở B2 và C1, hai phần đó mất chừng 6–7 phút. Hôm nào rảnh, bạn mở thêm bài đầy đủ, khoảng 25–40 phút.`,
@@ -148,7 +148,7 @@ export default async function StartHerePage() {
       pose: "cards",
       title: "Từ vựng và tự học",
       time: "10–30 phút mỗi ngày",
-      body: [`Thêm dần các chủ đề trong kho từ vựng, và làm theo kế hoạch tự học ở trang từng khóa. Theo Cambridge English, cần khoảng ${GUIDED_HOURS.A2[0]}–${GUIDED_HOURS.A2[1]} giờ học để đạt A2 và ${GUIDED_HOURS.C1[0]}–${GUIDED_HOURS.C1[1]} giờ để đạt C1 (tính từ đầu), nên phần tự học rất quan trọng.`],
+      body: [`Từ trong kho được xen vào giữa các bài, mỗi lượt 8 từ. Có thêm thời gian thì chọn một chủ đề để học trước, và làm theo kế hoạch tự học ở trang từng khóa. Theo Cambridge English, cần khoảng ${GUIDED_HOURS.A2[0]}–${GUIDED_HOURS.A2[1]} giờ học để đạt A2 và ${GUIDED_HOURS.C1[0]}–${GUIDED_HOURS.C1[1]} giờ để đạt C1 (tính từ đầu), nên phần tự học rất quan trọng.`],
       href: "/tu-vung",
       link: "Mở kho từ vựng",
     },
@@ -200,25 +200,27 @@ export default async function StartHerePage() {
       </section>
 
       <section aria-labelledby="week">
-        <h2 id="week" className={H2}>Một tuần học A1 cho người đi làm</h2>
+        <h2 id="week" className={H2}>Một tuần học A1 trông thế nào?</h2>
         <p className="mt-3 text-lg text-ink-soft">
-          Mỗi ngày hai lượt, khoảng 10 phút: một phần của bài và một lượt ôn những từ sắp quên. Năm ngày là xong một bài. Bạn không phải nhớ lịch: trang chủ mở sẵn việc nên làm trước.
+          Mỗi ngày ba lượt, khoảng 15 phút, thì chừng một tuần xong một bài. Một bài có năm phần; giữa các phần, trang chủ tự xen lượt từ mới và lượt ôn. Bạn không phải nhớ lịch, chỉ cần bấm nút chính.
         </p>
         <ul className="clay-soft mt-6 divide-y divide-ink/15 bg-card px-4 sm:px-6">
-          {WEEK.map(({ day, part, what }) => (
-            <WeekRow key={day} sign={<LessonIcon course="chung" lesson={part} className="size-12" />} day={day} name={PART_NAMES[part]} what={what} />
+          {A_LESSON.map(({ step, part, what }) => (
+            <WeekRow key={step} sign={<LessonIcon course="chung" lesson={part} className="size-12" />} day={step} name={PART_NAMES[part]} what={what} />
           ))}
+          <WeekRow sign={<Mascot pose="cards" className="h-12" />} day="Xen giữa" name="8 từ mới" what="Từ hay gặp ngoài bài học. Từ nào biết rồi thì chạm để đổi từ khác." />
+          <WeekRow sign={<Mascot pose="fist" className="h-12" />} day="Xen giữa" name="Ôn từ cũ" what="Hỏi lại những từ sắp quên, khi đã có đủ cho một lượt." />
           <WeekRow
             sign={<Mascot pose="book" className="h-12" />}
             day="Cuối tuần"
             name="Bài đầy đủ"
-            what="Rảnh thì mở bài đầy đủ của tuần, khoảng 25 phút: giảng ngữ pháp, thêm bài tập. Hoặc vào Luyện nghe, nghe vài đoạn người Mỹ nói thật."
+            what="Rảnh thì mở bài đầy đủ, khoảng 25 phút: giảng ngữ pháp, thêm bài tập. Hoặc vào Luyện nghe, nghe vài đoạn người Mỹ nói thật."
           />
         </ul>
         <div className="mt-5 space-y-2 text-pretty text-lg">
-          <p>Theo lịch này, {A1_TAKES.weekdays} là xong A1. Học cả cuối tuần thì {A1_TAKES.two}; mỗi ngày chỉ một lượt thì {A1_TAKES.one}.</p>
+          <p>Ngày ba lượt thì {A1_TAKES.three} là xong A1; hai lượt thì {A1_TAKES.two}; một lượt thì {A1_TAKES.one}.</p>
           <p>Hôm nào bận, một lượt {SHORT} là đủ để giữ chuỗi ngày học.</p>
-          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu. Từ B1, từ cũ phải ôn đã nhiều, nên hãy giữ hai lượt mỗi ngày: chỉ một lượt thì phần lớn là ôn, và một cấp mất khoảng một năm thay vì bốn tháng.</p>
+          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu. Mỗi cấp mất khoảng nửa năm nếu học ngày ba lượt, bảy đến tám tháng nếu hai lượt, và hơn một năm nếu chỉ một lượt, vì khi đó phần lớn là ôn từ cũ.</p>
         </div>
       </section>
 

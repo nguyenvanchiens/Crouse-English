@@ -6,13 +6,16 @@ import { BookOpen, Check, RotateCcw, Trophy, Zap } from "lucide-react";
 import { scenePicture } from "@/content/pictures";
 import type { Course, Lesson } from "@/content/types";
 import { Mascot } from "@/components/ui/mascot";
+import { BUNCH, type Bunch } from "@/lib/bunch";
+import { bunchText } from "@/lib/bunch-text";
 import { keptText, placeOf, resumeText, sessionOf, wasAway } from "@/lib/home-text";
-import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type NextStep, type StudyStep } from "@/lib/learn-path";
+import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type StudyStep } from "@/lib/learn-path";
+import { BUNCH_HREF, type NextStep } from "@/lib/next-step";
 import { draftStep } from "@/lib/lesson-draft";
 import { comingOf, comingText, partMarks, partName, textOf } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { certificateStatus, type ProgressState } from "@/lib/progress-core";
-import { sessionKey } from "@/lib/session-store";
+import { BUNCH_SESSION, sessionKey } from "@/lib/session-store";
 import { lessonProgress, levelName, restartText, REVIEW_ACTION, REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
 import { useToday } from "@/lib/use-today";
 import { PartStrip } from "./part-strip";
@@ -101,8 +104,8 @@ function FullLesson({ course, lesson }: { course: Course; lesson: Lesson }) {
   );
 }
 
-/** Under a review put first: what it comes before, by name, for who would rather go straight there. */
-function AfterReview({ study, state, today }: { study: StudyStep; state: ProgressState; today: string }) {
+/** Under a review or new words put first: what they come before, by name, for who would rather go straight there; `words`: new ones come in between. */
+function ThenStudy({ study, words, state, today }: { study: StudyStep; words: boolean; state: ProgressState; today: string }) {
   if (study.kind === "done") return null;
   const { course, lesson } = study;
   const step = stepText(study);
@@ -111,7 +114,7 @@ function AfterReview({ study, state, today }: { study: StudyStep; state: Progres
   return (
     <div className="relative mt-5 border-t-2 border-ink/15 pt-3">
       <p className="text-pretty font-medium leading-snug">
-        {lead}: <strong className="font-extrabold">{title}</strong>
+        {words ? `Rồi học từ mới. ${lead.replace("Rồi tới", "Sau đó tới")}` : lead}: <strong className="font-extrabold">{title}</strong>
       </p>
       <div className="mt-0.5 flex flex-wrap gap-x-5">
         <Link href={stepHref(study)} className={QUIET}>
@@ -125,11 +128,16 @@ function AfterReview({ study, state, today }: { study: StudyStep; state: Progres
 }
 
 /**
- * The one thing to do now, in five minutes: old words first when enough of them wait, else the next lesson or a part of
+ * The one thing to do now, in five minutes: old words first when enough of them wait, new ones when it is their turn, else the next lesson or a part of
  * it, a weak chapter, the level's test. Beside or under it, the other way in.
  */
 export function TodayCard({ courses, next, state }: { courses: Course[]; next: NextStep; state: ProgressState }) {
   const { reviewFirst, study } = next;
+  /** new words that come before the study step, at once or after the review */
+  const words: Bunch | null = next.bunch?.now ? next.bunch : null;
+  const bunch = reviewFirst ? null : words;
+  /** something comes before the study step */
+  const first = reviewFirst || bunch !== null;
   const today = useToday();
   const titleRef = useRef<HTMLHeadingElement>(null);
   /** a picture that did not come: the card does without */
@@ -144,20 +152,20 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
     setKept({ text: keptText("own", owed === true) });
   };
 
-  const later = reviewFirst ? null : pastTest(courses, state, study);
+  const later = first ? null : pastTest(courses, state, study);
   const restart = reviewFirst && wasAway(state, today) ? restartText(next.review) : null;
-  const text = restart ?? (reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : stepText(study));
-  const Icon = reviewFirst || study.kind === "done" ? RotateCcw : study.kind === "test" ? Trophy : Zap;
+  const text = restart ?? (reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : bunch ? bunchText(bunch) : stepText(study));
+  const Icon = bunch ? Zap : reviewFirst || study.kind === "done" ? RotateCcw : study.kind === "test" ? Trophy : Zap;
   const main = (
-    <Link href={reviewFirst ? REVIEW_HREF : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
+    <Link href={reviewFirst ? REVIEW_HREF : bunch ? BUNCH_HREF : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
       <Icon className={`size-6 ${Icon === Zap ? "fill-sun" : ""}`} aria-hidden />
-      {resumeText(reviewFirst ? sessionKey(null, null) : sessionOf(study, state), today) ?? text.action}
+      {resumeText(reviewFirst ? sessionKey(null, null) : bunch ? BUNCH_SESSION : sessionOf(study, state), today) ?? text.action}
     </Link>
   );
   const kicker = (
     <p className="relative text-balance text-[0.8125rem] font-bold tracking-tight min-[22rem]:text-sm min-[22rem]:tracking-normal">
       {text.kicker}
-      {!reviewFirst && study.kind === "lesson" && ` · ${placeOf(state, study.course, study.lesson, !study.levelUp)}`}
+      {!first && study.kind === "lesson" && ` · ${placeOf(state, study.course, study.lesson, !study.levelUp)}`}
     </p>
   );
   const title = (size: string) => (
@@ -177,7 +185,7 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
     </div>
   );
 
-  if (!reviewFirst && study.kind === "lesson" && study.lesson.parts) {
+  if (!first && study.kind === "lesson" && study.lesson.parts) {
     const { course, lesson, part = null } = study;
     const marks = partMarks(state, course, lesson, part);
     const scene = scenePicture(lesson.slug);
@@ -237,14 +245,23 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
             {restart && <Mascot pose="wave" className="relative -my-1 ml-2 hidden h-24 self-center min-[22rem]:block sm:row-span-2 short:hidden" />}
             {text.note && <p className="relative col-span-2 row-start-2 mt-2 text-pretty font-medium sm:col-span-1">{text.note}</p>}
           </div>
-          {!reviewFirst && study.kind === "lesson" && <LessonProgress course={study.course} lesson={study.lesson} state={state} />}
+          {bunch && (
+            <ul className="relative mt-3 flex flex-wrap gap-2" aria-label="Các từ sắp học">
+              {bunch.words.slice(0, BUNCH).map((x) => (
+                <li key={x.key} lang="en" className="rounded-full border-2 border-ink bg-card px-3 py-0.5 font-semibold">
+                  {x.w}
+                </li>
+              ))}
+            </ul>
+          )}
+          {!first && study.kind === "lesson" && <LessonProgress course={study.course} lesson={study.lesson} state={state} />}
         </div>
-        <div className={`relative mt-5 grid content-start gap-3 short:sm:mt-1 short:sm:grid-cols-1 ${reviewFirst ? "" : "sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
+        <div className={`relative mt-5 grid content-start gap-3 short:sm:mt-1 short:sm:grid-cols-1 ${first ? "" : "sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
           {main}
-          {!reviewFirst && <SecondWay study={study} state={state} />}
+          {!first && <SecondWay study={study} state={state} />}
         </div>
       </div>
-      {reviewFirst && <AfterReview study={study} state={state} today={today} />}
+      {first && <ThenStudy study={study} words={reviewFirst && words !== null} state={state} today={today} />}
       {later && (
         <p className="relative mt-3">
           <Link href={practiceHref(later.course.slug, later.lesson.slug)} className={QUIET}>

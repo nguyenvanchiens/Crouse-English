@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Item, Outcome } from "./practice";
-import { clearSession, loadSession, saveSession, sessionKey, type SessionNow } from "./session-store";
+import { BUNCH_SESSION, clearSession, loadSession, saveSession, sessionKey, type SessionNow } from "./session-store";
 
 const q = (n: number): Item => ({ id: `meaning-${n}`, kind: "meaning", word: { w: "a", ipa: "", vi: "b" }, key: "k", options: ["b"], answer: 0 });
 const out = (n: number): Outcome => ({ item: q(n), ok: true, retry: false });
@@ -35,6 +35,16 @@ describe("a session left in the middle", () => {
     const key = sessionKey(null, null);
     saveSession(key, "2026-12-24", now({ answer: { kind: "tiles", words: ["she's"] } }));
     expect(loadSession(key, "2026-12-24")).toMatchObject({ index: 1, answer: null, graded: null });
+  });
+
+  it("of new words is opened again with the words it was chosen for, and not without them", () => {
+    const bunch = { topics: ["a1/gia-dinh"], fresh: ["a1/uncle"], known: ["a1/baby"] };
+    saveSession(BUNCH_SESSION, "2026-12-24", now({ bunch }));
+    expect(loadSession(BUNCH_SESSION, "2026-12-24")?.bunch).toEqual(bunch);
+    saveSession(BUNCH_SESSION, "2026-12-24", now());
+    expect(loadSession(BUNCH_SESSION, "2026-12-24")).toBeNull();
+    saveSession(BUNCH_SESSION, "2026-12-24", now({ bunch: { ...bunch, known: [3] } as never }));
+    expect(loadSession(BUNCH_SESSION, "2026-12-24")).toBeNull();
   });
 
   it("is not worth keeping before its first answer", () => {

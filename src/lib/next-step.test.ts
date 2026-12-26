@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Course, Lesson } from "@/content/types";
+import { topicsIn } from "./bank";
 import { getCourses, summarizeCourse } from "./content";
-import { courseStanding, coursePath, currentLevel, isCovered, knownWords, lessonNeeds, lessonsOf, levelBand, levelOpened, nextCourse, nextStep, pastTest, practiceStart, REVIEW_HREF, stepAfter, studyStep, topicsHref, wordsMet } from "./learn-path";
+import { courseStanding, coursePath, currentLevel, isCovered, lessonNeeds, lessonsOf, levelBand, levelOpened, nextCourse, pastTest, REVIEW_HREF, stepAfter, studyStep, wordsMet } from "./learn-path";
+import { BUNCH_HREF, knownWords, nextStep, practiceStart, topicsHref } from "./next-step";
 import { TAUGHT_AT_ONCE } from "./due";
 import { MARKS_OF, PARTS } from "./part-marks";
 import { applyCompleteLesson, applyFinishSession, applyPlacement, customWordKey, emptyState, lessonKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
@@ -514,8 +516,11 @@ describe("old things first", () => {
   });
 
   it("words the learner added bring no review about, but one that is opened teaches a few", () => {
-    const s = { ...due(3), topics: [topicKey(A1.slug, A1.wordBank![0].id)] };
-    expect(nextStep(all, s, TODAY)).toMatchObject({ reviewFirst: false, review: { words: 3, taught: 0, added: 4 } });
+    const custom = Array.from({ length: 40 }, (_, i) => ({ word: `gadget${i}`, meaning: "đồ", example: "", ipa: "", addedAt: "2026-12-01T00:00:00.000Z" }));
+    expect(nextStep(all, { ...due(3), custom }, TODAY)).toMatchObject({ reviewFirst: false, review: { words: 3, taught: 0, added: 4 } });
+    // those of a topic come eight at a time in sessions of their own
+    const one = { ...emptyState(), topics: [topicKey(A1.slug, topicsIn(A1)[0].id)] };
+    expect(nextStep(all, one, TODAY)!.review.added).toBe(0);
   });
 
   it("never more than four in a row", () => {
@@ -534,8 +539,8 @@ describe("old things first", () => {
   });
 
   it("nor do those of a word-bank topic the learner took out of their review", () => {
-    const topic = A1.wordBank![0];
-    const key = vocabKey(A1.slug, topic.words[0].word);
+    const topic = topicsIn(A1)[0];
+    const key = vocabKey(A1.slug, topic.words[0]);
     expect(knownWords(all, emptyState())(key)).toBe(false);
     expect(knownWords(all, { ...emptyState(), topics: [topicKey(A1.slug, topic.id)] })(key)).toBe(true);
   });
@@ -548,13 +553,32 @@ describe("old things first", () => {
     expect(open(applyPlacement(emptyState(), "B1", "B2", 60, at("2026-12-01")), all.map((c) => (c === B2 ? asWhole(c) : c)))).toBe(`/luyen/${B2.slug}/${study(B2)[0].slug}`);
     expect(open(due(22))).toBe(REVIEW_HREF);
     expect(open(cover(emptyState(), A1, study(A1)))).toBe(REVIEW_HREF);
+    // new words, when the learner is behind with them: not before a review that comes first
+    expect(open(cover(emptyState(), A1, study(A1).slice(0, 3)))).toBe(BUNCH_HREF);
+    expect(open(due(3))).toBe(BUNCH_HREF);
     const weak = A1.modules[1].lessons.find((l) => l.review)!;
     expect(open(test(cover(emptyState(), A1, study(A1)), A1, 40, [weak.slug]))).toBe(`/luyen/${A1.slug}/${weak.slug}`);
-    expect(open(test(cover(emptyState(), C1, study(C1)), C1, 90))).toBe(REVIEW_HREF);
+    // every level passed: the words left, then only the reviews
+    const end = test(cover(emptyState(), C1, study(C1)), C1, 90);
+    expect(open(end)).toBe(BUNCH_HREF);
+    const every = all.flatMap((c) => topicsIn(c).flatMap((t) => t.words.map((w) => vocabKey(c.slug, w))));
+    expect(open({ ...end, srs: Object.fromEntries(every.map((k) => [k, { box: 5, due: "2027-02-01" }])) })).toBe(REVIEW_HREF);
   });
 
   it("without a network it opens the review, which is kept on the device: a new lesson is not", () => {
     expect(practiceStart(nextStep(all, due(3), TODAY)!, false)).toBe(REVIEW_HREF);
+  });
+
+  it("new words come from the bank as it stands on the page, in the order it is learned; none before the second lesson", () => {
+    expect(nextStep(all, emptyState(), TODAY)!.bunch).toMatchObject({ now: false, met: 0, topic: { id: topicsIn(A1)[0].id } });
+    expect(nextStep(all, cover(emptyState(), A1, study(A1).slice(0, 1)), TODAY)!.bunch!.now).toBe(false);
+    const { bunch } = nextStep(all, cover(emptyState(), A1, study(A1).slice(0, 2)), TODAY)!;
+    expect(bunch).toMatchObject({ now: true, met: 0, total: topicsIn(A1).reduce((n, t) => n + t.words.length, 0) });
+    expect(bunch!.words[0].w).toBe(topicsIn(A1)[0].words[0]);
+    // a review first, and they still come after it
+    expect(nextStep(all, due(22), TODAY)).toMatchObject({ reviewFirst: true, bunch: { now: true } });
+    // more waits than a review asks, just after one: the lesson is next, and no new words
+    expect(nextStep(all, { ...due(25), reviews: { n: 1, best: 90, at: "2026-12-22T00:00:00.000Z", run: 1 } }, TODAY)).toMatchObject({ reviewFirst: false, bunch: { now: false } });
   });
 });
 

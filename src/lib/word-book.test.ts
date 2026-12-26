@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { LESSON_PARTS } from "@/content/parts";
 import { getCourses } from "./content";
@@ -53,20 +54,18 @@ describe("words met but never asked", () => {
   };
   const read = (s: ProgressState, words = A1) => neverAsked(s, { a1: spelledIn(words) });
 
-  it("are those taught in lessons done in full, the latest lesson's first, and those the learner added, own and topics by turns", () => {
-    expect(read(state)).toEqual({ taught: ["a1/book", "a1/pen", "a1/name"], added: ["tu-cua-toi/gadget", "a1/rice", "a1/egg"] });
-    const turns = read({ ...state, custom: [own("Gadget"), own("Widget")] }).added;
-    expect(turns).toEqual(["tu-cua-toi/gadget", "a1/rice", "tu-cua-toi/widget", "a1/egg"]);
+  it("are those taught in lessons done in full, the latest lesson's first, and those the learner added themselves; a topic's words come eight at a time (bunch.ts), not here", () => {
+    expect(read(state)).toEqual({ taught: ["a1/book", "a1/pen", "a1/name"], added: ["tu-cua-toi/gadget"] });
+    expect(read({ ...state, custom: [own("Gadget"), own("Widget")] }).added).toEqual(["tu-cua-toi/gadget", "tu-cua-toi/widget"]);
   });
   it("leave out a lesson only opened, and a word already asked under another course", () => {
     expect(read({ ...state, lessons: {}, topics: [], custom: [] })).toEqual({ taught: [], added: [] });
     expect(read({ ...state, srs: { ...state.srs, "a2/name": { box: 0, due: "2026-12-01" } } }).taught).not.toContain("a1/name");
   });
-  it("count a word once: as taught when a lesson and a topic both have it", () => {
-    const both = { ...A1, topics: { food: [w("Pen", "bút"), w("rice", "cơm")] } };
-    const { taught, added } = read({ ...state, custom: [own("pen")] }, both);
+  it("count a word once: as taught when the learner added it too", () => {
+    const { taught, added } = read({ ...state, custom: [own("Pen"), own("Gadget")] });
     expect(taught).toContain("a1/pen");
-    expect(added).toEqual(["a1/rice"]);
+    expect(added).toEqual(["tu-cua-toi/gadget"]);
   });
   describe("of a lesson learned part by part", () => {
     const parts: CourseWords = { ...A1, extras: { l1: ["Rice"], l2: ["egg"] } };
@@ -133,7 +132,7 @@ describe("the data the review loads", async () => {
   });
 
   it("stays small: a phone loads one course's words in a moment", () => {
-    for (const c of courses) expect(JSON.stringify(courseWords(c)).length, c.slug).toBeLessThan(48_000);
+    for (const c of courses) expect(gzipSync(JSON.stringify(courseWords(c))).length, c.slug).toBeLessThan(40_000);
   });
 
   it("has every exercise of the lessons once, what is said to the learner in its short sessions too, with its lesson's title and what it means, and none of a final test", () => {

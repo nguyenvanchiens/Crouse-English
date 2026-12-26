@@ -1,10 +1,8 @@
 import { FINAL_PASS } from "@/content/review";
 import type { Course, Lesson, LessonPart, Level, Module } from "@/content/types";
 import { addedAfter, askedLessons, suggestCourseSlug } from "./course-utils";
-import { dueMistakes, dueWords, needsReview, reviewPlan, waitingFor, type ReviewPlan } from "./due";
 import { owedPart, partToDo } from "./parts";
-import { cardOf, COVER_BEST, customWordKey, lessonKey, topicKey, vocabKey, type PracticeRecord, type ProgressState } from "./progress-core";
-import { neverAsked, type CourseSpelling } from "./word-book";
+import { cardOf, COVER_BEST, lessonKey, vocabKey, type PracticeRecord, type ProgressState } from "./progress-core";
 
 /*
  * The learner's way through the courses: which level they are on, how far, and the one thing to do next. Every
@@ -132,7 +130,7 @@ export const hasBegun = (course: Course, state: ProgressState): boolean => times
 
 const open = (courses: Course[]) => courses.filter((c) => c.status === "open" && c.modules.length > 0);
 /** The courses from A1 to C1, in order. */
-const ladder = (courses: Course[]) =>
+export const ladder = (courses: Course[]) =>
   open(courses)
     .filter((c) => c.goal === "lo-trinh")
     .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
@@ -300,54 +298,6 @@ export function stepAfter(course: Course, lesson: Lesson, state: ProgressState):
   return partly ? go(partly) : step;
 }
 
-/**
- * Whether a card's key leads to a word in the learner's review: one that a lesson teaches, a word-bank topic's while it
- * is added, or their own. Takes the courses with their words' spelling (summarizeCourse).
- */
-export function knownWords(courses: Course[], state: ProgressState): (key: string) => boolean {
-  const keys = new Set(state.custom.map((c) => customWordKey(c.word)));
-  for (const c of courses) {
-    for (const l of lessonsOf(c)) {
-      for (const s of l.steps) if (s.type === "vocab") for (const w of s.words) keys.add(vocabKey(c.slug, w.word));
-      for (const w of l.extras ?? []) keys.add(vocabKey(c.slug, w));
-    }
-    for (const t of c.wordBank ?? []) if (state.topics.includes(topicKey(c.slug, t.id))) for (const w of t.words) keys.add(vocabKey(c.slug, w.word));
-  }
-  return (key) => keys.has(key);
-}
-
-/** The words a course teaches, as they are written. */
-const spellings = (c: Course): CourseSpelling => ({
-  lessons: Object.fromEntries(lessonsOf(c).map((l) => [l.slug, l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word) : []))])),
-  topics: Object.fromEntries((c.wordBank ?? []).map((t) => [t.id, t.words.map((w) => w.word)])),
-  extras: Object.fromEntries(lessonsOf(c).flatMap((l) => (l.extras ? [[l.slug, l.extras]] : []))),
-});
-
-/** Where the course's topics are added to the review; the pronunciation course has none of its own. */
-export const topicsHref = (c: Course): string => (c.wordBank?.length ? `/tu-vung/${c.slug}` : "/tu-vung");
-
-export interface NextStep {
-  /** enough waits to be asked for a review to come before the study step */
-  reviewFirst: boolean;
-  /** what a review would ask today, and what it would leave waiting: the one count of what waits */
-  review: ReviewPlan;
-  study: StudyStep;
-}
-
-/** What to do next: the old things when enough of them wait (see needsReview), then the lesson, the test or the next level. */
-export function nextStep(courses: Course[], state: ProgressState, today: string): NextStep | null {
-  const study = studyStep(courses, state);
-  if (!study) return null;
-  const { taught, added } = neverAsked(state, Object.fromEntries(courses.map((c) => [c.slug, spellings(c)])), currentLevel(courses, state)?.slug);
-  const load = {
-    words: dueWords(state.srs, today, knownWords(courses, state)).length,
-    mistakes: dueMistakes(state.mistakes, today).length,
-    taught: taught.length,
-    added: added.length,
-  };
-  return { reviewFirst: needsReview(waitingFor(load), state.reviews.run), review: reviewPlan(load), study };
-}
-
 /** A level as the learner's own strip shows it. */
 export interface LevelMark {
   course: Course;
@@ -425,9 +375,3 @@ export const REVIEW_HREF = "/luyen/on-tap";
 /** Where a study step's main button goes: the quick practice, or the test itself. */
 export const stepHref = (s: StudyStep): string =>
   s.kind === "done" ? REVIEW_HREF : s.kind === "test" ? lessonHref(s.course.slug, s.lesson.slug) : practiceHref(s.course.slug, s.lesson.slug, s.kind === "lesson" ? s.part : undefined);
-
-/**
- * Where "Luyện nhanh" and the calendar's reminder lead: what comes first, but a review instead of a whole test
- * unasked, or of a lesson the device may not have (`online`: whether there is a network).
- */
-export const practiceStart = (n: NextStep, online = true): string => (n.reviewFirst || n.study.kind === "test" || !online ? REVIEW_HREF : stepHref(n.study));

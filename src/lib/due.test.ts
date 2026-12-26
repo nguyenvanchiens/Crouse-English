@@ -37,7 +37,7 @@ describe("the words due on a day", () => {
 
   it("in a heap, late by the very wait each had, are as late as one another: the weakest first", () => {
     const heap = Array.from({ length: HEAP }, (_, i): [string, number, string] => [`b/word${i}`, 1, "2026-12-01"]);
-    expect(dueWords(cards([["a/four", 4, "2026-12-16"], ["a/two", 2, "2026-12-21"], ...heap]), DAY).slice(0, 2)).toEqual(["a/two", "a/four"]);
+    expect(dueWords(cards([["a/four", 4, "2026-12-07"], ["a/two", 2, "2026-12-20"], ...heap]), DAY).slice(0, 2)).toEqual(["a/two", "a/four"]);
   });
 
   it("keep one order however they were saved, so what is promised for tomorrow is what is asked", () => {

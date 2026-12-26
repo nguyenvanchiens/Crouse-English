@@ -50,9 +50,9 @@ export function glossText(paragraphs: readonly string[], glossary: readonly { wo
   const longest = Math.max(1, ...[...meanings.keys()].map((k) => k.split(" ").length));
 
   return paragraphs.map((text) => {
-    // words at the even places' matches, what stands between them kept as it is
-    const parts = text.match(/[\p{L}]+(?:['’-][\p{L}]+)*['’]?|[^\p{L}]+/gu) ?? [];
-    const isWord = (i: number) => i < parts.length && /^\p{L}/u.test(parts[i]);
+    // words, and what stands between them, kept as it is; an e-mail address is no word
+    const parts = text.match(/\S+@\S+[\p{L}\p{N}]|[\p{L}]+(?:['’-][\p{L}]+)*['’]?|[^\p{L}]+/gu) ?? [];
+    const isWord = (i: number) => i < parts.length && /^\p{L}/u.test(parts[i]) && !parts[i].includes("@");
     const out: GlossPiece[] = [];
     const add = (piece: GlossPiece) => {
       const last = out.at(-1);

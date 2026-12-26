@@ -4,7 +4,7 @@ import { getCourses, summarizeCourse } from "@/lib/content";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { lessonsOf } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
-import { A1_TAKES, hoursOfLevels, levelRows } from "@/lib/pitch";
+import { A1_TAKES, LEVEL_HOURS, levelRows } from "@/lib/pitch";
 import { reviewFiles } from "@/lib/review-source";
 import { SITE_URL, siteLd } from "@/lib/site";
 import { FirstLesson } from "@/components/learner/first-lesson";
@@ -17,14 +17,14 @@ import { Mascot } from "@/components/ui/mascot";
 const PROMISES = ["Không cần tài khoản", "Chấm ngay từng câu", "Nhắc học mỗi ngày"];
 
 /** `hours`: how many hours of lessons a level has, "11,5–13". */
-const faqs = (hours: string) => [
+const FAQS = [
   {
     q: "Mình mất gốc hoàn toàn thì học được không?",
     a: "Được, và bạn vào thẳng A1. Bài đầu tiên là chào hỏi và nói tên mình. Từ nào cũng có nghĩa tiếng Việt, phiên âm và nút nghe.",
   },
   {
     q: "Mỗi ngày nên học bao lâu?",
-    a: `Một lượt ${SHORT} mỗi ngày là đủ để giữ nhịp; học đều mỗi ngày một chút nhớ lâu hơn dồn cả buổi mỗi tuần. Mỗi ngày một lượt thì ${A1_TAKES.one} xong A1, hai lượt thì ${A1_TAKES.two}.`,
+    a: `Một lượt ${SHORT} mỗi ngày là đủ để giữ nhịp; học đều mỗi ngày một chút nhớ lâu hơn dồn cả buổi mỗi tuần. Mỗi ngày một lượt thì ${A1_TAKES.one} xong A1, hai lượt thì ${A1_TAKES.two}, ba lượt thì ${A1_TAKES.three}.`,
   },
   {
     q: "Có mất phí hay phải tạo tài khoản không?",
@@ -36,7 +36,7 @@ const faqs = (hours: string) => [
   },
   {
     q: "Học hết các khóa thì mình đạt được C1 không?",
-    a: `Chỉ học bài thì chưa đủ. Mỗi cấp có khoảng ${hours} giờ bài học, còn Cambridge English ước tính cần khoảng 700–800 giờ học và luyện tập, tính từ đầu, để đạt C1. Khóa học là phần lõi: từ vựng, ngữ pháp, bài đọc và bài tập theo đúng trình tự. Trang của từng cấp chỉ rõ nên nghe, đọc, viết và nói thêm gì ngoài khóa.`,
+    a: `Chỉ học trên trang thì chưa đủ. Học đều hết 5 cấp, bạn gặp khoảng 3.000–4.000 từ hay dùng và hiểu phần lớn chữ trong một đề C1, mất khoảng ${LEVEL_HOURS} giờ mỗi cấp. Cambridge English ước tính cần khoảng 700–800 giờ, tính từ đầu, để đạt C1. Phần còn lại là nghe, đọc nhiều, tập nói với người thật và nhờ người sửa bài viết. Trang của từng cấp chỉ rõ nên làm thêm gì.`,
   },
 ];
 
@@ -122,7 +122,7 @@ export default async function Home() {
         <section id="hoi-dap" className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
           <h2 className={H2}>Câu hỏi thường gặp</h2>
           <div className="mt-8 space-y-3">
-            {faqs(hoursOfLevels(courses)).map((f) => (
+            {FAQS.map((f) => (
               <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
           </div>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Course, Lesson, LessonPart } from "@/content/types";
+import { topicsIn } from "./bank";
 import { getCourses, outlineCourse, summarizeCourse } from "./content";
 import { courseStanding, isCovered, lessonsOf, levelOpened, studyStep } from "./learn-path";
 import { applyCompleteLesson, applyFinishSession, applyPlacement, applyPutAside, emptyState, lessonKey, vocabKey, type ProgressState } from "./progress-core";
@@ -17,6 +18,7 @@ const WHOLE = asWhole(B2);
 const withWhole = all.map((c) => (c === B2 ? WHOLE : c));
 const study = (c: Course) => lessonsOf(c).filter((l) => !l.final);
 const final = (c: Course) => lessonsOf(c).find((l) => l.final)!;
+const size = (c: Course) => topicsIn(c).reduce((n, t) => n + t.words.length, 0);
 const now = new Date("2026-12-10T08:00:00");
 const EVERY_PART = [...PARTS, ...PARTS.flatMap((p) => MARKS_OF[p])];
 const cover = (s: ProgressState, c: Course): ProgressState => ({
@@ -252,8 +254,8 @@ describe("what a certificate still needs", () => {
 
 describe("where the learner is, under the strip of levels", () => {
   it("tells the level, how far, and what its test brings", () => {
-    expect(whereLine(all, emptyState())).toEqual({ now: `Đang học A1: đã qua 0/${study(A1).length} bài.`, then: "Bài kiểm tra cuối khóa: chưa làm. Đạt 70% là lên A2." });
-    expect(whereLine(all, test(cover(emptyState(), C1), C1, 90))).toEqual({ now: `Đang học C1: đã qua ${study(C1).length}/${study(C1).length} bài.`, then: "Bài kiểm tra cuối khóa: đạt 90%." });
+    expect(whereLine(all, emptyState())).toEqual({ now: `Đang học A1: đã qua 0/${study(A1).length} bài, gặp 0/${size(A1)} từ theo chủ đề.`, then: "Bài kiểm tra cuối khóa: chưa làm. Đạt 70% là lên A2." });
+    expect(whereLine(all, test(cover(emptyState(), C1), C1, 90))).toEqual({ now: `Đang học C1: đã qua ${study(C1).length}/${study(C1).length} bài, gặp 0/${size(C1)} từ theo chủ đề.`, then: "Bài kiểm tra cuối khóa: đạt 90%." });
   });
 
   it("tells the pronunciation course while that is studied, and the level it leads to", () => {

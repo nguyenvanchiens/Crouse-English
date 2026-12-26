@@ -463,6 +463,39 @@ export function SpeakView({ item, graded, onAnswer }: ViewOf<"speak">) {
   );
 }
 
+/** A sentence with a gap; `shown`: the word put in it. */
+function GapSentence({ prompt, shown }: { prompt: string; shown: string | null }) {
+  const [before, after = ""] = prompt.split("___");
+  return (
+    <>
+      <SoundsWhole>{before}</SoundsWhole>
+      <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center ${/^[.,!?;:]/.test(after) ? "" : "mr-1"} ${shown ? "rounded-t-md bg-sun-soft" : ""}`}>
+        {shown ?? <span className="sr-only">chỗ trống</span>}
+      </span>
+      <SoundsWhole>{after}</SoundsWhole>
+    </>
+  );
+}
+/** The word in the gap: the right one once checked, before that the one picked. */
+const inGap = (options: readonly string[], right: number, picked: number | null, graded: Graded | null): string | null => (graded ? options[right] : picked !== null ? options[picked] : null);
+
+/** A word in its own sentence, the sentence's meaning beside it: which one goes there. */
+function GapView({ item, answer, graded, onAnswer }: ViewOf<"gap">) {
+  const value = answer?.kind === "choice" ? answer.index : null;
+  return (
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
+      <ItemTitle>Chọn từ đúng để điền vào chỗ trống</ItemTitle>
+      <div>
+        <Bubble lang="en">
+          <GapSentence prompt={item.prompt} shown={inGap(item.options, item.answer, value, graded)} />
+        </Bubble>
+        {item.word.exVi && <p className="mt-2 px-1 text-pretty text-ink-soft">{item.word.exVi}</p>}
+      </div>
+      <Options options={item.options} answerIndex={item.answer} value={value} graded={graded} onPick={(i) => onAnswer({ kind: "choice", index: i })} speakText={(o) => fillGap(item.prompt, o)} grid lang="en" />
+    </div>
+  );
+}
+
 function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exercise, { kind: "multiple-choice" | "listen-choose" }> } & Pick<ItemViewProps, "answer" | "graded" | "onAnswer" | "tts">) {
   const value = answer?.kind === "choice" ? answer.index : null;
   const pick = (i: number) => onAnswer({ kind: "choice", index: i });
@@ -485,20 +518,12 @@ function ExerciseChoice({ x, answer, graded, onAnswer, tts }: { x: Extract<Exerc
     );
   }
   const gapped = x.prompt.includes("___");
-  const [before, after = ""] = x.prompt.split("___");
-  const shown = graded ? x.options[x.answer] : value !== null ? x.options[value] : null;
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 short:gap-3">
       <ExerciseTitle>{gapped ? "Chọn từ đúng để điền vào chỗ trống" : "Chọn đáp án đúng"}</ExerciseTitle>
       <Bubble lang={gapped ? "en" : undefined}>
         {gapped ? (
-          <>
-            <SoundsWhole>{before}</SoundsWhole>
-            <span className={`ml-1 inline-block min-w-16 border-b-[3px] border-ink px-1 text-center ${/^[.,!?;:]/.test(after) ? "" : "mr-1"} ${shown ? "rounded-t-md bg-sun-soft" : ""}`}>
-              {shown ?? <span className="sr-only">chỗ trống</span>}
-            </span>
-            <SoundsWhole>{after}</SoundsWhole>
-          </>
+          <GapSentence prompt={x.prompt} shown={inGap(x.options, x.answer, value, graded)} />
         ) : (
           <SoundsWhole>{x.prompt}</SoundsWhole>
         )}
@@ -600,6 +625,8 @@ export function ItemView(props: ItemViewProps) {
     case "listen":
     case "hear":
       return <WordChoiceView {...props} />;
+    case "gap":
+      return <GapView {...props} item={item} />;
     case "pairs":
       return <PairsView {...props} />;
     case "spell":

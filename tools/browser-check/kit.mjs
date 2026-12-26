@@ -127,7 +127,7 @@ export function kit(page, { base, learners }) {
       if (!right) await join(item.pairs[0], item.pairs[1]).then(() => page.waitForTimeout(500));
       for (const p of item.pairs) await join(p, p);
     } else {
-      if (["meaning", "recall", "listen", "hear"].includes(item.kind)) await pick(item.answer, item.options.length);
+      if (["meaning", "recall", "listen", "hear", "gap"].includes(item.kind)) await pick(item.answer, item.options.length);
       else if (item.kind === "spell") await write(item.word.w);
       else if (item.kind === "build") {
         const left = [...item.tiles];
@@ -139,6 +139,17 @@ export function kit(page, { base, learners }) {
       await (item.kind === "scene" ? press("Kiểm tra") : footTap());
     }
     await page.waitForFunction(() => document.querySelector("footer [role=status]")?.textContent, undefined, { timeout: 5000 });
+  };
+
+  /** The screen before a session of new words: taps so many of them away as known, and starts. Returns the words offered at first. */
+  const chooseWords = async (known = 0, seen = async () => undefined) => {
+    const start = page.locator("footer").getByRole("button", { name: /^(Học \d+ từ này|Kiểm lại \d+ từ)$/ });
+    await start.waitFor({ timeout: 15000 });
+    const offered = await main.locator("li button span[lang=en]").allInnerTexts();
+    for (let i = 0; i < known; i++) await main.locator("ul").first().locator("li button").nth(i).click();
+    await seen();
+    await start.click();
+    return offered;
   };
 
   /** Plays a quick session to its last question; `before` may take one over by returning true. Returns their kinds. */
@@ -178,5 +189,5 @@ export function kit(page, { base, learners }) {
     throw new Error("the end screens do not end");
   };
 
-  return { page, base, learners, failures, errors, facts, expect, main, flat, goto, screen, words, saved, swap, noBars, as, misfits, question, bare, tap, footTap, answer, play, ending };
+  return { page, base, learners, failures, errors, facts, expect, main, flat, goto, screen, words, saved, swap, noBars, as, misfits, question, bare, tap, footTap, answer, chooseWords, play, ending };
 }

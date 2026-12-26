@@ -30,6 +30,8 @@ export interface Learner {
   gain?: number;
   /** adds the first word-bank topic of the course that day */
   topicOn?: number;
+  /** of the new words offered, the share they know already and tap away */
+  knows?: number;
   /** adds a word of their own every so many days */
   ownEvery?: number;
   /** never right, whatever it knows */
@@ -130,7 +132,9 @@ export function mindOf({ right = 0.85, half = 1.3, gain = 2.1, hopeless = false,
   const knew = (cards: ProgressState["srs"], since: number) => {
     for (const [k, { box }] of Object.entries(cards)) memory.set(k, { half: firm ? half * gain ** box : half * 2, at: -since });
   };
+  /** A word they knew before the site brought it up. */
+  const known = (key: string, day: number) => void memory.set(key, { half: half * gain ** 5, at: day });
   /** The words they were taught or asked, however long ago. */
   const met = () => [...memory.keys()];
-  return { recall, study, askLine, play, knew, met };
+  return { recall, study, askLine, play, knew, known, met };
 }

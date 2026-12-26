@@ -29,10 +29,13 @@ import {
   type Outcome,
   type PracticePack,
 } from "@/lib/practice";
-import { currentLevel, lessonsOf, REVIEW_HREF } from "@/lib/learn-path";
+import type { Bunch } from "@/lib/bunch";
+import { currentLevel, lessonsOf, REVIEW_HREF, studyStep } from "@/lib/learn-path";
 import { endedWith, HEARD_AGAIN, piecesToHear } from "@/lib/listen-again";
 import { getOwn, isWritten, nameIn, nothingToTell, ownIn, setOwn, type OwnText } from "@/lib/own-text";
 import { partsOf, partToOpen } from "@/lib/parts";
+import { BUNCH_HREF } from "@/lib/next-step";
+import { buildBunch } from "@/lib/practice-bunch";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
 import { buildPart } from "@/lib/practice-parts";
 import { progress, useProgress } from "@/lib/progress";
@@ -41,7 +44,7 @@ import { sessionData, warmReview, type SessionData } from "@/lib/review-data";
 import type { ReviewIndex } from "@/lib/review-source";
 import { overPiece } from "@/lib/scene-credit";
 import { addSeen, getSeen } from "@/lib/seen";
-import { clearSession, loadSession, saveSession, sessionKey } from "@/lib/session-store";
+import { BUNCH_SESSION, clearSession, loadSession, saveSession, sessionKey, type BunchPick } from "@/lib/session-store";
 import { loadClip, speak, stopSound } from "@/lib/sound";
 import { setDefaultAccent, useSpeechSupport } from "@/lib/speech";
 import { TWICE_MS } from "@/lib/twice";
@@ -160,6 +163,12 @@ export function Preparing() {
 
 type RunProps = PracticeProps & { onAgain: (part: LessonPart | null) => void };
 
+/** The new words of a session (see bunch-session.tsx): those chosen, and what they were chosen from. */
+export interface BunchRun {
+  pick: BunchPick;
+  from: Bunch;
+}
+
 /** Fetches what the session brings back from other lessons, for the progress as it is when it starts. */
 function SessionLoader({ state, asked, ...props }: RunProps & { state: ProgressState; asked: string | null }) {
   const { pack, files, courses } = props;
@@ -178,18 +187,26 @@ function SessionLoader({ state, asked, ...props }: RunProps & { state: ProgressS
   return data ? <SessionRun {...props} part={part} data={data} initial={initial} /> : <Preparing />;
 }
 
-function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunProps & { part: LessonPart | null; data: SessionData; initial: ProgressState }) {
+/** The session itself; `bunch`: of new words, with no lesson (`pack` null). */
+export function SessionRun({ pack, part, files, courses, data, initial, bunch, onAgain }: RunProps & { part: LessonPart | null; data: SessionData; initial: ProgressState; bunch?: BunchRun }) {
   useStudyTimer();
   const router = useRouter();
   const { state } = useProgress();
   const { tts, stt } = useSpeechSupport();
   const soundOn = useSoundOn();
   const [day] = useState(todayKey);
-  const storeKey = sessionKey(pack, part);
+  const storeKey = bunch ? BUNCH_SESSION : sessionKey(pack, part);
   const [left] = useState(() => loadSession(storeKey, day));
   const [plan] = useState(() => {
     if (left) return left.queue;
     const old = { srs: initial.srs, today: day, tts, rng: Math.random, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(initial) };
+    if (bunch) {
+      const keyed = (keys: string[]) => keys.flatMap((key) => {
+          const word = data.book.get(key);
+          return word ? [{ key, word }] : [];
+        });
+      return buildBunch({ fresh: keyed(bunch.pick.fresh), known: keyed(bunch.pick.known) }, old);
+    }
     const pieces = !pack || pack.review ? piecesToHear(initial, data.pieces, getSeen(HEARD_AGAIN)) : [];
     if (!pack) return buildReview({ ...old, pieces });
     const ctx = { ...old, pieces, stt, seen: getSeen(seenKey(pack)), sessions: sessionsBefore(initial, pack.course, pack.lesson, part) };
@@ -256,8 +273,8 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     if (done || plan.length === 0) return;
     const seconds = Math.max(0, Math.round((Date.now() - startedAt.current) / 1000));
     // kept to the end of the day it is left on, also when it was begun before midnight
-    saveSession(storeKey, todayKey(), { queue, index, answer, graded, outcomes, resolved, combo, seconds, marks: [...marks.current], heard: [...heard.current] });
-  }, [done, plan, storeKey, queue, index, answer, graded, outcomes, resolved, combo]);
+    saveSession(storeKey, todayKey(), { queue, index, answer, graded, outcomes, resolved, combo, seconds, marks: [...marks.current], heard: [...heard.current], ...(bunch ? { bunch: bunch.pick } : {}) });
+  }, [done, plan, storeKey, bunch, queue, index, answer, graded, outcomes, resolved, combo]);
   // the speaker buttons on the question read it in its own voice
   useEffect(() => {
     if (item) setDefaultAccent(itemVoice(item, british));
@@ -291,7 +308,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
 
   const foot = useMemo(() => ({ slot, noteSlot, mainRef: primaryRef }), [slot, noteSlot]);
 
-  if (done) return <SessionDone pack={pack} part={part} courses={courses} book={data.book} waiting={data.waiting(done.after)} missing={data.missing} info={done} onAgain={() => onAgain(part)} />;
+  if (done) return <SessionDone pack={pack} part={part} courses={courses} book={data.book} waiting={data.waiting(done.after)} ahead={(ask) => data.ahead(courses, ask)} missing={data.missing} info={done} bunch={bunch} onAgain={() => onAgain(part)} />;
   if (!item) return <NothingToReview missing={data.missing} courses={courses} state={state} onRetry={() => onAgain(part)} />;
 
   const pending = new Set(queue.slice(graded ? index + 1 : index).map(questionId));
@@ -323,6 +340,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
       exercises: [...summary.exercises, ...data.gone.map((key) => ({ key, ok: true }))],
       lessonWords: pack ? ownWordKeys(pack) : [],
       ...(part ? { part, marks: leaves() } : {}),
+      ...(bunch ? { bunch: { topics: bunch.pick.topics, known: bunch.pick.known } } : {}),
       xp: sessionXp(summary),
     });
     clearSession();
@@ -331,8 +349,10 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
     addSeen(HEARD_AGAIN, summary.exerciseIds.filter((x) => ended.includes(x)));
     if (pack) addSeen(seenKey(pack), summary.exerciseIds.filter((x) => !ended.includes(x)));
     // tomorrow opens at once, without a network too: what is asked for through the service worker it keeps (see public/sw.js)
-    void warmReview(files, after, todayKey()).then((needed) => {
-      if (navigator.serviceWorker?.controller) for (const url of ["/", REVIEW_HREF, ...needed]) void fetch(url).catch(() => undefined);
+    const study = studyStep(courses, after);
+    const coming = study && data.ahead(courses, { state: after, study, reviewFirst: false, waiting: 0 });
+    void warmReview(files, after, todayKey(), currentLevel(courses, after)?.slug ?? null, data.topicFiles(coming)).then((needed) => {
+      if (navigator.serviceWorker?.controller) for (const url of ["/", REVIEW_HREF, BUNCH_HREF, ...needed]) void fetch(url).catch(() => undefined);
       // and the recordings of the lesson's other parts, the next one most likely
       for (const clip of recordingsOf(pack)) void loadClip(clip);
     });
@@ -462,7 +482,7 @@ function SessionRun({ pack, part, files, courses, data, initial, onAgain }: RunP
   const primaryOff = !card && graded === null && (answer === null || item.kind === "pairs" || item.kind === "speak");
   const word = "word" in item ? item.word : null;
   const unclear = graded ? notHeard(graded) : [];
-  const label = labelOf(item, pack !== null) ?? (left && index === left.index ? { text: "Tiếp từ chỗ bạn dừng", tone: "border-ink/25 bg-card" } : null);
+  const label = labelOf(item, pack !== null || bunch !== undefined) ?? (left && index === left.index ? { text: "Tiếp từ chỗ bạn dừng", tone: "border-ink/25 bg-card" } : null);
   const ownFoot = OWN_FOOT.has(item.kind) && !graded;
   const desk: Desk = {
     next,

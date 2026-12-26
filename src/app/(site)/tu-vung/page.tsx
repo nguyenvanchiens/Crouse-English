@@ -15,8 +15,8 @@ export default async function WordBanksPage() {
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-16">
       <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Kho từ vựng</h1>
       <p className="mt-3 max-w-2xl text-pretty text-ink-soft sm:mt-4 sm:text-lg">
-        Bài học chỉ dạy vài trăm từ; để đọc và nghe thoải mái ở mỗi cấp, bạn cần nhiều hơn thế. Kho từ vựng chia theo chủ đề,
-        bạn chọn chủ đề cần học và ôn mỗi ngày theo lịch lặp lại ngắt quãng.
+        Bài học chỉ dạy vài trăm từ; để đọc và nghe thoải mái ở mỗi cấp, bạn cần nhiều hơn thế. Từ trong kho được xen vào giữa
+        các bài, mỗi lượt 8 từ. Muốn học trước, chọn cấp rồi chọn chủ đề.
       </p>
       <VocabLevels levels={levels} />
     </div>

@@ -26,7 +26,7 @@ describe("vocabulary spaced repetition", () => {
     let s = applyReviewWord(emptyState(), key, true, now);
     expect(s.srs[key]).toEqual({ box: 1, due: "2026-09-27" });
     s = applyReviewWord(s, key, true, now);
-    expect(s.srs[key]).toEqual({ box: 2, due: "2026-09-28" });
+    expect(s.srs[key]).toEqual({ box: 2, due: "2026-09-29" });
     expect(s.streak.current).toBe(1);
   });
   it("sends a missed card back to box 0, due tomorrow", () => {
@@ -37,8 +37,8 @@ describe("vocabulary spaced repetition", () => {
     let s = emptyState();
     for (let i = 0; i < SRS_INTERVALS.length + 3; i++) s = applyReviewWord(s, key, true, now);
     expect(s.srs[key].box).toBe(SRS_INTERVALS.length);
-    // four months (30 days until 2026-12-23): a word known for a month makes room for those being learned
-    expect(s.srs[key].due).toBe("2027-01-24");
+    // a year: a word known for months makes room for those being learned
+    expect(s.srs[key].due).toBe("2027-09-26");
   });
   it("treats unseen cards as due and seen ones by date", () => {
     expect(isDue(undefined, "2026-09-26")).toBe(true);

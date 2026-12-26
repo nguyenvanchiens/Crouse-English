@@ -3,7 +3,7 @@ import type { Exercise, LessonPart } from "@/content/types";
 import { apartFrom, comingWords, dueWords, reviewPlan, TAUGHT_AT_ONCE } from "./due";
 import type { Piece } from "./listen-again";
 import { freshWords } from "./new-words";
-import { buildable, choice, distractors, isScored, sentenceOf, sentenceTiles, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
+import { buildable, choice, distractors, gapOf, isScored, sentenceOf, sentenceTiles, type Item, type Mistake, type PackWord, type PracticePack } from "./practice";
 import { secondsOf, SESSION_SECONDS, sessionSeconds } from "./practice-time";
 import { cardOf, exerciseKey, lessonKey, marksOf, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { normalize } from "./scoring";
@@ -85,7 +85,8 @@ type QuizKind = "meaning" | "recall" | "listen" | "hear";
 
 /** An exercise answered by picking or ordering what is on the screen; the others are typed from memory. */
 export const isPicked = (x: Exercise) => x.kind === "multiple-choice" || x.kind === "listen-choose" || x.kind === "reorder";
-const spellable = (w: PackWord, max = 12) => /^[a-z'-]+$/i.test(w.w) && w.w.length >= 2 && w.w.length <= max;
+/** Whether a word can be typed: plain letters, and not many. */
+export const spellable = (w: PackWord, max = 12) => /^[a-z'-]+$/i.test(w.w) && w.w.length >= 2 && w.w.length <= max;
 const sounds = (a: PackWord, b: PackWord) => normalize(a.w) === normalize(b.w) || (a.ipa !== "" && a.ipa === b.ipa);
 
 /** Wrong answers for a learner with only a word or two of their own to choose among. */
@@ -109,6 +110,15 @@ export function kit({ srs, today, tts, rng }: BuildContext, book: WordBook) {
     const theirs = among(near);
     const wrong = theirs.length < 3 ? among([...near, ...PLAIN.filter(apart)]) : theirs;
     return { id: id(kind), kind, word: x.word, key: x.key, ...choice(of(x.word), wrong, rng), ...old(x) };
+  };
+  /** A word taken out of its example, to be found among others of the session (`beside`) and those around it; null where its example does not serve. */
+  const gap = (x: Ask, beside: readonly Ask[]): Item | null => {
+    const prompt = gapOf(x.word);
+    if (prompt === null) return null;
+    const apart = (w: PackWord) => !sharesMeaning(w, x.word) && !sounds(w, x.word);
+    const near = distractors(x.word.w, beside.map((b) => b.word).filter(apart).map((w) => w.w), 3, rng);
+    const wrong = near.length === 3 ? near : [...near, ...distractors(x.word.w, book.near(x.key).filter(apart).map((w) => w.w).filter((w) => !near.includes(w)), 3 - near.length, rng)];
+    return { id: id("gap"), kind: "gap", word: x.word, key: x.key, prompt, ...choice(x.word.w, wrong, rng), ...old(x) };
   };
   let asked = 0;
   /** Every third one by ear; and the harder the longer it will be away once right: recognised at first, then recalled. */
@@ -134,6 +144,7 @@ export function kit({ srs, today, tts, rng }: BuildContext, book: WordBook) {
 
   return {
     quiz,
+    gap,
     quizByBox,
     fillBoard,
     board,

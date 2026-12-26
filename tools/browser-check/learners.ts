@@ -1,7 +1,9 @@
 import { writeFileSync } from "node:fs";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
-import { lessonsOf, nextStep, REVIEW_HREF, stepHref } from "@/lib/learn-path";
+import { lessonsOf, REVIEW_HREF, stepHref } from "@/lib/learn-path";
+import { bunchText } from "@/lib/bunch-text";
+import { BUNCH_HREF, nextStep } from "@/lib/next-step";
 import { MARKS_OF, partsOf } from "@/lib/part-marks";
 import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, applyPutAside, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
 import { REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
@@ -113,6 +115,7 @@ function cardOf(saved: string | null, parts: string | null) {
   if (Object.keys(state.practiced).length + Object.keys(state.lessons).length === 0) return null;
   const next = nextStep(courses.map(summarizeCourse), state, TODAY)!;
   if (next.reviewFirst) return { title: reviewText(next.review).title, button: REVIEW_NOW, href: REVIEW_HREF };
+  if (next.bunch?.now) return { title: bunchText(next.bunch).title, button: bunchText(next.bunch).action, href: BUNCH_HREF };
   const { title, action } = stepText(next.study);
   return { title, button: action, href: stepHref(next.study) };
 }

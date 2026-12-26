@@ -7,21 +7,26 @@ import type { Course, Lesson, LessonPart } from "@/content/types";
 import { PartStrip } from "@/components/learner/part-strip";
 import { Mascot } from "@/components/ui/mascot";
 import { wonBadges, type Badge } from "@/lib/badges";
+import type { Bunch } from "@/lib/bunch";
+import { bunchDone, learnWords, metLine } from "@/lib/bunch-text";
 import { bonusLine, cardNote, chainText, doneSteps, hourText, inGoogle, isBehind, justPassed, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
 import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
+import { BUNCH_HREF } from "@/lib/next-step";
 import { comingText, grewLine, onlyRead, partEnd, partMarks } from "@/lib/part-text";
 import type { PracticePack, SessionSummary } from "@/lib/practice";
 import { progress, useProgress } from "@/lib/progress";
 import { cardOf, lessonKey, studySeconds, suggestedGoal, todayKey, vocabKey, type ProgressState } from "@/lib/progress-core";
 import { questsFor } from "@/lib/quests";
+import type { Asking } from "@/lib/review-data";
 import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { addSeen, getSeen } from "@/lib/seen";
 import { tomorrowOf } from "@/lib/tomorrow";
 import { dropSecondTap, TWICE_MS } from "@/lib/twice";
 import type { Waiting, WordBook } from "@/lib/word-book";
+import type { BunchRun } from "./practice-session";
 import { QuestRow } from "./quest-row";
 import { Confetti } from "./confetti";
 import { GoalStep, RemindStep } from "./done-ask";
@@ -93,8 +98,10 @@ function Calf({ pose, height, sun, children }: { pose: Pose; height: string; sun
 
 /** What was practised, and what it is made of. */
 interface DoneProps {
-  /** the lesson; null after a review */
+  /** the lesson; null after a review, and after new words */
   pack: PracticePack | null;
+  /** the new words it was about */
+  bunch?: BunchRun;
   /** the same in its course's outline */
   of: { course: Course; lesson: Lesson } | null;
   /** which of its parts it was */
@@ -103,6 +110,8 @@ interface DoneProps {
   book: WordBook;
   /** words still never asked */
   waiting: Waiting;
+  /** the new words still to come */
+  ahead: (ask: Asking) => Bunch | null;
   /** some old words did not load */
   missing: boolean;
   /** the next step, reviews aside */
@@ -140,10 +149,16 @@ function PartLines({ of: { course, lesson }, part, info, onAgain }: { of: { cour
   );
 }
 
+/** How many words of the level the learner has met now. */
+function BunchLine({ from, after }: BunchRun & { after: ProgressState }) {
+  const more = from.words.filter((x) => x.course === from.course.slug && cardOf(after.srs, x.key) !== undefined).length;
+  return <p className="mt-2 text-balance font-semibold">{metLine({ ...from, met: from.met + more })}.</p>;
+}
+
 /** Words listed on the result screen, at most: a review asks more than fit. */
 const WORDS_SHOWN = 15;
 
-function ResultStep({ pack, of, part, info, book, won, onAgain, children }: DoneProps & { won: Badge[]; onAgain: () => void; children: ReactNode }) {
+function ResultStep({ pack, bunch, of, part, info, book, won, onAgain, children }: DoneProps & { won: Badge[]; onAgain: () => void; children: ReactNode }) {
   const gained = Math.max(0, info.after.points.earned - info.before.points.earned);
   const points = useCountUp(gained);
   const accuracy = useCountUp(info.summary.accuracy);
@@ -155,7 +170,9 @@ function ResultStep({ pack, of, part, info, book, won, onAgain, children }: Done
   const done =
     of && part
       ? partEnd(info.before, info.after, of.course, of.lesson, part, perfect)
-      : { title: reviewTitle(reviewed ? info.summary.words : [], perfect), under: pack?.title ?? "Ôn bài cũ" };
+      : bunch
+        ? { title: bunchDone(bunch.pick.fresh.length, bunch.pick.known.length, perfect), under: bunch.from.topic.title }
+        : { title: reviewTitle(reviewed ? info.summary.words : [], perfect), under: pack?.title ?? "Ôn bài cũ" };
   const pose = resultPose(info.summary);
   const bonus = bonusLine(info.before, info.after);
   return (
@@ -171,6 +188,7 @@ function ResultStep({ pack, of, part, info, book, won, onAgain, children }: Done
       <h1 className={`mt-5 short:mt-3 ${reviewed && !perfect ? COUNTING : HEADLINE}`}>{done.title}</h1>
       <p className="mt-1 text-balance text-lg leading-snug text-ink-soft">{done.under}</p>
       {pack && info.own && info.own.length > 0 && <OwnWords lead={ownLead(part, info.after.parts[lessonKey(pack.course, pack.lesson)] ?? [])} sentences={info.own} />}
+      {bunch && <BunchLine {...bunch} after={info.after} />}
       {of && part && <PartLines of={of} part={part} info={info} onAgain={onAgain} />}
       {pack && !of?.lesson.parts && <LessonLine pack={pack} info={info} />}
       {won.length > 0 && (
@@ -186,7 +204,7 @@ function ResultStep({ pack, of, part, info, book, won, onAgain, children }: Done
       {bonus && <p className="mt-3 text-balance font-semibold">{bonus}</p>}
       {words.length > 0 && (
         <div className="mt-6 short:mt-4">
-          <p className="text-sm font-semibold text-ink-soft">{!reviewed ? "Từ vừa luyện" : perfect ? `Nhớ ${words.length}/${words.length} từ` : "Từ vừa ôn"}</p>
+          <p className="text-sm font-semibold text-ink-soft">{!reviewed || bunch ? "Từ vừa luyện" : perfect ? `Nhớ ${words.length}/${words.length} từ` : "Từ vừa ôn"}</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-2">
             {words.slice(0, WORDS_SHOWN).map((w) => (
               <li key={w.key} lang="en" className={`flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold ${w.ok ? "border-leaf bg-leaf-soft" : "border-tangerine-deep bg-tangerine-soft"}`}>
@@ -208,8 +226,8 @@ function ResultStep({ pack, of, part, info, book, won, onAgain, children }: Done
 const WEEKDAY = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
 /** What waits tomorrow, by name: a reason to come back that is about the lesson and its words, not only the number of days. */
-function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) {
-  const next = tomorrowOf({ state: info.after, book, study, pack, today: todayKey(), waiting, missing });
+function TomorrowCard({ pack, info, book, waiting, missing, study, ahead }: DoneProps) {
+  const next = tomorrowOf({ state: info.after, book, study, pack, today: todayKey(), waiting, missing, ahead: (reviewFirst, waits) => study && ahead({ state: info.after, study, reviewFirst, waiting: waits }) });
   if (!next) return null;
   const list = (words: string[]) => (
     <strong lang="en" className="font-bold">{words.join(", ")}</strong>
@@ -232,7 +250,7 @@ function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) 
             {testName(study.course)}. {passLine(study.course, study.opens)}.
           </p>
         )}
-        {!review && lesson}
+        {next.kind === "lesson" && lesson}
         {next.again.length > 0 && (
           <p className="mt-1">
             Xem bạn còn nhớ {list(next.again)} không{review && next.more > 0 ? `, cùng ${wordCount(next.more)} khác` : ""}.
@@ -247,7 +265,14 @@ function TomorrowCard({ pack, info, book, waiting, missing, study }: DoneProps) 
         ) : (
           next.added > 0 && <p className="mt-1">Học {next.added} từ mới.</p>
         )}
-        {review && lesson}
+        {next.bunch ? (
+          <p className="mt-1">
+            {review ? "Rồi học" : "Học"} {next.bunch.count} từ mới: {list(next.bunch.words)}
+            {next.bunch.count > next.bunch.words.length && "…"}
+          </p>
+        ) : (
+          review && lesson
+        )}
       </div>
     </div>
   );
@@ -385,13 +410,14 @@ function AfterLesson({ pack, part, study, talk, onAgain }: { pack: PracticePack;
  * The ways on from a review: the lesson it was put before, or a second review while many words are left (see
  * needsReview). When some of them did not load only home can tell, which counts them without their files.
  */
-function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps & { onAgain: () => void }) {
+function AfterReview({ info, book, waiting, missing, study, ahead, onAgain }: DoneProps & { onAgain: () => void }) {
   const today = todayKey();
   const words = dueWords(info.after.srs, today, (k) => book.get(k) !== undefined).length;
   const taught = waiting.taught.length;
   const left = waitingFor({ words, mistakes: dueMistakes(info.after.mistakes, today).length, taught, added: waiting.added.length });
   const another = !missing && needsReview(left, info.after.reviews.run);
-  const on = !missing && study && study.kind !== "done" ? study : null;
+  const coming = !missing && study ? ahead({ state: info.after, study, reviewFirst: false, waiting: 0 }) : null;
+  const on = coming?.now ? { href: BUNCH_HREF, says: learnWords(coming) } : !missing && study && study.kind !== "done" ? { href: stepHref(study), says: stepLink(study, null) } : null;
   return (
     <>
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
@@ -401,8 +427,8 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
           </Link>
         )}
         {another && on ? (
-          <Link href={stepHref(on)} className={LINK}>
-            {stepLink(on, null)}
+          <Link href={on.href} className={LINK}>
+            {on.says}
           </Link>
         ) : (
           (left > 0 || !on) && (
@@ -420,13 +446,47 @@ function AfterReview({ info, book, waiting, missing, study, onAgain }: DoneProps
           </button>
         </div>
       ) : on ? (
-        <Link href={stepHref(on)} className={MAIN}>
-          {stepLink(on, null)}
+        <Link href={on.href} className={MAIN}>
+          {on.says}
         </Link>
       ) : (
         <Link href="/" className={MAIN}>
           Về trang học
         </Link>
+      )}
+    </>
+  );
+}
+
+/** The ways on from new words: the lesson they were put before, or, with every level passed, more of them. */
+function AfterBunch({ info, study, ahead, onAgain }: DoneProps & { onAgain: () => void }) {
+  const more = study && ahead({ state: info.after, study, reviewFirst: false, waiting: 0 });
+  const on = study && study.kind !== "done" ? study : null;
+  const again = more && (
+    <button type="button" onClick={onAgain} className={on ? LINK : MAIN}>
+      {learnWords(more).replace("Học", "Học thêm")}
+    </button>
+  );
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
+        {(on || more) && (
+          <Link href="/" className={LINK}>
+            Về trang học
+          </Link>
+        )}
+        {on && again}
+      </div>
+      {on ? (
+        <Link href={stepHref(on)} className={MAIN}>
+          {stepLink(on, null)}
+        </Link>
+      ) : (
+        (again ?? (
+          <Link href="/" className={MAIN}>
+            Về trang học
+          </Link>
+        ))
       )}
     </>
   );
@@ -499,7 +559,9 @@ export function SessionDone({ courses, onAgain, ...shown }: Omit<DoneProps, "stu
       <footer className="shrink-0 border-t-2 border-ink/15 bg-card pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 short:pb-2 short:pt-2">
         <div onClickCapture={beforeTap} className="mx-auto flex w-full max-w-4xl flex-col-reverse gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 short:flex-row short:items-center short:justify-between">
           {at === steps.length - 1 ? (
-            pack ? (
+            props.bunch ? (
+              <AfterBunch {...props} onAgain={onAgain} />
+            ) : pack ? (
               <AfterLesson pack={pack} part={part} study={props.study} talk={talk} onAgain={onAgain} />
             ) : (
               <AfterReview {...props} onAgain={onAgain} />

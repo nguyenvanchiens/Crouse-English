@@ -1,15 +1,21 @@
 import type { Lesson, LessonPart } from "@/content/types";
 import { FINAL_PER_CHAPTER } from "@/content/review";
+import { topicsIn } from "@/lib/bank";
+import { bankMet, KNOWN, type Bunch } from "@/lib/bunch";
+import { bunchData } from "@/lib/bunch-data";
+import { chosen } from "@/lib/bunch-text";
 import { getCourses, summarizeCourse } from "@/lib/content";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { dueMistakes, dueWords, NEW_PLACES, reviewPlan, spellingOf } from "@/lib/due";
 import { lessonOutcome } from "@/lib/lesson-outcome";
-import { courseStanding, currentLevel, isCovered, lessonsOf, nextStep, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
+import { courseStanding, currentLevel, isCovered, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
+import { nextStep } from "@/lib/next-step";
 import { endedWith, HEARD_AGAIN, piecesToHear } from "@/lib/listen-again";
 import { partsOf } from "@/lib/part-marks";
 import { partToOpen } from "@/lib/parts";
 import { isScored, itemWords, seeded, sessionXp, summarize, type Item, type PracticePack } from "@/lib/practice";
 import { buildReview, buildSession, sessionsBefore } from "@/lib/practice-build";
+import { buildBunch } from "@/lib/practice-bunch";
 import { realAfter } from "@/lib/pack-parts";
 import { buildPack } from "@/lib/practice-pack";
 import { buildPart } from "@/lib/practice-parts";
@@ -66,8 +72,8 @@ export interface Look {
   topic: number;
 }
 
-/** What a session was: a part of a lesson, a lesson as a whole, a chapter gone over, or a review of everything learned. */
-export type SessionKind = LessonPart | "lesson" | "chapter" | "review";
+/** What a session was: a part of a lesson, a lesson as a whole, a chapter gone over, new words of the word bank, or a review of everything learned. */
+export type SessionKind = LessonPart | "lesson" | "chapter" | "bunch" | "review";
 /** The seconds a session takes: as it is put together, and with the questions that came back. */
 export type Took = [planned: number, played: number];
 
@@ -78,6 +84,8 @@ export interface AtTest {
   days: number;
   sessions: number;
   reviews: number;
+  /** of the level's words by topic, those met */
+  bank: string;
   took: Took[];
   /** how many words the lessons asked of this learner teach, and which of them they were never taught */
   words: number;
@@ -143,6 +151,8 @@ interface Opened {
   place: Place;
   items: Item[];
   data: SessionData;
+  /** of new words: which, and those of them the learner said they know */
+  bunch?: { from: Bunch; topics: string[]; known: string[] };
 }
 /** What an end screen said, the lesson it came after (null after a review), and the day it speaks of. */
 interface Promised {
@@ -151,8 +161,20 @@ interface Promised {
   from: PracticePack | null;
 }
 
-export async function live(learner: Learner, seed: number, days: number, looksAt: readonly number[]): Promise<Story> {
-  const { sessions, extra = false, skips = false, full = () => false, inFull = false, away = () => false, right = 0.85, topicOn = -1, ownEvery = 0, later = 0, leaves = 0, wanders = 0, start = emptyState, since = 25, level = "A1" } = learner;
+/** For who wants to know more of a life than its story tells (see whole.ts). */
+export interface Told {
+  /** every session, as it was played */
+  session?: (kind: SessionKind, course: string | null, lesson: string | null, screens: readonly Item[], day: number) => void;
+  /** a test taken, passed or not */
+  test?: (course: string, score: number, day: number, state: ProgressState, recall: (key: string) => number) => void;
+  /** a lesson done in full */
+  full?: (course: string, lesson: Lesson, day: number) => void;
+  /** a day is over; `true` ends the story there */
+  evening?: (day: number, study: StudyStep["kind"], state: ProgressState, recall: (key: string) => number) => boolean;
+}
+
+export async function live(learner: Learner, seed: number, days: number, looksAt: readonly number[], told: Told = {}): Promise<Story> {
+  const { sessions, extra = false, skips = false, full = () => false, inFull = false, away = () => false, right = 0.85, topicOn = -1, knows = 0, ownEvery = 0, later = 0, leaves = 0, wanders = 0, start = emptyState, since = 25, level = "A1" } = learner;
   const theirs = outline(suggestCourseSlug(level));
   const rng = seeded(seed);
   const mind = mindOf(learner, rng);
@@ -165,7 +187,8 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
   const story: Story = { looks: {}, sessions: 0, reviews: 0, days: 0, row: 0, promises: 0, kept: 0, named: 0, asked: 0, took: {}, waited: {}, test: null, broken: [] };
   const fail = (what: string, how: string) => void story.broken.push({ what, day: day + 1, how });
   const watch = watchOf(state, fail);
-  const topic = theirs.wordBank![0];
+  // one the sessions of new words come to last: adding a topic already in would take it out
+  const topic = topicsIn(theirs).at(-1)!;
   /** exercises and test questions met, by lesson, the oldest first */
   const seen = new Map<string, string[]>();
   const met = (lesson: string, ids: string[]) => void seen.set(lesson, remember(seen.get(lesson) ?? [], ids));
@@ -187,8 +210,24 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     return { place, data, items: part && part !== "words" ? buildPart(pack, part, ctx) : buildSession(pack, { ...ctx, words: part === "words" }) };
   };
 
+  /** Puts a session of new words together as bunch-session.tsx does. */
+  const openedBunch = async (): Promise<Opened | null> => {
+    const data = await bunchData(index, state, today, summaries);
+    if (!data?.bunch) return null;
+    const from = data.bunch;
+    const known: string[] = [];
+    for (const x of from.words) if (known.length < KNOWN && chosen(from.words, known).some((p) => p?.key === x.key) && knows > 0 && rng() < knows) known.push(x.key);
+    for (const k of known) mind.known(k, day);
+    const fresh = chosen(from.words, known).flatMap((x) => (x ? [x.key] : []));
+    const keyed = (keys: string[]) => keys.map((key) => ({ key, word: data.book.get(key)! }));
+    if ([...fresh, ...known].some((k) => !data.book.get(k)?.ex)) fail("a new word without its example", [...fresh, ...known].join(", "));
+    const items = buildBunch({ fresh: keyed(fresh), known: keyed(known) }, { srs: state.srs, today, tts: true, rng, book: data.book, mistakes: data.mistakes, missing: data.missing, ...data.waiting(state) });
+    const topics = [...new Set(from.words.filter((x) => fresh.includes(x.key) || known.includes(x.key)).map((x) => topicKey(x.course, x.topic)))];
+    return { place: { pack: null, part: null }, data, items, bunch: { from, topics, known } };
+  };
+
   /** Plays a session to its end and records it as practice-session.tsx does; what the part left. */
-  const finish = ({ place, items, data }: Opened): string[] => {
+  const finish = ({ place, items, data, bunch }: Opened): string[] => {
     const { pack, part } = place;
     for (const k of new Set(items.flatMap(itemWords))) {
       const card = state.srs[k];
@@ -197,7 +236,9 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
       story.waited[late] = (story.waited[late] ?? 0) + 1;
     }
     const { screens, outcomes, marks } = mind.play(items, place, day, state.mistakes);
-    (story.took[part ?? (pack ? (pack.review ? "chapter" : "lesson") : "review")] ??= []).push([Math.round(sessionSeconds(items)), Math.round(sessionSeconds(screens))]);
+    const kind: SessionKind = bunch ? "bunch" : (part ?? (pack ? (pack.review ? "chapter" : "lesson") : "review"));
+    told.session?.(kind, pack?.course ?? null, pack?.lesson ?? null, screens, day);
+    (story.took[kind] ??= []).push([Math.round(sessionSeconds(items)), Math.round(sessionSeconds(screens))]);
     const s = summarize(outcomes);
     const before = state;
     state = applyFinishSession(
@@ -212,6 +253,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
         exercises: [...s.exercises, ...data.gone.map((key) => ({ key, ok: true }))],
         lessonWords: pack && !pack.review ? pack.words.map((w) => vocabKey(pack.course, w.w)) : [],
         ...(part ? { part, marks } : {}),
+        ...(bunch ? { bunch: { topics: bunch.topics, known: bunch.known } } : {}),
         xp: sessionXp(s),
       },
       now,
@@ -221,7 +263,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     const ended = endedWith(items);
     met(HEARD_AGAIN, s.exerciseIds.filter((x) => ended.includes(x)));
     if (!pack) {
-      story.reviews++;
+      if (!bunch) story.reviews++;
       return marks;
     }
     met(lessonKey(pack.course, pack.lesson), s.exerciseIds.filter((x) => !ended.includes(x)));
@@ -237,6 +279,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     for (const s of lesson.steps) if (s.type === "vocab") for (const w of s.words) mind.study(vocabKey(course.slug, w.word), day);
     state = applyCompleteLesson(state, course.slug, lesson.slug, Math.round(right * 100), now, lesson.review ? "review" : "lesson", lessonOutcome(course, lesson, answers));
     if (lesson.parts) state = applyLeaveMarks(state, course.slug, lesson.slug, ["heard:talk", ...(lesson.parts.hear || realAfter(course, lesson) ? ["hear", "heard:hear"] : [])]);
+    told.full?.(course.slug, lesson, day);
     watch.close(step.course, step.lesson);
     row = 0;
   };
@@ -247,7 +290,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
       // two courses may teach one spelling: learned in either, it is known
       const known = new Set(mind.met().map(spellingOf));
       const words = wordsOf(watch.asked(theirs));
-      story.test = { day: day + 1, days: story.days, sessions: story.sessions, reviews: story.reviews, took: Object.values(story.took).flat(), words: words.length, left: words.filter((w) => !known.has(w)) };
+      story.test = { day: day + 1, days: story.days, sessions: story.sessions, reviews: story.reviews, bank: `${bankMet(theirs, topicsIn(theirs), state).met}/${bankMet(theirs, topicsIn(theirs), state).total}`, took: Object.values(story.took).flat(), words: words.length, left: words.filter((w) => !known.has(w)) };
     }
     const course = whole(step.course.slug);
     const test = lessonsOf(course).find((l) => l.final)!;
@@ -259,9 +302,17 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     const answers = Object.fromEntries(drawn.map((id) => [id, mind.askLine()]));
     const score = percentScore(Object.values(answers).filter(Boolean).length, drawn.length);
     state = applyCompleteLesson(state, course.slug, test.slug, score, now, "final", lessonOutcome(course, test, answers));
+    told.test?.(course.slug, score ?? 0, day, state, (k) => mind.recall(k, day));
     row = 0;
   };
 
+  /** What the end screen says of the next day. */
+  const promised = ({ place, data }: Opened): Promised | null => {
+    const study = studyStep(summaries, state);
+    const ahead = (reviewFirst: boolean, waiting: number) => (study ? data.ahead(summaries, { state, study, reviewFirst, waiting }) : null);
+    const told = tomorrowOf({ state, book: data.book, study, pack: place.pack, today, waiting: data.waiting(state), missing: data.missing, ahead });
+    return told && { day: day + 1, told, from: place.pack };
+  };
   /** Counts an end screen: kept, or what came otherwise. */
   const judge = (told: Tomorrow, otherwise: (string | false)[]) => {
     const broken = otherwise.filter((x) => x !== false);
@@ -308,11 +359,23 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
     ]);
   };
 
+  /** The same for a day that opens on new words: how many, of which topic, and the first of them. */
+  const judgeBunch = ({ told }: Promised, { from }: { from: Bunch }) => {
+    const words = from.words.slice(0, 8).map((x) => x.w);
+    judge(told, [
+      told.kind !== "bunch" && "new words came",
+      told.bunch !== null && told.bunch.count !== words.length && `${words.length} new words`,
+      told.bunch !== null && told.bunch.topic !== from.topic.title && `they were of "${from.topic.title}"`,
+      ...(told.bunch?.words ?? []).map((w, i) => words[i] !== w && `"${w}" was not new word ${i + 1}`),
+    ]);
+  };
+
   for (; day < days; day++) {
     now = new Date(2027, 0, 1 + day, 20);
     today = todayKey(now);
     const addsWord = ownEvery > 0 && day % ownEvery === ownEvery - 1;
     const adds = addsWord || day === topicOn;
+    if (day === topicOn && state.topics.includes(topicKey(theirs.slug, topic.id))) fail("the topic to add was in already", topic.title);
     if (day === topicOn) state = applyToggleTopic(state, topicKey(theirs.slug, topic.id));
     if (addsWord) state = applyAddCustomWord(state, { word: `zz${"abcdefghijklmnopqrstuvwxyz"[Math.floor(day / 26)]}${"abcdefghijklmnopqrstuvwxyz"[day % 26]}`, meaning: `nghĩa ${day}`, example: "", ipa: "" }, now);
     if (!away(day)) {
@@ -342,6 +405,20 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
           if (said && !goesPast) judge(said.told, [said.told.kind !== "test" && "the test came"]);
           takeTest(study);
           n++;
+          continue;
+        }
+        // who goes past the review goes by the link under it, which leads to the lesson
+        if (!next.reviewFirst && next.bunch?.now) {
+          const session = await openedBunch();
+          if (!session) {
+            fail("new words offered that did not come", next.bunch.topic.title);
+            break;
+          }
+          if (said && !adds) judgeBunch(said, session.bunch!);
+          finish(session);
+          row = 0;
+          n++;
+          promise = promised(session);
           continue;
         }
         const step = reviewFirst ? null : lessonIn(study);
@@ -379,15 +456,15 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
         if (step && (!part || session.place.part === part)) watch.led(step);
 
         const marks = finish(session);
-        const { place, data } = session;
+        const { place } = session;
         if (step) watch.did(step.course, step.lesson, place.part, marks, owed);
         row = step === null && study.kind !== "done" ? row + 1 : 0;
         story.row = Math.max(story.row, row);
         n++;
-        const told = tomorrowOf({ state, book: data.book, study: studyStep(summaries, state), pack: place.pack, today, waiting: data.waiting(state), missing: data.missing });
-        promise = told && { day: day + 1, told, from: place.pack };
+        promise = promised(session);
       }
     }
+    if (told.evening?.(day, studyStep(summaries, state)!.kind, state, (k) => mind.recall(k, day + 1))) break;
     if (looksAt.includes(day + 1)) {
       const waiting = await waitingNow();
       const tomorrow = addDays(today, 1);
@@ -405,7 +482,7 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
         fixed,
         lessons: summaries.reduce((n, c) => n + courseStanding(c, state).covered, 0),
         levels: summaries.filter((c) => courseStanding(c, state).passed).length,
-        topic: topic.words.filter((w) => state.srs[vocabKey(theirs.slug, w.word)]).length,
+        topic: topic.words.filter((w) => state.srs[vocabKey(theirs.slug, w)]).length,
       };
     }
   }

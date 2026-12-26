@@ -39,14 +39,11 @@ export function levelRows(courses: readonly Course[]): LevelRow[] {
   });
 }
 
-/** Hours of lessons in one level of the way to C1, from the shortest to the longest: "11,5–13". */
-export function hoursOfLevels(courses: readonly Course[]): string {
-  const hours = courses.filter((c) => c.status === "open" && c.goal === "lo-trinh").map(contentHours);
-  return [...new Set([Math.min(...hours), Math.max(...hours)])].map(formatHours).join("–");
-}
+/** How long A1 takes with one, two or three short sessions every day, new words and reviews among them, as tools/learner-sim finds it. */
+export const A1_TAKES = { one: "khoảng 11 tháng", two: "khoảng 6 tháng rưỡi", three: "khoảng 5 tháng" };
 
-/** How long A1 takes with one or two short sessions every day, and with two from Monday to Friday, as tools/learner-sim finds it. */
-export const A1_TAKES = { one: "khoảng 7 tháng", two: "khoảng 3 tháng rưỡi", weekdays: "khoảng 5 tháng" };
+/** Hours a level takes in short sessions, new words and reviews among them, by the same measure. */
+export const LEVEL_HOURS = "40–70";
 
 export interface PartLine {
   part: LessonPart;

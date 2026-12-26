@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { FINAL_SLUG } from "@/content/review";
 import { getCourses, summarizeCourse } from "./content";
 import { badgeShelf, badges } from "./badges";
-import { courseStanding, nextStep } from "./learn-path";
+import { courseStanding } from "./learn-path";
+import { nextStep } from "./next-step";
 import {
   applyDailyGoal,
   applyStudyTime,
@@ -106,13 +107,15 @@ describe("course summaries", () => {
     expect(view(courseProgress(slim, state))).toEqual(view(courseProgress(course, state)));
     expect({ ...courseStanding(slim, state), next: null }).toEqual({ ...courseStanding(course, state), next: null, test: { ...courseStanding(slim, state).test } });
     // and what a review holds: the words due, a lesson's and those of a topic added, not those of one left out; and the
-    // rest of that lesson and of that topic, never asked
+    // rest of that lesson, never asked, its own words and those of its texts
     const taught = course.modules[0].lessons[0].steps.flatMap((s) => (s.type === "vocab" ? s.words : []));
     const words = [taught, course.wordBank![0].words, course.wordBank![1].words].map((l) => vocabKey(course.slug, l[0].word));
     const due = { ...state, srs: Object.fromEntries(words.map((k) => [k, { box: 1, due: "2026-10-20" }])) };
     const { review } = nextStep([course], due, "2026-10-20")!;
     expect(review).toMatchObject({ words: 2, mistakes: 0, taught: taught.length - 1, added: 4 });
     expect(nextStep([slim], due, "2026-10-20")!.review).toEqual(review);
+    // the words of the topics are the same, though the order they are learned in is known to the summary alone
+    expect(nextStep([slim], due, "2026-10-20")!.bunch!.total).toBe(nextStep([course], due, "2026-10-20")!.bunch!.total);
     expect(JSON.stringify(slim).length).toBeLessThan(JSON.stringify(course).length / 5);
   });
 });
