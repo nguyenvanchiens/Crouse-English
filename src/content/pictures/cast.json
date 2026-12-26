@@ -100,5 +100,14 @@
   "tu-de-nham-va-ngon-ngu-uoc-luong": [{ "who": "Oliver", "at": 39, "high": 28 }, { "who": "Linh", "at": 67, "high": 34 }],
   "dao-ngu-de-nhan-manh": [{ "who": "Chị Hà", "at": 33, "high": 31 }, { "who": "Tom", "at": 69, "high": 29 }],
   "cau-che-va-nhan-manh": [{ "who": "David", "at": 34, "high": 28 }, { "who": "Minh", "at": 70, "high": 27 }],
-  "dieu-kien-nang-cao": [{ "who": "Anh Nam", "at": 30, "high": 32 }, { "who": "Bà Carter", "at": 73, "high": 34 }]
+  "dieu-kien-nang-cao": [{ "who": "Anh Nam", "at": 30, "high": 32 }, { "who": "Bà Carter", "at": 73, "high": 34 }],
+  "bang-thai-cach": [{ "who": "Chị Thu", "at": 37, "high": 33 }, { "who": "Ông Weber", "at": 62, "high": 28 }],
+  "lap-luan-va-phan-bien": [{ "who": "Ông Klein", "at": 31, "high": 21 }, { "who": "Chị Hương", "at": 70, "high": 30 }],
+  "dong-tu-tuong-thuat": [{ "who": "Daniel", "at": 39, "high": 31 }, { "who": "Chị Thảo", "at": 64, "high": 34 }],
+  "bi-dong-nang-cao": [{ "who": "Chị Hạnh", "at": 38, "high": 41 }, { "who": "Duy", "at": 66, "high": 28 }],
+  "menh-de-quan-he-nang-cao": [{ "who": "Bà Kim", "at": 36, "high": 43 }, { "who": "Chị Phương", "at": 68, "high": 32 }],
+  "ngon-ngu-tinh-te": [{ "who": "James", "at": 34, "high": 31 }, { "who": "Linh", "at": 71, "high": 39 }],
+  "van-phong-hoc-thuat": [{ "who": "Giáo sư Clarke", "at": 38, "high": 34 }, { "who": "Hà", "at": 66, "high": 42 }],
+  "trang-tu-binh-luan": [{ "who": "Anh Khoa", "at": 21, "high": 34 }, { "who": "Sarah", "at": 42, "high": 38 }],
+  "viet-luan-va-tom-tat": [{ "who": "Tiến sĩ Evans", "at": 33, "high": 36 }, { "who": "Nam", "at": 73, "high": 37 }]
 }

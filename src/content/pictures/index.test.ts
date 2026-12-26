@@ -15,17 +15,10 @@ import words from "./words.json";
 const FOLDER = "public/du-lieu/tranh/";
 const lessons = COURSES.filter((c) => c.status === "open").flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ course: c.slug, l }))));
 
-/** Conversations still without their drawing: every screen does without, until it is drawn. */
-const TO_DRAW = [
-  "bang-thai-cach", "lap-luan-va-phan-bien", "dong-tu-tuong-thuat", "bi-dong-nang-cao",
-  "menh-de-quan-he-nang-cao", "ngon-ngu-tinh-te", "van-phong-hoc-thuat", "trang-tu-binh-luan",
-  "viet-luan-va-tom-tat",
-];
-
 describe("the pictures of the lessons", () => {
-  it("every lesson learned part by part has the scene of its conversation, but for those still to be drawn", () => {
-    expect(lessons.filter(({ l }) => l.parts && !scenePicture(l.slug)).map(({ l }) => l.slug)).toEqual(TO_DRAW);
-    for (const { l } of lessons) if (l.parts && !TO_DRAW.includes(l.slug)) expect(scenePicture(l.slug), l.slug).toMatch(new RegExp(`^/du-lieu/tranh/${l.slug}\\.[0-9a-f]{10}\\.webp$`));
+  it("every lesson learned part by part has the scene of its conversation", () => {
+    expect(lessons.filter(({ l }) => l.parts && !scenePicture(l.slug)).map(({ l }) => l.slug)).toEqual([]);
+    for (const { l } of lessons) if (l.parts) expect(scenePicture(l.slug), l.slug).toMatch(new RegExp(`^/du-lieu/tranh/${l.slug}\\.[0-9a-f]{10}\\.webp$`));
     expect(scenePicture("no-such-lesson")).toBeNull();
   });
 

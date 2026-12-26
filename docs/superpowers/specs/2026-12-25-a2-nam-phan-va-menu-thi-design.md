@@ -53,7 +53,6 @@ Nông trại và mọi trò chơi, điểm, xu, trần điểm mỗi ngày, mụ
 
 ## 8. Còn để lại
 
-- Đề thi thử chỉ có cho A1. Cấp trên cần tìm đề mẫu miễn phí phù hợp trước.
-- A2 chưa có đoạn nghe người thật; giọng hội thoại của A2 là giọng máy.
-- B1 đến C1: xem `2026-12-26-b1-b2-c1-nam-phan-design.md`. Khóa phát âm vẫn luyện cả bài trong một lượt.
+- Đề thi thử A2 đến C1, đoạn nghe người thật từ A2, B1 đến C1 và khóa phát âm theo năm phần: làm xong ngày 2026-12-26, xem `2026-12-26-b1-b2-c1-nam-phan-design.md`.
+- Giọng hội thoại của A2 là giọng máy.
 - Chưa đo được điểm của người học thật.
