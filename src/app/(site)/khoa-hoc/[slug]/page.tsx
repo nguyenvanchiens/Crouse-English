@@ -24,13 +24,14 @@ import Link from "next/link";
 const RESOURCE_KIND: Record<StudyResource["kind"], string> = { listening: "Nghe", reading: "Đọc", speaking: "Nói", writing: "Viết", vocab: "Từ vựng" };
 
 export async function generateStaticParams() {
-  return (await getCourses()).map((c) => ({ slug: c.slug }));
+  // TOEIC, IELTS and the children's have a page of their own beside this one
+  return (await getCourses()).filter((c) => c.status === "open").map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/khoa-hoc/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const course = await getCourse(slug);
-  return course ? { title: `${course.title} | Crouse English`, description: course.summary, ...(course.status === "soon" ? { robots: { index: false } } : {}) } : {};
+  return course ? { title: `${course.title} | Crouse English`, description: course.summary } : {};
 }
 
 export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
@@ -52,9 +53,6 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
           <span className="rounded-full border-2 border-ink bg-card px-2.5 py-1 min-[22rem]:px-3">
             Trình độ {course.level}, {LEVEL_LABEL[course.level].toLowerCase()}
           </span>
-          {course.status === "soon" && (
-            <span className="rounded-full border-2 border-ink bg-sun px-2.5 py-1 min-[22rem]:px-3">Sắp ra mắt</span>
-          )}
         </p>
         <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5 sm:gap-6">
           <h1 className="min-w-0 text-balance font-display text-[2rem] font-extrabold leading-[1.1] sm:text-5xl">

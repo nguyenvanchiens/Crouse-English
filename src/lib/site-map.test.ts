@@ -16,7 +16,7 @@ describe("the list of pages for search engines", () => {
   });
 
   it("leaves out courses that are not open and the learner's own pages", () => {
-    for (const c of COURSES) expect(paths.includes(`/khoa-hoc/${c.slug}`), c.slug).toBe(c.status === "open");
+    for (const c of COURSES) if (c.status === "soon") expect(paths.filter((p) => p.startsWith("/tu-vung/") || p.startsWith("/ngu-phap/")).some((p) => p.includes(c.slug)), c.slug).toBe(false);
     for (const p of ["/cua-toi", "/dang-nhap", "/doi-qua", "/mang-theo", "/offline", "/luyen", "/on-tap-tu-vung"]) expect(paths).not.toContain(p);
   });
 

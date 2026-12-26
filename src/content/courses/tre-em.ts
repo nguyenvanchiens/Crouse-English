@@ -7,7 +7,7 @@ export const treEm: Course = {
   title: "Tiếng Anh cho trẻ 6–12 tuổi",
   level: "A1",
   goal: "tre-em",
-  summary: "Khóa đang soạn: trẻ học từ vựng và câu ngắn qua trò chơi, bài hát và truyện tranh.",
+  summary: "Những trang tiếng Anh miễn phí cho trẻ và cách học cùng con ở nhà.",
   outcomes: ["Từ vựng về gia đình, trường học, con vật", "Nghe và hát theo bài hát tiếng Anh", "Tự tin nói câu ngắn"],
   audience: ["Trẻ từ 6 đến 12 tuổi", "Phụ huynh muốn con học tiếng Anh tại nhà"],
   faqs: [{ q: "Phụ huynh có cần ngồi cùng con không?", a: "Không bắt buộc. Bài học được thiết kế để trẻ tự học." }],

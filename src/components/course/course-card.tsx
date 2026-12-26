@@ -48,23 +48,3 @@ export function CourseCard({ course }: { course: Course }) {
     </Link>
   );
 }
-
-/** A course that is not open yet, as one compact row: a promise, so it should not take a whole card. */
-export function CourseSoonRow({ course }: { course: Course }) {
-  const meta = GOAL_META[course.goal];
-  const Icon = meta.icon;
-  return (
-    <Link href={`/khoa-hoc/${course.slug}`} className="clay-soft flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-sun-soft">
-      <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${meta.tone}`}>
-        <Icon className="size-5" aria-hidden />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-display text-lg font-bold leading-tight">{course.title}</span>
-        <span className="block text-sm text-ink-soft">Trình độ {course.level}</span>
-      </span>
-      <ArrowRight className="size-5 shrink-0 text-ink-soft" aria-hidden />
-      <span className="sr-only">(sắp ra mắt)</span>
-    </Link>
-  );
-}
-

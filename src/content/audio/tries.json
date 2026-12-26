@@ -1,0 +1,30 @@
+{
+ "toeic-1a": {
+  "src": "/du-lieu/nghe/thi-toeic-1a.7890046e.mp3",
+  "seconds": 13.33
+ },
+ "toeic-1b": {
+  "src": "/du-lieu/nghe/thi-toeic-1b.1f022c60.mp3",
+  "seconds": 15.93
+ },
+ "toeic-2a": {
+  "src": "/du-lieu/nghe/thi-toeic-2a.60c73a48.mp3",
+  "seconds": 10.53
+ },
+ "toeic-2b": {
+  "src": "/du-lieu/nghe/thi-toeic-2b.802963c0.mp3",
+  "seconds": 11.79
+ },
+ "toeic-3": {
+  "src": "/du-lieu/nghe/thi-toeic-3.b7c1cbc7.mp3",
+  "seconds": 30.91
+ },
+ "toeic-4": {
+  "src": "/du-lieu/nghe/thi-toeic-4.718da513.mp3",
+  "seconds": 25.96
+ },
+ "ielts-1": {
+  "src": "/du-lieu/nghe/thi-ielts-1.046395f7.mp3",
+  "seconds": 33.02
+ }
+}

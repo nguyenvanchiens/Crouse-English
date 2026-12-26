@@ -26,9 +26,9 @@ describe("content accessors", () => {
     expect(await getLesson("tieng-anh-a1", "nope")).toBeNull();
     expect(await getLesson("nope", "chao-hoi-va-gioi-thieu")).toBeNull();
   });
-  it("lists every lesson for static params", async () => {
+  it("lists every lesson of the open courses for static params", async () => {
     const params = await getAllLessonParams();
-    const total = COURSES.reduce((n, c) => n + c.modules.reduce((k, m) => k + m.lessons.length, 0), 0);
+    const total = COURSES.filter((c) => c.status === "open").reduce((n, c) => n + c.modules.reduce((k, m) => k + m.lessons.length, 0), 0);
     expect(params).toHaveLength(total);
   });
 });

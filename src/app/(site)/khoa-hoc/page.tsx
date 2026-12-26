@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CourseCard, CourseSoonRow } from "@/components/course/course-card";
+import { CourseCard } from "@/components/course/course-card";
+import { ExamLinks } from "@/components/course/exam-links";
 import { getCourseSummaries } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -10,7 +11,6 @@ export const metadata: Metadata = {
 
 export default async function CoursesPage() {
   const courses = await getCourseSummaries();
-  const soon = courses.filter((c) => c.status === "soon");
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
       <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Khóa học tiếng Anh</h1>
@@ -23,17 +23,10 @@ export default async function CoursesPage() {
           <CourseCard key={c.slug} course={c} />
         ))}
       </div>
-      {soon.length > 0 && (
-        <section aria-labelledby="soon" className="mt-14 sm:mt-16">
-          <h2 id="soon" className="font-display text-2xl font-extrabold">Đang soạn</h2>
-          <p className="mt-2 max-w-2xl text-pretty text-ink-soft">Những khóa này chưa có bài học. Trong lúc chờ, lộ trình A1–C1 ở trên đã dạy đủ nghe, nói, đọc, viết.</p>
-          <div className="mt-5 grid gap-3 lg:grid-cols-3">
-            {soon.map((c) => (
-              <CourseSoonRow key={c.slug} course={c} />
-            ))}
-          </div>
-        </section>
-      )}
+      <section aria-labelledby="exams" className="mt-14 sm:mt-16">
+        <h2 id="exams" className="text-balance font-display text-2xl font-extrabold">Bạn học để thi, hay tìm cho con?</h2>
+        <ExamLinks />
+      </section>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { COURSES } from "@/content";
 import clips from "@/content/audio/clips.json";
 import dialogues from "@/content/audio/dialogues.json";
 import said from "@/content/audio/said.json";
+import tries from "@/content/audio/tries.json";
 import { LESSON_PARTS } from "@/content/parts";
 import { REAL } from "@/content/real";
 import { clipSound, dialogueSound, saidCut } from "./recordings";
@@ -50,7 +51,7 @@ describe.each(lessons.map(({ l, parts, real }) => [l.slug, l, parts, real] as co
 
 describe("the recordings", () => {
   it("are all used", () => {
-    const used = [dialogues, clips, said].flatMap((all) => Object.values(all as Record<string, { src: string }>).map((r) => r.src.replace("/du-lieu/nghe/", "")));
+    const used = [dialogues, clips, said, tries].flatMap((all) => Object.values(all as Record<string, { src: string }>).map((r) => r.src.replace("/du-lieu/nghe/", "")));
     expect(readdirSync(FOLDER).sort()).toEqual([...used].sort());
   });
   it("a thing that was not recorded has none", () => {

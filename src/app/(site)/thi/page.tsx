@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { ExamLinks } from "@/components/course/exam-links";
 import { LEVEL_TONE } from "@/components/course/goal-meta";
 import { ExamResult, PlacementResult } from "@/components/exam-result";
 import { MockExam } from "@/components/lesson/level-gaps";
@@ -77,6 +78,12 @@ export default async function ExamsPage() {
             );
           })}
         </ul>
+      </section>
+
+      <section aria-labelledby="exams" className="mt-10 sm:mt-14">
+        <h2 id="exams" className="font-display text-3xl font-extrabold leading-tight">Sắp thi TOEIC, IELTS?</h2>
+        <p className="mt-2 max-w-2xl text-lg text-ink-soft">Xem đề có gì, làm thử từng phần và biết nên học từ đâu.</p>
+        <ExamLinks exams />
       </section>
     </div>
   );

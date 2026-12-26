@@ -7,7 +7,7 @@ export const ielts: Course = {
   title: "Luyện thi IELTS 6.5+",
   level: "B2",
   goal: "ielts",
-  summary: "Khóa đang soạn: đủ 4 kỹ năng, luyện Writing và Speaking theo tiêu chí chấm của kỳ thi thật.",
+  summary: "Đề IELTS có gì, làm thử từng kỹ năng và nên học từ đâu trước khi luyện đề.",
   outcomes: [
     "Nắm cấu trúc đề và chiến lược làm từng phần",
     "Viết Task 1 và Task 2 đạt band 6.5",

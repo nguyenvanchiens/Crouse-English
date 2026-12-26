@@ -6,7 +6,7 @@ export const COURSE_LINES: Record<string, string> = {
   "tieng-anh-b1": "Kể chuyện mạch lạc, đọc hiểu tin tức, nói lên ý kiến của mình.",
   "tieng-anh-b2": "Cho người đi làm: viết email, họp, thuyết trình, đàm phán.",
   "tieng-anh-c1": "Nói và viết tự nhiên, chặt chẽ, từ cuộc họp đến bài luận.",
-  ielts: "Khóa đang soạn: đủ 4 kỹ năng, theo tiêu chí chấm thi thật.",
+  ielts: "Đề thi có gì, làm thử từng kỹ năng, nên học từ đâu.",
   toeic: "Cho người cần chứng chỉ để ra trường hoặc thăng tiến.",
-  "tre-em": "Khóa đang soạn: từ vựng và câu ngắn qua trò chơi, bài hát.",
+  "tre-em": "Trang miễn phí cho trẻ và cách học cùng con ở nhà.",
 };

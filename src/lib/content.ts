@@ -120,7 +120,7 @@ export async function getLesson(courseSlug: string, lessonSlug: string): Promise
 }
 
 export async function getAllLessonParams(): Promise<{ course: string; lesson: string }[]> {
-  return COURSES.flatMap((c) => flattenLessons(c).map((x) => ({ course: c.slug, lesson: x.lesson.slug })));
+  return COURSES.filter((c) => c.status === "open").flatMap((c) => flattenLessons(c).map((x) => ({ course: c.slug, lesson: x.lesson.slug })));
 }
 
 export async function getPlacementTest(): Promise<PlacementQuestion[]> {

@@ -978,7 +978,7 @@ export const tiengAnhC1: Course = {
   faqs: [
     { q: "Làm sao biết mình đủ trình độ để học C1?", a: "Bạn nên hoàn thành khóa B2 hoặc làm bài kiểm tra đầu vào. Nếu bạn đọc hiểu báo tiếng Anh mà không cần tra từ liên tục, bạn đã sẵn sàng." },
     { q: "Khóa này có giúp mình thi IELTS hay chứng chỉ C1 quốc tế không?", a: "Khóa dạy ngữ pháp, từ vựng và kỹ năng ở trình độ C1, có cả bài đọc dài và bài viết kiểu IELTS Writing Task 2, nên rất có ích khi bạn ôn thi. Tuy vậy, đây không phải khóa luyện đề và không cam kết điểm số." },
-    { q: "Học xong C1 thì học gì tiếp?", a: "Khóa luyện thi IELTS của chúng tôi đang soạn và sắp ra mắt. Trong lúc chờ, hãy theo kế hoạch tự học của khóa này (đọc bài dài, nghe bài giảng, viết bài luận trên Write & Improve và luyện nói trên Speak & Improve) để giữ và nâng trình độ. Nếu muốn thi chứng chỉ C1, bạn có thể luyện với đề mẫu chính thức của Cambridge C1 Advanced trên trang của Cambridge English." },
+    { q: "Học xong C1 thì học gì tiếp?", a: "Muốn thi IELTS thì xem trang IELTS ở mục Khóa học để làm quen với đề. Muốn giữ và nâng trình độ thì theo kế hoạch tự học của khóa này (đọc bài dài, nghe bài giảng, viết bài luận trên Write & Improve và luyện nói trên Speak & Improve). Nếu muốn thi chứng chỉ C1, bạn có thể luyện với đề mẫu chính thức của Cambridge C1 Advanced trên trang của Cambridge English." },
   ],
   status: "open",
   modules: [
