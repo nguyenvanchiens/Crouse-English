@@ -10,7 +10,7 @@ import { LessonPartsNote } from "@/components/course/lesson-parts-note";
 import { Syllabus } from "@/components/course/syllabus";
 import { MockExam } from "@/components/lesson/level-gaps";
 import { COURSE_LINES } from "@/content/course-lines";
-import { getCourse, getCourses } from "@/lib/content";
+import { getCourse, getCourses, outlineCourse } from "@/lib/content";
 import { GUIDED_HOURS, contentHours, flattenLessons, formatHours } from "@/lib/course-utils";
 import { levelPose } from "@/lib/mascot";
 import { partsOf } from "@/lib/part-marks";
@@ -38,6 +38,8 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
   const pose = levelPose(course);
   const inParts = flattenLessons(course).find((x) => x.lesson.parts);
   const passages = realIndex([course]).length;
+  // these two run in the browser, and need no more than the outline: with the whole course the page weighed 700 KB
+  const outline = outlineCourse(course);
 
   return (
     <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-6 px-4 pb-14 pt-6 sm:gap-y-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -63,7 +65,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
 
       <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <div className="lg:sticky lg:top-24">
-          <EnrollPanel course={course} />
+          <EnrollPanel course={outline} />
         </div>
       </aside>
 
@@ -91,7 +93,7 @@ export default async function CoursePage(props: PageProps<"/khoa-hoc/[slug]">) {
           <h2 id="syllabus" className="font-display text-3xl font-extrabold">Giáo trình</h2>
           <div className="mt-6 space-y-4">
             {inParts && <LessonPartsNote level={course.level} parts={partsOf(inParts.lesson)} />}
-            <Syllabus course={course} />
+            <Syllabus course={outline} />
             <MockExam course={course} />
           </div>
         </section>

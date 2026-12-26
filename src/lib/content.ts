@@ -1,7 +1,7 @@
 import { COURSES } from "@/content";
 import { lessonWithMeanings } from "@/content/meanings";
 import { PLACEMENT_QUESTIONS } from "@/content/placement";
-import type { Course, Lesson, Module, PlacementQuestion, VocabWord } from "@/content/types";
+import type { Course, Lesson, LessonMedia, Module, PlacementQuestion, VocabWord } from "@/content/types";
 import { filterCourses, flattenLessons, type CourseFilter } from "./course-utils";
 
 // Data access layer. Swap these bodies for CMS calls later; keep the signatures.
@@ -69,6 +69,21 @@ export function outlineCourse(course: Course): Course {
       lessons: m.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, ...marksOf(l), steps: [] })),
     })),
   };
+}
+
+/**
+ * What of a lesson's course goes to the page with the lesson: the outline, and which lessons have a video, for the
+ * contents beside it. A level's test takes the words' spelling along: a pass says how many of them the learner met.
+ * The lesson itself stands in it whole, as one object, which is written to the page once. With whole courses every
+ * lesson was a page of 700 KB.
+ */
+export function aroundLesson(ctx: LessonContext): LessonContext {
+  const { lesson } = ctx;
+  const course = lesson.final ? { ...summarizeCourse(ctx.course), wordBank: undefined } : outlineCourse(ctx.course);
+  const films = new Set(flattenLessons(ctx.course).flatMap((x) => (x.lesson.media?.kind === "youtube" ? [x.lesson.slug] : [])));
+  const film = { media: { kind: "youtube" } as LessonMedia };
+  const modules = course.modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => (l.slug === lesson.slug ? lesson : { ...l, ...(films.has(l.slug) ? film : {}) })) }));
+  return { ...ctx, course: { ...course, modules }, module: modules.find((m) => m.lessons.includes(lesson))! };
 }
 
 /** The open courses' outlines: what a practice page needs to say what comes next. */
