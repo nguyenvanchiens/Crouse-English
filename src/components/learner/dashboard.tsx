@@ -24,9 +24,9 @@ import { addSeen, getSeen } from "@/lib/seen";
 import { reviewText } from "@/lib/step-text";
 import { useToday } from "@/lib/use-today";
 import { LearnPathView } from "./learn-path-view";
-import { LevelStrip } from "./level-strip";
 import { FreezeOffer, HomeOffer } from "./offers";
 import { BadgeShelf, DailyGoal, WeekChart } from "./progress-widgets";
+import { RoadCard } from "./road-card";
 import { Sentences } from "./sentences";
 import { TodayCard } from "./today-card";
 
@@ -178,7 +178,7 @@ function ShortTiles({ next }: { next: NextStep }) {
 
 /**
  * The home page of a learner who has started, built like a learning app: the one thing to do now up front (old words
- * first when enough wait, else today's lesson), the day's quests, the levels and the course as a winding path, and
+ * first when enough wait, else today's lesson), the road to C1, the day's quests and the course as a winding path, and
  * around them the goal, the review and a daily reminder. Phones get one column in that order, with the button of the one
  * thing to do on their first screen; wide screens put the path in the middle and the rest beside it.
  */
@@ -206,15 +206,14 @@ export function Dashboard({ courses, files, state }: { courses: Course[]; files:
         <div className="min-w-0 space-y-6">
           <TodayCard courses={courses} next={next} state={state} />
           <Learned courses={courses} state={state} />
+          <RoadCard courses={courses} state={state} today={today} />
           <HomeOffer state={state} today={today} />
           <News course={course} state={state} />
           <div className="space-y-6 lg:hidden">
             <QuestCard state={state} today={today} />
             {tiles}
           </div>
-          <LearnPathView key={course.slug} course={course} state={state} step={next.study}>
-            <LevelStrip courses={courses} state={state} />
-          </LearnPathView>
+          <LearnPathView key={course.slug} course={course} state={state} step={next.study} />
           <div className="grid gap-6 xl:grid-cols-2">
             <WeekChart state={state} today={today} />
             <BadgeShelf state={state} />

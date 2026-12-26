@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, ChevronDown, ChevronRight, Crown, Dumbbell, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { LessonIcon } from "@/components/ui/lesson-icon";
 import type { Course, Lesson, LessonPart } from "@/content/types";
@@ -197,7 +197,7 @@ function NodeItem({ course, state, n, step, aside, open, onToggle, onLeave }: { 
  * its "Bắt đầu". A lesson opens its short sessions and its ways in. Nothing is locked. Only today's chapter is unfolded;
  * the others open from their banner. `step`: what the learner studies next. `children`: over the chapters, the levels.
  */
-export function LearnPathView({ course, state, step, children }: { course: Course; state: ProgressState; step: StudyStep; children?: ReactNode }) {
+export function LearnPathView({ course, state, step }: { course: Course; state: ProgressState; step: StudyStep }) {
   const chapters = coursePath(course, state, step.kind === "done" ? null : step.lesson);
   const [open, setOpen] = useState<string | null>(null);
   const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(() => {
@@ -235,7 +235,6 @@ export function LearnPathView({ course, state, step, children }: { course: Cours
           Xem giáo trình
         </Link>
       </div>
-      {children && <div className="mt-5">{children}</div>}
       <div className="mt-6 space-y-4">
         {chapters.map((ch, ci) => {
           const shown = unfolded.has(ch.module.id);

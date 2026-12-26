@@ -9,6 +9,14 @@ export default async function home({ page, learners, as, screen, expect, words, 
       const shown = { title: await words("#today-title"), button: (await link.innerText()).trim(), href: await link.getAttribute("href") };
       expect(JSON.stringify(shown) === JSON.stringify(card), `${name}: ${JSON.stringify(shown)}, not ${JSON.stringify(card)}`);
       facts[name] = `${shown.title} → ${shown.href}`;
+      // where they are on the way to C1, and when they would be there: sooner with more a day
+      const road = page.locator("section[aria-labelledby=road-title]");
+      expect(await road.isVisible(), `${name}: no road to C1`);
+      const when = () => road.locator("dd").last().innerText();
+      await road.getByRole("button", { name: /12 phút/ }).click();
+      const slow = await when();
+      await road.getByRole("button", { name: /24 phút/ }).click();
+      expect(/năm|tháng/.test(slow) && slow !== (await when()), `${name}: the pace changes nothing, ${slow}`);
     } else {
       const ways = await page.locator("main ul").first().getByRole("link").evaluateAll((all) => all.map((a) => ({ to: a.getAttribute("href"), end: a.getBoundingClientRect().bottom })));
       expect(/^\/luyen\/tieng-anh-a1\/chao-hoi-va-gioi-thieu \/luyen\/tieng-anh-a2\/\S+ \/kiem-tra-trinh-do$/.test(ways.map((w) => w.to).join(" ")), `${name}: the ways in are ${JSON.stringify(ways)}`);

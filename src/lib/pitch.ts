@@ -42,6 +42,9 @@ export function levelRows(courses: readonly Course[]): LevelRow[] {
 /** How long A1 takes with one, two or three short sessions every day, new words and reviews among them, as tools/learner-sim finds it. */
 export const A1_TAKES = { one: "khoảng 11 tháng", two: "khoảng 6 tháng rưỡi", three: "khoảng 5 tháng" };
 
+/** All five levels with three short sessions a day, by the same measure: 891 days. */
+export const ALL_TAKE = "khoảng 2 năm rưỡi";
+
 /** Hours a level takes in short sessions, new words and reviews among them, by the same measure. */
 export const LEVEL_HOURS = "40–70";
 

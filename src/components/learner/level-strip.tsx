@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import type { Course } from "@/content/types";
 import { courseStanding, lessonHref, levelBand, type LevelMark } from "@/lib/learn-path";
@@ -15,8 +16,8 @@ const LOOK: Record<LevelMark["state"], { tone: string; said: string }> = {
   ahead: { tone: "border-ink/30 bg-card text-ink-soft", said: "phía trước" },
 };
 
-/** The levels from A1 to C1 in one line, how the learner passed each, and what takes them to the next. */
-export function LevelStrip({ courses, state }: { courses: Course[]; state: ProgressState }) {
+/** The levels from A1 to C1 in one line, how the learner passed each, and what takes them to the next; `children` stand between the two. */
+export function LevelStrip({ courses, state, children }: { courses: Course[]; state: ProgressState; children?: ReactNode }) {
   const band = levelBand(courses, state);
   const where = whereLine(courses, state);
   // of those left behind, the highest: a pass there settles the ones below it as well
@@ -42,6 +43,7 @@ export function LevelStrip({ courses, state }: { courses: Course[]; state: Progr
           </li>
         ))}
       </ol>
+      {children}
       {where && (
         <p className="mt-3">
           <strong className="font-bold">{where.now}</strong> {where.then}

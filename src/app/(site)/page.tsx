@@ -3,7 +3,7 @@ import { getCourses, summarizeCourse } from "@/lib/content";
 import { suggestCourseSlug } from "@/lib/course-utils";
 import { lessonsOf } from "@/lib/learn-path";
 import { SHORT } from "@/lib/part-text";
-import { A1_TAKES, LEVEL_HOURS, levelRows } from "@/lib/pitch";
+import { A1_TAKES, ALL_TAKE, LEVEL_HOURS, levelRows } from "@/lib/pitch";
 import { reviewFiles } from "@/lib/review-source";
 import { SITE_URL, siteLd } from "@/lib/site";
 import { FirstLesson } from "@/components/learner/first-lesson";
@@ -17,7 +17,7 @@ import { Mascot } from "@/components/ui/mascot";
 const AFTER = [
   `Bạn học một lượt, khoảng ${SHORT}: nghe, chọn nghĩa, ghép câu, đọc to.`,
   "Lần sau mở trang, bấm nút lớn màu cam. Trang tự chọn bài kế tiếp và nhắc lại từ sắp quên.",
-  "Cứ vậy bạn đi dần từ A1 lên C1, không phải tự xếp lịch.",
+  `Mỗi ngày 3 lượt thì ${A1_TAKES.three} xong cấp đầu (A1), ${ALL_TAKE} đi hết 5 cấp tới C1. Trang luôn chỉ cho bạn thấy mình đang ở đâu.`,
 ];
 
 /** `hours`: how many hours of lessons a level has, "11,5–13". */
