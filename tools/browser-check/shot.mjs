@@ -47,6 +47,15 @@ const shoot = async ({ name, size, w, h }) => {
     }
     if (top) await page.locator(top).first().evaluate((el) => el.scrollIntoView({ block: "start" }));
     await page.waitForTimeout(500);
+    // pictures further down are only fetched when a learner gets near them
+    if (full) await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+        scrollTo({ top: y, behavior: "instant" });
+        await new Promise((done) => setTimeout(done, 40));
+      }
+      await Promise.all([...document.images].map((i) => i.decode().catch(() => undefined)));
+      scrollTo({ top: 0, behavior: "instant" });
+    });
     const bad = await site.misfits();
     const main = await page.locator("main .btn-primary").first().boundingBox({ timeout: 500 }).catch(() => null);
     await page.screenshot({ path: file, fullPage: Boolean(full) });

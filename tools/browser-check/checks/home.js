@@ -21,4 +21,13 @@ export default async function home({ page, learners, as, screen, expect, words, 
       for (const m of await misfits()) expect(false, `${name}, ${w}px: ${m}`);
     }
   }
+
+  // what a newcomer's phone was sent is what stays: built again once the progress is read, a slow phone showed the title a second and a half later
+  await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => (window.sent = document.querySelector("h1"))));
+  await as("", "/");
+  await page.waitForFunction(() => !document.querySelector("main .animate-pulse"), null, { timeout: 8000 });
+  expect(await page.evaluate(() => Boolean(window.sent) && document.querySelector("h1") === window.sent), "a newcomer's page was built a second time");
+  // the mark of a learner outlives a progress that was put away on this very page
+  await page.evaluate(() => document.documentElement.setAttribute("data-learner", ""));
+  expect(await page.locator("h1").isVisible(), "nothing to see for who has put their progress away");
 }

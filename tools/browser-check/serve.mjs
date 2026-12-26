@@ -1,5 +1,5 @@
 /*
- *   node tools/browser-check/serve.mjs [port]      the built site (out/) on 127.0.0.1, port 3300 unless given
+ *   node tools/browser-check/serve.mjs [port]      the built site (out/) on 127.0.0.1, port 3300 unless given, any free one for 0
  *
  * One address, three sites, for a check to go from one to the next: /__swap?to=new is out/, /__swap?to=live the
  * site as the world sees it now (read through this server, never written to), /__swap?to=dead no server at all.
@@ -41,7 +41,7 @@ async function fromBuild(path) {
   return { status, headers: { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }, body: await readFile(file) };
 }
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   if (url.pathname === "/__swap") {
     site = url.searchParams.get("to");
@@ -55,4 +55,4 @@ createServer(async (req, res) => {
   } catch (e) {
     res.writeHead(502).end(String(e));
   }
-}).listen(port, "127.0.0.1", () => console.log(`the built site is on http://localhost:${port}`));
+}).listen(port, "127.0.0.1", () => console.log(`the built site is on http://localhost:${server.address().port}`));
