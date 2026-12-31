@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SHELF } from "@/content/stories/shelf";
 import type { LessonPart } from "@/content/types";
 import type { Bunch } from "./bunch";
 import { getCourses, outlineCourse } from "./content";
@@ -7,7 +8,7 @@ import { lessonsOf, studyStep } from "./learn-path";
 import { isScored, itemWords, seeded, type PackWord, type PracticePack } from "./practice";
 import { buildReview, buildSession, sessionsBefore } from "./practice-build";
 import { buildPack } from "./practice-pack";
-import { addDays, CUSTOM_COURSE, emptyState, exerciseKey, lessonKey, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
+import { addDays, CUSTOM_COURSE, emptyState, exerciseKey, lessonKey, STORY_PLACE, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { courseWords } from "./review-source";
 import { asWhole } from "./test-whole";
 import { tomorrowOf } from "./tomorrow";
@@ -28,9 +29,12 @@ const OLD = listsOf(courseWords(A1)).flat().map((w) => vocabKey(A1.slug, w.w));
 const outline = [outlineCourse(B2)];
 const covered = (upTo: number): ProgressState["practiced"] =>
   Object.fromEntries(study.slice(0, upTo).map((l, i) => [lessonKey(B2.slug, l.slug), { n: 2, best: 90, at: `2026-12-${String(i + 1).padStart(2, "0")}T08:00:00.000Z`, covered: true }]));
+/** The stories put aside: what they say of the day after is in stories.test.ts. */
+const noStories: ProgressState["parts"] = Object.fromEntries(SHELF.map((x) => [lessonKey(STORY_PLACE, x.slug), ["later"]]));
 /** Just out of a session on the third lesson, the two before it behind the learner. */
 const after = (over: Partial<ProgressState> = {}): ProgressState => ({
   ...emptyState(),
+  parts: noStories,
   practiced: { ...covered(2), [lessonKey(B2.slug, pack.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } },
   ...over,
 });
@@ -175,7 +179,7 @@ describe("what waits tomorrow", () => {
     const chapter = study.findIndex((l) => l.review);
     const p = packOf(study[chapter].slug);
     const met = cards(p.words.map((w) => vocabKey(B2.slug, w.w)), () => ({ box: 3, due: "2027-01-05" }));
-    const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(B2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: { ...met, ...cards(OLD.slice(0, 2), () => ({ box: 1, due: NEXT })) } };
+    const s: ProgressState = { ...emptyState(), parts: noStories, practiced: { ...covered(chapter), [lessonKey(B2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: { ...met, ...cards(OLD.slice(0, 2), () => ({ box: 1, due: NEXT })) } };
     expect(studyStep(outline, s)).toMatchObject({ kind: "lesson", lesson: { slug: p.lesson } });
     expect(tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [], added: never(80, 5) }, missing: false, ahead: () => null })).toMatchObject({ kind: "lesson", added: 0 });
   });
@@ -184,7 +188,7 @@ describe("what waits tomorrow", () => {
     const chapter = study.findIndex((l) => l.review);
     const p = packOf(study[chapter].slug);
     const [one, two, three, ...rest] = p.words.map((word) => ({ key: vocabKey(B2.slug, word.w), word }));
-    const s: ProgressState = { ...emptyState(), practiced: { ...covered(chapter), [lessonKey(B2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: cards(rest.map((x) => x.key), () => ({ box: 3, due: "2027-01-05" })) };
+    const s: ProgressState = { ...emptyState(), parts: noStories, practiced: { ...covered(chapter), [lessonKey(B2.slug, p.lesson)]: { n: 1, best: 90, at: `${TODAY}T08:00:00.000Z`, covered: false } }, srs: cards(rest.map((x) => x.key), () => ({ box: 3, due: "2027-01-05" })) };
     const told = tomorrowOf({ state: s, book: bookOf(p), study: studyStep(outline, s), pack: p, today: TODAY, waiting: { taught: [one, two], added: [] }, missing: false, ahead: () => null });
     expect(told).toMatchObject({ kind: "lesson", again: [one.word.w, two.word.w], fresh: [three.word.w] });
   });

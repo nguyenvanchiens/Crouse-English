@@ -1,0 +1,416 @@
+{
+ "slug": "whose-bag-is-this",
+ "level": "A1",
+ "title": "Whose Bag Is This?",
+ "vi": "Cái túi này của ai?",
+ "lead": "Đã muộn rồi mà trong quán cà phê của chị Hoa còn một chiếc túi đỏ nằm trên ghế. Chị hỏi hết người này đến người khác, chẳng ai nhận.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "Mrs Hoa is from Hue, but her small cafe is in Hanoi. Her customers are her friends, too.",
+   "vi": "Chị Hoa quê ở Huế, nhưng quán cà phê nhỏ của chị lại ở Hà Nội. Khách của chị cũng là bạn của chị."
+  },
+  {
+   "en": "It is late now, and Mrs Hoa is tired. But what is this? A big red bag is on a chair.",
+   "vi": "Bây giờ đã muộn, và chị Hoa mệt rồi. Nhưng cái gì đây? Có một chiếc túi to màu đỏ trên ghế."
+  },
+  {
+   "en": "\"Excuse me, Mr Khanh. Whose bag is this? Is it yours?\"",
+   "vi": "“Anh Khánh ơi, cho tôi hỏi. Cái túi này của ai vậy? Của anh à?”"
+  },
+  {
+   "en": "\"No, it isn't mine. My bag is black.\"",
+   "vi": "“Không, không phải của tôi. Túi của tôi màu đen.”"
+  },
+  {
+   "en": "\"Is it your wife's?\"",
+   "vi": "“Của vợ anh à?”"
+  },
+  {
+   "en": "\"No, it isn't hers. Her bag is black, too. Sorry, Mrs Hoa.\"",
+   "vi": "“Không, cũng không phải của cô ấy. Túi của cô ấy cũng màu đen. Xin lỗi chị Hoa nhé.”"
+  },
+  {
+   "en": "A young man is at the door. He is Kenji, a student from Japan. Is the red bag his? No, it isn't. His bag is small and blue.",
+   "vi": "Một chàng trai đang đứng ở cửa. Đó là Kenji, sinh viên người Nhật. Chiếc túi đỏ có phải của cậu ấy không? Không phải. Túi của cậu ấy nhỏ và màu xanh."
+  },
+  {
+   "en": "Mr Ba is here, too. He is a driver, and his house is near the cafe. He is Mrs Hoa's neighbour. \"Mr Ba, is this bag yours?\"",
+   "vi": "Bác Ba cũng có mặt ở đây. Bác là tài xế, nhà bác ở gần quán. Bác là hàng xóm của chị Hoa. “Bác Ba ơi, cái túi này của bác à?”"
+  },
+  {
+   "en": "\"No, it isn't mine. What is in it?\"",
+   "vi": "“Không, không phải của tôi. Trong túi có gì thế?”"
+  },
+  {
+   "en": "\"A box. Oh, it is a birthday cake! And the name on the cake is Hoa. That is my name!\"",
+   "vi": "“Một cái hộp. Ồ, là bánh sinh nhật! Và cái tên trên bánh là Hoa. Đó là tên tôi mà!”"
+  },
+  {
+   "en": "\"Yes, Mrs Hoa, the bag is yours! The cake is from us: Mr Khanh, his wife, Kenji and me. Happy birthday!\"",
+   "vi": "“Đúng rồi, chị Hoa ơi, cái túi là của chị đấy! Bánh là quà của chúng tôi: anh Khánh, vợ anh ấy, Kenji và tôi. Chúc mừng sinh nhật chị!”"
+  },
+  {
+   "en": "Mrs Hoa is very happy. \"Thank you, my friends! But my birthday isn't today. It is March now, and my birthday is in May.\"",
+   "vi": "Chị Hoa vui lắm. “Cảm ơn các bạn của tôi! Nhưng sinh nhật tôi không phải hôm nay. Bây giờ là tháng Ba, còn sinh nhật tôi vào tháng Năm.”"
+  },
+  {
+   "en": "\"In May? Oh no, it is my mistake!\" Mr Ba's face is red now. The bag is red, too.",
+   "vi": "“Tháng Năm à? Ôi không, tôi nhầm rồi!” Mặt bác Ba đỏ lên. Cái túi cũng đỏ."
+  },
+  {
+   "en": "\"It is a very nice mistake, Mr Ba. And now the cake is ours!\"",
+   "vi": "“Bác Ba ơi, nhầm thế này thì dễ thương quá. Và bây giờ cái bánh là của tất cả chúng ta!”"
+  }
+ ],
+ "at": [
+  0.1,
+  9.4,
+  20,
+  28.4,
+  34.3,
+  37.3,
+  46,
+  62.1,
+  76.8,
+  82.3,
+  93.4,
+  105.9,
+  120,
+  132.3
+ ],
+ "seconds": 140,
+ "sound": "94d99ba2",
+ "bytes": 700652,
+ "gloss": {
+  "customers": "khách hàng",
+  "whose": "của ai",
+  "mine": "của tôi",
+  "yours": "của bạn (của người đang nghe)",
+  "hers": "của cô ấy",
+  "red bag his": "chiếc túi đỏ là của anh ấy",
+  "ours": "của chúng ta",
+  "wife's": "của vợ",
+  "late": "muộn, khuya",
+  "tired": "mệt",
+  "young man": "chàng trai",
+  "at the door": "ở cửa",
+  "near": "gần",
+  "neighbour": "người hàng xóm",
+  "birthday cake": "bánh sinh nhật",
+  "happy birthday": "chúc mừng sinh nhật",
+  "from us": "do chúng tôi tặng",
+  "it is my mistake": "tôi nhầm rồi, lỗi của tôi",
+  "mistake": "sự nhầm lẫn, lỗi",
+  "excuse me": "xin lỗi, cho tôi hỏi",
+  "in may": "vào tháng Năm"
+ },
+ "asks": [
+  {
+   "q": "Who is Mrs Hoa?",
+   "options": [
+    "A customer from Japan",
+    "A woman with a cafe in Hanoi",
+    "A driver from Hue"
+   ],
+   "answer": 1,
+   "explain": "Bài viết her small cafe is in Hanoi: quán cà phê ở Hà Nội là của chị Hoa. Chị quê ở Huế nhưng không phải tài xế; tài xế là bác Ba.",
+   "para": 0
+  },
+  {
+   "q": "What is true about Mr Khanh and his wife?",
+   "options": [
+    "The red bag is theirs",
+    "They are from Japan",
+    "Their bags are the same colour"
+   ],
+   "answer": 2,
+   "explain": "Anh Khánh nói My bag is black, rồi nói về vợ: Her bag is black, too. Hai chiếc túi cùng màu đen.",
+   "para": 5
+  },
+  {
+   "q": "Mr Ba is Mrs Hoa's neighbour. What is a neighbour?",
+   "options": [
+    "A person with a house near you",
+    "A person from your family",
+    "A person with the same job as you"
+   ],
+   "answer": 0,
+   "explain": "Ngay trước đó bài viết his house is near the cafe: nhà bác Ba ở gần quán, nên bác là hàng xóm (neighbour) của chị Hoa.",
+   "para": 7
+  },
+  {
+   "q": "Why is the name Hoa on the cake?",
+   "options": [
+    "The cake is from Mrs Hoa",
+    "The cake is for Mrs Hoa",
+    "Kenji's name is Hoa, too"
+   ],
+   "answer": 1,
+   "explain": "Bác Ba nói the bag is yours và The cake is from us: chiếc bánh là quà mọi người tặng chị Hoa, nên trên bánh có tên chị.",
+   "para": 10
+  },
+  {
+   "q": "What is Mr Ba's mistake?",
+   "options": [
+    "The day of the birthday is wrong",
+    "The name on the cake is wrong",
+    "The colour of the bag is wrong"
+   ],
+   "answer": 0,
+   "explain": "Chị Hoa nói my birthday isn't today, rồi my birthday is in May. Bác Ba nhớ nhầm ngày sinh nhật, còn tên trên bánh thì đúng.",
+   "para": 11
+  }
+ ],
+ "words": [
+  {
+   "en": "whose",
+   "vi": "của ai",
+   "ex": "Whose bag is this?"
+  },
+  {
+   "en": "mine",
+   "vi": "của tôi, cái của tôi",
+   "ex": "No, it isn't mine."
+  },
+  {
+   "en": "customer",
+   "vi": "khách hàng",
+   "ex": "Her customers are her friends, too."
+  },
+  {
+   "en": "neighbour",
+   "vi": "người hàng xóm",
+   "ex": "He is Mrs Hoa's neighbour."
+  },
+  {
+   "en": "mistake",
+   "vi": "lỗi, sự nhầm lẫn",
+   "ex": "Oh no, it is my mistake!"
+  },
+  {
+   "en": "late",
+   "vi": "muộn, khuya",
+   "ex": "It is late now, and Mrs Hoa is tired."
+  },
+  {
+   "en": "Happy birthday!",
+   "vi": "Chúc mừng sinh nhật!",
+   "ex": "Happy birthday!"
+  }
+ ],
+ "point": {
+  "title": "Whose, mine, yours, his, hers: hỏi và nói đồ vật là của ai",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, chị Hoa hỏi **Whose bag is this?** (Cái túi này của ai?) và anh Khánh đáp **No, it isn't mine** (Không, không phải của tôi). Bạn đã biết my, your, his, her đứng trước danh từ: my bag, her bag. Khi hai người đều biết đang nói về vật gì, tiếng Anh thường không nhắc lại danh từ mà dùng một từ thay cho cả cụm: my bag thành **mine**, her bag thành **hers**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Có danh từ theo sau",
+     "Đứng một mình",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "my bag",
+      "mine",
+      "The black bag is mine."
+     ],
+     [
+      "your bag",
+      "yours",
+      "Is this bag yours?"
+     ],
+     [
+      "his bag",
+      "his",
+      "The blue bag is his."
+     ],
+     [
+      "her bag",
+      "hers",
+      "The red bag isn't hers."
+     ],
+     [
+      "our cake",
+      "ours",
+      "The cake is ours."
+     ],
+     [
+      "their house",
+      "theirs",
+      "This house is theirs."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Muốn hỏi vật là của ai, đặt danh từ ngay sau whose: **Whose + danh từ + is this / is that?** Từ hai vật trở lên thì hỏi **Whose + danh từ số nhiều + are these / are those?** Trả lời bằng **It's mine**, **They're hers**, hoặc dùng tên người với 's: **It's Kenji's**."
+   },
+   {
+    "kind": "example",
+    "en": "Whose pens are these? They're Kenji's.",
+    "vi": "Những cây bút này của ai? Của Kenji."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "This is mine bag.",
+    "right": "This is my bag.",
+    "why": "Tiếng Việt chỉ có một cụm “của tôi” cho cả hai chỗ, nên dễ lẫn my với mine. Trước danh từ dùng my. Mine đã có nghĩa là “cái của tôi”, nên sau nó không còn danh từ nữa."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Who's bag is this?",
+    "right": "Whose bag is this?",
+    "why": "Who's và whose đọc giống hệt nhau nên dễ viết nhầm. Who's là who is (Who's that? Người kia là ai?), còn whose hỏi “của ai”."
+   },
+   {
+    "kind": "tip",
+    "body": "**His** có một dạng cho cả hai chỗ: his bag, The bag is his. Các từ yours, hers, ours, theirs có chữ s ở cuối nhưng **không có dấu phẩy trên**: không viết your's hay her's."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Hỏi của ai: **Whose bag is this?** Nhiều vật: **Whose pens are these?**",
+     "Trước danh từ: my, your, his, her. Đứng một mình: **mine, yours, his, hers**.",
+     "Sau mine, yours, hers không có danh từ: This bag is mine.",
+     "**Whose** là “của ai”, **who's** là who is."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-whose-bag-is-this-1",
+   "prompt": "Nam: Is this your phone? Lan: No, it isn't ___.",
+   "options": [
+    "my",
+    "mine",
+    "me"
+   ],
+   "answer": 1,
+   "explain": "Sau chỗ trống không có danh từ, nên cần từ đứng một mình: mine (cái của tôi). My phải có danh từ theo sau: my phone."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-whose-bag-is-this-2",
+   "prompt": "___ umbrella is this? It's Kenji's.",
+   "options": [
+    "Who",
+    "Who's",
+    "Whose"
+   ],
+   "answer": 2,
+   "explain": "Câu trả lời It's Kenji's cho biết câu hỏi là “của ai”: Whose + umbrella. Who's là who is, không đứng trước danh từ như vậy."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-whose-bag-is-this-3",
+   "prompt": "Is this pen your sister's? Yes, it's ___. (một từ: của chị ấy)",
+   "answers": [
+    "hers"
+   ],
+   "explain": "Your sister là nữ và sau chỗ trống không có danh từ, nên dùng hers. Her thì phải có danh từ: her pen."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-whose-bag-is-this-4",
+   "prompt": "This is my notebook. My name is on it. It's ___. (một từ: của tôi)",
+   "answers": [
+    "mine"
+   ],
+   "explain": "My notebook được thay bằng một từ là mine. Không nói It's my vì my không đứng một mình."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-whose-bag-is-this-5",
+   "prompt": "Sắp xếp thành câu hỏi: Cái hộp kia của ai?",
+   "words": [
+    "Whose",
+    "box",
+    "is",
+    "that?"
+   ],
+   "also": [
+    [
+     "Whose",
+     "is",
+     "that",
+     "box?"
+    ]
+   ],
+   "explain": "Danh từ đi ngay sau whose: Whose box is that? Câu Whose is that box? cũng đúng."
+  },
+  {
+   "kind": "correct",
+   "id": "t-whose-bag-is-this-6",
+   "wrong": "Is this bag your?",
+   "answers": [
+    "Is this bag yours?",
+    "Is this your bag?"
+   ],
+   "explain": "Your phải có danh từ theo sau. Đứng một mình ở cuối câu thì dùng yours: Is this bag yours?"
+  },
+  {
+   "kind": "correct",
+   "id": "t-whose-bag-is-this-7",
+   "wrong": "This is hers phone.",
+   "answers": [
+    "This is her phone.",
+    "This phone is hers."
+   ],
+   "explain": "Trước danh từ phone dùng her. Hers đứng một mình, sau nó không có danh từ: This phone is hers."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-whose-bag-is-this-8",
+   "prompt": "Sắp xếp thành câu: Túi của tôi màu đen, nhưng túi của cô ấy màu đỏ.",
+   "words": [
+    "My",
+    "bag",
+    "is",
+    "black,",
+    "but",
+    "hers",
+    "is",
+    "red."
+   ],
+   "also": [
+    [
+     "Hers",
+     "is",
+     "red,",
+     "but",
+     "my",
+     "bag",
+     "is",
+     "black."
+    ]
+   ],
+   "explain": "Lần đầu nói my bag, lần sau không cần nhắc lại bag: hers là “túi của cô ấy”."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyện chiếc túi đỏ ở quán chị Hoa bằng 6–10 câu ngắn: cái túi ở đâu, nó không phải của ai, trong túi có gì và cuối cùng nó là của ai. Nói to một lần trước, rồi viết lại. Dùng câu hỏi với whose và ít nhất hai từ trong các từ mine, yours, his, hers.",
+  "hints": [
+   "What is on the chair?",
+   "Whose bag is it? Is it Mr Khanh's? Is it Kenji's?",
+   "What is in the bag?",
+   "Is Mrs Hoa's birthday today?"
+  ],
+  "model": "Mrs Hoa has a small cafe. A red bag is on a chair. Whose bag is it? It isn't Mr Khanh's. His is black. It isn't Kenji's. His is blue. A birthday cake is in the bag, and Mrs Hoa's name is on it. The bag is hers! But her birthday is in May.",
+  "checklist": [
+   "Có một câu hỏi với whose và danh từ đứng ngay sau nó.",
+   "Dùng đúng ít nhất hai từ trong mine, yours, his, hers, không có danh từ theo sau.",
+   "Câu nào cũng có động từ: am, is, are, have hoặc has.",
+   "Người nghe biết trong túi có gì và túi là của ai."
+  ],
+  "minWords": 25
+ }
+}

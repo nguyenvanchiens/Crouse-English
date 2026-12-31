@@ -1,0 +1,396 @@
+{
+ "slug": "the-missing-phone",
+ "level": "A1",
+ "title": "The Missing Phone",
+ "vi": "Chiếc điện thoại biến mất",
+ "lead": "Quang về đến nhà thì không thấy điện thoại đâu nữa. May là Mai, vợ anh, rất mê phim hình sự, và cô bắt đầu hỏi anh như một cảnh sát.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "Quang came home from work at six o'clock. At seven, he wanted to call his mother. But where was his phone?",
+   "vi": "Quang đi làm về lúc sáu giờ. Bảy giờ, anh muốn gọi cho mẹ. Nhưng điện thoại của anh đâu rồi?"
+  },
+  {
+   "en": "He looked on the table, under the sofa and behind the television. It wasn't there. \"Mai, did you see my phone?\" he asked his wife.",
+   "vi": "Anh tìm trên bàn, dưới ghế sô pha và sau ti vi. Không có ở đó. “Mai ơi, em có thấy điện thoại của anh không?” anh hỏi vợ."
+  },
+  {
+   "en": "\"No, I didn't,\" said Mai. She loved police films, so she took a pen and a notebook. \"What did you do after work?\"",
+   "vi": "“Không, em không thấy,” Mai nói. Cô mê phim hình sự, nên cô lấy một cây bút và một cuốn sổ. “Tan làm anh đã làm gì?”"
+  },
+  {
+   "en": "\"I went to the supermarket. I bought some milk, some eggs and a chicken. Then I took the bus.\"",
+   "vi": "“Anh đi siêu thị. Anh mua sữa, trứng và một con gà. Rồi anh đi xe buýt.”"
+  },
+  {
+   "en": "\"Did you use your phone on the bus?\" \"Yes, I did. I listened to music.\"",
+   "vi": "“Trên xe buýt anh có dùng điện thoại không?” “Có. Anh nghe nhạc.”"
+  },
+  {
+   "en": "\"Did you leave it on the bus?\" \"No, I didn't. I had it at the front door.\"",
+   "vi": "“Anh có để quên nó trên xe buýt không?” “Không. Lúc đến cửa nhà anh vẫn còn cầm nó.”"
+  },
+  {
+   "en": "\"When did you last see it?\" \"In the kitchen. I put the food in the fridge, and I put my phone in my bag.\"",
+   "vi": "“Anh thấy nó lần cuối lúc nào?” “Lúc ở trong bếp. Anh cất đồ ăn vào tủ lạnh, rồi anh cất điện thoại vào túi.”"
+  },
+  {
+   "en": "\"Did you look in your bag?\" \"No, I didn't. My phone is always in my bag!\"",
+   "vi": "“Anh đã tìm trong túi chưa?” “Chưa. Điện thoại của anh lúc nào chẳng ở trong túi!”"
+  },
+  {
+   "en": "Mai called his number, and they listened. There was some music, but it didn't come from the bag. It came from the fridge!",
+   "vi": "Mai gọi vào số của anh, và hai người lắng nghe. Có tiếng nhạc, nhưng nó không phát ra từ chiếc túi. Nó phát ra từ tủ lạnh!"
+  },
+  {
+   "en": "Mai opened the fridge. The phone was next to the milk, and it was cold. \"How did it get there?\" asked Quang.",
+   "vi": "Mai mở tủ lạnh. Chiếc điện thoại nằm cạnh hộp sữa, lạnh ngắt. “Sao nó lại vào đó được nhỉ?” Quang hỏi."
+  },
+  {
+   "en": "Mai laughed. She looked in the fridge again. \"I can see the milk and the eggs,\" she said. \"But where did you put the chicken?\"",
+   "vi": "Mai bật cười. Cô nhìn vào tủ lạnh lần nữa. “Em thấy sữa và trứng rồi,” cô nói. “Nhưng anh để con gà ở đâu?”"
+  },
+  {
+   "en": "Quang opened his bag. The chicken was there, on his laptop.",
+   "vi": "Quang mở túi của mình ra. Con gà nằm trong đó, ngay trên chiếc máy tính xách tay của anh."
+  },
+  {
+   "en": "They didn't cook that evening. They went to a restaurant, and Mai put his phone in her bag.",
+   "vi": "Tối hôm đó họ không nấu ăn. Họ đi nhà hàng, và Mai cất điện thoại của anh trong túi của cô."
+  }
+ ],
+ "at": [
+  0.1,
+  11.3,
+  25.5,
+  38,
+  48.6,
+  57.4,
+  66,
+  77.1,
+  85.8,
+  97.9,
+  109.6,
+  122,
+  129.2
+ ],
+ "seconds": 138,
+ "sound": "560a427d",
+ "bytes": 691532,
+ "gloss": {
+  "came home from work": "đi làm về",
+  "wanted": "đã muốn",
+  "looked on": "tìm trên",
+  "loved": "rất thích, mê",
+  "police films": "phim hình sự",
+  "took a pen": "lấy một cây bút",
+  "after work": "sau giờ làm",
+  "went": "đã đi (quá khứ của go)",
+  "bought": "đã mua (quá khứ của buy)",
+  "took the bus": "đi xe buýt",
+  "listened to music": "nghe nhạc",
+  "leave it": "để quên nó",
+  "front door": "cửa trước, cửa ra vào",
+  "last see it": "thấy nó lần cuối",
+  "put": "để, cất, đặt (quá khứ cũng viết là put)",
+  "called his number": "gọi vào số của anh",
+  "listened": "lắng nghe",
+  "come from": "phát ra từ",
+  "came from": "phát ra từ",
+  "next to": "bên cạnh",
+  "get there": "vào đó, đến chỗ đó",
+  "laughed": "cười, bật cười",
+  "looked in": "nhìn vào trong",
+  "look in": "tìm trong",
+  "chicken": "con gà"
+ },
+ "asks": [
+  {
+   "q": "Why did Quang need his phone at seven o'clock?",
+   "options": [
+    "To talk to his mother",
+    "To listen to music",
+    "To write to his office"
+   ],
+   "answer": 0,
+   "explain": "At seven, he wanted to call his mother: anh cần điện thoại để gọi cho mẹ. Nghe nhạc là chuyện trên xe buýt trước đó.",
+   "para": 0
+  },
+  {
+   "q": "Why did Mai take a pen and a notebook?",
+   "options": [
+    "To write a list for the supermarket",
+    "To write a letter to Quang's mother",
+    "To ask questions like the police"
+   ],
+   "answer": 2,
+   "explain": "Bài viết She loved police films, so she took a pen and a notebook: cô mê phim hình sự, nên hỏi chồng như cảnh sát hỏi chuyện.",
+   "para": 2
+  },
+  {
+   "q": "What do we know about the phone on the bus?",
+   "options": [
+    "Quang left it there",
+    "Quang used it there",
+    "Quang gave it to a friend there"
+   ],
+   "answer": 1,
+   "explain": "Mai hỏi Did you use your phone on the bus? và Quang đáp Yes, I did. I listened to music. Anh không để quên nó: đến cửa nhà anh vẫn còn điện thoại.",
+   "para": 4
+  },
+  {
+   "q": "What helped them find the phone?",
+   "options": [
+    "The light in the fridge",
+    "The questions about work",
+    "The music from the phone"
+   ],
+   "answer": 2,
+   "explain": "Mai called his number và họ nghe thấy some music. Tiếng nhạc phát ra từ tủ lạnh (It came from the fridge!), nhờ thế họ tìm được điện thoại.",
+   "para": 8
+  },
+  {
+   "q": "What was Quang's other mistake?",
+   "options": [
+    "He didn't buy any eggs",
+    "He put some food in the wrong place",
+    "He left his laptop at the office"
+   ],
+   "answer": 1,
+   "explain": "Điện thoại thì nằm trong tủ lạnh, còn con gà thì ở trong túi: The chicken was there, on his laptop. Anh đã cất nhầm chỗ hai thứ cho nhau.",
+   "para": 11
+  }
+ ],
+ "words": [
+  {
+   "en": "come home from work",
+   "vi": "đi làm về",
+   "ex": "Quang came home from work at six o'clock."
+  },
+  {
+   "en": "after work",
+   "vi": "sau giờ làm",
+   "ex": "What did you do after work?"
+  },
+  {
+   "en": "take the bus",
+   "vi": "đi xe buýt",
+   "ex": "Then I took the bus."
+  },
+  {
+   "en": "listen to music",
+   "vi": "nghe nhạc",
+   "ex": "I listened to music."
+  },
+  {
+   "en": "leave",
+   "vi": "để quên, để lại",
+   "ex": "Did you leave it on the bus?"
+  },
+  {
+   "en": "last",
+   "vi": "lần cuối",
+   "ex": "When did you last see it?"
+  },
+  {
+   "en": "call someone's number",
+   "vi": "gọi vào số của ai",
+   "ex": "Mai called his number, and they listened."
+  }
+ ],
+ "point": {
+  "title": "Didn't và Did you: phủ định và hỏi về chuyện đã qua",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, Mai hỏi **Did you use your phone on the bus?** và **What did you do after work?**, còn cuối truyện là **They didn't cook that evening.** Khi kể, động từ đổi sang quá khứ: I **went**, I **bought**. Khi hỏi hoặc nói “không”, từ **did** đã báo quá khứ, nên động từ chính quay về **nguyên mẫu**: did you **go**, I didn't **buy**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Loại câu",
+     "Cấu trúc",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Kể",
+      "chủ ngữ + động từ quá khứ",
+      "I went to the supermarket."
+     ],
+     [
+      "Phủ định",
+      "chủ ngữ + didn't + nguyên mẫu",
+      "I didn't go to the market."
+     ],
+     [
+      "Hỏi có hay không",
+      "Did + chủ ngữ + nguyên mẫu?",
+      "Did you see my phone?"
+     ],
+     [
+      "Trả lời ngắn",
+      "Yes + chủ ngữ + did. No + chủ ngữ + didn't.",
+      "Yes, I did. No, I didn't."
+     ],
+     [
+      "Hỏi thông tin",
+      "từ để hỏi + did + chủ ngữ + nguyên mẫu?",
+      "When did you see it?"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Did** và **didn't** dùng cho mọi chủ ngữ: did he, did they, she didn't. Trong câu **What did you do?** có cả did lẫn do: did để hỏi về quá khứ, còn do là động từ “làm”. Bạn cứ học thuộc cả câu này, vì ngày nào cũng có thể dùng."
+   },
+   {
+    "kind": "example",
+    "en": "When did she call you? She called me at seven o'clock.",
+    "vi": "Cô ấy gọi cho bạn lúc nào? Cô ấy gọi cho tôi lúc bảy giờ."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I didn't went to work yesterday.",
+    "right": "I didn't go to work yesterday.",
+    "why": "Quá khứ chỉ cần báo một lần. Didn't đã báo rồi, nên go giữ nguyên mẫu."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "What you did yesterday?",
+    "right": "What did you do yesterday?",
+    "why": "Tiếng Việt hỏi “Hôm qua bạn làm gì?” mà không đảo từ. Tiếng Anh đặt did trước chủ ngữ, rồi vẫn cần động từ do (làm) ở sau."
+   },
+   {
+    "kind": "tip",
+    "body": "Với **was, were** thì không mượn did. Truyện viết **It wasn't there**, và muốn hỏi thì nói **Were you** at home? Các động từ như go, see, buy mới cần did."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Không làm: **didn't + nguyên mẫu**: They didn't cook.",
+     "Hỏi: **Did you + nguyên mẫu?** Đáp: Yes, I did. No, I didn't.",
+     "Hỏi thêm: **What did you do?** **When did** you see it?",
+     "Có did, didn't rồi thì động từ không ở quá khứ nữa."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-missing-phone-1",
+   "prompt": "I ___ go to school yesterday. I was ill.",
+   "options": [
+    "don't",
+    "didn't",
+    "wasn't"
+   ],
+   "answer": 1,
+   "explain": "Yesterday là chuyện đã qua và có động từ go, nên dùng didn't. Wasn't không đứng trước một động từ nguyên mẫu."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-missing-phone-2",
+   "prompt": "Did you ___ Lan at the party?",
+   "options": [
+    "see",
+    "saw",
+    "sees"
+   ],
+   "answer": 0,
+   "explain": "Đã có did thì động từ về nguyên mẫu: see, không dùng saw."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-missing-phone-3",
+   "prompt": "___ they take a taxi to the airport last night? (một từ)",
+   "answers": [
+    "Did",
+    "Didn't"
+   ],
+   "explain": "Câu hỏi về tối qua bắt đầu bằng Did, dùng cho mọi chủ ngữ. Động từ take giữ nguyên mẫu."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-the-missing-phone-4",
+   "prompt": "Sắp xếp thành câu hỏi: Cuối tuần trước bạn làm gì?",
+   "words": [
+    "What",
+    "did",
+    "you",
+    "do",
+    "last",
+    "weekend?"
+   ],
+   "also": [
+    [
+     "Last",
+     "weekend,",
+     "what",
+     "did",
+     "you",
+     "do?"
+    ]
+   ],
+   "explain": "What + did + chủ ngữ you + động từ do. Did để hỏi, do là “làm”."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-missing-phone-5",
+   "prompt": "A: Did your parents like the film? B: No, they ___. (trả lời ngắn)",
+   "answers": [
+    "didn't",
+    "did not"
+   ],
+   "explain": "Câu hỏi có did thì câu trả lời ngắn cũng dùng did: No, they didn't."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-missing-phone-6",
+   "wrong": "She didn't bought the red dress.",
+   "answers": [
+    "She didn't buy the red dress."
+   ],
+   "explain": "Didn't đã báo quá khứ, nên bought quay về buy."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-missing-phone-7",
+   "prompt": "I ate at home last night. I didn't ___ at a restaurant. (dùng lại động từ của câu trước)",
+   "answers": [
+    "eat"
+   ],
+   "explain": "Ate là quá khứ của eat. Sau didn't phải là nguyên mẫu: eat."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-missing-phone-8",
+   "wrong": "When you arrived at the hotel?",
+   "answers": [
+    "When did you arrive at the hotel?"
+   ],
+   "explain": "Câu hỏi quá khứ cần did đứng trước chủ ngữ, và động từ về nguyên mẫu: did you arrive."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyện chiếc điện thoại của Quang bằng 5–7 câu: Mai đã hỏi gì, điện thoại ở đâu, và vì sao tối đó họ không nấu ăn. Nói to một lần trước, rồi viết lại. Dùng ít nhất một câu hỏi với did và một câu với didn't.",
+  "hints": [
+   "What did Quang want to do at seven o'clock?",
+   "What did Mai ask him?",
+   "Where was the phone?",
+   "Where was the chicken?",
+   "What did they do that evening?"
+  ],
+  "model": "Quang wanted to call his mother, but he didn't have his phone. Mai asked him, \"What did you do after work? Did you leave it on the bus?\" Then she called his number, and the phone was in the fridge! The chicken was in his bag. They didn't cook that evening, so they went to a restaurant.",
+  "checklist": [
+   "Có ít nhất một câu hỏi: did + chủ ngữ + động từ nguyên mẫu.",
+   "Có ít nhất một câu với didn't + động từ nguyên mẫu.",
+   "Câu kể dùng động từ ở quá khứ, ví dụ wanted, asked, went.",
+   "Người nghe biết điện thoại ở đâu và con gà ở đâu."
+  ],
+  "minWords": 25
+ }
+}

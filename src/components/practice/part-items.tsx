@@ -8,6 +8,7 @@ import { SceneLines } from "@/components/listening/scene-lines";
 import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
 import { AskAi } from "@/components/ask-ai";
+import { SlipList } from "@/components/slip-list";
 import { AI_WRITING, askToCorrect } from "@/lib/ask-ai";
 import { aloudLabel, messageNote, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
 import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
@@ -557,6 +558,7 @@ export function CompareView({ item, desk }: ViewOf<"compare">) {
             <p className="text-sm font-bold">Bài mẫu</p>
             <p lang="en" className="mt-1 whitespace-pre-line font-medium leading-relaxed">{message.model}</p>
           </div>
+          <SlipList text={desk.own.text ?? ""} onFix={(text) => desk.write({ ...desk.own, text })} />
           {isLong(desk.own.text ?? "") && <AskAi {...AI_WRITING} text={askToCorrect(desk.own.text ?? "", [message.prompt, ...message.points].join(" "))} />}
         </>
       ) : (

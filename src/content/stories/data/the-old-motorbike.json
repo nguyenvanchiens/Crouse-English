@@ -1,0 +1,394 @@
+{
+ "slug": "the-old-motorbike",
+ "level": "A1",
+ "title": "The Old Motorbike",
+ "vi": "Chiếc xe máy cũ",
+ "lead": "Xe máy của ông Tâm chạy chậm đến nỗi xe đạp cũng vượt qua được. Con trai ông đưa ông đi xem xe mới, nhưng người trong cửa hàng lại nhìn ra ngoài cửa sổ.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "Mr Tam is seventy years old. His motorbike is fifty. It is the oldest motorbike in the street, and it is also the slowest.",
+   "vi": "Ông Tâm bảy mươi tuổi. Chiếc xe máy của ông thì năm mươi tuổi. Đó là chiếc xe máy cũ nhất phố, và cũng là chiếc chậm nhất."
+  },
+  {
+   "en": "\"Dad, you need a new motorbike,\" says his son, Hung. \"My bicycle is faster than this!\"",
+   "vi": "“Bố ơi, bố cần một chiếc xe máy mới,” Hùng, con trai ông, nói. “Xe đạp của con còn nhanh hơn cái xe này!”"
+  },
+  {
+   "en": "So they go to a big shop in the city. Mr Tam looks at a red motorbike.",
+   "vi": "Thế là hai bố con đến một cửa hàng lớn trong thành phố. Ông Tâm ngắm một chiếc xe máy màu đỏ."
+  },
+  {
+   "en": "\"That's our best motorbike,\" says the man in the shop. \"It's bigger and faster than our other motorbikes. It's fifty million dong.\"",
+   "vi": "“Đó là chiếc xe tốt nhất của cửa hàng chúng cháu,” người bán hàng nói. “Nó to hơn và nhanh hơn các xe khác ở đây. Giá năm mươi triệu đồng ạ.”"
+  },
+  {
+   "en": "\"Do you have a cheaper one?\" asks Mr Tam.",
+   "vi": "“Có chiếc nào rẻ hơn không cháu?” ông Tâm hỏi."
+  },
+  {
+   "en": "\"Yes. The blue one is cheaper than the red one. It's forty million.\"",
+   "vi": "“Có ạ. Chiếc màu xanh dương rẻ hơn chiếc màu đỏ. Bốn mươi triệu ạ.”"
+  },
+  {
+   "en": "Mr Tam sits on the blue motorbike. \"The seat is hard,\" he says. \"Mine is better.\"",
+   "vi": "Ông Tâm ngồi thử lên chiếc xe màu xanh dương. “Yên xe cứng quá,” ông nói. “Yên xe của bác tốt hơn.”"
+  },
+  {
+   "en": "Then the man looks out of the window. \"Is that green motorbike yours? It's the most beautiful motorbike in the city! Old motorbikes are more popular than new ones now. Can I buy it? I can pay sixty million!\"",
+   "vi": "Lúc đó người bán hàng nhìn ra ngoài cửa sổ. “Chiếc xe máy màu xanh lá kia là của bác ạ? Đó là chiếc xe máy đẹp nhất thành phố này! Bây giờ xe cũ được chuộng hơn xe mới. Bác bán cho cháu được không? Cháu trả được sáu mươi triệu!”"
+  },
+  {
+   "en": "Hung can't speak for a moment. \"Dad! Your old motorbike is more expensive than a new one!\"",
+   "vi": "Hùng không thốt nên lời mất một lúc. “Bố ơi! Xe máy cũ của bố còn đắt hơn cả xe mới!”"
+  },
+  {
+   "en": "Mr Tam thinks for a minute. Then he smiles. \"Thank you, but no,\" he says. \"Every morning, my wife and I go to the market on it. It's very slow, so we can talk for a long time. It's the best time of my day.\"",
+   "vi": "Ông Tâm nghĩ một phút. Rồi ông mỉm cười. “Cảm ơn cháu, nhưng bác không bán,” ông nói. “Sáng nào hai vợ chồng bác cũng đi chợ bằng chiếc xe ấy. Nó chạy rất chậm, nên hai vợ chồng nói chuyện được lâu. Đó là lúc vui nhất trong ngày của bác.”"
+  },
+  {
+   "en": "Mr Tam and Hung go home on the old motorbike. A child on a bicycle goes past them. Mr Tam smiles and says hello.",
+   "vi": "Ông Tâm và Hùng về nhà trên chiếc xe máy cũ. Một đứa trẻ đi xe đạp vượt qua họ. Ông Tâm mỉm cười và chào nó."
+  }
+ ],
+ "at": [
+  0.1,
+  13.9,
+  22.9,
+  31.1,
+  44.3,
+  49.5,
+  57.8,
+  67.7,
+  90,
+  100.9,
+  123.4
+ ],
+ "seconds": 137,
+ "sound": "59171f2f",
+ "bytes": 687092,
+ "gloss": {
+  "the oldest": "cũ nhất",
+  "the slowest": "chậm nhất",
+  "faster than": "nhanh hơn",
+  "our best": "tốt nhất của chúng tôi",
+  "bigger": "to hơn",
+  "yours": "cái của bạn (ở đây: xe của bác)",
+  "million": "triệu",
+  "a cheaper one": "một chiếc rẻ hơn (one: xe máy)",
+  "the blue one": "chiếc màu xanh dương (one: xe máy)",
+  "the red one": "chiếc màu đỏ",
+  "cheaper than": "rẻ hơn",
+  "seat": "yên xe, chỗ ngồi",
+  "hard": "cứng",
+  "mine": "của tôi (ở đây: yên xe của bác)",
+  "better": "tốt hơn",
+  "looks out of the window": "nhìn ra ngoài cửa sổ",
+  "the most beautiful": "đẹp nhất",
+  "more popular than": "được ưa chuộng hơn",
+  "new ones": "những chiếc mới",
+  "for a moment": "trong giây lát",
+  "more expensive than": "đắt hơn",
+  "a new one": "một chiếc mới",
+  "for a minute": "trong một phút, một lúc",
+  "smiles": "mỉm cười",
+  "for a long time": "lâu, một lúc lâu",
+  "the best time": "lúc vui nhất, khoảng thời gian tuyệt nhất",
+  "goes past": "vượt qua, đi ngang qua",
+  "says hello": "chào"
+ },
+ "asks": [
+  {
+   "q": "What does Hung think about his father's motorbike?",
+   "options": [
+    "It is very slow",
+    "It is very big",
+    "It is very beautiful"
+   ],
+   "answer": 0,
+   "explain": "Hùng nói My bicycle is faster than this!: đến xe đạp cũng nhanh hơn, nghĩa là anh thấy xe máy của bố quá chậm.",
+   "para": 1
+  },
+  {
+   "q": "What is true about the blue motorbike?",
+   "options": [
+    "It is the best in the shop",
+    "It has a good seat",
+    "The red one is more expensive"
+   ],
+   "answer": 2,
+   "explain": "Người bán nói The blue one is cheaper than the red one: xe xanh rẻ hơn, tức là xe đỏ đắt hơn. Xe tốt nhất là xe đỏ, còn yên xe xanh thì cứng.",
+   "para": 5
+  },
+  {
+   "q": "What does the man in the shop want to do?",
+   "options": [
+    "Sell the red motorbike to Hung",
+    "Get Mr Tam's old motorbike",
+    "Ride the blue motorbike home"
+   ],
+   "answer": 1,
+   "explain": "Anh hỏi Can I buy it? I can pay sixty million!: anh muốn mua chiếc xe cũ của ông Tâm.",
+   "para": 7
+  },
+  {
+   "q": "Why can't Hung speak for a moment?",
+   "options": [
+    "The man in the shop is angry",
+    "The old motorbike isn't there",
+    "The man's price is very high"
+   ],
+   "answer": 2,
+   "explain": "Hùng vừa nghe sixty million, và thốt lên Your old motorbike is more expensive than a new one!: anh sững người vì giá cao quá.",
+   "para": 8
+  },
+  {
+   "q": "Why does Mr Tam say no?",
+   "options": [
+    "He loves the slow rides with his wife",
+    "He wants more money from the man",
+    "He has to go to work on it every day"
+   ],
+   "answer": 0,
+   "explain": "Ông nói xe chậm so we can talk for a long time và It's the best time of my day: ông quý những chuyến đi chợ chậm rãi cùng vợ hơn tiền.",
+   "para": 9
+  }
+ ],
+ "words": [
+  {
+   "en": "faster than",
+   "vi": "nhanh hơn",
+   "ex": "My bicycle is faster than this!"
+  },
+  {
+   "en": "more expensive than",
+   "vi": "đắt hơn",
+   "ex": "Your old motorbike is more expensive than a new one!"
+  },
+  {
+   "en": "better",
+   "vi": "tốt hơn",
+   "ex": "Mine is better."
+  },
+  {
+   "en": "the best",
+   "vi": "tốt nhất, tuyệt nhất",
+   "ex": "It's the best time of my day."
+  },
+  {
+   "en": "popular",
+   "vi": "được nhiều người thích",
+   "ex": "Old motorbikes are more popular than new ones now."
+  },
+  {
+   "en": "look out of the window",
+   "vi": "nhìn ra ngoài cửa sổ",
+   "ex": "Then the man looks out of the window."
+  },
+  {
+   "en": "for a long time",
+   "vi": "lâu, một lúc lâu",
+   "ex": "It's very slow, so we can talk for a long time."
+  }
+ ],
+ "point": {
+  "title": "Faster than, more expensive than, the best: so sánh hơn và so sánh nhất",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, Hùng nói **My bicycle is faster than this!** (Xe đạp của con còn nhanh hơn cái xe này!), còn chiếc xe của ông Tâm là **the oldest motorbike in the street** (chiếc xe máy cũ nhất phố). So hai người, hai vật thì dùng **so sánh hơn + than**. Nói cái đứng đầu trong cả nhóm thì dùng **the + so sánh nhất**."
+   },
+   {
+    "kind": "text",
+    "body": "Tiếng Việt chỉ thêm “hơn” hoặc “nhất” sau tính từ. Tiếng Anh có hai cách, tùy tính từ dài hay ngắn: tính từ ngắn thường thêm **-er, -est** (có sẵn e ở cuối thì chỉ thêm -r, -st); tính từ dài thì đặt **more, most** ở phía trước. Một vài từ có dạng riêng, phải học thuộc."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Tính từ",
+     "So sánh hơn (+ than)",
+     "So sánh nhất"
+    ],
+    "rows": [
+     [
+      "Một âm tiết: old, fast, nice",
+      "older, faster, nicer",
+      "the oldest, the fastest, the nicest"
+     ],
+     [
+      "Một âm tiết, một nguyên âm + một phụ âm ở cuối (trừ w, x, y): big, hot",
+      "bigger, hotter",
+      "the biggest, the hottest"
+     ],
+     [
+      "Hai âm tiết, tận cùng là y: easy, happy",
+      "easier, happier",
+      "the easiest, the happiest"
+     ],
+     [
+      "Dài hơn: expensive, beautiful",
+      "more expensive, more beautiful",
+      "the most expensive, the most beautiful"
+     ],
+     [
+      "Dạng riêng: good, bad",
+      "better, worse",
+      "the best, the worst"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "Da Lat is colder than Hue, and Hanoi is the biggest of the three cities.",
+    "vi": "Đà Lạt lạnh hơn Huế, còn Hà Nội lớn nhất trong ba thành phố."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Your motorbike is old than mine.",
+    "right": "Your motorbike is older than mine.",
+    "why": "Tiếng Việt giữ nguyên chữ “cũ” rồi thêm “hơn”, nên người học hay chỉ thêm than. Tiếng Anh phải đổi cả tính từ: old thành older, rồi mới đến than."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The red one is more faster.",
+    "right": "The red one is faster.",
+    "why": "Mỗi tính từ chỉ dùng một cách: đã thêm -er thì không thêm more nữa."
+   },
+   {
+    "kind": "tip",
+    "body": "Trước so sánh nhất thường có **the**: the best shop. Đã có my, your, his, our thì bỏ the: That's **our best** motorbike. Nói “nhất ở đâu” thì dùng in: the oldest **in** the street."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Tính từ ngắn: **-er than**, **the -est**: faster than, the oldest.",
+     "Tính từ dài: **more … than**, **the most …**: more expensive than, the most beautiful.",
+     "Dạng riêng: good, **better, the best**; bad, **worse, the worst**.",
+     "Không dùng more cùng với -er."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-old-motorbike-1",
+   "prompt": "This shirt is ___ than that one.",
+   "options": [
+    "cheap",
+    "cheaper",
+    "cheapest"
+   ],
+   "answer": 1,
+   "explain": "Có than là so sánh hai vật, nên dùng so sánh hơn: cheap thành cheaper."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-old-motorbike-2",
+   "prompt": "Today is hotter ___ yesterday.",
+   "options": [
+    "than",
+    "then",
+    "that"
+   ],
+   "answer": 0,
+   "explain": "Sau so sánh hơn là than (hơn so với). Then viết gần giống nhưng nghĩa là “rồi, sau đó”."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-old-motorbike-3",
+   "prompt": "My brother is twenty, and I am thirty. I am ___ than my brother. (old)",
+   "answers": [
+    "older"
+   ],
+   "explain": "Old là tính từ một âm tiết nên thêm -er: older than. Ba mươi tuổi thì lớn hơn hai mươi tuổi."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-old-motorbike-4",
+   "prompt": "The red dress is fifty dollars, and the black one is thirty. The red dress is ___ than the black one. (expensive)",
+   "answers": [
+    "more expensive"
+   ],
+   "explain": "Expensive là tính từ dài nên không thêm -er mà đặt more ở trước: more expensive than."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-the-old-motorbike-5",
+   "prompt": "Sắp xếp thành câu: Đây là nhà hàng ngon nhất thành phố.",
+   "words": [
+    "This",
+    "is",
+    "the",
+    "best",
+    "restaurant",
+    "in",
+    "the",
+    "city."
+   ],
+   "also": [
+    [
+     "This",
+     "restaurant",
+     "is",
+     "the",
+     "best",
+     "in",
+     "the",
+     "city."
+    ]
+   ],
+   "explain": "Good có so sánh nhất riêng là the best. “Nhất ở thành phố” dùng in the city."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-old-motorbike-6",
+   "wrong": "My new phone is more better than my old phone.",
+   "answers": [
+    "My new phone is better than my old phone.",
+    "My new phone is better than my old one.",
+    "My new phone is much better than my old phone.",
+    "My new phone is much better than my old one."
+   ],
+   "explain": "Better đã là so sánh hơn của good, nên không thêm more nữa."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-old-motorbike-7",
+   "prompt": "My grandmother is ninety. She is ___ person in my family. (old, hai từ)",
+   "answers": [
+    "the oldest",
+    "the eldest"
+   ],
+   "explain": "Nói người đứng đầu trong cả nhà thì dùng the + so sánh nhất: the oldest."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-old-motorbike-8",
+   "wrong": "January is coldest month of the year in Hanoi.",
+   "answers": [
+    "January is the coldest month of the year in Hanoi."
+   ],
+   "explain": "Trước so sánh nhất cần có the: the coldest month. Tiếng Việt không có từ này nên rất dễ quên."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyện chiếc xe máy của ông Tâm bằng 5–7 câu: xe của ông thế nào, ở cửa hàng có chuyện gì, và vì sao ông không bán. Nói to một lần trước, rồi viết lại. Dùng ít nhất hai phép so sánh.",
+  "hints": [
+   "How old is the motorbike? Is it fast?",
+   "What does Hung say about his bicycle?",
+   "What does the man in the shop want to buy?",
+   "Why does Mr Tam say no?"
+  ],
+  "model": "Mr Tam has the oldest motorbike in the street. It is slower than his son's bicycle! They go to a shop, but the man there wants to buy the old motorbike. He can pay sixty million. Mr Tam says no. He goes to the market on it with his wife, and it is the best time of his day.",
+  "checklist": [
+   "Có ít nhất một so sánh hơn với than.",
+   "Có ít nhất một so sánh nhất với the, my hoặc his đứng trước.",
+   "Không dùng more cùng với từ có -er.",
+   "Người nghe hiểu vì sao ông Tâm không bán xe."
+  ],
+  "minWords": 25
+ }
+}

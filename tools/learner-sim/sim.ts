@@ -28,15 +28,18 @@ import {
   applyLeaveMarks,
   applyPutAside,
   applySkipRest,
+  applyStoryRead,
   applyToggleTopic,
   dayNumber,
   emptyState,
   lessonKey,
+  STORY_PLACE,
   todayKey,
   topicKey,
   vocabKey,
   type ProgressState,
 } from "@/lib/progress-core";
+import type { StoryCard } from "@/lib/stories";
 import { sessionData, type SessionData } from "@/lib/review-data";
 import { reviewFiles } from "@/lib/review-source";
 import { percentScore } from "@/lib/scoring";
@@ -169,6 +172,8 @@ export interface Told {
   test?: (course: string, score: number, day: number, state: ProgressState, recall: (key: string) => number) => void;
   /** a lesson done in full */
   full?: (course: string, lesson: Lesson, day: number) => void;
+  /** a story of the site read, with all that is done with it */
+  read?: (story: StoryCard, day: number) => void;
   /** a day is over; `true` ends the story there */
   evening?: (day: number, study: StudyStep["kind"], state: ProgressState, recall: (key: string) => number) => boolean;
 }
@@ -419,6 +424,14 @@ export async function live(learner: Learner, seed: number, days: number, looksAt
           row = 0;
           n++;
           promise = promised(session);
+          continue;
+        }
+        if (!next.reviewFirst && next.story) {
+          if (said && !adds) judge(said.told, [said.told.kind !== "story" && "a story came", said.told.story !== next.story.vi && `it was "${next.story.vi}"`]);
+          told.read?.(next.story, day);
+          state = applyLeaveMarks(applyStoryRead(state, next.story.slug, now), STORY_PLACE, next.story.slug, ["asked", "point", "told"]);
+          row = 0;
+          n++;
           continue;
         }
         const step = reviewFirst ? null : lessonIn(study);

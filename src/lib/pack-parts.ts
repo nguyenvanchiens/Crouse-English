@@ -67,7 +67,7 @@ const bankOf = (course: Course) => new Map((course.wordBank ?? []).flatMap((t) =
 
 /** The words a text of the course can explain: its lessons' and its bank's, then those of the levels below. */
 const taught = new WeakMap<Course, { w: string; vi: string }[]>();
-function wordsOf(course: Course): { w: string; vi: string }[] {
+export function wordsOf(course: Course): { w: string; vi: string }[] {
   const known = taught.get(course);
   if (known) return known;
   const own = [...flattenLessons(course).flatMap(({ lesson }) => lesson.steps.flatMap((s) => (s.type === "vocab" ? s.words : []))), ...(course.wordBank ?? []).flatMap((t) => t.words)];

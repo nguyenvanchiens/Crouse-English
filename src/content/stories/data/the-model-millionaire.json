@@ -1,0 +1,927 @@
+{
+ "slug": "the-model-millionaire",
+ "level": "C1",
+ "title": "The Model Millionaire",
+ "vi": "Nhà triệu phú mẫu mực",
+ "lead": "Hughie Erskine đẹp trai, tốt bụng, được mọi người quý mến, và chẳng làm ra nổi một xu. Một hôm, trong xưởng vẽ của người bạn họa sĩ, anh gặp một ông lão ăn xin đang làm mẫu, và động lòng làm một việc quá sức túi tiền của mình.",
+ "source": {
+  "kind": "original",
+  "by": "Oscar Wilde",
+  "reader": "",
+  "url": "https://archive.org/details/lord_arthur_savile_1502_librivox"
+ },
+ "paras": [
+  {
+   "en": "A NOTE OF ADMIRATION",
+   "vi": "Một lời thán phục"
+  },
+  {
+   "en": "UNLESS one is wealthy there is no use in being a charming fellow. Romance is the privilege of the rich, not the profession of the unemployed. The poor should be practical and prosaic. It is better to have a permanent income than to be fascinating. These are the great truths of modern life which Hughie Erskine never realised.",
+   "vi": "Nếu không giàu có thì làm một anh chàng duyên dáng cũng chẳng ích gì. Lãng mạn là đặc quyền của người giàu, chứ không phải nghề của kẻ thất nghiệp. Người nghèo thì nên thực tế và khô khan. Có một khoản thu nhập đều đặn còn hơn là có sức quyến rũ. Đó là những chân lý lớn của cuộc sống hiện đại mà Hughie Erskine không bao giờ nhận ra."
+  },
+  {
+   "en": "Poor Hughie! Intellectually, we must admit, he was not of much importance. He never said a brilliant or even an ill-natured thing in his life. But then he was wonderfully good-looking, with his crisp brown hair, his clear-cut profile, and his grey eyes. He was as popular with men as he was with women and he had every accomplishment except that of making money.",
+   "vi": "Tội nghiệp Hughie! Về mặt trí tuệ, phải thừa nhận rằng anh chẳng có gì đáng kể. Cả đời anh chưa từng nói được một câu xuất sắc, mà cũng chưa từng nói một câu ác ý. Nhưng bù lại, anh đẹp trai lạ thường, với mái tóc nâu hơi xoăn, khuôn mặt nhìn nghiêng sắc nét và đôi mắt xám. Đàn ông quý anh cũng chẳng kém gì phụ nữ, và anh có đủ mọi tài, trừ tài kiếm tiền."
+  },
+  {
+   "en": "His father had bequeathed him his cavalry sword and a History of the Peninsular War in fifteen volumes. Hughie hung the first over his looking-glass, put the second on a shelf between Ruff's Guide and Bailey's Magazine, and lived on two hundred a year that an old aunt allowed him. He had tried everything.",
+   "vi": "Cha anh để lại cho anh thanh gươm kỵ binh và một bộ Lịch sử Chiến tranh Bán đảo gồm mười lăm tập. Hughie treo thanh gươm phía trên tấm gương soi, đặt bộ sách lên kệ, giữa cuốn Ruff's Guide và tờ Bailey's Magazine, rồi sống bằng hai trăm bảng một năm do một bà cô già chu cấp. Anh đã thử đủ mọi việc."
+  },
+  {
+   "en": "He had gone on the Stock Exchange for six months; but what was a butterfly to do among bulls and bears? He had been a tea-merchant for a little longer, but had soon tired of pekoe and souchong. Then he had tried selling dry sherry. That did not answer; the sherry was a little too dry. Ultimately he became nothing, a delightful, ineffectual young man with a perfect profile and no profession.",
+   "vi": "Anh từng vào sàn chứng khoán sáu tháng; nhưng một con bướm thì biết làm gì giữa bầy bò tót và gấu? Anh buôn trà lâu hơn một chút, nhưng chẳng mấy chốc đã chán cả trà pekoe lẫn trà souchong. Rồi anh thử bán rượu sherry khô. Cũng không ăn thua; rượu sherry ấy hơi khô quá. Rốt cuộc anh chẳng là gì cả, chỉ là một chàng trai dễ mến và vô tích sự, có khuôn mặt nhìn nghiêng hoàn hảo và không có nghề nghiệp."
+  },
+  {
+   "en": "To make matters worse, he was in love. The girl he loved was Laura Merton, the daughter of a retired Colonel who had lost his temper and his digestion in India, and had never found either of them again. Laura adored him, and he was ready to kiss her shoe-strings. They were the handsomest couple in London, and had not a penny-piece between them. The Colonel was very fond of Hughie, but would not hear of any engagement.",
+   "vi": "Tệ hơn nữa, anh lại đang yêu. Cô gái anh yêu là Laura Merton, con gái một vị đại tá về hưu, người đã đánh mất sự điềm tĩnh và khả năng tiêu hóa của mình ở Ấn Độ rồi không bao giờ tìm lại được cả hai. Laura say mê anh, còn anh thì sẵn sàng hôn cả dây giày của cô. Họ là đôi trai gái đẹp nhất London, và cả hai gộp lại cũng không có nổi một xu. Đại tá rất quý Hughie, nhưng không chịu nghe nói đến chuyện đính hôn."
+  },
+  {
+   "en": "'Come to me, my boy, when you have got ten thousand pounds of your own, and we will see about it,' he used to say; and Hughie looked very glum in those days, and had to go to Laura for consolation.",
+   "vi": "“Chàng trai ạ, bao giờ cậu có mười nghìn bảng của riêng mình thì hãy đến gặp tôi, rồi ta sẽ tính,” ông thường bảo thế; và những hôm ấy Hughie trông rất ủ rũ, phải tìm đến Laura để được an ủi."
+  },
+  {
+   "en": "One morning, as he was on his way to Holland Park, where the Mertons lived, he dropped in to see a great friend of his, Alan Trevor. Trevor was a painter. Indeed, few people escape that nowadays. But he was also an artist, and artists are rather rare. Personally he was a strange rough fellow, with a freckled face and a red ragged beard.",
+   "vi": "Một buổi sáng, trên đường đến Holland Park, nơi gia đình Merton sống, anh ghé thăm một người bạn thân tên là Alan Trevor. Trevor là người vẽ tranh. Thật ra thời nay ít ai thoát khỏi chuyện đó. Nhưng anh còn là một nghệ sĩ, mà nghệ sĩ thì khá hiếm. Về bề ngoài, anh là một gã xù xì kỳ quặc, mặt đầy tàn nhang, bộ râu đỏ lởm chởm."
+  },
+  {
+   "en": "However, when he took up the brush he was a real master, and his pictures were eagerly sought after. He had been very much attracted by Hughie at first, it must be acknowledged, entirely on account of his personal charm. 'The only people a painter should know,' he used to say, 'are people who are bête and beautiful, people who are an artistic pleasure to look at and an intellectual repose to talk to.",
+   "vi": "Thế nhưng khi cầm cọ lên, anh là một bậc thầy thực thụ, và tranh của anh được săn đón ráo riết. Phải thừa nhận rằng ban đầu anh rất mến Hughie hoàn toàn chỉ vì vẻ cuốn hút của chàng trai. “Những người duy nhất mà họa sĩ nên quen,” anh thường nói, “là những người vừa ngốc vừa đẹp, những người nhìn thì sướng mắt nhà nghệ sĩ, còn trò chuyện thì đầu óc được nghỉ ngơi."
+  },
+  {
+   "en": "Men who are dandies and women who are darlings rule the world, at least they should do so.' However, after he got to know Hughie better, he liked him quite as much for his bright, buoyant spirits and his generous, reckless nature, and had given him the permanent entrée to his studio.",
+   "vi": "Các công tử bảnh bao và các quý cô yêu kiều cai trị thế giới này, ít ra thì họ nên làm thế.” Tuy nhiên, sau khi hiểu Hughie hơn, anh cũng quý bạn chẳng kém vì tính tình tươi vui, phấn chấn và bản chất hào phóng, bất cần, nên cho Hughie được ra vào xưởng vẽ của mình bất cứ lúc nào."
+  },
+  {
+   "en": "When Hughie came in he found Trevor putting the finishing touches to a wonderful life-size picture of a beggar-man. The beggar himself was standing on a raised platform in a corner of the studio. He was a wizened old man, with a face like wrinkled parchment, and a most piteous expression. Over his shoulders was flung a coarse brown cloak, all tears and tatters; his thick boots were patched and cobbled, and with one hand he leant on a rough stick, while with the other he held out his battered hat for alms.",
+   "vi": "Khi Hughie bước vào, Trevor đang tô những nét cuối cùng cho một bức tranh tuyệt vời, to bằng người thật, vẽ một ông lão ăn xin. Chính ông lão đang đứng trên một cái bục ở góc xưởng. Đó là một ông già khô quắt, mặt như tấm giấy da nhăn nheo, vẻ mặt vô cùng đáng thương. Trên vai ông vắt một tấm áo choàng nâu thô kệch, rách tả tơi; đôi ủng dày của ông vá chằng vá đụp, một tay ông tựa vào cây gậy xù xì, tay kia chìa chiếc mũ méo mó ra xin tiền."
+  },
+  {
+   "en": "'What an amazing model!' whispered Hughie, as he shook hands with his friend.",
+   "vi": "“Người mẫu tuyệt quá!” Hughie thì thầm khi bắt tay bạn."
+  },
+  {
+   "en": "'An amazing model?' shouted Trevor at the top of his voice; 'I should think so! Such beggars as he are not to be met with every day. A trouvaille, mon cher; a living Velasquez! My stars! what an etching Rembrandt would have made of him!'",
+   "vi": "“Người mẫu tuyệt ấy à?” Trevor gào to hết cỡ. “Quá đi chứ! Đâu phải ngày nào cũng gặp được một người ăn xin như ông ấy. Của hiếm đấy, bạn thân mến ạ; một bức Velázquez bằng xương bằng thịt! Trời ơi! Rembrandt mà gặp ông ấy thì hẳn đã có một bức khắc tuyệt đến thế nào!”"
+  },
+  {
+   "en": "'Poor old chap!' said Hughie, 'how miserable he looks! But I suppose, to you painters, his face is his fortune?'",
+   "vi": "“Tội nghiệp ông cụ!” Hughie nói. “Trông ông ấy khổ sở quá! Nhưng chắc với họa sĩ các cậu thì khuôn mặt ấy là cả một gia tài nhỉ?”"
+  },
+  {
+   "en": "'Certainly,' replied Trevor, 'you don't want a beggar to look happy, do you?'",
+   "vi": "“Dĩ nhiên,” Trevor đáp, “chẳng lẽ cậu muốn người ăn xin trông hạnh phúc à?”"
+  },
+  {
+   "en": "'How much does a model get for sitting?' asked Hughie, as he found himself a comfortable seat on a divan.",
+   "vi": "“Làm mẫu thì được trả bao nhiêu?” Hughie hỏi, sau khi tìm được một chỗ thoải mái trên đi văng."
+  },
+  {
+   "en": "'A shilling an hour.'",
+   "vi": "“Một shilling một giờ.”"
+  },
+  {
+   "en": "'And how much do you get for your picture, Alan?'",
+   "vi": "“Thế còn cậu, bức tranh này cậu được bao nhiêu, Alan?”"
+  },
+  {
+   "en": "'Oh, for this I get two thousand!'",
+   "vi": "“À, bức này tôi được hai nghìn!”"
+  },
+  {
+   "en": "'Pounds?'",
+   "vi": "“Bảng à?”"
+  },
+  {
+   "en": "'Guineas. Painters, poets, and physicians always get guineas.'",
+   "vi": "“Guinea. Họa sĩ, nhà thơ và bác sĩ bao giờ cũng được trả bằng guinea.”"
+  },
+  {
+   "en": "'Well, I think the model should have a percentage,' cried Hughie, laughing; 'they work quite as hard as you do.'",
+   "vi": "“Chà, tôi nghĩ người mẫu phải được chia phần trăm,” Hughie cười to. “Họ làm việc cũng vất vả chẳng kém gì cậu.”"
+  },
+  {
+   "en": "'Nonsense, nonsense! Why, look at the trouble of laying on the paint alone, and standing all day long at one's easel! It's all very well, Hughie, for you to talk, but I assure you that there are moments when Art almost attains to the dignity of manual labour. But you mustn't chatter; I'm very busy. Smoke a cigarette, and keep quiet.'",
+   "vi": "“Vớ vẩn, vớ vẩn! Này nhé, chỉ riêng việc phết màu lên đã vất vả biết bao, rồi lại phải đứng suốt ngày trước giá vẽ! Cậu nói thì dễ lắm, Hughie ạ, nhưng tôi cam đoan với cậu là có những lúc Nghệ thuật gần như vươn tới được sự cao quý của lao động chân tay. Nhưng cậu đừng nói chuyện nữa, tôi bận lắm. Hút điếu thuốc rồi ngồi yên đấy.”"
+  },
+  {
+   "en": "After some time the servant came in, and told Trevor that the framemaker wanted to speak to him.",
+   "vi": "Một lúc sau, người hầu vào báo với Trevor rằng thợ làm khung muốn nói chuyện với anh."
+  },
+  {
+   "en": "'Don't run away, Hughie,' he said, as he went out, 'I will be back in a moment.'",
+   "vi": "“Đừng bỏ về nhé, Hughie,” anh nói khi đi ra, “tôi quay lại ngay.”"
+  },
+  {
+   "en": "The old beggar-man took advantage of Trevor's absence to rest for a moment on a wooden bench that was behind him. He looked so forlorn and wretched that Hughie could not help pitying him, and felt in his pockets to see what money he had. All he could find was a sovereign and some coppers. 'Poor old fellow,' he thought to himself, 'he wants it more than I do, but it means no hansoms for a fortnight'; and he walked across the studio and slipped the sovereign into the beggar's hand.",
+   "vi": "Ông lão ăn xin tranh thủ lúc Trevor đi vắng để nghỉ một lát trên chiếc ghế dài bằng gỗ phía sau lưng. Trông ông bơ vơ, khốn khổ đến mức Hughie không khỏi động lòng thương, và anh lần túi xem mình có bao nhiêu tiền. Tất cả những gì anh tìm được là một đồng vàng sovereign và vài đồng xu. “Tội nghiệp ông cụ,” anh nghĩ bụng, “ông ấy cần đồng tiền này hơn mình, nhưng thế có nghĩa là hai tuần không được đi xe ngựa”; rồi anh đi ngang qua xưởng, dúi đồng vàng vào tay ông lão ăn xin."
+  },
+  {
+   "en": "The old man started, and a faint smile flitted across his withered lips. 'Thank you, sir,' he said, 'thank you.'",
+   "vi": "Ông lão giật mình, và một nụ cười yếu ớt thoáng qua đôi môi khô héo. “Cảm ơn ngài,” ông nói, “cảm ơn ngài.”"
+  },
+  {
+   "en": "Then Trevor arrived, and Hughie took his leave, blushing a little at what he had done. He spent the day with Laura, got a charming scolding for his extravagance, and had to walk home.",
+   "vi": "Rồi Trevor quay lại, và Hughie cáo từ, hơi đỏ mặt vì việc mình vừa làm. Anh ở với Laura cả ngày, được cô mắng yêu một trận vì tội hoang phí, rồi phải đi bộ về nhà."
+  },
+  {
+   "en": "That night he strolled into the Palette Club about eleven o'clock, and found Trevor sitting by himself in the smoking-room drinking hock and seltzer.",
+   "vi": "Đêm ấy, khoảng mười một giờ, anh tản bộ vào Câu lạc bộ Palette, và thấy Trevor ngồi một mình trong phòng hút thuốc, uống rượu vang trắng pha nước khoáng."
+  },
+  {
+   "en": "'Well, Alan, did you get the picture finished all right?' he said, as he lit his cigarette.",
+   "vi": "“Này Alan, bức tranh xong xuôi cả rồi chứ?” anh vừa nói vừa châm điếu thuốc."
+  },
+  {
+   "en": "'Finished and framed, my boy!' answered Trevor; 'and, by the bye, you have made a conquest. That old model you saw is quite devoted to you. I had to tell him all about you – who you are, where you live, what your income is, what prospects you have – '",
+   "vi": "“Xong rồi, đóng khung rồi, bạn ạ!” Trevor đáp. “Nhân tiện, cậu vừa chinh phục được một người đấy. Ông lão người mẫu cậu gặp quý cậu lắm. Tôi phải kể cho ông ấy nghe hết về cậu: cậu là ai, cậu sống ở đâu, thu nhập bao nhiêu, tương lai thế nào…”"
+  },
+  {
+   "en": "'My dear Alan,' cried Hughie, 'I shall probably find him waiting for me when I go home. But of course you are only joking. Poor old wretch! I wish I could do something for him. I think it is dreadful that any one should be so miserable. I have got heaps of old clothes at home – do you think he would care for any of them? Why, his rags were falling to bits.'",
+   "vi": "“Alan thân mến,” Hughie kêu lên, “khéo lúc về nhà tôi lại thấy ông ấy đang đứng chờ mất. Nhưng dĩ nhiên là cậu chỉ đùa thôi. Tội nghiệp ông cụ khốn khổ! Giá mà tôi làm được gì cho ông ấy. Tôi thấy thật khủng khiếp khi có người phải khổ sở đến thế. Ở nhà tôi có hàng đống quần áo cũ, cậu xem ông ấy có thích bộ nào không? Chứ quần áo của ông ấy rách bươm cả rồi còn gì.”"
+  },
+  {
+   "en": "'But he looks splendid in them,' said Trevor. 'I wouldn't paint him in a frock coat for anything. What you call rags I call romance. What seems poverty to you is picturesqueness to me. However, I'll tell him of your offer.'",
+   "vi": "“Nhưng ông ấy mặc thế trông tuyệt lắm,” Trevor nói. “Có cho gì tôi cũng không vẽ ông ấy trong chiếc áo khoác dài trang trọng. Cái mà cậu gọi là giẻ rách thì tôi gọi là lãng mạn. Cái mà cậu thấy là nghèo khổ thì với tôi lại nên thơ như tranh. Dù sao tôi cũng sẽ chuyển lời đề nghị của cậu.”"
+  },
+  {
+   "en": "'Alan,' said Hughie seriously, 'you painters are a heartless lot.'",
+   "vi": "“Alan này,” Hughie nghiêm giọng, “họa sĩ các cậu đúng là một lũ nhẫn tâm.”"
+  },
+  {
+   "en": "'An artist's heart is his head,' replied Trevor; 'and besides, our business is to realise the world as we see it, not to reform it as we know it. À chacun son métier. And now tell me how Laura is. The old model was quite interested in her.'",
+   "vi": "“Trái tim của nghệ sĩ nằm ở cái đầu,” Trevor đáp; “vả lại, việc của chúng tôi là thể hiện thế giới như chúng tôi nhìn thấy, chứ không phải cải tạo cái thế giới mà chúng tôi biết. Mỗi người một nghề. Còn giờ thì kể tôi nghe Laura thế nào đi. Ông lão người mẫu quan tâm đến cô ấy lắm đấy.”"
+  },
+  {
+   "en": "'You don't mean to say you talked to him about her?' said Hughie.",
+   "vi": "“Chẳng lẽ cậu lại kể cho ông ấy nghe về cô ấy?” Hughie nói."
+  },
+  {
+   "en": "'Certainly I did. He knows all about the relentless colonel, the lovely Laura, and the £10,000.'",
+   "vi": "“Dĩ nhiên là có. Ông ấy biết hết về ông đại tá không lay chuyển nổi, nàng Laura xinh đẹp và khoản 10.000 bảng.”"
+  },
+  {
+   "en": "'You told that old beggar all my private affairs?' cried Hughie, looking very red and angry.",
+   "vi": "“Cậu đem hết chuyện riêng của tôi kể cho ông lão ăn xin ấy à?” Hughie kêu lên, mặt đỏ bừng, trông rất tức giận."
+  },
+  {
+   "en": "'My dear boy,' said Trevor, smiling, 'that old beggar, as you call him, is one of the richest men in Europe. He could buy all London to-morrow without overdrawing his account. He has a house in every capital, dines off gold plate, and can prevent Russia going to war when he chooses.'",
+   "vi": "“Bạn thân mến ơi,” Trevor mỉm cười nói, “ông lão ăn xin ấy, như cách cậu gọi, là một trong những người giàu nhất châu Âu. Ngày mai ông ấy có thể mua đứt cả London mà tài khoản vẫn chưa cạn. Ông ấy có nhà ở mọi thủ đô, ăn tối bằng đĩa vàng, và khi nào thích thì có thể ngăn nước Nga ra trận.”"
+  },
+  {
+   "en": "'What on earth do you mean?' exclaimed Hughie.",
+   "vi": "“Cậu nói cái quái gì thế?” Hughie kêu lên."
+  },
+  {
+   "en": "'What I say,' said Trevor. 'The old man you saw to-day in the studio was Baron Hausberg. He is a great friend of mine, buys all my pictures and that sort of thing, and gave me a commission a month ago to paint him as a beggar. Que voulez-vous? La fantaisie d'un millionnaire! And I must say he made a magnificent figure in his rags, or perhaps I should say in my rags; they are an old suit I got in Spain.'",
+   "vi": "“Thì tôi nói thế đấy,” Trevor đáp. “Ông lão cậu gặp hôm nay trong xưởng vẽ là Nam tước Hausberg. Ông ấy là bạn thân của tôi, mua hết tranh của tôi, đại loại thế, và một tháng trước đã đặt tôi vẽ ông ấy trong vai một người ăn xin. Biết làm sao được? Thói ngông của một nhà triệu phú mà! Và tôi phải nói là ông ấy mặc bộ đồ rách của mình trông thật oai vệ, hay có lẽ nên nói là bộ đồ rách của tôi; đó là bộ quần áo cũ tôi kiếm được ở Tây Ban Nha.”"
+  },
+  {
+   "en": "'Baron Hausberg!' cried Hughie. 'Good heavens! I gave him a sovereign!' and he sank into an armchair the picture of dismay.",
+   "vi": "“Nam tước Hausberg!” Hughie kêu lên. “Trời đất ơi! Tôi đã cho ông ấy một đồng sovereign!” và anh ngồi phịch xuống ghế bành, trông như hiện thân của nỗi kinh hoàng."
+  },
+  {
+   "en": "'Gave him a sovereign!' shouted Trevor, and he burst into a roar of laughter. 'My dear boy, you'll never see it again. Son affaire c'est l'argent des autres.'",
+   "vi": "“Cho ông ấy một đồng sovereign!” Trevor hét lên rồi phá ra cười sằng sặc. “Bạn thân mến ơi, cậu chẳng bao giờ thấy lại đồng tiền ấy nữa đâu. Nghề của ông ấy là tiền của người khác mà.”"
+  },
+  {
+   "en": "'I think you might have told me, Alan,' said Hughie sulkily, 'and not have let me make such a fool of myself.'",
+   "vi": "“Đáng lẽ cậu phải nói cho tôi biết chứ, Alan,” Hughie hờn dỗi nói, “đừng để tôi làm trò cười như thế.”"
+  },
+  {
+   "en": "'Well, to begin with, Hughie,' said Trevor, 'it never entered my mind that you went about distributing alms in that reckless way. I can understand your kissing a pretty model, but your giving a sovereign to an ugly one – by Jove, no! Besides, the fact is that I really was not at home to-day to any one; and when you came in I didn't know whether Hausberg would like his name mentioned. You know he wasn't in full dress.'",
+   "vi": "“Ồ, trước hết, Hughie ạ,” Trevor nói, “tôi có bao giờ nghĩ là cậu lại đi khắp nơi bố thí bất cần như vậy. Cậu hôn một cô người mẫu xinh đẹp thì tôi còn hiểu được, chứ cho một ông người mẫu xấu xí hẳn một đồng sovereign thì, trời ạ, không! Hơn nữa, thật ra hôm nay tôi không tiếp khách; lúc cậu vào, tôi không biết Hausberg có muốn bị nêu tên hay không. Cậu biết đấy, ông ấy đâu có ăn mặc chỉnh tề.”"
+  },
+  {
+   "en": "'What a duffer he must think me!' said Hughie.",
+   "vi": "“Chắc ông ấy phải nghĩ tôi là một thằng ngốc!” Hughie nói."
+  },
+  {
+   "en": "'Not at all. He was in the highest spirits after you left; kept chuckling to himself and rubbing his old wrinkled hands together. I couldn't make out why he was so interested to know all about you; but I see it all now. He'll invest your sovereign for you, Hughie, pay you the interest every six months, and have a capital story to tell after dinner.'",
+   "vi": "“Không hề. Sau khi cậu về, ông ấy vui hết chỗ nói; cứ tủm tỉm cười một mình và xoa xoa đôi bàn tay già nua nhăn nheo. Tôi không hiểu sao ông ấy lại muốn biết hết về cậu đến thế; nhưng giờ thì tôi hiểu cả rồi. Ông ấy sẽ đem đồng sovereign của cậu đi đầu tư, Hughie ạ, cứ sáu tháng trả lãi cho cậu một lần, và có một câu chuyện tuyệt hay để kể sau bữa tối.”"
+  },
+  {
+   "en": "'I am an unlucky devil,' growled Hughie. 'The best thing I can do is to go to bed; and, my dear Alan, you mustn't tell any one. I shouldn't dare show my face in the Row.'",
+   "vi": "“Tôi đúng là một thằng xui xẻo,” Hughie càu nhàu. “Tốt nhất là tôi về đi ngủ; và Alan thân mến, cậu đừng kể với ai nhé. Tôi chẳng còn dám ló mặt ra đường dạo Row nữa.”"
+  },
+  {
+   "en": "'Nonsense! It reflects the highest credit on your philanthropic spirit, Hughie. And don't run away. Have another cigarette, and you can talk about Laura as much as you like.'",
+   "vi": "“Vớ vẩn! Chuyện này càng làm rạng danh tấm lòng nhân ái của cậu chứ, Hughie. Mà đừng bỏ về. Hút điếu nữa đi, rồi cậu muốn nói về Laura bao nhiêu cũng được.”"
+  },
+  {
+   "en": "However, Hughie wouldn't stop, but walked home, feeling very unhappy, and leaving Alan Trevor in fits of laughter.",
+   "vi": "Thế nhưng Hughie không chịu ở lại mà đi bộ về nhà, lòng buồn rười rượi, bỏ lại Alan Trevor đang cười ngặt nghẽo."
+  },
+  {
+   "en": "The next morning, as he was at breakfast, the servant brought him up a card on which was written, 'Monsieur Gustave Naudin, de la part de M. le Baron Hausberg.' 'I suppose he has come for an apology,' said Hughie to himself; and he told the servant to show the visitor up.",
+   "vi": "Sáng hôm sau, khi anh đang ăn sáng, người hầu mang lên cho anh một tấm danh thiếp có ghi: “Ông Gustave Naudin, thay mặt Nam tước Hausberg.” “Chắc ông ta đến để đòi mình xin lỗi,” Hughie tự nhủ; và anh bảo người hầu mời khách lên."
+  },
+  {
+   "en": "An old gentleman with gold spectacles and grey hair came into the room, and said, in a slight French accent, 'Have I the honour of addressing Monsieur Erskine?'",
+   "vi": "Một quý ông lớn tuổi đeo kính gọng vàng, tóc hoa râm bước vào phòng và nói bằng giọng hơi pha tiếng Pháp: “Tôi có vinh dự được thưa chuyện với ông Erskine phải không ạ?”"
+  },
+  {
+   "en": "Hughie bowed.",
+   "vi": "Hughie cúi chào."
+  },
+  {
+   "en": "'I have come from Baron Hausberg,' he continued. 'The Baron – '",
+   "vi": "“Nam tước Hausberg cử tôi đến,” ông nói tiếp. “Nam tước…”"
+  },
+  {
+   "en": "'I beg, sir, that you will offer him my sincerest apologies,' stammered Hughie.",
+   "vi": "“Thưa ông, xin ông chuyển tới ngài ấy lời xin lỗi chân thành nhất của tôi,” Hughie lắp bắp."
+  },
+  {
+   "en": "'The Baron,' said the old gentleman with a smile, 'has commissioned me to bring you this letter'; and he extended a sealed envelope.",
+   "vi": "“Nam tước,” ông già mỉm cười nói, “đã giao cho tôi mang lá thư này đến cho ông”; và ông chìa ra một phong bì dán kín."
+  },
+  {
+   "en": "On the outside was written, 'A wedding present to Hugh Erskine and Laura Merton, from an old beggar,' and inside was a cheque for £10,000.",
+   "vi": "Bên ngoài phong bì có ghi: “Quà cưới tặng Hugh Erskine và Laura Merton, từ một ông lão ăn xin,” và bên trong là một tấm séc 10.000 bảng."
+  },
+  {
+   "en": "When they were married Alan Trevor was the best man, and the Baron made a speech at the wedding breakfast.",
+   "vi": "Trong đám cưới của họ, Alan Trevor làm phù rể, còn Nam tước đọc diễn văn trong tiệc cưới."
+  },
+  {
+   "en": "'Millionaire models,' remarked Alan, 'are rare enough; but, by Jove, model millionaires are rarer still!'",
+   "vi": "“Người mẫu mà là triệu phú,” Alan nhận xét, “thì đã hiếm rồi; nhưng, trời ạ, triệu phú mà đáng làm mẫu mực thì còn hiếm hơn!”"
+  }
+ ],
+ "at": [
+  0.2,
+  0.2,
+  20.6,
+  46.8,
+  66.2,
+  97,
+  125.2,
+  137.3,
+  162.6,
+  190.3,
+  210.8,
+  246.1,
+  252.1,
+  272.3,
+  283.2,
+  288.4,
+  295.1,
+  296.8,
+  299.1,
+  303.9,
+  304.4,
+  309.9,
+  319.2,
+  344.8,
+  351.3,
+  357.8,
+  390.7,
+  400.6,
+  414,
+  423.6,
+  428.9,
+  446.5,
+  470.5,
+  487,
+  493.3,
+  512.5,
+  516.7,
+  524.7,
+  530.8,
+  551.2,
+  555.3,
+  584.4,
+  595.3,
+  609.3,
+  616.8,
+  644.2,
+  647.8,
+  670.3,
+  682.5,
+  693.4,
+  701.9,
+  719.5,
+  731,
+  732.6,
+  736.8,
+  742.1,
+  750.7,
+  762.9,
+  769.8
+ ],
+ "seconds": 780,
+ "sound": "a8a25d30",
+ "bytes": 3119276,
+ "gloss": {
+  "a History of": "bộ lịch sử về",
+  "but then": "nhưng bù lại",
+  "quite as": "hoàn toàn bằng, chẳng kém",
+  "took advantage of": "tranh thủ",
+  "romance": "sự lãng mạn",
+  "old suit": "bộ quần áo cũ",
+  "only joking": "chỉ nói đùa",
+  "any one": "ai đó, bất kỳ ai (nay viết liền: anyone)",
+  "he must think me": "ông ấy hẳn phải nghĩ tôi là",
+  "note of admiration": "lời thán phục (xưa cũng là: dấu chấm than)",
+  "wealthy": "giàu có",
+  "there is no use in": "chẳng ích gì khi",
+  "prosaic": "thực tế, khô khan",
+  "realised": "nhận ra",
+  "intellectually": "về mặt trí tuệ",
+  "ill-natured": "ác ý",
+  "wonderfully": "tuyệt vời, lạ thường",
+  "crisp": "(tóc) hơi xoăn",
+  "clear-cut": "sắc nét",
+  "accomplishment": "tài, năng khiếu",
+  "bequeathed": "để lại (theo di chúc)",
+  "cavalry": "kỵ binh",
+  "Peninsular War": "chiến tranh Bán đảo Iberia (1807–1814)",
+  "hung": "treo (quá khứ của hang)",
+  "looking-glass": "gương soi (từ cũ)",
+  "Ruff's Guide": "sách hướng dẫn về đua ngựa",
+  "Bailey's Magazine": "tạp chí về thể thao",
+  "allowed him": "chu cấp cho anh",
+  "Stock Exchange": "sàn chứng khoán",
+  "bulls and bears": "giới đầu cơ (nghĩa đen: bò đực và gấu)",
+  "tea-merchant": "người buôn trà",
+  "pekoe": "một loại trà đen",
+  "souchong": "một loại trà đen",
+  "dry sherry": "rượu sherry không ngọt",
+  "sherry": "rượu vang mạnh của Tây Ban Nha",
+  "did not answer": "không ăn thua",
+  "a little too dry": "hơi khô quá (chơi chữ: ế khách)",
+  "delightful": "dễ mến",
+  "ineffectual": "vô tích sự",
+  "colonel": "đại tá",
+  "lost his temper": "mất bình tĩnh, nổi nóng",
+  "digestion": "khả năng tiêu hóa",
+  "adored": "say mê, yêu tha thiết",
+  "shoe-strings": "dây giày",
+  "handsomest": "đẹp nhất",
+  "penny-piece": "đồng một xu",
+  "would not hear of": "không chịu nghe nói đến",
+  "my boy": "chàng trai ạ; bạn thân mến ạ",
+  "glum": "ủ rũ",
+  "consolation": "sự an ủi",
+  "dropped in": "ghé chơi",
+  "painter": "người vẽ tranh, họa sĩ",
+  "personally": "về con người, bề ngoài",
+  "rough fellow": "gã xù xì",
+  "freckled": "đầy tàn nhang",
+  "ragged beard": "bộ râu lởm chởm",
+  "took up the brush": "cầm cọ lên",
+  "eagerly sought after": "được săn đón ráo riết",
+  "on account of": "vì",
+  "charm": "vẻ cuốn hút",
+  "bête": "ngốc nghếch (tiếng Pháp)",
+  "repose": "sự nghỉ ngơi",
+  "dandies": "các công tử bảnh bao",
+  "darlings": "người yêu kiều, đáng yêu",
+  "buoyant": "vui tươi, phấn chấn",
+  "reckless": "bất cần, không tính toán",
+  "permanent entrée": "quyền ra vào bất cứ lúc nào",
+  "the finishing touches": "những nét hoàn thiện cuối cùng",
+  "life-size": "to bằng người thật",
+  "beggar-man": "ông lão ăn xin",
+  "beggar": "người ăn xin",
+  "beggars": "những người ăn xin",
+  "raised platform": "cái bục",
+  "wizened": "khô quắt",
+  "wrinkled": "nhăn nheo",
+  "parchment": "giấy da",
+  "piteous": "đáng thương",
+  "shoulders": "vai",
+  "flung": "vắt, khoác vội (V3 của fling)",
+  "coarse": "thô, ráp",
+  "cloak": "áo choàng",
+  "all tears and tatters": "rách tả tơi",
+  "patched and cobbled": "vá chằng vá đụp",
+  "leant": "tựa",
+  "battered": "méo mó, tơi tả",
+  "held out": "chìa ra",
+  "alms": "tiền bố thí",
+  "shook hands": "bắt tay",
+  "I should think so": "quá đi chứ, dĩ nhiên rồi",
+  "trouvaille": "của hiếm tìm được (tiếng Pháp)",
+  "mon cher": "bạn thân mến (tiếng Pháp)",
+  "Velasquez": "Velázquez, họa sĩ Tây Ban Nha",
+  "my stars": "trời ơi",
+  "etching": "tranh khắc trên kim loại",
+  "Rembrandt": "họa sĩ Hà Lan",
+  "chap": "anh chàng, ông (thân mật)",
+  "fortune": "gia tài",
+  "painters": "các họa sĩ",
+  "certainly": "dĩ nhiên",
+  "divan": "đi văng",
+  "shilling": "một phần hai mươi bảng (tiền cũ)",
+  "guineas": "đồng guinea, bằng 21 shilling",
+  "easel": "giá vẽ",
+  "it's all very well": "nói thì dễ lắm",
+  "attains to": "vươn tới",
+  "chatter": "nói chuyện liến thoắng",
+  "framemaker": "thợ làm khung",
+  "run away": "bỏ về",
+  "forlorn": "bơ vơ",
+  "wretched": "khốn khổ",
+  "could not help pitying": "không khỏi thương",
+  "felt in his pockets": "lần túi",
+  "sovereign": "đồng vàng một bảng",
+  "coppers": "mấy đồng xu lẻ",
+  "wants it more": "cần nó hơn",
+  "hansoms": "xe ngựa chở khách hai bánh",
+  "slipped the sovereign into": "dúi đồng vàng vào",
+  "the old man started": "ông lão giật mình",
+  "flitted across": "thoáng qua",
+  "withered": "khô héo",
+  "took his leave": "cáo từ",
+  "charming scolding": "trận mắng yêu",
+  "extravagance": "sự hoang phí",
+  "smoking-room": "phòng hút thuốc",
+  "hock and seltzer": "vang trắng Đức pha nước khoáng",
+  "lit": "châm (quá khứ của light)",
+  "by the bye": "nhân tiện (cách nói cũ)",
+  "made a conquest": "chinh phục được một người",
+  "devoted to": "rất quý mến",
+  "wretch": "người khốn khổ",
+  "heaps of": "hàng đống",
+  "care for": "thích",
+  "rags": "quần áo rách",
+  "falling to bits": "rách bươm",
+  "frock coat": "áo khoác dài, trang trọng",
+  "for anything": "cho gì cũng (không)",
+  "picturesqueness": "vẻ nên thơ như tranh",
+  "seriously": "nghiêm giọng",
+  "a heartless lot": "một lũ nhẫn tâm",
+  "realise the world": "thể hiện thế giới (thành tác phẩm)",
+  "à chacun son métier": "mỗi người một nghề (tiếng Pháp)",
+  "relentless": "không lay chuyển nổi",
+  "richest": "giàu nhất",
+  "to-morrow": "ngày mai (nay viết tomorrow)",
+  "overdrawing": "rút quá số tiền có trong (tài khoản)",
+  "dines off gold plate": "ăn tối bằng đĩa vàng",
+  "what on earth": "cái quái gì",
+  "exclaimed": "kêu lên",
+  "to-day": "hôm nay (nay viết today)",
+  "gave me a commission": "đặt tôi vẽ tranh",
+  "que voulez-vous": "biết làm sao được (tiếng Pháp)",
+  "la fantaisie d'un millionnaire": "thói ngông của một triệu phú (tiếng Pháp)",
+  "good heavens": "trời đất ơi",
+  "sank into": "ngồi phịch xuống",
+  "the picture of dismay": "hiện thân của nỗi kinh hoàng",
+  "roar of laughter": "tràng cười vang",
+  "son affaire c'est l'argent des autres": "nghề của ông ấy là tiền người khác",
+  "sulkily": "một cách hờn dỗi",
+  "make such a fool of myself": "tự làm trò cười như thế",
+  "it never entered my mind": "tôi chưa bao giờ nghĩ tới",
+  "went about": "đi khắp nơi",
+  "distributing": "phân phát",
+  "by Jove": "trời ạ (cách nói cũ)",
+  "not at home": "không tiếp khách",
+  "full dress": "quần áo chỉnh tề",
+  "duffer": "kẻ ngốc",
+  "in the highest spirits": "vui hết chỗ nói",
+  "chuckling to himself": "tủm tỉm cười một mình",
+  "make out": "hiểu ra",
+  "capital story": "câu chuyện tuyệt hay",
+  "unlucky devil": "kẻ xui xẻo",
+  "growled": "càu nhàu",
+  "show my face": "ló mặt ra",
+  "the Row": "đường dạo của giới thượng lưu London",
+  "reflects the highest credit on": "làm rạng danh",
+  "philanthropic": "nhân ái",
+  "in fits of laughter": "cười ngặt nghẽo",
+  "de la part de": "thay mặt cho (tiếng Pháp)",
+  "le baron": "ngài Nam tước (tiếng Pháp)",
+  "monsieur": "ông (tiếng Pháp)",
+  "show the visitor up": "mời khách lên",
+  "sincerest": "chân thành nhất",
+  "stammered": "lắp bắp",
+  "commissioned me": "giao cho tôi",
+  "cheque": "tấm séc",
+  "best man": "phù rể",
+  "wedding breakfast": "tiệc cưới",
+  "millionaire models": "người mẫu mà là triệu phú",
+  "model millionaires": "triệu phú đáng làm mẫu mực",
+  "rarer still": "còn hiếm hơn nữa",
+  "my dear boy": "bạn thân mến ạ",
+  "fellow": "anh chàng, ông (thân mật)",
+  "Poor Hughie": "tội nghiệp Hughie",
+  "poor old": "(ông cụ) tội nghiệp",
+  "great": "lớn; (bạn) thân",
+  "profile": "khuôn mặt nhìn nghiêng",
+  "volumes": "tập (sách)",
+  "lived on": "sống bằng",
+  "soon tired of": "chẳng mấy chốc đã chán",
+  "to make matters worse": "tệ hơn nữa",
+  "in love": "đang yêu",
+  "see about it": "tính chuyện ấy",
+  "rule the world": "cai trị thế giới",
+  "bright": "tươi vui",
+  "spirits": "tâm trạng, tính tình",
+  "nature": "bản chất, tính tình",
+  "studio": "xưởng vẽ",
+  "corner": "góc (phòng)",
+  "expression": "vẻ mặt",
+  "rough stick": "cây gậy xù xì",
+  "model": "người mẫu (cho họa sĩ)",
+  "at the top of his voice": "to hết cỡ",
+  "met with": "gặp được",
+  "living": "sống, bằng xương bằng thịt",
+  "cried": "kêu lên",
+  "well": "chà, này (mở đầu câu nói)",
+  "to begin with": "trước hết",
+  "laying on the paint alone": "chỉ riêng việc phết màu",
+  "the trouble of": "cái vất vả của việc",
+  "art": "nghệ thuật",
+  "manual labour": "lao động chân tay",
+  "in a moment": "ngay, lát nữa",
+  "faint smile": "nụ cười yếu ớt",
+  "all right": "ổn cả",
+  "you call": "cậu gọi (là)",
+  "i call": "tôi gọi là",
+  "our business": "việc của chúng tôi",
+  "you don't mean to say": "chẳng lẽ cậu lại",
+  "private affairs": "chuyện riêng",
+  "going to war": "ra trận",
+  "that sort of thing": "đại loại thế",
+  "magnificent figure": "dáng vẻ oai vệ",
+  "burst into": "phá lên",
+  "might have told me": "đáng lẽ nên nói với tôi",
+  "you left": "cậu ra về",
+  "wouldn't stop": "không chịu ở lại",
+  "card": "tấm danh thiếp",
+  "spectacles": "kính đeo mắt",
+  "addressing": "thưa chuyện với",
+  "extended": "chìa ra",
+  "sealed": "dán kín",
+  "made a speech": "đọc diễn văn",
+  "for sitting": "vì ngồi làm mẫu",
+  "sitting by himself": "ngồi một mình"
+ },
+ "asks": [
+  {
+   "q": "What do we learn about Hughie's working life?",
+   "options": [
+    "He had lived well by selling tea and wine.",
+    "He had been a soldier, just like his father.",
+    "He had never looked for work of any kind.",
+    "He had failed in everything he had tried."
+   ],
+   "answer": 3,
+   "explain": "Anh đã thử sàn chứng khoán, buôn trà rồi bán rượu, việc nào cũng không xong: “Ultimately he became nothing”, “no profession”.",
+   "para": 4
+  },
+  {
+   "q": "Why can't Hughie and Laura get engaged?",
+   "options": [
+    "Her father thinks that Hughie is dishonest.",
+    "Hughie does not have enough money.",
+    "Laura is not sure that she loves him.",
+    "Hughie's aunt does not approve of her."
+   ],
+   "answer": 1,
+   "explain": "Đại tá rất quý Hughie, nhưng ra điều kiện: “when you have got ten thousand pounds of your own”.",
+   "para": 6
+  },
+  {
+   "q": "What does Hughie suggest about the people who sit for painters?",
+   "options": [
+    "They should get a share of what the painter earns.",
+    "They should be allowed to rest every hour.",
+    "They should be happy with a shilling an hour.",
+    "They should choose the clothes they are painted in."
+   ],
+   "answer": 0,
+   "explain": "“I think the model should have a percentage … they work quite as hard as you do.” Percentage là phần trăm trong số tiền bán tranh.",
+   "para": 21
+  },
+  {
+   "q": "“It means no hansoms for a fortnight.” What does this thought tell us about Hughie's gift?",
+   "options": [
+    "He expects to get the money back in two weeks.",
+    "He is giving away money that belongs to Laura.",
+    "He is giving more than he can really afford.",
+    "He is afraid that Trevor will hear about it."
+   ],
+   "answer": 2,
+   "explain": "Cho đồng vàng ấy đi, anh sẽ không có tiền đi xe trong hai tuần. “All he could find was a sovereign and some coppers”: đó gần như là tất cả những gì anh có trong túi.",
+   "para": 25
+  },
+  {
+   "q": "How does Hughie feel when he finds out who the old man is?",
+   "options": [
+    "Proud, because he has helped an important man",
+    "Hopeful, because the old man may now help him",
+    "Embarrassed, because he thinks he has looked foolish",
+    "Relieved, because the old man is not really poor"
+   ],
+   "answer": 2,
+   "explain": "Anh ngồi phịch xuống “the picture of dismay” và trách bạn: “not have let me make such a fool of myself”. Make a fool of oneself là tự biến mình thành trò cười.",
+   "para": 43
+  },
+  {
+   "q": "Why does Hughie apologise to the visitor the next morning?",
+   "options": [
+    "He supposes that the Baron has been offended.",
+    "He has kept the old gentleman waiting too long.",
+    "He cannot understand the visitor's French accent.",
+    "He has decided not to accept the Baron's letter."
+   ],
+   "answer": 0,
+   "explain": "Vừa thấy tấm danh thiếp, anh đã nghĩ: “I suppose he has come for an apology.” Anh cho rằng Nam tước bị xúc phạm vì được bố thí.",
+   "para": 50
+  },
+  {
+   "q": "What does Alan mean by his last remark?",
+   "options": [
+    "Painters hardly ever become as rich as millionaires.",
+    "Models deserve to be paid as much as millionaires.",
+    "A rich man should never pretend to be a beggar.",
+    "Very few rich people are as generous as the Baron."
+   ],
+   "answer": 3,
+   "explain": "Alan chơi chữ với từ model: millionaire models là người mẫu mà giàu triệu phú, còn model millionaires là triệu phú mẫu mực, tốt bụng như Nam tước. Loại thứ hai “are rarer still”.",
+   "para": 58
+  }
+ ],
+ "words": [
+  {
+   "en": "drop in",
+   "vi": "ghé chơi, tạt vào thăm",
+   "ex": "One morning, as he was on his way to Holland Park, where the Mertons lived, he dropped in to see a great friend of his, Alan Trevor."
+  },
+  {
+   "en": "on account of",
+   "vi": "vì, do",
+   "ex": "He had been very much attracted by Hughie at first, it must be acknowledged, entirely on account of his personal charm."
+  },
+  {
+   "en": "put the finishing touches to",
+   "vi": "hoàn thiện những chi tiết cuối cùng",
+   "ex": "When Hughie came in he found Trevor putting the finishing touches to a wonderful life-size picture of a beggar-man."
+  },
+  {
+   "en": "take advantage of",
+   "vi": "tranh thủ, tận dụng; lợi dụng",
+   "ex": "The old beggar-man took advantage of Trevor's absence to rest for a moment on a wooden bench that was behind him."
+  },
+  {
+   "en": "not hear of something",
+   "vi": "không chịu nghe nói đến, nhất quyết không cho",
+   "ex": "The Colonel was very fond of Hughie, but would not hear of any engagement."
+  },
+  {
+   "en": "be devoted to",
+   "vi": "hết lòng với, rất quý mến",
+   "ex": "That old model you saw is quite devoted to you."
+  },
+  {
+   "en": "make a fool of oneself",
+   "vi": "tự biến mình thành trò cười",
+   "ex": "'I think you might have told me, Alan,' said Hughie sulkily, 'and not have let me make such a fool of myself.'"
+  },
+  {
+   "en": "make out",
+   "vi": "hiểu ra; nhìn ra, nghe ra",
+   "ex": "I couldn't make out why he was so interested to know all about you; but I see it all now."
+  }
+ ],
+ "point": {
+  "title": "It's all very well …, but; up to a point; I take your point: đồng ý một nửa và phản đối khéo khi nói",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, khi Hughie bảo người mẫu làm việc vất vả chẳng kém họa sĩ, Trevor đáp: **It's all very well, Hughie, for you to talk, but I assure you …** (Cậu nói thì dễ lắm, nhưng …). Câu này nhận rằng điều Hughie nói nghe thì hay, rồi mới phản đối sau chữ but. Trong một cuộc trò chuyện, người ta ít khi chỉ đồng ý hoặc phản đối hoàn toàn: thường là nhận một phần rồi mới nói phần còn lại. Bài này cho bạn những cụm để làm việc đó khi **nói**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Đồng ý, cả hoặc một phần",
+     "Ý thật sự",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "I'd go along with that.",
+      "Tôi cũng nghĩ thế.",
+      "Models are badly paid? I'd go along with that."
+     ],
+     [
+      "By all means.",
+      "Được chứ, cứ tự nhiên: đáp lại lời xin phép, đề nghị",
+      "Can I sit here? By all means."
+     ],
+     [
+      "Up to a point.",
+      "Đúng, nhưng chỉ một phần",
+      "Is he right? Up to a point, yes."
+     ],
+     [
+      "I grant you",
+      "Tôi công nhận điều này, nhưng …",
+      "He is no genius, I grant you, but he is very kind."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Phản đối, từ khéo đến gắt",
+     "Ý thật sự",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "I take your point, but …",
+      "Tôi hiểu ý bạn và thấy có lý, nhưng …",
+      "I take your point, but we can't help everybody."
+     ],
+     [
+      "That's as may be, but …",
+      "Có thể là thế, nhưng chẳng thay đổi được gì",
+      "That's as may be, but he still needs to eat."
+     ],
+     [
+      "It's all very well + V-ing, but …",
+      "Nói hay làm thế thì dễ, nhưng thực tế thì khác",
+      "It's all very well giving advice, but who will pay?"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ghép vào câu thế nào?** Up to a point đứng một mình hoặc ở đầu, cuối câu: I agree **up to a point**. Go along with + danh từ: I'd go along with **most of what you said**. I grant you đứng xen giữa hai dấu phẩy, hoặc mở đầu một câu: **I grant you** (that) it's expensive, but … Sau It's all very well có hai cách: + V-ing, hoặc + for somebody to + động từ như câu của Trevor: It's all very well **for you to talk**. Sau những cụm nhận một nửa, người nghe chờ chữ **but** và lý do của bạn."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "We must win this match by all means.",
+    "right": "We must win this match at all costs.",
+    "why": "Dịch từng chữ, by all means dễ bị hiểu là “bằng mọi cách, bằng mọi giá”. Trong tiếng Anh ngày nay, nó thường là lời cho phép: “được chứ, cứ tự nhiên”. Bằng mọi giá là at all costs hoặc at any cost."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I am agree with you up to a point.",
+    "right": "I agree with you up to a point.",
+    "why": "Đồng ý trong tiếng Anh là động từ agree, không phải tính từ, nên không có am. Muốn nói có mức độ thì thêm up to a point, không cần nói I agree 50 percent."
+   },
+   {
+    "kind": "tip",
+    "body": "Hãy để ý giọng: **That's as may be** và **It's all very well …** hơi gắt, hợp với bạn bè hơn là với sếp hay khách hàng. Trong buổi họp, **I take your point, but …** an toàn hơn. Khi nói, lên giọng nhẹ ở point rồi nghỉ một nhịp trước but, người nghe sẽ thấy bạn thật sự đã nghe họ."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Nhận một phần: Up to a point. I grant you, … I take your point, but …",
+     "Đồng ý: I'd go along with that. Cho phép: By all means, không phải “bằng mọi giá”.",
+     "Phản đối: It's all very well + V-ing hoặc for somebody to + động từ, but …; That's as may be, but …",
+     "Nhận trước, rồi mới but và nêu lý do."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-model-millionaire-1",
+   "prompt": "“Could I borrow your umbrella for an hour?” “___. I'm not going out today.”",
+   "options": [
+    "Up to a point",
+    "By all means",
+    "That's as may be"
+   ],
+   "answer": 1,
+   "explain": "Đáp lại lời xin phép và đồng ý: By all means, được chứ, cứ tự nhiên. Hai cụm kia dùng khi bàn về một ý kiến."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-model-millionaire-2",
+   "prompt": "“This hotel has won three prizes.” “___, but our room was dirty.”",
+   "options": [
+    "By all means",
+    "Not at all",
+    "That's as may be"
+   ],
+   "answer": 2,
+   "explain": "Người nói không cãi chuyện giải thưởng, chỉ bảo điều đó chẳng thay đổi được gì: That's as may be, but … By all means là lời cho phép, không hợp ở đây."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-model-millionaire-3",
+   "prompt": "I'd go ___ with most of what she said, but not with her last idea. (một từ)",
+   "answers": [
+    "along"
+   ],
+   "explain": "Go along with + ý kiến, kế hoạch: đồng tình, thuận theo. Cụm này đủ ba phần: go, along, with."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-model-millionaire-4",
+   "prompt": "“You should have warned us.” “I ___ your point, but I only heard about it myself this morning.” (một từ, bắt đầu bằng t)",
+   "answers": [
+    "take"
+   ],
+   "explain": "I take your point: tôi hiểu và thấy bạn có lý. Sau đó thường là but và lời giải thích."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-model-millionaire-5",
+   "prompt": "It's all very well ___ that money isn't important, but we have bills to pay. (say)",
+   "answers": [
+    "saying",
+    "to say",
+    "for you to say",
+    "you saying",
+    "for him to say",
+    "for her to say",
+    "for them to say",
+    "for people to say",
+    "them saying",
+    "him saying",
+    "her saying",
+    "people saying"
+   ],
+   "explain": "It's all very well + V-ing: nói thế thì dễ, nhưng … Cũng dùng được to say hoặc for somebody to say."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-the-model-millionaire-6",
+   "prompt": "Sắp xếp thành câu đúng: chê trước, khen sau, bắt đầu bằng The flat",
+   "words": [
+    "The",
+    "flat",
+    "is",
+    "small,",
+    "I",
+    "grant",
+    "you,",
+    "but",
+    "it's",
+    "close",
+    "to",
+    "work."
+   ],
+   "also": [
+    [
+     "The",
+     "flat",
+     "is",
+     "small,",
+     "but",
+     "it's",
+     "close",
+     "to",
+     "work,",
+     "I",
+     "grant",
+     "you."
+    ]
+   ],
+   "explain": "I grant you xen vào sau điều mình công nhận (căn hộ nhỏ thật), rồi but và điều mình muốn nhấn mạnh (gần chỗ làm)."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-model-millionaire-7",
+   "wrong": "I am agree with the plan up to a point, but it costs too much.",
+   "answers": [
+    "I agree with the plan up to a point, but it costs too much.",
+    "I'd agree with the plan up to a point, but it costs too much.",
+    "I would agree with the plan up to a point, but it costs too much.",
+    "I do agree with the plan up to a point, but it costs too much.",
+    "Up to a point, I agree with the plan, but it costs too much.",
+    "I agree up to a point with the plan, but it costs too much.",
+    "I'm in agreement with the plan up to a point, but it costs too much."
+   ],
+   "explain": "Agree là động từ nên không đi với am. Up to a point giới hạn sự đồng ý, rồi but nêu phần chưa đồng ý."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-model-millionaire-8",
+   "wrong": "It's all very well to complaining, but what do you suggest?",
+   "answers": [
+    "It's all very well complaining, but what do you suggest?",
+    "It's all very well to complain, but what do you suggest?",
+    "It's all very well for you to complain, but what do you suggest?",
+    "It's all very well you complaining, but what do you suggest?"
+   ],
+   "explain": "Sau It's all very well là V-ing (complaining), hoặc to + động từ nguyên mẫu, thường có for somebody. Không trộn to với V-ing."
+  }
+ ],
+ "retell": {
+  "prompt": "Hughie cho đi đồng vàng duy nhất của mình. Nhiều người lại cho rằng không nên đưa tiền cho người ăn xin. Hãy viết một cuộc nói chuyện giữa hai người bất đồng về việc ấy: mỗi người nêu lý do của mình, nhận phần đúng của người kia, và cuối cùng xích lại gần nhau. Dùng ít nhất bốn cụm của bài. Đọc to cả hai vai trước, rồi viết.",
+  "hints": [
+   "What has one of them just done, and what does the other one say? (It's all very well …, but …)",
+   "What is each person's best reason?",
+   "What can each of them accept? (I take your point, but … / That happens, I grant you.)",
+   "What else could they do for the person in the street?",
+   "How do they come closer in the end? (I'd go along with that. / By all means.)"
+  ],
+  "model": "Ben: Did you just give that old man all your change?\nMai: I did. He looked cold and tired, and I couldn't walk past him.\nBen: It's all very well feeling sorry for people, but money in the street doesn't solve anything. He'll be back on the same corner tomorrow.\nMai: That's as may be, but he's hungry today.\nBen: I take your point, but how do you know where the money goes? Some people are forced to beg, and somebody else keeps what they are given.\nMai: That happens, I grant you, and it worries me too.\nBen: So you agree with me, then?\nMai: Only up to a point. I'd rather be wrong about one person than ignore a hundred who really need help.\nBen: Fair enough. What if we bought him a hot meal instead? At least we'd know that he had eaten.\nMai: I'd go along with that. And you could give something every month to the shelter near the market. They find people a bed, and sometimes a job.\nBen: I might, if I knew how they spend the money. Could I come with you one day and have a look?\nMai: By all means. I'm helping there on Saturday.\nBen: All right, I'll come. Now, where can we get that meal?",
+  "checklist": [
+   "Hai người có ý kiến khác nhau, và mỗi người nêu được ít nhất một lý do",
+   "Có ít nhất bốn cụm của bài, và sau lời nhận một phần có but cùng lý do",
+   "Người này đáp đúng điều người kia vừa nói, không phải hai bài phát biểu nối nhau",
+   "Cuối cuộc nói chuyện, hai người tìm được một điểm chung cụ thể"
+  ],
+  "minWords": 150
+ }
+}

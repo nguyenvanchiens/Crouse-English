@@ -1,0 +1,796 @@
+{
+ "slug": "one-thousand-dollars",
+ "level": "B2",
+ "title": "One Thousand Dollars",
+ "vi": "Một nghìn đô la",
+ "lead": "Người bác giàu có qua đời, để lại cho chàng Gillian ăn chơi đúng một nghìn đô la, kèm một điều kiện lạ: tiêu xong phải nộp báo cáo. Gillian đi hỏi khắp thành phố xem nên làm gì với số tiền ấy.",
+ "source": {
+  "kind": "voa",
+  "url": "https://learningenglish.voanews.com/a/o-henry-one-thousan-dollars/4190849.html",
+  "by": "O. Henry"
+ },
+ "paras": [
+  {
+   "en": "\"One thousand dollars,\" said the lawyer Tolman, in a severe and serious voice. \"And here is the money.\"",
+   "vi": "“Một nghìn đô la,” luật sư Tolman nói, giọng nghiêm nghị và trịnh trọng. “Và tiền đây.”"
+  },
+  {
+   "en": "Young Gillian touched the thin package of $50 bills and laughed.",
+   "vi": "Chàng trai Gillian sờ xấp tờ năm mươi đô la mỏng dính rồi bật cười."
+  },
+  {
+   "en": "\"It's such an unusual amount,\" he explained kindly to the lawyer. \"If it had been $10,000, a man might celebrate with a lot of fireworks. Even $50 would have been less trouble.\"",
+   "vi": "“Số tiền này mới lạ làm sao,” anh ôn tồn giải thích với luật sư. “Nếu là 10.000 đô la thì người ta còn có thể đốt thật nhiều pháo hoa ăn mừng. Đến 50 đô la cũng đỡ phiền hơn.”"
+  },
+  {
+   "en": "\"You heard the reading of your uncle's will after he died,\" continued the lawyer Tolman. \"I do not know if you paid much attention to its details. I must remind you of one. You are required to provide us with a report of how you used this $1,000 as soon as you have spent it. I trust that you will obey the wishes of your late uncle.\"",
+   "vi": "“Sau khi bác anh qua đời, anh đã nghe đọc di chúc rồi,” luật sư Tolman nói tiếp. “Tôi không biết anh có để ý kỹ đến các chi tiết không. Tôi buộc phải nhắc anh một điều. Anh phải nộp cho chúng tôi một bản báo cáo về việc đã dùng 1.000 đô la này ra sao, ngay khi tiêu hết. Tôi tin anh sẽ làm đúng ý nguyện của người bác quá cố.”"
+  },
+  {
+   "en": "\"You may depend on it,\" said the young man respectfully.",
+   "vi": "“Ông cứ yên tâm,” chàng trai lễ phép đáp."
+  },
+  {
+   "en": "Gillian went to his club. He searched for a man he called Old Bryson.",
+   "vi": "Gillian đến câu lạc bộ của mình. Anh tìm một người mà anh vẫn gọi là Bryson Già."
+  },
+  {
+   "en": "Old Bryson was a calm, anti-social man, about 40 years old. He was in a corner reading a book. When he saw Gillian coming near he took a noisy, deep breath, laid down his book and took off his glasses.",
+   "vi": "Bryson Già là một người điềm tĩnh, không ưa giao du, chừng bốn mươi tuổi. Ông đang ngồi đọc sách trong góc. Thấy Gillian lại gần, ông hít một hơi dài thành tiếng, đặt sách xuống và tháo kính ra."
+  },
+  {
+   "en": "\"I have a funny story to tell you,\" said Gillian. \"I wish you would tell it to someone in the billiard room,\" said Old Bryson. \"You know how I hate your stories.\"",
+   "vi": "“Tôi có chuyện này buồn cười muốn kể anh nghe,” Gillian nói. “Giá mà cậu đem kể cho ai đó trong phòng bi-a,” Bryson Già đáp. “Cậu biết tôi ghét mấy chuyện của cậu đến mức nào rồi đấy.”"
+  },
+  {
+   "en": "\"This is a better one than usual,\" said Gillian, rolling a cigarette, and I'm glad to tell it to you. It's too sad and funny to go with the rattling of billiard balls.",
+   "vi": "“Chuyện này hay hơn mọi khi,” Gillian vừa nói vừa cuốn một điếu thuốc, “và tôi rất vui được kể cho anh nghe. Nó vừa buồn vừa buồn cười quá, không hợp với tiếng bi-a lách cách.”"
+  },
+  {
+   "en": "\"I've just come from a meeting with my late uncle's lawyers. He leaves me an even $1,000. Now, what can a man possibly do with $1,000?\"",
+   "vi": "“Tôi vừa từ chỗ mấy luật sư của ông bác quá cố về. Bác để lại cho tôi đúng 1.000 đô la. Này, một người đàn ông thì làm được gì với 1.000 đô la chứ?”"
+  },
+  {
+   "en": "Old Bryson showed very little interest. \"I thought the late Septimus Gillian was worth something like half a million.\"",
+   "vi": "Bryson Già chẳng tỏ vẻ quan tâm mấy. “Tôi cứ tưởng ông Septimus Gillian quá cố có chừng nửa triệu.”"
+  },
+  {
+   "en": "\"He was,\" agreed Gillian, happily. \"And that's where the joke comes in. He has left a lot of his money to an organism. That is, part of it goes to the man who invents a new bacillus and the rest to establish a hospital for doing away with it again. There are one or two small, unimportant gifts on the side. The butler and the housekeeper get a seal ring and $10 each. His nephew gets $1,000.\"",
+   "vi": "“Đúng thế,” Gillian vui vẻ tán thành. “Và chỗ buồn cười là ở đó. Bác để lại rất nhiều tiền cho một loài vi sinh vật. Nghĩa là một phần dành cho người nào tạo ra được một loại trực khuẩn mới, phần còn lại để lập một bệnh viện chuyên diệt chính con trực khuẩn ấy. Ngoài ra có một hai món quà nhỏ chẳng đáng kể. Người quản gia và bà coi việc nhà mỗi người được một chiếc nhẫn khắc dấu và 10 đô la. Cháu trai của bác được 1.000 đô la.”"
+  },
+  {
+   "en": "\"Were there any others mentioned in your uncle's will?\" asked Old Bryson.",
+   "vi": "“Di chúc của bác cậu còn nhắc đến ai nữa không?” Bryson Già hỏi."
+  },
+  {
+   "en": "\"None,\" said Gillian. \"There is a Miss Hayden. My uncle was responsible for her. She lived in his house. She's a quiet thing … musical … the daughter of somebody who was unlucky enough to be his friend.",
+   "vi": "“Không ai cả,” Gillian nói. “Có một cô Hayden. Bác tôi là người trông nom cô ấy. Cô ấy sống trong nhà bác. Một cô gái trầm lặng, có khiếu âm nhạc, con gái của một người chẳng may lại là bạn của bác.”"
+  },
+  {
+   "en": "\"I forgot to say that she was in on the ring and $10 joke, too. I wish I had been. Then I could have had two bottles of wine, given the ring to the waiter and had the whole business off my hands. Now tell me what a man can do with $1,000.\"",
+   "vi": "“Tôi quên chưa nói, cô ấy cũng được dự phần trong trò đùa chiếc nhẫn với 10 đô la ấy. Giá mà tôi cũng thế. Khi đó tôi đã có thể uống hai chai vang, cho người bồi bàn chiếc nhẫn, thế là xong chuyện. Bây giờ anh nói xem, người ta làm được gì với 1.000 đô la.”"
+  },
+  {
+   "en": "Old Bryson rubbed his glasses and smiled. And when Old Bryson smiled, Gillian knew that he intended to be more offensive than ever.",
+   "vi": "Bryson Già lau kính rồi mỉm cười. Mà khi Bryson Già mỉm cười thì Gillian biết ông định nói một câu còn khó nghe hơn mọi khi."
+  },
+  {
+   "en": "\"There are many good things a man could do with $1,000,\" said Bryson. \"You?\" he said with a gentle laugh. \"Why, Bobby Gillian, there's only one reasonable thing you could do. You can go and buy Miss Lotta Lauriere a diamond necklace with the money and then take yourself off to Idaho and inflict your presence upon a ranch. I advise a sheep ranch, as I have a particular dislike for sheep.\"",
+   "vi": "“Với 1.000 đô la, người ta làm được khối việc tốt,” Bryson nói. “Còn cậu à?” ông khẽ cười. “Này Bobby Gillian, chỉ có một việc hợp lý mà cậu làm được thôi. Cậu có thể đem tiền mua cho cô Lotta Lauriere một chiếc vòng cổ kim cương, rồi đi cho khuất sang tận Idaho mà bắt một trại chăn nuôi nào đó phải chịu đựng cậu. Tôi khuyên cậu chọn trại cừu, vì tôi đặc biệt không ưa cừu.”"
+  },
+  {
+   "en": "\"Thanks,\" said Gillian as he rose from his chair. \"I knew I could depend on you, Old Bryson. You've hit on the very idea. I wanted to spend the money on one thing, because I have to turn in a report for it, and I hate itemizing.\"",
+   "vi": "“Cảm ơn anh,” Gillian nói và đứng dậy khỏi ghế. “Tôi biết là trông cậy được vào anh mà, Bryson Già. Anh nói trúng ý rồi đấy. Tôi muốn tiêu cả số tiền vào một thứ, vì tôi phải nộp báo cáo, mà tôi thì ghét kê từng khoản.”"
+  },
+  {
+   "en": "Gillian phoned for a cab and said to the driver: \"The stage entrance of the Columbine Theatre.\"",
+   "vi": "Gillian gọi điện thuê một chiếc xe rồi bảo người lái: “Cho tôi đến cửa dành cho diễn viên của nhà hát Columbine.”"
+  },
+  {
+   "en": "The theater was crowded. Miss Lotta Lauriere was preparing for her performance when her assistant spoke the name of Mr. Gillian.",
+   "vi": "Nhà hát đông nghịt. Cô Lotta Lauriere đang sửa soạn ra diễn thì người phụ việc báo tên ông Gillian."
+  },
+  {
+   "en": "\"Let it in,\" said Miss Lauriere. \"Now, what is it, Bobby? I'm going on stage in two minutes.\"",
+   "vi": "“Cho vào đi,” cô Lauriere nói. “Sao, có chuyện gì thế, Bobby? Hai phút nữa em ra sân khấu rồi.”"
+  },
+  {
+   "en": "\"It won't take two minutes for me. What do you say to a little thing in the jewelry line? I can spend $1,000.\"",
+   "vi": "“Chuyện của anh không tới hai phút. Em thấy sao về một món nữ trang nho nhỏ? Anh có 1.000 đô la để tiêu.”"
+  },
+  {
+   "en": "\"Say, Bobby,\" said Miss Lauriere, \"Did you see that necklace Della Stacey had on the other night? It cost $2,200 at Tiffany's.\"",
+   "vi": "“Này Bobby,” cô Lauriere nói, “anh có thấy chiếc vòng cổ Della Stacey đeo tối nọ không? Giá 2.200 đô la ở tiệm Tiffany đấy.”"
+  },
+  {
+   "en": "Miss Lauriere was called to the stage for her performance.",
+   "vi": "Cô Lauriere được gọi ra sân khấu biểu diễn."
+  },
+  {
+   "en": "Gillian slowly walked out to where his cab was waiting. \"What would you do with $1,000 if you had it?\" he asked the driver.",
+   "vi": "Gillian thong thả đi ra chỗ xe đang đợi. “Nếu có 1.000 đô la thì bác sẽ làm gì?” anh hỏi người lái xe."
+  },
+  {
+   "en": "\"Open a drinking place,\" said the driver, quickly. \"I know a place I could take money in with both hands. I've got it worked out – if you were thinking of putting up the money.\"",
+   "vi": "“Mở một quán rượu,” người lái xe đáp ngay. “Tôi biết một chỗ mà tiền vào phải hốt bằng cả hai tay. Tôi tính toán đâu ra đấy cả rồi, nếu cậu đang nghĩ đến chuyện bỏ vốn.”"
+  },
+  {
+   "en": "\"Oh, no,\" said Gillian. \"I was just wondering.\"",
+   "vi": "“Ồ không,” Gillian nói. “Tôi chỉ tò mò vậy thôi.”"
+  },
+  {
+   "en": "Eight blocks down Broadway, Gillian got out of the cab. A blind man sat on the sidewalk selling pencils. Gillian went out and stood in front of him.",
+   "vi": "Đi dọc đại lộ Broadway được tám dãy phố, Gillian xuống xe. Một người đàn ông khiếm thị ngồi trên vỉa hè bán bút chì. Gillian bước tới, đứng trước mặt ông."
+  },
+  {
+   "en": "\"Excuse me, but would you mind telling me what you would do if you had $1,000?\" asked Gillian.",
+   "vi": "“Xin lỗi, ông có phiền cho tôi biết nếu có 1.000 đô la thì ông sẽ làm gì không?” Gillian hỏi."
+  },
+  {
+   "en": "The blind man took a small book from his coat pocket and held it out. Gillian opened it and saw that it was a bank deposit book.",
+   "vi": "Người bán bút chì lấy trong túi áo khoác ra một cuốn sổ nhỏ rồi chìa ra. Gillian mở xem thì thấy đó là sổ tiền gửi ngân hàng."
+  },
+  {
+   "en": "It showed that the blind man had a balance of $1,785 in his bank account. Gillian returned the bank book and got back into the cab.",
+   "vi": "Cuốn sổ cho thấy tài khoản của người đàn ông ấy có số dư 1.785 đô la. Gillian trả lại cuốn sổ rồi trở vào xe."
+  },
+  {
+   "en": "\"I forgot something,\" he said. \"You may drive to the law offices of Tolman and Sharp.\"",
+   "vi": "“Tôi quên mất một việc,” anh nói. “Bác cho tôi đến văn phòng luật Tolman và Sharp.”"
+  },
+  {
+   "en": "Lawyer Tolman looked at Gillian in a hostile and questioning way.",
+   "vi": "Luật sư Tolman nhìn Gillian với vẻ dò hỏi, chẳng mấy thiện cảm."
+  },
+  {
+   "en": "\"I beg your pardon,\" said Gillian, cheerfully. \"But was Miss Hayden left anything by my uncle's will in addition to the ring and the $10?\"",
+   "vi": "“Xin ông thứ lỗi,” Gillian vui vẻ nói. “Nhưng ngoài chiếc nhẫn và 10 đô la, di chúc của bác tôi có để lại gì cho cô Hayden không?”"
+  },
+  {
+   "en": "\"Nothing,\" said Mr. Tolman.",
+   "vi": "“Không có gì,” ông Tolman đáp."
+  },
+  {
+   "en": "\"I thank you very much, sir,\" said Gillian, and went to his cab. He gave the driver the address of his late uncle's home.",
+   "vi": "“Cảm ơn ông rất nhiều,” Gillian nói rồi ra xe. Anh cho người lái xe địa chỉ nhà người bác quá cố."
+  },
+  {
+   "en": "Miss Hayden was writing letters in the library. The small, thin woman wore black clothes. But you would have noticed her eyes. Gillian entered the room as if the world were unimportant.",
+   "vi": "Cô Hayden đang viết thư trong thư phòng. Người phụ nữ nhỏ nhắn, mảnh mai ấy mặc đồ đen. Nhưng hẳn bạn sẽ để ý đến đôi mắt cô. Gillian bước vào phòng như thể cả thế gian này chẳng có gì quan trọng."
+  },
+  {
+   "en": "\"I have just come from old Tolman's,\" he explained. \"They have been going over the papers down there. They found a …\"",
+   "vi": "“Tôi vừa từ chỗ ông già Tolman về,” anh giải thích. “Họ đang xem lại giấy tờ ở đó. Họ tìm thấy một…”"
+  },
+  {
+   "en": "Gillian searched his memory for a legal term. \"They found an amendment or a post-script or something to the will. It seemed that my uncle had second thoughts and willed you $1,000. Tolman asked me to bring you the money. Here it is.\"",
+   "vi": "Gillian lục trí nhớ tìm một thuật ngữ luật. “Họ tìm thấy một bản sửa đổi hay một đoạn tái bút gì đó của di chúc. Hình như bác tôi đã nghĩ lại và để cho cô 1.000 đô la. Ông Tolman nhờ tôi mang tiền đến cho cô. Tiền đây.”"
+  },
+  {
+   "en": "Gillian laid the money beside her hand on the desk. Miss Hayden turned white. \"Oh!\" she said. And again, \"Oh!\"",
+   "vi": "Gillian đặt tiền xuống bàn, cạnh tay cô. Cô Hayden tái mặt. “Ôi!” cô thốt lên. Rồi lại một lần nữa: “Ôi!”"
+  },
+  {
+   "en": "Gillian half turned and looked out the window. In a low voice he said, \"I suppose, of course, that you know I love you.\"",
+   "vi": "Gillian quay nửa người đi, nhìn ra cửa sổ. Anh nói nhỏ: “Tất nhiên, chắc cô cũng biết là tôi yêu cô.”"
+  },
+  {
+   "en": "\"I am sorry,\" said Miss Hayden, as she picked up her money.",
+   "vi": "“Tôi xin lỗi,” cô Hayden nói và cầm lấy số tiền của mình."
+  },
+  {
+   "en": "\"There is no use?\" asked Gillian, almost light-heartedly.",
+   "vi": "“Không có hy vọng gì sao?” Gillian hỏi, giọng gần như vô tư."
+  },
+  {
+   "en": "\"I am sorry,\" she said again.",
+   "vi": "“Tôi xin lỗi,” cô nhắc lại."
+  },
+  {
+   "en": "\"May I write a note?\" asked Gillian, with a smile. Miss Hayden supplied him with paper and pen, and then went back to her writing table.",
+   "vi": "“Tôi viết mấy chữ được không?” Gillian mỉm cười hỏi. Cô Hayden đưa giấy bút cho anh rồi trở lại bàn viết của mình."
+  },
+  {
+   "en": "Gillian wrote a report of how he spent the $1,000: \"Paid by Robert Gillian, $1,000 on account of the eternal happiness, owed by Heaven to the best and dearest woman on Earth.\"",
+   "vi": "Gillian viết bản báo cáo về việc mình đã tiêu 1.000 đô la ra sao: “Robert Gillian đã trả 1.000 đô la vào món nợ hạnh phúc vĩnh cửu mà Thượng đế còn nợ người phụ nữ tốt nhất, đáng quý nhất trên đời.”"
+  },
+  {
+   "en": "Gillian put the note into an envelope. He bowed to Miss Hayden and left.",
+   "vi": "Gillian bỏ tờ giấy vào phong bì. Anh cúi chào cô Hayden rồi ra về."
+  },
+  {
+   "en": "His cab stopped again at the offices of Tolman and Sharp.",
+   "vi": "Xe của anh lại dừng trước văn phòng Tolman và Sharp."
+  },
+  {
+   "en": "\"I have spent the $1,000,\" he said cheerfully, to Tolman. \"And I have come to present a report of it, as I agreed.\" He threw a white envelope on the lawyer's table.",
+   "vi": "“Tôi tiêu hết 1.000 đô la rồi,” anh vui vẻ nói với Tolman. “Và tôi đến nộp báo cáo, như đã hứa.” Anh ném một phong bì trắng lên bàn luật sư."
+  },
+  {
+   "en": "Without touching the envelope, Mr. Tolman went to a door and called his partner, Sharp. Together they searched for something in a large safe. They brought out a big envelope sealed with wax. As they opened the envelope, they shook their heads together over its contents. Then Tolman became the spokesman.",
+   "vi": "Không động đến phong bì, ông Tolman ra cửa gọi người cộng sự là Sharp. Hai người cùng lục tìm thứ gì đó trong một chiếc két sắt lớn. Họ lấy ra một phong bì to niêm phong bằng sáp. Mở phong bì ra, cả hai cùng lắc đầu khi đọc những gì bên trong. Rồi Tolman đứng ra nói thay."
+  },
+  {
+   "en": "\"Mr. Gillian,\" he said, \"there was an addition to your uncle's will. It was given to us privately, with instructions that it not be opened until you had provided us with a full report of your handling of the $1,000 received in the will.",
+   "vi": "“Anh Gillian,” ông nói, “di chúc của bác anh có một phần bổ sung. Phần này được giao riêng cho chúng tôi, kèm lời dặn không được mở cho đến khi anh nộp bản báo cáo đầy đủ về việc sử dụng 1.000 đô la nhận theo di chúc.”"
+  },
+  {
+   "en": "\"As you have satisfied the conditions, my partner and I have read the addition. I will explain to you the spirit of its contents.",
+   "vi": "“Vì anh đã làm đúng các điều kiện, người cộng sự của tôi và tôi đã đọc phần bổ sung ấy. Tôi sẽ giải thích cho anh tinh thần chung của nó.”"
+  },
+  {
+   "en": "\"In the event that your use of the $1,000 shows that you possess any of the qualifications that deserve reward, you stand to gain much more. If your disposal of the money in question has been sensible, wise, or unselfish, it is in our power to give you bonds to the value of $50,000. But if you have used this money in a wasteful, foolish way as you have in the past, the $50,000 is to be paid to Miriam Hayden, ward of the late Mr. Gillian, without delay.",
+   "vi": "“Trong trường hợp cách anh dùng 1.000 đô la cho thấy anh có bất cứ phẩm chất nào đáng được thưởng, anh sẽ được hưởng nhiều hơn thế. Nếu anh đã dùng số tiền ấy một cách hợp lý, khôn ngoan hoặc không ích kỷ, chúng tôi có quyền trao cho anh số trái phiếu trị giá 50.000 đô la. Nhưng nếu anh đã dùng tiền một cách hoang phí, dại dột như trước nay, thì 50.000 đô la ấy sẽ được trả ngay cho Miriam Hayden, người được ông Gillian quá cố giám hộ.”"
+  },
+  {
+   "en": "\"Now, Mr. Gillian, Mr. Sharp and I will examine your report of the $1,000.\"",
+   "vi": "“Nào, anh Gillian, ông Sharp và tôi sẽ xem bản báo cáo của anh về 1.000 đô la.”"
+  },
+  {
+   "en": "Mr. Tolman reached for the envelope. Gillian was a little quicker in taking it up. He calmly tore the report and its cover into pieces and dropped them into his pocket.",
+   "vi": "Ông Tolman với tay lấy phong bì. Gillian nhanh hơn một chút. Anh bình thản xé cả bản báo cáo lẫn phong bì thành từng mảnh rồi bỏ vào túi."
+  },
+  {
+   "en": "\"It's all right,\" he said, smilingly. \"There isn't a bit of need to bother you with this. I don't suppose you would understand these itemized bets, anyway. I lost the $1,000 on the races. Good-day to you, gentlemen.\"",
+   "vi": "“Không sao đâu,” anh tươi cười nói. “Chẳng cần phải phiền đến các ông với thứ này. Dù sao tôi cũng không nghĩ các ông hiểu nổi bản kê từng khoản cá cược ấy. Tôi thua sạch 1.000 đô la vào các cuộc đua ngựa rồi. Chào các ông.”"
+  },
+  {
+   "en": "Tolman and Sharp shook their heads mournfully at each other when Gillian left. They heard him whistling happily in the hallway as he waited for the elevator.",
+   "vi": "Khi Gillian đi khỏi, Tolman và Sharp nhìn nhau, buồn bã lắc đầu. Họ nghe thấy anh huýt sáo vui vẻ ngoài hành lang trong lúc chờ thang máy."
+  }
+ ],
+ "at": [
+  0.3,
+  9.9,
+  14.9,
+  31.4,
+  60.6,
+  71.4,
+  81.9,
+  101.3,
+  113.6,
+  126.8,
+  140.8,
+  149.5,
+  186.3,
+  191.6,
+  209,
+  229.9,
+  241.6,
+  275.1,
+  294.7,
+  306.4,
+  317.8,
+  325.7,
+  336.6,
+  350.3,
+  359.6,
+  371.6,
+  384.8,
+  389.3,
+  402.9,
+  412,
+  424.2,
+  440,
+  453.9,
+  460.2,
+  471.6,
+  474.3,
+  484.4,
+  503.1,
+  512.2,
+  536,
+  549.2,
+  560.5,
+  565.7,
+  570.7,
+  574.3,
+  586.1,
+  606.5,
+  613.2,
+  619,
+  635.4,
+  665.2,
+  687.5,
+  700.5,
+  751.9,
+  760.2,
+  775.7,
+  796.8
+ ],
+ "seconds": 810,
+ "sound": "a9286949",
+ "bytes": 3239660,
+ "gloss": {
+  "severe": "nghiêm nghị",
+  "in a corner": "trong một góc phòng",
+  "let it in": "cho vào đi (it: nói đùa về Gillian)",
+  "library": "thư phòng, phòng sách trong nhà",
+  "low voice": "giọng nhỏ, khẽ",
+  "without delay": "ngay lập tức, không chậm trễ",
+  "lost": "thua mất (tiền cá cược)",
+  "package": "xấp, tập",
+  "bills": "tờ tiền giấy (kiểu Mỹ)",
+  "kindly": "ôn tồn, tử tế",
+  "uncle's will": "di chúc của người bác",
+  "to the will": "vào di chúc",
+  "in the will": "trong di chúc",
+  "willed": "để lại theo di chúc",
+  "paid much attention": "để ý kỹ",
+  "provide us with": "nộp, đưa cho chúng tôi",
+  "report": "bản báo cáo",
+  "late": "quá cố, đã mất",
+  "wishes": "ý nguyện",
+  "depend on": "trông cậy, tin vào",
+  "respectfully": "lễ phép",
+  "called": "gọi",
+  "anti-social": "không ưa giao du",
+  "laid": "đặt (quá khứ của lay)",
+  "laid down": "đặt xuống",
+  "took off": "tháo ra",
+  "take yourself off": "đi cho khuất",
+  "book": "sách, cuốn sổ",
+  "bank deposit book": "sổ tiền gửi ngân hàng",
+  "bank book": "sổ ngân hàng",
+  "billiard": "(thuộc) bi-a",
+  "rattling": "tiếng lách cách",
+  "rolling": "cuốn (thuốc lá)",
+  "go with": "đi cùng, hợp với",
+  "an even": "tròn, đúng (số tiền)",
+  "leaves": "để lại (theo di chúc)",
+  "has left": "đã để lại",
+  "left anything": "được để lại gì",
+  "left": "ra về, rời đi",
+  "possibly": "(làm) nổi, (làm) được",
+  "very little": "rất ít, chẳng mấy",
+  "interest": "sự quan tâm",
+  "worth": "có tài sản trị giá",
+  "something like": "chừng, khoảng",
+  "happily": "vui vẻ",
+  "comes in": "nằm ở đó, là ở đó",
+  "goes to": "dành cho, thuộc về",
+  "bacillus": "trực khuẩn (một loại vi khuẩn)",
+  "rest": "phần còn lại",
+  "doing away with": "loại bỏ, diệt trừ",
+  "unimportant": "không quan trọng",
+  "on the side": "kèm thêm",
+  "butler": "quản gia (nam)",
+  "housekeeper": "người phụ nữ coi việc nhà",
+  "seal ring": "nhẫn có khắc dấu",
+  "Miss": "cô (gọi người chưa chồng)",
+  "responsible for": "chịu trách nhiệm trông nom",
+  "a quiet thing": "một cô gái trầm lặng",
+  "musical": "có khiếu âm nhạc",
+  "unlucky": "không may",
+  "in on": "được dự phần vào",
+  "whole business": "toàn bộ chuyện này",
+  "off my hands": "khỏi phải bận tâm nữa",
+  "rubbed": "lau, chùi",
+  "inflict": "bắt (ai) phải chịu",
+  "ranch": "trại chăn nuôi lớn",
+  "sheep": "con cừu",
+  "dislike": "sự không ưa",
+  "rose": "đứng dậy (quá khứ của rise)",
+  "hit on": "nói trúng, nghĩ ra",
+  "the very": "đúng, chính (cái đó)",
+  "turn in": "nộp (báo cáo, bài)",
+  "itemizing": "kê từng khoản",
+  "itemized": "được kê từng khoản",
+  "phoned for": "gọi điện thuê (xe)",
+  "cab": "xe thuê có người lái",
+  "stage entrance": "cửa vào dành cho diễn viên",
+  "theater": "nhà hát (kiểu Anh viết theatre)",
+  "what do you say to": "thấy sao về",
+  "in the jewelry line": "về khoản nữ trang (Anh viết jewellery)",
+  "had on": "đeo, mặc trên người",
+  "the other night": "tối nọ",
+  "drinking place": "quán rượu",
+  "take money in": "thu tiền vào",
+  "worked out": "tính toán xong xuôi",
+  "putting up": "bỏ (vốn) ra",
+  "blocks": "dãy phố",
+  "got out of": "xuống (xe)",
+  "blind": "khiếm thị, mù",
+  "got back into": "trở lại vào (xe)",
+  "held it out": "chìa nó ra",
+  "balance": "số dư",
+  "returned": "trả lại",
+  "on account of": "trả vào món nợ (thường nghĩa là: vì)",
+  "Sharp": "",
+  "hostile": "lạnh lùng, thiếu thiện cảm",
+  "questioning": "dò hỏi",
+  "way": "vẻ, cách",
+  "beg your pardon": "xin thứ lỗi",
+  "cheerfully": "vui vẻ",
+  "in addition to": "ngoài",
+  "going over": "xem lại, rà lại",
+  "papers": "giấy tờ",
+  "legal": "(thuộc về) luật",
+  "term": "thuật ngữ, từ chuyên môn",
+  "memory": "trí nhớ",
+  "amendment": "phần sửa đổi",
+  "post-script": "phần tái bút, viết thêm",
+  "second thoughts": "sự nghĩ lại, đổi ý",
+  "turned white": "tái mặt",
+  "half turned": "quay nửa người",
+  "picked up": "cầm lên",
+  "no use": "vô ích, không có hy vọng",
+  "light-heartedly": "vô tư, nhẹ nhõm",
+  "a note": "mấy chữ, mẩu giấy",
+  "the note": "mẩu giấy",
+  "supplied him with": "đưa cho anh ấy",
+  "dearest": "đáng quý nhất",
+  "Earth": "thế gian, trên đời",
+  "present": "nộp, trình ra",
+  "partner": "người cộng sự",
+  "safe": "két sắt",
+  "sealed": "được niêm phong",
+  "shook their heads": "lắc đầu",
+  "spokesman": "người nói thay",
+  "addition": "phần bổ sung",
+  "privately": "riêng, kín đáo",
+  "handling": "cách sử dụng",
+  "satisfied": "đáp ứng, làm đúng",
+  "spirit": "tinh thần, ý chính",
+  "in the event that": "trong trường hợp",
+  "qualifications": "phẩm chất",
+  "reward": "sự thưởng công",
+  "stand to gain": "có cơ hội được hưởng",
+  "disposal": "cách dùng, cách xử lý",
+  "in question": "đang được nói tới",
+  "sensible": "hợp lý, khôn ngoan",
+  "unselfish": "không ích kỷ",
+  "power": "quyền",
+  "bonds": "trái phiếu",
+  "foolish": "dại dột",
+  "past": "quá khứ, trước đây",
+  "ward": "người được giám hộ",
+  "reached for": "với tay lấy",
+  "quicker": "nhanh hơn",
+  "taking it up": "cầm nó lên",
+  "calmly": "bình thản",
+  "tore": "xé (quá khứ của tear)",
+  "cover": "phong bì, vỏ ngoài",
+  "dropped": "bỏ, thả",
+  "all right": "ổn, không sao",
+  "smilingly": "tươi cười",
+  "races": "cuộc đua ngựa",
+  "good-day": "lời chào khi chia tay (cách nói cũ)",
+  "gentlemen": "các ông",
+  "mournfully": "buồn bã",
+  "whistling": "huýt sáo",
+  "hallway": "hành lang"
+ },
+ "asks": [
+  {
+   "q": "Why does Gillian find a thousand dollars a difficult amount?",
+   "options": [
+    "It has come to him in notes that are too large",
+    "It is neither a small sum nor a really large one",
+    "It has to be shared with the people in the house",
+    "It must be used up before the end of the month"
+   ],
+   "answer": 1,
+   "explain": "Anh nói mười nghìn thì còn mở tiệc ăn mừng được, mà “even $50 would have been less trouble”: số tiền này lỡ cỡ, không nhiều cũng không ít.",
+   "para": 2
+  },
+  {
+   "q": "What does Gillian have to do once the money is gone?",
+   "options": [
+    "Give the lawyers back the same amount",
+    "Come and hear his uncle's will once again",
+    "Ask the lawyers for the rest of his share",
+    "Explain to the lawyers what he used it for"
+   ],
+   "answer": 3,
+   "explain": "Luật sư yêu cầu anh “provide us with a report of how you used this $1,000 as soon as you have spent it”.",
+   "para": 3
+  },
+  {
+   "q": "What does Old Bryson think of Gillian?",
+   "options": [
+    "He is unlikely to do anything useful with money",
+    "He would make a very good sheep farmer",
+    "He deserved to get much more from his uncle",
+    "He ought to marry Miss Lauriere very soon"
+   ],
+   "answer": 0,
+   "explain": "Bryson nói người ta làm được nhiều việc tốt với 1.000 đô la, rồi cười “You?”, ý là Gillian thì không. Chuyện vòng cổ và trại cừu chỉ là lời mỉa.",
+   "para": 16
+  },
+  {
+   "q": "The driver talks about “putting up the money”. What does this mean here?",
+   "options": [
+    "hiding the money somewhere safe",
+    "asking for more than the usual price",
+    "paying for him to start his business",
+    "carrying the money to a nearby bank"
+   ],
+   "answer": 2,
+   "explain": "“Put up the money” là bỏ vốn ra. Người lái xe muốn mở quán rượu, đã tính toán xong và chỉ còn thiếu người góp tiền.",
+   "para": 25
+  },
+  {
+   "q": "Why does Gillian not offer his money to the man selling pencils?",
+   "options": [
+    "The man already has more than that himself",
+    "The man asks for much more than he has",
+    "The man would only put it in the bank",
+    "The man asks him to buy all the pencils"
+   ],
+   "answer": 0,
+   "explain": "Cuốn sổ cho thấy ông có “a balance of $1,785 in his bank account”, nhiều hơn cả 1.000 đô la của Gillian.",
+   "para": 30
+  },
+  {
+   "q": "What does Gillian tell Miss Hayden about the thousand dollars?",
+   "options": [
+    "It is a present from him because he loves her",
+    "It is money that he has won and does not need",
+    "It must be given back to the lawyers one day",
+    "It comes from his uncle, who had changed his mind"
+   ],
+   "answer": 3,
+   "explain": "Anh bịa rằng “my uncle had second thoughts and willed you $1,000”. Have second thoughts là nghĩ lại, đổi ý. Anh không nói đó là tiền của mình.",
+   "para": 38
+  },
+  {
+   "q": "Why does Gillian say that he lost the money on the races?",
+   "options": [
+    "He is afraid that the lawyers will laugh at his note",
+    "He wants the fifty thousand dollars to go to Miss Hayden",
+    "He does not want anybody to know about a real bet",
+    "He hopes the lawyers will give him another thousand"
+   ],
+   "answer": 1,
+   "explain": "Nếu anh tiêu tiền “in a wasteful, foolish way” thì 50.000 đô la về tay cô Hayden. Vì thế anh xé bản báo cáo thật và tự nhận đã thua cá cược.",
+   "para": 55
+  }
+ ],
+ "words": [
+  {
+   "en": "pay attention to",
+   "vi": "để ý, chú ý đến",
+   "ex": "I do not know if you paid much attention to its details."
+  },
+  {
+   "en": "be responsible for",
+   "vi": "chịu trách nhiệm về, trông nom",
+   "ex": "My uncle was responsible for her."
+  },
+  {
+   "en": "depend on",
+   "vi": "trông cậy vào, tin vào",
+   "ex": "I knew I could depend on you, Old Bryson."
+  },
+  {
+   "en": "turn in",
+   "vi": "nộp (báo cáo, bài làm; người Anh hay nói hand in)",
+   "ex": "I wanted to spend the money on one thing, because I have to turn in a report for it, and I hate itemizing."
+  },
+  {
+   "en": "put up the money",
+   "vi": "bỏ vốn, bỏ tiền ra",
+   "ex": "I've got it worked out – if you were thinking of putting up the money."
+  },
+  {
+   "en": "go over",
+   "vi": "xem lại, rà lại kỹ",
+   "ex": "They have been going over the papers down there."
+  },
+  {
+   "en": "have second thoughts",
+   "vi": "nghĩ lại, đổi ý",
+   "ex": "It seemed that my uncle had second thoughts and willed you $1,000."
+  },
+  {
+   "en": "in the event that",
+   "vi": "trong trường hợp (trang trọng)",
+   "ex": "In the event that your use of the $1,000 shows that you possess any of the qualifications that deserve reward, you stand to gain much more."
+  }
+ ],
+ "point": {
+  "title": "There's no point in, it's no use, can't help: những mẫu đi với V-ing",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, Gillian hỏi cô Hayden: **“There is no use?”** (Không có hy vọng gì sao?). Nói thành câu đầy đủ, ý ấy là **It's no use hoping.** (Có hy vọng cũng vô ích.) Tiếng Anh có một nhóm mẫu cố định như thế, và động từ theo sau chúng ở dạng **V-ing**. Gặp mẫu nào, bạn học cả cụm kèm V-ing."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Nghĩa",
+     "Ví dụ về truyện này"
+    ],
+    "rows": [
+     [
+      "There's no point (in) + V-ing",
+      "làm cũng chẳng để làm gì",
+      "There's no point in asking Old Bryson for help."
+     ],
+     [
+      "It's no use / It's no good + V-ing",
+      "làm cũng vô ích",
+      "It's no use trying to change her mind."
+     ],
+     [
+      "be (not) worth + V-ing",
+      "(không) đáng làm",
+      "This story is worth reading twice."
+     ],
+     [
+      "can't / couldn't help + V-ing",
+      "không nhịn được, không thể không",
+      "He couldn't help laughing."
+     ],
+     [
+      "spend + thời gian / tiền + V-ing",
+      "dành thời gian, tiêu tiền làm gì",
+      "He spent the day asking people questions."
+     ],
+     [
+      "need + V-ing",
+      "cần được (ai đó) làm",
+      "The report needs checking."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Với **worth**, chủ ngữ thường là chính thứ đáng được làm, nên sau V-ing không nhắc lại nó: **The story is worth reading**, không thêm it. Cũng có thể mở đầu bằng it: **It's worth reading the story twice.** Sau worth còn có thể là danh từ hoặc số tiền: It's worth a try. It's worth $50,000."
+   },
+   {
+    "kind": "text",
+    "body": "**Need + V-ing** mang nghĩa bị động: vật đứng làm chủ ngữ cần được ai đó làm cho. The report **needs checking** = The report **needs to be checked**. Còn người tự làm thì vẫn dùng to: The lawyers **need to check** the report."
+   },
+   {
+    "kind": "tip",
+    "body": "**Can't help** ở đây không phải “không giúp được”. I can't help thinking about her nghĩa là: tôi cứ nghĩ đến cô ấy mãi, muốn thôi cũng không được. Bạn cũng sẽ gặp **can't help but + động từ nguyên mẫu**, nghĩa như nhau: I can't help but think about her."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "He spent two hours to write the report.",
+    "right": "He spent two hours writing the report.",
+    "why": "Người Việt nói “mất hai tiếng để viết” nên dễ thêm to. Sau spend + thời gian là V-ing. Muốn dùng to thì đổi sang take: It took him two hours to write the report."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "It's not worth to buy that necklace.",
+    "right": "It's not worth buying that necklace.",
+    "why": "“Đáng để mua” có chữ để, nhưng worth đi thẳng với V-ing, không có to."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "**There's no point in, It's no use, It's no good + V-ing**: làm cũng vô ích.",
+     "**Be worth + V-ing**: đáng làm; **can't help + V-ing**: không nhịn được.",
+     "**Spend + thời gian / tiền + V-ing**, không có to; với take thì dùng to.",
+     "**Need + V-ing** = need to be + V3: cần được làm."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-one-thousand-dollars-1",
+   "prompt": "There's no point in ___ about it now. It's too late.",
+   "options": [
+    "to worry",
+    "worry",
+    "worrying"
+   ],
+   "answer": 2,
+   "explain": "Sau There's no point in là V-ing. In là giới từ, mà động từ đứng sau giới từ thì thêm -ing."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-one-thousand-dollars-2",
+   "prompt": "It's not worth ___ a taxi. The station is only five minutes away.",
+   "options": [
+    "taking",
+    "to take",
+    "taken"
+   ],
+   "answer": 0,
+   "explain": "Worth đi thẳng với V-ing: worth taking. Tiếng Việt nói “đáng để đi” nhưng tiếng Anh không có to ở đây."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-one-thousand-dollars-3",
+   "prompt": "I tried to stay serious, but I couldn't help ___ when I saw his hat. (laugh)",
+   "answers": [
+    "laughing",
+    "but laugh"
+   ],
+   "explain": "Couldn't help + V-ing là không nhịn được: couldn't help laughing. Couldn't help but laugh cũng đúng."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-one-thousand-dollars-4",
+   "prompt": "Your bike is very dirty. It needs ___. (clean)",
+   "answers": [
+    "cleaning",
+    "to be cleaned",
+    "a clean",
+    "a good clean",
+    "a cleaning"
+   ],
+   "explain": "Chiếc xe không tự lau mà cần được lau, nên dùng needs cleaning, bằng nghĩa với needs to be cleaned. Người Anh còn nói needs a clean, người Mỹ nói needs a cleaning."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-one-thousand-dollars-5",
+   "prompt": "Sắp xếp thành câu đúng",
+   "words": [
+    "It's",
+    "no",
+    "use",
+    "trying",
+    "to",
+    "change",
+    "his",
+    "mind."
+   ],
+   "explain": "Mẫu It's no use + V-ing: trying đứng ngay sau use. Sau trying mới là to change his mind."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-one-thousand-dollars-6",
+   "prompt": "Sắp xếp thành câu đúng",
+   "words": [
+    "We",
+    "spent",
+    "the",
+    "whole",
+    "evening",
+    "looking",
+    "for",
+    "the",
+    "keys."
+   ],
+   "explain": "Spend + thời gian + V-ing: spent the whole evening rồi đến looking for the keys."
+  },
+  {
+   "kind": "correct",
+   "id": "t-one-thousand-dollars-7",
+   "wrong": "She spent two hours to choose a present for her boss.",
+   "answers": [
+    "She spent two hours choosing a present for her boss.",
+    "It took her two hours to choose a present for her boss.",
+    "She took two hours to choose a present for her boss."
+   ],
+   "explain": "Sau spend + thời gian là V-ing: spent two hours choosing. Muốn giữ to choose thì đổi sang It took her two hours."
+  },
+  {
+   "kind": "correct",
+   "id": "t-one-thousand-dollars-8",
+   "wrong": "This old coat is not worth to repair.",
+   "answers": [
+    "This old coat is not worth repairing.",
+    "It is not worth repairing this old coat.",
+    "It's not worth repairing this old coat."
+   ],
+   "explain": "Sau worth là V-ing, không có to. This old coat là chủ ngữ và cũng là thứ được sửa, nên sau repairing không cần thêm it."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyện của Gillian cho một người chưa đọc: anh nhận 1.000 đô la kèm điều kiện gì, đã hỏi những ai, cuối cùng đưa tiền cho ai và vì sao xé bản báo cáo. Nói thành tiếng trước rồi mới viết, và dùng ít nhất hai mẫu đi với V-ing vừa học.",
+  "hints": [
+   "What did Gillian get from his uncle, and what did he have to do afterwards?",
+   "He spent the day asking …",
+   "Who did he give the money to, and what did he tell her?",
+   "What did the lawyers say about the fifty thousand dollars?",
+   "For him, there was no point in …"
+  ],
+  "model": "Bobby Gillian had always been careless with money. When his rich uncle died, he left Bobby only a thousand dollars and asked for a report on how it was used. Bobby couldn't help laughing, because the sum was neither large nor small. He spent the day asking people what they would do with it: a friend at his club, an actress, a driver and a man who sold pencils in the street. None of their answers helped him. In the end he took the money to Miss Hayden, the woman he loved, and said that it came from his uncle. She accepted it, but she did not love him. Back at the lawyers' office, he heard about another fifty thousand dollars. If he had used his money wisely, it would be his. If not, Miss Hayden would get it. So he tore up his report and said he had lost everything on the races. For him, there was no point in being rich if she stayed poor.",
+  "checklist": [
+   "Nói rõ điều kiện đi kèm số tiền: phải báo cáo đã dùng ra sao.",
+   "Kể đủ: hỏi những ai, đưa tiền cho ai, vì sao xé bản báo cáo.",
+   "Có ít nhất hai mẫu đi với V-ing, đúng dạng.",
+   "Kể ở quá khứ, theo đúng thứ tự các việc."
+  ],
+  "minWords": 110
+ }
+}

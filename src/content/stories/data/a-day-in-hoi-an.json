@@ -1,0 +1,425 @@
+{
+ "slug": "a-day-in-hoi-an",
+ "level": "A1",
+ "title": "A Day in Hoi An",
+ "vi": "Một ngày ở Hội An",
+ "lead": "Nga và em gái đi Hội An một ngày rồi mang về rất nhiều ảnh đẹp. Đến lúc xem lại, hai chị em mới thấy một người lạ trong những tấm ảnh ấy.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "Last Saturday was a beautiful day, so my sister and I went to Hoi An.",
+   "vi": "Thứ Bảy tuần trước trời rất đẹp, nên tôi và em gái đi Hội An."
+  },
+  {
+   "en": "We took a bus at seven o'clock. First, we had coffee near the river. Then we visited an old house and a museum.",
+   "vi": "Chúng tôi đi xe buýt lúc bảy giờ. Đầu tiên, chúng tôi uống cà phê gần bờ sông. Rồi chúng tôi thăm một ngôi nhà cổ và một bảo tàng."
+  },
+  {
+   "en": "At twelve, we were hungry, so we ate noodles at the market. \"These are the best noodles in Vietnam!\" said my sister. An old woman gave us some tea.",
+   "vi": "Mười hai giờ, chúng tôi đói, nên hai chị em ăn mì ở chợ. “Đây là món mì ngon nhất Việt Nam!” em gái tôi nói. Một bà cụ mời chúng tôi uống trà."
+  },
+  {
+   "en": "In the afternoon, I bought a blue dress for my mother. My sister took a lot of photos: the boats, the yellow houses, and me with my noodles.",
+   "vi": "Buổi chiều, tôi mua một chiếc váy xanh cho mẹ. Em gái tôi chụp rất nhiều ảnh: những con thuyền, những ngôi nhà màu vàng, và tôi với tô mì của mình."
+  },
+  {
+   "en": "In the evening, we saw hundreds of lights on the river. We came home late, and we were tired but happy.",
+   "vi": "Buổi tối, chúng tôi ngắm hàng trăm ngọn đèn trên sông. Chúng tôi về nhà muộn, mệt nhưng vui."
+  },
+  {
+   "en": "On Sunday, we looked at the photos on a laptop. \"Who is this man, Nga?\" my sister asked.",
+   "vi": "Chủ nhật, chúng tôi xem ảnh trên máy tính xách tay. “Người đàn ông này là ai vậy, chị Nga?” em gái tôi hỏi."
+  },
+  {
+   "en": "There was a tall man in a yellow hat behind me in the museum. He was at the market, too. He was on the bus and next to the old woman. He was in twelve photos!",
+   "vi": "Trong bảo tàng, có một người đàn ông cao, đội mũ vàng, đứng sau lưng tôi. Ở chợ cũng có anh ấy. Anh ấy ở trên xe buýt, rồi ở cạnh bà cụ. Anh ấy có mặt trong mười hai tấm ảnh!"
+  },
+  {
+   "en": "\"Maybe he likes you,\" said my sister, and we laughed. In one photo, he had noodles on his shirt.",
+   "vi": "“Chắc là anh ấy thích chị đấy,” em gái tôi nói, và hai chị em bật cười. Trong một tấm ảnh, áo anh ấy dính mấy sợi mì."
+  },
+  {
+   "en": "On Monday, I went to work. \"Good morning, everyone,\" said a tall man. \"I'm Nam, your new boss.\" There was a yellow hat on his desk!",
+   "vi": "Thứ Hai, tôi đi làm. “Chào buổi sáng cả phòng,” một người đàn ông dáng cao nói. “Tôi là Nam, sếp mới của mọi người.” Trên bàn anh ấy có một chiếc mũ vàng!"
+  },
+  {
+   "en": "I had the photos on my phone, so I gave it to him. He looked at them, and his face was red. Then he laughed.",
+   "vi": "Tôi có mấy tấm ảnh đó trong điện thoại, nên tôi đưa điện thoại cho anh ấy. Anh ấy xem ảnh, và mặt đỏ bừng. Rồi anh ấy bật cười."
+  },
+  {
+   "en": "\"These are great photos,\" he said. \"Can you send me all of them? But not the one with the noodles, please.\"",
+   "vi": "“Ảnh đẹp quá,” anh ấy nói. “Chị gửi cho tôi tất cả được không? Nhưng xin chị đừng gửi tấm có mì nhé.”"
+  }
+ ],
+ "at": [
+  0.1,
+  8.8,
+  23.1,
+  40.7,
+  56.5,
+  68.3,
+  79.7,
+  99.3,
+  110.6,
+  127.3,
+  140.8
+ ],
+ "seconds": 153,
+ "sound": "3abefeb6",
+ "bytes": 766652,
+ "gloss": {
+  "good morning": "chào buổi sáng",
+  "likes you": "thích chị",
+  "last saturday": "thứ Bảy tuần trước",
+  "went": "đã đi (quá khứ của go)",
+  "took a bus": "đi xe buýt",
+  "had coffee": "uống cà phê",
+  "visited": "đã đến thăm",
+  "ate": "đã ăn (quá khứ của eat)",
+  "the best": "ngon nhất, tốt nhất",
+  "said": "đã nói (quá khứ của say)",
+  "gave": "đã cho, đã đưa (quá khứ của give)",
+  "bought": "đã mua (quá khứ của buy)",
+  "took a lot of photos": "chụp rất nhiều ảnh",
+  "saw": "đã thấy (quá khứ của see)",
+  "hundreds of": "hàng trăm",
+  "lights": "ngọn đèn",
+  "came home": "về nhà (came: quá khứ của come)",
+  "looked at": "xem, nhìn",
+  "asked": "đã hỏi",
+  "in a yellow hat": "đội mũ vàng",
+  "maybe": "có lẽ",
+  "laughed": "cười, bật cười",
+  "had noodles on his shirt": "áo dính mì",
+  "went to work": "đi làm",
+  "boss": "sếp",
+  "had the photos": "có mấy tấm ảnh đó",
+  "all of them": "tất cả (những tấm ảnh)",
+  "the one": "tấm (ở đây: tấm ảnh)"
+ },
+ "asks": [
+  {
+   "q": "Where were the two sisters first in Hoi An?",
+   "options": [
+    "In an old house",
+    "At the market",
+    "Near the river"
+   ],
+   "answer": 2,
+   "explain": "Bài viết First, we had coffee near the river. Ngôi nhà cổ và bảo tàng đến sau (Then…), còn chợ là lúc mười hai giờ.",
+   "para": 1
+  },
+  {
+   "q": "What was the present for their mother?",
+   "options": [
+    "Something to wear",
+    "Something to drink",
+    "Something to eat"
+   ],
+   "answer": 0,
+   "explain": "I bought a blue dress for my mother: món quà là một chiếc váy, tức là một thứ để mặc.",
+   "para": 3
+  },
+  {
+   "q": "How was their day in Hoi An?",
+   "options": [
+    "Short and boring",
+    "Long but good",
+    "Cold and wet"
+   ],
+   "answer": 1,
+   "explain": "Hai chị em đi từ bảy giờ sáng, We came home late, và họ tired but happy: một ngày dài nhưng vui.",
+   "para": 4
+  },
+  {
+   "q": "What was the surprise in the photos?",
+   "options": [
+    "There was no photo of Nga",
+    "The same person was in many of them",
+    "Their mother was in one of them"
+   ],
+   "answer": 1,
+   "explain": "Người đàn ông đội mũ vàng ở trong bảo tàng, ở chợ, trên xe buýt: He was in twelve photos!",
+   "para": 6
+  },
+  {
+   "q": "Why doesn't Nam want the photo with the noodles?",
+   "options": [
+    "He doesn't look good in it",
+    "He doesn't like noodles",
+    "His yellow hat isn't in it"
+   ],
+   "answer": 0,
+   "explain": "Trong tấm đó he had noodles on his shirt: áo anh dính mì, nên anh ngượng và không muốn giữ tấm ảnh ấy.",
+   "para": 10
+  }
+ ],
+ "words": [
+  {
+   "en": "take a bus",
+   "vi": "đi xe buýt",
+   "ex": "We took a bus at seven o'clock."
+  },
+  {
+   "en": "have coffee",
+   "vi": "uống cà phê",
+   "ex": "First, we had coffee near the river."
+  },
+  {
+   "en": "take photos",
+   "vi": "chụp ảnh",
+   "ex": "My sister took a lot of photos: the boats, the yellow houses, and me with my noodles."
+  },
+  {
+   "en": "hundreds of",
+   "vi": "hàng trăm",
+   "ex": "In the evening, we saw hundreds of lights on the river."
+  },
+  {
+   "en": "come home",
+   "vi": "về nhà",
+   "ex": "We came home late, and we were tired but happy."
+  },
+  {
+   "en": "maybe",
+   "vi": "có lẽ",
+   "ex": "Maybe he likes you."
+  },
+  {
+   "en": "boss",
+   "vi": "sếp",
+   "ex": "I'm Nam, your new boss."
+  }
+ ],
+ "point": {
+  "title": "Went, had, bought, visited: kể chuyện đã xảy ra",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Câu đầu truyện có đoạn **my sister and I went to Hoi An**. Went chính là go khi kể chuyện đã qua. Tiếng Việt giữ nguyên chữ “đi” rồi thêm “hôm qua” hoặc “đã”; tiếng Anh thì **đổi chính động từ**. Thì quá khứ đơn dùng cho việc đã xong, vào một lúc đã qua: yesterday, last Saturday, two days ago. Trừ was, were, mỗi động từ chỉ có một dạng quá khứ cho mọi chủ ngữ: I went, she went, they went."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ thêm -ed",
+     "Nguyên mẫu",
+     "Quá khứ"
+    ],
+    "rows": [
+     [
+      "Thường thêm -ed",
+      "work, visit, look",
+      "worked, visited, looked"
+     ],
+     [
+      "Tận cùng là e: thêm -d",
+      "like, dance, arrive",
+      "liked, danced, arrived"
+     ],
+     [
+      "Phụ âm + y: đổi y thành -ied",
+      "study",
+      "studied"
+     ],
+     [
+      "Một âm tiết, một nguyên âm + một phụ âm ở cuối (trừ w, x, y): gấp đôi phụ âm",
+      "stop",
+      "stopped"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ dạng riêng",
+     "Quá khứ",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "go (đi)",
+      "went",
+      "We went to the market."
+     ],
+     [
+      "have (có, ăn, uống)",
+      "had",
+      "We had coffee."
+     ],
+     [
+      "see (thấy)",
+      "saw",
+      "I saw a tall man."
+     ],
+     [
+      "buy (mua)",
+      "bought",
+      "I bought a dress."
+     ],
+     [
+      "eat (ăn)",
+      "ate",
+      "We ate noodles."
+     ],
+     [
+      "take (lấy, đi, chụp)",
+      "took",
+      "She took photos."
+     ],
+     [
+      "come (đến, về)",
+      "came",
+      "We came home late."
+     ],
+     [
+      "give (cho, đưa)",
+      "gave",
+      "She gave us some tea."
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Yesterday I go to the market.",
+    "right": "Yesterday I went to the market.",
+    "why": "Tiếng Việt có chữ “hôm qua” là đủ. Tiếng Anh có yesterday rồi vẫn phải đổi động từ: go thành went."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I was visited my aunt last week.",
+    "right": "I visited my aunt last week.",
+    "why": "Nhiều người coi was là chữ “đã”. Was là quá khứ của am, is: I am tired thành I was tired. Visited đã ở quá khứ rồi, nên bỏ was."
+   },
+   {
+    "kind": "tip",
+    "body": "Đuôi **-ed** có ba cách đọc: /t/ như worked, /d/ như arrived, và /ɪd/ sau t, d như visited. Chỉ trường hợp thứ ba mới thêm một âm tiết, nên worked vẫn chỉ có một âm tiết."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Việc đã xong, có yesterday, last week, ago: động từ đổi sang **quá khứ**.",
+     "Nhiều động từ thêm **-ed**: worked, visited, looked.",
+     "Động từ hay gặp có dạng riêng: **went, had, saw, bought, ate, took, came, gave**.",
+     "Một dạng cho mọi chủ ngữ, không thêm was: she **went**, they **went**."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-a-day-in-hoi-an-1",
+   "prompt": "Last night, we ___ dinner at a restaurant.",
+   "options": [
+    "have",
+    "had",
+    "has"
+   ],
+   "answer": 1,
+   "explain": "Last night là tối qua, việc đã xong, nên have đổi thành had."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-a-day-in-hoi-an-2",
+   "prompt": "My brother ___ to Hue last week.",
+   "options": [
+    "goes",
+    "go",
+    "went"
+   ],
+   "answer": 2,
+   "explain": "Last week là tuần trước. Quá khứ của go là went, dùng cho mọi chủ ngữ."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-a-day-in-hoi-an-3",
+   "prompt": "She ___ her grandmother yesterday. (visit)",
+   "answers": [
+    "visited"
+   ],
+   "explain": "Visit thêm -ed: visited. Đuôi này đọc là /ɪd/ vì đứng sau âm t."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-a-day-in-hoi-an-4",
+   "prompt": "I ___ a new jacket last Saturday. (buy)",
+   "answers": [
+    "bought"
+   ],
+   "explain": "Buy có dạng quá khứ riêng là bought, không phải buyed."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-a-day-in-hoi-an-5",
+   "prompt": "Sắp xếp thành câu: Cuối tuần trước chúng tôi xem một bộ phim.",
+   "words": [
+    "We",
+    "saw",
+    "a",
+    "film",
+    "last",
+    "weekend."
+   ],
+   "also": [
+    [
+     "Last",
+     "weekend,",
+     "we",
+     "saw",
+     "a",
+     "film."
+    ]
+   ],
+   "explain": "Saw là quá khứ của see. Last weekend đứng cuối câu hoặc đầu câu, và không có the hay in ở trước."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-a-day-in-hoi-an-6",
+   "prompt": "It was my birthday last week. My friend ___ me a book. (give)",
+   "answers": [
+    "gave"
+   ],
+   "explain": "Chuyện của tuần trước, nên give đổi thành gave."
+  },
+  {
+   "kind": "correct",
+   "id": "t-a-day-in-hoi-an-7",
+   "wrong": "Yesterday he eats two bowls of noodles.",
+   "answers": [
+    "Yesterday he ate two bowls of noodles.",
+    "He ate two bowls of noodles yesterday."
+   ],
+   "explain": "Có yesterday thì động từ phải ở quá khứ: eat thành ate."
+  },
+  {
+   "kind": "correct",
+   "id": "t-a-day-in-hoi-an-8",
+   "wrong": "I was worked at a hotel last summer.",
+   "answers": [
+    "I worked at a hotel last summer.",
+    "Last summer I worked at a hotel.",
+    "I was working at a hotel last summer."
+   ],
+   "explain": "Worked đã là quá khứ, không cần was. Was không có nghĩa là “đã”."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyến đi Hội An của Nga và chuyện ở văn phòng hôm thứ Hai bằng 5–7 câu. Đây là chuyện đã qua, nên mọi động từ đều ở quá khứ. Nói to một lần trước, rồi viết lại.",
+  "hints": [
+   "Where did Nga and her sister go last Saturday?",
+   "They visited ..., ate ... and took ...",
+   "Who was in twelve photos?",
+   "On Monday, Nga went to work and saw ..."
+  ],
+  "model": "Last Saturday, Nga and her sister went to Hoi An. They visited a museum, ate noodles and took a lot of photos. There was a tall man in a yellow hat in twelve photos! On Monday, Nga went to work and saw him there. He was her new boss. She gave him her phone, and he laughed.",
+  "checklist": [
+   "Có ít nhất ba động từ dạng riêng ở quá khứ, ví dụ went, ate, took, saw, gave.",
+   "Có ít nhất một động từ thêm -ed.",
+   "Không đặt was, were trước một động từ quá khứ khác.",
+   "Có mốc thời gian như last Saturday, on Monday."
+  ],
+  "minWords": 25
+ }
+}

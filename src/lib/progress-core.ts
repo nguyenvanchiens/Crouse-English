@@ -39,6 +39,14 @@ export const REVIEW_KEY = "ce:review:v1";
 /** Where the parts of the lessons are kept (see partsCopy). */
 export const PARTS_KEY = "ce:parts:v1";
 
+/** A level test taken: the highest level passed, the one to study, and the share of right answers. */
+export interface LevelTest {
+  level: Level;
+  startLevel: Level;
+  score: number;
+  takenAt: string;
+}
+
 export interface LessonRecord { done: boolean; score: number | null; completedAt: string }
 export interface Streak { current: number; lastDay: string | null }
 export interface ProgressState {
@@ -48,7 +56,10 @@ export interface ProgressState {
   lessons: Record<string, LessonRecord>;
   streak: Streak;
   /** level = highest level passed; startLevel = the course level suggested to start with */
-  placement: { level: Level; startLevel: Level; score: number; takenAt: string } | null;
+  /** the last level test */
+  placement: LevelTest | null;
+  /** every level test taken, the oldest first: how far the learner has come (see level-tests.ts) */
+  levelTests: LevelTest[];
   /** spaced-repetition vocab cards, keyed by vocabKey(); box 0 = just missed */
   srs: Record<string, SrsCard>;
   /** word-bank topics the learner added to their review, keyed by topicKey() */
@@ -119,6 +130,7 @@ export function emptyState(): ProgressState {
     lessons: {},
     streak: { current: 0, lastDay: null },
     placement: null,
+    levelTests: [],
     srs: {},
     topics: [],
     points: emptyPoints(),
@@ -211,7 +223,8 @@ function parseMain(raw: string | null, copy: string | null): ProgressState {
   const review = data.mistakes === undefined ? (savedRecord(copy) ?? {}) : data;
   const base = emptyState();
   const streak = data.streak;
-  const placement = data.placement;
+  const placement = parseLevelTest(data.placement);
+  const levelTests = (Array.isArray(data.levelTests) ? data.levelTests : []).flatMap((t) => parseLevelTest(t) ?? []);
   return {
     version: 1,
     learnerName: typeof data.learnerName === "string" ? data.learnerName : null,
@@ -252,21 +265,16 @@ function parseMain(raw: string | null, copy: string | null): ProgressState {
       isRecord(streak) && Number.isInteger(streak.current) && (streak.current as number) >= 0
         ? { current: streak.current as number, lastDay: typeof streak.lastDay === "string" ? streak.lastDay : null }
         : base.streak,
-    placement:
-      isRecord(placement) &&
-      isLevel(typeof placement.level === "string" ? placement.level : null) &&
-      typeof placement.score === "number" &&
-      isIsoDate(placement.takenAt)
-        ? {
-            level: placement.level as Level,
-            startLevel: isLevel(typeof placement.startLevel === "string" ? placement.startLevel : null)
-              ? (placement.startLevel as Level)
-              : legacyStartLevel(placement.level as Level),
-            score: placement.score,
-            takenAt: placement.takenAt,
-          }
-        : null,
+    placement,
+    // only the last one was kept once
+    levelTests: levelTests.length === 0 && placement ? [placement] : levelTests,
   };
+}
+
+function parseLevelTest(t: unknown): LevelTest | null {
+  if (!isRecord(t) || !isLevel(typeof t.level === "string" ? t.level : null) || typeof t.score !== "number" || !isIsoDate(t.takenAt)) return null;
+  const level = t.level as Level;
+  return { level, startLevel: isLevel(typeof t.startLevel === "string" ? t.startLevel : null) ? (t.startLevel as Level) : legacyStartLevel(level), score: t.score, takenAt: t.takenAt };
 }
 
 const LEVEL_ORDER: Level[] = ["A1", "A2", "B1", "B2", "C1"];
@@ -564,6 +572,9 @@ export function applyLearnerName(state: ProgressState, name: string): ProgressSt
   return { ...state, learnerName: trimmed === "" ? null : trimmed };
 }
 
+/** So many level tests are kept. */
+const LEVEL_TESTS = 40;
+
 export function applyPlacement(
   state: ProgressState,
   level: Level,
@@ -571,9 +582,11 @@ export function applyPlacement(
   score: number,
   now: Date,
 ): ProgressState {
+  const placement: LevelTest = { level, startLevel, score, takenAt: now.toISOString() };
   return {
     ...state,
-    placement: { level, startLevel, score, takenAt: now.toISOString() },
+    placement,
+    levelTests: [...state.levelTests, placement].slice(-LEVEL_TESTS),
     points: award(state.points, "placement", POINTS.placement, "Làm bài kiểm tra trình độ", now),
   };
 }
@@ -774,6 +787,19 @@ export function applyLeaveMarks(state: ProgressState, courseSlug: string, lesson
   const had = marksOf(state, key);
   return marks.every((m) => had.includes(m)) ? state : { ...state, parts: { ...state.parts, [key]: [...new Set([...had, ...marks])] } };
 }
+
+/** The stories' marks stand among those of the lessons, as if they were a course (see lib/stories). */
+export const STORY_PLACE = "truyen";
+/** A story read to its end, once: a session of the day like any other, but it pays no points of its own. */
+export function applyStoryRead(state: ProgressState, slug: string, now: Date): ProgressState {
+  if (state.parts[lessonKey(STORY_PLACE, slug)]?.includes("read")) return state;
+  const today = todayKey(now);
+  const next = applyLeaveMarks(recordActivity(state, now), STORY_PLACE, slug, ["read", `day:${today}`]);
+  const d = dailyOf(next, today);
+  return applyQuestAwards({ ...next, daily: { ...d, day: today, sessions: d.sessions + 1 } }, now);
+}
+/** A story put aside: it is not offered again, nor another one today. */
+export const applyStoryLater = (state: ProgressState, slug: string, now: Date): ProgressState => applyLeaveMarks(state, STORY_PLACE, slug, ["later", `day:${todayKey(now)}`]);
 
 /** A finished game round: counts as a day of study and pays its XP as points (capped a day). */
 export function applyGameRound(state: ProgressState, xp: number, now: Date): ProgressState {

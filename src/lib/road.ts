@@ -9,20 +9,20 @@ import { addDays, type ProgressState } from "./progress-core";
  * under the day's card.
  */
 
-/** So many short sessions a day, and the minutes they come to. */
+/** So many short sessions a day, and the minutes they come to, with a story now and then (tools/learner-sim/whole.ts). */
 export const PACES = [
-  { sessions: 2, minutes: "12 phút" },
-  { sessions: 3, minutes: "18 phút" },
-  { sessions: 4, minutes: "24 phút" },
+  { sessions: 2, minutes: "13 phút" },
+  { sessions: 3, minutes: "19 phút" },
+  { sessions: 4, minutes: "25 phút" },
 ] as const;
 export type Pace = (typeof PACES)[number]["sessions"];
 export const USUAL: Pace = 3;
 
 /** The days a level takes at each pace, from the end of the one before to its test passed, as tools/learner-sim/whole.ts finds them. */
 export const DAYS: Record<Pace, Record<Level, number>> = {
-  2: { A1: 205, A2: 212, B1: 243, B2: 262, C1: 209 },
-  3: { A1: 147, A2: 198, B1: 197, B2: 194, C1: 155 },
-  4: { A1: 107, A2: 170, B1: 177, B2: 173, C1: 138 },
+  2: { A1: 204, A2: 250, B1: 261, B2: 256, C1: 215 },
+  3: { A1: 149, A2: 206, B1: 198, B2: 198, C1: 165 },
+  4: { A1: 106, A2: 176, B1: 187, B2: 170, C1: 147 },
 };
 
 /** The short sessions a lesson is made of. */

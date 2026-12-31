@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHELF } from "@/content/stories/shelf";
 import type { Course, LectureStep, Lesson, Level, Module, WordTopic } from "@/content/types";
 import { finalQuestions } from "./final-test";
 import { grammarIndex } from "./grammar";
@@ -6,10 +7,11 @@ import { topicHref } from "./next-step";
 import { SHORT } from "./part-text";
 import { realIndex } from "./real-index";
 import { realHref } from "./real-list";
+import { STORIES_HREF, storyHref } from "./stories";
 
 /** The pages of the site itself that say something to a stranger; the learner's own (home, account, reviews) are left out. */
 export const SITE_PAGES = [
-  "/", "/bat-dau", "/khoa-hoc", "/ngu-phap", "/bang-ipa", "/tu-vung", "/nghe", "/tro-choi", "/thi", "/kiem-tra-trinh-do",
+  "/", "/bat-dau", "/khoa-hoc", "/ngu-phap", "/bang-ipa", "/tu-vung", "/nghe", STORIES_HREF, "/tro-choi", "/thi", "/kiem-tra-trinh-do",
   "/thi-thu-a1", "/thi-thu-a2", "/thi-thu-b1", "/thi-thu-b2", "/thi-thu-c1", "/khoa-hoc/toeic", "/khoa-hoc/ielts", "/khoa-hoc/tre-em", "/cai-app",
 ] as const;
 
@@ -22,6 +24,7 @@ export const sitePaths = (courses: Course[]): string[] => {
     ...open.filter((c) => c.wordBank?.length).flatMap((c) => [`/tu-vung/${c.slug}`, ...c.wordBank!.map((t) => topicHref(c.slug, t.id))]),
     ...grammarIndex(courses).map((e) => `/ngu-phap/${e.courseSlug}/${e.lessonSlug}`),
     ...realIndex(courses).map(realHref),
+    ...SHELF.map((s) => storyHref(s.slug)),
   ];
 };
 

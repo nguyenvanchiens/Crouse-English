@@ -1,0 +1,420 @@
+{
+ "slug": "no-cash-no-coffee",
+ "level": "A1",
+ "title": "No Cash, No Coffee",
+ "vi": "Không tiền mặt, không cà phê",
+ "lead": "Một buổi sáng lạnh ở London, Đức có thẻ, có cả một tờ năm mươi bảng, vậy mà vẫn không mua nổi một cốc cà phê ba bảng.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "It is a cold morning in London. Duc is a new student here, and he needs a hot coffee.",
+   "vi": "Một buổi sáng lạnh ở London. Đức là sinh viên mới ở đây, và cậu đang cần một cốc cà phê nóng."
+  },
+  {
+   "en": "He goes to a small cafe near his school. The sign on the door says: \"No cash, no coffee.\"",
+   "vi": "Cậu đến một quán cà phê nhỏ gần trường. Tấm biển trên cửa ghi: “Không tiền mặt, không cà phê.”"
+  },
+  {
+   "en": "\"Can I have a coffee, please?\" Duc asks the woman. \"How much is it?\"",
+   "vi": "“Cho cháu một cà phê được không ạ?” Đức hỏi cô chủ quán. “Bao nhiêu tiền ạ?”"
+  },
+  {
+   "en": "\"It's three pounds,\" she says.",
+   "vi": "“Ba bảng,” cô nói."
+  },
+  {
+   "en": "\"Can I pay by card?\"",
+   "vi": "“Cháu trả bằng thẻ được không ạ?”"
+  },
+  {
+   "en": "\"Sorry, I don't take credit cards. You have to pay in cash.\"",
+   "vi": "“Xin lỗi, cô không nhận thẻ tín dụng. Cháu phải trả bằng tiền mặt.”"
+  },
+  {
+   "en": "Duc has some cash in his bag, but it is only one note. \"Here you are. Fifty pounds.\"",
+   "vi": "Trong túi Đức có ít tiền mặt, nhưng chỉ có đúng một tờ. “Cháu gửi cô ạ. Năm mươi bảng.”"
+  },
+  {
+   "en": "\"Fifty pounds! It's eight o'clock in the morning. I don't have any change!\"",
+   "vi": "“Năm mươi bảng! Mới tám giờ sáng mà. Cô chẳng có đồng tiền lẻ nào để trả lại cả!”"
+  },
+  {
+   "en": "Duc is sad. He has a card and fifty pounds, but he doesn't have a coffee. The woman looks at his face. \"Wait a minute,\" she says. \"This form is for new customers. Your first coffee is free.\"",
+   "vi": "Đức buồn thiu. Cậu có thẻ, có năm mươi bảng, nhưng lại không có cà phê. Cô chủ quán nhìn mặt cậu. “Chờ một chút,” cô nói. “Phiếu này dành cho khách mới. Cốc cà phê đầu tiên của cháu được miễn phí.”"
+  },
+  {
+   "en": "Duc takes a pen and writes his name, his house number and his street: twelve Park Road. \"What is a postcode?\" he asks.",
+   "vi": "Đức cầm bút, ghi tên, số nhà và tên đường: số mười hai, Park Road. “Postcode là gì ạ?” cậu hỏi."
+  },
+  {
+   "en": "\"It's the letters and numbers at the end of your address,\" says the woman. Duc finds it on his phone and writes it on the form.",
+   "vi": "“Là mấy chữ cái và con số ở cuối địa chỉ của cháu đấy,” cô nói. Đức tìm thấy nó trong điện thoại rồi ghi vào phiếu."
+  },
+  {
+   "en": "The woman reads the form. \"Twelve Park Road? My house is number ten! You're my new neighbour!\"",
+   "vi": "Cô chủ quán đọc tờ phiếu. “Số mười hai Park Road à? Nhà cô số mười! Cháu là hàng xóm mới của cô!”"
+  },
+  {
+   "en": "She gives Duc a big cup of coffee, some cake and a receipt. The receipt says: \"One coffee, one cake. Price: one smile.\"",
+   "vi": "Cô đưa cho Đức một cốc cà phê to, ít bánh ngọt và một tờ biên lai. Biên lai ghi: “Một cà phê, một bánh ngọt. Giá: một nụ cười.”"
+  },
+  {
+   "en": "Duc can pay that, and he doesn't need any change.",
+   "vi": "Khoản này thì Đức trả được, và cậu không cần tiền thừa."
+  }
+ ],
+ "at": [
+  0.1,
+  10.4,
+  20.9,
+  30.1,
+  33.9,
+  37.3,
+  44.6,
+  55.3,
+  64.6,
+  86.7,
+  99.9,
+  112.3,
+  125.3,
+  139.7
+ ],
+ "seconds": 145,
+ "sound": "4cf72aec",
+ "bytes": 727652,
+ "gloss": {
+  "cash": "tiền mặt",
+  "the sign on the door says": "tấm biển trên cửa ghi",
+  "how much is it": "bao nhiêu tiền",
+  "receipt says": "biên lai ghi",
+  "by card": "bằng thẻ",
+  "take credit cards": "nhận thẻ tín dụng",
+  "have to": "phải",
+  "in cash": "bằng tiền mặt",
+  "note": "tờ tiền giấy",
+  "here you are": "đây ạ, gửi cô (khi đưa vật gì)",
+  "any change": "tiền lẻ, tiền thừa (để trả lại)",
+  "wait a minute": "chờ một chút",
+  "form": "tờ phiếu, mẫu đơn (để điền thông tin)",
+  "customers": "khách hàng",
+  "free": "miễn phí",
+  "house number": "số nhà",
+  "Park Road": "tên một con đường",
+  "postcode": "mã bưu chính",
+  "letters": "chữ cái",
+  "at the end of": "ở cuối",
+  "neighbour": "người hàng xóm",
+  "receipt": "biên lai, hóa đơn đã trả tiền",
+  "smile": "nụ cười"
+ },
+ "asks": [
+  {
+   "q": "What does the sign on the door mean?",
+   "options": [
+    "You can't pay with a card here",
+    "The coffee is free this morning",
+    "The cafe has no coffee today"
+   ],
+   "answer": 0,
+   "explain": "No cash, no coffee nghĩa là không có tiền mặt thì không có cà phê. Sau đó cô chủ quán cũng nói I don't take credit cards.",
+   "para": 1
+  },
+  {
+   "q": "Why can't the woman take Duc's fifty pounds?",
+   "options": [
+    "The coffee is fifty pounds",
+    "She doesn't like Duc's face",
+    "She can't give him money back"
+   ],
+   "answer": 2,
+   "explain": "Cô nói I don't have any change!: mới sáng sớm, cô chưa có tiền lẻ để trả lại cho Đức.",
+   "para": 7
+  },
+  {
+   "q": "\"Your first coffee is free.\" What does \"free\" mean here?",
+   "options": [
+    "Duc isn't busy today",
+    "Duc doesn't have to pay",
+    "Duc can sit down now"
+   ],
+   "answer": 1,
+   "explain": "Free nói về your first coffee, không nói về người, nên ở đây là miễn phí: không phải trả tiền. Khi nói về người, free mới là rảnh.",
+   "para": 8
+  },
+  {
+   "q": "Where can you find a postcode?",
+   "options": [
+    "On the door of a cafe",
+    "On a cup of coffee",
+    "In a person's address"
+   ],
+   "answer": 2,
+   "explain": "Cô chủ quán giải thích: the letters and numbers at the end of your address, tức là phần chữ và số ở cuối địa chỉ.",
+   "para": 10
+  },
+  {
+   "q": "What is the good news for the woman?",
+   "options": [
+    "Duc lives very near her house",
+    "Duc works at a big hotel",
+    "Duc has a lot of change now"
+   ],
+   "answer": 0,
+   "explain": "Nhà cô số mười, nhà Đức số mười hai, cùng đường Park Road. Cô vui mừng nói You're my new neighbour!",
+   "para": 11
+  }
+ ],
+ "words": [
+  {
+   "en": "pay in cash",
+   "vi": "trả bằng tiền mặt",
+   "ex": "You have to pay in cash."
+  },
+  {
+   "en": "pay by card",
+   "vi": "trả bằng thẻ",
+   "ex": "Can I pay by card?"
+  },
+  {
+   "en": "change",
+   "vi": "tiền thừa, tiền lẻ",
+   "ex": "I don't have any change!"
+  },
+  {
+   "en": "Here you are.",
+   "vi": "Đây ạ. (khi đưa vật gì cho ai)",
+   "ex": "Here you are."
+  },
+  {
+   "en": "free",
+   "vi": "miễn phí",
+   "ex": "Your first coffee is free."
+  },
+  {
+   "en": "house number",
+   "vi": "số nhà",
+   "ex": "Duc takes a pen and writes his name, his house number and his street: twelve Park Road."
+  },
+  {
+   "en": "postcode",
+   "vi": "mã bưu chính",
+   "ex": "What is a postcode?"
+  },
+  {
+   "en": "receipt",
+   "vi": "biên lai",
+   "ex": "She gives Duc a big cup of coffee, some cake and a receipt."
+  }
+ ],
+ "point": {
+  "title": "Pay in cash, pay by card, postcode: trả tiền và điền địa chỉ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, Đức hỏi **Can I pay by card?** và cô chủ quán đáp **You have to pay in cash.** Bài này không có luật ngữ pháp mới. Cái khó là những từ nhỏ đi kèm: tiếng Việt nói “trả **bằng** thẻ, trả **bằng** tiền mặt”, còn tiếng Anh thường nói **by** card nhưng **in** cash. Bạn hãy học cả cụm, đừng ghép từng chữ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cụm từ",
+     "Nghĩa",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "pay in cash",
+      "trả bằng tiền mặt",
+      "Can I pay in cash?"
+     ],
+     [
+      "pay by card",
+      "trả bằng thẻ",
+      "I usually pay by card."
+     ],
+     [
+      "pay for + món",
+      "trả tiền cho món gì",
+      "I want to pay for the coffee."
+     ],
+     [
+      "take cards",
+      "nhận thẻ",
+      "Do you take cards?"
+     ],
+     [
+      "change",
+      "tiền thừa, tiền lẻ",
+      "Here's your change."
+     ],
+     [
+      "receipt",
+      "biên lai",
+      "Can I have a receipt, please?"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Trên mẫu đơn kiểu Anh, địa chỉ đi từ nhỏ đến lớn: **house number** (số nhà), tên đường, thành phố, rồi **postcode** (mã bưu chính). Số nhà đứng trước tên đường: 12 Park Road. Postcode ở Anh có cả chữ cái lẫn chữ số, ghi ở cuối địa chỉ."
+   },
+   {
+    "kind": "example",
+    "en": "What's your house number, and what's your postcode?",
+    "vi": "Số nhà và mã bưu chính của bạn là gì?"
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I want to pay the coffee.",
+    "right": "I want to pay for the coffee.",
+    "why": "Tiếng Việt nói “trả tiền cà phê”, không cần từ nối. Tiếng Anh nói pay for + món mình mua. Khi nói số tiền hoặc người nhận tiền thì không có for: pay three pounds, pay the driver."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Here are your changes.",
+    "right": "Here's your change.",
+    "why": "Khi nghĩa là tiền thừa, change không đếm được: không thêm -s và đi với is."
+   },
+   {
+    "kind": "tip",
+    "body": "Ở quầy, người bán hay hỏi gọn: **Cash or card?** Bạn đáp **Card, please** hoặc **Cash, please**. Chữ p trong **receipt** là chữ câm: /rɪˈsiːt/."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Tiền mặt là **pay in cash**, thẻ là **pay by card** (sau by không có a).",
+     "Trả tiền cho món gì: **pay for** the coffee.",
+     "**Change** là tiền thừa, không thêm -s; **receipt** là biên lai.",
+     "**House number** là số nhà, đứng trước tên đường; **postcode** đứng cuối địa chỉ."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-no-cash-no-coffee-1",
+   "prompt": "Can I pay ___ card, please?",
+   "options": [
+    "in",
+    "by",
+    "at"
+   ],
+   "answer": 1,
+   "explain": "Trả bằng thẻ là pay by card. In thì đi với cash: pay in cash."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-no-cash-no-coffee-2",
+   "prompt": "The tea is three pounds, and you give me five. Here's your ___: two pounds.",
+   "options": [
+    "change",
+    "receipt",
+    "postcode"
+   ],
+   "answer": 0,
+   "explain": "Đưa năm bảng cho món ba bảng thì nhận lại hai bảng tiền thừa: change. Receipt là tờ biên lai, không phải tiền."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-no-cash-no-coffee-3",
+   "prompt": "I don't have a card with me. Can I pay in ___? (tiền mặt)",
+   "answers": [
+    "cash"
+   ],
+   "explain": "Pay in cash là trả bằng tiền mặt. Cash không đếm được nên không có a và không thêm -s."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-no-cash-no-coffee-4",
+   "prompt": "Two bottles of water, please. Can I pay ___ them now? (một từ)",
+   "answers": [
+    "for"
+   ],
+   "explain": "Pay for + món mình mua. Ở đây them là two bottles of water, không phải số tiền, nên cần for."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-no-cash-no-coffee-5",
+   "prompt": "Sắp xếp thành câu xin biên lai.",
+   "words": [
+    "Can",
+    "I",
+    "have",
+    "a",
+    "receipt,",
+    "please?"
+   ],
+   "also": [
+    [
+     "Can",
+     "I",
+     "please",
+     "have",
+     "a",
+     "receipt?"
+    ],
+    [
+     "Please",
+     "can",
+     "I",
+     "have",
+     "a",
+     "receipt?"
+    ]
+   ],
+   "explain": "Can I have + thứ mình xin. Please thường đứng cuối câu, cũng có khi đứng trước have hoặc ở đầu câu."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-no-cash-no-coffee-6",
+   "prompt": "On the form, write your ___ at the end of your address. It has letters and numbers. (mã bưu chính)",
+   "answers": [
+    "postcode",
+    "post code",
+    "postal code"
+   ],
+   "explain": "Postcode là mã bưu chính, gồm chữ và số, ghi ở cuối địa chỉ. Số nhà thì là house number."
+  },
+  {
+   "kind": "correct",
+   "id": "t-no-cash-no-coffee-7",
+   "wrong": "I want to pay by a card.",
+   "answers": [
+    "I want to pay by card.",
+    "I want to pay with a card."
+   ],
+   "explain": "Trong cụm by card không có a. Muốn giữ a thì đổi by thành with: with a card."
+  },
+  {
+   "kind": "correct",
+   "id": "t-no-cash-no-coffee-8",
+   "wrong": "Sorry, I don't have any changes for fifty pounds.",
+   "answers": [
+    "Sorry, I don't have any change for fifty pounds.",
+    "Sorry, I don't have change for fifty pounds.",
+    "Sorry, I have no change for fifty pounds."
+   ],
+   "explain": "Change là tiền lẻ, tiền thừa thì không đếm được, nên không thêm -s dù là nhiều đồng tiền."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại buổi sáng của Đức ở quán cà phê bằng 5–7 câu: vì sao cậu không trả được bằng thẻ, vì sao cô chủ quán không nhận tờ năm mươi bảng, và cuối cùng chuyện thế nào. Nói to một lần trước, rồi viết lại. Dùng ít nhất ba cụm trong các cụm: by card, in cash, change, house number, postcode, receipt.",
+  "hints": [
+   "What does Duc need this morning?",
+   "Can he pay by card?",
+   "Why is fifty pounds a problem?",
+   "What does he write on the form?",
+   "Who is his new neighbour?"
+  ],
+  "model": "Duc needs a coffee, but he can't pay by card. He has to pay in cash. He has fifty pounds, but the woman doesn't have any change. She gives him a form: the first coffee is free for new customers. He writes his house number and his postcode. He is her new neighbour, too!",
+  "checklist": [
+   "Dùng đúng pay by card và pay in cash.",
+   "Có ít nhất một từ nữa về tiền hoặc địa chỉ: change, receipt, house number, postcode.",
+   "Dùng change cho tiền thừa, không thêm -s.",
+   "Người nghe hiểu vì sao Đức được uống cà phê miễn phí."
+  ],
+  "minWords": 25
+ }
+}

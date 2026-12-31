@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { Check, ClipboardList, Lightbulb } from "lucide-react";
 import type { TaskStep } from "@/content/types";
 import { AskAi } from "@/components/ask-ai";
+import { SlipList } from "@/components/slip-list";
 import { AI_WRITING, askToCorrect } from "@/lib/ask-ai";
 
 export function countWords(text: string): number {
@@ -105,6 +106,7 @@ export function StepTask({
               {step.model}
             </p>
           </div>
+          <SlipList text={text} onFix={setText} />
           <AskAi {...AI_WRITING} text={askToCorrect(text, step.prompt)} />
           <fieldset>
             <legend className="font-semibold">Tự chấm bài của bạn</legend>

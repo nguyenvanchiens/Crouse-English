@@ -23,6 +23,7 @@ import { PersistNotice } from "@/components/ui/persist-notice";
 import { CourseNext } from "@/components/learner/course-next";
 import { BadgeShelf, DailyGoal, WeekChart } from "@/components/learner/progress-widgets";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { LevelTests } from "@/components/level-tests";
 
 /** One of the learner's courses and its way on; `wide`: a card with a row to itself, its two halves side by side where there is room. */
 function MyCourse({ course, state, tone, wide }: { course: Course; state: ProgressState; tone: string; wide: boolean }) {
@@ -193,6 +194,7 @@ export function MyCourses({ courses }: { courses: Course[] }) {
         </Link>
       )}
       {numbers && <Numbers numbers={numbers} />}
+      <LevelTests state={state} today={today} />
       {state.points.earned > 0 && <Profile state={state} />}
       {numbers && (
         <>

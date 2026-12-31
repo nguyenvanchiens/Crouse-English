@@ -1,0 +1,404 @@
+{
+ "slug": "the-lost-tourist",
+ "level": "A1",
+ "title": "The Lost Tourist",
+ "vi": "Vị khách lạc đường",
+ "lead": "Tom đứng giữa Hà Nội nóng nực và không nhớ nổi khách sạn của mình ở đâu. Ai cũng nhiệt tình chỉ đường đến khách sạn Sunshine, vậy mà đến nơi anh vẫn chưa được nghỉ.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "It is a hot afternoon in Hanoi. Tom is a tourist from Canada. He is tired, and he can't find his hotel.",
+   "vi": "Một buổi chiều nóng nực ở Hà Nội. Tom là khách du lịch từ Canada. Anh mệt lử và không tìm thấy khách sạn của mình."
+  },
+  {
+   "en": "He sees an old woman in a flower shop. \"Excuse me, I'm lost,\" he says. \"How do I get to the Sunshine Hotel, please?\"",
+   "vi": "Anh thấy một bà cụ trong tiệm hoa. “Xin lỗi bà, cháu bị lạc,” anh nói. “Bà làm ơn cho cháu hỏi đường đến khách sạn Sunshine ạ?”"
+  },
+  {
+   "en": "\"It's easy!\" she says. \"Go straight on, and go past the market. Then turn left at the bank. It's on your right.\"",
+   "vi": "“Dễ lắm!” bà nói. “Cháu cứ đi thẳng, đi qua chợ. Rồi đến ngân hàng thì rẽ trái. Nó ở bên tay phải cháu.”"
+  },
+  {
+   "en": "Tom goes straight on, goes past the market and turns left at the bank. There is a Sunshine Hotel on his right, but it is big and white. Tom's hotel is small and yellow.",
+   "vi": "Tom đi thẳng, đi qua chợ, đến ngân hàng thì rẽ trái. Bên tay phải anh có một khách sạn Sunshine, nhưng nó to và màu trắng. Khách sạn của Tom thì nhỏ và màu vàng."
+  },
+  {
+   "en": "\"Is there another Sunshine Hotel?\" he asks a taxi driver. \"Yes. Turn right at the school. It's opposite the park.\"",
+   "vi": "“Có khách sạn Sunshine nào khác không ạ?” anh hỏi một bác tài xế taxi. “Có chứ. Đến trường học thì rẽ phải. Nó đối diện công viên.”"
+  },
+  {
+   "en": "Tom turns right at the school. The second Sunshine Hotel is opposite the park, but it is blue.",
+   "vi": "Đến trường học, Tom rẽ phải. Khách sạn Sunshine thứ hai ở đối diện công viên, nhưng nó màu xanh."
+  },
+  {
+   "en": "He asks a student with a guitar. \"Take the first street on the left, and go straight on. It's opposite a flower shop.\"",
+   "vi": "Anh hỏi một cậu sinh viên đeo đàn ghi-ta. “Anh rẽ vào đường đầu tiên bên trái rồi đi thẳng. Nó đối diện một tiệm hoa.”"
+  },
+  {
+   "en": "Tom walks and walks. Then he sees a flower shop and the old woman again!",
+   "vi": "Tom đi mãi, đi mãi. Rồi anh thấy một tiệm hoa, và lại gặp đúng bà cụ ấy!"
+  },
+  {
+   "en": "\"Hello again!\" she says. \"Is your hotel nice?\"",
+   "vi": "“Lại gặp cháu rồi!” bà nói. “Khách sạn của cháu có đẹp không?”"
+  },
+  {
+   "en": "\"I can't find it! It's small and yellow, and there are three Sunshine Hotels in this city!\"",
+   "vi": "“Cháu không tìm thấy nó! Nó nhỏ và màu vàng, mà thành phố này có tận ba khách sạn Sunshine!”"
+  },
+  {
+   "en": "\"No, there are four,\" says the woman. \"But the small yellow one is easy. Look behind you!\" His hotel is opposite the flower shop.",
+   "vi": "“Không, có bốn cơ,” bà cụ nói. “Nhưng cái nhỏ màu vàng thì dễ thôi. Cháu nhìn ra sau lưng đi!” Khách sạn của Tom ở ngay đối diện tiệm hoa."
+  },
+  {
+   "en": "Now Tom is happy, but he is hungry. \"Is there a good restaurant near here?\" he asks.",
+   "vi": "Bây giờ Tom vui rồi, nhưng anh lại đói bụng. “Gần đây có nhà hàng nào ngon không ạ?” anh hỏi."
+  },
+  {
+   "en": "\"Of course!\" says the woman. \"It's easy! Go straight on, and ask for the Sunshine Restaurant.\"",
+   "vi": "“Có chứ!” bà cụ nói. “Dễ lắm! Cháu cứ đi thẳng, rồi hỏi nhà hàng Sunshine.”"
+  }
+ ],
+ "at": [
+  0.1,
+  12.4,
+  24.8,
+  38.3,
+  55.4,
+  69.3,
+  79.3,
+  91.4,
+  99.8,
+  106.2,
+  115.9,
+  130.3,
+  139.4
+ ],
+ "seconds": 150,
+ "sound": "1268dfed",
+ "bytes": 749492,
+ "gloss": {
+  "lost": "bị lạc đường",
+  "how do i get to": "làm sao để đi đến",
+  "Sunshine Hotel": "tên khách sạn (sunshine: ánh nắng)",
+  "Sunshine Hotels": "khách sạn tên Sunshine",
+  "Sunshine Restaurant": "nhà hàng tên Sunshine",
+  "easy": "dễ",
+  "go straight on": "đi thẳng",
+  "goes straight on": "đi thẳng",
+  "go past": "đi qua, đi ngang qua",
+  "goes past": "đi qua, đi ngang qua",
+  "turn left at": "rẽ trái ở (chỗ đó)",
+  "turns left at": "rẽ trái ở (chỗ đó)",
+  "turn right at": "rẽ phải ở (chỗ đó)",
+  "turns right at": "rẽ phải ở (chỗ đó)",
+  "on your right": "ở bên phải bạn",
+  "on his right": "ở bên phải anh",
+  "opposite": "đối diện, ở bên kia đường",
+  "take the first street on the left": "rẽ vào đường đầu tiên bên trái",
+  "walks and walks": "đi mãi, đi mãi",
+  "flower shop": "tiệm hoa",
+  "the small yellow one": "cái nhỏ màu vàng (one: khách sạn)",
+  "look behind you": "nhìn ra sau lưng đi",
+  "ask for": "hỏi tìm",
+  "excuse me": "xin lỗi, cho tôi hỏi",
+  "hello again": "chào lần nữa, lại gặp rồi",
+  "nice": "đẹp, dễ chịu",
+  "second": "thứ hai",
+  "near here": "gần đây"
+ },
+ "asks": [
+  {
+   "q": "What is Tom's problem at the start?",
+   "options": [
+    "He doesn't know the way",
+    "He doesn't have a hotel",
+    "He doesn't like hot days"
+   ],
+   "answer": 0,
+   "explain": "Tom nói I'm lost (cháu bị lạc) và bài viết he can't find his hotel: anh có khách sạn nhưng không biết đường về.",
+   "para": 1
+  },
+  {
+   "q": "\"Go past the market.\" What does Tom have to do?",
+   "options": [
+    "Go into the market and wait",
+    "Turn left before the market",
+    "Walk on and not stop there"
+   ],
+   "answer": 2,
+   "explain": "Go past là đi ngang qua rồi đi tiếp, không dừng lại và không vào trong. Chỗ rẽ trái là ngân hàng: turn left at the bank.",
+   "para": 2
+  },
+  {
+   "q": "Why isn't the first hotel the right one?",
+   "options": [
+    "It is too expensive for Tom",
+    "It is the wrong size and colour",
+    "It is too far from the bank"
+   ],
+   "answer": 1,
+   "explain": "Khách sạn đầu tiên big and white, còn Tom's hotel is small and yellow: sai cả kích thước lẫn màu sắc.",
+   "para": 3
+  },
+  {
+   "q": "Where is Tom's hotel?",
+   "options": [
+    "On the other side of the woman's street",
+    "Opposite the park, near the school",
+    "Next to the bank, near the market"
+   ],
+   "answer": 0,
+   "explain": "His hotel is opposite the flower shop: khách sạn đối diện tiệm hoa của bà cụ, ngay bên kia đường.",
+   "para": 10
+  },
+  {
+   "q": "What is funny about the woman's last answer?",
+   "options": [
+    "The restaurant is in Canada",
+    "The name is Sunshine again",
+    "The restaurant is in her shop"
+   ],
+   "answer": 1,
+   "explain": "Nhà hàng bà chỉ tên là the Sunshine Restaurant. Tom vừa khổ sở vì bốn khách sạn cùng tên Sunshine, giờ lại phải đi tìm một chỗ tên Sunshine nữa.",
+   "para": 12
+  }
+ ],
+ "words": [
+  {
+   "en": "I'm lost.",
+   "vi": "Tôi bị lạc đường.",
+   "ex": "Excuse me, I'm lost."
+  },
+  {
+   "en": "How do I get to",
+   "vi": "Làm sao để đi đến",
+   "ex": "How do I get to the Sunshine Hotel, please?"
+  },
+  {
+   "en": "go straight on",
+   "vi": "đi thẳng",
+   "ex": "Go straight on, and go past the market."
+  },
+  {
+   "en": "go past",
+   "vi": "đi qua, đi ngang qua",
+   "ex": "Tom goes straight on, goes past the market and turns left at the bank."
+  },
+  {
+   "en": "turn left at",
+   "vi": "rẽ trái ở (chỗ đó)",
+   "ex": "Then turn left at the bank."
+  },
+  {
+   "en": "on your right",
+   "vi": "ở bên phải bạn",
+   "ex": "It's on your right."
+  },
+  {
+   "en": "opposite",
+   "vi": "đối diện",
+   "ex": "His hotel is opposite the flower shop."
+  },
+  {
+   "en": "near here",
+   "vi": "gần đây (gần chỗ này)",
+   "ex": "Is there a good restaurant near here?"
+  }
+ ],
+ "point": {
+  "title": "Go straight on, go past, turn left at: chỉ đường cho người khác",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, bà cụ chỉ đường thế này: **Go straight on, and go past the market. Then turn left at the bank. It's on your right.** Bạn đã biết Turn left và Take the first street on the right. Bài này thêm các cụm để chỉ đường **theo mốc**: đi qua chỗ nào, đến chỗ nào thì rẽ. Câu chỉ đường bắt đầu thẳng bằng động từ, không cần you."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Câu tiếng Anh",
+     "Nghĩa",
+     "Dùng khi"
+    ],
+    "rows": [
+     [
+      "Go straight on.",
+      "Đi thẳng.",
+      "chưa phải rẽ"
+     ],
+     [
+      "Go past the market.",
+      "Đi qua chợ.",
+      "thấy mốc nhưng đi tiếp, không dừng"
+     ],
+     [
+      "Turn left at the bank.",
+      "Đến ngân hàng thì rẽ trái.",
+      "mốc là chỗ rẽ"
+     ],
+     [
+      "It's on your right.",
+      "Nó ở bên phải bạn.",
+      "nói nơi cần đến ở phía nào"
+     ],
+     [
+      "It's opposite the park.",
+      "Nó đối diện công viên.",
+      "nơi cần đến ở bên kia đường"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Muốn hỏi đường, bạn dùng một trong hai câu. Biết tên nơi cần đến: **How do I get to the station, please?** Chưa biết có hay không: **Is there a bank near here?** Trước đó nói **Excuse me** cho lịch sự."
+   },
+   {
+    "kind": "example",
+    "en": "Go straight on, go past the school, and turn right at the park. The museum is on your left.",
+    "vi": "Bạn đi thẳng, đi qua trường học, đến công viên thì rẽ phải. Bảo tàng ở bên trái bạn."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Turn left in the bank.",
+    "right": "Turn left at the bank.",
+    "why": "Tiếng Việt nói “rẽ trái ở ngân hàng”, nên dễ dịch “ở” thành in. In the bank là ở bên trong ngân hàng. Chỗ rẽ là một điểm mốc, nên dùng at."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The hotel is in your right.",
+    "right": "The hotel is on your right.",
+    "why": "Bên trái, bên phải đi với on: on the left, on the right, on your left, on your right."
+   },
+   {
+    "kind": "tip",
+    "body": "Đừng nhầm **go past** với **go to**. Go to the bank là đến ngân hàng, còn **Go past the bank** là đi qua nó rồi đi tiếp. Hãy nghĩ đến ten past seven: kim đồng hồ đã đi qua số bảy."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Hỏi: **How do I get to** the station, please?",
+     "Đi: **Go straight on. Go past** the market.",
+     "Rẽ: **Turn left at** the bank. **Turn right at** the school.",
+     "Đến nơi: It's **on your left**, **on your right** hoặc **opposite** the park (không có of)."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-lost-tourist-1",
+   "prompt": "The museum is ___ your left.",
+   "options": [
+    "on",
+    "in",
+    "at"
+   ],
+   "answer": 0,
+   "explain": "Bên trái, bên phải đi với on: on your left."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-lost-tourist-2",
+   "prompt": "The first supermarket isn't the right one. Go ___ it and walk to the next street.",
+   "options": [
+    "opposite",
+    "between",
+    "past"
+   ],
+   "answer": 2,
+   "explain": "Go past it là đi qua nó rồi đi tiếp sang đường sau. Opposite và between nói vị trí, không đi với go theo nghĩa này."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-lost-tourist-3",
+   "prompt": "Turn right ___ the pharmacy, and you can see the park.",
+   "options": [
+    "in",
+    "at",
+    "between"
+   ],
+   "answer": 1,
+   "explain": "Chỗ rẽ là một điểm mốc nên dùng at: at the pharmacy. In the pharmacy là ở bên trong hiệu thuốc."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-lost-tourist-4",
+   "prompt": "The bank is ___ the park. You can see it on the other side of the street. (một từ: đối diện)",
+   "answers": [
+    "opposite"
+   ],
+   "explain": "Ở ngay bên kia đường là opposite. Sau opposite là tên nơi chốn, không cần of."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-the-lost-tourist-5",
+   "prompt": "Sắp xếp thành câu hỏi đường đến sân bay.",
+   "words": [
+    "How",
+    "do",
+    "I",
+    "get",
+    "to",
+    "the",
+    "airport?"
+   ],
+   "explain": "How do I get to + nơi cần đến. Hãy học thuộc cả cụm How do I get to rồi chỉ thay tên nơi chốn."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-the-lost-tourist-6",
+   "prompt": "Sắp xếp thành câu: Đi thẳng, rồi đến ngân hàng thì rẽ trái.",
+   "words": [
+    "Go",
+    "straight",
+    "on,",
+    "and",
+    "turn",
+    "left",
+    "at",
+    "the",
+    "bank."
+   ],
+   "explain": "Hai hành động nối bằng and, cả hai đều bắt đầu bằng động từ: go straight on, turn left. Chỗ rẽ đi với at."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-lost-tourist-7",
+   "wrong": "My hotel is opposite of the station.",
+   "answers": [
+    "My hotel is opposite the station."
+   ],
+   "explain": "“Đối diện nhà ga” là opposite the station. Sau opposite không có of."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-lost-tourist-8",
+   "wrong": "Go past the school, and the library is in your right.",
+   "answers": [
+    "Go past the school, and the library is on your right.",
+    "Go past the school, and the library is on the right."
+   ],
+   "explain": "Bên phải là on your right hoặc on the right, không dùng in."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyến đi tìm khách sạn của Tom bằng 5–7 câu: anh hỏi những ai, họ chỉ đường thế nào, và cuối cùng khách sạn ở đâu. Nói to một lần trước, rồi viết lại. Dùng ít nhất ba cụm chỉ đường.",
+  "hints": [
+   "What is Tom's problem?",
+   "What does the old woman say? (Go straight on ...)",
+   "Is the first hotel his hotel?",
+   "Where is the small yellow hotel?"
+  ],
+  "model": "Tom is lost in Hanoi. An old woman in a flower shop says, \"Go straight on, go past the market and turn left at the bank.\" There is a Sunshine Hotel on his right, but it isn't his. He asks a taxi driver and a student, and he walks and walks. His hotel is opposite the flower shop!",
+  "checklist": [
+   "Có ít nhất ba cụm trong: go straight on, go past, turn left at, turn right at, on his right, opposite.",
+   "Dùng at trước chỗ rẽ và on trước left, right.",
+   "Sau opposite không có of.",
+   "Người nghe hiểu vì sao Tom phải đi xa đến thế."
+  ],
+  "minWords": 25
+ }
+}

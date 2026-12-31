@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Check, RotateCcw, Trophy, Zap } from "lucide-react";
+import { BookOpen, BookOpenText, Check, RotateCcw, Trophy, Zap } from "lucide-react";
 import { scenePicture } from "@/content/pictures";
 import type { Course, Lesson } from "@/content/types";
 import { Mascot } from "@/components/ui/mascot";
@@ -12,6 +12,7 @@ import { keptText, placeOf, resumeText, sessionOf, wasAway } from "@/lib/home-te
 import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type StudyStep } from "@/lib/learn-path";
 import { BUNCH_HREF, type NextStep } from "@/lib/next-step";
 import { draftStep } from "@/lib/lesson-draft";
+import { readStoryDraft, storyHref, storyText } from "@/lib/stories";
 import { comingOf, comingText, partMarks, partName, textOf } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { certificateStatus, type ProgressState } from "@/lib/progress-core";
@@ -136,8 +137,9 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
   /** new words that come before the study step, at once or after the review */
   const words: Bunch | null = next.bunch?.now ? next.bunch : null;
   const bunch = reviewFirst ? null : words;
+  const { story } = next;
   /** something comes before the study step */
-  const first = reviewFirst || bunch !== null;
+  const first = reviewFirst || bunch !== null || story !== null;
   const today = useToday();
   const titleRef = useRef<HTMLHeadingElement>(null);
   /** a picture that did not come: the card does without */
@@ -152,14 +154,19 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
     setKept({ text: keptText("own", owed === true) });
   };
 
+  const leaveStory = (slug: string) => {
+    progress.storyLater(slug);
+    setKept({ text: "Đã để truyện này sang một bên. Lúc nào muốn đọc, bạn mở mục Truyện." });
+  };
+
   const later = first ? null : pastTest(courses, state, study);
   const restart = reviewFirst && wasAway(state, today) ? restartText(next.review) : null;
-  const text = restart ?? (reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : bunch ? bunchText(bunch) : stepText(study));
-  const Icon = bunch ? Zap : reviewFirst || study.kind === "done" ? RotateCcw : study.kind === "test" ? Trophy : Zap;
+  const text = restart ?? (reviewFirst ? { kicker: "Ôn trước, học sau", ...reviewText(next.review), action: REVIEW_NOW } : bunch ? bunchText(bunch) : story ? storyText(story) : stepText(study));
+  const Icon = bunch ? Zap : story ? BookOpenText : reviewFirst || study.kind === "done" ? RotateCcw : study.kind === "test" ? Trophy : Zap;
   const main = (
-    <Link href={reviewFirst ? REVIEW_HREF : bunch ? BUNCH_HREF : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
+    <Link href={reviewFirst ? REVIEW_HREF : bunch ? BUNCH_HREF : story ? storyHref(story.slug) : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
       <Icon className={`size-6 ${Icon === Zap ? "fill-sun" : ""}`} aria-hidden />
-      {resumeText(reviewFirst ? sessionKey(null, null) : bunch ? BUNCH_SESSION : sessionOf(study, state), today) ?? text.action}
+      {(story ? readStoryDraft(story.slug) && "Đọc tiếp" : resumeText(reviewFirst ? sessionKey(null, null) : bunch ? BUNCH_SESSION : sessionOf(study, state), today)) || text.action}
     </Link>
   );
   const kicker = (
@@ -261,6 +268,13 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
           {!first && <SecondWay study={study} state={state} />}
         </div>
       </div>
+      {story && (
+        <p className="relative mt-2">
+          <button type="button" onClick={() => leaveStory(story.slug)} className={QUIET}>
+            Để sau<span className="sr-only"> truyện này</span>
+          </button>
+        </p>
+      )}
       {first && <ThenStudy study={study} words={reviewFirst && words !== null} state={state} today={today} />}
       {later && (
         <p className="relative mt-3">

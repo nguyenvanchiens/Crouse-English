@@ -13,10 +13,11 @@ const IRREGULAR: Record<string, string> = {
 };
 
 /** The words `form` may be a form of, the likeliest first. A base of two letters is none: "his" is not "hi". */
-function basesOf(form: string): string[] {
+function basesOf(form: string, verbs: Readonly<Record<string, string>>): string[] {
   const bases = [form.replace(/'s?$/, "")];
   const [word] = bases;
-  if (IRREGULAR[word]) bases.push(IRREGULAR[word]);
+  const irregular = IRREGULAR[word] ?? (Object.hasOwn(verbs, word) ? verbs[word] : undefined);
+  if (irregular) bases.push(irregular);
   const strip = (end: RegExp, ...puts: string[]) => {
     if (end.test(word)) for (const put of puts) bases.push(word.replace(end, put));
   };
@@ -29,7 +30,7 @@ function basesOf(form: string): string[] {
     // swimming, stopped
     if (end.test(word) && /([b-df-hj-np-tv-z])\1$/.test(word.replace(end, ""))) bases.push(word.replace(end, "").slice(0, -1));
   }
-  return bases.filter((b, i) => i === 0 || b.length > 2 || IRREGULAR[word] === b);
+  return bases.filter((b, i) => i === 0 || b.length > 2 || irregular === b);
 }
 
 /** A text's words that are written the same but are not a form of the word they look like. */
@@ -40,7 +41,8 @@ const HELPERS = new Set(["do", "did"]);
 
 const plain = (s: string) => s.toLowerCase().replace(/’/g, "'");
 
-export function glossText(paragraphs: readonly string[], glossary: readonly { word: string; meaning: string }[], words: readonly { w: string; vi: string }[]): GlossPiece[][] {
+/** `verbs`: more forms of irregular verbs and what they are of, for a text no lesson has prepared. */
+export function glossText(paragraphs: readonly string[], glossary: readonly { word: string; meaning: string }[], words: readonly { w: string; vi: string }[], verbs: Readonly<Record<string, string>> = {}): GlossPiece[][] {
   const meanings = new Map<string, string>();
   for (const { word, meaning } of glossary) if (!meanings.has(plain(word))) meanings.set(plain(word), meaning);
   const hard = new Set(meanings.keys());
@@ -76,7 +78,7 @@ export function glossText(paragraphs: readonly string[], glossary: readonly { wo
       }
       if (taken) continue;
       const form = plain(parts[i]);
-      const base = HELPERS.has(form) && !hard.has(form) ? undefined : meanings.has(form) ? form : NOT_A_FORM.has(form) ? undefined : basesOf(form).find((b) => meanings.has(b));
+      const base = HELPERS.has(form) && !hard.has(form) ? undefined : meanings.has(form) ? form : NOT_A_FORM.has(form) ? undefined : basesOf(form, verbs).find((b) => meanings.has(b));
       if (base === undefined) add({ t: parts[i] });
       else add({ t: parts[i], ...known(base), ...(base === form ? {} : { w: base }) });
     }

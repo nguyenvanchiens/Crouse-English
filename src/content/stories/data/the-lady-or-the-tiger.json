@@ -1,0 +1,583 @@
+{
+ "slug": "the-lady-or-the-tiger",
+ "level": "B2",
+ "title": "The Lady, or the Tiger?",
+ "vi": "Cô gái hay con hổ?",
+ "lead": "Ở vương quốc nọ, người bị buộc tội phải tự mở một trong hai cánh cửa: sau một cửa là con hổ đói, sau cửa kia là một cô gái đẹp. Rồi một ngày, người đứng trước hai cánh cửa ấy lại là người công chúa yêu.",
+ "source": {
+  "kind": "voa",
+  "url": "https://learningenglish.voanews.com/a/frank-stockton-the-lady-or-the-tiger/4190859.html",
+  "by": "Frank R. Stockton"
+ },
+ "paras": [
+  {
+   "en": "Long ago, in the very olden time, there lived a powerful king. Some of his ideas were progressive. But others caused people to suffer. One of the king's ideas was a public arena as an agent of poetic justice. Crime was punished, or innocence was decided, by the result of chance. When a person was accused of a crime, his future would be judged in the public arena.",
+   "vi": "Thuở rất xa xưa, có một ông vua đầy quyền lực. Một số ý tưởng của ông khá tiến bộ. Nhưng những ý tưởng khác lại khiến dân chúng khổ sở. Một trong những ý tưởng của nhà vua là lấy một đấu trường công cộng làm nơi thực thi lẽ báo ứng. Tội ác bị trừng phạt, hay sự vô tội được xác định, đều do may rủi. Khi một người bị buộc tội, số phận của người ấy sẽ được phán xét ngay trong đấu trường."
+  },
+  {
+   "en": "All the people would gather in this building. The king sat high up on his ceremonial chair. He gave a sign. A door under him opened. The accused person stepped out into the arena. Directly opposite the king were two doors. They were side by side, exactly alike. The person on trial had to walk directly to these doors and open one of them. He could open whichever door he pleased.",
+   "vi": "Toàn dân sẽ tụ tập trong tòa nhà này. Nhà vua ngồi trên cao, trên chiếc ngai dành cho nghi lễ. Ông ra hiệu. Một cánh cửa bên dưới ông mở ra. Người bị buộc tội bước ra đấu trường. Ngay đối diện nhà vua là hai cánh cửa. Chúng nằm cạnh nhau, giống hệt nhau. Người bị xét xử phải đi thẳng tới hai cánh cửa ấy và mở một cửa. Anh ta muốn mở cửa nào cũng được."
+  },
+  {
+   "en": "If the accused man opened one door, out came a hungry tiger, the fiercest in the land. The tiger immediately jumped on him and tore him to pieces as punishment for his guilt. The case of the suspect was thus decided. Iron bells rang sadly. Great cries went up from the paid mourners. And the people, with heads hanging low and sad hearts, slowly made their way home.",
+   "vi": "Nếu người bị buộc tội mở một cửa thì một con hổ đói, con dữ nhất trong nước, sẽ lao ra. Con hổ lập tức chồm lên người anh ta, xé anh ta thành từng mảnh để trừng phạt tội lỗi. Vụ án của kẻ bị tình nghi thế là được phân xử. Những quả chuông sắt rung lên buồn bã. Tiếng khóc than ầm ĩ vang lên từ những người khóc thuê. Và dân chúng, đầu cúi gằm, lòng nặng trĩu, chậm rãi ra về."
+  },
+  {
+   "en": "They mourned greatly that one so young and fair, or so old and respected, should have died this way. But, if the accused opened the other door, there came forth from it a woman, chosen especially for the person. To this lady he was immediately married, in honor of his innocence. It was not a problem that he might already have a wife and family, or that he might have chosen to marry another woman.",
+   "vi": "Họ vô cùng thương tiếc, rằng một người trẻ trung, khôi ngô nhường ấy, hay già cả, đáng kính nhường ấy, lại phải chết như vậy. Nhưng nếu người bị buộc tội mở cánh cửa kia thì từ đó sẽ bước ra một người phụ nữ được chọn riêng cho anh ta. Anh ta được cưới cô ngay lập tức, để tôn vinh sự vô tội của mình. Việc anh ta có thể đã có vợ con, hay có thể đã chọn một người phụ nữ khác để cưới, không được coi là trở ngại."
+  },
+  {
+   "en": "The king permitted nothing to interfere with his great method of punishment and reward. Another door opened under the king, and a clergyman, singers, dancers and musicians joined the man and the lady. The marriage ceremony was quickly completed. Then the bells made cheerful noises. The people shouted happily. And the innocent man led the new wife to his home, following children who threw flowers on their path.",
+   "vi": "Nhà vua không cho phép điều gì cản trở phương pháp thưởng phạt vĩ đại của mình. Một cánh cửa khác mở ra bên dưới nhà vua, rồi một giáo sĩ cùng các ca sĩ, vũ công và nhạc công đến bên người đàn ông và cô gái. Lễ cưới được cử hành nhanh chóng. Rồi chuông ngân lên rộn rã. Dân chúng hò reo vui sướng. Và người đàn ông vô tội dẫn vợ mới về nhà, theo sau lũ trẻ rải hoa trên lối đi."
+  },
+  {
+   "en": "This was the king's method of carrying out justice. Its fairness appeared perfect. The accused person could not know which door was hiding the lady. He opened either as he pleased, without having knowing whether, in the next minute, he was to be killed or married. Sometimes the fierce animal came out of one door. Sometimes it came out of the other. This method was a popular one.",
+   "vi": "Đó là cách nhà vua thực thi công lý. Nó có vẻ công bằng tuyệt đối. Người bị buộc tội không thể biết cửa nào giấu cô gái. Anh ta mở cửa nào tùy ý, không hề biết chỉ phút sau mình sẽ bị giết hay được cưới vợ. Có khi con thú dữ ra từ cửa này. Có khi nó ra từ cửa kia. Phương pháp này rất được lòng dân."
+  },
+  {
+   "en": "When the people gathered together on one of the great trial days, they never knew whether they would see a bloody killing or a happy ending. So everyone was always interested. And the thinking part of the community would bring no charge of unfairness against this plan. Did not the accused person have the whole matter in his own hands? The king had a beautiful daughter who was like him in many ways.",
+   "vi": "Khi dân chúng tụ họp vào một trong những ngày xét xử lớn, họ không bao giờ biết mình sắp chứng kiến một cảnh giết chóc đẫm máu hay một kết thúc có hậu. Vì thế ai cũng luôn háo hức. Và những người biết suy nghĩ trong cộng đồng cũng không thể chê cách làm ấy là bất công. Chẳng phải người bị buộc tội nắm trọn chuyện này trong tay mình đó sao? Nhà vua có một cô con gái xinh đẹp, giống ông ở nhiều điểm."
+  },
+  {
+   "en": "He loved her above all humanity. The princess secretly loved a young man who was the best-looking and bravest in the land. But he was a commoner, not part of an important family. One day, the king discovered the relationship between his daughter and the young man. The man was immediately put in prison. A day was set for his trial in the king's public arena.",
+   "vi": "Ông yêu nàng hơn tất cả mọi người trên đời. Công chúa bí mật yêu một chàng trai, người đẹp trai nhất và dũng cảm nhất xứ ấy. Nhưng chàng là thường dân, không thuộc một dòng họ quyền thế. Một ngày kia, nhà vua phát hiện chuyện tình giữa con gái mình và chàng trai. Chàng bị tống ngay vào ngục. Người ta ấn định ngày xét xử chàng trong đấu trường của nhà vua."
+  },
+  {
+   "en": "This, of course, was an especially important event. Never before had a common subject been brave enough to love the daughter of the king. The king knew that the young man would be punished, even if he opened the right door. And the king would take pleasure in watching the series of events, which would judge whether or not the man had done wrong in loving the princess.",
+   "vi": "Dĩ nhiên đây là một sự kiện đặc biệt quan trọng. Trước đó chưa từng có người dân thường nào dám yêu con gái nhà vua. Nhà vua biết chàng trai rồi sẽ bị trừng phạt, kể cả khi chàng mở đúng cửa. Và ông sẽ thích thú theo dõi chuỗi sự việc phán xét xem chàng có làm điều sai trái hay không khi yêu công chúa."
+  },
+  {
+   "en": "The day of the trial arrived. From far and near the people gathered in the arena and outside its walls. The king and his advisers were in their places, opposite the two doors. All was ready. The sign was given. The door under the king opened and the lover of the princess entered the arena. Tall, beautiful and fair, his appearance was met with a sound of approval and tension.",
+   "vi": "Ngày xét xử đã đến. Từ khắp nơi xa gần, dân chúng tụ về trong đấu trường và cả bên ngoài tường. Nhà vua và các cố vấn đã ngồi vào chỗ, đối diện hai cánh cửa. Mọi thứ đã sẵn sàng. Hiệu lệnh được đưa ra. Cánh cửa bên dưới nhà vua mở ra và người yêu của công chúa bước vào đấu trường. Cao lớn, đẹp đẽ, khôi ngô, chàng vừa xuất hiện thì đám đông xôn xao, vừa tán thưởng vừa căng thẳng."
+  },
+  {
+   "en": "Half the people had not known so perfect a young man lived among them. No wonder the princess loved him! What a terrible thing for him to be there! As the young man entered the public arena, he turned to bend to the king. But he did not at all think of the great ruler. The young man's eyes instead were fixed on the princess, who sat to the right of her father.",
+   "vi": "Một nửa số người ở đó không hề biết có một chàng trai hoàn hảo đến thế sống giữa họ. Thảo nào công chúa yêu chàng! Thật khủng khiếp khi chàng phải đứng ở đó! Khi bước vào đấu trường, chàng trai quay lại cúi chào nhà vua. Nhưng chàng chẳng hề nghĩ đến đấng trị vì vĩ đại. Mắt chàng dán vào công chúa, người đang ngồi bên phải vua cha."
+  },
+  {
+   "en": "From the day it was decided that the sentence of her lover should be decided in the arena, she had thought of nothing but this event. The princess had more power, influence and force of character than anyone who had ever before been interested in such a case. She had done what no other person had done. She had possessed herself of the secret of the doors.",
+   "vi": "Từ ngày có quyết định rằng số phận của người yêu nàng sẽ được định đoạt trong đấu trường, nàng không nghĩ đến gì khác ngoài sự kiện này. Công chúa có nhiều quyền lực, ảnh hưởng và nghị lực hơn bất cứ ai từng quan tâm đến một vụ án như thế. Nàng đã làm điều chưa người nào làm được. Nàng đã nắm được bí mật của hai cánh cửa."
+  },
+  {
+   "en": "She knew behind which door stood the tiger, and behind which waited the lady. Gold, and the power of a woman's will, had brought the secret to the princess. She also knew who the lady was. The lady was one of the loveliest in the kingdom. Now and then the princess had seen her looking at and talking to the young man. The princess hated the woman behind that silent door.",
+   "vi": "Nàng biết sau cửa nào là con hổ, sau cửa nào là cô gái đang chờ. Vàng, cùng ý chí của một người phụ nữ, đã đem bí mật ấy đến cho công chúa. Nàng cũng biết cô gái là ai. Đó là một trong những người đẹp nhất vương quốc. Thỉnh thoảng công chúa đã thấy cô ta nhìn và trò chuyện với chàng trai. Công chúa căm ghét người phụ nữ sau cánh cửa im lìm ấy."
+  },
+  {
+   "en": "She hated her with all the intensity of the blood passed to her through long lines of cruel ancestors. Her lover turned to look at the princess. His eye met hers as she sat there, paler and whiter than anyone in the large ocean of tense faces around her. He saw that she knew behind which door waited the tiger, and behind which stood the lady.",
+   "vi": "Nàng căm ghét cô ta với tất cả sự mãnh liệt của dòng máu truyền lại từ bao đời tổ tiên tàn bạo. Người yêu nàng quay lại nhìn công chúa. Mắt chàng gặp mắt nàng; nàng ngồi đó, nhợt nhạt, trắng bệch hơn bất cứ ai giữa cả biển người căng thẳng xung quanh. Chàng thấy rằng nàng biết sau cửa nào là con hổ, sau cửa nào là cô gái."
+  },
+  {
+   "en": "He had expected her to know it. The only hope for the young man was based on the success of the princess in discovering this mystery. When he looked at her, he saw that she had been successful, as he knew she would succeed. Then his quick and tense look asked the question: \"Which?\" It was as clear to her as if he shouted it from where he stood.",
+   "vi": "Chàng đã tin rằng nàng sẽ biết. Hy vọng duy nhất của chàng trai là công chúa khám phá được bí mật này. Khi nhìn nàng, chàng thấy nàng đã thành công, như chàng vẫn biết nàng sẽ thành công. Rồi ánh mắt nhanh và căng thẳng của chàng hỏi: “Cửa nào?” Với nàng, câu hỏi ấy rõ ràng như thể chàng đã hét lên từ chỗ mình đứng."
+  },
+  {
+   "en": "There was not time to be lost. The princess raised her hand, and made a short, quick movement toward the right. No one but her lover saw it. Every eye but his was fixed on the man in the arena. He turned, and with a firm and quick step he walked across the empty space. Every heart stopped beating. Every breath was held. Every eye was fixed upon that man.",
+   "vi": "Không được để lỡ giây nào. Công chúa giơ tay lên, làm một cử chỉ ngắn và nhanh về phía bên phải. Không ai ngoài người yêu nàng nhìn thấy. Mọi con mắt, trừ mắt chàng, đều dán vào người đàn ông trong đấu trường. Chàng quay người, bước nhanh và chắc qua khoảng trống. Mọi trái tim ngừng đập. Mọi hơi thở nín lại. Mọi con mắt đều dán vào người đàn ông ấy."
+  },
+  {
+   "en": "He went to the door on the right and opened it. Now, the point of the story is this: Did the tiger come out of that door, or did the lady? The more we think about this question, the harder it is to answer. It involves a study of the human heart. Think of it not as if the decision of the question depended upon yourself.",
+   "vi": "Chàng đi tới cánh cửa bên phải và mở nó ra. Bây giờ, điều cốt yếu của câu chuyện là thế này: Từ cánh cửa ấy, con hổ bước ra hay cô gái bước ra? Càng nghĩ về câu hỏi này, ta càng khó trả lời. Nó đòi hỏi phải tìm hiểu lòng người. Đừng nghĩ như thể câu trả lời tùy thuộc vào chính bạn."
+  },
+  {
+   "en": "But as if it depended upon that hot-blooded princess, her soul at a white heat under the fires of sadness and jealousy. She had lost him, but who should have him? How often, in her waking hours and in her dreams, had she started in wild terror, and covered her face with her hands? She thought of her lover opening the door on the other side of which waited the sharp teeth of the tiger!",
+   "vi": "Mà hãy nghĩ như thể nó tùy thuộc vào nàng công chúa nồng nàn ấy, tâm hồn đang nóng rực trong ngọn lửa của nỗi buồn và lòng ghen. Nàng đã mất chàng, nhưng ai sẽ có được chàng? Đã bao lần, khi thức cũng như trong mơ, nàng giật mình kinh hãi, lấy hai tay che mặt? Nàng nghĩ đến cảnh người yêu mở cánh cửa mà phía bên kia là hàm răng sắc nhọn của con hổ đang chờ!"
+  },
+  {
+   "en": "But how much oftener had she seen him open the other door? How had she ground her teeth, and torn her hair, when she had seen his happy face as he opened the door of the lady! How her soul had burned in pain when she had seen him run to meet that woman, with her look of victory. When she had seen the two of them get married.",
+   "vi": "Nhưng nàng còn thấy chàng mở cánh cửa kia nhiều lần hơn thế biết bao! Nàng đã nghiến răng, bứt tóc ra sao khi thấy gương mặt hạnh phúc của chàng lúc mở cánh cửa có cô gái! Lòng nàng đã cháy lên đau đớn ra sao khi thấy chàng chạy tới đón người phụ nữ ấy, với ánh mắt chiến thắng của cô ta. Khi thấy hai người làm lễ cưới."
+  },
+  {
+   "en": "And when she had seen them walk away together upon their path of flowers, followed by the happy shouts of the crowd, in which her one sad cry was lost! Would it not be better for him to die quickly, and go to wait for her in that blessed place of the future? And yet, that tiger, those cries, that blood! Her decision had been shown quickly. But it had been made after days and nights of thought. She had known she would be asked. And she had decided what she would answer. And she had moved her hand to the right. The question of her decision is one not to be lightly considered. And it is not for me to set myself up as the one person able to answer it. And so I leave it with all of you: Which came out of the open door – the lady, or the tiger?",
+   "vi": "Và khi thấy họ cùng nhau bước đi trên con đường đầy hoa, theo sau là tiếng hò reo vui sướng của đám đông, át mất tiếng khóc buồn đơn độc của nàng! Chẳng phải tốt hơn là chàng chết thật nhanh rồi sang cõi phước lành mai sau mà đợi nàng sao? Thế nhưng, con hổ ấy, những tiếng kêu ấy, máu ấy! Quyết định của nàng được đưa ra thật nhanh. Nhưng nó đã đến sau bao ngày đêm suy nghĩ. Nàng đã biết mình sẽ được hỏi. Nàng đã quyết định mình sẽ trả lời ra sao. Và nàng đã đưa tay sang bên phải. Câu hỏi về quyết định của nàng không phải là chuyện có thể xem nhẹ. Và tôi không dám tự nhận mình là người duy nhất trả lời được. Vậy nên tôi để lại câu hỏi cho tất cả các bạn: Ai đã bước ra từ cánh cửa mở, cô gái hay con hổ?"
+  }
+ ],
+ "at": [
+  0.3,
+  36.7,
+  77,
+  112.4,
+  148.9,
+  187.6,
+  222.2,
+  270.2,
+  305.2,
+  353.2,
+  389.9,
+  423.8,
+  455.6,
+  490.9,
+  524.1,
+  556.5,
+  593.6,
+  631.7,
+  667.2,
+  695.4
+ ],
+ "seconds": 769,
+ "sound": "f414c984",
+ "bytes": 3077420,
+ "gloss": {
+  "olden": "xưa, thuở xưa",
+  "having knowing": "biết (viết đúng: without knowing)",
+  "thinking part": "những người biết suy nghĩ",
+  "a study of": "việc tìm hiểu về",
+  "walk away": "bước đi, rời đi",
+  "powerful": "đầy quyền lực",
+  "agent": "công cụ, phương tiện",
+  "poetic justice": "sự báo ứng thích đáng",
+  "innocence": "sự vô tội",
+  "chance": "sự may rủi",
+  "case": "vụ án",
+  "judged": "phán xét, định đoạt",
+  "ceremonial": "dùng trong nghi lễ",
+  "gave a sign": "ra hiệu",
+  "sign": "hiệu lệnh",
+  "on trial": "đang bị xét xử",
+  "whichever": "bất cứ cái nào",
+  "pleased": "muốn, thích",
+  "land": "đất nước, xứ sở",
+  "fiercest": "dữ nhất",
+  "tore": "xé (quá khứ của tear)",
+  "guilt": "sự có tội",
+  "suspect": "người bị tình nghi",
+  "iron": "(bằng) sắt",
+  "rang": "ngân, kêu (quá khứ của ring)",
+  "sadly": "buồn bã",
+  "great": "lớn, vĩ đại",
+  "cries": "tiếng khóc, tiếng kêu",
+  "cry": "tiếng khóc, tiếng kêu",
+  "went up": "vang lên",
+  "paid mourners": "những người khóc thuê",
+  "hanging low": "cúi gằm",
+  "greatly": "vô cùng",
+  "fair": "đẹp đẽ, khôi ngô",
+  "came forth": "bước ra",
+  "in honor of": "để tôn vinh (kiểu Anh viết honour)",
+  "permitted": "cho phép",
+  "interfere with": "cản trở, xen vào",
+  "reward": "sự khen thưởng",
+  "clergyman": "giáo sĩ",
+  "joined": "đến bên, nhập cùng",
+  "happily": "vui sướng",
+  "carrying out": "thực hiện, thi hành",
+  "fairness": "sự công bằng",
+  "appeared": "có vẻ",
+  "perfect": "hoàn hảo",
+  "bloody": "đẫm máu",
+  "bring no charge": "không chê trách, không buộc tội",
+  "unfairness": "sự bất công",
+  "against": "chống lại, đối với",
+  "above all humanity": "hơn mọi người trên đời",
+  "best-looking": "đẹp trai nhất",
+  "bravest": "dũng cảm nhất",
+  "commoner": "thường dân",
+  "was set": "được ấn định",
+  "common subject": "người dân thường",
+  "right door": "đúng cánh cửa (may mắn)",
+  "take pleasure in": "thích thú với",
+  "series of events": "chuỗi sự việc",
+  "done wrong": "làm điều sai trái",
+  "from far and near": "từ khắp nơi xa gần",
+  "lover": "người yêu",
+  "appearance": "sự xuất hiện",
+  "met with": "được đón bằng",
+  "sound": "âm thanh",
+  "approval": "sự tán thưởng",
+  "no wonder": "thảo nào, chẳng trách",
+  "bend": "cúi mình",
+  "ruler": "người trị vì",
+  "turned": "quay người",
+  "fixed on": "dán vào, nhìn chằm chằm vào",
+  "fixed upon": "dán vào, nhìn chằm chằm vào",
+  "sentence": "bản án",
+  "influence": "tầm ảnh hưởng",
+  "force of character": "nghị lực, bản lĩnh",
+  "power": "quyền lực, sức mạnh",
+  "possessed herself of": "chiếm được, nắm được",
+  "woman's will": "ý chí của người phụ nữ",
+  "loveliest": "đẹp nhất",
+  "now and then": "thỉnh thoảng",
+  "intensity": "sự mãnh liệt",
+  "passed": "truyền lại",
+  "long lines of": "nhiều đời",
+  "paler": "nhợt nhạt hơn",
+  "whiter": "trắng bệch hơn",
+  "look": "nhìn; ánh mắt",
+  "large ocean of": "cả một biển (người)",
+  "based on": "dựa vào",
+  "not time to be lost": "không được để phí giây nào",
+  "raised": "giơ lên",
+  "movement": "cử chỉ, cử động",
+  "toward": "về phía (người Anh hay viết towards)",
+  "no one but": "không ai ngoài",
+  "every eye but his": "mọi con mắt, trừ mắt chàng",
+  "firm": "chắc, vững",
+  "step": "bước chân",
+  "held": "nín, giữ lại",
+  "beating": "đập (tim)",
+  "point": "điều cốt yếu",
+  "involves": "đòi hỏi, bao gồm",
+  "hot-blooded": "nồng nàn, dễ bốc lửa",
+  "white heat": "độ nóng tột cùng",
+  "fires": "ngọn lửa",
+  "sadness": "nỗi buồn",
+  "started": "giật mình",
+  "waking hours": "lúc thức",
+  "wild": "điên cuồng, dữ dội",
+  "covered": "che",
+  "oftener": "nhiều lần hơn (nay thường nói more often)",
+  "ground her teeth": "nghiến răng",
+  "torn her hair": "bứt tóc",
+  "was lost": "bị át mất, chìm mất",
+  "blessed": "phước lành",
+  "and yet": "thế nhưng",
+  "moved": "đưa, cử động (tay)",
+  "lightly": "một cách xem nhẹ",
+  "set myself up as": "tự nhận mình là",
+  "leave it with": "để nó lại cho"
+ },
+ "asks": [
+  {
+   "q": "What decided whether an accused man lived or died in the king's arena?",
+   "options": [
+    "How well he could fight a wild animal",
+    "What the king and his advisers thought of him",
+    "Which of the two doors he happened to open",
+    "How loudly the people in the building shouted"
+   ],
+   "answer": 2,
+   "explain": "Mọi việc được quyết định “by the result of chance”: hai cửa giống hệt nhau, mở cửa này thì gặp hổ, mở cửa kia thì gặp cô gái.",
+   "para": 2
+  },
+  {
+   "q": "Why were the people so fond of the trial days?",
+   "options": [
+    "Nobody could tell how the day would end",
+    "Everybody was given flowers and music",
+    "Everybody was paid to come and watch",
+    "Nobody was ever hurt in front of them"
+   ],
+   "answer": 0,
+   "explain": "“They never knew whether they would see a bloody killing or a happy ending. So everyone was always interested.” Chỉ những người khóc thuê mới được trả tiền.",
+   "para": 6
+  },
+  {
+   "q": "Why was the young man put in prison?",
+   "options": [
+    "He had tried to open one of the doors early",
+    "He had said no when the king offered him his daughter",
+    "He had spoken against the king's method of justice",
+    "He loved a princess although his family was not important"
+   ],
+   "answer": 3,
+   "explain": "Chàng là “a commoner, not part of an important family”. Nhà vua phát hiện tình yêu của hai người thì tống chàng vào ngục ngay.",
+   "para": 7
+  },
+  {
+   "q": "The princess “had possessed herself of the secret of the doors”. What does this mean?",
+   "options": [
+    "She had told her father everything she knew",
+    "She had found out what was behind each of them",
+    "She had chosen the lady for one of them herself",
+    "She had made sure that both of them stayed closed"
+   ],
+   "answer": 1,
+   "explain": "“Possess oneself of” là chiếm được, nắm được. Câu ngay sau đó nói rõ: “She knew behind which door stood the tiger, and behind which waited the lady.”",
+   "para": 11
+  },
+  {
+   "q": "Why does the princess hate the lady behind the door?",
+   "options": [
+    "She believes that her father likes the lady better",
+    "She has heard the lady laugh at her family",
+    "She has seen the lady with the man she loves",
+    "She knows that the lady wants to be queen"
+   ],
+   "answer": 2,
+   "explain": "Thỉnh thoảng công chúa “had seen her looking at and talking to the young man”. Đó là lòng ghen, và phần sau truyện nói rõ chữ “jealousy”.",
+   "para": 12
+  },
+  {
+   "q": "What does the young man's look show just before he walks to the doors?",
+   "options": [
+    "He is sure that she knows the answer",
+    "He thinks that she is to blame for his trouble",
+    "He wants her to speak to the king for him",
+    "He has already decided which door to open"
+   ],
+   "answer": 0,
+   "explain": "Nhìn nàng, chàng thấy nàng đã nắm được bí mật, “as he knew she would succeed”, rồi mắt chàng chỉ hỏi một chữ: “Which?”",
+   "para": 14
+  },
+  {
+   "q": "Why is it so hard to say what came out of the door?",
+   "options": [
+    "The princess did not know what was behind it",
+    "Either choice would have caused the princess great pain",
+    "The young man did not do what the princess told him",
+    "The princess gave her sign without thinking about it"
+   ],
+   "answer": 1,
+   "explain": "Nàng kinh hãi khi nghĩ đến con hổ, nhưng “her soul had burned in pain” khi thấy chàng cưới người khác. Cửa nào cũng làm nàng đau, nên người đọc không đoán chắc được.",
+   "para": 18
+  }
+ ],
+ "words": [
+  {
+   "en": "be accused of",
+   "vi": "bị buộc tội (làm) gì",
+   "ex": "When a person was accused of a crime, his future would be judged in the public arena."
+  },
+  {
+   "en": "interfere with",
+   "vi": "cản trở, xen vào",
+   "ex": "The king permitted nothing to interfere with his great method of punishment and reward."
+  },
+  {
+   "en": "carry out",
+   "vi": "thực hiện, thi hành",
+   "ex": "This was the king's method of carrying out justice."
+  },
+  {
+   "en": "take pleasure in",
+   "vi": "thích thú với, lấy làm vui khi",
+   "ex": "And the king would take pleasure in watching the series of events, which would judge whether or not the man had done wrong in loving the princess."
+  },
+  {
+   "en": "no wonder",
+   "vi": "thảo nào, chẳng trách",
+   "ex": "No wonder the princess loved him!"
+  },
+  {
+   "en": "now and then",
+   "vi": "thỉnh thoảng",
+   "ex": "Now and then the princess had seen her looking at and talking to the young man."
+  },
+  {
+   "en": "be based on",
+   "vi": "dựa vào, dựa trên",
+   "ex": "The only hope for the young man was based on the success of the princess in discovering this mystery."
+  },
+  {
+   "en": "involve",
+   "vi": "đòi hỏi, bao gồm (việc gì)",
+   "ex": "It involves a study of the human heart."
+  }
+ ],
+ "point": {
+  "title": "Accuse somebody of, run the risk of, in favour of: những cụm đi liền với giới từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện có câu: **When a person was accused of a crime, his future would be judged in the public arena.** (Khi một người bị buộc tội, số phận của người ấy sẽ được phán xét trong đấu trường.) Muốn nói ai bị buộc tội **gì**, accuse cần **of**, trong khi tiếng Việt chẳng có chữ nào tương ứng. Giới từ kiểu này không dịch ra được, nên bạn học **cả cụm**. Sau giới từ là danh từ hoặc **V-ing**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cụm để kể chuyện và nói về lỗi",
+     "Nghĩa",
+     "Ví dụ về truyện này"
+    ],
+    "rows": [
+     [
+      "accuse somebody of + danh từ / V-ing",
+      "buộc tội ai (làm) gì",
+      "The king accused him of loving the princess."
+     ],
+     [
+      "be to blame for + danh từ / V-ing",
+      "là người có lỗi trong việc gì",
+      "The king was to blame for this cruel game."
+     ],
+     [
+      "prevent somebody from + V-ing",
+      "ngăn không cho ai làm gì",
+      "Nobody could prevent him from opening the door."
+     ],
+     [
+      "run the risk of + V-ing",
+      "có nguy cơ, liều chịu việc gì",
+      "He ran the risk of meeting the tiger."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cụm để cân nhắc hai phía",
+     "Nghĩa",
+     "Ví dụ về truyện này"
+    ],
+    "rows": [
+     [
+      "in favour of + danh từ / V-ing",
+      "ủng hộ, nghiêng về",
+      "Many readers are in favour of the lady."
+     ],
+     [
+      "in comparison with + danh từ",
+      "so với",
+      "In comparison with the tiger, prison was nothing."
+     ],
+     [
+      "at the expense of + danh từ",
+      "được cái này nhưng làm hại cái kia",
+      "She could save him only at the expense of her own happiness."
+     ],
+     [
+      "come at a price",
+      "phải trả giá mới có",
+      "The secret of the doors came at a price."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Ba điều dễ nhầm. **Be to blame for**: chủ ngữ là người có lỗi, dù động từ trông như chủ động. The king is to blame for it gần nghĩa với People blame the king for it. **At the expense of**: đứng sau of là thứ **bị thiệt**, không phải thứ được lợi. **Run the risk of** thường nói về điều xấu có thể xảy ra, không dùng cho điều may."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The walls prevented him to escape.",
+    "right": "The walls prevented him from escaping.",
+    "why": "Người Việt nói “ngăn anh ta trốn” nên dễ dùng to. Prevent đi với from + V-ing. Người Anh đôi khi bỏ from (prevented him escaping), nhưng khi viết cứ giữ from là chắc nhất."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The king accused the man for loving his daughter.",
+    "right": "The king accused the man of loving his daughter.",
+    "why": "Blame và criticise đi với for, còn accuse đi với of. Ba động từ gần nghĩa nhưng giới từ khác nhau."
+   },
+   {
+    "kind": "tip",
+    "body": "Trong bài luận, mấy cụm này làm được nhiều việc: nêu phe mình chọn (**I am in favour of…**), so hai lựa chọn (**in comparison with…**), chỉ ra mặt trái (**This comes at a price**; **It is done at the expense of…**). Hai chữ **with** và **to** đều gặp sau in comparison."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Học cả cụm kèm giới từ: **accuse… of**, **prevent… from**, **be to blame for**, **run the risk of**.",
+     "Để cân nhắc: **in favour of**, **in comparison with**, **at the expense of**, **come at a price**.",
+     "Sau giới từ là danh từ hoặc **V-ing**, không phải to + động từ.",
+     "Sau at the expense of là thứ bị thiệt."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-lady-or-the-tiger-1",
+   "prompt": "Her boss accused her ___ lying about the accident.",
+   "options": [
+    "for",
+    "of",
+    "with"
+   ],
+   "answer": 1,
+   "explain": "Accuse somebody of doing something. For đi với blame và criticise, không đi với accuse."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-lady-or-the-tiger-2",
+   "prompt": "The heavy rain prevented us ___ leaving on time. (giới từ)",
+   "answers": [
+    "from"
+   ],
+   "explain": "Prevent somebody from doing something: ngăn không cho ai làm gì. Leaving ở dạng -ing vì đứng sau giới từ."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-lady-or-the-tiger-3",
+   "prompt": "If you don't save your work, you run the risk of ___ everything.",
+   "options": [
+    "lose",
+    "to lose",
+    "losing"
+   ],
+   "answer": 2,
+   "explain": "Run the risk of + V-ing. Of là giới từ nên động từ phía sau là losing."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-the-lady-or-the-tiger-4",
+   "prompt": "Living in the city centre is convenient, but it comes ___ a price: the rent is very high.",
+   "options": [
+    "at",
+    "for",
+    "in"
+   ],
+   "answer": 0,
+   "explain": "Come at a price là phải trả giá mới có được: được tiện lợi nhưng tốn tiền thuê nhà. Cụm này đi với at."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-lady-or-the-tiger-5",
+   "prompt": "Most of the staff like the idea: they are in ___ of starting work earlier. (ủng hộ)",
+   "answers": [
+    "favour",
+    "favor",
+    "support"
+   ],
+   "explain": "Be in favour of + danh từ hoặc V-ing là ủng hộ. Người Mỹ viết favor. In support of cũng đúng, trang trọng hơn một chút."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-the-lady-or-the-tiger-6",
+   "prompt": "He got a better job, but at the ___ of his health. (một từ bắt đầu bằng e)",
+   "answers": [
+    "expense"
+   ],
+   "explain": "At the expense of: được công việc nhưng thứ bị thiệt là sức khỏe, đứng sau of. At the cost of cũng mang nghĩa ấy."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-the-lady-or-the-tiger-7",
+   "prompt": "Sắp xếp thành câu đúng",
+   "words": [
+    "The",
+    "driver",
+    "was",
+    "not",
+    "to",
+    "blame",
+    "for",
+    "the",
+    "accident."
+   ],
+   "explain": "Be to blame for something: chủ ngữ là người có lỗi. Câu phủ định đặt not ngay sau was."
+  },
+  {
+   "kind": "correct",
+   "id": "t-the-lady-or-the-tiger-8",
+   "wrong": "My new flat is small in comparison of my old one.",
+   "answers": [
+    "My new flat is small in comparison with my old one.",
+    "My new flat is small in comparison to my old one.",
+    "My new flat is small compared with my old one.",
+    "My new flat is small compared to my old one.",
+    "My new flat is small by comparison with my old one.",
+    "In comparison with my old one, my new flat is small.",
+    "In comparison to my old one, my new flat is small.",
+    "Compared with my old one, my new flat is small.",
+    "Compared to my old one, my new flat is small."
+   ],
+   "explain": "In comparison đi với with (hoặc to), không đi với of. Cũng có thể nói gọn là compared with."
+  }
+ ],
+ "retell": {
+  "prompt": "Viết một bài luận ngắn cân nhắc hai phía: công chúa đã chỉ cho chàng trai cánh cửa nào? Nêu lý do để tin đó là cô gái, lý do để tin đó là con hổ, rồi kết luận bằng ý của bạn. Nói thành tiếng trước rồi mới viết, và dùng ít nhất hai cụm đi với giới từ vừa học.",
+  "hints": [
+   "On the one hand, it may have been the lady, because …",
+   "On the other hand, why might she have chosen the tiger?",
+   "What did the princess run the risk of if she saved him?",
+   "On balance, I am in favour of …"
+  ],
+  "model": "Did the princess send her lover to the lady or to the tiger?\n\nOn the one hand, there are good reasons to believe in the lady. The princess loved him, and the thought of the tiger filled her with horror. She had also worked hard to learn the secret, and few people would do that only to watch somebody die.\n\nOn the other hand, she hated the woman behind the door. She could save him only at the expense of her own happiness, and she ran the risk of seeing the couple together for the rest of her life. In comparison with that, a quick death may have seemed kinder.\n\nOn balance, however, I am in favour of the lady. Jealousy is strong, but the princess had thought about her answer for days and nights, and time usually makes people calmer. Whatever came out of that door, the king was to blame for it, not his daughter.",
+  "checklist": [
+   "Mỗi phía có ít nhất một lý do lấy từ truyện.",
+   "Có từ nối báo cho người đọc biết đang sang phía kia, như on the other hand, however.",
+   "Đoạn cuối nói rõ bạn nghiêng về cánh cửa nào và vì sao.",
+   "Dùng đúng giới từ trong ít nhất hai cụm vừa học."
+  ],
+  "minWords": 110
+ }
+}

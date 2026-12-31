@@ -1,0 +1,390 @@
+{
+ "slug": "a-long-day-at-the-hotel",
+ "level": "A1",
+ "title": "A Long Day at the Hotel",
+ "vi": "Một ngày dài ở khách sạn",
+ "lead": "Năm giờ sáng thứ Hai, điện thoại của anh Phúc reo ba lần liền. Đầu bếp nghỉ, người dọn phòng nghỉ, tài xế cũng nghỉ, mà khách sạn thì vẫn đầy khách.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "Mr Phuc works at a small hotel in Da Lat. The hotel has ten rooms, a cook, a cleaner and a driver.",
+   "vi": "Anh Phúc làm việc ở một khách sạn nhỏ tại Đà Lạt. Khách sạn có mười phòng, một đầu bếp, một nhân viên dọn phòng và một tài xế."
+  },
+  {
+   "en": "It is Monday. At five o'clock in the morning, the phone rings. It is the cook. \"I'm sorry, Mr Phuc. I'm ill today.\"",
+   "vi": "Hôm nay là thứ Hai. Năm giờ sáng, điện thoại reo. Người gọi là đầu bếp. “Em xin lỗi anh Phúc. Hôm nay em bị ốm.”"
+  },
+  {
+   "en": "Then the cleaner calls. \"I'm sorry, Mr Phuc. My son is ill. I have to stay at home with him.\"",
+   "vi": "Rồi nhân viên dọn phòng gọi. “Em xin lỗi anh Phúc. Con trai em bị ốm. Em phải ở nhà với cháu.”"
+  },
+  {
+   "en": "Then the driver calls. \"I'm sorry, Mr Phuc. My wife has an appointment at the hospital, and I have to go with her.\"",
+   "vi": "Rồi đến người tài xế gọi. “Em xin lỗi anh Phúc. Vợ em có hẹn khám ở bệnh viện, em phải đi cùng cô ấy.”"
+  },
+  {
+   "en": "\"Oh no!\" says Mr Phuc. \"Now I have to do everything!\"",
+   "vi": "“Ôi không!” anh Phúc nói. “Giờ thì mình phải làm hết mọi việc!”"
+  },
+  {
+   "en": "At half past six, he has to make breakfast. He puts on a big white hat. \"Good morning! Here is your breakfast,\" he says to Mrs Wilson from England.",
+   "vi": "Sáu giờ rưỡi, anh phải làm bữa sáng. Anh đội một chiếc mũ trắng to. “Chào buổi sáng! Bữa sáng của bà đây ạ,” anh nói với bà Wilson, người Anh."
+  },
+  {
+   "en": "At ten o'clock, he has to clean the rooms. He puts on a blue shirt. \"Good morning, Mrs Wilson! I have to clean your room now.\"",
+   "vi": "Mười giờ, anh phải dọn phòng. Anh mặc một chiếc áo sơ mi xanh. “Chào buổi sáng, bà Wilson! Bây giờ tôi phải dọn phòng của bà ạ.”"
+  },
+  {
+   "en": "At quarter past two, he has to drive Mrs Wilson to the museum. He puts on a black jacket. \"Good afternoon! Your car is here.\"",
+   "vi": "Hai giờ mười lăm, anh phải lái xe đưa bà Wilson đến bảo tàng. Anh khoác một chiếc áo khoác đen. “Chào buổi chiều! Xe của bà đến rồi ạ.”"
+  },
+  {
+   "en": "In the evening, Mr Phuc is very tired. Mrs Wilson comes to his office. \"Your hotel is lovely,\" she says. \"And your brothers work very hard!\"",
+   "vi": "Buổi tối, anh Phúc mệt rã rời. Bà Wilson đến văn phòng của anh. “Khách sạn của anh dễ thương lắm,” bà nói. “Và các anh em của anh làm việc chăm chỉ quá!”"
+  },
+  {
+   "en": "\"My brothers?\"",
+   "vi": "“Anh em của tôi ạ?”"
+  },
+  {
+   "en": "\"Yes. The cook, the cleaner and the driver. They all have your face!\"",
+   "vi": "“Đúng thế. Anh đầu bếp, anh dọn phòng và anh tài xế. Họ đều có khuôn mặt giống hệt anh!”"
+  },
+  {
+   "en": "Mr Phuc laughs. \"I don't have brothers, Mrs Wilson. They are all me.\"",
+   "vi": "Anh Phúc bật cười. “Tôi không có anh em trai, bà Wilson ạ. Tất cả đều là tôi.”"
+  },
+  {
+   "en": "\"Oh! Then you have to go to bed now. And you don't have to make breakfast tomorrow. I'm a cook in London. Tomorrow, your kitchen is mine!\"",
+   "vi": "“Ôi! Vậy thì bây giờ anh phải đi ngủ đi. Và ngày mai anh không cần phải làm bữa sáng đâu. Tôi là đầu bếp ở London. Ngày mai, căn bếp của anh là của tôi!”"
+  }
+ ],
+ "at": [
+  0.1,
+  11.9,
+  26.8,
+  39,
+  52.2,
+  59.3,
+  76.4,
+  90.6,
+  105.9,
+  121.7,
+  124.3,
+  132.7,
+  141.8
+ ],
+ "seconds": 157,
+ "sound": "96b17665",
+ "bytes": 787772,
+ "gloss": {
+  "cook": "đầu bếp",
+  "cleaner": "nhân viên dọn phòng",
+  "phone rings": "điện thoại reo",
+  "ill": "ốm, bệnh",
+  "calls": "gọi điện",
+  "have to": "phải",
+  "has to": "phải",
+  "don't have to": "không cần phải",
+  "stay at home": "ở nhà",
+  "has an appointment": "có hẹn (ở đây: hẹn khám)",
+  "hospital": "bệnh viện",
+  "everything": "mọi việc, mọi thứ",
+  "make breakfast": "làm bữa sáng",
+  "puts on": "mặc vào, đội vào",
+  "museum": "bảo tàng",
+  "tired": "mệt",
+  "lovely": "đáng yêu, rất dễ chịu",
+  "work very hard": "làm việc rất chăm chỉ",
+  "laughs": "cười, bật cười",
+  "good morning": "chào buổi sáng",
+  "good afternoon": "chào buổi chiều",
+  "go to bed": "đi ngủ",
+  "tomorrow": "ngày mai",
+  "mine": "của tôi"
+ },
+ "asks": [
+  {
+   "q": "What is the cook's problem?",
+   "options": [
+    "The cook is not well today",
+    "The cook is late for work",
+    "The cook's son is not well"
+   ],
+   "answer": 0,
+   "explain": "Đầu bếp gọi điện và nói I'm ill today. Not well là cách nói khác của ill. Con trai bị ốm là chuyện của nhân viên dọn phòng.",
+   "para": 1
+  },
+  {
+   "q": "Why isn't the driver at work?",
+   "options": [
+    "He is at the museum",
+    "His wife has to see a doctor",
+    "His son has to stay in bed"
+   ],
+   "answer": 1,
+   "explain": "Người tài xế nói My wife has an appointment at the hospital: vợ anh có hẹn khám bệnh, và anh phải đi cùng.",
+   "para": 3
+  },
+  {
+   "q": "\"Now I have to do everything!\" What does Mr Phuc mean?",
+   "options": [
+    "He has to find a new hotel",
+    "He has to stay in bed today",
+    "He has the work of three people today"
+   ],
+   "answer": 2,
+   "explain": "Đầu bếp, nhân viên dọn phòng và tài xế đều nghỉ, nên I have to do everything nghĩa là anh phải làm phần việc của cả ba người.",
+   "para": 4
+  },
+  {
+   "q": "Why does Mrs Wilson think Mr Phuc has brothers?",
+   "options": [
+    "He tells her about his family",
+    "She meets them at the museum",
+    "The three workers look the same"
+   ],
+   "answer": 2,
+   "explain": "Bà nói They all have your face!: đầu bếp, người dọn phòng và tài xế đều có khuôn mặt của anh Phúc, nên bà tưởng họ là anh em.",
+   "para": 10
+  },
+  {
+   "q": "What is Mrs Wilson's idea for the next morning?",
+   "options": [
+    "She makes breakfast at the hotel",
+    "She goes home to London early",
+    "She cleans the ten rooms with him"
+   ],
+   "answer": 0,
+   "explain": "Bà nói you don't have to make breakfast tomorrow và your kitchen is mine: sáng mai bà sẽ vào bếp thay anh, vì bà là đầu bếp.",
+   "para": 12
+  }
+ ],
+ "words": [
+  {
+   "en": "have to",
+   "vi": "phải (làm gì)",
+   "ex": "Now I have to do everything!"
+  },
+  {
+   "en": "stay at home",
+   "vi": "ở nhà",
+   "ex": "I have to stay at home with him."
+  },
+  {
+   "en": "have an appointment",
+   "vi": "có cuộc hẹn",
+   "ex": "My wife has an appointment at the hospital, and I have to go with her."
+  },
+  {
+   "en": "make breakfast",
+   "vi": "làm bữa sáng",
+   "ex": "At half past six, he has to make breakfast."
+  },
+  {
+   "en": "put on",
+   "vi": "mặc vào, đội vào",
+   "ex": "He puts on a big white hat."
+  },
+  {
+   "en": "work hard",
+   "vi": "làm việc chăm chỉ",
+   "ex": "And your brothers work very hard!"
+  },
+  {
+   "en": "go to bed",
+   "vi": "đi ngủ",
+   "ex": "Then you have to go to bed now."
+  }
+ ],
+ "point": {
+  "title": "Have to, has to: nói việc phải làm",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, anh Phúc kêu lên: **Now I have to do everything!** (Giờ thì mình phải làm hết mọi việc!). Have ở đây không có nghĩa là “có”. Cả cụm **have to** nghĩa là **phải**: một việc cần làm, vì công việc, vì lịch hẹn hoặc vì quy định, dù mình có thích hay không."
+   },
+   {
+    "kind": "text",
+    "body": "Cách ghép: **have to** hoặc **has to**, rồi đến **động từ nguyên mẫu**. I, you, we, they đi với have to; he, she, it đi với **has to**. Giống như câu hiện tại đơn khác, câu hỏi và câu phủ định mượn **do, does**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Dùng khi",
+     "Cấu trúc",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "I, you, we, they",
+      "have to + động từ",
+      "I have to go with her."
+     ],
+     [
+      "he, she, it",
+      "has to + động từ",
+      "He has to clean the rooms."
+     ],
+     [
+      "Hỏi",
+      "Do / Does + chủ ngữ + have to + động từ?",
+      "Does he have to work on Sunday?"
+     ],
+     [
+      "Không cần phải",
+      "don't / doesn't have to + động từ",
+      "You don't have to make breakfast."
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "My husband has to get up at half past four every day.",
+    "vi": "Ngày nào chồng tôi cũng phải dậy lúc bốn rưỡi."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I have go to the hospital.",
+    "right": "I have to go to the hospital.",
+    "why": "Tiếng Việt chỉ cần một chữ “phải” rồi đến động từ, nên dễ bỏ mất to. Trong tiếng Anh, have và to luôn đi liền thành một cụm."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "He has to cleans the rooms.",
+    "right": "He has to clean the rooms.",
+    "why": "He đã làm have đổi thành has rồi. Động từ sau to luôn ở dạng nguyên mẫu, không thêm -s nữa."
+   },
+   {
+    "kind": "tip",
+    "body": "Khi nói nhanh, **have to** thường nghe là /ˈhæf tə/ và **has to** nghe là /ˈhæs tə/. Bạn nghe thấy “haf-tơ” thì đó chính là have to."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "**Have to + động từ nguyên mẫu** nghĩa là phải làm việc gì.",
+     "He, she, it đi với **has to**: She has to work today.",
+     "Hỏi thì dùng do, does và quay về have to: **Does he have to** work on Sunday?",
+     "Đừng bỏ to: I have **to** go."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-a-long-day-at-the-hotel-1",
+   "prompt": "I ___ go to work at seven o'clock every day.",
+   "options": [
+    "has to",
+    "have to",
+    "have"
+   ],
+   "answer": 1,
+   "explain": "I đi với have to. Thiếu to thì câu sai: không nói I have go."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-a-long-day-at-the-hotel-2",
+   "prompt": "Linh is a nurse. She sometimes ___ work at night.",
+   "options": [
+    "has to",
+    "have to",
+    "has"
+   ],
+   "answer": 0,
+   "explain": "She đi với has to. Chỉ has thôi thì nghĩa là “có”, không ghép được với động từ work."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-a-long-day-at-the-hotel-3",
+   "prompt": "My father has ___ get up early on Mondays. (một từ)",
+   "answers": [
+    "to"
+   ],
+   "explain": "Has và to đi liền thành một cụm nghĩa là “phải”: has to get up."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-a-long-day-at-the-hotel-4",
+   "prompt": "Sắp xếp thành câu: Hôm nay bạn phải gọi cho bác sĩ.",
+   "words": [
+    "You",
+    "have",
+    "to",
+    "call",
+    "the",
+    "doctor",
+    "today."
+   ],
+   "also": [
+    [
+     "Today,",
+     "you",
+     "have",
+     "to",
+     "call",
+     "the",
+     "doctor."
+    ]
+   ],
+   "explain": "You + have to + động từ nguyên mẫu call. Today thường đứng ở cuối câu, cũng có thể đứng ở đầu câu."
+  },
+  {
+   "kind": "correct",
+   "id": "t-a-long-day-at-the-hotel-5",
+   "wrong": "My sister has to works on Saturday.",
+   "answers": [
+    "My sister has to work on Saturday."
+   ],
+   "explain": "Chữ s đã nằm ở has rồi. Động từ sau to giữ nguyên mẫu: has to work."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-a-long-day-at-the-hotel-6",
+   "prompt": "The cook is ill today. Mr Phuc ___ make breakfast. (hai từ, dùng have)",
+   "answers": [
+    "has to"
+   ],
+   "explain": "Mr Phuc là he nên have đổi thành has: has to make breakfast (phải làm bữa sáng)."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-a-long-day-at-the-hotel-7",
+   "prompt": "Does your son ___ go to school on Saturday? (hai từ, dùng have)",
+   "answers": [
+    "have to"
+   ],
+   "explain": "Câu hỏi đã có does, nên quay về have to dù chủ ngữ là your son (he)."
+  },
+  {
+   "kind": "correct",
+   "id": "t-a-long-day-at-the-hotel-8",
+   "wrong": "I'm sorry, I have go home now.",
+   "answers": [
+    "I'm sorry, I have to go home now."
+   ],
+   "explain": "“Phải về” là have to go. Tiếng Việt chỉ có một chữ “phải” nên người học hay quên to."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại một ngày dài của anh Phúc bằng 5–7 câu: vì sao hôm nay anh làm mọi việc, và anh phải làm gì vào lúc mấy giờ. Nói to một lần trước, rồi viết lại. Dùng has to ít nhất ba lần.",
+  "hints": [
+   "Where does Mr Phuc work?",
+   "Who is not at work today?",
+   "At half past six, he has to ...",
+   "At ten o'clock, ...",
+   "How is he in the evening?"
+  ],
+  "model": "Mr Phuc works at a small hotel. Today his cook, his cleaner and his driver are not at work, and he has to do everything. At half past six, he has to make breakfast. At ten o'clock, he has to clean the rooms. Then he has to drive Mrs Wilson to the museum. In the evening, he is very tired.",
+  "checklist": [
+   "Dùng has to + động từ nguyên mẫu ít nhất ba lần.",
+   "Sau has to, động từ không có -s.",
+   "Có ít nhất hai mốc giờ với at.",
+   "Người nghe hiểu vì sao hôm nay anh Phúc phải làm mọi việc."
+  ],
+  "minWords": 25
+ }
+}

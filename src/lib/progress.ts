@@ -36,6 +36,8 @@ import {
   applyRemoveCustomWord,
   applyFinishSession,
   applyLeaveMarks,
+  applyStoryLater,
+  applyStoryRead,
   applyPutAside,
   applyQuestAwards,
   applySkipRest,
@@ -163,6 +165,13 @@ export const progress = {
     const state = read();
     const next = applyLeaveMarks(state, courseSlug, lessonSlug, marks);
     if (next !== state) write(next);
+  },
+  /** A story read to its end, or put aside. */
+  storyRead(slug: string) {
+    write(applyStoryRead(read(), slug, new Date()));
+  },
+  storyLater(slug: string) {
+    write(applyStoryLater(read(), slug, new Date()));
   },
   /** Pays today's quests that are done (the study goal can be reached outside a session). */
   payQuests() {

@@ -1,9 +1,11 @@
+import { storyOf } from "@/content/stories";
 import type { Lesson } from "@/content/types";
 import { getCourses } from "@/lib/content";
 import { spellingOf } from "@/lib/due";
 import { lessonsOf } from "@/lib/learn-path";
 import type { Item, Scene } from "@/lib/practice";
 import { heardFor, sessionSeconds } from "@/lib/practice-time";
+import { storyPage } from "@/lib/story-page";
 import type { Learner } from "./learner";
 import { live } from "./sim";
 
@@ -35,6 +37,8 @@ export interface Stage {
   /** words met so far, and those they would recall that day, as they are spelled */
   met: number;
   known: string[];
+  /** stories read so far */
+  stories: number;
   /** tests taken until this one was passed */
   tries: number;
 }
@@ -53,6 +57,7 @@ export async function wholeLife(way: string, seed: number, days: number): Promis
   const did: Did = { heard: 0, heardSeconds: 0, read: 0, said: 0, wrote: 0 };
   let seconds = 0;
   let sessions = 0;
+  let stories = 0;
   const tries = new Map<string, number>();
   const life: Life = { way, stages: [], end: null! };
 
@@ -106,6 +111,7 @@ export async function wholeLife(way: string, seed: number, days: number): Promis
   const now = (day: number, srs: Record<string, unknown>, recall: (k: string) => number) => ({
     day: day + 1,
     sessions,
+    stories,
     hours: Math.round(seconds / 360) / 10,
     did: { ...did },
     met: spelled(Object.keys(srs)).length,
@@ -119,6 +125,19 @@ export async function wholeLife(way: string, seed: number, days: number): Promis
       screens.forEach(play);
     },
     full: (_course, lesson) => whole(lesson),
+    read: ({ slug, words }) => {
+      const { sound, asks, drill, retell, talk } = storyPage(storyOf(slug));
+      const written = Math.round((retell.minWords + count(retell.model)) / 2);
+      sessions++;
+      stories++;
+      // read while it is heard, once; three minutes for the point, and ten words a minute to write
+      seconds += sound.seconds + 25 * asks.length + 180 + 15 * drill.length + 60 * (1 + talk) + 6 * written;
+      did.heard += words;
+      did.heardSeconds += sound.seconds;
+      did.read += words;
+      did.said += count(retell.model);
+      did.wrote += written;
+    },
     test: (course, score, day, state, recall) => {
       tries.set(course, (tries.get(course) ?? 0) + 1);
       // the test itself: twenty questions

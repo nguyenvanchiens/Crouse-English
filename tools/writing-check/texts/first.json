@@ -1,0 +1,1432 @@
+[
+  {
+    "level": "A1",
+    "text": "Hello, my name is Hanh. I am 34 year old. I live in Hai Phong with my husband and my two son. I am accountant. My husband work in a factory. On Sunday we often go to my mother's house and eat lunch together.",
+    "mistakes": [
+      {
+        "was": "year",
+        "better": "years",
+        "kind": "plural"
+      },
+      {
+        "was": "son",
+        "better": "sons",
+        "kind": "plural"
+      },
+      {
+        "was": "am accountant",
+        "better": "am an accountant",
+        "kind": "article"
+      },
+      {
+        "was": "work",
+        "better": "works",
+        "kind": "agreement"
+      }
+    ],
+    "right": "Hello, my name is Hanh. I am 34 years old. I live in Hai Phong with my husband and my two sons. I am an accountant. My husband works in a factory. On Sunday we often go to my mother's house and eat lunch together."
+  },
+  {
+    "level": "A1",
+    "text": "Every day I get up at 6 o'clock. I brush teeth and have breakfast. I go to work by motorbike. I start work at 8 and finish in 5 p.m. In the evening I learn english online. I go to bed at 11. I very tired but happy.",
+    "mistakes": [
+      {
+        "was": "brush teeth",
+        "better": "brush my teeth",
+        "kind": "missing-word"
+      },
+      {
+        "was": "in 5",
+        "better": "at 5",
+        "kind": "preposition"
+      },
+      {
+        "was": "english",
+        "better": "English",
+        "kind": "spelling"
+      },
+      {
+        "was": "I very tired",
+        "better": "I am very tired",
+        "kind": "missing-word"
+      }
+    ],
+    "right": "Every day I get up at 6 o'clock. I brush my teeth and have breakfast. I go to work by motorbike. I start work at 8 and finish at 5 p.m. In the evening I learn English online. I go to bed at 11. I am very tired but happy."
+  },
+  {
+    "level": "A1",
+    "text": "There is five people in my family: my parents, my older brother, my sister and me. My father is 62 years old. He don't work now. My mother cook very good. My brother is engineer. I love my family very much.",
+    "mistakes": [
+      {
+        "was": "There is",
+        "better": "There are",
+        "kind": "agreement"
+      },
+      {
+        "was": "don't",
+        "better": "doesn't",
+        "kind": "agreement"
+      },
+      {
+        "was": "cook",
+        "better": "cooks",
+        "kind": "agreement"
+      },
+      {
+        "was": "good",
+        "better": "well",
+        "kind": "word-choice"
+      },
+      {
+        "was": "is engineer",
+        "better": "is an engineer",
+        "kind": "article"
+      }
+    ],
+    "right": "There are five people in my family: my parents, my older brother, my sister and me. My father is 62 years old. He doesn't work now. My mother cooks very well. My brother is an engineer. I love my family very much."
+  },
+  {
+    "level": "A1",
+    "text": "I live in Can Tho. It is big city in the south of Vietnam. There have many river and a famous floating market. The people is friendly. The weather is hot all year. I like live here because the food is cheap and delicious.",
+    "mistakes": [
+      {
+        "was": "is big city",
+        "better": "is a big city",
+        "kind": "article"
+      },
+      {
+        "was": "have",
+        "better": "are",
+        "kind": "word-choice"
+      },
+      {
+        "was": "river",
+        "better": "rivers",
+        "kind": "plural"
+      },
+      {
+        "was": "is friendly",
+        "better": "are friendly",
+        "kind": "agreement"
+      },
+      {
+        "was": "live here",
+        "better": "living here",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "I live in Can Tho. It is a big city in the south of Vietnam. There are many rivers and a famous floating market. The people are friendly. The weather is hot all year. I like living here because the food is cheap and delicious."
+  },
+  {
+    "level": "A1",
+    "text": "My name is Tuan. I from Nghe An but now I live in Ha Noi. I am a driver. I work six day a week. I have one daughter, she is 7 years old. She like drawing and she has a small cat.",
+    "mistakes": [
+      {
+        "was": "from",
+        "better": "am from",
+        "kind": "missing-word"
+      },
+      {
+        "was": "day",
+        "better": "days",
+        "kind": "plural"
+      },
+      {
+        "was": "daughter, she",
+        "better": "daughter. She",
+        "kind": "punctuation"
+      },
+      {
+        "was": "like",
+        "better": "likes",
+        "kind": "agreement"
+      }
+    ],
+    "right": "My name is Tuan. I am from Nghe An but now I live in Ha Noi. I am a driver. I work six days a week. I have one daughter. She is 7 years old. She likes drawing and she has a small cat."
+  },
+  {
+    "level": "A1",
+    "text": "In my free time I listen music and play badminton with my friend. I very like old Vietnamese songs. In Saturday I go to the supermarket with my sister. I don't like football because it is bored.",
+    "mistakes": [
+      {
+        "was": "listen music",
+        "better": "listen to music",
+        "kind": "preposition"
+      },
+      {
+        "was": "friend",
+        "better": "friends",
+        "kind": "plural"
+      },
+      {
+        "was": "very like",
+        "better": "really like",
+        "kind": "word-choice"
+      },
+      {
+        "was": "In Saturday",
+        "better": "On Saturday",
+        "kind": "preposition"
+      },
+      {
+        "was": "bored",
+        "better": "boring",
+        "kind": "word-choice"
+      }
+    ],
+    "right": "In my free time I listen to music and play badminton with my friends. I really like old Vietnamese songs. On Saturday I go to the supermarket with my sister. I don't like football because it is boring."
+  },
+  {
+    "level": "A1",
+    "text": "I am nurse in a hospital. I usually working at night, so I sleep in the morning. After lunch I pick up my children from school. My husband cooks dinner because he come home early. On my day off I go to shopping or stay at home.",
+    "mistakes": [
+      {
+        "was": "am nurse",
+        "better": "am a nurse",
+        "kind": "article"
+      },
+      {
+        "was": "working",
+        "better": "work",
+        "kind": "verb-form"
+      },
+      {
+        "was": "come",
+        "better": "comes",
+        "kind": "agreement"
+      },
+      {
+        "was": "go to shopping",
+        "better": "go shopping",
+        "kind": "preposition"
+      }
+    ],
+    "right": "I am a nurse in a hospital. I usually work at night, so I sleep in the morning. After lunch I pick up my children from school. My husband cooks dinner because he comes home early. On my day off I go shopping or stay at home."
+  },
+  {
+    "level": "A1",
+    "text": "My house is small but beautifull. It has two bedroom, a kitchen and a living room. Near my house have a park. My parents lives next door. Every evening we walk in the park and talk with the neighbours.",
+    "mistakes": [
+      {
+        "was": "beautifull",
+        "better": "beautiful",
+        "kind": "spelling"
+      },
+      {
+        "was": "bedroom",
+        "better": "bedrooms",
+        "kind": "plural"
+      },
+      {
+        "was": "house have",
+        "better": "house there is",
+        "kind": "word-choice"
+      },
+      {
+        "was": "lives",
+        "better": "live",
+        "kind": "agreement"
+      }
+    ],
+    "right": "My house is small but beautiful. It has two bedrooms, a kitchen and a living room. Near my house there is a park. My parents live next door. Every evening we walk in the park and talk with the neighbours."
+  },
+  {
+    "level": "A1",
+    "text": "Hi, i am Linh. I am 28 and I am single. I work in bank near my house. I can to speak a little English. I study in the evening because I want talk with foreign customers. Is difficult but I try every day.",
+    "mistakes": [
+      {
+        "was": "i am",
+        "better": "I am",
+        "kind": "spelling"
+      },
+      {
+        "was": "in bank",
+        "better": "in a bank",
+        "kind": "article"
+      },
+      {
+        "was": "to speak",
+        "better": "speak",
+        "kind": "verb-form"
+      },
+      {
+        "was": "want talk",
+        "better": "want to talk",
+        "kind": "verb-form"
+      },
+      {
+        "was": "Is difficult",
+        "better": "It is difficult",
+        "kind": "missing-word"
+      }
+    ],
+    "right": "Hi, I am Linh. I am 28 and I am single. I work in a bank near my house. I can speak a little English. I study in the evening because I want to talk with foreign customers. It is difficult but I try every day."
+  },
+  {
+    "level": "A1",
+    "text": "My best friend is Mai. She is 30 years old. She have long black hair and a nice smile. She teaches maths at primary school. We often meet at the weekend and drink coffee. She kind and she always help me.",
+    "mistakes": [
+      {
+        "was": "have",
+        "better": "has",
+        "kind": "agreement"
+      },
+      {
+        "was": "at primary school",
+        "better": "at a primary school",
+        "kind": "article"
+      },
+      {
+        "was": "She kind",
+        "better": "She is kind",
+        "kind": "missing-word"
+      },
+      {
+        "was": "help",
+        "better": "helps",
+        "kind": "agreement"
+      }
+    ],
+    "right": "My best friend is Mai. She is 30 years old. She has long black hair and a nice smile. She teaches maths at a primary school. We often meet at the weekend and drink coffee. She is kind and she always helps me."
+  },
+  {
+    "level": "A2",
+    "text": "Last summer I went to Da Lat with my family. We stay there for four days. The weather was cool and the flowers were too beautiful. On the first day we visited to a strawberry farm and buy some fruit for my parents. My son was very exciting because he rode a horse. The hotel was cheap but the breakfast not good. We want to go back next year.",
+    "mistakes": [
+      {
+        "was": "stay",
+        "better": "stayed",
+        "kind": "tense"
+      },
+      {
+        "was": "too",
+        "better": "very",
+        "kind": "word-choice"
+      },
+      {
+        "was": "visited to",
+        "better": "visited",
+        "kind": "preposition"
+      },
+      {
+        "was": "buy",
+        "better": "bought",
+        "kind": "tense"
+      },
+      {
+        "was": "exciting",
+        "better": "excited",
+        "kind": "word-choice"
+      },
+      {
+        "was": "breakfast not",
+        "better": "breakfast was not",
+        "kind": "missing-word"
+      }
+    ],
+    "right": "Last summer I went to Da Lat with my family. We stayed there for four days. The weather was cool and the flowers were very beautiful. On the first day we visited a strawberry farm and bought some fruit for my parents. My son was very excited because he rode a horse. The hotel was cheap but the breakfast was not good. We want to go back next year."
+  },
+  {
+    "level": "A2",
+    "text": "Next month I am going to visit my grandparents in Thai Binh. I will going there by train because it is more cheap than the plane. I haven't buy the ticket yet. I also want to meet my old classmate and eat my grandmother food. If it will rain, we will stay at home and cook together.",
+    "mistakes": [
+      {
+        "was": "will going",
+        "better": "will go",
+        "kind": "verb-form"
+      },
+      {
+        "was": "more cheap",
+        "better": "cheaper",
+        "kind": "other"
+      },
+      {
+        "was": "buy",
+        "better": "bought",
+        "kind": "verb-form"
+      },
+      {
+        "was": "classmate",
+        "better": "classmates",
+        "kind": "plural"
+      },
+      {
+        "was": "grandmother",
+        "better": "grandmother's",
+        "kind": "other"
+      },
+      {
+        "was": "will rain",
+        "better": "rains",
+        "kind": "tense"
+      }
+    ],
+    "right": "Next month I am going to visit my grandparents in Thai Binh. I will go there by train because it is cheaper than the plane. I haven't bought the ticket yet. I also want to meet my old classmates and eat my grandmother's food. If it rains, we will stay at home and cook together."
+  },
+  {
+    "level": "A2",
+    "text": "Last week I was sick for three days. I had headache and a sore throat. I didn't went to work. My wife told me go to doctor. The doctor gave me some medicine and said that I should drink more water and sleep early. Now I feel better, but I still cough at night. I think I must to do more exercise.",
+    "mistakes": [
+      {
+        "was": "had headache",
+        "better": "had a headache",
+        "kind": "article"
+      },
+      {
+        "was": "went",
+        "better": "go",
+        "kind": "verb-form"
+      },
+      {
+        "was": "told me go",
+        "better": "told me to go",
+        "kind": "verb-form"
+      },
+      {
+        "was": "to doctor",
+        "better": "to the doctor",
+        "kind": "article"
+      },
+      {
+        "was": "must to do",
+        "better": "must do",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "Last week I was sick for three days. I had a headache and a sore throat. I didn't go to work. My wife told me to go to the doctor. The doctor gave me some medicine and said that I should drink more water and sleep early. Now I feel better, but I still cough at night. I think I must do more exercise."
+  },
+  {
+    "level": "A2",
+    "text": "Yesterday I went to shopping with my sister at a new mall near my office. We wanted to buy a dress for a wedding. My sister tried on five dress but she didn't like anyone. In the end she choose a blue one. It cost 900,000 dong, it was too expensive. I only bought a pair of shoe. We were tired, so we drank bubble tea and go home.",
+    "mistakes": [
+      {
+        "was": "went to shopping",
+        "better": "went shopping",
+        "kind": "preposition"
+      },
+      {
+        "was": "dress but",
+        "better": "dresses but",
+        "kind": "plural"
+      },
+      {
+        "was": "anyone",
+        "better": "any of them",
+        "kind": "word-choice"
+      },
+      {
+        "was": "choose",
+        "better": "chose",
+        "kind": "tense"
+      },
+      {
+        "was": "dong, it",
+        "better": "dong. It",
+        "kind": "punctuation"
+      },
+      {
+        "was": "shoe",
+        "better": "shoes",
+        "kind": "plural"
+      },
+      {
+        "was": "go",
+        "better": "went",
+        "kind": "tense"
+      }
+    ],
+    "right": "Yesterday I went shopping with my sister at a new mall near my office. We wanted to buy a dress for a wedding. My sister tried on five dresses but she didn't like any of them. In the end she chose a blue one. It cost 900,000 dong. It was too expensive. I only bought a pair of shoes. We were tired, so we drank bubble tea and went home."
+  },
+  {
+    "level": "A2",
+    "text": "I have worked as cashier in a supermarket since three years. I like my job because my colleagues are friendly. Every day I have to stand for eight hours, so my legs hurts. Last month my boss said me that I could become a team leader, but I need improve my English first. So I study every night in my phone.",
+    "mistakes": [
+      {
+        "was": "as cashier",
+        "better": "as a cashier",
+        "kind": "article"
+      },
+      {
+        "was": "since",
+        "better": "for",
+        "kind": "preposition"
+      },
+      {
+        "was": "hurts",
+        "better": "hurt",
+        "kind": "agreement"
+      },
+      {
+        "was": "said me",
+        "better": "told me",
+        "kind": "word-choice"
+      },
+      {
+        "was": "need improve",
+        "better": "need to improve",
+        "kind": "verb-form"
+      },
+      {
+        "was": "in my phone",
+        "better": "on my phone",
+        "kind": "preposition"
+      }
+    ],
+    "right": "I have worked as a cashier in a supermarket for three years. I like my job because my colleagues are friendly. Every day I have to stand for eight hours, so my legs hurt. Last month my boss told me that I could become a team leader, but I need to improve my English first. So I study every night on my phone."
+  },
+  {
+    "level": "A2",
+    "text": "Two weeks ago I and my friends went to Vung Tau by motorbike. It takes us about three hours. The sea was clean and there was many people on the beach. We swam, eat seafood and took a lot of photos. In the evening it rained heavy, so we couldn't go out. We played cards in the hotel and laughed a lot. Was a nice weekend, but I was very tired on Monday.",
+    "mistakes": [
+      {
+        "was": "I and my friends",
+        "better": "my friends and I",
+        "kind": "word-order"
+      },
+      {
+        "was": "takes",
+        "better": "took",
+        "kind": "tense"
+      },
+      {
+        "was": "was many",
+        "better": "were many",
+        "kind": "agreement"
+      },
+      {
+        "was": "eat",
+        "better": "ate",
+        "kind": "tense"
+      },
+      {
+        "was": "heavy",
+        "better": "heavily",
+        "kind": "word-choice"
+      },
+      {
+        "was": "Was a nice",
+        "better": "It was a nice",
+        "kind": "missing-word"
+      }
+    ],
+    "right": "Two weeks ago my friends and I went to Vung Tau by motorbike. It took us about three hours. The sea was clean and there were many people on the beach. We swam, ate seafood and took a lot of photos. In the evening it rained heavily, so we couldn't go out. We played cards in the hotel and laughed a lot. It was a nice weekend, but I was very tired on Monday."
+  },
+  {
+    "level": "A2",
+    "text": "Hi Nam, how are you? I am writing to invite you to my birthday party on next Saturday. The party start at 6 p.m. at my house. I will cook some traditional food and my brother will bring his guitar. You don't need to buy present. Please tell to me before Thursday because I need to know how many people will come. My new adress is 25 Le Loi Street. See you soon!",
+    "mistakes": [
+      {
+        "was": "on next",
+        "better": "next",
+        "kind": "preposition"
+      },
+      {
+        "was": "start",
+        "better": "starts",
+        "kind": "agreement"
+      },
+      {
+        "was": "buy present",
+        "better": "buy a present",
+        "kind": "article"
+      },
+      {
+        "was": "tell to me",
+        "better": "tell me",
+        "kind": "preposition"
+      },
+      {
+        "was": "adress",
+        "better": "address",
+        "kind": "spelling"
+      }
+    ],
+    "right": "Hi Nam, how are you? I am writing to invite you to my birthday party next Saturday. The party starts at 6 p.m. at my house. I will cook some traditional food and my brother will bring his guitar. You don't need to buy a present. Please tell me before Thursday because I need to know how many people will come. My new address is 25 Le Loi Street. See you soon!"
+  },
+  {
+    "level": "A2",
+    "text": "Last year I was quite fat, I often felt tired. Now I try to live more healthy. I get up early and run in the park near my house. I don't drink beer and I eat much vegetables. After six month, I lost 7 kilos. My wife says I look more young. It is not easy, but I feel happy.",
+    "mistakes": [
+      {
+        "was": "fat, I",
+        "better": "fat and I",
+        "kind": "punctuation"
+      },
+      {
+        "was": "healthy",
+        "better": "healthily",
+        "kind": "word-choice"
+      },
+      {
+        "was": "much",
+        "better": "a lot of",
+        "kind": "word-choice"
+      },
+      {
+        "was": "month",
+        "better": "months",
+        "kind": "plural"
+      },
+      {
+        "was": "more young",
+        "better": "younger",
+        "kind": "other"
+      }
+    ],
+    "right": "Last year I was quite fat and I often felt tired. Now I try to live more healthily. I get up early and run in the park near my house. I don't drink beer and I eat a lot of vegetables. After six months, I lost 7 kilos. My wife says I look younger. It is not easy, but I feel happy."
+  },
+  {
+    "level": "A2",
+    "text": "I was born in a small village, but I moved to Ho Chi Minh City when I was 20. Life here is more busier than in my village. The traffic is terrible, but there are many kind of food and I have a good job. Sometime I miss my parents. I call them every evening and they always ask me when will I come home. I usually back to the village in Tet.",
+    "mistakes": [
+      {
+        "was": "more busier",
+        "better": "busier",
+        "kind": "other"
+      },
+      {
+        "was": "kind of",
+        "better": "kinds of",
+        "kind": "plural"
+      },
+      {
+        "was": "Sometime",
+        "better": "Sometimes",
+        "kind": "spelling"
+      },
+      {
+        "was": "when will I",
+        "better": "when I will",
+        "kind": "word-order"
+      },
+      {
+        "was": "usually back",
+        "better": "usually go back",
+        "kind": "missing-word"
+      },
+      {
+        "was": "in Tet",
+        "better": "at Tet",
+        "kind": "preposition"
+      }
+    ],
+    "right": "I was born in a small village, but I moved to Ho Chi Minh City when I was 20. Life here is busier than in my village. The traffic is terrible, but there are many kinds of food and I have a good job. Sometimes I miss my parents. I call them every evening and they always ask me when I will come home. I usually go back to the village at Tet."
+  },
+  {
+    "level": "A2",
+    "text": "Last Friday I lost my phone in the bus. I was very worry because all my photos are on it. I borrowed my colleague's phone and call my number. A man answered. He is the bus driver and he was very kind. He told me to come to the bus station after 6 p.m. I gave him some cakes and said thank you. Now I always check my bag before I get off bus.",
+    "mistakes": [
+      {
+        "was": "in the bus",
+        "better": "on the bus",
+        "kind": "preposition"
+      },
+      {
+        "was": "worry",
+        "better": "worried",
+        "kind": "word-choice"
+      },
+      {
+        "was": "are",
+        "better": "were",
+        "kind": "tense"
+      },
+      {
+        "was": "call",
+        "better": "called",
+        "kind": "tense"
+      },
+      {
+        "was": "He is",
+        "better": "He was",
+        "kind": "tense"
+      },
+      {
+        "was": "off bus",
+        "better": "off the bus",
+        "kind": "article"
+      }
+    ],
+    "right": "Last Friday I lost my phone on the bus. I was very worried because all my photos were on it. I borrowed my colleague's phone and called my number. A man answered. He was the bus driver and he was very kind. He told me to come to the bus station after 6 p.m. I gave him some cakes and said thank you. Now I always check my bag before I get off the bus."
+  },
+  {
+    "level": "B1",
+    "text": "Last month something funny happened to me. I was waiting my friend in front of a cinema when I was seeing a man who looked exactly like my old teacher. I ran to him and shouted his name. He turned around and look at me. Then I realised that he wasn't my teacher. I felt so embarrassing that I couldn't say anything. Luckily, he smiled and said it was no problem, we talked for a few minutes and now we are friends on Facebook. When my friend arrived, I told her the story and she laughed to me.",
+    "mistakes": [
+      {
+        "was": "waiting my",
+        "better": "waiting for my",
+        "kind": "preposition"
+      },
+      {
+        "was": "was seeing",
+        "better": "saw",
+        "kind": "tense"
+      },
+      {
+        "was": "look at",
+        "better": "looked at",
+        "kind": "tense"
+      },
+      {
+        "was": "embarrassing",
+        "better": "embarrassed",
+        "kind": "word-choice"
+      },
+      {
+        "was": "no problem, we",
+        "better": "no problem. We",
+        "kind": "punctuation"
+      },
+      {
+        "was": "laughed to",
+        "better": "laughed at",
+        "kind": "preposition"
+      }
+    ],
+    "right": "Last month something funny happened to me. I was waiting for my friend in front of a cinema when I saw a man who looked exactly like my old teacher. I ran to him and shouted his name. He turned around and looked at me. Then I realised that he wasn't my teacher. I felt so embarrassed that I couldn't say anything. Luckily, he smiled and said it was no problem. We talked for a few minutes and now we are friends on Facebook. When my friend arrived, I told her the story and she laughed at me."
+  },
+  {
+    "level": "B1",
+    "text": "In my opinion, studying online is a good choice for people who has a full-time job. First, we can save a lot of time because we don't need go to a centre. Second, most of online courses are cheaper than traditional ones. However, there are also some disadvantages. It is easy to be lazy when nobody check your homework. Also, learner cannot practise speaking with other people very often. Although online lessons are not perfect, but I still think they are useful if we make a plan and follow it every day.",
+    "mistakes": [
+      {
+        "was": "who has",
+        "better": "who have",
+        "kind": "agreement"
+      },
+      {
+        "was": "need go",
+        "better": "need to go",
+        "kind": "verb-form"
+      },
+      {
+        "was": "most of online",
+        "better": "most online",
+        "kind": "other"
+      },
+      {
+        "was": "check",
+        "better": "checks",
+        "kind": "agreement"
+      },
+      {
+        "was": "learner",
+        "better": "learners",
+        "kind": "plural"
+      },
+      {
+        "was": "but I still",
+        "better": "I still",
+        "kind": "other"
+      }
+    ],
+    "right": "In my opinion, studying online is a good choice for people who have a full-time job. First, we can save a lot of time because we don't need to go to a centre. Second, most online courses are cheaper than traditional ones. However, there are also some disadvantages. It is easy to be lazy when nobody checks your homework. Also, learners cannot practise speaking with other people very often. Although online lessons are not perfect, I still think they are useful if we make a plan and follow it every day."
+  },
+  {
+    "level": "B1",
+    "text": "Dear Ms Taylor,\nI am writing to tell you that I can't come to class next week because I have to go to Hue for work. I am sorry for miss two lessons. Could you please send me the homeworks? I would also like to ask you some advices about the speaking test. I still find difficult to speak for two minutes without stopping. If you have some free time, can we discuss about it after class on the 20th?\nI look forward to hear from you.\nBest regards,\nThao",
+    "mistakes": [
+      {
+        "was": "miss",
+        "better": "missing",
+        "kind": "verb-form"
+      },
+      {
+        "was": "homeworks",
+        "better": "homework",
+        "kind": "plural"
+      },
+      {
+        "was": "ask you some",
+        "better": "ask you for some",
+        "kind": "preposition"
+      },
+      {
+        "was": "advices",
+        "better": "advice",
+        "kind": "plural"
+      },
+      {
+        "was": "find difficult",
+        "better": "find it difficult",
+        "kind": "missing-word"
+      },
+      {
+        "was": "discuss about",
+        "better": "discuss",
+        "kind": "preposition"
+      },
+      {
+        "was": "hear",
+        "better": "hearing",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "Dear Ms Taylor,\nI am writing to tell you that I can't come to class next week because I have to go to Hue for work. I am sorry for missing two lessons. Could you please send me the homework? I would also like to ask you for some advice about the speaking test. I still find it difficult to speak for two minutes without stopping. If you have some free time, can we discuss it after class on the 20th?\nI look forward to hearing from you.\nBest regards,\nThao"
+  },
+  {
+    "level": "B1",
+    "text": "When I was a student, I lived away from home for the first time. At the beginning I didn't know how to cook, so I ate instant noodles almost every day. One evening I decided to make fried rice for my roommates. While I cooked, my mother called me and I forgot the pan in the stove. After ten minutes the kitchen was full of smokes. My roommates ran in and opened all the windows. Fortunatly, nobody hurt. We ordered pizza and laughed about it. That day teached me to be more careful. Now I can cook well and I never answer the phone in the kitchen.",
+    "mistakes": [
+      {
+        "was": "cooked",
+        "better": "was cooking",
+        "kind": "tense"
+      },
+      {
+        "was": "in the stove",
+        "better": "on the stove",
+        "kind": "preposition"
+      },
+      {
+        "was": "smokes",
+        "better": "smoke",
+        "kind": "plural"
+      },
+      {
+        "was": "Fortunatly",
+        "better": "Fortunately",
+        "kind": "spelling"
+      },
+      {
+        "was": "hurt",
+        "better": "was hurt",
+        "kind": "verb-form"
+      },
+      {
+        "was": "teached",
+        "better": "taught",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "When I was a student, I lived away from home for the first time. At the beginning I didn't know how to cook, so I ate instant noodles almost every day. One evening I decided to make fried rice for my roommates. While I was cooking, my mother called me and I forgot the pan on the stove. After ten minutes the kitchen was full of smoke. My roommates ran in and opened all the windows. Fortunately, nobody was hurt. We ordered pizza and laughed about it. That day taught me to be more careful. Now I can cook well and I never answer the phone in the kitchen."
+  },
+  {
+    "level": "B1",
+    "text": "Nowadays, many child have their own smartphone. Some parents think it is useful, but others think it is dangerous. In my view, kids under twelve should not use social medias. They can see harmful things and they spend too much time to watch short videos. My nephew is ten years old. He used to playing football every afternoon, but now he just stay in his room with his phone. I think it is depend on the parents. They should set clear rules and do more activities with their sons and daughters.",
+    "mistakes": [
+      {
+        "was": "child",
+        "better": "children",
+        "kind": "plural"
+      },
+      {
+        "was": "medias",
+        "better": "media",
+        "kind": "plural"
+      },
+      {
+        "was": "to watch",
+        "better": "watching",
+        "kind": "verb-form"
+      },
+      {
+        "was": "playing",
+        "better": "play",
+        "kind": "verb-form"
+      },
+      {
+        "was": "stay",
+        "better": "stays",
+        "kind": "agreement"
+      },
+      {
+        "was": "is depend",
+        "better": "depends",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "Nowadays, many children have their own smartphone. Some parents think it is useful, but others think it is dangerous. In my view, kids under twelve should not use social media. They can see harmful things and they spend too much time watching short videos. My nephew is ten years old. He used to play football every afternoon, but now he just stays in his room with his phone. I think it depends on the parents. They should set clear rules and do more activities with their sons and daughters."
+  },
+  {
+    "level": "B1",
+    "text": "Last weekend I watched a Korean film calls \"Miracle in Cell No. 7\". It is about a father who put in the prison for something he didn't do. His little daughter comes to visit him secretly and stays in his cell. The actors act very natural and the music is beautiful. Some parts made me laugh, but the ending made me cry. I think it is one of the best movie I have ever seen. If you are interested with family stories, you should watch it. Don't forget to prepare some tissues!",
+    "mistakes": [
+      {
+        "was": "calls",
+        "better": "called",
+        "kind": "verb-form"
+      },
+      {
+        "was": "who put",
+        "better": "who is put",
+        "kind": "verb-form"
+      },
+      {
+        "was": "in the prison",
+        "better": "in prison",
+        "kind": "article"
+      },
+      {
+        "was": "natural",
+        "better": "naturally",
+        "kind": "word-choice"
+      },
+      {
+        "was": "movie",
+        "better": "movies",
+        "kind": "plural"
+      },
+      {
+        "was": "interested with",
+        "better": "interested in",
+        "kind": "preposition"
+      }
+    ],
+    "right": "Last weekend I watched a Korean film called \"Miracle in Cell No. 7\". It is about a father who is put in prison for something he didn't do. His little daughter comes to visit him secretly and stays in his cell. The actors act very naturally and the music is beautiful. Some parts made me laugh, but the ending made me cry. I think it is one of the best movies I have ever seen. If you are interested in family stories, you should watch it. Don't forget to prepare some tissues!"
+  },
+  {
+    "level": "B1",
+    "text": "I have been working in a clothes factory since 2019. Last year our factory got many new orders, so we must work overtime nearly every day. At first I was happy because I could earn more money. But after two months I became exhausted and I often argued with my husband about small things. One day my daughter asked me why didn't I play with her any more. I felt really sad. Then I talked to my manager and he agreed to reduce my hours. Eventhough I earn less now, my family is happier and I have time to take care my parents. I think health is most important thing.",
+    "mistakes": [
+      {
+        "was": "must",
+        "better": "had to",
+        "kind": "tense"
+      },
+      {
+        "was": "why didn't I",
+        "better": "why I didn't",
+        "kind": "word-order"
+      },
+      {
+        "was": "Eventhough",
+        "better": "Even though",
+        "kind": "spelling"
+      },
+      {
+        "was": "care my",
+        "better": "care of my",
+        "kind": "preposition"
+      },
+      {
+        "was": "most important",
+        "better": "the most important",
+        "kind": "article"
+      }
+    ],
+    "right": "I have been working in a clothes factory since 2019. Last year our factory got many new orders, so we had to work overtime nearly every day. At first I was happy because I could earn more money. But after two months I became exhausted and I often argued with my husband about small things. One day my daughter asked me why I didn't play with her any more. I felt really sad. Then I talked to my manager and he agreed to reduce my hours. Even though I earn less now, my family is happier and I have time to take care of my parents. I think health is the most important thing."
+  },
+  {
+    "level": "B1",
+    "text": "Plastic is a big problem in my city. Every day people throw away thousands of plastic bag, and many of them ends up in the river. I think we can make many small things to help. For example, I always bring my own bag when I go to the market and I don't use plastic straws. If everybody did the same, the river will be much cleaner. The government should also educate people and giving fines to factories pollute the water. It is not easy to change our habits, but we have to start now.",
+    "mistakes": [
+      {
+        "was": "plastic bag",
+        "better": "plastic bags",
+        "kind": "plural"
+      },
+      {
+        "was": "ends",
+        "better": "end",
+        "kind": "agreement"
+      },
+      {
+        "was": "make",
+        "better": "do",
+        "kind": "word-choice"
+      },
+      {
+        "was": "will",
+        "better": "would",
+        "kind": "tense"
+      },
+      {
+        "was": "giving",
+        "better": "give",
+        "kind": "verb-form"
+      },
+      {
+        "was": "factories pollute",
+        "better": "factories that pollute",
+        "kind": "missing-word"
+      }
+    ],
+    "right": "Plastic is a big problem in my city. Every day people throw away thousands of plastic bags, and many of them end up in the river. I think we can do many small things to help. For example, I always bring my own bag when I go to the market and I don't use plastic straws. If everybody did the same, the river would be much cleaner. The government should also educate people and give fines to factories that pollute the water. It is not easy to change our habits, but we have to start now."
+  },
+  {
+    "level": "B1",
+    "text": "I will never forget my first trip abroad. Three years ago my company send me to Singapore for training course. I had never fly before, so I was nervous. I arrived at the airport early, but I waited at the wrong gate. When I realised my mistake, the plane already left. I almost cried. A member of staff explained me what to do and helped me change my ticket. I arrived to Singapore at midnight, five hours late. My colleagues still laugh about it. Now I always check the gate number twice.",
+    "mistakes": [
+      {
+        "was": "send",
+        "better": "sent",
+        "kind": "tense"
+      },
+      {
+        "was": "for training",
+        "better": "for a training",
+        "kind": "article"
+      },
+      {
+        "was": "fly",
+        "better": "flown",
+        "kind": "verb-form"
+      },
+      {
+        "was": "already left",
+        "better": "had already left",
+        "kind": "tense"
+      },
+      {
+        "was": "explained me",
+        "better": "explained to me",
+        "kind": "preposition"
+      },
+      {
+        "was": "arrived to",
+        "better": "arrived in",
+        "kind": "preposition"
+      }
+    ],
+    "right": "I will never forget my first trip abroad. Three years ago my company sent me to Singapore for a training course. I had never flown before, so I was nervous. I arrived at the airport early, but I waited at the wrong gate. When I realised my mistake, the plane had already left. I almost cried. A member of staff explained to me what to do and helped me change my ticket. I arrived in Singapore at midnight, five hours late. My colleagues still laugh about it. Now I always check the gate number twice."
+  },
+  {
+    "level": "B1",
+    "text": "Hi Phuong,\nThanks for your email. You asked me how to improve your English. I had the same problem last year. Firstly, I suggest you to listen to something every day, even for only ten minutes. I usually listen to podcasts on my way to work. Secondly, don't afraid of making mistakes. When I started to speak with foreigners, I make a lot of mistakes, but they still understood me. You should also write a short diary by English. I have learnt many new vocabularies like that. If you want, we can practise together on Zoom at the weekend. What do you think?\nHoa",
+    "mistakes": [
+      {
+        "was": "you to listen",
+        "better": "you listen",
+        "kind": "verb-form"
+      },
+      {
+        "was": "don't afraid",
+        "better": "don't be afraid",
+        "kind": "missing-word"
+      },
+      {
+        "was": "make",
+        "better": "made",
+        "kind": "tense"
+      },
+      {
+        "was": "by English",
+        "better": "in English",
+        "kind": "preposition"
+      },
+      {
+        "was": "vocabularies",
+        "better": "words",
+        "kind": "word-choice"
+      }
+    ],
+    "right": "Hi Phuong,\nThanks for your email. You asked me how to improve your English. I had the same problem last year. Firstly, I suggest you listen to something every day, even for only ten minutes. I usually listen to podcasts on my way to work. Secondly, don't be afraid of making mistakes. When I started to speak with foreigners, I made a lot of mistakes, but they still understood me. You should also write a short diary in English. I have learnt many new words like that. If you want, we can practise together on Zoom at the weekend. What do you think?\nHoa"
+  },
+  {
+    "level": "B2",
+    "text": "Dear Sir or Madam,\nI am writing to complain about a laptop that I have bought from your online store on 5 October. The website promised delivery within three days, but the parcel was arrived two weeks late. When I opened the box, I discovered that the screen was scratched and the charger was missing. I contacted your customer service three times, each time I was told that someone would call me back, but nobody did. I am extremely disappointing with this service, especially because I need the laptop for my work.\nI would like you to replace the laptop or give me full refund. I have attached the receipt and some photos as evidences. I would be grateful if you could deal this matter as soon as possible.\nI look forward to your reply.\nYours faithfully,\nNguyen Van Hai",
+    "mistakes": [
+      {
+        "was": "have bought",
+        "better": "bought",
+        "kind": "tense"
+      },
+      {
+        "was": "was arrived",
+        "better": "arrived",
+        "kind": "verb-form"
+      },
+      {
+        "was": "times, each",
+        "better": "times. Each",
+        "kind": "punctuation"
+      },
+      {
+        "was": "disappointing",
+        "better": "disappointed",
+        "kind": "word-choice"
+      },
+      {
+        "was": "full refund",
+        "better": "a full refund",
+        "kind": "article"
+      },
+      {
+        "was": "evidences",
+        "better": "evidence",
+        "kind": "plural"
+      },
+      {
+        "was": "deal this",
+        "better": "deal with this",
+        "kind": "preposition"
+      }
+    ],
+    "right": "Dear Sir or Madam,\nI am writing to complain about a laptop that I bought from your online store on 5 October. The website promised delivery within three days, but the parcel arrived two weeks late. When I opened the box, I discovered that the screen was scratched and the charger was missing. I contacted your customer service three times. Each time I was told that someone would call me back, but nobody did. I am extremely disappointed with this service, especially because I need the laptop for my work.\nI would like you to replace the laptop or give me a full refund. I have attached the receipt and some photos as evidence. I would be grateful if you could deal with this matter as soon as possible.\nI look forward to your reply.\nYours faithfully,\nNguyen Van Hai"
+  },
+  {
+    "level": "B2",
+    "text": "My wife and I stayed at this hotel for three nights in August. The location is perfect: it only takes five minute to walk to the beach, and there are plenty of restaurants nearby. The staff were friendly and always willing to help. However, there are several things that could be improved. Our room was clean and confortable, but the air conditioner made so much noise that we could hardly to sleep. The breakfast was also disappointing. There was a little choice for vegetarians, and the same dishes served every morning. Compare to other hotels at the same price, I think it is not good value of money. I would recommend this place to young people who only need somewhere to sleep, but not to families with small children.",
+    "mistakes": [
+      {
+        "was": "minute",
+        "better": "minutes",
+        "kind": "plural"
+      },
+      {
+        "was": "confortable",
+        "better": "comfortable",
+        "kind": "spelling"
+      },
+      {
+        "was": "hardly to sleep",
+        "better": "hardly sleep",
+        "kind": "verb-form"
+      },
+      {
+        "was": "a little",
+        "better": "little",
+        "kind": "article"
+      },
+      {
+        "was": "served",
+        "better": "were served",
+        "kind": "verb-form"
+      },
+      {
+        "was": "Compare",
+        "better": "Compared",
+        "kind": "verb-form"
+      },
+      {
+        "was": "of money",
+        "better": "for money",
+        "kind": "preposition"
+      }
+    ],
+    "right": "My wife and I stayed at this hotel for three nights in August. The location is perfect: it only takes five minutes to walk to the beach, and there are plenty of restaurants nearby. The staff were friendly and always willing to help. However, there are several things that could be improved. Our room was clean and comfortable, but the air conditioner made so much noise that we could hardly sleep. The breakfast was also disappointing. There was little choice for vegetarians, and the same dishes were served every morning. Compared to other hotels at the same price, I think it is not good value for money. I would recommend this place to young people who only need somewhere to sleep, but not to families with small children."
+  },
+  {
+    "level": "B2",
+    "text": "Since the pandemic, working from home has become popular in many countries. Some people believe that it bring more benefits than drawbacks, and I partly agree with this view. The main advantage is that employees don't have to spend hours in traffic. As a result, they have more time for their families and feel less stressful. Moreover, companies can save money because they can rent smaller offices.\nOn other hand, working from home can make people to feel lonely. New employees, in particular, may find it hardly to learn from their colleagues through a screen. Besides that, the border between work and private life become unclear, and some people answer emails until midnight.\nIn conclusion, I think the best solution is combine both ways. Working two or three days a week at home would give employees freedom without losing the connection with their team.",
+    "mistakes": [
+      {
+        "was": "bring",
+        "better": "brings",
+        "kind": "agreement"
+      },
+      {
+        "was": "stressful",
+        "better": "stressed",
+        "kind": "word-choice"
+      },
+      {
+        "was": "On other",
+        "better": "On the other",
+        "kind": "article"
+      },
+      {
+        "was": "to feel",
+        "better": "feel",
+        "kind": "verb-form"
+      },
+      {
+        "was": "hardly",
+        "better": "hard",
+        "kind": "word-choice"
+      },
+      {
+        "was": "life become",
+        "better": "life becomes",
+        "kind": "agreement"
+      },
+      {
+        "was": "is combine",
+        "better": "is to combine",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "Since the pandemic, working from home has become popular in many countries. Some people believe that it brings more benefits than drawbacks, and I partly agree with this view. The main advantage is that employees don't have to spend hours in traffic. As a result, they have more time for their families and feel less stressed. Moreover, companies can save money because they can rent smaller offices.\nOn the other hand, working from home can make people feel lonely. New employees, in particular, may find it hard to learn from their colleagues through a screen. Besides that, the border between work and private life becomes unclear, and some people answer emails until midnight.\nIn conclusion, I think the best solution is to combine both ways. Working two or three days a week at home would give employees freedom without losing the connection with their team."
+  },
+  {
+    "level": "B2",
+    "text": "I have been using this fitness app for about two months, so I would like to share my honest opinion. What I like most about it is the variety of exercise. You can choose a programme according your level, and each video last only fifteen minutes, which is convenient for busy people like me. The instructor explains everything clear, so even beginners can follow easily.\nNevertheless, the free version has too many advertisements. Sometimes an ad appears in middle of a workout, that is really annoying. I also had trouble logging in after the last update. I sent them an email, but they haven't replied yet.\nOverall, I would give it four out of five stars. If the company fixes these problems, it will be one of the best apps in the market.",
+    "mistakes": [
+      {
+        "was": "exercise",
+        "better": "exercises",
+        "kind": "plural"
+      },
+      {
+        "was": "according your",
+        "better": "according to your",
+        "kind": "preposition"
+      },
+      {
+        "was": "last only",
+        "better": "lasts only",
+        "kind": "agreement"
+      },
+      {
+        "was": "clear",
+        "better": "clearly",
+        "kind": "word-choice"
+      },
+      {
+        "was": "in middle",
+        "better": "in the middle",
+        "kind": "article"
+      },
+      {
+        "was": "that is",
+        "better": "which is",
+        "kind": "word-choice"
+      },
+      {
+        "was": "in the market",
+        "better": "on the market",
+        "kind": "preposition"
+      }
+    ],
+    "right": "I have been using this fitness app for about two months, so I would like to share my honest opinion. What I like most about it is the variety of exercises. You can choose a programme according to your level, and each video lasts only fifteen minutes, which is convenient for busy people like me. The instructor explains everything clearly, so even beginners can follow easily.\nNevertheless, the free version has too many advertisements. Sometimes an ad appears in the middle of a workout, which is really annoying. I also had trouble logging in after the last update. I sent them an email, but they haven't replied yet.\nOverall, I would give it four out of five stars. If the company fixes these problems, it will be one of the best apps on the market."
+  },
+  {
+    "level": "B2",
+    "text": "Nowadays, more and more young Vietnamese people chooses to study abroad. There are several reasons for this trend. Firstly, they want to experience a different education system, where students are encouraged to express their own opinions. Secondly, a foreign degree can help them to get a better job when they return home.\nHowever, life abroad is not always easy. Many students suffer from the homesickness and have difficulty making friends because of the language barrier. Beside, the tuition fees are extremely expensive, so many parents have to borrow money.\nDespite of these difficulties, I believe that it is worth to try if students prepare carefully. They should learn the language well, research the cost of living and talk to people who have already studied there. It is not only a chance to get a qualification, it also teaches young people how to be independent.",
+    "mistakes": [
+      {
+        "was": "chooses",
+        "better": "choose",
+        "kind": "agreement"
+      },
+      {
+        "was": "the homesickness",
+        "better": "homesickness",
+        "kind": "article"
+      },
+      {
+        "was": "Beside",
+        "better": "Besides",
+        "kind": "word-choice"
+      },
+      {
+        "was": "expensive",
+        "better": "high",
+        "kind": "word-choice"
+      },
+      {
+        "was": "Despite of",
+        "better": "Despite",
+        "kind": "preposition"
+      },
+      {
+        "was": "to try",
+        "better": "trying",
+        "kind": "verb-form"
+      },
+      {
+        "was": "it also",
+        "better": "but it also",
+        "kind": "missing-word"
+      }
+    ],
+    "right": "Nowadays, more and more young Vietnamese people choose to study abroad. There are several reasons for this trend. Firstly, they want to experience a different education system, where students are encouraged to express their own opinions. Secondly, a foreign degree can help them to get a better job when they return home.\nHowever, life abroad is not always easy. Many students suffer from homesickness and have difficulty making friends because of the language barrier. Besides, the tuition fees are extremely high, so many parents have to borrow money.\nDespite these difficulties, I believe that it is worth trying if students prepare carefully. They should learn the language well, research the cost of living and talk to people who have already studied there. It is not only a chance to get a qualification, but it also teaches young people how to be independent."
+  },
+  {
+    "level": "B2",
+    "text": "Dear Manager,\nI am writing to express my dissatisfaction about the Ha Long Bay tour that I took with your company last weekend. According to the advertisement, the price included all meals and kayaking. In fact, we had to pay extra for kayaking and drinks. What is more, the bus left one hour late and nobody apologised us.\nThe guide was young and did not seem to have enough experience. He could not answer our questions and spend most of the time on his phone. In addition, the bathroom in our cabin smelled badly. I had paid 3.5 million dong per person, so I expected better service.\nI suggest that you check the quality of your tours more regular. I would also like a refund for the kayaking, because the extra cost didn't mention in the contract.\nKind regards,\nTran Thi Lan",
+    "mistakes": [
+      {
+        "was": "about",
+        "better": "with",
+        "kind": "preposition"
+      },
+      {
+        "was": "apologised us",
+        "better": "apologised to us",
+        "kind": "preposition"
+      },
+      {
+        "was": "spend",
+        "better": "spent",
+        "kind": "tense"
+      },
+      {
+        "was": "badly",
+        "better": "bad",
+        "kind": "word-choice"
+      },
+      {
+        "was": "regular",
+        "better": "regularly",
+        "kind": "word-choice"
+      },
+      {
+        "was": "didn't mention",
+        "better": "wasn't mentioned",
+        "kind": "verb-form"
+      }
+    ],
+    "right": "Dear Manager,\nI am writing to express my dissatisfaction with the Ha Long Bay tour that I took with your company last weekend. According to the advertisement, the price included all meals and kayaking. In fact, we had to pay extra for kayaking and drinks. What is more, the bus left one hour late and nobody apologised to us.\nThe guide was young and did not seem to have enough experience. He could not answer our questions and spent most of the time on his phone. In addition, the bathroom in our cabin smelled bad. I had paid 3.5 million dong per person, so I expected better service.\nI suggest that you check the quality of your tours more regularly. I would also like a refund for the kayaking, because the extra cost wasn't mentioned in the contract.\nKind regards,\nTran Thi Lan"
+  },
+  {
+    "level": "B2",
+    "text": "Traffic jams are one of the most serious problem in big cities like Ha Noi and Ho Chi Minh City. In my opinion, the government should invest more money in public transport instead of build more roads.\nTo begin with, buses and metro trains can carry a large amount of passengers, so there would be fewer private vehicles on the streets. This would also be good for the enviroment. However, changing people's habits is not simple. Almost people in Vietnam own a motorbike, and they are used to go everywhere on it. If buses are slow and crowded, nobody will want to use them. Therefore, the quality of the service must be improved first, for example by adding more routes and keeping tickets at a reasonable price.\nTo sum up, I strongly believe that a good public transport system not only saves time but also make our cities better places to live.",
+    "mistakes": [
+      {
+        "was": "problem",
+        "better": "problems",
+        "kind": "plural"
+      },
+      {
+        "was": "build",
+        "better": "building",
+        "kind": "verb-form"
+      },
+      {
+        "was": "amount",
+        "better": "number",
+        "kind": "word-choice"
+      },
+      {
+        "was": "enviroment",
+        "better": "environment",
+        "kind": "spelling"
+      },
+      {
+        "was": "Almost",
+        "better": "Most",
+        "kind": "word-choice"
+      },
+      {
+        "was": "go everywhere",
+        "better": "going everywhere",
+        "kind": "verb-form"
+      },
+      {
+        "was": "make",
+        "better": "makes",
+        "kind": "agreement"
+      }
+    ],
+    "right": "Traffic jams are one of the most serious problems in big cities like Ha Noi and Ho Chi Minh City. In my opinion, the government should invest more money in public transport instead of building more roads.\nTo begin with, buses and metro trains can carry a large number of passengers, so there would be fewer private vehicles on the streets. This would also be good for the environment. However, changing people's habits is not simple. Most people in Vietnam own a motorbike, and they are used to going everywhere on it. If buses are slow and crowded, nobody will want to use them. Therefore, the quality of the service must be improved first, for example by adding more routes and keeping tickets at a reasonable price.\nTo sum up, I strongly believe that a good public transport system not only saves time but also makes our cities better places to live."
+  },
+  {
+    "level": "B2",
+    "text": "I picked up this book because a colleague of mine recommended it to me. It was written by a Japanese author and consist of ten short stories about ordinary people in Tokyo. What impressed me most was the way the author describes small details of daily life. While I was reading, I felt as if I am sitting in the same café with the characters. My favourite story is about an old man who write letters to his wife, although she died many years ago.\nThe language is simple, so it is suitable with intermediate learners. The only weak point is that some stories finish too sudden, and I had to read again them to understand the meaning.\nIn general, I really enjoyed reading this book and I can't wait to read his next one. I would highly recommend it to anyone who wants to relax after hard day.",
+    "mistakes": [
+      {
+        "was": "consist",
+        "better": "consists",
+        "kind": "agreement"
+      },
+      {
+        "was": "I am",
+        "better": "I was",
+        "kind": "tense"
+      },
+      {
+        "was": "write",
+        "better": "writes",
+        "kind": "agreement"
+      },
+      {
+        "was": "suitable with",
+        "better": "suitable for",
+        "kind": "preposition"
+      },
+      {
+        "was": "sudden",
+        "better": "suddenly",
+        "kind": "word-choice"
+      },
+      {
+        "was": "read again them",
+        "better": "read them again",
+        "kind": "word-order"
+      },
+      {
+        "was": "hard day",
+        "better": "a hard day",
+        "kind": "article"
+      }
+    ],
+    "right": "I picked up this book because a colleague of mine recommended it to me. It was written by a Japanese author and consists of ten short stories about ordinary people in Tokyo. What impressed me most was the way the author describes small details of daily life. While I was reading, I felt as if I was sitting in the same café with the characters. My favourite story is about an old man who writes letters to his wife, although she died many years ago.\nThe language is simple, so it is suitable for intermediate learners. The only weak point is that some stories finish too suddenly, and I had to read them again to understand the meaning.\nIn general, I really enjoyed reading this book and I can't wait to read his next one. I would highly recommend it to anyone who wants to relax after a hard day."
+  },
+  {
+    "level": "B2",
+    "text": "It is often said that money cannot buy happiness. To some extent, I agree with this statement, but I also think that life without money is very difficult. People who are lack of money have to worry about rent, food and medical costs. This kind of stress can effect their health and their relationships. When my father lost his job in 2015, my parents argued nearly every day. After he found a new one, the atmosphere at home changed completely.\nNevertheless, having more money does not always mean be happier. I know a businessman who own three houses but has no time for dinner at home. His children hardly never see him. For me, the happiness comes from good health, close friends and a job which I am interested. In short, money is a useful tool, but it should not become the goal of life.",
+    "mistakes": [
+      {
+        "was": "are lack of",
+        "better": "lack",
+        "kind": "verb-form"
+      },
+      {
+        "was": "effect",
+        "better": "affect",
+        "kind": "word-choice"
+      },
+      {
+        "was": "be happier",
+        "better": "being happier",
+        "kind": "verb-form"
+      },
+      {
+        "was": "own",
+        "better": "owns",
+        "kind": "agreement"
+      },
+      {
+        "was": "never",
+        "better": "ever",
+        "kind": "word-choice"
+      },
+      {
+        "was": "the happiness",
+        "better": "happiness",
+        "kind": "article"
+      },
+      {
+        "was": "interested",
+        "better": "interested in",
+        "kind": "preposition"
+      }
+    ],
+    "right": "It is often said that money cannot buy happiness. To some extent, I agree with this statement, but I also think that life without money is very difficult. People who lack money have to worry about rent, food and medical costs. This kind of stress can affect their health and their relationships. When my father lost his job in 2015, my parents argued nearly every day. After he found a new one, the atmosphere at home changed completely.\nNevertheless, having more money does not always mean being happier. I know a businessman who owns three houses but has no time for dinner at home. His children hardly ever see him. For me, happiness comes from good health, close friends and a job which I am interested in. In short, money is a useful tool, but it should not become the goal of life."
+  },
+  {
+    "level": "B2",
+    "text": "Dear Building Management,\nMy name is Quang and I live in apartment 1205. I am writing about the construction work on the floor above, which has been going on for more than a month. I understand that the owner has the right to renovate his flat. However, the noise is becoming unbearable. The workers usually start at 7 a.m. and do not stop until 9 p.m., even in weekend. My wife has just gave birth, and our baby cannot sleep during the day. I have talked to the workers politely twice, but they refused listening. In addition, there is dusts everywhere in the corridor.\nAccording to the rules, this kind of work is only allow from 8 a.m. to 5 p.m. on weekdays. Therefore, I would appreciate if you could remind the owner of these rules and make sure that the workers follows them.\nYours faithfully,\nLe Minh Quang",
+    "mistakes": [
+      {
+        "was": "in weekend",
+        "better": "at weekends",
+        "kind": "preposition"
+      },
+      {
+        "was": "gave",
+        "better": "given",
+        "kind": "verb-form"
+      },
+      {
+        "was": "listening",
+        "better": "to listen",
+        "kind": "verb-form"
+      },
+      {
+        "was": "dusts",
+        "better": "dust",
+        "kind": "plural"
+      },
+      {
+        "was": "allow",
+        "better": "allowed",
+        "kind": "verb-form"
+      },
+      {
+        "was": "appreciate if",
+        "better": "appreciate it if",
+        "kind": "missing-word"
+      },
+      {
+        "was": "follows",
+        "better": "follow",
+        "kind": "agreement"
+      }
+    ],
+    "right": "Dear Building Management,\nMy name is Quang and I live in apartment 1205. I am writing about the construction work on the floor above, which has been going on for more than a month. I understand that the owner has the right to renovate his flat. However, the noise is becoming unbearable. The workers usually start at 7 a.m. and do not stop until 9 p.m., even at weekends. My wife has just given birth, and our baby cannot sleep during the day. I have talked to the workers politely twice, but they refused to listen. In addition, there is dust everywhere in the corridor.\nAccording to the rules, this kind of work is only allowed from 8 a.m. to 5 p.m. on weekdays. Therefore, I would appreciate it if you could remind the owner of these rules and make sure that the workers follow them.\nYours faithfully,\nLe Minh Quang"
+  }
+]

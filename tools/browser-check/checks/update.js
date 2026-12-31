@@ -34,7 +34,10 @@ export default async function update({ page, base, learners, errors, as, goto, s
   await tab.bringToFront();
   await tab.locator("section[aria-labelledby=today-title] a.btn").first().click();
   await tab.waitForURL("**/luyen/**");
-  await tab.waitForSelector('main [tabindex="-1"]', { timeout: 15000 });
+  // a question, or the words to choose from before the first one
+  const works = await tab.locator('main [tabindex="-1"], footer button:has-text("từ này")').first().waitFor({ timeout: 15000 }).then(() => true, () => false);
+  facts.tab = `${new URL(tab.url()).pathname}: ${(await words("body", tab)).slice(0, 160)}`;
+  expect(works, "a tab left open from before the update opens no session");
   await tab.close();
 
   await page.bringToFront();

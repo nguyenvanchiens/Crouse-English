@@ -1,12 +1,14 @@
 import { writeFileSync } from "node:fs";
+import { SHELF } from "@/content/stories/shelf";
 import type { Course, Lesson, LessonPart } from "@/content/types";
 import { getCourses, summarizeCourse } from "@/lib/content";
 import { lessonsOf, REVIEW_HREF, stepHref } from "@/lib/learn-path";
 import { bunchText } from "@/lib/bunch-text";
 import { BUNCH_HREF, nextStep } from "@/lib/next-step";
 import { MARKS_OF, partsOf } from "@/lib/part-marks";
-import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, applyPutAside, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
+import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, applyPlacement, applyPutAside, applyStoryRead, STORY_PLACE, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
 import { REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
+import { storyHref, storyText } from "@/lib/stories";
 
 /*
  * Learners at different points of the course, as their browser has them saved today, and what the home page must
@@ -58,6 +60,9 @@ const partly = (s: ProgressState, c: Course, l: Lesson, parts: readonly LessonPa
   return { ...x, practiced: { ...x.practiced, [lessonKey(c.slug, l.slug)]: { n: parts.length, best: 90, at: back(1).toISOString(), covered: parts.length > 1 } } };
 };
 
+/** The stories put aside: what comes first is a lesson, a review or a test, as those who look at them expect. */
+const noStories = (s: ProgressState): ProgressState => ({ ...s, parts: { ...s.parts, ...Object.fromEntries(SHELF.map((x) => [lessonKey(STORY_PLACE, x.slug), ["later"]])) } });
+
 const a1 = studied(A1);
 /** the lessons of its first chapter, then their review */
 const chapter = a1.findIndex((l) => l.review);
@@ -66,6 +71,15 @@ const passed = steady(tested(wholeA1, A1, 85, 1));
 
 /** Saved by the site as it was before lessons had parts: nothing of them is kept. */
 const BEFORE_PARTS = "from before lessons had parts";
+/** New words from the word bank were just learned: none come first. */
+const metWords = (s: ProgressState): ProgressState => ({ ...s, bunch: { ...s.bunch, at: new Date().toISOString() } });
+/** those a story comes first for, and what comes of it */
+const storyNext = metWords(steady(resting(behind(emptyState(), A1, a1.slice(0, a1.findIndex((l, i) => a1.slice(0, i + 1).filter((x) => !x.review).length === SHELF[0].after) + 1)), A1, a1.slice(0, SHELF[0].after))));
+const READERS: Record<string, ProgressState> = {
+  "a story next": storyNext,
+  "measured twice": noStories(applyPlacement(applyPlacement(storyNext, "A1", "A1", 31, back(75)), "A2", "A2", 46, back(35))),
+  "a story read": applyStoryRead(storyNext, SHELF[0].slug, back(0)),
+};
 
 const learners: Record<string, ProgressState | null> = {
   newcomer: null,
@@ -116,11 +130,13 @@ function cardOf(saved: string | null, parts: string | null) {
   const next = nextStep(courses.map(summarizeCourse), state, TODAY)!;
   if (next.reviewFirst) return { title: reviewText(next.review).title, button: REVIEW_NOW, href: REVIEW_HREF };
   if (next.bunch?.now) return { title: bunchText(next.bunch).title, button: bunchText(next.bunch).action, href: BUNCH_HREF };
+  if (next.story) return { title: storyText(next.story).title, button: storyText(next.story).action, href: storyHref(next.story.slug) };
   const { title, action } = stepText(next.study);
   return { title, button: action, href: stepHref(next.study) };
 }
 
-const given = Object.entries(learners).map(([name, state]) => {
+const all = { ...Object.fromEntries(Object.entries(learners).map(([name, s]) => [name, s && noStories(s)])), ...READERS };
+const given = Object.entries(all).map(([name, state]) => {
   const saved = state && JSON.stringify(savedState(state));
   const parts = state && name !== BEFORE_PARTS ? JSON.stringify(partsCopy(state)) : null;
   return [name, { saved, parts, card: cardOf(saved, parts) }];

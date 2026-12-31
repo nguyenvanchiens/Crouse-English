@@ -23,6 +23,7 @@ import type { Asking } from "@/lib/review-data";
 import { answerReminder, nearestHour, remindHref, reminderAnswered } from "@/lib/reminder";
 import { passLine, practiceLine, stepLink, testName, wordCount } from "@/lib/step-text";
 import { addSeen, getSeen } from "@/lib/seen";
+import { storyHref, storyNow } from "@/lib/stories";
 import { tomorrowOf } from "@/lib/tomorrow";
 import { dropSecondTap, TWICE_MS } from "@/lib/twice";
 import type { Waiting, WordBook } from "@/lib/word-book";
@@ -253,6 +254,11 @@ function TomorrowCard({ pack, info, book, waiting, missing, study, ahead }: Done
             {testName(study.course)}. {passLine(study.course, study.opens)}.
           </p>
         )}
+        {next.story && (
+          <p className="mt-1">
+            Đọc và nghe truyện: <strong className="font-bold">{next.story}</strong>
+          </p>
+        )}
         {next.kind === "lesson" && lesson}
         {next.again.length > 0 && (
           <p className="mt-1">
@@ -409,6 +415,13 @@ function AfterLesson({ pack, part, study, talk, onAgain }: { pack: PracticePack;
   );
 }
 
+/** What follows a review or new words: the day's story if one is due, else the step on the path; null when none is left. */
+function onFrom(study: StudyStep | null, state: ProgressState): { href: string; says: string } | null {
+  const story = study && storyNow(study.course, state, todayKey());
+  if (story) return { href: storyHref(story.slug), says: `Đọc truyện: ${story.vi}` };
+  return study && study.kind !== "done" ? { href: stepHref(study), says: stepLink(study, null) } : null;
+}
+
 /**
  * The ways on from a review: the lesson it was put before, or a second review while many words are left (see
  * needsReview). When some of them did not load only home can tell, which counts them without their files.
@@ -420,7 +433,7 @@ function AfterReview({ info, book, waiting, missing, study, ahead, onAgain }: Do
   const left = waitingFor({ words, mistakes: dueMistakes(info.after.mistakes, today).length, taught, added: waiting.added.length });
   const another = !missing && needsReview(left, info.after.reviews.run);
   const coming = !missing && study ? ahead({ state: info.after, study, reviewFirst: false, waiting: 0 }) : null;
-  const on = coming?.now ? { href: BUNCH_HREF, says: learnWords(coming) } : !missing && study && study.kind !== "done" ? { href: stepHref(study), says: stepLink(study, null) } : null;
+  const on = coming?.now ? { href: BUNCH_HREF, says: learnWords(coming) } : missing ? null : onFrom(study, info.after);
   return (
     <>
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start short:justify-start">
@@ -464,7 +477,7 @@ function AfterReview({ info, book, waiting, missing, study, ahead, onAgain }: Do
 /** The ways on from new words: the lesson they were put before, or, with every level passed, more of them. */
 function AfterBunch({ info, study, ahead, onAgain }: DoneProps & { onAgain: () => void }) {
   const more = study && ahead({ state: info.after, study, reviewFirst: false, waiting: 0 });
-  const on = study && study.kind !== "done" ? study : null;
+  const on = onFrom(study, info.after);
   const again = more && (
     <button type="button" onClick={onAgain} className={on ? LINK : MAIN}>
       {learnWords(more).replace("Học", "Học thêm")}
@@ -481,8 +494,8 @@ function AfterBunch({ info, study, ahead, onAgain }: DoneProps & { onAgain: () =
         {on && again}
       </div>
       {on ? (
-        <Link href={stepHref(on)} className={MAIN}>
-          {stepLink(on, null)}
+        <Link href={on.href} className={MAIN}>
+          {on.says}
         </Link>
       ) : (
         (again ?? (

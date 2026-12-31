@@ -4,6 +4,7 @@ import { bunchOf, type Bunch } from "./bunch";
 import { dueMistakes, dueWords, needsReview, reviewPlan, waitingFor, type ReviewPlan } from "./due";
 import { currentLevel, lessonsOf, REVIEW_HREF, stepHref, studyStep, type StudyStep } from "./learn-path";
 import { customWordKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
+import { storyNow, type StoryCard } from "./stories";
 import { neverAsked, type CourseSpelling } from "./word-book";
 
 /*
@@ -43,6 +44,8 @@ export interface NextStep {
   study: StudyStep;
   /** the new words to come (see bunch.ts), and whether they come before the study step; null when every one was met */
   bunch: Bunch | null;
+  /** a story to read before the study step (see stories.ts); null when none is due, or something else comes first: a level's test waits for no story */
+  story: StoryCard | null;
 }
 
 /** What to do next: the old things when enough of them wait (see needsReview), then new words or the lesson, the test or the next level. */
@@ -58,7 +61,8 @@ export function nextStep(courses: Course[], state: ProgressState, today: string)
   };
   const waiting = waitingFor(load);
   const reviewFirst = needsReview(waiting, state.reviews.run);
-  return { reviewFirst, review: reviewPlan(load), study, bunch: bunchOf({ courses, state, study, reviewFirst, waiting, banks: banksOf(courses) }) };
+  const bunch = bunchOf({ courses, state, study, reviewFirst, waiting, banks: banksOf(courses) });
+  return { reviewFirst, review: reviewPlan(load), study, bunch, story: reviewFirst || bunch?.now || study.kind === "test" ? null : storyNow(study.course, state, today) };
 }
 
 /** The page of one topic. */
@@ -70,6 +74,7 @@ export const bunchHref = (course: string, topic: string) => `${BUNCH_HREF}?khoa=
 
 /**
  * Where "Luyện nhanh" and the calendar's reminder lead: what comes first, but a review instead of a whole test
- * unasked, or of a lesson or new words the device may not have (`online`: whether there is a network).
+ * unasked, or of a lesson or new words the device may not have (`online`: whether there is a network). A story
+ * is for the home page to ask for: it takes longer than a quick session.
  */
 export const practiceStart = (n: NextStep, online = true): string => (n.reviewFirst || n.study.kind === "test" || !online ? REVIEW_HREF : n.bunch?.now ? BUNCH_HREF : stepHref(n.study));

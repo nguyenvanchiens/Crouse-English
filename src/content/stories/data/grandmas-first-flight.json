@@ -1,0 +1,395 @@
+{
+ "slug": "grandmas-first-flight",
+ "level": "A1",
+ "title": "Grandma's First Flight",
+ "vi": "Chuyến bay đầu tiên của bà",
+ "lead": "Ngày mai bà Sáu, bảy mươi tám tuổi, đi máy bay lần đầu tiên. Minh mở va li của bà ra kiểm tra, và trong đó hầu như không có quần áo.",
+ "source": {
+  "kind": "own"
+ },
+ "paras": [
+  {
+   "en": "Grandma Sau is seventy-eight years old, and tomorrow she is flying for the first time. She and her grandson, Minh, are going to visit Aunt Ba in Da Nang.",
+   "vi": "Bà Sáu bảy mươi tám tuổi, và ngày mai bà đi máy bay lần đầu tiên. Bà và cháu trai là Minh sẽ đi thăm cô Ba ở Đà Nẵng."
+  },
+  {
+   "en": "\"I'm going to help you with your suitcase,\" says Minh. He opens it. There is only one shirt in it. There are also thirty eggs, four bottles of fish sauce and a big bag of rice.",
+   "vi": "“Cháu sẽ giúp bà xếp va li,” Minh nói. Cậu mở va li ra. Trong đó chỉ có một chiếc áo. Ngoài ra còn có ba mươi quả trứng, bốn chai nước mắm và một túi gạo to."
+  },
+  {
+   "en": "\"Grandma! What are you going to do with all this?\"",
+   "vi": "“Bà ơi! Bà định làm gì với tất cả chỗ này ạ?”"
+  },
+  {
+   "en": "\"I'm going to cook for your aunt, of course.\"",
+   "vi": "“Tất nhiên là bà sẽ nấu ăn cho cô cháu rồi.”"
+  },
+  {
+   "en": "\"But there are markets in Da Nang!\"",
+   "vi": "“Nhưng ở Đà Nẵng có chợ mà bà!”"
+  },
+  {
+   "en": "\"Our eggs are better,\" says Grandma.",
+   "vi": "“Trứng nhà mình ngon hơn,” bà nói."
+  },
+  {
+   "en": "Then Minh hears something behind the door. It is a chicken. \"Is she going to fly with us, too?\" he asks.",
+   "vi": "Lúc đó Minh nghe thấy tiếng gì sau cánh cửa. Là một con gà. “Nó cũng bay cùng bà cháu mình ạ?” cậu hỏi."
+  },
+  {
+   "en": "\"Yes, she is,\" says Grandma. \"Chickens can't fly very well, so she needs a ticket.\"",
+   "vi": "“Ừ, đúng rồi,” bà nói. “Gà có bay giỏi đâu, nên nó phải có vé chứ.”"
+  },
+  {
+   "en": "\"No chickens on the plane, Grandma! And don't worry about tomorrow. I'm going to sit next to you.\" Grandma smiles and says nothing.",
+   "vi": "“Không mang gà lên máy bay đâu bà! Còn chuyện ngày mai thì bà đừng lo. Cháu sẽ ngồi cạnh bà.” Bà mỉm cười, không nói gì."
+  },
+  {
+   "en": "The next morning, they are sitting on the plane. Grandma is looking out of the window. Minh isn't. His face is white, and his hands are cold.",
+   "vi": "Sáng hôm sau, hai bà cháu đang ngồi trên máy bay. Bà đang nhìn ra ngoài cửa sổ. Minh thì không. Mặt cậu trắng bệch, hai tay lạnh ngắt."
+  },
+  {
+   "en": "\"Are you ill?\" asks Grandma. \"No,\" says Minh. \"But I hate flying.\"",
+   "vi": "“Cháu ốm à?” bà hỏi. “Không ạ,” Minh nói. “Nhưng cháu ghét đi máy bay.”"
+  },
+  {
+   "en": "Grandma takes his hand. \"Listen to me,\" she says. \"First, we're going to eat these two eggs. Then you're going to tell me about your new girlfriend. And then we're going to be in Da Nang.\"",
+   "vi": "Bà nắm lấy tay cậu. “Nghe bà này,” bà nói. “Đầu tiên, bà cháu mình sẽ ăn hai quả trứng này. Rồi cháu sẽ kể cho bà nghe về cô bạn gái mới của cháu. Thế là mình đến Đà Nẵng.”"
+  },
+  {
+   "en": "Minh looks at her. \"How do you know about my girlfriend?\"",
+   "vi": "Minh nhìn bà. “Sao bà biết chuyện bạn gái của cháu?”"
+  },
+  {
+   "en": "\"Eat your egg,\" says Grandma.",
+   "vi": "“Ăn trứng đi,” bà nói."
+  }
+ ],
+ "at": [
+  0.1,
+  17.1,
+  37,
+  43.2,
+  48,
+  52.2,
+  56.7,
+  69.2,
+  78.4,
+  93.8,
+  110.4,
+  119.5,
+  139.4,
+  146.3
+ ],
+ "seconds": 150,
+ "sound": "17afea76",
+ "bytes": 752012,
+ "gloss": {
+  "seventy-eight": "bảy mươi tám (78)",
+  "is flying": "sẽ đi máy bay (đã có vé)",
+  "for the first time": "lần đầu tiên",
+  "grandson": "cháu trai",
+  "are going to": "sẽ, định",
+  "i'm going to": "tôi (bà, cháu) sẽ, định",
+  "going to": "sẽ, định",
+  "Aunt Ba": "cô Ba (tên người)",
+  "suitcase": "va li",
+  "fish sauce": "nước mắm",
+  "all this": "tất cả chỗ này",
+  "better": "ngon hơn, tốt hơn",
+  "chicken": "con gà",
+  "don't worry": "đừng lo",
+  "very well": "giỏi",
+  "listen to me": "nghe bà này",
+  "next to": "bên cạnh",
+  "smiles": "mỉm cười",
+  "says nothing": "không nói gì",
+  "the next morning": "sáng hôm sau",
+  "looking out of the window": "nhìn ra ngoài cửa sổ",
+  "ill": "ốm, bệnh",
+  "hate flying": "ghét đi máy bay",
+  "takes his hand": "nắm lấy tay cậu"
+ },
+ "asks": [
+  {
+   "q": "What is new for Grandma Sau tomorrow?",
+   "options": [
+    "Her first trip by plane",
+    "Her first day in a new house",
+    "Her first visit from Aunt Ba"
+   ],
+   "answer": 0,
+   "explain": "Bài viết tomorrow she is flying for the first time: ngày mai bà đi máy bay lần đầu. Bà đi thăm cô Ba, không phải cô Ba đến thăm bà.",
+   "para": 0
+  },
+  {
+   "q": "Why is there a lot of food in the suitcase?",
+   "options": [
+    "Minh is always hungry on planes",
+    "Grandma wants to sell it at a market",
+    "Grandma wants to make meals for Aunt Ba"
+   ],
+   "answer": 2,
+   "explain": "Bà trả lời I'm going to cook for your aunt: bà mang trứng, nước mắm và gạo để nấu ăn cho cô Ba.",
+   "para": 3
+  },
+  {
+   "q": "What does Grandma want to do with the chicken?",
+   "options": [
+    "Give it to a neighbour",
+    "Take it with her to Da Nang",
+    "Cook it before the flight"
+   ],
+   "answer": 1,
+   "explain": "Minh hỏi Is she going to fly with us, too? và bà đáp Yes, she is, lại còn nói con gà cần có vé: bà định mang nó theo.",
+   "para": 7
+  },
+  {
+   "q": "How does Minh feel on the plane?",
+   "options": [
+    "Very bored",
+    "Very excited",
+    "Not good at all"
+   ],
+   "answer": 2,
+   "explain": "His face is white, and his hands are cold, rồi cậu nói I hate flying: Minh sợ và khó chịu khi đi máy bay, chứ không chán hay háo hức.",
+   "para": 9
+  },
+  {
+   "q": "Why does Grandma talk about eggs and a girlfriend?",
+   "options": [
+    "She wants to help Minh feel better",
+    "She doesn't like Minh's girlfriend",
+    "She is ill and very hungry"
+   ],
+   "answer": 0,
+   "explain": "Bà nắm tay Minh (Grandma takes his hand), rồi rủ cậu ăn trứng và kể chuyện bạn gái để cậu quên nỗi sợ cho đến khi tới Đà Nẵng.",
+   "para": 11
+  }
+ ],
+ "words": [
+  {
+   "en": "for the first time",
+   "vi": "lần đầu tiên",
+   "ex": "Grandma Sau is seventy-eight years old, and tomorrow she is flying for the first time."
+  },
+  {
+   "en": "be going to",
+   "vi": "sẽ, định (làm gì)",
+   "ex": "I'm going to cook for your aunt, of course."
+  },
+  {
+   "en": "help someone with",
+   "vi": "giúp ai việc gì",
+   "ex": "I'm going to help you with your suitcase."
+  },
+  {
+   "en": "don't worry",
+   "vi": "đừng lo",
+   "ex": "And don't worry about tomorrow."
+  },
+  {
+   "en": "next to",
+   "vi": "bên cạnh",
+   "ex": "I'm going to sit next to you."
+  },
+  {
+   "en": "look out of the window",
+   "vi": "nhìn ra ngoài cửa sổ",
+   "ex": "Grandma is looking out of the window."
+  },
+  {
+   "en": "tell someone about",
+   "vi": "kể cho ai nghe về",
+   "ex": "Then you're going to tell me about your new girlfriend."
+  }
+ ],
+ "point": {
+  "title": "Be going to + động từ: nói dự định của mình",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong truyện, Minh hỏi **What are you going to do with all this?** (Bà định làm gì với tất cả chỗ này?) và bà đáp **I'm going to cook for your aunt** (Bà sẽ nấu ăn cho cô cháu). Cụm **be going to** nói về dự định: việc mình đã định làm từ trước lúc nói. Tiếng Việt thường nói “định” hoặc “sẽ”. Go ở đây không còn nghĩa là “đi”."
+   },
+   {
+    "kind": "text",
+    "body": "Cách ghép có ba phần, thiếu phần nào cũng sai: **am, is, are** + **going to** + **động từ nguyên mẫu**. Phủ định thì thêm not sau am, is, are. Câu hỏi thì đưa am, is, are lên trước chủ ngữ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Loại câu",
+     "Cấu trúc",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Khẳng định",
+      "am / is / are + going to + động từ",
+      "They are going to visit Aunt Ba."
+     ],
+     [
+      "Phủ định",
+      "am / is / are + not + going to + động từ",
+      "She isn't going to take the chicken."
+     ],
+     [
+      "Câu hỏi",
+      "Am / Is / Are + chủ ngữ + going to + động từ?",
+      "Are you going to cook tonight?"
+     ],
+     [
+      "Trả lời ngắn",
+      "Yes + chủ ngữ + am / is / are. Phủ định thêm not.",
+      "Yes, I am. No, I'm not."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Bạn đã biết cách nói việc đã sắp xếp: I'm **going** to Oxford tomorrow. Truyện có cả hai cách: **tomorrow she is flying** và **are going to visit Aunt Ba**. Khi nói về kế hoạch, bạn sẽ nghe cả hai. Chỉ cần để ý sau going to là gì: động từ thì là dự định (going to **visit**), nơi chốn thì là đi đến đó (going to **Oxford**)."
+   },
+   {
+    "kind": "example",
+    "en": "What are you going to do on Sunday? I'm going to clean the house.",
+    "vi": "Chủ nhật bạn định làm gì? Tôi định dọn nhà."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I going to visit my aunt.",
+    "right": "I'm going to visit my aunt.",
+    "why": "Chữ “sẽ” của tiếng Việt đứng một mình trước động từ, nên người học hay quên am, is, are. Going to không đứng một mình được: phải có I'm, she's, they're."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "She is going to visits Da Nang.",
+    "right": "She is going to visit Da Nang.",
+    "why": "She đã đi với is rồi. Động từ sau to luôn là nguyên mẫu, không thêm -s, cũng không thêm -ing."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Dự định: **am, is, are + going to + động từ nguyên mẫu**.",
+     "Hỏi: **What are you going to do** tomorrow?",
+     "Phủ định: I'm **not going to** cook, she **isn't going to** cook.",
+     "Đừng bỏ am, is, are: **I'm** going to cook."
+    ]
+   }
+  ]
+ },
+ "drill": [
+  {
+   "kind": "multiple-choice",
+   "id": "t-grandmas-first-flight-1",
+   "prompt": "I ___ going to buy a new phone next month.",
+   "options": [
+    "is",
+    "am",
+    "are"
+   ],
+   "answer": 1,
+   "explain": "Be going to đổi theo chủ ngữ. I đi với am: I am going to buy."
+  },
+  {
+   "kind": "multiple-choice",
+   "id": "t-grandmas-first-flight-2",
+   "prompt": "We're going to ___ our grandparents on Sunday.",
+   "options": [
+    "visiting",
+    "visits",
+    "visit"
+   ],
+   "answer": 2,
+   "explain": "Sau going to là động từ nguyên mẫu: visit, không thêm -s hay -ing."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-grandmas-first-flight-3",
+   "prompt": "Mai has two tickets. She ___ going to see a film this evening. (một từ)",
+   "answers": [
+    "is"
+   ],
+   "explain": "She đi với is. Thiếu is thì câu chưa đủ: she is going to see."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-grandmas-first-flight-4",
+   "prompt": "My suitcase is ready. I'm going ___ take a taxi to the airport. (một từ)",
+   "answers": [
+    "to"
+   ],
+   "explain": "Going to rồi mới đến động từ take. Bỏ to thì hai động từ đứng liền nhau."
+  },
+  {
+   "kind": "reorder",
+   "id": "t-grandmas-first-flight-5",
+   "prompt": "Sắp xếp thành câu hỏi: Ngày mai bạn định làm gì?",
+   "words": [
+    "What",
+    "are",
+    "you",
+    "going",
+    "to",
+    "do",
+    "tomorrow?"
+   ],
+   "also": [
+    [
+     "Tomorrow,",
+     "what",
+     "are",
+     "you",
+     "going",
+     "to",
+     "do?"
+    ]
+   ],
+   "explain": "What + are + chủ ngữ you + going to + động từ do. Are đứng trước you vì đây là câu hỏi."
+  },
+  {
+   "kind": "correct",
+   "id": "t-grandmas-first-flight-6",
+   "wrong": "They going to cook noodles tonight.",
+   "answers": [
+    "They are going to cook noodles tonight."
+   ],
+   "explain": "Thiếu are. Going to luôn cần am, is, are ở trước: they are going to cook."
+  },
+  {
+   "kind": "correct",
+   "id": "t-grandmas-first-flight-7",
+   "wrong": "My brother is going to studies English in London.",
+   "answers": [
+    "My brother is going to study English in London."
+   ],
+   "explain": "My brother đã đi với is. Sau to là nguyên mẫu: study."
+  },
+  {
+   "kind": "fill-blank",
+   "id": "t-grandmas-first-flight-8",
+   "prompt": "It's raining, so we ___ going to play football today. (not, be)",
+   "answers": [
+    "aren't",
+    "are not"
+   ],
+   "explain": "Trời mưa nên “không định đá bóng nữa”: we aren't going to play. Not đứng ngay sau are."
+  }
+ ],
+ "retell": {
+  "prompt": "Kể lại chuyến bay đầu tiên của bà Sáu bằng 5–7 câu: hai bà cháu định đi đâu, bà định làm gì ở đó, và trên máy bay ai mới là người sợ. Nói to một lần trước, rồi viết lại. Dùng be going to ít nhất hai lần.",
+  "hints": [
+   "Where are Grandma and Minh going to go?",
+   "What is in the suitcase? What is Grandma going to do?",
+   "Is Minh happy on the plane?",
+   "How does Grandma help him?"
+  ],
+  "model": "Grandma Sau and Minh are going to visit Aunt Ba in Da Nang. Grandma is going to cook for her, so there are eggs and rice in the suitcase. She also wants to take a chicken! On the plane, Minh's face is white because he hates flying. Grandma takes his hand and gives him an egg.",
+  "checklist": [
+   "Dùng be going to + động từ nguyên mẫu ít nhất hai lần.",
+   "Trước going to luôn có am, is hoặc are.",
+   "Có nói trong va li có gì, với there is hoặc there are.",
+   "Người nghe hiểu ai mới là người sợ đi máy bay."
+  ],
+  "minWords": 25
+ }
+}

@@ -6,7 +6,9 @@ import { Volume2 } from "lucide-react";
 import type { Course, PlacementQuestion } from "@/content/types";
 import { contentHours, formatHours, suggestCourseSlug } from "@/lib/course-utils";
 import { DONT_KNOW, PLACEMENT_LEVELS, placementSettled, scorePlacement, type PlacementResult } from "@/lib/placement";
+import { sinceText, testDay } from "@/lib/level-tests";
 import { progress, useProgress } from "@/lib/progress";
+import type { LevelTest } from "@/lib/progress-core";
 import { POINTS } from "@/lib/points";
 import { addSeen, getSeen } from "@/lib/seen";
 import { PLACEMENT_MIX, drawPlacement, resolveDrawn } from "@/lib/test-draw";
@@ -37,6 +39,7 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<PlacementResult | null>(null);
   const [firstTime, setFirstTime] = useState(false);
+  const [before, setBefore] = useState<LevelTest | null>(null);
   const [questions, setQuestions] = useState<PlacementQuestion[]>([]);
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -67,6 +70,7 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
     // the questions never asked stay new for the next attempt
     addSeen("placement", questions.filter((x) => all[x.id] !== undefined).map((x) => x.id));
     setFirstTime(!state.points.awarded.includes("placement"));
+    setBefore(state.placement);
     progress.savePlacement(r.level, r.startLevel, r.score);
     setResult(r);
     setStage("result");
@@ -86,7 +90,7 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
         <button type="button" className="btn btn-primary mt-5 text-lg" onClick={start}>Bắt đầu kiểm tra</button>
         {ready && state.placement && (
           <p className="mt-6 rounded-2xl bg-sky px-4 py-3">
-            Lần trước hệ thống gợi ý bạn bắt đầu từ cấp <strong>{state.placement.startLevel}</strong> ({LEVEL_LABEL[state.placement.startLevel].toLowerCase()}).
+            Lần trước, ngày {testDay(state.placement)}, bạn ở cấp <strong>{state.placement.startLevel}</strong> ({LEVEL_LABEL[state.placement.startLevel].toLowerCase()}).
           </p>
         )}
         <div className="mt-6 space-y-3 text-ink-soft">
@@ -120,6 +124,7 @@ export function PlacementTest({ bank, courses }: { bank: PlacementQuestion[]; co
             {result.dontKnow > 0 && ` Bạn chọn “Tôi không biết” ở ${result.dontKnow} câu, các câu này được tính là chưa đúng.`}
             {asked < questions.length && ` Bài dừng sau câu ${asked} vì các câu còn lại không làm đổi kết quả.`}
           </p>
+          {before && <p className="mt-3 rounded-2xl bg-sun-soft px-4 py-3 font-semibold">{sinceText(before, result)}</p>}
           {result.gaps.length > 0 && (
             <p className="mt-3 text-ink-soft">
               Cấp {result.gaps.join(", ")} bạn làm chưa đạt 60% nhưng các cấp trên lại đạt, nên có thể chỉ là sơ suất. Hãy
