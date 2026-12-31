@@ -6,6 +6,7 @@ const GROUPS = [
   {
     title: "Học",
     links: [
+      { href: "/bat-dau", label: "Cách học" },
       { href: "/khoa-hoc", label: "Khóa học" },
       { href: "/nghe", label: "Luyện nghe" },
       { href: "/ngu-phap", label: "Sổ tay ngữ pháp" },

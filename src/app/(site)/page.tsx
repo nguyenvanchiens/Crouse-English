@@ -81,7 +81,10 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-            <h2 className="mt-8 font-display text-2xl font-extrabold leading-tight">Đường tới C1</h2>
+            <Link href="/bat-dau" className="mt-2 inline-flex min-h-11 items-center text-lg font-semibold underline underline-offset-4 hover:text-tangerine-ink">
+              Xem kỹ cách học
+            </Link>
+            <h2 className="mt-6 font-display text-2xl font-extrabold leading-tight">Đường tới C1</h2>
             <ol className="mt-4 flex max-w-xl items-center" aria-label="Năm cấp, từ dễ tới khó">
               {LEVEL_ORDER.map((level, i) => (
                 <li key={level} className="flex flex-1 items-center last:flex-none">

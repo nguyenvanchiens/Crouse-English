@@ -28,7 +28,7 @@ export function InstallMenuItem({ pathname, onClick }: { pathname: string; onCli
 export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   return (
-    <ul className="hidden items-center gap-4 font-semibold xl:flex">
+    <ul className="hidden items-center gap-3.25 font-semibold xl:flex">
       {items.map((n) => (
         <li key={n.href}>
           <Link

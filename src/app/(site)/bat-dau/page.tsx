@@ -6,6 +6,8 @@ import { NextStep } from "@/components/next-step";
 import { FaqItem } from "@/components/ui/faq-item";
 import { LessonIcon } from "@/components/ui/lesson-icon";
 import { Mascot } from "@/components/ui/mascot";
+import { EXAM_SETS } from "@/content/exam-sets/shelf";
+import { SHELF } from "@/content/stories/shelf";
 import type { LessonPart } from "@/content/types";
 import { GUIDED_HOURS, contentHours, formatHours } from "@/lib/course-utils";
 import { getCourseSummaries, getCourses } from "@/lib/content";
@@ -14,9 +16,10 @@ import { COURSE_PARTS } from "@/lib/part-marks";
 import { PART_NAMES, SHORT } from "@/lib/part-text";
 import { A1_TAKES, LEVEL_HOURS } from "@/lib/pitch";
 import { realIndex } from "@/lib/real-index";
+import { SETS_HREF, STORIES_HREF } from "@/lib/stories";
 
 export const metadata: Metadata = {
-  title: "Bắt đầu từ đâu? Hướng dẫn học cho người mới | Crouse English",
+  title: "Cách học tiếng Anh cho người mới: bắt đầu từ đâu? | Crouse English",
   description: "Nên học gì trước, học theo thứ tự nào và mỗi ngày học bao lâu: lộ trình từng bước từ bài kiểm tra trình độ, qua A1, đến C1.",
 };
 
@@ -145,6 +148,22 @@ export default async function StartHerePage() {
       link: "Mở trang luyện nghe",
     },
     {
+      pose: "read",
+      title: "Đọc và nghe truyện",
+      time: "khoảng 7–20 phút mỗi truyện",
+      body: [`${SHELF.length} truyện từ A1 đến C1. Vừa nghe vừa đọc, chạm vào từ lạ để xem nghĩa, rồi kể lại bằng lời của mình. Học được vài bài, trang chủ sẽ tự mời bạn đọc truyện đầu tiên.`],
+      href: STORIES_HREF,
+      link: "Chọn một truyện",
+    },
+    {
+      pose: "write",
+      title: "Luyện dạng bài thi",
+      time: "từ 10 phút mỗi bộ, làm dở thì lần sau làm tiếp",
+      body: [`${EXAM_SETS.length} bộ từ A2 đến C1, mỗi bộ một dạng bài hay gặp trong đề thi. Xem cách làm trước, rồi làm thử và chấm ngay. Từ A2, trang chủ tự xen các bộ này vào giữa các bài.`],
+      href: SETS_HREF,
+      link: "Chọn một dạng bài",
+    },
+    {
       pose: "cards",
       title: "Từ vựng và tự học",
       time: "10–30 phút mỗi ngày",
@@ -167,7 +186,7 @@ export default async function StartHerePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:space-y-14 sm:px-6 sm:py-16">
       <header>
-        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Bắt đầu từ đâu?</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Cách học</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
           Cách nhanh nhất: một lượt luyện 5 phút ngay bên dưới. Sau đó là thứ tự học nên theo, từ ngày đầu tiên đến khi xong C1.
         </p>

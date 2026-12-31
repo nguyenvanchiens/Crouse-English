@@ -8,8 +8,8 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { href: "/bat-dau", label: "Bắt đầu" },
-  { href: "/luyen", label: "Luyện nhanh" },
+  { href: "/bat-dau", label: "Cách học" },
+  { href: "/luyen", label: "Luyện nhanh", short: "Luyện" },
   { href: "/khoa-hoc", label: "Khóa học" },
   { href: "/nghe", label: "Luyện nghe", short: "Nghe" },
   { href: "/truyen", label: "Truyện" },
@@ -22,9 +22,9 @@ export const NAV: NavItem[] = [
   { href: "/doi-qua", label: "Đổi quà" },
 ];
 
-const INLINE_SKIP = new Set(["/bat-dau", "/bang-ipa", "/cua-toi", "/doi-qua"]);
+const INLINE_SKIP = new Set(["/bang-ipa", "/cua-toi", "/doi-qua"]);
 
-/** One line only from xl up, so the menu keeps the rest: "Bắt đầu" is the button on the right, "Khóa học của tôi" is in the account menu. */
+/** One line only from xl up, so the rest is reached another way: "Khóa học của tôi" is in the account menu. */
 export const NAV_INLINE: NavItem[] = NAV.filter((n) => !INLINE_SKIP.has(n.href));
 
 export const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
