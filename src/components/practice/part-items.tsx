@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { BookOpenText, Check, Eye, EyeOff, Mic, Play, RotateCcw, Snail, Square, Volume2 } from "lucide-react";
 import { sceneIntro, sceneNote } from "@/content/pictures";
 import type { Exercise, HelpWord } from "@/content/types";
@@ -9,6 +9,7 @@ import { SceneDrawing, SceneStage } from "@/components/listening/scene-stage";
 import { canHear, useScenePlayer } from "@/components/listening/use-scene-player";
 import { AskAi } from "@/components/ask-ai";
 import { SlipList } from "@/components/slip-list";
+import { GlossWords } from "@/components/ui/gloss-words";
 import { AI_WRITING, askToCorrect } from "@/lib/ask-ai";
 import { aloudLabel, messageNote, readAloud, sentencesOf, toldIn, wordsIn } from "@/lib/own-text";
 import { isRetry, SPEAK_PASS, type GlossPiece, type PackOwn, type PackText } from "@/lib/practice";
@@ -187,10 +188,7 @@ export function LinesView({ item, desk }: ViewOf<"lines">) {
   );
 }
 
-/**
- * A text whose words say what they mean when tapped (see GlossNote); the harder ones are underlined. They are not
- * buttons to the page: a button does not break with its line, and lets a full stop fall on the next one.
- */
+/** A text whose words say what they mean when tapped (see GlossNote). */
 export function Passage({ text, word, onWord }: { text: PackText; word: GlossPiece | null; onWord: (word: GlossPiece) => void }) {
   const tap = (x: GlossPiece) => {
     onWord(x);
@@ -200,28 +198,7 @@ export function Passage({ text, word, onWord }: { text: PackText; word: GlossPie
     <div lang="en" className="space-y-3 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
       {text.glossed.map((pieces, i) => (
         <p key={i}>
-          {pieces.map((x, k) =>
-            x.vi ? (
-              <span
-                key={k}
-                role="button"
-                tabIndex={x.hard ? 0 : -1}
-                aria-pressed={word === x}
-                onClick={() => tap(x)}
-                onKeyDown={(e: KeyboardEvent) => {
-                  if (e.key !== "Enter" && e.key !== " ") return;
-                  e.preventDefault();
-                  e.stopPropagation();
-                  tap(x);
-                }}
-                className={`cursor-pointer rounded-md box-decoration-clone ${x.hard ? "underline decoration-tangerine-deep decoration-dotted decoration-2 underline-offset-[5px]" : ""} ${word === x ? "bg-sun" : "hover:bg-sun-soft"}`}
-              >
-                {x.t}
-              </span>
-            ) : (
-              <span key={k}>{x.t}</span>
-            ),
-          )}
+          <GlossWords pieces={pieces} tapped={word ? pieces.indexOf(word) : null} onTap={(k) => tap(pieces[k])} />
         </p>
       ))}
     </div>

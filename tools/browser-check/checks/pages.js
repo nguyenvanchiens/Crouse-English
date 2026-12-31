@@ -6,7 +6,7 @@ export default async function pages({ page, as, screen, expect, words, misfits, 
     ["test failed", "/khoa-hoc/tieng-anh-a1"], ["test failed", "/cua-toi"], ["full lessons only", "/cua-toi"], ["test passed", "/khoa-hoc"], ["test passed", "/cua-toi"],
     ["certificate, test passed", "/hoc/tieng-anh-a1/hoan-thanh"], ["an old heap", "/doi-qua"], ["test passed", "/thi-thu-a1"],
     ["newcomer", "/thi-thu-a2"], ["newcomer", "/thi-thu-b1"], ["newcomer", "/thi-thu-b2"], ["newcomer", "/thi-thu-c1"],
-    ["newcomer", "/nghe"], ["test passed", "/nghe"], ["newcomer", "/truyen"], ["a story read", "/truyen"], ["newcomer", "/truyen/the-story-of-an-eyewitness"], ["measured twice", "/cua-toi"], ["newcomer", "/thi"], ["test failed", "/thi"], ["test passed", "/thi"],
+    ["newcomer", "/nghe"], ["test passed", "/nghe"], ["newcomer", "/truyen"], ["a story read", "/truyen"], ["newcomer", "/truyen/the-story-of-an-eyewitness"], ["measured twice", "/cua-toi"], ["newcomer", "/luyen-thi"], ["a set next", "/luyen-thi"], ["newcomer", "/luyen-thi/thi-c1-dung-sai-khong-co"], ["newcomer", "/thi"], ["test failed", "/thi"], ["test passed", "/thi"],
   ];
   for (const [name, path] of LIST) {
     await screen(360);

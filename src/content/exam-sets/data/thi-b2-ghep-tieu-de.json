@@ -1,0 +1,427 @@
+{
+ "slug": "thi-b2-ghep-tieu-de",
+ "level": "B2",
+ "vi": "Ghép tiêu đề với bài, ghép người với quảng cáo",
+ "lead": "Bạn sẽ chọn được tiêu đề nói đúng ý chính của một bài ngắn, kể cả khi tiêu đề sai nhặt lại đúng những chữ của bài. Sau đó bạn tìm quảng cáo hợp cho từng người, và nhận ra người nào không có quảng cáo nào hợp.",
+ "how": {
+  "title": "Cách làm bài ghép tiêu đề và bài ghép quảng cáo",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Một số kỳ thi B2 có hai dạng bài đọc này. **Dạng một:** có năm bài ngắn và một danh sách tiêu đề dài hơn số bài. Mỗi bài nhận một tiêu đề, và vài tiêu đề sẽ thừa ra. **Dạng hai:** có một số người đang tìm một thứ gì đó và nhiều quảng cáo. Mỗi người nhận nhiều nhất một quảng cáo, và có người **không hợp với quảng cáo nào**. Với người ấy bạn ghi X; có đề dùng ký hiệu khác, nên hãy đọc kỹ lời dặn."
+   },
+   {
+    "kind": "text",
+    "body": "**Ghép tiêu đề, bốn bước.** Một: đọc một bài, chưa nhìn danh sách, rồi tự nói ý chính bằng **một câu tiếng Việt**. Hai: xem kỹ phần sau những chữ như but, then, however và câu cuối bài, vì điều người viết thật sự muốn nói hay nằm ở đó. Ba: tìm tiêu đề nói cùng ý ấy, thường bằng **những chữ khác**. Bốn: đọc lại tiêu đề từng chữ một và hỏi: bài có nói đúng như vậy không? Bài nào chắc thì làm trước và gạch tiêu đề đã dùng."
+   },
+   {
+    "kind": "example",
+    "en": "The café on the corner has new chairs, new lamps and a new name. The coffee, regular customers say, is as bad as ever.",
+    "vi": "Quán cà phê ở góc phố có ghế mới, đèn mới và tên mới. Khách quen bảo cà phê thì vẫn dở y như trước.",
+    "note": "Ý chính: bề ngoài thay đổi, cà phê thì không. Tiêu đề đúng là “A fresh look, the same old taste”. Nó nói cùng ý với bài mà hầu như không dùng lại chữ nào của bài."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Kiểu tiêu đề sai",
+     "Ví dụ với bài trên",
+     "Sai ở đâu"
+    ],
+    "rows": [
+     [
+      "Nhặt lại chữ của bài nhưng nói chuyện khác",
+      "New café on the corner",
+      "Có đủ new, café, corner, nhưng quán này không mới mở"
+     ],
+     [
+      "Chỉ đúng một chi tiết nhỏ",
+      "New lamps for a café",
+      "Đúng, nhưng bỏ mất điều người viết muốn nói"
+     ],
+     [
+      "Ngược với kết luận",
+      "Better coffee after the change",
+      "Bài nói cà phê vẫn dở như cũ"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ghép quảng cáo, bốn bước.** Một: đọc các **tình huống** trước, chưa đọc quảng cáo. Ở bài dưới đây, tám người nằm ở phần câu hỏi, ngay sau quảng cáo. Hai: với mỗi người, ghi ra hai hoặc ba điều bắt buộc: ngày giờ, số người, điều họ không muốn. Ba: đọc lướt các quảng cáo để tìm hai hoặc ba nơi có vẻ hợp, rồi mới đọc kỹ. Bốn: quảng cáo nào sai **dù chỉ một điều** thì gạch, kể cả khi mọi điều khác đều đẹp."
+   },
+   {
+    "kind": "example",
+    "en": "Lan wants a second-hand bicycle for her son. She works late from Monday to Friday. / Children's bikes, as good as new! Come and see them any weekday between two and five.",
+    "vi": "Lan muốn mua một chiếc xe đạp cũ cho con trai. Từ thứ Hai đến thứ Sáu cô làm việc tới muộn. / Xe đạp trẻ em, còn như mới! Mời đến xem vào bất cứ ngày nào trong tuần, trừ cuối tuần, từ hai đến năm giờ.",
+    "note": "Đúng món hàng, nhưng Lan không thể đến vào giờ đó. Nếu không còn quảng cáo nào khác bán xe đạp trẻ em, câu trả lời là X, không phải quảng cáo “gần đúng” này."
+   },
+   {
+    "kind": "tip",
+    "body": "Đừng tìm X ngay từ đầu. Hãy ghép những người chắc chắn trước. Người còn lại hay có **hai ba quảng cáo gần đúng**, mỗi nơi hỏng một điều khác nhau: nơi sai giờ, nơi đắt quá. Chỉ ra được từng chỗ hỏng rồi mới ghi X."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Tự nói ý chính của bài trước khi nhìn danh sách tiêu đề.",
+     "Tiêu đề giống chữ của bài thì phải ngờ; tiêu đề đúng thường nói bằng chữ khác.",
+     "Tiêu đề phải đúng với cả bài, không chỉ với một chi tiết hay phần đầu.",
+     "Đọc tình huống trước quảng cáo và ghi ra những điều bắt buộc.",
+     "Một điều sai là đủ để loại quảng cáo; không còn nơi nào thì ghi X."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Năm bài ngắn và tám tiêu đề",
+   "task": "Read the five short texts and the eight headings (A–H). Decide which heading goes best with which text. There are three headings that you do not need.",
+   "texts": [
+    {
+     "title": "Text 1",
+     "paras": [
+      "For thirty years Anton Berg got up at two in the morning to bake. Last spring he moved the start of work to eight, so his shop now opens at eleven. “I was ready to lose half my customers,” he says. Some of them do buy their breakfast rolls elsewhere now, but most simply come later. And Berg, who had searched for an assistant for two years without success, suddenly had nine people asking for the job. Two of them work for him today."
+     ]
+    },
+    {
+     "title": "Text 2",
+     "paras": [
+      "On the first Sunday of every month, visitors to the Sea Museum in Port Ellis leave their phones at the entrance. The idea was to make the rooms quieter. They are not, the staff report, because people now talk to each other about what they see. What has changed is the time they spend there: over two hours on average, instead of fifty minutes. Even the museum shop is pleased. People who cannot take a photo tend to buy a postcard."
+     ]
+    },
+    {
+     "title": "Text 3",
+     "paras": [
+      "Since last year, sheep have been keeping the grass short in the parks of Hollin Bay. When they arrived, the mayor promised that they would save the city money. They haven't: with a shepherd, fences and a vet, the bill has gone up by a fifth. All the same, the council voted last month not to send them away. People who used to hurry through the parks now stop, and strangers get talking. “You don't get that with a machine,” said one member of the council."
+     ]
+    },
+    {
+     "title": "Text 4",
+     "paras": [
+      "Two years ago a software firm with sixty employees decided that nobody should hold a meeting on a Wednesday. For a few weeks everybody enjoyed the quiet and got a lot done. Then the messages began. By the autumn the average employee was receiving ninety of them every Wednesday, most of them about things that had once been settled in ten minutes round a table. The firm has now dropped the rule and asks people to keep their meetings short instead."
+     ]
+    },
+    {
+     "title": "Text 5",
+     "paras": [
+      "Last January Priya Nair put on a plain blue dress, and she wore it to the office for a hundred working days. She washed it at night and changed only her shoes and her scarf. Every morning she waited for a remark, but it never came. When she finally told her colleagues, they were astonished. “I used to spend twenty minutes a day in front of the wardrobe,” she says. “Who was I doing it for?” Since then she has given away half her clothes."
+     ]
+    }
+   ],
+   "gloss": {
+    "got up": "thức dậy",
+    "moved the start of work to eight": "dời giờ bắt đầu làm việc sang tám giờ",
+    "half my customers": "một nửa số khách của tôi",
+    "breakfast rolls": "bánh mì tròn nhỏ ăn sáng",
+    "searched for": "tìm kiếm",
+    "asking for the job": "xin làm việc đó",
+    "leave their phones": "để điện thoại lại",
+    "quieter": "yên tĩnh hơn",
+    "the staff report": "các nhân viên cho biết",
+    "each other": "nhau",
+    "the time they spend there": "thời gian họ ở lại đó",
+    "on average": "trung bình",
+    "tend to": "thường hay, có xu hướng",
+    "sheep": "con cừu (số nhiều vẫn là sheep)",
+    "keeping the grass short": "giữ cho cỏ ngắn",
+    "mayor": "thị trưởng",
+    "save the city money": "giúp thành phố đỡ tốn tiền",
+    "shepherd": "người chăn cừu",
+    "bill": "hóa đơn, số tiền phải trả",
+    "a fifth": "một phần năm",
+    "all the same": "dù vậy",
+    "send them away": "đưa chúng đi chỗ khác",
+    "get talking": "bắt đầu trò chuyện với nhau",
+    "get that": "có được điều đó",
+    "hold a meeting": "tổ chức một cuộc họp",
+    "got a lot done": "làm xong được nhiều việc",
+    "by the autumn": "đến mùa thu",
+    "once": "trước kia",
+    "settled": "giải quyết xong",
+    "round a table": "ngồi quanh một cái bàn",
+    "keep their meetings short": "họp ngắn thôi",
+    "put on": "mặc vào",
+    "working days": "ngày làm việc",
+    "spend": "dành, bỏ ra (thời gian)",
+    "since then": "từ đó đến nay",
+    "given away": "đem cho"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-tieu-de-1-1",
+     "prompt": "Text 1",
+     "options": [
+      "Animals that save a city money",
+      "Nobody had noticed a thing",
+      "Better hours, and at last some help",
+      "Silence at last, and more gets done",
+      "A good idea that did not last",
+      "More expensive, but worth keeping",
+      "Later opening costs a shop its customers",
+      "No screens, and no reason to hurry"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Nhờ bắt đầu làm từ tám giờ, ông Berg có “nine people asking for the job” sau hai năm tìm không ra ai. “Later opening costs a shop its customers” nhặt lại chữ customers, nhưng bài nói phần lớn khách “simply come later”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-tieu-de-1-2",
+     "prompt": "Text 2",
+     "options": [
+      "Animals that save a city money",
+      "Nobody had noticed a thing",
+      "Better hours, and at last some help",
+      "Silence at last, and more gets done",
+      "A good idea that did not last",
+      "More expensive, but worth keeping",
+      "Later opening costs a shop its customers",
+      "No screens, and no reason to hurry"
+     ],
+     "answer": 7,
+     "inOrder": true,
+     "explain": "Không có điện thoại, khách ở lại “over two hours on average, instead of fifty minutes”, tức là không vội nữa. “Silence at last” là điều bảo tàng mong, nhưng các phòng không yên hơn: “They are not, the staff report”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-tieu-de-1-3",
+     "prompt": "Text 3",
+     "options": [
+      "Animals that save a city money",
+      "Nobody had noticed a thing",
+      "Better hours, and at last some help",
+      "Silence at last, and more gets done",
+      "A good idea that did not last",
+      "More expensive, but worth keeping",
+      "Later opening costs a shop its customers",
+      "No screens, and no reason to hurry"
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "Chi phí “has gone up by a fifth”, nhưng hội đồng vẫn bỏ phiếu giữ đàn cừu. “Animals that save a city money” là lời hứa của thị trưởng, và ngay sau đó bài viết “They haven't”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-tieu-de-1-4",
+     "prompt": "Text 4",
+     "options": [
+      "Animals that save a city money",
+      "Nobody had noticed a thing",
+      "Better hours, and at last some help",
+      "Silence at last, and more gets done",
+      "A good idea that did not last",
+      "More expensive, but worth keeping",
+      "Later opening costs a shop its customers",
+      "No screens, and no reason to hurry"
+     ],
+     "answer": 4,
+     "inOrder": true,
+     "explain": "Ngày không họp chỉ tốt “for a few weeks”, và nay công ty “has now dropped the rule”. “Silence at last, and more gets done” chỉ đúng với mấy tuần đầu, không đúng với cả bài."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-tieu-de-1-5",
+     "prompt": "Text 5",
+     "options": [
+      "Animals that save a city money",
+      "Nobody had noticed a thing",
+      "Better hours, and at last some help",
+      "Silence at last, and more gets done",
+      "A good idea that did not last",
+      "More expensive, but worth keeping",
+      "Later opening costs a shop its customers",
+      "No screens, and no reason to hurry"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Priya chờ một lời nhận xét “but it never came”, và khi cô kể ra thì đồng nghiệp “were astonished”: suốt một trăm ngày không ai để ý. “A good idea that did not last” không hợp, vì cô mặc đủ một trăm ngày và sau đó còn cho đi nửa tủ quần áo."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Tám người tìm chỗ và mười quảng cáo",
+   "task": "Eight people are looking for a room or a space to rent. First read about them (questions 1–8, below the advertisements). Then find a suitable advertisement (A–J) for each person and write its letter. You can use each advertisement only once. For one person there is no suitable advertisement: write X.",
+   "texts": [
+    {
+     "title": "A: The Hub",
+     "paras": [
+      "Your own desk in a big, friendly office with forty other people. There is always somebody to talk to, and on Fridays we all have lunch together. Come and go as you like, day or night. We have the lowest prices in town, but you have to join for at least six months."
+     ]
+    },
+    {
+     "title": "B: Safe and Dry",
+     "paras": [
+      "Are you moving, or have you simply run out of space? Choose one of our clean, heated storage rooms, from four to thirty square metres. You get two keys, and anybody you trust can open your door at any hour. Rent it for a month or for years. Please note that we do not offer transport."
+     ]
+    },
+    {
+     "title": "C: The Garden Room at The Bell",
+     "paras": [
+      "A lovely room for family parties of up to sixty guests. Our cook prepares everything, and you will not have to lift a finger. We are sorry, but you cannot bring your own food. There are no steps, and the car park is next to the door. Available from Friday to Sunday."
+     ]
+    },
+    {
+     "title": "D: Basement Nine",
+     "paras": [
+      "Music rooms under an empty factory, so there is nobody next door to complain. Bring your own instrument or use ours: pianos, guitars, drums. We give you a code for the door, and you can come whenever you want. Each room is just big enough for five people and their instruments."
+     ]
+    },
+    {
+     "title": "E: Mill House",
+     "paras": [
+      "Eight simple bedrooms for people who have something to finish: a book, a thesis, a difficult decision. Breakfast, lunch and dinner are served at fixed times and eaten in silence. There is no television, and nobody will knock on your door. The shortest stay is five days."
+     ]
+    },
+    {
+     "title": "F: The Bench",
+     "paras": [
+      "Make it yourself in our workshop! We have all the tools, and a carpenter is there to show you how to use them. You do not need any experience. Large pieces can stay with us for up to three weeks. Open from Wednesday to Sunday, ten to eight."
+     ]
+    },
+    {
+     "title": "G: Desk by the Week",
+     "paras": [
+      "Peace and quiet in the middle of town. We have twelve desks, fast internet and good coffee, and telephone calls are allowed only in the kitchen. There is no contract: you pay for a week and you stay for a week. Open from Monday to Friday, eight to six."
+     ]
+    },
+    {
+     "title": "H: St Anne's Hall",
+     "paras": [
+      "A hall for eighty guests, with tables, chairs and a large kitchen that you are welcome to use. Everything is on the ground floor. The hall is for rent at weekends only, because the other five days belong to a nursery school."
+     ]
+    },
+    {
+     "title": "I: The Music Barn",
+     "paras": [
+      "Five rooms with thick walls, two pianos and a complete set of drums. Make as much noise as you like! You pay by the hour, and beginners are welcome. We are open every day from nine in the morning until seven in the evening. Students pay half."
+     ]
+    },
+    {
+     "title": "J: Hill Farm",
+     "paras": [
+      "Get your team out of the office! Our bright meeting room for up to sixteen people is only twenty minutes from the city and looks out over the fields. The price for the day includes coffee, cake and a hot lunch. Please note that we have no bedrooms, and that the room closes at six."
+     ]
+    }
+   ],
+   "gloss": {
+    "as you like": "tùy ý bạn",
+    "lowest": "thấp nhất",
+    "run out of space": "hết chỗ để đồ",
+    "moving": "chuyển nhà",
+    "heated": "có sưởi ấm",
+    "storage rooms": "phòng để đồ, kho chứa đồ",
+    "square metres": "mét vuông",
+    "at any hour": "vào bất cứ giờ nào",
+    "rent it": "thuê nó",
+    "offer": "có, cung cấp",
+    "up to": "tối đa, nhiều nhất là",
+    "cook": "đầu bếp",
+    "have to": "phải",
+    "lift a finger": "động tay vào việc gì",
+    "car park": "bãi đỗ xe",
+    "available": "cho thuê được, còn trống",
+    "next door": "ở ngay bên cạnh",
+    "just big enough for": "chỉ vừa đủ rộng cho",
+    "a book": "một cuốn sách",
+    "thesis": "luận văn, luận án",
+    "fixed times": "những giờ cố định",
+    "shortest": "ngắn nhất",
+    "workshop": "xưởng",
+    "carpenter": "thợ mộc",
+    "pieces": "món đồ (đang làm)",
+    "can stay with us": "để lại chỗ chúng tôi được",
+    "peace and quiet": "sự yên tĩnh",
+    "telephone calls": "các cuộc gọi điện thoại",
+    "hall": "hội trường, phòng lớn",
+    "are welcome to use": "cứ thoải mái dùng",
+    "ground floor": "tầng trệt",
+    "for rent": "cho thuê",
+    "nursery school": "trường mẫu giáo",
+    "as much noise as you like": "ồn bao nhiêu tùy thích",
+    "by the hour": "theo giờ",
+    "a complete set of drums": "một bộ trống đầy đủ",
+    "are welcome": "được chào đón",
+    "pay half": "trả một nửa giá",
+    "get your team out of the office": "hãy đưa cả nhóm ra khỏi văn phòng",
+    "bright": "sáng sủa",
+    "looks out over": "nhìn ra"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-1",
+     "prompt": "Julia wants to take the eleven people in her department away from their desks for a whole Thursday, to plan the coming year. She would rather not have to think about food. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "J"
+     ],
+     "explain": "Hill Farm có phòng họp “for up to sixteen people”, ở ngoài thành phố, và giá đã gồm “a hot lunch”. Phòng của The Bell cũng lo hết đồ ăn, nhưng chỉ cho thuê “from Friday to Sunday”, mà Julia cần ngày thứ Năm."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-2",
+     "prompt": "Ngoc plays the drums, and her neighbours have had enough. She would like to practise somewhere else twice a week, but she never finishes work before eight in the evening. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "D"
+     ],
+     "explain": "Ở Basement Nine có trống, và Ngọc đến được “whenever you want”. The Music Barn cũng có trống, nhưng đóng cửa lúc “seven in the evening”, khi Ngọc còn đang làm việc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-3",
+     "prompt": "Henrik is going to work abroad for a year and is giving up his flat. He wants to keep his furniture, and his sister must be able to fetch a few things now and then. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "B"
+     ],
+     "explain": "Safe and Dry cho thuê phòng để đồ “for a month or for years”, và “anybody you trust can open your door”, nên chị hoặc em gái của Henrik vào lấy đồ được. The Bench cũng nhận giữ đồ lớn, nhưng chỉ “for up to three weeks”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-4",
+     "prompt": "Tomás teaches yoga. He is looking for a room with enough floor for fifteen people every Tuesday evening from seven to half past eight. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "X"
+     ],
+     "explain": "Mỗi nơi hỏng một điều: St Anne's Hall chỉ cho thuê cuối tuần, phòng của The Bell từ thứ Sáu đến Chủ nhật, Hill Farm đóng cửa lúc sáu giờ. Basement Nine mở cả buổi tối, nhưng mỗi phòng chỉ “just big enough for five people”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-5",
+     "prompt": "Agnes has three chapters of her novel left to write. She wants to get away from home for a week and not even think about shopping or cooking. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "E"
+     ],
+     "explain": "Mill House dành cho người “who have something to finish: a book”, có phòng ngủ và phục vụ cả ba bữa. Hill Farm cũng ở ngoài thành phố và có bữa trưa, nhưng “we have no bedrooms”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-6",
+     "prompt": "Samira usually works from home, but there will be builders in her flat for the next three weeks. She has a long translation to finish and needs to concentrate, and at half past four she has to pick her daughter up from school. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "G"
+     ],
+     "explain": "Desk by the Week yên tĩnh, không có hợp đồng và trả theo tuần, vừa đủ cho ba tuần. The Hub thì phải thuê “at least six months” và “there is always somebody to talk to”; Mill House yên tĩnh nhưng phải ở lại năm ngày, trong khi chiều nào Samira cũng đón con."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-7",
+     "prompt": "Duc has drawn a bookcase that fits exactly under his stairs. He would like to build it with his own hands, although he owns nothing but a hammer and has never done anything like it. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "F"
+     ],
+     "explain": "The Bench có “all the tools”, có thợ mộc chỉ cách làm, và “You do not need any experience”. Không nơi nào khác trong mười quảng cáo có đồ nghề làm mộc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-ghep-tieu-de-2-8",
+     "prompt": "Paul is planning his father's eightieth birthday, which is on a Saturday. There will be forty guests, and his aunts insist on doing all the cooking. His father cannot climb stairs. Advertisement: ___ (A–J hoặc X)",
+     "answers": [
+      "H"
+     ],
+     "explain": "St Anne's Hall có bếp “that you are welcome to use”, mọi thứ ở tầng trệt và cho thuê cuối tuần. Phòng của The Bell cũng không có bậc thềm, nhưng “you cannot bring your own food”, mà các cô các dì của Paul muốn tự nấu."
+    }
+   ]
+  }
+ ]
+}

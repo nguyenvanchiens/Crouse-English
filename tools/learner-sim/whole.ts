@@ -47,6 +47,7 @@ for (const life of lives) {
     months: Math.round(s.day / 30.4),
     sessions: s.sessions,
     stories: s.stories,
+    sets: s.sets,
     hours: s.hours,
     "words met": s.met,
     "known that day": s.known.length,

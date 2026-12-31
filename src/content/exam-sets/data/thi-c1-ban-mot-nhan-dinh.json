@@ -1,0 +1,260 @@
+{
+ "slug": "thi-c1-ban-mot-nhan-dinh",
+ "level": "C1",
+ "vi": "Bàn về một câu nhận định",
+ "lead": "Bạn sẽ biết cách bàn với một người khác khoảng sáu phút chỉ về một câu trừu tượng: câu ấy có thể nghĩa là gì, đúng tới đâu, ở nơi khác thì sao, và hai người cùng nghĩ thế nào. Sau đó bạn nói một mình một phút về một câu khác.",
+ "how": {
+  "title": "Cách bàn về một câu nhận định",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Ở một số kỳ thi bậc C1, hai người thi nhận **một câu duy nhất**, thường là một câu trừu tượng, rồi bàn với nhau khoảng sáu phút. Thường không có danh sách ý để đi qua (phần tập dưới đây cho thêm vài gợi ý), cũng không có gì để chọn, nên nhiều người nói “I agree” xong là hết chuyện. Không có câu trả lời đúng: người ta nghe xem bạn có **đào sâu được câu ấy** và có **đáp lời người kia** không."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1. Tìm chữ mạnh nhất** trong câu: only, always, never, the best, the more … the more …. Phần lớn cuộc bàn luận nằm ở chữ đó. **Bước 2. Nói lại câu ấy bằng lời của mình** và cho một ví dụ nhỏ. **Bước 3. Hỏi người kia hiểu thế nào.** Hai người có thể đang nghĩ tới hai điều khác nhau. **Bước 4. Nhìn từ nhiều phía** (bảng dưới). **Bước 5. Sửa lại câu ấy** thành một câu mà cả hai chấp nhận được: đó là một cách kết rất tự nhiên."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Nhìn từ đâu",
+     "Tự hỏi"
+    ],
+    "rows": [
+     [
+      "Nghĩa",
+      "Chữ chính ở đây hiểu thế nào? Ai có thể đã nói câu này?"
+     ],
+     [
+      "Người gần, người xa",
+      "Ở nhà, ở chỗ làm, với người lạ có giống nhau không?"
+     ],
+     [
+      "Ví dụ ngược lại",
+      "Có lần nào chuyện xảy ra trái hẳn không?"
+     ],
+     [
+      "Nơi khác, thời khác",
+      "Ở nước khác, hay thời ông bà mình, có còn đúng không?"
+     ],
+     [
+      "Nếu không có nó",
+      "Giả sử điều ấy biến mất thì sao?"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn muốn",
+     "Câu dùng được",
+     "Nghĩa"
+    ],
+    "rows": [
+     [
+      "Nói mình hiểu câu ấy thế nào",
+      "I take it to mean that …",
+      "Tôi hiểu câu ấy có nghĩa là …"
+     ],
+     [
+      "Hỏi người kia muốn nói gì",
+      "What exactly do you mean by “free”?",
+      "Chính xác thì bạn hiểu chữ “free” là gì?"
+     ],
+     [
+      "Kiểm lại ý người kia",
+      "So are you saying that …?",
+      "Vậy ý bạn là …?"
+     ],
+     [
+      "Đồng ý một nửa",
+      "That may be true of children, but it's hardly true of adults.",
+      "Với trẻ con thì có thể đúng, với người lớn thì khó mà đúng."
+     ],
+     [
+      "Đưa ví dụ ngược lại",
+      "I can think of a case where the opposite happened.",
+      "Tôi nhớ một trường hợp mà chuyện xảy ra ngược lại."
+     ],
+     [
+      "Tìm chỗ chung",
+      "Perhaps we can agree on this much: …",
+      "Có lẽ ta nhất trí được với nhau chừng này: …"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“Old friends are the best friends.” I take it to mean that nobody knows you as well as those who knew you at fifteen. But “best” in what way? My oldest friend knows all my stories; it was a new one who sat with me in hospital.",
+    "vi": "“Bạn cũ là bạn tốt nhất.” Tôi hiểu là không ai biết ta rõ bằng những người biết ta từ năm mười lăm tuổi. Nhưng “tốt nhất” theo nghĩa nào? Người bạn lâu nhất của tôi thuộc hết chuyện của tôi; nhưng người ngồi với tôi trong bệnh viện lại là một người bạn mới.",
+    "note": "Ba việc trong ba câu: nói lại bằng lời mình, hỏi vào chữ mạnh (best), đưa một ví dụ ngược lại. Câu sửa có thể là: Old friends know you best, but they aren't always the ones who help you most."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "People in Europe are always direct, and Asians never say no.",
+    "right": "Some of the people I've worked with in Germany were quite direct, whereas in my family a “no” is often left unsaid.",
+    "why": "Nói về nước khác là chỗ dễ sa vào lối vơ đũa cả nắm: always, never, cả một châu lục. Hãy nói điều bạn đã thấy, ở đâu, với ai, hoặc thêm tend to, some, in my experience."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy thường gặp:** đồng ý ngay từ câu đầu nên không còn gì để bàn; nói một mạch một phút trong khi người kia ngồi chờ; kể ví dụ mà không nói nó chứng tỏ điều gì. Bí ý thì đừng im lặng: quay lại **chữ mạnh** trong câu, hoặc hỏi người kia một ví dụ. Hai việc ấy lúc nào cũng làm được."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Tìm chữ mạnh nhất, nói lại câu ấy bằng lời mình, rồi hỏi người kia hiểu thế nào.",
+     "Mỗi lượt nói: đáp lại, thêm một phía mới hoặc một ví dụ, rồi hỏi lại.",
+     "Sau mỗi ví dụ, nói một câu nó cho thấy điều gì.",
+     "Kết bằng cách cùng sửa lại câu nhận định cho đúng hơn."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "discuss",
+   "title": "Lịch sự có phải là nói dối?",
+   "task": "Talk to your partner for about six minutes about this statement: “Politeness is only a friendly way of lying.” Say what you think it means and how far you agree. Give reasons and examples, react to what your partner says, and try to come to a view that you can both accept. The points below may help you.",
+   "options": [
+    "What the statement means, and the word “only”",
+    "Politeness among family and friends",
+    "Politeness at work",
+    "Politeness in other countries",
+    "A world without politeness"
+   ],
+   "voice": "bf_isabella",
+   "turns": [
+    {
+     "partner": "So this is our statement: “Politeness is only a friendly way of lying.” It sounds clever, but I'm not sure what it's really claiming. How do you understand it?",
+     "vi": "Vậy đây là câu của ta: “Lịch sự chỉ là một cách nói dối thân thiện.” Nghe thì hay, nhưng tôi không chắc nó thật sự muốn khẳng định điều gì. Bạn hiểu câu này thế nào?",
+     "you": "Nói lại câu ấy bằng lời của bạn, cho một ví dụ nhỏ trong đời thường, rồi hỏi người kia có hiểu như thế không.",
+     "model": "I take it to mean that polite people hide what they really think. When my aunt gives me a jumper I'd never wear, I tell her it's lovely, and strictly speaking that isn't true. Is that how you read it, too?"
+    },
+    {
+     "partner": "Mm, that's one way into it. For me, the word that matters is “only”. It doesn't say that polite people lie now and then. It says that's all politeness is. Would you go as far as that?",
+     "vi": "Ừm, đó là một cách tiếp cận. Với tôi, chữ quan trọng là “chỉ”. Câu này không nói người lịch sự thỉnh thoảng nói dối. Nó nói lịch sự chỉ có thế thôi. Bạn có đi xa đến mức đó không?",
+     "you": "Nói bạn đồng ý với chữ only tới đâu: thừa nhận phần đúng trước, rồi nêu một kiểu lịch sự không dính gì tới nói dối.",
+     "model": "No, not that far. There's some truth in it, because we do soften things. But when I hold a door open, or let somebody finish a sentence, I'm not hiding anything. So what kind of lie would that be?"
+    },
+    {
+     "partner": "Let me push you a little, then. At the end of a dreadful evening we all say, “Thank you, it was lovely.” Everybody knows it isn't true. So why do we go on saying it?",
+     "vi": "Thế để tôi hỏi khó bạn một chút nhé. Cuối một buổi tối tệ hại, ai cũng nói: “Cảm ơn, vui lắm.” Ai cũng biết là không phải. Vậy sao ta cứ nói mãi như thế?",
+     "you": "Giải thích vì sao người ta vẫn nói câu ấy, và theo bạn đó có phải là nói dối không. Hỏi lại người kia.",
+     "model": "Perhaps because we aren't really describing the evening. We're thanking somebody who spent all day cooking. A lie is meant to deceive people, and nobody's deceived here. Or would you still call it a lie?"
+    },
+    {
+     "partner": "To be honest, I keep changing my mind about that. It all depends what we mean by a lie, doesn't it? Where would you draw the line between being kind and being dishonest?",
+     "vi": "Nói thật là chuyện đó tôi cứ đổi ý mãi. Tất cả tùy ta hiểu nói dối là gì, đúng không? Theo bạn, đâu là ranh giới giữa tử tế và không thành thật?",
+     "you": "Nói rõ ranh giới ấy nằm ở đâu, rồi so một ví dụ vô hại với một ví dụ mà lời nói khéo gây hại.",
+     "model": "I'd draw it where somebody gets hurt. If my friend has just had a terrible haircut, saying it's nice does no harm. If I praise her hopeless business plan and she borrows money because of it, that isn't politeness any more."
+    },
+    {
+     "partner": "Let's think about work for a moment. My last boss was always charming to me, and then I heard from a colleague that he was unhappy with everything I did. Wouldn't rudeness have been more honest?",
+     "vi": "Ta nghĩ tới chỗ làm một chút nhé. Sếp cũ của tôi lúc nào cũng dễ mến với tôi, thế rồi tôi nghe một đồng nghiệp nói là ông ấy chẳng hài lòng với việc gì tôi làm cả. Cứ thô lỗ thì chẳng phải thành thật hơn sao?",
+     "you": "Đồng ý một nửa: ông sếp đã sai ở đâu? Rồi tách hai điều hay bị lẫn vào nhau: nói rõ và nói thô.",
+     "model": "He certainly owed you the truth, so in that sense he let you down. But he had a third choice. He could have told you plainly and still been friendly. Being clear is one thing and being rude is another, don't you think?"
+    },
+    {
+     "partner": "Well, there are people who only listen when you're blunt with them. Can you think of a time when plain speaking did some good, or when somebody was too polite?",
+     "vi": "Ừ thì cũng có những người chỉ chịu nghe khi ta nói thẳng thừng. Bạn có nhớ lần nào mà nói thẳng lại hay, hoặc có ai đó lịch sự quá mức không?",
+     "you": "Kể một chuyện thật ngắn, hai hoặc ba câu, rồi nói nó cho thấy điều gì.",
+     "model": "One comes to mind. My father had been coughing for months, and we all remarked, very politely, that he looked tired. Then my little niece told him he sounded like an old bus, and he finally saw a doctor. So bluntness has its uses."
+    },
+    {
+     "partner": "Let's look a bit further from home. I've worked with people who just say no, and with others who say, “That may be a little difficult.” Would you call one of them more polite than the other?",
+     "vi": "Ta nhìn ra xa hơn một chút nhé. Tôi từng làm việc với những người nói thẳng là không, và với những người khác thì nói: “Việc đó có lẽ hơi khó.” Bạn có cho là bên nào lịch sự hơn bên kia không?",
+     "you": "So hai cách nói ấy bằng điều bạn từng thấy ở nhà mình hoặc ở nơi khác. Đừng nói cả một nước đều như nhau.",
+     "model": "Not necessarily. In my family in Vietnam, “I'll think about it” usually means no, and all of us hear the no. A visitor might feel deceived, but he just hasn't learnt the code yet. Of course, not every family is the same."
+    },
+    {
+     "partner": "What strikes me is that the same words can be clear to one person and misleading to the next. That makes me wonder whether we need politeness at all. Suppose everybody said exactly what they thought for one whole day. What would happen?",
+     "vi": "Điều tôi để ý là cùng những lời ấy, người này thì hiểu rõ, người kia lại hiểu lầm. Điều đó khiến tôi tự hỏi ta có cần tới lịch sự không. Giả sử suốt cả một ngày ai cũng nói đúng những gì mình nghĩ. Chuyện gì sẽ xảy ra?",
+     "you": "Tưởng tượng ngày ấy: một điều hay và một điều dở, dùng would, rồi nói nó cho thấy lịch sự để làm gì.",
+     "model": "We'd learn a few useful things before breakfast, and by lunchtime nobody would be speaking to anybody. People would also stop sharing half-finished ideas, for fear of being laughed at. So in the end we might hear less of the truth, not more."
+    },
+    {
+     "partner": "Goodness, I think I'd stay in bed that day. Now, we ought to come to some sort of view together. Suppose we were allowed to rewrite the statement. What would you change?",
+     "vi": "Trời, chắc hôm đó tôi nằm lì trên giường. Nào, ta cũng nên đi tới một quan điểm chung. Giả sử ta được phép viết lại câu này. Bạn sẽ sửa gì?",
+     "you": "Đề nghị một câu mới mà cả hai có thể chấp nhận, dựa vào điều đã nói với nhau, rồi hỏi người kia thấy thế nào.",
+     "model": "I'd begin by crossing out “only”. Then perhaps this: politeness is a way of being honest without hurting people more than we have to. That would leave your old boss out, because he was friendly but not honest. How does that sound to you?"
+    },
+    {
+     "partner": "I'd be happy with something along those lines, as long as we admit that politeness can go wrong. Would you sum up for us? Where did we start, and what do we think now?",
+     "vi": "Đại loại như thế thì tôi thấy ổn, miễn là ta thừa nhận lịch sự cũng có lúc phản tác dụng. Bạn tóm lại giúp ta nhé? Ta bắt đầu từ đâu, và bây giờ ta nghĩ gì?",
+     "you": "Tóm lại trong hai, ba câu: câu ban đầu, điều hai người cùng nghĩ, và lúc nào thì lịch sự thành nói dối.",
+     "model": "We started with the idea that politeness is nothing but lying. We both see some truth in that, since kind words can hide what somebody needs to know. Usually, though, nobody's deceived. It only becomes a lie when it keeps something important from people."
+    }
+   ],
+   "checklist": [
+    "Tôi đã nói lại câu nhận định bằng lời của mình và bàn về chữ only.",
+    "Tôi đã hỏi lại người kia ít nhất ba lần, có lần hỏi xem họ hiểu thế nào.",
+    "Ít nhất hai lần tôi thừa nhận phần đúng rồi mới nêu điều còn thiếu.",
+    "Tôi có một ví dụ trái với câu ấy và một ví dụ từ nơi khác, và nói mỗi ví dụ cho thấy điều gì.",
+    "Cuối cùng hai người có một câu mà cả hai chấp nhận được."
+   ],
+   "sound": {
+    "hash": "437af06e",
+    "bytes": 614252,
+    "seconds": 122.7,
+    "at": [
+     0.2,
+     11.23,
+     25.86,
+     37.59,
+     49.37,
+     62.34,
+     72.02,
+     83.56,
+     99.43,
+     111.23
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Nói một mình về câu thứ hai",
+   "task": "The examiner now gives you another statement to talk about alone: “The more choice we have, the harder we are to please.” You have a minute to think. Then talk for about one minute: say what you think it means, give an example, and explain how far you agree.",
+   "talk": 1,
+   "hints": [
+    "I take this to mean that …",
+    "On the whole, I'd agree. When I was …",
+    "Having said that, it's hardly true of …",
+    "I can think of a case where …",
+    "So I'd put it like this: …"
+   ],
+   "model": [
+    "I take this to mean that choice, which ought to make us happy, can have the opposite effect: the more there is on the shelf, the more we think about what we've left behind.",
+    "On the whole, I'd agree. When I was a child, the ice cream man in our street had two flavours, and I was delighted every single time. Last week I stood in front of thirty-two of them, took ten minutes to decide, and spent the whole walk home wishing I'd had the mango.",
+    "Having said that, it's hardly true of the big things in life. My grandmother couldn't choose her job, and she had very little say in whom she married. I don't believe for a moment that it made her easier to please. So I'd put it like this: too much choice is a nuisance in a shop, but too little can spoil a life."
+   ],
+   "checklist": [
+    "Tôi nói lại câu nhận định bằng lời của mình trước khi cho biết ý kiến.",
+    "Tôi có một ví dụ cụ thể và nói nó cho thấy điều gì.",
+    "Tôi nói rõ câu ấy đúng ở đâu và không đúng ở đâu.",
+    "Tôi kết bằng một câu gọn, có thể là chính câu ấy đã được sửa lại."
+   ],
+   "follow": [
+    {
+     "q": "Does the statement also apply to people, for example when we are looking for friends or for a partner?",
+     "model": "I'm afraid it does, to some extent. When you grow up in a small place, you make friends with whoever lives next door, and you put up with their faults. In a big city, or on the internet, there's always somebody else who might suit you better, so it's tempting to give up at the first quarrel. The trouble is that people only become dear to us with time. You can't find that out by looking at a hundred photographs."
+    },
+    {
+     "q": "How much choice should parents give to young children?",
+     "model": "Some, but not too much, and never about everything. If you ask a four-year-old what she'd like for dinner, you'll be there all evening. If you ask whether she'd like carrots or peas, she feels important, and you still get vegetables on the plate. As she grows older, the questions can become bigger. And then parents have to accept the answer, of course, which is probably the hardest part."
+    }
+   ],
+   "sound": {
+    "hash": "ccd5412f",
+    "bytes": 325412,
+    "seconds": 65,
+    "at": [
+     0.2,
+     12.4,
+     32.49,
+     53.68,
+     60.84
+    ]
+   }
+  }
+ ]
+}

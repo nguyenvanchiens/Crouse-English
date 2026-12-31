@@ -1,0 +1,344 @@
+{
+ "thi-a2-nghe-ghi-chu": {
+  "level": "A2",
+  "after": 12,
+  "skill": "listen",
+  "about": "listen to a station or shop announcement and to a voicemail and write down a time, a name, a number, a word; then one conversation where five people are matched to things"
+ },
+ "thi-a2-dien-vao-bai": {
+  "level": "A2",
+  "after": 15,
+  "skill": "language",
+  "about": "short texts with gaps, choosing from three and writing one word; the point taught: is/are + V3 (is made, is spoken, are sold), offer against invite and ask, prefer to"
+ },
+ "thi-a2-ban-roi-chon": {
+  "level": "A2",
+  "after": 18,
+  "skill": "speak",
+  "about": "talk with a partner about five ideas shown as a list, say what you think of each, ask back, choose one together; then the examiner's questions on the same subject"
+ },
+ "thi-b1-nghe-ghi-chu": {
+  "level": "B1",
+  "after": 6,
+  "skill": "listen",
+  "about": "one speaker: a recorded message, then a talk of about 250 words; notes completed with one or two words or a number"
+ },
+ "thi-b1-bien-bao-va-ghep-bai": {
+  "level": "B1",
+  "after": 9,
+  "skill": "read",
+  "about": "what notices and short messages say (rules, conditions, consequences), then four people matched to six short advertisements"
+ },
+ "thi-b1-dat-cau-vao-bai": {
+  "level": "B1",
+  "after": 14,
+  "skill": "read",
+  "about": "five sentences removed from a text of about 300 words, eight to choose from; the point taught: words that point back (this, these, one, such) and links of result (as a result, for this reason, so that)"
+ },
+ "thi-b1-ban-ke-hoach": {
+  "level": "B1",
+  "after": 19,
+  "skill": "speak",
+  "about": "plan something with a partner in about three minutes: share out what is to be done, react, use echo questions (Did she?), agree"
+ },
+ "thi-b2-ghep-nguoi-noi": {
+  "level": "B2",
+  "after": 4,
+  "skill": "listen",
+  "about": "four people speak about the same subject, each matched to one of six statements; then two people talk: what do they agree about, what not"
+ },
+ "thi-b2-dien-tu-vao-bai": {
+  "level": "B2",
+  "after": 6,
+  "skill": "language",
+  "about": "two texts with gaps: choosing the word that goes with its neighbours (four options), and writing one word; the point taught: make / find / think it + adjective + to do, and verbs told apart by what follows them (prove, result in, end in, lead to)"
+ },
+ "thi-b2-nghe-ghi-chu": {
+  "level": "B2",
+  "after": 8,
+  "skill": "listen",
+  "about": "two public announcements (station, airport: terminate, connection, owing to), then a talk of about 400 words with sentences to complete in one to three words"
+ },
+ "thi-b2-dat-cau-vao-bai": {
+  "level": "B2",
+  "after": 9,
+  "skill": "read",
+  "about": "six sentences removed from an article of about 450 words, seven to choose from"
+ },
+ "thi-b2-hai-buc-tranh": {
+  "level": "B2",
+  "after": 11,
+  "skill": "speak",
+  "about": "one minute alone comparing two pictures and answering a question on them, twice with other pictures; then a short question on a partner's pictures"
+ },
+ "thi-b2-nhieu-bai-ngan": {
+  "level": "B2",
+  "after": 12,
+  "skill": "read",
+  "about": "four short texts by four people and eight statements to match; phrases that carry an attitude (it never crossed my mind, I'd be the last to, out of politeness, keep it up)"
+ },
+ "thi-b2-viet-lai-cau": {
+  "level": "B2",
+  "after": 14,
+  "skill": "language",
+  "about": "the second sentence completed with a given word so that it means the same (two to five words), and words made from a word in capitals in a running text"
+ },
+ "thi-b2-cum-dong-tu": {
+  "level": "B2",
+  "after": 16,
+  "skill": "language",
+  "about": "twenty-four phrasal verbs of the level that no lesson teaches, by situation, then in gaps and in place of a longer wording"
+ },
+ "thi-b2-ban-va-chon": {
+  "level": "B2",
+  "after": 19,
+  "skill": "speak",
+  "about": "about three minutes with a partner on five proposals, weighing each, answering objections, then a decision on two; then the examiner's questions"
+ },
+ "thi-c1-dong-y-hay-khong": {
+  "level": "C1",
+  "after": 3,
+  "skill": "listen",
+  "about": "three short conversations: what do the speakers agree or disagree about, what does one of them really mean; spoken idioms of expectation, preference, agreement (hadn't bargained for, I'd sooner, I'm with you there)"
+ },
+ "thi-c1-dat-cau-vao-bai": {
+  "level": "C1",
+  "after": 5,
+  "skill": "read",
+  "about": "six sentences removed from an article of about 500 words, seven to choose from"
+ },
+ "thi-c1-dung-sai-khong-co": {
+  "level": "C1",
+  "after": 7,
+  "skill": "read",
+  "about": "true, false or not in the text, on a dense text of rules or information of about 400 words and on a report; what a restriction still allows"
+ },
+ "thi-c1-ghep-nguoi-noi": {
+  "level": "C1",
+  "after": 8,
+  "skill": "listen",
+  "about": "five people speak about the same subject; each matched to a reason and to a feeling, which are only hinted at"
+ },
+ "thi-c1-cum-co-dinh": {
+  "level": "C1",
+  "after": 9,
+  "skill": "language",
+  "about": "thirty fixed pairs of the level (verb + noun, adjective + noun, noun + preposition) and second, abstract meanings of known words (grasp an idea, honour a commitment, register a change), then a text with gaps, four options"
+ },
+ "thi-c1-bon-y-kien": {
+  "level": "C1",
+  "after": 10,
+  "skill": "read",
+  "about": "four writers give their opinion of the same matter in about 110 words each: who shares whose view, who differs from all the others"
+ },
+ "thi-c1-viet-lai-cau": {
+  "level": "C1",
+  "after": 11,
+  "skill": "language",
+  "about": "the second sentence completed with a given word (three to six words), words made from a word in capitals in a running text, and one word written in gaps; the points taught: that of / those of, if anything, not unlike, the spelling before -able"
+ },
+ "thi-c1-nghe-bai-noi-dai": {
+  "level": "C1",
+  "after": 12,
+  "skill": "listen",
+  "about": "a talk of about 550 words with notes to complete in one to three words, then an interview of about 400 words with questions on attitude"
+ },
+ "thi-c1-bai-noi-ba-phut": {
+  "level": "C1",
+  "after": 13,
+  "skill": "speak",
+  "about": "a prepared talk of three minutes on one of two subjects, with a beginning, two or three points, an end; then two questions nobody has prepared for"
+ },
+ "thi-c1-thanh-ngu-va-cum-dong-tu": {
+  "level": "C1",
+  "after": 14,
+  "skill": "language",
+  "about": "thirty phrasal verbs and idioms of the level that no lesson teaches, by situation, told apart from near ones, then in gaps and in place of plainer wording"
+ },
+ "thi-c1-thao-luan": {
+  "level": "C1",
+  "after": 16,
+  "skill": "speak",
+  "about": "a discussion of about four minutes with a partner on five points, building on what they say, half-agreeing, moving towards a decision; then the examiner's questions"
+ },
+ "thi-a2-doc-thong-bao": {
+  "level": "A2",
+  "after": 9,
+  "skill": "read",
+  "about": "five very short texts (a sign, a text message, an e-mail, a notice, a label), each with one question: what does it say, or why was it written, three close meanings; then three short texts by three people about the same thing and six or seven questions \"Who ...?\" matched to them; words of such texts: way (= cách: an easier way to), return (= trả lại), lend and lent, less than, hardly ever, look forward to, become + adjective"
+ },
+ "thi-a2-ke-chuyen-theo-tranh": {
+  "level": "A2",
+  "after": 20,
+  "skill": "write",
+  "about": "a story of 35 to 50 words told from three pictures: twice, first said aloud, then written; linking words of a story, past simple, one past continuous. The pictures: three drawings of the lessons if three of them can honestly make one small story, else three scenes told in one English line each under \"given\" (say in how that the exam shows drawings)"
+ },
+ "thi-b1-ta-anh": {
+  "level": "B1",
+  "after": 11,
+  "skill": "speak",
+  "about": "one picture described alone for one minute, twice with other pictures (talk parts with ONE picture each): where things are (in the background, on the left), what people are doing, what they may feel or be (looks, seems, might), and going round a word one does not know (it's a thing for ..., a kind of ..., you use it to ...)"
+ },
+ "thi-b1-nghe-hai-nguoi": {
+  "level": "B1",
+  "after": 12,
+  "skill": "listen",
+  "about": "four or five very short recordings with one question of three options each; then a talk of two friends: what do both of them think; then an interview of about 300 words with five or six questions; the openers that point to the real answer (The thing is, To be honest, What I do miss is)"
+ },
+ "thi-b1-chon-tu-vao-bai": {
+  "level": "B1",
+  "after": 16,
+  "skill": "language",
+  "about": "about twenty everyday pairs and words of the level that no lesson teaches (sign up for, make a list, make a phone call, give somebody a lift, be disappointed with, admit, afford, turn down and so on: look at what is taught first), then a text with six gaps and four options, then a text with six gaps of one word"
+ },
+ "thi-b2-cum-tu-co-dinh": {
+  "level": "B2",
+  "after": 13,
+  "skill": "language",
+  "about": "about twenty-eight set phrases of the level no lesson teaches: verb + noun (take into account, set an example, play a part in, make a living), adjective + preposition (opposed to, capable of), if it weren't for / but for, fewer and less, put somebody off in its two senses, bring up, pick out; nouns whose stem changes (assume - assumption, describe - description, receive, consume, decide, prove); then a text with gaps"
+ },
+ "thi-b2-nghe-phong-van": {
+  "level": "B2",
+  "after": 15,
+  "skill": "listen",
+  "about": "a short news bulletin of four items heard once with true or false statements, then an interview of about 450 words with seven questions of three options on opinions and reasons; spoken signals (mind you, having said that, not that I ...), an unreal past whose condition is hidden (without those years I'd never have ...)"
+ },
+ "thi-b2-viet-don-va-luan": {
+  "level": "B2",
+  "after": 17,
+  "skill": "write",
+  "about": "a letter of application of 140 to 190 words written against an advertisement (which job, one's own experience set against what is asked, a question), then an essay of 140 to 190 words from a statement and two notes plus an idea of one's own; the frame and the phrases of both"
+ },
+ "thi-c1-cum-gioi-tu": {
+  "level": "C1",
+  "after": 6,
+  "skill": "language",
+  "about": "about thirty-five prepositional phrases, verbs with their preposition and formal linkers of the level that no lesson teaches (under the impression that, with a view to, in view of, on the brink of, at odds with, account for, lie in, put down to, amount to, be down to, resent ... V-ing, not having been told, express reservations about, by virtue of, in the wake of and others of that kind: far beyond these examples), told apart from near ones; then a text of eight gaps with four options and one of eight gaps of one word"
+ },
+ "thi-c1-viet-bai-tu-ghi-chu": {
+  "level": "C1",
+  "after": 8,
+  "skill": "write",
+  "about": "an essay of 220 to 260 words from exam notes (three measures or points, three quoted opinions): choose two, say which is stronger and why, use the opinions in one's own words; then an article of about 350 words that argues a point for a magazine; planning in five minutes, paragraph by paragraph"
+ },
+ "thi-c1-nghe-roi-tom-tat": {
+  "level": "C1",
+  "after": 12,
+  "skill": "speak",
+  "about": "the other candidate gives a talk of about two minutes (a listen part with notes to complete); then a talk part of one minute: sum it up in one's own words and ask one question that goes further; then the same once more with another talk; the phrases of summing up and of asking"
+ },
+ "thi-c1-thanh-ngu-doi-thoai": {
+  "level": "C1",
+  "after": 13,
+  "skill": "language",
+  "about": "about thirty idioms and set phrases by which speakers show attitude, amount and patience in quick talk, which no lesson or set teaches (the last straw, next to nothing, time and again, in his shoes, fall short of, bank on, it dawned on me, have a point, get the better of, not hold your breath and others of that kind: far beyond these examples), by situation; then three short conversations whose questions turn on such phrases, with other ones that can be understood from the situation"
+ },
+ "thi-c1-giong-nguoi-viet": {
+  "level": "C1",
+  "after": 14,
+  "skill": "read",
+  "about": "a newspaper column of about 550 words read for purpose, tone and irony with six questions of four options (what does an example serve for, what does the writer imply, whom do they mock); the headline that catches a tone, out of four, for two short pieces; then four short reviews and eight statements to match (\"Which reviewer changed their mind?\")"
+ },
+ "thi-c1-ban-mot-nhan-dinh": {
+  "level": "C1",
+  "after": 15,
+  "skill": "speak",
+  "about": "a discussion of about six minutes with a partner on ONE abstract statement (options: the sides to look at it from): what it may mean, asking what the partner means, half-agreeing, an example against, how it is in other countries, coming to a view together; ten turns; then a second statement for one minute alone and the examiner's questions"
+ },
+ "thi-c1-ho-tu": {
+  "level": "C1",
+  "after": 4,
+  "skill": "language",
+  "about": "word families of the level whose stem changes or that take two or three parts at once (prefix, suffix, adverb ending), about forty-two families in three drills grouped by how they are made (verb to noun with a changed stem; noun or adjective to verb, -en, en-, -ify, -ise; negative and adverb together: a word like inexplicably), chosen for how often exams of the level ask for them, each with the phrase it usually stands in (pass legislation); the method: which class of word the gap needs, is it negative, is it plural, is it an adverb; then two texts of eight gaps each with the root in capitals"
+ },
+ "thi-c1-tu-di-doi": {
+  "level": "C1",
+  "after": 7,
+  "skill": "language",
+  "about": "words that go together, as a system, about forty-two in three drills: adverb + adjective (wildly optimistic, highly unlikely, deeply rooted), verb + noun (take its toll, bear a resemblance, raise awareness), adjective + noun (a foregone conclusion, a vicious circle); each drill with wrong options that mean nearly the same but do not go with the word; then two texts of eight gaps with four options each"
+ },
+ "thi-c1-tinh-tu-gioi-tu-va-lien-ket": {
+  "level": "C1",
+  "after": 10,
+  "skill": "language",
+  "about": "about forty-two in three drills: adjectives and nouns with their own preposition (peculiar to, devoid of, immune to, an insight into, a surge in); verbs of three parts with a person and -ing (talk somebody out of, let somebody off, put somebody through, get round to); small words that hold sentences together (so much so that, have yet to, let alone, not so much ... as, if anything, nor need we, however hard ..., for all, as it were, at the outset, in hand); then a text of eight gaps of one word, then ten sentences to rewrite with a given word in three to six words"
+ },
+ "thi-c1-dong-tu-gan-nghia": {
+  "level": "C1",
+  "after": 12,
+  "skill": "language",
+  "about": "about forty-two precise words of the level told apart from their neighbours, in three drills by field: moving away and avoiding (shun, evade, shrug off, dodge), growing and shrinking (surge, dwindle, creep up, soar), saying and judging (dismiss, concede, allege, read too much into, spell out), and other fields that texts of the level live on; what each goes with and how strong it is; then a text of eight gaps with four near words each, and a second one"
+ },
+ "thi-b2-ghep-tieu-de": {
+  "level": "B2",
+  "after": 7,
+  "skill": "read",
+  "about": "five short texts of 60 to 90 words and eight headings, one for each text, three left over: a heading that repeats words of a text but says something else; then eight people looking for something and nine or ten small advertisements, where one person finds nothing (option \"none fits\" in the exam's words); the method for both"
+ },
+ "thi-b2-cau-tao-tu": {
+  "level": "B2",
+  "after": 18,
+  "skill": "language",
+  "about": "about twenty-eight in two drills: verbs from adjectives and nouns with -en (strengthen, widen, shorten), nouns and adjectives with a changed stem, negatives with un-, in-, im-, ir-, dis-, mis-; then set phrases and structures of the level nobody teaches yet (in the hope of V-ing, carry out a survey in the active and the passive, is believed to have been stolen, can't do without, win somebody over, have reservations about, by no means, yet at the head of a sentence); then a text of ten gaps with the root in capitals, then a letter with ten gaps and a box of fifteen words to choose from, each used once (give the box in the task and as the shared options)"
+ },
+ "thi-b1-viet-thu-va-truyen": {
+  "level": "B1",
+  "after": 10,
+  "skill": "write",
+  "about": "an e-mail of about 100 words that answers a friend's e-mail with four notes beside it (react, say which, explain why not, suggest), then a story of about 100 words that goes on from a given first sentence; before them a drill of the phrases of both and of telling a story in past tenses"
+ },
+ "thi-a2-nghe-hoi-thoai-ngan": {
+  "level": "A2",
+  "after": 14,
+  "skill": "listen",
+  "about": "five short talks of two people, each with one question and three answers in English (a thing, a time, a place, a price, a plan that changes while they speak); then one longer talk of about 170 words with five questions of three answers; before them a small drill of about ten everyday phrases of such talks and notices that no lesson teaches (collect = pick up, on the third floor, get here, do some exercise, I can't wait, easy to find)"
+ },
+ "thi-c1-cum-dong-tu-hay-thi": {
+  "level": "C1",
+  "after": 5,
+  "skill": "language",
+  "about": "the phrases of kind \"phrasal\" in tools/exam-sets/.work/c1-untaught.json that are not taught yet (\"taught\": false), those with most votes first, then by rank: fifty to fifty-six of them in four drills of up to fourteen words each, grouped so that phrases one mixes up stand together; where a verb can be separated or stands in the passive, show it; if the list gives out, take from \"idiom\" those with a verb and a particle; then one text of ten gaps that asks for ten of them in a new context. Check each once more before you take it (the list was made by a machine: some are taught under another form, or are too easy for the level). The method in how: how one learns such phrases for good"
+ },
+ "thi-c1-thanh-ngu-hay-thi": {
+  "level": "C1",
+  "after": 6,
+  "skill": "language",
+  "about": "the phrases of kind \"idiom\" in tools/exam-sets/.work/c1-untaught.json that are not taught yet (\"taught\": false), those with most votes first, then by rank: fifty to fifty-six of them in four drills of up to fourteen words each, grouped so that phrases one mixes up stand together; for this set only the odd places of the list as it is ordered (1st, 3rd, 5th ...); idioms on work, decisions, effort and trouble; then one text of ten gaps that asks for ten of them in a new context. Check each once more before you take it (the list was made by a machine: some are taught under another form, or are too easy for the level). The method in how: how one learns such phrases for good"
+ },
+ "thi-c1-thanh-ngu-hay-thi-2": {
+  "level": "C1",
+  "after": 11,
+  "skill": "language",
+  "about": "the phrases of kind \"idiom\" in tools/exam-sets/.work/c1-untaught.json that are not taught yet (\"taught\": false), those with most votes first, then by rank: fifty to fifty-six of them in four drills of up to fourteen words each, grouped so that phrases one mixes up stand together; for this set only the even places of the list as it is ordered (2nd, 4th, 6th ...); half of the questions in short talks of two people: what does the speaker mean; then one text of ten gaps that asks for ten of them in a new context. Check each once more before you take it (the list was made by a machine: some are taught under another form, or are too easy for the level). The method in how: how one learns such phrases for good"
+ },
+ "thi-c1-cum-gioi-tu-2": {
+  "level": "C1",
+  "after": 9,
+  "skill": "language",
+  "about": "the phrases of kind \"prepositional\" in tools/exam-sets/.work/c1-untaught.json that are not taught yet (\"taught\": false), those with most votes first, then by rank: fifty to fifty-six of them in four drills of up to fourteen words each, grouped so that phrases one mixes up stand together; those that open a sentence apart from those that stand inside it; be of + no, great, little + noun as a pattern; then one text of ten gaps that asks for ten of them in a new context. Check each once more before you take it (the list was made by a machine: some are taught under another form, or are too easy for the level). The method in how: how one learns such phrases for good"
+ },
+ "thi-c1-ho-tu-2": {
+  "level": "C1",
+  "after": 13,
+  "skill": "language",
+  "about": "the phrases of kind \"family\" in tools/exam-sets/.work/c1-untaught.json that are not taught yet (\"taught\": false), those with most votes first, then by rank: fifty to fifty-six of them in four drills of up to fourteen words each, grouped so that phrases one mixes up stand together; grouped by how the form is made: out-, over-, under-, mis-, fore-; nouns of a verb and a particle (setback, outbreak, upbringing, drawback); -ical-ly, -able with in- and un-; every word in the phrase it stands in; the last text with the root in capitals; then one text of ten gaps that asks for ten of them in a new context. Check each once more before you take it (the list was made by a machine: some are taught under another form, or are too easy for the level). The method in how: how one learns such phrases for good"
+ },
+ "thi-c1-ket-hop-tu-2": {
+  "level": "C1",
+  "after": 15,
+  "skill": "language",
+  "about": "the phrases of kind \"pair\" in tools/exam-sets/.work/c1-untaught.json that are not taught yet (\"taught\": false), those with most votes first, then by rank: fifty to fifty-six of them in four drills of up to fourteen words each, grouped so that phrases one mixes up stand together; one drill of the four from kind \"pattern\": verbs, adjectives and nouns whose pattern decides (relish, reunite with, object to, take no notice of, go unnoticed, never so much as), and no grammar that a lesson of B2 or C1 already teaches; then one text of ten gaps that asks for ten of them in a new context. Check each once more before you take it (the list was made by a machine: some are taught under another form, or are too easy for the level). The method in how: how one learns such phrases for good"
+ },
+ "thi-c1-viet-thu-va-de-xuat": {
+  "level": "C1",
+  "after": 10,
+  "skill": "write",
+  "about": "a letter or e-mail to a friend of 220 to 260 words that answers every question the friend asked, gives advice and an example and keeps one friendly voice; then a proposal of 220 to 260 words with headings, written for a committee from three notes; before them a drill of the phrases of both (friendly and formal side by side)"
+ },
+ "thi-c1-chon-hai-tranh": {
+  "level": "C1",
+  "after": 4,
+  "skill": "speak",
+  "about": "the long turn with three pictures: choose TWO of them, compare them and answer the two questions written above them within one minute; twice, with other drawings of the lessons; how to speculate (they may well have been ..., she looks as if ..., what strikes me about), how not to describe one picture after the other; after each, one question to the partner answered in half a minute"
+ }
+}

@@ -1,0 +1,1079 @@
+{
+ "slug": "thi-b2-cum-tu-co-dinh",
+ "level": "B2",
+ "vi": "Hai mươi tám cụm từ cố định B2",
+ "lead": "Bạn sẽ học hai mươi tám cụm từ thuộc loại hay bị hỏi trong đề B2, như take into account, capable of, but for. Bạn cũng sẽ biến được những động từ như describe, receive, prove thành danh từ đúng chính tả.",
+ "how": {
+  "title": "Cách làm câu hỏi về cụm từ cố định",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Đề B2 hay kiểm tra xem bạn có biết **những từ nào đi cùng nhau** không. Có ba chỗ thường gặp: bài đọc có chỗ trống với bốn lựa chọn, bài viết lại câu bằng một từ cho sẵn, và bài biến một từ thành từ khác cùng gốc, như động từ thành danh từ. Ở cả ba chỗ, hiểu nghĩa thôi chưa đủ: bạn phải nhớ cả cụm, kèm giới từ của nó."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc cả câu xem câu muốn nói gì. Hai: nhìn **ngay sau chỗ trống**: danh từ nào, giới từ nào, to V hay V-ing? Ba: tự nghĩ ra cụm trước khi nhìn các lựa chọn. Bốn: thử từng lựa chọn và loại từ không đi được với chữ bên cạnh, dù dịch ra nghe rất xuôi. Năm: đọc lại cả câu với từ vừa chọn. **Chữ in hoa trong ngoặc:** nếu có dấu →, câu sau phải cùng nghĩa với câu trước, bạn giữ nguyên dạng của từ in hoa và điền đúng số từ đã ghi, tính cả từ ấy. Nếu chỉ có một câu, bạn đổi dạng từ in hoa cho hợp chỗ trống."
+   },
+   {
+    "kind": "example",
+    "en": "The children ___ great care not to wake the baby. (made / had / took / gave)",
+    "vi": "Bọn trẻ rất cẩn thận để khỏi làm em bé thức giấc.",
+    "note": "Cách nghĩ: sau chỗ trống là great care not to. Cụm cố định là take care, nên chọn took. Made và gave dịch từ tiếng Việt thì nghe cũng được, nhưng không đi với care: đó chính là bẫy của dạng bài này."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Theo sau là",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "if it weren't for: nếu không vì, nếu không nhờ (bây giờ)",
+      "danh từ, rồi would + V",
+      "If it weren't for the noise, I'd love this flat."
+     ],
+     [
+      "if it hadn't been for: nếu không vì, nếu không nhờ (đã qua)",
+      "danh từ, rồi would have + V3",
+      "If it hadn't been for the map, we'd have got lost."
+     ],
+     [
+      "but for: cùng nghĩa với cả hai, trang trọng hơn",
+      "danh từ",
+      "But for the map, we would have got lost."
+     ],
+     [
+      "fewer: ít hơn",
+      "danh từ đếm được, số nhiều",
+      "fewer cars, fewer mistakes"
+     ],
+     [
+      "less: ít hơn",
+      "danh từ không đếm được",
+      "less traffic, less time"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Hai điều dễ nhầm. **Less** vẫn đứng trước một khoảng tiền, thời gian hay quãng đường tính gộp làm một: less than two hours, less than fifty pounds. Còn **put off** có người ở giữa thì thường mang một trong hai nghĩa: The price put me off (giá làm tôi hết muốn mua) và Don't look at me, you're putting me off (làm tôi mất tập trung). Cả hai đều khác với put off một việc, tức là hoãn việc ấy."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ đổi thế nào",
+     "Ví dụ",
+     "Cùng kiểu"
+    ],
+    "rows": [
+     [
+      "-ume thành -umption",
+      "assume, assumption",
+      "consume, consumption"
+     ],
+     [
+      "-scribe thành -scription",
+      "describe, description",
+      "subscribe, subscription"
+     ],
+     [
+      "-ceive thành -ception",
+      "receive, reception (sự đón tiếp)",
+      "perceive, perception"
+     ],
+     [
+      "-de thành -sion",
+      "decide, decision",
+      "conclude, conclusion"
+     ],
+     [
+      "-ve thành -f",
+      "prove, proof",
+      "believe, belief"
+     ],
+     [
+      "Đổi khác hẳn",
+      "lose, loss",
+      "solve, solution; destroy, destruction"
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "He is capable to do the job alone.",
+    "right": "He is capable of doing the job alone.",
+    "why": "Capable đi với of, và sau giới từ là V-ing. Able mới đi với to V: He is able to do the job alone."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Nhìn chữ ngay sau chỗ trống trước khi nhìn các lựa chọn.",
+     "Học cả cụm, kèm giới từ: capable of, opposed to, short of.",
+     "Sau giới từ là V-ing, kể cả sau to của opposed to.",
+     "Fewer đi với danh từ đếm được, less đi với danh từ không đếm được.",
+     "Tạo danh từ: nhớ nhóm đổi giống nhau, như assume và consume."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Động từ đi với danh từ",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "take something into account",
+     "vi": "tính đến, xét đến khi quyết định",
+     "ex": "If you take the travel costs into account, the job isn't so well paid."
+    },
+    {
+     "en": "set an example (to somebody)",
+     "vi": "làm gương (cho ai)",
+     "ex": "Our manager sets a good example by always being on time."
+    },
+    {
+     "en": "play a part in something",
+     "vi": "góp phần vào, có vai trò trong",
+     "ex": "Good food played a part in his recovery."
+    },
+    {
+     "en": "make a living",
+     "vi": "kiếm sống",
+     "ex": "She makes a living by selling her paintings online."
+    },
+    {
+     "en": "come to the conclusion (that)",
+     "vi": "đi đến kết luận (là)",
+     "ex": "I've come to the conclusion that we need a bigger car."
+    },
+    {
+     "en": "have difficulty (in) + V-ing",
+     "vi": "gặp khó khăn khi làm gì",
+     "ex": "I had difficulty finding your house in the dark."
+    },
+    {
+     "en": "take something for granted",
+     "vi": "coi là đương nhiên, không biết quý",
+     "ex": "We take clean water for granted until there isn't any."
+    },
+    {
+     "en": "keep an eye on something",
+     "vi": "trông chừng, để mắt tới",
+     "ex": "Could you keep an eye on my bag for a minute?"
+    },
+    {
+     "en": "lose touch with somebody",
+     "vi": "mất liên lạc với ai",
+     "ex": "I lost touch with most of my classmates after university."
+    },
+    {
+     "en": "bear something in mind",
+     "vi": "ghi nhớ, lưu ý (khi làm gì)",
+     "ex": "Bear in mind that the last train leaves at ten."
+    },
+    {
+     "en": "have no choice but to + V",
+     "vi": "không còn cách nào khác ngoài",
+     "ex": "The last bus had gone, so we had no choice but to walk."
+    },
+    {
+     "en": "catch sight of something",
+     "vi": "chợt nhìn thấy",
+     "ex": "I caught sight of an old friend in the crowd."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-1",
+     "prompt": "When you work out the price, don't forget to ___ the delivery costs into account.",
+     "options": [
+      "put",
+      "bring",
+      "take",
+      "make"
+     ],
+     "answer": 2,
+     "explain": "“… the delivery costs into account” là cụm take something into account: tính đến. Bring và put cũng đi với into, nhưng không đi với account theo nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-2",
+     "prompt": "You're the oldest, so you should ___ a good example to your brothers.",
+     "options": [
+      "set",
+      "make",
+      "do",
+      "have"
+     ],
+     "answer": 0,
+     "explain": "Làm gương là “set a good example”. Tiếng Việt nói “làm” nên dễ chọn make hoặc do, nhưng example không đi với hai từ ấy theo nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-3",
+     "prompt": "Luck ___ a big part in their success.",
+     "options": [
+      "made",
+      "did",
+      "took",
+      "played"
+     ],
+     "answer": 3,
+     "explain": "“Play a (big) part in” là góp phần vào. Took là bẫy: take part in, không có a, nghĩa là tham gia."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-1-4",
+     "prompt": "It isn't easy to ___ a living as a musician. (kiếm sống, một từ)",
+     "answers": [
+      "make",
+      "earn"
+     ],
+     "explain": "“Make a living” hoặc “earn a living” đều đúng: kiếm sống. Nhớ giữ mạo từ a."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-5",
+     "prompt": "After three visits to the garage, we ___ to the conclusion that the car wasn't worth repairing.",
+     "options": [
+      "reached",
+      "came",
+      "arrived",
+      "drew"
+     ],
+     "answer": 1,
+     "explain": "Chữ “to” ngay sau chỗ trống cho biết đáp án: come to the conclusion. Reach và draw đi thẳng với conclusion, không có to; arrive thì đi với at."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-1-6",
+     "prompt": "It was hard for me to understand what he said. → I ___ what he said. (DIFFICULTY, 3–4 từ)",
+     "answers": [
+      "had difficulty understanding",
+      "had difficulty in understanding",
+      "had some difficulty understanding",
+      "had great difficulty understanding",
+      "had real difficulty understanding",
+      "had considerable difficulty understanding",
+      "experienced difficulty understanding",
+      "experienced difficulty in understanding",
+      "found difficulty understanding",
+      "found difficulty in understanding",
+      "was having difficulty understanding"
+     ],
+     "explain": "Have difficulty (in) + V-ing: gặp khó khăn khi làm gì. Đừng viết difficulty to understand.",
+     "meaning": {
+      "en": "I had difficulty understanding what he said.",
+      "vi": "Tôi khó mà hiểu được anh ấy nói gì."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-7",
+     "prompt": "Our mother cooked for us every day, and we took it ___. We never even said thank you.",
+     "options": [
+      "into account",
+      "for granted",
+      "by heart",
+      "on purpose"
+     ],
+     "answer": 1,
+     "explain": "“We never even said thank you” cho biết họ coi đó là chuyện đương nhiên: took it for granted. Took it into account là “tính đến”, không hợp với câu sau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-8",
+     "prompt": "Could you ___ on the soup while I answer the door?",
+     "options": [
+      "take care",
+      "have a look",
+      "pay attention",
+      "keep an eye"
+     ],
+     "answer": 3,
+     "explain": "Chữ “on” cho biết đáp án: keep an eye on. Ba cụm kia có giới từ khác: take care of, have a look at, pay attention to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-1-9",
+     "prompt": "We were good friends at school, but we lost ___ when she moved abroad. (không còn liên lạc, một từ)",
+     "answers": [
+      "touch",
+      "contact"
+     ],
+     "explain": "“Lose touch (with somebody)” là mất liên lạc. Lose contact cũng đúng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-1-10",
+     "prompt": "___ in mind that the shops close early on Sundays, so buy your bread today.",
+     "options": [
+      "Put",
+      "Take",
+      "Bear",
+      "Make"
+     ],
+     "answer": 2,
+     "explain": "“Bear in mind that…” là ghi nhớ, lưu ý rằng; keep in mind cũng cùng nghĩa. Take hay bị chọn vì có take into account, nhưng không đi với in mind."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-1-11",
+     "prompt": "All the trains were cancelled, so we had to take a taxi. → All the trains were cancelled, so we ___ take a taxi. (CHOICE, 5 từ)",
+     "answers": [
+      "had no choice but to",
+      "had no choice except to",
+      "had little choice but to"
+     ],
+     "explain": "Have to đổi thành have no choice but to + V: không còn cách nào khác. Sau but to là động từ nguyên mẫu.",
+     "meaning": {
+      "en": "All the trains were cancelled, so we had no choice but to take a taxi.",
+      "vi": "Mọi chuyến tàu đều bị hủy nên chúng tôi đành phải đi taxi."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-tu-co-dinh-1-12",
+     "wrong": "I have difficulty to sleep in a new place.",
+     "answers": [
+      "I have difficulty sleeping in a new place.",
+      "I have difficulty in sleeping in a new place.",
+      "I find it difficult to sleep in a new place."
+     ],
+     "explain": "Sau have difficulty là V-ing, có thể thêm in: “have difficulty sleeping”. To sleep thì đi với tính từ difficult: it is difficult to sleep."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b2-cum-tu-co-dinh-1-13",
+     "prompt": "Từ trên tàu, chúng tôi chợt nhìn thấy biển.",
+     "words": [
+      "From",
+      "the",
+      "train",
+      "we",
+      "caught",
+      "sight",
+      "of",
+      "the",
+      "sea."
+     ],
+     "also": [
+      [
+       "We",
+       "caught",
+       "sight",
+       "of",
+       "the",
+       "sea",
+       "from",
+       "the",
+       "train."
+      ]
+     ],
+     "explain": "Catch sight of + vật hoặc người: chợt nhìn thấy. Giữa catch và sight không có mạo từ."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Tính từ đi với giới từ",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "be opposed to something",
+     "vi": "phản đối",
+     "ex": "Most of the neighbours are opposed to the new road."
+    },
+    {
+     "en": "be capable of + V-ing",
+     "vi": "có khả năng, đủ sức làm gì",
+     "ex": "She's capable of running the whole office on her own."
+    },
+    {
+     "en": "be involved in something",
+     "vi": "tham gia vào, dính vào",
+     "ex": "About thirty people were involved in planning the festival."
+    },
+    {
+     "en": "be suitable for somebody",
+     "vi": "hợp với, phù hợp cho ai",
+     "ex": "This film isn't suitable for young children."
+    },
+    {
+     "en": "be short of something",
+     "vi": "thiếu, không có đủ",
+     "ex": "We're short of chairs, so some of us will have to stand."
+    },
+    {
+     "en": "be guilty of something",
+     "vi": "có tội, có lỗi về",
+     "ex": "We're all guilty of looking at our phones too much."
+    },
+    {
+     "en": "be addicted to something",
+     "vi": "nghiện",
+     "ex": "My brother is addicted to computer games."
+    },
+    {
+     "en": "be sensitive to something",
+     "vi": "nhạy cảm với, dễ bị ảnh hưởng bởi",
+     "ex": "My skin is very sensitive to the sun."
+    },
+    {
+     "en": "be popular with somebody",
+     "vi": "được ai ưa thích",
+     "ex": "The beach is popular with families from the city."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-2-1",
+     "prompt": "My parents are strongly ___ to the idea of my leaving university.",
+     "options": [
+      "against",
+      "refused",
+      "disagreed",
+      "opposed"
+     ],
+     "answer": 3,
+     "explain": "“Are … to the idea” là be opposed to: phản đối. Against cùng nghĩa nhưng không có to: they are against the idea."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-2-2",
+     "prompt": "There's no need to worry about him. He's perfectly capable ___ looking after himself. (một từ)",
+     "answers": [
+      "of"
+     ],
+     "explain": "“Capable of looking”: capable đi với of, rồi V-ing. To V thì đi với able: able to look after himself."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-2-3",
+     "prompt": "She can solve this problem without any help. → She is ___ this problem without any help. (CAPABLE, 3 từ)",
+     "answers": [
+      "capable of solving"
+     ],
+     "explain": "Can + V đổi thành be capable of + V-ing: capable of solving.",
+     "meaning": {
+      "en": "She is capable of solving this problem without any help.",
+      "vi": "Cô ấy đủ sức giải quyết vấn đề này mà không cần ai giúp."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-2-4",
+     "prompt": "Nobody was hurt, although five cars were ___ in the accident.",
+     "options": [
+      "involved",
+      "included",
+      "entered",
+      "joined"
+     ],
+     "answer": 0,
+     "explain": "“Involved in an accident”: có liên quan, dính vào vụ tai nạn. Included là được tính gộp vào một danh sách hay một giá tiền, không dùng cho tai nạn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-2-5",
+     "prompt": "The path is far too steep, so it isn't ___ for small children.",
+     "options": [
+      "capable",
+      "able",
+      "suitable",
+      "likely"
+     ],
+     "answer": 2,
+     "explain": "“Suitable for”: hợp với. Ba từ kia có mẫu khác: capable of, able to, likely to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-2-6",
+     "prompt": "The hospital is ___ of nurses, so everybody has to work longer hours.",
+     "options": [
+      "lacking",
+      "short",
+      "missing",
+      "less"
+     ],
+     "answer": 1,
+     "explain": "“Short of nurses”: thiếu y tá. Lacking cũng nói về sự thiếu, nhưng đi với in: lacking in experience."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-2-7",
+     "prompt": "The judge decided that he was guilty ___ stealing the car. (một từ)",
+     "answers": [
+      "of"
+     ],
+     "explain": "“Guilty of stealing”: có tội trộm xe. Of cũng đi với accuse: accuse somebody of stealing."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-2-8",
+     "prompt": "Once you start watching that series, it's easy to become ___ to it.",
+     "options": [
+      "keen",
+      "addicted",
+      "fond",
+      "interested"
+     ],
+     "answer": 1,
+     "explain": "Chữ “to” cho biết đáp án: addicted to. Ba từ kia có giới từ khác: keen on, fond of, interested in."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-2-9",
+     "prompt": "Could you turn that lamp down? My eyes are very ___ to bright light.",
+     "options": [
+      "sensitive",
+      "sensible",
+      "careful",
+      "painful"
+     ],
+     "answer": 0,
+     "explain": "“Sensitive to light”: nhạy cảm với ánh sáng. Sensible trông gần giống nhưng nghĩa là biết điều, hợp lý, và không đi với to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-2-10",
+     "prompt": "The new café is very popular ___ students. (một từ)",
+     "answers": [
+      "with",
+      "among",
+      "amongst"
+     ],
+     "explain": "“Popular with students”: được sinh viên ưa thích; among cũng đúng. Popular to và popular for không mang nghĩa này."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-tu-co-dinh-2-11",
+     "wrong": "I'm opposed to build a hotel on the beach.",
+     "answers": [
+      "I'm opposed to building a hotel on the beach.",
+      "I am opposed to building a hotel on the beach.",
+      "I'm opposed to a hotel on the beach.",
+      "I'm opposed to the building of a hotel on the beach.",
+      "I'm opposed to a hotel being built on the beach."
+     ],
+     "explain": "To trong opposed to là giới từ, nên theo sau là V-ing: opposed to building, giống look forward to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-2-12",
+     "prompt": "We haven't got much time, so let's start. → We're ___ time, so let's start. (SHORT, 2 từ)",
+     "answers": [
+      "short of",
+      "short on"
+     ],
+     "explain": "Short of time: không có đủ thời gian. Khi nói, người ta cũng dùng short on time.",
+     "meaning": {
+      "en": "We're short of time, so let's start.",
+      "vi": "Chúng ta không có nhiều thời gian, nên bắt đầu thôi."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "But for, fewer và ba cụm động từ nhiều nghĩa",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "if it weren't for something",
+     "vi": "nếu không vì, nếu không nhờ",
+     "ex": "If it weren't for the traffic, I'd be home by six."
+    },
+    {
+     "en": "but for something",
+     "vi": "nếu không vì, nếu không nhờ",
+     "ex": "But for your help, I would never have finished in time."
+    },
+    {
+     "en": "put somebody off something",
+     "vi": "làm ai mất hứng, hết muốn",
+     "ex": "The long queue put us off the exhibition, and we went home."
+    },
+    {
+     "en": "put somebody off",
+     "vi": "làm ai mất tập trung",
+     "ex": "Please stop singing. You're putting me off."
+    },
+    {
+     "en": "bring something up",
+     "vi": "nhắc tới, nêu ra (một chuyện)",
+     "ex": "I didn't want to bring up money at dinner."
+    },
+    {
+     "en": "bring somebody up",
+     "vi": "nuôi dạy (một đứa trẻ)",
+     "ex": "He was brought up by his grandparents."
+    },
+    {
+     "en": "pick something out",
+     "vi": "chọn ra, nhận ra giữa nhiều thứ",
+     "ex": "She picked out a red scarf for her mother."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-1",
+     "prompt": "___ for her sister, Hana would have nobody to talk to in that town.",
+     "options": [
+      "If there wasn't",
+      "Unless",
+      "If it weren't",
+      "Without"
+     ],
+     "answer": 2,
+     "explain": "Chữ “for” cho biết đáp án: if it weren't for her sister, nếu không có chị gái. Without cùng nghĩa nhưng đi thẳng với danh từ: without her sister."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-2",
+     "prompt": "But for the fog, we ___ on time last night.",
+     "options": [
+      "would have arrived",
+      "had arrived",
+      "would arrive",
+      "have arrived"
+     ],
+     "answer": 0,
+     "explain": "“Last night” là chuyện đã qua và không có thật, nên cần would have + V3: nếu không vì sương mù thì chúng tôi đã đến đúng giờ. Would arrive ở mẫu này nói về bây giờ hoặc sắp tới."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-3-3",
+     "prompt": "We're late only because of the traffic. → If it ___ the traffic, we wouldn't be late. (WEREN'T, 2 từ)",
+     "answers": [
+      "weren't for"
+     ],
+     "explain": "If it weren't for + danh từ: nếu không vì. Đang nói về bây giờ nên dùng weren't; chuyện đã qua thì là hadn't been for.",
+     "meaning": {
+      "en": "If it weren't for the traffic, we wouldn't be late.",
+      "vi": "Nếu không vì tắc đường thì chúng ta đâu có muộn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-3-4",
+     "prompt": "Without the money from my aunt, I couldn't have studied abroad. → If it hadn't ___ the money from my aunt, I couldn't have studied abroad. (BEEN, 2 từ)",
+     "answers": [
+      "been for"
+     ],
+     "explain": "If it hadn't been for + danh từ nói về quá khứ: nếu hồi đó không nhờ. Đừng quên for: hadn't been đứng một mình thì câu chưa đủ.",
+     "meaning": {
+      "en": "If it hadn't been for the money from my aunt, I couldn't have studied abroad.",
+      "vi": "Nếu không nhờ số tiền của dì thì tôi đã không thể đi du học."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-3-5",
+     "prompt": "But ___ the doctor's quick thinking, he would have died. (một từ)",
+     "answers": [
+      "for"
+     ],
+     "explain": "“But for + danh từ” là nếu không nhờ. But ở đây không có nghĩa là “nhưng”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-6",
+     "prompt": "There are ___ buses on Sundays than on weekdays, so check the times first.",
+     "options": [
+      "less",
+      "little",
+      "few",
+      "fewer"
+     ],
+     "answer": 3,
+     "explain": "Buses đếm được nên dùng fewer, và chữ “than” đòi dạng so sánh. Khi nói, có người dùng less buses, nhưng trong bài thi less bị coi là sai."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-7",
+     "prompt": "Since we moved closer to the city, we've spent ___ money on petrol.",
+     "options": [
+      "fewer",
+      "less",
+      "few",
+      "smaller"
+     ],
+     "answer": 1,
+     "explain": "Money không đếm được nên đi với less. Fewer chỉ đi với danh từ số nhiều: fewer coins."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-8",
+     "prompt": "It was a lovely flat. What put me ___ it was the noise from the street.",
+     "options": [
+      "out",
+      "away",
+      "off",
+      "down"
+     ],
+     "answer": 2,
+     "explain": "Put somebody off something: làm ai hết muốn. Căn hộ thì đẹp, nhưng tiếng ồn ngoài phố làm tôi hết muốn dọn đến."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-9",
+     "prompt": "“Don't stand behind me while I'm playing. It puts me off.” What does the speaker mean?",
+     "options": [
+      "I can't concentrate when you're there.",
+      "I'd like to play a little later.",
+      "I don't enjoy playing any more."
+     ],
+     "answer": 0,
+     "explain": "“Puts me off” ở đây là làm tôi mất tập trung. Hoãn lại cũng là put off, nhưng khi ấy thường đi với một việc: put off the match."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-10",
+     "prompt": "Why did you have to ___ his divorce at dinner? He's still upset about it.",
+     "options": [
+      "pick out",
+      "put off",
+      "bring up",
+      "keep up"
+     ],
+     "answer": 2,
+     "explain": "Bring up một chuyện là nhắc tới nó. Put off là hoãn, pick out là chọn ra, keep up là duy trì: không cụm nào hợp với một cuộc ly hôn đã xong."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-3-11",
+     "prompt": "She was ___ up on a farm, so she isn't afraid of cows. (BRING, một từ)",
+     "answers": [
+      "brought"
+     ],
+     "explain": "Be brought up: được nuôi dạy, lớn lên. Bị động nên cần V3 là brought."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-3-12",
+     "prompt": "The witness had no trouble in ___ the thief from a row of ten photographs.",
+     "options": [
+      "bringing up",
+      "making up",
+      "putting off",
+      "picking out"
+     ],
+     "answer": 3,
+     "explain": "“From a row of ten photographs” cho biết đây là nhận ra một người giữa nhiều người: picking out."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-tu-co-dinh-3-13",
+     "wrong": "There were less people at the concert than last year.",
+     "answers": [
+      "There were fewer people at the concert than last year."
+     ],
+     "explain": "People là danh từ số nhiều nên đi với fewer, không đi với less."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-3-14",
+     "prompt": "I didn't want to eat there because of the smell. → The smell ___ eating there. (PUT, 3 từ)",
+     "answers": [
+      "put me off"
+     ],
+     "explain": "Put somebody off + V-ing: làm ai hết muốn làm gì. Đại từ me đứng giữa put và off.",
+     "meaning": {
+      "en": "The smell put me off eating there.",
+      "vi": "Cái mùi ấy làm tôi hết muốn ăn ở đó."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Từ động từ sang danh từ",
+   "task": "Use the word in capitals to form a noun that fits the gap. Write one word.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-1",
+     "prompt": "You haven't even met her, so that's only an ___. (ASSUME)",
+     "answers": [
+      "assumption"
+     ],
+     "explain": "Assume đổi -ume thành -umption: assumption (điều mình cho là vậy). Nhớ có chữ p."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-2",
+     "prompt": "The police have a good ___ of the thief: tall, thin and about forty. (DESCRIBE)",
+     "answers": [
+      "description"
+     ],
+     "explain": "Describe đổi -scribe thành -scription: description. Chữ b biến thành p."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-3",
+     "prompt": "The whole village came out to meet us and gave us a very warm ___. (RECEIVE)",
+     "answers": [
+      "reception"
+     ],
+     "explain": "“A warm reception” là sự đón tiếp nồng hậu. Receipt cũng từ receive, nhưng là biên lai."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-4",
+     "prompt": "Our electricity ___ always goes up in the winter. (CONSUME)",
+     "answers": [
+      "consumption"
+     ],
+     "explain": "Consume đổi giống assume: consumption (lượng tiêu thụ). Consumer là người tiêu dùng, không đi được với electricity theo nghĩa này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-5",
+     "prompt": "Moving abroad was the hardest ___ of my life. (DECIDE)",
+     "answers": [
+      "decision"
+     ],
+     "explain": "Decide đổi -de thành -sion: decision. Trước chỗ trống là hardest nên cần danh từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-6",
+     "prompt": "The photograph is ___ that he was in the city that day. (PROVE)",
+     "answers": [
+      "proof"
+     ],
+     "explain": "Prove đổi v thành f và có hai chữ o: proof (bằng chứng). Theo nghĩa này, proof không đếm được nên không có a."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-7",
+     "prompt": "The storm caused the ___ of more than thirty homes. (DESTROY)",
+     "answers": [
+      "destruction"
+     ],
+     "explain": "Destroy đổi khác hẳn: destruction (sự tàn phá). Giữa the và of luôn cần danh từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-8",
+     "prompt": "Nothing could change her ___ that her son was still alive. (BELIEVE)",
+     "answers": [
+      "belief"
+     ],
+     "explain": "Believe đổi v thành f, bỏ e: belief (niềm tin). Believes với chữ v là động từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-9",
+     "prompt": "I pay for three online ___ every month, and I hardly use any of them. (SUBSCRIBE)",
+     "answers": [
+      "subscriptions"
+     ],
+     "explain": "Subscribe đổi giống describe: subscription (gói đăng ký). Trước đó là three nên phải thêm s."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-10",
+     "prompt": "There's a simple ___ to this problem: leave ten minutes earlier. (SOLVE)",
+     "answers": [
+      "solution"
+     ],
+     "explain": "Solve đổi thành solution, và đi với to: a solution to a problem."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-11",
+     "prompt": "After the ___ of his job, he moved back to his parents' house. (LOSE)",
+     "answers": [
+      "loss"
+     ],
+     "explain": "Lose đổi thành loss, hai chữ s. Lost là V3 hoặc tính từ nên không đứng giữa the và of được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-tu-co-dinh-4-12",
+     "prompt": "They talked for hours without reaching any ___. (CONCLUDE)",
+     "answers": [
+      "conclusion",
+      "conclusions"
+     ],
+     "explain": "Conclude đổi -de thành -sion, giống decide: conclusion. Sau any, số ít và số nhiều đều được."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc có mười chỗ trống",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "Eight floors up",
+     "paras": [
+      "Until three years ago, Joel Castell had never touched a bee. He (1) ______ a living as a bus driver, and the only animals he knew were the pigeons on the roof of his block of flats. Then, one cold morning in spring, he (2) ______ sight of a tired bee on his kitchen window, gave it some sugar and water and watched it fly away. A month later he bought his first hive.",
+      "Getting permission to put it on the roof took longer. Several neighbours were strongly (3) ______ to the plan, because they were afraid for their children. The owner of the building asked only one question: had Joel taken the wind into (4) ______? Eight floors up, a storm is (5) ______ of blowing a hive into the street. So Joel tied everything down, invited the neighbours to a meeting and answered their questions until midnight.",
+      "There are eleven hives on the roof today. With so many gardens in the area, the bees have no (6) ______ finding flowers, and they even make more honey than his cousin's bees in the country, where the fields are huge and there are (7) ______ kinds of plants. The children who were once told to stay away now help him to fill the jars. What nearly (8) ______ him off the whole idea, Joel admits, was not the bees but the paperwork.",
+      "He still drives his bus, and he has no plans to stop. But the bees have changed the building. People who had lived next door to each other for years without speaking now meet on the stairs and ask how “their” bees are doing. “(9) ______ for that one bee on my window,” says Joel, “I still wouldn't know anybody's name.” He has come to the (10) ______ that every block of flats needs something on its roof, and that it hardly matters what."
+     ]
+    }
+   ],
+   "gloss": {
+    "pigeons": "chim bồ câu",
+    "block of flats": "chung cư, tòa nhà nhiều căn hộ",
+    "fly away": "bay đi mất",
+    "getting permission": "xin được phép",
+    "took longer": "mất nhiều thời gian hơn",
+    "eight floors up": "ở trên cao tám tầng",
+    "tied everything down": "buộc chặt mọi thứ lại",
+    "in the country": "ở vùng quê",
+    "kinds of plants": "loại cây",
+    "were once told to stay away": "ngày trước bị bảo phải tránh xa",
+    "the whole idea": "toàn bộ ý định này",
+    "next door to each other": "ngay cạnh nhà nhau",
+    "are doing": "dạo này thế nào",
+    "hardly matters what": "là thứ gì cũng chẳng quan trọng mấy",
+    "hive": "thùng nuôi ong",
+    "strongly": "mạnh mẽ, quyết liệt",
+    "hardly": "gần như không",
+    "paperwork": "giấy tờ thủ tục"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-1",
+     "prompt": "Gap 1",
+     "options": [
+      "did",
+      "made",
+      "had",
+      "took"
+     ],
+     "answer": 1,
+     "explain": "“Made a living as a bus driver”: kiếm sống bằng nghề lái xe buýt. Living theo nghĩa này đi với make hoặc earn, không đi với do hay take."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-2",
+     "prompt": "Gap 2",
+     "options": [
+      "caught",
+      "took",
+      "held",
+      "came"
+     ],
+     "answer": 0,
+     "explain": "“Caught sight of a tired bee”: chợt nhìn thấy. Took sight nghe gần đúng nhưng không mang nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-3",
+     "prompt": "Gap 3",
+     "options": [
+      "unwilling",
+      "against",
+      "opposite",
+      "opposed"
+     ],
+     "answer": 3,
+     "explain": "“Strongly opposed to the plan”: phản đối mạnh. Against không đi với to, còn opposite là đối diện hoặc trái ngược."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-4",
+     "prompt": "Gap 4",
+     "options": [
+      "attention",
+      "thought",
+      "account",
+      "notice"
+     ],
+     "answer": 2,
+     "explain": "“Taken the wind into account”: đã tính đến gió. Notice cũng đi với take, nhưng là take notice of, không có into."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-5",
+     "prompt": "Gap 5",
+     "options": [
+      "possible",
+      "able",
+      "likely",
+      "capable"
+     ],
+     "answer": 3,
+     "explain": "Sau chỗ trống là “of blowing” nên chỉ capable đúng. Able và likely đi với to V: able to blow, likely to blow."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-6",
+     "prompt": "Gap 6",
+     "options": [
+      "difficulty",
+      "effort",
+      "obstacle",
+      "complaint"
+     ],
+     "answer": 0,
+     "explain": "“Have no difficulty finding”: không gặp khó khăn gì khi tìm. Effort và obstacle không đi thẳng với V-ing như vậy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-7",
+     "prompt": "Gap 7",
+     "options": [
+      "less",
+      "least",
+      "fewer",
+      "much"
+     ],
+     "answer": 2,
+     "explain": "Kinds là danh từ số nhiều nên cần fewer: ít loại cây hơn. Less chỉ đi với danh từ không đếm được."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-8",
+     "prompt": "Gap 8",
+     "options": [
+      "took",
+      "put",
+      "cut",
+      "wore"
+     ],
+     "answer": 1,
+     "explain": "“Put him off the whole idea”: làm ông hết muốn nuôi ong. Các động từ kia cũng ghép được với off, nhưng không mang nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-9",
+     "prompt": "Gap 9",
+     "options": [
+      "Unless",
+      "But",
+      "Without",
+      "Instead"
+     ],
+     "answer": 1,
+     "explain": "“But for that one bee”: nếu không nhờ con ong ấy. Without cùng nghĩa nhưng không đi với for."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-tu-co-dinh-5-10",
+     "prompt": "Gap 10",
+     "options": [
+      "result",
+      "reason",
+      "conclusion",
+      "solution"
+     ],
+     "answer": 2,
+     "explain": "“Come to the conclusion that”: đi đến kết luận rằng. Result và solution không đi với come to và that."
+    }
+   ]
+  }
+ ]
+}

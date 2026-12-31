@@ -1,0 +1,476 @@
+{
+ "slug": "thi-b2-nhieu-bai-ngan",
+ "level": "B2",
+ "vi": "Bốn bài ngắn, ai nói điều này?",
+ "lead": "Bạn sẽ đọc bốn bài ngắn của bốn người và tìm xem mỗi ý là của ai, kể cả khi bài dùng chữ khác hẳn câu hỏi. Trước đó bạn học mười cụm từ nói lên thái độ của người viết.",
+ "how": {
+  "title": "Cách làm bài ghép ý với nhiều bài ngắn",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi B2 có phần này: bốn đến sáu bài ngắn của những người khác nhau, tất cả cùng viết về **một chuyện**, kèm khoảng tám đến mười câu hỏi kiểu “Who says that…?”. Một người có thể được chọn nhiều lần, và các câu hỏi **không theo thứ tự** của bài. Vì ai cũng viết về cùng một chuyện, cùng một chữ có thể có mặt ở cả bốn bài. Cái phân biệt họ là **ý** và **thái độ**."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc hết các câu hỏi trước, gạch dưới phần quyết định của mỗi câu. Hai: đọc bài thứ nhất từ đầu đến cuối và tìm mọi câu hỏi khớp với nó, rồi mới sang bài sau. Ba: mỗi lần chọn, đặt ngón tay lên đúng câu trong bài chứng minh điều đó. Bốn: câu nào còn lại thì đọc lướt lại từng bài chỉ để tìm ý đó. Nếu một người chưa được chọn lần nào, hãy đọc lại bài của người ấy, vì chuyện đó hiếm khi xảy ra."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trong bài",
+     "Trong câu hỏi",
+     "Ý chung"
+    ],
+    "rows": [
+     [
+      "I should have asked first.",
+      "regrets not asking",
+      "Tiếc là đã không hỏi"
+     ],
+     [
+      "It wasn't half as bad as I'd feared.",
+      "had expected something worse",
+      "Đã tưởng sẽ tệ hơn"
+     ],
+     [
+      "I kept the news to myself.",
+      "did not tell anybody",
+      "Không kể với ai"
+     ],
+     [
+      "I'd do it again tomorrow.",
+      "has no regrets",
+      "Không hối tiếc"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Thái độ nằm trong những cụm nhỏ.** I'd be the last to complain không phải là “tôi phàn nàn sau cùng”, mà là “tôi chẳng đời nào phàn nàn”. I could have done without the music là “giá đừng có nhạc thì hơn”. Dịch từng chữ thì rất dễ hiểu sai, nên phần luyện tập đầu tiên dạy mười cụm như vậy."
+   },
+   {
+    "kind": "example",
+    "en": "Everyone told me to sell the old van. I'm so glad I'm stubborn.",
+    "vi": "Ai cũng bảo tôi bán chiếc xe tải cũ đi. Tôi mừng là mình bướng.",
+    "note": "Câu hỏi: Who did not follow other people's advice? Trong bài không có chữ advice, nhưng everyone told me to sell là lời khuyên, còn glad I'm stubborn cho biết người này đã không nghe theo. Vậy là khớp."
+   },
+   {
+    "kind": "text",
+    "body": "**Bẫy hay gặp: chữ giống nhưng ý khác.** Bài viết “People think I stopped because of the money. It had nothing to do with that.” Câu hỏi là “Who stopped because it was too expensive?” Cả hai cùng nói chuyện tiền, nhưng người này vừa **phủ nhận** đúng điều đó. Thấy chữ quen thì đọc trọn câu ấy và cả câu ngay sau nó."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc câu hỏi trước, rồi đọc từng bài một và tìm mọi câu khớp với nó.",
+     "Tìm ý giống nhau, không tìm chữ giống nhau.",
+     "Chữ giống hệt câu hỏi thường là bẫy: đọc cả câu và câu ngay sau.",
+     "Cụm nói thái độ không dịch từng chữ: I'd be the last to, I could have done without."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Mười cụm từ nói lên thái độ",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or correct the sentence.",
+   "words": [
+    {
+     "en": "it never crossed my mind",
+     "vi": "tôi chưa hề nghĩ tới",
+     "ex": "It never crossed my mind that he might be lying."
+    },
+    {
+     "en": "I'd be the last to",
+     "vi": "tôi chẳng đời nào",
+     "ex": "I'd be the last to criticise her, because I've made the same mistake."
+    },
+    {
+     "en": "out of politeness",
+     "vi": "vì phép lịch sự",
+     "ex": "I ate the soup out of politeness, but it was awful."
+    },
+    {
+     "en": "keep it up",
+     "vi": "tốt lắm, cứ thế nhé",
+     "ex": "Your English is getting better every week. Keep it up!"
+    },
+    {
+     "en": "can't help + V-ing",
+     "vi": "không nhịn được, không sao không làm",
+     "ex": "I can't help laughing when he tells that story."
+    },
+    {
+     "en": "much to my surprise",
+     "vi": "tôi rất bất ngờ là",
+     "ex": "Much to my surprise, they offered me the job."
+    },
+    {
+     "en": "have second thoughts",
+     "vi": "bắt đầu đắn đo, muốn đổi ý",
+     "ex": "She's having second thoughts about moving abroad."
+    },
+    {
+     "en": "I could have done without",
+     "vi": "giá đừng có thì hơn",
+     "ex": "The food was lovely, but I could have done without the loud music."
+    },
+    {
+     "en": "not that I mind",
+     "vi": "mà tôi cũng chẳng phiền gì",
+     "ex": "He borrows my bike every day, not that I mind."
+    },
+    {
+     "en": "I can't say I",
+     "vi": "nói thật là tôi không",
+     "ex": "I can't say I was sorry when the meeting was cancelled."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-1",
+     "prompt": "“I'd be the last to tell you how to spend your money.” What does the speaker mean?",
+     "options": [
+      "I'm going to tell you when the others have finished.",
+      "I'm certainly not going to tell you what to do with it.",
+      "I've already told you what you should do with it."
+     ],
+     "answer": 1,
+     "explain": "I'd be the last to + V nghĩa là “tôi chẳng đời nào làm thế”. Nó không nói về thứ tự trước sau, nên “when the others have finished” là hiểu từng chữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-2",
+     "prompt": "“I could have done without his advice.” What does the speaker mean?",
+     "options": [
+      "He never gave me any advice.",
+      "I did well because of his advice.",
+      "I didn't want or need his advice."
+     ],
+     "answer": 2,
+     "explain": "I could have done without + danh từ: giá đừng có thì hơn. Lời khuyên ấy có thật, chỉ là người nói thấy thừa, nên “He never gave me any advice” sai."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-3",
+     "prompt": "I only said I liked the painting out of ___. In fact, I thought it was terrible.",
+     "options": [
+      "politeness",
+      "honesty",
+      "surprise",
+      "anger"
+     ],
+     "answer": 0,
+     "explain": "Out of politeness: vì phép lịch sự. Câu sau, “I thought it was terrible”, cho biết lời khen không thật lòng, nên honesty ngược nghĩa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nhieu-bai-ngan-1-4",
+     "prompt": "It never ___ my mind that the shop might be closed on a Tuesday. (một từ)",
+     "answers": [
+      "crossed",
+      "entered"
+     ],
+     "explain": "It never crossed my mind that…: tôi chưa hề nghĩ tới chuyện đó. It never entered my mind cũng đúng và cùng nghĩa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nhieu-bai-ngan-1-5",
+     "prompt": "You've been running three times this week? Well done, keep it ___! (một từ)",
+     "answers": [
+      "up",
+      "going"
+     ],
+     "explain": "Keep it up! là lời động viên người đang làm tốt: cứ thế nhé. Keep it going! cũng được chấp nhận."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-6",
+     "prompt": "She was about to sign the contract, but now she's having second ___.",
+     "options": [
+      "minds",
+      "opinions",
+      "ideas",
+      "thoughts"
+     ],
+     "answer": 3,
+     "explain": "Have second thoughts là cụm cố định: bắt đầu đắn đo. A second opinion có nghĩa khác: ý kiến của một chuyên gia thứ hai."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nhieu-bai-ngan-1-7",
+     "prompt": "It was such a sad film that I couldn't help ___. (CRY, một từ)",
+     "answers": [
+      "crying"
+     ],
+     "explain": "Can't help + V-ing: không nhịn được. Vì vậy là couldn't help crying, không phải to cry."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-nhieu-bai-ngan-1-8",
+     "wrong": "I can't help to think that we've made a mistake.",
+     "answers": [
+      "I can't help thinking that we've made a mistake.",
+      "I can't help thinking we've made a mistake.",
+      "I can't help but think that we've made a mistake.",
+      "I can't help but think we've made a mistake."
+     ],
+     "explain": "Sau can't help là V-ing: can't help thinking. Can't help but think cũng đúng, nhưng can't help to think thì không."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-9",
+     "prompt": "My neighbour's cat sleeps on my sofa every afternoon, ___. It's quite good company.",
+     "options": [
+      "out of politeness",
+      "not that I mind",
+      "against my mind",
+      "keep it up"
+     ],
+     "answer": 1,
+     "explain": "Not that I mind thêm vào cuối câu để nói “mà tôi cũng chẳng phiền gì”, khớp với “It's quite good company”. Against my mind không phải là một cụm có thật."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nhieu-bai-ngan-1-10",
+     "prompt": "Much ___ my surprise, everybody agreed at once. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Much to my surprise là cụm cố định, đứng đầu câu và có dấu phẩy phía sau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-11",
+     "prompt": "“How was the party?” “Well, I can't say I enjoyed it.” What does the second speaker mean?",
+     "options": [
+      "I didn't really enjoy it.",
+      "I'm not allowed to talk about it.",
+      "I don't remember if I enjoyed it."
+     ],
+     "answer": 0,
+     "explain": "I can't say I enjoyed it là cách nói nhẹ của “tôi không thích lắm”. Can't say ở đây không phải là bị cấm nói."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-1-12",
+     "prompt": "When she saw how small the kitchen was, she ___ about renting the flat.",
+     "options": [
+      "never crossed her mind",
+      "kept it up",
+      "had second thoughts",
+      "was the last to"
+     ],
+     "answer": 2,
+     "explain": "Had second thoughts about + V-ing: bắt đầu đắn đo về việc gì. Cross my mind cần chủ ngữ là ý nghĩ (it never crossed her mind), không phải người."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Học một việc mới khi đã lớn",
+   "task": "Read what four people write about something they learnt as adults. For each question, choose the right person. You may choose the same person more than once.",
+   "texts": [
+    {
+     "title": "Duncan, singing in a choir",
+     "paras": [
+      "I only went along out of politeness. My neighbour had asked me three times to try his choir, and I'd run out of excuses. At fifty-two, with a voice like an old door, I expected an evening of embarrassment. What I found was forty people who were far too busy with their own notes to listen to mine.",
+      "I sing no better than I did, and nobody pretends that I do. But I work alone all day, and on Tuesdays I drive home feeling that I've been part of something. Last month our conductor suggested a few lessons with a private teacher. I thanked her and changed the subject. The minute I start worrying about getting it right, I'll have turned my one free evening into another job."
+     ]
+    },
+    {
+     "title": "Thu Ha, swimming",
+     "paras": [
+      "People think I was afraid of water. I wasn't. I grew up in the mountains, nobody there could swim, and later I was always too busy. It never crossed my mind to feel bad about it until my daughter, who was six, asked me in front of her friends why I always stayed on my towel. The next day I booked a course.",
+      "The other beginners were all under ten, and their parents watched every lesson from the side, which I could have done without. The first month was awful. Then one morning I let go of the wall and just kept going. “Keep it up!” my teacher shouted, and I laughed so much that I swallowed half the pool. I can swim forty lengths now. These days it's my daughter who sits on the towel and complains that I take too long."
+     ]
+    },
+    {
+     "title": "Marek, making furniture",
+     "paras": [
+      "I'd be the last to tell you that everybody should make furniture. The course cost more than a good table, and the first thing I made was a chair that is only safe for cats. I'd signed up after a bad year at work, because my doctor said I needed a hobby, and by the second evening I was having second thoughts. The teacher hardly spoke and the room was freezing.",
+      "What changed my mind, of all things, was the smell of the wood, and the fact that my phone stayed in my coat for three hours. That was two years ago. My wife believes that the wood comes free from a friend of mine. Some of it does. I haven't told her about the rest. But I've slept well ever since I started, which is more than any pill has ever done for me."
+     ]
+    },
+    {
+     "title": "Ngozi, driving",
+     "paras": [
+      "My husband had always done the driving, and that suited us both. Then he broke his leg, and I discovered that our village has two buses a day. I passed the test at the third attempt, a week before my forty-eighth birthday.",
+      "I can't say I enjoy it. I still turn the radio off when I have to park, and I'd rather walk for half an hour than drive through the city centre. Much to my surprise, though, the biggest change is in my mother. She used to wait until my brother could visit. Now she rings me every Friday with a list of places she needs to go. I complain about it, but I can't help feeling rather pleased. My husband's walking again, by the way, and he keeps asking when he'll get his seat back. I haven't answered yet."
+     ]
+    }
+   ],
+   "gloss": {
+    "went along": "đi cùng, đi theo",
+    "politeness": "sự lịch sự",
+    "run out of": "hết, cạn (cái gì)",
+    "excuses": "cái cớ, lý do để từ chối",
+    "fifty-two": "năm mươi hai (52)",
+    "notes": "nốt nhạc",
+    "no better than": "không hay hơn",
+    "all day": "cả ngày",
+    "part of something": "một phần của điều gì đó chung với mọi người",
+    "conductor": "người chỉ huy dàn hợp xướng",
+    "private teacher": "thầy dạy riêng",
+    "thanked": "cảm ơn",
+    "subject": "đề tài đang nói",
+    "the minute": "ngay khi, hễ mà",
+    "getting it right": "làm cho đúng, cho chuẩn",
+    "turned": "biến (cái này thành cái kia)",
+    "free evening": "buổi tối rảnh",
+    "grew up": "lớn lên",
+    "crossed": "đi qua, thoáng qua",
+    "mind": "tâm trí, ý nghĩ",
+    "in front of": "trước mặt",
+    "from the side": "từ bên cạnh bể",
+    "the wall": "thành bể",
+    "let go of": "buông tay khỏi",
+    "kept going": "cứ thế bơi tiếp",
+    "keep it up": "tốt lắm, cứ thế nhé",
+    "swallowed half the pool": "uống cả bụng nước bể bơi (nói quá cho vui)",
+    "forty lengths": "bốn mươi lượt bơi hết chiều dài bể",
+    "these days": "dạo này",
+    "take too long": "mất quá nhiều thời gian",
+    "be the last to tell you": "chẳng đời nào bảo bạn",
+    "signed up": "đăng ký",
+    "thoughts": "suy nghĩ",
+    "hardly": "hầu như không",
+    "of all things": "ai ngờ lại chính là thứ đó",
+    "the smell": "mùi",
+    "comes free": "được cho không, không mất tiền",
+    "the rest": "phần còn lại",
+    "slept well": "ngủ ngon",
+    "ever since": "suốt từ khi",
+    "done the driving": "lo việc lái xe",
+    "suited us both": "hợp ý cả hai chúng tôi",
+    "broke his leg": "bị gãy chân",
+    "at the third attempt": "ở lần thi thứ ba",
+    "forty-eighth": "lần thứ bốn mươi tám (48)",
+    "turn the radio off": "tắt đài",
+    "park": "đỗ xe",
+    "i'd rather": "tôi thà … còn hơn",
+    "much to my surprise": "tôi rất bất ngờ là",
+    "biggest": "lớn nhất",
+    "rings me": "gọi điện cho tôi",
+    "can't help feeling": "không khỏi cảm thấy",
+    "by the way": "nhân tiện nói thêm",
+    "get his seat back": "được ngồi lại vào ghế của mình"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-1",
+     "prompt": "Who still does not like doing what they learnt to do?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "Ngozi viết “I can't say I enjoy it” và vẫn tránh lái xe qua trung tâm. Duncan hát không hay hơn trước, nhưng ông về nhà với cảm giác “part of something”, tức là ông thích."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-2",
+     "prompt": "Who does not want any help to get better at it?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Duncan được gợi ý học thêm với thầy riêng, nhưng ông “thanked her and changed the subject”: cảm ơn rồi lảng sang chuyện khác. Ông sợ buổi tối rảnh biến thành “another job”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-3",
+     "prompt": "Who has not told somebody in the family how much they really spend on it?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Vợ Marek tưởng gỗ là đồ cho không: “the wood comes free from a friend of mine”. Về phần phải mua, anh viết “I haven't told her about the rest”. Ngozi chưa trả lời chồng, nhưng đó là chuyện ghế lái, không phải tiền."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-4",
+     "prompt": "Who was not embarrassed about it until a child asked a question?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Thu Ha viết “It never crossed my mind to feel bad about it until my daughter… asked me”. Duncan có chữ embarrassment, nhưng ông chờ đợi điều đó ở buổi tập đầu tiên, không vì đứa trẻ nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-5",
+     "prompt": "Who first took part in order not to seem rude?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Duncan viết “I only went along out of politeness” sau ba lần hàng xóm mời. Marek cũng nghe lời người khác, nhưng đó là lời khuyên của bác sĩ, không phải vì sợ mất lịch sự."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-6",
+     "prompt": "Who was not happy about being watched during the lessons?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Thu Ha kể các phụ huynh “watched every lesson from the side, which I could have done without”: giá họ đừng xem thì hơn. Với Duncan thì ngược lại, mọi người quá bận để nghe ông hát."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-7",
+     "prompt": "Who has a relative who now counts on their help?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "Mẹ của Ngozi “rings me every Friday with a list of places she needs to go”: bà trông vào cô để được chở đi. Con gái của Thu Ha chỉ ngồi chờ và than mẹ bơi lâu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nhieu-bai-ngan-2-8",
+     "prompt": "Who wondered, soon after starting, whether it had been a good idea?",
+     "options": [
+      "Duncan",
+      "Thu Ha",
+      "Marek",
+      "Ngozi"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Marek viết “by the second evening I was having second thoughts”: mới buổi thứ hai anh đã đắn đo. Thu Ha nói tháng đầu “awful”, nhưng không hề nói cô nghi ngờ quyết định của mình."
+    }
+   ]
+  }
+ ]
+}

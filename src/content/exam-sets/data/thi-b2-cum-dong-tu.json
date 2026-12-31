@@ -1,0 +1,773 @@
+{
+ "slug": "thi-b2-cum-dong-tu",
+ "level": "B2",
+ "vi": "Hai mươi bốn cụm động từ B2",
+ "lead": "Bạn sẽ học hai mươi bốn cụm động từ hay gặp trong đề B2 theo ba tình huống: giữa người với người, ở chỗ làm, và khi mọi chuyện không như ý. Sau đó bạn dùng chúng để điền vào chỗ trống và để nói gọn lại một câu dài.",
+ "how": {
+  "title": "Cách làm câu hỏi về cụm động từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Cụm động từ (động từ + một hoặc hai từ nhỏ như up, off, into) ít khi có phần thi riêng, nhưng chúng nằm khắp nơi: trong bài điền từ có bốn lựa chọn, trong bài viết lại câu, và trong lời nói ở bài nghe. Đề thường hỏi theo hai cách: **chọn đúng từ nhỏ**, hoặc **thay một cách nói dài bằng cụm động từ**."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc cả câu và tự nói bằng tiếng Việt xem ở đó cần nghĩa gì. Hai: nhìn ngay sau chỗ trống xem có tân ngữ không, và đã có sẵn từ nhỏ nào chưa. Ba: thử từng lựa chọn, bỏ cụm sai nghĩa trước, rồi bỏ cụm sai kiểu (cụm cần tân ngữ mà câu không có, hoặc ngược lại). Bốn: đọc lại cả câu với cụm vừa chọn."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Kiểu",
+     "Đặt tân ngữ ở đâu",
+     "Trong bộ này"
+    ],
+    "rows": [
+     [
+      "Tách được",
+      "Đại từ bắt buộc đứng giữa: tell him off, draw it up",
+      "tell off, cheer up, see off, draw up, put forward, bring forward, lay off, put across, wear out (khi có tân ngữ)"
+     ],
+     [
+      "Có người ở giữa",
+      "Người đứng giữa, việc đứng sau: talk me into it",
+      "talk into"
+     ],
+     [
+      "Không tách",
+      "Tân ngữ luôn đứng sau cả cụm: look up to him",
+      "fall out with, look up to, look down on, stand up for, fill in for, get round to, go back on, face up to, come down with, cut back on"
+     ],
+     [
+      "Không có tân ngữ",
+      "Dừng ngay sau cụm: The noise died down.",
+      "back down, sink in, drag on, die down"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "The band had to call the concert ___ because the singer was ill. (off / up / out / back)",
+    "vi": "Ban nhạc phải hủy buổi diễn vì ca sĩ bị ốm.",
+    "note": "Cách nghĩ: ca sĩ ốm nên ở đây cần nghĩa “hủy”, vậy là call off. Call up là gọi điện hoặc gọi nhập ngũ, call back là gọi lại, call out là gọi to: ba cụm đều có thật, nhưng sai nghĩa. Tân ngữ the concert đứng giữa được vì call off tách được."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "She was late, so the boss told off her.",
+    "right": "She was late, so the boss told her off.",
+    "why": "Tell off tách được, và khi tân ngữ là đại từ (her, him, it, them) thì nó bắt buộc đứng giữa."
+   },
+   {
+    "kind": "text",
+    "body": "**Bẫy của đề: cùng một động từ, khác từ nhỏ.** Look up to là kính nể, look down on là coi thường, look after là trông nom. Put forward là đề xuất, put across là diễn đạt cho người khác hiểu, put off là hoãn. Khi học, hãy đặt các cụm cùng động từ cạnh nhau. Một số cụm kết thúc bằng giới từ, nên động từ theo sau phải thêm -ing: get round to **writing**, cut back on **eating** out, talk somebody into **going**."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Xác định nghĩa câu cần trước, rồi mới nhìn các lựa chọn.",
+     "Xem chỗ trống có tân ngữ không: back down, sink in, drag on, die down không có tân ngữ.",
+     "Cụm tách được: đại từ đứng giữa, tell him off, cheer her up.",
+     "Sau to, on, into của các cụm này là danh từ hoặc V-ing: get round to writing."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Giữa người với người",
+   "task": "Learn the phrasal verbs. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "fall out (with somebody)",
+     "vi": "cãi nhau rồi giận nhau",
+     "ex": "They fell out over money and didn't speak for a year."
+    },
+    {
+     "en": "look up to somebody",
+     "vi": "kính nể, coi là tấm gương",
+     "ex": "She has always looked up to her older sister."
+    },
+    {
+     "en": "look down on somebody",
+     "vi": "coi thường, tự cho mình hơn",
+     "ex": "He looks down on people who haven't been to university."
+    },
+    {
+     "en": "stand up for somebody",
+     "vi": "bênh vực, bảo vệ",
+     "ex": "Thanks for standing up for me at the meeting."
+    },
+    {
+     "en": "tell somebody off",
+     "vi": "mắng, la",
+     "ex": "Our teacher told us off for being late."
+    },
+    {
+     "en": "cheer somebody up",
+     "vi": "làm cho ai vui lên",
+     "ex": "I took her out for dinner to cheer her up."
+    },
+    {
+     "en": "see somebody off",
+     "vi": "tiễn (ở ga, ở sân bay)",
+     "ex": "My whole family came to the airport to see me off."
+    },
+    {
+     "en": "talk somebody into something",
+     "vi": "thuyết phục ai làm việc gì",
+     "ex": "My sister talked me into buying a new phone."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-1-1",
+     "prompt": "Tom and his brother have ___ again. They haven't spoken since New Year.",
+     "options": [
+      "seen off",
+      "fallen out",
+      "cheered up",
+      "told off"
+     ],
+     "answer": 1,
+     "explain": "“They haven't spoken” cho biết hai anh em đang giận nhau: fallen out. See off và tell off cần tân ngữ (tiễn ai, mắng ai)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-1-2",
+     "prompt": "As a child I really ___ my uncle. I wanted to be just like him.",
+     "options": [
+      "looked down on",
+      "fell out with",
+      "looked up to",
+      "talked into"
+     ],
+     "answer": 2,
+     "explain": "“I wanted to be just like him” là kính nể: looked up to. Looked down on ngược nghĩa: coi thường."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-1-3",
+     "prompt": "Some people ___ her because she left school at sixteen, which is very unfair.",
+     "options": [
+      "look down on",
+      "look up to",
+      "stand up for",
+      "see off"
+     ],
+     "answer": 0,
+     "explain": "“Very unfair” cho biết đây là thái độ xấu: look down on, coi thường. Look up to và stand up for đều là điều tốt cho cô ấy."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-1-4",
+     "prompt": "When the manager blamed me for his own mistake, only Linh stood ___ me. (bênh vực, hai từ)",
+     "answers": [
+      "up for"
+     ],
+     "explain": "Stand up for + người: bênh vực. Thiếu for thì stand up chỉ còn là “đứng dậy”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-1-5",
+     "prompt": "Yesterday our neighbour ___ the boys off for kicking a ball against his car. (TELL, một từ)",
+     "answers": [
+      "told"
+     ],
+     "explain": "Tell somebody off for + V-ing: mắng ai vì làm gì. Tân ngữ the boys đứng giữa told và off."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-1-6",
+     "prompt": "You look sad. What can I do to ___?",
+     "options": [
+      "cheer up you",
+      "see you off",
+      "tell you off",
+      "cheer you up"
+     ],
+     "answer": 3,
+     "explain": "Làm cho ai vui lên là cheer somebody up, và đại từ you phải đứng giữa: cheer you up, không phải cheer up you."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-1-7",
+     "prompt": "We all went to the station to ___, and we waved until the train was out of sight.",
+     "options": [
+      "tell Grandma off",
+      "see Grandma off",
+      "look down on Grandma",
+      "fall out with Grandma"
+     ],
+     "answer": 1,
+     "explain": "Ra ga, vẫy tay cho đến khi tàu khuất: đó là tiễn, see somebody off. Tell somebody off là mắng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-1-8",
+     "prompt": "I didn't want to go skiing at all, but my friends ___ me into it.",
+     "options": [
+      "said",
+      "told",
+      "talked",
+      "spoke"
+     ],
+     "answer": 2,
+     "explain": "Talk somebody into something: thuyết phục ai làm gì. Trong bốn động từ chỉ việc nói này, chỉ talk đi được với into theo nghĩa đó."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-dong-tu-1-9",
+     "wrong": "My mother told off me in front of all my friends.",
+     "answers": [
+      "My mother told me off in front of all my friends."
+     ],
+     "explain": "Tell off tách được, nên đại từ me bắt buộc đứng giữa: told me off."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-dong-tu-1-10",
+     "wrong": "He talked me into to join a football team.",
+     "answers": [
+      "He talked me into joining a football team."
+     ],
+     "explain": "Into là giới từ nên theo sau là V-ing: talked me into joining."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Ở chỗ làm",
+   "task": "Learn the phrasal verbs. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "draw up something",
+     "vi": "soạn, lập (hợp đồng, kế hoạch)",
+     "ex": "A lawyer drew up the contract for us."
+    },
+    {
+     "en": "put forward something",
+     "vi": "đưa ra, đề xuất (ý kiến)",
+     "ex": "She put forward a very good idea at the meeting."
+    },
+    {
+     "en": "bring forward something",
+     "vi": "dời lịch lên sớm hơn",
+     "ex": "They've brought the interview forward from Friday to Wednesday."
+    },
+    {
+     "en": "fill in for somebody",
+     "vi": "làm thay người vắng mặt",
+     "ex": "Could you fill in for Sam while he's on holiday?"
+    },
+    {
+     "en": "lay somebody off",
+     "vi": "cho nghỉ việc vì thiếu việc",
+     "ex": "The factory laid off fifty workers last winter."
+    },
+    {
+     "en": "get round to something",
+     "vi": "rốt cuộc cũng làm (việc cứ để đó)",
+     "ex": "I still haven't got round to answering her email."
+    },
+    {
+     "en": "put something across",
+     "vi": "diễn đạt cho người khác hiểu",
+     "ex": "She knows her subject, but she doesn't put it across very well."
+    },
+    {
+     "en": "back down",
+     "vi": "chịu nhường, không đòi nữa",
+     "ex": "Neither side would back down, so there was no agreement."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-2-1",
+     "prompt": "Our lawyer is ___ a new contract, and we can sign it on Monday.",
+     "options": [
+      "drawing up",
+      "laying off",
+      "backing down",
+      "filling in for"
+     ],
+     "answer": 0,
+     "explain": "Draw up a contract: soạn hợp đồng. Lay off và fill in for đi với người, back down không có tân ngữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-2-2",
+     "prompt": "The client is leaving on Thursday, so we've had to ___ the meeting from Friday to Wednesday.",
+     "options": [
+      "put off",
+      "draw up",
+      "put across",
+      "bring forward"
+     ],
+     "answer": 3,
+     "explain": "Từ thứ Sáu lên thứ Tư là sớm hơn: bring forward. Put off là hoãn, tức là muộn hơn, nên ngược nghĩa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-2-3",
+     "prompt": "Three different ways of saving money were ___ at yesterday's meeting.",
+     "options": [
+      "laid off",
+      "put forward",
+      "backed down",
+      "filled in for"
+     ],
+     "answer": 1,
+     "explain": "Put forward an idea: đưa ra một ý kiến để mọi người xem xét, ở đây là bị động were put forward. Lay off chỉ dùng cho người lao động."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-2-4",
+     "prompt": "Maya is off sick today. Who can fill ___ her? (làm thay, hai từ)",
+     "answers": [
+      "in for"
+     ],
+     "explain": "Fill in for + người vắng mặt: làm thay. Có cả in và for; fill in một mình là điền (vào mẫu đơn)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-2-5",
+     "prompt": "When there were no more orders, the firm had to ___ twenty workers.",
+     "options": [
+      "put across",
+      "draw up",
+      "lay off",
+      "back down"
+     ],
+     "answer": 2,
+     "explain": "Hết đơn hàng nên phải cho người nghỉ việc: lay off. Người bị cho nghỉ như vậy không có lỗi gì, khác với bị đuổi việc."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-2-6",
+     "prompt": "I've been meaning to repair that door for months, but I never ___ it.",
+     "options": [
+      "get away with",
+      "get rid of",
+      "get over",
+      "get round to"
+     ],
+     "answer": 3,
+     "explain": "Muốn làm từ lâu mà vẫn để đó: never get round to it. Get over là vượt qua (bệnh, nỗi buồn), get rid of là bỏ đi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-2-7",
+     "prompt": "He has great ideas, but he finds it hard to put them ___ to other people. (diễn đạt cho người khác hiểu, một từ)",
+     "answers": [
+      "across",
+      "over"
+     ],
+     "explain": "Put an idea across: diễn đạt cho người khác hiểu. Put over cũng có nghĩa này. Put them forward chỉ là đưa ý kiến ra, không nói người nghe có hiểu hay không."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-2-8",
+     "prompt": "I asked for my money back three times, and in the end the shop ___.",
+     "options": [
+      "laid off",
+      "backed down",
+      "put across",
+      "drew up"
+     ],
+     "answer": 1,
+     "explain": "Đòi ba lần rồi cửa hàng chịu nhường: backed down. Ba cụm còn lại đều cần tân ngữ, mà câu dừng ngay sau chỗ trống."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-2-9",
+     "prompt": "The match has been ___ forward by an hour, so it starts at two instead of three. (một từ)",
+     "answers": [
+      "brought",
+      "moved",
+      "put"
+     ],
+     "explain": "Bring forward ở bị động: has been brought forward, bắt đầu sớm hơn. Moved forward cũng đúng, và người Anh có khi nói put forward với nghĩa này."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-dong-tu-2-10",
+     "wrong": "I finally got round to write that letter.",
+     "answers": [
+      "I finally got round to writing that letter.",
+      "I finally got around to writing that letter."
+     ],
+     "explain": "To trong get round to là giới từ nên theo sau là V-ing: got round to writing. Người Mỹ nói get around to."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Khi mọi chuyện không như ý",
+   "task": "Learn the phrasal verbs. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "go back on something",
+     "vi": "không giữ (lời hứa, thỏa thuận)",
+     "ex": "He promised to pay for dinner and then went back on his word."
+    },
+    {
+     "en": "face up to something",
+     "vi": "dám nhìn thẳng vào, chịu thừa nhận",
+     "ex": "We have to face up to the fact that the shop is losing money."
+    },
+    {
+     "en": "sink in",
+     "vi": "ngấm dần, được hiểu hết",
+     "ex": "I've won! It hasn't really sunk in yet."
+    },
+    {
+     "en": "come down with something",
+     "vi": "bị, nhiễm (bệnh thường không nặng)",
+     "ex": "Half the office has come down with a cold."
+    },
+    {
+     "en": "drag on",
+     "vi": "kéo dài lê thê",
+     "ex": "The meeting dragged on until seven o'clock."
+    },
+    {
+     "en": "die down",
+     "vi": "dịu đi, lắng xuống",
+     "ex": "We stayed inside until the wind died down."
+    },
+    {
+     "en": "wear out",
+     "vi": "mòn, hỏng vì dùng nhiều",
+     "ex": "These shoes wore out after only three months."
+    },
+    {
+     "en": "cut back on something",
+     "vi": "cắt giảm, bớt",
+     "ex": "We're trying to cut back on eating out."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-3-1",
+     "prompt": "They promised us more money, but now they're ___ their promise, and we won't get any of it.",
+     "options": [
+      "coming down with",
+      "facing up to",
+      "going back on",
+      "cutting back on"
+     ],
+     "answer": 2,
+     "explain": "Go back on a promise: không giữ lời hứa. Cut back on là cắt giảm chi tiêu hay lượng dùng, không đi với promise."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-3-2",
+     "prompt": "I know I've passed, but I still can't believe it. It hasn't ___ yet.",
+     "options": [
+      "sunk in",
+      "died down",
+      "dragged on",
+      "worn out"
+     ],
+     "answer": 0,
+     "explain": "Biết tin rồi mà vẫn chưa tin được: it hasn't sunk in yet. Die down nói về tiếng ồn, gió hay sự náo động lắng xuống."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-3-3",
+     "prompt": "I think I'm coming down ___ something, so I'm going to bed early. (một từ)",
+     "answers": [
+      "with"
+     ],
+     "explain": "Come down with + bệnh: bị, nhiễm bệnh. Come down with something: hình như sắp ốm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-3-4",
+     "prompt": "The speech ___ for two hours, and half the audience fell asleep.",
+     "options": [
+      "wore out",
+      "dragged on",
+      "died down",
+      "sank in"
+     ],
+     "answer": 1,
+     "explain": "Hai tiếng và người nghe ngủ gật: dragged on, kéo dài lê thê. Die down là dịu dần rồi hết, không đi với “for two hours” theo nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-3-5",
+     "prompt": "Let's wait here until the storm ___ before we drive home.",
+     "options": [
+      "sinks in",
+      "wears out",
+      "backs down",
+      "dies down"
+     ],
+     "answer": 3,
+     "explain": "Bão, gió, tiếng ồn dịu đi: die down. Back down là người chịu nhường, không dùng cho thời tiết."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-3-6",
+     "prompt": "I've run hundreds of kilometres in these trainers, and now they're completely ___.",
+     "options": [
+      "sunk in",
+      "worn out",
+      "cut back",
+      "died down"
+     ],
+     "answer": 1,
+     "explain": "Giày chạy hàng trăm cây số thì mòn hỏng: worn out. Worn out còn tả người mệt lử: I'm worn out."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cum-dong-tu-3-7",
+     "prompt": "The doctor told him to ___ coffee: one cup a day instead of six.",
+     "options": [
+      "cut back on",
+      "go back on",
+      "come down with",
+      "face up to"
+     ],
+     "answer": 0,
+     "explain": "Từ sáu cốc xuống một cốc là bớt đi: cut back on. Go back on trông gần giống nhưng là không giữ lời."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-3-8",
+     "prompt": "Sooner or later he'll have to face ___ the truth. (chịu thừa nhận, hai từ)",
+     "answers": [
+      "up to"
+     ],
+     "explain": "Face up to + điều khó chấp nhận: dám nhìn thẳng vào nó."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cum-dong-tu-3-9",
+     "wrong": "She said she would help us, but then she went back her promise.",
+     "answers": [
+      "She said she would help us, but then she went back on her promise."
+     ],
+     "explain": "Go back on + lời hứa. Bỏ on thì went back chỉ còn là “quay lại”."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b2-cum-dong-tu-3-10",
+     "prompt": "Sắp xếp các từ thành câu hoàn chỉnh",
+     "words": [
+      "It",
+      "took",
+      "a",
+      "week",
+      "for",
+      "the",
+      "news",
+      "to",
+      "sink",
+      "in."
+     ],
+     "explain": "It takes + thời gian + for + chủ ngữ + to V. Sink in không có tân ngữ nên đứng cuối câu.",
+     "meaning": {
+      "en": "It took a week for the news to sink in.",
+      "vi": "Phải mất một tuần tin đó mới ngấm hẳn."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Nói gọn lại bằng cụm động từ",
+   "task": "Complete the second sentence with a phrasal verb so that it means the same as the first. Use the word in capitals and do not change it.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-1",
+     "prompt": "The younger players admire and respect her. → The younger players ___ her. (LOOK, 3 từ)",
+     "answers": [
+      "look up to"
+     ],
+     "explain": "Admire and respect = look up to. Đừng lẫn với look down on, coi thường.",
+     "meaning": {
+      "en": "The younger players look up to her.",
+      "vi": "Các cầu thủ trẻ kính nể cô ấy."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-2",
+     "prompt": "I've had an argument with my best friend, and we aren't speaking. → I've ___ my best friend. (FALLEN, 3 từ)",
+     "answers": [
+      "fallen out with"
+     ],
+     "explain": "Cãi nhau rồi không nói chuyện nữa: fall out with + người.",
+     "meaning": {
+      "en": "I've fallen out with my best friend.",
+      "vi": "Tôi đang giận nhau với người bạn thân nhất."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-3",
+     "prompt": "The teacher spoke angrily to him because he was late. → The teacher ___ for being late. (TOLD, 3 từ)",
+     "answers": [
+      "told him off"
+     ],
+     "explain": "Speak angrily to somebody = tell somebody off, và đại từ him đứng giữa.",
+     "meaning": {
+      "en": "The teacher told him off for being late.",
+      "vi": "Thầy giáo mắng cậu ấy vì đến muộn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-4",
+     "prompt": "Nobody defended me when he criticised me. → Nobody ___ me when he criticised me. (STOOD, 3 từ)",
+     "answers": [
+      "stood up for"
+     ],
+     "explain": "Defend somebody = stand up for somebody: bênh vực.",
+     "meaning": {
+      "en": "Nobody stood up for me when he criticised me.",
+      "vi": "Không ai bênh tôi khi anh ta chê trách tôi."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-5",
+     "prompt": "He persuaded her to sell the car. → He ___ the car. (TALKED, 4 từ)",
+     "answers": [
+      "talked her into selling"
+     ],
+     "explain": "Persuade somebody to V = talk somebody into V-ing: nhớ đổi to sell thành selling.",
+     "meaning": {
+      "en": "He talked her into selling the car.",
+      "vi": "Anh ấy thuyết phục cô ấy bán chiếc xe."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-6",
+     "prompt": "Could you do my job while I'm away? → Could you ___ me while I'm away? (FILL, 3 từ)",
+     "answers": [
+      "fill in for"
+     ],
+     "explain": "Do somebody's job while they're away = fill in for somebody.",
+     "meaning": {
+      "en": "Could you fill in for me while I'm away?",
+      "vi": "Bạn làm thay tôi lúc tôi đi vắng được không?"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-7",
+     "prompt": "The wedding will be in May instead of June. → The wedding has been ___ from June to May. (BROUGHT, 2 từ)",
+     "answers": [
+      "brought forward"
+     ],
+     "explain": "Từ tháng Sáu lên tháng Năm là sớm hơn: brought forward. Muộn hơn thì là put off hoặc put back.",
+     "meaning": {
+      "en": "The wedding has been brought forward from June to May.",
+      "vi": "Đám cưới được dời lên sớm hơn, từ tháng Sáu sang tháng Năm."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-8",
+     "prompt": "I meant to read your report, but I haven't found the time yet. → I haven't ___ your report yet. (GOT, 4 từ)",
+     "answers": [
+      "got round to reading",
+      "got around to reading"
+     ],
+     "explain": "Định làm mà chưa có thời gian: haven't got round to + V-ing.",
+     "meaning": {
+      "en": "I haven't got round to reading your report yet.",
+      "vi": "Tôi vẫn chưa đọc được báo cáo của bạn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-9",
+     "prompt": "The factory had no work, so forty people lost their jobs. → The factory had no work, so it ___ forty people. (LAID, 2 từ)",
+     "answers": [
+      "laid off"
+     ],
+     "explain": "Cho nghỉ vì thiếu việc = lay off, quá khứ là laid off.",
+     "meaning": {
+      "en": "The factory had no work, so it laid off forty people.",
+      "vi": "Nhà máy hết việc nên cho bốn mươi người nghỉ."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-10",
+     "prompt": "He promised to help, but he didn't keep his promise. → He promised to help, but he ___ his promise. (WENT, 3 từ)",
+     "answers": [
+      "went back on"
+     ],
+     "explain": "Not keep a promise = go back on a promise.",
+     "meaning": {
+      "en": "He promised to help, but he went back on his promise.",
+      "vi": "Anh ấy hứa giúp nhưng rồi không giữ lời."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-11",
+     "prompt": "We must spend less on clothes. → We must ___ clothes. (CUT, 3 từ)",
+     "answers": [
+      "cut back on",
+      "cut down on"
+     ],
+     "explain": "Spend less on = cut back on. Cut down on cũng đúng ở đây.",
+     "meaning": {
+      "en": "We must cut back on clothes.",
+      "vi": "Chúng ta phải bớt mua quần áo."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-12",
+     "prompt": "You must accept the fact that it's over, even if it hurts. → You must ___ the fact that it's over, even if it hurts. (FACE, 3 từ)",
+     "answers": [
+      "face up to"
+     ],
+     "explain": "Accept something difficult = face up to something.",
+     "meaning": {
+      "en": "You must face up to the fact that it's over, even if it hurts.",
+      "vi": "Bạn phải chấp nhận là chuyện đã hết, dù điều đó đau lòng."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-13",
+     "prompt": "It was days before I fully understood the news. → The news took days ___. (SINK, 3 từ)",
+     "answers": [
+      "to sink in"
+     ],
+     "explain": "Take + thời gian + to V, và sink in: ngấm dần, được hiểu hết. Chủ ngữ là tin tức, không phải người.",
+     "meaning": {
+      "en": "The news took days to sink in.",
+      "vi": "Phải mất nhiều ngày tin đó mới ngấm hẳn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cum-dong-tu-4-14",
+     "prompt": "The discussion went on far too long, until midnight. → The discussion ___ until midnight. (DRAGGED, 2 từ)",
+     "answers": [
+      "dragged on"
+     ],
+     "explain": "Go on far too long = drag on: kéo dài lê thê.",
+     "meaning": {
+      "en": "The discussion dragged on until midnight.",
+      "vi": "Cuộc thảo luận kéo dài lê thê đến nửa đêm."
+     }
+    }
+   ]
+  }
+ ]
+}

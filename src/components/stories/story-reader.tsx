@@ -1,8 +1,9 @@
 "use client";
 
-import { memo, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Languages, LoaderCircle, Pause, Play, RotateCcw, Snail } from "lucide-react";
 import { AddWordButton } from "@/components/add-word-button";
+import { GlossWords } from "@/components/ui/gloss-words";
 import type { GlossPiece } from "@/lib/practice";
 import { speak } from "@/lib/sound";
 import type { StoryPageData } from "@/lib/story-page";
@@ -43,28 +44,7 @@ const Paragraph = memo(function Paragraph({
   return (
     <div data-para={i} className={`-mx-2 scroll-mb-72 md:scroll-mb-48 scroll-mt-24 rounded-2xl px-2 py-1.5 transition-colors duration-200 sm:-mx-3 sm:px-3 ${said ? "bg-sun-soft" : ""}`}>
       <p lang="en" className="text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-        {pieces.map((x, k) =>
-          x.vi ? (
-            // not a button to the page: a button does not break with its line
-            <span
-              key={k}
-              role="button"
-              tabIndex={x.hard ? 0 : -1}
-              aria-pressed={tapped === k}
-              onClick={() => onWord(i, k)}
-              onKeyDown={(e: KeyboardEvent) => {
-                if (e.key !== "Enter" && e.key !== " ") return;
-                e.preventDefault();
-                onWord(i, k);
-              }}
-              className={`cursor-pointer rounded-md box-decoration-clone ${x.hard ? "underline decoration-tangerine-deep decoration-dotted decoration-2 underline-offset-[5px]" : ""} ${tapped === k ? "bg-sun" : "hover:bg-sun-soft"}`}
-            >
-              {x.t}
-            </span>
-          ) : (
-            <span key={k}>{x.t}</span>
-          ),
-        )}
+        <GlossWords pieces={pieces} tapped={tapped} onTap={(k) => onWord(i, k)} />
       </p>
       {shown && <p className="mt-1 text-ink-soft">{vi}</p>}
       <div className="-ml-2 flex">

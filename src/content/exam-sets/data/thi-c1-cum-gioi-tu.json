@@ -1,0 +1,1111 @@
+{
+ "slug": "thi-c1-cum-gioi-tu",
+ "level": "C1",
+ "vi": "Cụm giới từ và từ nối trang trọng",
+ "lead": "Bạn sẽ dùng đúng ba mươi sáu cụm giới từ, động từ có giới từ và từ nối hay gặp ở bậc C1, và phân biệt được những cụm trông gần giống nhau. Sau đó bạn điền chúng vào hai bài đọc, một bài có bốn lựa chọn và một bài phải tự viết từ.",
+ "how": {
+  "title": "Cách làm bài với cụm giới từ và từ nối",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 có hai bài đọc ngắn với tám chỗ trống. Bài thứ nhất cho **bốn lựa chọn** ở mỗi chỗ, bài thứ hai không cho gì cả: bạn tự viết **đúng một từ**. Ở cả hai bài, không ít chỗ trống rơi vào một cụm cố định có giới từ. Biết nghĩa chung chưa đủ, phải nhớ đúng từng chữ nhỏ: a hay the, to hay of."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc cả bài một lượt để biết bài nói gì. **Bước 2.** Ở mỗi chỗ trống, nhìn **bên phải** trước: sau nó là giới từ nào, là danh từ, V-ing hay cả một mệnh đề? **Bước 3.** Nhìn bên trái: có a, the, in, by hay with đứng sẵn không? **Bước 4.** Hỏi hai vế nối với nhau thế nào: mục đích, nguyên nhân, trái ngược hay điều kiện? **Bước 5.** Chọn hoặc viết từ hợp cả ba điều ấy, rồi đọc lại trọn câu."
+   },
+   {
+    "kind": "example",
+    "en": "The mountain road is closed ___ to heavy snow. (một từ)",
+    "vi": "Đường núi đang bị chặn vì tuyết dày.",
+    "note": "Bên phải là to + danh từ, và tuyết là nguyên nhân. Because cũng chỉ nguyên nhân nhưng đòi of, nên loại. Due và owing đều đi với to và đều đúng: khi làm bài chỉ viết một từ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cụm",
+     "Nghĩa",
+     "Dễ nhầm với"
+    ],
+    "rows": [
+     [
+      "with a view to + V-ing",
+      "nhằm mục đích làm gì về sau",
+      "in view of + danh từ: xét đến một tình hình đã có"
+     ],
+     [
+      "by virtue of",
+      "nhờ có tư cách, phẩm chất nào đó",
+      "by means of: bằng cách dùng một công cụ"
+     ],
+     [
+      "in the face of",
+      "trước khó khăn, dù bị phản đối",
+      "on the face of it: thoạt nhìn thì"
+     ],
+     [
+      "amount to",
+      "lên tới; chẳng khác gì là",
+      "account for: chiếm bao nhiêu phần; giải thích được"
+     ],
+     [
+      "put something down to",
+      "người nói cho rằng việc ấy là do",
+      "be down to: việc ấy là do, tùy thuộc vào"
+     ],
+     [
+      "as opposed to",
+      "chứ không phải",
+      "contrary to: trái với điều người ta tin"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Sau giới từ là V-ing**, kể cả sau to khi to là giới từ: with a view **to finding**, resort **to borrowing**. **Resent** cũng đi với V-ing; nếu người làm là người khác thì thêm người ấy vào giữa: I resent **him reading** my letters. Bị ai làm gì thì dùng being + V3: I resent **being left out**. Muốn nói “vì đã không, vì chưa”, đặt not **trước** having: **Not having been invited**, she stayed at home."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "They are saving money with a view to buy a house.",
+    "right": "They are saving money with a view to buying a house.",
+    "why": "To trong with a view to là giới từ, không phải to của động từ nguyên mẫu, nên sau nó là V-ing."
+   },
+   {
+    "kind": "tip",
+    "body": "Bẫy hay gặp là một lựa chọn **đúng nghĩa nhưng đòi giới từ khác**: object và disapprove đều là không tán thành, nhưng object đi với to, còn disapprove đi với of. Khi học, hãy chép cả cụm cùng một câu ngắn. Ở bài tự viết từ, đừng bỏ trống chỗ nào: phần lớn kỳ thi không trừ điểm câu sai."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Nhìn bên phải chỗ trống trước, rồi bên trái, rồi mới xét nghĩa.",
+     "Hỏi hai vế nối với nhau thế nào: mục đích, nguyên nhân, trái ngược hay điều kiện.",
+     "**With a view to** là mục đích và đi với V-ing; **in view of** là lý do và đi với danh từ.",
+     "**Resent + V-ing**; **Not having + V3**: not đứng trước having.",
+     "Học cả cụm, kèm mạo từ và giới từ."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Cụm giới từ trong văn trang trọng",
+   "task": "Learn the twelve phrases. Then complete or correct each sentence. Look at the words on both sides of each gap.",
+   "words": [
+    {
+     "en": "with a view to",
+     "vi": "nhằm mục đích (làm gì)",
+     "ex": "She learnt Japanese with a view to working in Kyoto."
+    },
+    {
+     "en": "in view of",
+     "vi": "xét đến, vì (tình hình nào đó)",
+     "ex": "In view of the weather, the match has been moved indoors."
+    },
+    {
+     "en": "by virtue of",
+     "vi": "nhờ có (tư cách, phẩm chất)",
+     "ex": "He can work here by virtue of his Irish passport."
+    },
+    {
+     "en": "by means of",
+     "vi": "bằng cách dùng (công cụ, phương pháp)",
+     "ex": "The stones were lifted by means of ropes and wheels."
+    },
+    {
+     "en": "in the face of",
+     "vi": "trước (khó khăn, sự phản đối)",
+     "ex": "He stayed calm in the face of fierce criticism."
+    },
+    {
+     "en": "in the absence of",
+     "vi": "khi không có, vì thiếu",
+     "ex": "In the absence of any evidence, the case was closed."
+    },
+    {
+     "en": "in the interests of",
+     "vi": "vì lợi ích của, để bảo đảm",
+     "ex": "In the interests of hygiene, gloves must be worn in the kitchen."
+    },
+    {
+     "en": "in keeping with",
+     "vi": "hợp với, đúng với (phong cách, tinh thần)",
+     "ex": "The new wing is in keeping with the rest of the house."
+    },
+    {
+     "en": "at the mercy of",
+     "vi": "phó mặc cho, bị chi phối bởi",
+     "ex": "Small boats are at the mercy of the wind."
+    },
+    {
+     "en": "on the strength of",
+     "vi": "dựa vào (thành tích, bằng chứng)",
+     "ex": "She was hired on the strength of a single interview."
+    },
+    {
+     "en": "contrary to",
+     "vi": "trái với (điều người ta tin)",
+     "ex": "Contrary to popular belief, camels do not store water in their humps."
+    },
+    {
+     "en": "irrespective of",
+     "vi": "bất kể",
+     "ex": "The same rules apply to everyone, irrespective of what they earn."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-1",
+     "prompt": "The foundation has bought the old mill ___ turning it into a training centre.",
+     "options": [
+      "in view of",
+      "with a view to",
+      "on the strength of",
+      "by virtue of"
+     ],
+     "answer": 1,
+     "explain": "“Turning it into a training centre” là việc định làm về sau, tức là mục đích: with a view to. In view of trông rất giống, nhưng nêu một tình hình đã có làm lý do."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-2",
+     "prompt": "___ the number of complaints, the company has decided to withdraw the product.",
+     "options": [
+      "With a view to",
+      "By means of",
+      "In view of",
+      "In keeping with"
+     ],
+     "answer": 2,
+     "explain": "“The number of complaints” là tình hình đã có và là lý do rút sản phẩm: in view of. With a view to chỉ mục đích, mà công ty đâu có nhằm tới lời phàn nàn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-3",
+     "prompt": "Nobody elected her: she chairs the club ___ being its longest-serving member.",
+     "options": [
+      "by means of",
+      "contrary to",
+      "in the face of",
+      "by virtue of"
+     ],
+     "answer": 3,
+     "explain": "“Being its longest-serving member” là tư cách khiến bà được làm chủ tịch câu lạc bộ: by virtue of. By means of đi với công cụ hoặc cách làm, không đi với tư cách của một người."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-1-4",
+     "prompt": "The two prisoners sent each other messages by ___ of a secret code. (một từ, bắt đầu bằng m)",
+     "answers": [
+      "means"
+     ],
+     "explain": "“A secret code” là công cụ để gửi tin: by means of. Chữ means luôn có s, dù chỉ nói về một cách."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-5",
+     "prompt": "She kept smiling ___ a long series of hostile questions.",
+     "options": [
+      "in the face of",
+      "on the face of",
+      "to the face of",
+      "in the eyes of"
+     ],
+     "answer": 0,
+     "explain": "Những câu hỏi ác ý là điều khó chịu mà cô ấy phải đương đầu: in the face of. On the face of thì hay gặp trong on the face of it, nghĩa là thoạt nhìn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-1-6",
+     "prompt": "Since there was no doctor on board, a nurse took charge. → In the ___ a doctor, a nurse took charge. (ABSENCE, 2 từ)",
+     "answers": [
+      "absence of"
+     ],
+     "explain": "“There was no doctor” gói lại thành in the absence of a doctor. Cụm này có the và đi với of.",
+     "meaning": {
+      "en": "In the absence of a doctor, a nurse took charge.",
+      "vi": "Vì không có bác sĩ, một y tá đã đứng ra lo liệu."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-7",
+     "prompt": "___ fairness, every candidate will be asked the same questions.",
+     "options": [
+      "On behalf of",
+      "In the course of",
+      "At the mercy of",
+      "In the interests of"
+     ],
+     "answer": 3,
+     "explain": "Hỏi ai cũng như nhau là để bảo đảm công bằng: in the interests of fairness. On behalf of là thay mặt cho một người hoặc một nhóm người."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-1-8",
+     "wrong": "The glass tower is not in keeping to the old houses around it.",
+     "answers": [
+      "The glass tower is not in keeping with the old houses around it.",
+      "The glass tower isn't in keeping with the old houses around it.",
+      "The glass tower is out of keeping with the old houses around it."
+     ],
+     "explain": "Cụm đúng là in keeping with: hợp với phong cách xung quanh. Trái nghĩa của nó là out of keeping with."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-9",
+     "prompt": "Without a car, we were completely ___ the bus timetable.",
+     "options": [
+      "in the interests of",
+      "at the mercy of",
+      "on the strength of",
+      "in the absence of"
+     ],
+     "answer": 1,
+     "explain": "Không có xe thì giờ xe buýt quyết định mọi thứ: at the mercy of. In the absence of là khi không có, mà ở đây giờ xe buýt vẫn có."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-1-10",
+     "prompt": "He was given the part ___ one short video that he had filmed in his kitchen.",
+     "options": [
+      "at the mercy of",
+      "in keeping with",
+      "on the strength of",
+      "with a view to"
+     ],
+     "answer": 2,
+     "explain": "Người ta tin tưởng giao vai cho anh ấy dựa vào đoạn phim: on the strength of. In keeping with chỉ nói hai thứ hợp nhau, không nêu lý do."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-1-11",
+     "prompt": "Contrary ___ what the brochure says, the beach is a forty-minute walk away. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Contrary luôn đi với to: trái với điều tờ quảng cáo nói. Dễ viết nhầm with vì nghĩ tới chữ “với” của tiếng Việt."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-1-12",
+     "prompt": "Everybody pays the same price, no matter how old they are. → Everybody pays the same price, ___ age. (IRRESPECTIVE, 2 từ)",
+     "answers": [
+      "irrespective of"
+     ],
+     "explain": "“No matter how old they are” gói lại thành irrespective of age. Đừng bỏ of, vì sau nó là danh từ.",
+     "meaning": {
+      "en": "Everybody pays the same price, irrespective of age.",
+      "vi": "Mọi người đều trả cùng một giá, bất kể tuổi tác."
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-cum-gioi-tu-1-13",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "They",
+      "hired",
+      "a",
+      "lawyer",
+      "with",
+      "a",
+      "view",
+      "to",
+      "buying",
+      "the",
+      "land."
+     ],
+     "also": [
+      [
+       "with",
+       "a",
+       "view",
+       "to",
+       "buying",
+       "the",
+       "land.",
+       "They",
+       "hired",
+       "a",
+       "lawyer"
+      ]
+     ],
+     "explain": "With a view to nêu mục đích và đi với V-ing: with a view to buying. To ở đây là giới từ, nên không viết to buy."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Động từ đi với giới từ",
+   "task": "Learn the twelve verbs with their prepositions. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "account for",
+     "vi": "giải thích được; chiếm (bao nhiêu phần)",
+     "ex": "Tourism accounts for a third of the island's income."
+    },
+    {
+     "en": "lie in",
+     "vi": "nằm ở (cái khó, cái hay, lý do)",
+     "ex": "The difficulty lies in finding enough volunteers."
+    },
+    {
+     "en": "put something down to",
+     "vi": "cho rằng (việc gì) là do",
+     "ex": "I put his silence down to shyness."
+    },
+    {
+     "en": "be down to",
+     "vi": "là do; tùy thuộc vào",
+     "ex": "Her success is down to hard work, not luck."
+    },
+    {
+     "en": "amount to",
+     "vi": "lên tới; chẳng khác gì là",
+     "ex": "Such a long delay amounts to a refusal."
+    },
+    {
+     "en": "resort to",
+     "vi": "đành phải dùng đến (cách không hay)",
+     "ex": "They ended the argument without resorting to threats."
+    },
+    {
+     "en": "refrain from",
+     "vi": "kiềm chế, không làm (việc gì)",
+     "ex": "Please refrain from eating in the library."
+    },
+    {
+     "en": "abide by",
+     "vi": "tuân theo (luật, quyết định)",
+     "ex": "All members must abide by the rules of the club."
+    },
+    {
+     "en": "deter somebody from",
+     "vi": "làm ai nản, không dám làm",
+     "ex": "The new fee deters people from driving into the centre."
+    },
+    {
+     "en": "hinge on",
+     "vi": "phụ thuộc hoàn toàn vào",
+     "ex": "The whole plan hinges on the bank's answer."
+    },
+    {
+     "en": "pride yourself on",
+     "vi": "tự hào về (điều mình làm tốt)",
+     "ex": "The hotel prides itself on its quiet rooms."
+    },
+    {
+     "en": "credit somebody with",
+     "vi": "coi (việc gì) là công của ai",
+     "ex": "Two sisters are credited with inventing the dish."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1",
+     "prompt": "Can you ___ the fact that three hundred dollars has disappeared from the drawer?",
+     "options": [
+      "account for",
+      "amount to",
+      "abide by",
+      "resort to"
+     ],
+     "answer": 0,
+     "explain": "“Can you … the fact that” là đòi một lời giải thích: account for. Amount to nhìn gần giống, nhưng nghĩa là lên tới hoặc chẳng khác gì là."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2",
+     "prompt": "The appeal of the book ___ its humour rather than in its plot.",
+     "options": [
+      "consists of",
+      "depends on",
+      "lies in",
+      "results from"
+     ],
+     "answer": 2,
+     "explain": "Vế sau có “rather than in”, nên vế trước cũng phải có in: lies in, nằm ở. Depends on nghe hợp nghĩa, nhưng khi ấy vế sau phải là rather than on."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-3",
+     "prompt": "She thinks that her good health is a result of her daily walks. → She ___ her daily walks. (PUTS, 6 từ)",
+     "answers": [
+      "puts her good health down to",
+      "puts down her good health to"
+     ],
+     "explain": "“Thinks that … is a result of” gói lại thành put something down to: puts her good health down to. Thứ cần giải thích thường đứng giữa put và down.",
+     "meaning": {
+      "en": "She puts her good health down to her daily walks.",
+      "vi": "Bà cho rằng mình khỏe là nhờ ngày nào cũng đi bộ."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4",
+     "prompt": "“Why did we lose?” “It was ___ poor preparation, nothing else.”",
+     "options": [
+      "up to",
+      "down to",
+      "close to",
+      "next to"
+     ],
+     "answer": 1,
+     "explain": "“Why” hỏi nguyên nhân: be down to là do. Up to đi với người, như it's up to you, và nói ai là người quyết định."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-5",
+     "prompt": "In the end, the repairs ___ more than the car was worth.",
+     "options": [
+      "accounted for",
+      "counted on",
+      "resulted from",
+      "amounted to"
+     ],
+     "answer": 3,
+     "explain": "Cộng lại thì tiền sửa lên tới một số tiền: amounted to. Accounted for là chiếm bao nhiêu phần của một tổng số, mà ở đây không có tổng số nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-6",
+     "prompt": "“What he said amounted to an apology.” What does the speaker mean?",
+     "options": [
+      "He apologised at great length.",
+      "It was in effect an apology.",
+      "He refused to apologise.",
+      "He was hoping for an apology."
+     ],
+     "answer": 1,
+     "explain": "Amounted to ở đây là chẳng khác gì: ông ấy có thể không nói chữ sorry, nhưng nghe như một lời xin lỗi. Cụm này không cho biết ông ấy nói dài hay ngắn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-7",
+     "prompt": "When nobody answered the bell, he resorted ___ shouting through the window. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Resort to là đành phải dùng đến một cách chẳng hay ho gì. To là giới từ nên sau nó là V-ing: shouting."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-8",
+     "prompt": "The audience is asked to ___ from taking photographs during the performance.",
+     "options": [
+      "avoid",
+      "prevent",
+      "refrain",
+      "refuse"
+     ],
+     "answer": 2,
+     "explain": "“… from taking” mà không có người ở giữa thì chỉ refrain đi được. Avoid không có from: avoid taking; prevent phải có người đứng sau: prevent somebody from taking."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-2-9",
+     "wrong": "Both sides have promised to abide with the judge's decision.",
+     "answers": [
+      "Both sides have promised to abide by the judge's decision.",
+      "Both sides have promised to comply with the judge's decision.",
+      "Both sides have promised that they will abide by the judge's decision.",
+      "Both sides have promised they will abide by the judge's decision."
+     ],
+     "explain": "Abide đi với by: abide by a decision. With là giới từ của comply, một động từ gần nghĩa, nên rất dễ lẫn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-10",
+     "prompt": "Even a two-metre fence did not ___ the boys from climbing into the orchard.",
+     "options": [
+      "deter",
+      "refrain",
+      "resist",
+      "object"
+     ],
+     "answer": 0,
+     "explain": "“… the boys from climbing” cần động từ có người đứng ngay sau rồi mới đến from: deter. Refrain cũng đi với from, nhưng là tự mình kiềm chế, không có tân ngữ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-11",
+     "prompt": "Whether the project goes ahead will depend entirely on Tuesday's vote. → Whether the project goes ahead will ___ Tuesday's vote. (HINGE, 2 từ)",
+     "answers": [
+      "hinge on",
+      "hinge upon"
+     ],
+     "explain": "“Depend entirely on” là hinge on: mọi thứ xoay quanh một điều, như cánh cửa quanh bản lề. Upon trang trọng hơn và cũng đúng.",
+     "meaning": {
+      "en": "Whether the project goes ahead will hinge on Tuesday's vote.",
+      "vi": "Dự án có được tiến hành hay không là tùy hết vào cuộc bỏ phiếu hôm thứ Ba."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-12",
+     "prompt": "The restaurant ___ using only vegetables from its own garden.",
+     "options": [
+      "is proud on",
+      "takes pride on",
+      "boasts itself of",
+      "prides itself on"
+     ],
+     "answer": 3,
+     "explain": "Đi với on chỉ có pride itself on. Is proud và takes pride đòi giới từ khác: is proud of, takes pride in; còn boast không có itself."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-13",
+     "prompt": "People in the town still ___ the old librarian with having saved hundreds of books from the fire.",
+     "options": [
+      "praise",
+      "credit",
+      "thank",
+      "attribute"
+     ],
+     "answer": 1,
+     "explain": "“… the old librarian with having saved” là mẫu credit somebody with. Praise và thank đi với for; attribute thì đảo lại: attribute something to somebody."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Tưởng lầm, e ngại, mức độ và nối ý",
+   "task": "Learn the twelve phrases. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "under the impression that",
+     "vi": "cứ tưởng rằng, đinh ninh là",
+     "ex": "I was under the impression that the museum was free."
+    },
+    {
+     "en": "have reservations about",
+     "vi": "còn e ngại, chưa hẳn tán thành",
+     "ex": "Several doctors have reservations about the new treatment."
+    },
+    {
+     "en": "be prone to",
+     "vi": "hay bị, dễ mắc (điều không hay)",
+     "ex": "The valley is prone to flooding in spring."
+    },
+    {
+     "en": "be oblivious to",
+     "vi": "không hề để ý, không hay biết",
+     "ex": "He read on, oblivious to the noise around him."
+    },
+    {
+     "en": "beyond recognition",
+     "vi": "đến mức không nhận ra nữa",
+     "ex": "The car was damaged beyond recognition."
+    },
+    {
+     "en": "out of all proportion to",
+     "vi": "quá mức, không tương xứng với",
+     "ex": "The punishment was out of all proportion to the mistake."
+    },
+    {
+     "en": "on the spur of the moment",
+     "vi": "bốc đồng, nảy ra là làm",
+     "ex": "We booked the trip on the spur of the moment."
+    },
+    {
+     "en": "at short notice",
+     "vi": "báo gấp, không kịp chuẩn bị",
+     "ex": "It is hard to find a babysitter at short notice."
+    },
+    {
+     "en": "resent + V-ing",
+     "vi": "bực bội vì phải, vì bị",
+     "ex": "She resents being treated like a child."
+    },
+    {
+     "en": "not having + V3",
+     "vi": "vì đã không, vì chưa",
+     "ex": "Not having slept, he made several mistakes."
+    },
+    {
+     "en": "as opposed to",
+     "vi": "chứ không phải, khác với",
+     "ex": "We need facts, as opposed to opinions."
+    },
+    {
+     "en": "to that end",
+     "vi": "nhằm mục đích ấy",
+     "ex": "We want more visitors. To that end, we have cut the entrance fee."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-1",
+     "prompt": "I was ___ that the meeting had been cancelled, so I stayed at home.",
+     "options": [
+      "on the impression",
+      "with the opinion",
+      "by the belief",
+      "under the impression"
+     ],
+     "answer": 3,
+     "explain": "Tưởng lầm một điều là be under the impression that: giới từ đi với impression ở đây là under. Các cụm kia gợi đúng ý “nghĩ rằng” nhưng sai giới từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-3-2",
+     "prompt": "I'm not completely sure that the plan is a good one. → I have ___ the plan. (RESERVATIONS, 2–3 từ)",
+     "answers": [
+      "reservations about",
+      "some reservations about",
+      "certain reservations about",
+      "my reservations about",
+      "several reservations about",
+      "slight reservations about",
+      "minor reservations about",
+      "got reservations about",
+      "reservations regarding",
+      "some reservations regarding",
+      "reservations concerning",
+      "some reservations concerning",
+      "reservations over",
+      "some reservations over",
+      "reservations as to"
+     ],
+     "explain": "“Not completely sure” là còn e ngại: have reservations about. Reservations ở nghĩa này thường ở số nhiều; số ít hay gặp nhất trong without reservation, nghĩa là hoàn toàn, không chút e ngại.",
+     "meaning": {
+      "en": "I have reservations about the plan.",
+      "vi": "Tôi còn e ngại về kế hoạch ấy."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-3",
+     "prompt": "Old wooden houses near the river are particularly ___ to damp.",
+     "options": [
+      "apt",
+      "prone",
+      "inclined",
+      "bound"
+     ],
+     "answer": 1,
+     "explain": "Sau to là danh từ damp, và đó là điều không hay: prone to. Apt, inclined và bound đều đi với to + động từ: apt to break."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-4",
+     "prompt": "Lost in her book, she was completely ___ to the queue that was forming behind her.",
+     "options": [
+      "unaware",
+      "ignorant",
+      "oblivious",
+      "absent"
+     ],
+     "answer": 2,
+     "explain": "“Lost in her book” là mải đọc nên không để ý, và giới từ to đòi oblivious. Unaware và ignorant cũng nói về việc không biết, nhưng đều đi với of."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-3-5",
+     "prompt": "The old harbour has changed so much that I didn't know it. → The old harbour has changed ___. (RECOGNITION, 2–4 từ)",
+     "answers": [
+      "beyond recognition",
+      "beyond all recognition",
+      "out of all recognition"
+     ],
+     "explain": "“So much that I didn't know it” là đến mức không nhận ra: beyond recognition. Có thể thêm all: beyond all recognition.",
+     "meaning": {
+      "en": "The old harbour has changed beyond recognition.",
+      "vi": "Bến cảng cũ đã thay đổi đến mức không nhận ra nữa."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-6",
+     "prompt": "The public anger was out of all ___ to what the actor had actually said.",
+     "options": [
+      "proportion",
+      "balance",
+      "scale",
+      "degree"
+     ],
+     "answer": 0,
+     "explain": "“Out of all … to” là out of all proportion to: người ta giận quá mức so với lời ông ấy nói. Balance cũng gợi ý cân xứng, nhưng không có cụm out of all balance to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-3-7",
+     "prompt": "We hadn't planned to get a dog: we saw him and took him home on the ___ of the moment. (một từ)",
+     "answers": [
+      "spur"
+     ],
+     "explain": "“Hadn't planned” cho biết việc nảy ra là làm ngay: on the spur of the moment. Spur là cái đinh thúc ngựa, tức là một phút bị thúc giục."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-8",
+     "prompt": "The speaker fell ill this morning, and nobody could replace her at such ___ notice.",
+     "options": [
+      "small",
+      "near",
+      "quick",
+      "short"
+     ],
+     "answer": 3,
+     "explain": "“This morning” cho biết việc rất gấp: at short notice. Quick đúng ý nhanh, nhưng không đi với notice."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-3-9",
+     "wrong": "My brother resents to be told what to do.",
+     "answers": [
+      "My brother resents being told what to do.",
+      "My brother resents it when he is told what to do.",
+      "My brother resents people telling him what to do.",
+      "My brother resents it when people tell him what to do.",
+      "My brother hates to be told what to do."
+     ],
+     "explain": "Resent đi với V-ing, không đi với to; bị người khác làm gì thì là being + V3: resents being told."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-3-10",
+     "prompt": "As I hadn't been told about the change, I went to the wrong room. → ___ about the change, I went to the wrong room. (HAVING, 4 từ)",
+     "answers": [
+      "Not having been told",
+      "Having not been told",
+      "Never having been told",
+      "Having never been told",
+      "Not having been informed",
+      "Having not been informed"
+     ],
+     "explain": "“As I hadn't been told” rút gọn thành Not having been told: cùng chủ ngữ I, bị động. Trong bài thi nên đặt not trước having, đó là trật tự thường dạy.",
+     "meaning": {
+      "en": "Not having been told about the change, I went to the wrong room.",
+      "vi": "Vì không được báo về thay đổi ấy, tôi đã vào nhầm phòng."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-11",
+     "prompt": "What we need is a long-term plan, ___ yet another emergency measure.",
+     "options": [
+      "contrary to",
+      "as opposed to",
+      "on the contrary",
+      "in the opposite of"
+     ],
+     "answer": 1,
+     "explain": "Người nói muốn thứ này chứ không phải thứ kia: as opposed to. Contrary to cũng có ý trái ngược, nhưng đi với điều người ta tin hoặc nói: contrary to reports."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-12",
+     "prompt": "The council wants fewer cars in the centre. ___, it has doubled the price of parking.",
+     "options": [
+      "To that end",
+      "At that end",
+      "To that extent",
+      "In that event"
+     ],
+     "answer": 0,
+     "explain": "Tăng giá đỗ xe là để đạt mục đích ở câu trước: to that end. To that extent là đến mức ấy, còn in that event là nếu chuyện ấy xảy ra."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-3-13",
+     "prompt": "“I have serious reservations about joining the two departments.” The speaker ___.",
+     "options": [
+      "has prepared for the change",
+      "wants to keep the plan secret",
+      "doubts that it is a good idea",
+      "has booked a room for the talks"
+     ],
+     "answer": 2,
+     "explain": "Reservations about là e ngại, chưa tán thành. Reservation cũng là việc đặt chỗ, nhưng khi ấy là make a reservation và không đi với about."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-cum-gioi-tu-3-14",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "He",
+      "was",
+      "under",
+      "the",
+      "impression",
+      "that",
+      "I",
+      "had",
+      "already",
+      "arrived."
+     ],
+     "also": [
+      [
+       "I",
+       "was",
+       "under",
+       "the",
+       "impression",
+       "that",
+       "He",
+       "had",
+       "already",
+       "arrived."
+      ]
+     ],
+     "explain": "Be under the impression that + mệnh đề: cứ tưởng rằng. Chuyện “đã đến” nằm trước lúc anh ấy tưởng như vậy, nên dùng had arrived."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ nhất: tám chỗ trống, bốn lựa chọn",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "The village that turned off its lights",
+     "paras": [
+      "When the village of Elmsworth switched off its street lamps seven years ago, it did so with a (1) ______ to cutting its electricity bill. Nobody had given much thought to the sky. Within a few months, however, strangers with telescopes began to appear in the fields, and it turned out that Elmsworth, by (2) ______ of its position between two empty hills, was now one of the darkest places in the region.",
+      "The change did not please everybody. Some residents had serious reservations about walking home at night, and the owner of the garage predicted that crime would rise. It has not. If anything, the darkness seems to (3) ______ burglars from trying their luck, perhaps because a moving torch can be seen from every window in the street. The council has also been careful to listen. In the (4) ______ of safety, two lamps were kept outside the school, and anyone who has difficulty walking can ask for a small light that comes on as they pass.",
+      "The village now has a hotel, two guides and a café that (5) ______ itself on staying open until the last star has been counted. Visitors tend to (6) ______ its success down to clever marketing, but the woman who chairs the council will have none of it. “We did nothing,” she says. “We simply stopped doing something.” Whether other places can copy the idea is another matter. A great deal (7) ______ on geography: a village beside a motorway can turn off every lamp it has and still see nothing but the moon. Even so, Elmsworth has shown that the life of a place can change (8) ______ recognition without a single brick being laid."
+     ]
+    }
+   ],
+   "gloss": {
+    "had given much thought to": "đã nghĩ nhiều đến",
+    "telescopes": "kính thiên văn",
+    "turned out that": "hóa ra là",
+    "darkest": "tối nhất",
+    "had serious reservations about": "rất e ngại về",
+    "crime would rise": "trộm cắp, tội phạm sẽ tăng",
+    "if anything": "có chăng thì còn ngược lại",
+    "darkness": "bóng tối",
+    "trying their luck": "thử vận may (ở đây: thử vào trộm)",
+    "moving torch": "ánh đèn pin đang di chuyển",
+    "has difficulty walking": "đi lại khó khăn",
+    "comes on": "bật sáng",
+    "chairs the council": "đứng đầu hội đồng",
+    "will have none of it": "nhất định không công nhận điều đó",
+    "copy": "làm theo",
+    "is another matter": "lại là chuyện khác",
+    "turn off": "tắt",
+    "without a single brick being laid": "mà không phải xây thêm một viên gạch nào"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-1",
+     "prompt": "Gap 1",
+     "options": [
+      "goal",
+      "regard",
+      "view",
+      "sight"
+     ],
+     "answer": 2,
+     "explain": "“With a … to cutting” là with a view to + V-ing: nhằm giảm tiền điện. Goal đúng nghĩa nhưng đòi mẫu khác: with the goal of cutting."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-2",
+     "prompt": "Gap 2",
+     "options": [
+      "virtue",
+      "means",
+      "effect",
+      "favour"
+     ],
+     "answer": 0,
+     "explain": "“Its position between two empty hills” là đặc điểm sẵn có của ngôi làng: by virtue of. By means of chỉ công cụ mà người ta đem ra dùng, còn vị trí thì không phải."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-3",
+     "prompt": "Gap 3",
+     "options": [
+      "refrain",
+      "resist",
+      "deny",
+      "deter"
+     ],
+     "answer": 3,
+     "explain": "“… burglars from trying” là deter somebody from: làm kẻ trộm nản, không dám thử. Refrain cũng đi với from, nhưng không có người đứng ở giữa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-4",
+     "prompt": "Gap 4",
+     "options": [
+      "benefits",
+      "interests",
+      "advantages",
+      "profits"
+     ],
+     "answer": 1,
+     "explain": "“In the … of safety” là in the interests of: để bảo đảm an toàn. Benefits gần nghĩa, nhưng người ta nói for the benefit of, và thường đi với người."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-5",
+     "prompt": "Gap 5",
+     "options": [
+      "boasts",
+      "prides",
+      "praises",
+      "flatters"
+     ],
+     "answer": 1,
+     "explain": "“… itself on staying open” là pride itself on: tự hào về việc mở cửa rất khuya. Praise đi với for, còn boast không có itself: boast of, boast about."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-6",
+     "prompt": "Gap 6",
+     "options": [
+      "put",
+      "lay",
+      "take",
+      "bring"
+     ],
+     "answer": 0,
+     "explain": "“… its success down to clever marketing” là put something down to: cho rằng thành công là nhờ quảng cáo giỏi. Bring down và take down cũng có, nhưng nghĩa là hạ xuống, tháo xuống."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-7",
+     "prompt": "Gap 7",
+     "options": [
+      "lies",
+      "consists",
+      "amounts",
+      "hinges"
+     ],
+     "answer": 3,
+     "explain": "Trong bốn động từ, chỉ hinge đi với on theo nghĩa phụ thuộc hoàn toàn. Lie cũng nói về nguyên nhân, nhưng phải là lie in."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-4-8",
+     "prompt": "Gap 8",
+     "options": [
+      "over",
+      "above",
+      "beyond",
+      "outside"
+     ],
+     "answer": 2,
+     "explain": "“Change … recognition” là change beyond recognition: đổi khác đến mức không nhận ra. Outside và above cũng có ý vượt ra ngoài, nhưng không đi với recognition."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ hai: tám chỗ trống, mỗi chỗ một từ",
+   "task": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "texts": [
+    {
+     "title": "Before ten, no English",
+     "paras": [
+      "For eleven years I lived above a Portuguese bakery under (1) ______ impression that I knew the owners well. We smiled, we nodded, we complained about the snow. Then one morning, not (2) ______ been told that Senhora Almeida was in hospital, I asked her husband cheerfully why the shop was so quiet. He answered in the only words that came to him, and they were not English. I went upstairs and signed up for a course.",
+      "Contrary (3) ______ what the advertisements promise, nobody learns a language in thirty days. At fifty-eight I forgot new words as fast as I learnt them. The real difficulty, however, lay not (4) ______ my memory but in my pride. I was used to being an articulate person, and I resented (5) ______ corrected by a six-year-old in front of a line of customers.",
+      "What kept me going was the bakery itself. The Almeidas made a rule: before ten o'clock, no English. (6) ______ matter how long it took me to ask for two rolls and a coffee, the whole queue simply waited. Those mornings were real conversations, as (7) ______ to exercises in a book, and they taught me what a course leaves out: the words for aches, for cousins, for different kinds of rain. My teacher tells me that I have a gift for the accent. I put it (8) ______ to six years of free coffee."
+     ]
+    }
+   ],
+   "gloss": {
+    "Senhora": "bà (tiếng Bồ Đào Nha)",
+    "cheerfully": "một cách vui vẻ",
+    "that came to him": "mà ông ấy nghĩ ra được",
+    "signed up for": "đăng ký học",
+    "fifty-eight": "năm mươi tám (58)",
+    "articulate person": "người ăn nói lưu loát",
+    "resented": "bực bội vì phải",
+    "six-year-old": "đứa trẻ sáu tuổi",
+    "a line of": "một hàng dài",
+    "kept me going": "giúp tôi không bỏ cuộc",
+    "made a rule": "đặt ra một quy định",
+    "rolls": "ổ bánh mì nhỏ",
+    "leaves out": "bỏ sót, không dạy",
+    "aches": "những cơn đau nhức",
+    "have a gift for": "có năng khiếu về"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-1",
+     "prompt": "Gap 1: under ___ impression that I knew the owners well (một từ)",
+     "answers": [
+      "the"
+     ],
+     "explain": "Cụm cố định là under the impression that: cứ tưởng rằng. Mạo từ ở đây là the, không phải an."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-2",
+     "prompt": "Gap 2: not ___ been told that Senhora Almeida was in hospital, I asked her husband (một từ)",
+     "answers": [
+      "having"
+     ],
+     "explain": "“Not … been told”, rồi đến chủ ngữ I: rút gọn của as I had not been told, nên cần having. Being không đi được với been."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-3",
+     "prompt": "Gap 3: Contrary ___ what the advertisements promise (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Contrary to là trái với điều người ta nói hoặc tin. Sau to có thể là danh từ hoặc cả một mệnh đề mở đầu bằng what."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-4",
+     "prompt": "Gap 4: The real difficulty, however, lay not ___ my memory but in my pride (một từ)",
+     "answers": [
+      "in"
+     ],
+     "explain": "Lay là quá khứ của lie, và “but in my pride” cho biết giới từ: lie not in A but in B, không nằm ở A mà ở B."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-5",
+     "prompt": "Gap 5: I resented ___ corrected by a six-year-old (một từ)",
+     "answers": [
+      "being",
+      "getting"
+     ],
+     "explain": "“Corrected by a six-year-old” là bị động, và sau resent là V-ing: resented being corrected. Getting corrected thân mật hơn nhưng cũng đúng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-6",
+     "prompt": "Gap 6: ___ matter how long it took me to ask for two rolls and a coffee (một từ)",
+     "answers": [
+      "no"
+     ],
+     "explain": "“… matter how long” là no matter how: dù lâu đến đâu. Not không đứng được trước matter ở đây."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-7",
+     "prompt": "Gap 7: Those mornings were real conversations, as ___ to exercises in a book (một từ)",
+     "answers": [
+      "opposed",
+      "compared"
+     ],
+     "explain": "Chuyện trò thật chứ không phải bài tập: as opposed to. As compared to cũng viết được, nhưng chỉ là so hai thứ với nhau, yếu hơn ý của câu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-5-8",
+     "prompt": "Gap 8: I put it ___ to six years of free coffee (một từ)",
+     "answers": [
+      "down"
+     ],
+     "explain": "“I put it … to” là put something down to: cho rằng việc ấy là nhờ. Người dạy khen là năng khiếu, còn người viết đùa rằng nhờ cà phê miễn phí."
+    }
+   ]
+  }
+ ]
+}

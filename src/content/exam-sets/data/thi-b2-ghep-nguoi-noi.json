@@ -1,0 +1,398 @@
+{
+ "slug": "thi-b2-ghep-nguoi-noi",
+ "level": "B2",
+ "vi": "Ghép người nói với ý của họ",
+ "lead": "Bạn sẽ nghe ra điều mỗi người thật sự muốn nói, dù họ dùng từ khác với đề, và nhận ra hai người cùng ý hay khác ý về từng chuyện.",
+ "how": {
+  "title": "Cách làm bài ghép người nói",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong nhiều kỳ thi trình độ B2, bạn nghe **bốn hoặc năm người** nói ngắn về cùng một chủ đề, rồi ghép mỗi người với **một câu** trong danh sách. Danh sách dài hơn số người, nên sẽ có câu thừa. Một dạng gần với nó: nghe hai người nói chuyện, rồi cho biết một ý là của người này, người kia hay của cả hai."
+   },
+   {
+    "kind": "text",
+    "body": "**Trước khi nghe:** đọc hết danh sách, gạch chân một hai từ chính trong mỗi câu và tự hỏi người ta có thể nói ý đó bằng cách nào khác. **Nghe lần một:** với mỗi người, chọn câu hợp nhất; chưa chắc thì ghi cả hai câu. **Nghe lần hai:** tìm lời chứng minh cho từng câu đã chọn. **Cuối cùng:** nhìn các câu thừa và hỏi: câu này sai với từng người ở chỗ nào?"
+   },
+   {
+    "kind": "example",
+    "en": "“Everybody tells me I should open a restaurant. I just laugh. I cook because it's the one hour of the day when nobody asks me for anything.”",
+    "vi": "“Ai cũng bảo tôi nên mở nhà hàng. Tôi chỉ cười. Tôi nấu ăn vì đó là giờ duy nhất trong ngày không ai đòi hỏi tôi điều gì.”",
+    "note": "Chọn “Cooks to have some peace”, không chọn “Would like to cook for a living”: nhà hàng có được nhắc tới, nhưng đó là ý của người khác."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp:** câu sai dùng lại đúng từ bạn vừa nghe, còn câu đúng thường nói bằng từ khác. Hãy để ý chỗ người nói chuyển sang ý thật của mình: **to be honest**, **the truth is**, **actually**, **it turns out**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Người đáp",
+     "Câu hay nghe"
+    ],
+    "rows": [
+     [
+      "Đồng ý",
+      "Exactly. / True. / You're right there. / I was going to say the same."
+     ],
+     [
+      "Không đồng ý",
+      "Do you think so? / I can't see that. / I don't believe that. / I'd have said the opposite."
+     ],
+     [
+      "Đồng ý một nửa",
+      "That may be true, but… / I'm not saying it isn't useful, but…"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Khi nghe hai người, với mỗi ý hãy hỏi hai lần: **người phụ nữ nghĩ gì, người đàn ông nghĩ gì?** Một người nêu ý, người kia có khi chỉ đáp một từ (True) hoặc hỏi lại (Really?). Chính câu đáp ngắn đó cho biết họ có cùng ý hay không."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I'm not agree with you there.",
+    "right": "I don't agree with you there.",
+    "why": "Agree là động từ, không phải tính từ: câu phủ định là don't agree, không phải am not agree."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc danh sách trước và nghĩ sẵn cách nói khác của mỗi câu.",
+     "Nghe cả ý, không chọn chỉ vì trùng một từ.",
+     "Điều người khác nghĩ về người nói không phải là ý của người nói.",
+     "Với hai người, tìm câu đáp: đồng ý, không đồng ý hay chỉ đồng ý một nửa."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "listen",
+   "title": "Bốn người sống không có ô tô",
+   "task": "You will hear four people talking about living without a car. For each speaker, choose from the list what is true of him or her. There are two sentences in the list which you do not need.",
+   "lines": [
+    {
+     "who": "Speaker 1",
+     "voice": "bf_emma",
+     "en": "When I sold the car, everyone told me how much I'd save. Well, by the time I've paid for trains and the odd taxi, I'm hardly any better off.",
+     "vi": "Lúc tôi bán xe, ai cũng bảo tôi sẽ tiết kiệm được bao nhiêu là tiền. Thế mà trả xong tiền tàu, thỉnh thoảng thêm một chuyến taxi, tôi gần như chẳng dư dả hơn."
+    },
+    {
+     "who": "Speaker 1",
+     "voice": "bf_emma",
+     "en": "What nobody told me about was the walking. I go past the same shops and the same front gardens every day, and people have started saying hello. I'd lived in that street for nine years, and it turns out I didn't know anybody.",
+     "vi": "Điều không ai nói với tôi là chuyện đi bộ. Ngày nào tôi cũng đi ngang qua đúng những cửa hàng ấy, những mảnh vườn trước nhà ấy, và mọi người bắt đầu chào tôi. Tôi đã sống ở con phố đó chín năm, hóa ra tôi chẳng quen ai."
+    },
+    {
+     "who": "Speaker 2",
+     "voice": "bm_george",
+     "en": "I managed without one for nearly two years, and I was quite proud of myself. I'd probably still be cycling to work if my mother hadn't broken her hip last winter.",
+     "vi": "Tôi đã sống không cần ô tô được gần hai năm, và khá tự hào về mình. Có lẽ giờ tôi vẫn đạp xe đi làm nếu mùa đông vừa rồi mẹ tôi không bị gãy xương hông."
+    },
+    {
+     "who": "Speaker 2",
+     "voice": "bm_george",
+     "en": "She lives out in the country, forty minutes from the nearest station, and somebody has to get her to the hospital twice a week. So there's a car outside my house again. It wasn't what I wanted, but there you are.",
+     "vi": "Bà sống ở vùng quê, cách ga gần nhất bốn mươi phút, và phải có người đưa bà đến bệnh viện tuần hai lần. Thế là trước nhà tôi lại có một chiếc ô tô. Tôi không muốn vậy, nhưng biết làm sao được."
+    },
+    {
+     "who": "Speaker 3",
+     "voice": "af_heart",
+     "en": "People say to me, “You see, it's easy, anyone could do it.” I just smile. On Tuesdays my neighbour takes my son to swimming, my sister does the big shopping trip for both of us, and a guy from work drives me home when we finish late.",
+     "vi": "Người ta bảo tôi: “Thấy chưa, dễ mà, ai cũng làm được.” Tôi chỉ cười. Thứ Ba thì hàng xóm chở con trai tôi đi bơi, chị tôi đi siêu thị mua đồ cho cả hai nhà, còn một anh cùng chỗ làm chở tôi về những hôm tan làm muộn."
+    },
+    {
+     "who": "Speaker 3",
+     "voice": "af_heart",
+     "en": "So yes, I don't own a car, but take those three people away and I wouldn't last a week.",
+     "vi": "Nên đúng là tôi không có ô tô, nhưng thiếu ba người đó thì tôi không trụ nổi một tuần."
+    },
+    {
+     "who": "Speaker 4",
+     "voice": "am_michael",
+     "en": "My colleagues have got it into their heads that I gave up driving to save the planet. They've even started calling me “our green hero” in meetings.",
+     "vi": "Đồng nghiệp của tôi cứ đinh ninh rằng tôi bỏ lái xe để cứu hành tinh. Họ thậm chí còn gọi tôi là “người hùng xanh của chúng ta” trong các cuộc họp."
+    },
+    {
+     "who": "Speaker 4",
+     "voice": "am_michael",
+     "en": "I haven't had the heart to tell them. The truth is that I've been scared of driving ever since I was eighteen, and when my licence ran out, I simply didn't renew it.",
+     "vi": "Tôi không nỡ nói cho họ biết. Sự thật là tôi sợ lái xe từ hồi mười tám tuổi, và khi bằng lái hết hạn, tôi cứ thế không gia hạn nữa."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-1-1",
+     "prompt": "Speaker 1",
+     "inOrder": true,
+     "options": [
+      "Could not manage without other people",
+      "Spends far less money than before",
+      "Had a reason that others don't know about",
+      "Has gained something unexpected",
+      "Wanted to protect the environment",
+      "Has gone back to having a car"
+     ],
+     "answer": 3,
+     "explain": "“What nobody told me about was the walking” và “people have started saying hello”: cô được một điều tốt không ngờ tới. Tiền chỉ là điều người khác nói; cô thì “hardly any better off”, gần như không dư hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-1-2",
+     "prompt": "Speaker 2",
+     "inOrder": true,
+     "options": [
+      "Could not manage without other people",
+      "Spends far less money than before",
+      "Had a reason that others don't know about",
+      "Has gained something unexpected",
+      "Wanted to protect the environment",
+      "Has gone back to having a car"
+     ],
+     "answer": 5,
+     "explain": "“There's a car outside my house again”: anh lại có xe vì phải đưa mẹ đi bệnh viện. Người cần giúp là mẹ anh, không phải anh, nên câu “Could not manage without other people” sai."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-1-3",
+     "prompt": "Speaker 3",
+     "inOrder": true,
+     "options": [
+      "Could not manage without other people",
+      "Spends far less money than before",
+      "Had a reason that others don't know about",
+      "Has gained something unexpected",
+      "Wanted to protect the environment",
+      "Has gone back to having a car"
+     ],
+     "answer": 0,
+     "explain": "“Take those three people away and I wouldn't last a week”: thiếu ba người giúp thì cô không trụ nổi. Cô được người khác chở, nhưng vẫn “don't own a car”, nên không phải là đã có xe trở lại."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-1-4",
+     "prompt": "Speaker 4",
+     "inOrder": true,
+     "options": [
+      "Could not manage without other people",
+      "Spends far less money than before",
+      "Had a reason that others don't know about",
+      "Has gained something unexpected",
+      "Wanted to protect the environment",
+      "Has gone back to having a car"
+     ],
+     "answer": 2,
+     "explain": "“I haven't had the heart to tell them. The truth is that I've been scared of driving”: lý do thật thì đồng nghiệp không biết. Cứu hành tinh (“save the planet”) là điều họ nghĩ về anh, không phải ý của anh."
+    }
+   ],
+   "sound": {
+    "hash": "cb710ca3",
+    "bytes": 552332,
+    "seconds": 110.4,
+    "at": [
+     0.2,
+     11.58,
+     31.15,
+     43.11,
+     60.63,
+     78.92,
+     87.65,
+     98.24
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Thư viện mở cửa không có nhân viên",
+   "task": "You will hear a man and a woman talking about a plan for their local library. For questions 1–5, decide who has this opinion: the woman, the man, or both of them. For question 6, choose the best answer.",
+   "lines": [
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Have you seen the notice at the library? From March it'll be open until eleven at night, but after six there won't be any staff. You just let yourself in with your card.",
+     "vi": "Anh thấy thông báo ở thư viện chưa? Từ tháng Ba họ sẽ mở cửa đến mười một giờ đêm, nhưng sau sáu giờ thì không có nhân viên nào. Mình cứ quẹt thẻ tự vào thôi."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "I saw it, and I thought, at last. I never get there before it closes, so eleven o'clock would suit me perfectly.",
+     "vi": "Tôi thấy rồi, và nghĩ bụng: cuối cùng cũng có. Tôi chẳng bao giờ đến kịp trước giờ đóng cửa, nên mở đến mười một giờ thì quá hợp với tôi."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Oh, it'd suit me too, I'm not saying it wouldn't. With the children in bed I'd finally get an hour to myself. What I don't like is the empty building. I wouldn't feel safe in there on my own.",
+     "vi": "Ồ, cũng hợp với tôi chứ, tôi có bảo không đâu. Bọn trẻ ngủ rồi thì tôi mới có được một tiếng cho riêng mình. Cái tôi không thích là tòa nhà vắng tanh. Ở trong đó một mình tôi sẽ không thấy an toàn."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Really? There'll be cameras, and nobody gets in without a card. I can't see what could happen. You're probably safer in there than in the car park.",
+     "vi": "Thật à? Sẽ có camera, và không có thẻ thì không ai vào được. Tôi chẳng thấy có chuyện gì xảy ra được. Ở trong đó có khi còn an toàn hơn ngoài bãi đỗ xe."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Well, maybe it's different for you. And I'll tell you what I'd miss: somebody to ask. Half the books I've loved were put into my hands by Mrs Doyle at the desk.",
+     "vi": "Ừ, với anh thì có lẽ khác. Và tôi nói anh nghe tôi sẽ nhớ điều gì: có người để hỏi. Một nửa số sách tôi mê là do bà Doyle ở quầy đưa tận tay cho tôi."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "True, nobody knows those shelves the way she does. A machine can lend you a book, but it won't tell you to try a different one.",
+     "vi": "Đúng thế, không ai thuộc mấy kệ sách ấy như bà. Máy thì cho mình mượn sách được, nhưng nó đâu có bảo mình thử đọc cuốn khác."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Exactly. And I don't think it'll stop there. First they'll do it in the evenings, then in the mornings, and in two years she'll be out of a job.",
+     "vi": "Chính xác. Mà tôi không nghĩ chuyện sẽ dừng ở đó. Đầu tiên là buổi tối, rồi đến buổi sáng, và hai năm nữa là bà ấy mất việc."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Now, that I don't believe. It says in the notice that nothing's going to change before six o'clock, and I've no reason to doubt it.",
+     "vi": "Cái đó thì tôi không tin. Thông báo ghi là trước sáu giờ sẽ không có gì thay đổi, và tôi chẳng có lý do gì để nghi ngờ."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "I hope you're right, but I wouldn't bet on it. Did you fill in that form they sent round, by the way?",
+     "vi": "Mong là anh đúng, nhưng tôi thì không dám chắc đâu. À mà anh đã điền tờ phiếu họ gửi cho mọi người chưa?"
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "I started to. Twenty-six questions, and not one of them asked whether I actually wanted the thing!",
+     "vi": "Tôi có bắt đầu điền. Hai mươi sáu câu hỏi, mà không câu nào hỏi xem tôi có thật sự muốn chuyện này không!"
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "I gave up on page two. Whoever wrote it had clearly never been inside a library.",
+     "vi": "Tôi thì bỏ cuộc ở trang hai. Người viết ra nó rõ ràng chưa bao giờ bước chân vào thư viện."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "So why don't we go and talk to them? There's a meeting on the ninth. If you tell them how important the staff are, I'll stand up and say the same.",
+     "vi": "Vậy sao mình không đến nói chuyện với họ? Có một buổi họp vào ngày mồng chín. Nếu cô nói cho họ biết nhân viên quan trọng thế nào, tôi sẽ đứng lên nói y như vậy."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "All right, let's do that. But I'd want to say something about safety as well.",
+     "vi": "Được, mình làm vậy đi. Nhưng tôi còn muốn nói về chuyện an toàn nữa."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Then you say it, and I'll keep quiet for that bit.",
+     "vi": "Thế thì cô cứ nói, còn tôi sẽ ngồi im ở đoạn đó."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-2-1",
+     "prompt": "The longer opening hours would be useful for me.",
+     "inOrder": true,
+     "options": [
+      "The woman",
+      "The man",
+      "Both of them"
+     ],
+     "answer": 2,
+     "explain": "Người đàn ông nói “would suit me perfectly”, người phụ nữ nói “it'd suit me too”. Cô có chê kế hoạch, nhưng chê tòa nhà vắng, không chê giờ mở cửa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-2-2",
+     "prompt": "The library would not be a safe place in the evening.",
+     "inOrder": true,
+     "options": [
+      "The woman",
+      "The man",
+      "Both of them"
+     ],
+     "answer": 0,
+     "explain": "Người phụ nữ nói “I wouldn't feel safe in there on my own”. Người đàn ông hỏi lại “Really?” rồi nói “I can't see what could happen”, tức là không đồng ý."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-2-3",
+     "prompt": "A person at the desk can do something that a machine cannot.",
+     "inOrder": true,
+     "options": [
+      "The woman",
+      "The man",
+      "Both of them"
+     ],
+     "answer": 2,
+     "explain": "Người phụ nữ kể rằng bà Doyle đã chọn cho cô những cuốn sách hay; người đàn ông đáp “True” và thêm rằng máy “won't tell you to try a different one”. Hai người cùng ý."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-2-4",
+     "prompt": "There will still be staff in the library during the day.",
+     "inOrder": true,
+     "options": [
+      "The woman",
+      "The man",
+      "Both of them"
+     ],
+     "answer": 1,
+     "explain": "Người phụ nữ lo bà Doyle sẽ “be out of a job”; người đàn ông đáp “Now, that I don't believe” vì thông báo ghi trước sáu giờ không có gì thay đổi. Cô chỉ nói “I hope you're right, but I wouldn't bet on it”: mong thế chứ không tin."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-2-5",
+     "prompt": "The form was badly written.",
+     "inOrder": true,
+     "options": [
+      "The woman",
+      "The man",
+      "Both of them"
+     ],
+     "answer": 2,
+     "explain": "Người đàn ông chê hai mươi sáu câu mà “not one of them” hỏi điều chính; người phụ nữ nói người viết “had clearly never been inside a library”. Cả hai đều chê tờ phiếu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-ghep-nguoi-noi-2-6",
+     "prompt": "What are they going to do on the ninth?",
+     "options": [
+      "Speak together about safety in the evenings",
+      "Support each other on the question of staff",
+      "Hand in the forms that they have filled in"
+     ],
+     "answer": 1,
+     "explain": "Về nhân viên, người đàn ông hứa “I'll stand up and say the same”. Về an toàn thì chỉ người phụ nữ nói, còn anh “keep quiet for that bit”; tờ phiếu thì cả hai đều bỏ dở."
+    }
+   ],
+   "sound": {
+    "hash": "a00f6c4f",
+    "bytes": 671132,
+    "seconds": 134.1,
+    "at": [
+     0.2,
+     13.05,
+     21.92,
+     37.03,
+     49.31,
+     61.36,
+     70.35,
+     81.3,
+     91,
+     98.35,
+     106.21,
+     113.24,
+     124.13,
+     130.35
+    ]
+   }
+  }
+ ]
+}

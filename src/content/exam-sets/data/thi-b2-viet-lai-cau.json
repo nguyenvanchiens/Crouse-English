@@ -1,0 +1,572 @@
+{
+ "slug": "thi-b2-viet-lai-cau",
+ "level": "B2",
+ "vi": "Viết lại câu và tạo từ",
+ "lead": "Bạn sẽ viết lại một câu bằng một từ cho sẵn mà vẫn giữ nguyên nghĩa. Bạn cũng tập biến một từ thành danh từ, tính từ hay trạng từ cho vừa chỗ trống trong một bài đọc.",
+ "how": {
+  "title": "Cách làm bài viết lại câu và bài tạo từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Hai dạng bài này có trong phần ngữ pháp và từ vựng của một số kỳ thi B2. **Dạng thứ nhất**: có một câu gốc, một từ viết hoa và một câu thứ hai còn trống ở giữa. Bạn điền sao cho hai câu cùng nghĩa, thường trong **hai đến năm từ**, tính cả từ cho sẵn. Hai luật phải nhớ: **không được đổi dạng từ cho sẵn**, và dạng rút gọn như didn't thường được tính là **hai từ**. **Dạng thứ hai**: một bài đọc có chỗ trống, mỗi chỗ kèm một từ viết hoa, và bạn đổi từ đó thành dạng hợp với câu."
+   },
+   {
+    "kind": "text",
+    "body": "**Viết lại câu, bốn bước.** Một: nhìn từ cho sẵn và nhớ xem nó hay đứng trong mẫu câu nào (wish + quá khứ hoàn thành, looking forward to + V-ing). Hai: xem câu thứ hai mở đầu và kết thúc bằng gì, vì hai đầu ấy quyết định phần giữa. Ba: gạch những ý của câu gốc chưa có trong câu thứ hai, phải đưa đủ vào. Bốn: đọc lại cả câu, đếm số từ, soát thì và giới từ."
+   },
+   {
+    "kind": "example",
+    "en": "I'm sure she forgot the key. → She must have forgotten the key. (MUST)",
+    "vi": "Tôi chắc là cô ấy quên chìa khóa. → Chắc hẳn cô ấy đã quên chìa khóa.",
+    "note": "Cách nghĩ: must kèm “I'm sure” là suy đoán. Chuyện đã xảy ra (forgot) nên cần have + V3. Phần điền là must have forgotten, ba từ. Bẫy ở đây là viết must forget: thiếu quá khứ nên khác nghĩa."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I prefer going by train than driving.",
+    "right": "I prefer going by train to driving.",
+    "why": "Mỗi mẫu câu có một từ nhỏ đi kèm: prefer… to, accuse… of, no point in. Người chấm nhìn đúng vào từ nhỏ ấy, nên hãy học cả mẫu, đừng chỉ học động từ."
+   },
+   {
+    "kind": "text",
+    "body": "**Tạo từ, ba câu hỏi.** Một: chỗ trống cần **loại từ** nào? Nhìn từ đứng ngay trước và ngay sau. Hai: nghĩa là **khẳng định hay phủ định**? Đọc hết câu, có khi cả câu sau, rồi mới quyết định có thêm un-, im- hay dis- không. Ba: danh từ ấy **số ít hay số nhiều**? Bẫy lớn nhất là câu hỏi thứ hai: từ điền vào nghe rất xuôi nhưng nghĩa ngược với cả đoạn."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Chỗ trống đứng ở đâu",
+     "Cần loại từ",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Sau a, the, his, no khi chưa có danh từ nào theo sau",
+      "Danh từ",
+      "the kindness of strangers (KIND)"
+     ],
+     [
+      "Sau be, seem, hoặc ngay trước danh từ",
+      "Tính từ",
+      "a careful driver (CARE)"
+     ],
+     [
+      "Bổ nghĩa động từ hoặc cả câu",
+      "Trạng từ",
+      "Luckily, nobody was hurt. (LUCK)"
+     ],
+     [
+      "Trước who, hoặc khi câu nói về một người",
+      "Danh từ chỉ người",
+      "an experienced translator (TRANSLATE)"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "The instructions were unclear, so nobody knew what to do. (CLEAR)",
+    "vi": "Lời hướng dẫn không rõ ràng nên chẳng ai biết phải làm gì.",
+    "note": "Sau were cần tính từ, mà clear đã là tính từ rồi. Đề không cho sẵn đáp án, nên phải đổi gì đó: “nobody knew what to do” cho biết nghĩa phủ định, vậy là unclear."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Từ cho sẵn giữ nguyên dạng, cả phần điền thường từ hai đến năm từ.",
+     "Nhớ mẫu câu của từ cho sẵn, rồi soát thì và giới từ.",
+     "Tạo từ: hỏi loại từ, rồi khẳng định hay phủ định, rồi số ít hay số nhiều.",
+     "Điền xong, đọc lại cả câu xem nghĩa có còn như câu gốc hoặc có hợp với cả đoạn không."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Viết lại câu: đổi cấu trúc",
+   "task": "Complete the second sentence so that it means the same as the first, using the word given. Do not change the word given. Write between two and five words, including the word given.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-1",
+     "prompt": "I'm sorry I didn't call you earlier. → I ___ you earlier. (WISH, 2–5 từ)",
+     "answers": [
+      "wish I had called",
+      "wish I'd called",
+      "wish that I had called",
+      "wish that I'd called"
+     ],
+     "explain": "Tiếc về quá khứ: wish + had + V3. “Didn't call” là phủ định, sang câu với wish thì đảo thành khẳng định: had called.",
+     "meaning": {
+      "en": "I wish I had called you earlier.",
+      "vi": "Giá mà tôi đã gọi cho bạn sớm hơn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-2",
+     "prompt": "It was wrong of you to open that letter. → You ___ that letter. (OPENED, 2–5 từ)",
+     "answers": [
+      "shouldn't have opened",
+      "should not have opened",
+      "should never have opened",
+      "should have never opened",
+      "ought not to have opened",
+      "oughtn't to have opened",
+      "ought never to have opened",
+      "were wrong to have opened"
+     ],
+     "explain": "“It was wrong of you” là trách một việc đã làm: shouldn't have + V3. Mustn't have opened không dùng được, vì đó không phải cách trách.",
+     "meaning": {
+      "en": "You shouldn't have opened that letter.",
+      "vi": "Lẽ ra bạn không nên mở bức thư đó."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-3",
+     "prompt": "It wasn't necessary to buy flowers, but you bought them anyway. → You ___ flowers. (BOUGHT, 2–5 từ)",
+     "answers": [
+      "needn't have bought",
+      "need not have bought"
+     ],
+     "explain": "Đã làm rồi mới thấy thừa: needn't have + V3. Shouldn't have bought là trách rằng việc đó sai, còn câu gốc chỉ nói không cần thiết.",
+     "meaning": {
+      "en": "You needn't have bought flowers.",
+      "vi": "Lẽ ra bạn không cần mua hoa (nhưng bạn đã mua rồi)."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-4",
+     "prompt": "You can borrow my car if you fill it up afterwards. → You can borrow my car ___ it up afterwards. (LONG, 2–5 từ)",
+     "answers": [
+      "as long as you fill",
+      "so long as you fill"
+     ],
+     "explain": "As long as = với điều kiện là, theo sau là hiện tại đơn: as long as you fill, không dùng will. So long as cũng đúng.",
+     "meaning": {
+      "en": "You can borrow my car as long as you fill it up afterwards.",
+      "vi": "Bạn có thể mượn xe tôi, miễn là sau đó bạn đổ đầy xăng."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-5",
+     "prompt": "You may get lost, so take my number with you. → Take my number with you ___ lost. (CASE, 2–5 từ)",
+     "answers": [
+      "in case you get",
+      "just in case you get",
+      "in case you should get",
+      "in case you do get",
+      "in case you are",
+      "in case you're",
+      "just in case you are",
+      "just in case you're"
+     ],
+     "explain": "In case + hiện tại đơn: làm trước để phòng hờ. If you get lost thì khác: chỉ cầm số khi đã lạc.",
+     "meaning": {
+      "en": "Take my number with you in case you get lost.",
+      "vi": "Cầm theo số của tôi phòng khi bạn bị lạc."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-6",
+     "prompt": "I don't want you to smoke in here. → I'd ___ in here. (RATHER, 2–5 từ)",
+     "answers": [
+      "rather you didn't smoke",
+      "rather you did not smoke",
+      "rather you not smoke",
+      "rather that you didn't smoke",
+      "rather not have you smoking",
+      "rather not have you smoke"
+     ],
+     "explain": "Would rather + người khác + quá khứ đơn: I'd rather you didn't smoke. Động từ ở quá khứ nhưng nói về bây giờ. Người Mỹ còn nói I'd rather you not smoke.",
+     "meaning": {
+      "en": "I'd rather you didn't smoke in here.",
+      "vi": "Tôi mong bạn đừng hút thuốc ở trong này."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-7",
+     "prompt": "He got the job only because his uncle helped him. → He wouldn't ___ his uncle hadn't helped him. (IF, 2–5 từ)",
+     "answers": [
+      "have got the job if",
+      "have gotten the job if",
+      "have got that job if",
+      "have gotten that job if",
+      "have the job if",
+      "have been hired if"
+     ],
+     "explain": "Điều không có thật trong quá khứ: wouldn't have + V3, if + had + V3. Wouldn't have the job if… (giờ đã không có việc ấy) cũng đúng.",
+     "meaning": {
+      "en": "He wouldn't have got the job if his uncle hadn't helped him.",
+      "vi": "Nếu chú anh ấy không giúp thì anh ấy đã chẳng được nhận vào làm."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-8",
+     "prompt": "We went for a walk although it was raining. → We went for a walk ___ rain. (SPITE, 2–5 từ)",
+     "answers": [
+      "in spite of the",
+      "in spite of"
+     ],
+     "explain": "In spite of + danh từ: in spite of the rain. Although cần cả mệnh đề, còn phần cuối câu này chỉ có danh từ rain.",
+     "meaning": {
+      "en": "We went for a walk in spite of the rain.",
+      "vi": "Chúng tôi vẫn đi dạo mặc dù trời mưa."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-9",
+     "prompt": "“You took my umbrella,” Mia said to her brother. → Mia ___ her umbrella. (ACCUSED, 2–5 từ)",
+     "answers": [
+      "accused her brother of taking"
+     ],
+     "explain": "Accuse + người + of + V-ing: accused her brother of taking. Từ hay bị quên là of.",
+     "meaning": {
+      "en": "Mia accused her brother of taking her umbrella.",
+      "vi": "Mia buộc tội em trai đã lấy ô của mình."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-1-10",
+     "prompt": "“Why don't we meet at six?” said Lan. → Lan ___ at six. (SUGGESTED, 2–5 từ)",
+     "answers": [
+      "suggested meeting",
+      "suggested meeting up",
+      "suggested that we meet",
+      "suggested we meet",
+      "suggested that we should meet",
+      "suggested we should meet",
+      "suggested that we met",
+      "suggested we met",
+      "suggested that they meet",
+      "suggested they meet",
+      "suggested that they should meet",
+      "suggested they should meet",
+      "suggested that they met",
+      "suggested they met",
+      "suggested that we meet up",
+      "suggested we meet up",
+      "suggested a meeting",
+      "suggested having a meeting",
+      "suggested that they meet up",
+      "suggested they meet up",
+      "suggested that we could meet",
+      "suggested we could meet",
+      "suggested that they could meet",
+      "suggested they could meet"
+     ],
+     "explain": "Suggest + V-ing, hoặc suggest (that) + người + (should) V. Suggested to meet là lỗi rất hay gặp.",
+     "meaning": {
+      "en": "Lan suggested meeting at six.",
+      "vi": "Lan đề nghị gặp nhau lúc sáu giờ."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Viết lại câu: cụm từ quen thuộc",
+   "task": "Complete the second sentence so that it means the same as the first, using the word given. Do not change the word given. Write between two and five words, including the word given.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-1",
+     "prompt": "I spent two hours writing the report. → It ___ write the report. (ME, 2–5 từ)",
+     "answers": [
+      "took me two hours to",
+      "took me 2 hours to"
+     ],
+     "explain": "Spend + thời gian + V-ing đổi thành It takes + người + thời gian + to V. Câu gốc ở quá khứ nên là took.",
+     "meaning": {
+      "en": "It took me two hours to write the report.",
+      "vi": "Tôi mất hai tiếng để viết bản báo cáo."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-2",
+     "prompt": "I last saw Tom in March. → I ___ March. (SEEN, 2–5 từ)",
+     "answers": [
+      "haven't seen Tom since",
+      "have not seen Tom since",
+      "'ve not seen Tom since"
+     ],
+     "explain": "Lần cuối là tháng Ba, tức là từ đó đến giờ chưa gặp lại: haven't seen Tom since March. Since đi với mốc, for đi với khoảng thời gian.",
+     "meaning": {
+      "en": "I haven't seen Tom since March.",
+      "vi": "Tôi chưa gặp lại Tom từ tháng Ba."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-3",
+     "prompt": "The film was so boring that we left early. → It was ___ we left early. (SUCH, 2–5 từ)",
+     "answers": [
+      "such a boring film that",
+      "such a boring film"
+     ],
+     "explain": "So + tính từ đổi thành such + a + tính từ + danh từ: such a boring film that. Đừng quên a, vì film đếm được. Khi nói, that có thể bỏ.",
+     "meaning": {
+      "en": "It was such a boring film that we left early.",
+      "vi": "Bộ phim chán đến mức chúng tôi về sớm."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-4",
+     "prompt": "I can't wait to see you again. → I'm really looking ___ again. (SEEING, 2–5 từ)",
+     "answers": [
+      "forward to seeing you"
+     ],
+     "explain": "Look forward to + V-ing: to ở đây là giới từ, nên theo sau là seeing. Nhớ đưa cả you vào.",
+     "meaning": {
+      "en": "I'm really looking forward to seeing you again.",
+      "vi": "Tôi rất mong được gặp lại bạn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-5",
+     "prompt": "I have no memory of locking the door. → I ___ the door. (LOCKING, 2–5 từ)",
+     "answers": [
+      "don't remember locking",
+      "do not remember locking",
+      "can't remember locking",
+      "cannot remember locking",
+      "don't recall locking",
+      "do not recall locking",
+      "can't recall locking",
+      "cannot recall locking",
+      "don't remember ever locking",
+      "do not remember ever locking",
+      "can't remember ever locking",
+      "cannot remember ever locking",
+      "have no recollection of locking",
+      "have forgotten locking",
+      "'ve forgotten locking"
+     ],
+     "explain": "Remember + V-ing: nhớ là đã làm. Don't remember to lock lại là quên không khóa, nghĩa khác hẳn.",
+     "meaning": {
+      "en": "I don't remember locking the door.",
+      "vi": "Tôi không nhớ là mình đã khóa cửa."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-6",
+     "prompt": "It's useless to argue with him. → There is ___ with him. (POINT, 2–5 từ)",
+     "answers": [
+      "no point in arguing",
+      "no point arguing"
+     ],
+     "explain": "There is no point (in) + V-ing: làm việc gì cũng vô ích. Chữ useless mang nghĩa phủ định nên phải có no.",
+     "meaning": {
+      "en": "There is no point in arguing with him.",
+      "vi": "Cãi nhau với anh ta chẳng ích gì."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-7",
+     "prompt": "I don't want to cook tonight. → I don't ___ tonight. (FEEL, 2–5 từ)",
+     "answers": [
+      "feel like cooking",
+      "feel like doing the cooking",
+      "feel like doing any cooking"
+     ],
+     "explain": "Feel like + V-ing: thấy muốn làm gì. Like ở đây là giới từ nên theo sau là cooking, không phải to cook.",
+     "meaning": {
+      "en": "I don't feel like cooking tonight.",
+      "vi": "Tối nay tôi không muốn nấu ăn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-8",
+     "prompt": "Driving on the left is still strange for me. → I'm still ___ on the left. (USED, 2–5 từ)",
+     "answers": [
+      "not used to driving",
+      "getting used to driving",
+      "not quite used to driving",
+      "not really used to driving"
+     ],
+     "explain": "Be used to + V-ing: đã quen với việc gì. Used to drive (không có be) lại là “trước đây từng lái”. Getting used to driving, đang quen dần, cũng đúng.",
+     "meaning": {
+      "en": "I'm still not used to driving on the left.",
+      "vi": "Tôi vẫn chưa quen lái xe bên trái."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-9",
+     "prompt": "A mechanic is repairing my car at the moment. → I'm ___ at the moment. (HAVING, 2–5 từ)",
+     "answers": [
+      "having my car repaired",
+      "having my car fixed",
+      "having my car mended",
+      "having the car repaired",
+      "having the car fixed"
+     ],
+     "explain": "Have + vật + V3: có người khác làm cho mình. I'm repairing my car sẽ thành ra tự tay sửa.",
+     "meaning": {
+      "en": "I'm having my car repaired at the moment.",
+      "vi": "Tôi đang mang ô tô đi sửa."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-2-10",
+     "prompt": "A taxi is much more expensive than the bus. → The bus isn't ___ a taxi. (NEARLY, 2–5 từ)",
+     "answers": [
+      "nearly as expensive as",
+      "nearly so expensive as",
+      "nearly as costly as",
+      "nearly as pricey as"
+     ],
+     "explain": "Much more… than lật ngược lại thành not nearly as… as: kém xa. Nearly đứng trước as thứ nhất.",
+     "meaning": {
+      "en": "The bus isn't nearly as expensive as a taxi.",
+      "vi": "Xe buýt rẻ hơn taxi nhiều."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Tạo từ trong một bài đọc",
+   "task": "Read the text. Use the word in capitals after each gap to form a word that fits the gap. Write one word for each gap.",
+   "texts": [
+    {
+     "title": "The repair table",
+     "paras": [
+      "Every Saturday morning a small library in the north of the city fills up with broken lamps, silent radios and jackets without buttons. Nobody pays, and nobody is sent home. The idea came from Rosa Lindqvist, a retired (1) ______ (ENGINE) who was tired of seeing good machines thrown into the street.",
+      "She started with two friends and one table, and in the first month only nine people came. (2) ______ (GRADUAL), however, the news spread, and the team now sees around sixty visitors a week. Not everything can be saved, and Rosa is always (3) ______ (HONESTY) about that. Some things are so badly made that it is (4) ______ (POSSIBLE) to open them without breaking them.",
+      "What surprised her most was the (5) ______ (PATIENT) of the visitors. They wait for an hour without complaining, and they talk to each other while they wait. For some of them, she believes, the company matters more than the toaster. (6) ______ (LONELY) is a problem in this part of the city, and a morning at the repair table costs nothing.",
+      "The project has been a great (7) ______ (SUCCEED), and the library has offered it a second room. It lives on small (8) ______ (DONATE), which most visitors leave in an old teapot by the door. Rosa's only worry is the future. Most of her helpers are over sixty, and it is (9) ______ (LIKELY) that they will still be carrying boxes in ten years' time. So this spring she is starting an evening class for beginners. You need no (10) ______ (KNOW) of machines at all, she says, only a free evening and a little curiosity."
+     ]
+    }
+   ],
+   "gloss": {
+    "fills up with": "đầy ắp, chật kín",
+    "broken": "hỏng",
+    "silent": "không còn kêu nữa",
+    "sent home": "bị bảo về, bị từ chối",
+    "tired of": "chán cảnh",
+    "thrown into": "bị vứt ra",
+    "the news": "tin này",
+    "saved": "cứu được, sửa được",
+    "breaking": "làm vỡ, làm hỏng",
+    "patient": "kiên nhẫn",
+    "visitors": "người tìm đến",
+    "around sixty": "khoảng sáu mươi",
+    "repair table": "bàn sửa đồ",
+    "the company": "việc có người bên cạnh trò chuyện",
+    "toaster": "máy nướng bánh mì",
+    "a great": "một (điều) rất lớn",
+    "lives on": "tồn tại nhờ vào",
+    "leave in": "để lại trong",
+    "teapot": "ấm trà",
+    "helpers": "người đến giúp",
+    "over sixty": "trên sáu mươi tuổi",
+    "in ten years' time": "mười năm nữa"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-1",
+     "prompt": "Gap 1: Rosa Lindqvist, a retired ___ who was tired of seeing good machines thrown into the street (ENGINE)",
+     "answers": [
+      "engineer"
+     ],
+     "explain": "Sau “a retired” và trước “who” cần một danh từ chỉ người: engineer (kỹ sư)."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-2",
+     "prompt": "Gap 2: ___, however, the news spread (GRADUAL)",
+     "answers": [
+      "Gradually"
+     ],
+     "explain": "Đứng đầu câu, có dấu phẩy và bổ nghĩa cho “spread”, nên cần trạng từ: gradually, hai chữ l."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-3",
+     "prompt": "Gap 3: Not everything can be saved, and Rosa is always ___ about that. (HONESTY)",
+     "answers": [
+      "honest"
+     ],
+     "explain": "Sau “is always” cần tính từ, nên lần này phải bỏ bớt đuôi: honest. Dishonest ngược nghĩa, vì bà nói thẳng rằng không phải món nào cũng cứu được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-4",
+     "prompt": "Gap 4: Some things are so badly made that it is ___ to open them without breaking them. (POSSIBLE)",
+     "answers": [
+      "impossible"
+     ],
+     "explain": "“So badly made” cho biết nghĩa phủ định. Possible đi với tiền tố im-, như polite và impolite: impossible."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-5",
+     "prompt": "Gap 5: What surprised her most was the ___ of the visitors. They wait for an hour without complaining. (PATIENT)",
+     "answers": [
+      "patience"
+     ],
+     "explain": "Giữa the và of cần danh từ: patience (sự kiên nhẫn). Patients đọc gần như giống hệt nhưng là các bệnh nhân."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-6",
+     "prompt": "Gap 6: ___ is a problem in this part of the city. (LONELY)",
+     "answers": [
+      "Loneliness"
+     ],
+     "explain": "Đứng trước “is” làm chủ ngữ nên cần danh từ. Lonely đổi y thành i rồi thêm -ness: loneliness."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-7",
+     "prompt": "Gap 7: The project has been a great ___, and the library has offered it a second room. (SUCCEED)",
+     "answers": [
+      "success"
+     ],
+     "explain": "Sau “a great” cần danh từ số ít: success, hai chữ c và hai chữ s. Successful là tính từ nên không đứng một mình ở đây."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-8",
+     "prompt": "Gap 8: It lives on small ___, which most visitors leave in an old teapot by the door. (DONATE)",
+     "answers": [
+      "donations"
+     ],
+     "explain": "Sau small cần danh từ, và không có a ở trước nên phải là số nhiều: donations. Điền donation là mất điểm."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-9",
+     "prompt": "Gap 9: Rosa's only worry is the future. Most of her helpers are over sixty, and it is ___ that they will still be carrying boxes in ten years' time. (LIKELY)",
+     "answers": [
+      "unlikely"
+     ],
+     "explain": "Likely điền vào nghe vẫn xuôi, nhưng câu trước nói về nỗi lo (“only worry”), nên nghĩa phải phủ định: unlikely."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-lai-cau-3-10",
+     "prompt": "Gap 10: You need no ___ of machines at all, only a free evening and a little curiosity. (KNOW)",
+     "answers": [
+      "knowledge"
+     ],
+     "explain": "Giữa no và of cần danh từ: knowledge, không đếm được nên không có s."
+    }
+   ]
+  }
+ ]
+}

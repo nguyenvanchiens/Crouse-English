@@ -1,0 +1,1343 @@
+{
+ "slug": "thi-c1-cum-gioi-tu-2",
+ "level": "C1",
+ "vi": "Cụm giới từ: mở đầu câu và trong câu",
+ "lead": "Bạn sẽ dùng đúng năm mươi tư cụm giới từ hay gặp ở bậc C1, biết cụm nào hay mở đầu câu, cụm nào đứng trong câu, và phân biệt được những cụm dễ lẫn với nhau. Sau đó bạn tự điền mười cụm trong số ấy vào một bài đọc mới.",
+ "how": {
+  "title": "Cách học cụm giới từ để nhớ lâu và làm được bài",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 hỏi cụm giới từ theo ba kiểu: điền **một từ** vào chỗ trống, chọn một trong **bốn cụm**, viết lại câu với **một từ cho sẵn**. Khi đọc, bạn thường đoán được nghĩa của cụm, nhưng trong bài thi bạn phải tự viết nó ra. Bẫy hay gặp là một cụm **đúng nghĩa mà sai chỗ đứng**: by contrast và in contrast to đều nói hai điều trái nhau, nhưng by contrast thường đứng riêng, còn in contrast to phải có danh từ theo sau. Vì thế hãy nhìn hai bên chỗ trống trước, rồi mới xét nghĩa."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Chép **cả cụm**, đủ giới từ và mạo từ, trong một câu ngắn về chính đời bạn. **Bước 2.** Xếp cụm theo chỗ đứng, như bảng dưới đây. **Bước 3.** Đặt hai cụm dễ lẫn cạnh nhau và nói thành lời chúng khác nhau ở đâu. **Bước 4.** Che tiếng Anh, nhìn nghĩa tiếng Việt rồi tự nói ra cụm. Tự nhớ ra giúp nhớ lâu hơn là đọc lại. **Bước 5.** Làm lại sau một ngày, vài ngày, rồi vài tuần; cụm nào quên thì học lại từ đầu. **Bước 6.** Ngay trong tuần đầu, dùng mỗi cụm ít nhất một lần khi nói hoặc viết."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Chỗ đứng",
+     "Ví dụ",
+     "Cách nhận ra"
+    ],
+    "rows": [
+     [
+      "Nhận xét cả câu, hay đứng đầu câu",
+      "on reflection, by and large",
+      "Sau cụm là dấu phẩy rồi một câu trọn vẹn"
+     ],
+     [
+      "Trước danh từ hoặc V-ing",
+      "in response to, for fear of",
+      "Cụm kết thúc bằng of, to hoặc with"
+     ],
+     [
+      "Sau động từ, cho biết làm thế nào",
+      "at random, from scratch",
+      "Bỏ cụm đi, câu vẫn đủ"
+     ],
+     [
+      "Sau be",
+      "at stake, beyond repair",
+      "Bỏ cụm đi, câu bị cụt"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "Nobody dismissed him: he resigned of his own free ___. (một từ)",
+    "vi": "Không ai sa thải ông ấy: ông ấy tự nguyện từ chức.",
+    "note": "Bên trái là “of his own free”, bên phải là dấu chấm, nên thiếu một danh từ. “Nobody dismissed him” cho biết nghĩa là tự nguyện. Accord cũng có nghĩa ấy, nhưng of his own accord không có free. Vậy từ cần điền là will."
+   },
+   {
+    "kind": "text",
+    "body": "Mẫu **be of + danh từ** nói cùng một ý với be + tính từ, nhưng trang trọng hơn. Trước danh từ thường có một từ chỉ mức độ: **no, little, some, great, particular, the utmost**; không có cũng được: be of interest. Hay gặp là importance, use, value, interest, benefit, help và consequence (ở đây nghĩa là tầm quan trọng). Không thêm a hay the, trừ khi mức độ là cao nhất: **the utmost**, the greatest, the highest. Muốn nói đối với ai thì thêm **to**: of great interest to children. Cả cụm cũng đứng ngay sau một danh từ được: a matter of great importance."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Be of + danh từ",
+     "Nghĩa",
+     "Nói bằng tính từ"
+    ],
+    "rows": [
+     [
+      "of the utmost importance",
+      "quan trọng bậc nhất",
+      "extremely important"
+     ],
+     [
+      "of great value",
+      "rất quý, rất có giá trị",
+      "very valuable"
+     ],
+     [
+      "of little use",
+      "chẳng mấy ích lợi",
+      "not very useful"
+     ],
+     [
+      "of no interest",
+      "chẳng có gì đáng quan tâm",
+      "not at all interesting"
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "His old notes were of no useful to me.",
+    "right": "His old notes were of no use to me.",
+    "why": "Sau of phải là danh từ. Chọn một trong hai: of no use, hoặc bỏ of và dùng tính từ, not useful."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Nhìn hai bên chỗ trống trước, rồi mới xét nghĩa.",
+     "Học cả cụm trong một câu, không học từng chữ rời.",
+     "Nhớ chỗ đứng: đầu câu, trước danh từ, sau động từ, sau be.",
+     "**Be of + no, little, great, the utmost + danh từ** thay cho một tính từ.",
+     "Che đi rồi tự nói ra, và làm lại sau một ngày, vài ngày, vài tuần."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Cụm nhận xét cả câu, hay đứng đầu câu",
+   "task": "Learn the thirteen phrases. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "in all likelihood",
+     "vi": "rất có thể, gần như chắc chắn",
+     "ex": "In all likelihood, the strike will be over by Friday."
+    },
+    {
+     "en": "by and large",
+     "vi": "nhìn chung, về đại thể",
+     "ex": "By and large, the staff have welcomed the changes."
+    },
+    {
+     "en": "more often than not",
+     "vi": "thường là, phần lớn các lần",
+     "ex": "More often than not, the lift is out of order."
+    },
+    {
+     "en": "by the same token",
+     "vi": "cũng theo lẽ ấy",
+     "ex": "You can't force them to come. By the same token, they can't force you to wait."
+    },
+    {
+     "en": "on the face of it",
+     "vi": "thoạt nghe, thoạt nhìn thì có vẻ",
+     "ex": "On the face of it, the plan makes sense."
+    },
+    {
+     "en": "at first glance",
+     "vi": "khi mới nhìn lướt qua",
+     "ex": "At first glance, the two keys are identical."
+    },
+    {
+     "en": "on closer inspection",
+     "vi": "khi xem kỹ hơn",
+     "ex": "On closer inspection, the signature turned out to be a copy."
+    },
+    {
+     "en": "on reflection",
+     "vi": "sau khi nghĩ lại",
+     "ex": "On reflection, I think we were too hard on him."
+    },
+    {
+     "en": "all things considered",
+     "vi": "cân nhắc mọi điều thì",
+     "ex": "All things considered, it has been a good year."
+    },
+    {
+     "en": "in the long run",
+     "vi": "về lâu dài",
+     "ex": "Good shoes are cheaper in the long run."
+    },
+    {
+     "en": "in due course",
+     "vi": "sau này, vào lúc thích hợp",
+     "ex": "The results will be published in due course."
+    },
+    {
+     "en": "at the very least",
+     "vi": "ít nhất cũng phải",
+     "ex": "He should have phoned, at the very least."
+    },
+    {
+     "en": "to say the least",
+     "vi": "nói thế còn là nhẹ",
+     "ex": "His answer was rude, to say the least."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1-1",
+     "prompt": "___, I was unfair to you yesterday, and I'd like to apologise.",
+     "options": [
+      "In due course",
+      "On reflection",
+      "By the same token",
+      "At first glance"
+     ],
+     "answer": 1,
+     "explain": "“I was unfair to you yesterday” là điều người nói nhận ra sau khi nghĩ lại: on reflection. At first glance là khi mới nhìn lướt qua, ngược hẳn với việc đã nghĩ một ngày."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1-2",
+     "prompt": "The painting looked like an original, but ___ the paint proved to be only ten years old.",
+     "options": [
+      "at first glance",
+      "by and large",
+      "by the same token",
+      "on closer inspection"
+     ],
+     "answer": 3,
+     "explain": "“Looked like … but … proved to be” đi từ vẻ ngoài đến sự thật, nên cần cụm chỉ việc xem kỹ: on closer inspection. At first glance hợp với vế đầu, không hợp với vế sau but."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-1-3",
+     "prompt": "It is very likely that the shop will close before the summer. → In ___, the shop will close before the summer. (LIKELIHOOD, 2 từ)",
+     "answers": [
+      "all likelihood"
+     ],
+     "explain": "“It is very likely that” gói lại thành in all likelihood. Cụm này có all và không có the.",
+     "meaning": {
+      "en": "In all likelihood, the shop will close before the summer.",
+      "vi": "Rất có thể cửa hàng sẽ đóng cửa trước mùa hè."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1-4",
+     "prompt": "“The hotel was basic, to say the least.” What does the speaker mean?",
+     "options": [
+      "It was the cheapest hotel in town.",
+      "It was simple but quite comfortable.",
+      "It was worse than the word “basic” suggests.",
+      "It had fewer rooms than the others."
+     ],
+     "answer": 2,
+     "explain": "To say the least báo rằng từ vừa dùng còn nhẹ: khách sạn tệ hơn chữ basic. Cụm này hay đứng cuối câu, và chữ least ở đây không nói tới giá hay số phòng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1-5",
+     "prompt": "There is no need to ring us about your application. You will hear from the committee ___.",
+     "options": [
+      "in due course",
+      "in the long run",
+      "by and large",
+      "on closer inspection"
+     ],
+     "answer": 0,
+     "explain": "“No need to ring us” nghĩa là cứ chờ, đến lúc thích hợp sẽ có tin: in due course. In the long run là về lâu dài, dùng khi so lợi hại sau nhiều năm, không dùng cho một lá thư báo kết quả."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-2-1-6",
+     "wrong": "On the long run, a cheap roof costs more than a good one.",
+     "answers": [
+      "In the long run, a cheap roof costs more than a good one.",
+      "Over the long run, a cheap roof costs more than a good one.",
+      "In the long term, a cheap roof costs more than a good one.",
+      "A cheap roof costs more than a good one in the long term.",
+      "A cheap roof costs more than a good one in the long run.",
+      "A cheap roof costs more in the long run than a good one."
+     ],
+     "explain": "Về lâu dài là in the long run: giới từ là in. On dễ bị viết nhầm vì có on the whole và on balance."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-1-7",
+     "prompt": "If guests may cancel without giving a reason, then by the same ___ the hotel may cancel too. (một từ, bắt đầu bằng t)",
+     "answers": [
+      "token"
+     ],
+     "explain": "Lý lẽ đúng cho “guests” thì cũng đúng cho “the hotel”: by the same token. Cụm này nối hai điều cùng dựa trên một lẽ, nên hay đi với too hoặc also."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1-8",
+     "prompt": "___, the offer looked generous, but the contract itself told a different story.",
+     "options": [
+      "In the long run",
+      "On closer inspection",
+      "On the face of it",
+      "By the same token"
+     ],
+     "answer": 2,
+     "explain": "“Looked generous, but … told a different story” đối lập vẻ ngoài với sự thật: on the face of it. On closer inspection là khi đã xem kỹ, tức là lúc đọc hợp đồng, nên không hợp với vế đầu."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-cum-gioi-tu-2-1-9",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "All",
+      "things",
+      "considered,",
+      "the",
+      "trip",
+      "was",
+      "worth",
+      "the",
+      "money."
+     ],
+     "also": [
+      [
+       "the",
+       "trip",
+       "was",
+       "worth",
+       "the",
+       "money.",
+       "All",
+       "things",
+       "considered,"
+      ]
+     ],
+     "explain": "All things considered nghĩa là “cân nhắc mọi điều thì”. Đứng đầu câu, cụm có dấu phẩy theo sau; đứng cuối câu cũng được, và không cần thêm when hay if."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-1-10",
+     "prompt": "Not every visitor was happy, of course, but ___ people enjoyed the festival.",
+     "options": [
+      "by the same token",
+      "by and large",
+      "on closer inspection",
+      "in the long run"
+     ],
+     "answer": 1,
+     "explain": "“Not every visitor … but” báo trước một nhận xét chung có ngoại lệ: by and large. By the same token cũng mở đầu bằng by, nhưng nối hai điều cùng một lẽ, còn ở đây hai vế trái nhau."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-1-11",
+     "prompt": "The last bus is usually late. → More ___ not, the last bus is late. (OFTEN, 2 từ)",
+     "answers": [
+      "often than"
+     ],
+     "explain": "“Usually” đổi thành more often than not: số lần muộn nhiều hơn số lần không muộn. Đừng quên than.",
+     "meaning": {
+      "en": "More often than not, the last bus is late.",
+      "vi": "Chuyến xe buýt cuối thường là đến muộn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-1-12",
+     "prompt": "We shall need three weeks, and perhaps a good deal longer. → We shall need three weeks at the ___. (VERY, 2 từ)",
+     "answers": [
+      "very least",
+      "very minimum"
+     ],
+     "explain": "“And perhaps a good deal longer” cho biết ba tuần là mức thấp nhất: at the very least. Very ở đây nhấn mạnh thêm cho at least, và khi ấy phải có the.",
+     "meaning": {
+      "en": "We shall need three weeks at the very least.",
+      "vi": "Ít nhất chúng tôi cũng phải mất ba tuần."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-1-13",
+     "prompt": "At first ___, the twins look exactly the same, but only one of them has a scar. (một từ, bắt đầu bằng g)",
+     "answers": [
+      "glance"
+     ],
+     "explain": "“Look exactly the same, but” là cảm giác khi mới nhìn lướt qua: at first glance. At first sight cũng đúng nghĩa, nhưng không bắt đầu bằng g; còn glimpse thì đi với catch: catch a glimpse of."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Cụm đứng trước danh từ và V-ing",
+   "task": "Learn the thirteen phrases. Then complete or correct each sentence. Look at what follows each gap.",
+   "words": [
+    {
+     "en": "with regard to",
+     "vi": "về, liên quan đến (trang trọng)",
+     "ex": "I am writing with regard to your advertisement."
+    },
+    {
+     "en": "when it comes to",
+     "vi": "nói đến chuyện, về khoản",
+     "ex": "She is hopeless when it comes to names."
+    },
+    {
+     "en": "in response to",
+     "vi": "để đáp lại, để trả lời",
+     "ex": "The firm lowered its prices in response to complaints."
+    },
+    {
+     "en": "in contrast to",
+     "vi": "trái với, khác hẳn với",
+     "ex": "In contrast to his brother, Ivo hardly ever speaks."
+    },
+    {
+     "en": "with the exception of",
+     "vi": "trừ, ngoại trừ",
+     "ex": "Everyone came, with the exception of Paul."
+    },
+    {
+     "en": "in conjunction with",
+     "vi": "cùng với, kết hợp với",
+     "ex": "The show was organised in conjunction with a local school."
+    },
+    {
+     "en": "in recognition of",
+     "vi": "để ghi nhận (công lao, đóng góp)",
+     "ex": "She was given a medal in recognition of her courage."
+    },
+    {
+     "en": "in the aftermath of",
+     "vi": "trong thời gian ngay sau (tai họa)",
+     "ex": "In the aftermath of the flood, neighbours shared everything they had."
+    },
+    {
+     "en": "for fear of",
+     "vi": "vì sợ (sẽ xảy ra điều gì)",
+     "ex": "He said nothing, for fear of hurting her feelings."
+    },
+    {
+     "en": "for want of",
+     "vi": "vì thiếu, vì không có",
+     "ex": "The project failed for want of money."
+    },
+    {
+     "en": "in the vicinity of",
+     "vi": "ở gần, ở quanh (một nơi)",
+     "ex": "There are few cheap hotels in the vicinity of the airport."
+    },
+    {
+     "en": "with the intention of",
+     "vi": "với ý định (+ V-ing)",
+     "ex": "She went to Lyon with the intention of staying a month."
+    },
+    {
+     "en": "on good terms with",
+     "vi": "có quan hệ tốt với",
+     "ex": "She has stayed on good terms with her first husband."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-1",
+     "prompt": "The bridge was inspected ___ reports that it moved in high winds.",
+     "options": [
+      "in recognition of",
+      "in contrast to",
+      "in response to",
+      "with the intention of"
+     ],
+     "answer": 2,
+     "explain": "Có “reports” nên người ta mới đi kiểm tra: in response to. In recognition of là để ghi nhận công lao, mà tin báo cầu rung thì không phải công lao."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-2",
+     "prompt": "The nurse received an award ___ her forty years of service to the village.",
+     "options": [
+      "in recognition of",
+      "with regard to",
+      "for want of",
+      "in contrast to"
+     ],
+     "answer": 0,
+     "explain": "Giải thưởng dành cho “forty years of service” là để ghi nhận công lao: in recognition of. With regard to chỉ là về, liên quan đến, không cho biết vì sao bà được thưởng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-2-3",
+     "prompt": "Everybody passed the test except Bruno. → Everybody passed the test, with the ___ Bruno. (EXCEPTION, 2 từ)",
+     "answers": [
+      "exception of"
+     ],
+     "explain": "“Except” viết trang trọng hơn là with the exception of. Cụm này có the và đi với of.",
+     "meaning": {
+      "en": "Everybody passed the test, with the exception of Bruno.",
+      "vi": "Mọi người đều đỗ bài kiểm tra, trừ Bruno."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-2-2-4",
+     "wrong": "He didn't ring the bell for fear to wake the children.",
+     "answers": [
+      "He didn't ring the bell for fear of waking the children.",
+      "He did not ring the bell for fear of waking the children.",
+      "He didn't ring the bell for fear of waking up the children.",
+      "He didn't ring the bell for fear of waking the children up.",
+      "He didn't ring the bell for fear that he would wake the children.",
+      "He didn't ring the bell for fear that he might wake the children.",
+      "He didn't ring the bell for fear he would wake the children.",
+      "He didn't ring the bell for fear he might wake the children.",
+      "For fear of waking the children, he didn't ring the bell.",
+      "He didn't ring the bell because he was afraid of waking the children.",
+      "He didn't ring the bell because he was afraid to wake the children.",
+      "He didn't ring the bell because he was afraid that he would wake the children.",
+      "He didn't ring the bell so as not to wake the children.",
+      "He didn't ring the bell so that he wouldn't wake the children.",
+      "He didn't ring the bell in order not to wake the children.",
+      "He didn't ring the bell in case he woke the children."
+     ],
+     "explain": "Sau for fear là of + V-ing: for fear of waking. Muốn dùng cả một mệnh đề thì đổi of thành that: for fear that he would wake them."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-5",
+     "prompt": "He is a brilliant surgeon, but ___ paperwork, he is worse than a schoolboy.",
+     "options": [
+      "in response to",
+      "when it comes to",
+      "in conjunction with",
+      "with the exception of"
+     ],
+     "answer": 1,
+     "explain": "“Brilliant surgeon, but” rồi nêu một khoản ông ấy kém: when it comes to paperwork. With the exception of là trừ ra, không đi được với “he is worse” ngay sau đó."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-6",
+     "prompt": "___ the storm, it took engineers three weeks to bring electricity back to the island.",
+     "options": [
+      "In the vicinity of",
+      "In conjunction with",
+      "In contrast to",
+      "In the aftermath of"
+     ],
+     "answer": 3,
+     "explain": "“Three weeks to bring electricity back” là chuyện xảy ra trong thời gian sau cơn bão: in the aftermath of. In the vicinity of chỉ nơi chốn, là ở gần, không chỉ thời gian."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-7",
+     "prompt": "“I'm still on good terms with my old boss.” What does the speaker mean?",
+     "options": [
+      "My old boss has offered me a new contract.",
+      "The conditions in my old job were good.",
+      "My old boss and I still get on well.",
+      "I still work for the same boss."
+     ],
+     "answer": 2,
+     "explain": "On good terms with nói về quan hệ giữa hai người: vẫn quý nhau, vẫn hợp nhau. Terms còn nghĩa là điều khoản, nhưng ở đây sau with là một người, nên cụm nói về quan hệ chứ không về hợp đồng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-8",
+     "prompt": "For ___ of a better word, I would call the evening “strange”.",
+     "options": [
+      "miss",
+      "want",
+      "need",
+      "wish"
+     ],
+     "answer": 1,
+     "explain": "For want of a better word: vì không tìm được từ nào hay hơn; want ở đây là danh từ, nghĩa là sự thiếu. For lack of cũng đúng, còn need gần nghĩa nhưng không có for need of."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-2-9",
+     "prompt": "My sister is very tidy, but I can never find anything. → ___ my sister, I can never find anything. (CONTRAST, 3 từ)",
+     "answers": [
+      "In contrast to",
+      "In contrast with",
+      "By contrast with",
+      "By contrast to"
+     ],
+     "explain": "Sau chỗ trống là danh từ “my sister”, nên phải có to hoặc with: in contrast to. By contrast đứng một mình thì đi với dấu phẩy: My sister is tidy; I, by contrast, …",
+     "meaning": {
+      "en": "In contrast to my sister, I can never find anything.",
+      "vi": "Khác hẳn chị tôi, tôi chẳng bao giờ tìm thấy thứ gì."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-2-10",
+     "prompt": "Building is not allowed ___ the vicinity of the lake. (một từ)",
+     "answers": [
+      "in",
+      "within"
+     ],
+     "explain": "“The vicinity of” chỉ vùng lân cận và đi với in: in the vicinity of. Within cũng gặp; near thì không, vì vicinity đã có nghĩa là gần."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-11",
+     "prompt": "I am writing ___ the invoice that you sent us on 3 March.",
+     "options": [
+      "with regard to",
+      "regarding to",
+      "as regards to",
+      "with regard of"
+     ],
+     "answer": 0,
+     "explain": "Dạng đúng là with regard to, không có s ở regard. Regarding và as regards cũng là về, nhưng hai cụm ấy đi thẳng với danh từ, không có to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-2-12",
+     "prompt": "The book is meant to be used ___ the recordings, not instead of them.",
+     "options": [
+      "in contrast to",
+      "in response to",
+      "for want of",
+      "in conjunction with"
+     ],
+     "answer": 3,
+     "explain": "“Not instead of them” cho biết sách và bài ghi âm phải dùng cùng nhau: in conjunction with. For want of là vì thiếu, tức là khi không có bài ghi âm, trái với ý câu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-2-13",
+     "prompt": "She hid the letter for fear ___ her parents would read it. (một từ)",
+     "answers": [
+      "that",
+      "lest"
+     ],
+     "explain": "Sau chỗ trống là cả một mệnh đề, “her parents would read it”, nên cần that. Of chỉ đi với danh từ hoặc V-ing: for fear of being found out."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-cum-gioi-tu-2-2-14",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "He",
+      "bought",
+      "the",
+      "field",
+      "with",
+      "the",
+      "intention",
+      "of",
+      "building",
+      "a",
+      "hotel."
+     ],
+     "also": [
+      [
+       "with",
+       "the",
+       "intention",
+       "of",
+       "building",
+       "a",
+       "hotel.",
+       "He",
+       "bought",
+       "the",
+       "field"
+      ]
+     ],
+     "explain": "With the intention of + V-ing: với ý định làm gì. Danh từ intention ở đây có the và đi với of; trong bài thi, đừng viết with the intention to build."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Cụm đứng sau động từ: làm thế nào",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "at random",
+     "vi": "ngẫu nhiên, hú họa",
+     "ex": "The names were drawn at random from a hat."
+    },
+    {
+     "en": "on impulse",
+     "vi": "theo hứng, không kịp nghĩ",
+     "ex": "I bought the boat on impulse and soon regretted it."
+    },
+    {
+     "en": "on the spot",
+     "vi": "ngay tại chỗ, ngay lúc ấy",
+     "ex": "They repaired my shoes on the spot."
+    },
+    {
+     "en": "from scratch",
+     "vi": "từ đầu, từ con số không",
+     "ex": "We lost the file and had to start again from scratch."
+    },
+    {
+     "en": "in the process",
+     "vi": "ngay trong lúc đang làm việc ấy",
+     "ex": "He put out the fire but burnt his hands in the process."
+    },
+    {
+     "en": "to no avail",
+     "vi": "mà vô ích, không kết quả",
+     "ex": "We tried to wake him, but to no avail."
+    },
+    {
+     "en": "as a last resort",
+     "vi": "khi không còn cách nào khác",
+     "ex": "The police may use force only as a last resort."
+    },
+    {
+     "en": "at all costs",
+     "vi": "bằng mọi giá",
+     "ex": "We must win this contract at all costs."
+    },
+    {
+     "en": "of your own accord",
+     "vi": "tự ý, không ai bảo",
+     "ex": "She left the company of her own accord."
+    },
+    {
+     "en": "at first hand",
+     "vi": "trực tiếp, tận mắt",
+     "ex": "He saw at first hand how hard the miners worked."
+    },
+    {
+     "en": "at length",
+     "vi": "thật lâu, thật kỹ",
+     "ex": "They discussed the question at length."
+    },
+    {
+     "en": "once and for all",
+     "vi": "dứt điểm, một lần cho xong",
+     "ex": "Let's settle this question once and for all."
+    },
+    {
+     "en": "without fail",
+     "vi": "nhất định, không sót lần nào",
+     "ex": "He rings his mother every Sunday without fail."
+    },
+    {
+     "en": "as a matter of course",
+     "vi": "như lệ thường, đương nhiên phải làm",
+     "ex": "The guards check every bag as a matter of course."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-3-1",
+     "prompt": "She used nothing out of a packet but prepared every part of the cake herself. → She made the cake from ___. (một từ, bắt đầu bằng s)",
+     "answers": [
+      "scratch"
+     ],
+     "explain": "“Nothing out of a packet” nghĩa là không dùng thứ làm sẵn: make something from scratch, tự làm từ đầu. Cụm này không có the hay a.",
+     "meaning": {
+      "en": "She made the cake from scratch.",
+      "vi": "Cô ấy tự làm chiếc bánh từ đầu đến cuối."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-2",
+     "prompt": "The winners were picked ___ by a computer, so nobody could say that it was unfair.",
+     "options": [
+      "on impulse",
+      "at length",
+      "at random",
+      "to no avail"
+     ],
+     "answer": 2,
+     "explain": "“Nobody could say that it was unfair” vì máy chọn hú họa, không thiên vị ai: at random. On impulse là theo hứng của một người, mà máy tính thì không có hứng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-3-3",
+     "prompt": "Nobody told Marek to apologise: he just did it. → Marek apologised of ___. (ACCORD, 3 từ)",
+     "answers": [
+      "his own accord"
+     ],
+     "explain": "“Nobody told Marek to” là tự ý làm: of his own accord. Giới từ là of; chữ your trong of your own accord đổi theo người làm, ở đây là his.",
+     "meaning": {
+      "en": "Marek apologised of his own accord.",
+      "vi": "Marek tự mình xin lỗi, không ai bảo."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-4",
+     "prompt": "They searched the woods for the dog until dark, but ___: it had already gone home by itself.",
+     "options": [
+      "to no avail",
+      "at all costs",
+      "without fail",
+      "once and for all"
+     ],
+     "answer": 0,
+     "explain": "Con chó đã về nhà nên tìm cũng vô ích: to no avail. Without fail trông giống “không thất bại”, nhưng nghĩa là nhất định, không sót lần nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-5",
+     "prompt": "I had only gone in to get out of the rain, but I saw the coat and bought it ___.",
+     "options": [
+      "as a last resort",
+      "on impulse",
+      "at first hand",
+      "at length"
+     ],
+     "answer": 1,
+     "explain": "“Only gone in to get out of the rain” cho biết không định mua gì: on impulse. As a last resort là khi đã thử hết các cách khác, mà ở đây chẳng có gì phải thử."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-6",
+     "prompt": "“We'll sell the house as a last resort.” What does the speaker mean?",
+     "options": [
+      "We are certain to sell the house in the end.",
+      "Selling the house is the best plan we have.",
+      "We want to sell it as a holiday home.",
+      "We'll sell it only if nothing else works."
+     ],
+     "answer": 3,
+     "explain": "As a last resort là cách cuối cùng, chỉ dùng khi mọi cách khác đã hỏng. Resort cũng là khu nghỉ mát, nhưng cụm này không nói gì tới chuyện nghỉ mát."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-2-3-7",
+     "wrong": "She waters the plants every evening with no fail.",
+     "answers": [
+      "She waters the plants every evening without fail.",
+      "She waters the plants without fail every evening.",
+      "Without fail, she waters the plants every evening.",
+      "Every evening, without fail, she waters the plants.",
+      "She never fails to water the plants every evening.",
+      "She never fails to water the plants in the evening."
+     ],
+     "explain": "“Every evening” không sót hôm nào là without fail, một cụm cố định, không đổi without thành with no được."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-8",
+     "prompt": "The manager once worked nights herself, so she knows ___ how tiring it is.",
+     "options": [
+      "at first hand",
+      "at first sight",
+      "at length",
+      "at random"
+     ],
+     "answer": 0,
+     "explain": "“Worked nights herself” là chính bà đã trải qua: at first hand. At first sight cũng có first, nhưng nghĩa là ngay từ cái nhìn đầu tiên."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-9",
+     "prompt": "He managed to free the bird from the net, but he cut two fingers in the ___.",
+     "options": [
+      "progress",
+      "procedure",
+      "process",
+      "proceeding"
+     ],
+     "answer": 2,
+     "explain": "Đứt tay là chuyện kéo theo trong lúc gỡ lưới: in the process. In progress có thật, nhưng không có the và nghĩa là đang diễn ra."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-3-10",
+     "prompt": "The committee talked for hours about the car park. → The committee talked ___ about the car park. (LENGTH, 2–3 từ)",
+     "answers": [
+      "at length",
+      "at great length",
+      "at some length",
+      "at considerable length",
+      "at enormous length"
+     ],
+     "explain": "“For hours” là nói rất lâu và kỹ: at length. Có thể thêm great hoặc some vào giữa: at great length, at some length.",
+     "meaning": {
+      "en": "The committee talked at length about the car park.",
+      "vi": "Ủy ban đã bàn rất lâu về bãi đỗ xe."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-11",
+     "prompt": "We have repaired that roof five times. Let's replace it and solve the problem ___.",
+     "options": [
+      "at random",
+      "at first hand",
+      "to no avail",
+      "once and for all"
+     ],
+     "answer": 3,
+     "explain": "“Five times” rồi thay hẳn mái mới là muốn dứt điểm: once and for all. To no avail hợp với năm lần sửa trước, nhưng nghĩa là vô ích nên không đi được với solve."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-12",
+     "prompt": "If the news gets out, we shall lose everything. It must be kept secret ___.",
+     "options": [
+      "at all",
+      "at all costs",
+      "to no avail",
+      "on impulse"
+     ],
+     "answer": 1,
+     "explain": "“We shall lose everything” cho thấy phải giữ kín bằng mọi giá: at all costs. At all thì hay đi với câu phủ định, câu hỏi hoặc if, và nghĩa là chút nào: not at all."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-3-13",
+     "prompt": "Hotels here ask every guest for a passport as a matter of ___, so don't take it personally.",
+     "options": [
+      "course",
+      "fact",
+      "time",
+      "opinion"
+     ],
+     "answer": 0,
+     "explain": "“Every guest” cho biết đây là lệ thường với tất cả: as a matter of course. As a matter of fact là thật ra, dùng để nói một điều bất ngờ và thường có dấu phẩy tách ra."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-3-14",
+     "prompt": "She answered so well that they didn't wait until the next day: they gave her the job on the ___. (một từ, bắt đầu bằng s)",
+     "answers": [
+      "spot"
+     ],
+     "explain": "“Didn't wait until the next day” là nhận ngay tại chỗ: on the spot. Spur cũng bắt đầu bằng s, nhưng phải đủ cụm on the spur of the moment."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Cụm đứng sau be, và mẫu be of + danh từ",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "be at stake",
+     "vi": "có thể mất nếu chuyện không thành",
+     "ex": "Hundreds of jobs are at stake."
+    },
+    {
+     "en": "be under threat",
+     "vi": "đang bị đe dọa",
+     "ex": "The old market is under threat from developers."
+    },
+    {
+     "en": "be under way",
+     "vi": "đang được tiến hành",
+     "ex": "Work on the new railway line is already under way."
+    },
+    {
+     "en": "be in full swing",
+     "vi": "đang lúc sôi nổi nhất",
+     "ex": "By ten o'clock the party was in full swing."
+    },
+    {
+     "en": "be beyond repair",
+     "vi": "hỏng đến mức không sửa được",
+     "ex": "I'm afraid the engine is beyond repair."
+    },
+    {
+     "en": "be beyond somebody's control",
+     "vi": "ngoài tầm kiểm soát của ai",
+     "ex": "The weather is beyond anyone's control."
+    },
+    {
+     "en": "be ill at ease",
+     "vi": "bồn chồn, không thoải mái",
+     "ex": "He looked ill at ease in his new suit."
+    },
+    {
+     "en": "be at large",
+     "vi": "còn lẩn trốn, chưa bị bắt",
+     "ex": "One of the two prisoners is still at large."
+    },
+    {
+     "en": "in its own right",
+     "vi": "tự nó đã có giá trị",
+     "ex": "The garden is a work of art in its own right."
+    },
+    {
+     "en": "be of no consequence",
+     "vi": "chẳng quan trọng gì",
+     "ex": "What he thinks is of no consequence to me."
+    },
+    {
+     "en": "be of the utmost importance",
+     "vi": "quan trọng bậc nhất",
+     "ex": "Clean water is of the utmost importance."
+    },
+    {
+     "en": "be of little use",
+     "vi": "chẳng mấy ích lợi",
+     "ex": "A paper map is of little use in the dark."
+    },
+    {
+     "en": "be of interest to",
+     "vi": "đáng quan tâm đối với",
+     "ex": "This article may be of interest to your students."
+    },
+    {
+     "en": "be of benefit to",
+     "vi": "có lợi cho",
+     "ex": "The new footpath will be of benefit to everyone."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-1",
+     "prompt": "The men who robbed the bank are still ___, so people have been told to lock their doors.",
+     "options": [
+      "at length",
+      "at large",
+      "at ease",
+      "at leisure"
+     ],
+     "answer": 1,
+     "explain": "“Told to lock their doors” vì bọn cướp chưa bị bắt: at large. Đứng sau danh từ, at large lại nghĩa là nói chung: the public at large. At ease là thoải mái, không giải thích được việc khóa cửa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-4-2",
+     "prompt": "This advice isn't very useful to beginners. → This advice is of ___ to beginners. (USE, 2 từ)",
+     "answers": [
+      "little use",
+      "limited use",
+      "small use",
+      "minimal use"
+     ],
+     "explain": "“Isn't very useful” gói lại thành is of little use: sau of là danh từ use. No use thì quá mạnh, vì not very useful vẫn còn chút ích lợi.",
+     "meaning": {
+      "en": "This advice is of little use to beginners.",
+      "vi": "Lời khuyên này chẳng mấy ích lợi cho người mới học."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-3",
+     "prompt": "Both players were nervous, for a great deal of money was ___.",
+     "options": [
+      "under way",
+      "in full swing",
+      "at large",
+      "at stake"
+     ],
+     "answer": 3,
+     "explain": "Hai người lo vì có thể mất, hoặc không giành được, nhiều tiền: at stake. Under way nói về công việc đang tiến hành, không nói về tiền."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-gioi-tu-2-4-4",
+     "wrong": "The discovery is of great important for the whole region.",
+     "answers": [
+      "The discovery is of great importance for the whole region.",
+      "The discovery is of great importance to the whole region.",
+      "The discovery is of the greatest importance for the whole region.",
+      "The discovery is of the greatest importance to the whole region.",
+      "The discovery is very important for the whole region.",
+      "The discovery is very important to the whole region."
+     ],
+     "explain": "Sau of great phải là danh từ: importance. Muốn giữ tính từ important thì bỏ of và đổi great thành very."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-5",
+     "prompt": "My camera spent a night at the bottom of the lake, and the shop says that it is beyond ___.",
+     "options": [
+      "repair",
+      "doubt",
+      "control",
+      "belief"
+     ],
+     "answer": 0,
+     "explain": "Máy ảnh ngâm nước cả đêm thì hỏng, không sửa được: beyond repair. Beyond doubt là chắc chắn, dùng cho một sự thật, không dùng cho đồ vật."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-6",
+     "prompt": "When we got there at ten, the celebrations were in full ___, and nobody heard the bell.",
+     "options": [
+      "speed",
+      "scale",
+      "swing",
+      "steam"
+     ],
+     "answer": 2,
+     "explain": "“Nobody heard the bell” cho biết cuộc vui đang lúc sôi nổi nhất: in full swing. Speed đi với at: at full speed."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-7",
+     "prompt": "“The colour is of no consequence.” What does the speaker mean?",
+     "options": [
+      "The colour has caused no problems so far.",
+      "It doesn't matter which colour it is.",
+      "Nobody has chosen a colour yet.",
+      "The colour won't last for long."
+     ],
+     "answer": 1,
+     "explain": "Of no consequence là không quan trọng: màu nào cũng được. Consequences số nhiều thường là hậu quả, nên câu “has caused no problems” trông rất giống mà sai."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-4-8",
+     "prompt": "There was nothing we could do about the delay. → The delay was ___. (CONTROL, 3 từ)",
+     "answers": [
+      "beyond our control",
+      "outside our control"
+     ],
+     "explain": "“Nothing we could do” là ngoài tầm kiểm soát của chúng tôi, nên có our: beyond our control. Out of control thì khác: một vật hay đám đông đang náo loạn, không ai giữ nổi.",
+     "meaning": {
+      "en": "The delay was beyond our control.",
+      "vi": "Việc chậm trễ nằm ngoài tầm kiểm soát của chúng tôi."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-9",
+     "prompt": "People know her as the daughter of a famous painter, but she is a fine artist ___.",
+     "options": [
+      "in her own right",
+      "of her own accord",
+      "at her own risk",
+      "on her own behalf"
+     ],
+     "answer": 0,
+     "explain": "“The daughter of a famous painter, but” ngụ ý tự cô ấy cũng giỏi, không nhờ tên tuổi của cha hay mẹ: in her own right. Of her own accord là tự ý làm việc gì, không nói về giá trị của ai."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-4-10",
+     "prompt": "Repairs to the tower are already under ___ and should be finished by May. (một từ, bắt đầu bằng w)",
+     "answers": [
+      "way"
+     ],
+     "explain": "“Should be finished by May” cho biết việc sửa đang được tiến hành: under way. Giữa under và way không có the."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-11",
+     "prompt": "It is of the ___ importance that nobody opens this door during the experiment.",
+     "options": [
+      "outermost",
+      "uppermost",
+      "furthest",
+      "utmost"
+     ],
+     "answer": 3,
+     "explain": "Đi với of the … importance là utmost: quan trọng bậc nhất. Uppermost nhìn gần giống, nhưng nghĩa là ở trên cùng: the uppermost shelf."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-12",
+     "prompt": "The boy was clearly ___ among so many strangers: he answered every question with a single word.",
+     "options": [
+      "at home",
+      "at large",
+      "ill at ease",
+      "at stake"
+     ],
+     "answer": 2,
+     "explain": "“Answered every question with a single word” là dấu hiệu bồn chồn: ill at ease. At home thì ngược lại, là thoải mái như ở nhà."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-gioi-tu-2-4-13",
+     "prompt": "The last cinema in town is under ___: a supermarket chain wants the building.",
+     "options": [
+      "danger",
+      "threat",
+      "risk",
+      "fear"
+     ],
+     "answer": 1,
+     "explain": "“Wants the building” cho biết có công ty muốn lấy tòa nhà, nên rạp phim có thể mất: under threat. Danger và risk đúng nghĩa nhưng đòi giới từ khác: in danger, at risk."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-cum-gioi-tu-2-4-14",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "These",
+      "letters",
+      "will",
+      "be",
+      "of",
+      "particular",
+      "interest",
+      "to",
+      "historians."
+     ],
+     "also": [
+      [
+       "to",
+       "historians.",
+       "These",
+       "letters",
+       "will",
+       "be",
+       "of",
+       "particular",
+       "interest"
+      ]
+     ],
+     "explain": "Be of particular interest to somebody: đặc biệt đáng quan tâm đối với ai. Người quan tâm đứng sau to, còn thứ đáng quan tâm làm chủ ngữ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-4-15",
+     "prompt": "The new bus line will benefit older people. → The new bus line will be of ___ older people. (BENEFIT, 2 từ)",
+     "answers": [
+      "benefit to",
+      "benefit for"
+     ],
+     "explain": "Động từ “benefit” đổi thành danh từ trong be of benefit to. Người được lợi đứng sau to.",
+     "meaning": {
+      "en": "The new bus line will be of benefit to older people.",
+      "vi": "Tuyến xe buýt mới sẽ có lợi cho người lớn tuổi."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc: mười chỗ trống, mỗi chỗ một từ",
+   "task": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "texts": [
+    {
+     "title": "Horses in the sand",
+     "paras": [
+      "The storm that hit the little harbour town of Port Ellory in January took the roof off the fish market and left half the town without electricity. Nobody gave a thought to the old carousel on the beach until a woman out with her dog found thirty-one of its wooden horses lying in the sand. An expert came down from the capital, looked at them for ten minutes and declared them (1) ______ repair. The mayor was not greatly troubled. With so many families still living in hotels, he told reporters, a children's ride was (2) ______ no consequence.",
+      "But Ines Carrow saw it differently. She had taught woodwork at the local school for thirty years, and that same evening, entirely of her (3) ______ accord, she fetched one of the horses and pushed it home in a wheelbarrow. She wrote to the council, to two ministries and to a television station, all (4) ______ no avail: only the council answered, and it merely promised to study the matter in (5) ______ course. So she stopped writing letters and picked up her tools. When the first horse appeared in the window of the bank, with a new leg and a fresh coat of blue paint, eleven strangers knocked at her door and asked how they could help.",
+      "They could help a great deal. The horses, it turned out, were the easy part. The motor had spent three weeks under wet sand, and a new one had to be built (6) ______ scratch. Ines is the first to admit that, when it (7) ______ to engines, she knows less than the average ten-year-old. Luckily, she was on good terms with the men who look after the fishing boats. They gave up their Sundays for her, and one of them very nearly lost a thumb (8) ______ the process. The final bill was a tenth of the price of a new carousel.",
+      "The carousel opened again on the first Saturday in May. The town had expected children, and children came, but more often (9) ______ not the queue is made up of people over sixty. Ines herself has never had a ride. For months she avoided the subject, for (10) ______ of disappointing her helpers. Then, at the end of the summer, the truth came out: anything that goes round in circles makes her sick."
+     ]
+    }
+   ],
+   "gloss": {
+    "harbour town": "thị trấn cảng",
+    "gave a thought to": "nghĩ đến",
+    "carousel": "vòng quay ngựa gỗ",
+    "out with her dog": "đang dắt chó đi dạo",
+    "thirty-one": "ba mươi mốt (31)",
+    "lying": "nằm",
+    "mayor": "thị trưởng",
+    "not greatly troubled": "chẳng lấy gì làm lo lắng",
+    "saw it differently": "nghĩ khác",
+    "woodwork": "nghề mộc",
+    "wheelbarrow": "xe cút kít",
+    "avail": "ích lợi, kết quả",
+    "merely": "chỉ",
+    "fresh coat of": "một lớp mới (sơn)",
+    "turned out": "hóa ra",
+    "built": "làm, chế tạo (V3 của build)",
+    "is the first to admit": "tự mình sẵn lòng thừa nhận",
+    "ten-year-old": "đứa trẻ mười tuổi",
+    "look after": "chăm sóc, bảo dưỡng",
+    "gave up their Sundays": "hy sinh các ngày Chủ nhật",
+    "very nearly": "suýt nữa thì",
+    "thumb": "ngón tay cái",
+    "a tenth of": "một phần mười của",
+    "is made up of": "gồm toàn",
+    "avoided the subject": "tránh nói đến chuyện ấy",
+    "disappointing": "làm (ai) thất vọng",
+    "helpers": "những người giúp",
+    "the truth came out": "sự thật lộ ra",
+    "goes round in circles": "quay vòng vòng",
+    "makes her sick": "làm bà buồn nôn"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-1",
+     "prompt": "Gap 1: An expert looked at them for ten minutes and declared them ___ repair (một từ)",
+     "answers": [
+      "beyond",
+      "past"
+     ],
+     "explain": "“But Ines Carrow saw it differently” rồi bà tự sửa ngựa, vậy chuyên gia đã bảo là không sửa được: beyond repair. Under repair là đang được sửa, trái hẳn với ý ấy."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-2",
+     "prompt": "Gap 2: a children's ride was ___ no consequence (một từ)",
+     "answers": [
+      "of"
+     ],
+     "explain": "“Not greatly troubled” cho biết thị trưởng coi chuyện này không quan trọng: be of no consequence. Thiếu of thì câu thành “trò chơi là không hậu quả”, vô nghĩa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-3",
+     "prompt": "Gap 3: entirely of her ___ accord, she fetched one of the horses (một từ)",
+     "answers": [
+      "own"
+     ],
+     "explain": "Không ai nhờ, bà tự làm: of her own accord. Với nghĩa tự ý, trước accord luôn có own, không nói of her accord."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-4",
+     "prompt": "Gap 4: She wrote to the council, to two ministries and to a television station, all ___ no avail (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "“Only the council answered” cho biết viết thư chẳng được việc gì: all to no avail. Of no avail cũng có, nhưng đứng sau be: it was of no avail; kể một việc làm vô ích thì dùng to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-5",
+     "prompt": "Gap 5: it merely promised to study the matter in ___ course (một từ)",
+     "answers": [
+      "due"
+     ],
+     "explain": "“Merely promised” là chỉ hứa, không nói rõ bao giờ: in due course. In the course of cần có of và một danh từ theo sau, nên the không được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-6",
+     "prompt": "Gap 6: a new one had to be built ___ scratch (một từ)",
+     "answers": [
+      "from"
+     ],
+     "explain": "“A new one had to be built”: động cơ cũ bỏ đi, phải làm mới từ đầu, from scratch. By scratch hay with scratch đều không có."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-7",
+     "prompt": "Gap 7: when it ___ to engines, she knows less than the average ten-year-old (một từ)",
+     "answers": [
+      "comes"
+     ],
+     "explain": "“When it … to engines” là when it comes to: nói đến chuyện máy móc. Chủ ngữ là it và câu ở hiện tại (“she knows”), nên động từ có s."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-8",
+     "prompt": "Gap 8: one of them very nearly lost a thumb ___ the process (một từ)",
+     "answers": [
+      "in",
+      "during"
+     ],
+     "explain": "Tai nạn suýt xảy ra kéo theo việc họ đang làm: in the process. During the process đúng ngữ pháp, nhưng cụm quen dùng là in the process."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-9",
+     "prompt": "Gap 9: more often ___ not the queue is made up of people over sixty (một từ)",
+     "answers": [
+      "than"
+     ],
+     "explain": "“More often” là so sánh hơn nên cần than: more often than not, thường là. Cả cụm đứng trước một câu trọn vẹn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-gioi-tu-2-5-10",
+     "prompt": "Gap 10: she avoided the subject, for ___ of disappointing her helpers (một từ)",
+     "answers": [
+      "fear"
+     ],
+     "explain": "Bà tránh nói vì sợ những người giúp mình thất vọng: for fear of + V-ing. Want cũng có trong for want of, nhưng nghĩa là vì thiếu, không hợp ở đây."
+    }
+   ]
+  }
+ ]
+}

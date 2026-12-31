@@ -1,0 +1,385 @@
+{
+ "slug": "thi-b2-nghe-ghi-chu",
+ "level": "B2",
+ "vi": "Nghe rồi điền vào câu còn thiếu",
+ "lead": "Bạn sẽ hiểu được thông báo ở nhà ga và sân bay, và nghe một bài nói dài mà vẫn ghi kịp những từ cần ghi.",
+ "how": {
+  "title": "Cách làm bài nghe và điền từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi cho bạn nghe **một người nói vài phút**, rồi điền vào những câu còn thiếu, mỗi chỗ **một đến ba từ hoặc một con số**. Các câu thường theo đúng thứ tự của bài nói. Từ cần điền có trong bài nghe, còn phần câu xung quanh thường được viết bằng từ khác."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1:** đọc hết các câu trước khi nghe. **Bước 2:** ở mỗi chỗ trống, đoán xem cần loại gì: con số, đồ vật, nghề nghiệp, sau a hay trước danh từ? **Bước 3:** gạch chân từ chính trong câu, đó là chỗ bạn chờ nghe. **Bước 4:** nghe đến đâu ghi nhanh đến đó; lỡ một câu thì bỏ, chuyển ngay sang câu sau. **Bước 5:** nghe lần hai để điền nốt, rồi đọc lại cả câu xem có đúng ngữ pháp và chính tả không."
+   },
+   {
+    "kind": "example",
+    "en": "“We used to open at eight, but since the winter it's been half past nine.”",
+    "vi": "“Trước đây chúng tôi mở cửa lúc tám giờ, nhưng từ mùa đông thì là chín rưỡi.”",
+    "note": "Câu cần điền là “The shop now opens at ___.” Chữ now hỏi về hiện tại, nên đáp án là 9:30. Tám giờ là giờ cũ, được nói trước để bạn ghi nhầm."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp:** người nói nêu hai thứ cùng loại, rồi mới cho biết thứ nào đúng. Nghe thấy **used to**, **not… but…**, **you'd expect…**, **that's only…** thì khoan ghi, hãy chờ hết câu."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Loa ở ga, sân bay nói",
+     "Nghĩa"
+    ],
+    "rows": [
+     [
+      "owing to, due to + danh từ",
+      "do, vì"
+     ],
+     [
+      "the train will terminate at…",
+      "tàu chỉ chạy đến… rồi hết chuyến"
+     ],
+     [
+      "a connection to…",
+      "chuyến đi tiếp, nối sang…"
+     ],
+     [
+      "change at…",
+      "xuống đổi tàu ở…"
+     ],
+     [
+      "a fault",
+      "một chỗ hỏng, một trục trặc"
+     ],
+     [
+      "the flight is being held",
+      "máy bay đang được giữ lại để đợi"
+     ],
+     [
+      "your bags will be transferred",
+      "hành lý sẽ được chuyển sang chuyến sau"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Giờ tàu xe thường đọc theo hai cặp số: **eighteen twenty-five** là 18:25, **twenty-one oh five** là 21:05. Khi ghi, viết bằng số cho nhanh. Ở nhiều kỳ thi, từ viết sai chính tả không được điểm, nên hãy để dành chút thời gian soát lại."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc câu trước, đoán loại từ cần điền.",
+     "Chờ nghe ý của câu, không chờ đúng những chữ in trong đề.",
+     "Có hai con số hay hai đồ vật thì nghe hết câu rồi mới ghi.",
+     "Điền xong, đọc lại cả câu: ngữ pháp, số ít hay số nhiều, chính tả."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "listen",
+   "title": "Hai thông báo ở nhà ga và sân bay",
+   "task": "You will hear two public announcements: one at a railway station (questions 1–4) and one at an airport (questions 5–8). Choose the best answer, or complete the sentence with one word or a number.",
+   "lines": [
+    {
+     "who": "Station announcement",
+     "voice": "bm_george",
+     "en": "Good evening. This is an announcement for passengers on the eighteen twenty-five service to Westbridge. Owing to a signal fault, this train will now terminate at Ashby Junction. Passengers for Westbridge should change there and continue by bus.",
+     "vi": "Xin chào quý khách. Đây là thông báo dành cho hành khách đi chuyến 18 giờ 25 đến Westbridge. Do trục trặc tín hiệu, chuyến tàu này sẽ chỉ chạy đến ga Ashby Junction. Hành khách đi Westbridge vui lòng xuống ở đó và đi tiếp bằng xe buýt."
+    },
+    {
+     "who": "Station announcement",
+     "voice": "bm_george",
+     "en": "Please note that the eighteen twenty-five will leave from platform nine, and not from platform five as shown on the boards. If you do not wish to change, your ticket is also valid on the nineteen fifty, which will run all the way to Westbridge. We apologise for any inconvenience.",
+     "vi": "Xin lưu ý chuyến 18 giờ 25 sẽ khởi hành từ sân ga số chín, không phải sân ga số năm như trên bảng. Nếu quý khách không muốn đổi xe, vé của quý khách cũng dùng được cho chuyến 19 giờ 50, chuyến này sẽ chạy thẳng đến Westbridge. Chúng tôi xin lỗi vì sự bất tiện này."
+    },
+    {
+     "who": "Airport announcement",
+     "voice": "af_bella",
+     "en": "Attention, please. This is an announcement for passengers who have just arrived from Lisbon and have a connection to Oslo this evening. Owing to strong winds, your plane landed almost an hour late, but the flight to Oslo is being held for you.",
+     "vi": "Xin quý khách chú ý. Đây là thông báo dành cho hành khách vừa đến từ Lisbon và có chuyến nối tiếp đi Oslo tối nay. Do gió mạnh, máy bay của quý khách đã hạ cánh muộn gần một tiếng, nhưng chuyến bay đi Oslo đang được giữ lại để đợi quý khách."
+    },
+    {
+     "who": "Airport announcement",
+     "voice": "af_bella",
+     "en": "There is no need to go to the baggage hall, as your bags will be transferred for you. Please go straight to gate twenty-two and follow the yellow signs. You will have to show your passport again on the way, so please have it ready. The gate closes in fifteen minutes.",
+     "vi": "Quý khách không cần đến khu nhận hành lý, vì hành lý sẽ được chuyển sang chuyến sau cho quý khách. Xin đi thẳng đến cửa số hai mươi hai theo các biển màu vàng. Trên đường đi quý khách sẽ phải xuất trình hộ chiếu một lần nữa, nên xin cầm sẵn trên tay. Cửa sẽ đóng sau mười lăm phút nữa."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-ghi-chu-1-1",
+     "prompt": "What is different about the 18:25 train this evening?",
+     "options": [
+      "It has been cancelled.",
+      "It will not go as far as Westbridge.",
+      "It will start from Ashby Junction."
+     ],
+     "answer": 1,
+     "explain": "“This train will now terminate at Ashby Junction”: tàu hết chuyến ở đó, không đến Westbridge. Tàu không bị hủy, và Ashby Junction là ga cuối chứ không phải ga đầu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-1-2",
+     "prompt": "The change was caused by a faulty ___. (một từ)",
+     "answers": [
+      "signal"
+     ],
+     "explain": "“Owing to a signal fault”: do tín hiệu hỏng. Owing to nói lý do, giống because of."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-1-3",
+     "prompt": "Passengers for the 18:25 should go to platform ___. (một số)",
+     "answers": [
+      "9",
+      "nine"
+     ],
+     "explain": "“From platform nine, and not from platform five”: số năm là số cũ còn hiện trên bảng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-1-4",
+     "prompt": "The next direct train to Westbridge leaves at ___. (giờ, viết như 07:15)",
+     "answers": [
+      "19:50",
+      "19h50",
+      "19 h 50",
+      "7:50",
+      "7:50 pm",
+      "7:50pm",
+      "7:50 p.m.",
+      "nineteen fifty",
+      "ten to eight",
+      "seven fifty"
+     ],
+     "explain": "“The nineteen fifty, which will run all the way to Westbridge”: chuyến 19:50 chạy thẳng, không phải đổi xe. 18:25 là chuyến phải đổi sang xe buýt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-ghi-chu-1-5",
+     "prompt": "Who is the airport announcement for?",
+     "options": [
+      "People who are flying to Lisbon",
+      "People who cannot find their bags",
+      "People who are changing planes"
+     ],
+     "answer": 2,
+     "explain": "Họ vừa đến và “have a connection to Oslo”, tức là phải đổi máy bay. Lisbon là nơi họ vừa bay từ đó đến, không phải nơi họ sắp đi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-1-6",
+     "prompt": "The passengers do not have to collect their ___. (một từ)",
+     "answers": [
+      "bags",
+      "baggage",
+      "luggage",
+      "suitcases"
+     ],
+     "explain": "“No need to go to the baggage hall, as your bags will be transferred”: hành lý được chuyển thẳng sang chuyến sau."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-1-7",
+     "prompt": "The way to the gate is marked in ___. (một từ, màu gì)",
+     "answers": [
+      "yellow"
+     ],
+     "explain": "“Follow the yellow signs”: đi theo các biển màu vàng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-1-8",
+     "prompt": "On the way, each passenger will be asked for a ___. (một từ)",
+     "answers": [
+      "passport"
+     ],
+     "explain": "“You will have to show your passport again on the way”: phải cho xem hộ chiếu thêm một lần."
+    }
+   ],
+   "sound": {
+    "hash": "8b634961",
+    "bytes": 364172,
+    "seconds": 72.7,
+    "at": [
+     0.2,
+     17.45,
+     39.28,
+     56.32
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Bài nói về đồ để quên trên xe buýt",
+   "task": "You will hear a woman called Helen Marsh telling a local club about her work with lost property. Complete each sentence with one to three words or a number.",
+   "lines": [
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "Good evening, everyone, and thank you for inviting me. My name's Helen Marsh, and for the last eleven years I've looked after lost property for our city's buses. Before that I was a driver myself, so I'd been handing things in for years without ever wondering where they went.",
+     "vi": "Chào mọi người, cảm ơn mọi người đã mời tôi. Tôi là Helen Marsh, và mười một năm nay tôi trông coi đồ thất lạc trên xe buýt của thành phố mình. Trước đó chính tôi cũng là tài xế, nên tôi đã đem nộp đồ nhặt được suốt nhiều năm mà chẳng bao giờ tự hỏi chúng đi đâu."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "Well, they come to me. We get about ninety things on a normal day, and twice as many when the schools go back. You'll be thinking of umbrellas, and so did I, but they're only in second place. What people leave behind most of all is gloves, and nearly always just the one.",
+     "vi": "Chúng đến chỗ tôi đấy. Ngày thường chúng tôi nhận khoảng chín mươi món, còn hồi học sinh trở lại trường thì gấp đôi. Chắc mọi người đang nghĩ tới ô, tôi cũng từng nghĩ thế, nhưng ô chỉ đứng thứ hai. Thứ người ta bỏ quên nhiều nhất là găng tay, và gần như lúc nào cũng chỉ một chiếc."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "Phones are a different story. They ring, for a start, so we usually know within the hour who they belong to. The sad ones are the glasses. We have a whole drawer of them, and hardly anybody ever asks. I think people simply buy a new pair and blame themselves.",
+     "vi": "Điện thoại thì lại khác. Trước hết là chúng đổ chuông, nên thường chỉ trong vòng một tiếng là chúng tôi biết của ai. Đáng buồn là mấy cặp kính. Chúng tôi có cả một ngăn kéo kính mà hầu như chẳng ai hỏi đến. Tôi nghĩ người ta cứ thế mua cặp mới rồi tự trách mình."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "I'm often asked about the strangest thing we've ever had. People expect me to say the wedding dress, and yes, there was one, but I can understand that. For me it was a birthday cake, with all the candles on it. We waited until the evening, nobody rang, and so, I'm sorry to say, we ate it.",
+     "vi": "Tôi hay được hỏi món lạ nhất chúng tôi từng nhận là gì. Ai cũng chờ tôi nói là chiếc váy cưới, và đúng là từng có một chiếc, nhưng cái đó thì tôi hiểu được. Với tôi, đó là một chiếc bánh sinh nhật, còn cắm đủ nến. Chúng tôi đợi đến tối, không ai gọi, và thế là, nói ra cũng ngại, chúng tôi ăn mất."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "Now, how long do we keep things? It used to be six weeks, but so many people came too late that we now keep everything for three months. After that, clothes go to a charity, and the rest is sold at a market in the spring. The money pays for school trips, which I'm rather pleased about.",
+     "vi": "Vậy chúng tôi giữ đồ trong bao lâu? Trước đây là sáu tuần, nhưng nhiều người đến muộn quá nên giờ chúng tôi giữ mọi thứ trong ba tháng. Sau đó, quần áo được chuyển cho một tổ chức từ thiện, còn lại thì bán ở một phiên chợ vào mùa xuân. Tiền bán được dùng cho các chuyến tham quan của học sinh, điều đó làm tôi khá vui."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "If you do lose something, fill in the form on our website, and describe the thing as if I'd never seen one. “A black bag” is no use to me at all; I've got forty. Tell me what's inside it, or what it says on the label.",
+     "vi": "Nếu lỡ mất đồ, mọi người hãy điền vào mẫu trên trang web của chúng tôi, và tả món đồ như thể tôi chưa từng thấy thứ đó bao giờ. “Một cái túi đen” thì chẳng giúp gì được cho tôi; tôi có bốn mươi cái. Hãy cho tôi biết trong túi có gì, hoặc trên nhãn ghi gì."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "And here's the best advice I can give you. Write a phone number inside your bag, but not your address, because you don't know who's going to find it. It takes a minute, and it's saved more tears than anything else I know.",
+     "vi": "Và đây là lời khuyên hay nhất tôi có thể cho mọi người. Hãy ghi một số điện thoại bên trong túi, nhưng đừng ghi địa chỉ, vì mình không biết ai sẽ nhặt được. Chỉ mất một phút thôi, mà tôi không biết cách nào khác giúp người ta đỡ rơi nước mắt nhiều đến thế."
+    },
+    {
+     "who": "Helen",
+     "voice": "bf_emma",
+     "en": "People ask whether the job makes me sad, with all those lost things around me. Quite the opposite. Almost everything we get was handed in by somebody who could have kept it. After eleven years, I must say, I trust strangers more than I ever did.",
+     "vi": "Có người hỏi công việc này có làm tôi buồn không, khi quanh mình toàn đồ thất lạc. Hoàn toàn ngược lại. Hầu như món nào chúng tôi nhận được cũng do một người đáng ra có thể giữ luôn đem nộp. Sau mười một năm, phải nói là tôi tin người lạ hơn bao giờ hết."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-1",
+     "prompt": "Before she got this job, Helen worked as a ___. (một hoặc hai từ)",
+     "answers": [
+      "driver",
+      "bus driver"
+     ],
+     "explain": "“Before that I was a driver myself”: trước đó bà lái xe buýt."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-2",
+     "prompt": "On an ordinary day the office receives around ___ things. (một số)",
+     "answers": [
+      "90",
+      "ninety"
+     ],
+     "explain": "“About ninety things on a normal day”. Gấp đôi (twice as many) chỉ là lúc học sinh trở lại trường."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-3",
+     "prompt": "The things most often left on buses are ___. (một từ)",
+     "answers": [
+      "gloves"
+     ],
+     "explain": "“What people leave behind most of all is gloves”. Umbrellas được nhắc trước nhưng “only in second place”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-4",
+     "prompt": "Few people come to look for their ___. (một từ)",
+     "answers": [
+      "glasses",
+      "eyeglasses",
+      "spectacles"
+     ],
+     "explain": "“The glasses… hardly anybody ever asks”: hầu như không ai hỏi đến kính. Điện thoại thì ngược lại, thường biết ngay của ai."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-5",
+     "prompt": "What Helen found most unusual was a ___. (một đến ba từ)",
+     "answers": [
+      "birthday cake",
+      "cake"
+     ],
+     "explain": "“For me it was a birthday cake”. Chiếc váy cưới là điều người khác chờ đợi bà nói, còn bà thì “can understand that”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-6",
+     "prompt": "These days, lost things are kept for ___. (hai từ)",
+     "answers": [
+      "three months",
+      "3 months"
+     ],
+     "explain": "“It used to be six weeks, but… we now keep everything for three months”: these days hỏi về hiện tại, nên sáu tuần là sai."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-7",
+     "prompt": "The money from the spring market is spent on ___. (hai từ)",
+     "answers": [
+      "school trips"
+     ],
+     "explain": "“The money pays for school trips”. Tổ chức từ thiện nhận quần áo, không nhận tiền."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-8",
+     "prompt": "To describe a bag well, mention its contents or the words on its ___. (một từ)",
+     "answers": [
+      "label"
+     ],
+     "explain": "“What's inside it, or what it says on the label”: contents là những thứ bên trong, còn chữ thì ở trên nhãn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-9",
+     "prompt": "Helen advises people to put a ___ in their bags. (hai từ)",
+     "answers": [
+      "phone number",
+      "telephone number"
+     ],
+     "explain": "“Write a phone number inside your bag, but not your address”: địa chỉ là thứ bà khuyên đừng ghi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-ghi-chu-2-10",
+     "prompt": "Because of her job, Helen has learnt to ___ people she doesn't know. (một từ)",
+     "answers": [
+      "trust"
+     ],
+     "explain": "“I trust strangers more than I ever did”: strangers chính là “people she doesn't know”. Bà không buồn, mà “quite the opposite”."
+    }
+   ],
+   "sound": {
+    "hash": "fe0b16f3",
+    "bytes": 788012,
+    "seconds": 157.5,
+    "at": [
+     0.2,
+     20.88,
+     41.57,
+     62.09,
+     83.94,
+     105.61,
+     122.05,
+     137.91
+    ]
+   }
+  }
+ ]
+}

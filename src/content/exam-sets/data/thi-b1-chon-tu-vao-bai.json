@@ -1,0 +1,886 @@
+{
+ "slug": "thi-b1-chon-tu-vao-bai",
+ "level": "B1",
+ "vi": "Chọn từ và viết từ vào chỗ trống trong bài",
+ "lead": "Bạn sẽ điền được sáu chỗ trống khi có bốn từ để chọn, rồi sáu chỗ trống phải tự viết một từ. Trước đó bạn học hai mươi hai cụm từ hằng ngày hay gặp trong đề thi B1, như sign up for, give somebody a lift hay be keen on.",
+ "how": {
+  "title": "Cách làm bài điền từ vào một bài đọc",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi B1 có hai bài điền từ. **Bài chọn**: mỗi chỗ trống có bốn từ, thường gần nghĩa nhau, và chỉ một từ đi được với những từ đứng quanh nó. **Bài tự viết**: không có gì để chọn, bạn viết đúng **một** từ, và đó thường là từ nhỏ: to, at, has, when, much."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc cả bài một lượt, chưa điền gì, để biết chuyện gì xảy ra và ở thời nào. Hai: ở mỗi chỗ trống, nhìn từ đứng **ngay trước** và **ngay sau**. Ba: ở bài chọn, thử cả bốn từ vào câu, loại những từ không đi được với phần đứng sau, rồi mới loại từ sai nghĩa; ở bài tự viết, hỏi xem chỗ này cần loại từ nào. Bốn: đọc lại cả câu với từ đã điền."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ",
+     "Hay đi với",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "make",
+      "a list, a phone call, a mistake, a decision, friends",
+      "I made a mistake in the first line."
+     ],
+     [
+      "do",
+      "your best, your homework, the shopping, somebody a favour",
+      "Who does the shopping in your family?"
+     ],
+     [
+      "take",
+      "part in, a photo, a break, the bus",
+      "Let's take a break."
+     ],
+     [
+      "give",
+      "somebody a lift, somebody a call, somebody advice",
+      "Give me a call when you get home."
+     ],
+     [
+      "pay",
+      "attention to, the bill, for something",
+      "Have you paid for the drinks?"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Nghĩa gần nhau",
+     "Khác nhau ở phần đuôi",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "reach, arrive, get",
+      "reach + nơi đến; arrive at hoặc in + nơi đến; get to + nơi đến",
+      "We reached the hotel at ten. We arrived at the hotel at ten."
+     ],
+     [
+      "join, sign up, take part",
+      "join + câu lạc bộ, nhóm; sign up for + khóa học; take part in + cuộc thi",
+      "I joined a sports club."
+     ],
+     [
+      "say, tell",
+      "say + điều nói ra; tell + người nghe",
+      "She told me the truth."
+     ],
+     [
+      "remember, remind",
+      "tự mình nhớ là remember; làm người khác nhớ là remind + người",
+      "Remind me to lock the door."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Một từ còn thiếu là",
+     "Dấu hiệu",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "giới từ: in, on, at, for, of, with",
+      "trước nó là một từ quen có đuôi: interested, good, wait",
+      "He's good ___ maths. (at)"
+     ],
+     [
+      "trợ động từ: is, has, did, been",
+      "sau nó là not, V-ing, V3 hoặc động từ nguyên mẫu",
+      "She ___ never been abroad. (has)"
+     ],
+     [
+      "who, which, where",
+      "phía sau nói thêm về người, vật hoặc nơi vừa nhắc",
+      "the shop ___ I bought this hat (where)"
+     ],
+     [
+      "từ nối: although, because, if, when",
+      "có hai vế câu cần nối lại",
+      "I stayed in ___ it was raining. (because)"
+     ],
+     [
+      "the, than, as, much, many",
+      "gần đó có so sánh hoặc nói về số lượng",
+      "She isn't as tall ___ her brother. (as)"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "After the match we were hungry, so we ___ a pizza. (ordered / asked / wished / invited)",
+    "vi": "Sau trận đấu chúng tôi đói, nên chúng tôi gọi một chiếc pizza.",
+    "note": "Ngay sau chỗ trống là một món ăn, không có giới từ. Ask cũng dùng khi gọi món được, nhưng phải là ask for a pizza. Wish cũng cần for. Invite đi với người. Chỉ còn ordered đi thẳng với a pizza. Như vậy phần đuôi loại được ba từ trước cả khi bạn phân vân về nghĩa."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Can you make me a favour?",
+    "right": "Can you do me a favour?",
+    "why": "Tiếng Việt đều là “làm”, nhưng tiếng Anh chia ra: do a favour, do your best, còn make a list, make a phone call. Hãy học cả cụm, đừng dịch từng chữ."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả bài trước, rồi nhìn từ ngay trước và ngay sau chỗ trống.",
+     "Bốn từ gần nghĩa nhau: phần đuôi quyết định, như reach a place nhưng arrive at a place.",
+     "Bài tự viết thường cần một từ nhỏ: giới từ, trợ động từ, từ nối, who, the, than.",
+     "Học cả cụm: make a list, do your best, give somebody a lift, keen on.",
+     "Chỉ viết một từ, và đừng bỏ trống chỗ nào."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Lên kế hoạch và làm cho xong",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "sign up for something",
+     "vi": "đăng ký tham gia",
+     "ex": "I've signed up for a dance class."
+    },
+    {
+     "en": "make a list",
+     "vi": "ghi ra danh sách",
+     "ex": "Let's make a list of the things we need."
+    },
+    {
+     "en": "make a phone call",
+     "vi": "gọi một cuộc điện thoại",
+     "ex": "I have to make a quick phone call before we go."
+    },
+    {
+     "en": "in advance",
+     "vi": "trước, từ sớm",
+     "ex": "It's cheaper if you buy your ticket in advance."
+    },
+    {
+     "en": "make up your mind",
+     "vi": "quyết định, thôi phân vân",
+     "ex": "I like both coats. I can't make up my mind."
+    },
+    {
+     "en": "take part in something",
+     "vi": "tham gia (cuộc thi, hoạt động)",
+     "ex": "Two hundred people took part in the race."
+    },
+    {
+     "en": "pay attention to something",
+     "vi": "chú ý đến",
+     "ex": "Please pay attention to the signs on the road."
+    },
+    {
+     "en": "do your best",
+     "vi": "cố gắng hết sức",
+     "ex": "I'm not sure I can finish today, but I'll do my best."
+    },
+    {
+     "en": "get rid of something",
+     "vi": "bỏ đi, vứt bỏ",
+     "ex": "We got rid of our old sofa last week."
+    },
+    {
+     "en": "take place",
+     "vi": "diễn ra, được tổ chức",
+     "ex": "The wedding took place in a small garden."
+    },
+    {
+     "en": "set off",
+     "vi": "lên đường, khởi hành",
+     "ex": "We set off at six in the morning."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-1",
+     "prompt": "I've signed ___ for a photography course. It starts in June.",
+     "options": [
+      "away",
+      "up",
+      "out",
+      "down"
+     ],
+     "answer": 1,
+     "explain": "Đăng ký tham gia là sign up for. Ba từ còn lại không ghép với sign theo nghĩa này.",
+     "meaning": {
+      "en": "I've signed up for a photography course. It starts in June.",
+      "vi": "Tôi đã đăng ký một khóa học chụp ảnh. Khóa học bắt đầu vào tháng Sáu."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-2",
+     "prompt": "There's so much to do! Let's ___ a list, or we'll forget something.",
+     "options": [
+      "put",
+      "tell",
+      "give",
+      "make"
+     ],
+     "answer": 3,
+     "explain": "Cụm cố định là make a list: ghi ra danh sách những việc phải làm. Give và tell cần có người nhận hoặc người nghe.",
+     "meaning": {
+      "en": "There's so much to do! Let's make a list, or we'll forget something.",
+      "vi": "Nhiều việc quá! Mình ghi ra danh sách đi, không là quên mất đấy."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-3",
+     "prompt": "Can you wait a minute? I just have to ___ a phone call.",
+     "options": [
+      "make",
+      "do",
+      "speak",
+      "tell"
+     ],
+     "answer": 0,
+     "explain": "Gọi một cuộc điện thoại là make a phone call. Không dùng do, dù tiếng Việt có lúc nói “làm một cuộc gọi”.",
+     "meaning": {
+      "en": "Can you wait a minute? I just have to make a phone call.",
+      "vi": "Bạn đợi một phút được không? Tôi phải gọi một cuộc điện thoại."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-1-4",
+     "prompt": "The best seats go fast, so book yours in ___. (trước, từ sớm; một từ, bắt đầu bằng a)",
+     "answers": [
+      "advance"
+     ],
+     "explain": "In advance: làm trước, từ sớm. Hay đi với book, buy, pay.",
+     "meaning": {
+      "en": "The best seats go fast, so book yours in advance.",
+      "vi": "Chỗ đẹp hết nhanh lắm, nên bạn hãy đặt trước."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-5",
+     "prompt": "He's been looking at the menu for ten minutes, but he can't ___ up his mind.",
+     "options": [
+      "take",
+      "change",
+      "make",
+      "put"
+     ],
+     "answer": 2,
+     "explain": "Make up your mind: quyết định sau khi phân vân. Change your mind là đổi ý, và không có up.",
+     "meaning": {
+      "en": "He's been looking at the menu for ten minutes, but he can't make up his mind.",
+      "vi": "Anh ấy xem thực đơn mười phút rồi mà vẫn chưa quyết được."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-1-6",
+     "prompt": "More than fifty runners took ___ in the race. (một từ)",
+     "answers": [
+      "part"
+     ],
+     "explain": "Take part in + cuộc thi, hoạt động: tham gia. Giữa take và part không có a hay the.",
+     "meaning": {
+      "en": "More than fifty runners took part in the race.",
+      "vi": "Hơn năm mươi người đã tham gia cuộc chạy."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-7",
+     "prompt": "The film is hard to follow if you don't ___ attention to the names.",
+     "options": [
+      "do",
+      "pay",
+      "make",
+      "take"
+     ],
+     "answer": 1,
+     "explain": "Chú ý đến là pay attention to. Pay ở đây không liên quan gì đến tiền.",
+     "meaning": {
+      "en": "The film is hard to follow if you don't pay attention to the names.",
+      "vi": "Phim này khó theo dõi nếu bạn không để ý đến tên các nhân vật."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-1-8",
+     "prompt": "It's a difficult test, but don't worry. Just ___ your best. (một từ)",
+     "answers": [
+      "do",
+      "try",
+      "give"
+     ],
+     "explain": "Do your best: cố gắng hết sức. Try your best cũng đúng, còn make your best thì sai.",
+     "meaning": {
+      "en": "It's a difficult test, but don't worry. Just do your best.",
+      "vi": "Bài kiểm tra này khó, nhưng đừng lo. Cứ cố hết sức là được."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-9",
+     "prompt": "These old chairs are broken, so we should get ___ of them.",
+     "options": [
+      "away",
+      "down",
+      "lost",
+      "rid"
+     ],
+     "answer": 3,
+     "explain": "Get rid of: bỏ đi thứ mình không cần nữa. Get away đi với from và nghĩa là trốn thoát, không đi với of.",
+     "meaning": {
+      "en": "These old chairs are broken, so we should get rid of them.",
+      "vi": "Mấy cái ghế cũ này hỏng rồi, nên mình bỏ đi thôi."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-10",
+     "prompt": "The school concert will take ___ in the main hall on Friday evening.",
+     "options": [
+      "part",
+      "turns",
+      "place",
+      "care"
+     ],
+     "answer": 2,
+     "explain": "Sự kiện diễn ra ở đâu, lúc nào là take place. Take part in là người tham gia vào sự kiện, còn buổi hòa nhạc thì không tự tham gia được.",
+     "meaning": {
+      "en": "The school concert will take place in the main hall on Friday evening.",
+      "vi": "Buổi hòa nhạc của trường sẽ diễn ra ở hội trường chính vào tối thứ Sáu."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-1-11",
+     "prompt": "If we ___ off at five, we'll be at the airport by seven.",
+     "options": [
+      "set",
+      "put",
+      "give",
+      "call"
+     ],
+     "answer": 0,
+     "explain": "Lên đường là set off. Put off là hoãn và call off là hủy, cả hai đều cần có tân ngữ (hoãn cái gì, hủy cái gì).",
+     "meaning": {
+      "en": "If we set off at five, we'll be at the airport by seven.",
+      "vi": "Nếu mình lên đường lúc năm giờ thì bảy giờ sẽ có mặt ở sân bay."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-chon-tu-vao-bai-1-12",
+     "wrong": "Are you going to take part to the competition?",
+     "answers": [
+      "Are you going to take part in the competition?",
+      "Will you take part in the competition?",
+      "Are you taking part in the competition?"
+     ],
+     "explain": "Take part đi với in, không đi với to: take part in the competition.",
+     "meaning": {
+      "en": "Are you going to take part in the competition?",
+      "vi": "Bạn có định tham gia cuộc thi không?"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-1-13",
+     "prompt": "She still hasn't decided. → She still hasn't ___ her mind. (MADE, 2 từ)",
+     "answers": [
+      "made up"
+     ],
+     "explain": "Decide = make up your mind. Sau hasn't là V3 nên make đổi thành made.",
+     "meaning": {
+      "en": "She still hasn't made up her mind.",
+      "vi": "Cô ấy vẫn chưa quyết định được."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Giữa người với người",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "give somebody a lift",
+     "vi": "cho ai đi nhờ xe",
+     "ex": "My neighbour gave me a lift to the station."
+    },
+    {
+     "en": "do somebody a favour",
+     "vi": "giúp ai một việc",
+     "ex": "Could you do me a favour and feed my cat?"
+    },
+    {
+     "en": "keep in touch (with somebody)",
+     "vi": "giữ liên lạc",
+     "ex": "We still keep in touch with our old teacher."
+    },
+    {
+     "en": "make friends (with somebody)",
+     "vi": "kết bạn",
+     "ex": "She made friends with two girls from Japan."
+    },
+    {
+     "en": "have something in common",
+     "vi": "có điểm chung",
+     "ex": "We have a lot in common: we both love cooking."
+    },
+    {
+     "en": "be keen on something",
+     "vi": "mê, rất thích",
+     "ex": "My son is really keen on football."
+    },
+    {
+     "en": "be disappointed with something",
+     "vi": "thất vọng về",
+     "ex": "We were disappointed with the food. It was cold."
+    },
+    {
+     "en": "be fed up with something",
+     "vi": "chán ngấy, hết chịu nổi",
+     "ex": "I'm fed up with this noise."
+    },
+    {
+     "en": "admit",
+     "vi": "thừa nhận (điều mình làm sai)",
+     "ex": "He admitted that he had broken the window."
+    },
+    {
+     "en": "remind somebody of something",
+     "vi": "làm ai nhớ đến",
+     "ex": "This song reminds me of my school days."
+    },
+    {
+     "en": "change your mind",
+     "vi": "đổi ý",
+     "ex": "I was going to say no, but I changed my mind."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-1",
+     "prompt": "It's raining. Shall I ___ you a lift to the station?",
+     "options": [
+      "take",
+      "make",
+      "give",
+      "do"
+     ],
+     "answer": 2,
+     "explain": "Cho ai đi nhờ xe là give somebody a lift. Take cũng dùng được khi nói đưa ai đi, nhưng phải là take you to the station, không có a lift.",
+     "meaning": {
+      "en": "It's raining. Shall I give you a lift to the station?",
+      "vi": "Trời đang mưa. Tôi cho bạn đi nhờ xe ra ga nhé?"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-2",
+     "prompt": "Could you ___ me a favour and close the window?",
+     "options": [
+      "do",
+      "make",
+      "help",
+      "take"
+     ],
+     "answer": 0,
+     "explain": "Giúp ai một việc là do somebody a favour. Help cũng là giúp, nhưng không đi với a favour.",
+     "meaning": {
+      "en": "Could you do me a favour and close the window?",
+      "vi": "Bạn làm ơn đóng cửa sổ giúp tôi được không?"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-2-3",
+     "prompt": "We live in different countries now, but we still keep in ___. (một từ)",
+     "answers": [
+      "touch",
+      "contact"
+     ],
+     "explain": "Keep in touch: giữ liên lạc. Keep in contact cũng đúng, nhưng khi nói chuyện người ta hay dùng touch hơn.",
+     "meaning": {
+      "en": "We live in different countries now, but we still keep in touch.",
+      "vi": "Bây giờ chúng tôi sống ở hai nước khác nhau, nhưng vẫn giữ liên lạc."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-4",
+     "prompt": "On her first day at college, Mai ___ friends with the girl next to her.",
+     "options": [
+      "did",
+      "made",
+      "took",
+      "got"
+     ],
+     "answer": 1,
+     "explain": "Kết bạn với ai là make friends with somebody. Friends ở đây luôn có -s, dù chỉ kết bạn với một người.",
+     "meaning": {
+      "en": "On her first day at college, Mai made friends with the girl next to her.",
+      "vi": "Ngày đầu ở trường cao đẳng, Mai kết bạn với cô gái ngồi cạnh."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-2-5",
+     "prompt": "My wife and I have a lot in ___: we both like walking, old films and spicy food. (một từ)",
+     "answers": [
+      "common"
+     ],
+     "explain": "Have a lot in common: có nhiều điểm chung. Phần sau dấu hai chấm kể ra những điều cả hai cùng thích.",
+     "meaning": {
+      "en": "My wife and I have a lot in common: we both like walking, old films and spicy food.",
+      "vi": "Vợ chồng tôi có nhiều điểm chung: cả hai đều thích đi bộ, phim cũ và đồ ăn cay."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-6",
+     "prompt": "My father is really ___ on gardening. He's outside all day.",
+     "options": [
+      "interested",
+      "fond",
+      "excited",
+      "keen"
+     ],
+     "answer": 3,
+     "explain": "Keen on: mê, rất thích. Cả bốn từ đều hợp nghĩa, chữ on quyết định: interested đi với in, fond đi với of, excited đi với about.",
+     "meaning": {
+      "en": "My father is really keen on gardening. He's outside all day.",
+      "vi": "Bố tôi rất mê làm vườn. Cả ngày ông ở ngoài vườn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-7",
+     "prompt": "Everybody said the film was wonderful, but I was ___ with it.",
+     "options": [
+      "disappointed",
+      "interested",
+      "afraid",
+      "proud"
+     ],
+     "answer": 0,
+     "explain": "Người khác khen, but báo trước điều ngược lại: disappointed with, thất vọng về. Interested đi với in, còn afraid và proud đi với of.",
+     "meaning": {
+      "en": "Everybody said the film was wonderful, but I was disappointed with it.",
+      "vi": "Ai cũng bảo phim đó tuyệt vời, nhưng tôi thấy thất vọng."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-2-8",
+     "prompt": "I'm fed ___ with waiting. Let's take a taxi! (một từ)",
+     "answers": [
+      "up"
+     ],
+     "explain": "Be fed up with + danh từ hoặc V-ing: chán ngấy, hết chịu nổi.",
+     "meaning": {
+      "en": "I'm fed up with waiting. Let's take a taxi!",
+      "vi": "Tôi chán đợi lắm rồi. Mình đi taxi đi!"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-9",
+     "prompt": "In the end Nam ___ that he had lost my key.",
+     "options": [
+      "refused",
+      "admitted",
+      "apologised",
+      "invited"
+     ],
+     "answer": 1,
+     "explain": "Admit that + cả một câu: thừa nhận điều mình làm sai. Refuse đi với to + động từ, còn apologise đi với for: apologised for losing my key.",
+     "meaning": {
+      "en": "In the end Nam admitted that he had lost my key.",
+      "vi": "Cuối cùng Nam cũng thừa nhận là đã làm mất chìa khóa của tôi."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-10",
+     "prompt": "Your voice ___ me of my sister. You sound just like her.",
+     "options": [
+      "remembers",
+      "thinks",
+      "reminds",
+      "repeats"
+     ],
+     "answer": 2,
+     "explain": "Remind somebody of: làm ai nhớ đến. Remember là tự mình nhớ, nên không có me theo sau như ở đây.",
+     "meaning": {
+      "en": "Your voice reminds me of my sister. You sound just like her.",
+      "vi": "Giọng bạn làm tôi nhớ đến chị tôi. Nghe giống hệt chị ấy."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-2-11",
+     "prompt": "I was going to buy the black shoes, but then I ___ my mind and took the brown ones.",
+     "options": [
+      "made",
+      "turned",
+      "moved",
+      "changed"
+     ],
+     "answer": 3,
+     "explain": "Định mua đôi đen rồi lại lấy đôi nâu là đổi ý: changed my mind. Made my mind còn thiếu chữ up, và make up my mind là quyết định, không phải đổi ý.",
+     "meaning": {
+      "en": "I was going to buy the black shoes, but then I changed my mind and took the brown ones.",
+      "vi": "Tôi đã định mua đôi giày đen, nhưng rồi đổi ý và lấy đôi nâu."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-chon-tu-vao-bai-2-12",
+     "wrong": "I was disappointed of the hotel.",
+     "answers": [
+      "I was disappointed with the hotel.",
+      "I was disappointed by the hotel.",
+      "I was disappointed in the hotel.",
+      "The hotel was disappointing.",
+      "The hotel disappointed me."
+     ],
+     "explain": "Disappointed đi với with, cũng có thể là by hoặc in, nhưng không đi với of.",
+     "meaning": {
+      "en": "I was disappointed with the hotel.",
+      "vi": "Tôi thất vọng về khách sạn đó."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-2-13",
+     "prompt": "My neighbour drove me to work this morning. → My neighbour gave ___ to work this morning. (LIFT, 3 từ)",
+     "answers": [
+      "me a lift"
+     ],
+     "explain": "Lái xe chở ai đi = give somebody a lift. Người đứng ngay sau give: gave me a lift.",
+     "meaning": {
+      "en": "My neighbour gave me a lift to work this morning.",
+      "vi": "Sáng nay hàng xóm cho tôi đi nhờ xe đến chỗ làm."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Cuộc đua chậm nhất trong năm",
+   "task": "Read the text below and choose the correct word for each gap.",
+   "texts": [
+    {
+     "title": "The slowest race of the year",
+     "paras": [
+      "Every September hundreds of people travel to the small town of Marlby to (1) ______ part in an unusual bicycle race. The winner is not the fastest rider but the slowest one. You have to ride fifty metres as slowly as you can, and your feet must never (2) ______ the ground. Last year the winner needed more than three minutes to (3) ______ the finish line.",
+      "The idea came from two friends, Anna and Leo, who were fed up (4) ______ coming last in normal races. One evening they made a list of the things that they did well, and riding slowly was on it. In the first year only twelve people (5) ______ up, and most of them were neighbours. Now there are four hundred places, and you have to book yours months in advance.",
+      "There is no money to win, only a large chocolate cake. But that is not why people come. After the race everybody eats together in the main square, and people who have never met before sit at the same table and (6) ______ friends. “In the morning they all want to win,” says Anna. “By the evening nobody remembers who did.”"
+     ]
+    }
+   ],
+   "gloss": {
+    "winner": "người thắng cuộc",
+    "fastest": "nhanh nhất",
+    "slowest": "chậm nhất",
+    "fed up": "chán ngấy",
+    "rider": "người đạp xe",
+    "finish line": "vạch đích",
+    "in advance": "trước, từ sớm",
+    "made a list": "ghi ra danh sách",
+    "coming last": "về cuối cùng",
+    "did well": "làm giỏi",
+    "as slowly as you can": "chậm hết mức có thể",
+    "main square": "quảng trường chính",
+    "have to": "phải",
+    "must never": "không bao giờ được",
+    "have never met": "chưa gặp nhau bao giờ",
+    "same table": "cùng một bàn",
+    "things": "việc, điều",
+    "places": "suất, chỗ",
+    "months": "mấy tháng"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-3-1",
+     "prompt": "Gap 1",
+     "options": [
+      "play",
+      "take",
+      "make",
+      "get"
+     ],
+     "answer": 1,
+     "explain": "Tham gia là “take part in” a race. Play thì cần có a và mang nghĩa khác: play a part in là góp phần vào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-3-2",
+     "prompt": "Gap 2",
+     "options": [
+      "fall",
+      "step",
+      "land",
+      "touch"
+     ],
+     "answer": 3,
+     "explain": "Chân không được chạm đất: “touch the ground”. Fall, step, land cũng nói về việc xuống đất, nhưng cần on hoặc to trước the ground, còn touch đi thẳng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-3-3",
+     "prompt": "Gap 3",
+     "options": [
+      "reach",
+      "arrive",
+      "get",
+      "come"
+     ],
+     "answer": 0,
+     "explain": "Cả bốn từ đều nói về việc đến nơi, nhưng chỉ reach đi thẳng với nơi đến: “reach the finish line”. Arrive cần at, còn get và come cần to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-3-4",
+     "prompt": "Gap 4",
+     "options": [
+      "from",
+      "to",
+      "with",
+      "for"
+     ],
+     "answer": 2,
+     "explain": "Chán ngấy điều gì là “fed up with”, theo sau là V-ing: with coming last."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-3-5",
+     "prompt": "Gap 5",
+     "options": [
+      "filled",
+      "signed",
+      "asked",
+      "wrote"
+     ],
+     "answer": 1,
+     "explain": "Năm đầu chỉ mười hai người đăng ký: “signed up”. Fill up là làm đầy, write up là viết lại cho hoàn chỉnh, đều không hợp với chuyện ghi tên."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-chon-tu-vao-bai-3-6",
+     "prompt": "Gap 6",
+     "options": [
+      "make",
+      "do",
+      "take",
+      "get"
+     ],
+     "answer": 0,
+     "explain": "Kết bạn là “make friends”: những người chưa gặp nhau bao giờ ngồi cùng bàn rồi thành bạn. Do, take và get không đi với friends như thế."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Học bơi ở tuổi năm mươi",
+   "task": "Read the text below and think of the word that best fits each gap. Write only ONE word in each gap.",
+   "texts": [
+    {
+     "title": "Never too late",
+     "paras": [
+      "When I was a child, nobody taught me to swim. We lived far from the sea, and my parents were not very keen (1) ______ water. On holiday I always sat on the beach and looked after everybody's bags.",
+      "Last spring, just before my fiftieth birthday, I saw an advertisement for a swimming class for beginners. I signed up the same evening, before I could change my mind. There were eight of us, and I was (2) ______ oldest. Luckily, our teacher was very patient. On the first day we (3) ______ not even have to swim. We just sat at the side of the pool with our feet in the water and talked about our fears. It was much easier (4) ______ I had expected.",
+      "That was a year ago. (5) ______ I am still a little afraid of deep water, swimming is now my favourite part of the week. My granddaughter, (6) ______ is six, often comes with me. She says that I swim like an old turtle: slowly, but with a smile."
+     ]
+    }
+   ],
+   "gloss": {
+    "keen": "mê, rất thích",
+    "oldest": "lớn tuổi nhất",
+    "signed up": "đăng ký",
+    "change my mind": "đổi ý",
+    "looked after": "trông giúp",
+    "patient": "kiên nhẫn",
+    "fears": "những nỗi sợ",
+    "have to": "phải",
+    "had expected": "đã tưởng",
+    "just before": "ngay trước",
+    "the same evening": "ngay tối hôm đó",
+    "fiftieth": "thứ năm mươi"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-4-1",
+     "prompt": "Gap 1: My parents were not very keen ___ water. (một từ)",
+     "answers": [
+      "on"
+     ],
+     "explain": "Trước danh từ, keen đi với on: “keen on water”, thích nước. Interested thì mới đi với in."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-4-2",
+     "prompt": "Gap 2: There were eight of us, and I was ___ oldest. (một từ)",
+     "answers": [
+      "the"
+     ],
+     "explain": "Oldest là so sánh nhất nên cần the đứng trước: “the oldest” trong tám người."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-4-3",
+     "prompt": "Gap 3: On the first day we ___ not even have to swim. (một từ)",
+     "answers": [
+      "did"
+     ],
+     "explain": "Sau chỗ trống là not và have to nguyên mẫu, chuyện lại ở quá khứ (On the first day), nên cần did: “did not even have to swim”, thậm chí chưa phải bơi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-4-4",
+     "prompt": "Gap 4: It was much easier ___ I had expected. (một từ)",
+     "answers": [
+      "than"
+     ],
+     "explain": "Easier là so sánh hơn, nên cần than: “easier than I had expected”, dễ hơn tôi tưởng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-4-5",
+     "prompt": "Gap 5: ___ I am still a little afraid of deep water, swimming is now my favourite part of the week. (một từ)",
+     "answers": [
+      "Although",
+      "Though",
+      "While",
+      "Whilst"
+     ],
+     "explain": "Vẫn sợ nước sâu mà lại thích bơi nhất: hai vế trái nhau, nên cần “Although” ở đầu câu. Though và while cũng đúng. Because thì sai, vì sợ không phải là lý do để thích."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-chon-tu-vao-bai-4-6",
+     "prompt": "Gap 6: My granddaughter, ___ is six, often comes with me. (một từ)",
+     "answers": [
+      "who"
+     ],
+     "explain": "Phần giữa hai dấu phẩy nói thêm về một người (my granddaughter), nên dùng “who”. That không dùng được sau dấu phẩy như thế này."
+    }
+   ]
+  }
+ ]
+}

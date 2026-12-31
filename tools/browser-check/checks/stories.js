@@ -101,7 +101,7 @@ export default async function stories({ page, as, goto, screen, expect, saved, m
 
   // put aside: the day goes on without it, and does not ask again
   await as("a story next", "/");
-  await button("Để sau truyện này").click();
+  await main.getByRole("button", { name: /^Để sau/ }).click();
   await page.waitForTimeout(400);
   expect((await main.locator('a[href^="/truyen/"].btn').count()) === 0, "a story put aside is still asked for");
 

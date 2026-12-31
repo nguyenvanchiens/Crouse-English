@@ -37,11 +37,14 @@ Còn để trống thì link chia sẻ lên Facebook, Zalo không có ảnh, và
 | `src/lib/step-text.ts` | Câu chữ của các bước đó, dùng chung cho mọi trang và mọi nút |
 | `src/app/du-lieu/on-tap/` | Từ và bài tập của từng khóa, xuất thành file JSON lúc build để lượt ôn tải về |
 | `tools/learner-sim/` | Người học giả lập, học nhiều tháng bằng chính mã của trang. Chạy lại khi sửa luật ôn: `npx vite-node --config vitest.config.ts tools/learner-sim/run.ts` |
-| `tools/browser-check/` | Kiểm tra bản vừa build bằng trình duyệt thật: thẻ chính của 21 người học ở nhiều cỡ màn hình, một lượt luyện, năm phần của bài, bài học đầy đủ, một bài kiểm tra, cập nhật từ bản đang chạy, mất mạng, nông trại. Mở `node tools/browser-check/serve.mjs` ở cửa sổ khác rồi chạy `node tools/browser-check/run.mjs` |
+| `tools/browser-check/` | Kiểm tra bản vừa build bằng trình duyệt thật: thẻ chính của 30 người học ở nhiều cỡ màn hình, một lượt luyện, năm phần của bài, bài học đầy đủ, một bài kiểm tra, cập nhật từ bản đang chạy, mất mạng, nông trại. Mở `node tools/browser-check/serve.mjs` ở cửa sổ khác rồi chạy `node tools/browser-check/run.mjs` |
 | `tools/game-data/` | So dữ liệu các trò chơi nhận được với một commit trước, từng byte, từ của nông trại in riêng. Chạy khi sửa nội dung bài học: `node tools/game-data/same.mjs [commit]` |
 | `src/content/stories/` | 40 truyện đọc và nghe, mỗi cấp tám truyện: `data/<slug>.json` là bản gốc, `shelf.ts` là danh sách, tiếng ở `public/du-lieu/truyen/`. Sửa truyện thì sửa thẳng file JSON |
+| `src/content/exam-sets/` | 57 bộ luyện dạng bài thi, A2 đến C1: `data/<slug>.json` là bản gốc, `shelf.ts` là danh sách, tiếng ở `public/du-lieu/luyen-thi/`. Sửa thì sửa thẳng file JSON |
 | `src/lib/slips.ts` | Máy chỉ lỗi thường gặp trong bài viết của người học |
 | `tools/stories/` | Cách làm ra các truyện: lấy bản ghi, khớp chữ với tiếng, soát lỗi, dựng (xem `BRIEF.md`) |
+| `tools/exam-sets/` | Cách làm ra các bộ luyện dạng bài thi (`/luyen-thi`): đề bài cho người viết, soát lỗi, thu âm, nghe lại, dựng (xem `BRIEF.md`) |
+| `tools/level-exam/` | Đề thi do người chưa thấy trang viết, và học xong mỗi cấp thì làm được bao nhiêu câu (xem `README.md` ở đó) |
 | `tools/writing-check/` | Thử máy chỉ lỗi trên các bài viết có sẵn lời sửa: nhận ra bao nhiêu phần trăm, báo nhầm mấy câu |
 | `src/components/lesson/` | Giao diện từng bước của bài học |
 

@@ -1,0 +1,555 @@
+{
+ "slug": "thi-b1-ta-anh",
+ "level": "B1",
+ "vi": "Tả một bức tranh trong một phút",
+ "lead": "Bạn sẽ nói một mình được khoảng một phút về một bức tranh: ai ở đâu, đang làm gì, trông thế nào. Quên một từ thì bạn biết cách nói vòng, không phải dừng lại.",
+ "how": {
+  "title": "Cách tả một bức tranh trong một phút",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi B1 đưa bạn **một** bức ảnh hoặc tranh và bảo bạn nói xem mình thấy gì. Bạn nói một mình khoảng **một phút**, thường không có thời gian chuẩn bị riêng. Không cần so sánh, cũng không cần kể cả một câu chuyện: nói ai ở đâu, đang làm gì, rồi đoán thêm một chút là đủ. Có hai cái bẫy: đọc tên đồ vật thành một danh sách, và **im lặng** vì thiếu một từ. Thiếu từ nào thì nói **I can't remember the word, but…** rồi tả vật đó theo bảng thứ tư ở dưới. Phần tập ở đây có nút chuẩn bị một phút; khi đã quen, bạn hãy thử nói ngay."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Thứ tự",
+     "Nói gì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Câu đầu",
+      "Tranh có ai, ở nơi nào",
+      "This picture shows two people in a kitchen."
+     ],
+     [
+      "Từng người",
+      "Ở chỗ nào, mặc gì, đang làm gì",
+      "The man on the left is wearing a hat. He's cutting some bread."
+     ],
+     [
+      "Xung quanh",
+      "Đồ vật gần họ, cảnh phía sau",
+      "Behind them there's a big window."
+     ],
+     [
+      "Đoán thêm",
+      "Họ là ai, cảm thấy gì, vì sao bạn nghĩ thế",
+      "They're laughing, so they might be old friends."
+     ],
+     [
+      "Câu cuối",
+      "Một ý kiến của riêng bạn",
+      "I'd say they're having a great time."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Nói chỗ nào",
+     "Nghĩa",
+     "Lưu ý"
+    ],
+    "rows": [
+     [
+      "in the foreground",
+      "ở phía trước tranh, gần người xem",
+      "In front of thì khác, phải có vật theo sau: in front of the house"
+     ],
+     [
+      "in the background",
+      "ở phía sau, xa người xem",
+      "Muốn nói sau lưng ai thì dùng behind: behind the man"
+     ],
+     [
+      "on the left, on the right",
+      "ở bên trái, ở bên phải",
+      "Đi với on"
+     ],
+     [
+      "in the middle, in the corner",
+      "ở giữa, ở góc",
+      "Đi với in"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Đoán bằng",
+     "Theo sau là",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "look",
+      "tính từ",
+      "She looks tired."
+     ],
+     [
+      "look as if",
+      "cả một câu",
+      "He looks as if he's lost something."
+     ],
+     [
+      "seem to be",
+      "tính từ, danh từ hoặc V-ing",
+      "They seem to be waiting for a bus."
+     ],
+     [
+      "might be, must be",
+      "tính từ, danh từ hoặc V-ing",
+      "It must be winter, because everybody is wearing a coat."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Quên từ thì nói",
+     "Theo sau là",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "It's a kind of …",
+      "một từ rộng hơn: hat, chair, bag",
+      "It's a kind of hat."
+     ],
+     [
+      "It's a thing for …",
+      "V-ing",
+      "It's a thing for making coffee."
+     ],
+     [
+      "You use it to …",
+      "động từ nguyên mẫu",
+      "You use it to dry your hair."
+     ],
+     [
+      "It's something that you …",
+      "phần còn lại của câu",
+      "It's something that you wear on your feet at home."
+     ],
+     [
+      "It's made of …",
+      "chất liệu",
+      "It's made of wood."
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "This picture shows a family in a park. In the foreground a boy is holding a toy. I can't remember the word, but it's made of paper and it flies in the wind. He looks excited. Behind him his parents are sitting on the grass. They might be having a picnic, because there's a basket next to them.",
+    "vi": "Bức tranh này vẽ một gia đình trong công viên. Phía trước, một cậu bé đang cầm một món đồ chơi. Tôi quên từ đó rồi, nhưng nó làm bằng giấy và bay trong gió. Cậu ấy trông rất háo hức. Phía sau cậu, bố mẹ đang ngồi trên cỏ. Có lẽ họ đang đi dã ngoại, vì cạnh họ có một cái giỏ.",
+    "note": "Câu đầu nói ai và ở đâu. Quên chữ kite (cái diều) thì nói nó làm bằng gì, để làm gì, rồi tả tiếp. Lời đoán nào cũng có dấu hiệu: thấy cái giỏ nên mới nói might be having a picnic."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "In the picture has a man sit on a chair.",
+    "right": "In the picture there's a man sitting on a chair.",
+    "why": "Tiếng Việt nói “trong tranh có”, còn tiếng Anh dùng there is, there are, không dùng has. Việc đang làm thì động từ có đuôi -ing: sitting."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Câu đầu nói ngay tranh có ai, ở đâu, rồi mới tả từng người.",
+     "In the background, on the left; việc đang làm dùng is / are + V-ing.",
+     "Đoán bằng looks, seems to be, might be, và nói luôn dấu hiệu bạn thấy.",
+     "Quên từ thì nói vòng: a kind of…, a thing for…, you use it to…"
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Nói chỗ, đoán và nói vòng",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word, or put the sentence right.",
+   "words": [
+    {
+     "en": "in the foreground",
+     "vi": "ở phía trước tranh, gần người xem",
+     "ex": "In the foreground two children are playing with a ball."
+    },
+    {
+     "en": "in the background",
+     "vi": "ở phía sau, xa người xem",
+     "ex": "In the background you can see some high mountains."
+    },
+    {
+     "en": "a kind of …",
+     "vi": "một loại …, một kiểu …",
+     "ex": "It's a kind of hat that farmers wear in the sun."
+    },
+    {
+     "en": "a thing for + V-ing",
+     "vi": "thứ dùng để làm gì",
+     "ex": "It's a thing for cutting paper."
+    },
+    {
+     "en": "You use it to + V",
+     "vi": "người ta dùng nó để …",
+     "ex": "You use it to see better in the dark."
+    },
+    {
+     "en": "I can't remember the word, but …",
+     "vi": "tôi quên từ đó rồi, nhưng …",
+     "ex": "I can't remember the word, but you put flowers in it."
+    },
+    {
+     "en": "look as if …",
+     "vi": "trông như thể …",
+     "ex": "The dog looks as if it wants to go out."
+    },
+    {
+     "en": "seem to be …",
+     "vi": "có vẻ là …, có vẻ đang …",
+     "ex": "The two women seem to be friends."
+    },
+    {
+     "en": "cross your arms",
+     "vi": "khoanh tay",
+     "ex": "He crossed his arms and said nothing."
+    },
+    {
+     "en": "try something on",
+     "vi": "mặc thử, đi thử",
+     "ex": "I always try shoes on before I buy them."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ta-anh-1-1",
+     "prompt": "There are some old houses ___ the background, behind the trees.",
+     "options": [
+      "on",
+      "at",
+      "in",
+      "to"
+     ],
+     "answer": 2,
+     "explain": "Cụm cố định là in the background: ở phía sau, xa người xem. On đi với left và right: on the left.",
+     "meaning": {
+      "en": "There are some old houses in the background, behind the trees.",
+      "vi": "Ở phía sau có mấy ngôi nhà cũ, đằng sau hàng cây."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ta-anh-1-2",
+     "prompt": "“In the foreground two children are playing. In the background there's a church.” What is nearer to you?",
+     "options": [
+      "the children",
+      "the church",
+      "both of them"
+     ],
+     "answer": 0,
+     "explain": "In the foreground là ở phía trước tranh, gần người xem, nên hai đứa trẻ ở gần bạn hơn. Nhà thờ ở in the background, tức là phía xa.",
+     "meaning": {
+      "en": "In the foreground two children are playing. In the background there's a church.",
+      "vi": "Phía trước có hai đứa trẻ đang chơi. Phía sau có một nhà thờ."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ta-anh-1-3",
+     "prompt": "The woman ___ tired. Her eyes are closing.",
+     "options": [
+      "looks like",
+      "looks at",
+      "looks as if",
+      "looks"
+     ],
+     "answer": 3,
+     "explain": "Tired là tính từ nên đứng ngay sau looks. Looks like đi với danh từ, looks as if đi với cả một câu.",
+     "meaning": {
+      "en": "The woman looks tired. Her eyes are closing.",
+      "vi": "Người phụ nữ trông mệt mỏi. Mắt cô ấy đang díu lại."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ta-anh-1-4",
+     "prompt": "He looks ___ he's just heard some bad news.",
+     "options": [
+      "so",
+      "as if",
+      "that",
+      "for"
+     ],
+     "answer": 1,
+     "explain": "Sau chỗ trống là cả một câu (he's just heard some bad news), nên cần looks as if: trông như thể. Không nói looks that.",
+     "meaning": {
+      "en": "He looks as if he's just heard some bad news.",
+      "vi": "Anh ấy trông như thể vừa nghe tin xấu."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ta-anh-1-5",
+     "prompt": "The two men seem ___ be waiting for somebody. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Seem to be + V-ing: có vẻ đang làm gì. Seem cần có to rồi mới đến động từ.",
+     "meaning": {
+      "en": "The two men seem to be waiting for somebody.",
+      "vi": "Hai người đàn ông có vẻ đang đợi ai đó."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ta-anh-1-6",
+     "prompt": "He's carrying a suitcase, so he ___ be going on holiday. (có lẽ, một từ)",
+     "answers": [
+      "might",
+      "may",
+      "could"
+     ],
+     "explain": "Đoán mà chưa chắc thì dùng might, may hoặc could + be + V-ing. Must là gần như chắc chắn, không phải “có lẽ”.",
+     "meaning": {
+      "en": "He's carrying a suitcase, so he might be going on holiday.",
+      "vi": "Anh ấy đang xách va li, nên có lẽ anh ấy đang đi nghỉ."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ta-anh-1-7",
+     "prompt": "I can't remember the word, but it's a thing ___ opening bottles. (một từ)",
+     "answers": [
+      "for"
+     ],
+     "explain": "A thing for + V-ing: thứ dùng để làm gì. Đuôi -ing trong opening cho biết trước nó là một giới từ.",
+     "meaning": {
+      "en": "I can't remember the word, but it's a thing for opening bottles.",
+      "vi": "Tôi quên từ đó rồi, nhưng nó là thứ dùng để mở chai."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ta-anh-1-8",
+     "prompt": "You use it ___ cut bread. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "You use it to + động từ nguyên mẫu: người ta dùng nó để cắt bánh mì. Nếu là for thì động từ phải là cutting.",
+     "meaning": {
+      "en": "You use it to cut bread.",
+      "vi": "Người ta dùng nó để cắt bánh mì."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ta-anh-1-9",
+     "prompt": "It's a ___ of soup, but you eat it cold. (loại, một từ)",
+     "answers": [
+      "kind",
+      "type",
+      "sort"
+     ],
+     "explain": "A kind of + một từ rộng hơn: một loại xúp. A type of, a sort of cũng đúng.",
+     "meaning": {
+      "en": "It's a kind of soup, but you eat it cold.",
+      "vi": "Nó là một loại xúp, nhưng người ta ăn nguội."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ta-anh-1-10",
+     "prompt": "“I can't remember the word, but you use it to dry yourself after a shower.” What is the speaker talking about?",
+     "options": [
+      "a blanket",
+      "a mirror",
+      "a towel",
+      "soap"
+     ],
+     "answer": 2,
+     "explain": "Dry yourself after a shower là lau khô người sau khi tắm, nên đó là khăn tắm: a towel. Soap dùng để rửa, không làm khô người.",
+     "meaning": {
+      "en": "I can't remember the word, but you use it to dry yourself after a shower.",
+      "vi": "Tôi quên từ đó rồi, nhưng người ta dùng nó để lau khô người sau khi tắm."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ta-anh-1-11",
+     "prompt": "You can't remember the word “scarf”. What can you say?",
+     "options": [
+      "It's something that you wear on your hands when it's cold.",
+      "It's something that you put on your bed when it's cold.",
+      "It's a thing for drying your hair when it's cold.",
+      "It's something that you wear round your neck when it's cold."
+     ],
+     "answer": 3,
+     "explain": "Scarf là khăn quàng, quấn quanh cổ: round your neck. Thứ đeo ở tay (on your hands) là găng tay.",
+     "meaning": {
+      "en": "It's something that you wear round your neck when it's cold.",
+      "vi": "Đó là thứ bạn quàng quanh cổ khi trời lạnh."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-ta-anh-1-12",
+     "wrong": "In the picture have three people.",
+     "answers": [
+      "In the picture there are three people.",
+      "There are three people in the picture.",
+      "I can see three people in the picture.",
+      "In the picture I can see three people.",
+      "The picture shows three people.",
+      "There are three people in this picture.",
+      "You can see three people in the picture."
+     ],
+     "explain": "Nói “trong tranh có” thì dùng there is, there are, không dùng have. Three people là số nhiều nên là there are.",
+     "meaning": {
+      "en": "In the picture there are three people.",
+      "vi": "Trong tranh có ba người."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-ta-anh-1-13",
+     "wrong": "A woman is sit next to the window.",
+     "answers": [
+      "A woman is sitting next to the window.",
+      "A woman sits next to the window.",
+      "There is a woman sitting next to the window.",
+      "There's a woman sitting next to the window."
+     ],
+     "explain": "Tả việc đang diễn ra trong tranh thì dùng is + V-ing: is sitting. Sau is không để động từ nguyên mẫu.",
+     "meaning": {
+      "en": "A woman is sitting next to the window.",
+      "vi": "Một người phụ nữ đang ngồi cạnh cửa sổ."
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b1-ta-anh-1-14",
+     "prompt": "Sắp xếp các từ thành câu: Trông anh ấy như thể đã quên cái gì đó.",
+     "words": [
+      "He",
+      "looks",
+      "as",
+      "if",
+      "he's",
+      "forgotten",
+      "something."
+     ],
+     "explain": "Looks as if rồi đến cả một câu: he's forgotten something. He's ở đây là he has.",
+     "meaning": {
+      "en": "He looks as if he's forgotten something.",
+      "vi": "Trông anh ấy như thể đã quên cái gì đó."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "talk",
+   "title": "Trong quán cà phê buổi tối",
+   "task": "Here is your picture. It shows two people in a café. Say what you can see, what the people are doing, and how you think they are feeling. Talk for about one minute.",
+   "pictures": [
+    {
+     "lesson": "hien-tai-hoan-thanh-tiep-dien",
+     "shows": "In a café in the evening, a woman in an orange jumper sits at a table with her arms crossed, three coffee cups and an open book in front of her, and looks angrily at a young man in a blue jacket, who is standing there with his hands together and a helmet hanging from his arm."
+    }
+   ],
+   "hints": [
+    "This picture shows two people in …",
+    "It must be …, because …",
+    "The woman on the left is sitting … She looks …",
+    "The man on the right is standing … He might be …",
+    "I can't remember the word, but it's a kind of …",
+    "In the background, through the window, …"
+   ],
+   "talk": 1,
+   "model": [
+    "This picture shows two people in a café. It must be evening, because it's dark outside and the lamps are on. The woman on the left is sitting at a table, and she's crossed her arms. She looks really angry. There are three coffee cups in front of her, so I think she's been waiting for a long time.",
+    "The man on the right is standing next to the table. He might be saying sorry because he's late. There's something on his arm. I can't remember the word, but it's a kind of hat that you wear on a motorbike. In the background, through the window, you can see a motorbike, so it's probably his. I'd say she'll forgive him in the end."
+   ],
+   "checklist": [
+    "Câu đầu nói ngay tranh có ai và ở đâu.",
+    "Tôi nói chỗ của ít nhất ba người hoặc vật: on the left, in front of her, in the background…",
+    "Tôi tả việc đang làm bằng is hoặc are + V-ing.",
+    "Tôi đoán ít nhất hai điều bằng looks, might, must, và nói dấu hiệu nào làm tôi nghĩ thế.",
+    "Tôi nói vòng ít nhất một lần, thay vì dừng lại khi thiếu từ."
+   ],
+   "follow": [
+    {
+     "q": "How do you feel when somebody is late?",
+     "model": "It depends on the person. If it's my sister, I don't worry, because she's been late all her life. I just bring a book. But if a friend doesn't come and doesn't call, I get a bit angry after twenty minutes, and then I start to worry. When I'm late myself, I always send a message, even if it's only five minutes."
+    },
+    {
+     "q": "Do you like spending time in cafés? Why, or why not?",
+     "model": "Yes, I do, but not in the big noisy ones. There's a tiny café near my office, with only four tables, and the owner knows what I drink. I go there on Friday afternoons with a colleague, or sometimes alone with a book. Coffee is cheaper at home, of course, but at home I always see something that I have to clean!"
+    }
+   ],
+   "sound": {
+    "hash": "95b99004",
+    "bytes": 320852,
+    "seconds": 64.1,
+    "at": [
+     0.2,
+     25.4,
+     53.28,
+     57.46
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Ở chợ giày",
+   "task": "Here is another picture. It shows two people in a market. Say what you can see, who you think the people are, and what they are doing. Talk for about one minute.",
+   "pictures": [
+    {
+     "lesson": "phu-am-huu-thanh-vo-thanh",
+     "shows": "In a large covered market, a man with a beard sits on a small blue plastic stool and tries on some brown shoes, while a smiling woman in a pink blouse holds two more shoes in different colours, with shelves full of shoes on both sides and more stalls in the background."
+    }
+   ],
+   "hints": [
+    "In this picture I can see …",
+    "In the foreground, a man with … is trying on …",
+    "He's sitting on … I don't know the word, but it's …",
+    "The woman on the right is holding …, so she probably …",
+    "On both sides there are …",
+    "In the background you can see …, so it might be …"
+   ],
+   "talk": 1,
+   "model": [
+    "In this picture I can see a man and a woman in a big market. In the foreground, on the left, a man with a beard is trying on some brown shoes, so he must be a customer. He's sitting on something blue. I don't know the word, but it's a kind of small chair without a back. He looks pleased with the shoes.",
+    "The woman on the right is holding two more shoes in different colours, so she probably works there. She's smiling, and she seems to be very patient. On both sides there are shelves full of shoes, boots and bags. In the background you can see more shops, but there aren't any other customers, so it might be early."
+   ],
+   "checklist": [
+    "Câu đầu nói ngay tranh có ai và ở đâu.",
+    "Tôi dùng in the foreground, on the right, on both sides hoặc in the background để nói chỗ.",
+    "Tôi đoán hai người là ai bằng probably, might hoặc seems, và nói vì sao.",
+    "Tôi nói vòng được tên một đồ vật: it's a kind of…, it's a thing for…, you use it to…",
+    "Tôi tả hai người trước, đồ vật sau, và nói được gần một phút."
+   ],
+   "follow": [
+    {
+     "q": "Do you prefer to buy clothes in a shop, in a market or online?",
+     "model": "For shoes I always go to a shop, because I have to try them on. My left foot is a bit bigger than my right one! I buy T-shirts and socks online, because it's quick and I know my size. I don't buy clothes in markets very often. You have to talk about the price there, and I'm terrible at that."
+    },
+    {
+     "q": "Tell me about a market or a shop that you like.",
+     "model": "There's a flower market not far from my flat. It opens late at night, so it's full of light and colour when the rest of the city is asleep. I go there before New Year with my mother. She smells all the flowers and talks to all the sellers, so it takes two hours. I carry the bags, and I love it."
+    }
+   ],
+   "sound": {
+    "hash": "cb553d8a",
+    "bytes": 326612,
+    "seconds": 65.2,
+    "at": [
+     0.2,
+     27.42,
+     54.15,
+     60.38
+    ]
+   }
+  }
+ ]
+}

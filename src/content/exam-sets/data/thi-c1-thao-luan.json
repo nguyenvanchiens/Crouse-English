@@ -1,0 +1,247 @@
+{
+ "slug": "thi-c1-thao-luan",
+ "level": "C1",
+ "vi": "Thảo luận năm ý rồi cùng quyết định",
+ "lead": "Bạn sẽ biết cách bàn với một người khác về năm ý trong khoảng bốn phút: nối vào điều họ vừa nói, đồng ý một nửa, rồi đưa cả hai tới một quyết định. Sau đó bạn trả lời câu hỏi của giám khảo.",
+ "how": {
+  "title": "Cách làm bài thảo luận",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Bài thi cho hai người một tờ giấy có một câu hỏi và khoảng năm ý. Hai bạn bàn với nhau, giám khảo chỉ nghe, và trước khi hết giờ phải **cùng chọn** một hoặc hai ý. Không có ý nào là đáp án đúng. Người ta nghe xem bạn có thật sự **trả lời bạn mình** không, hay chỉ lần lượt đọc ra ý riêng."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Lúc nào",
+     "Việc cần làm"
+    ],
+    "rows": [
+     [
+      "Trước khi nói",
+      "Đọc câu hỏi và năm ý. Với mỗi ý nghĩ một điểm được và một điểm chưa được."
+     ],
+     [
+      "Khoảng ba phút đầu",
+      "Đi qua cả năm ý, mỗi ý chừng nửa phút. Nói ý mình, một lý do, rồi hỏi lại."
+     ],
+     [
+      "Phút cuối",
+      "Đề nghị chọn. So các ý với nhau, nhắc lại điều hai người đã nói."
+     ],
+     [
+      "Câu cuối cùng",
+      "Tóm lại đã chọn gì và vì sao, để không ai phải đoán."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn muốn",
+     "Câu dùng được",
+     "Nghĩa"
+    ],
+    "rows": [
+     [
+      "Nối vào ý của bạn mình",
+      "That ties in with what you said about costs.",
+      "Điều đó khớp với chuyện chi phí bạn vừa nói."
+     ],
+     [
+      "Nối vào ý của bạn mình",
+      "Building on that, we could start with one street.",
+      "Từ ý đó mà đi tiếp, ta có thể bắt đầu với một con phố."
+     ],
+     [
+      "Đồng ý một nửa",
+      "I'd go along with that, up to a point.",
+      "Tôi đồng ý, nhưng chỉ đến một mức nào đó."
+     ],
+     [
+      "Đồng ý một nửa",
+      "That's true as far as it goes, but it leaves out the cost.",
+      "Điều đó đúng nhưng chưa đủ, vì chưa tính tới chi phí."
+     ],
+     [
+      "Đi tới quyết định",
+      "So where do you come down on this?",
+      "Vậy rốt cuộc trong chuyện này bạn nghiêng về bên nào?"
+     ],
+     [
+      "Đi tới quyết định",
+      "Shall we settle on these two, then?",
+      "Vậy ta chốt hai ý này nhé?"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ví dụ nhỏ.** Hai người bàn cách giúp mọi người đi bộ nhiều hơn. Bạn của bạn nói: “Wider pavements would do it. People don't walk because there's no room.” Trả lời “I agree. My idea is free shoes” là bỏ rơi bạn mình: câu sau không dính gì tới câu trước."
+   },
+   {
+    "kind": "example",
+    "en": "Room matters, I'll grant you that, but there's plenty of it in my street and people still take the car. Isn't it more a question of shade?",
+    "vi": "Chỗ đi thì quan trọng, tôi công nhận, nhưng phố tôi rộng rãi mà người ta vẫn đi ô tô. Có phải chuyện chính là bóng mát không?",
+    "note": "Ba bước: nhận phần đúng (I'll grant you that), thêm điều bạn mình chưa tính tới (but …), rồi hỏi để họ có chỗ nói tiếp."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy thường gặp:** chọn xong ngay từ phút đầu, hoặc đồng ý với mọi thứ. Cả hai đều làm cuộc nói chuyện hết chuyện để nói. Hãy để dành quyết định tới phút cuối, và cứ mỗi lần đồng ý thì thêm một điều kiện, một ví dụ hoặc một câu hỏi."
+   },
+   {
+    "kind": "tip",
+    "body": "Bạn mình phản đối thì đừng lặp lại ý cũ to hơn. Nhận phần đúng của họ trước (**You have a point there**, **I can see why you'd say that**), rồi mới nói vì sao bạn vẫn giữ ý, hoặc đổi ý một phần. Đổi ý có lý do cũng là một cách thảo luận tốt."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Mỗi lượt nói: **đáp lại** điều vừa nghe, **thêm** một điều mới, rồi **hỏi lại**.",
+     "Đồng ý một nửa thường hay hơn đồng ý hết, vì còn chuyện để bàn tiếp.",
+     "Đi qua cả năm ý rồi mới chọn. Lúc chọn thì so sánh, đừng chỉ nêu tên.",
+     "Kết bằng một câu tóm lại: chọn gì, vì sao, và vì sao không chọn những ý kia."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "discuss",
+   "title": "Giúp người mới đến hòa nhập",
+   "task": "Every year many people move to your city from other countries. The city has money for a one-year programme to help them settle in. Here are five ideas. Talk to your partner for about four minutes about how much each idea might help and where it might fail. Before the time is up, decide together which two ideas the city should pay for.",
+   "options": [
+    "Free evening classes in the local language",
+    "A mentor from the neighbourhood for the first six months",
+    "A monthly street meal where neighbours cook together",
+    "Help with getting foreign qualifications recognised",
+    "A free pass for museums, libraries and sports clubs"
+   ],
+   "voice": "bm_george",
+   "turns": [
+    {
+     "partner": "Right, shall we start with the evening classes? To my mind, everything else depends on the language. You can't really belong somewhere if you never get the jokes. What do you think?",
+     "vi": "Nào, ta bắt đầu với các lớp buổi tối nhé? Theo tôi, mọi thứ khác đều tùy vào ngôn ngữ. Không bao giờ hiểu người ta đùa gì thì khó mà thấy mình thuộc về nơi đó. Bạn nghĩ sao?",
+     "you": "Nói bạn đồng ý với điều đó đến mức nào, nêu một điểm mà lớp học buổi tối có thể không làm được, rồi hỏi lại.",
+     "model": "I'd go along with that, up to a point. The classes would certainly help, but people who work shifts or have small children may never get there. Shouldn't we think about when and where they'd be held?"
+    },
+    {
+     "partner": "Mm, that's worth bearing in mind. The mentor is rather a different idea, because it's one person helping another. I must admit I'm a little sceptical, though. Wouldn't most people find it awkward to be given a stranger?",
+     "vi": "Ừm, điều đó đáng để ý. Còn ý tìm người kèm cặp thì khá khác, vì ở đó một người giúp một người. Nhưng thú thật là tôi hơi nghi ngại. Chẳng phải đa số sẽ thấy ngượng khi được xếp cho một người lạ sao?",
+     "you": "Đáp lại chỗ bạn ấy còn ngờ: nhận phần đúng, rồi nêu một lý do ngược lại hoặc một điều kiện để ý này thành công.",
+     "model": "I can see why you'd say that, and a bad match would be worse than none. Having said that, six months is long enough to get past the awkward stage, provided both sides have volunteered. Who else could you ask about a decent dentist?"
+    },
+    {
+     "partner": "Well, a lot would clearly depend on the two people. Let's look at the street meals, then. I can picture a lovely evening, but I wonder whether anything's left of it the morning after. Would it make a lasting difference, do you think?",
+     "vi": "Ừ, rõ ràng là còn tùy nhiều vào hai người đó. Vậy ta xem tới bữa ăn ngoài phố nhé. Tôi hình dung được một buổi tối rất vui, nhưng không biết sáng hôm sau có còn lại gì không. Theo bạn, nó có tạo ra khác biệt lâu dài không?",
+     "you": "Nói bạn thấy bữa ăn chung có tác dụng lâu dài không, cho một ví dụ cụ thể, và nối vào điều bạn ấy vừa ngờ.",
+     "model": "Not a single one, perhaps. But you're far more likely to knock on someone's door once you've chopped onions with them. And since they'd be held every month, the faces would soon become familiar. I'd say it's the repetition that does it."
+    },
+    {
+     "partner": "Fair enough. Now, getting qualifications recognised sounds terribly dull next to a party. Still, I know a trained engineer who's been washing dishes for two years. Isn't that the kind of thing that really keeps people on the outside?",
+     "vi": "Cũng phải. Còn chuyện công nhận bằng cấp thì nghe chán hẳn so với một bữa tiệc. Nhưng tôi biết một kỹ sư được đào tạo hẳn hoi mà đã đi rửa bát hai năm nay. Chẳng phải chính những chuyện như thế mới khiến người ta cứ đứng bên ngoài sao?",
+     "you": "Cho biết bạn có nghĩ đây là rào cản lớn nhất không và vì sao. Nêu một hạn chế của ý này, hoặc nối nó với một ý đã bàn.",
+     "model": "It may well be. Work gives you money, colleagues and a reason to get up, so it does the job of several of these ideas at once. The drawback is that it only helps those who had a profession to begin with."
+    },
+    {
+     "partner": "I suppose none of these ideas will reach everybody. What about the last one, the free pass? You could argue it just gives people something they'd happily have paid for. Would you spend public money on it?",
+     "vi": "Tôi cho là chẳng ý nào trong số này đến được với tất cả mọi người. Còn ý cuối, thẻ miễn phí thì sao? Có thể nói là nó chỉ cho người ta thứ mà họ vốn sẵn lòng trả tiền. Bạn có dùng tiền ngân sách cho việc đó không?",
+     "you": "Nói có hay không và một lý do. Nếu phản đối thì vẫn nhận một điểm tốt của ý này, nếu ủng hộ thì trả lời điều bạn ấy vừa ngờ.",
+     "model": "To be honest, I'd be reluctant. A sports club is a good place to make friends, I'll give you that, but if somebody's lonely, it isn't usually the price of a ticket that's keeping them at home."
+    },
+    {
+     "partner": "Let me play devil's advocate for a moment. If people really want to settle in, they'll manage it by themselves, as they always have. Why should the city pay for any of this?",
+     "vi": "Để tôi thử đóng vai người phản đối một chút. Nếu người ta thật lòng muốn hòa nhập thì họ sẽ tự xoay xở được, như xưa nay vẫn thế. Cớ gì thành phố phải trả tiền cho những việc này?",
+     "you": "Phản biện lịch sự: nhận một phần đúng, rồi nói thành phố được lợi gì hoặc mất gì nếu không làm.",
+     "model": "Some of them will, I grant you. But it takes them far longer, and the city pays for that too, in jobs that stay empty and in people who have nobody to turn to when they fall ill. Seen in that light, a year's help is quite cheap."
+    },
+    {
+     "partner": "All right, that gives us something to go on. We can only pick two, though, and time's getting short. Which one would you put first, and what makes it stronger than the others?",
+     "vi": "Được rồi, thế là ta có cái để dựa vào. Nhưng ta chỉ được chọn hai, mà sắp hết giờ rồi. Bạn đặt ý nào lên đầu, và điều gì khiến nó mạnh hơn những ý khác?",
+     "you": "Chọn một ý đứng đầu, so nó với ít nhất một ý khác, và nhắc lại một điều hai người đã nói.",
+     "model": "I'd put the qualifications first. You mentioned your engineer washing dishes, and that says it all, really. A pleasant evening is soon over, whereas a year of help with the paperwork could change the next thirty years for someone like that."
+    },
+    {
+     "partner": "I could live with that. For the second one I'm torn: part of me wants something practical, and part of me wants something that brings people together. Where do you come down on that?",
+     "vi": "Thế thì tôi chấp nhận được. Còn ý thứ hai thì tôi phân vân: một phần tôi muốn cái gì đó thiết thực, một phần lại muốn cái gì đó kéo mọi người lại gần nhau. Bạn nghiêng về bên nào?",
+     "you": "Nói bạn nghiêng về bên nào, nêu tên ý thứ hai và lý do nó đi được cùng ý thứ nhất, rồi hỏi bạn ấy có đồng ý không.",
+     "model": "Well, if the first one's practical, the second ought to be about people. I'd go for the mentors rather than the meals, because a mentor is still there on a wet Tuesday in November. Could you agree to that?"
+    },
+    {
+     "partner": "Good, then I think we've got our two. Before they stop us, could you just sum up what we've decided, and say why we're leaving the other three out?",
+     "vi": "Tốt, vậy là ta có đủ hai ý rồi. Trước khi hết giờ, bạn tóm lại giúp ta đã quyết định gì, và vì sao ta bỏ ba ý còn lại nhé?",
+     "you": "Tóm lại trong hai, ba câu: hai ý đã chọn, lý do chung của chúng, và vì sao ba ý kia không được chọn.",
+     "model": "So the money goes into qualifications and mentors, because both go on working once the year is over. The other three are worthwhile, but we felt they'd either miss the people who need them most or make less difference in the long run."
+    }
+   ],
+   "checklist": [
+    "Đã nói về cả năm ý trước khi chọn.",
+    "Ít nhất ba lần đáp lại đúng điều bạn mình vừa nói rồi mới thêm ý mới.",
+    "Ít nhất hai lần đồng ý một nửa: nhận phần đúng, rồi nêu điều còn thiếu.",
+    "Đã hỏi lại bạn mình ít nhất hai lần.",
+    "Cuối cùng nói rõ đã chọn hai ý nào, vì sao, và vì sao không chọn ba ý kia."
+   ],
+   "sound": {
+    "hash": "1ed7dc55",
+    "bytes": 599972,
+    "seconds": 119.9,
+    "at": [
+     0.2,
+     12.87,
+     28.62,
+     44.1,
+     60.87,
+     75.31,
+     87.56,
+     98.54,
+     110.04
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Câu hỏi của giám khảo sau cuộc thảo luận",
+   "task": "After the discussion the examiner asks you some questions on the same subject. Answer the first one in about a minute: \"Some people say it is up to newcomers to adapt to a place, and not up to the place to adapt to them. How far do you agree?\"",
+   "hints": [
+    "I can see the sense in that, in so far as ...",
+    "What it leaves out, though, is ...",
+    "Take ..., for instance.",
+    "And it isn't all one way: ...",
+    "So if I had to put it in one sentence, I'd say ..."
+   ],
+   "talk": 1,
+   "model": [
+    "I can see the sense in that, in so far as somebody who moves has usually made a choice, and the people who already live there haven't. So yes, I'd expect a newcomer to learn the language and to find out what the neighbours consider rude.",
+    "What it leaves out, though, is that you can only adapt to people who let you. Take my own office, for instance. When a colleague from abroad joined us, she did everything right, but we all went on having lunch in the same little groups. Nothing changed until somebody moved up and offered her a chair.",
+    "And it isn't all one way: we now have better coffee, and shorter meetings, thanks to her. So if I had to put it in one sentence, I'd say the newcomer should take the first step, and the place should take the second."
+   ],
+   "checklist": [
+    "Đã nói rõ đồng ý đến mức nào, không chỉ có hoặc không.",
+    "Đã nêu cả mặt đúng lẫn mặt còn thiếu của ý kiến ấy.",
+    "Có một ví dụ cụ thể, kể trong vài câu.",
+    "Kết bằng một câu tóm lại, cả bài dài khoảng một phút."
+   ],
+   "follow": [
+    {
+     "q": "Is it possible to feel at home in more than one place?",
+     "model": "I think so, though perhaps not in the same way. The town I grew up in is where I don't have to explain myself; people there still remember my grandmother. The city I live in now is somewhere I chose, and I'm at home there because of what I've built up: my work, my friends, the market where they know what I'll buy. If anything, having two homes makes you notice what's special about each of them. The price you pay is that you're always missing one."
+    },
+    {
+     "q": "Do you think people in big cities will become more isolated in the future, or less?",
+     "model": "On balance, more isolated, I'm afraid, unless we do something about it. More and more of us live alone, and almost everything can be delivered to the door, so you could easily go for days without speaking to anyone. Having said that, I don't think it's inevitable. In my building nobody talked until somebody put a bench by the entrance; now there's always someone on it. People do want company. They just need a reason to stop."
+    }
+   ],
+   "sound": {
+    "hash": "62d320f9",
+    "bytes": 318812,
+    "seconds": 63.7,
+    "at": [
+     0.2,
+     17.07,
+     37.87,
+     52.72,
+     56.98
+    ]
+   }
+  }
+ ]
+}

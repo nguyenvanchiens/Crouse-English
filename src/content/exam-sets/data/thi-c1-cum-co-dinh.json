@@ -1,0 +1,1018 @@
+{
+ "slug": "thi-c1-cum-co-dinh",
+ "level": "C1",
+ "vi": "Cụm cố định: chọn từ đi đúng với nhau",
+ "lead": "Bạn sẽ biết chọn từ nhờ những từ đứng cạnh nó, khi bốn lựa chọn đều gần nghĩa nhau. Ba mươi cụm cố định và hơn mười từ quen mang nghĩa mới cho bạn chỗ dựa để chọn chắc tay hơn.",
+ "how": {
+  "title": "Cách làm bài chọn từ theo cụm",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 cho một bài đọc ngắn có chỗ trống, mỗi chỗ **bốn lựa chọn**. Bốn từ ấy thường cùng loại từ và gần nghĩa nhau, nên chỉ hiểu nghĩa thì chưa đủ. Điều quyết định là **từ nào đi được với những từ đứng ngay cạnh**: động từ nào đi với danh từ này, sau danh từ này là giới từ gì."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc lướt cả bài để biết bài nói gì. **Bước 2.** Ở mỗi chỗ trống, đọc ba bốn từ phía trước và phía sau, gạch dưới danh từ hoặc giới từ đi kèm. **Bước 3.** Tự đoán một từ trước khi nhìn các lựa chọn. **Bước 4.** Loại những từ đúng nghĩa nhưng sai mẫu: đòi giới từ khác, hoặc không đi với danh từ ấy. **Bước 5.** Đọc lại cả câu với từ đã chọn. Câu nào không chắc thì vẫn chọn một đáp án: ở phần lớn kỳ thi, chọn sai không bị trừ điểm."
+   },
+   {
+    "kind": "example",
+    "en": "The minister ___ little doubt that taxes would rise. (kept / left / put / let)",
+    "vi": "Bộ trưởng nói rõ đến mức hầu như ai cũng hiểu là thuế sẽ tăng.",
+    "note": "Nhìn sang phải chỗ trống: little doubt that. Cụm cố định là leave little doubt that, nên chọn left. Kept và let cũng gợi ý “để lại, để cho”, nhưng không đi với doubt."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Kiểu cụm",
+     "Nhìn vào đâu",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Động từ + danh từ",
+      "Danh từ đứng sau",
+      "play a role, take effect"
+     ],
+     [
+      "Tính từ + danh từ",
+      "Danh từ đứng sau",
+      "a heated debate"
+     ],
+     [
+      "Danh từ + giới từ",
+      "Giới từ đứng sau",
+      "an insight into, a lack of"
+     ],
+     [
+      "Từ quen, nghĩa trừu tượng",
+      "Danh từ chỉ ý nghĩ, lời hứa, sự thay đổi",
+      "grasp an idea, honour a promise"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Ở C1, nhiều từ bạn biết từ lâu còn có **nghĩa thứ hai, trừu tượng**. Grasp là nắm chặt bằng tay, nhưng **grasp an idea** là nắm được một ý. Honour là vinh dự, nhưng **honour a commitment** là giữ đúng cam kết. Register là đăng ký, nhưng **register a change** là nhận ra, ghi nhận một thay đổi. Dấu hiệu nhận ra: danh từ đi kèm không phải là thứ cầm hay sờ được."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The new rule will make effect in May.",
+    "right": "The new rule will take effect in May.",
+    "why": "Quy định bắt đầu có hiệu lực là take effect (hoặc come into effect). Effect không đi với make; còn have an effect on là có tác động đến."
+   },
+   {
+    "kind": "tip",
+    "body": "Bẫy hay gặp là một lựa chọn **đúng nghĩa tiếng Việt nhưng sai mẫu**. Hãy đọc thầm từ ấy cùng với giới từ phía sau: nếu nó đòi giới từ khác thì loại. Khi học, ghi cả cụm kèm mạo từ và giới từ, đừng ghi một từ rời."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả bài trước, rồi mới xét từng chỗ trống.",
+     "Tìm **danh từ hoặc giới từ đứng cạnh** chỗ trống: chính nó chọn từ cho bạn.",
+     "Tự đoán trước, rồi mới nhìn bốn lựa chọn.",
+     "Từ quen đứng cạnh một danh từ trừu tượng thường mang **nghĩa thứ hai**: honour a commitment, register a change.",
+     "Học cả cụm, kèm mạo từ và giới từ."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Động từ đi với danh từ",
+   "task": "Learn the fifteen phrases. Then complete or correct each sentence. Look at the words on both sides of each gap.",
+   "words": [
+    {
+     "en": "strike a balance",
+     "vi": "tìm được thế cân bằng",
+     "ex": "It is hard to strike a balance between freedom and safety."
+    },
+    {
+     "en": "shed light on",
+     "vi": "làm sáng tỏ",
+     "ex": "Old letters have shed light on how the family lived."
+    },
+    {
+     "en": "exercise caution",
+     "vi": "thận trọng",
+     "ex": "Drivers should exercise caution on wet roads."
+    },
+    {
+     "en": "take precedence over",
+     "vi": "được đặt lên trên, ưu tiên hơn",
+     "ex": "For the crew, safety takes precedence over speed."
+    },
+    {
+     "en": "give rise to",
+     "vi": "làm nảy sinh, dẫn tới",
+     "ex": "The unclear wording gave rise to several misunderstandings."
+    },
+    {
+     "en": "break new ground",
+     "vi": "mở ra hướng đi mới",
+     "ex": "Her early films broke new ground in the use of sound."
+    },
+    {
+     "en": "bear the brunt of",
+     "vi": "hứng chịu phần nặng nhất của",
+     "ex": "Small farmers bore the brunt of the drought."
+    },
+    {
+     "en": "make allowances for",
+     "vi": "châm chước cho, tính đến",
+     "ex": "We should make allowances for his lack of experience."
+    },
+    {
+     "en": "take issue with",
+     "vi": "không đồng tình với, phản đối",
+     "ex": "I take issue with your last point."
+    },
+    {
+     "en": "lay the foundations for",
+     "vi": "đặt nền móng cho",
+     "ex": "These talks laid the foundations for a lasting peace."
+    },
+    {
+     "en": "bridge the gap",
+     "vi": "thu hẹp khoảng cách",
+     "ex": "The course bridges the gap between school and work."
+    },
+    {
+     "en": "stand a chance",
+     "vi": "có cơ may (thành công)",
+     "ex": "Without more training, the team doesn't stand a chance."
+    },
+    {
+     "en": "pay lip service to",
+     "vi": "chỉ ủng hộ ngoài miệng",
+     "ex": "Many firms pay lip service to equality but change nothing."
+    },
+    {
+     "en": "command respect",
+     "vi": "được mọi người kính nể",
+     "ex": "She is a judge who commands respect on all sides."
+    },
+    {
+     "en": "put a strain on",
+     "vi": "gây căng thẳng, sức ép cho",
+     "ex": "Long working hours can put a strain on a marriage."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-1",
+     "prompt": "Teachers have to ___ a balance between encouraging pupils and correcting them.",
+     "options": [
+      "beat",
+      "strike",
+      "catch",
+      "grip"
+     ],
+     "answer": 1,
+     "explain": "“A balance between … and …” đi với strike: strike a balance là tìm được thế cân bằng. Beat cũng có nghĩa là đánh, nhưng không đi với balance."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-2",
+     "prompt": "The newly found diaries ___ light on the last years of the king's life.",
+     "options": [
+      "drop",
+      "spread",
+      "shed",
+      "pour"
+     ],
+     "answer": 2,
+     "explain": "“… light on” là cụm shed light on: làm sáng tỏ. Spread light nghe có lý, nhưng không phải cụm cố định và không đi với on."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-3",
+     "prompt": "In an emergency, the safety of the passengers takes ___ over the timetable.",
+     "options": [
+      "advantage",
+      "attention",
+      "concern",
+      "precedence"
+     ],
+     "answer": 3,
+     "explain": "“Takes … over” là take precedence over: được đặt lên trên. Take advantage đi với of và có nghĩa khác: tận dụng, lợi dụng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-1-4",
+     "prompt": "The announcement about job cuts gave ___ to a wave of angry letters. (một từ, bắt đầu bằng r)",
+     "answers": [
+      "rise"
+     ],
+     "explain": "“Gave … to a wave of angry letters”: give rise to là làm nảy sinh. Rise ở đây là danh từ và không có mạo từ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-5",
+     "prompt": "Families in the old town, whose houses stand closest to the river, ___ the brunt of last month's flood.",
+     "options": [
+      "held",
+      "carried",
+      "lifted",
+      "bore"
+     ],
+     "answer": 3,
+     "explain": "“The brunt of” đi với bear, quá khứ là bore: hứng chịu phần nặng nhất. Carry cũng là mang, nhưng không đi với brunt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-6",
+     "prompt": "He has only been here a week, so we ought to make ___ for a few mistakes.",
+     "options": [
+      "judgements",
+      "permissions",
+      "allowances",
+      "admissions"
+     ],
+     "answer": 2,
+     "explain": "“Make … for a few mistakes” là make allowances for: châm chước vì anh ấy mới đến, “only been here a week”. Permission là sự cho phép, đi với give, không đi với make."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-1-7",
+     "prompt": "I'm afraid I must take issue ___ the minister when she says that nobody was harmed. (một từ)",
+     "answers": [
+      "with"
+     ],
+     "explain": "“Take issue” đi với with rồi đến người hoặc ý kiến mà mình phản đối. Against hợp nghĩa “chống lại”, nhưng không nằm trong cụm này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-8",
+     "prompt": "Banning phones in class will not work if the school merely ___ lip service to the rule.",
+     "options": [
+      "pays",
+      "serves",
+      "makes",
+      "says"
+     ],
+     "answer": 0,
+     "explain": "“… lip service to” đi với pay: chỉ ủng hộ ngoài miệng. Says gợi chuyện nói suông, nhưng động từ của cụm này là pay."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-9",
+     "prompt": "Her research into sleep ___ new ground and changed the way doctors treat the problem.",
+     "options": [
+      "dug",
+      "crossed",
+      "broke",
+      "split"
+     ],
+     "answer": 2,
+     "explain": "“… new ground” đi với break, quá khứ là broke: mở ra hướng đi mới. Dug (đào) cũng gợi đến đất, nhưng dig new ground không phải cụm mang nghĩa này."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-cum-co-dinh-1-10",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "The",
+      "scheme",
+      "aims",
+      "to",
+      "bridge",
+      "the",
+      "gap",
+      "between",
+      "rich",
+      "and",
+      "poor",
+      "areas."
+     ],
+     "also": [
+      [
+       "The",
+       "scheme",
+       "aims",
+       "to",
+       "bridge",
+       "the",
+       "gap",
+       "between",
+       "poor",
+       "and",
+       "rich",
+       "areas."
+      ]
+     ],
+     "explain": "Bridge ở đây là động từ, đứng sau “aims to”: bridge the gap between A and B là thu hẹp khoảng cách giữa A và B."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-1-11",
+     "prompt": "If we don't get any help, we have no hope of finishing on time. → Without help, we don't ___ of finishing on time. (STAND, 3 từ)",
+     "answers": [
+      "stand a chance",
+      "stand any chance"
+     ],
+     "explain": "“Have no hope of finishing” bằng “don't stand a chance of finishing”. Chance đi với stand hoặc have; đề cho STAND nên viết stand a chance.",
+     "meaning": {
+      "en": "Without help, we don't stand a chance of finishing on time.",
+      "vi": "Không có ai giúp thì chúng tôi không có cơ may nào xong đúng hạn."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-co-dinh-1-12",
+     "wrong": "Working every weekend has done a strain on their friendship.",
+     "answers": [
+      "Working every weekend has put a strain on their friendship.",
+      "Working every weekend has placed a strain on their friendship.",
+      "Working every weekend has put strain on their friendship.",
+      "Working every weekend has placed strain on their friendship.",
+      "Working every weekend has been putting a strain on their friendship.",
+      "Working every weekend puts a strain on their friendship.",
+      "Working every weekend has strained their friendship.",
+      "Working every weekend is putting a strain on their friendship.",
+      "Working every weekend has been a strain on their friendship."
+     ],
+     "explain": "“A strain on” đi với put (hoặc place), không đi với do: put a strain on là gây căng thẳng, sức ép cho."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-13",
+     "prompt": "She never raises her voice, yet she ___ the respect of the whole team.",
+     "options": [
+      "orders",
+      "commands",
+      "directs",
+      "instructs"
+     ],
+     "answer": 1,
+     "explain": "“… the respect of” đi với command: được kính nể mà không cần đòi hỏi. Order cũng là ra lệnh, nhưng không đi với respect."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-1-14",
+     "prompt": "The first small workshop, opened in 1950, ___ the foundations for what is now a worldwide business. (LAY ở dạng đúng, một từ)",
+     "answers": [
+      "laid"
+     ],
+     "explain": "“The foundations for” đi với lay. Việc xảy ra năm 1950 nên dùng quá khứ laid, không viết layed; lay là quá khứ của lie (nằm)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-1-15",
+     "prompt": "The leaflet advises visitors to ___ caution when swimming near the rocks.",
+     "options": [
+      "train",
+      "operate",
+      "perform",
+      "exercise"
+     ],
+     "answer": 3,
+     "explain": "“… caution” đi với exercise: hành động thận trọng, không liên quan đến tập thể dục. Perform đi với a task, an operation, không đi với caution."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Tính từ, danh từ và giới từ đi kèm",
+   "task": "Learn the fifteen phrases. Then complete or correct each sentence. Look at the words on both sides of each gap.",
+   "words": [
+    {
+     "en": "a foregone conclusion",
+     "vi": "kết cục ai cũng biết trước",
+     "ex": "With such a strong team, victory was a foregone conclusion."
+    },
+    {
+     "en": "a vested interest",
+     "vi": "lợi ích riêng gắn với việc gì",
+     "ex": "The company has a vested interest in keeping prices high."
+    },
+    {
+     "en": "a vicious circle",
+     "vi": "vòng luẩn quẩn",
+     "ex": "Debt and stress can become a vicious circle."
+    },
+    {
+     "en": "mixed feelings",
+     "vi": "nửa vui nửa buồn, vừa thích vừa ngại",
+     "ex": "I have mixed feelings about moving abroad."
+    },
+    {
+     "en": "a stark contrast",
+     "vi": "sự tương phản rõ rệt",
+     "ex": "There is a stark contrast between the two villages."
+    },
+    {
+     "en": "wishful thinking",
+     "vi": "mơ hão, tưởng điều mình mong là thật",
+     "ex": "To believe that the problem will solve itself is wishful thinking."
+    },
+    {
+     "en": "common knowledge",
+     "vi": "điều ai cũng biết",
+     "ex": "It was common knowledge that the shop was losing money."
+    },
+    {
+     "en": "a steep learning curve",
+     "vi": "giai đoạn phải học nhanh, học nhiều",
+     "ex": "Running her own business was a steep learning curve."
+    },
+    {
+     "en": "a flair for",
+     "vi": "năng khiếu về",
+     "ex": "Her son has a flair for languages."
+    },
+    {
+     "en": "an aversion to",
+     "vi": "ác cảm với, sự không ưa",
+     "ex": "My uncle has an aversion to crowded places."
+    },
+    {
+     "en": "a wealth of",
+     "vi": "rất nhiều, vô cùng phong phú",
+     "ex": "The museum offers a wealth of information on local history."
+    },
+    {
+     "en": "a drain on",
+     "vi": "thứ làm hao tiền, hao sức",
+     "ex": "The old car was a drain on their savings."
+    },
+    {
+     "en": "the onus is on",
+     "vi": "trách nhiệm thuộc về (ai)",
+     "ex": "The onus is on the seller to repair the damage."
+    },
+    {
+     "en": "in the wake of",
+     "vi": "ngay sau, thường là do (chuyện gì)",
+     "ex": "Security was increased in the wake of the robbery."
+    },
+    {
+     "en": "at odds with",
+     "vi": "mâu thuẫn, không khớp với",
+     "ex": "His story is at odds with what the camera shows."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-1",
+     "prompt": "No other candidate had any support, so the result of the vote was a ___ conclusion.",
+     "options": [
+      "forecast",
+      "forgotten",
+      "foregone",
+      "foreseen"
+     ],
+     "answer": 2,
+     "explain": "“No other candidate had any support” nên kết quả đã rõ từ trước: a foregone conclusion. Foreseen (thấy trước) gần nghĩa, nhưng không đi thành cụm với conclusion."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-2",
+     "prompt": "Be careful with his advice: as the owner of the land, he has ___ interest in seeing the road built.",
+     "options": [
+      "an invested",
+      "a vested",
+      "an assigned",
+      "a granted"
+     ],
+     "answer": 1,
+     "explain": "“As the owner of the land” cho biết ông ấy có lợi riêng: a vested interest. Invested nghe rất giống và hay bị viết nhầm, nhưng cụm đúng là vested."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-3",
+     "prompt": "Without experience you can't get a job, and without a job you can't get experience: it's a vicious ___.",
+     "options": [
+      "circle",
+      "round",
+      "ring",
+      "line"
+     ],
+     "answer": 0,
+     "explain": "Hai điều cứ kéo theo nhau là a vicious circle (cũng nói a vicious cycle). Ring và round cũng gợi hình tròn, nhưng không đi với vicious."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-2-4",
+     "prompt": "My daughter is leaving for university, and I have mixed ___ about it: I'm proud, but I'll miss her. (một từ)",
+     "answers": [
+      "feelings",
+      "emotions"
+     ],
+     "explain": "“I'm proud, but I'll miss her” là hai cảm xúc trái nhau: mixed feelings, luôn ở số nhiều. Mixed emotions cũng đúng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-5",
+     "prompt": "The bright new station stands in ___ contrast to the crumbling houses around it.",
+     "options": [
+      "steep",
+      "heavy",
+      "strict",
+      "stark"
+     ],
+     "answer": 3,
+     "explain": "“Bright new” đối với “crumbling” là sự khác nhau rất rõ: in stark contrast to. Steep đi với a hill hoặc a learning curve, không đi với contrast."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-6",
+     "prompt": "He hopes that the bank will simply forget the loan, but that is nothing but ___ thinking.",
+     "options": [
+      "wishing",
+      "longing",
+      "wishful",
+      "dreamy"
+     ],
+     "answer": 2,
+     "explain": "Mong một điều khó xảy ra rồi tin là thật: wishful thinking. Wishing cùng gốc với wishful, nhưng trong cụm này phải là tính từ wishful."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-2-7",
+     "prompt": "Everybody in the office knew that she was going to resign. → It was ___ in the office that she was going to resign. (COMMON, 2 từ)",
+     "answers": [
+      "common knowledge"
+     ],
+     "explain": "“Everybody … knew” đổi thành it was common knowledge that. Knowledge không đếm được nên không có a.",
+     "meaning": {
+      "en": "It was common knowledge in the office that she was going to resign.",
+      "vi": "Cả cơ quan ai cũng biết là cô ấy sắp xin nghỉ việc."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-8",
+     "prompt": "I had never used the software before, so my first month was a ___ learning curve.",
+     "options": [
+      "steep",
+      "tall",
+      "deep",
+      "heavy"
+     ],
+     "answer": 0,
+     "explain": "“Never used the software before” nên phải học nhanh và nhiều: a steep learning curve. Tall và deep cũng tả độ cao, độ sâu, nhưng đường cong dốc là steep."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-9",
+     "prompt": "From an early age he showed a flair ___ design.",
+     "options": [
+      "to",
+      "of",
+      "at",
+      "for"
+     ],
+     "answer": 3,
+     "explain": "Flair đi với for: a flair for design. At dễ chọn nhầm vì nói good at design, nhưng đó là mẫu của tính từ good."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-cum-co-dinh-2-10",
+     "wrong": "My father has a strong aversion with being photographed.",
+     "answers": [
+      "My father has a strong aversion to being photographed.",
+      "My father has a strong aversion to having his photograph taken.",
+      "My father is strongly averse to being photographed."
+     ],
+     "explain": "Aversion đi với to, và to ở đây là giới từ nên sau nó là V-ing: an aversion to being photographed. With là dịch theo chữ “với” của tiếng Việt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-11",
+     "prompt": "The handbook contains a ___ of practical advice for new parents.",
+     "options": [
+      "richness",
+      "wealth",
+      "fortune",
+      "luxury"
+     ],
+     "answer": 1,
+     "explain": "“A … of practical advice” là a wealth of: rất nhiều và rất có ích. Fortune cũng là của cải, nhưng a fortune chỉ nói về một số tiền lớn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-12",
+     "prompt": "The heating system is so old that it has become a constant drain ___ the school's budget.",
+     "options": [
+      "against",
+      "at",
+      "on",
+      "into"
+     ],
+     "answer": 2,
+     "explain": "A drain on the budget là thứ làm hao tiền không ngừng. Into hợp với hình ảnh nước chảy, nhưng danh từ drain ở nghĩa này đi với on."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-13",
+     "prompt": "When a customer complains, the ___ is on the company to show that the product was safe.",
+     "options": [
+      "fault",
+      "onus",
+      "debt",
+      "guilt"
+     ],
+     "answer": 1,
+     "explain": "“The … is on the company to show” là the onus is on: trách nhiệm chứng minh thuộc về công ty. Fault là lỗi, và người ta nói the company is at fault."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-2-14",
+     "prompt": "___ the scandal, two directors resigned and a new set of rules was introduced.",
+     "options": [
+      "In the place of",
+      "In the name of",
+      "In the hands of",
+      "In the wake of"
+     ],
+     "answer": 3,
+     "explain": "Hai người từ chức ngay sau vụ bê bối, và là do nó: in the wake of the scandal. In the name of là nhân danh, không nói về việc xảy ra sau."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-2-15",
+     "prompt": "What he told the police contradicts the evidence. → What he told the police is ___ with the evidence. (ODDS, 2 từ)",
+     "answers": [
+      "at odds"
+     ],
+     "explain": "“Contradicts” đổi thành is at odds with. Giới từ trước odds là at, và odds luôn có s.",
+     "meaning": {
+      "en": "What he told the police is at odds with the evidence.",
+      "vi": "Điều anh ta khai với cảnh sát mâu thuẫn với chứng cứ."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Từ quen, nghĩa trừu tượng",
+   "task": "These are words you know, used in a second, abstract meaning. Learn them, then complete each sentence.",
+   "words": [
+    {
+     "en": "register a change",
+     "vi": "ghi nhận, nhận ra một thay đổi",
+     "ex": "The instrument registers the smallest change in temperature."
+    },
+    {
+     "en": "honour a commitment",
+     "vi": "giữ đúng cam kết",
+     "ex": "The new owners honoured every commitment to the staff."
+    },
+    {
+     "en": "entertain an idea",
+     "vi": "chịu nghĩ tới, xem xét một ý",
+     "ex": "She would never entertain the idea of selling the farm."
+    },
+    {
+     "en": "shoulder the cost",
+     "vi": "gánh chi phí, gánh trách nhiệm",
+     "ex": "Taxpayers should not have to shoulder the cost."
+    },
+    {
+     "en": "weather a crisis",
+     "vi": "vượt qua khủng hoảng",
+     "ex": "With careful planning, the firm weathered the crisis."
+    },
+    {
+     "en": "court controversy",
+     "vi": "cố ý làm điều gây tranh cãi",
+     "ex": "The magazine has always courted controversy."
+    },
+    {
+     "en": "harbour doubts",
+     "vi": "ôm mối nghi ngờ trong lòng",
+     "ex": "He still harbours doubts about the deal."
+    },
+    {
+     "en": "field questions",
+     "vi": "ứng phó với nhiều câu hỏi",
+     "ex": "The minister fielded questions from reporters for an hour."
+    },
+    {
+     "en": "champion a cause",
+     "vi": "đứng ra đấu tranh cho",
+     "ex": "She has championed the cause of women's education."
+    },
+    {
+     "en": "observe a custom",
+     "vi": "tuân theo tục lệ, quy định",
+     "ex": "Many families still observe the custom of visiting graves in spring."
+    },
+    {
+     "en": "a body of evidence",
+     "vi": "một khối bằng chứng",
+     "ex": "There is a growing body of evidence against the company."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-1",
+     "prompt": "It took the class several weeks to ___ the basic idea behind the theory.",
+     "options": [
+      "grip",
+      "clutch",
+      "hold",
+      "grasp"
+     ],
+     "answer": 3,
+     "explain": "“The basic idea” là thứ nắm bằng đầu óc: grasp an idea. Grip và clutch cũng là nắm chặt, nhưng không dùng với nghĩa hiểu một ý."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-2",
+     "prompt": "The airline went bankrupt, but its new owner agreed to ___ all existing bookings.",
+     "options": [
+      "obey",
+      "honour",
+      "praise",
+      "salute"
+     ],
+     "answer": 1,
+     "explain": "“All existing bookings” là điều đã hứa với khách: honour là giữ đúng lời. Obey đi với an order, a law hoặc một người ra lệnh, không đi với bookings."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-3",
+     "prompt": "The needle hardly moved: the instrument had ___ only a slight change in pressure.",
+     "options": [
+      "registered",
+      "enrolled",
+      "subscribed",
+      "signed"
+     ],
+     "answer": 0,
+     "explain": "“The instrument … a slight change” là registered: máy ghi nhận. Enrol cũng là đăng ký, nhưng chỉ dùng cho người ghi tên vào lớp, vào trường."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-4",
+     "prompt": "My grandparents have lived here for sixty years and won't even ___ the idea of moving.",
+     "options": [
+      "amuse",
+      "host",
+      "entertain",
+      "invite"
+     ],
+     "answer": 2,
+     "explain": "“Won't even … the idea” là entertain the idea: chịu nghĩ tới. Amuse cũng là làm cho vui, nhưng chỉ đi với người."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-3-5",
+     "prompt": "It is the tenants who have had to ___ the cost of the repairs. (một từ có tám chữ cái, cũng là tên một bộ phận cơ thể)",
+     "answers": [
+      "shoulder"
+     ],
+     "explain": "“… the cost of the repairs” là shoulder the cost: gánh chi phí, như gánh một vật nặng trên vai."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-6",
+     "prompt": "The small shops that ___ the recession did so by selling online.",
+     "options": [
+      "passed",
+      "weathered",
+      "crossed",
+      "climbed"
+     ],
+     "answer": 1,
+     "explain": "“The recession” là lúc khó khăn: weather nghĩa là trụ được qua, như qua một cơn bão. Passed và crossed dịch là “vượt qua”, nhưng nói về đường đi hay kỳ thi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-7",
+     "prompt": "The director seems to enjoy ___ controversy: every one of his films offends somebody.",
+     "options": [
+      "courting",
+      "flirting",
+      "dating",
+      "marrying"
+     ],
+     "answer": 0,
+     "explain": "“Every one of his films offends somebody” và ông ấy thích thế: court controversy. Flirt có thể dùng theo nghĩa bóng, nhưng phải có with: flirt with danger."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-8",
+     "prompt": "Although she signed the contract, she still ___ doubts about the price.",
+     "options": [
+      "ports",
+      "shelters",
+      "docks",
+      "harbours"
+     ],
+     "answer": 3,
+     "explain": "“… doubts” là harbour doubts: giữ mối nghi ngờ trong lòng mà không nói ra. Shelter là che chở, đi với người hoặc nơi trú."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-9",
+     "prompt": "After the announcement, a spokeswoman ___ questions from angry residents.",
+     "options": [
+      "kicked",
+      "batted",
+      "fielded",
+      "pitched"
+     ],
+     "answer": 2,
+     "explain": "“Questions from angry residents” dồn tới và cô ấy phải ứng phó: field questions, như người bắt bóng trong môn bóng chày. Pitch là ném đi, trái hướng với from."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-cum-co-dinh-3-10",
+     "prompt": "For thirty years he has fought publicly for the rights of farm workers. → For thirty years he has ___ the rights of farm workers. (CHAMPION ở dạng đúng, một từ)",
+     "answers": [
+      "championed"
+     ],
+     "explain": "“Fought publicly for” là champion dùng như động từ. Sau “has” cần phân từ hai: championed, và không có for.",
+     "meaning": {
+      "en": "For thirty years he has championed the rights of farm workers.",
+      "vi": "Suốt ba mươi năm, ông đã công khai đấu tranh cho quyền lợi của người làm nông."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-11",
+     "prompt": "Guests are expected to ___ local customs and take off their shoes at the door.",
+     "options": [
+      "spot",
+      "watch",
+      "witness",
+      "observe"
+     ],
+     "answer": 3,
+     "explain": "“… local customs and take off their shoes” là làm theo tục lệ: observe. Watch và witness chỉ là nhìn hoặc chứng kiến, không phải tuân theo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-3-12",
+     "prompt": "There is now a large ___ of evidence that the lake is recovering.",
+     "options": [
+      "figure",
+      "body",
+      "person",
+      "head"
+     ],
+     "answer": 1,
+     "explain": "“A large … of evidence” là a body of evidence: cả một khối bằng chứng. Figure có thể là hình người hoặc con số, nhưng không đi với of evidence."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc có tám chỗ trống",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "The library that lends drills",
+     "paras": [
+      "When the town council of Marfield announced that it might close the library to save money, most people assumed that the outcome was a foregone (1) ______. Fewer visitors came every year, and the old building had become a constant (2) ______ on the town's budget. But Teresa Coyle, who had worked there for twenty years, refused to give in. Instead of simply (3) ______ issue with the council's figures, she put forward a plan of her own: the library would lend out not only books but also drills, tents, sewing machines and anything else that most households need only once or twice a year.",
+      "The council had mixed feelings. Some members dismissed the plan as wishful thinking; others feared that it would put too great a (4) ______ on the few remaining staff. Coyle admitted that she had never run such a scheme and that the first months would be a steep learning curve. What won the argument was the way she explained, calmly and with a wealth of examples, how sharing would help the families who had (5) ______ the brunt of recent price rises.",
+      "Five years later, the contrast with the old library could hardly be more (6) ______. The building is busy every evening, and volunteers with a flair for repairs pass their skills on to teenagers. Other towns have begun to take an interest, and Coyle now spends much of her week (7) ______ questions from their councils. She always gives them the same warning. It is easy to pay lip service to sharing, she says, but such a project survives only if the council is prepared to (8) ______ its commitments even in years when money is short."
+     ]
+    }
+   ],
+   "gloss": {
+    "had become": "đã trở thành",
+    "had worked there": "đã làm việc ở đó",
+    "had never run": "chưa từng điều hành",
+    "books": "sách",
+    "dismissed the plan as": "gạt kế hoạch đi, coi nó là",
+    "feared": "lo rằng",
+    "too great a": "quá lớn",
+    "few remaining staff": "số ít nhân viên còn lại",
+    "won the argument": "thuyết phục được mọi người",
+    "spends much of her week": "dành phần lớn thời gian trong tuần",
+    "have begun to": "đã bắt đầu",
+    "is prepared to": "sẵn lòng",
+    "money is short": "thiếu tiền",
+    "foregone": "đã rõ từ trước (chỉ dùng trong cụm cố định)",
+    "brunt": "phần nặng nhất",
+    "calmly": "một cách bình tĩnh",
+    "hardly": "khó mà",
+    "give in": "chịu thua, nhượng bộ",
+    "put forward": "đưa ra, đề xuất",
+    "lend out": "cho mượn",
+    "drills": "máy khoan",
+    "mixed feelings": "nửa muốn nửa ngại",
+    "wishful thinking": "mơ hão, tưởng điều mình mong là thật",
+    "steep learning curve": "giai đoạn phải học nhanh, học nhiều",
+    "a wealth of": "rất nhiều, vô cùng phong phú",
+    "a flair for": "năng khiếu về",
+    "pass their skills on to": "truyền tay nghề lại cho",
+    "take an interest": "quan tâm, để ý tới",
+    "pay lip service to": "chỉ ủng hộ ngoài miệng"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-1",
+     "prompt": "Gap 1",
+     "options": [
+      "decision",
+      "solution",
+      "conclusion",
+      "result"
+     ],
+     "answer": 2,
+     "explain": "“A foregone …” chỉ đi với conclusion: kết cục ai cũng biết trước. Result đúng về nghĩa, nhưng a foregone result không phải cụm cố định."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-2",
+     "prompt": "Gap 2",
+     "options": [
+      "drain",
+      "leak",
+      "loss",
+      "waste"
+     ],
+     "answer": 0,
+     "explain": "“A constant … on the town's budget”: giới từ on đi với drain. Waste và loss cũng nói về mất tiền, nhưng đi với of: a waste of money."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-3",
+     "prompt": "Gap 3",
+     "options": [
+      "making",
+      "bringing",
+      "putting",
+      "taking"
+     ],
+     "answer": 3,
+     "explain": "“… issue with the council's figures” là take issue with: phản đối. Making hay bị chọn vì nói make a complaint, nhưng issue không đi với make trong cụm này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-4",
+     "prompt": "Gap 4",
+     "options": [
+      "tension",
+      "strain",
+      "stretch",
+      "pull"
+     ],
+     "answer": 1,
+     "explain": "“Put too great a … on the few remaining staff” là put a strain on. Tension cũng là căng thẳng, nhưng là tension between people, không đi với put … on."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-5",
+     "prompt": "Gap 5",
+     "options": [
+      "worn",
+      "held",
+      "borne",
+      "kept"
+     ],
+     "answer": 2,
+     "explain": "“… the brunt of” đi với bear; sau “had” là phân từ hai borne, có e ở cuối. Held cũng gợi việc mang, giữ, nhưng không đi với brunt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-6",
+     "prompt": "Gap 6",
+     "options": [
+      "stark",
+      "strict",
+      "steep",
+      "stiff"
+     ],
+     "answer": 0,
+     "explain": "“The contrast … could hardly be more …” cần tính từ đi với contrast: stark, rất rõ rệt. Steep đi với learning curve ở đoạn trên, không đi với contrast."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-7",
+     "prompt": "Gap 7",
+     "options": [
+      "pitching",
+      "landing",
+      "farming",
+      "fielding"
+     ],
+     "answer": 3,
+     "explain": "“Questions from their councils” gửi tới và cô ấy phải trả lời: fielding questions. Pitching là ném đi, tức là người đưa ra chứ không phải người nhận câu hỏi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-cum-co-dinh-4-8",
+     "prompt": "Gap 8",
+     "options": [
+      "obey",
+      "honour",
+      "deserve",
+      "admire"
+     ],
+     "answer": 1,
+     "explain": "“… its commitments even in years when money is short” là honour a commitment: giữ đúng cam kết. Obey đi với người hoặc mệnh lệnh, không đi với commitments."
+    }
+   ]
+  }
+ ]
+}

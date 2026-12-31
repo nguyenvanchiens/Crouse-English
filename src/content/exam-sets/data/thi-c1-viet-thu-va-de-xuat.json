@@ -1,0 +1,552 @@
+{
+ "slug": "thi-c1-viet-thu-va-de-xuat",
+ "level": "C1",
+ "vi": "Viết thư cho bạn và viết bản đề xuất",
+ "lead": "Bạn sẽ viết được một lá thư 220 đến 260 từ trả lời đủ mọi câu bạn mình hỏi, và một bản đề xuất cùng độ dài, có tiêu đề từng mục, gửi một ban quản lý. Trước đó bạn học cách nói cùng một ý bằng hai giọng: thân mật và trang trọng.",
+ "how": {
+  "title": "Cách viết thư cho bạn và viết đề xuất",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần Viết của một số kỳ thi C1 cho bạn chọn một trong vài đề, mỗi bài thường **220 đến 260 từ**. Hai đề hay có là **thư hoặc email cho một người bạn**, và **đề xuất** (proposal) gửi một ban, một hội hay người phụ trách. Đề thư cho một đoạn thư của bạn mình với vài câu hỏi. Đề đề xuất cho tình huống và mấy ghi chú phải bàn tới. Người chấm đọc cả hai với cùng hai câu hỏi trong đầu: người nhận đã biết đủ **mọi điều họ cần** chưa, và **giọng văn** có hợp với họ từ đầu đến cuối không."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước, cho cả hai bài.** **Một:** gạch chân từng câu hỏi hoặc từng ghi chú, đánh số. **Hai:** cạnh mỗi số, ghi câu trả lời bằng vài chữ, thêm một ví dụ cho ít nhất một số. **Ba:** mỗi số thành một đoạn (thư) hoặc một mục có tiêu đề (đề xuất). **Bốn:** viết câu đầu tiên, rồi đọc thầm xem nó là giọng nói với bạn hay giọng gửi ban quản lý; giữ đúng giọng ấy đến câu cuối. **Năm:** soát lại các số, đếm từ. Bạn thường có khoảng 45 phút cho mỗi bài: chừng 10 phút lên ý, 30 phút viết, 5 phút soát."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Thư cho bạn",
+     "Viết gì",
+     "Câu dùng được"
+    ],
+    "rows": [
+     [
+      "Mở đầu",
+      "Một hai câu vui hoặc buồn cùng bạn về tin bạn kể",
+      "What wonderful news! / I was so sorry to read about …"
+     ],
+     [
+      "Mỗi câu hỏi một đoạn",
+      "Trả lời ngay ở câu đầu đoạn, rồi lý do",
+      "You ask about … / As for …, / And would I do it again?"
+     ],
+     [
+      "Lời khuyên",
+      "Một việc cụ thể làm được, không nói chung chung",
+      "You'd be better off … / Whatever you do, don't …"
+     ],
+     [
+      "Ví dụ",
+      "Chuyện của bạn hoặc của một người quen, có chi tiết",
+      "My cousin tried that last year, and …"
+     ],
+     [
+      "Kết thư",
+      "Mong tin, một lời chào ấm áp",
+      "Keep me posted! / Lots of love, / All the best,"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“Is the course worth the money?” → Honestly? Yes, if you do the homework. I nearly gave up in the second week, but by June I could order a whole dinner in Spanish without once pointing at the menu.",
+    "vi": "“Khóa học ấy có đáng tiền không?” → Nói thật nhé? Đáng, nếu cậu chịu làm bài tập. Tuần thứ hai mình suýt bỏ cuộc, vậy mà đến tháng Sáu mình đã gọi được cả một bữa tối bằng tiếng Tây Ban Nha mà không phải chỉ tay vào thực đơn lần nào.",
+    "note": "Cách nghĩ: câu trả lời trước (Yes), điều kiện (if you do the homework), rồi ví dụ có thời điểm và một chi tiết nhìn thấy được. Nếu chỉ viết “The course is very good and useful” thì bạn mình vẫn chưa biết gì hơn."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Mục của đề xuất",
+     "Viết gì",
+     "Câu dùng được"
+    ],
+    "rows": [
+     [
+      "Introduction",
+      "Đề xuất về việc gì, dựa trên điều gì",
+      "The aim of this proposal is to … / It is based on …"
+     ],
+     [
+      "The present situation",
+      "Đang thiếu gì, ai cần",
+      "As things stand, …"
+     ],
+     [
+      "Proposal",
+      "Làm gì, cụ thể, và ai được lợi",
+      "With this in mind, I would suggest + V-ing …"
+     ],
+     [
+      "Costs, Possible concerns",
+      "Tốn bao nhiêu, ai làm; người ta lo gì, cách xử lý",
+      "The cost could be kept down by + V-ing … / Some residents may worry that … I would therefore recommend …"
+     ],
+     [
+      "Conclusion",
+      "Điều bạn mong họ quyết định",
+      "Should the committee wish to …, I would …"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Ý muốn nói",
+     "Với bạn",
+     "Với ban quản lý"
+    ],
+    "rows": [
+     [
+      "Khuyên nên làm gì",
+      "You'd be better off waiting.",
+      "Visitors would be well advised to wait."
+     ],
+     [
+      "Thử xem sao",
+      "Let's give it a go!",
+      "It could be introduced on a trial basis."
+     ],
+     [
+      "Không tốn mấy",
+      "It won't cost the earth.",
+      "It could be done at minimal cost."
+     ],
+     [
+      "Báo tin",
+      "I'll keep you posted.",
+      "All members will be kept informed."
+     ],
+     [
+      "Thiếu",
+      "There's never enough to go round.",
+      "Rooms are in short supply."
+     ]
+    ]
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp.** Thư: trả lời ba câu hỏi mà quên câu thứ tư, thường là câu nằm lẫn cuối đoạn; hoặc đang thân mật bỗng viết I would like to inform you. Đề xuất: chỉ kể ưu điểm mà lờ đi ghi chú về điều người ta lo; viết don't, lots of; đòi hỏi (you must) thay vì đề nghị. Tiêu đề từng mục phải ngắn và **báo đúng nội dung** bên dưới."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đánh số từng câu hỏi, từng ghi chú, viết xong soát lại từng số.",
+     "Thư: mỗi câu hỏi một đoạn, trả lời trước, lý do và ví dụ sau.",
+     "Đề xuất: tình hình, việc nên làm, chi phí, điều người ta lo, lời đề nghị; mỗi mục một tiêu đề.",
+     "Một giọng từ đầu đến cuối: với bạn thì rút gọn thoải mái, với ban quản lý thì viết đủ và dùng would."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Một ý, hai giọng: với bạn và với ban quản lý",
+   "task": "Learn the phrases. They stand in pairs: the first is what you would write to a friend, the second what you would write to a committee. (Only go to waste and put something to good use are different: they are opposites, and both fit either reader.) Then do the exercises.",
+   "words": [
+    {
+     "en": "the way things are",
+     "vi": "cứ như hiện giờ (với bạn)",
+     "ex": "The way things are at the moment, I can't even afford a weekend away."
+    },
+    {
+     "en": "as things stand",
+     "vi": "theo tình hình hiện nay (trang trọng)",
+     "ex": "As things stand, the hall can only be used in the daytime."
+    },
+    {
+     "en": "you'd be better off + V-ing",
+     "vi": "bạn nên … thì hơn (với bạn)",
+     "ex": "You'd be better off taking the train. There's nowhere to park."
+    },
+    {
+     "en": "be well advised to + V",
+     "vi": "nên (lời khuyên trang trọng)",
+     "ex": "Travellers would be well advised to book in advance."
+    },
+    {
+     "en": "give it a go",
+     "vi": "thử một phen xem sao (với bạn)",
+     "ex": "I'd never sung in a choir before, but I gave it a go."
+    },
+    {
+     "en": "on a trial basis",
+     "vi": "làm thử một thời gian (trang trọng)",
+     "ex": "The café will open on Sundays on a trial basis."
+    },
+    {
+     "en": "not cost the earth",
+     "vi": "không đến nỗi đắt (với bạn)",
+     "ex": "It's a lovely little hotel, and it doesn't cost the earth."
+    },
+    {
+     "en": "at minimal cost",
+     "vi": "với chi phí rất thấp (trang trọng)",
+     "ex": "The old lamps were replaced at minimal cost."
+    },
+    {
+     "en": "be a hit with",
+     "vi": "được (ai) thích mê (với bạn)",
+     "ex": "Your cake was a hit with my colleagues. There's none left!"
+    },
+    {
+     "en": "prove popular with",
+     "vi": "được (ai) ưa chuộng (trang trọng)",
+     "ex": "The evening tours have proved popular with local people."
+    },
+    {
+     "en": "be dying to + V",
+     "vi": "nóng lòng muốn (với bạn)",
+     "ex": "I'm dying to see the photos of your new flat."
+    },
+    {
+     "en": "welcome the opportunity to + V",
+     "vi": "rất mong có dịp để (trang trọng)",
+     "ex": "I would welcome the opportunity to discuss the plan with you."
+    },
+    {
+     "en": "keep somebody posted",
+     "vi": "có tin gì thì báo ngay (với bạn)",
+     "ex": "The interview's on Friday. I'll keep you posted."
+    },
+    {
+     "en": "keep somebody informed",
+     "vi": "thông báo đều cho ai (trang trọng)",
+     "ex": "The manager will keep all tenants informed of any changes."
+    },
+    {
+     "en": "enough to go round",
+     "vi": "đủ chia cho mọi người (với bạn)",
+     "ex": "There were only six chairs, so there weren't enough to go round."
+    },
+    {
+     "en": "in short supply",
+     "vi": "khan hiếm, thiếu (trang trọng)",
+     "ex": "Cheap flats are in short supply in most big cities."
+    },
+    {
+     "en": "take it from me",
+     "vi": "tin mình đi, mình biết mà (với bạn)",
+     "ex": "Take it from me, you don't want to drive there in August."
+    },
+    {
+     "en": "experience has shown that",
+     "vi": "kinh nghiệm cho thấy rằng (trang trọng)",
+     "ex": "Experience has shown that short meetings are the most useful."
+    },
+    {
+     "en": "go to waste",
+     "vi": "bị bỏ phí",
+     "ex": "Do have some more rice. It'd be a shame if it went to waste."
+    },
+    {
+     "en": "put something to good use",
+     "vi": "dùng vào việc có ích",
+     "ex": "The money from the sale was put to good use."
+    },
+    {
+     "en": "for one thing",
+     "vi": "một lý do là (với bạn)",
+     "ex": "I can't come on Friday. For one thing, there's nobody to look after the dog."
+    },
+    {
+     "en": "not least because",
+     "vi": "nhất là vì (trang trọng)",
+     "ex": "The market is worth a visit, not least because it is open all night."
+    },
+    {
+     "en": "here's a thought",
+     "vi": "mình vừa nghĩ ra thế này (với bạn)",
+     "ex": "Here's a thought: why don't we both take the Monday off?"
+    },
+    {
+     "en": "with this in mind",
+     "vi": "vì vậy, nghĩ đến điều này (trang trọng)",
+     "ex": "Many of our visitors are over seventy. With this in mind, we have added more seats."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-1",
+     "prompt": "You want an old friend to come and stay. Which sentence fits your e-mail to her?",
+     "options": [
+      "I would welcome the opportunity to receive you here in May.",
+      "With this in mind, I would suggest a visit in the month of May.",
+      "Here's a thought: come in May, when the whole street's in flower.",
+      "Visitors would be well advised to consider coming here in May."
+     ],
+     "answer": 2,
+     "explain": "“Here's a thought” cùng với dạng rút gọn street's là giọng nói với bạn. Ba câu kia đúng ngữ pháp nhưng nghe như thư của một cơ quan: welcome the opportunity, with this in mind, be well advised to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-2",
+     "prompt": "There are not enough parking spaces in the old town. → Parking spaces are in ___ in the old town. (SUPPLY, 2 từ)",
+     "answers": [
+      "short supply",
+      "limited supply",
+      "scarce supply",
+      "low supply"
+     ],
+     "explain": "Be in short supply: khan hiếm, thiếu so với nhu cầu. Đây là cách viết trang trọng cho there aren't enough … to go round.",
+     "meaning": {
+      "en": "Parking spaces are in short supply in the old town.",
+      "vi": "Chỗ đỗ xe trong khu phố cổ đang rất thiếu."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-3",
+     "prompt": "Take it ___ me: the last bus is never on time, so leave early. (một từ)",
+     "answers": [
+      "from"
+     ],
+     "explain": "Take it from me: tin mình đi, mình biết rõ chuyện này. Chỉ dùng khi chính người nói đã có kinh nghiệm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-4",
+     "prompt": "I'm not taking the flat. ___, it's miles from the station, and for another, the kitchen hasn't got a window.",
+     "options": [
+      "At first",
+      "For one thing",
+      "On the one hand",
+      "For once"
+     ],
+     "answer": 1,
+     "explain": "“And for another” ở vế sau báo trước cặp for one thing … for another: một lý do là …, lý do nữa là …. On the one hand đi với on the other hand để nêu hai mặt trái nhau, còn ở đây cả hai đều là lý do từ chối."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-5",
+     "wrong": "The library would be well advised buying more chairs.",
+     "answers": [
+      "The library would be well advised to buy more chairs.",
+      "The library would be well-advised to buy more chairs.",
+      "The library would be better off buying more chairs."
+     ],
+     "explain": "Be well advised đi với to + động từ, còn be better off mới đi với V-ing. Cụm đầu trang trọng hơn hẳn, nhưng nói thẳng với người nhận (you would be well advised to) thì dễ nghe như cảnh cáo; với ban quản lý, hãy viết I would recommend."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-6",
+     "prompt": "“Did the children like the puppet show?” “It was a huge ___ with them. They want to see it again tomorrow!”",
+     "options": [
+      "kick",
+      "strike",
+      "score",
+      "hit"
+     ],
+     "answer": 3,
+     "explain": "Be a hit with + người: được ai thích mê. Strike cũng là đánh trúng, nhưng danh từ strike là cuộc đình công hoặc cú đánh, không có nghĩa thành công."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-7",
+     "prompt": "The money left over from the party was put to good ___: it paid for a new oven. (một từ)",
+     "answers": [
+      "use",
+      "effect",
+      "purpose"
+     ],
+     "explain": "Put something to good use: dùng vào việc có ích. Use ở đây là danh từ, đọc là /juːs/."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-8",
+     "prompt": "“Let's try the new opening hours for three months and see what happens.” Which sentence says this in a proposal?",
+     "options": [
+      "The new hours could just be tried out, and then we'd see how it went.",
+      "The new hours could be tried on by all the visitors for three months.",
+      "The new hours could be introduced on a trial basis for three months.",
+      "The new hours could be given a go for three months or so."
+     ],
+     "answer": 2,
+     "explain": "“Introduced on a trial basis” vừa trang trọng vừa đủ ý thử một thời gian. “Given a go” và “we'd see how it went” đúng nghĩa nhưng là giọng nói chuyện với bạn, còn try on là mặc thử quần áo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-9",
+     "prompt": "We'd made thirty sandwiches, but forty people turned up, so there weren't enough to go ___.",
+     "options": [
+      "round",
+      "by",
+      "over",
+      "through"
+     ],
+     "answer": 0,
+     "explain": "Enough to go round: đủ chia cho tất cả, ở đây ba mươi cái không đủ cho bốn mươi người. Go by, go over và go through đều có thật, nhưng là trôi qua, xem lại và trải qua."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-10",
+     "prompt": "I'd advise you to buy a second-hand bike. → You'd be ___ a second-hand bike. (OFF, 3 từ)",
+     "answers": [
+      "better off buying",
+      "better off getting",
+      "better off with",
+      "better off choosing",
+      "better off purchasing"
+     ],
+     "explain": "You'd be better off + V-ing: làm thế thì có lợi cho bạn hơn. Better off with + danh từ cũng đúng. Lời khuyên này hợp với thư cho bạn bè.",
+     "meaning": {
+      "en": "You'd be better off buying a second-hand bike.",
+      "vi": "Cậu nên mua một chiếc xe đạp cũ thì hơn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-11",
+     "prompt": "The guided walks have ___ popular with families, so we are planning more of them for the spring.",
+     "options": [
+      "shown",
+      "proved",
+      "gone",
+      "done"
+     ],
+     "answer": 1,
+     "explain": "Prove + tính từ: tỏ ra, hóa ra là. Prove popular with là cách viết trang trọng của be a hit with. Show cần tân ngữ hoặc that, không đứng trực tiếp trước popular."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-12",
+     "prompt": "Chuyện chuyển nhà ra sao mình sẽ báo cho cậu.",
+     "words": [
+      "I'll",
+      "keep",
+      "you",
+      "posted",
+      "on",
+      "how",
+      "the",
+      "move",
+      "goes"
+     ],
+     "explain": "Keep somebody posted on + chuyện gì. Sau how là trật tự câu kể: how the move goes."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-13",
+     "prompt": "The hall is worth repairing, not ___ because it is the only place for weddings in the district. (nhất là, một từ)",
+     "answers": [
+      "least"
+     ],
+     "explain": "Not least because: nhất là vì, đưa ra một trong những lý do quan trọng nhất. Đừng hiểu least ở đây là ít nhất."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-14",
+     "prompt": "“Is the new gym expensive?” “Not at all. It doesn't cost the ___.”",
+     "options": [
+      "moon",
+      "sky",
+      "sea",
+      "earth"
+     ],
+     "answer": 3,
+     "explain": "Not cost the earth: không đến nỗi đắt. Đây là thành ngữ cố định; moon có trong ask for the moon, tức là đòi điều không thể."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-15",
+     "prompt": "Take some of these tomatoes home with you. It'd be a shame if they went to ___. (một từ)",
+     "answers": [
+      "waste"
+     ],
+     "explain": "Go to waste: bị bỏ phí, viết cho bạn hay cho ban quản lý đều được. Nói ngược lại là put something to good use: dùng vào việc có ích."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-thu-va-de-xuat-1-16",
+     "prompt": "Which sentence belongs in a proposal to a committee?",
+     "options": [
+      "As things stand, the sports hall is empty on four evenings a week.",
+      "The way things are, the sports hall just sits there in the evenings.",
+      "You really must do something about the sports hall in the evenings.",
+      "It'd be great if the sports hall wasn't always shut in the evenings!"
+     ],
+     "answer": 0,
+     "explain": "“As things stand” kèm một con số (“four evenings a week”) là cách nêu tình hình trang trọng, kiểm tra được. “You really must” là ra lệnh cho ban quản lý; hai câu còn lại là giọng than thở với bạn."
+    }
+   ]
+  },
+  {
+   "kind": "write",
+   "title": "Thư: Marta được mời đến thành phố của bạn làm việc",
+   "task": "You have received an e-mail from your friend Marta, who lives in another country. Read the part of it below and write your reply in 220–260 words in an appropriate style. Answer all her questions.",
+   "given": [
+    {
+     "title": "From Marta's e-mail",
+     "lines": [
+      "Guess what: I've been offered a year's work in your city, and they want my answer by the end of the month!",
+      "Would I get by without knowing the language, or should I start learning it now?",
+      "Should I find a flat from here, or wait until I've arrived?",
+      "You must have seen plenty of newcomers. What do they find hardest?",
+      "And you know me better than anybody. Be honest: do you think I'd be happy there?"
+     ]
+    }
+   ],
+   "prompt": "Viết thư trả lời Marta, 220 đến 260 từ. Trả lời đủ bốn câu cô ấy hỏi: ngôn ngữ, chuyện thuê nhà, điều người mới đến thấy khó nhất, và cô ấy có hợp với nơi bạn sống không. Cho lời khuyên cụ thể và kể ít nhất một ví dụ.",
+   "hints": [
+    "Mở đầu, vui cùng bạn: Hi Marta, / What wonderful news! / I'm dying to …",
+    "Câu hỏi 1, trả lời ngay rồi khuyên: You'd get by in … , but take it from me: you'd be better off …",
+    "Câu hỏi 2, một lời khuyên và một ví dụ cụ thể, tự nghĩ ra cũng được: As for the flat, whatever you do, don't … / A friend of mine …",
+    "Câu hỏi 3, một điều cụ thể ở nơi bạn sống, và cách vượt qua: Not …, believe it or not. For most of them it's …",
+    "Câu hỏi 4, nói thật, dựa vào tính bạn mình: And would you be happy here? Honestly, I think … / You've always …, so …",
+    "Kết thư: Keep me posted, won't you? / Lots of love,"
+   ],
+   "model": "Hi Marta,\n\nWhat wonderful news! I've read your e-mail three times, and I'm still smiling.\n\nLet's start with the language. You'd get by in English at work, but take it from me: you'd be better off learning a little now, even if it's only ten minutes a day. My colleague Ben arrived with twenty words, used every one of them at the market on his first morning, and had three new friends by lunchtime.\n\nAs for the flat, whatever you do, don't rent one from a photo. Ben did, and his “sea view” turned out to be a picture on the wall! Book a room for two weeks, have a good look round, and then decide. If you look outside the centre, a flat won't cost the earth.\n\nWhat do newcomers find hardest? Not the traffic, believe it or not. You get used to that in a week. For most of them it's October, when it rains for days on end and home seems very far away. That's when you need people, so say yes to every invitation, even if you've no idea what you'll be eating.\n\nAnd would you be happy here? Honestly, I think you would. You've been bored in that office for two years, and you've talked about living by the sea ever since I met you. I can't promise that you'll love every day of it, but you'd be sorry if you said no.\n\nKeep me posted, won't you? I'm dying to show you round.\n\nLots of love,\nLinh",
+   "checklist": [
+    "Tôi trả lời đủ bốn câu Marta hỏi, mỗi câu một đoạn, câu trả lời nằm ngay đầu đoạn.",
+    "Có ít nhất hai lời khuyên cụ thể mà cô ấy làm theo được.",
+    "Có ít nhất một ví dụ cụ thể (tự nghĩ ra cũng được): ai, ở đâu, chuyện gì đã xảy ra.",
+    "Một giọng thân mật từ lời chào đến lời kết, không có câu nào nghe như thư công ty.",
+    "Bài dài 220 đến 260 từ."
+   ],
+   "minWords": 220
+  },
+  {
+   "kind": "write",
+   "title": "Đề xuất: dùng sân thượng bỏ không vào việc gì?",
+   "task": "The residents' committee of the building where you live has put up the notice below. Write a proposal for the committee in 220–260 words in an appropriate style. Use headings and cover all three of your notes.",
+   "given": [
+    {
+     "title": "To all residents",
+     "lines": [
+      "The flat roof of our building has been locked for years. We now have a small sum of money to spend on it.",
+      "How should it be used? Residents are invited to send the committee a proposal before our next meeting."
+     ]
+    },
+    {
+     "title": "Your notes",
+     "lines": [
+      "1. What the building lacks, and who would use the roof",
+      "2. What has to be done, and how to keep the cost down",
+      "3. What some neighbours may worry about, and your answer"
+     ]
+    }
+   ],
+   "prompt": "Viết bản đề xuất 220 đến 260 từ gửi ban quản trị tòa nhà: nên dùng sân thượng vào việc gì. Bàn đủ ba ghi chú, chia mục có tiêu đề, giọng trang trọng, và kết bằng điều bạn mong ban quản trị quyết định.",
+   "hints": [
+    "Tên bản đề xuất, rồi Introduction: The aim of this proposal is to … / It is based on …",
+    "The present situation (ghi chú 1): As things stand, … / … is in short supply in …",
+    "Proposal: With this in mind, I would suggest turning the roof into … / This would appeal to …, not least because …",
+    "Costs (ghi chú 2): … could be done at minimal cost. / … have offered to …, so the main expenses would be …",
+    "Possible concerns (ghi chú 3): Some neighbours may worry about … / I would therefore recommend …",
+    "Conclusion: … on a trial basis … / Should the committee wish to …, I would welcome the opportunity to …"
+   ],
+   "model": "A garden on the roof\n\nIntroduction\nThe aim of this proposal is to show how our roof, which has been locked for years, could be put to good use. It is based on conversations with neighbours on every floor.\n\nThe present situation\nAs things stand, residents have nowhere to sit outside. Green space is in short supply in our district, and children play in the car park. Several older residents hardly know the people on the floor below.\n\nProposal\nWith this in mind, I would suggest turning the roof into a shared garden with wooden boxes for vegetables, a few benches and some shade. This would appeal to families and retired people alike, not least because it would give them a reason to meet.\n\nCosts\nMost of the work could be done at minimal cost. Two residents have offered to build the boxes from old doors, so the main expenses would be soil, a water tap and a higher fence. Volunteers would water the plants.\n\nPossible concerns\nSome neighbours may worry about noise and safety. I would therefore recommend opening the garden only between seven in the morning and nine at night, and having the roof checked by an engineer before any work begins.\n\nConclusion\nI would ask the committee to open the garden on a trial basis for six months. Experience has shown that people look after what they have built themselves. Should the committee wish to know more, I would welcome the opportunity to present the plan at the next meeting.",
+   "checklist": [
+    "Mỗi mục có một tiêu đề ngắn, nói đúng nội dung bên dưới.",
+    "Đủ ba ghi chú: thiếu gì và ai sẽ dùng, phải làm gì và giữ chi phí thấp ra sao, hàng xóm lo gì và cách xử lý.",
+    "Đề nghị của tôi cụ thể: ban quản trị đọc xong biết phải làm việc gì, trong bao lâu.",
+    "Giọng trang trọng, đề nghị bằng would và could, không rút gọn, không ra lệnh.",
+    "Bài dài 220 đến 260 từ, kể cả tiêu đề."
+   ],
+   "minWords": 220
+  }
+ ]
+}

@@ -30,6 +30,8 @@ export interface MultipleChoiceExercise extends ExerciseBase {
   prompt: string;
   options: string[];
   answer: number;
+  /** the options stay as they stand here: a list that several questions share */
+  inOrder?: true;
   explain?: string;
 }
 export interface FillBlankExercise extends ExerciseBase {

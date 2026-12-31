@@ -1,0 +1,568 @@
+{
+ "slug": "thi-c1-ghep-nguoi-noi",
+ "level": "C1",
+ "vi": "Ghép năm người nói với lý do và cảm xúc",
+ "lead": "Năm người lần lượt nói về cùng một chuyện, và bạn phải tìm ra lý do lẫn cảm xúc của từng người dù họ chỉ nói bóng gió. Sau bài này bạn biết cách nghe một lần cho hai câu hỏi và biết đoán cảm xúc từ việc người ta làm.",
+ "how": {
+  "title": "Cách làm bài ghép người nói với lý do và cảm xúc",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Một dạng bài nghe bậc C1: năm người, mỗi người nói chừng nửa phút về cùng một đề tài. Có **hai danh sách** phải làm trong cùng một lần nghe, chẳng hạn lý do (reason) và cảm xúc (feeling). Mỗi danh sách có tám lựa chọn cho năm người, nên **thừa ba**. Thường được nghe hai lần. Người nói gần như không bao giờ dùng đúng chữ trong lựa chọn."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Trước khi nghe, đọc cả hai danh sách và đổi mỗi lựa chọn thành một cảnh: to save money là tính toán, so giá; nervous là hỏi đi hỏi lại, ngủ không yên. **Bước 2.** Lần một, với mỗi người, ghi vài chữ cho lý do và vài chữ cho cảm xúc, bên cạnh ghi một hoặc hai lựa chọn có thể đúng. Lý do hay nằm ở phần đầu, cảm xúc bây giờ hay nằm ở phần sau, nhưng không phải lúc nào cũng thế. **Bước 3.** Lần hai, chọn hẳn. Bí một người thì làm người kế tiếp, đừng để mất cả hai. **Bước 4.** Ba lựa chọn còn lại: xem có cái nào hợp với ai đó hơn không."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Người ta nói",
+     "Cảm xúc phía sau",
+     "Dấu hiệu"
+    ],
+    "rows": [
+     [
+      "I've read her letter so often that it's coming apart.",
+      "Vui, trân trọng",
+      "Một việc làm đi làm lại"
+     ],
+     [
+      "He borrowed my car again. Again!",
+      "Bực, hết kiên nhẫn",
+      "Một chữ được nhắc lại"
+     ],
+     [
+      "I still can't walk past that house.",
+      "Còn đau, còn tiếc",
+      "Một điều người ta tránh"
+     ],
+     [
+      "I'd have said no, if anybody had asked me.",
+      "Bất bình",
+      "Vế if nói điều đã không xảy ra"
+     ],
+     [
+      "I check the door three times before I go to bed.",
+      "Lo sợ",
+      "Một thói quen mới"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“Why did I retire early? My knees would have done another five years. But the new manager was younger than my daughter, and he called me 'my friend' when he wanted something. I still wake up at five. I make my sandwiches, and then I remember.”",
+    "vi": "“Vì sao tôi nghỉ hưu sớm ư? Đầu gối tôi còn làm được năm năm nữa. Nhưng ông quản lý mới trẻ hơn con gái tôi, và cứ cần gì là ông ta gọi tôi là 'ông bạn'. Tôi vẫn thức dậy lúc năm giờ. Tôi làm bánh kẹp mang đi, rồi mới sực nhớ ra.”",
+    "note": "Lý do: không phải sức khỏe, vì đầu gối còn làm được năm năm nữa; là không hợp với quản lý mới (chữ But báo trước). Cảm xúc: vẫn làm bữa trưa mang đi rồi mới nhớ là đã nghỉ, tức là nhớ việc. Không có chữ nào như dislike hay miss."
+   },
+   {
+    "kind": "text",
+    "body": "**Bẫy hay gặp.** Người nói nêu một lý do rồi **gạt đi**: People assume …, Sure, … but …, It wasn't that …; lý do thật đến sau No, … hoặc It's more that … Một chữ trong lựa chọn vang lên ở **người khác**: hai người cùng nhắc đến sếp, nhưng chỉ một người nghỉ việc vì sếp. Và cảm xúc **lúc trước** không phải cảm xúc **bây giờ**: câu hỏi có now thì nỗi sợ của ngày đầu đi làm không tính."
+   },
+   {
+    "kind": "tip",
+    "body": "Phân vân giữa hai cảm xúc thì hỏi: cảm xúc này hướng vào **ai**? Ấm ức với người khác là resentful, trách chính mình là guilty, lo một chuyện sắp tới là apprehensive."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả hai danh sách trước, đổi mỗi lựa chọn thành một cảnh có thể nghe thấy.",
+     "Lý do nêu đầu tiên hay bị gạt đi: chờ No, but, It's more that.",
+     "Cảm xúc nằm trong việc người ta làm, tránh hoặc nhắc lại.",
+     "Hỏi cảm xúc ấy hướng vào ai, và là lúc trước hay bây giờ."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Mười hai từ gọi tên cảm xúc",
+   "task": "Learn the twelve words and phrases for feelings. Then do the exercises.",
+   "words": [
+    {
+     "en": "resentful",
+     "vi": "ấm ức vì thấy mình bị thiệt",
+     "ex": "She felt resentful that nobody else offered to help."
+    },
+    {
+     "en": "indignant",
+     "vi": "phẫn nộ vì thấy bất công",
+     "ex": "He was indignant at being treated like a thief."
+    },
+    {
+     "en": "exasperated",
+     "vi": "phát cáu vì chuyện lặp đi lặp lại",
+     "ex": "“Not again!” she said in an exasperated voice."
+    },
+    {
+     "en": "apprehensive",
+     "vi": "lo ngại chuyện sắp tới",
+     "ex": "I was a little apprehensive about meeting his parents."
+    },
+    {
+     "en": "wary",
+     "vi": "dè chừng, chưa dám tin",
+     "ex": "Be wary of offers that sound too good to be true."
+    },
+    {
+     "en": "disillusioned",
+     "vi": "vỡ mộng",
+     "ex": "Many of the young doctors soon became disillusioned."
+    },
+    {
+     "en": "sheepish",
+     "vi": "ngượng vì biết mình dại",
+     "ex": "He gave a sheepish smile and handed back my keys."
+    },
+    {
+     "en": "smug",
+     "vi": "đắc ý ra mặt, tự mãn",
+     "ex": "Don't look so smug. You only won by one point."
+    },
+    {
+     "en": "wistful",
+     "vi": "tiếc nhớ, hơi buồn",
+     "ex": "She sounded wistful when she talked about the old house."
+    },
+    {
+     "en": "torn between",
+     "vi": "giằng xé giữa hai điều",
+     "ex": "I'm torn between taking the job and going travelling."
+    },
+    {
+     "en": "out of place",
+     "vi": "lạc lõng",
+     "ex": "I felt out of place at a party full of lawyers."
+    },
+    {
+     "en": "at ease",
+     "vi": "thoải mái, không gượng gạo",
+     "ex": "The nurse soon put the children at ease."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-1",
+     "prompt": "“He said he'd mend the gate in spring. Then it was summer. I've asked him four times this month, and it's still lying on the grass.” How does the speaker feel?",
+     "options": [
+      "sheepish",
+      "exasperated",
+      "wistful",
+      "apprehensive"
+     ],
+     "answer": 1,
+     "explain": "Hỏi đến four times this month mà vẫn chưa xong: phát cáu vì chuyện lặp đi lặp lại là exasperated. Apprehensive là lo về chuyện sắp tới, ở đây không ai lo gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-2",
+     "prompt": "“I told everybody the map was wrong. Well, it turned out that I'd been holding it upside down.” How does the speaker feel?",
+     "options": [
+      "smug",
+      "indignant",
+      "wary",
+      "sheepish"
+     ],
+     "answer": 3,
+     "explain": "Người nói nhận ra chính mình cầm ngược bản đồ (upside down) nên ngượng: sheepish. Smug là đắc ý, chỉ hợp nếu người ấy đúng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-3",
+     "prompt": "“They all said nobody would pay to stay in a barn. We're full until October. I did tell them.” How does the speaker feel?",
+     "options": [
+      "smug",
+      "torn",
+      "disillusioned",
+      "resentful"
+     ],
+     "answer": 0,
+     "explain": "I did tell them là đắc ý vì mình đúng còn mọi người sai: smug. Resentful là ấm ức vì bị thiệt, còn người này thì đang kín phòng đến tháng Mười."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-4",
+     "prompt": "“It's the job I've always dreamed of. But it's on the other side of the world, and my parents are both over eighty.” How does the speaker feel?",
+     "options": [
+      "at ease",
+      "sheepish",
+      "torn",
+      "indignant"
+     ],
+     "answer": 2,
+     "explain": "Một bên là công việc mơ ước, một bên là cha mẹ già, nối bằng But: giằng xé là torn. Không có gì bất công nên không phải indignant."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-5",
+     "prompt": "“They charged my grandmother for calls she'd never made, and then they told her she must have forgotten!” How does the speaker feel?",
+     "options": [
+      "wistful",
+      "indignant",
+      "apprehensive",
+      "smug"
+     ],
+     "answer": 1,
+     "explain": "Bà bị tính tiền oan rồi còn bị bảo là lẫn: phẫn nộ vì bất công là indignant. Apprehensive là lo chuyện chưa xảy ra, còn chuyện này đã xảy ra rồi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-6",
+     "prompt": "“I became a teacher to change people's lives. These days I fill in forms about other forms.” How does the speaker feel?",
+     "options": [
+      "apprehensive",
+      "sheepish",
+      "smug",
+      "disillusioned"
+     ],
+     "answer": 3,
+     "explain": "Trước thì mong to change people's lives, nay chỉ điền giấy tờ: vỡ mộng là disillusioned. Sheepish là ngượng vì lỗi của mình, ở đây người nói không làm gì dại."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-1-7",
+     "prompt": "“The baker used to start at four, and by six the whole street smelt of bread. It's a phone shop now.” How does the speaker feel?",
+     "options": [
+      "wistful",
+      "wary",
+      "smug",
+      "apprehensive"
+     ],
+     "answer": 0,
+     "explain": "Used to và It's a phone shop now đặt cạnh nhau: tiếc nhớ một điều đã mất là wistful. Wary là dè chừng một điều có thể gây hại."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ghep-nguoi-noi-1-8",
+     "prompt": "One bit her when she was small, so she's still ___ of big dogs. (một từ, bắt đầu bằng w)",
+     "answers": [
+      "wary"
+     ],
+     "explain": "Wary of something là dè chừng điều gì. Đừng nhầm với weary là mệt mỏi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ghep-nguoi-noi-1-9",
+     "prompt": "Years later he was still deeply ___ of his brother's success. (RESENT)",
+     "answers": [
+      "resentful"
+     ],
+     "explain": "Sau was và trạng từ deeply cần tính từ: resent thêm -ful thành resentful. Resentful of something là ấm ức về điều gì."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ghep-nguoi-noi-1-10",
+     "prompt": "I'm torn ___ staying here and moving closer to my children. (một từ)",
+     "answers": [
+      "between"
+     ],
+     "explain": "Torn between A and B là giằng xé giữa hai điều; dấu hiệu là chữ and nối staying với moving."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ghep-nguoi-noi-1-11",
+     "prompt": "Most of us were a little ___ about the interview. (APPREHENSION)",
+     "answers": [
+      "apprehensive"
+     ],
+     "explain": "Sau were a little cần tính từ: apprehension đổi đuôi -sion thành -sive. Apprehensive about something là lo ngại về điều sắp tới."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ghep-nguoi-noi-1-12",
+     "prompt": "After two years in politics she went home, completely ___. (ILLUSION)",
+     "answers": [
+      "disillusioned"
+     ],
+     "explain": "Illusion là ảo tưởng; thêm dis- và -ed thành disillusioned, người đã mất ảo tưởng, tức là vỡ mộng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ghep-nguoi-noi-1-13",
+     "prompt": "In my old jeans I felt completely out of ___ among all those dark suits. (một từ)",
+     "answers": [
+      "place"
+     ],
+     "explain": "Out of place là lạc lõng, không hợp với chỗ mình đang đứng."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ghep-nguoi-noi-1-14",
+     "wrong": "She made everybody feel at easy from the first minute.",
+     "answers": [
+      "She made everybody feel at ease from the first minute."
+     ],
+     "explain": "At ease là một cụm cố định với danh từ ease. Easy là tính từ, không đứng sau at."
+    }
+   ]
+  },
+  {
+   "kind": "listen",
+   "title": "Trở về nơi mình lớn lên",
+   "task": "You will hear five people talking about moving back to the town where they grew up. While you listen, do both tasks. Questions 1–5: choose the reason why each speaker moved back. Questions 6–10: choose how each speaker feels now. In each list there are three answers you do not need.",
+   "lines": [
+    {
+     "who": "Speaker 1",
+     "voice": "bm_george",
+     "en": "People assume I came for the garden. Well, it is a nice garden. No, Mum had started ringing me at the office to ask what day it was. And that Easter I opened her fridge and found the iron in it, and I handed in my notice the same week.",
+     "vi": "Ai cũng tưởng tôi về vì khu vườn. Ừ thì vườn đẹp thật. Không phải, mẹ tôi bắt đầu gọi đến văn phòng tôi để hỏi hôm nay là thứ mấy. Rồi dịp Phục sinh năm ấy tôi mở tủ lạnh của mẹ, thấy cái bàn là nằm trong đó, và ngay tuần ấy tôi nộp đơn xin nghỉ việc."
+    },
+    {
+     "who": "Speaker 1",
+     "voice": "bm_george",
+     "en": "My sister lives twenty minutes away. She sends beautiful flowers, I can't deny that. And every Sunday she phones to tell me which vegetables Mum ought to be eating. I'm up four times a night, and she gives me recipes. These days I just let it ring.",
+     "vi": "Em gái tôi ở cách đây hai mươi phút. Nó gửi hoa đẹp lắm, tôi không chối. Và Chủ nhật nào nó cũng gọi để bảo tôi mẹ nên ăn rau gì. Tôi thì mỗi đêm dậy bốn lần, còn nó cho tôi công thức nấu ăn. Dạo này tôi cứ để chuông kêu."
+    },
+    {
+     "who": "Speaker 2",
+     "voice": "bf_emma",
+     "en": "We had two rooms in the capital, with the baby asleep in what the agent had called a study, and I adored it: the markets, the theatres, even the noise. Then one evening I sat down with the figures and worked out that we'd have our own front door when I was sixty-eight.",
+     "vi": "Nhà tôi thuê hai phòng ở thủ đô, em bé ngủ trong cái mà bên môi giới gọi là phòng làm việc, và tôi mê nơi ấy: chợ, nhà hát, cả tiếng ồn. Rồi một tối tôi ngồi xuống với mấy con số và tính ra là đến năm sáu mươi tám tuổi tôi mới có cánh cửa nhà của riêng mình."
+    },
+    {
+     "who": "Speaker 2",
+     "voice": "bf_emma",
+     "en": "I cried all the way down the motorway. Two years, I told everyone, and then we're off again. And last week somebody asked me when we were going back, and I had to think what she meant. I go rowing on Tuesdays. Me! There's mud on every shoe I own, and I can't seem to mind.",
+     "vi": "Tôi khóc suốt dọc đường cao tốc. Hai năm thôi, tôi bảo mọi người thế, rồi nhà tôi lại đi. Vậy mà tuần trước có người hỏi bao giờ chúng tôi quay lại, tôi phải nghĩ một lúc mới hiểu cô ấy nói gì. Thứ Ba nào tôi cũng đi chèo thuyền. Tôi cơ đấy! Đôi giày nào của tôi cũng dính bùn, mà chẳng hiểu sao tôi không thấy phiền."
+    },
+    {
+     "who": "Speaker 3",
+     "voice": "am_michael",
+     "en": "I had a good job and a view of the river. But my brother operates on hearts for a living, and my sister can't tell a nail from a screw. So the night Dad took off his apron and laid it on the kitchen table, nobody said a thing. They all just looked at me.",
+     "vi": "Tôi có việc làm tốt và một khung cửa nhìn ra sông. Nhưng anh tôi là bác sĩ mổ tim, còn em gái tôi thì không phân biệt nổi cái đinh với cái ốc vít. Nên cái đêm bố cởi tạp dề ra đặt lên bàn bếp, chẳng ai nói gì. Cả nhà chỉ nhìn tôi."
+    },
+    {
+     "who": "Speaker 3",
+     "voice": "am_michael",
+     "en": "The bank gave us a year. That was six years ago, and this spring we opened the second store. Dad still comes by on Fridays. He walks up and down, moves a can of paint or two, and goes home without a word. From him, that's a round of applause.",
+     "vi": "Ngân hàng cho chúng tôi một năm. Đó là chuyện sáu năm trước, và mùa xuân này chúng tôi mở cửa hàng thứ hai. Thứ Sáu nào bố cũng ghé. Ông đi lên đi xuống, xê dịch một hai hộp sơn, rồi về chẳng nói một lời. Với ông, thế là một tràng vỗ tay rồi đấy."
+    },
+    {
+     "who": "Speaker 4",
+     "voice": "af_bella",
+     "en": "Sure, the rent was crazy, but I'd always managed the rent. It's more that there were two names on the mailbox, and I couldn't bring myself to scratch one of them off. An apartment gets very quiet with only one toothbrush in it.",
+     "vi": "Đúng, tiền thuê nhà cao điên rồ, nhưng tôi vẫn xoay được mà. Chuyện là trên hòm thư có hai cái tên, và tôi không đành lòng cạo đi một tên. Căn hộ chỉ còn một chiếc bàn chải đánh răng thì im ắng lắm."
+    },
+    {
+     "who": "Speaker 4",
+     "voice": "af_bella",
+     "en": "I figured I'd just slip back in here. And they've been sweet, the whole gang from school. But somebody says “the night of the boat”, and they all start laughing. Then one of them turns around and explains it to me, nice and slow, like I'm here on vacation.",
+     "vi": "Tôi cứ nghĩ mình sẽ hòa nhập lại dễ thôi. Mà họ cũng dễ thương, cả hội bạn học cũ. Nhưng có ai đó nhắc “cái đêm trên thuyền”, thế là cả bọn cười ồ. Rồi một người quay sang giải thích cho tôi, thật chậm rãi, như thể tôi đến đây nghỉ mát."
+    },
+    {
+     "who": "Speaker 5",
+     "voice": "bf_isabella",
+     "en": "Nobody told me to leave. My doctor only asked how many hours I'd spent at my desk that week, and how many I'd slept, and when I told her, she put down her pen. They did offer me a lighter post, for the same money. But I'd begun to forget the names of people I'd known for years.",
+     "vi": "Chẳng ai bảo tôi phải đi. Bác sĩ chỉ hỏi tuần ấy tôi ngồi ở bàn làm việc bao nhiêu tiếng, ngủ bao nhiêu tiếng, và khi nghe tôi trả lời, bà đặt bút xuống. Công ty có đề nghị một vị trí nhẹ hơn, lương vẫn thế. Nhưng tôi đã bắt đầu quên tên những người mình quen bao năm."
+    },
+    {
+     "who": "Speaker 5",
+     "voice": "bf_isabella",
+     "en": "I sleep now. I grow beans. But there were four of us in that team, and they never replaced me. Ana's the one I'd talked into joining, and she sends me such cheerful messages. At two in the morning. Nobody who's all right sends cheerful messages at two in the morning.",
+     "vi": "Giờ tôi ngủ được. Tôi trồng đậu. Nhưng nhóm ấy có bốn người, và họ chẳng tuyển ai thay tôi. Ana là người tôi đã rủ vào làm, và cô ấy nhắn cho tôi những tin vui vẻ lắm. Lúc hai giờ sáng. Chẳng ai đang ổn mà lại nhắn tin vui vẻ lúc hai giờ sáng cả."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-1",
+     "prompt": "Speaker 1 moved back",
+     "options": [
+      "to get a child into a good school.",
+      "to recover from working too hard.",
+      "to be able to afford a home.",
+      "to look for work after losing a job.",
+      "to be near a relative who needed help.",
+      "to get over the end of a relationship.",
+      "to support a partner's career.",
+      "to take over the family business."
+     ],
+     "answer": 4,
+     "inOrder": true,
+     "explain": "Mẹ gọi để hỏi what day it was và để bàn là trong tủ lạnh: mẹ đã lẫn, cần người trông. I handed in my notice là tự xin nghỉ, không phải mất việc."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-2",
+     "prompt": "Speaker 2 moved back",
+     "options": [
+      "to get a child into a good school.",
+      "to recover from working too hard.",
+      "to be able to afford a home.",
+      "to look for work after losing a job.",
+      "to be near a relative who needed help.",
+      "to get over the end of a relationship.",
+      "to support a partner's career.",
+      "to take over the family business."
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Cô ngồi tính with the figures và thấy phải đến sáu mươi tám tuổi mới có our own front door: ở thủ đô thì không mua nổi nhà. Em bé chỉ cho thấy nhà chật, cô không nói gì về trường học."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-3",
+     "prompt": "Speaker 3 moved back",
+     "options": [
+      "to get a child into a good school.",
+      "to recover from working too hard.",
+      "to be able to afford a home.",
+      "to look for work after losing a job.",
+      "to be near a relative who needed help.",
+      "to get over the end of a relationship.",
+      "to support a partner's career.",
+      "to take over the family business."
+     ],
+     "answer": 7,
+     "inOrder": true,
+     "explain": "Bố took off his apron, anh và em đều không làm được, They all just looked at me, rồi we opened the second store: anh nhận cửa hàng của nhà. Anh có a good job nên không phải về tìm việc."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-4",
+     "prompt": "Speaker 4 moved back",
+     "options": [
+      "to get a child into a good school.",
+      "to recover from working too hard.",
+      "to be able to afford a home.",
+      "to look for work after losing a job.",
+      "to be near a relative who needed help.",
+      "to get over the end of a relationship.",
+      "to support a partner's career.",
+      "to take over the family business."
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "Two names on the mailbox, nay chỉ còn only one toothbrush: người kia đã đi. Tiền thuê nhà bị gạt ngay (I'd always managed the rent), nên không phải vì không đủ tiền ở."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-5",
+     "prompt": "Speaker 5 moved back",
+     "options": [
+      "to get a child into a good school.",
+      "to recover from working too hard.",
+      "to be able to afford a home.",
+      "to look for work after losing a job.",
+      "to be near a relative who needed help.",
+      "to get over the end of a relationship.",
+      "to support a partner's career.",
+      "to take over the family business."
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Bác sĩ nghe số giờ at my desk và số giờ ngủ rồi she put down her pen, còn cô thì bắt đầu quên tên người quen: cô kiệt sức vì làm việc. Cô không mất việc, công ty còn offer me a lighter post."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-6",
+     "prompt": "Speaker 1 now feels",
+     "options": [
+      "proud of what has been achieved.",
+      "worried about money.",
+      "guilty about people left behind.",
+      "resentful towards someone in the family.",
+      "eager to leave again.",
+      "surprised at how happy life is there.",
+      "like a stranger among old friends.",
+      "relieved that a relative is better."
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "I'm up four times a night, and she gives me recipes: em gái ở gần mà chỉ khuyên qua điện thoại, nên anh cứ let it ring. Beautiful flowers không phải lời khen thật lòng, và mẹ thì chưa đỡ hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-7",
+     "prompt": "Speaker 2 now feels",
+     "options": [
+      "proud of what has been achieved.",
+      "worried about money.",
+      "guilty about people left behind.",
+      "resentful towards someone in the family.",
+      "eager to leave again.",
+      "surprised at how happy life is there.",
+      "like a stranger among old friends.",
+      "relieved that a relative is better."
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "Có người hỏi bao giờ quay lại mà I had to think what she meant, rồi Me! và I can't seem to mind: cô ngạc nhiên vì mình lại thích nơi này. Ý định đi sau two years là chuyện hồi mới về."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-8",
+     "prompt": "Speaker 3 now feels",
+     "options": [
+      "proud of what has been achieved.",
+      "worried about money.",
+      "guilty about people left behind.",
+      "resentful towards someone in the family.",
+      "eager to leave again.",
+      "surprised at how happy life is there.",
+      "like a stranger among old friends.",
+      "relieved that a relative is better."
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Ngân hàng chỉ cho một năm, vậy mà sáu năm sau we opened the second store, và sự im lặng của bố là a round of applause: anh tự hào. The bank gave us a year là khó khăn đã qua, không phải nỗi lo bây giờ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-9",
+     "prompt": "Speaker 4 now feels",
+     "options": [
+      "proud of what has been achieved.",
+      "worried about money.",
+      "guilty about people left behind.",
+      "resentful towards someone in the family.",
+      "eager to leave again.",
+      "surprised at how happy life is there.",
+      "like a stranger among old friends.",
+      "relieved that a relative is better."
+     ],
+     "answer": 6,
+     "inOrder": true,
+     "explain": "Cả hội cười một chuyện cô không biết, rồi có người explains it to me như thể cô here on vacation: cô thành người ngoài giữa bạn cũ. Cô không nói muốn đi, vacation chỉ là một so sánh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ghep-nguoi-noi-2-10",
+     "prompt": "Speaker 5 now feels",
+     "options": [
+      "proud of what has been achieved.",
+      "worried about money.",
+      "guilty about people left behind.",
+      "resentful towards someone in the family.",
+      "eager to leave again.",
+      "surprised at how happy life is there.",
+      "like a stranger among old friends.",
+      "relieved that a relative is better."
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "They never replaced me, Ana là the one I'd talked into joining, và cô ấy còn thức lúc hai giờ sáng: người nói thấy mình có lỗi với nhóm cũ. I sleep now cho biết cô đã khỏe, nhưng sau But mới là điều cô nghĩ tới."
+    }
+   ],
+   "sound": {
+    "hash": "00a8e58f",
+    "bytes": 1018172,
+    "seconds": 203.5,
+    "at": [
+     0.2,
+     19.07,
+     41.59,
+     61.59,
+     86.32,
+     104.36,
+     124.55,
+     141.83,
+     163.79,
+     183.23
+    ]
+   }
+  }
+ ]
+}

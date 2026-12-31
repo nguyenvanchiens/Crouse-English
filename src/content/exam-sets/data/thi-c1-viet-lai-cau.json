@@ -1,0 +1,720 @@
+{
+ "slug": "thi-c1-viet-lai-cau",
+ "level": "C1",
+ "vi": "Viết lại câu, tạo từ và điền từ vào bài",
+ "lead": "Bạn sẽ biết viết câu thứ hai với một từ cho sẵn mà không làm đổi nghĩa, tạo đúng dạng của từ in hoa trong bài, và tự tìm một từ cho chỗ trống không có lựa chọn nào.",
+ "how": {
+  "title": "Cách làm bài viết lại câu và điền từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 có ba kiểu bài nhỏ. **Viết lại câu**: đề cho một câu, một từ in hoa và câu thứ hai có chỗ trống. Bạn điền **ba đến sáu từ**, trong đó có từ in hoa, sao cho hai câu cùng nghĩa. **Tạo từ**: một bài có chỗ trống, cạnh mỗi chỗ là một từ gốc in hoa để bạn đổi thành dạng đúng. **Điền một từ**: một bài có chỗ trống mà không có lựa chọn, mỗi chỗ đúng một từ."
+   },
+   {
+    "kind": "text",
+    "body": "**Viết lại câu, theo thứ tự.** Một: gạch dưới phần của câu đầu chưa có trong câu thứ hai, vì đó là nghĩa bạn phải đưa vào chỗ trống. Hai: nhìn từ in hoa và hỏi nó thuộc cụm hay cấu trúc nào. Từ này phải **giữ nguyên dạng**, không thêm -s, -ed hay -ing. Ba: viết, rồi đếm từ; ở nhiều đề, dạng viết tắt như don't tính là hai từ. Bốn: đọc lại hai câu và soát thì, phủ định, người làm. Bỏ sót một ý nhỏ cũng mất điểm."
+   },
+   {
+    "kind": "example",
+    "en": "The strike forced us to cancel the trip. → Because of the strike, we had no ___ the trip. (CHOICE)",
+    "vi": "Cuộc đình công buộc chúng tôi phải hủy chuyến đi. → Vì đình công, chúng tôi không còn cách nào khác ngoài hủy chuyến đi.",
+    "note": "Phần còn thiếu là forced us to cancel. Trước chỗ trống có had no, từ cho sẵn là CHOICE: cụm cần tìm là have no choice but to + động từ. Điền choice but to cancel: bốn từ, CHOICE giữ nguyên dạng, nghĩa không đổi."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Nghĩa và cách dùng",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "that of",
+      "Thay cho danh từ số ít hoặc không đếm được vừa nhắc, để khỏi lặp",
+      "The climate here is similar to that of southern Spain."
+     ],
+     [
+      "those of",
+      "Như trên, thay cho danh từ số nhiều",
+      "Her methods differ from those of her teacher."
+     ],
+     [
+      "if anything",
+      "Không phải vậy; có chăng thì còn ngược lại",
+      "He wasn't angry. If anything, he was relieved."
+     ],
+     [
+      "not unlike",
+      "Khá giống: hai lần phủ định thành một lời khẳng định nhẹ",
+      "The fruit is not unlike a small pear."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trước đuôi -able",
+     "Động từ",
+     "Tính từ"
+    ],
+    "rows": [
+     [
+      "Phụ âm + y: đổi y thành i",
+      "deny, justify",
+      "deniable, justifiable"
+     ],
+     [
+      "Nguyên âm + y: giữ y",
+      "enjoy, pay",
+      "enjoyable, payable"
+     ],
+     [
+      "Bỏ e câm ở cuối",
+      "value, advise",
+      "valuable, advisable"
+     ],
+     [
+      "-ce, -ge: thường giữ e",
+      "trace, change",
+      "traceable, changeable"
+     ],
+     [
+      "Nhấn âm cuối, một nguyên âm + một phụ âm: gấp đôi phụ âm",
+      "forget, control",
+      "forgettable, controllable"
+     ],
+     [
+      "-ate: thường bỏ cả đuôi này",
+      "tolerate, demonstrate",
+      "tolerable, demonstrable"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Tạo từ:** xác định loại từ mà chỗ trống cần (giữa the và of là danh từ, ngay trước danh từ thường là tính từ), rồi hỏi câu cần nghĩa khẳng định hay **phủ định**. Ví dụ The report was full of ___ (ACCURATE): sau of cần danh từ, và full of ở đây là lời chê, nên viết **inaccuracies**. Ở C1 có khi phải đổi hai lần như thế: thêm cả un-, in- hoặc dis- lẫn đuôi. **Điền một từ:** phần lớn là từ ngữ pháp như giới từ, đại từ, từ nối, trợ động từ. Hãy đọc hết câu, vì từ quyết định có khi nằm ở nửa sau: gặp or not thì nghĩ tới whether."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "House prices in the capital are higher than that of other cities.",
+    "right": "House prices in the capital are higher than those of other cities.",
+    "why": "Từ được thay là prices, số nhiều, nên phải là those. Hãy tìm lại danh từ gốc trước khi chọn that hay those."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Gạch dưới phần nghĩa còn thiếu, rồi hỏi từ in hoa thuộc cụm nào.",
+     "Giữ nguyên dạng từ cho sẵn, đếm đủ **ba đến sáu từ**, soát thì và phủ định.",
+     "**That of** cho số ít, **those of** cho số nhiều; **if anything** là có chăng thì ngược lại; **not unlike** là khá giống.",
+     "Tạo từ: xác định loại từ trước, nghĩa phủ định sau, chính tả cuối cùng.",
+     "Điền một từ: đọc hết câu rồi mới viết."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Khởi động: that of, if anything, not unlike, đuôi -able",
+   "task": "Complete or correct each sentence, or choose what the speaker means. Where a word is given in capitals, use it in the right form.",
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-lai-cau-1-1",
+     "prompt": "The working hours of nurses are often longer than ___ of office staff.",
+     "options": [
+      "that",
+      "these",
+      "those",
+      "ones"
+     ],
+     "answer": 2,
+     "explain": "Từ được thay là “working hours”, số nhiều, nên dùng those of. That chỉ thay cho danh từ số ít; ones không đứng một mình trước of ở đây."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-2",
+     "prompt": "The design of the new bridge is strikingly similar to ___ of the old one. (một từ)",
+     "answers": [
+      "that"
+     ],
+     "explain": "Từ được thay là “the design”, số ít: that of the old one. Không dùng it, vì sau it không thể có of."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-viet-lai-cau-1-3",
+     "wrong": "The population of the north is much smaller than those of the south.",
+     "answers": [
+      "The population of the north is much smaller than that of the south.",
+      "The population of the north is much smaller than the population of the south.",
+      "The population of the north is much smaller than the south's."
+     ],
+     "explain": "“The population” là số ít nên đại từ thay cho nó là that: than that of the south."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-lai-cau-1-4",
+     "prompt": "I don't think the price has gone down. If ___, it has gone up a little.",
+     "options": [
+      "something",
+      "anything",
+      "nothing",
+      "everything"
+     ],
+     "answer": 1,
+     "explain": "Sau câu phủ định “I don't think the price has gone down”, if anything mở ra điều ngược lại: có chăng thì còn tăng. If something không phải cụm cố định."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-lai-cau-1-5",
+     "prompt": "“The second film isn't better than the first. If anything, it's worse.” What does the speaker mean?",
+     "options": [
+      "The second film is certainly no better, and perhaps worse.",
+      "The second film is worse than the first in every way.",
+      "The two films are of exactly the same quality.",
+      "The second film is worse, but only in one scene."
+     ],
+     "answer": 0,
+     "explain": "“If anything, it's worse” là có chăng thì còn kém hơn: người nói chỉ nghiêng về phía ấy. “In every way” mạnh hơn hẳn điều được nói ra."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-lai-cau-1-6",
+     "prompt": "“Her voice is not unlike her mother's.” This means that the two voices are ___.",
+     "options": [
+      "quite different",
+      "exactly the same",
+      "equally pleasant",
+      "rather similar"
+     ],
+     "answer": 3,
+     "explain": "“Not unlike” gồm hai lần phủ định nên thành khẳng định nhẹ: khá giống. Nếu chỉ nhìn chữ unlike thì dễ chọn nhầm quite different."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-7",
+     "prompt": "The smell was rather similar to that of fresh bread. → The smell was ___ that of fresh bread. (UNLIKE, 2 từ)",
+     "answers": [
+      "not unlike"
+     ],
+     "explain": "“Rather similar to” đổi thành not unlike. Sau unlike không có to.",
+     "meaning": {
+      "en": "The smell was not unlike that of fresh bread.",
+      "vi": "Mùi ấy khá giống mùi bánh mì mới ra lò."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-8",
+     "prompt": "It is ___ that nobody told the residents in time. (REGRET, tính từ đuôi -able)",
+     "answers": [
+      "regrettable"
+     ],
+     "explain": "Regret nhấn ở âm cuối và kết thúc bằng một nguyên âm + một phụ âm nên gấp đôi t: regrettable, đáng tiếc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-9",
+     "prompt": "With no debts and a job she loves, she is in an ___ position. (ENVY, tính từ đuôi -able)",
+     "answers": [
+      "enviable"
+     ],
+     "explain": "Envy kết thúc bằng phụ âm + y nên y đổi thành i: enviable, đáng ghen tị."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-10",
+     "prompt": "My grandmother's letters are ___: there are no copies anywhere. (REPLACE, nghĩa phủ định)",
+     "answers": [
+      "irreplaceable",
+      "unreplaceable"
+     ],
+     "explain": "“There are no copies” cho thấy cần nghĩa phủ định: irreplaceable, không gì thay được. Giữ e sau c để c vẫn đọc là /s/."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-11",
+     "prompt": "After the fire, the old theatre was almost ___. (RECOGNISE, nghĩa phủ định)",
+     "answers": [
+      "unrecognisable",
+      "unrecognizable"
+     ],
+     "explain": "“After the fire” cho thấy nhà hát đã khác hẳn: unrecognisable, khó nhận ra. Bỏ e trước -able; viết với z cũng đúng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-1-12",
+     "prompt": "It was hot, but with a light wind the heat was quite ___. (TOLERATE, tính từ đuôi -able)",
+     "answers": [
+      "tolerable"
+     ],
+     "explain": "Động từ đuôi -ate thường bỏ cả đuôi ấy trước -able: tolerate thành tolerable, chịu được. Không viết toleratable."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Viết lại câu với từ cho sẵn",
+   "task": "Complete the second sentence so that it has a similar meaning to the first, using the word given. Do not change the word given. You must use between three and six words, including the word given.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-1",
+     "prompt": "I only understood how serious the problem was when I read the report. → Not ___ the report did I understand how serious the problem was. (UNTIL, 3–6 từ)",
+     "answers": [
+      "until I read",
+      "until I had read",
+      "until I'd read",
+      "until after I read",
+      "until after I had read",
+      "until after I'd read"
+     ],
+     "explain": "“Only … when” đổi thành Not until + mệnh đề, và phần đảo “did I understand” đã có sẵn ở vế chính. Trong mệnh đề sau until không đảo: until I read, không viết until did I read.",
+     "meaning": {
+      "en": "Not until I read the report did I understand how serious the problem was.",
+      "vi": "Mãi đến khi đọc bản báo cáo, tôi mới hiểu vấn đề nghiêm trọng đến mức nào."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-2",
+     "prompt": "If our neighbours hadn't helped us, we would have lost everything. → Had it ___ our neighbours' help, we would have lost everything. (FOR, 3–6 từ)",
+     "answers": [
+      "not been for"
+     ],
+     "explain": "“If our neighbours hadn't helped” đổi thành Had it not been for + danh từ. Khi đảo ngữ, not đứng sau chủ ngữ it.",
+     "meaning": {
+      "en": "Had it not been for our neighbours' help, we would have lost everything.",
+      "vi": "Nếu không nhờ hàng xóm giúp thì chúng tôi đã mất hết."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-3",
+     "prompt": "This soup tastes rather like my grandmother's soup. → The taste of this soup is ___ my grandmother's. (UNLIKE, 3–6 từ)",
+     "answers": [
+      "not unlike that of",
+      "not unlike the taste of",
+      "not entirely unlike that of",
+      "not altogether unlike that of",
+      "not entirely unlike the taste of",
+      "not altogether unlike the taste of",
+      "not completely unlike that of",
+      "not so unlike that of",
+      "not completely unlike the taste of"
+     ],
+     "explain": "“Rather like” thành not unlike, còn vị được so với vị nên cần that of. Chỉ viết not unlike thì mới có hai từ, và vị lại bị so với món súp.",
+     "meaning": {
+      "en": "The taste of this soup is not unlike that of my grandmother's.",
+      "vi": "Món súp này có vị khá giống món súp của bà tôi."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-4",
+     "prompt": "I don't think he's lazy. In fact, he may even work harder than the rest of us. → I don't think he's lazy: ___ harder than the rest of us. (ANYTHING, 3–6 từ)",
+     "answers": [
+      "if anything, he works",
+      "if anything, he may work",
+      "if anything, he might work",
+      "if anything, he may even work",
+      "if anything, he might even work",
+      "if anything, he is working",
+      "if anything, he's working",
+      "if anything, he probably works",
+      "if anything, he may well work",
+      "if anything, he tends to work",
+      "if anything, I think he works",
+      "if anything, he works even",
+      "if anything, he may work even",
+      "if anything, he might work even",
+      "if anything, he even works",
+      "if anything, he actually works"
+     ],
+     "explain": "Câu đầu phủ định rồi nói điều ngược lại, “may even work harder”: đúng chỗ của if anything. Đừng quên chủ ngữ và động từ: he works.",
+     "meaning": {
+      "en": "I don't think he's lazy: if anything, he works harder than the rest of us.",
+      "vi": "Tôi không nghĩ anh ấy lười: có chăng thì anh ấy còn làm việc chăm hơn cả chúng tôi."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-5",
+     "prompt": "The spokesman said that the rumours were nonsense and not worth discussing. → The spokesman dismissed ___ nonsense. (RUMOURS, 3–6 từ)",
+     "answers": [
+      "the rumours as",
+      "the rumours as being",
+      "the rumours as mere",
+      "the rumours as pure",
+      "the rumours as complete",
+      "the rumours as utter",
+      "those rumours as",
+      "these rumours as",
+      "such rumours as"
+     ],
+     "explain": "“Said that … were nonsense and not worth discussing” gói lại thành dismiss something as + danh từ. Dismissed không đi với to be.",
+     "meaning": {
+      "en": "The spokesman dismissed the rumours as nonsense.",
+      "vi": "Người phát ngôn gạt đi, cho rằng những tin đồn ấy là vớ vẩn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-6",
+     "prompt": "The moment we sat down to eat, the lights went out. → No sooner ___ to eat than the lights went out. (HAD, 3–6 từ)",
+     "answers": [
+      "had we sat down"
+     ],
+     "explain": "“The moment …” đổi thành No sooner … than, và had đứng trước chủ ngữ: had we sat down. Viết we had sat down là quên đảo ngữ.",
+     "meaning": {
+      "en": "No sooner had we sat down to eat than the lights went out.",
+      "vi": "Chúng tôi vừa ngồi xuống ăn thì mất điện."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-7",
+     "prompt": "I admire her a great deal, but I couldn't work with her. → ___ her, I couldn't work with her. (MUCH, 3–6 từ)",
+     "answers": [
+      "Much as I admire",
+      "As much as I admire",
+      "However much I admire",
+      "No matter how much I admire",
+      "Much though I admire",
+      "Much as I may admire",
+      "As much as I may admire",
+      "However much I may admire",
+      "However much I might admire",
+      "Much though I may admire",
+      "Much as I do admire",
+      "Though I very much admire",
+      "Although I very much admire",
+      "While I very much admire",
+      "Even though I very much admire"
+     ],
+     "explain": "“… a great deal, but” đổi thành Much as + mệnh đề, nghĩa là dù rất. Vế sau không có but nữa.",
+     "meaning": {
+      "en": "Much as I admire her, I couldn't work with her.",
+      "vi": "Dù rất khâm phục cô ấy, tôi vẫn không thể làm việc cùng cô ấy."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-8",
+     "prompt": "“You must give up smoking, Mr Lam,” said the doctor. → The doctor insisted ___ up smoking. (GIVE, 3–6 từ)",
+     "answers": [
+      "that Mr Lam give",
+      "Mr Lam give",
+      "that Mr Lam should give",
+      "Mr Lam should give",
+      "that he give",
+      "that he should give",
+      "he should give",
+      "that Mr Lam must give",
+      "Mr Lam must give",
+      "that he must give",
+      "he must give",
+      "that Mr Lam had to give",
+      "Mr Lam had to give",
+      "that he had to give",
+      "he had to give"
+     ],
+     "explain": "“Must” trở thành insisted that + chủ ngữ + động từ nguyên mẫu: that Mr Lam give. GIVE phải giữ nguyên dạng nên không viết gives, cũng không viết on giving.",
+     "meaning": {
+      "en": "The doctor insisted that Mr Lam give up smoking.",
+      "vi": "Bác sĩ nhất quyết yêu cầu ông Lâm bỏ thuốc lá."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-9",
+     "prompt": "The noise bothers me more than the heat does. → It is not so ___ the noise that bothers me. (MUCH, 3–6 từ)",
+     "answers": [
+      "much the heat as"
+     ],
+     "explain": "“More than” đổi thành not so much A as B: điều nhẹ hơn (the heat) đứng trước, điều chính (the noise) đứng sau as. Trong mẫu này không dùng but thay cho as.",
+     "meaning": {
+      "en": "It is not so much the heat as the noise that bothers me.",
+      "vi": "Điều làm tôi khó chịu không hẳn là cái nóng mà là tiếng ồn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-10",
+     "prompt": "Living conditions in the camp were better than living conditions in the village. → Living conditions in the camp were better ___ the village. (THOSE, 3–6 từ)",
+     "answers": [
+      "than those in",
+      "than those of",
+      "than those found in",
+      "than those within"
+     ],
+     "explain": "“Living conditions” là số nhiều, nên phần lặp lại được thay bằng those: than those in. Đừng quên than.",
+     "meaning": {
+      "en": "Living conditions in the camp were better than those in the village.",
+      "vi": "Điều kiện sống trong trại tốt hơn điều kiện sống trong làng."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-11",
+     "prompt": "Nobody told us anything about the sale of the firm. → We were kept ___ the sale of the firm. (DARK, 3–6 từ)",
+     "answers": [
+      "in the dark about",
+      "in the dark over",
+      "in the dark regarding",
+      "in the dark concerning",
+      "in the dark as to",
+      "completely in the dark about",
+      "entirely in the dark about",
+      "totally in the dark about"
+     ],
+     "explain": "“Nobody told us” với were kept và DARK là thành ngữ keep somebody in the dark about: giấu, không cho ai biết. Mạo từ the và giới từ about là phần hay bị quên.",
+     "meaning": {
+      "en": "We were kept in the dark about the sale of the firm.",
+      "vi": "Chúng tôi bị giấu, không hay biết gì về việc bán công ty."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-2-12",
+     "prompt": "It looks as if the company will have to close down very soon. → The company is on ___ down. (VERGE, 3–6 từ)",
+     "answers": [
+      "the verge of closing",
+      "the verge of having to close",
+      "the verge of shutting",
+      "the verge of having to shut",
+      "the very verge of closing",
+      "the verge of being closed",
+      "the verge of being shut"
+     ],
+     "explain": "“Very soon” với is on và VERGE là on the verge of + V-ing: sắp, chỉ còn một chút nữa là. Sau of không dùng động từ nguyên mẫu.",
+     "meaning": {
+      "en": "The company is on the verge of closing down.",
+      "vi": "Công ty sắp phải đóng cửa đến nơi."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Tạo từ cho bài đọc",
+   "task": "Read the text. Use the word given in capitals after each gap to form a word that fits in the gap.",
+   "texts": [
+    {
+     "title": "Life without a car",
+     "paras": [
+      "When I sold my car last spring, my friends questioned the (1) ______ (WISE) of the decision. Public transport in our town was notorious for its (2) ______ (RELY), and they were convinced that I would find life without a car completely (3) ______ (MANAGE). The first month certainly did little to (4) ______ (STRONG) my resolve: I missed two meetings and arrived at a third one soaked to the skin.",
+      "Gradually, however, things improved. The buses began to run on time, and I learnt to combine several errands in one journey. The difference in my bank account soon became (5) ______ (NOTICE). More surprising was the effect on my mood. Reading on a bus is, in my view, infinitely (6) ______ (PREFER) to sitting behind the wheel in heavy traffic. I have even struck up two or three (7) ______ (FRIEND) at the bus stop.",
+      "I do not claim that everybody should follow my example. For parents of small children, or for people who live far from the nearest bus route, the (8) ______ (CONVENIENT) would simply be too great. But if you have been wondering whether you could manage without a car, I can only advise you to try it for a month."
+     ]
+    }
+   ],
+   "gloss": {
+    "questioned": "nghi ngờ, đặt câu hỏi về",
+    "notorious": "khét tiếng, ai cũng biết vì điều xấu",
+    "convinced": "tin chắc",
+    "did little to": "chẳng giúp gì nhiều cho việc",
+    "my resolve": "quyết tâm của tôi",
+    "soaked to the skin": "ướt sũng từ đầu đến chân",
+    "run on time": "chạy đúng giờ",
+    "errands": "việc vặt phải đi làm",
+    "infinitely": "vô cùng, hơn rất nhiều",
+    "behind the wheel": "sau tay lái",
+    "heavy traffic": "lúc đường đông xe",
+    "struck up": "bắt đầu (làm quen, trò chuyện)",
+    "follow my example": "làm theo tôi",
+    "certainly": "quả thật",
+    "nearest": "gần nhất",
+    "would find life": "sẽ thấy cuộc sống",
+    "a third one": "cuộc họp thứ ba",
+    "things improved": "mọi chuyện khá lên",
+    "in my view": "theo tôi",
+    "bus stop": "trạm xe buýt",
+    "bus route": "tuyến xe buýt",
+    "too great": "quá lớn"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-1",
+     "prompt": "Gap 1: my friends questioned the ___ of the decision. (WISE)",
+     "answers": [
+      "wisdom"
+     ],
+     "explain": "Giữa “the” và “of” cần danh từ: wise thành wisdom, sự khôn ngoan. Danh từ này không tạo bằng đuôi -ness."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-2",
+     "prompt": "Gap 2: Public transport in our town was notorious for its ___. (RELY)",
+     "answers": [
+      "unreliability"
+     ],
+     "explain": "Sau “its” cần danh từ, và “notorious” chỉ dùng cho điều xấu nên phải là nghĩa phủ định: unreliability. Viết reliability là đổi đúng loại từ nhưng ngược nghĩa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-3",
+     "prompt": "Gap 3: they were convinced that I would find life without a car completely ___. (MANAGE)",
+     "answers": [
+      "unmanageable"
+     ],
+     "explain": "Sau “find life … completely” cần tính từ, và bạn bè lo cho người viết nên nghĩa là phủ định: unmanageable. Giữ e sau g."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-4",
+     "prompt": "Gap 4: The first month certainly did little to ___ my resolve. (STRONG)",
+     "answers": [
+      "strengthen"
+     ],
+     "explain": "Sau “did little to” cần động từ: strong thành strengthen, củng cố. Strength là danh từ, thiếu đuôi -en thì chưa thành động từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-5",
+     "prompt": "Gap 5: The difference in my bank account soon became ___. (NOTICE)",
+     "answers": [
+      "noticeable"
+     ],
+     "explain": "Sau “became” cần tính từ tả sự khác biệt: noticeable, dễ nhận thấy. Giữ e sau c, không viết noticable."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-6",
+     "prompt": "Gap 6: Reading on a bus is, in my view, infinitely ___ to sitting behind the wheel. (PREFER)",
+     "answers": [
+      "preferable"
+     ],
+     "explain": "“Is … infinitely … to” cần tính từ: preferable to, tốt hơn hẳn. Trọng âm lùi về đầu từ nên chỉ có một r, khác với preferred."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-7",
+     "prompt": "Gap 7: I have even struck up two or three ___ at the bus stop. (FRIEND)",
+     "answers": [
+      "friendships"
+     ],
+     "explain": "“Struck up” đi với một mối quan hệ, không đi với người; sau “two or three” là số nhiều: friendships. Friends đổi thiếu một bước."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-3-8",
+     "prompt": "Gap 8: For parents of small children, the ___ would simply be too great. (CONVENIENT)",
+     "answers": [
+      "inconvenience"
+     ],
+     "explain": "Sau “the” cần danh từ, và “too great” nói về điều bất lợi: inconvenience. Convenience thì câu thành ra ngược ý."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Điền một từ vào mỗi chỗ trống",
+   "task": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "texts": [
+    {
+     "title": "The oldest beginner in the building",
+     "paras": [
+      "People often assume that a musical instrument has to be learnt in childhood or not (1) ______ all. I took up the piano at fifty-four, and I can report that the experience is not (2) ______ learning to drive. In both cases, hands and feet refuse to cooperate at first, and (3) ______ is only after months of effort that they begin to obey.",
+      "My progress, admittedly, has been much slower than (4) ______ of the ten-year-old girl who has the lesson before mine. She learns in a week what takes me a month. Yet my age has not been the disadvantage that I had feared. If (5) ______, it has helped. Adults know how to practise, and they know why they are doing it. Nobody forces me to play: (6) ______ it not for the pleasure it gives me, I would stop tomorrow.",
+      "There is one more difference. Children are expected to perform at concerts, (7) ______ they like it or not, whereas I am allowed to play for an audience of one. I make mistakes, laugh at them and begin again. What matters to me is not (8) ______ much the result as the hour itself, during which nobody wants anything from me and the telephone is switched off."
+     ]
+    }
+   ],
+   "gloss": {
+    "took up": "bắt đầu học, bắt đầu chơi",
+    "hands and feet": "tay chân",
+    "to obey": "nghe lời",
+    "disadvantage": "điều bất lợi",
+    "an audience of one": "đúng một khán giả (là chính mình)",
+    "matters to me": "quan trọng với tôi",
+    "switched off": "đã tắt",
+    "fifty-four": "năm mươi tư (54)",
+    "ten-year-old": "mười tuổi",
+    "slower": "chậm hơn",
+    "musical instrument": "nhạc cụ",
+    "has to be learnt": "phải được học",
+    "can report": "có thể kể lại",
+    "takes me a month": "tôi phải mất một tháng",
+    "had feared": "đã lo sợ",
+    "are expected to": "phải (vì người khác mong thế)"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-1",
+     "prompt": "Gap 1: has to be learnt in childhood or not ___ all (một từ)",
+     "answers": [
+      "at"
+     ],
+     "explain": "“Not … all” là not at all; or not at all ở đây nghĩa là nếu không thì đừng học nữa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-2",
+     "prompt": "Gap 2: the experience is not ___ learning to drive (một từ)",
+     "answers": [
+      "unlike"
+     ],
+     "explain": "Câu sau bắt đầu bằng “In both cases”, tức là hai việc giống nhau: not unlike, khá giống. Điền like thì thành không giống, trái với câu sau."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-3",
+     "prompt": "Gap 3: and ___ is only after months of effort that they begin to obey (một từ)",
+     "answers": [
+      "it"
+     ],
+     "explain": "“… is only after months of effort that” là câu chẻ: it is … that. This hay that không mở được câu chẻ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-4",
+     "prompt": "Gap 4: My progress has been much slower than ___ of the ten-year-old girl (một từ)",
+     "answers": [
+      "that"
+     ],
+     "explain": "Từ được thay là “my progress”, không đếm được, nên dùng that of. Those chỉ dùng khi danh từ gốc là số nhiều."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-5",
+     "prompt": "Gap 5: my age has not been the disadvantage that I had feared. If ___, it has helped. (một từ)",
+     "answers": [
+      "anything"
+     ],
+     "explain": "Sau câu phủ định “has not been the disadvantage” là điều ngược lại, “it has helped”: if anything, có chăng thì còn giúp thêm."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-6",
+     "prompt": "Gap 6: ___ it not for the pleasure it gives me, I would stop tomorrow (một từ)",
+     "answers": [
+      "were"
+     ],
+     "explain": "“… it not for …, I would stop” là đảo ngữ của if it were not for: were it not for. Had cần thêm been: had it not been for."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-7",
+     "prompt": "Gap 7: Children are expected to perform at concerts, ___ they like it or not (một từ)",
+     "answers": [
+      "whether"
+     ],
+     "explain": "“… they like it or not” đi với whether: dù thích hay không. If không dùng được với nghĩa “dù … hay không” này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-lai-cau-4-8",
+     "prompt": "Gap 8: What matters to me is not ___ much the result as the hour itself (một từ)",
+     "answers": [
+      "so",
+      "as"
+     ],
+     "explain": "“Not … much the result as the hour” là not so much A as B: không hẳn là A mà là B. Có người viết not as much A as B, nhưng dạng thường gặp là so, nên trong bài thi hãy viết so."
+    }
+   ]
+  }
+ ]
+}

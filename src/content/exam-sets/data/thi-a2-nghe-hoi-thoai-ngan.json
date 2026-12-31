@@ -1,0 +1,732 @@
+{
+ "slug": "thi-a2-nghe-hoi-thoai-ngan",
+ "level": "A2",
+ "vi": "Nghe các cuộc nói chuyện ngắn và chọn đáp án",
+ "lead": "Nghe hai người nói chuyện, bạn chọn được đúng món đồ, giờ, chỗ, giá tiền hay kế hoạch cuối cùng của họ, kể cả khi họ đổi ý giữa chừng. Bạn cũng hiểu mười cụm từ hằng ngày như not until, I can't wait hay two tickets left.",
+ "how": {
+  "title": "Cách làm bài nghe hội thoại ngắn",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần Nghe của nhiều kỳ thi trình độ A2 có hai dạng bài này. **Đoạn ngắn**: thường là năm đoạn, mỗi đoạn hai người nói vài câu, có một câu hỏi và ba đáp án. Trong đề thi, ba đáp án thường là **ba bức tranh**; ở đây là ba cụm từ tiếng Anh, cách nghĩ vẫn vậy. **Đoạn dài hơn**: hai người bạn nói chuyện, năm câu hỏi, mỗi câu ba đáp án. Thường bạn được nghe hai lần."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc câu hỏi, gạch dưới từ để hỏi (what time, where, how much) và **tên người** trong câu hỏi. Hai: đọc ba đáp án, đoán xem người ta có thể nói gì về từng thứ. Ba: nghe lần đầu, thứ nào bị loại thì gạch đi, đừng chọn ngay thứ nghe thấy đầu tiên. Bốn: nghe lần hai để chắc rằng hai đáp án kia sai. Năm: vẫn chưa chắc thì cứ chọn một, đừng bỏ trống."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Đề hỏi",
+     "Cần nghe",
+     "Bẫy hay gặp"
+    ],
+    "rows": [
+     [
+      "What … ?",
+      "món đồ cuối cùng được chọn hoặc được lấy",
+      "món được hỏi đến rồi bị loại"
+     ],
+     [
+      "What time … ?",
+      "giờ của đúng việc đề hỏi",
+      "giờ hẹn gặp, giờ tan làm"
+     ],
+     [
+      "Where … now?",
+      "tầng nào, phòng nào, bây giờ",
+      "chỗ cũ: She was there, but she moved."
+     ],
+     [
+      "How much … ?",
+      "số tiền thật sự phải trả",
+      "giá lúc đầu, hoặc tiền thừa (change)"
+     ],
+     [
+      "What are they going to do?",
+      "ý mà cả hai cùng đồng ý",
+      "những ý nói ra trước đó"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“Shall we have pizza tonight?” “We had that yesterday. What about fish?” “The fish shop is closed on Mondays.” “OK, I'll make some soup, then.”",
+    "vi": "“Tối nay mình ăn pizza nhé?” “Hôm qua ăn rồi mà. Ăn cá thì sao?” “Thứ Hai cửa hàng cá đóng cửa.” “Được, vậy để tôi nấu súp.”",
+    "note": "Câu hỏi: What are they going to eat? Ba đáp án: pizza, fish, soup. Cả ba đều được nói ra. Pizza bị loại vì hôm qua đã ăn, cá bị loại vì cửa hàng đóng cửa. Chỉ còn soup, và chữ then ở cuối câu (vậy thì) cho thấy họ chốt lại ở đó."
+   },
+   {
+    "kind": "text",
+    "body": "**Đếm tầng kiểu Anh.** Người Anh gọi tầng trệt là **ground floor**, rồi mới đến **first floor**. Vì thế **on the third floor** là lầu ba, tức tầng thứ tư nếu đếm cả tầng trệt. Người Mỹ thì gọi ngay tầng trệt là first floor. Khi làm bài, bạn không phải đổi sang cách đếm của mình: đáp án cũng viết first, second, third như người ta nói trong bài nghe."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The shop is open until ten.",
+    "right": "The shop opens at ten.",
+    "why": "Bạn nghe: “The shop doesn't open until ten.” Có not đi với until thì nghĩa là mãi mười giờ mới mở. Không có not, “The shop is open until ten”, mới là mở cửa đến mười giờ."
+   },
+   {
+    "kind": "tip",
+    "body": "Bẫy lớn nhất: thường **cả ba đáp án đều được nhắc đến**. Nghe thấy một từ có trong đáp án thì chưa đủ, hãy hỏi: người kia trả lời thế nào? Nghe thấy **but**, **I'm afraid**, **that's too late** thì ý vừa nói thường bị loại. Nghe thấy **OK**, **good idea** thì ý vừa nói thường được chọn."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc câu hỏi và ba đáp án trước, chú ý đề hỏi về ai và về việc gì.",
+     "Nghe hết đoạn rồi mới chọn, vì kế hoạch hay đổi ở cuối.",
+     "Hai giờ hay hai giá tiền: hỏi xem số nào thuộc về việc đề hỏi.",
+     "Not until ten là mãi mười giờ mới; then ở cuối câu thường là đang chốt lại, còn nếu là câu hỏi thì mới chỉ là gợi ý."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Mười cụm từ hay nghe trong hội thoại",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word, put the words in order or correct the mistake.",
+   "words": [
+    {
+     "en": "collect somebody or something",
+     "vi": "đón ai, lấy thứ gì (như pick up)",
+     "ex": "I have to collect my son from school at four."
+    },
+    {
+     "en": "on the third floor",
+     "vi": "ở lầu ba, tức tầng thứ tư",
+     "ex": "My office is on the third floor."
+    },
+    {
+     "en": "get here",
+     "vi": "đến đây, tới đây",
+     "ex": "What time did you get here this morning?"
+    },
+    {
+     "en": "at the back",
+     "vi": "ở phía sau, ở cuối",
+     "ex": "There are two free tables at the back."
+    },
+    {
+     "en": "be on (a film, a show)",
+     "vi": "đang chiếu, có chiếu",
+     "ex": "There's a good film on at eight o'clock."
+    },
+    {
+     "en": "not … until ten",
+     "vi": "mãi đến mười giờ mới …",
+     "ex": "The museum doesn't open until ten."
+    },
+    {
+     "en": "two tickets left",
+     "vi": "còn lại hai vé",
+     "ex": "Hurry up! There are only two tickets left."
+    },
+    {
+     "en": "half an hour",
+     "vi": "nửa tiếng",
+     "ex": "The bus was half an hour late."
+    },
+    {
+     "en": "do some exercise",
+     "vi": "tập thể dục, vận động một chút",
+     "ex": "I do some exercise before breakfast."
+    },
+    {
+     "en": "I can't wait (to …)!",
+     "vi": "Tôi háo hức quá, mong quá!",
+     "ex": "I can't wait to meet your family!"
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-1",
+     "prompt": "Can you ___ the children from school today? I have to work late.",
+     "options": [
+      "arrive",
+      "collect",
+      "wait"
+     ],
+     "answer": 1,
+     "explain": "Đến đón ai là “collect the children”. Arrive và wait không đi thẳng với người: phải là arrive at school, wait for the children.",
+     "meaning": {
+      "en": "Can you collect the children from school today? I have to work late.",
+      "vi": "Hôm nay bạn đến trường đón bọn trẻ được không? Tôi phải làm việc muộn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-2",
+     "prompt": "You are on the ground floor of a shop in London. The lamps are on the third floor. How many floors do you go up?",
+     "options": [
+      "two",
+      "three",
+      "four"
+     ],
+     "answer": 1,
+     "explain": "Ở Anh, tầng trệt là ground floor, đi lên một tầng là first floor. Vậy “on the third floor” là đi lên ba tầng."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-3",
+     "prompt": "Sắp xếp các từ thành câu: Sao bạn đến đây sớm thế?",
+     "words": [
+      "How",
+      "did",
+      "you",
+      "get",
+      "here",
+      "so",
+      "early"
+     ],
+     "explain": "“Get here” là đến đây, không có to trước here. So early: sớm thế."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-4",
+     "prompt": "“Your party is on Saturday? I can't wait!” What does this person mean?",
+     "options": [
+      "I don't have time for your party.",
+      "I will leave your party early.",
+      "I'm really happy about your party."
+     ],
+     "answer": 2,
+     "explain": "“I can't wait!” là mong đến lúc đó quá, một câu nói vui. Đừng dịch từng chữ thành “tôi không đợi được” rồi hiểu là người ta bận."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-5",
+     "wrong": "I can't wait see your new flat!",
+     "answers": [
+      "I can't wait to see your new flat!",
+      "I cannot wait to see your new flat!"
+     ],
+     "explain": "Sau I can't wait là **to** + động từ: “I can't wait to see”.",
+     "meaning": {
+      "en": "I can't wait to see your new flat!",
+      "vi": "Tôi háo hức muốn xem căn hộ mới của bạn quá!"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-6",
+     "prompt": "There are only two seats ___, so let's book them now. (một từ, nghĩa là còn lại)",
+     "answers": [
+      "left",
+      "remaining"
+     ],
+     "explain": "“Two seats left”: còn lại hai chỗ. Left đứng sau danh từ. Nó không liên quan gì đến bên trái.",
+     "meaning": {
+      "en": "There are only two seats left, so let's book them now.",
+      "vi": "Chỉ còn lại hai chỗ thôi, mình đặt luôn đi."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-7",
+     "prompt": "It is half past nine. The sign on the door says “We do not open until ten.” What do you have to do?",
+     "options": [
+      "go in quickly",
+      "wait outside",
+      "leave the shop"
+     ],
+     "answer": 1,
+     "explain": "“Do not open until ten”: mãi mười giờ mới mở cửa. Bây giờ mới chín rưỡi nên bạn phải đợi ở ngoài."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-8",
+     "prompt": "Sắp xếp các từ thành câu: Mãi đến chín rưỡi ngân hàng mới mở cửa.",
+     "words": [
+      "The",
+      "bank",
+      "doesn't",
+      "open",
+      "until",
+      "half",
+      "past",
+      "nine"
+     ],
+     "also": [
+      [
+       "Until",
+       "half",
+       "past",
+       "nine",
+       "the",
+       "bank",
+       "doesn't",
+       "open"
+      ]
+     ],
+     "explain": "Tiếng Việt nói “mãi đến … mới”, tiếng Anh dùng doesn't + động từ + until."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-9",
+     "prompt": "“What's ___ at the cinema tonight?” “A film about a dog and an old man.”",
+     "options": [
+      "on",
+      "at",
+      "to"
+     ],
+     "answer": 0,
+     "explain": "“What's on?” là câu hỏi đang chiếu phim gì, có chương trình gì. Phim nào có chiếu thì the film is on.",
+     "meaning": {
+      "en": "“What's on at the cinema tonight?” “A film about a dog and an old man.”",
+      "vi": "“Tối nay rạp chiếu phim gì?” “Phim về một con chó và một ông già.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-10",
+     "prompt": "I sit at a desk all day, so in the evening I ___ some exercise.",
+     "options": [
+      "make",
+      "play",
+      "do"
+     ],
+     "answer": 2,
+     "explain": "Tập thể dục, vận động là “do some exercise”. Play đi với trò chơi: play football. Make không đi với exercise.",
+     "meaning": {
+      "en": "I sit at a desk all day, so in the evening I do some exercise.",
+      "vi": "Cả ngày tôi ngồi bàn giấy, nên buổi tối tôi vận động một chút."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-11",
+     "prompt": "Our seats are at the ___, so the actors look very small from here.",
+     "options": [
+      "front",
+      "next",
+      "back"
+     ],
+     "answer": 2,
+     "explain": "Diễn viên trông rất nhỏ, tức là ngồi xa sân khấu: “at the back”, ở phía cuối. Ngồi at the front (phía trước) thì phải thấy rõ.",
+     "meaning": {
+      "en": "Our seats are at the back, so the actors look very small from here.",
+      "vi": "Chỗ của chúng tôi ở phía cuối, nên từ đây nhìn diễn viên bé tí."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-1-12",
+     "prompt": "It's seven o'clock now, and the film starts at half past seven. We have half an ___ to find our seats. (một từ)",
+     "answers": [
+      "hour"
+     ],
+     "explain": "Từ bảy giờ đến bảy rưỡi là nửa tiếng: “half an hour”. Chữ h trong hour không đọc, nên trước nó là an.",
+     "meaning": {
+      "en": "It's seven o'clock now, and the film starts at half past seven. We have half an hour to find our seats.",
+      "vi": "Bây giờ là bảy giờ, bảy rưỡi phim mới bắt đầu. Mình có nửa tiếng để tìm chỗ."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "listen",
+   "title": "Năm cuộc nói chuyện ngắn",
+   "task": "You will hear five short conversations. There is one question for each conversation. For questions 1–5, choose the correct answer.",
+   "lines": [
+    {
+     "who": "Conversation 1",
+     "voice": "af_bella",
+     "en": "Are you going to the shopping centre, Paul? My new glasses are ready.",
+     "vi": "Anh đến trung tâm mua sắm phải không, Paul? Kính mới của em làm xong rồi."
+    },
+    {
+     "who": "Conversation 1",
+     "voice": "am_fenrir",
+     "en": "I can't get those for you, Jenny. They want to see them on your face first.",
+     "vi": "Cái đó anh không lấy hộ được đâu, Jenny. Người ta muốn em đeo thử cho họ xem đã."
+    },
+    {
+     "who": "Conversation 1",
+     "voice": "af_bella",
+     "en": "Oh, that's right. And my watch?",
+     "vi": "À, đúng rồi. Còn đồng hồ của em?"
+    },
+    {
+     "who": "Conversation 1",
+     "voice": "am_fenrir",
+     "en": "They phoned this morning. It needs one more day. But your red coat is clean now, so I'll pick that up.",
+     "vi": "Sáng nay họ gọi điện rồi. Phải thêm một ngày nữa. Nhưng cái áo khoác đỏ của em giặt xong rồi, để anh lấy về."
+    },
+    {
+     "who": "Conversation 1",
+     "voice": "af_bella",
+     "en": "Great! I'm so cold without it.",
+     "vi": "Hay quá! Không có nó em lạnh lắm."
+    },
+    {
+     "who": "Conversation 2",
+     "voice": "am_michael",
+     "en": "The new comedy's on at seven and at half past nine. Which is better for you?",
+     "vi": "Phim hài mới có hai suất, bảy giờ và chín rưỡi. Suất nào tiện cho bạn hơn?"
+    },
+    {
+     "who": "Conversation 2",
+     "voice": "af_heart",
+     "en": "Well, I finish work at six. And half past nine is too late for me. I have to get up at five!",
+     "vi": "Ừm, sáu giờ tôi tan làm. Còn chín rưỡi thì muộn quá. Tôi phải dậy lúc năm giờ!"
+    },
+    {
+     "who": "Conversation 2",
+     "voice": "am_michael",
+     "en": "The early one, then. Let's meet outside the cinema at half past six.",
+     "vi": "Vậy thì suất sớm nhé. Mình gặp nhau trước rạp lúc sáu rưỡi."
+    },
+    {
+     "who": "Conversation 2",
+     "voice": "af_heart",
+     "en": "Perfect. See you there.",
+     "vi": "Tuyệt. Hẹn gặp ở đó."
+    },
+    {
+     "who": "Conversation 3",
+     "voice": "bm_fable",
+     "en": "Excuse me, I'm looking for the dentist. I went up to the first floor, but there's only a language school there.",
+     "vi": "Xin lỗi, tôi tìm phòng khám răng. Tôi lên lầu một rồi, nhưng ở đó chỉ có một trường ngoại ngữ."
+    },
+    {
+     "who": "Conversation 3",
+     "voice": "bf_isabella",
+     "en": "Yes, the dentist moved last month. She's on the third floor now.",
+     "vi": "Vâng, nha sĩ chuyển phòng tháng trước rồi. Bây giờ cô ấy ở lầu ba."
+    },
+    {
+     "who": "Conversation 3",
+     "voice": "bm_fable",
+     "en": "Is that next to the big office?",
+     "vi": "Có phải ngay cạnh văn phòng lớn không?"
+    },
+    {
+     "who": "Conversation 3",
+     "voice": "bf_isabella",
+     "en": "No, that's the second floor. You have to go up one more. There's a lift at the back, behind you.",
+     "vi": "Không, đó là lầu hai. Anh phải lên thêm một tầng nữa. Có thang máy ở phía cuối, sau lưng anh."
+    },
+    {
+     "who": "Conversation 4",
+     "voice": "bm_george",
+     "en": "Hello. Two tickets for the pool, please: one for me and one for my daughter.",
+     "vi": "Xin chào. Cho tôi hai vé vào bể bơi: một cho tôi và một cho con gái tôi."
+    },
+    {
+     "who": "Conversation 4",
+     "voice": "bf_emma",
+     "en": "That's six pounds for you and four pounds for her. Ten pounds, please.",
+     "vi": "Của anh sáu bảng, của cháu bốn bảng. Tất cả mười bảng ạ."
+    },
+    {
+     "who": "Conversation 4",
+     "voice": "bm_george",
+     "en": "Here you are.",
+     "vi": "Đây ạ."
+    },
+    {
+     "who": "Conversation 4",
+     "voice": "bf_emma",
+     "en": "Oh, wait! It's after five o'clock, and children swim for free in the evening. Here's your change.",
+     "vi": "Ồ, khoan! Quá năm giờ rồi, mà buổi tối trẻ em bơi miễn phí. Gửi lại anh tiền thừa."
+    },
+    {
+     "who": "Conversation 4",
+     "voice": "bm_george",
+     "en": "Oh, lovely! Now I can buy her an ice cream.",
+     "vi": "Ồ, thích quá! Vậy là tôi mua được kem cho con bé rồi."
+    },
+    {
+     "who": "Conversation 5",
+     "voice": "bf_isabella",
+     "en": "It's going to rain all day tomorrow, so we can't go to the beach.",
+     "vi": "Ngày mai mưa cả ngày, nên mình không đi biển được rồi."
+    },
+    {
+     "who": "Conversation 5",
+     "voice": "am_fenrir",
+     "en": "Oh no! Well, there's a nice film on at the Star. Shall we see that?",
+     "vi": "Ôi không! Thôi, ở rạp Star đang chiếu một phim hay. Mình xem phim đó nhé?"
+    },
+    {
+     "who": "Conversation 5",
+     "voice": "bf_isabella",
+     "en": "I don't know. I've been at my desk all week. I'd like to do some exercise.",
+     "vi": "Để xem đã. Cả tuần tôi ngồi bàn giấy rồi. Tôi muốn vận động một chút."
+    },
+    {
+     "who": "Conversation 5",
+     "voice": "am_fenrir",
+     "en": "Badminton, then? The sports centre's open until ten.",
+     "vi": "Vậy thì cầu lông? Trung tâm thể thao mở cửa đến mười giờ."
+    },
+    {
+     "who": "Conversation 5",
+     "voice": "bf_isabella",
+     "en": "Good idea! I can't wait to win again!",
+     "vi": "Ý hay đấy! Tôi háo hức muốn thắng thêm lần nữa quá!"
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-2-1",
+     "prompt": "What will Paul collect for Jenny today?",
+     "options": [
+      "her coat",
+      "her glasses",
+      "her watch"
+     ],
+     "answer": 0,
+     "explain": "“Your red coat is clean now, so I'll pick that up”: hôm nay Paul lấy cái áo khoác (pick up cũng là collect). Kính thì Jenny phải tự đến, còn đồng hồ “needs one more day”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-2-2",
+     "prompt": "What time does their film start?",
+     "options": [
+      "at 6.30",
+      "at 7.00",
+      "at 9.30"
+     ],
+     "answer": 1,
+     "explain": "Phim chiếu “at seven and at half past nine”, và họ chọn “the early one”, tức suất bảy giờ. Half past six là giờ gặp nhau trước rạp, còn half past nine thì “too late for me”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-2-3",
+     "prompt": "Where is the dentist now?",
+     "options": [
+      "on the first floor",
+      "on the second floor",
+      "on the third floor"
+     ],
+     "answer": 2,
+     "explain": "“She's on the third floor now.” First floor bây giờ là trường ngoại ngữ, second floor là văn phòng lớn, và người đàn ông phải “go up one more”: lên thêm một tầng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-2-4",
+     "prompt": "How much does the man pay in the end?",
+     "options": [
+      "£4",
+      "£6",
+      "£10"
+     ],
+     "answer": 1,
+     "explain": "“Children swim for free in the evening”, nên người đàn ông chỉ trả vé của mình: “six pounds for you”. Lúc đầu là ten pounds, nhưng anh được trả lại bốn bảng tiền thừa (your change)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-2-5",
+     "prompt": "What are the two friends going to do tomorrow?",
+     "options": [
+      "play badminton",
+      "see a film",
+      "go to the beach"
+     ],
+     "answer": 0,
+     "explain": "Người đàn ông gợi ý “Badminton, then?” và người phụ nữ đáp “Good idea!”. Đi biển thì không được vì mưa, còn phim thì cô ấy không chọn, vì muốn “do some exercise”."
+    }
+   ],
+   "sound": {
+    "hash": "13b462e2",
+    "bytes": 754772,
+    "seconds": 150.9,
+    "at": [
+     0.2,
+     5.91,
+     12.51,
+     16.06,
+     25.29,
+     30.99,
+     37.44,
+     46.27,
+     52.12,
+     57.44,
+     66.26,
+     72.95,
+     76.16,
+     87.28,
+     94.69,
+     101.38,
+     103.29,
+     113.16,
+     120.54,
+     125.89,
+     132.6,
+     140.67,
+     146.17
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Công việc mới ở sở thú",
+   "task": "You will hear Ben talking to his friend Lena about her new job at a zoo. For questions 1–5, choose the correct answer.",
+   "lines": [
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "Hi, Lena! How's your new job at the zoo? Do you work with the monkeys?",
+     "vi": "Chào Lena! Công việc mới ở sở thú thế nào? Bạn làm việc với lũ khỉ à?"
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_emma",
+     "en": "No. I wanted to, but they had enough people there. In my first week I helped with the birds, and now I give the elephants their breakfast.",
+     "vi": "Không. Tôi muốn lắm, nhưng ở đó đủ người rồi. Tuần đầu tôi phụ chăm mấy con chim, còn bây giờ thì tôi cho voi ăn sáng."
+    },
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "Elephants? Wow! And I never see you at the gym now. Is it too expensive?",
+     "vi": "Voi á? Ôi chao! Mà dạo này tôi chẳng thấy bạn ở phòng tập. Đắt quá à?"
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_emma",
+     "en": "No, it isn't that, and I've got lots of time in the evening. But I carry a hundred kilos of food every morning. That's enough exercise for me!",
+     "vi": "Không, không phải thế, mà buổi tối tôi cũng nhiều thời gian lắm. Nhưng sáng nào tôi cũng khiêng một trăm ki-lô thức ăn. Thế là đủ vận động rồi!"
+    },
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "What time do you start?",
+     "vi": "Mấy giờ bạn bắt đầu làm?"
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_emma",
+     "en": "At seven. We don't open until nine, so it's very quiet.",
+     "vi": "Bảy giờ. Mãi chín giờ sở thú mới mở cửa, nên yên tĩnh lắm."
+    },
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "But the first bus is at half past seven. Do you go by bike?",
+     "vi": "Nhưng bảy rưỡi mới có chuyến xe buýt đầu tiên. Bạn đi xe đạp à?"
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_emma",
+     "en": "I tried that for two days, but it's too far. My neighbour works in the zoo café, so he takes me in his car.",
+     "vi": "Tôi thử hai ngày rồi, nhưng xa quá. Anh hàng xóm của tôi làm ở quán cà phê trong sở thú, nên anh ấy chở tôi bằng ô tô."
+    },
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "Can I come and see you? I'm free on Saturday.",
+     "vi": "Tôi đến đó thăm bạn được không? Thứ Bảy tôi rảnh."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_emma",
+     "en": "I don't work on Saturdays, and on Sundays there are too many people. Can you come on Friday?",
+     "vi": "Thứ Bảy tôi không làm, còn Chủ nhật thì đông người quá. Thứ Sáu bạn đến được không?"
+    },
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "Yes, after lunch.",
+     "vi": "Được, sau bữa trưa."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_emma",
+     "en": "Great! We've got a baby elephant, and she's only three weeks old.",
+     "vi": "Hay quá! Chỗ tôi có một con voi con, mới được ba tuần tuổi thôi."
+    },
+    {
+     "who": "Ben",
+     "voice": "am_michael",
+     "en": "Oh, I can't wait!",
+     "vi": "Ôi, háo hức quá!"
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-3-1",
+     "prompt": "Which animals does Lena work with now?",
+     "options": [
+      "birds",
+      "elephants",
+      "monkeys"
+     ],
+     "answer": 1,
+     "explain": "“Now I give the elephants their breakfast.” Với chim thì chỉ “in my first week”, còn khỉ là điều cô ấy muốn mà không được, vì ở đó “they had enough people”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-3-2",
+     "prompt": "Why doesn't Lena go to the gym now?",
+     "options": [
+      "It costs too much money.",
+      "She hasn't got enough time.",
+      "She gets enough exercise at work."
+     ],
+     "answer": 2,
+     "explain": "“I carry a hundred kilos of food every morning. That's enough exercise for me!” Ben hỏi có phải đắt không, cô ấy đáp “No, it isn't that”, và cô ấy còn “lots of time in the evening”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-3-3",
+     "prompt": "What time can visitors go into the zoo?",
+     "options": [
+      "at 7.00",
+      "at 7.30",
+      "at 9.00"
+     ],
+     "answer": 2,
+     "explain": "“We don't open until nine”: mãi chín giờ mới mở cửa. Seven là giờ Lena bắt đầu làm, half past seven là giờ của chuyến xe buýt đầu tiên."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-3-4",
+     "prompt": "How does Lena get to work now?",
+     "options": [
+      "by bike",
+      "by car",
+      "by bus"
+     ],
+     "answer": 1,
+     "explain": "“My neighbour … takes me in his car.” Đi xe đạp thì cô ấy chỉ thử hai ngày vì “it's too far”, còn chuyến xe buýt đầu tiên quá muộn so với giờ làm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-hoi-thoai-ngan-3-5",
+     "prompt": "When is Ben going to visit the zoo?",
+     "options": [
+      "on Friday",
+      "on Saturday",
+      "on Sunday"
+     ],
+     "answer": 0,
+     "explain": "Lena hỏi “Can you come on Friday?” và Ben đáp “Yes, after lunch.” Saturday là ngày Ben rảnh nhưng Lena không làm, còn Sunday thì “too many people”."
+    }
+   ],
+   "sound": {
+    "hash": "7fc88bed",
+    "bytes": 432452,
+    "seconds": 86.4,
+    "at": [
+     0.2,
+     7.06,
+     19.29,
+     27.71,
+     40.18,
+     42.37,
+     48.35,
+     53.91,
+     62.88,
+     67.52,
+     76.04,
+     78.05,
+     84.25
+    ]
+   }
+  }
+ ]
+}

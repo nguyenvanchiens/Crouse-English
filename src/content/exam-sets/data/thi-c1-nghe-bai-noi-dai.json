@@ -1,0 +1,490 @@
+{
+ "slug": "thi-c1-nghe-bai-noi-dai",
+ "level": "C1",
+ "vi": "Nghe bài nói dài và một cuộc phỏng vấn",
+ "lead": "Bạn sẽ nghe một bài nói khoảng bốn phút và điền vào ghi chú, rồi nghe một cuộc phỏng vấn và chọn câu tả đúng thái độ của người trả lời. Sau bài này bạn biết chờ đúng chữ cần ghi và nhận ra thái độ người ta không nói thẳng.",
+ "how": {
+  "title": "Cách làm bài nghe dài: ghi chú và hỏi thái độ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi bậc C1 có hai bài nghe dài. Bài thứ nhất: **một người nói** vài phút, bạn điền vào các dòng ghi chú, mỗi chỗ một đến ba từ hoặc một con số. Bài thứ hai: **một cuộc phỏng vấn**, bạn chọn một trong bốn câu; câu hỏi thường không hỏi sự việc mà hỏi người ấy **nghĩ gì, cảm thấy thế nào**. Câu hỏi thường đi theo đúng thứ tự bạn nghe."
+   },
+   {
+    "kind": "text",
+    "body": "**Điền ghi chú.** 1. Đọc hết các dòng trước khi nghe, đoán chỗ trống cần gì: người, đồ vật, con số, số ít hay số nhiều. 2. Gạch chân một, hai chữ trong mỗi dòng để biết khi nào người nói đến đoạn ấy. Dòng ghi chú dùng **chữ khác** với bài nói, còn từ bạn điền thì **lấy đúng từ nghe được**. 3. Lỡ một dòng thì bỏ, nghe tiếp dòng sau. 4. Nghe xong, đọc lại cả câu: đúng ngữ pháp chưa, đủ s chưa, có quá số từ cho phép không."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Ghi chú viết",
+     "Người nói có thể nói",
+     "Bạn chờ nghe"
+    ],
+    "rows": [
+     [
+      "Her first employer was a ___.",
+      "I started out working for …",
+      "Một nơi hoặc một người"
+     ],
+     [
+      "The main drawback is the ___.",
+      "What people complain about is …",
+      "Một danh từ"
+     ],
+     [
+      "Entry is free for ___.",
+      "… don't pay a thing",
+      "Một nhóm người"
+     ],
+     [
+      "The building opened in ___.",
+      "We'd hoped for May, but it was …",
+      "Tháng nói sau chữ but"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“We were going to call the café the Green Room, until somebody said that it sounded like a hospital. So it became the Long Table.”",
+    "vi": "“Chúng tôi định đặt tên quán là Green Room, cho đến khi có người bảo nghe như bệnh viện. Thế là nó thành Long Table.”",
+    "note": "Ghi chú: The café is called the ___. (hai từ). Nghe thấy hai cái tên, đều vừa chỗ trống. Were going to … until cho biết tên đầu đã bị bỏ, So it became mới là tên thật: Long Table."
+   },
+   {
+    "kind": "text",
+    "body": "**Bẫy của ghi chú.** Người nói nêu một điều rồi gạt đi (People think …, in fact …), hoặc nói một con số rồi sửa (No, I'm sorry, …). Hãy ghi tạm, nghe thêm một câu rồi mới chốt."
+   },
+   {
+    "kind": "text",
+    "body": "**Phỏng vấn.** Đọc câu hỏi và gạch chân chữ chỉ thái độ (react, feel, worry, suggest). Người phỏng vấn hay nói hộ một ý rất hợp với một lựa chọn sai (That must be wonderful!): hãy chờ xem người kia **nhận hay gạt đi**. Chú ý những chỗ đổi hướng: but, mind you, on the other hand, have to admit. Lựa chọn đúng thường dùng chữ khác hẳn; lựa chọn sai thì hay có một chữ bạn vừa nghe."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Câu trả lời",
+     "Thái độ thật"
+    ],
+    "rows": [
+     [
+      "I'd like to think so.",
+      "Mong là thế, nhưng không chắc"
+     ],
+     [
+      "That's one way of putting it.",
+      "Không hẳn đồng ý với cách nói ấy"
+     ],
+     [
+      "I can't say I'm sorry.",
+      "Thật ra thấy mừng"
+     ],
+     [
+      "I wouldn't hold my breath.",
+      "Không tin là chuyện ấy sắp xảy ra"
+     ],
+     [
+      "I've known worse.",
+      "Tạm được, khen dè dặt"
+     ]
+    ]
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc ghi chú trước, đoán loại từ, rồi điền đúng từ nghe được.",
+     "Điều nói đầu tiên có thể bị gạt đi hay sửa lại: chờ thêm một câu.",
+     "Đọc lại cả câu đã điền: ngữ pháp, chữ s, số từ.",
+     "Với câu hỏi thái độ, đừng tính lời người phỏng vấn nói hộ; chỉ tính câu đáp."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "listen",
+   "title": "Bài nói: người sưu tầm âm thanh",
+   "task": "You will hear a talk by Lena Whitfield, who looks after a museum's collection of sounds. For questions 1–10, complete the notes with one to three words or a number.",
+   "lines": [
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "Good evening, and thank you for coming out in this rain. My name's Lena Whitfield, and I look after the sound collection at a small museum of everyday life. You won't find many glass cases there. What we keep is noises: doors, kettles, engines, street sellers.",
+     "vi": "Chào buổi tối, cảm ơn quý vị đã đến dù trời mưa thế này. Tôi là Lena Whitfield, và tôi trông coi bộ sưu tập âm thanh ở một bảo tàng nhỏ về đời sống hằng ngày. Ở đó không có mấy tủ kính. Thứ chúng tôi giữ là tiếng động: tiếng cửa, tiếng ấm nước, tiếng máy, tiếng rao hàng."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "I never trained for this. People assume that I was a musician. In fact I repaired hearing aids for eleven years, and what struck me was what my customers said when they could hear properly again. They hardly ever mentioned music. They talked about birds, or rain on the roof, or a daughter's key in the door.",
+     "vi": "Tôi không hề được đào tạo cho việc này. Ai cũng tưởng trước đây tôi là nhạc sĩ. Thật ra tôi sửa máy trợ thính suốt mười một năm, và điều làm tôi chú ý là những gì khách kể khi họ nghe rõ trở lại. Họ hầu như không nhắc đến âm nhạc. Họ nói về tiếng chim, tiếng mưa trên mái nhà, hay tiếng chìa khóa của con gái ở cửa."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "The collection began almost by accident. A company was replacing its old ferry, and the captain wrote to ask whether we'd like the ship's bell. We said yes, naturally. And then he added something I've never forgotten. “You can have the bell, but it's the engine I'll miss.” So I went along on the last crossing and recorded four hours of it.",
+     "vi": "Bộ sưu tập bắt đầu gần như do tình cờ. Một công ty sắp thay chiếc phà cũ, và ông thuyền trưởng viết thư hỏi chúng tôi có muốn lấy cái chuông tàu không. Dĩ nhiên chúng tôi nói có. Rồi ông nói thêm một câu tôi không bao giờ quên. “Các vị cứ lấy cái chuông, nhưng thứ tôi sẽ nhớ là tiếng máy.” Thế là tôi đi theo chuyến phà cuối và thu bốn tiếng đồng hồ tiếng máy ấy."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "Since then we've gathered just over six thousand recordings. The oldest was made in nineteen thirty-one by a schoolteacher, who was trying to record the church choir across the square. Unfortunately for him it was market day, and the sellers drowned out every note. He wrote the word “failure” on the label. It's the most popular thing we own.",
+     "vi": "Từ đó đến nay chúng tôi đã gom được hơn sáu nghìn bản ghi âm. Bản cũ nhất do một thầy giáo thu năm 1931; ông định thu tiếng dàn hợp xướng nhà thờ ở bên kia quảng trường. Không may cho ông, hôm ấy là ngày họp chợ, và tiếng người bán hàng át hết mọi nốt nhạc. Ông viết chữ “thất bại” lên nhãn. Đó lại là thứ được yêu thích nhất của chúng tôi."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "Now, how do we choose? We can't keep everything. We don't ask whether a sound is beautiful, or even whether it's rare. We ask whether somebody would recognise it with their eyes shut. We call that the kitchen test, because kitchens are where most of the good ones come from.",
+     "vi": "Vậy chúng tôi chọn thế nào? Không thể giữ hết mọi thứ. Chúng tôi không hỏi âm thanh ấy có hay không, thậm chí có hiếm không. Chúng tôi hỏi liệu có ai nhắm mắt mà vẫn nhận ra nó không. Chúng tôi gọi đó là phép thử nhà bếp, vì phần lớn những âm thanh hay đều đến từ nhà bếp."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "You might think the hard part is making the recording. It isn't. I could teach you to use the equipment in an afternoon. What takes the time is the written description. Without one, a sound is worthless within twenty years, because nobody knows what they're listening to. So we note who, where, the time of day, even the weather.",
+     "vi": "Có thể quý vị nghĩ phần khó là thu âm. Không phải đâu. Tôi dạy quý vị dùng máy trong một buổi chiều là xong. Cái tốn thời gian là bản mô tả viết kèm. Không có nó thì trong vòng hai mươi năm âm thanh sẽ thành vô giá trị, vì chẳng ai biết mình đang nghe cái gì. Nên chúng tôi ghi lại ai, ở đâu, lúc nào trong ngày, cả thời tiết nữa."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "And who uses all this? Film-makers do, of course, and the odd novelist. But the people who come back month after month, and I hadn't bargained for this, are from care homes. They borrow sounds for residents who've lost much of their memory. One man who hadn't spoken for weeks heard a school bell and told the nurse to hurry up.",
+     "vi": "Thế ai dùng những thứ này? Người làm phim, dĩ nhiên, và thỉnh thoảng một nhà văn. Nhưng những người tháng nào cũng quay lại, điều này tôi không lường trước, là từ các nhà dưỡng lão. Họ mượn âm thanh cho những cụ đã mất phần lớn trí nhớ. Có một cụ ông mấy tuần liền không nói gì, nghe tiếng chuông trường học thì giục cô y tá nhanh lên."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "I should be honest about our problems. Money's short, but it always was. What keeps me awake is file formats. We have recordings from the nineties that no machine in the building can open, while that schoolteacher's disc still plays perfectly well.",
+     "vi": "Tôi cũng nên nói thật về những khó khăn. Tiền thì thiếu, nhưng xưa nay vẫn thế. Cái làm tôi mất ngủ là định dạng tệp. Chúng tôi có những bản ghi từ thập niên chín mươi mà không máy nào trong tòa nhà mở được, trong khi cái đĩa của ông thầy giáo kia vẫn chạy ngon lành."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "Then there's privacy. People discussing their divorce at a bus stop haven't agreed to be in a museum. We used to put up a sign, which nobody read. So now every new street recording stays closed for thirty years. No, I'm sorry, it was thirty at first. It's twenty-five now.",
+     "vi": "Rồi còn chuyện riêng tư. Người ta bàn chuyện ly hôn ở bến xe buýt thì đâu có đồng ý được đưa vào bảo tàng. Trước đây chúng tôi dựng một tấm biển mà chẳng ai đọc. Nên bây giờ mọi bản thu mới ngoài phố đều được cất kín ba mươi năm. À không, xin lỗi, lúc đầu là ba mươi. Bây giờ là hai mươi lăm."
+    },
+    {
+     "who": "Lena",
+     "voice": "bf_isabella",
+     "en": "Let me finish with something you can do tonight. Record one minute of your own kitchen. Don't tidy up, and don't ask the children to be quiet. Write down the date and who was there. Then give a copy to somebody younger than you are. In thirty years' time, believe me, it'll be worth more to them than any photograph.",
+     "vi": "Tôi xin kết thúc bằng một việc quý vị có thể làm ngay tối nay. Hãy thu một phút trong nhà bếp của mình. Đừng dọn dẹp, cũng đừng bảo bọn trẻ im lặng. Ghi lại ngày tháng và những ai có mặt. Rồi đưa một bản cho ai đó trẻ hơn mình. Ba mươi năm nữa, tin tôi đi, với họ nó sẽ quý hơn bất cứ tấm ảnh nào."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-1",
+     "prompt": "Before she joined the museum, Lena's job was mending ___. (một đến ba từ)",
+     "answers": [
+      "hearing aids",
+      "people's hearing aids",
+      "customers' hearing aids"
+     ],
+     "explain": "I repaired hearing aids for eleven years: repair là mend. Musician chỉ là điều người ta tưởng (People assume), và không phải thứ để sửa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-2",
+     "prompt": "Once they could hear well again, her customers rarely spoke about ___. (một từ)",
+     "answers": [
+      "music"
+     ],
+     "explain": "They hardly ever mentioned music: hardly ever là rarely. Birds, rain và key là những thứ họ có nhắc đến."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-3",
+     "prompt": "The first recording she made was of a ferry's ___. (một từ)",
+     "answers": [
+      "engine",
+      "engines"
+     ],
+     "explain": "It's the engine I'll miss, rồi I … recorded four hours of it: thứ được thu là tiếng máy. The bell là đồ vật bảo tàng được tặng, không phải tiếng cô đi thu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-4",
+     "prompt": "The oldest recording was supposed to be of a ___. (một hoặc hai từ)",
+     "answers": [
+      "church choir",
+      "choir"
+     ],
+     "explain": "A schoolteacher, who was trying to record the church choir: đó là điều ông định thu. Tiếng người bán hàng (sellers) là thứ ông thu được ngoài ý muốn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-5",
+     "prompt": "To be accepted, a sound has to pass what the staff call the ___. (hai từ)",
+     "answers": [
+      "kitchen test"
+     ],
+     "explain": "We call that the kitchen test: nhắm mắt vẫn nhận ra thì được giữ lại. Beautiful và rare là hai điều họ không hỏi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-6",
+     "prompt": "The slowest part of the work is the ___ of each sound. (một hoặc hai từ)",
+     "answers": [
+      "description",
+      "written description"
+     ],
+     "explain": "What takes the time is the written description. Recording không phải phần khó: You might think … It isn't."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-7",
+     "prompt": "The collection's most regular users come from ___. (hai từ)",
+     "answers": [
+      "care homes"
+     ],
+     "explain": "The people who come back month after month … are from care homes: month after month là regular. Film-makers và novelist chỉ được nhắc qua trước chữ But."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-8",
+     "prompt": "What worries Lena most is the problem of ___. (hai từ)",
+     "answers": [
+      "file formats"
+     ],
+     "explain": "What keeps me awake is file formats: điều làm mất ngủ là điều lo nhất. Money cũng thiếu, nhưng it always was, nên không phải nỗi lo lớn nhất."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-9",
+     "prompt": "Nobody can listen to a new street recording for the first ___ years. (một số)",
+     "answers": [
+      "25",
+      "twenty-five"
+     ],
+     "explain": "Cô nói thirty rồi sửa: No, I'm sorry, it was thirty at first. It's twenty-five now. Con số đúng là con số sau khi sửa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-bai-noi-dai-1-10",
+     "prompt": "Listeners should record their kitchen and give a copy to somebody ___ than themselves. (một từ)",
+     "answers": [
+      "younger"
+     ],
+     "explain": "Give a copy to somebody younger than you are: chữ than trong ghi chú báo trước một tính từ so sánh hơn."
+    }
+   ],
+   "sound": {
+    "hash": "4770d6a0",
+    "bytes": 1008932,
+    "seconds": 201.7,
+    "at": [
+     0.2,
+     17.64,
+     38.24,
+     59.97,
+     82.67,
+     100.92,
+     122.55,
+     143.51,
+     160.23,
+     180.6
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Phỏng vấn: một dịch giả và những chiếc máy",
+   "task": "You will hear an interview with Martin Hale, who translates novels. For questions 1–7, choose the best answer.",
+   "lines": [
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "My guest today has translated more than thirty novels into English. Martin Hale, everybody seems to think that your profession is finished. Do you lie awake at night?",
+     "vi": "Vị khách hôm nay đã dịch hơn ba mươi cuốn tiểu thuyết sang tiếng Anh. Anh Martin Hale, dường như ai cũng nghĩ nghề của anh hết thời rồi. Anh có trằn trọc ban đêm không?"
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "I sleep rather well, thank you. What does make me cross is the word “everybody”. In my experience, the people who announce our funeral have never read a translated book in their lives.",
+     "vi": "Tôi ngủ khá ngon, cảm ơn cô. Cái làm tôi bực là chữ “ai cũng”. Theo kinh nghiệm của tôi, những người báo tang cho chúng tôi thì cả đời chưa từng đọc một cuốn sách dịch nào."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "But you do use the machines yourself?",
+     "vi": "Nhưng chính anh cũng dùng máy dịch chứ?"
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "For a letter from the tax office, gladly. I did try one on a novel, out of curiosity, and page one was better than I'd expected, I have to admit. The trouble was that page two hundred sounded exactly the same, and by then the hero was supposed to be losing his mind.",
+     "vi": "Với một lá thư của cơ quan thuế thì tôi dùng ngay. Tôi có thử với một cuốn tiểu thuyết, vì tò mò, và phải thừa nhận trang một khá hơn tôi tưởng. Khổ nỗi trang hai trăm nghe y hệt như thế, mà đến lúc ấy nhân vật chính đáng lẽ đang dần mất trí."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "Critics have called your work “invisible”. That must be the greatest compliment of all.",
+     "vi": "Giới phê bình gọi bản dịch của anh là “vô hình”. Hẳn đó là lời khen lớn nhất."
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "I used to think so. I had that review on my wall for years. But nobody tells a pianist, “How wonderful, I didn't notice you were there.” I took it down in the end.",
+     "vi": "Trước đây tôi cũng nghĩ thế. Tôi treo bài phê bình ấy trên tường suốt mấy năm. Nhưng có ai bảo một nghệ sĩ dương cầm: “Tuyệt quá, tôi chẳng nhận ra là có anh ở đó.” Cuối cùng tôi gỡ nó xuống."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "You've asked publishers to print the translator's name on the cover. Are they listening?",
+     "vi": "Anh từng đề nghị các nhà xuất bản in tên dịch giả lên bìa. Họ có nghe không?"
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "One or two of the smaller ones have started to, which is more than I'd dared to hope for. Mind you, ask me about the money, and you'll get a shorter answer.",
+     "vi": "Một hai nhà nhỏ đã bắt đầu, thế là hơn những gì tôi dám mong. Nhưng mà cô thử hỏi tôi về tiền xem, câu trả lời sẽ ngắn hơn đấy."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "You also teach young translators. What do you tell them?",
+     "vi": "Anh còn dạy các dịch giả trẻ. Anh nói gì với họ?"
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "Not that it'll be easy, and they don't expect it to be. The hotel brochures and the instruction books that I learnt my trade on have gone, and I can't see what's going to take their place. That's the part that does trouble me. Nobody starts with a masterpiece.",
+     "vi": "Không phải là sẽ dễ dàng, mà họ cũng không nghĩ thế. Những tờ giới thiệu khách sạn, những cuốn hướng dẫn sử dụng mà nhờ chúng tôi học được nghề thì nay không còn nữa, và tôi không thấy cái gì sẽ thay vào đó. Chuyện ấy mới làm tôi lo. Chẳng ai bắt đầu bằng một kiệt tác."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "Some would say that the kind thing is to warn them off.",
+     "vi": "Có người sẽ bảo tử tế ra thì nên khuyên họ đừng theo nghề."
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "My brother says so every Christmas. And I come back in January with my mind made up. Then one of them reads out a sentence that she's rewritten fourteen times, and the whole room goes quiet. Well, you go and tell her to stop. I can't.",
+     "vi": "Giáng sinh nào anh trai tôi cũng nói thế. Và tháng Giêng tôi quay lại, lòng đã quyết. Rồi một cô trong lớp đọc to một câu mà cô ấy đã viết lại mười bốn lần, và cả phòng lặng đi. Đấy, cô thử ra mà bảo cô ấy thôi đi. Tôi thì chịu."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "af_heart",
+     "en": "And what are you working on now?",
+     "vi": "Thế bây giờ anh đang dịch gì?"
+    },
+    {
+     "who": "Martin",
+     "voice": "bm_george",
+     "en": "A very long novel by somebody who died a century ago. She can't answer my questions, which is a pity. On the other hand, she doesn't ring me on a Friday evening to say that she's changed her mind about chapter three. You've no idea how restful that is.",
+     "vi": "Một cuốn tiểu thuyết rất dài của một người mất cách đây một thế kỷ. Bà ấy không trả lời được câu hỏi của tôi, kể cũng tiếc. Mặt khác, bà ấy không gọi cho tôi vào tối thứ Sáu để bảo là đã đổi ý về chương ba. Cô không biết như thế thanh thản đến mức nào đâu."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-1",
+     "prompt": "How does Martin react to the idea that his profession is finished?",
+     "options": [
+      "He secretly fears that it may be true.",
+      "He is annoyed by those who spread it.",
+      "He is amused to hear it yet again.",
+      "He accepts it, except for novels."
+     ],
+     "answer": 1,
+     "explain": "What does make me cross … the people who announce our funeral: anh bực những người nói câu ấy. Anh không sợ, vì I sleep rather well."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-2",
+     "prompt": "What disappointed him about the novel translated by a machine?",
+     "options": [
+      "It sounded wrong from the first page.",
+      "It made the hero seem mad too early.",
+      "It was much longer than the original.",
+      "It did not reflect the change in the hero."
+     ],
+     "answer": 3,
+     "explain": "Page two hundred sounded exactly the same dù lúc ấy nhân vật was supposed to be losing his mind: giọng văn không đổi theo nhân vật. Trang một thì lại better than I'd expected."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-3",
+     "prompt": "How does he feel now about being called “invisible”?",
+     "options": [
+      "He no longer thinks of it as praise.",
+      "He is as proud of it as he ever was.",
+      "He believes the critic meant to hurt him.",
+      "He would like to hear it said more often."
+     ],
+     "answer": 0,
+     "explain": "I used to think so và I took it down in the end: trước kia anh coi là lời khen, nay thì không. The greatest compliment là lời người phỏng vấn nói hộ, và anh không nói ai có ý xấu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-4",
+     "prompt": "What is his attitude towards publishers?",
+     "options": [
+      "He is bitter that none of them has listened.",
+      "He is sure that the big ones will soon follow.",
+      "He is glad of a small change, but not of the pay.",
+      "He does not mind if they leave out his name."
+     ],
+     "answer": 2,
+     "explain": "One or two … more than I'd dared to hope for là mừng vì một thay đổi nhỏ; ask me about the money, and you'll get a shorter answer là chê tiền công. Anh không nói gì về các nhà xuất bản lớn sẽ làm theo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-5",
+     "prompt": "What worries him about the future of his students?",
+     "options": [
+      "They expect the work to be easy.",
+      "They want to begin with great novels.",
+      "They depend too much on machines.",
+      "They will find no simple work to do."
+     ],
+     "answer": 3,
+     "explain": "The hotel brochures and the instruction books that I learnt my trade on have gone: hết việc đơn giản để tập nghề. Anh nói rõ they don't expect it to be easy, và masterpiece chỉ là để nói không ai bắt đầu từ việc khó."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-6",
+     "prompt": "When he says “Well, you go and tell her to stop”, what does he mean?",
+     "options": [
+      "He hasn't the heart to discourage her.",
+      "She has rewritten her sentence too often.",
+      "The interviewer should speak to the class.",
+      "He agrees with what his brother told him."
+     ],
+     "answer": 0,
+     "explain": "Cả phòng goes quiet vì câu văn hay, rồi anh nói I can't: anh không nỡ khuyên cô ấy bỏ nghề. Đây không phải lời nhờ người phỏng vấn, và stop ở đây là thôi học nghề, không phải thôi viết lại câu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-bai-noi-dai-2-7",
+     "prompt": "What does he suggest about working with living authors?",
+     "options": [
+      "It is easier because they answer questions.",
+      "It can be tiring when they interfere.",
+      "It takes longer because they write more.",
+      "It is what he would prefer to do next."
+     ],
+     "answer": 1,
+     "explain": "Tác giả đã mất thì doesn't ring me on a Friday evening, và anh thấy thế là restful: ý là tác giả còn sống hay gọi đến và đổi ý. Anh có tiếc vì bà không trả lời được câu hỏi (a pity), nhưng không nói làm với người còn sống thì dễ hơn."
+    }
+   ],
+   "sound": {
+    "hash": "90dffa9b",
+    "bytes": 714212,
+    "seconds": 142.7,
+    "at": [
+     0.2,
+     11.24,
+     24.46,
+     27.2,
+     47.05,
+     52.65,
+     64.37,
+     69.97,
+     79.96,
+     83.98,
+     101.43,
+     104.64,
+     122.19,
+     124.22
+    ]
+   }
+  }
+ ]
+}

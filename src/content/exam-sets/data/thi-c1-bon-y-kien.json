@@ -1,0 +1,276 @@
+{
+ "slug": "thi-c1-bon-y-kien",
+ "level": "C1",
+ "vi": "Bốn người viết, một chuyện, ai nghĩ giống ai",
+ "lead": "Bạn sẽ biết cách đọc bốn ý kiến ngắn về cùng một chuyện và tìm ra ai nghĩ giống ai, ai nghĩ khác cả ba người còn lại, kể cả khi họ không nói thẳng.",
+ "how": {
+  "title": "Cách làm bài bốn ý kiến",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Bài thi cho bốn đoạn ngắn của bốn người về **cùng một chuyện**, thường kèm bốn câu hỏi. Câu hỏi không hỏi một người nói gì, mà hỏi họ **so với nhau** thế nào: ai cùng ý với ai về một điểm, ai khác cả ba người kia. Bốn người thường bàn cùng mấy điểm, nhưng mỗi người dùng chữ khác và thứ tự khác."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bước",
+     "Việc cần làm"
+    ],
+    "rows": [
+     [
+      "1",
+      "Đọc các câu hỏi trước, gạch chân điểm được hỏi. Mỗi điểm là một cột trong lưới."
+     ],
+     [
+      "2",
+      "Kẻ lưới: bốn hàng cho bốn người viết, mỗi điểm một cột."
+     ],
+     [
+      "3",
+      "Đọc từng người một. Cứ gặp ý về một điểm thì ghi dấu cộng, dấu trừ hoặc một hai chữ vào ô."
+     ],
+     [
+      "4",
+      "Nhìn lưới mà trả lời. Ô nào còn trống hay còn ngờ thì quay lại đúng câu ấy trong bài."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Câu hỏi viết",
+     "Bạn phải làm gì"
+    ],
+    "rows": [
+     [
+      "shares Writer A's opinion of ...",
+      "Tìm xem A nghĩ gì trước, rồi tìm người duy nhất nghĩ như thế."
+     ],
+     [
+      "has a different view from the others on ...",
+      "Đọc đủ bốn người: ba người một phía, một người phía kia."
+     ],
+     [
+      "agrees with Writer A on every point except ...",
+      "So cả hàng của A với từng hàng khác, không chỉ một ô."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ví dụ nhỏ.** Câu hỏi: ai nghĩ khác những người còn lại về việc **làm ở nhà có hại cho cả nhóm hay không**? Ta ghi cột ấy cho ba người viết:"
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Người viết",
+     "Câu trong bài",
+     "Ghi vào lưới"
+    ],
+    "rows": [
+     [
+      "Người thứ nhất",
+      "My team has never argued so little, or talked so much.",
+      "Không hại"
+     ],
+     [
+      "Người thứ hai",
+      "We are told that colleagues drift apart. Mine have done nothing of the kind.",
+      "Không hại: nêu ý người khác rồi bác bỏ"
+     ],
+     [
+      "Người thứ ba",
+      "The work gets done, but I could not tell you the name of the last person we hired.",
+      "Có hại: đồng nghiệp không còn biết nhau"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Đáp án là **người thứ ba**, dù người ấy mở đầu bằng một lời khen (“The work gets done”) và không hề dùng chữ harm. Người thứ hai có nhắc “colleagues drift apart”, nghe rất tiêu cực, nhưng đó là điều người ta nói, không phải điều người ấy nghĩ."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy thường gặp:** nhầm ý bị bác bỏ thành ý của người viết. Sau **the idea that**, **the complaint that**, **we are told that** thường là lời của người khác. Còn ý thật hay nằm sau **but, even so, and yet**. Bốn người cùng dùng một chữ cũng chưa chắc cùng một ý."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc câu hỏi trước để biết phải tìm những điểm nào, rồi ghi ý của từng người vào **lưới**.",
+     "Ý kiến ở bậc này thường chỉ được **gợi ra** bằng một chuyện kể, không nói thẳng là tốt hay xấu.",
+     "Phân biệt ý của người viết với ý mà người ấy **nhắc lại để bác bỏ**.",
+     "Hỏi ai khác cả ba người kia thì phải kiểm tra đủ bốn người rồi mới chọn."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Cửa hàng có được từ chối tiền mặt không?",
+   "task": "Read what four writers think about shops which no longer accept cash. For questions 1–6, choose the correct writer (A–D). Each writer may be chosen more than once.",
+   "texts": [
+    {
+     "title": "Writer A",
+     "paras": [
+      "I have run a bakery for nineteen years. Since we stopped taking coins I lock up half an hour earlier, and nobody has to carry the day's takings through dark streets to the bank. My elderly regulars complained for about a fortnight; now they hold out their cards before I have even wrapped the loaf. What troubles me is something else. People who used to leave with the one thing they had come for add a cake or two these days, without so much as a glance at the total. Those who wish to pay with what is in their purse, and to stop when it is empty, deserve to be able to. Few shops will offer them that of their own accord, so they will have to be made to."
+     ]
+    },
+    {
+     "title": "Writer B",
+     "paras": [
+      "Nobody who has stood behind a customer counting out small change will deny that a till without coins is quicker and cheaper to run. My neighbour is eighty-three. She has been shown four times how her banking app works, understood it each time and lost it again by the evening, and she now sends me out to buy her stamps. Nor do the rest of us get off lightly: money we never see is money we scarcely miss. Even so, I would be sorry to see inspectors going round to check who accepts what. Shopkeepers listen to their customers long before they listen to regulations, and those of us who mind can simply take our business elsewhere."
+     ]
+    },
+    {
+     "title": "Writer C",
+     "paras": [
+      "The sums are less impressive than the shops make out. Whatever a café saves by not counting coins it pays out again in fees to the companies that process the cards. Meanwhile some of its customers, most of them past seventy, quietly stop coming. To say that they need only practise is to misunderstand what age can do to confidence. I have less patience with the complaint that cards turn us all into careless shoppers. My phone tells me to the penny what I have spent on coffee this month, which is more than my purse ever did. But who may buy a loaf of bread is not something each shopkeeper should be left to decide. That is what legislation is for."
+     ]
+    },
+    {
+     "title": "Writer D",
+     "paras": [
+      "I do the accounts of some forty small businesses, and those that have given up cash are, almost without exception, better off for it. I have yet to meet the helpless pensioner of whom I hear so much: the members of my mother's walking club, average age seventy-eight, split a restaurant bill by phone faster than I can. As for the idea that we spend more when we cannot see the notes, it is my clients with a pocketful of change who have no idea where it went. And yet I would write the right to pay in cash into law tomorrow. A card payment leaves a record, and nobody should be obliged to leave one merely in order to buy a newspaper."
+     ]
+    }
+   ],
+   "gloss": {
+    "have run": "đã làm chủ, điều hành",
+    "lock up": "khóa cửa, đóng tiệm",
+    "takings": "tiền bán hàng thu được",
+    "regulars": "khách quen",
+    "hold out": "chìa ra",
+    "troubles": "làm (ai) băn khoăn",
+    "so much as": "dù chỉ (một chút)",
+    "wish to": "muốn",
+    "of their own accord": "tự nguyện, không ai ép",
+    "small change": "tiền lẻ",
+    "till": "quầy tính tiền",
+    "quicker": "nhanh hơn",
+    "to run": "để vận hành",
+    "eighty-three": "tám mươi ba",
+    "works": "hoạt động",
+    "get off lightly": "thoát được mà gần như không bị gì",
+    "be sorry to see": "buồn khi thấy",
+    "inspectors": "người đi kiểm tra",
+    "going round": "đi hết chỗ này đến chỗ khác",
+    "shopkeepers": "chủ cửa hàng",
+    "shopkeeper": "chủ cửa hàng",
+    "long before": "trước đó rất lâu",
+    "mind": "thấy khó chịu, không bằng lòng",
+    "take our business elsewhere": "đi mua ở chỗ khác",
+    "sums": "phép tính, con số",
+    "make out": "nói (cho người khác tin)",
+    "pays out": "chi ra",
+    "process": "xử lý",
+    "past seventy": "ngoài bảy mươi tuổi",
+    "quietly": "lặng lẽ",
+    "misunderstand": "hiểu sai",
+    "turn us all into": "biến tất cả chúng ta thành",
+    "shoppers": "người mua hàng",
+    "to the penny": "chính xác đến từng xu",
+    "left to decide": "để cho tự quyết định",
+    "do the accounts": "làm sổ sách kế toán",
+    "given up": "bỏ, thôi dùng",
+    "helpless": "không tự lo được",
+    "pensioner": "người đã nghỉ hưu",
+    "seventy-eight": "bảy mươi tám",
+    "split": "chia (tiền)",
+    "as for": "còn về",
+    "notes": "tờ tiền giấy",
+    "pocketful": "một túi đầy",
+    "change": "tiền lẻ",
+    "the right to": "quyền được",
+    "leaves a record": "để lại dấu vết, dữ liệu",
+    "leave one": "để lại một dấu vết như thế"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-bon-y-kien-1-1",
+     "prompt": "Which writer has a different view from the others on whether a shop gains anything by refusing cash?",
+     "options": [
+      "Writer A",
+      "Writer B",
+      "Writer C",
+      "Writer D"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "C cho rằng quán tiết kiệm được bao nhiêu thì lại “pays out again in fees” bấy nhiêu, nên chẳng lợi gì. A được về sớm và an toàn hơn, B thấy “quicker and cheaper to run”, D thấy các cửa hàng “better off for it”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-bon-y-kien-1-2",
+     "prompt": "Which writer shares Writer A's opinion of how well older customers cope without cash?",
+     "options": [
+      "Writer A",
+      "Writer B",
+      "Writer C",
+      "Writer D"
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "Khách già của A chỉ phàn nàn “for about a fortnight” rồi quen; D cũng thấy thế: hội đi bộ tuổi trung bình bảy mươi tám chia tiền bằng điện thoại “faster than I can”. D có nhắc “the helpless pensioner”, nhưng để nói mình chưa gặp ai như thế (“I have yet to meet”)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-bon-y-kien-1-3",
+     "prompt": "Which writer takes the same view as Writer B on how paying by card affects what people spend?",
+     "options": [
+      "Writer A",
+      "Writer B",
+      "Writer C",
+      "Writer D"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "B viết “money we never see is money we scarcely miss”; A thấy khách mua thêm bánh “without so much as a glance at the total”. C và D đều nhắc ý này để bác bỏ: “less patience with the complaint”, “As for the idea that …”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-bon-y-kien-1-4",
+     "prompt": "Which writer disagrees with the other three about whether shops should be obliged by law to accept cash?",
+     "options": [
+      "Writer A",
+      "Writer B",
+      "Writer C",
+      "Writer D"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "B “would be sorry to see inspectors going round” và tin khách hàng hơn quy định. A muốn các cửa hàng “be made to”, C viết “That is what legislation is for”, D muốn ghi quyền ấy “into law tomorrow”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-bon-y-kien-1-5",
+     "prompt": "Which writer has the same concern about older customers as Writer C?",
+     "options": [
+      "Writer A",
+      "Writer B",
+      "Writer C",
+      "Writer D"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "C lo người trên bảy mươi “quietly stop coming”, và bảo họ tập là chưa hiểu tuổi già; B kể bà hàng xóm được chỉ bốn lần vẫn “lost it again by the evening”. A cũng có khách già phàn nàn, nhưng họ quen rất nhanh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-bon-y-kien-1-6",
+     "prompt": "Which writer agrees with Writer A on every point except how paying by card affects what people spend?",
+     "options": [
+      "Writer A",
+      "Writer B",
+      "Writer C",
+      "Writer D"
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "D cùng ý với A rằng cửa hàng có lợi, người già xoay xở được và cần có luật, chỉ khác ở chỗ cho rằng người dùng tiền lẻ mới “have no idea where it went”. B giống A về lợi ích và chi tiêu, nhưng khác về người già và về luật."
+    }
+   ]
+  }
+ ]
+}

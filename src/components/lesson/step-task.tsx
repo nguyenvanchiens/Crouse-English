@@ -21,10 +21,13 @@ export function StepTask({
   step,
   done,
   saved,
+  asked = step.prompt,
   onProgress,
   onComplete,
 }: {
   step: TaskStep;
+  /** what an AI is told was asked for, where the learner has more before them than the prompt */
+  asked?: string;
   done: boolean;
   /** restores the learner's draft when they come back to this step */
   saved?: TaskProgress;
@@ -81,7 +84,7 @@ export function StepTask({
         id={id}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        rows={6}
+        rows={step.minWords > 120 ? 12 : 6}
         lang="en"
         spellCheck
         className="mt-2 w-full rounded-2xl border-[2.5px] border-ink bg-card px-4 py-3 text-lg leading-relaxed"
@@ -107,7 +110,7 @@ export function StepTask({
             </p>
           </div>
           <SlipList text={text} onFix={setText} />
-          <AskAi {...AI_WRITING} text={askToCorrect(text, step.prompt)} />
+          <AskAi {...AI_WRITING} text={askToCorrect(text, asked)} />
           <fieldset>
             <legend className="font-semibold">Tự chấm bài của bạn</legend>
             <ul className="mt-2 space-y-2">

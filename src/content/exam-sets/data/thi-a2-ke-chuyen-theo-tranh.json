@@ -1,0 +1,402 @@
+{
+ "slug": "thi-a2-ke-chuyen-theo-tranh",
+ "level": "A2",
+ "vi": "Kể một câu chuyện nhỏ theo ba bức tranh",
+ "lead": "Nhìn ba bức tranh, bạn kể được một câu chuyện nhỏ có đầu có cuối: nói thành lời trước, rồi viết khoảng 35 đến 50 từ. Bạn biết nối các việc bằng when, so, after that, in the end, và giữ động từ ở quá khứ.",
+ "how": {
+  "title": "Cách làm bài kể chuyện theo ba bức tranh",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần Viết của một số kỳ thi trình độ A2 có một bài như sau: đề cho **ba bức tranh** làm thành một câu chuyện nhỏ, và bạn viết câu chuyện đó, thường **ít nhất 35 từ**. Trong đề thi, ba tranh được vẽ riêng cho một truyện. Ở đây tranh được lấy từ các bài học rồi ghép lại, nên quần áo và nét vẽ có chỗ khác nhau: bạn cứ coi người đàn ông trong cả ba tranh là một người. Bạn sẽ kể thành lời trước, vì đã nói được thì viết dễ hơn nhiều."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: nhìn cả ba tranh rồi hãy bắt đầu: ai, ở đâu, chuyện gì xảy ra, kết thúc thế nào. Hai: với mỗi tranh, ghi ra một hai động từ ở quá khứ. Ba: kể **mỗi tranh một hoặc hai câu**; tranh một mở đầu, tranh hai thường là chuyện bất ngờ hay rắc rối, tranh ba là kết thúc. Bốn: thêm từ nối. Năm: đếm xem đủ 35 từ chưa, rồi soát lại từng động từ. Quên một từ thì nói cách khác, đừng bỏ cả bức tranh."
+   },
+   {
+    "kind": "example",
+    "en": "Yesterday evening Nga was reading a book at the bus stop. It was a very good book, so she didn't see the bus. It left without her! After that, there were no more buses, so she walked home in the rain.",
+    "vi": "Tối hôm qua Nga đang đọc sách ở trạm xe buýt. Quyển sách rất hay nên cô không nhìn thấy xe. Xe chạy mất, bỏ cô lại! Sau đó không còn chuyến nào nữa, nên cô đi bộ về nhà dưới mưa.",
+    "note": "Tranh một: một cô gái đọc sách ở trạm xe buýt. Tranh hai: xe chạy đi, cô vẫn đọc. Tranh ba: cô đi bộ dưới mưa. Truyện có 41 từ. Chỉ một chỗ dùng was reading, mọi việc còn lại ở quá khứ đơn, và so nối lý do với kết quả."
+   },
+   {
+    "kind": "text",
+    "body": "**Động từ trong truyện.** Các việc nối tiếp nhau dùng quá khứ đơn: went, saw, gave, laughed. Bạn chỉ cần **một chỗ** dùng was hoặc were + V-ing, thường ở gần đầu truyện, cho việc đang diễn ra khi một việc khác xảy đến: He **was waiting** for a bus when it **started** to rain. Dùng -ing ở mọi câu thì người đọc không biết việc nào xảy ra trước, việc nào xảy ra sau."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn muốn",
+     "Từ nối",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Mở đầu",
+      "One day, Last Saturday, Yesterday evening",
+      "One day An went to the sea."
+     ],
+     [
+      "Nói việc đang diễn ra khi việc khác xảy đến",
+      "when + việc xảy đến, while + việc đang diễn ra",
+      "She was cooking when I arrived. While we were eating, the phone rang."
+     ],
+     [
+      "Kể việc tiếp theo",
+      "Then, After that, An hour later, The next day",
+      "The next day he called me."
+     ],
+     [
+      "Kể việc bất ngờ",
+      "Suddenly, But",
+      "Suddenly the door opened."
+     ],
+     [
+      "Nói lý do, kết quả",
+      "because, so",
+      "It was late, so we took a taxi."
+     ],
+     [
+      "Kết thúc",
+      "In the end",
+      "In the end, she found her keys."
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "In picture one there is a man. In picture two there is a shop.",
+    "right": "One day a man went into a small shop.",
+    "why": "Đây là cái bẫy rất hay gặp: đề bảo kể chuyện mà bạn lại tả từng bức tranh. Đừng viết “in the picture”. Hãy kể như chuyện có thật, để người không nhìn thấy tranh vẫn hiểu."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Yesterday the man see a hat and he buy it.",
+    "right": "Yesterday the man saw a hat and he bought it.",
+    "why": "Tiếng Việt nói “hôm qua anh ấy thấy, anh ấy mua”, động từ không đổi. Tiếng Anh phải đổi từng động từ, kể cả khi câu đã có yesterday."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Nhìn cả ba tranh trước, rồi kể mỗi tranh một hoặc hai câu.",
+     "Động từ ở quá khứ đơn, thêm một chỗ was hoặc were + V-ing.",
+     "Nối các việc bằng when, so, but, after that, in the end.",
+     "Kể chuyện, không tả tranh; viết khoảng 35 đến 50 từ là vừa."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Từ nối và động từ của một câu chuyện",
+   "task": "Learn these words for telling a story. Then complete the sentences, put the words in order or correct the mistake.",
+   "words": [
+    {
+     "en": "an hour later",
+     "vi": "một tiếng sau",
+     "ex": "An hour later, we were at the beach."
+    },
+    {
+     "en": "the next day",
+     "vi": "hôm sau",
+     "ex": "The next day, everybody was tired."
+    },
+    {
+     "en": "on the way home",
+     "vi": "trên đường về nhà",
+     "ex": "I bought some bread on the way home."
+    },
+    {
+     "en": "by mistake",
+     "vi": "nhầm, không cố ý",
+     "ex": "She got on the wrong bus by mistake."
+    },
+    {
+     "en": "fall asleep",
+     "vi": "ngủ thiếp đi (quá khứ: fell asleep)",
+     "ex": "He fell asleep in front of the television."
+    },
+    {
+     "en": "get lost",
+     "vi": "lạc đường (quá khứ: got lost)",
+     "ex": "We got lost in the old streets."
+    },
+    {
+     "en": "a ship",
+     "vi": "con tàu lớn (đi biển)",
+     "ex": "The ship was as big as a hotel."
+    },
+    {
+     "en": "a sheep",
+     "vi": "con cừu (nhiều con vẫn là sheep)",
+     "ex": "There were six sheep on the hill."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-1",
+     "prompt": "___ Nam was sleeping, somebody knocked at the door.",
+     "options": [
+      "While",
+      "Then",
+      "So"
+     ],
+     "answer": 0,
+     "explain": "“Nam was sleeping” là việc dài đang diễn ra, nên mở đầu bằng while: trong khi Nam đang ngủ. Then và so không nối được hai việc xảy ra cùng lúc như vậy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-2",
+     "prompt": "We were having lunch in the garden ___ it started to rain.",
+     "options": [
+      "because",
+      "when",
+      "so"
+     ],
+     "answer": 1,
+     "explain": "Đang ăn trưa thì trời đổ mưa: việc ngắn xen vào đi với when, “when it started to rain”. Mưa không phải là lý do (because) để ăn ngoài vườn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-3",
+     "prompt": "Last night I ___ a strange noise in the kitchen. (HEAR, một từ)",
+     "answers": [
+      "heard"
+     ],
+     "explain": "Last night là chuyện đã qua, và quá khứ của hear là “heard”. Không có dạng heared."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-4",
+     "prompt": "The children were ___ football when the window broke. (PLAY, một từ)",
+     "answers": [
+      "playing"
+     ],
+     "explain": "Sau were là V-ing cho việc đang diễn ra: “were playing football”. Cửa sổ vỡ (broke) là việc ngắn xen vào."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-5",
+     "prompt": "I'm sorry! I took your bag by ___. It looks just like mine. (một từ, cả cụm nghĩa là nhầm, không cố ý)",
+     "answers": [
+      "mistake",
+      "accident"
+     ],
+     "explain": "Hai chiếc túi giống nhau nên cầm nhầm: “by mistake”. By accident (vô tình) cũng đúng. Cả hai cụm đều không có a sau by."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-6",
+     "prompt": "She was very tired, so she ___ asleep on the bus. (FALL, một từ)",
+     "answers": [
+      "fell"
+     ],
+     "explain": "Ngủ thiếp đi là fall asleep, quá khứ là “fell asleep”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-7",
+     "prompt": "They didn't have a map, and they got ___ in the forest.",
+     "options": [
+      "lose",
+      "lost",
+      "losing"
+     ],
+     "answer": 1,
+     "explain": "Lạc đường là get lost, quá khứ “got lost”. Trong cụm này lúc nào cũng dùng lost."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-8",
+     "prompt": "I met my old teacher on the way ___. (một từ, cả cụm nghĩa là trên đường về nhà)",
+     "answers": [
+      "home"
+     ],
+     "explain": "“On the way home” là trên đường về nhà, không có to trước home."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-9",
+     "prompt": "Sắp xếp các từ thành câu: Một tiếng sau, chiếc xe buýt quay lại.",
+     "words": [
+      "An",
+      "hour",
+      "later",
+      "the",
+      "bus",
+      "came",
+      "back"
+     ],
+     "also": [
+      [
+       "The",
+       "bus",
+       "came",
+       "back",
+       "an",
+       "hour",
+       "later"
+      ]
+     ],
+     "explain": "“An hour later” đứng đầu câu để nối với việc trước đó; đặt ở cuối câu cũng đúng."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-10",
+     "wrong": "Yesterday he go to the market and buy some fish.",
+     "answers": [
+      "Yesterday he went to the market and bought some fish.",
+      "Yesterday he went to the market and he bought some fish.",
+      "Yesterday he went to the market to buy some fish.",
+      "He went to the market yesterday and bought some fish.",
+      "He went to the market and bought some fish yesterday."
+     ],
+     "explain": "Chuyện hôm qua thì cả hai động từ đều ở quá khứ: go thành went, buy thành bought."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-11",
+     "wrong": "I was walk home when I saw an old friend.",
+     "answers": [
+      "I was walking home when I saw an old friend.",
+      "When I saw an old friend, I was walking home."
+     ],
+     "explain": "Việc đang diễn ra lúc đó là was + V-ing: “was walking home”. Was không đi với động từ nguyên mẫu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-12",
+     "prompt": "Which sentence is a good beginning for a story?",
+     "options": [
+      "In the end, they all went to a restaurant.",
+      "In the picture there is a man and a kitchen.",
+      "One evening Huy was cooking for his friends."
+     ],
+     "answer": 2,
+     "explain": "“One evening” cho biết khi nào, “was cooking” cho biết việc đang diễn ra. Câu có “in the picture” là tả tranh, còn “in the end” là lời kết."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-13",
+     "prompt": "One evening Huy was cooking fish for his friends when the phone rang. He talked for a long time. ___ What comes next?",
+     "options": [
+      "Suddenly he smelt smoke!",
+      "Because he smells smoke!",
+      "In the picture he is angry."
+     ],
+     "answer": 0,
+     "explain": "Suddenly báo một việc bất ngờ, và smelt ở quá khứ như cả truyện. Because cần một mệnh đề khác đi cùng, còn smells và “he is angry” thì ở hiện tại."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-ke-chuyen-theo-tranh-1-14",
+     "prompt": "The fish was black, and everybody was hungry. ___ Which sentence ends the story?",
+     "options": [
+      "One evening Huy was cooking for them.",
+      "In the end, they had pizza and laughed about it.",
+      "In the end, there is a pizza on the table."
+     ],
+     "answer": 1,
+     "explain": "Lời kết cho biết mọi chuyện rồi ra sao, và vẫn ở quá khứ: “In the end, they had pizza”. Câu cũng có “in the end” kia lại dùng is, ở hiện tại."
+    }
+   ]
+  },
+  {
+   "kind": "talk",
+   "title": "Kể thành lời: một món quà từ biển",
+   "task": "Look at the three pictures. They show a story about one man. Tell the story in about half a minute. Say what happened first, what happened next and how the story ended.",
+   "pictures": [
+    {
+     "lesson": "hoi-duong-va-di-lai",
+     "shows": "At a station, a young man with a red backpack is holding a ticket, and a woman at the desk is helping him. There is a train behind her."
+    },
+    {
+     "lesson": "nguyen-am-ngan-va-dai",
+     "shows": "In a shop by the sea, the man is pointing at a wooden ship, but the smiling shop assistant is holding a toy sheep."
+    },
+    {
+     "lesson": "hom-qua-ban-lam-gi",
+     "shows": "In an office, the man is standing next to a woman who is holding a phone, and they are both smiling."
+    }
+   ],
+   "talk": 0.5,
+   "hints": [
+    "Last weekend Mark went to …",
+    "He was looking for a present in a shop when …",
+    "He asked for a ship, but …",
+    "On Monday he showed a friend …"
+   ],
+   "model": [
+    "Last weekend Mark went to the sea by train. He was looking for a present in a shop when he saw a wooden ship.",
+    "“A ship, please,” he said, but the woman gave him a toy sheep! On Monday he showed a friend a photo of it, and they laughed."
+   ],
+   "checklist": [
+    "Bạn kể đủ cả ba tranh, mỗi tranh ít nhất một câu.",
+    "Các động từ đều ở quá khứ: went, saw, said, gave.",
+    "Có một chỗ dùng was + V-ing cho việc đang diễn ra.",
+    "Bạn nối các việc bằng ít nhất hai từ như when, but, so, after that.",
+    "Bạn kể chuyện, không nói “in the picture”."
+   ],
+   "follow": [
+    {
+     "q": "What was the last present you bought, and who was it for?",
+     "model": "The last present I bought was a blue scarf for my mother. It was for her birthday in October. I went to three shops because she doesn't like red or yellow. In the end, I found a nice one at the market near my office. She wears it almost every day."
+    },
+    {
+     "q": "Do you like travelling by train? Why, or why not?",
+     "model": "Yes, I do. Trains are often slow, but I can walk around, read a book and look at the countryside. Last year I went from Hanoi to Hue by train, and I talked to a very nice family all evening. I don't like buses because I often feel sick."
+    }
+   ],
+   "sound": {
+    "hash": "8455ac9c",
+    "bytes": 178292,
+    "seconds": 35.6,
+    "at": [
+     0.2,
+     11.12,
+     23.13,
+     28.88
+    ]
+   }
+  },
+  {
+   "kind": "write",
+   "title": "Viết: một chuyến đi xa",
+   "task": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "lesson": "mo-ta-nguoi",
+     "shows": "At an airport, a man in a blue shirt is talking on his phone and looking at a small card, and there is a plane outside the window."
+    },
+    {
+     "lesson": "danh-van-ten-va-dien-mau-don",
+     "shows": "It is night. At a hotel reception, the man is writing on a piece of paper, and his orange suitcase is next to him."
+    },
+    {
+     "lesson": "nho-giup-va-khi-khong-khoe",
+     "shows": "At a chemist's, the man is wearing a warm coat and looks ill, and a woman in a white coat is helping him. There is a red bus in the street."
+    }
+   ],
+   "prompt": "Ba tranh kể chuyện một người đàn ông đi xa. Hãy đặt tên cho anh ấy rồi viết câu chuyện bằng tiếng Anh, ít nhất 35 từ.",
+   "hints": [
+    "Tranh 1, mở đầu: Last month … flew to London. While he was waiting for his suitcase, he …",
+    "Tranh 2, việc tiếp theo: He got to the hotel … / He was tired and …",
+    "Tranh 3, kết thúc: The next morning he felt …, so he …",
+    "Từ có thể cần: call (gọi điện), suitcase (va li), chemist (hiệu thuốc), medicine (thuốc).",
+    "Viết xong thì đếm từ và soát từng động từ: đã ở quá khứ chưa?"
+   ],
+   "model": "Last month Huy flew to London. While he was waiting for his suitcase at the airport, he called his hotel. He got there late that night, and he was tired and cold. The next morning he felt terrible, so he went to a chemist and bought some medicine.",
+   "checklist": [
+    "Truyện có đủ ba tranh: sân bay, khách sạn, hiệu thuốc.",
+    "Các động từ đều ở quá khứ: flew, got, felt, went.",
+    "Có một chỗ dùng was + V-ing cho việc đang diễn ra.",
+    "Có ít nhất ba từ hoặc cụm từ nối, như last month, while, and, so, the next morning.",
+    "Có ít nhất 35 từ, và người không nhìn thấy tranh vẫn hiểu."
+   ],
+   "minWords": 35
+  }
+ ]
+}

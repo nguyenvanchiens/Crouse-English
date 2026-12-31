@@ -1,0 +1,1169 @@
+{
+ "slug": "thi-c1-dong-tu-gan-nghia",
+ "level": "C1",
+ "vi": "Động từ gần nghĩa: chọn từ hợp nhất",
+ "lead": "Bạn sẽ dùng đúng bốn mươi hai động từ hay gặp trong bài đọc C1 và phân biệt được chúng với những từ gần nghĩa. Sau đó bạn chọn từ cho hai bài đọc, mỗi chỗ trống có bốn động từ mà thoạt nhìn từ nào cũng có vẻ được.",
+ "how": {
+  "title": "Cách chọn giữa bốn động từ gần nghĩa",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 cho một bài đọc ngắn có tám chỗ trống, mỗi chỗ **bốn lựa chọn**. Khó nhất là khi cả bốn đều là động từ gần nghĩa: dịch sang tiếng Việt thì từ nào cũng có vẻ được. Lúc ấy đừng cố dịch thêm, mà hãy xem **từ nào hợp với những chữ đứng quanh chỗ trống**."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc cả bài một lượt, chưa chọn gì. **Bước 2.** Ở mỗi chỗ trống, gạch dưới chủ ngữ và thứ đứng ngay sau: danh từ gì, giới từ gì, có that hay to không. **Bước 3.** Tìm những chữ chỉ mức độ, như slowly, only slightly, within minutes. **Bước 4.** Loại từ sai mẫu trước, rồi loại từ quá mạnh hoặc quá nhẹ. **Bước 5.** Đọc lại cả câu với từ còn lại. Chưa chắc thì vẫn chọn một từ, vì phần lớn kỳ thi không trừ điểm câu sai."
+   },
+   {
+    "kind": "example",
+    "en": "The witness ___ that he had ever met the accused. (refused / denied / rejected / contradicted)",
+    "vi": "Nhân chứng nói rằng mình chưa từng gặp bị cáo.",
+    "note": "Cả bốn từ đều có ý “không”. Nhìn sang phải chỗ trống: that + một mệnh đề. Refuse đi với to + động từ hoặc danh từ, reject và contradict đi với danh từ. Chỉ deny đi được với that, nên chọn denied."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Tự hỏi",
+     "Vì sao",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Danh từ nào đứng sau?",
+      "Nhiều động từ chỉ đi với một nhóm danh từ",
+      "curb inflation, nhưng ward off a cold"
+     ],
+     [
+      "Có cần tân ngữ không?",
+      "Có từ chỉ việc tự xảy ra, có từ phải tác động lên một thứ",
+      "Prices declined. They reduced prices."
+     ],
+     [
+      "Ai hay cái gì làm chủ ngữ?",
+      "Có từ lấy sự vật làm chủ ngữ, còn người đứng sau",
+      "Success eluded him."
+     ],
+     [
+      "Mạnh hay nhẹ, nhanh hay chậm?",
+      "Các chữ khác trong câu cho biết mức độ",
+      "Rents crept up. Rents soared."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Nghĩa chung",
+     "Nhẹ hoặc chậm",
+     "Mạnh hoặc nhanh"
+    ],
+    "rows": [
+     [
+      "Giảm",
+      "dwindle, wane: giảm dần",
+      "plummet: rơi thẳng xuống"
+     ],
+     [
+      "Tăng",
+      "creep up: nhích lên từ từ",
+      "soar: tăng vọt; mushroom: mọc lên khắp nơi"
+     ],
+     [
+      "Chê",
+      "belittle: coi nhẹ, làm như chẳng đáng gì",
+      "denounce: lên án công khai"
+     ],
+     [
+      "Cản lại",
+      "hamper: gây khó, làm chậm",
+      "avert: ngăn hẳn, không để xảy ra"
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I elude his name.",
+    "right": "His name eludes me.",
+    "why": "Khi nói về điều không nhớ ra hay không có được, elude lấy chính điều ấy làm chủ ngữ: cái tên, giấc ngủ, thành công. Người thì đứng sau, làm tân ngữ."
+   },
+   {
+    "kind": "tip",
+    "body": "Bẫy thứ nhất là từ **nhìn gần giống nhau**: avert là ngăn một việc xảy ra, avoid là tránh. Bẫy thứ hai là từ đúng nghĩa nhưng **không đi được với tân ngữ**: numbers dwindle, chứ không ai dwindle a number. Khi học, hãy ghi mỗi động từ kèm hai ba danh từ hay đi cùng nó."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả bài trước, rồi mới xét từng chỗ trống.",
+     "Nhìn **chủ ngữ và thứ đứng sau** chỗ trống: chúng loại được phần lớn từ sai.",
+     "Tìm chữ chỉ mức độ: a little và within minutes đòi hai động từ khác nhau.",
+     "Hỏi động từ ấy **có cần tân ngữ** hay không.",
+     "Học động từ kèm danh từ và giới từ của nó: evade tax, succumb to pressure."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Tránh né, từ bỏ, chống đỡ",
+   "task": "Learn the fourteen verbs. Then choose, complete or correct each sentence. Look at what stands on both sides of the gap.",
+   "words": [
+    {
+     "en": "shun",
+     "vi": "cố tình xa lánh (người, sự chú ý)",
+     "ex": "The writer shuns publicity and never gives interviews."
+    },
+    {
+     "en": "evade",
+     "vi": "trốn (thuế), lẩn tránh (cảnh sát, câu hỏi)",
+     "ex": "He evaded the police for six years by living under another name."
+    },
+    {
+     "en": "dodge",
+     "vi": "né nhanh; lảng tránh (câu hỏi)",
+     "ex": "The minister dodged every question about his future."
+    },
+    {
+     "en": "shirk",
+     "vi": "trốn (trách nhiệm, việc phải làm)",
+     "ex": "Nobody could accuse her of shirking her duties."
+    },
+    {
+     "en": "shrug off",
+     "vi": "coi như không (lời chê, vết đau)",
+     "ex": "He shrugged off the injury and finished the match."
+    },
+    {
+     "en": "elude",
+     "vi": "vuột khỏi ai (cái tên, giấc ngủ)",
+     "ex": "I was exhausted, but sleep eluded me."
+    },
+    {
+     "en": "ward off",
+     "vi": "xua đi, ngăn từ xa (bệnh, kẻ xấu)",
+     "ex": "She drinks ginger tea to ward off colds."
+    },
+    {
+     "en": "avert",
+     "vi": "ngăn được kịp lúc (tai họa)",
+     "ex": "The pilot's quick reaction averted a disaster."
+    },
+    {
+     "en": "forgo",
+     "vi": "chịu bỏ, nhịn (điều mình thích)",
+     "ex": "We decided to forgo our holiday and repair the roof."
+    },
+    {
+     "en": "relinquish",
+     "vi": "từ bỏ, nhường lại (quyền, chức)",
+     "ex": "The general refused to relinquish power."
+    },
+    {
+     "en": "discard",
+     "vi": "vứt đi, loại bỏ",
+     "ex": "Discard the outer leaves and wash the rest."
+    },
+    {
+     "en": "withhold",
+     "vi": "giữ lại, không đưa (tiền, thông tin)",
+     "ex": "The airline withheld the names of the passengers."
+    },
+    {
+     "en": "withstand",
+     "vi": "chịu được, không gục (sức ép, bão)",
+     "ex": "The wall could not withstand the weight of the water."
+    },
+    {
+     "en": "succumb to",
+     "vi": "không cưỡng nổi, chịu thua",
+     "ex": "I succumbed to pressure and agreed to make a speech."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-1",
+     "prompt": "After the success of her first film, she ___ parties, prizes and journalists for the rest of her life.",
+     "options": [
+      "averted",
+      "shunned",
+      "discarded",
+      "shirked"
+     ],
+     "answer": 1,
+     "explain": "“Parties, prizes and journalists” là những thứ bà cố tình xa lánh cả đời: shun. Shirk cũng là tránh, nhưng chỉ đi với việc mình phải làm, như shirk a duty."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-2",
+     "prompt": "The couple were sent to prison for ___ almost two million pounds in tax.",
+     "options": [
+      "forgoing",
+      "eluding",
+      "evading",
+      "shunning"
+     ],
+     "answer": 2,
+     "explain": "“… in tax” đi với evade: trốn thuế là phạm pháp, nên họ mới phải vào tù. Elude cũng có ý vuột khỏi tay ai, nhưng không đi với tax."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-1-3",
+     "prompt": "When we moved out last month, the landlord ___ part of our deposit because of a mark on the wall. (WITHHOLD / WITHSTAND, một từ, đúng dạng)",
+     "answers": [
+      "withheld"
+     ],
+     "explain": "Chủ nhà giữ lại một phần tiền cọc, không trả: withhold, quá khứ là withheld. Withstand nhìn gần giống nhưng nghĩa là chịu đựng được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-1-4",
+     "prompt": "I can't remember the title of the book. → The title of the book ___. (ELUDES, 2 từ)",
+     "answers": [
+      "eludes me"
+     ],
+     "explain": "Điều không nhớ ra làm chủ ngữ, còn người quên đứng sau elude: the title eludes me.",
+     "meaning": {
+      "en": "The title of the book eludes me.",
+      "vi": "Tôi không tài nào nhớ ra tên cuốn sách."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-5",
+     "prompt": "The two sides reached an agreement at midnight, and a strike was ___ with only hours to spare.",
+     "options": [
+      "averted",
+      "evaded",
+      "withstood",
+      "shirked"
+     ],
+     "answer": 0,
+     "explain": "“With only hours to spare” cho biết cuộc đình công suýt nổ ra nhưng ngăn được vào phút chót: avert. Evade là lẩn tránh cho riêng mình, không phải ngăn một việc xảy ra."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-6",
+     "prompt": "The lighthouse has ___ two centuries of storms without losing a single stone.",
+     "options": [
+      "withheld",
+      "averted",
+      "forgone",
+      "withstood"
+     ],
+     "answer": 3,
+     "explain": "“Without losing a single stone” cho thấy ngọn hải đăng chịu được bão: withstand, V3 là withstood. Avert là ngăn không cho bão đến, điều mà một tòa nhà không làm được."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-dong-tu-gan-nghia-1-7",
+     "wrong": "In the end my father succumbed the temptation and bought the boat.",
+     "answers": [
+      "In the end my father succumbed to the temptation and bought the boat.",
+      "In the end my father succumbed to temptation and bought the boat."
+     ],
+     "explain": "Succumb cần to trước điều mình không cưỡng nổi: succumb to temptation. Từ trái nghĩa là resist thì đi thẳng với danh từ: resist temptation."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-8",
+     "prompt": "“Most actors would have been upset by such reviews. Tom just shrugged them off.” What did Tom do?",
+     "options": [
+      "He read them again and again.",
+      "He answered the critics angrily.",
+      "He did not let them trouble him.",
+      "He promised to act better next time."
+     ],
+     "answer": 2,
+     "explain": "Shrug something off là coi như không, và câu trước cho thấy anh ấy khác những người “upset”. Trả lời các nhà phê bình một cách giận dữ thì lại là để tâm rất nhiều."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-9",
+     "prompt": "Everybody in the kitchen works hard, and anyone who ___ their share of the washing-up soon hears about it.",
+     "options": [
+      "withholds",
+      "averts",
+      "eludes",
+      "shirks"
+     ],
+     "answer": 3,
+     "explain": "“Their share of the washing-up” là phần việc phải làm, mà trốn việc thì dùng shirk. Withhold là giữ lại, không đưa ra tiền hay thông tin."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-1-10",
+     "prompt": "The directors agreed not to take their bonuses this year. → The directors agreed ___ their bonuses this year. (FORGO, 2 từ)",
+     "answers": [
+      "to forgo"
+     ],
+     "explain": "Tự nguyện không nhận điều mình được hưởng là forgo. Sau agree là to + động từ: agreed to forgo.",
+     "meaning": {
+      "en": "The directors agreed to forgo their bonuses this year.",
+      "vi": "Các giám đốc đồng ý không nhận tiền thưởng năm nay."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-1-11",
+     "prompt": "At eighty-one, the founder is still unwilling to ___ control of the company to her son. (DISCARD / RELINQUISH / SHUN, một từ)",
+     "answers": [
+      "relinquish"
+     ],
+     "explain": "“Control of the company to her son” là nhường quyền cho người khác: relinquish. Discard cũng là bỏ, nhưng là vứt đi thứ không dùng nữa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-12",
+     "prompt": "In the evening the villagers burn dried orange peel to ___ mosquitoes.",
+     "options": [
+      "ward off",
+      "shrug off",
+      "avert",
+      "forgo"
+     ],
+     "answer": 0,
+     "explain": "Đốt vỏ cam để muỗi không lại gần là ward off. Avert cũng là ngăn, nhưng đi với tai họa hay khủng hoảng, không đi với con vật."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-1-13",
+     "prompt": "Check the mushrooms carefully and ___ any that have turned black.",
+     "options": [
+      "relinquish",
+      "discard",
+      "shirk",
+      "avert"
+     ],
+     "answer": 1,
+     "explain": "Nấm đã đen thì vứt đi: discard. Relinquish cũng là bỏ, nhưng đi với quyền hành, chức vụ, không đi với đồ hỏng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-1-14",
+     "prompt": "When I asked about the money, he avoided giving me an answer. → When I asked about the money, he ___. (DODGED, 3 từ)",
+     "answers": [
+      "dodged the question",
+      "dodged my question",
+      "dodged the issue",
+      "dodged the subject",
+      "dodged the topic",
+      "dodged the matter",
+      "dodged that question",
+      "dodged the questions",
+      "dodged my questions",
+      "dodged answering me",
+      "dodged answering it",
+      "dodged answering that",
+      "dodged every question"
+     ],
+     "explain": "Lảng đi, không trả lời là dodge the question. Dodge cần tân ngữ, nên không dừng ở he dodged.",
+     "meaning": {
+      "en": "When I asked about the money, he dodged the question.",
+      "vi": "Khi tôi hỏi về số tiền, anh ta lảng tránh câu hỏi."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Tăng, giảm, làm nhẹ đi, làm nặng thêm",
+   "task": "Learn the fourteen verbs. Then choose, complete or correct each sentence. Ask how fast and how strong the change is, and whether the verb needs an object.",
+   "words": [
+    {
+     "en": "dwindle",
+     "vi": "ít dần, cạn dần (số lượng)",
+     "ex": "By March our supply of firewood had dwindled to almost nothing."
+    },
+    {
+     "en": "wane",
+     "vi": "giảm dần (sự quan tâm, ảnh hưởng)",
+     "ex": "Public interest in the trial soon waned."
+    },
+    {
+     "en": "subside",
+     "vi": "lắng xuống, rút đi (cơn đau, nước lũ)",
+     "ex": "Take one tablet and wait for the pain to subside."
+    },
+    {
+     "en": "peter out",
+     "vi": "nhỏ dần rồi mất hẳn",
+     "ex": "The conversation petered out after a few minutes."
+    },
+    {
+     "en": "plummet",
+     "vi": "rơi thẳng xuống (giá, nhiệt độ)",
+     "ex": "Temperatures plummet as soon as the sun goes down."
+    },
+    {
+     "en": "creep up",
+     "vi": "nhích lên từ từ, khó nhận thấy",
+     "ex": "Rents have crept up year after year."
+    },
+    {
+     "en": "mushroom",
+     "vi": "mọc lên nhiều và rất nhanh",
+     "ex": "Coffee shops have mushroomed along the river."
+    },
+    {
+     "en": "hover",
+     "vi": "dao động quanh một mức",
+     "ex": "The temperature hovered around zero all week."
+    },
+    {
+     "en": "erode",
+     "vi": "làm mất dần (lòng tin, giá trị)",
+     "ex": "Rising prices have eroded the value of our savings."
+    },
+    {
+     "en": "curb",
+     "vi": "kìm bớt lại, hạn chế",
+     "ex": "The new law is meant to curb the use of plastic bags."
+    },
+    {
+     "en": "hamper",
+     "vi": "cản trở, làm chậm lại",
+     "ex": "The work was hampered by a lack of money."
+    },
+    {
+     "en": "alleviate",
+     "vi": "làm nhẹ bớt (cơn đau, khó khăn)",
+     "ex": "The doctor gave her something to alleviate the pain."
+    },
+    {
+     "en": "exacerbate",
+     "vi": "làm (điều đã xấu) tệ thêm",
+     "ex": "Shouting at him only exacerbated the problem."
+    },
+    {
+     "en": "bolster",
+     "vi": "củng cố, làm vững thêm",
+     "ex": "The discovery bolstered her theory."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-1",
+     "prompt": "Once the swelling has ___, you will be able to put your shoe on again.",
+     "options": [
+      "eroded",
+      "plummeted",
+      "subsided",
+      "alleviated"
+     ],
+     "answer": 2,
+     "explain": "Chỗ sưng xẹp xuống, cũng như cơn đau dịu đi hay nước lũ rút: subside. Alleviate cũng là dịu bớt, nhưng cần tân ngữ đứng sau: alleviate the pain."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-2",
+     "prompt": "For years nobody complained, because the fare had ___ by only a few pence at a time.",
+     "options": [
+      "crept up",
+      "shot up",
+      "mushroomed",
+      "soared"
+     ],
+     "answer": 0,
+     "explain": "“By only a few pence at a time” là tăng từng chút một: creep up. Shoot up và soar đều là tăng vọt, quá mạnh so với vài xu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-2-3",
+     "prompt": "There are fewer and fewer fish in the lake. → The number of fish in the lake ___. (DWINDLING, 2 từ)",
+     "answers": [
+      "is dwindling",
+      "keeps dwindling"
+     ],
+     "explain": "“Fewer and fewer” là số lượng ít dần: dwindle. Chủ ngữ là the number, số ít, nên dùng is.",
+     "meaning": {
+      "en": "The number of fish in the lake is dwindling.",
+      "vi": "Số cá trong hồ đang ít dần."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-4",
+     "prompt": "Shares in the airline ___ within minutes of the news, and by noon it had lost half its value.",
+     "options": [
+      "waned",
+      "subsided",
+      "petered out",
+      "plummeted"
+     ],
+     "answer": 3,
+     "explain": "“Within minutes” và “lost half its value” là rơi rất nhanh, rất mạnh: plummet. Wane là giảm từ từ, và nói về sự quan tâm hay ảnh hưởng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-2-5",
+     "prompt": "He used to choose every minister himself, but since the election his influence has ___. (CURB / HAMPER / WANE, một từ, đúng dạng)",
+     "answers": [
+      "waned"
+     ],
+     "explain": "Ảnh hưởng tự giảm dần: wane, V3 là waned. Curb và hamper phải có tân ngữ đứng sau, mà ở đây câu dừng ngay sau chỗ trống."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-6",
+     "prompt": "The path is clear as far as the lake, but after that it slowly ___ and you have to find your own way.",
+     "options": [
+      "hovers",
+      "peters out",
+      "wanes",
+      "mushrooms"
+     ],
+     "answer": 1,
+     "explain": "Lối đi mờ dần rồi mất hẳn, nên “you have to find your own way”: peter out. Wane cũng là giảm dần, nhưng nói về sự quan tâm, sức mạnh, không nói về con đường."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-dong-tu-gan-nghia-2-7",
+     "wrong": "Unemployment has been hovering five per cent for two years.",
+     "answers": [
+      "Unemployment has been hovering around five per cent for two years.",
+      "Unemployment has been hovering at five per cent for two years.",
+      "Unemployment has been hovering about five per cent for two years.",
+      "Unemployment has been hovering near five per cent for two years.",
+      "Unemployment has been hovering at around five per cent for two years.",
+      "Unemployment has been hovering at about five per cent for two years.",
+      "Unemployment has been hovering round five per cent for two years."
+     ],
+     "explain": "Hover không đi thẳng với con số mà cần một giới từ, thường gặp nhất là around: hover around five per cent."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-8",
+     "prompt": "Far from ___ the traffic problem, the new bridge has made the queues longer than ever.",
+     "options": [
+      "exacerbating",
+      "hampering",
+      "alleviating",
+      "eroding"
+     ],
+     "answer": 2,
+     "explain": "“Far from …” là chẳng những không làm được điều mong đợi: cây cầu đáng lẽ phải làm nhẹ bớt, tức là alleviate. Exacerbate là làm tệ thêm, đúng với việc đã xảy ra nhưng ngược với “far from”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-9",
+     "prompt": "The hospital is already short of nurses, and closing the training school will only ___ the shortage.",
+     "options": [
+      "bolster",
+      "exacerbate",
+      "curb",
+      "alleviate"
+     ],
+     "answer": 1,
+     "explain": "“Already short” và “will only” cho thấy điều đã xấu sẽ xấu thêm: exacerbate. Bolster cũng là làm mạnh thêm, nhưng đi với điều tốt mà người ta muốn giữ, như lòng tin."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-2-10",
+     "prompt": "Because of these scandals, people trust the bank less and less. → These scandals are ___ in the bank. (ERODING, 2 từ)",
+     "answers": [
+      "eroding trust",
+      "eroding confidence",
+      "eroding faith"
+     ],
+     "explain": "“Less and less” là mất dần từng chút: erode trust in somebody. Động từ trust đổi thành danh từ trust, và đi với in.",
+     "meaning": {
+      "en": "These scandals are eroding trust in the bank.",
+      "vi": "Những vụ bê bối này đang làm mất dần lòng tin vào ngân hàng."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-11",
+     "prompt": "Thick fog ___ the search, but the rescuers kept going and found both boys before dark.",
+     "options": [
+      "averted",
+      "eroded",
+      "hampered",
+      "exacerbated"
+     ],
+     "answer": 2,
+     "explain": "“But the rescuers kept going” cho biết việc tìm kiếm chỉ bị gây khó: hamper. Avert là ngăn hẳn, mà ở đây cuộc tìm kiếm vẫn diễn ra."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-12",
+     "prompt": "The council has stopped buying new furniture in an effort to ___ its spending.",
+     "options": [
+      "curb",
+      "wane",
+      "bolster",
+      "subside"
+     ],
+     "answer": 0,
+     "explain": "Ngừng mua đồ mới là để kìm chi tiêu lại: curb its spending. Wane và subside cũng là giảm, nhưng không đi được với tân ngữ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-2-13",
+     "prompt": "Two easy wins have ___ the team's confidence ahead of the final. (BOLSTER / CURB / ERODE, một từ, đúng dạng)",
+     "answers": [
+      "bolstered"
+     ],
+     "explain": "Hai trận thắng dễ làm đội thêm tự tin: bolster. Erode confidence là làm mất dần sự tự tin, ngược hẳn với “easy wins”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-2-14",
+     "prompt": "“Language schools have mushroomed in our district.” What has happened?",
+     "options": [
+      "A few schools have become very large.",
+      "Their number has gone up little by little.",
+      "The schools have moved into better buildings.",
+      "A great many schools have opened in a short time."
+     ],
+     "answer": 3,
+     "explain": "Mushroom là mọc lên nhiều và rất nhanh, như nấm sau mưa. “Little by little” là tăng từ từ, phải nói crept up."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Nói ra, đánh giá, nhận ra",
+   "task": "Learn the fourteen verbs. Then choose, complete or correct each sentence. Look for a small word that belongs to the verb: in, into, out, for, from, with.",
+   "words": [
+    {
+     "en": "spell out",
+     "vi": "nói rõ từng điểm",
+     "ex": "The contract spells out who pays for repairs."
+    },
+    {
+     "en": "read too much into",
+     "vi": "suy diễn quá xa từ (chuyện nhỏ)",
+     "ex": "Don't read too much into his silence; he's just tired."
+    },
+    {
+     "en": "vouch for",
+     "vi": "đứng ra bảo đảm cho",
+     "ex": "A colleague vouched for him, so he got the job."
+    },
+    {
+     "en": "denounce",
+     "vi": "lên án công khai, gay gắt",
+     "ex": "Several writers denounced the new law as unfair."
+    },
+    {
+     "en": "belittle",
+     "vi": "coi nhẹ, làm như chẳng đáng gì",
+     "ex": "It hurts when people belittle your work."
+    },
+    {
+     "en": "divulge",
+     "vi": "tiết lộ (điều phải giữ kín)",
+     "ex": "The company refused to divulge the price it had paid."
+    },
+    {
+     "en": "confide in",
+     "vi": "tâm sự, thổ lộ với",
+     "ex": "He was lonely and had nobody to confide in."
+    },
+    {
+     "en": "profess",
+     "vi": "tự nhận, nói là (chưa chắc thật)",
+     "ex": "She professes to know nothing about the missing money."
+    },
+    {
+     "en": "discern",
+     "vi": "nhận ra (điều khó thấy)",
+     "ex": "I could not discern any difference between the two copies."
+    },
+    {
+     "en": "glean",
+     "vi": "lượm lặt từng chút (thông tin)",
+     "ex": "What little we know was gleaned from old newspapers."
+    },
+    {
+     "en": "dispel",
+     "vi": "xua tan (nghi ngờ, lời đồn)",
+     "ex": "The report dispelled the rumour that the school would close."
+    },
+    {
+     "en": "envisage",
+     "vi": "hình dung, dự tính (tương lai)",
+     "ex": "I can't envisage living anywhere else."
+    },
+    {
+     "en": "elicit",
+     "vi": "gợi ra được (câu trả lời, phản ứng)",
+     "ex": "The question elicited no response from the audience."
+    },
+    {
+     "en": "grapple with",
+     "vi": "vật lộn để hiểu, để giải quyết",
+     "ex": "We grappled with the problem all evening."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-1",
+     "prompt": "I wouldn't ___ her short reply. She was probably just in a hurry.",
+     "options": [
+      "confide in",
+      "spell out",
+      "read too much into",
+      "grapple with"
+     ],
+     "answer": 2,
+     "explain": "“Probably just in a hurry” có nghĩa là câu trả lời ngắn chẳng có ẩn ý gì: đừng suy diễn, tức là read too much into. Spell out là nói rõ từng điểm, việc của người viết chứ không phải của người đọc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-3-2",
+     "prompt": "The rules say in detail what happens if you pay late. → The rules ___ what happens if you pay late. (SPELL, 2 từ)",
+     "answers": [
+      "spell out"
+     ],
+     "explain": "“Say in detail” là spell out. Không có out thì spell chỉ còn nghĩa là đánh vần.",
+     "meaning": {
+      "en": "The rules spell out what happens if you pay late.",
+      "vi": "Nội quy nói rõ điều gì sẽ xảy ra nếu bạn trả tiền muộn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-3",
+     "prompt": "I have worked with Linh for ten years, and I can ___ her honesty.",
+     "options": [
+      "vouch for",
+      "account for",
+      "grapple with",
+      "spell out"
+     ],
+     "answer": 0,
+     "explain": "“Worked with Linh for ten years” là lý do để đứng ra bảo đảm rằng Linh trung thực: vouch for. Account for cũng có for, nhưng nghĩa là giải thích được hoặc chiếm bao nhiêu phần."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-dong-tu-gan-nghia-3-4",
+     "wrong": "She finally confided me that she was planning to leave.",
+     "answers": [
+      "She finally confided in me that she was planning to leave.",
+      "She finally confided to me that she was planning to leave."
+     ],
+     "explain": "Confide không đi thẳng với người nghe: confide in somebody, hoặc confide to somebody that…. Tell thì đi thẳng được: she told me that…."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-5",
+     "prompt": "The union leader ___ the decision as “a disgrace” and called for a strike.",
+     "options": [
+      "belittled",
+      "professed",
+      "denounced",
+      "queried"
+     ],
+     "answer": 2,
+     "explain": "“A disgrace” và “called for a strike” là lời lên án rất mạnh: denounce something as. Query chỉ là đặt câu hỏi, tỏ ý nghi ngờ, nhẹ hơn nhiều."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-6",
+     "prompt": "The clinic was fined because a secretary had ___ patients' names to a newspaper.",
+     "options": [
+      "professed",
+      "divulged",
+      "gleaned",
+      "envisaged"
+     ],
+     "answer": 1,
+     "explain": "Tên bệnh nhân là điều phải giữ kín, mà người thư ký lại đưa “to a newspaper”: divulge something to somebody. Glean đi theo chiều ngược lại, là gom thông tin về cho mình."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-7",
+     "prompt": "The teacher held up a photograph and tried to ___ the word from the class instead of simply saying it.",
+     "options": [
+      "provoke",
+      "evoke",
+      "divulge",
+      "elicit"
+     ],
+     "answer": 3,
+     "explain": "“… the word from the class” là gợi để người khác tự nói ra: elicit something from somebody. Evoke cũng là gợi, nhưng gợi lên ký ức hay hình ảnh: evoke memories."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-3-8",
+     "prompt": "From the few letters that survive, historians have ___ a surprising amount about the ship's cook. (CONFIDE / DISPEL / GLEAN, một từ, đúng dạng)",
+     "answers": [
+      "gleaned"
+     ],
+     "explain": "Nhặt từng chút thông tin từ mấy lá thư còn lại là glean something from something. Dispel là xua tan, đi với nghi ngờ hay lời đồn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-9",
+     "prompt": "He ___ to be an expert on wine, yet he could not tell red from white with his eyes shut.",
+     "options": [
+      "asserted",
+      "professed",
+      "envisaged",
+      "admitted"
+     ],
+     "answer": 1,
+     "explain": "“… to be an expert” đi với profess, và vế sau cho thấy lời tự nhận ấy không thật. Assert cũng là nói chắc, nhưng cần that: he asserted that he was an expert."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-3-10",
+     "prompt": "After the tests, nobody had any doubts about the safety of the water. → The tests ___ about the safety of the water. (DISPELLED, 3 từ)",
+     "answers": [
+      "dispelled any doubts",
+      "dispelled all doubts",
+      "dispelled any doubt",
+      "dispelled all doubt",
+      "dispelled the doubts",
+      "dispelled every doubt",
+      "dispelled everyone's doubts",
+      "dispelled everybody's doubts",
+      "dispelled people's doubts",
+      "dispelled our doubts",
+      "dispelled their doubts",
+      "dispelled remaining doubts",
+      "dispelled lingering doubts",
+      "dispelled public doubts",
+      "dispelled any uncertainty",
+      "dispelled all uncertainty"
+     ],
+     "explain": "Làm cho không còn ai nghi ngờ là dispel doubts. Dispel đi thẳng với tân ngữ, không cần giới từ.",
+     "meaning": {
+      "en": "The tests dispelled any doubts about the safety of the water.",
+      "vi": "Các xét nghiệm đã xua tan mọi nghi ngờ về độ an toàn của nước."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-11",
+     "prompt": "When the school opened with nine pupils, nobody ___ that it would one day need a second building.",
+     "options": [
+      "envisaged",
+      "elicited",
+      "dispelled",
+      "denounced"
+     ],
+     "answer": 0,
+     "explain": "“Would one day need” là chuyện tương lai mà hồi ấy không ai hình dung ra: envisage that. Ba từ kia không đi với that mà đi với danh từ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-12",
+     "prompt": "In the half-dark I could just ___ two figures on the far bank.",
+     "options": [
+      "divulge",
+      "glean",
+      "discern",
+      "envisage"
+     ],
+     "answer": 2,
+     "explain": "“In the half-dark” và “could just” là phải cố lắm mới nhìn ra: discern. Envisage là hình dung trong đầu, không phải nhìn thấy bằng mắt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-3-13",
+     "prompt": "“Every time I mention my new job, my uncle belittles it.” What does the uncle do?",
+     "options": [
+      "He asks how much money it brings in.",
+      "He warns that it will not last long.",
+      "He changes the subject straight away.",
+      "He talks as if it were nothing special."
+     ],
+     "answer": 3,
+     "explain": "Belittle là làm cho một điều có vẻ nhỏ bé, chẳng đáng gì. Lảng sang chuyện khác thì là change the subject, không phải belittle."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-tu-gan-nghia-3-14",
+     "prompt": "Small shops are still grappling ___ the new rules on packaging. (một từ)",
+     "answers": [
+      "with"
+     ],
+     "explain": "Grapple đi với with: vật lộn với một việc khó. Giới từ này cũng giống trong struggle with và deal with."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ nhất: những chiếc ghe cuối cùng",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "The last boats at Ben Lau",
+     "paras": [
+      "My aunt has sold pineapples from a wooden boat for thirty-four years. When she started, there were so many boats at Ben Lau before sunrise that you could cross the river by stepping from one to the next. Then a road was built along the bank, lorries took over most of the trade, and year by year, almost without anybody noticing, the number of sellers (1) ______ to the forty or so who are left today.",
+      "No single blow did this. The boats themselves were built to (2) ______ anything that the river could throw at them, and they still do. But the cost of fuel has (3) ______ a little every year, and nobody can name the month in which the journey stopped being worth it. Nor is the life an easy one. To be on the water by four, my aunt has (4) ______ holidays, weddings and a great deal of sleep, and none of her children wants to do the same.",
+      "Tourists come now, of course. In the dry season their number (5) ______ around two hundred a day, and some of my neighbours believe that they will save the market. My aunt is not so sure. People who share one coffee and take a hundred photographs do not do much to (6) ______ a fruit seller's income.",
+      "Last spring the town tried to (7) ______ fears that the market would be gone within ten years. Its plan (8) ______ twenty new boats painted in bright colours, with sellers paid by the hour. “Paid by the hour to do what?” my aunt asked at the meeting. “To be a market,” said the young man from the town hall. She thought about this politely for a while. Then she went home, because the pineapples for the next morning still had to be washed."
+     ]
+    }
+   ],
+   "gloss": {
+    "pineapples": "quả dứa, trái thơm",
+    "thirty-four": "ba mươi tư",
+    "stepping": "bước",
+    "built": "xây; đóng (ghe)",
+    "bank": "bờ sông",
+    "took over": "giành lấy, thế chỗ",
+    "trade": "việc buôn bán",
+    "sellers": "người bán hàng",
+    "No single blow did this": "Không một biến cố riêng lẻ nào gây ra chuyện này",
+    "throw at them": "trút lên chúng (sóng, gió)",
+    "stopped being worth it": "không còn đáng công nữa",
+    "Nor is the life an easy one": "Cuộc sống ấy cũng chẳng dễ dàng",
+    "season": "mùa",
+    "photographs": "tấm ảnh",
+    "seller's": "của người bán hàng",
+    "town hall": "cơ quan chính quyền thị trấn",
+    "politely": "một cách lịch sự"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-1",
+     "prompt": "Gap 1",
+     "options": [
+      "curbed",
+      "dwindled",
+      "plummeted",
+      "petered out"
+     ],
+     "answer": 1,
+     "explain": "“The number of sellers” giảm “year by year, almost without anybody noticing”: dwindle to forty. Plummet là rơi thẳng xuống, ai cũng thấy; peter out là mất hẳn, mà ở đây vẫn còn bốn mươi người."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-2",
+     "prompt": "Gap 2",
+     "options": [
+      "uphold",
+      "withdraw",
+      "withhold",
+      "withstand"
+     ],
+     "answer": 3,
+     "explain": "“Anything that the river could throw at them” là sóng gió mà chiếc ghe phải chịu được: withstand. Withhold chỉ giống ở nửa đầu, nghĩa là giữ lại không đưa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-3",
+     "prompt": "Gap 3",
+     "options": [
+      "crept up",
+      "surged",
+      "rocketed",
+      "mushroomed"
+     ],
+     "answer": 0,
+     "explain": "“A little every year” và không ai nhớ nổi là tháng nào: tăng từng chút, creep up. Surge và rocket đều là tăng vọt, trái với “a little”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-4",
+     "prompt": "Gap 4",
+     "options": [
+      "discarded",
+      "averted",
+      "forgone",
+      "shirked"
+     ],
+     "answer": 2,
+     "explain": "“Holidays, weddings and a great deal of sleep” là những điều người dì chịu nhịn để kịp giờ: forgo, V3 là forgone. Shirk là trốn việc phải làm, còn discard là vứt đồ đi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-5",
+     "prompt": "Gap 5",
+     "options": [
+      "wanes",
+      "looms",
+      "hovers",
+      "creeps"
+     ],
+     "answer": 2,
+     "explain": "“… around two hundred a day” là con số dao động quanh một mức: hover around. Wane là giảm dần, không đi với around + con số; creep thì phải có up hay down mới nói được về con số."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-6",
+     "prompt": "Gap 6",
+     "options": [
+      "bolster",
+      "foster",
+      "alleviate",
+      "exacerbate"
+     ],
+     "answer": 0,
+     "explain": "“A fruit seller's income” cần được làm cho khá hơn: bolster. Foster cũng có ý vun đắp, nhưng đi với tinh thần, quan hệ, như foster trust; alleviate thì làm nhẹ bớt điều xấu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-7",
+     "prompt": "Gap 7",
+     "options": [
+      "evade",
+      "dispel",
+      "discard",
+      "withhold"
+     ],
+     "answer": 1,
+     "explain": "“Fears that the market would be gone” là nỗi lo mà thị trấn muốn xua tan: dispel fears. Discard là vứt bỏ đồ vật hay ý kiến của mình, không phải làm người khác hết lo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-4-8",
+     "prompt": "Gap 8",
+     "options": [
+      "elicited",
+      "professed",
+      "discerned",
+      "envisaged"
+     ],
+     "answer": 3,
+     "explain": "Chủ ngữ là “its plan”, và hai mươi chiếc ghe mới còn chưa có: kế hoạch dự tính, envisage. Discern là nhận ra thứ đang có thật trước mắt."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ hai: xin lỗi thế nào cho phải",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "How to say sorry",
+     "paras": [
+      "Something goes wrong. An airline leaves four hundred people in a cold departure hall for six hours, or a bank loses its customers' details. By the next morning there is an official statement, and by the evening everybody is angrier than before. Why do so many public apologies fail?",
+      "The commonest mistake is to (1) ______ the one question that people are actually asking. “We regret any inconvenience” is no answer to “Whose fault was it?” Almost as common is the statement that seems to (2) ______ what people have been through: “Only a small number of customers were affected.” Those who have spent six hours on a hard chair do not want to hear that they were few. Each of these sentences may be harmless enough on its own. Together they (3) ______ the trust that a company has taken decades to build.",
+      "Of course, not every clumsy phrase is an insult, and we should not (4) ______ too much into a word chosen by a tired manager at two in the morning. But there is a way of apologising that works. It names the mistake, (5) ______ out what will be done and by when, and asks for nothing in return.",
+      "I have seen it done only once, by the owner of a small bus company whose passengers had missed their flights in a snowstorm. The weather would have given her an excellent excuse, but she made no attempt to (6) ______ responsibility. She had been warned, she wrote, and had sent the bus out anyway; she would pay for every new ticket, and no bus would leave in such weather again. The anger (7) ______ within a day, and her four sentences (8) ______ more than three hundred replies, most of them kind. What did it cost her? Some plane tickets and a little pride. Perhaps that is the trouble: if it had been more expensive, the big companies would have tried it long ago."
+     ]
+    }
+   ],
+   "gloss": {
+    "departure hall": "sảnh chờ khởi hành",
+    "angrier": "tức giận hơn",
+    "commonest": "thường gặp nhất",
+    "have been through": "đã trải qua, đã phải chịu",
+    "harmless": "vô hại",
+    "on its own": "khi đứng riêng một mình",
+    "build": "gây dựng",
+    "clumsy": "vụng về",
+    "in return": "đổi lại",
+    "snowstorm": "trận bão tuyết",
+    "excuse": "cái cớ để thoái thác",
+    "pride": "lòng tự ái, sĩ diện"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-1",
+     "prompt": "Gap 1",
+     "options": [
+      "avert",
+      "deter",
+      "withhold",
+      "dodge"
+     ],
+     "answer": 3,
+     "explain": "“The one question that people are actually asking” bị lảng đi, và “is no answer” ở câu sau xác nhận: dodge the question. Withhold là không đưa ra câu trả lời, chứ không đi với câu hỏi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-2",
+     "prompt": "Gap 2",
+     "options": [
+      "dwindle",
+      "denounce",
+      "belittle",
+      "curb"
+     ],
+     "answer": 2,
+     "explain": "“Only a small number” làm cho chuyện người ta phải chịu có vẻ chẳng đáng gì: belittle. Dwindle cũng có ý nhỏ đi, nhưng không đi được với tân ngữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-3",
+     "prompt": "Gap 3",
+     "options": [
+      "erode",
+      "deteriorate",
+      "hamper",
+      "subside"
+     ],
+     "answer": 0,
+     "explain": "“The trust that a company has taken decades to build” bị mất dần sau từng câu nói: erode trust. Deteriorate là tự xấu đi, không có tân ngữ, còn hamper đi với công việc, tiến độ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-4",
+     "prompt": "Gap 4",
+     "options": [
+      "take",
+      "read",
+      "draw",
+      "bring"
+     ],
+     "answer": 1,
+     "explain": "“… too much into a word” là read too much into: suy diễn quá xa. Take cũng hay đi với into, như take something into account, nhưng nghĩa là tính đến, xét đến."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-5",
+     "prompt": "Gap 5",
+     "options": [
+      "singles",
+      "rules",
+      "spells",
+      "phases"
+     ],
+     "answer": 2,
+     "explain": "“What will be done and by when” là nói rõ từng điểm: spell out. Rule out là loại trừ, single out là chọn riêng một người hay một thứ trong nhiều thứ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-6",
+     "prompt": "Gap 6",
+     "options": [
+      "shirk",
+      "dispel",
+      "withstand",
+      "curb"
+     ],
+     "answer": 0,
+     "explain": "Bà có sẵn “an excellent excuse” mà vẫn nhận lỗi, tức là không trốn trách nhiệm: shirk responsibility. Withstand là chịu được sức ép hay sóng gió, không đi với responsibility."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-7",
+     "prompt": "Gap 7",
+     "options": [
+      "plummeted",
+      "slumped",
+      "alleviated",
+      "subsided"
+     ],
+     "answer": 3,
+     "explain": "“The anger” lắng xuống trong một ngày: subside. Plummet và slump thường nói về giá cả, con số; alleviate thì phải có tân ngữ đứng sau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-tu-gan-nghia-5-8",
+     "prompt": "Gap 8",
+     "options": [
+      "divulged",
+      "elicited",
+      "envisaged",
+      "professed"
+     ],
+     "answer": 1,
+     "explain": "Bốn câu của bà khiến hơn ba trăm người viết trả lời: elicit replies. Divulge là tiết lộ điều bí mật, mà những lời hồi âm thì đâu phải bí mật của bà."
+    }
+   ]
+  }
+ ]
+}

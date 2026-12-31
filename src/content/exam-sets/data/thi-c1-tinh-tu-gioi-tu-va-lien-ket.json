@@ -1,0 +1,1303 @@
+{
+ "slug": "thi-c1-tinh-tu-gioi-tu-va-lien-ket",
+ "level": "C1",
+ "vi": "Giới từ đi kèm, động từ ba phần và từ nối nhỏ",
+ "lead": "Bạn sẽ dùng đúng bốn mươi hai cụm hay gặp ở bậc C1 mà chỗ khó nằm ở những chữ rất nhỏ: giới từ sau tính từ và danh từ, động từ đi với người và V-ing, từ nối hai ý. Sau đó bạn tự điền tám từ vào một bài đọc và viết lại mười câu với từ cho sẵn.",
+ "how": {
+  "title": "Cách làm bài khi chỗ trống là một từ nhỏ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Bộ bài này luyện hai kiểu bài có trong nhiều kỳ thi C1. **Điền một từ**: một bài đọc ngắn có tám chỗ trống, không cho lựa chọn nào, mỗi chỗ đúng một từ. **Viết lại câu**: bạn hoàn thành câu thứ hai cho cùng nghĩa với câu đầu, phải dùng một từ cho sẵn và chỉ được viết một số từ nhất định (ở đây là ba đến sáu từ, tính cả từ cho sẵn). Ở cả hai, chỗ khó thường không phải từ dài mà là **từ nhỏ**: giới từ sau một tính từ, hai ba chữ sau một động từ, hoặc một cụm ngắn nối hai ý."
+   },
+   {
+    "kind": "text",
+    "body": "**Điền một từ, theo thứ tự.** Một: đọc hết bài để biết bài nói gì. Hai: nhìn **bên trái** chỗ trống: có tính từ, danh từ nào đòi giới từ riêng không, có động từ + người không (let him …, put them …)? Ba: nhìn **bên phải**: đó là danh từ, V-ing hay cả một mệnh đề? Bốn: nếu hai bên đều không đòi gì, chỗ trống thường thuộc một cụm nối, nên hãy hỏi hai vế quan hệ thế nào: trái ngược, càng thêm, hay “huống hồ”. Năm: đọc lại trọn câu với từ vừa điền."
+   },
+   {
+    "kind": "example",
+    "en": "The old lighthouse is in danger ___ falling into the sea. (một từ)",
+    "vi": "Ngọn hải đăng cũ có nguy cơ đổ xuống biển.",
+    "note": "Bên trái là in danger, bên phải là V-ing: chỗ trống là giới từ riêng của danger, tức là of. From cũng đi với danger, nhưng sau nó là thứ gây ra nguy hiểm: in danger from the waves."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Giới từ",
+     "Thường đi sau từ nói về",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "in",
+      "Sự tăng, giảm, thay đổi",
+      "a surge in demand, a fall in prices"
+     ],
+     [
+      "into",
+      "Việc tìm hiểu sâu",
+      "an insight into their work, an inquiry into the accident"
+     ],
+     [
+      "to",
+      "Có chịu tác động hay không",
+      "immune to, susceptible to, indifferent to"
+     ],
+     [
+      "of",
+      "Có, thiếu, gợi nhớ",
+      "full of, devoid of, reminiscent of"
+     ],
+     [
+      "for",
+      "Thái độ đối với ai, điều gì",
+      "respect for, sympathy for"
+     ],
+     [
+      "from",
+      "Tách ra, khỏi phải",
+      "free from, exempt from"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Nghĩa",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "all but",
+      "gần như",
+      "The work is all but finished."
+     ],
+     [
+      "anything but",
+      "hoàn toàn không",
+      "The work is anything but easy."
+     ],
+     [
+      "nothing but",
+      "chỉ toàn là",
+      "We had nothing but rain."
+     ],
+     [
+      "not so much A as B",
+      "không hẳn là A mà là B",
+      "He is not so much shy as tired."
+     ],
+     [
+      "for all + danh từ",
+      "dù có …, bất chấp",
+      "For all its faults, I love this town."
+     ],
+     [
+      "nor need + chủ ngữ + động từ",
+      "và cũng không cần",
+      "The plan is not perfect, nor need it be."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Viết lại câu, theo thứ tự.** Một: gạch dưới phần của câu đầu chưa có trong câu thứ hai. Hai: nhìn từ cho sẵn. Nếu đó là một chữ nhỏ như OUT, OFF hay UP, hãy nghĩ tới **động từ + người + giới từ**; nếu là một từ như ALL, ONLY hay NOR, hãy nghĩ tới một cụm nối. Ba: sau giới từ là danh từ hoặc **V-ing**, kể cả sau to trong own up to, come round to, resigned to. Bốn: giữ nguyên dạng từ cho sẵn, soát thì, rồi đếm từ (dạng rút gọn như don't thường tính là hai từ). **Bẫy** hay gặp là nhớ đúng cụm nhưng đánh rơi một ý nhỏ của câu đầu, như only, never hay một tính từ."
+   },
+   {
+    "kind": "example",
+    "en": "We persuaded our neighbour to keep the tree. → We ___ the tree. (INTO, 3–6 từ)",
+    "vi": "Chúng tôi đã thuyết phục được người hàng xóm giữ lại cái cây.",
+    "note": "Còn thiếu hai ý: thuyết phục và giữ lại. INTO gợi ra talk + người + into, sau into là V-ing, và persuaded ở quá khứ: talked our neighbour into keeping, đếm được năm từ. Thuyết phục ai thôi làm gì thì là talk somebody out of, sau nó cũng là V-ing: talked me out of selling, không phải out of to sell."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Nhìn bên trái chỗ trống trước: tính từ, danh từ, động từ + người thường **đòi giới từ riêng**.",
+     "Sau giới từ là danh từ hoặc **V-ing**, kể cả sau to của own up to, resigned to.",
+     "**All but** là gần như, **anything but** là hoàn toàn không, **nothing but** là chỉ toàn là.",
+     "Hai bên không đòi gì thì nghĩ tới cụm nối, và hỏi hai vế quan hệ thế nào.",
+     "Viết lại câu: giữ nguyên từ cho sẵn, đếm từ, và so lại từng ý nhỏ với câu đầu."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Tính từ, danh từ và giới từ riêng của chúng",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence, or choose what the speaker means. Look at the preposition after each gap.",
+   "words": [
+    {
+     "en": "peculiar to",
+     "vi": "chỉ riêng nơi (hoặc nhóm) ấy mới có",
+     "ex": "This way of drying fish is peculiar to the island."
+    },
+    {
+     "en": "devoid of",
+     "vi": "hoàn toàn không có",
+     "ex": "The waiting room was cold and devoid of furniture."
+    },
+    {
+     "en": "synonymous with",
+     "vi": "gắn liền với, như đồng nghĩa với",
+     "ex": "For many people, Paris is synonymous with romance."
+    },
+    {
+     "en": "reminiscent of",
+     "vi": "gợi nhớ đến, phảng phất giống",
+     "ex": "Her early paintings are reminiscent of children's drawings."
+    },
+    {
+     "en": "intent on",
+     "vi": "quyết làm cho bằng được",
+     "ex": "He is intent on finishing the race, whatever happens."
+    },
+    {
+     "en": "indifferent to",
+     "vi": "thờ ơ, không bận tâm đến",
+     "ex": "The owner seemed indifferent to our complaints."
+    },
+    {
+     "en": "resigned to",
+     "vi": "đành chấp nhận (điều không tránh được)",
+     "ex": "The family is resigned to selling the farm."
+    },
+    {
+     "en": "exempt from",
+     "vi": "được miễn",
+     "ex": "Children under six are exempt from the charge."
+    },
+    {
+     "en": "preoccupied with",
+     "vi": "mải nghĩ, bận tâm đến",
+     "ex": "She was too preoccupied with the move to notice the noise."
+    },
+    {
+     "en": "instrumental in",
+     "vi": "góp phần quyết định vào",
+     "ex": "Her uncle was instrumental in setting up the clinic."
+    },
+    {
+     "en": "steeped in",
+     "vi": "thấm đẫm (lịch sử, truyền thống)",
+     "ex": "The festival is steeped in local legend."
+    },
+    {
+     "en": "fraught with",
+     "vi": "đầy (rủi ro, khó khăn)",
+     "ex": "The journey across the desert was fraught with danger."
+    },
+    {
+     "en": "a disregard for",
+     "vi": "sự coi thường, bất chấp",
+     "ex": "He drove with a total disregard for other people's safety."
+    },
+    {
+     "en": "a testament to",
+     "vi": "bằng chứng rõ ràng cho (điều đáng khen)",
+     "ex": "The bridge, still in use, is a testament to its builders."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-1",
+     "prompt": "The custom of painting doors blue is ___ to this one valley: you won't see it anywhere else.",
+     "options": [
+      "typical",
+      "characteristic",
+      "peculiar",
+      "similar"
+     ],
+     "answer": 2,
+     "explain": "“You won't see it anywhere else” là chỉ nơi ấy mới có, và sau chỗ trống là to: peculiar to. Typical và characteristic gần nghĩa nhưng đều đi với of."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-2",
+     "prompt": "The report was long, correct in every detail and entirely ___ of interest.",
+     "options": [
+      "absent",
+      "lacking",
+      "missing",
+      "devoid"
+     ],
+     "answer": 3,
+     "explain": "“… of interest” đòi devoid of: hoàn toàn không có gì thú vị. Lacking đúng nghĩa nhưng đi với in: lacking in interest."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-3",
+     "prompt": "In my country, the firm's name has become ___ with cheap, reliable bicycles.",
+     "options": [
+      "equal",
+      "synonymous",
+      "equivalent",
+      "similar"
+     ],
+     "answer": 1,
+     "explain": "Nhắc đến tên hãng là nghĩ ngay đến xe đạp rẻ và bền: synonymous with. Equal, equivalent và similar ở nghĩa này đều đi với to, không đi với with."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-4",
+     "prompt": "The smell of chalk and wet coats was reminiscent ___ my first school. (một từ)",
+     "answers": [
+      "of"
+     ],
+     "explain": "Reminiscent đi với of: gợi nhớ đến. Dễ viết nhầm to vì nghĩ tới similar to, một cụm gần nghĩa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-5",
+     "prompt": "She arrived with a folder full of figures, clearly intent on ___ the argument.",
+     "options": [
+      "winning",
+      "win",
+      "to win",
+      "to winning"
+     ],
+     "answer": 0,
+     "explain": "On là giới từ nên sau intent on là V-ing: intent on winning. To win chỉ dùng được với cụm khác, như determined to win."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-6",
+     "prompt": "He runs every morning in rain, snow or fog: he is completely ___ to the weather.",
+     "options": [
+      "uninterested",
+      "careless",
+      "unconcerned",
+      "indifferent"
+     ],
+     "answer": 3,
+     "explain": "“… to the weather” đòi indifferent to: không hề bận tâm. Uninterested đi với in, còn unconcerned đi với about hoặc by."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-7",
+     "wrong": "By the third day of the strike, most travellers were resigned to wait.",
+     "answers": [
+      "By the third day of the strike, most travellers were resigned to waiting.",
+      "By the third day of the strike, most travellers were resigned to having to wait.",
+      "By the third day of the strike, most travellers were resigned to the wait.",
+      "By the third day of the strike, most travellers were resigned to a wait.",
+      "By the third day of the strike, most travellers had resigned themselves to waiting.",
+      "By the third day of the strike, most travellers had resigned themselves to having to wait.",
+      "By the third day of the strike, most travellers resigned themselves to waiting."
+     ],
+     "explain": "To trong resigned to là giới từ, nên sau nó là V-ing hoặc danh từ: resigned to waiting. Cũng nói được resign yourself to something."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-8",
+     "prompt": "Residents of the island are ___ from the toll, so they drive through without stopping.",
+     "options": [
+      "entitled",
+      "exempt",
+      "eligible",
+      "liable"
+     ],
+     "answer": 1,
+     "explain": "“Without stopping” cho biết họ không phải trả, và from đòi exempt: được miễn. Entitled và eligible nói về điều được hưởng, đi với to và for."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-9",
+     "prompt": "He was so preoccupied ___ the wedding that he forgot to pay the rent. (một từ)",
+     "answers": [
+      "with",
+      "by"
+     ],
+     "explain": "Preoccupied with là mải nghĩ đến một việc đến nỗi quên việc khác. By cũng có người dùng, nhưng with hay gặp hơn; đừng viết about."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-10",
+     "prompt": "Her letters did a great deal to save the old theatre. → Her letters were ___ the old theatre. (INSTRUMENTAL, 3 từ)",
+     "answers": [
+      "instrumental in saving",
+      "instrumental in rescuing",
+      "instrumental in preserving"
+     ],
+     "explain": "“Did a great deal to save” gói lại thành instrumental in + V-ing: góp phần quyết định vào việc cứu nhà hát. Giới từ là in, không phải for.",
+     "meaning": {
+      "en": "Her letters were instrumental in saving the old theatre.",
+      "vi": "Những lá thư của bà đã góp phần quyết định vào việc cứu nhà hát cũ."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-11",
+     "prompt": "Every street in the old port is steeped ___ history. (một từ)",
+     "answers": [
+      "in"
+     ],
+     "explain": "Steeped in là thấm đẫm, như lá trà ngâm trong nước: steeped in history. With thì đi với tính từ khác, như filled with."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-12",
+     "prompt": "“The talks were fraught with difficulties.” What does the speaker mean?",
+     "options": [
+      "There were problems all the way through.",
+      "The problems were soon solved.",
+      "People avoided mentioning the problems.",
+      "The problems were smaller than expected."
+     ],
+     "answer": 0,
+     "explain": "Fraught with là đầy những điều không hay: cuộc đàm phán gặp khó khăn suốt. Cụm này không nói khó khăn đã được giải quyết hay chưa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-13",
+     "prompt": "He parks wherever he likes, with a complete ___ for the rules.",
+     "options": [
+      "ignorance",
+      "neglect",
+      "disregard",
+      "avoidance"
+     ],
+     "answer": 2,
+     "explain": "“… for the rules” đòi disregard for: biết luật mà vẫn bất chấp. Ignorance là không biết luật, và đi với of."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-14",
+     "prompt": "The fact that the village school is still open is a ___ to the energy of the parents.",
+     "options": [
+      "proof",
+      "sign",
+      "symptom",
+      "testament"
+     ],
+     "answer": 3,
+     "explain": "“… to the energy” đòi testament to: bằng chứng rõ ràng, thường là cho một điều đáng khen. Proof và sign cũng là bằng chứng, dấu hiệu, nhưng đi với of."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-1-15",
+     "prompt": "The film offers a rare insight ___ the daily lives of long-distance lorry drivers.",
+     "options": [
+      "in",
+      "for",
+      "into",
+      "at"
+     ],
+     "answer": 2,
+     "explain": "Insight là cái nhìn đi sâu vào bên trong, nên đi với into, cũng như inquiry into và research into. In thì thường đi với những từ chỉ sự tăng giảm: a surge in, a fall in."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Động từ ba phần, có người và V-ing",
+   "task": "Learn the fourteen verbs. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "talk somebody out of",
+     "vi": "thuyết phục ai thôi (làm gì)",
+     "ex": "We talked him out of buying the boat."
+    },
+    {
+     "en": "let somebody off",
+     "vi": "tha, không phạt hoặc phạt nhẹ",
+     "ex": "The police let her off because it was her first offence."
+    },
+    {
+     "en": "put somebody through",
+     "vi": "bắt ai chịu (chuyện khổ sở)",
+     "ex": "I'll never forget what that illness put us through."
+    },
+    {
+     "en": "take somebody up on",
+     "vi": "nhận (lời mời, đề nghị) của ai",
+     "ex": "May I take you up on your invitation to stay?"
+    },
+    {
+     "en": "hold somebody to",
+     "vi": "buộc ai giữ đúng (lời hứa)",
+     "ex": "The union intends to hold the company to its promise."
+    },
+    {
+     "en": "let somebody in on",
+     "vi": "cho ai cùng biết (chuyện bí mật)",
+     "ex": "She let me in on the secret only last week."
+    },
+    {
+     "en": "trick somebody into",
+     "vi": "lừa cho ai làm gì",
+     "ex": "They tricked him into signing the contract."
+    },
+    {
+     "en": "get out of",
+     "vi": "tìm cách khỏi phải (làm gì)",
+     "ex": "He always gets out of washing up."
+    },
+    {
+     "en": "get away with",
+     "vi": "làm sai mà không bị sao",
+     "ex": "You'll never get away with a lie like that."
+    },
+    {
+     "en": "go through with",
+     "vi": "làm đến cùng (việc đã định)",
+     "ex": "Despite her fears, she went through with the operation."
+    },
+    {
+     "en": "own up to",
+     "vi": "tự nhận (lỗi mình gây ra)",
+     "ex": "It takes courage to own up to a mistake."
+    },
+    {
+     "en": "come in for",
+     "vi": "bị (chỉ trích); được (khen ngợi)",
+     "ex": "The goalkeeper came in for a lot of praise."
+    },
+    {
+     "en": "fall back on",
+     "vi": "dựa vào (khi cách khác hỏng)",
+     "ex": "If the business fails, she can fall back on teaching."
+    },
+    {
+     "en": "come round to",
+     "vi": "dần dần đồng tình với",
+     "ex": "Even the older members have come round to our way of thinking."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-1",
+     "prompt": "He was determined to resign, but his sister talked him ___ it, and he still works here.",
+     "options": [
+      "into",
+      "out of",
+      "away from",
+      "over"
+     ],
+     "answer": 1,
+     "explain": "“He still works here” cho biết anh ấy đã thôi ý định nghỉ việc: talked him out of it. Into thì ngược lại, là thuyết phục cho làm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-2",
+     "prompt": "As he had never been in trouble before, the judge ___ him off with a small fine.",
+     "options": [
+      "kept",
+      "set",
+      "let",
+      "took"
+     ],
+     "answer": 2,
+     "explain": "“Never been in trouble before” là lý do được phạt nhẹ: let him off with a small fine. Set off và take off là khởi hành, cất cánh, không đi với with a fine."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-3",
+     "prompt": "I'm so sorry that you had to suffer all that worry because of me. → I'm so sorry to have ___ all that worry. (PUT, 3 từ)",
+     "answers": [
+      "put you through"
+     ],
+     "explain": "“You had to suffer … because of me” gói lại thành put you through: người chịu khổ đứng giữa put và through.",
+     "meaning": {
+      "en": "I'm so sorry to have put you through all that worry.",
+      "vi": "Tôi rất xin lỗi vì đã khiến bạn phải lo lắng đến thế."
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-4",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "I",
+      "took",
+      "him",
+      "up",
+      "on",
+      "his",
+      "offer",
+      "to",
+      "help",
+      "me",
+      "move."
+     ],
+     "explain": "Take somebody up on something: người đứng ngay sau take, còn lời đề nghị đứng sau on. Nghĩa là nhận lời đề nghị của người ấy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-5",
+     "prompt": "“You said you'd cook if I passed. Well, I've passed, and I'm going to ___ you to that!”",
+     "options": [
+      "hold",
+      "stick",
+      "press",
+      "remind"
+     ],
+     "answer": 0,
+     "explain": "“You said you'd cook” là một lời hứa, và buộc ai giữ lời là hold somebody to something. Remind cũng hợp ý, nhưng đi với of: remind you of that."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-6",
+     "prompt": "“We're planning a surprise party for Mum. Shall we let Tom ___ on it?” “Better not. He'd tell her within the hour.”",
+     "options": [
+      "off",
+      "out",
+      "up",
+      "in"
+     ],
+     "answer": 3,
+     "explain": "“He'd tell her” cho biết đang bàn có nên cho Tom biết chuyện bí mật hay không: let him in on it. Let him off là tha cho anh ấy, không đi với on."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-7",
+     "wrong": "The caller tricked my father to give him the code.",
+     "answers": [
+      "The caller tricked my father into giving him the code.",
+      "The caller tricked my father into giving the code to him.",
+      "The caller persuaded my father to give him the code.",
+      "The caller got my father to give him the code."
+     ],
+     "explain": "Trick đi với into + V-ing: tricked my father into giving. Mẫu động từ + người + to + động từ chỉ dùng được với persuade, get, ask và những từ như thế."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-8",
+     "prompt": "“She'd do anything to get out of speaking at the wedding.” What does the speaker mean?",
+     "options": [
+      "She is very keen to speak.",
+      "She doesn't want to speak.",
+      "She has already spoken once.",
+      "She wants to speak first."
+     ],
+     "answer": 1,
+     "explain": "Get out of + V-ing là tìm cách khỏi phải làm: cô ấy không muốn phát biểu. “She'd do anything to” dễ làm ta tưởng là cô ấy rất háo hức."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-9",
+     "prompt": "For a year he parked in the doctors' car park and ___ it, but then a new guard arrived.",
+     "options": [
+      "got away with",
+      "got out of",
+      "got round to",
+      "got behind with"
+     ],
+     "answer": 0,
+     "explain": "“But then a new guard arrived” cho biết trước đó anh ta làm sai mà không bị phạt: got away with it. Got out of là khỏi phải làm một việc, mà ở đây anh ta có làm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-10",
+     "prompt": "He had paid for the parachute jump, but when the door of the plane opened he couldn't ___ it.",
+     "options": [
+      "come up with",
+      "catch up with",
+      "get away with",
+      "go through with"
+     ],
+     "answer": 3,
+     "explain": "Việc đã định rồi mà đến phút cuối không dám làm nốt: couldn't go through with it. Come up with là nghĩ ra một ý, không hợp với cú nhảy dù."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-11",
+     "prompt": "In the end, one of the boys admitted that he had broken the lamp. → In the end, one of the boys ___ the lamp. (OWNED, 4–5 từ)",
+     "answers": [
+      "owned up to breaking",
+      "owned up to having broken"
+     ],
+     "explain": "“Admitted that he had broken” đổi thành owned up to + V-ing: owned up to breaking. To ở đây là giới từ nên không viết to break.",
+     "meaning": {
+      "en": "In the end, one of the boys owned up to breaking the lamp.",
+      "vi": "Cuối cùng, một cậu bé tự nhận là đã làm vỡ cây đèn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-12",
+     "prompt": "The minister has come in ___ a good deal of criticism over the delay. (một từ)",
+     "answers": [
+      "for"
+     ],
+     "explain": "Come in for criticism là bị chỉ trích. Come under criticism cũng có nghĩa ấy, nhưng khi đó không có in."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-13",
+     "prompt": "If the harvest fails this year, the village has no savings to ___.",
+     "options": [
+      "look back on",
+      "get down to",
+      "fall back on",
+      "look up to"
+     ],
+     "answer": 2,
+     "explain": "Tiền tiết kiệm là chỗ dựa khi mùa màng hỏng: fall back on. Look back on trông gần giống, nhưng nghĩa là nhớ lại chuyện đã qua."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-2-14",
+     "prompt": "At first my mother hated the idea of a smaller flat, but she is slowly ___ it.",
+     "options": [
+      "getting away with",
+      "coming round to",
+      "making up for",
+      "running out of"
+     ],
+     "answer": 1,
+     "explain": "“At first … hated, but slowly” là đang dần đổi ý: coming round to the idea. Making up for là bù lại một thiệt hại, không nói về ý kiến."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Từ nhỏ giữ câu lại với nhau",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence, or choose what the speaker means.",
+   "words": [
+    {
+     "en": "so much so that",
+     "vi": "đến mức (nhắc lại ý vừa nói)",
+     "ex": "He loves the sea, so much so that he lives on a boat."
+    },
+    {
+     "en": "have yet to",
+     "vi": "vẫn chưa (làm gì)",
+     "ex": "I have yet to meet anybody who regrets moving here."
+    },
+    {
+     "en": "let alone",
+     "vi": "nói gì đến, huống hồ",
+     "ex": "I can't afford a bicycle, let alone a car."
+    },
+    {
+     "en": "however (late, hard, careful)",
+     "vi": "dù (muộn, khó, cẩn thận) đến đâu",
+     "ex": "However late it is, please ring me."
+    },
+    {
+     "en": "as it were",
+     "vi": "có thể nói như vậy, ví như",
+     "ex": "She is, as it were, the mother of the whole street."
+    },
+    {
+     "en": "at the outset",
+     "vi": "ngay từ lúc đầu",
+     "ex": "It is better to agree on the price at the outset."
+    },
+    {
+     "en": "in hand",
+     "vi": "đang được lo liệu",
+     "ex": "The preparations are well in hand."
+    },
+    {
+     "en": "all but",
+     "vi": "gần như",
+     "ex": "After the storm, the harbour was all but destroyed."
+    },
+    {
+     "en": "anything but",
+     "vi": "hoàn toàn không, trái hẳn lại",
+     "ex": "The climb looks easy, but it is anything but."
+    },
+    {
+     "en": "by no means",
+     "vi": "không hề, hoàn toàn không phải",
+     "ex": "He is by no means a bad player."
+    },
+    {
+     "en": "all the more",
+     "vi": "lại càng",
+     "ex": "The prize is all the more welcome because nobody expected it."
+    },
+    {
+     "en": "in that",
+     "vi": "ở chỗ là, ở điểm là",
+     "ex": "The job is unusual in that you work only at night."
+    },
+    {
+     "en": "only to",
+     "vi": "để rồi (gặp điều không ngờ)",
+     "ex": "He opened the safe, only to discover that it was empty."
+    },
+    {
+     "en": "what with",
+     "vi": "vì nào là …, nào là …",
+     "ex": "What with the heat and the noise, nobody slept."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-1",
+     "prompt": "Her lectures are popular, so much ___ that people start queuing an hour before. (một từ)",
+     "answers": [
+      "so"
+     ],
+     "explain": "Chữ so thứ hai thay cho popular vừa nói: so much so that, đến mức mà. Bỏ nó đi thì so much không còn gắn với tính từ nào."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-2",
+     "wrong": "The council has yet replied to our letter.",
+     "answers": [
+      "The council has yet to reply to our letter.",
+      "The council is yet to reply to our letter.",
+      "The council has not yet replied to our letter.",
+      "The council has not replied to our letter yet.",
+      "The council has not replied yet to our letter.",
+      "The council still has not replied to our letter.",
+      "The council has still not replied to our letter.",
+      "The council has still to reply to our letter."
+     ],
+     "explain": "“Vẫn chưa” là have yet to + động từ nguyên mẫu, không có not: has yet to reply. Muốn dùng replied thì phải có not: has not yet replied."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-3",
+     "prompt": "That boy can't sit still for five minutes, ___ for a three-hour concert.",
+     "options": [
+      "let alone",
+      "as well as",
+      "apart from",
+      "leaving aside"
+     ],
+     "answer": 0,
+     "explain": "Năm phút còn không được, nói gì đến ba tiếng: let alone, đứng sau một ý phủ định và mở ra điều còn khó hơn. As well as chỉ thêm một ý ngang hàng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-4",
+     "prompt": "It makes no difference how carefully you pack this vase: it will break. → ___ you pack this vase, it will break. (CAREFULLY, 2 từ)",
+     "answers": [
+      "However carefully"
+     ],
+     "explain": "“It makes no difference how carefully” gói lại thành however carefully, rồi đến chủ ngữ và động từ. No matter how carefully cũng đúng nghĩa, nhưng là bốn từ.",
+     "meaning": {
+      "en": "However carefully you pack this vase, it will break.",
+      "vi": "Dù bạn có gói cái bình này cẩn thận đến đâu, nó cũng sẽ vỡ."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-5",
+     "prompt": "“The kitchen is, as it were, the heart of the company.” Why does the speaker say “as it were”?",
+     "options": [
+      "This is no longer true.",
+      "This is only a way of putting it.",
+      "This is what other people say.",
+      "This was a mistake in the past."
+     ],
+     "answer": 1,
+     "explain": "As it were báo rằng lời vừa nói là một cách ví, đừng hiểu theo nghĩa đen: công ty đâu có trái tim. Chữ were ở đây không nói về quá khứ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-6",
+     "prompt": "The guide made it clear ___ that nobody would be carried down, and three people turned back before the first bend.",
+     "options": [
+      "in the long run",
+      "on the whole",
+      "at the outset",
+      "by the end"
+     ],
+     "answer": 2,
+     "explain": "“Before the first bend” cho biết lời ấy được nói ngay lúc bắt đầu: at the outset. By the end là đến lúc kết thúc, khi ấy thì chẳng còn ai cần quay lại nữa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-7",
+     "prompt": "“Has anybody rung the electrician?” “Don't worry, it's all in ___. He's coming at two.”",
+     "options": [
+      "sight",
+      "touch",
+      "turn",
+      "hand"
+     ],
+     "answer": 3,
+     "explain": "“He's coming at two” cho biết việc đang được lo liệu: in hand. In touch là giữ liên lạc với ai: we're still in touch."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-8",
+     "prompt": "“By midnight the streets were all but deserted.” This means that the streets were ___.",
+     "options": [
+      "completely empty",
+      "not empty at all",
+      "almost empty",
+      "getting busier"
+     ],
+     "answer": 2,
+     "explain": "All but là gần như: chỉ còn lác đác vài người. Chữ all dễ làm ta chọn completely empty, còn not empty at all là nghĩa của anything but."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-9",
+     "prompt": "He says he's calm, but look at his hands shaking: he's ___ calm.",
+     "options": [
+      "all but",
+      "anything but",
+      "nothing but",
+      "as good as"
+     ],
+     "answer": 1,
+     "explain": "“His hands shaking” trái hẳn với bình tĩnh: anything but calm. All but calm và as good as calm đều là gần như bình tĩnh, tức là nghĩa ngược lại."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-10",
+     "prompt": "The argument is ___ over: both families have hired new lawyers.",
+     "options": [
+      "by no means",
+      "by all means",
+      "by any means",
+      "by some means"
+     ],
+     "answer": 0,
+     "explain": "“Have hired new lawyers” cho biết chuyện còn lâu mới xong: by no means over. By any means cần có not đứng trước: not over by any means."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-11",
+     "prompt": "Her father was there to see it, so the medal meant even more to her. → The medal meant ___ to her because her father was there to see it. (ALL, 3 từ)",
+     "answers": [
+      "all the more"
+     ],
+     "explain": "“So … even more” đổi thành all the more … because: lại càng có ý nghĩa vì có bố ở đó. Đừng quên the giữa all và more.",
+     "meaning": {
+      "en": "The medal meant all the more to her because her father was there to see it.",
+      "vi": "Tấm huy chương lại càng có ý nghĩa với cô vì có bố ở đó chứng kiến."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-12",
+     "prompt": "My two sisters are alike ___ neither of them can keep a secret.",
+     "options": [
+      "so that",
+      "except that",
+      "provided that",
+      "in that"
+     ],
+     "answer": 3,
+     "explain": "Vế sau nói hai người giống nhau ở điểm nào: alike in that. Except that nêu một ngoại lệ, mà không giữ được bí mật lại chính là điểm chung."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-13",
+     "prompt": "We drove for six hours to see the museum, ___ to learn that it was shut on Mondays.",
+     "options": [
+      "in order",
+      "only",
+      "so as",
+      "as if"
+     ],
+     "answer": 1,
+     "explain": "Đi sáu tiếng để rồi gặp một điều không ngờ và đáng thất vọng: only to learn. In order to và so as to nêu mục đích, mà chẳng ai đi xa để được biết là bảo tàng đóng cửa."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-3-14",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "What",
+      "with",
+      "the",
+      "rain",
+      "and",
+      "the",
+      "strike,",
+      "hardly",
+      "anybody",
+      "came."
+     ],
+     "also": [
+      [
+       "What",
+       "with",
+       "the",
+       "strike,",
+       "and",
+       "the",
+       "rain",
+       "hardly",
+       "anybody",
+       "came."
+      ],
+      [
+       "hardly",
+       "anybody",
+       "came.",
+       "What",
+       "with",
+       "the",
+       "rain",
+       "and",
+       "the",
+       "strike,"
+      ],
+      [
+       "hardly",
+       "anybody",
+       "came.",
+       "What",
+       "with",
+       "the",
+       "strike,",
+       "and",
+       "the",
+       "rain"
+      ]
+     ],
+     "explain": "What with + danh từ + and + danh từ kể ra mấy lý do cùng một lúc: nào là mưa, nào là đình công. Vế chính đứng sau dấu phẩy, không cần thêm so."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc: tám chỗ trống, mỗi chỗ một từ",
+   "task": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "texts": [
+    {
+     "title": "The ferry that would not retire",
+     "paras": [
+      "When the footbridge at Tarrow was opened, the old ferry just upstream lost its purpose overnight. The boat holds eight people and is pulled across the river by hand, on a rope. The bridge had made it (1) ______ but useless, and the council, quite reasonably, decided to sell it. What the council had not bargained for was Edith Marlow, who had pulled that rope since she was nineteen and was intent (2) ______ pulling it for as long as her back allowed.",
+      "Her own family tried to talk her (3) ______ of it. Nobody, they argued, would queue for ten minutes to cross a river that could be walked over in two. The council gave her one summer to prove them wrong. The boat proved popular, so (4) ______ so that by August there was a line of people down the bank every Sunday. Most of them had never rowed a boat, (5) ______ alone pulled one full of strangers across a strong current, yet they took turns on the rope without being asked.",
+      "The crossing is slow, and the wooden benches are entirely devoid (6) ______ comfort. That, Edith believes, is the secret. A bridge takes you over a river; a ferry makes you notice that there is one. (7) ______ busy her passengers are, she has found, they put their telephones away as soon as the boat leaves the bank. The council, which now prints the ferry on the cover of its brochure, has offered more than once to fit an engine. Each time it has been reminded of the promise that it made at the end of that first summer, and that Edith has held it (8) ______ ever since: as long as she is in charge, the only engine on board will be the passengers."
+     ]
+    }
+   ],
+   "gloss": {
+    "footbridge": "cầu cho người đi bộ",
+    "useless": "vô dụng",
+    "quite reasonably": "kể ra cũng hợp lẽ",
+    "upstream": "ở phía thượng nguồn",
+    "had not bargained for": "đã không lường trước",
+    "intent": "quyết, nhất định",
+    "as long as her back allowed": "chừng nào cái lưng còn cho phép",
+    "prove them wrong": "chứng minh là họ sai",
+    "across a strong current": "băng qua dòng nước chảy xiết",
+    "took turns on the rope": "thay phiên nhau kéo dây",
+    "devoid": "hoàn toàn không có",
+    "more than once": "không chỉ một lần"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-1",
+     "prompt": "Gap 1: The bridge had made it ___ but useless (một từ)",
+     "answers": [
+      "all"
+     ],
+     "explain": "Con đò “lost its purpose”, nên nó gần như vô dụng: all but useless. Anything but useless lại có nghĩa ngược hẳn: không hề vô dụng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-2",
+     "prompt": "Gap 2: was intent ___ pulling it for as long as her back allowed (một từ)",
+     "answers": [
+      "on",
+      "upon"
+     ],
+     "explain": "Bên trái là intent, bên phải là V-ing: intent on pulling, quyết làm cho bằng được. Upon trang trọng hơn và cũng đúng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-3",
+     "prompt": "Gap 3: Her own family tried to talk her ___ of it (một từ)",
+     "answers": [
+      "out"
+     ],
+     "explain": "Gia đình cho rằng sẽ chẳng có ai đi đò, nên họ khuyên bà thôi: talk her out of it. Into không đi với of và cho nghĩa ngược lại."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-4",
+     "prompt": "Gap 4: The boat proved popular, so ___ so that by August there was a line of people (một từ)",
+     "answers": [
+      "much"
+     ],
+     "explain": "Chữ so thứ hai thay cho popular, và cả cụm là so much so that: đến mức mà. Many không dùng được, vì ở đây nói về mức độ chứ không đếm."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-5",
+     "prompt": "Gap 5: Most of them had never rowed a boat, ___ alone pulled one full of strangers (một từ)",
+     "answers": [
+      "let"
+     ],
+     "explain": "“Never rowed a boat” rồi đến một việc còn khó hơn: let alone, huống hồ là kéo đò. Sau let alone là pulled, cùng dạng với rowed."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-6",
+     "prompt": "Gap 6: the wooden benches are entirely devoid ___ comfort (một từ)",
+     "answers": [
+      "of"
+     ],
+     "explain": "Devoid luôn đi với of: hoàn toàn không có chút êm ái nào. Dễ viết nhầm in vì nghĩ tới lacking in."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-7",
+     "prompt": "Gap 7: ___ busy her passengers are, she has found, they put their telephones away (một từ)",
+     "answers": [
+      "however"
+     ],
+     "explain": "Tính từ busy đứng ngay sau chỗ trống, rồi mới đến chủ ngữ và are: however busy, dù bận đến đâu. Although thì phải đi với trật tự thường: although they are busy."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-4-8",
+     "prompt": "Gap 8: the promise …, and that Edith has held it ___ ever since (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "It là hội đồng, còn thứ phải giữ là “the promise”: hold somebody to a promise. Vì promise đã đứng lên trước nên to đứng một mình ở cuối."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Viết lại mười câu với từ cho sẵn",
+   "task": "Complete the second sentence so that it has a similar meaning to the first, using the word given. Do not change the word given. You must use between three and six words, including the word given.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-1",
+     "prompt": "The guard could have fined them, but he only gave them a warning. → The guard ___ a warning. (OFF, 3–6 từ)",
+     "answers": [
+      "let them off with",
+      "let them off with only",
+      "let them off with just",
+      "let them off with merely",
+      "let them off with nothing but",
+      "just let them off with",
+      "simply let them off with",
+      "only let them off with",
+      "merely let them off with",
+      "let them get off with",
+      "let them get off with only",
+      "let them get off with just",
+      "sent them off with",
+      "sent them off with only",
+      "sent them off with just",
+      "decided to let them off with",
+      "chose to let them off with"
+     ],
+     "explain": "“Could have fined them, but he only gave” là tha cho với một lời nhắc: let them off with a warning. Người được tha đứng giữa let và off, và đừng quên with.",
+     "meaning": {
+      "en": "The guard let them off with a warning.",
+      "vi": "Người bảo vệ tha cho họ, chỉ nhắc nhở một câu."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-2",
+     "prompt": "My grandfather has accepted, though unhappily, that he will never drive again. → My grandfather has ___ the fact that he will never drive again. (RESIGNED, 3–6 từ)",
+     "answers": [
+      "resigned himself to",
+      "become resigned to",
+      "grown resigned to",
+      "been resigned to",
+      "now resigned himself to",
+      "finally resigned himself to",
+      "unhappily resigned himself to",
+      "reluctantly resigned himself to",
+      "sadly resigned himself to",
+      "become unhappily resigned to",
+      "become reluctantly resigned to",
+      "now become resigned to",
+      "finally become resigned to",
+      "resigned himself unhappily to",
+      "resigned himself reluctantly to",
+      "resigned himself to accepting",
+      "become resigned to accepting"
+     ],
+     "explain": "“Accepted, though unhappily” chính là nghĩa của resign yourself to: đành chấp nhận. Sau has cần himself, hoặc dùng become resigned to.",
+     "meaning": {
+      "en": "My grandfather has resigned himself to the fact that he will never drive again.",
+      "vi": "Ông tôi đã đành chấp nhận rằng mình sẽ không bao giờ lái xe nữa."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-3",
+     "prompt": "Full-time students do not have to pay this tax. → Full-time students ___ this tax. (EXEMPT, 3–6 từ)",
+     "answers": [
+      "are exempt from",
+      "are exempt from paying",
+      "are exempt from having to pay",
+      "are exempt from payment of",
+      "are exempt from the payment of",
+      "are all exempt from",
+      "are all exempt from paying",
+      "will be exempt from",
+      "will be exempt from paying"
+     ],
+     "explain": "“Do not have to pay” là được miễn: are exempt from. Có thể thêm paying, nhưng không viết exempt to pay.",
+     "meaning": {
+      "en": "Full-time students are exempt from this tax.",
+      "vi": "Sinh viên học toàn thời gian được miễn loại thuế này."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-4",
+     "prompt": "We queued for two hours, and then we were told that there were no tickets left. → We queued for two hours, ___ that there were no tickets left. (ONLY, 3–6 từ)",
+     "answers": [
+      "only to be told",
+      "only then to be told",
+      "only to then be told",
+      "only to hear",
+      "only to learn",
+      "only to be informed",
+      "only to find",
+      "only to find out",
+      "only to discover",
+      "and were only then told",
+      "and only then were told",
+      "and only then were we told"
+     ],
+     "explain": "Xếp hàng hai tiếng để rồi gặp điều không ngờ: only to + động từ. “We were told” là bị động nên viết only to be told, không viết only to tell.",
+     "meaning": {
+      "en": "We queued for two hours, only to be told that there were no tickets left.",
+      "vi": "Chúng tôi xếp hàng hai tiếng, để rồi nghe báo là đã hết vé."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-5",
+     "prompt": "This is certainly not the first time that the lift has broken down. → This is ___ time that the lift has broken down. (MEANS, 3–6 từ)",
+     "answers": [
+      "by no means the first",
+      "not by any means the first",
+      "by no means the very first"
+     ],
+     "explain": "“Certainly not” với MEANS là by no means. Phần the first cũng còn thiếu trong câu thứ hai, nên phải viết đủ: by no means the first.",
+     "meaning": {
+      "en": "This is by no means the first time that the lift has broken down.",
+      "vi": "Đây hoàn toàn không phải lần đầu thang máy bị hỏng."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-6",
+     "prompt": "The newspapers severely criticised everyone involved in the project. → Everyone involved in the project ___ severe criticism in the newspapers. (FOR, 3–6 từ)",
+     "answers": [
+      "came in for",
+      "has come in for",
+      "came in for some",
+      "came in for very",
+      "came in for some very",
+      "came in for a lot of",
+      "was the target for",
+      "was a target for",
+      "became the target for",
+      "became a target for"
+     ],
+     "explain": "“Severely criticised” đổi thành severe criticism, và động từ đi với danh từ ấy là came in for: bị chỉ trích. Tính từ severe đã có sẵn, không viết lại.",
+     "meaning": {
+      "en": "Everyone involved in the project came in for severe criticism in the newspapers.",
+      "vi": "Tất cả những người tham gia dự án đều bị báo chí chỉ trích nặng nề."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-7",
+     "prompt": "She offered to look after the children, and I gladly accepted. → I gladly ___ her offer to look after the children. (UP, 3–6 từ)",
+     "answers": [
+      "took her up on"
+     ],
+     "explain": "“Accepted” một lời đề nghị, với UP, là took her up on her offer. Took up her offer cũng có thật, nhưng took up chỉ có hai từ, chưa đủ ba.",
+     "meaning": {
+      "en": "I gladly took her up on her offer to look after the children.",
+      "vi": "Cô ấy ngỏ ý trông giúp bọn trẻ và tôi vui vẻ nhận lời."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-8",
+     "prompt": "He had been stealing from the company for years, and nobody had ever punished him. → He had ___ from the company for years. (AWAY, 3–6 từ)",
+     "answers": [
+      "got away with stealing",
+      "been getting away with stealing",
+      "gotten away with stealing",
+      "managed to get away with stealing",
+      "always got away with stealing",
+      "always been getting away with stealing",
+      "got away with theft",
+      "been getting away with theft",
+      "got away with stealing money",
+      "been getting away with stealing money"
+     ],
+     "explain": "Làm sai mà “nobody had ever punished him” là get away with + V-ing. Sau had là got: had got away with stealing.",
+     "meaning": {
+      "en": "He had got away with stealing from the company for years.",
+      "vi": "Anh ta đã ăn cắp của công ty suốt nhiều năm mà không bị sao cả."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-9",
+     "prompt": "Although she has a great deal of money, she never seems happy. → ___ money, she never seems happy. (ALL, 3–6 từ)",
+     "answers": [
+      "For all her",
+      "For all of her",
+      "For all that",
+      "Despite all her",
+      "Despite all of her",
+      "Despite all that",
+      "Despite having all that",
+      "Despite having all her",
+      "In spite of all her",
+      "In spite of all of her",
+      "In spite of all that",
+      "In spite of having all that",
+      "Even with all her",
+      "Even with all of her",
+      "Even with all that",
+      "With all her",
+      "With all of her",
+      "With all that",
+      "Notwithstanding all her",
+      "Regardless of all her",
+      "Although she has all that",
+      "Though she has all that",
+      "Even though she has all that"
+     ],
+     "explain": "“Although she has a great deal of money” gói lại thành for all her money: dù có bao nhiêu tiền. Despite all her cũng đúng, còn although thì không đứng trước một cụm danh từ như thế.",
+     "meaning": {
+      "en": "For all her money, she never seems happy.",
+      "vi": "Dù có nhiều tiền, cô ấy dường như chẳng bao giờ thấy vui."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tinh-tu-gioi-tu-va-lien-ket-5-10",
+     "prompt": "You don't have to register, and you don't have to bring any equipment either. → You don't have to register, ___ any equipment. (NOR, 3–6 từ)",
+     "answers": [
+      "nor need you bring",
+      "and nor need you bring",
+      "nor do you need to bring",
+      "nor do you have to bring",
+      "nor will you need to bring",
+      "nor will you have to bring",
+      "nor have you got to bring",
+      "nor are you required to bring",
+      "nor are you obliged to bring",
+      "nor is it necessary to bring"
+     ],
+     "explain": "“And you don't … either” đổi thành nor + đảo ngữ: nor need you bring (không có to), hoặc nor do you need to bring. Đừng đánh rơi bring: nor do you need any equipment lại nói sang chuyện khác.",
+     "meaning": {
+      "en": "You don't have to register, nor need you bring any equipment.",
+      "vi": "Bạn không phải đăng ký, và cũng không cần mang theo dụng cụ gì."
+     }
+    }
+   ]
+  }
+ ]
+}

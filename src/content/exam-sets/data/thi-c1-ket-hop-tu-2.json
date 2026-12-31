@@ -1,0 +1,1373 @@
+{
+ "slug": "thi-c1-ket-hop-tu-2",
+ "level": "C1",
+ "vi": "Từ đi với từ: cặp hay gặp và mẫu câu",
+ "lead": "Bạn sẽ chọn được từ đúng nhờ từ đứng cạnh nó và mẫu câu theo sau nó, cả khi bốn lựa chọn đều có vẻ hợp nghĩa. Năm mươi sáu cụm chia thành bốn nhóm, rồi một bài đọc mười chỗ trống để dùng lại trong ngữ cảnh mới.",
+ "how": {
+  "title": "Cách chọn từ theo từ bên cạnh, và cách nhớ cụm cho lâu",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 không hỏi nghĩa của một từ lẻ mà hỏi **từ ấy đi với cái gì**. Bạn thường gặp hai dạng: bài đọc có chỗ trống với bốn lựa chọn gần nghĩa, và câu phải viết lại với một từ cho sẵn. Cả hai dạng đều dựa vào hai điều: **cặp từ** quen đứng cạnh nhau, và **mẫu câu** mà một từ đòi hỏi ở phía sau."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc hết câu, đừng dừng ở chỗ trống. **Bước 2.** Nhìn ngay bên phải chỗ trống: danh từ, giới từ, V-ing hay to + V? **Bước 3.** Nhìn bên trái: có trạng từ, tính từ hay mạo từ nào đi cùng không? **Bước 4.** Loại những lựa chọn đòi mẫu khác, dù nghĩa tiếng Việt nghe rất hợp. **Bước 5.** Đọc thầm lại cả câu với từ đã chọn. Ở câu viết lại, đếm số từ và giữ nguyên từ cho sẵn."
+   },
+   {
+    "kind": "example",
+    "en": "The guide ___ us of the danger. (mentioned / warned / explained / threatened)",
+    "vi": "Người hướng dẫn báo trước cho chúng tôi về mối nguy hiểm.",
+    "note": "Bên phải chỗ trống là us of: động từ + người + of. Mention và explain đi thẳng với điều được nói tới; muốn thêm người nghe thì phải có to: explain the danger to us. Threaten đi với with. Chỉ warned hợp mẫu: warn somebody of something."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Ngay sau chỗ trống là",
+     "Hãy tìm",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Danh từ",
+      "Động từ hoặc tính từ quen đi với nó",
+      "commit a crime, heavy traffic"
+     ],
+     [
+      "Tính từ, phân từ",
+      "Trạng từ quen nhấn mạnh nó",
+      "bitterly cold, seriously injured"
+     ],
+     [
+      "Giới từ",
+      "Từ đòi đúng giới từ ấy",
+      "good at, belong to"
+     ],
+     [
+      "V-ing hoặc to + V",
+      "Từ đòi đúng dạng ấy",
+      "avoid driving, refuse to pay"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Hãy cẩn thận với chữ **to**, vì có hai loại. Trong **object to**, to là giới từ, nên sau nó là danh từ hoặc **V-ing**: object to the noise, object to paying. Trong **come to** (dần dần) và **stand to** (có thể sẽ), to mở đầu một động từ, nên sau nó là **động từ nguyên mẫu**: come to see, stand to lose. Cách thử: thay phần sau bằng một danh từ mà vẫn giữ nghĩa ấy. Object to the noise thì được, nên động từ phải là V-ing; stand to the noise thì không, nên phải là nguyên mẫu."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I object to pay for a service that I never used.",
+    "right": "I object to paying for a service that I never used.",
+    "why": "To trong object to là giới từ, giống to trong look forward to, nên động từ phía sau phải có đuôi -ing."
+   },
+   {
+    "kind": "text",
+    "body": "Để nhớ lâu, mỗi lần chỉ nên lấy **bảy cụm** và làm thế này. Đọc to cả câu ví dụ. Rồi che cột tiếng Anh, nhìn nghĩa mà **tự nói lại cả cụm**, kèm mạo từ và giới từ; tự nhớ ra thường giúp nhớ lâu hơn đọc lại. Ngày hôm sau, ba ngày sau và một tuần sau làm lại, chỉ ôn kỹ những cụm đã quên. Với mỗi cụm, đặt một câu **có thật về đời mình**. Cuối cùng, ghi bên cạnh từ mình hay nhầm: reply **to** a letter, nhưng answer a letter thì không có to."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc hết câu, rồi nhìn **bên phải** chỗ trống trước, bên trái sau.",
+     "Hợp nghĩa chưa đủ: từ được chọn phải hợp **mẫu câu** và từ đứng cạnh.",
+     "**Object to + V-ing**, nhưng **come to, stand to + động từ nguyên mẫu**.",
+     "Học bảy cụm một lần, che đi rồi tự nhớ lại, ôn cách quãng.",
+     "Ghi cả cụm kèm giới từ, và ghi luôn từ mình hay nhầm."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Trạng từ đi với tính từ và động từ",
+   "task": "Learn the fourteen phrases. Then do the exercises. Look at the word that the gap has to go with, not only at the meaning.",
+   "words": [
+    {
+     "en": "heavily dependent on",
+     "vi": "lệ thuộc nặng nề vào",
+     "ex": "The town is heavily dependent on a single factory."
+    },
+    {
+     "en": "closely linked to",
+     "vi": "có liên hệ chặt chẽ với",
+     "ex": "Success at school is closely linked to sleep."
+    },
+    {
+     "en": "widely regarded as",
+     "vi": "được nhiều người coi là",
+     "ex": "She is widely regarded as the best cook in the city."
+    },
+    {
+     "en": "fully aware of",
+     "vi": "biết rất rõ, ý thức đầy đủ về",
+     "ex": "He was fully aware of the risks when he signed."
+    },
+    {
+     "en": "perfectly capable of + V-ing",
+     "vi": "thừa sức, hoàn toàn có thể (làm gì)",
+     "ex": "My grandmother is perfectly capable of living alone."
+    },
+    {
+     "en": "deeply concerned about",
+     "vi": "hết sức lo ngại về",
+     "ex": "Teachers are deeply concerned about the plan to close the library."
+    },
+    {
+     "en": "strongly advise somebody against",
+     "vi": "kiên quyết khuyên ai đừng (làm gì)",
+     "ex": "I would strongly advise you against lending him money."
+    },
+    {
+     "en": "come highly recommended",
+     "vi": "được nhiều người khen, giới thiệu",
+     "ex": "The plumber came highly recommended by our neighbours."
+    },
+    {
+     "en": "severely restricted",
+     "vi": "bị hạn chế ngặt nghèo",
+     "ex": "Access to the beach is severely restricted in summer."
+    },
+    {
+     "en": "sorely missed",
+     "vi": "được mọi người nhớ tiếc",
+     "ex": "Our old doctor will be sorely missed."
+    },
+    {
+     "en": "vastly superior to",
+     "vi": "vượt xa, tốt hơn hẳn",
+     "ex": "The new trains are vastly superior to the old ones."
+    },
+    {
+     "en": "ridiculously cheap",
+     "vi": "rẻ đến khó tin",
+     "ex": "The meal was ridiculously cheap for a place with such a view."
+    },
+    {
+     "en": "hotly debated",
+     "vi": "được tranh cãi sôi nổi",
+     "ex": "The cause of the fire is still hotly debated."
+    },
+    {
+     "en": "grossly exaggerated",
+     "vi": "bị thổi phồng quá đáng",
+     "ex": "Reports of the damage were grossly exaggerated."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-1",
+     "prompt": "Whether the painting is genuine has been ___ debated for forty years, and the experts still cannot agree.",
+     "options": [
+      "strictly",
+      "hotly",
+      "severely",
+      "steeply"
+     ],
+     "answer": 1,
+     "explain": "“… debated” và “still cannot agree” cho thấy tranh cãi sôi nổi: hotly debated. Strictly cũng gợi sự gắt gao, nhưng nói về điều cấm và quy định: strictly forbidden, strictly controlled."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-1-2",
+     "prompt": "Stop helping him: he can easily tie his own shoes. → Stop helping him: he is perfectly ___ his own shoes. (CAPABLE, 3 từ)",
+     "answers": [
+      "capable of tying"
+     ],
+     "explain": "“Can easily tie” đổi thành is perfectly capable of tying. Capable đi với of + V-ing; to tie là mẫu của able.",
+     "meaning": {
+      "en": "Stop helping him: he is perfectly capable of tying his own shoes.",
+      "vi": "Đừng giúp nó nữa: nó thừa sức tự buộc dây giày."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-3",
+     "prompt": "The shops on the island are ___ dependent on the two ships that arrive each week.",
+     "options": [
+      "heavily",
+      "vastly",
+      "grossly",
+      "tightly"
+     ],
+     "answer": 0,
+     "explain": "“… dependent on” đi với heavily: lệ thuộc nặng nề. Vastly cũng chỉ mức độ rất lớn, nhưng thường dùng khi so sánh: vastly superior, vastly different."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-4",
+     "prompt": "The guide, who came ___ recommended, turned out to know less about the temple than we did.",
+     "options": [
+      "greatly",
+      "largely",
+      "steeply",
+      "highly"
+     ],
+     "answer": 3,
+     "explain": "“Came … recommended” là cụm come highly recommended: được nhiều người khen. Greatly cũng dịch là “rất”, nhưng đi với appreciated, improved, reduced."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-1-5",
+     "prompt": "Many people think that this is the finest bridge in the country. → This bridge is ___ the finest in the country. (REGARDED, 3 từ)",
+     "answers": [
+      "widely regarded as",
+      "regarded widely as",
+      "generally regarded as",
+      "commonly regarded as",
+      "often regarded as",
+      "frequently regarded as",
+      "popularly regarded as"
+     ],
+     "explain": "“Many people think” đổi thành is widely regarded as. Với nghĩa “coi là”, regard cần as; consider thì không cần: widely considered the finest.",
+     "meaning": {
+      "en": "This bridge is widely regarded as the finest in the country.",
+      "vi": "Cây cầu này được nhiều người coi là đẹp nhất nước."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-6",
+     "prompt": "Mr Dale taught here for thirty-five years and will be ___ missed by staff and pupils alike.",
+     "options": [
+      "harshly",
+      "severely",
+      "sorely",
+      "roughly"
+     ],
+     "answer": 2,
+     "explain": "“… missed” đi với sorely: ai cũng nhớ tiếc. Severely cũng gợi mức độ nặng, nhưng đi với damaged, punished, restricted."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-1-7",
+     "prompt": "The company knew very well that the roof was unsafe. → The company was ___ that the roof was unsafe. (AWARE, 2 từ, từ đầu bắt đầu bằng f)",
+     "answers": [
+      "fully aware"
+     ],
+     "explain": "“Knew very well” đổi thành was fully aware. Trước mệnh đề có that thì không có of; trước danh từ mới cần: fully aware of the danger.",
+     "meaning": {
+      "en": "The company was fully aware that the roof was unsafe.",
+      "vi": "Công ty biết rất rõ là mái nhà không an toàn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-8",
+     "prompt": "The study shows that how well people sleep is ___ linked to how much coffee they drink.",
+     "options": [
+      "nearly",
+      "closely",
+      "narrowly",
+      "shortly"
+     ],
+     "answer": 1,
+     "explain": "“… linked to” đi với closely: liên hệ chặt chẽ. Nearly cũng gợi ý “gần”, nhưng nghĩa là “suýt, gần như”: nearly finished."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-9",
+     "prompt": "For taking photographs at night, the new phone is ___ superior to the old one.",
+     "options": [
+      "widely",
+      "deeply",
+      "closely",
+      "vastly"
+     ],
+     "answer": 3,
+     "explain": "“… superior to” là so sánh hơn hẳn: vastly superior. Widely cũng dịch là “rộng”, nhưng nói về số người hay số nơi: widely used, widely regarded as."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-ket-hop-tu-2-1-10",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "We",
+      "would",
+      "strongly",
+      "advise",
+      "you",
+      "against",
+      "swimming",
+      "in",
+      "the",
+      "lake."
+     ],
+     "also": [
+      [
+       "We",
+       "would",
+       "advise",
+       "you",
+       "strongly",
+       "against",
+       "swimming",
+       "in",
+       "the",
+       "lake."
+      ],
+      [
+       "We",
+       "would",
+       "strongly",
+       "advise",
+       "against",
+       "you",
+       "swimming",
+       "in",
+       "the",
+       "lake."
+      ],
+      [
+       "We",
+       "would",
+       "advise",
+       "strongly",
+       "against",
+       "you",
+       "swimming",
+       "in",
+       "the",
+       "lake."
+      ]
+     ],
+     "explain": "Mẫu là advise + người + against + V-ing: khuyên ai đừng làm gì. Strongly nhấn mạnh lời khuyên và thường đứng ngay trước advise."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-11",
+     "prompt": "Since the landslide, traffic through the pass has been ___ restricted: one lane, and only in daylight.",
+     "options": [
+      "hotly",
+      "grossly",
+      "severely",
+      "deeply"
+     ],
+     "answer": 2,
+     "explain": "“One lane, and only in daylight” là hạn chế rất ngặt: severely restricted. Grossly cũng là “quá mức”, nhưng đi với exaggerated, unfair: những điều bị chê là quá đáng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-1-12",
+     "prompt": "The room was ___ cheap: less than I used to pay for a parking space. (RIDICULE ở dạng đúng, một từ)",
+     "answers": [
+      "ridiculously"
+     ],
+     "explain": "“Less than I used to pay for a parking space” là rẻ đến khó tin: ridiculously cheap. Trước tính từ cheap cần trạng từ, nên ridicule thành ridiculous rồi thêm -ly."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-13",
+     "prompt": "The newspaper's claim that thousands had fallen ill was ___ exaggerated: there were twelve cases.",
+     "options": [
+      "sorely",
+      "grossly",
+      "fully",
+      "closely"
+     ],
+     "answer": 1,
+     "explain": "“Thousands” mà thật ra “twelve cases” là thổi phồng quá đáng: grossly exaggerated. Fully là “đầy đủ”, đi với aware, booked, recovered."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-1-14",
+     "prompt": "Residents are ___ concerned about the cracks that have appeared in the dam.",
+     "options": [
+      "deeply",
+      "heavily",
+      "tightly",
+      "closely"
+     ],
+     "answer": 0,
+     "explain": "“… concerned about” là lo ngại, và tình cảm được nhấn mạnh bằng deeply. Heavily cũng gợi ý “nặng nề”, nhưng đi với dependent, polluted, không đi với concerned."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Động từ và danh từ: đạt tới, giải quyết, tạo dựng",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence. Ask which verb the noun usually goes with, and which preposition follows.",
+   "words": [
+    {
+     "en": "reach a compromise",
+     "vi": "đi đến một thỏa hiệp",
+     "ex": "After two days of talks, the two sides reached a compromise."
+    },
+    {
+     "en": "strike a deal with",
+     "vi": "đạt được một thỏa thuận với",
+     "ex": "The club has struck a deal with a local sponsor."
+    },
+    {
+     "en": "address an issue",
+     "vi": "bắt tay giải quyết một vấn đề",
+     "ex": "The report fails to address the issue of cost."
+    },
+    {
+     "en": "overcome an obstacle",
+     "vi": "vượt qua trở ngại",
+     "ex": "They overcame every obstacle and finished the bridge on time."
+    },
+    {
+     "en": "meet the demand for",
+     "vi": "đáp ứng nhu cầu về",
+     "ex": "The bakery cannot meet the demand for its bread."
+    },
+    {
+     "en": "gain access to",
+     "vi": "vào được, tiếp cận được",
+     "ex": "A thief gained access to the house through a window."
+    },
+    {
+     "en": "fulfil your potential",
+     "vi": "phát huy hết khả năng của mình",
+     "ex": "Small classes help every child to fulfil their potential."
+    },
+    {
+     "en": "a golden opportunity",
+     "vi": "cơ hội ngàn vàng",
+     "ex": "The fair is a golden opportunity to meet new customers."
+    },
+    {
+     "en": "conduct research into",
+     "vi": "tiến hành nghiên cứu về",
+     "ex": "The institute conducts research into rare diseases."
+    },
+    {
+     "en": "take a keen interest in",
+     "vi": "rất quan tâm, ham thích",
+     "ex": "Her father took a keen interest in birds."
+    },
+    {
+     "en": "draw inspiration from",
+     "vi": "lấy cảm hứng từ",
+     "ex": "The designer draws inspiration from old maps."
+    },
+    {
+     "en": "give the impression that",
+     "vi": "khiến người khác có cảm giác là",
+     "ex": "He gives the impression that nothing worries him."
+    },
+    {
+     "en": "make a lasting impression on",
+     "vi": "để lại ấn tượng khó phai với",
+     "ex": "The visit made a lasting impression on the whole class."
+    },
+    {
+     "en": "earn a reputation for",
+     "vi": "tạo được danh tiếng về",
+     "ex": "The shop has earned a reputation for honest prices."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-1",
+     "prompt": "The burglars ___ access to the building by pretending to be painters.",
+     "options": [
+      "entered",
+      "reached",
+      "gained",
+      "arrived"
+     ],
+     "answer": 2,
+     "explain": "“… access to” đi với gain: tìm được cách vào. Enter cũng là vào, nhưng đi thẳng với nơi chốn: enter the building, không có access to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-2-2",
+     "prompt": "My aunt is very interested in local politics. → My aunt ___ in local politics. (KEEN, 4 từ)",
+     "answers": [
+      "takes a keen interest",
+      "has a keen interest",
+      "shows a keen interest"
+     ],
+     "explain": "“Is very interested in” đổi thành takes a keen interest in. Keen ở đây là tính từ đi với interest, nên giữ mạo từ a.",
+     "meaning": {
+      "en": "My aunt takes a keen interest in local politics.",
+      "vi": "Dì tôi rất quan tâm đến chuyện chính trị ở địa phương."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-3",
+     "prompt": "With a better coach, she would have ___ her potential years ago.",
+     "options": [
+      "completed",
+      "fulfilled",
+      "finished",
+      "ended"
+     ],
+     "answer": 1,
+     "explain": "“… her potential” đi với fulfil: phát huy hết khả năng. Completed cũng là “hoàn thành”, nhưng đi với khóa học, công trình, tờ đơn: complete a course, complete a form."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-4",
+     "prompt": "The growers have ___ a deal with a chain of supermarkets: a fixed price for the next five years.",
+     "options": [
+      "beaten",
+      "knocked",
+      "hit",
+      "struck"
+     ],
+     "answer": 3,
+     "explain": "“… a deal with” đi với strike, phân từ hai là struck: đạt được thỏa thuận. Beat và hit cũng là đánh, nhưng không đi với deal."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ket-hop-tu-2-2-5",
+     "wrong": "The university is making a research about how whales sleep.",
+     "answers": [
+      "The university is conducting research into how whales sleep.",
+      "The university is conducting research on how whales sleep.",
+      "The university is conducting research about how whales sleep.",
+      "The university is doing research into how whales sleep.",
+      "The university is doing research on how whales sleep.",
+      "The university is doing research about how whales sleep.",
+      "The university is carrying out research into how whales sleep.",
+      "The university is carrying out research on how whales sleep.",
+      "The university is carrying out research about how whales sleep.",
+      "The university is doing some research into how whales sleep.",
+      "The university is doing some research on how whales sleep.",
+      "The university is conducting some research into how whales sleep.",
+      "The university is conducting some research on how whales sleep.",
+      "The university is conducting some research about how whales sleep.",
+      "The university is carrying out some research into how whales sleep.",
+      "The university is carrying out some research on how whales sleep.",
+      "The university is carrying out some research about how whales sleep.",
+      "The university is doing some research about how whales sleep.",
+      "The university is conducting a study of how whales sleep.",
+      "The university is conducting a study into how whales sleep.",
+      "The university is conducting a study on how whales sleep.",
+      "The university is carrying out a study of how whales sleep.",
+      "The university is carrying out a study into how whales sleep.",
+      "The university is carrying out a study on how whales sleep.",
+      "The university is doing a study of how whales sleep.",
+      "The university is doing a study on how whales sleep.",
+      "The university is researching how whales sleep."
+     ],
+     "explain": "Research đi với conduct, do hoặc carry out, không đi với make, và không đếm được nên không có a. Phía sau thường là into hoặc on."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-6",
+     "prompt": "Her first sight of the desert made a ___ impression on her: half a century later she still paints it.",
+     "options": [
+      "staying",
+      "lasting",
+      "remaining",
+      "stable"
+     ],
+     "answer": 1,
+     "explain": "“Half a century later she still paints it” là ấn tượng khó phai: a lasting impression. Remaining cũng là “còn lại”, nhưng nói về phần chưa dùng hết: the remaining money."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-2-7",
+     "prompt": "The factory cannot make enough masks for everybody who wants one. → The factory cannot ___ for masks. (MEET, 3 từ, có mạo từ the)",
+     "answers": [
+      "meet the demand",
+      "meet the need",
+      "meet the demands"
+     ],
+     "explain": "“Cannot make enough” đổi thành cannot meet the demand for. Reach dịch là “đạt”, nhưng không đi với demand.",
+     "meaning": {
+      "en": "The factory cannot meet the demand for masks.",
+      "vi": "Nhà máy không đáp ứng nổi nhu cầu về khẩu trang."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-8",
+     "prompt": "The new rules do nothing to ___ the issue that worries tenants most: the damp.",
+     "options": [
+      "address",
+      "repair",
+      "mend",
+      "direct"
+     ],
+     "answer": 0,
+     "explain": "“… the issue” đi với address, ở đây là động từ: bắt tay giải quyết. Repair và mend cũng là sửa, nhưng đi với đồ vật hỏng: repair a roof."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-9",
+     "prompt": "She wanted the sea, he wanted the mountains; in the end they ___ a compromise and rented a house by a lake.",
+     "options": [
+      "arrived",
+      "touched",
+      "landed",
+      "reached"
+     ],
+     "answer": 3,
+     "explain": "“… a compromise” đi thẳng với reach: đi đến thỏa hiệp. Arrive cũng là đến, nhưng phải có at: arrive at a compromise."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-2-10",
+     "prompt": "To judge by his letter, he had never seen a contract before. → His letter ___ that he had never seen a contract before. (IMPRESSION, 3 từ)",
+     "answers": [
+      "gave the impression",
+      "gives the impression",
+      "created the impression",
+      "creates the impression",
+      "left the impression",
+      "leaves the impression",
+      "conveyed the impression",
+      "conveys the impression"
+     ],
+     "explain": "“To judge by his letter” là điều người đọc cảm thấy: his letter gave the impression that. Get the impression thì ngược lại: chính người ấy có cảm giác.",
+     "meaning": {
+      "en": "His letter gave the impression that he had never seen a contract before.",
+      "vi": "Lá thư của anh ấy khiến người đọc có cảm giác là anh chưa từng thấy một bản hợp đồng nào."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-11",
+     "prompt": "The composer ___ much of her inspiration from birdsong.",
+     "options": [
+      "drags",
+      "digs",
+      "draws",
+      "picks"
+     ],
+     "answer": 2,
+     "explain": "“… inspiration from” đi với draw: lấy cảm hứng từ, như múc nước từ giếng. Drag cũng là kéo, nhưng là kéo lê một vật nặng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-2-12",
+     "prompt": "Finding a doctor who would live so far from the city was the last ___ they had to overcome before the clinic could open. (một từ, bắt đầu bằng o)",
+     "answers": [
+      "obstacle"
+     ],
+     "explain": "“They had to overcome” cho biết từ đứng trước là thứ phải vượt qua: overcome an obstacle. Cặp này cũng hay gặp ở số nhiều: overcome many obstacles."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-13",
+     "prompt": "The dentist has earned a reputation ___ never keeping anyone waiting.",
+     "options": [
+      "about",
+      "with",
+      "for",
+      "at"
+     ],
+     "answer": 2,
+     "explain": "Reputation đi với for + danh từ hoặc V-ing: a reputation for never keeping anyone waiting. About là dịch theo chữ “về” trong “có tiếng về”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-2-14",
+     "prompt": "Her only rival has just resigned: this is a ___ opportunity to apply for the post.",
+     "options": [
+      "golden",
+      "silver",
+      "shining",
+      "sunny"
+     ],
+     "answer": 0,
+     "explain": "“Her only rival has just resigned” là dịp hiếm có: a golden opportunity. Shining cũng gợi điều đẹp đẽ, nhưng thường đi với example: a shining example of."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Khi có chuyện: thiệt hại, chỉ trích, khiếu nại, luật lệ",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence. Several wrong options are right with another preposition or another noun.",
+   "words": [
+    {
+     "en": "sustain an injury",
+     "vi": "bị thương (cách nói trang trọng)",
+     "ex": "The goalkeeper sustained an injury to his left knee."
+    },
+    {
+     "en": "inflict damage on",
+     "vi": "gây thiệt hại cho",
+     "ex": "The flood inflicted serious damage on the fruit trees."
+    },
+    {
+     "en": "have an adverse effect on",
+     "vi": "có tác động xấu đến",
+     "ex": "Lack of sleep has an adverse effect on memory."
+    },
+    {
+     "en": "bear the consequences",
+     "vi": "gánh chịu hậu quả",
+     "ex": "He made the mistake, but we all had to bear the consequences."
+    },
+    {
+     "en": "the root cause of",
+     "vi": "nguyên nhân gốc rễ của",
+     "ex": "Poor housing is the root cause of many of these illnesses."
+    },
+    {
+     "en": "come under attack",
+     "vi": "bị tấn công, bị chỉ trích gay gắt",
+     "ex": "The plan came under attack from all parties."
+    },
+    {
+     "en": "attract criticism",
+     "vi": "hứng lời chỉ trích",
+     "ex": "The new logo has attracted a lot of criticism."
+    },
+    {
+     "en": "a mixed reception",
+     "vi": "sự đón nhận kẻ khen người chê",
+     "ex": "His first novel met with a mixed reception."
+    },
+    {
+     "en": "raise objections to",
+     "vi": "nêu ý kiến phản đối",
+     "ex": "Nobody raised any objections to the new timetable."
+    },
+    {
+     "en": "lodge a complaint",
+     "vi": "nộp đơn khiếu nại",
+     "ex": "Two passengers have lodged a complaint against the airline."
+    },
+    {
+     "en": "hold somebody responsible for",
+     "vi": "cho rằng ai phải chịu trách nhiệm về",
+     "ex": "The parents hold the school responsible for what happened."
+    },
+    {
+     "en": "suffer a setback",
+     "vi": "gặp một bước lùi, một trở ngại",
+     "ex": "The peace talks suffered a setback yesterday."
+    },
+    {
+     "en": "come into force",
+     "vi": "(luật, quy định) bắt đầu có hiệu lực",
+     "ex": "The ban comes into force on the first of March."
+    },
+    {
+     "en": "face stiff competition",
+     "vi": "gặp cạnh tranh gay gắt",
+     "ex": "Small airlines face stiff competition from fast trains."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-1",
+     "prompt": "The decision to cut down the old trees has ___ a great deal of criticism.",
+     "options": [
+      "appealed",
+      "tempted",
+      "attracted",
+      "dragged"
+     ],
+     "answer": 2,
+     "explain": "“… criticism” đi với attract: hứng lấy lời chỉ trích. Appeal và tempt cũng gợi sự hấp dẫn, nhưng appeal cần to, còn tempt thường đi với người: tempt somebody."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-3-2",
+     "prompt": "According to the court, the owner was to blame for the accident. → The court ___ responsible for the accident. (HELD, 3 từ)",
+     "answers": [
+      "held the owner"
+     ],
+     "explain": "“Was to blame” đổi thành held the owner responsible for. Người bị quy trách nhiệm đứng giữa hold và responsible.",
+     "meaning": {
+      "en": "The court held the owner responsible for the accident.",
+      "vi": "Tòa coi chủ sở hữu là người phải chịu trách nhiệm về vụ tai nạn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-3",
+     "prompt": "If you are unhappy with the decision, you may ___ a formal complaint within thirty days.",
+     "options": [
+      "deposit",
+      "lodge",
+      "install",
+      "store"
+     ],
+     "answer": 1,
+     "explain": "“… a formal complaint” đi với lodge: nộp đơn khiếu nại. Deposit cũng là nộp, gửi vào, nhưng đi với tiền: deposit money in a bank."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-4",
+     "prompt": "The play had a ___ reception: half of the audience cheered and the other half walked out.",
+     "options": [
+      "mixed",
+      "blended",
+      "double",
+      "combined"
+     ],
+     "answer": 0,
+     "explain": "“Half … cheered and the other half walked out” là kẻ khen người chê: a mixed reception. Blended cũng là trộn, nhưng nói về trà, cà phê, màu sắc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-3-5",
+     "prompt": "The minister came ___ attack for flying to a meeting about clean air. (một từ)",
+     "answers": [
+      "under"
+     ],
+     "explain": "“Came … attack” là come under attack: bị chỉ trích gay gắt. Cùng mẫu này còn có come under pressure, come under fire."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-6",
+     "prompt": "The storm ___ heavy damage on the villages along the coast.",
+     "options": [
+      "caused",
+      "did",
+      "gave",
+      "inflicted"
+     ],
+     "answer": 3,
+     "explain": "Giới từ on quyết định: inflict damage on. Caused và did cũng đi với damage, nhưng phải có to: cause damage to, do damage to the villages."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-7",
+     "prompt": "The building work ___ a serious setback when the main sponsor withdrew.",
+     "options": [
+      "supported",
+      "suffered",
+      "tolerated",
+      "allowed"
+     ],
+     "answer": 1,
+     "explain": "“… a serious setback” đi với suffer: gặp một bước lùi. Tolerate cũng dịch là “chịu”, nhưng là chịu để yên một việc hay một người mình không ưa: tolerate noise."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ket-hop-tu-2-3-8",
+     "wrong": "Several neighbours rose objections to the plan to open a bar.",
+     "answers": [
+      "Several neighbours raised objections to the plan to open a bar.",
+      "Several neighbours have raised objections to the plan to open a bar.",
+      "Several neighbours raised an objection to the plan to open a bar.",
+      "Several neighbours raised some objections to the plan to open a bar.",
+      "Several neighbours raised their objections to the plan to open a bar.",
+      "Several neighbours voiced objections to the plan to open a bar.",
+      "Several neighbours had objections to the plan to open a bar.",
+      "Several neighbours have objections to the plan to open a bar.",
+      "Several neighbours made objections to the plan to open a bar.",
+      "Several neighbours objected to the plan to open a bar."
+     ],
+     "explain": "Phía sau có tân ngữ “objections” nên phải là raise, quá khứ raised. Rose là quá khứ của rise, nghĩa là tự tăng lên, không có tân ngữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-9",
+     "prompt": "Painting over the stains is pointless if you don't deal with their ___ cause.",
+     "options": [
+      "ground",
+      "base",
+      "root",
+      "seed"
+     ],
+     "answer": 2,
+     "explain": "“… cause” đi với root: nguyên nhân gốc rễ, nếu không trị thì vết bẩn lại hiện ra. Base cũng là phần dưới cùng, nhưng không ghép với cause."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-3-10",
+     "prompt": "The law will start to apply in January. → The law will ___ in January. (FORCE, 3 từ)",
+     "answers": [
+      "come into force",
+      "go into force",
+      "enter into force"
+     ],
+     "explain": "“Start to apply” đổi thành come into force. Be in force cũng dùng force, nhưng nghĩa là đang có hiệu lực, không phải lúc bắt đầu.",
+     "meaning": {
+      "en": "The law will come into force in January.",
+      "vi": "Luật này sẽ bắt đầu có hiệu lực vào tháng Một."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-11",
+     "prompt": "Two of the cyclists ___ serious injuries when the bridge collapsed.",
+     "options": [
+      "maintained",
+      "sustained",
+      "contained",
+      "obtained"
+     ],
+     "answer": 1,
+     "explain": "“… serious injuries” đi với sustain, ở đây là bị, chịu, không phải duy trì. Maintain mới là giữ gìn: maintain a road. Obtain là xin được, có được: obtain a permit."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-3-12",
+     "prompt": "Too much time in front of a screen can have an ___ effect on small children. (một từ, gần nghĩa với harmful, bắt đầu bằng ad)",
+     "answers": [
+      "adverse"
+     ],
+     "explain": "“Have an … effect on” với nghĩa xấu là an adverse effect on. Đừng nhầm với averse, là tính từ tả người không ưa điều gì: averse to risk."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-13",
+     "prompt": "The village shop faces ___ competition from the new supermarket.",
+     "options": [
+      "rigid",
+      "thick",
+      "sturdy",
+      "stiff"
+     ],
+     "answer": 3,
+     "explain": "“… competition” đi với stiff: cạnh tranh gay gắt. Rigid cũng là cứng, nhưng nói về vật không uốn được hoặc quy định cứng nhắc: rigid rules."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-3-14",
+     "prompt": "You were warned not to sign it. If you do, you will have to ___ the consequences yourself.",
+     "options": [
+      "bear",
+      "pull",
+      "hold",
+      "lift"
+     ],
+     "answer": 0,
+     "explain": "“… the consequences” đi với bear: gánh chịu. Hold và lift cũng gợi việc nâng, giữ một vật, nhưng không đi với consequences."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Từ quyết định mẫu câu phía sau",
+   "task": "Learn the fourteen patterns. Then do the exercises. In each sentence, look at what follows the gap: a preposition, an -ing form, an infinitive or a clause.",
+   "words": [
+    {
+     "en": "relish + V-ing",
+     "vi": "rất thích thú (làm gì)",
+     "ex": "He relishes arguing with his neighbours."
+    },
+    {
+     "en": "object to + V-ing",
+     "vi": "phản đối, không chịu (việc gì)",
+     "ex": "I object to paying twice for the same ticket."
+    },
+    {
+     "en": "persist in + V-ing",
+     "vi": "cứ cố tình (làm gì)",
+     "ex": "She persists in calling me by the wrong name."
+    },
+    {
+     "en": "come to + V",
+     "vi": "dần dần (hiểu ra, thấy là)",
+     "ex": "Over the years I came to see that she was right."
+    },
+    {
+     "en": "stand to + V",
+     "vi": "có thể sẽ (được lợi, chịu thiệt)",
+     "ex": "Farmers stand to lose a fortune if the rain fails."
+    },
+    {
+     "en": "never so much as + V",
+     "vi": "thậm chí không hề (làm gì)",
+     "ex": "He never so much as said thank you."
+    },
+    {
+     "en": "there is no denying that",
+     "vi": "không thể chối cãi là",
+     "ex": "There is no denying that the city has changed."
+    },
+    {
+     "en": "take no notice of",
+     "vi": "phớt lờ, không để ý đến",
+     "ex": "Take no notice of him; he is only joking."
+    },
+    {
+     "en": "go unnoticed",
+     "vi": "không ai để ý thấy",
+     "ex": "Her absence did not go unnoticed."
+    },
+    {
+     "en": "take a liking to",
+     "vi": "bắt đầu thấy mến, thấy thích",
+     "ex": "The dog took a liking to our postman."
+    },
+    {
+     "en": "blame something on",
+     "vi": "đổ lỗi chuyện gì cho",
+     "ex": "They blamed the accident on the fog."
+    },
+    {
+     "en": "be reunited with",
+     "vi": "được đoàn tụ với, gặp lại",
+     "ex": "After nine years she was reunited with her brother."
+    },
+    {
+     "en": "renowned for",
+     "vi": "nổi tiếng về (điều hay)",
+     "ex": "The valley is renowned for its cheese."
+    },
+    {
+     "en": "engrossed in",
+     "vi": "mải mê, chìm đắm vào",
+     "ex": "She was so engrossed in her book that she missed her stop."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-1",
+     "prompt": "Most of the staff object to ___ on Sundays without extra pay.",
+     "options": [
+      "work",
+      "working",
+      "be working",
+      "have worked"
+     ],
+     "answer": 1,
+     "explain": "To trong “object to” là giới từ, nên sau nó là V-ing: object to working. Work dễ bị chọn vì thấy chữ to, nhưng đây không phải to của động từ nguyên mẫu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-4-2",
+     "prompt": "The town is ___ for its blue pottery: collectors come from all over the world to buy it. (một từ tám chữ cái, nghĩa là nổi tiếng, bắt đầu bằng r)",
+     "answers": [
+      "renowned"
+     ],
+     "explain": "“Collectors come from all over the world” cho thấy nơi này nổi tiếng: renowned for. Từ này đọc là /rɪˈnaʊnd/ và thường chỉ dùng cho tiếng tốt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-3",
+     "prompt": "The mistake ___ unnoticed until the book had already been printed.",
+     "options": [
+      "fell",
+      "ran",
+      "went",
+      "got"
+     ],
+     "answer": 2,
+     "explain": "“… unnoticed” đi với go, quá khứ went: không ai để ý thấy. Got cũng gợi câu bị động, nhưng không đi với unnoticed."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-4-4",
+     "prompt": "She says that lack of sleep caused her mistakes. → She ___ lack of sleep. (BLAMES, 4 từ)",
+     "answers": [
+      "blames her mistakes on"
+     ],
+     "explain": "Chuyện xấu đứng ngay sau blame thì nguyên nhân đi với on: blames her mistakes on lack of sleep. Nếu nguyên nhân đứng trước thì dùng for: blames lack of sleep for her mistakes.",
+     "meaning": {
+      "en": "She blames her mistakes on lack of sleep.",
+      "vi": "Cô ấy bảo mình mắc lỗi là tại thiếu ngủ."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-5",
+     "prompt": "She has never been afraid of a quarrel; in fact, she positively ___ defending an opinion that nobody else shares.",
+     "options": [
+      "relishes",
+      "delights",
+      "insists",
+      "looks forward"
+     ],
+     "answer": 0,
+     "explain": "Ngay sau chỗ trống là “defending”, không có giới từ, nên chỉ relishes đúng. Delights gần nghĩa nhất, nhưng phải có in: delights in defending."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ket-hop-tu-2-4-6",
+     "wrong": "He persists to smoke in the kitchen although we have asked him to stop.",
+     "answers": [
+      "He persists in smoking in the kitchen although we have asked him to stop.",
+      "He keeps smoking in the kitchen although we have asked him to stop.",
+      "He keeps on smoking in the kitchen although we have asked him to stop.",
+      "He continues to smoke in the kitchen although we have asked him to stop.",
+      "He continues smoking in the kitchen although we have asked him to stop.",
+      "He insists on smoking in the kitchen although we have asked him to stop.",
+      "He still smokes in the kitchen although we have asked him to stop."
+     ],
+     "explain": "Persist đi với in + V-ing: persists in smoking. To + V là mẫu của continue: continues to smoke."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-7",
+     "prompt": "The two men were so ___ in their game of chess that neither of them noticed the water coming under the door.",
+     "options": [
+      "addicted",
+      "devoted",
+      "preoccupied",
+      "engrossed"
+     ],
+     "answer": 3,
+     "explain": "Giới từ in quyết định: engrossed in, mải mê với. Preoccupied gần nghĩa nhất, nhưng đi với with; addicted và devoted đi với to."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-ket-hop-tu-2-4-8",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "There",
+      "is",
+      "no",
+      "denying",
+      "that",
+      "the",
+      "film",
+      "is",
+      "too",
+      "long."
+     ],
+     "explain": "There is no denying that + mệnh đề: không thể chối cãi là. Sau no là V-ing denying, không phải to deny."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-9",
+     "prompt": "If the harbour closes, four hundred families ___ to lose their income.",
+     "options": [
+      "sit",
+      "lie",
+      "stand",
+      "rise"
+     ],
+     "answer": 2,
+     "explain": "“… to lose” là stand to lose: ở vào thế có thể mất. Cụm này cũng đi với chuyện tốt: stand to gain, stand to benefit. Sit và lie cũng chỉ tư thế, nhưng không có nghĩa này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-4-10",
+     "prompt": "He read my letter, but he didn't even answer it. → He read my letter, but he never ___ it. (MUCH, 4 từ)",
+     "answers": [
+      "so much as answered",
+      "so much as acknowledged"
+     ],
+     "explain": "“Didn't even answer” đổi thành never so much as answered. Never không cần trợ động từ, nên động từ phía sau chia ở quá khứ: answered.",
+     "meaning": {
+      "en": "He read my letter, but he never so much as answered it.",
+      "vi": "Anh ta có đọc thư của tôi, nhưng thậm chí không hề trả lời."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-11",
+     "prompt": "The manager took an instant ___ to the young cook and gave him a job on the spot.",
+     "options": [
+      "liking",
+      "fondness",
+      "favour",
+      "preference"
+     ],
+     "answer": 0,
+     "explain": "“Took an instant … to” là take a liking to: thấy mến ngay. Fondness cũng là sự quý mến, nhưng đi với have và for: have a fondness for."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-4-12",
+     "prompt": "The boy was reunited ___ his parents after three days in the forest. (một từ)",
+     "answers": [
+      "with"
+     ],
+     "explain": "Reunited đi với with rồi đến người được gặp lại. To là dịch theo ý “về với”, nhưng không đi với reunited."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-4-13",
+     "prompt": "At first I found the noise of the market unbearable, but after a month or two I came ___ it.",
+     "options": [
+      "enjoying",
+      "enjoy",
+      "to enjoying",
+      "to enjoy"
+     ],
+     "answer": 3,
+     "explain": "“After a month or two” là thay đổi dần dần: come to + V nguyên mẫu, came to enjoy. To enjoying là nhầm với to giới từ như trong object to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ket-hop-tu-2-4-14",
+     "prompt": "The children completely ignored the signs. → The children ___ of the signs. (NOTICE, 3 từ)",
+     "answers": [
+      "took no notice",
+      "didn't take notice"
+     ],
+     "explain": "“Completely ignored” đổi thành took no notice of. Notice ở cụm này đi với take, còn attention đi với pay: paid no attention to.",
+     "meaning": {
+      "en": "The children took no notice of the signs.",
+      "vi": "Bọn trẻ hoàn toàn phớt lờ các tấm biển."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc có mười chỗ trống",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "Goats against fire",
+     "paras": [
+      "The hill town of Santa Orsa lives off its forest. Its hotels, its honey and its one small factory, which makes wooden toys, are all heavily (1) ______ on the pines that surround it, and after two summers of fires many of its people had begun to pack their bags. The council had bought a new fire engine and a louder siren. It was left to Pilar Benko, who had kept animals all her life, to point out that nobody was doing anything about the grass. In her grandfather's time, she told a public meeting, hundreds of goats had eaten it down to almost nothing before the hot weather came. Now it stood waist-high until somebody dropped a match.",
+      "Her proposal to bring the goats back met with a (2) ______ reception. The firefighters liked it at once. The beekeepers, however, were (3) ______ concerned about the wild flowers, and the owner of the largest hotel (4) ______ a formal complaint with the council before a single animal had arrived. Benko took no notice of the jokes in the local paper but listened carefully to the beekeepers, and by the end of the winter the two sides had (5) ______ a compromise: the goats would be kept out of the meadows until the flowers were over. The new rules came into (6) ______ in April, and ninety goats set to work.",
+      "There has been no serious fire since. Santa Orsa is now widely (7) ______ as a model for other dry regions, and Benko, who has trained six young people to help her, can still hardly (8) ______ the demand for her animals from towns nearby. She does not claim that goats are the answer to everything: they are noisy, they smell, and there are people who (9) ______ to meeting them on the way to work. But even the owner of the hotel has come round. These days he offers his guests a morning with the goats, at a price, and never so much as (10) ______ his complaint."
+     ]
+    }
+   ],
+   "gloss": {
+    "santa orsa": "",
+    "pilar benko": "",
+    "lives off its forest": "sống nhờ vào rừng",
+    "wooden toys": "đồ chơi bằng gỗ",
+    "heavily": "nặng nề, rất nhiều",
+    "pines": "cây thông",
+    "pack their bags": "thu xếp đồ đạc để bỏ đi nơi khác",
+    "louder": "to hơn, kêu to hơn",
+    "siren": "còi báo động",
+    "it was left to": "rốt cuộc phải chờ (ai) đứng ra làm",
+    "point out": "chỉ ra, nêu ra",
+    "in her grandfather's time": "vào thời ông của bà",
+    "waist-high": "cao đến thắt lưng",
+    "match": "que diêm",
+    "met with": "nhận được, gặp phải",
+    "beekeepers": "người nuôi ong",
+    "took no notice of": "phớt lờ, không để ý đến",
+    "kept out of": "không cho vào",
+    "meadows": "đồng cỏ có hoa dại",
+    "were over": "đã qua, ở đây là đã tàn",
+    "set to work": "bắt tay vào việc",
+    "dry regions": "vùng khô hạn",
+    "hardly": "khó mà, hầu như không",
+    "has come round": "đã đổi ý, thôi phản đối",
+    "at a price": "có tính tiền, và không rẻ"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-1",
+     "prompt": "Gap 1",
+     "options": [
+      "dependable",
+      "reliable",
+      "dependent",
+      "conditional"
+     ],
+     "answer": 2,
+     "explain": "“Heavily … on the pines” là heavily dependent on: sống nhờ vào rừng thông. Conditional cũng đi với on, nhưng nghĩa là “với điều kiện là”; reliable và dependable là “đáng tin cậy”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-2",
+     "prompt": "Gap 2",
+     "options": [
+      "mixed",
+      "blended",
+      "joint",
+      "shared"
+     ],
+     "answer": 0,
+     "explain": "Lính cứu hỏa “liked it at once”, người nuôi ong thì lo: kẻ khen người chê, a mixed reception. Shared và joint là “chung”, tức là ai cũng như ai, ngược với ý bài."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-3",
+     "prompt": "Gap 3",
+     "options": [
+      "grossly",
+      "heavily",
+      "tightly",
+      "deeply"
+     ],
+     "answer": 3,
+     "explain": "“… concerned about the wild flowers” đi với deeply: hết sức lo ngại. Heavily đã đi với dependent ở đoạn đầu, nhưng không đi với concerned."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-4",
+     "prompt": "Gap 4",
+     "options": [
+      "housed",
+      "lodged",
+      "deposited",
+      "installed"
+     ],
+     "answer": 1,
+     "explain": "“… a formal complaint with the council” là lodge a complaint: nộp đơn khiếu nại. Deposited cũng là nộp, gửi, nhưng đi với tiền hoặc đồ vật."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-5",
+     "prompt": "Gap 5",
+     "options": [
+      "arrived",
+      "come",
+      "reached",
+      "landed"
+     ],
+     "answer": 2,
+     "explain": "“… a compromise” không có giới từ ở giữa, nên là reached. Arrived và come cũng là “đến”, nhưng phải nói arrive at, come to a compromise."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-6",
+     "prompt": "Gap 6",
+     "options": [
+      "power",
+      "force",
+      "strength",
+      "pressure"
+     ],
+     "answer": 1,
+     "explain": "“The new rules came into …” là come into force: bắt đầu có hiệu lực. Come into power có thật, nhưng nói về người hoặc đảng lên nắm quyền."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-7",
+     "prompt": "Gap 7",
+     "options": [
+      "regarded",
+      "thought",
+      "believed",
+      "supposed"
+     ],
+     "answer": 0,
+     "explain": "“Widely … as a model”: chữ as đòi regarded. Thought hợp nghĩa, nhưng phải là thought of as; believed đi với to be: believed to be a model."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-8",
+     "prompt": "Gap 8",
+     "options": [
+      "reach",
+      "join",
+      "catch",
+      "meet"
+     ],
+     "answer": 3,
+     "explain": "“… the demand for her animals” đi với meet: đáp ứng nhu cầu. Reach dịch là “đạt”, nhưng đi với an agreement, a target, không đi với the demand."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-9",
+     "prompt": "Gap 9",
+     "options": [
+      "object",
+      "oppose",
+      "disagree",
+      "complain"
+     ],
+     "answer": 0,
+     "explain": "“… to meeting them”: to + V-ing đòi object. Oppose cùng nghĩa, nhưng đi thẳng với danh từ, không có to; complain đi với about."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ket-hop-tu-2-5-10",
+     "prompt": "Gap 10",
+     "options": [
+      "mention",
+      "mentioning",
+      "mentions",
+      "to mention"
+     ],
+     "answer": 2,
+     "explain": "Chủ ngữ là he ở “he offers”, và sau “never so much as” động từ vẫn chia bình thường: mentions. Mention thiếu s; as ở đây không phải giới từ nên không dùng mentioning."
+    }
+   ]
+  }
+ ]
+}

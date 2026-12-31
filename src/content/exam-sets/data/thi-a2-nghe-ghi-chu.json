@@ -1,0 +1,547 @@
+{
+ "slug": "thi-a2-nghe-ghi-chu",
+ "level": "A2",
+ "vi": "Nghe thông báo, lời nhắn rồi ghi lại",
+ "lead": "Nghe một thông báo hay một lời nhắn thoại, bạn ghi lại được giờ, số, tên và từ cần thiết. Bạn cũng biết cách nghe một cuộc nói chuyện rồi ghép từng người với một món đồ.",
+ "how": {
+  "title": "Cách làm bài nghe rồi ghi chú và bài ghép",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi trình độ A2 có hai dạng bài nghe này. **Dạng ghi chú**: đề cho một tờ ghi chú ngắn có chỗ trống, bạn nghe rồi viết vào mỗi chỗ một từ, một số hoặc một giờ. **Dạng ghép**: đề cho tên năm người và khoảng tám thứ, bạn nghe rồi ghép mỗi người với một thứ, nên sẽ có thứ còn thừa. Thường bạn được nghe hai lần."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước làm bài ghi chú.** Một: đọc hết tờ ghi chú trước khi nghe, và đoán xem mỗi chỗ trống cần loại thông tin nào. Hai: nghe lần đầu, viết ngay điều nghe được; chỗ nào lỡ thì bỏ qua để nghe tiếp chỗ sau, vì các chỗ trống thường đi theo thứ tự của bài nghe. Ba: nghe lần hai để điền chỗ còn thiếu và kiểm lại giờ, số. Bốn: đừng bỏ trống chỗ nào. Giờ thì viết bằng số cho nhanh, kiểu 9.40 hoặc 9:40, đừng viết 9h40 như trong tiếng Việt."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Chỗ trống trong đề",
+     "Cần nghe gì",
+     "Người ta có thể nói"
+    ],
+    "rows": [
+     [
+      "Price: £___",
+      "Số tiền",
+      "eight pounds twenty (8.20)"
+     ],
+     [
+      "Leaves at: ___",
+      "Giờ",
+      "quarter to six (5.45)"
+     ],
+     [
+      "Name: Mrs ___",
+      "Họ, thường được đánh vần",
+      "It's Hughes, H-U-G-H-E-S."
+     ],
+     [
+      "Phone: ___",
+      "Từng chữ số, oh là số 0, double five là 55",
+      "oh one four, double five two (014 552)"
+     ],
+     [
+      "Bring a ___",
+      "Tên một đồ vật",
+      "Don't forget your towel."
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "The café opens at eight. On Sundays it opens at ten, but you can only get drinks.",
+    "vi": "Quán cà phê mở cửa lúc tám giờ. Chủ nhật thì mười giờ mới mở, nhưng chỉ có đồ uống.",
+    "note": "Giả sử ghi chú là “Sunday: opens at ___”. Bạn nghe thấy hai giờ, eight và ten. Eight là giờ ngày thường; On Sundays đi liền với ten, nên viết 10."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Room: 12",
+    "right": "Room: 20",
+    "why": "Người nói bảo: “We're in room twelve. No, wait, it's room twenty this week.” Đề hay có một số được nói ra rồi sửa lại. Nghe thấy “no, wait”, “no, sorry” hoặc “but today” thì chuẩn bị gạch số cũ, viết số mới."
+   },
+   {
+    "kind": "tip",
+    "body": "Dễ nhầm nhất là **thirteen** (13) với **thirty** (30), **fifteen** (15) với **fifty** (50). Từ có đuôi -teen kết thúc bằng âm n và thường nhấn mạnh ở cuối; từ có đuôi -ty nhấn ở đầu và kết thúc ngắn, nhẹ."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước làm bài ghép.** Một: đọc tên năm người và tất cả các thứ để chọn. Hai: tên người thường được nhắc đúng theo thứ tự trong đề, nghe đến tên nào thì tập trung vào người đó. Ba: mỗi người hay đi với hai thứ, trong đó một thứ bị loại. Nghe “Tom wanted to buy her a book, but he got a scarf” thì Tom đi với scarf, không phải book. Bốn: thứ cần chọn có khi được nói bằng từ khác, ví dụ đề ghi clothes còn người nói bảo a new jumper. Năm: thứ nào đã chọn thì gạch đi, cuối cùng còn thừa vài thứ là đúng."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc tờ ghi chú trước khi nghe, đoán chỗ trống cần giờ, số, tên hay đồ vật.",
+     "Nghe thấy hai giờ hoặc hai số thì hỏi: cái nào đúng với chữ trong đề?",
+     "Sau “no, sorry” hoặc “but today” thường là thông tin đúng.",
+     "Bài ghép: nghe thấy tên món đồ chưa đủ, phải nghe hết câu xem người đó có mang nó thật không."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "listen",
+   "title": "Ba thông báo",
+   "task": "You will hear three announcements: at a station, in a shop and in a museum. Complete the notes. Write one word, a number or a time in each gap.",
+   "lines": [
+    {
+     "who": "Announcement 1",
+     "voice": "bf_isabella",
+     "en": "Good morning. This is an announcement for passengers travelling to Oxford. The nine fifteen train is late because there was a tree on the line.",
+     "vi": "Xin chào quý khách. Đây là thông báo dành cho hành khách đi Oxford. Chuyến tàu chín giờ mười lăm bị muộn vì có một cái cây trên đường ray."
+    },
+    {
+     "who": "Announcement 1",
+     "voice": "bf_isabella",
+     "en": "The train will now leave at twenty to ten. Please don't wait on platform four. Go to platform seven, next to the café. We are very sorry, and thank you for waiting.",
+     "vi": "Bây giờ tàu sẽ chạy lúc mười giờ kém hai mươi. Xin đừng đợi ở sân ga số bốn. Mời quý khách đến sân ga số bảy, cạnh quán cà phê. Chúng tôi rất xin lỗi, và cảm ơn quý khách đã chờ."
+    },
+    {
+     "who": "Announcement 2",
+     "voice": "bm_fable",
+     "en": "Good afternoon, everyone, and welcome to Barton's. Today only, all our winter coats are half price. You can find them upstairs, next to the children's shoes.",
+     "vi": "Xin chào quý khách, chào mừng quý khách đến với Barton's. Chỉ trong hôm nay, tất cả áo khoác mùa đông giảm nửa giá. Quý khách có thể tìm thấy ở tầng trên, cạnh quầy giày trẻ em."
+    },
+    {
+     "who": "Announcement 2",
+     "voice": "bm_fable",
+     "en": "We usually stay open until eight, but this evening we are closing at half past six. If you need help with your bags, please ask one of our staff. Enjoy your shopping!",
+     "vi": "Bình thường chúng tôi mở cửa đến tám giờ, nhưng tối nay chúng tôi đóng cửa lúc sáu rưỡi. Nếu cần giúp xách đồ, quý khách hãy nhờ nhân viên của chúng tôi. Chúc quý khách mua sắm vui vẻ!"
+    },
+    {
+     "who": "Announcement 3",
+     "voice": "bm_george",
+     "en": "Hello, and welcome to the Sea Museum. Tickets are eleven pounds for adults and five pounds fifty for children. Our film about the ocean starts every hour in room two.",
+     "vi": "Xin chào, chào mừng quý khách đến Bảo tàng Biển. Vé người lớn là mười một bảng, vé trẻ em là năm bảng rưỡi. Phim về đại dương của chúng tôi chiếu mỗi giờ một lần ở phòng số hai."
+    },
+    {
+     "who": "Announcement 3",
+     "voice": "bm_george",
+     "en": "You can take photos, but please leave big bags at reception. I'm sorry, the café is closed today. If you have your own food, you can eat it in the garden behind the museum.",
+     "vi": "Quý khách có thể chụp ảnh, nhưng vui lòng gửi túi lớn ở quầy lễ tân. Rất tiếc, hôm nay quán cà phê đóng cửa. Nếu mang theo đồ ăn, quý khách có thể ăn ở khu vườn phía sau bảo tàng."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-1",
+     "prompt": "Station. Problem for the train this morning: a ___ (một từ)",
+     "answers": [
+      "tree"
+     ],
+     "explain": "“The nine fifteen train is late because there was a tree on the line”: tàu muộn vì có cái cây trên đường ray. Line ở đây là đường tàu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-2",
+     "prompt": "Station. New time of the Oxford train: ___ (ghi giờ)",
+     "answers": [
+      "9.40",
+      "twenty to ten",
+      "nine forty",
+      "09.40",
+      "9.40 am",
+      "9.40am",
+      "9.40 a.m.",
+      "20 to 10",
+      "twenty to 10",
+      "nine forty am"
+     ],
+     "explain": "“The train will now leave at twenty to ten”: mười giờ kém hai mươi, tức 9.40. Nine fifteen là giờ cũ, trước khi tàu bị muộn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-3",
+     "prompt": "Station. The Oxford train now leaves from platform ___ (một số)",
+     "answers": [
+      "7",
+      "seven",
+      "number 7",
+      "number seven"
+     ],
+     "explain": "“Go to platform seven”. Platform four cũng được nhắc đến, nhưng đi với “Please don't wait”: đừng đợi ở đó."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-4",
+     "prompt": "Shop. Cheaper today: winter ___ (một từ)",
+     "answers": [
+      "coats",
+      "coat"
+     ],
+     "explain": "“All our winter coats are half price”: áo khoác mùa đông giảm nửa giá. Shoes chỉ được nhắc để chỉ chỗ tìm áo khoác."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-5",
+     "prompt": "Shop. Closing time today: ___ (ghi giờ)",
+     "answers": [
+      "6.30",
+      "half past six",
+      "six thirty",
+      "18.30",
+      "6.30 pm",
+      "6.30pm",
+      "6.30 p.m.",
+      "06.30",
+      "half past 6",
+      "half six",
+      "six thirty pm"
+     ],
+     "explain": "“This evening we are closing at half past six”: 6.30. Eight là giờ đóng cửa bình thường, vì câu có từ usually."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-6",
+     "prompt": "Museum. Price for a child: £___ (một số)",
+     "answers": [
+      "5.50",
+      "five pounds fifty",
+      "five fifty",
+      "5.5",
+      "5 pounds 50",
+      "five pounds and fifty pence"
+     ],
+     "explain": "“Five pounds fifty for children”: 5.50 bảng. Eleven pounds là giá vé người lớn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-1-7",
+     "prompt": "Museum. Place for a picnic today: the ___ (một từ)",
+     "answers": [
+      "garden"
+     ],
+     "explain": "“If you have your own food, you can eat it in the garden”: ăn đồ mang theo ở khu vườn. Café thì không được, vì “the café is closed today”."
+    }
+   ],
+   "sound": {
+    "hash": "2fa1d338",
+    "bytes": 442652,
+    "seconds": 88.4,
+    "at": [
+     0.2,
+     12.33,
+     29.23,
+     42.9,
+     58.78,
+     73.94
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Một lời nhắn thoại",
+   "task": "You will hear a voicemail for Hoa about a cooking course. Complete Hoa's notes. Write one word, a number or a time in each gap.",
+   "lines": [
+    {
+     "who": "Karen",
+     "voice": "bf_emma",
+     "en": "Hello, this is a message for Hoa. My name's Karen Whitby, that's W-H-I-T-B-Y, and I work at the Riverside Cooking School.",
+     "vi": "Xin chào, đây là lời nhắn cho Hoa. Tôi là Karen Whitby, đánh vần là W-H-I-T-B-Y, tôi làm việc ở Trường dạy nấu ăn Riverside."
+    },
+    {
+     "who": "Karen",
+     "voice": "bf_emma",
+     "en": "Thank you for your email about our evening course. I'm sorry, the Wednesday class is full, but we still have two places on Monday. It starts at seven. No, sorry, that was last year. It's quarter past seven now, and it finishes at nine.",
+     "vi": "Cảm ơn bạn đã gửi email hỏi về khóa học buổi tối. Rất tiếc, lớp thứ Tư đã đầy, nhưng lớp thứ Hai vẫn còn hai chỗ. Lớp bắt đầu lúc bảy giờ. À không, xin lỗi, đó là năm ngoái. Bây giờ là bảy giờ mười lăm, và chín giờ thì kết thúc."
+    },
+    {
+     "who": "Karen",
+     "voice": "bf_emma",
+     "en": "The course is six weeks long and costs eighty-five pounds. We buy all the food. Please bring an apron, and a box too, so you can take your dinner home!",
+     "vi": "Khóa học kéo dài sáu tuần và có giá tám mươi lăm bảng. Nguyên liệu nấu ăn thì chúng tôi mua hết. Bạn nhớ mang theo tạp dề, và cả một cái hộp nữa, để mang bữa tối về nhà!"
+    },
+    {
+     "who": "Karen",
+     "voice": "bf_emma",
+     "en": "If you'd like to come, please call me before Friday. My number is oh seven seven double oh, nine double oh, three one six. Thank you, Hoa. Goodbye!",
+     "vi": "Nếu muốn tham gia, bạn gọi cho tôi trước thứ Sáu nhé. Số của tôi là 07700 900 316. Cảm ơn Hoa. Chào bạn!"
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-2-1",
+     "prompt": "Who called: Karen ___ (họ, viết đúng từng chữ)",
+     "answers": [
+      "Whitby"
+     ],
+     "explain": "Cô ấy đánh vần “W-H-I-T-B-Y”. Tên được đánh vần thì viết từng chữ cái ngay khi nghe, đừng đoán theo âm vì chữ h ở đây không nghe thấy."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-2-2",
+     "prompt": "I can go to the class on: ___ (một từ, một ngày trong tuần)",
+     "answers": [
+      "Monday",
+      "Mondays"
+     ],
+     "explain": "“We still have two places on Monday”: lớp thứ Hai còn chỗ. Lớp thứ Tư thì “full”, còn Friday là hạn gọi lại."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-2-3",
+     "prompt": "Class begins at: ___ (ghi giờ)",
+     "answers": [
+      "7.15",
+      "quarter past seven",
+      "a quarter past seven",
+      "seven fifteen",
+      "19.15",
+      "7.15 pm",
+      "7.15pm",
+      "7.15 p.m.",
+      "07.15",
+      "quarter past 7",
+      "a quarter past 7",
+      "seven fifteen pm"
+     ],
+     "explain": "“It's quarter past seven now”: 7.15. Seven là giờ của năm ngoái, cô ấy đã sửa lại bằng “No, sorry”; nine là giờ kết thúc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-2-4",
+     "prompt": "Price for six weeks: £___ (một số)",
+     "answers": [
+      "85",
+      "eighty-five",
+      "eighty-five pounds",
+      "85 pounds",
+      "85.00"
+     ],
+     "explain": "“The course is six weeks long and costs eighty-five pounds”: 85 bảng cho cả khóa. Six là số tuần."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-2-5",
+     "prompt": "Things I need: an apron and a ___ (một từ)",
+     "answers": [
+      "box"
+     ],
+     "explain": "“Please bring an apron, and a box too”: mang tạp dề và một cái hộp để đựng bữa tối mang về. Food thì trường mua sẵn: “We buy all the food”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-nghe-ghi-chu-2-6",
+     "prompt": "Karen's phone: 07700 900 ___ (ba chữ số)",
+     "answers": [
+      "316",
+      "3 1 6",
+      "three one six"
+     ],
+     "explain": "“Oh seven seven double oh, nine double oh, three one six”. Double oh là hai số 0, nên phần đầu là 07700 900, còn lại 316."
+    }
+   ],
+   "sound": {
+    "hash": "add01763",
+    "bytes": 288692,
+    "seconds": 57.6,
+    "at": [
+     0.2,
+     11.79,
+     31.65,
+     44.01
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Ai mang gì đến bữa tiệc?",
+   "task": "You will hear two people talking about a goodbye party for Anna. What will each person bring to the party? For each question, choose the correct answer. There are three things you do not need.",
+   "lines": [
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "James, Anna's goodbye party is on Friday, and I still don't know who's bringing what. Can we look at the list?",
+     "vi": "James này, tiệc chia tay Anna là thứ Sáu rồi mà tôi vẫn chưa biết ai mang gì. Mình xem danh sách nhé?"
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "Sure. Well, Daniel said he'd make a cake.",
+     "vi": "Được. À, Daniel bảo sẽ làm bánh ngọt."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "He wanted to, but his oven's broken. So he's going to stop at the market and get some apples and grapes.",
+     "vi": "Anh ấy định thế, nhưng lò nướng hỏng rồi. Nên anh ấy sẽ ghé chợ mua ít táo và nho."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "That's fine. And Linh? She's a great cook.",
+     "vi": "Thế cũng được. Còn Linh? Cô ấy nấu ăn giỏi lắm."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "She is, but she's really busy this week, so I asked her for something different. You know, there's nowhere to sit in that room!",
+     "vi": "Đúng thế, nhưng tuần này cô ấy bận lắm, nên tôi nhờ cô ấy mang thứ khác. Anh biết đấy, phòng đó làm gì có chỗ nào để ngồi!"
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "Oh, good idea. She lives next door, so she doesn't have to carry them very far. And is Peter going to play the guitar for us?",
+     "vi": "Ồ, ý hay đấy. Cô ấy ở ngay bên cạnh nên không phải khiêng đi xa. Thế Peter có chơi ghi-ta cho mọi người nghe không?"
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Not this time. But he made a list of Anna's favourite songs, and he's got a really good speaker.",
+     "vi": "Lần này thì không. Nhưng anh ấy đã lập danh sách những bài hát Anna thích nhất, và anh ấy có cái loa rất tốt."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "Perfect. Maria asked me about flowers this morning.",
+     "vi": "Tuyệt. Sáng nay Maria hỏi tôi về chuyện mua hoa."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Oh, I bought those yesterday. Can you tell her we need juice and water? Six big bottles, please.",
+     "vi": "À, hoa thì hôm qua tôi mua rồi. Anh bảo cô ấy là mình cần nước trái cây và nước lọc nhé? Sáu chai lớn."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "OK, I'll call her. What about Mr Brown? Is he going to bake his wonderful bread?",
+     "vi": "Được, để tôi gọi cho cô ấy. Còn ông Brown? Ông ấy có nướng món bánh mì ngon tuyệt của ông ấy không?"
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "No, he doesn't have time. But he's got a big box of paper plates from his daughter's wedding, so we won't have to wash anything.",
+     "vi": "Không, ông ấy không có thời gian. Nhưng ông ấy có một hộp lớn đĩa giấy còn lại từ đám cưới con gái, nên mình sẽ không phải rửa gì cả."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "Great. So who's making the cake?",
+     "vi": "Hay quá. Vậy ai làm bánh ngọt?"
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "You are, James. Your oven works!",
+     "vi": "Anh chứ ai, James. Lò nướng nhà anh vẫn chạy tốt mà!"
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-ghi-chu-3-1",
+     "prompt": "Daniel",
+     "options": [
+      "bread",
+      "cake",
+      "chairs",
+      "drinks",
+      "flowers",
+      "fruit",
+      "music",
+      "plates"
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "“Get some apples and grapes”: táo và nho là fruit. Cake là ý định ban đầu, nhưng “his oven's broken” nên anh ấy không làm được."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-ghi-chu-3-2",
+     "prompt": "Linh",
+     "options": [
+      "bread",
+      "cake",
+      "chairs",
+      "drinks",
+      "flowers",
+      "fruit",
+      "music",
+      "plates"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "“There's nowhere to sit in that room”: phòng không có chỗ ngồi, nên Linh mang ghế, dù từ chairs không được nói ra. James khen cô nấu ăn giỏi, nhưng tuần này cô bận nên không mang đồ ăn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-ghi-chu-3-3",
+     "prompt": "Peter",
+     "options": [
+      "bread",
+      "cake",
+      "chairs",
+      "drinks",
+      "flowers",
+      "fruit",
+      "music",
+      "plates"
+     ],
+     "answer": 6,
+     "inOrder": true,
+     "explain": "“A list of Anna's favourite songs” và “a really good speaker”: Peter lo phần nhạc. Anh ấy không chơi ghi-ta, nhưng vẫn mang nhạc đến."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-ghi-chu-3-4",
+     "prompt": "Maria",
+     "options": [
+      "bread",
+      "cake",
+      "chairs",
+      "drinks",
+      "flowers",
+      "fruit",
+      "music",
+      "plates"
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "“Tell her we need juice and water”: nước trái cây và nước lọc là drinks. Maria hỏi về flowers, nhưng người phụ nữ nói “I bought those yesterday”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-nghe-ghi-chu-3-5",
+     "prompt": "Mr Brown",
+     "options": [
+      "bread",
+      "cake",
+      "chairs",
+      "drinks",
+      "flowers",
+      "fruit",
+      "music",
+      "plates"
+     ],
+     "answer": 7,
+     "inOrder": true,
+     "explain": "“He's got a big box of paper plates”: ông ấy mang đĩa giấy. James hỏi về bread, nhưng câu trả lời là “No, he doesn't have time”."
+    }
+   ],
+   "sound": {
+    "hash": "765bb6c9",
+    "bytes": 479372,
+    "seconds": 95.8,
+    "at": [
+     0.2,
+     9.26,
+     13.6,
+     22.12,
+     27.01,
+     36.5,
+     47,
+     55.21,
+     60.55,
+     70.03,
+     77.57,
+     87.57,
+     91.33
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,826 @@
+{
+ "slug": "thi-b1-nghe-hai-nguoi",
+ "level": "B1",
+ "vi": "Nghe hai người nói chuyện và chọn ý đúng",
+ "lead": "Bạn sẽ nghe năm đoạn ngắn, một cuộc nói chuyện của hai người bạn và một bài phỏng vấn, rồi chọn đúng điều người nói thật sự muốn nói. Bạn cũng nhận ra những câu mở đầu báo trước điều quan trọng, như The thing is hay To be honest.",
+ "how": {
+  "title": "Cách làm bài nghe chọn một trong ba ý",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi B1 có ba kiểu bài nghe với ba lựa chọn. **Đoạn rất ngắn**: mỗi đoạn một câu hỏi, các đoạn không liên quan đến nhau. **Hai người nói chuyện**: đề hay hỏi cả hai cùng nghĩ gì. **Phỏng vấn**: năm đến bảy câu hỏi, thường đi đúng thứ tự của bài. Bạn thường được nghe hai lần."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc câu hỏi trước, gạch chân từ để hỏi (why, where, what) và tên người được hỏi. Hai: đọc ba lựa chọn, chờ xem người nói bảo gì về **từng** điều. Ba: nghe lần một, chọn thử. Bốn: nghe lần hai, tìm lý do để loại hai ý kia. Năm: chưa chắc cũng vẫn chọn một ý, đừng bỏ trống."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn nghe thấy",
+     "Điều sắp nói là",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "The thing is, …",
+      "lý do thật, hoặc điều đang vướng",
+      "I'd love to go. The thing is, I haven't got any money."
+     ],
+     [
+      "To be honest, …",
+      "điều người nói thật sự nghĩ",
+      "To be honest, I was bored."
+     ],
+     [
+      "In fact, …",
+      "sự thật, thường khác với điều người ta tưởng",
+      "People say it's cold there. In fact, we swam every day."
+     ],
+     [
+      "What I do miss is …",
+      "đúng một điều, sau khi đã gạt những điều khác",
+      "I don't miss the snow. What I do miss is my friends."
+     ],
+     [
+      "I was going to …, but …",
+      "ý định cũ, rồi đến việc thật sự xảy ra",
+      "I was going to walk, but I took a taxi."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**What I do miss is…** có hai phần. **What** ở đây là “điều mà”: what I miss là điều tôi nhớ. **Do** thêm vào để nhấn mạnh, gần như chữ “thật sự”: cái tôi **thật sự** nhớ là… Người nói vừa bảo không nhớ thứ này thứ kia, nên câu trả lời nằm ngay sau chữ **is**. Với he, she thì dùng does: What she **does** miss is the food."
+   },
+   {
+    "kind": "text",
+    "body": "**Khi đề hỏi cả hai cùng nghĩ gì (both),** với mỗi điều hãy đợi nghe **đủ hai người**. Những câu thường cho thấy cùng ý: Same here. So do I. That's true. I know what you mean. Những câu hay báo khác ý: Really? Did you? Not really. I wouldn't say that. Nếu sau I know what you mean có **but** thì người nói vẫn nghĩ khác. Điều chỉ một người than phiền thì không phải là ý của cả hai."
+   },
+   {
+    "kind": "example",
+    "en": "“Did you enjoy the concert?” “The singer was wonderful, and it wasn't even expensive. The thing is, we were behind a very tall man. I saw his jacket for two hours!”",
+    "vi": "“Buổi hòa nhạc có hay không?” “Ca sĩ hát tuyệt vời, mà vé cũng không đắt. Có điều là chúng tôi ngồi sau một người rất cao. Suốt hai tiếng tôi chỉ nhìn thấy cái áo khoác của ông ấy!”",
+    "note": "Câu hỏi: What was the problem? Ba lựa chọn: the singer, the price, the seats. Cả ba đều liên quan đến điều đã nói, nhưng ca sĩ thì wonderful, giá thì wasn't even expensive. Sau The thing is mới là điều không vui: chỗ ngồi. Không ai nói chữ seats, bạn phải tự hiểu ra."
+   },
+   {
+    "kind": "tip",
+    "body": "Cái bẫy hay gặp nhất: lựa chọn sai dùng **đúng một từ bạn vừa nghe**, còn lựa chọn đúng thường nói bằng từ khác. Nghe thấy một từ quen thì khoan chọn, hãy hỏi: người ta nói gì về nó, khen, chê, hay bảo là không phải?"
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc câu hỏi và cả ba lựa chọn trước khi nghe.",
+     "Sau The thing is, To be honest, What I do miss is: nghe thật kỹ.",
+     "Hỏi both thì phải nghe đủ hai người cùng ý mới chọn.",
+     "Từ giống trong bài nghe chưa làm cho lựa chọn thành đúng."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Những câu mở đầu báo trước điều quan trọng",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or put the sentence right.",
+   "words": [
+    {
+     "en": "The thing is, …",
+     "vi": "chuyện là …, có điều là …",
+     "ex": "I'd love to help. The thing is, I'm at work until six."
+    },
+    {
+     "en": "To be honest, …",
+     "vi": "nói thật là …",
+     "ex": "To be honest, I didn't like the film very much."
+    },
+    {
+     "en": "In fact, …",
+     "vi": "thật ra thì …",
+     "ex": "It looks difficult. In fact, it's very easy."
+    },
+    {
+     "en": "What I do miss is …",
+     "vi": "cái tôi thật sự nhớ là …",
+     "ex": "I don't miss the city. What I do miss is my friends."
+    },
+    {
+     "en": "It's just that …",
+     "vi": "chỉ có điều là …",
+     "ex": "I like the flat. It's just that it's so far from work."
+    },
+    {
+     "en": "I was going to …, but …",
+     "vi": "tôi đã định …, nhưng …",
+     "ex": "I was going to ring you, but I lost my phone."
+    },
+    {
+     "en": "Same here.",
+     "vi": "Tôi cũng thế.",
+     "ex": "“I hate getting up early.” “Same here.”"
+    },
+    {
+     "en": "I know what you mean.",
+     "vi": "Tôi hiểu ý bạn, tôi cũng thấy thế.",
+     "ex": "“This street is too noisy.” “I know what you mean.”"
+    },
+    {
+     "en": "Not really.",
+     "vi": "Không hẳn, không … lắm.",
+     "ex": "“Was it difficult?” “Not really. It only took ten minutes.”"
+    },
+    {
+     "en": "I wouldn't say that.",
+     "vi": "Tôi thì không nghĩ thế.",
+     "ex": "“He's a bad driver.” “I wouldn't say that. He's just slow.”"
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-1",
+     "prompt": "“Come to the beach with us on Sunday!” “I'd love to. ___, I have to work.”",
+     "options": [
+      "Same here",
+      "The thing is",
+      "Not really",
+      "For example"
+     ],
+     "answer": 1,
+     "explain": "Người đáp muốn đi (I'd love to), nhưng sắp nói lý do thật khiến mình không đi được: The thing is. Same here chỉ dùng khi mình cũng như người kia.",
+     "meaning": {
+      "en": "“Come to the beach with us on Sunday!” “I'd love to. The thing is, I have to work.”",
+      "vi": "“Chủ nhật đi biển với chúng tôi đi!” “Tôi thích lắm. Có điều là tôi phải đi làm.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-2",
+     "prompt": "“What do you think of my new hat?” “Well, ___, I liked the old one better.”",
+     "options": [
+      "to be honest",
+      "as a result",
+      "for example",
+      "so that"
+     ],
+     "answer": 0,
+     "explain": "Người đáp nói thật một điều người kia có thể không thích nghe, nên mở đầu bằng to be honest. As a result chỉ kết quả của một việc vừa nói, ở đây không có việc nào.",
+     "meaning": {
+      "en": "“What do you think of my new hat?” “Well, to be honest, I liked the old one better.”",
+      "vi": "“Bạn thấy cái mũ mới của tôi thế nào?” “Ừm, nói thật là tôi thích cái cũ hơn.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-3",
+     "prompt": "“I'm so tired of this rain.” “___ I haven't been outside since Monday.”",
+     "options": [
+      "Not really.",
+      "I wouldn't say that.",
+      "What a nice idea!",
+      "Same here."
+     ],
+     "answer": 3,
+     "explain": "Từ thứ Hai đến giờ người đáp cũng không ra ngoài được, nên cũng chán mưa: Same here. Not really và I wouldn't say that là không đồng ý.",
+     "meaning": {
+      "en": "“I'm so tired of this rain.” “Same here. I haven't been outside since Monday.”",
+      "vi": "“Tôi chán cơn mưa này lắm rồi.” “Tôi cũng thế. Từ thứ Hai đến giờ tôi chưa ra khỏi nhà.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-4",
+     "prompt": "“Was it hard to find our house?” “___ Your map was very clear.”",
+     "options": [
+      "Same here.",
+      "I know what you mean.",
+      "Not really.",
+      "That's a pity."
+     ],
+     "answer": 2,
+     "explain": "Your map was very clear cho thấy tìm nhà không khó: Not really là không khó lắm. That's a pity (tiếc quá) thì trái với tin vui này.",
+     "meaning": {
+      "en": "“Was it hard to find our house?” “Not really. Your map was very clear.”",
+      "vi": "“Tìm nhà chúng tôi có khó không?” “Không khó lắm. Bản đồ của bạn rất rõ.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-5",
+     "prompt": "“I don't miss my old job at all. What I do miss is having lunch with my colleagues.” What does the speaker miss?",
+     "options": [
+      "the work that she did",
+      "the people at work",
+      "the food at work"
+     ],
+     "answer": 1,
+     "explain": "Sau What I do miss is mới là điều cô ấy nhớ: ăn trưa with my colleagues, tức là nhớ mọi người. Công việc thì cô ấy bảo I don't miss.",
+     "meaning": {
+      "en": "I don't miss my old job at all. What I do miss is having lunch with my colleagues.",
+      "vi": "Tôi chẳng nhớ gì công việc cũ. Cái tôi nhớ là được ăn trưa cùng đồng nghiệp."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-6",
+     "prompt": "“I was going to take the train, but my brother drove me here.” How did the speaker travel?",
+     "options": [
+      "by car",
+      "by train",
+      "on foot"
+     ],
+     "answer": 0,
+     "explain": "I was going to take the train là ý định cũ. Việc thật sự xảy ra đứng sau but: my brother drove me, tức là đi ô tô.",
+     "meaning": {
+      "en": "I was going to take the train, but my brother drove me here.",
+      "vi": "Tôi đã định đi tàu, nhưng anh trai tôi lái xe đưa tôi đến đây."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-7",
+     "prompt": "“It's a lovely flat. It's just that you can hear every car in the street.” What is the problem with the flat?",
+     "options": [
+      "the size",
+      "the parking",
+      "the noise"
+     ],
+     "answer": 2,
+     "explain": "It's just that báo trước điểm chưa ổn: you can hear every car, tức là ồn. Chữ car có trong câu, nhưng không ai nói gì đến chỗ đỗ xe (parking).",
+     "meaning": {
+      "en": "It's a lovely flat. It's just that you can hear every car in the street.",
+      "vi": "Căn hộ rất đẹp. Chỉ có điều là xe nào chạy ngoài phố bạn cũng nghe thấy."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-1-8",
+     "prompt": "“The waiters here are so rude.” “I wouldn't say that.” What does the second speaker think?",
+     "options": [
+      "The waiters are not really rude.",
+      "The waiters are very rude.",
+      "The waiters should say sorry."
+     ],
+     "answer": 0,
+     "explain": "I wouldn't say that nghĩa là tôi không nghĩ thế: người thứ hai không cho là họ thô lỗ. Câu này không có nghĩa là “tôi sẽ không nói ra”.",
+     "meaning": {
+      "en": "“The waiters here are so rude.” “I wouldn't say that.”",
+      "vi": "“Bồi bàn ở đây thô lỗ quá.” “Tôi thì không nghĩ thế.”"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-nghe-hai-nguoi-1-9",
+     "prompt": "“That bag looks expensive.” “Does it? ___ fact, it only cost five pounds.” (một từ)",
+     "answers": [
+      "In"
+     ],
+     "explain": "In fact: thật ra thì. Người nghe tưởng chiếc túi đắt, còn sự thật là chỉ năm bảng.",
+     "meaning": {
+      "en": "“That bag looks expensive.” “Does it? In fact, it only cost five pounds.”",
+      "vi": "“Cái túi đó trông đắt tiền nhỉ.” “Thế à? Thật ra nó chỉ có năm bảng thôi.”"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-nghe-hai-nguoi-1-10",
+     "prompt": "My sister doesn't miss her big house. What she ___ miss is the garden. (do hoặc does)",
+     "answers": [
+      "does"
+     ],
+     "explain": "Chủ ngữ là she nên chữ nhấn mạnh là does, và miss giữ nguyên, không thêm -es.",
+     "meaning": {
+      "en": "My sister doesn't miss her big house. What she does miss is the garden.",
+      "vi": "Chị tôi không nhớ ngôi nhà to của mình. Cái chị ấy nhớ là khu vườn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-nghe-hai-nguoi-1-11",
+     "prompt": "I planned to write to you yesterday, but I had no time. → I ___ write to you yesterday, but I had no time. (GOING, 3 từ)",
+     "answers": [
+      "was going to"
+     ],
+     "explain": "Planned to nói về ý định trong quá khứ, bằng với was going to. Chủ ngữ là I nên dùng was.",
+     "meaning": {
+      "en": "I was going to write to you yesterday, but I had no time.",
+      "vi": "Hôm qua tôi đã định viết cho bạn, nhưng không có thời gian."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-nghe-hai-nguoi-1-12",
+     "wrong": "To honest, I don't like this music.",
+     "answers": [
+      "To be honest, I don't like this music.",
+      "Honestly, I don't like this music."
+     ],
+     "explain": "Honest là tính từ nên cần có be: to be honest, nói thật là.",
+     "meaning": {
+      "en": "To be honest, I don't like this music.",
+      "vi": "Nói thật là tôi không thích loại nhạc này."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "listen",
+   "title": "Năm đoạn nghe ngắn",
+   "task": "You will hear five short recordings. For questions 1–5, choose the correct answer.",
+   "lines": [
+    {
+     "who": "Recording 1",
+     "voice": "bf_emma",
+     "en": "Hi Tom, it's Kate. I'm calling about Saturday. I was going to wait for you outside the cinema, but they say it's going to rain all evening. There's a little café next door, so I'll be in there from seven. Oh, and don't worry about the tickets. I've already bought them on the internet.",
+     "vi": "Chào Tom, Kate đây. Mình gọi về chuyện thứ Bảy. Mình đã định đợi bạn ở ngoài rạp chiếu phim, nhưng nghe nói cả tối sẽ mưa. Ngay bên cạnh có một quán cà phê nhỏ, nên từ bảy giờ mình sẽ ở trong đó. À, còn vé thì bạn đừng lo. Mình mua trên mạng rồi."
+    },
+    {
+     "who": "Recording 2",
+     "voice": "bm_george",
+     "en": "Are you coming to the concert tomorrow? Or are you still ill?",
+     "vi": "Mai chị có đi nghe hòa nhạc không? Hay chị vẫn còn ốm?"
+    },
+    {
+     "who": "Recording 2",
+     "voice": "bf_isabella",
+     "en": "No, I'm fine again, thanks. And I'd love to come. The thing is, my sister's flying home to Canada on Saturday, so it's our last evening together.",
+     "vi": "Không, tôi khỏe lại rồi, cảm ơn anh. Mà tôi cũng thích đi lắm. Có điều là thứ Bảy em gái tôi bay về Canada, nên đó là buổi tối cuối cùng chị em tôi ở bên nhau."
+    },
+    {
+     "who": "Recording 2",
+     "voice": "bm_george",
+     "en": "Then bring her with you! I'm sure there are still some tickets.",
+     "vi": "Thế thì dẫn cô ấy đi cùng! Chắc chắn vẫn còn vé mà."
+    },
+    {
+     "who": "Recording 2",
+     "voice": "bf_isabella",
+     "en": "That's kind of you, but she hates loud music. We'll just stay in and cook something nice.",
+     "vi": "Anh tốt quá, nhưng nó ghét nhạc ồn. Chị em tôi sẽ ở nhà nấu món gì đó ngon ngon thôi."
+    },
+    {
+     "who": "Recording 3",
+     "voice": "am_michael",
+     "en": "We stayed at the Lake Hotel last weekend. Everybody said it would be noisy, because it's right next to the station. In fact, we didn't hear a single train. And the breakfast! I've never seen so much fruit. To be honest, though, I wouldn't stay there again. A hundred and forty pounds a night is too much for a bed and a small table.",
+     "vi": "Cuối tuần trước chúng tôi ở khách sạn Lake. Ai cũng bảo ở đó sẽ ồn, vì nó ngay cạnh nhà ga. Thật ra chúng tôi chẳng nghe thấy chuyến tàu nào. Còn bữa sáng thì khỏi nói! Tôi chưa bao giờ thấy nhiều hoa quả đến thế. Nhưng nói thật là tôi sẽ không ở lại đó nữa. Một trăm bốn mươi bảng một đêm là quá nhiều cho một cái giường và một cái bàn nhỏ."
+    },
+    {
+     "who": "Recording 4",
+     "voice": "af_heart",
+     "en": "Hello. I bought this jacket for my son yesterday, and I'm afraid I have to bring it back.",
+     "vi": "Xin chào. Hôm qua tôi mua cái áo khoác này cho con trai, và rất tiếc là tôi phải mang trả lại."
+    },
+    {
+     "who": "Recording 4",
+     "voice": "bm_fable",
+     "en": "Oh, I'm sorry. Is it too small? We've got it in bigger sizes.",
+     "vi": "Ôi, xin lỗi chị. Nó chật quá ạ? Chúng tôi có cỡ lớn hơn."
+    },
+    {
+     "who": "Recording 4",
+     "voice": "af_heart",
+     "en": "No, it fits him perfectly, and he loves the colour. But look at this pocket. He put his keys in it, and they fell straight through onto the floor!",
+     "vi": "Không, cháu mặc vừa lắm, mà cũng rất thích màu này. Nhưng anh nhìn cái túi này xem. Cháu bỏ chìa khóa vào, thế là chìa khóa rơi thẳng xuống sàn!"
+    },
+    {
+     "who": "Recording 4",
+     "voice": "bm_fable",
+     "en": "Oh dear, yes, I see. I'll get you another one.",
+     "vi": "Ôi trời, vâng, tôi thấy rồi. Để tôi lấy cho chị cái khác."
+    },
+    {
+     "who": "Recording 5",
+     "voice": "am_fenrir",
+     "en": "Hello, this is Daniel Brook from the language school. Last month you asked about our Spanish evening class, and I had to tell you that it was full. Well, one of the students has just moved to another town, so you can have his place if you're still interested. The class starts on Monday, and the price is the same as before. Could you call me before the weekend?",
+     "vi": "Xin chào, tôi là Daniel Brook ở trường ngoại ngữ. Tháng trước chị có hỏi về lớp tiếng Tây Ban Nha buổi tối, và tôi đã phải báo là lớp đầy. Giờ có một học viên vừa chuyển sang thành phố khác, nên chị có thể nhận chỗ của anh ấy nếu vẫn còn muốn học. Lớp bắt đầu vào thứ Hai, học phí vẫn như trước. Chị gọi lại cho tôi trước cuối tuần được không?"
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-2-1",
+     "prompt": "You hear a woman leaving a message for a friend. Where will she wait for him?",
+     "options": [
+      "in front of the cinema",
+      "in a café",
+      "by the ticket desk"
+     ],
+     "answer": 1,
+     "explain": "“There's a little café next door, so I'll be in there from seven.” Chờ outside the cinema là ý định cũ (I was going to), cô ấy đã đổi vì trời mưa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-2-2",
+     "prompt": "You hear two colleagues talking about a concert. Why won't the woman go to it?",
+     "options": [
+      "She isn't feeling well.",
+      "She has to catch a plane.",
+      "She wants to be with her sister."
+     ],
+     "answer": 2,
+     "explain": "Lý do thật đứng sau The thing is: “it's our last evening together”. Người bay là em gái, không phải cô ấy, và cô ấy đã khỏe: “I'm fine again”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-2-3",
+     "prompt": "You hear a man talking about a hotel. What didn't he like?",
+     "options": [
+      "the price",
+      "the noise",
+      "the food"
+     ],
+     "answer": 0,
+     "explain": "Sau To be honest là lời chê: “A hundred and forty pounds a night is too much”. Tiếng ồn chỉ là điều người ta dọa trước, còn thật ra “we didn't hear a single train”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-2-4",
+     "prompt": "You hear a customer in a shop. What is wrong with the jacket?",
+     "options": [
+      "It is too small for her son.",
+      "There is a hole in a pocket.",
+      "It is the wrong colour."
+     ],
+     "answer": 1,
+     "explain": "Chìa khóa bỏ vào túi thì “fell straight through onto the floor”, nghĩa là túi bị thủng, dù không ai nói chữ hole. Áo thì “fits him perfectly”, và cậu con trai “loves the colour”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-2-5",
+     "prompt": "You hear a man leaving a message. Why is he calling?",
+     "options": [
+      "to offer somebody a place in a class",
+      "to say that a class will start later",
+      "to ask somebody to pay for a class"
+     ],
+     "answer": 0,
+     "explain": "“You can have his place if you're still interested”: ông ấy gọi để báo có chỗ trong lớp. Giá tiền có được nhắc, nhưng chỉ để nói nó vẫn như trước."
+    }
+   ],
+   "sound": {
+    "hash": "ba8c827e",
+    "bytes": 778172,
+    "seconds": 155.5,
+    "at": [
+     0.2,
+     26.41,
+     32.24,
+     45.5,
+     51.4,
+     60.86,
+     89.14,
+     97.3,
+     105.65,
+     117.33,
+     125.14
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Hai người bạn sau một chuyến đi bộ quanh thành phố",
+   "task": "You will hear two friends talking after a walking tour of their own town. For questions 1–5, choose the correct answer.",
+   "lines": [
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "Well, I've lived here for ten years, and I'd never noticed half of those buildings. Did you enjoy it?",
+     "vi": "Chà, mình sống ở đây mười năm rồi mà một nửa số tòa nhà đó mình chưa bao giờ để ý. Bạn thấy có thích không?"
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Yes, a lot more than I expected. When you told me about a walking tour of our own town, I thought, what can they show me that I don't know?",
+     "vi": "Có, thích hơn mình tưởng nhiều. Lúc bạn kể về chuyến đi bộ tham quan chính thành phố mình, mình nghĩ: họ thì cho mình xem được cái gì mà mình chưa biết?"
+    },
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "Same here, to be honest. I only booked it because my sister told me to. And the guide was great, wasn't he?",
+     "vi": "Nói thật là mình cũng thế. Mình đặt chỗ chỉ vì chị mình bảo. Mà anh hướng dẫn hay thật, nhỉ?"
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "He was very funny. The thing is, he talked so fast that I missed half of his jokes.",
+     "vi": "Anh ấy hài hước lắm. Có điều là anh ấy nói nhanh đến mức mình không nghe kịp một nửa số câu đùa."
+    },
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "Did you? I could follow him easily. It was the traffic that was annoying. In Bridge Street I couldn't hear a word.",
+     "vi": "Thế à? Mình thì theo kịp dễ dàng. Cái khó chịu là xe cộ cơ. Ở phố Bridge mình chẳng nghe được chữ nào."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Oh, that was terrible! They should start earlier, before all the cars are out.",
+     "vi": "Ôi, chỗ đó thì kinh khủng! Họ nên bắt đầu sớm hơn, trước khi xe cộ đổ ra đường."
+    },
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "That's true. Eight o'clock would be perfect. But three hours is just right, isn't it? I wasn't tired at all.",
+     "vi": "Đúng đấy. Tám giờ là vừa đẹp. Nhưng ba tiếng thì vừa phải, nhỉ? Mình chẳng thấy mệt chút nào."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Really? I was looking for a bench after ninety minutes! So what did you like best? The old theatre?",
+     "vi": "Thật á? Mới chín mươi phút mình đã phải tìm ghế ngồi rồi! Thế bạn thích chỗ nào nhất? Nhà hát cổ à?"
+    },
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "No, it was nice, but I've been there so many times. For me it was the little garden behind the bakery.",
+     "vi": "Không, chỗ đó cũng đẹp, nhưng mình đến bao nhiêu lần rồi. Với mình thì là khu vườn nhỏ sau tiệm bánh."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "With the orange trees! I was going to say the same. I walk past that gate every day, and I never knew.",
+     "vi": "Chỗ có mấy cây cam ấy hả! Mình cũng định nói đúng chỗ đó. Ngày nào mình cũng đi ngang cái cổng ấy mà chẳng hề biết."
+    },
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "They do another tour on Sunday evenings, you know, about food. You try things in four different places.",
+     "vi": "Bạn biết không, tối Chủ nhật họ còn một chuyến nữa, về ẩm thực. Mình được ăn thử ở bốn chỗ khác nhau."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "I saw that. But thirty-five pounds, for four small snacks?",
+     "vi": "Mình có thấy. Nhưng ba mươi lăm bảng cho bốn món ăn vặt nhỏ xíu á?"
+    },
+    {
+     "who": "Woman",
+     "voice": "af_bella",
+     "en": "I know what you mean. For that money I'd rather have a real dinner.",
+     "vi": "Mình cũng thấy thế. Từng ấy tiền thì mình thà ăn một bữa tối tử tế."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "So would I. Come on, let's go and find one now.",
+     "vi": "Mình cũng vậy. Nào, mình đi tìm một bữa luôn đi."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-3-1",
+     "prompt": "What did both friends think before the tour?",
+     "options": [
+      "They would have to walk too far.",
+      "They would not see anything new.",
+      "They would have to pay too much."
+     ],
+     "answer": 1,
+     "explain": "Người nam nghĩ “what can they show me that I don't know?”, người nữ đáp “Same here”: cả hai tưởng sẽ chẳng có gì mới. Chuyện mệt chỉ nói đến sau chuyến đi, còn tiền là nói về chuyến ẩm thực."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-3-2",
+     "prompt": "What do they both complain about?",
+     "options": [
+      "the noise of the traffic",
+      "the way the guide spoke",
+      "the jokes that the guide told"
+     ],
+     "answer": 0,
+     "explain": "Người nữ: “It was the traffic that was annoying”, người nam: “that was terrible!”. Anh hướng dẫn nói nhanh thì chỉ người nam than phiền, còn người nữ “could follow him easily”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-3-3",
+     "prompt": "What do the two friends disagree about?",
+     "options": [
+      "whether the tour should start earlier",
+      "whether the old theatre was nice",
+      "whether the tour was too long"
+     ],
+     "answer": 2,
+     "explain": "Người nữ thấy ba tiếng là “just right”, còn người nam mới chín mươi phút đã tìm ghế ngồi (“Really?”). Chuyện bắt đầu sớm hơn thì họ cùng ý (That's true), còn về nhà hát chỉ người nữ khen."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-3-4",
+     "prompt": "Which place did they both like best?",
+     "options": [
+      "an old theatre",
+      "a garden",
+      "a bakery"
+     ],
+     "answer": 1,
+     "explain": "Người nữ chọn “the little garden behind the bakery”, người nam nói “I was going to say the same”. Tiệm bánh chỉ dùng để chỉ chỗ, và nhà hát thì cô ấy bảo “No”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-3-5",
+     "prompt": "What do they both think of the food tour?",
+     "options": [
+      "It is on the wrong day.",
+      "It goes to too many places.",
+      "It costs too much money."
+     ],
+     "answer": 2,
+     "explain": "“Thirty-five pounds, for four small snacks?”, và người nữ đồng ý: “For that money I'd rather have a real dinner.” Sunday và four places có được nhắc, nhưng không ai chê."
+    }
+   ],
+   "sound": {
+    "hash": "396fade1",
+    "bytes": 578972,
+    "seconds": 115.7,
+    "at": [
+     0.2,
+     8.85,
+     18.99,
+     28.16,
+     35.65,
+     45.59,
+     52.47,
+     61.74,
+     71.82,
+     80.21,
+     90.23,
+     98.82,
+     104.8,
+     110.36
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Phỏng vấn chủ cửa hàng trên đảo",
+   "task": "You will hear an interview with a woman called Nora Field, who has a shop on a small island. For questions 1–6, choose the correct answer.",
+   "lines": [
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Today I'm talking to Nora Field, who runs the only shop on Tarrow Island. Nora, three years ago you had a good job in a bank in the city. Why did you leave?",
+     "vi": "Hôm nay tôi trò chuyện với Nora Field, chủ cửa hàng duy nhất trên đảo Tarrow. Nora này, ba năm trước chị có một công việc tốt ở ngân hàng trong thành phố. Sao chị lại bỏ?"
+    },
+    {
+     "who": "Nora",
+     "voice": "bf_emma",
+     "en": "Well, people always think I was tired of the bank. To be honest, I liked it there. But then we came here on holiday, and there was a note in the shop window. “New owner wanted.” I'd dreamt of having my own shop since I was a little girl.",
+     "vi": "À, mọi người cứ tưởng tôi chán ngân hàng. Nói thật là tôi thích làm ở đó. Nhưng rồi chúng tôi đến đây nghỉ, và ở cửa kính cửa hàng có một tờ giấy ghi: “Cần tìm chủ mới.” Từ bé tôi đã mơ có cửa hàng của riêng mình."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "And what did your family say?",
+     "vi": "Thế gia đình chị nói sao?"
+    },
+    {
+     "who": "Nora",
+     "voice": "bf_emma",
+     "en": "My parents were afraid that I'd lose all my money. My husband's a nurse, and he was afraid that nobody would need one on such a small island. In fact, he started work before I did!",
+     "vi": "Bố mẹ tôi sợ tôi mất hết tiền. Chồng tôi là y tá, và anh ấy sợ một hòn đảo nhỏ thế này chẳng ai cần y tá. Thật ra anh ấy còn đi làm trước cả tôi!"
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "What was the hardest thing at the beginning?",
+     "vi": "Lúc đầu điều gì khó nhất?"
+    },
+    {
+     "who": "Nora",
+     "voice": "bf_emma",
+     "en": "I thought it would be the winter, or getting up at five. But no, it was choosing what to buy. The boat only comes twice a week, and once we had no bread, no milk and forty boxes of tea!",
+     "vi": "Tôi tưởng sẽ là mùa đông, hoặc chuyện dậy lúc năm giờ. Nhưng không, cái khó là chọn xem nhập hàng gì. Mỗi tuần tàu chỉ đến hai chuyến, và có lần chúng tôi chẳng có bánh mì, chẳng có sữa, mà có tới bốn mươi hộp trà!"
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Were your customers angry?",
+     "vi": "Khách của chị có giận không?"
+    },
+    {
+     "who": "Nora",
+     "voice": "bf_emma",
+     "en": "Not at all. They laughed. You know, people here don't only come in to buy things. There's a small table by the window, and they sit there and tell each other the news. Some of them stay for an hour and buy one stamp.",
+     "vi": "Không hề. Họ cười thôi. Anh biết đấy, người ở đây vào cửa hàng không chỉ để mua đồ. Có một cái bàn nhỏ bên cửa sổ, họ ngồi đó kể cho nhau nghe chuyện mới. Có người ngồi cả tiếng rồi mua đúng một con tem."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Is there anything that you miss about the city?",
+     "vi": "Có điều gì ở thành phố mà chị nhớ không?"
+    },
+    {
+     "who": "Nora",
+     "voice": "bf_emma",
+     "en": "Not the noise, that's for sure. Everybody expects me to say the cinema, but we show a film in the school every Saturday. What I do miss is walking down a street where nobody knows me. Here, if I buy a new coat, I hear about it for a week.",
+     "vi": "Chắc chắn không phải tiếng ồn. Ai cũng chờ tôi nói là rạp chiếu phim, nhưng thứ Bảy nào chúng tôi cũng chiếu phim ở trường học. Cái tôi nhớ là được đi trên một con phố mà chẳng ai biết mình. Ở đây, tôi mà mua cái áo khoác mới thì cả tuần còn nghe người ta nhắc."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "So what's next? A bigger shop?",
+     "vi": "Vậy sắp tới là gì? Một cửa hàng to hơn chăng?"
+    },
+    {
+     "who": "Nora",
+     "voice": "bf_emma",
+     "en": "Oh no, it's big enough. I was going to open a café next door, but I haven't got the time. The thing is, the school might close, because there are only five children left. So we're going to rent the rooms above the shop to a young family. The island needs children more than it needs a café.",
+     "vi": "Ồ không, thế là đủ to rồi. Tôi đã định mở quán cà phê ngay bên cạnh, nhưng không có thời gian. Chuyện là trường học có thể phải đóng cửa, vì chỉ còn năm đứa trẻ. Nên chúng tôi sẽ cho một gia đình trẻ thuê mấy phòng phía trên cửa hàng. Hòn đảo cần trẻ con hơn là cần quán cà phê."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-4-1",
+     "prompt": "Why did Nora leave her job at the bank?",
+     "options": [
+      "She was tired of the work there.",
+      "She could have a shop of her own.",
+      "She wanted to have a long holiday."
+     ],
+     "answer": 1,
+     "explain": "“I'd dreamt of having my own shop since I was a little girl”, nên khi thấy tờ giấy tìm chủ mới, chị bỏ ngân hàng. Chán ngân hàng là điều people always think, còn chị thì “liked it there”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-4-2",
+     "prompt": "What was Nora's husband worried about?",
+     "options": [
+      "losing all their money",
+      "having too much work",
+      "not finding a job"
+     ],
+     "answer": 2,
+     "explain": "Anh là y tá và “was afraid that nobody would need one” trên đảo, tức là lo không có việc. Sợ mất tiền là bố mẹ của Nora."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-4-3",
+     "prompt": "What was most difficult for Nora at the beginning?",
+     "options": [
+      "ordering the right things",
+      "getting up very early",
+      "living through the winter"
+     ],
+     "answer": 0,
+     "explain": "“It was choosing what to buy”: có lần thiếu bánh mì, sữa mà lại thừa trà. Mùa đông và dậy sớm chỉ là điều chị tưởng (I thought it would be), rồi chị nói But no."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-4-4",
+     "prompt": "What does Nora say about her customers?",
+     "options": [
+      "They often complain about the shop.",
+      "They come to talk to each other, too.",
+      "They buy more than she expected."
+     ],
+     "answer": 1,
+     "explain": "“They sit there and tell each other the news”: họ đến còn để trò chuyện. Họ không phàn nàn (Not at all, They laughed), và có người ngồi cả tiếng chỉ mua một con tem."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-4-5",
+     "prompt": "What does Nora miss about life in the city?",
+     "options": [
+      "going to see films",
+      "shopping for clothes",
+      "not being known by everybody"
+     ],
+     "answer": 2,
+     "explain": "Sau What I do miss is: “walking down a street where nobody knows me”. Rạp phim là điều người khác chờ chị nói, nhưng trên đảo cũng có phim mỗi thứ Bảy. Chiếc áo khoác chỉ là ví dụ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-nghe-hai-nguoi-4-6",
+     "prompt": "What is Nora going to do next?",
+     "options": [
+      "offer a family a place to live",
+      "open a café next to the shop",
+      "make the shop bigger"
+     ],
+     "answer": 0,
+     "explain": "“We're going to rent the rooms above the shop to a young family.” Quán cà phê là ý định cũ (I was going to), còn cửa hàng thì “it's big enough”."
+    }
+   ],
+   "sound": {
+    "hash": "01dbe575",
+    "bytes": 714932,
+    "seconds": 142.9,
+    "at": [
+     0.2,
+     14.42,
+     33.63,
+     36.33,
+     51.81,
+     54.97,
+     70.81,
+     73.66,
+     92.19,
+     96.25,
+     116.23,
+     120
+    ]
+   }
+  }
+ ]
+}

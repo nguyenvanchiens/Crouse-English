@@ -44,3 +44,22 @@ export const AI_TALK = {
   about: "Mở ChatGPT hoặc Gemini, dán đoạn này vào, bật chế độ nói chuyện bằng giọng nói. Nói “stop” để nghe nhận xét.",
   action: "Chép lời mời nói chuyện",
 };
+export const AI_EXAM = {
+  title: "Làm lại với AI",
+  about: "Mở ChatGPT hoặc Gemini, dán đoạn này vào, bật chế độ nói chuyện bằng giọng nói rồi làm lại đề này. AI cũng có lúc sai: chỗ nào thấy lạ thì hỏi lại.",
+  action: "Chép đề để nói với AI",
+};
+
+/** An exam's speaking task done again with an AI for the examiner, or for the partner (`options`: what the two talk about). */
+export const askToExamine = (level: Level, task: string, options?: readonly string[]): string =>
+  options
+    ? `Bạn là người thi nói cùng mình trong phần thảo luận của kỳ thi tiếng Anh ${level}. Đề bài: ${task.trim()}
+Các ý để bàn: ${options.join("; ")}.
+
+- Nói bằng tiếng Anh, mỗi lần một đến ba câu, đúng trình độ ${level}. Có lúc đồng ý, có lúc phản đối kèm lý do, và luôn để mình đáp lại.
+- Sau khoảng 4 phút, cùng mình chốt một quyết định.
+- Khi mình nói "stop", hãy nhận xét bằng tiếng Việt: mình có đáp lại ý của bạn không, 3 lỗi quan trọng nhất và câu đúng, 3 cách nói hay hơn.`
+    : `Bạn là giám khảo phần thi nói tiếng Anh ${level}. Đề bài: ${task.trim()}
+
+- Để mình nói hết bài của mình, đừng ngắt lời. Sau đó hỏi mình hai câu bằng tiếng Anh về chính điều mình vừa nói.
+- Khi mình trả lời xong, hãy nhận xét bằng tiếng Việt: bài có đủ ý và dễ theo dõi không, 3 lỗi quan trọng nhất và câu đúng, 3 cách nói hay hơn.`;

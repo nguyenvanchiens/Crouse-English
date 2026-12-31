@@ -1,0 +1,466 @@
+{
+ "slug": "thi-b1-dat-cau-vao-bai",
+ "level": "B1",
+ "vi": "Đặt câu còn thiếu vào bài đọc",
+ "lead": "Bạn sẽ tìm được đúng chỗ cho những câu bị lấy ra khỏi một bài đọc. Bí quyết là nhìn vào các từ trỏ ngược lại như this, these, one, such và các từ nối chỉ kết quả.",
+ "how": {
+  "title": "Cách làm bài đặt câu vào chỗ trống",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Đề cho một bài đọc, trong đó vài câu đã bị lấy ra, ở đây là năm. Bên cạnh là tám câu: năm câu của bài và **ba câu thừa**. Mỗi câu chỉ dùng một lần. Bài này không kiểm tra từ khó, mà xem bạn có thấy một câu **nối với** câu trước và câu sau ra sao."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Từ trỏ ngược lại",
+     "Trỏ về cái gì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "this, that",
+      "cả việc vừa nói, hoặc một thứ số ít",
+      "The shop closes at noon. This surprises many visitors."
+     ],
+     [
+      "these, they, them",
+      "những người, những vật số nhiều",
+      "The shop sells old maps. These are popular with tourists."
+     ],
+     [
+      "one, ones",
+      "một cái cùng loại, khỏi nhắc lại tên",
+      "My coat is old, so I need a new one."
+     ],
+     [
+      "such a + danh từ",
+      "loại người, loại vật như vừa tả",
+      "She answers every letter herself. Such a boss is hard to find."
+     ],
+     [
+      "both of them, the other one",
+      "phải có đúng hai người hay hai vật ở phía trước",
+      "We have two lifts. Both of them are slow."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Từ nối",
+     "Đứng ở đâu",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "As a result,",
+      "Thường mở đầu câu mới. Câu trước là nguyên nhân, câu này là kết quả.",
+      "It snowed all night. As a result, the school was closed."
+     ],
+     [
+      "For this reason,",
+      "Thường mở đầu câu mới. This trỏ về lý do vừa nói ở câu trước.",
+      "The stairs are wet. For this reason, please take the lift."
+     ],
+     [
+      "so that",
+      "Nằm giữa câu, trước điều ta muốn đạt được. Hay đi với can, could, will, would.",
+      "We left early so that we could get good seats."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc cả bài một lượt, bỏ qua chỗ trống, để biết chuyện gì xảy ra. Hai: ở mỗi chỗ trống, đọc kỹ câu **trước** và câu **sau**. Ba: trong tám câu, gạch chân từ trỏ ngược lại và từ nối, rồi hỏi: this là gì, them là ai, kết quả của việc gì? Bốn: điền chỗ chắc nhất trước, gạch câu đã dùng. Năm: đọc lại cả bài. Với ba câu thừa, tìm ra vì sao chúng không vào được chỗ nào."
+   },
+   {
+    "kind": "example",
+    "en": "The hotel has only six rooms. As a result, it is often full. If you want to stay in summer, book before March.",
+    "vi": "Khách sạn chỉ có sáu phòng. Vì vậy nó thường hết chỗ. Nếu bạn muốn ở vào mùa hè, hãy đặt phòng trước tháng Ba.",
+    "note": "Giả sử câu giữa bị lấy ra, và bạn phân vân giữa “As a result, it is often full” với “Both of them look onto the garden”. Câu thứ hai cần đúng hai thứ ở phía trước, mà ở đây có sáu phòng. Câu thứ nhất hợp cả hai bên: ít phòng nên hay đầy, hay đầy nên phải đặt sớm."
+   },
+   {
+    "kind": "tip",
+    "body": "Cái bẫy: câu thừa thường **có chung một từ** với bài nên trông rất hợp. Đừng chọn vì thấy từ giống nhau. Hãy thử tìm người hay vật mà he, them, both hay such trỏ tới. Không tìm ra thì câu đó không thuộc về chỗ ấy."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The road was closed. So that we were late.",
+    "right": "The road was closed. As a result, we were late.",
+    "why": "So that nói về mục đích, điều ta muốn. Chẳng ai muốn đến muộn: đây là kết quả, nên dùng as a result, hoặc chỉ một chữ so."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Câu đúng phải hợp với cả câu trước lẫn câu sau chỗ trống.",
+     "This, these, one, such, both: luôn tìm xem chúng trỏ về cái gì.",
+     "As a result và for this reason cần một nguyên nhân ở ngay phía trước.",
+     "Làm chỗ chắc nhất trước, và tìm ra lý do loại từng câu thừa."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Từ trỏ ngược lại và từ nối chỉ kết quả",
+   "task": "Choose or write the word that joins the two ideas.",
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-1",
+     "prompt": "My phone is broken, so I have to buy a new ___.",
+     "options": [
+      "it",
+      "one",
+      "this",
+      "such"
+     ],
+     "answer": 1,
+     "explain": "A new one là một chiếc điện thoại mới: one thay cho phone để khỏi nhắc lại. It chỉ đúng chiếc đã hỏng, và không đứng sau a new.",
+     "meaning": {
+      "en": "My phone is broken, so I have to buy a new one.",
+      "vi": "Điện thoại của tôi hỏng rồi, nên tôi phải mua cái mới."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-2",
+     "prompt": "These shoes are too small. Do you have any bigger ___?",
+     "options": [
+      "ones",
+      "one",
+      "them",
+      "these"
+     ],
+     "answer": 0,
+     "explain": "Ones thay cho shoes, là số nhiều. One chỉ thay cho một vật số ít, còn them và these không đứng sau tính từ bigger.",
+     "meaning": {
+      "en": "These shoes are too small. Do you have any bigger ones?",
+      "vi": "Đôi giày này nhỏ quá. Bạn có đôi nào to hơn không?"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-3",
+     "prompt": "The lift stopped between two floors this morning. ___ also happened last week.",
+     "options": [
+      "These",
+      "One",
+      "This",
+      "Such"
+     ],
+     "answer": 2,
+     "explain": "This trỏ về cả việc vừa kể: thang máy dừng giữa hai tầng. These là số nhiều nên không trỏ về một sự việc được.",
+     "meaning": {
+      "en": "The lift stopped between two floors this morning. This also happened last week.",
+      "vi": "Sáng nay thang máy dừng giữa hai tầng. Tuần trước cũng xảy ra chuyện này."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-4",
+     "prompt": "We have two old computers in the office. ___ are too slow for the new program.",
+     "options": [
+      "This",
+      "One",
+      "It",
+      "These"
+     ],
+     "answer": 3,
+     "explain": "Động từ are cần chủ ngữ số nhiều, và these trỏ về two old computers. This, one, it đều là số ít.",
+     "meaning": {
+      "en": "We have two old computers in the office. These are too slow for the new program.",
+      "vi": "Văn phòng chúng tôi có hai máy tính cũ. Chúng quá chậm với chương trình mới."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-5",
+     "prompt": "You could hear nothing at night but the wind. I had never stayed in ___ a quiet hotel.",
+     "options": [
+      "so",
+      "such",
+      "this",
+      "one"
+     ],
+     "answer": 1,
+     "explain": "Such + a + tính từ + danh từ: such a quiet hotel, một khách sạn yên tĩnh như vừa tả. So chỉ đứng ngay trước tính từ: so quiet.",
+     "meaning": {
+      "en": "You could hear nothing at night but the wind. I had never stayed in such a quiet hotel.",
+      "vi": "Ban đêm không nghe thấy gì ngoài tiếng gió. Tôi chưa từng ở khách sạn nào yên tĩnh như thế."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-6",
+     "prompt": "“The café closes at three on Sundays. Many visitors do not know this.” What does “this” mean here?",
+     "options": [
+      "the way to the café",
+      "the name of the café",
+      "the number of visitors",
+      "the closing time on Sundays"
+     ],
+     "answer": 3,
+     "explain": "This trỏ về cả ý ở câu trước, “closes at three on Sundays”: khách không biết giờ đóng cửa. Bài không nói gì đến đường đi hay tên quán.",
+     "meaning": {
+      "en": "The café closes at three on Sundays. Many visitors do not know this.",
+      "vi": "Chủ nhật quán cà phê đóng cửa lúc ba giờ. Nhiều khách không biết điều này."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-7",
+     "prompt": "“My neighbour has two dogs.” Which sentence can come next?",
+     "options": [
+      "It barks all night.",
+      "This is four years old.",
+      "One of them barks all night.",
+      "Such a dog barks all night."
+     ],
+     "answer": 2,
+     "explain": "One of them trỏ về two dogs: một trong hai con. It và this là số ít nên không trỏ về hai con được, còn such a dog cần một lời tả ở phía trước.",
+     "meaning": {
+      "en": "My neighbour has two dogs. One of them barks all night.",
+      "vi": "Hàng xóm của tôi có hai con chó. Một con sủa suốt đêm."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-8",
+     "prompt": "The bridge was closed. ___, we got home two hours late.",
+     "options": [
+      "As a result",
+      "So that",
+      "Although",
+      "Such"
+     ],
+     "answer": 0,
+     "explain": "Về muộn hai tiếng là kết quả của việc cầu đóng: as a result, có dấu phẩy theo sau. So that nói về mục đích, mà không ai muốn về muộn.",
+     "meaning": {
+      "en": "The bridge was closed. As a result, we got home two hours late.",
+      "vi": "Cây cầu bị đóng. Vì vậy chúng tôi về nhà muộn hai tiếng."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-1-9",
+     "prompt": "Please speak slowly ___ everybody can understand you.",
+     "options": [
+      "for this reason",
+      "so that",
+      "as a result",
+      "because of"
+     ],
+     "answer": 1,
+     "explain": "So that nối tới điều ta muốn đạt được, và hay đi với can. As a result và for this reason thường mở đầu một câu mới, chỉ kết quả của việc đã nói.",
+     "meaning": {
+      "en": "Please speak slowly so that everybody can understand you.",
+      "vi": "Xin nói chậm để ai cũng hiểu được bạn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-dat-cau-vao-bai-1-10",
+     "prompt": "It was raining hard. For this ___, we stayed at home. (một từ)",
+     "answers": [
+      "reason"
+     ],
+     "explain": "For this reason nghĩa là vì lý do này, và this trỏ về cơn mưa ở câu trước.",
+     "meaning": {
+      "en": "It was raining hard. For this reason, we stayed at home.",
+      "vi": "Trời mưa to. Vì lý do này, chúng tôi ở nhà."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-dat-cau-vao-bai-1-11",
+     "prompt": "Linh turned the music down so ___ her son could sleep. (một từ)",
+     "answers": [
+      "that"
+     ],
+     "explain": "So that + chủ ngữ + could: chị vặn nhỏ nhạc để con trai ngủ được. Đây là mục đích của việc vặn nhỏ.",
+     "meaning": {
+      "en": "Linh turned the music down so that her son could sleep.",
+      "vi": "Linh vặn nhỏ nhạc để con trai ngủ được."
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b1-dat-cau-vao-bai-1-12",
+     "prompt": "Sắp xếp các từ thành câu hoàn chỉnh",
+     "words": [
+      "As",
+      "a",
+      "result,",
+      "we",
+      "had",
+      "to",
+      "walk",
+      "home."
+     ],
+     "also": [
+      [
+       "We",
+       "had",
+       "to",
+       "walk",
+       "home",
+       "as",
+       "a",
+       "result."
+      ]
+     ],
+     "explain": "As a result thường đứng đầu câu, rồi mới đến chủ ngữ và động từ: we had to walk. Đặt cả cụm ở cuối câu cũng đúng.",
+     "meaning": {
+      "en": "As a result, we had to walk home.",
+      "vi": "Vì vậy chúng tôi phải đi bộ về nhà."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-dat-cau-vao-bai-1-13",
+     "wrong": "I have never seen so beautiful beach.",
+     "answers": [
+      "I have never seen such a beautiful beach.",
+      "I have never seen so beautiful a beach.",
+      "I have never seen a beach so beautiful.",
+      "I have never seen such beautiful beaches."
+     ],
+     "explain": "Trước tính từ + danh từ số ít, dùng such a: such a beautiful beach. So chỉ đứng trước tính từ một mình: The beach is so beautiful.",
+     "meaning": {
+      "en": "I have never seen such a beautiful beach.",
+      "vi": "Tôi chưa từng thấy bãi biển nào đẹp như thế."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Những chiếc ô bị bỏ quên",
+   "task": "Five sentences have been removed from the text below. For each gap, choose the sentence that fits. There are three extra sentences that you do not need to use.",
+   "texts": [
+    {
+     "title": "Borrow an umbrella",
+     "paras": [
+      "In Penmore, a small town by the sea, it rains on two hundred days a year. Nina Hale, who sells tickets at the bus station, used to see the same thing again and again. (1) ______ When the rain stopped, nobody came back for them. The bus company kept them in a room behind her office, and by last spring there were nearly three hundred.",
+      "One day the company decided to throw them all away. (2) ______ “Every morning I saw people running to work in the rain,” she says, “and behind my door there were all those umbrellas!” So she put fifty of them in a box next to the exit, with a short message: “Take one. Bring it back when it is dry.”",
+      "At first it did not go well. People were happy to take an umbrella, but then they kept it at home. (3) ______ Her friends told her to ask for money, but Nina had a better plan. She painted all the umbrellas bright yellow and wrote the name of the bus station on them. (4) ______ Thanks to the new colour, nine out of ten now come back within a week.",
+      "The idea is growing. Three schools and the hospital have asked for boxes of their own. Passengers now bring Nina old umbrellas from home nearly every day, and the room behind her office is full. (5) ______ If they say yes, it will also have a table where volunteers can repair the broken ones.",
+      "“Some people think that I give umbrellas away,” Nina says. “I don't. I just let them travel.”"
+     ]
+    }
+   ],
+   "gloss": {
+    "again and again": "hết lần này đến lần khác",
+    "nine out of ten": "chín trên mười (chiếc)",
+    "thanks to": "nhờ có",
+    "of their own": "của riêng họ",
+    "give umbrellas away": "cho hẳn ô, không lấy lại",
+    "Penmore": "",
+    "throw them all away": "vứt hết chúng đi",
+    "did not go well": "không suôn sẻ",
+    "ask for money": "thu tiền",
+    "same thing": "cùng một chuyện",
+    "message": "lời nhắn",
+    "bright yellow": "màu vàng tươi",
+    "growing": "lan rộng dần",
+    "asked for": "xin, hỏi xin",
+    "broken ones": "những chiếc bị hỏng"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-2-1",
+     "prompt": "Gap 1",
+     "options": [
+      "As a result, the buses were often late.",
+      "It is not easy to keep such an umbrella at home when everybody can see where it belongs.",
+      "Nina thought that this was a terrible idea.",
+      "He had never seen such a small room before.",
+      "For this reason, she has asked the company for a bigger one.",
+      "Passengers got off in a hurry and left their umbrellas on the bus.",
+      "After only two weeks, there was just one left in the box.",
+      "Both of them said that the box was too small."
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "Câu sau nói “nobody came back for them”, nên chỗ trống phải nhắc tới những thứ bị bỏ quên: their umbrellas. Nếu chọn câu “the buses were often late”, them sẽ thành những chiếc xe buýt, không hợp lý."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-2-2",
+     "prompt": "Gap 2",
+     "options": [
+      "As a result, the buses were often late.",
+      "It is not easy to keep such an umbrella at home when everybody can see where it belongs.",
+      "Nina thought that this was a terrible idea.",
+      "He had never seen such a small room before.",
+      "For this reason, she has asked the company for a bigger one.",
+      "Passengers got off in a hurry and left their umbrellas on the bus.",
+      "After only two weeks, there was just one left in the box.",
+      "Both of them said that the box was too small."
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "This trỏ về việc công ty “decided to throw them all away”, và she trong “she says” ở câu sau chính là Nina. Câu có both of them không vào được, vì phía trước không có hai người nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-2-3",
+     "prompt": "Gap 3",
+     "options": [
+      "As a result, the buses were often late.",
+      "It is not easy to keep such an umbrella at home when everybody can see where it belongs.",
+      "Nina thought that this was a terrible idea.",
+      "He had never seen such a small room before.",
+      "For this reason, she has asked the company for a bigger one.",
+      "Passengers got off in a hurry and left their umbrellas on the bus.",
+      "After only two weeks, there was just one left in the box.",
+      "Both of them said that the box was too small."
+     ],
+     "answer": 6,
+     "inOrder": true,
+     "explain": "Mọi người lấy ô rồi “kept it at home”, nên trong hộp chỉ còn một chiếc: one thay cho umbrella, the box là chiếc hộp ở đoạn trước. As a result nghe hợp, nhưng việc giữ ô ở nhà không làm xe buýt đến muộn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-2-4",
+     "prompt": "Gap 4",
+     "options": [
+      "As a result, the buses were often late.",
+      "It is not easy to keep such an umbrella at home when everybody can see where it belongs.",
+      "Nina thought that this was a terrible idea.",
+      "He had never seen such a small room before.",
+      "For this reason, she has asked the company for a bigger one.",
+      "Passengers got off in a hurry and left their umbrellas on the bus.",
+      "After only two weeks, there was just one left in the box.",
+      "Both of them said that the box was too small."
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Such an umbrella trỏ về chiếc ô vừa được tả: “bright yellow”, có ghi tên bến xe, nên ai cũng biết nó của đâu. Câu “just one left in the box” trái với câu sau, vì từ lúc đổi màu ô đã quay về."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-dat-cau-vao-bai-2-5",
+     "prompt": "Gap 5",
+     "options": [
+      "As a result, the buses were often late.",
+      "It is not easy to keep such an umbrella at home when everybody can see where it belongs.",
+      "Nina thought that this was a terrible idea.",
+      "He had never seen such a small room before.",
+      "For this reason, she has asked the company for a bigger one.",
+      "Passengers got off in a hurry and left their umbrellas on the bus.",
+      "After only two weeks, there was just one left in the box.",
+      "Both of them said that the box was too small."
+     ],
+     "answer": 4,
+     "inOrder": true,
+     "explain": "For this reason trỏ về lý do ở câu trước, “the room behind her office is full”; they trong “If they say yes” là công ty mà cô vừa xin. Câu có such a small room cũng nói về chỗ chật, nhưng he không trỏ về ai trong bài."
+    }
+   ]
+  }
+ ]
+}

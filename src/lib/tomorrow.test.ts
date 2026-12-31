@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { SHELF } from "@/content/stories/shelf";
 import type { LessonPart } from "@/content/types";
 import type { Bunch } from "./bunch";
 import { getCourses, outlineCourse } from "./content";
@@ -10,6 +9,7 @@ import { buildReview, buildSession, sessionsBefore } from "./practice-build";
 import { buildPack } from "./practice-pack";
 import { addDays, CUSTOM_COURSE, emptyState, exerciseKey, lessonKey, STORY_PLACE, vocabKey, type ProgressState, type SrsCard } from "./progress-core";
 import { courseWords } from "./review-source";
+import { PATH } from "./stories";
 import { asWhole } from "./test-whole";
 import { tomorrowOf } from "./tomorrow";
 import { listsOf, wordBook, type Waiting } from "./word-book";
@@ -30,7 +30,7 @@ const outline = [outlineCourse(B2)];
 const covered = (upTo: number): ProgressState["practiced"] =>
   Object.fromEntries(study.slice(0, upTo).map((l, i) => [lessonKey(B2.slug, l.slug), { n: 2, best: 90, at: `2026-12-${String(i + 1).padStart(2, "0")}T08:00:00.000Z`, covered: true }]));
 /** The stories put aside: what they say of the day after is in stories.test.ts. */
-const noStories: ProgressState["parts"] = Object.fromEntries(SHELF.map((x) => [lessonKey(STORY_PLACE, x.slug), ["later"]]));
+const noStories: ProgressState["parts"] = Object.fromEntries(PATH.map((x) => [lessonKey(STORY_PLACE, x.slug), ["later"]]));
 /** Just out of a session on the third lesson, the two before it behind the learner. */
 const after = (over: Partial<ProgressState> = {}): ProgressState => ({
   ...emptyState(),

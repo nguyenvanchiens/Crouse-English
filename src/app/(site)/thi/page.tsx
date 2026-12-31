@@ -5,9 +5,11 @@ import { ExamLinks } from "@/components/course/exam-links";
 import { LEVEL_TONE } from "@/components/course/goal-meta";
 import { ExamResult, PlacementResult } from "@/components/exam-result";
 import { MockExam } from "@/components/lesson/level-gaps";
+import { EXAM_SETS } from "@/content/exam-sets/shelf";
 import { FINAL_PASS } from "@/content/review";
 import { getCourses } from "@/lib/content";
 import { courseExams } from "@/lib/exams";
+import { SETS_HREF } from "@/lib/stories";
 
 export const metadata: Metadata = {
   title: "Thi và kiểm tra tiếng Anh miễn phí | Crouse English",
@@ -78,6 +80,14 @@ export default async function ExamsPage() {
             );
           })}
         </ul>
+      </section>
+
+      <section aria-labelledby="tasks" className="clay mt-10 flex flex-col gap-4 p-5 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-7">
+        <div className="min-w-0">
+          <h2 id="tasks" className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">Luyện từng dạng bài thi</h2>
+          <p className="mt-2 max-w-xl">Đặt câu vào bài, ghép người nói, viết lại câu, so sánh hai tranh, thảo luận rồi chốt: {EXAM_SETS.length} bộ từ A2 đến C1, có chỉ cách làm.</p>
+        </div>
+        <Link href={SETS_HREF} className="btn btn-ghost shrink-0 text-lg">Chọn dạng bài</Link>
       </section>
 
       <section aria-labelledby="exams" className="mt-10 sm:mt-14">

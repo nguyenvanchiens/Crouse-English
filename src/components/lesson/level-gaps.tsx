@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ChevronRight, ClipboardCheck, type LucideIcon } from "lucide-react";
+import { ChevronRight, ClipboardCheck, ListChecks, type LucideIcon } from "lucide-react";
 import { PART_ICONS } from "@/components/learner/part-strip";
+import { EXAM_SETS } from "@/content/exam-sets/shelf";
 import type { Course } from "@/content/types";
 import { levelGaps } from "@/lib/level-gaps";
 import { mockHref } from "@/lib/mock-exam";
 import type { ProgressState } from "@/lib/progress-core";
 import { levelName } from "@/lib/step-text";
+import { SETS_HREF } from "@/lib/stories";
 
 /** Something more to do for a level already passed: its sign, its name and a few words. */
 function MoreRow({ href, icon: Icon, name, note }: { href: string; icon: LucideIcon; name: string; note: string }) {
@@ -46,8 +48,16 @@ export function LevelGaps({ course, state, heading: Heading, className = "" }: {
   );
 }
 
-/** The way to an exam board's free mock exam: under the contents of a level, and for who has finished it; nothing for the pronunciation course. */
+/** The ways to the tasks of the exams and to an exam board's free mock exam: under the contents of a level, and for who has finished it; nothing for the pronunciation course. */
 export function MockExam({ course }: { course: Course }) {
   const href = mockHref(course);
-  return href && <MoreRow href={href} icon={ClipboardCheck} name={`Thi thử ${course.level} ở nhà`} note="Đề mẫu miễn phí, có cả nói và viết" />;
+  const sets = EXAM_SETS.filter((s) => s.level === course.level).length;
+  return (
+    href && (
+      <div className="space-y-2">
+        {sets > 0 && <MoreRow href={SETS_HREF} icon={ListChecks} name={`Luyện dạng bài thi ${course.level}`} note={`${sets} bộ, có cách làm và chấm ngay`} />}
+        <MoreRow href={href} icon={ClipboardCheck} name={`Thi thử ${course.level} ở nhà`} note="Đề mẫu miễn phí, có cả nói và viết" />
+      </div>
+    )
+  );
 }

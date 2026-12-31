@@ -8,7 +8,7 @@ import { BUNCH_HREF, nextStep } from "@/lib/next-step";
 import { MARKS_OF, partsOf } from "@/lib/part-marks";
 import { addDays, applyAddCustomWord, applyCompleteLesson, applyFinishSession, applyPlacement, applyPutAside, applyStoryRead, STORY_PLACE, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, todayKey, topicKey, vocabKey, type ProgressState, type SrsCard } from "@/lib/progress-core";
 import { REVIEW_NOW, reviewText, stepText } from "@/lib/step-text";
-import { storyHref, storyText } from "@/lib/stories";
+import { PATH, storyHref, storyText } from "@/lib/stories";
 
 /*
  * Learners at different points of the course, as their browser has them saved today, and what the home page must
@@ -60,8 +60,8 @@ const partly = (s: ProgressState, c: Course, l: Lesson, parts: readonly LessonPa
   return { ...x, practiced: { ...x.practiced, [lessonKey(c.slug, l.slug)]: { n: parts.length, best: 90, at: back(1).toISOString(), covered: parts.length > 1 } } };
 };
 
-/** The stories put aside: what comes first is a lesson, a review or a test, as those who look at them expect. */
-const noStories = (s: ProgressState): ProgressState => ({ ...s, parts: { ...s.parts, ...Object.fromEntries(SHELF.map((x) => [lessonKey(STORY_PLACE, x.slug), ["later"]])) } });
+/** The stories and the exam practice put aside: what comes first is a lesson, a review or a test, as those who look at them expect. */
+const noStories = (s: ProgressState): ProgressState => ({ ...s, parts: { ...s.parts, ...Object.fromEntries(PATH.map((x) => [lessonKey(STORY_PLACE, x.slug), ["later"]])) } });
 
 const a1 = studied(A1);
 /** the lessons of its first chapter, then their review */
@@ -75,7 +75,16 @@ const BEFORE_PARTS = "from before lessons had parts";
 const metWords = (s: ProgressState): ProgressState => ({ ...s, bunch: { ...s.bunch, at: new Date().toISOString() } });
 /** those a story comes first for, and what comes of it */
 const storyNext = metWords(steady(resting(behind(emptyState(), A1, a1.slice(0, a1.findIndex((l, i) => a1.slice(0, i + 1).filter((x) => !x.review).length === SHELF[0].after) + 1)), A1, a1.slice(0, SHELF[0].after))));
+/** the same for the first set of exam practice that is heard: its lesson done, and all that comes before it on the way */
+const a2 = studied(A2);
+const firstSet = PATH.find((x) => x.level === "A2" && "minutes" in x && x.skill === "listen")!;
+const setNext = ((): ProgressState => {
+  const done = a2.slice(0, a2.findIndex((_, i) => a2.slice(0, i + 1).filter((x) => !x.review).length === firstSet.after) + 1);
+  const s = metWords(steady(resting(behind(behind(emptyState(), A1, a1, 60), A2, done), A2, done)));
+  return { ...tested(s, A1, 85, 40), parts: { ...s.parts, ...Object.fromEntries(PATH.slice(0, PATH.indexOf(firstSet)).map((x) => [lessonKey(STORY_PLACE, x.slug), ["read"]])) } };
+})();
 const READERS: Record<string, ProgressState> = {
+  "a set next": setNext,
   "a story next": storyNext,
   "measured twice": noStories(applyPlacement(applyPlacement(storyNext, "A1", "A1", 31, back(75)), "A2", "A2", 46, back(35))),
   "a story read": applyStoryRead(storyNext, SHELF[0].slug, back(0)),

@@ -1,0 +1,230 @@
+{
+ "slug": "thi-b2-hai-buc-tranh",
+ "level": "B2",
+ "vi": "So sánh hai bức tranh trong một phút",
+ "lead": "Bạn sẽ nói một mình khoảng một phút: so sánh hai bức tranh và trả lời câu hỏi đi kèm. Sau đó bạn tập trả lời gọn một câu hỏi về tranh của người thi cùng.",
+ "how": {
+  "title": "Cách làm bài so sánh hai bức tranh",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong một số kỳ thi B2, giám khảo đưa bạn hai bức ảnh hoặc tranh cùng một chủ đề và đọc một câu hỏi. Bạn có khoảng **một phút** để nói một mình, thường không có thời gian chuẩn bị riêng. Đề thường yêu cầu hai việc: **so sánh** hai bức tranh và **trả lời câu hỏi** (họ cảm thấy thế nào, vì sao họ chọn cách đó, cách nào hay hơn). Xong phần của bạn, người thi cùng được hỏi một câu ngắn về tranh của bạn. Đến lượt họ thì bạn là người được hỏi."
+   },
+   {
+    "kind": "text",
+    "body": "**Chia một phút thành ba phần.** Khoảng mười giây đầu: một câu nói điểm chung của hai tranh. Khoảng hai mươi giây tiếp theo: hai điểm khác nhau đáng kể nhất, nối bằng whereas hoặc on the other hand. Ba mươi giây còn lại: trả lời câu hỏi cho **cả hai** bức tranh, có lý do. **Bẫy của bài này** là tả tranh thứ nhất quá kỹ, đến lúc hết giờ vẫn chưa chạm tới câu hỏi. Trước khi mở miệng, hãy đọc lại câu hỏi để biết chắc nó hỏi điều gì."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Việc cần làm",
+     "Cách mở lời",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Nêu điểm chung",
+      "Both pictures show… / In both pictures…",
+      "Both pictures show people waiting."
+     ],
+     [
+      "Nêu điểm khác",
+      "whereas, while, on the other hand",
+      "The man is alone, whereas the children are with their mother."
+     ],
+     [
+      "Đoán điều không chắc",
+      "might, may, must, seem, it looks as if",
+      "They might be going on holiday."
+     ],
+     [
+      "Chuyển sang câu hỏi",
+      "As for how they feel, … / I'd say…",
+      "As for how they feel, I'd say the man is bored."
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "Both pictures show people waiting, but the man at the bus stop is alone in the rain, whereas the children at the airport are playing with their suitcases. I'd say he just wants to get home, while for them the waiting is already part of the holiday.",
+    "vi": "Cả hai tranh đều có người đang chờ, nhưng người đàn ông ở trạm xe buýt đứng một mình dưới mưa, còn mấy đứa trẻ ở sân bay thì đang nghịch vali. Theo tôi, anh ấy chỉ muốn về nhà, còn với bọn trẻ thì chờ đợi đã là một phần của kỳ nghỉ.",
+    "note": "Đề hỏi: how do these people feel about waiting? Cách nghĩ: điểm chung là chờ, điểm khác là một mình hay có bạn, rồi từ điểm khác đó suy ra cảm giác. Hai câu mà đã đủ so sánh, phỏng đoán và trả lời."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "In the first picture there is a man. There is a bus stop. In the second picture there are three children.",
+    "right": "The man is waiting alone, whereas the children have each other to play with.",
+    "why": "Liệt kê đồ vật trong từng tranh không phải là so sánh. Hãy đặt hai tranh vào cùng một câu và nói điều gì khác nhau giữa chúng."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The man looks like tired.",
+    "right": "The man looks tired. / The man looks as if he's tired.",
+    "why": "Look + tính từ, look like + danh từ, look as if + mệnh đề. Tiếng Việt nói “trông như mệt” nên bạn rất dễ thêm like trước tính từ."
+   },
+   {
+    "kind": "tip",
+    "body": "Câu hỏi ngắn về tranh của người thi cùng chỉ cần khoảng **ba mươi giây**. Trả lời ngay ở câu đầu, thêm một lý do và một chi tiết của riêng bạn, rồi dừng. Đừng so sánh lại hai bức tranh. Khi quên tên một đồ vật, hãy nói vòng: the thing you use to open bottles."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Câu đầu nói điểm chung, sau đó đặt hai tranh vào cùng một câu bằng whereas, while.",
+     "Dành khoảng nửa thời gian cho câu hỏi, và trả lời cho cả hai tranh.",
+     "Không chắc thì đoán bằng might, may, must, seem, it looks as if.",
+     "Câu hỏi về tranh của người khác: trả lời ngay, một lý do, một chi tiết, rồi dừng."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "talk",
+   "title": "Khi máy móc bị hỏng",
+   "task": "Here are your two pictures. They show people dealing with a machine that has gone wrong. Compare the pictures, and say how you think the people are feeling. Talk for about one minute.",
+   "pictures": [
+    {
+     "lesson": "myself-va-each-other",
+     "shows": "At a table in a workshop with old radios on the shelves, an older man claps his hands while a young woman with a screwdriver shows him a small fan that is turning."
+    },
+    {
+     "lesson": "cum-dong-tu-thong-dung",
+     "shows": "In a meeting room, a woman beside an open photocopier holds up a small bottle and looks annoyed, while a man is talking on his phone."
+    }
+   ],
+   "talk": 1,
+   "hints": [
+    "Both pictures show people …",
+    "In the first one …, whereas in the second one …",
+    "It doesn't seem to …",
+    "He may be asking somebody to …",
+    "As for how they're feeling, I'd say …",
+    "The woman in the office, on the other hand, …"
+   ],
+   "model": [
+    "Both pictures show people dealing with a machine that has gone wrong, but they're doing it in very different ways. In the first one, the young woman has repaired a small fan herself, perhaps with some advice from the older man, whereas in the second one two colleagues are standing next to a big photocopier, and it doesn't seem to be working at all. The man's on the phone, so he may be asking somebody to come and have a look at it.",
+    "As for how they're feeling, I'd say the young woman is really proud of herself, and the older man looks delighted too, because he's clapping. The woman in the office, on the other hand, seems quite annoyed. Maybe she needs copies for a meeting. Her colleague looks much calmer, as if this happened every week."
+   ],
+   "checklist": [
+    "Câu đầu nói ngay điểm chung của hai bức tranh.",
+    "Có ít nhất một câu đặt hai tranh cạnh nhau bằng whereas, while hoặc on the other hand.",
+    "Có ít nhất hai chỗ phỏng đoán bằng may, might, seem, look hoặc maybe.",
+    "Nói về cảm xúc của người trong cả hai tranh, kèm lý do.",
+    "Nói được gần một phút, và phần trả lời câu hỏi chiếm khoảng một nửa."
+   ],
+   "follow": [
+    {
+     "q": "Do you usually try to repair things yourself?",
+     "model": "Small things, yes. If a lamp stops working or a button comes off, I'll have a go at it, because there's always a video that shows you how. I wouldn't touch anything big, though. Last year I tried to repair our washing machine, and I ended up with water all over the kitchen floor. So these days, if it's got more than two wires, I call somebody who knows what they're doing."
+    }
+   ],
+   "sound": {
+    "hash": "5f0ef52e",
+    "bytes": 282212,
+    "seconds": 56.3,
+    "at": [
+     0.2,
+     30.3,
+     52.42
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Hai cách đi thăm một nơi mới",
+   "task": "Here are two more pictures. They show visitors who are being shown around a place. Compare the pictures, and say what the visitors might be enjoying about seeing a place in this way. Talk for about one minute.",
+   "pictures": [
+    {
+     "lesson": "ban-da-tung",
+     "shows": "On a bus, a man with a small orange flag is talking to a laughing woman with a sun hat on her knees, and through the window you can see the sea and high green rocks."
+    },
+    {
+     "lesson": "menh-de-quan-he",
+     "shows": "In an old street with a cloth shop, a young man with a backpack is showing something to a woman with a camera, while an elderly man sits drinking tea."
+    }
+   ],
+   "talk": 1,
+   "hints": [
+    "In both pictures a visitor is …",
+    "The main difference is how …",
+    "He must be a tour guide, whereas …",
+    "He could just as easily be …",
+    "I think the woman on the bus is enjoying …",
+    "The other woman won't see as much, but …"
+   ],
+   "model": [
+    "In both pictures a visitor is being shown around by somebody who seems to know the place well. The main difference is how they're travelling. In the first picture they're on a bus, and the man's holding a little flag, so he must be a tour guide, whereas in the second one they're walking down an old street, past a shop full of colourful cloth, and he could just as easily be a friend.",
+    "I think the woman on the bus is enjoying how easy it is. She can sit back, look at the sea and listen to his stories, and she doesn't have to plan anything. The other woman won't see as much in one day, but she can stop wherever she likes, take photos and maybe even talk to the old man who's drinking tea. So I'd say her visit feels more personal."
+   ],
+   "checklist": [
+    "Câu đầu nói ngay điểm chung của hai bức tranh.",
+    "Nêu được một điểm khác nhau chính, không liệt kê đồ vật.",
+    "Có câu đoán người dẫn đường là ai, bằng must, might hoặc could.",
+    "Nói được mỗi người khách thích điều gì ở cách đi của mình.",
+    "Kết bằng một câu ý kiến của riêng bạn."
+   ],
+   "follow": [
+    {
+     "q": "Do you like having a guide when you visit a new place?",
+     "model": "It depends on the place. In a museum I'd rather have somebody with me, because otherwise I just walk past things without understanding them. In a city, though, I prefer to get lost on my own. When I went to Hue, the best afternoon was the one when I'd forgotten my map and ended up drinking coffee with a family by the river. No guide would have taken me there."
+    }
+   ],
+   "sound": {
+    "hash": "561dac46",
+    "bytes": 308012,
+    "seconds": 61.5,
+    "at": [
+     0.2,
+     29.92,
+     56.71
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Câu hỏi ngắn về tranh của người thi cùng",
+   "task": "Your partner has just compared these two pictures of people spending their free time together. Now the examiner turns to you and asks: Which of these two things would you rather do at the weekend, and why? Answer in about thirty seconds. Do not compare the pictures again.",
+   "pictures": [
+    {
+     "lesson": "moi-ru-va-dap-loi",
+     "shows": "A man and a woman are sitting on a sofa with a table full of food in front of them, and he is showing her a film on his phone."
+    },
+    {
+     "lesson": "ke-hoach-cuoi-tuan",
+     "shows": "On a sunny day, a man with a picnic basket and a backpack is talking to a laughing woman outside a building with trees around it."
+    }
+   ],
+   "talk": 0.5,
+   "hints": [
+    "I'd rather … , because …",
+    "By Saturday I really need …",
+    "If it was raining, of course, …",
+    "But on a day like the one in the picture, …"
+   ],
+   "model": [
+    "I'd rather have the picnic. I sit in front of a screen all week, so by Saturday I really need some fresh air, and food always tastes better outside, even if it's only bread and cheese. If it was raining, of course, I'd be very happy on that sofa with a film. But on a sunny day like the one in the picture, I'd be the first out of the door."
+   ],
+   "checklist": [
+    "Câu đầu tiên đã trả lời thẳng câu hỏi.",
+    "Có ít nhất một lý do gắn với cuộc sống của riêng bạn.",
+    "Không tả lại và không so sánh lại hai bức tranh.",
+    "Dừng lại sau khoảng ba mươi giây."
+   ],
+   "follow": [
+    {
+     "q": "Do you prefer to plan your weekends or to decide on the day?",
+     "model": "I decide on the day, mostly. My weeks are planned down to the last minute, so it's lovely to wake up on Saturday with nothing in my diary. The only problem is that my friends are all planners. If I ring them on Saturday morning, they've usually had something planned since Wednesday! So these days I agree on one thing with them, and I leave the rest open."
+    }
+   ],
+   "sound": {
+    "hash": "70a51f5d",
+    "bytes": 166412,
+    "seconds": 33.2,
+    "at": [
+     0.2,
+     27.81
+    ]
+   }
+  }
+ ]
+}

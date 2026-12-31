@@ -4,7 +4,7 @@ import { bunchOf, type Bunch } from "./bunch";
 import { dueMistakes, dueWords, needsReview, reviewPlan, waitingFor, type ReviewPlan } from "./due";
 import { currentLevel, lessonsOf, REVIEW_HREF, stepHref, studyStep, type StudyStep } from "./learn-path";
 import { customWordKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
-import { storyNow, type StoryCard } from "./stories";
+import { storyBefore, type ShelfCard } from "./stories";
 import { neverAsked, type CourseSpelling } from "./word-book";
 
 /*
@@ -44,8 +44,8 @@ export interface NextStep {
   study: StudyStep;
   /** the new words to come (see bunch.ts), and whether they come before the study step; null when every one was met */
   bunch: Bunch | null;
-  /** a story to read before the study step (see stories.ts); null when none is due, or something else comes first: a level's test waits for no story */
-  story: StoryCard | null;
+  /** a story, or exam practice, before the study step (see stories.ts); null when none is due, or something else comes first: a level's test waits for no story */
+  story: ShelfCard | null;
 }
 
 /** What to do next: the old things when enough of them wait (see needsReview), then new words or the lesson, the test or the next level. */
@@ -62,7 +62,7 @@ export function nextStep(courses: Course[], state: ProgressState, today: string)
   const waiting = waitingFor(load);
   const reviewFirst = needsReview(waiting, state.reviews.run);
   const bunch = bunchOf({ courses, state, study, reviewFirst, waiting, banks: banksOf(courses) });
-  return { reviewFirst, review: reviewPlan(load), study, bunch, story: reviewFirst || bunch?.now || study.kind === "test" ? null : storyNow(study.course, state, today) };
+  return { reviewFirst, review: reviewPlan(load), study, bunch, story: reviewFirst || bunch?.now ? null : storyBefore(study, state, today, waiting) };
 }
 
 /** The page of one topic. */

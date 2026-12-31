@@ -1,0 +1,412 @@
+{
+ "slug": "thi-c1-viet-bai-tu-ghi-chu",
+ "level": "C1",
+ "vi": "Viết bài luận và bài báo từ ghi chú",
+ "lead": "Bạn sẽ biết cách lập dàn ý trong năm phút, viết bài luận 220 đến 260 từ dựa trên ba biện pháp và ba ý kiến cho sẵn, rồi viết một bài báo khoảng 350 từ để thuyết phục người đọc tạp chí.",
+ "how": {
+  "title": "Cách làm bài viết từ ghi chú",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Có kỳ thi bậc C1 cho viết một bài luận **220 đến 260 từ** dựa trên ghi chú. Trên giấy có **ba biện pháp** (hoặc ba mặt của một vấn đề) và **ba ý kiến** người ta đã nói trong một buổi thảo luận. Bạn chọn **hai trong ba** biện pháp, bàn cả hai, rồi nói cái nào mạnh hơn và vì sao. Cũng có khi đề cho viết một **bài báo**, trong đó bạn bênh vực một ý trước người đọc tạp chí."
+   },
+   {
+    "kind": "text",
+    "body": "**Năm phút lập dàn ý.** **Phút 1:** gạch chân việc đề bắt làm: chọn mấy ý, so theo tiêu chí nào (hiệu quả, công bằng, lâu dài). **Phút 2:** chọn hai biện pháp mà bạn có sẵn ví dụ và **so được với nhau**, không phải hai cái nghe hay nhất. **Phút 3:** dưới mỗi biện pháp ghi một điểm mạnh và một giới hạn. **Phút 4:** quyết định cái nào mạnh hơn, viết lý do thành một câu trọn vẹn; đó sẽ là câu kết. **Phút 5:** xếp mọi thứ vào bốn đoạn, đánh dấu ý kiến nào dùng ở đoạn nào."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Đoạn của bài luận",
+     "Viết gì",
+     "Khoảng"
+    ],
+    "rows": [
+     [
+      "Mở bài",
+      "Vấn đề là gì, bạn sẽ bàn hai biện pháp nào, bạn nghiêng về cái nào",
+      "40 từ"
+     ],
+     [
+      "Biện pháp yếu hơn",
+      "Điểm mạnh trước, rồi giới hạn của nó",
+      "75 từ"
+     ],
+     [
+      "Biện pháp mạnh hơn",
+      "Vì sao nó hơn, kèm một ví dụ hoặc một ý kiến đã nghe",
+      "75 từ"
+     ],
+     [
+      "Kết bài",
+      "Đặt hai cái cạnh nhau, nói rõ bạn chọn cái nào và vì sao",
+      "50 từ"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“My grandchildren taught me more about computers than any course did.” → One speaker had learnt more from family members than from formal lessons.",
+    "vi": "“Mấy đứa cháu dạy tôi về máy tính được nhiều hơn mọi khóa học.” → Một người cho biết đã học được từ người nhà nhiều hơn từ các lớp học chính thức.",
+    "note": "Đề cho dùng các ý kiến nhưng muốn bạn viết bằng **lời của mình**. Hãy kiểm ba điều: chữ đã đổi chưa (course thành formal lessons), mức độ có giữ nguyên không (một người kể chuyện mình, không thành everybody), có nói đó là ý của ai không (One speaker). Sau đó thêm một câu của bạn: ý ấy cho thấy điều gì."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Để làm gì",
+     "Cách viết"
+    ],
+    "rows": [
+     [
+      "Nêu ý của người khác",
+      "One speaker took the view that … / Another pointed out that …"
+     ],
+     [
+      "Thừa nhận điểm mạnh",
+      "The case for shorter hours is easy to make. / … would go a long way towards …"
+     ],
+     [
+      "Chỉ ra giới hạn",
+      "What it cannot do is … / This works only if …"
+     ],
+     [
+      "So hai biện pháp",
+      "Of the two, … is the more effective, because … / … is slower, but it …"
+     ],
+     [
+      "Kết",
+      "For these reasons, … seems to me the better choice."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Khác nhau ở",
+     "Bài luận",
+     "Bài báo tạp chí"
+    ],
+    "rows": [
+     [
+      "Người đọc",
+      "Thầy cô, người chấm",
+      "Người đọc tạp chí, có thể bỏ dở bất cứ lúc nào"
+     ],
+     [
+      "Đầu bài",
+      "Vào thẳng vấn đề",
+      "Một tên bài gợi tò mò, rồi một câu hỏi hoặc một cảnh"
+     ],
+     [
+      "Giọng",
+      "Trang trọng, không viết don't, can't",
+      "Gần gũi hơn, gọi người đọc là you, được viết don't"
+     ],
+     [
+      "Bằng chứng",
+      "Lý lẽ, ý kiến đã nghe, ví dụ ngắn",
+      "Chuyện của chính bạn, có nhân vật, có nơi chốn"
+     ],
+     [
+      "Câu cuối",
+      "Một kết luận đã cân nhắc",
+      "Một lời mời hoặc một câu đáng nhớ"
+     ]
+    ]
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy thường gặp:** bàn cả ba biện pháp nên cái nào cũng chỉ được hai dòng; chép nguyên lời trong ngoặc kép; khen cả hai rồi kết rằng cả hai đều quan trọng. Đề hỏi cái nào **mạnh hơn**, nên người đọc phải tìm thấy câu trả lời trong đoạn cuối. Với bài báo, bẫy là viết như bài luận: mở bằng Nowadays, many people … và không kể chuyện gì của riêng mình."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Năm phút đầu: hiểu đề, chọn hai ý so được với nhau, viết trước câu kết.",
+     "Mỗi biện pháp một đoạn: điểm mạnh và giới hạn.",
+     "Ý kiến cho sẵn: đổi lời, giữ đúng mức độ, nói đó là ý của ai.",
+     "Bài luận thì cân nhắc rồi chọn; bài báo thì kể chuyện, trả lời người phản đối và mời người đọc làm theo."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Dùng ý kiến người khác và so sánh hai ý",
+   "task": "Learn the eight phrases for weighing up ideas. Then practise putting other people's opinions into your own words.",
+   "words": [
+    {
+     "en": "take the view that",
+     "vi": "cho rằng, có quan điểm rằng",
+     "ex": "Many teachers take the view that homework should be short."
+    },
+    {
+     "en": "make a case for",
+     "vi": "nêu lý lẽ để ủng hộ",
+     "ex": "She made a strong case for opening the library on Sundays."
+    },
+    {
+     "en": "a case in point",
+     "vi": "một ví dụ rất đúng cho điều vừa nói",
+     "ex": "Some changes cost nothing at all. Our new timetable is a case in point."
+    },
+    {
+     "en": "carry weight",
+     "vi": "có sức nặng, được coi trọng",
+     "ex": "Her opinion carries a lot of weight in this office."
+    },
+    {
+     "en": "go a long way towards",
+     "vi": "giúp được rất nhiều cho việc gì",
+     "ex": "A simple apology would go a long way towards solving the problem."
+    },
+    {
+     "en": "go hand in hand",
+     "vi": "đi đôi với nhau",
+     "ex": "Freedom and responsibility go hand in hand."
+    },
+    {
+     "en": "a quick fix",
+     "vi": "cách chữa tạm, không giải quyết tận gốc",
+     "ex": "There's no quick fix for back pain. You have to change your habits."
+    },
+    {
+     "en": "tip the balance",
+     "vi": "là yếu tố quyết định, làm nghiêng cán cân",
+     "ex": "Both flats were lovely, but the balcony tipped the balance."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-1",
+     "prompt": "“Nobody I know reads the instructions.” Which sentence uses this opinion in other words and keeps its meaning?",
+     "options": [
+      "As one speaker said, nobody she knows reads the instructions.",
+      "In one speaker's experience, instructions tend to go unread.",
+      "One speaker showed that no instructions are ever read.",
+      "One speaker wanted to do away with written instructions."
+     ],
+     "answer": 1,
+     "explain": "“Nobody I know” là kinh nghiệm của một người, nên “in one speaker's experience … tend to go unread” giữ đúng mức độ. Câu đầu gần như chép lại; “showed that no instructions are ever read” biến một nhận xét thành điều đã được chứng minh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-2",
+     "prompt": "“A gym is no use to people who work until nine.” Which sentence uses this opinion in other words and keeps its meaning?",
+     "options": [
+      "One speaker complained that a gym would cost too much.",
+      "One speaker said that a gym is no use if you work until nine.",
+      "One speaker felt that people with jobs dislike exercise.",
+      "One speaker doubted that a gym would help those who finish late."
+     ],
+     "answer": 3,
+     "explain": "“No use” thành “doubted that … would help”, “work until nine” thành “finish late”: đổi lời mà giữ ý. Câu có “no use if you work until nine” là chép lại; tiền bạc và chuyện không thích tập thì người nói không hề nhắc."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-3",
+     "prompt": "“Some of the volunteers only come for the free lunch.” Which sentence uses this opinion in other words and keeps its meaning?",
+     "options": [
+      "According to one speaker, not every helper comes in order to help.",
+      "According to one speaker, volunteers are interested only in food.",
+      "According to one speaker, the free lunch ought to be abolished.",
+      "According to one speaker, the lunch is the best part of the work."
+     ],
+     "answer": 0,
+     "explain": "“Some of the volunteers” chỉ là một số người, nên “not every helper” giữ đúng phạm vi. “Volunteers are interested only in food” biến some thành tất cả, đó là lỗi hay gặp nhất khi viết lại."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-4",
+     "wrong": "One speaker asked that why should she pay for other people's mistakes.",
+     "answers": [
+      "One speaker asked why she should pay for other people's mistakes.",
+      "One speaker wondered why she should pay for other people's mistakes.",
+      "One speaker wanted to know why she should pay for other people's mistakes.",
+      "One speaker questioned why she should pay for other people's mistakes."
+     ],
+     "explain": "Ý kiến cho sẵn có khi là một câu hỏi. Kể lại thì bỏ that và trả về trật tự câu kể: asked why she should pay, không viết asked that why should she."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-5",
+     "prompt": "One speaker believes that good roads matter more than new trains. → One speaker ___ that good roads matter more than new trains. (VIEW, 3 từ)",
+     "answers": [
+      "takes the view",
+      "holds the view",
+      "took the view",
+      "held the view",
+      "has the view",
+      "expressed the view",
+      "expresses the view"
+     ],
+     "explain": "“Believes that” viết trang trọng hơn là takes the view that. Trước view cần the; động từ hay dùng nhất là take hoặc hold.",
+     "meaning": {
+      "en": "One speaker takes the view that good roads matter more than new trains.",
+      "vi": "Một người cho rằng đường sá tốt quan trọng hơn tàu mới."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-6",
+     "prompt": "Better buses would help a great deal to reduce the traffic. → Better buses would go a ___ reducing the traffic. (LONG, 3 từ)",
+     "answers": [
+      "long way towards",
+      "long way toward",
+      "long way to",
+      "long way in"
+     ],
+     "explain": "“Help a great deal to reduce” đổi thành go a long way towards reducing. Sau towards là danh từ hoặc V-ing.",
+     "meaning": {
+      "en": "Better buses would go a long way towards reducing the traffic.",
+      "vi": "Xe buýt tốt hơn sẽ giúp giảm lượng xe cộ rất nhiều."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-7",
+     "prompt": "The director listened politely, but our complaints clearly ___ little weight with him.",
+     "options": [
+      "lifted",
+      "made",
+      "carried",
+      "drew"
+     ],
+     "answer": 2,
+     "explain": "Cặp cố định là carry weight: có sức nặng, được coi trọng. Lift weights là nâng tạ, còn make và draw không đi với weight theo nghĩa này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-8",
+     "prompt": "Small shops can survive if they offer something special. The bookshop in our street is a case in ___. (một từ)",
+     "answers": [
+      "point"
+     ],
+     "explain": "A case in point là một ví dụ rất đúng cho điều vừa nói ở câu trước: hiệu sách ấy sống được vì có cái riêng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-9",
+     "prompt": "“A second car park would be a quick fix.” What does the speaker think of the car park?",
+     "options": [
+      "It could be built sooner than anything else.",
+      "It would repair the damage of the past.",
+      "It is the cheapest way out of the problem.",
+      "It would help for a while, but cure nothing."
+     ],
+     "answer": 3,
+     "explain": "A quick fix là cách chữa tạm: có đỡ ngay nhưng không chạm tới nguyên nhân. Chữ quick dễ làm bạn chọn “built sooner”, nhưng cụm này thường là lời chê."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-10",
+     "prompt": "The two plans cost the same. What tipped the ___ in the end was the opinion of the people who live there. (một từ)",
+     "answers": [
+      "balance",
+      "scales",
+      "scale"
+     ],
+     "explain": "Tip the balance (hoặc tip the scales) là làm nghiêng cán cân: hai bên ngang nhau, một điều cuối cùng quyết định."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-11",
+     "wrong": "In a small firm, trust and good results go hand to hand.",
+     "answers": [
+      "In a small firm, trust and good results go hand in hand.",
+      "Trust and good results go hand in hand in a small firm."
+     ],
+     "explain": "Đi đôi với nhau là go hand in hand (tay trong tay). Hand to hand không có nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-viet-bai-tu-ghi-chu-1-12",
+     "prompt": "The task was to say which of two measures would be more effective. Which sentence belongs in the conclusion?",
+     "options": [
+      "Both measures have advantages and disadvantages of their own.",
+      "There is a third measure, too, which I have not yet mentioned.",
+      "Training is slower, but it is the better choice, as it lasts.",
+      "Higher pay is one of the measures, and training is the other."
+     ],
+     "answer": 2,
+     "explain": "“The better choice, as it lasts” vừa chọn vừa nói lý do, đúng việc đề hỏi. “Both measures have advantages and disadvantages” nghe cân bằng nhưng chưa trả lời câu hỏi, còn biện pháp thứ ba là ý mới, không đưa vào kết bài."
+    }
+   ]
+  },
+  {
+   "kind": "write",
+   "title": "Bài luận: làm sao để có bác sĩ ở nông thôn?",
+   "task": "Your class has listened to a discussion about how to bring more doctors to the countryside. You have made the notes below. Write an essay of 220 to 260 words for your teacher. Discuss two of the measures in your notes, say which of the two would be more effective, and give reasons. You may use the opinions from the discussion, but put them into your own words as far as you can.",
+   "given": [
+    {
+     "title": "Ways to bring doctors to the countryside",
+     "lines": [
+      "Higher pay for doctors in rural areas",
+      "Free housing for doctors and their families",
+      "Training young doctors at hospitals in small towns"
+     ]
+    },
+    {
+     "title": "Opinions heard in the discussion",
+     "lines": [
+      "“Extra money got me here. It didn't keep me here.”",
+      "“A free house is no help if your husband can't find work.”",
+      "“The ones who stay are the ones who grew up or trained here.”"
+     ]
+    }
+   ],
+   "prompt": "Viết bài luận 220 đến 260 từ: chọn hai trong ba biện pháp, bàn từng cái, rồi nói cái nào hiệu quả hơn và vì sao. Lập dàn ý trong năm phút trước khi viết.",
+   "hints": [
+    "Đoạn 1: nêu vấn đề, hai biện pháp sẽ bàn và bạn nghiêng về cái nào. Of the three measures we heard about, I shall look at … and …",
+    "Đoạn 2: biện pháp yếu hơn, điểm mạnh trước, giới hạn sau. The case for … is easy to make. What it cannot do is …",
+    "Dùng ý kiến đã nghe bằng lời của bạn. One speaker admitted that … / Another took the view that …",
+    "Đoạn 3: biện pháp mạnh hơn, và nguyên nhân mà nó giải quyết. … works more slowly, but …",
+    "Đoạn 4: đặt hai cái cạnh nhau rồi chọn. Of the two, then, … seems to me the better …, because …"
+   ],
+   "model": "In many countries, rural hospitals advertise for months without finding a single doctor. Of the three measures we heard about, I shall look at higher pay and at training in small towns, and I shall argue that the second would achieve more.\n\nThe case for higher pay is easy to make. Doctors who leave the city give up a great deal, from good schools for their children to the company of colleagues, and it seems only fair to reward them for it. A generous salary would also bring results quickly, which matters to a village without any doctor at all. What it cannot do is make people feel at home. One speaker admitted that money had been a reason to come, but not a reason to stay.\n\nTraining young doctors at smaller hospitals works more slowly, but it goes to the root of the problem. Those who spend two or three years in a country town make friends there, get to know their patients and often find the work more varied than they had expected. According to another speaker, it is these people, together with those born in the area, who are still there years later.\n\nOf the two, then, training seems to me the better investment. Higher pay may fill an empty post for a year or two, and where there is no doctor at all, it has its place. In the long run, however, doctors stay where they feel they belong, and that feeling cannot be bought.",
+   "checklist": [
+    "Tôi chỉ bàn hai biện pháp và báo trước điều đó ngay ở đoạn đầu.",
+    "Với mỗi biện pháp, tôi nói cả điểm mạnh lẫn giới hạn (đắt, chậm, chỉ giúp được một số người …).",
+    "Tôi dùng ít nhất một ý kiến đã nghe, viết bằng lời của mình và nói rõ đó là ý của người khác.",
+    "Đoạn cuối nói rõ biện pháp nào hiệu quả hơn và vì sao, không thêm biện pháp mới.",
+    "Bài dài 220 đến 260 từ, giọng trang trọng, không có don't hay can't."
+   ],
+   "minWords": 220
+  },
+  {
+   "kind": "write",
+   "title": "Bài báo: việc ai cũng nên làm một lần",
+   "task": "You see this notice on the website of an international magazine. Write an article of about 350 words in answer to it. Argue your point, support it with your own experience, and answer the people who would disagree.",
+   "given": [
+    {
+     "title": "Articles wanted: “Everybody should do this once”",
+     "lines": [
+      "Is there one experience that everybody should have at least once in their life?",
+      "Tell our readers what it is, what it taught you, and why it would do them good, too.",
+      "Don't forget those who will say that it isn't for them.",
+      "We will print the three most convincing articles in our next issue."
+     ]
+    }
+   ],
+   "prompt": "Viết bài báo khoảng 350 từ: nêu một việc mà theo bạn ai cũng nên làm một lần trong đời, kể chuyện của bạn, trả lời người phản đối và thuyết phục người đọc.",
+   "hints": [
+    "Tên bài: ngắn và hơi lạ, để người ta muốn đọc tiếp. Everybody should … once",
+    "Đoạn 1: một câu hỏi hoặc một cảnh, rồi nói ngay ý bạn bênh vực. Have you ever …? If not, …",
+    "Đoạn 2: chuyện của bạn, có nơi, có lúc. My own turn came at …, in …",
+    "Đoạn 3 và 4: mỗi đoạn một điều học được, kèm một người hoặc một cảnh. The first thing you learn is … / The second lesson is harder: …",
+    "Đoạn 5: nói hộ người phản đối rồi trả lời. Some people will tell you that … Perhaps. But …",
+    "Đoạn cuối: mời người đọc làm một việc cụ thể. So here is my proposal. If you …, …"
+   ],
+   "model": "Everybody should carry a tray once\n\nHave you ever smiled at somebody who had just shouted at you about the temperature of his soup? If not, there's a gap in your education, and I'd like to suggest a way to fill it. At least once, everybody ought to spend three months serving strangers: in a café, in a shop or at a ticket desk, it hardly matters where.\n\nMy own turn came at nineteen, in a noodle restaurant in Hue. I went there for the money, which was poor, and came away with something I still use every day. Until then I'd thought of serving as work for people who had no choice. By the second evening I knew that it took a better memory than most exams, and far more patience than I had.\n\nThe first thing you learn is how people behave when they think you don't count. Some never look up from their phones. Others click their fingers. And a few ask how your day has been, and wait for the answer. Quietly, you decide which kind you're going to be.\n\nThe second lesson is harder: very often, it isn't about you. The man with the soup had come straight from the hospital across the road. I only know because his wife came back to apologise. Now, when a colleague snaps at me, I try to ask myself first what sort of day she's had.\n\nSome people will tell you that good manners can be learnt at home. Perhaps they can. But at home we're polite to people we love, and there's no great skill in that. Others feel that they've studied too long to clear tables. To them I can only say that the cleverest person I ever worked with was also the one who dropped the most plates.\n\nSo here is my proposal. If you're young, take the job that nobody admires. If you have children, don't rescue them from it. And if you're past all that, start tonight: when your food arrives, put down your phone, look up and say thank you. Somebody will notice.",
+   "checklist": [
+    "Bài có tên, và câu đầu tiên khiến người ta muốn đọc tiếp.",
+    "Hết đoạn đầu, người đọc đã biết tôi cho rằng ai cũng nên làm việc gì.",
+    "Tôi kể chuyện có thật hoặc nghe như thật: có nơi, có người, có một chi tiết cụ thể.",
+    "Tôi nêu ít nhất một lời phản đối và trả lời nó, không gạt đi.",
+    "Đoạn cuối nói thẳng với người đọc và mời họ làm một việc."
+   ],
+   "minWords": 320
+  }
+ ]
+}

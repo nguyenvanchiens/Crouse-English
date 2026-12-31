@@ -12,7 +12,7 @@ import { keptText, placeOf, resumeText, sessionOf, wasAway } from "@/lib/home-te
 import { lessonHref, lessonsOf, pastTest, practiceHref, REVIEW_HREF, stepHref, type StudyStep } from "@/lib/learn-path";
 import { BUNCH_HREF, type NextStep } from "@/lib/next-step";
 import { draftStep } from "@/lib/lesson-draft";
-import { readStoryDraft, storyHref, storyText } from "@/lib/stories";
+import { resumeStory, storyHref, storyText, type ShelfCard } from "@/lib/stories";
 import { comingOf, comingText, partMarks, partName, textOf } from "@/lib/part-text";
 import { progress } from "@/lib/progress";
 import { certificateStatus, type ProgressState } from "@/lib/progress-core";
@@ -154,9 +154,9 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
     setKept({ text: keptText("own", owed === true) });
   };
 
-  const leaveStory = (slug: string) => {
-    progress.storyLater(slug);
-    setKept({ text: "Đã để truyện này sang một bên. Lúc nào muốn đọc, bạn mở mục Truyện." });
+  const leaveStory = (s: ShelfCard) => {
+    progress.storyLater(s.slug);
+    setKept({ text: storyText(s).aside });
   };
 
   const later = first ? null : pastTest(courses, state, study);
@@ -166,7 +166,7 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
   const main = (
     <Link href={reviewFirst ? REVIEW_HREF : bunch ? BUNCH_HREF : story ? storyHref(story.slug) : stepHref(study)} className="btn btn-primary min-h-16 w-full px-4 text-lg min-[22rem]:text-xl">
       <Icon className={`size-6 ${Icon === Zap ? "fill-sun" : ""}`} aria-hidden />
-      {(story ? readStoryDraft(story.slug) && "Đọc tiếp" : resumeText(reviewFirst ? sessionKey(null, null) : bunch ? BUNCH_SESSION : sessionOf(study, state), today)) || text.action}
+      {(story ? resumeStory(story) : resumeText(reviewFirst ? sessionKey(null, null) : bunch ? BUNCH_SESSION : sessionOf(study, state), today)) || text.action}
     </Link>
   );
   const kicker = (
@@ -270,8 +270,8 @@ export function TodayCard({ courses, next, state }: { courses: Course[]; next: N
       </div>
       {story && (
         <p className="relative mt-2">
-          <button type="button" onClick={() => leaveStory(story.slug)} className={QUIET}>
-            Để sau<span className="sr-only"> truyện này</span>
+          <button type="button" onClick={() => leaveStory(story)} className={QUIET}>
+            Để sau<span className="sr-only">: {story.vi}</span>
           </button>
         </p>
       )}

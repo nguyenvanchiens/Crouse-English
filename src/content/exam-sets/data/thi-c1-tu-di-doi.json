@@ -1,0 +1,1172 @@
+{
+ "slug": "thi-c1-tu-di-doi",
+ "level": "C1",
+ "vi": "Từ đi đôi: bốn từ gần nghĩa, một từ đúng cặp",
+ "lead": "Bạn sẽ học bốn mươi hai cặp từ hay đứng cạnh nhau, và biết vì sao trong bốn từ gần nghĩa chỉ một từ đi được với từ bên cạnh. Sau đó bạn thử sức với hai bài đọc, mỗi bài tám chỗ trống.",
+ "how": {
+  "title": "Cách làm bài chọn từ khi bốn từ gần nghĩa nhau",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 có một bài đọc ngắn với chừng tám chỗ trống, mỗi chỗ **bốn lựa chọn**. Bốn từ ấy thường cùng loại từ và dịch sang tiếng Việt gần như nhau. Hiểu nghĩa thôi thường chưa đủ: đề muốn xem bạn có biết **từ nào quen đứng cạnh từ nào** không. Những cặp như thế gọi là kết hợp từ, và nhiều cặp có nét chung, nên có thể nhớ theo nhóm thay vì học rời từng cặp."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc cả bài một lượt, chưa nhìn các lựa chọn. **Bước 2.** Ở mỗi chỗ trống, tìm **từ đứng cặp** với nó: tính từ, danh từ hay động từ ở sát bên. **Bước 3.** Tự nghĩ ra một từ hợp với từ ấy. **Bước 4.** Với từng lựa chọn, hỏi: từ này thường đi với cái gì? Nếu bạn chỉ quen thấy nó bên những từ kiểu khác hẳn thì loại. **Bước 5.** Nhìn thêm giới từ phía sau, rồi đọc lại trọn câu. Đừng bỏ trống chỗ nào: phần lớn kỳ thi không trừ điểm câu sai."
+   },
+   {
+    "kind": "example",
+    "en": "She says the funniest things with a perfectly serious face: she has a very ___ sense of humour. (arid / dry / waterless / thirsty)",
+    "vi": "Chị ấy nói những câu buồn cười nhất mà mặt vẫn hoàn toàn nghiêm: kiểu hài hước của chị rất tỉnh khô.",
+    "note": "Từ đứng cặp với chỗ trống là sense of humour. Cả bốn từ đều gợi ý khô, nhưng ba từ đã có cặp khác: arid tả đất đai và khí hậu, waterless tả một nơi không có nước, thirsty tả người đang khát. Còn lại dry."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Kiểu cặp",
+     "Hỏi gì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Trạng từ + tính từ",
+      "Tính từ này được nhấn mạnh bằng từ nào?",
+      "highly unlikely"
+     ],
+     [
+      "Động từ + danh từ",
+      "Người ta “làm gì” với danh từ này?",
+      "take offence"
+     ],
+     [
+      "Tính từ + danh từ",
+      "Danh từ này hay được tả bằng hình ảnh nào?",
+      "a narrow escape"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trạng từ",
+     "Thường nhấn mạnh",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "highly",
+      "khả năng xảy ra, tay nghề, sự đánh giá",
+      "highly skilled, highly controversial"
+     ],
+     [
+      "deeply",
+      "tình cảm, gốc rễ",
+      "deeply moved, deeply rooted"
+     ],
+     [
+      "heavily",
+      "sự lệ thuộc, nợ nần, ô nhiễm",
+      "heavily dependent on, heavily in debt, heavily polluted"
+     ],
+     [
+      "strictly",
+      "quy định, giới hạn",
+      "strictly forbidden, strictly limited"
+     ],
+     [
+      "utterly",
+      "tính từ đã ở mức tột cùng",
+      "utterly exhausted, utterly ridiculous"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Nhiều từ còn có **màu nghĩa**: chúng hay đi với chuyện xấu, hoặc hay đi với chuyện tốt. Dire (thảm khốc), wreak (gây ra) và notoriously (có tiếng, theo nghĩa xấu) thường báo chuyện chẳng lành; reap (gặt) thường đi với lợi ích và phần thưởng. Khi hai lựa chọn còn lại ngang nhau, hãy hỏi: câu này đang khen hay đang than?"
+   },
+   {
+    "kind": "mistake",
+    "wrong": "She learned a lot of knowledge about trade.",
+    "right": "She gained a lot of knowledge about trade.",
+    "why": "Tiếng Việt nói “học được nhiều kiến thức”, nhưng knowledge đi với gain hoặc acquire. Learn đi với thứ mình học: learn a skill, learn a lot about trade."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Tìm **từ đứng cặp** với chỗ trống trước, rồi mới nhìn bốn lựa chọn.",
+     "Hỏi từng lựa chọn: từ này thường đi với cái gì?",
+     "Bẫy hay gặp: một từ **đúng nghĩa tiếng Việt** nhưng đi với danh từ khác.",
+     "Để ý màu nghĩa: từ này dành cho chuyện tốt hay chuyện xấu?",
+     "Ghi và ôn cả cặp, kèm mạo từ và giới từ, đừng ghi một từ rời."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Trạng từ đi với tính từ",
+   "task": "Learn the fourteen phrases. Then do the exercises. Most of the wrong options are close in meaning to the right one, but they do not go with the word beside the gap.",
+   "words": [
+    {
+     "en": "wildly optimistic",
+     "vi": "lạc quan quá mức, thiếu thực tế",
+     "ex": "His plan to finish the house by June was wildly optimistic."
+    },
+    {
+     "en": "highly unlikely",
+     "vi": "rất khó có khả năng xảy ra",
+     "ex": "It is highly unlikely that the shop will open before spring."
+    },
+    {
+     "en": "virtually impossible",
+     "vi": "gần như không thể",
+     "ex": "Without a guide, the cave is virtually impossible to find."
+    },
+    {
+     "en": "vitally important",
+     "vi": "hết sức quan trọng, mang tính sống còn",
+     "ex": "It is vitally important to keep this medicine cold."
+    },
+    {
+     "en": "readily available",
+     "vi": "có sẵn, dễ kiếm",
+     "ex": "Fresh herbs are readily available at the market."
+    },
+    {
+     "en": "notoriously difficult",
+     "vi": "khó có tiếng, ai cũng biết",
+     "ex": "The island is notoriously difficult to reach in winter."
+    },
+    {
+     "en": "densely populated",
+     "vi": "đông dân, mật độ dân số cao",
+     "ex": "The coast is far more densely populated than the mountains."
+    },
+    {
+     "en": "acutely aware of",
+     "vi": "ý thức rất rõ về",
+     "ex": "She was acutely aware of the silence in the room."
+    },
+    {
+     "en": "mutually exclusive",
+     "vi": "loại trừ nhau, không thể cùng có",
+     "ex": "Comfort and low prices are not mutually exclusive."
+    },
+    {
+     "en": "inextricably linked",
+     "vi": "gắn chặt, không tách rời được",
+     "ex": "Her life and her work were inextricably linked."
+    },
+    {
+     "en": "painfully slow",
+     "vi": "chậm đến sốt cả ruột",
+     "ex": "Progress on the new bridge has been painfully slow."
+    },
+    {
+     "en": "blissfully unaware of",
+     "vi": "vô tư, không hề hay biết (chuyện xấu)",
+     "ex": "The guests danced on, blissfully unaware of the smoke in the kitchen."
+    },
+    {
+     "en": "fiercely competitive",
+     "vi": "cạnh tranh khốc liệt",
+     "ex": "Air travel is a fiercely competitive business."
+    },
+    {
+     "en": "strictly confidential",
+     "vi": "phải tuyệt đối giữ kín",
+     "ex": "The names of the winners are strictly confidential until Friday."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-1",
+     "prompt": "The forecast turned out to be ___ optimistic: the company sold not ten thousand bicycles but four hundred.",
+     "options": [
+      "savagely",
+      "wildly",
+      "violently",
+      "brutally"
+     ],
+     "answer": 1,
+     "explain": "“Not ten thousand … but four hundred” cho thấy dự báo lạc quan quá mức: wildly optimistic. Violently và brutally cũng là “dữ dội”, nhưng nói về bạo lực, không đi với optimistic."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-2",
+     "prompt": "With only two minutes left and three goals to make up, it is ___ unlikely that they will win.",
+     "options": [
+      "strongly",
+      "largely",
+      "highly",
+      "heavily"
+     ],
+     "answer": 2,
+     "explain": "Khả năng xảy ra được nhấn mạnh bằng highly: highly likely, highly unlikely. Strongly dịch là “rất, mạnh”, nhưng đi với ý kiến: strongly believe, strongly recommend."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-3",
+     "prompt": "The handwriting was so small that, even with my glasses on, it was ___ impossible to read.",
+     "options": [
+      "virtually",
+      "hardly",
+      "scarcely",
+      "narrowly"
+     ],
+     "answer": 0,
+     "explain": "“So small” nên gần như không đọc nổi: virtually impossible. Hardly và scarcely cũng dịch là “hầu như”, nhưng đã mang nghĩa phủ định: hardly impossible thành “đâu phải là không thể”, ngược ý câu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-4",
+     "prompt": "In a building of this size it is ___ important that everybody knows where the exits are.",
+     "options": [
+      "mortally",
+      "fatally",
+      "terminally",
+      "vitally"
+     ],
+     "answer": 3,
+     "explain": "“… important” đi với vitally: quan trọng sống còn. Ba từ kia nói về cái chết và đã có cặp khác: mortally wounded, fatally injured, terminally ill."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-1-5",
+     "prompt": "Thirty years ago foreign newspapers were hard to find here; today they are ___ available. (READY ở dạng đúng, một từ)",
+     "answers": [
+      "readily"
+     ],
+     "explain": "Trước available cần một trạng từ, trái nghĩa với “hard to find”: readily available, có sẵn. Y của ready đổi thành i trước -ly."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-6",
+     "prompt": "As anyone who has confused “through” with “thorough” will tell you, English spelling is ___ difficult.",
+     "options": [
+      "popularly",
+      "notoriously",
+      "honourably",
+      "respectably"
+     ],
+     "answer": 1,
+     "explain": "“As anyone … will tell you”: ai cũng biết là khó, tức là khó có tiếng: notoriously difficult. Popularly cũng gợi “nhiều người”, nhưng nghĩa là theo cách gọi của số đông: popularly known as."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-7",
+     "prompt": "It is hard to find space for new parks in such a ___ populated city.",
+     "options": [
+      "tightly",
+      "narrowly",
+      "densely",
+      "stiffly"
+     ],
+     "answer": 2,
+     "explain": "“… populated” đi với densely (đông dân) hoặc sparsely (thưa dân). Tightly cũng gợi ý chật, nhưng đi với packed: tightly packed."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-8",
+     "prompt": "As the only guest who had never been abroad, he was ___ aware of how little he had to say.",
+     "options": [
+      "acutely",
+      "gravely",
+      "harshly",
+      "steeply"
+     ],
+     "answer": 0,
+     "explain": "“… aware of” đi với acutely: ý thức rất rõ, thường là về một điều khó chịu. Gravely cũng là “nặng nề”, nhưng đi với ill, wounded, không đi với aware."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-tu-di-doi-1-9",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "Speed",
+      "and",
+      "quality",
+      "are",
+      "not",
+      "always",
+      "mutually",
+      "exclusive."
+     ],
+     "explain": "“Mutually exclusive” là loại trừ nhau, có cái này thì không có cái kia; mutually đứng ngay trước exclusive. “Not always” đứng sau are."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-10",
+     "prompt": "In this valley the price of rice and the price of water are ___ linked: when one rises, so does the other.",
+     "options": [
+      "irresistibly",
+      "incurably",
+      "inexcusably",
+      "inextricably"
+     ],
+     "answer": 3,
+     "explain": "“When one rises, so does the other”: hai thứ gắn chặt, không gỡ ra được: inextricably linked. Irresistibly là không cưỡng lại nổi, đi với attractive, drawn to, không đi với linked."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-11",
+     "prompt": "The queue moved at a ___ slow pace: in an hour we had advanced about ten metres.",
+     "options": [
+      "sorely",
+      "painfully",
+      "hurtfully",
+      "harmfully"
+     ],
+     "answer": 1,
+     "explain": "Chậm đến mức khổ sở là painfully slow. Sorely cũng gốc “đau”, nhưng đi với tempted, needed, missed; hurtfully là nói năng làm người khác đau lòng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-1-12",
+     "prompt": "The passengers went on with their dinner and had no idea that there was a fire in the engine room. → The passengers went on with their dinner, blissfully ___ the fire in the engine room. (UNAWARE, 2 từ)",
+     "answers": [
+      "unaware of"
+     ],
+     "explain": "“Had no idea” đổi thành blissfully unaware of. Unaware đi với of trước danh từ, không đi với about.",
+     "meaning": {
+      "en": "The passengers went on with their dinner, blissfully unaware of the fire in the engine room.",
+      "vi": "Hành khách vẫn ăn tối, vô tư không hề hay biết buồng máy đang cháy."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-13",
+     "prompt": "Restaurants open and close every month in this ___ competitive business.",
+     "options": [
+      "angrily",
+      "stormily",
+      "fiercely",
+      "heatedly"
+     ],
+     "answer": 2,
+     "explain": "“… competitive” đi với fiercely: cạnh tranh khốc liệt. Heatedly cũng là “gay gắt”, nhưng đi với việc tranh cãi: heatedly debated."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-1-14",
+     "prompt": "What you tell the nurse is ___ confidential and will not be passed on to your employer.",
+     "options": [
+      "strictly",
+      "severely",
+      "harshly",
+      "sternly"
+     ],
+     "answer": 0,
+     "explain": "Quy định giữ kín được nhấn mạnh bằng strictly: strictly confidential, strictly forbidden. Severely cũng dịch là “nghiêm khắc”, nhưng đi với việc phạt hay thiệt hại: severely punished, severely damaged."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Động từ đi với danh từ",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence. Look at the noun and at the preposition that follows it.",
+   "words": [
+    {
+     "en": "take its toll on",
+     "vi": "gây hại dần dần cho",
+     "ex": "Years of night shifts have taken their toll on her health."
+    },
+    {
+     "en": "bear a resemblance to",
+     "vi": "trông giống, có nét giống",
+     "ex": "The boy bears a strong resemblance to his grandfather."
+    },
+    {
+     "en": "arouse suspicion",
+     "vi": "làm người ta sinh nghi",
+     "ex": "His sudden wealth aroused suspicion."
+    },
+    {
+     "en": "voice concern about",
+     "vi": "lên tiếng bày tỏ lo ngại về",
+     "ex": "Several parents have voiced concern about the new road."
+    },
+    {
+     "en": "lend support to",
+     "vi": "ủng hộ, làm cho thêm vững",
+     "ex": "The latest figures lend support to her theory."
+    },
+    {
+     "en": "do justice to",
+     "vi": "lột tả được hết cái hay của",
+     "ex": "No photograph can do justice to this view."
+    },
+    {
+     "en": "take offence at",
+     "vi": "phật ý, tự ái vì",
+     "ex": "He took offence at a joke about his hat."
+    },
+    {
+     "en": "wreak havoc on",
+     "vi": "tàn phá, làm đảo lộn",
+     "ex": "The storm wreaked havoc on the power supply."
+    },
+    {
+     "en": "reap the benefits of",
+     "vi": "gặt hái lợi ích từ",
+     "ex": "They are now reaping the benefits of years of planning."
+    },
+    {
+     "en": "defeat the purpose of",
+     "vi": "làm mất hết ý nghĩa của",
+     "ex": "Checking your messages all day defeats the purpose of a holiday."
+    },
+    {
+     "en": "strike a chord with",
+     "vi": "chạm tới lòng, gợi sự đồng cảm ở",
+     "ex": "Her speech struck a chord with young voters."
+    },
+    {
+     "en": "make headway",
+     "vi": "tiến triển (dù khó khăn)",
+     "ex": "The police are at last making headway in the case."
+    },
+    {
+     "en": "gather pace",
+     "vi": "diễn ra ngày càng nhanh",
+     "ex": "After a slow start, the building work is gathering pace."
+    },
+    {
+     "en": "pay tribute to",
+     "vi": "bày tỏ lòng kính trọng, biết ơn với",
+     "ex": "In her speech, the mayor paid tribute to the volunteers."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-1",
+     "prompt": "Working two jobs for years eventually took its ___ on his marriage.",
+     "options": [
+      "damage",
+      "price",
+      "toll",
+      "harm"
+     ],
+     "answer": 2,
+     "explain": "“Took its … on” là take its toll on: gây hại dần dần. Damage và harm đúng về nghĩa, nhưng đi với do: do damage to, do harm to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-2",
+     "prompt": "The new town hall ___ an unfortunate resemblance to a prison.",
+     "options": [
+      "wears",
+      "holds",
+      "lifts",
+      "bears"
+     ],
+     "answer": 3,
+     "explain": "“… a resemblance to” đi với bear: có nét giống. Wear cũng là mang trên người, nhưng thường đi với quần áo, trang sức hoặc nét mặt: wear a smile."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-3",
+     "prompt": "He paid for the house in cash, which naturally ___ the suspicion of his neighbours.",
+     "options": [
+      "arose",
+      "aroused",
+      "alarmed",
+      "alerted"
+     ],
+     "answer": 1,
+     "explain": "“… the suspicion” đi với arouse: làm nảy sinh nghi ngờ. Arose (từ arise) nghĩa là tự nảy sinh và không có tân ngữ; alarm và alert đi với người, không đi với suspicion."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-4",
+     "prompt": "Local fishermen have ___ concern about the plan to widen the harbour.",
+     "options": [
+      "voiced",
+      "told",
+      "spoken",
+      "talked"
+     ],
+     "answer": 0,
+     "explain": "“… concern about” đi với voice, ở đây là động từ: lên tiếng bày tỏ. Ba từ kia cũng là “nói”, nhưng told cần người nghe, còn spoken và talked đi thẳng với about."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-5",
+     "prompt": "The discovery of a second ship ___ support to the view that the harbour was once far larger.",
+     "options": [
+      "borrows",
+      "hires",
+      "lends",
+      "pays"
+     ],
+     "answer": 2,
+     "explain": "“… support to the view” là lend support to: làm cho ý kiến ấy thêm vững. Pay đi với attention, tribute, a visit, không đi với support."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-2-6",
+     "prompt": "I took hundreds of pictures, but none of them does ___ to the colours of the forest in October. (một từ, bắt đầu bằng j)",
+     "answers": [
+      "justice"
+     ],
+     "explain": "“Does … to the colours” là do justice to: lột tả hết vẻ đẹp. Justice bình thường là công lý, nhưng ở cụm này là “cho xứng”, không có mạo từ."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-tu-di-doi-2-7",
+     "wrong": "She made offence at his remark about her cooking.",
+     "answers": [
+      "She took offence at his remark about her cooking.",
+      "She took offense at his remark about her cooking.",
+      "She has taken offence at his remark about her cooking.",
+      "She was offended by his remark about her cooking.",
+      "She was offended at his remark about her cooking."
+     ],
+     "explain": "Phật ý vì điều gì là take offence at, không đi với make. Còn làm người khác phật ý là cause offence hoặc give offence."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-8",
+     "prompt": "A sudden frost in May can ___ havoc on fruit farms.",
+     "options": [
+      "wreck",
+      "wreak",
+      "ruin",
+      "spoil"
+     ],
+     "answer": 1,
+     "explain": "“… havoc on” đi với wreak /riːk/: gây tàn phá. Wreck /rek/ trông rất giống, nhưng nghĩa là phá hỏng và đi thẳng với thứ bị hỏng: wreck the farm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-9",
+     "prompt": "Towns that planted trees forty years ago are now ___ the benefits: cooler streets and cleaner air.",
+     "options": [
+      "reaping",
+      "picking",
+      "plucking",
+      "digging"
+     ],
+     "answer": 0,
+     "explain": "“… the benefits” đi với reap: gặt hái, như gặt thứ mình đã gieo. Pick cũng là hái, nhưng đi với hoa quả thật: pick apples."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-10",
+     "prompt": "Driving to the gym when it is only 500 metres away rather ___ the purpose of going there.",
+     "options": [
+      "conquers",
+      "overcomes",
+      "outruns",
+      "defeats"
+     ],
+     "answer": 3,
+     "explain": "“… the purpose of” đi với defeat: làm mất hết ý nghĩa của việc ấy. Overcome cũng là đánh bại, nhưng đi với khó khăn, nỗi sợ: overcome a fear."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-11",
+     "prompt": "The film about an ageing bus driver ___ a chord with audiences all over the country.",
+     "options": [
+      "beat",
+      "kicked",
+      "struck",
+      "knocked"
+     ],
+     "answer": 2,
+     "explain": "“… a chord with audiences” là strike a chord with, quá khứ struck: gợi sự đồng cảm. Beat cũng là đánh, nhưng đi với a drum hoặc đối thủ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-2-12",
+     "prompt": "The talks have hardly moved forward since Monday. → The two sides have ___ since Monday. (HEADWAY, 3–4 từ)",
+     "answers": [
+      "made little headway",
+      "made very little headway",
+      "made hardly any headway",
+      "hardly made any headway",
+      "hardly made headway",
+      "barely made headway",
+      "scarcely made headway",
+      "made minimal headway",
+      "made scarcely any headway",
+      "scarcely made any headway",
+      "made barely any headway",
+      "barely made any headway",
+      "made almost no headway",
+      "made virtually no headway",
+      "made practically no headway",
+      "not made much headway",
+      "been making little headway"
+     ],
+     "explain": "“Hardly moved forward” là make little headway. Headway đi với make, không đếm được nên không có a.",
+     "meaning": {
+      "en": "The two sides have made little headway since Monday.",
+      "vi": "Từ hôm thứ Hai đến nay, hai bên hầu như chẳng tiến triển được gì."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-2-13",
+     "prompt": "The move away from cash is ___ pace: last year one shop in three stopped accepting coins.",
+     "options": [
+      "collecting",
+      "gathering",
+      "assembling",
+      "harvesting"
+     ],
+     "answer": 1,
+     "explain": "“… pace” đi với gather: ngày càng nhanh. Collect cũng là gom lại, nhưng đi với đồ vật: collect stamps, collect data."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-2-14",
+     "prompt": "Before the match, both teams paid ___ to their former coach, who died last week. (một từ, bắt đầu bằng t)",
+     "answers": [
+      "tribute",
+      "tributes"
+     ],
+     "explain": "“Paid … to their former coach, who died last week” là pay tribute to: bày tỏ lòng kính trọng. Cụm này thường không có mạo từ."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Tính từ đi với danh từ",
+   "task": "Learn the fourteen phrases. Then complete or correct each sentence. Ask which picture English uses with the noun.",
+   "words": [
+    {
+     "en": "a stumbling block",
+     "vi": "trở ngại, chỗ mắc",
+     "ex": "Money was the main stumbling block in the talks."
+    },
+    {
+     "en": "a narrow escape",
+     "vi": "lần thoát nạn trong gang tấc",
+     "ex": "The driver had a narrow escape when a tree fell across the road."
+    },
+    {
+     "en": "a slim chance",
+     "vi": "cơ may mong manh",
+     "ex": "There is still a slim chance of finding the ring."
+    },
+    {
+     "en": "a fine line between",
+     "vi": "ranh giới mong manh giữa",
+     "ex": "There is a fine line between courage and foolishness."
+    },
+    {
+     "en": "an uphill struggle",
+     "vi": "cuộc vật lộn gian nan",
+     "ex": "After the accident, learning to walk again was an uphill struggle."
+    },
+    {
+     "en": "dire consequences",
+     "vi": "hậu quả thảm khốc",
+     "ex": "A small mistake here could have dire consequences."
+    },
+    {
+     "en": "an ulterior motive",
+     "vi": "động cơ ngầm, ý đồ giấu kín",
+     "ex": "I suspect that he had an ulterior motive for helping us."
+    },
+    {
+     "en": "an overwhelming majority",
+     "vi": "đại đa số, đa số áp đảo",
+     "ex": "An overwhelming majority of the members voted yes."
+    },
+    {
+     "en": "the driving force behind",
+     "vi": "người hoặc động lực chính đứng sau",
+     "ex": "She was the driving force behind the festival."
+    },
+    {
+     "en": "scant attention",
+     "vi": "sự để ý quá ít ỏi",
+     "ex": "The report paid scant attention to the costs."
+    },
+    {
+     "en": "a knock-on effect",
+     "vi": "tác động dây chuyền",
+     "ex": "The strike had a knock-on effect on hotels and taxis."
+    },
+    {
+     "en": "a daunting prospect",
+     "vi": "viễn cảnh khiến người ta nản, ngại",
+     "ex": "Speaking to five hundred people is a daunting prospect."
+    },
+    {
+     "en": "common ground",
+     "vi": "điểm chung về ý kiến, quyền lợi",
+     "ex": "The two parties found some common ground on schools."
+    },
+    {
+     "en": "sound advice",
+     "vi": "lời khuyên đúng đắn, đáng tin",
+     "ex": "My aunt always gives sound advice about money."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-1",
+     "prompt": "The price is no longer a problem; the main stumbling ___ now is the date of delivery.",
+     "options": [
+      "wall",
+      "barrier",
+      "rock",
+      "block"
+     ],
+     "answer": 3,
+     "explain": "“The main stumbling …” đi với block: chỗ mắc khiến việc chưa xong. Barrier cũng là vật cản, nhưng không đi với stumbling: a barrier to trade."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-2",
+     "prompt": "The climbers had a ___ escape when the ice broke just behind them.",
+     "options": [
+      "thin",
+      "narrow",
+      "slight",
+      "tight"
+     ],
+     "answer": 1,
+     "explain": "“The ice broke just behind them”: thoát trong gang tấc là a narrow escape. Tight cũng là hẹp, chật, nhưng đi với a budget, a schedule, a corner."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-3",
+     "prompt": "Nobody has seen the boat for six days, and there is only a ___ chance of finding the crew alive.",
+     "options": [
+      "slim",
+      "lean",
+      "skinny",
+      "tight"
+     ],
+     "answer": 0,
+     "explain": "Cơ may mong manh là a slim chance. Lean và skinny cũng là gầy, nhưng tả người, thịt hoặc quần áo: lean meat, skinny jeans."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-4",
+     "prompt": "There is a ___ line between being honest and being rude, and he crosses it every day.",
+     "options": [
+      "light",
+      "weak",
+      "fine",
+      "minor"
+     ],
+     "answer": 2,
+     "explain": "“A … line between … and …” đi với fine, ở đây là rất mảnh, không phải tốt. Light cũng là nhẹ, mỏng, nhưng đi với clothes, rain, không đi với cụm này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-5",
+     "prompt": "For a small shop without a website, attracting young customers is an ___ struggle.",
+     "options": [
+      "upward",
+      "uphill",
+      "ascending",
+      "upstairs"
+     ],
+     "answer": 1,
+     "explain": "Việc gian nan như leo dốc là an uphill struggle. Upward cũng là hướng lên, nhưng đi với a trend, a movement: chỉ nói chiều đi lên, không nói gian nan."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-6",
+     "prompt": "Cutting the safety budget could have ___ consequences for the miners.",
+     "options": [
+      "sore",
+      "fierce",
+      "hopeless",
+      "dire"
+     ],
+     "answer": 3,
+     "explain": "“… consequences” đi với dire: hậu quả thảm khốc. Fierce cũng là dữ dội, nhưng đi với competition, criticism, a fight."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-7",
+     "prompt": "He says that he only wants to help, but I can't help feeling that he has an ___ motive.",
+     "options": [
+      "ulterior",
+      "interior",
+      "underground",
+      "inferior"
+     ],
+     "answer": 0,
+     "explain": "“He says … but” cho biết còn một ý đồ khác được giấu: an ulterior motive. Interior trông gần giống và cũng gợi “bên trong”, nhưng nói về bên trong nhà, xe: interior design."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-3-8",
+     "prompt": "An ___ majority of the staff, 94 per cent, want to keep the four-day week. (OVERWHELM ở dạng đúng, một từ)",
+     "answers": [
+      "overwhelming"
+     ],
+     "explain": "“94 per cent” là đa số áp đảo: an overwhelming majority. Dạng -ing vì đa số ấy áp đảo bên kia; overwhelmed là bị choáng ngợp."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-9",
+     "prompt": "Her grandmother was the driving ___ behind the project: without her it would never have started.",
+     "options": [
+      "strength",
+      "muscle",
+      "force",
+      "might"
+     ],
+     "answer": 2,
+     "explain": "“The driving … behind” đi với force: người đẩy mọi việc chạy. Strength cũng là sức mạnh, nhưng nói về sức hoặc điểm mạnh của một người, không đi với driving."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-10",
+     "prompt": "The guidebook pays ___ attention to the south of the island, which gets half a page.",
+     "options": [
+      "scarce",
+      "sparse",
+      "rare",
+      "scant"
+     ],
+     "answer": 3,
+     "explain": "“Half a page” là quá ít: pay scant attention to. Scarce cũng là ít, nhưng nói về thứ người ta cần mà thiếu: scarce resources; sparse là thưa: sparse hair."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-tu-di-doi-3-11",
+     "wrong": "The delay had a knock-on effect to every other train that day.",
+     "answers": [
+      "The delay had a knock-on effect on every other train that day.",
+      "The delay had a knock-on effect upon every other train that day.",
+      "The delay had a knock-on effect for every other train that day."
+     ],
+     "explain": "Effect đi với on: have a knock-on effect on something. To là dịch theo chữ “đến” trong “ảnh hưởng đến”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-12",
+     "prompt": "Having to start again in a new country at the age of sixty is a daunting ___.",
+     "options": [
+      "prospect",
+      "view",
+      "scene",
+      "forecast"
+     ],
+     "answer": 0,
+     "explain": "Nghĩ tới việc sắp phải làm mà ngại là a daunting prospect. View và scene cũng là cảnh, nhưng là cảnh nhìn thấy bằng mắt; forecast là dự báo thời tiết hoặc số liệu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-tu-di-doi-3-13",
+     "prompt": "The two sides disagree about absolutely everything. → There is no ___ between the two sides. (COMMON, 2 từ, từ thứ hai bắt đầu bằng g)",
+     "answers": [
+      "common ground"
+     ],
+     "explain": "“Disagree about absolutely everything” tức là không có điểm chung nào: no common ground. Ground ở nghĩa này không đếm được, không thêm s.",
+     "meaning": {
+      "en": "There is no common ground between the two sides.",
+      "vi": "Hai bên không có lấy một điểm chung nào."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-3-14",
+     "prompt": "If you are buying your first flat, this little book is full of ___ advice.",
+     "options": [
+      "true",
+      "fit",
+      "sound",
+      "exact"
+     ],
+     "answer": 2,
+     "explain": "“… advice” đi với sound, ở đây là đúng đắn, đáng tin, không phải âm thanh. True dịch là “đúng”, nhưng nói về điều có thật: a true story."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ nhất có tám chỗ trống",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "A language comes home",
+     "paras": [
+      "When Morag Linnell began to record the last speakers of Sarrish, the old language of a small northern island, only eleven of them were left, and the youngest was seventy-eight. Friends warned her that she had an uphill (1) ______ ahead of her. Its grammar was (2) ______ difficult: every scholar of languages had heard stories about it. Hardly anything had ever been written down, and for decades the island's school had paid the language only (3) ______ attention: pupils were taught in English and told that Sarrish would get them nowhere.",
+      "Some of the old people were suspicious at first. What could a retired nurse want with their stories? But Linnell had no (4) ______ motive. She simply wished to understand the songs that her grandmother used to sing, and she came back week after week until they believed her. The recordings might have ended up in a cupboard if the local radio station had not offered her ten minutes every Sunday evening. Her short programme struck a (5) ______ with families who had grown up thinking of the language as something to hide.",
+      "Evening classes were opened, a children's choir was founded, and from then on the movement (6) ______ pace. Today about four hundred people use Sarrish every day, which is a far (7) ______ from the eleven with whom it all began. Linnell, now eighty-three, does not pretend that the language is safe. Television and the internet still (8) ______ a threat to it, she says, because most young people will always find more to watch in English. But when two boys argued in Sarrish outside her window last week, she put down her book and listened to every word."
+     ]
+    }
+   ],
+   "gloss": {
+    "morag linnell": "",
+    "sarrish": "",
+    "youngest": "người trẻ nhất",
+    "seventy-eight": "bảy mươi tám",
+    "uphill": "lên dốc",
+    "hardly anything": "hầu như không có gì",
+    "would get them nowhere": "sẽ chẳng giúp gì được cho họ",
+    "suspicious": "nghi ngờ, e dè",
+    "recordings": "các bản ghi âm",
+    "ended up in": "cuối cùng nằm lại trong",
+    "struck": "quá khứ của strike, nghĩa gốc là đánh, gõ",
+    "grown up thinking of": "lớn lên với suy nghĩ coi (điều gì) là",
+    "was founded": "được thành lập",
+    "from then on": "từ đó trở đi",
+    "movement": "phong trào",
+    "eighty-three": "tám mươi ba",
+    "boys": "cậu bé",
+    "put down her book": "đặt cuốn sách đang đọc xuống"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-1",
+     "prompt": "Gap 1",
+     "options": [
+      "trouble",
+      "quarrel",
+      "struggle",
+      "combat"
+     ],
+     "answer": 2,
+     "explain": "“An uphill …” đi với struggle: cuộc vật lộn gian nan. Trouble cũng nói về khó khăn, nhưng thường không đếm được nên không đi với an, và không đi với uphill."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-2",
+     "prompt": "Gap 2",
+     "options": [
+      "guiltily",
+      "notoriously",
+      "popularly",
+      "reputably"
+     ],
+     "answer": 1,
+     "explain": "“… difficult” là khó có tiếng: notoriously difficult. Reputably cũng gợi danh tiếng, nhưng theo nghĩa tốt: một cách đáng tin cậy, không đi với difficult."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-3",
+     "prompt": "Gap 3",
+     "options": [
+      "scarce",
+      "thin",
+      "sparse",
+      "scant"
+     ],
+     "answer": 3,
+     "explain": "“Paid the language only … attention” là pay scant attention to: gần như không để ý. Scarce cũng là ít, nhưng nói về thứ khan hiếm như nước, thức ăn, việc làm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-4",
+     "prompt": "Gap 4",
+     "options": [
+      "ulterior",
+      "exterior",
+      "undercover",
+      "inferior"
+     ],
+     "answer": 0,
+     "explain": "“She simply wished to …”: bà không giấu ý đồ nào khác, no ulterior motive. Undercover cũng là bí mật, nhưng đi với cảnh sát hay phóng viên: an undercover agent."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-5",
+     "prompt": "Gap 5",
+     "options": [
+      "tune",
+      "chord",
+      "string",
+      "melody"
+     ],
+     "answer": 1,
+     "explain": "“Struck a … with families” là strike a chord with: chạm tới lòng người nghe. Tune và melody cũng là nhạc, nhưng đi với play, sing, hum."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-6",
+     "prompt": "Gap 6",
+     "options": [
+      "gathered",
+      "assembled",
+      "collected",
+      "harvested"
+     ],
+     "answer": 0,
+     "explain": "“The movement … pace” đi với gather: phong trào lan ngày càng nhanh. Assembled và collected cũng là gom lại, nhưng đi với người hoặc đồ vật."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-7",
+     "prompt": "Gap 7",
+     "options": [
+      "call",
+      "shout",
+      "cry",
+      "scream"
+     ],
+     "answer": 2,
+     "explain": "“A far … from the eleven” là a far cry from: khác xa với, một cụm bạn đã gặp ở đầu khóa C1 (ở đây là khác theo hướng tốt lên). Call và shout cũng là tiếng gọi, nhưng không đi với a far … from."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-4-8",
+     "prompt": "Gap 8",
+     "options": [
+      "put",
+      "place",
+      "set",
+      "pose"
+     ],
+     "answer": 3,
+     "explain": "“… a threat to it” đi với pose: pose a threat to, cũng đã học ở đầu khóa C1. Put, place và set đều là đặt, nhưng không đi với threat."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ hai có tám chỗ trống",
+   "task": "Read the text and decide which answer best fits each gap.",
+   "texts": [
+    {
+     "title": "Back into the river",
+     "paras": [
+      "The port of Varnholt is one of the most (1) ______ populated cities on its coast. Its history is (2) ______ linked with the river that runs through it, yet for almost a century nobody would have dreamt of swimming there. Factories had turned the water brown, and anyone who fell in was taken straight to hospital.",
+      "When Ines Falk, a schoolteacher, suggested opening the river to swimmers, most people laughed. The council's engineers did not, but they (3) ______ concern about the cost. For two years supporters and opponents of the plan quarrelled, until a group of doctors found some common (4) ______ between them. The doctors (5) ______ a clear distinction between the upper river, which could be cleaned within a few years, and the harbour, where the work might take decades, and both sides agreed to begin with the former.",
+      "The first official swim took place last June, and the city is already (6) ______ the benefits. Fewer people leave town on hot weekends, and the clean water has had a welcome knock-on (7) ______ on the streets nearby: cafés have opened there, and pupils who used to spend their breaks staring at a screen now spend them on the bank. In a recent survey, an (8) ______ majority of the inhabitants said that they wanted the harbour cleaned as well. Falk, who swims every morning on her way to school, is delighted but not wildly optimistic. “Thirty years, if we are lucky,” she says. “But then that is what the engineers told me about this part, and it took six.”"
+     ]
+    }
+   ],
+   "gloss": {
+    "varnholt": "",
+    "ines falk": "",
+    "populated": "có người ở",
+    "would have dreamt of": "dám nghĩ tới chuyện",
+    "turned the water brown": "làm nước ngả màu nâu",
+    "schoolteacher": "giáo viên",
+    "swimmers": "người bơi",
+    "supporters": "những người ủng hộ",
+    "opponents": "những người phản đối",
+    "quarrelled": "cãi nhau",
+    "the former": "cái thứ nhất (trong hai thứ vừa nói)",
+    "knock-on": "dây chuyền, kéo theo",
+    "staring at": "nhìn chằm chằm vào",
+    "inhabitants": "cư dân",
+    "wildly optimistic": "lạc quan quá mức",
+    "but then": "nhưng mà nghĩ lại thì"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-1",
+     "prompt": "Gap 1",
+     "options": [
+      "solidly",
+      "densely",
+      "firmly",
+      "narrowly"
+     ],
+     "answer": 1,
+     "explain": "“… populated cities” đi với densely: đông dân. Solidly cũng gợi ý đặc, chắc, nhưng đi với built: a solidly built house."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-2",
+     "prompt": "Gap 2",
+     "options": [
+      "irresistibly",
+      "helplessly",
+      "unbearably",
+      "inextricably"
+     ],
+     "answer": 3,
+     "explain": "Lịch sử thành phố gắn chặt với con sông: inextricably linked with. Irresistibly là không cưỡng lại nổi, đi với charming, attractive, không đi với linked."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-3",
+     "prompt": "Gap 3",
+     "options": [
+      "voiced",
+      "pronounced",
+      "talked",
+      "told"
+     ],
+     "answer": 0,
+     "explain": "“… concern about the cost” đi với voice: lên tiếng bày tỏ lo ngại. Pronounce cũng dính tới giọng nói, nhưng là phát âm một từ hoặc tuyên bố một điều."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-4",
+     "prompt": "Gap 4",
+     "options": [
+      "floor",
+      "field",
+      "ground",
+      "soil"
+     ],
+     "answer": 2,
+     "explain": "Hai bên đang cãi nhau thì tìm ra điểm chung: common ground. Floor và soil cũng là nền, là đất, nhưng không ghép với common để nói về ý kiến."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-5",
+     "prompt": "Gap 5",
+     "options": [
+      "pulled",
+      "drew",
+      "dragged",
+      "wrote"
+     ],
+     "answer": 1,
+     "explain": "“… a clear distinction between” đi với draw, quá khứ drew: phân biệt rõ, một cụm bạn đã gặp ở đầu khóa C1. Pull và drag cũng là kéo, nhưng thường là kéo người hoặc đồ vật, không đi với distinction."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-6",
+     "prompt": "Gap 6",
+     "options": [
+      "picking",
+      "ploughing",
+      "reaping",
+      "sowing"
+     ],
+     "answer": 2,
+     "explain": "“Already … the benefits” là đang hưởng kết quả: reaping the benefits. Sow là gieo, tức là lúc mới bắt đầu làm, ngược với lúc gặt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-7",
+     "prompt": "Gap 7",
+     "options": [
+      "effect",
+      "result",
+      "outcome",
+      "product"
+     ],
+     "answer": 0,
+     "explain": "“Has had a welcome knock-on … on” là have a knock-on effect on: tác động dây chuyền. Result và outcome cũng là kết quả, nhưng đi với of, không đi với have … on."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-tu-di-doi-5-8",
+     "prompt": "Gap 8",
+     "options": [
+      "excessive",
+      "extreme",
+      "intense",
+      "overwhelming"
+     ],
+     "answer": 3,
+     "explain": "“An … majority” đi với overwhelming: đa số áp đảo. Extreme cũng là tột độ, nhưng đi với heat, poverty, caution, không đi với majority."
+    }
+   ]
+  }
+ ]
+}

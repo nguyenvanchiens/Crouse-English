@@ -5,7 +5,7 @@ import { freshWords } from "./new-words";
 import { comingOf, type Coming } from "./part-text";
 import type { PracticePack } from "./practice";
 import { addDays, type ProgressState } from "./progress-core";
-import { storyNow } from "./stories";
+import { storyBefore, storyLine } from "./stories";
 import type { KeyedWord, Waiting, WordBook } from "./word-book";
 
 /**
@@ -29,7 +29,7 @@ export interface Tomorrow {
   next: Coming | null;
   /** new words from the word bank, which open the day or follow its review: how many, of which topic, and the first of them */
   bunch: { count: number; topic: string; words: string[] } | null;
-  /** the story that opens the day, by its Vietnamese title */
+  /** the story or the exam practice that opens the day, in a line (storyLine) */
   story?: string;
 }
 
@@ -66,12 +66,13 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing, 
       ? comingOf(study.lesson, part, pack !== null && pack.course === study.course.slug && pack.lesson === study.lesson.slug)
       : null;
   const load = { words: words.length, mistakes: dueMistakes(state.mistakes, day).length, taught: taught.length, added: added.length };
-  const reviewFirst = needsReview(waitingFor(load), state.reviews.run);
-  const coming = ahead(reviewFirst, waitingFor(load));
+  const waits = waitingFor(load);
+  const reviewFirst = needsReview(waits, state.reviews.run);
+  const coming = ahead(reviewFirst, waits);
   const bunch = coming?.now ? { count: Math.min(BUNCH, coming.words.length), topic: coming.topic.title, words: coming.words.slice(0, NAMED).map((x) => x.w) } : null;
   if (!reviewFirst && bunch) return { kind: "bunch", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch };
-  const story = !reviewFirst && study && study.kind !== "test" ? storyNow(study.course, state, day) : null;
-  if (story) return { kind: "story", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch, story: story.vi };
+  const story = !reviewFirst && study ? storyBefore(study, state, day, waits) : null;
+  if (story) return { kind: "story", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch, story: storyLine(story) };
   if (reviewFirst || !study || study.kind === "done") {
     const plan = reviewPlan(load);
     if (!asksAnything(plan)) return null;

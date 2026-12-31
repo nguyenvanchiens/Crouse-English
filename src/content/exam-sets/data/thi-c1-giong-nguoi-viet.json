@@ -1,0 +1,484 @@
+{
+ "slug": "thi-c1-giong-nguoi-viet",
+ "level": "C1",
+ "vi": "Đọc ra giọng và ý ngầm của người viết",
+ "lead": "Bạn sẽ đọc một bài báo có giọng mỉa nhẹ và nhận ra người viết muốn gì, đưa ví dụ để làm gì, đang cười ai. Bạn cũng chọn đầu đề hợp giọng cho hai mẩu ngắn, rồi tìm xem trong bốn người viết nhận xét về một cuốn sách, ai nghĩ gì.",
+ "how": {
+  "title": "Cách làm bài hỏi về mục đích, thái độ và ý ngầm",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 cho một bài báo dài với các câu hỏi bốn lựa chọn, nhưng ít hỏi chuyện gì đã xảy ra. Câu hỏi thường là: người viết **đưa ví dụ này để làm gì** (in order to), **ngụ ý gì** (imply, suggest), **nghĩ gì** (attitude), **đang cười ai** (mock). Câu trả lời thường không nằm gọn trong một câu nào; bạn phải ghép lời viết với sự việc được kể."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc đầu đề, đoạn đầu và đoạn cuối để đoán giọng: nghiêm, đùa, tiếc hay giận. **Bước 2.** Đọc cả bài, bên mỗi đoạn ghi một ý ngắn. **Bước 3.** Đọc câu hỏi, che bốn lựa chọn, tự trả lời bằng lời của mình. **Bước 4.** Mở ra, chọn câu gần với lời bạn nhất. **Bước 5.** Với câu hỏi về một ví dụ, đọc câu **ngay trước và ngay sau** ví dụ: nó thường phục vụ cho ý ở đó."
+   },
+   {
+    "kind": "example",
+    "en": "The hotel had thought of everything. There was a card about saving water, printed on thick paper, in eleven languages. There was no water.",
+    "vi": "Khách sạn đã nghĩ đến mọi thứ. Có một tấm thẻ nhắc tiết kiệm nước, in trên giấy dày, bằng mười một thứ tiếng. Nước thì không có.",
+    "note": "Lời thì khen (had thought of everything), sự việc thì dở (There was no water). Lời và việc không khớp nhau là dấu hiệu mỉa mai. Vậy tấm thẻ được kể ra để cho thấy khách sạn lo hình thức mà quên điều chính, chứ không phải để khen họ giữ môi trường."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Dấu hiệu mỉa mai",
+     "Ví dụ",
+     "Ý thật"
+    ],
+    "rows": [
+     [
+      "Khen, nhưng việc kể ra lại dở",
+      "The guide was most helpful: he pointed at the rain and said “rain”.",
+      "Chẳng giúp được gì"
+     ],
+     [
+      "Lời lẽ to tát cho một chuyện nhỏ",
+      "After long negotiations, my son agreed to eat a carrot.",
+      "Tự cười cảnh nhà mình"
+     ],
+     [
+      "Chữ của người khác đặt trong ngoặc kép",
+      "The “express” service took nine days.",
+      "Gọi là nhanh mà rất chậm"
+     ],
+     [
+      "Nói giảm",
+      "It was not the warmest room I have slept in.",
+      "Phòng lạnh"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Từ tả giọng trong đáp án",
+     "Nghĩa",
+     "Phân biệt với"
+    ],
+    "rows": [
+     [
+      "wry",
+      "Hài mà hơi chua, có khi tự cười mình",
+      "sarcastic: mỉa để làm người khác đau"
+     ],
+     [
+      "scathing",
+      "Chỉ trích rất gay gắt",
+      "critical: có chê, nhưng có thể nhẹ nhàng"
+     ],
+     [
+      "resigned",
+      "Không thích nhưng đành chịu",
+      "content: hài lòng thật sự"
+     ],
+     [
+      "detached",
+      "Kể như người ngoài cuộc, không lộ cảm xúc",
+      "indifferent: chẳng quan tâm"
+     ],
+     [
+      "affectionate",
+      "Trìu mến, có khi vẫn trêu",
+      "sentimental: ủy mị quá mức"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ghép nhận định với người viết.** Gạch dưới hai ý trong mỗi nhận định, vì người được chọn phải khớp **cả hai**. Ví dụ, với nhận định “thích khách sạn nhưng thấy giá quá cao”, người được chọn phải vừa khen khách sạn vừa chê giá. Nhiều người có thể cùng nhắc đến giá phòng, nhưng chỉ một người chê nó. Mỗi người có thể được chọn nhiều lần."
+   },
+   {
+    "kind": "tip",
+    "body": "Ba loại đáp án bẫy hay gặp: **đúng với bài nhưng không trả lời câu hỏi**; **mạnh hơn bài** (bài chỉ cười nhẹ mà đáp án nói tức giận); **đúng một nửa**, như đúng việc nhưng sai người. Với đầu đề, hãy hỏi thêm: nó có cùng giọng với bài không, vui, giận hay tiếc?"
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đoán giọng từ đầu đề, đoạn đầu và đoạn cuối.",
+     "Che bốn lựa chọn, tự trả lời trước.",
+     "Hỏi về ví dụ thì đọc **câu ngay trước và ngay sau** ví dụ.",
+     "Lời khen mà không khớp với sự việc thì thường là mỉa mai.",
+     "Loại đáp án mạnh hơn bài, hoặc chỉ đúng một nửa."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Bài báo: hôm nay chúng tôi phục vụ thế nào?",
+   "task": "Read the newspaper column. For questions 1–6, choose the answer which you think fits best according to the text.",
+   "texts": [
+    {
+     "title": "How did we do today?",
+     "paras": [
+      "Last Tuesday I bought a light bulb. It is a good bulb: it goes on when I press the switch and off when I press it again, and I had considered our relationship complete. The shop had not. By the time I reached home, it had written to ask how I would rate my experience on a scale of one to ten, and whether I would recommend the bulb to friends and family. I tried to imagine the dinner at which I would do so.",
+      "Since then I have been keeping count. In seven days I was invited to give my opinion of a bus journey, a haircut, a packet of seeds and, in the washroom of an airport, the washroom, by pressing one of five plastic faces with a wet finger. My dentist wished to know how likely I was to return. As he was still holding the drill, I said very.",
+      "I do not blame the people who send these things. Somewhere in every company there is a room, and in the room there is a chart, and the line on the chart must go up. When I was a young waiter, the owner of our restaurant found out what his customers thought by standing beside the door and looking at their faces as they left. It took him four seconds a table, and he could not have drawn a chart of it to save his life. He did, however, change the soup.",
+      "That is what puzzles me about the great age of feedback. I have told the railway company eleven times that my train was late. On each occasion I have been thanked for my valuable opinion, and on each occasion, no doubt, my valuable opinion has been added to all the others, and the train has gone on being late, only now with an average of 2.3. We used to complain and be ignored. Now we complain and are measured, and we are supposed to feel that this is progress.",
+      "The real harm is done elsewhere. Behind most of these surveys stands a person whom I am asked to judge: Kevin, who carried a sofa up four flights of stairs, or the young woman at the bank who kept her patience with me after I had lost mine. A friend who manages such people tells me that, in her firm, an eight counts as a failure. An eight! At my school an eight got you a bicycle. So I give everybody ten, the heroic and the merely present alike, and so, I suspect, do you; and between us we have made ten mean nothing at all, except perhaps “please do not punish Kevin”.",
+      "Only once have I tried to break the habit. When the man who repaired my boiler had gone, I ignored the survey, found the address of his firm and wrote him a letter, on paper, with a stamp, saying that he had been careful, funny and honest about what did not need replacing. Three days later he rang me up. He had been there for nineteen years, he said, and he had an average of 9.6, and nobody had ever told him why. He read one sentence of my letter back to me, twice. Then, being well trained, he asked whether there was anything he could have done better."
+     ]
+    }
+   ],
+   "gloss": {
+    "light bulb": "bóng đèn",
+    "by the time I reached home": "lúc tôi về đến nhà",
+    "seeds": "hạt giống",
+    "washroom": "nhà vệ sinh",
+    "wished to": "muốn",
+    "was still holding": "vẫn đang cầm",
+    "line on the chart": "đường biểu diễn trên biểu đồ",
+    "four seconds a table": "mỗi bàn bốn giây",
+    "to save his life": "dù có cố đến mấy (cũng không nổi)",
+    "thanked": "cảm ơn",
+    "has gone on being late": "vẫn cứ trễ",
+    "four flights of stairs": "bốn tầng cầu thang",
+    "after I had lost mine": "sau khi tôi đã hết kiên nhẫn",
+    "got you": "giúp bạn được thưởng",
+    "heroic": "tận tụy hết mình",
+    "merely present": "chỉ có mặt cho có",
+    "break the habit": "bỏ thói quen ấy",
+    "boiler": "nồi đun nước nóng trong nhà",
+    "rang me up": "gọi điện cho tôi"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-1-1",
+     "prompt": "What does the writer suggest by saying “I had considered our relationship complete”?",
+     "options": [
+      "The shop had failed to explain how the bulb worked.",
+      "So ordinary a purchase calls for no further contact.",
+      "The quality of the bulb was beyond all criticism.",
+      "It would be unwise to buy from that shop again."
+     ],
+     "answer": 1,
+     "explain": "Mua xong, bóng sáng, thế là hết chuyện; chữ to tát relationship dùng cho một cái bóng đèn là để đùa. Người viết có khen “It is a good bulb”, nhưng complete ở đây là đã xong, không phải hoàn hảo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-1-2",
+     "prompt": "The writer mentions the bus journey, the haircut, the seeds and the washroom in order to",
+     "options": [
+      "show how much one busy week can hold.",
+      "prove that customers enjoy giving marks.",
+      "complain of poor service in various places.",
+      "show that nothing is too trivial to be rated."
+     ],
+     "answer": 3,
+     "explain": "“I have been keeping count” là đếm những lần bị hỏi ý kiến, và danh sách càng về cuối càng vặt vãnh, đến cả nhà vệ sinh. Người viết không hề nói chỗ nào phục vụ tồi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-1-3",
+     "prompt": "What is the purpose of the story about the restaurant owner?",
+     "options": [
+      "to contrast noticing and acting with collecting figures",
+      "to suggest that small firms ought to keep better records",
+      "to explain why the writer gave up working as a waiter",
+      "to show that diners used to be a great deal easier to please"
+     ],
+     "answer": 0,
+     "explain": "Ông chủ không vẽ nổi biểu đồ, nhưng “He did, however, change the soup”: nhìn mặt khách rồi sửa ngay. Súp phải đổi, tức là khách ngày ấy cũng có điều không vừa ý, nên không thể nói họ dễ tính hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-1-4",
+     "prompt": "What does the writer imply about the railway company?",
+     "options": [
+      "It takes far too long to answer its passengers.",
+      "It does not believe what its passengers report.",
+      "It records complaints instead of dealing with them.",
+      "It has become a little more punctual since the survey."
+     ],
+     "answer": 2,
+     "explain": "Ý kiến “has been added to all the others” mà “the train has gone on being late, only now with an average of 2.3”: có thêm con số, không có thay đổi. Hãng cảm ơn mỗi lần, nên không thể nói là họ trả lời chậm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-1-5",
+     "prompt": "Why does the writer give everybody ten?",
+     "options": [
+      "because a lower mark may do a worker harm",
+      "because most service today deserves full marks",
+      "because it is hard to tell good service from bad",
+      "because it is the quickest way to end a survey"
+     ],
+     "answer": 0,
+     "explain": "“An eight counts as a failure” và “please do not punish Kevin” cho biết điểm mười là để che cho nhân viên. Người viết vẫn phân biệt được “the heroic and the merely present”, nên không phải vì không biết ai tốt ai dở."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-1-6",
+     "prompt": "What does the writer gently make fun of in the last sentence?",
+     "options": [
+      "the repairman's hunger for compliments",
+      "the writer's own faith in letters on paper",
+      "the firm's neglect of its workers' training",
+      "the way survey language gets into people's heads"
+     ],
+     "answer": 3,
+     "explain": "Vừa xúc động vì lá thư, ông thợ lại hỏi đúng câu hay có trong phiếu khảo sát: “being well trained” là lời đùa về thói quen công ty đã tập cho ông. Ông hỏi mình còn thiếu gì, chứ không phải đòi khen thêm."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Hai mẩu báo ngắn: chọn đầu đề hợp giọng",
+   "task": "Read the two short texts. For questions 1–4, choose the best answer.",
+   "texts": [
+    {
+     "title": "Text 1",
+     "paras": [
+      "The new square in front of the station cost four million and was finished only a year late. It is a fine thing to look at, which is just as well, since there is nowhere to sit. Benches, the architects explain, would have “interrupted the space”. So far the space has been interrupted only by the wind, by two pigeons and, on the opening day, by the mayor, who spoke for forty minutes about the importance of places where people can meet. Her audience heard her on their feet. Several of them got to know each other afterwards, at the bus stop, where there is a bench."
+     ]
+    },
+    {
+     "title": "Text 2",
+     "paras": [
+      "On Friday Mrs Duong closed the brass gate of the old lift at the Grand Arcade for the last time. The three new lifts are faster, silent and perfectly able to find the fourth floor by themselves, and nobody in the queue that morning pretended otherwise. The queue, all the same, went round the corner. People who had not shopped there for years rode up and down without a single parcel. A man in his fifties asked whether she remembered a boy who had once been sick on her shoes, and she did. At six o'clock she took the last passengers down, wished each of them a good evening, and then stood for a while with her hand on the gate, as though somebody might still be coming."
+     ]
+    }
+   ],
+   "gloss": {
+    "which is just as well": "thế cũng may",
+    "nowhere to sit": "không có chỗ nào để ngồi",
+    "pigeons": "chim bồ câu",
+    "mayor": "thị trưởng",
+    "on their feet": "trong tư thế đứng",
+    "got to know each other": "làm quen với nhau",
+    "brass gate": "cánh cửa bằng đồng thau",
+    "fourth": "thứ tư",
+    "pretended otherwise": "làm ra vẻ không phải thế",
+    "all the same": "dù vậy",
+    "went round the corner": "dài vòng qua cả góc phố",
+    "in his fifties": "ngoài năm mươi tuổi",
+    "boy": "cậu bé",
+    "been sick on": "nôn lên",
+    "as though": "như thể"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-2-1",
+     "prompt": "Which headline suits both the content and the tone of Text 1?",
+     "options": [
+      "Four million wasted: somebody must resign",
+      "Station square opens to cheers from the crowd",
+      "Welcome, everybody, and please remain standing",
+      "Mayor attacks architects over missing benches"
+     ],
+     "answer": 2,
+     "explain": "Bài cười nhẹ: quảng trường để mọi người gặp nhau mà “there is nowhere to sit”. “Somebody must resign” đúng ý chê nhưng là giọng giận dữ, mạnh hơn bài; còn thị trưởng không hề chê kiến trúc sư."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-2-2",
+     "prompt": "How does the writer of Text 1 make the criticism felt?",
+     "options": [
+      "by listing the figures that prove the cost too high",
+      "by setting what was said beside what can be seen",
+      "by comparing the square with those of other cities",
+      "by calling on the council to put in some benches"
+     ],
+     "answer": 1,
+     "explain": "Lời của kiến trúc sư (“interrupted the space”) và của thị trưởng đặt ngay cạnh cảnh thật: khách đứng nghe, rồi quen nhau ở bến xe “where there is a bench”. Người viết không đòi hỏi điều gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-2-3",
+     "prompt": "Which headline suits both the content and the tone of Text 2?",
+     "options": [
+      "Going down, for one last time",
+      "At last, a lift that works",
+      "Shoppers furious as old lift closes",
+      "Old lifts: a danger to us all"
+     ],
+     "answer": 0,
+     "explain": "Bài kể ngày cuối của người đứng thang máy bằng giọng trìu mến, hơi tiếc: going down (đi xuống) là câu người đứng thang máy thường hô. Khách xếp hàng đến chào chứ không ai tức giận, nên furious là quá mạnh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-2-4",
+     "prompt": "What does the writer of Text 2 seem to feel about the change?",
+     "options": [
+      "It was made too quickly and will be regretted.",
+      "It matters only to people who no longer shop there.",
+      "It ought to have been marked by a proper ceremony.",
+      "It makes sense, but something of value goes with it."
+     ],
+     "answer": 3,
+     "explain": "Thang mới “faster, silent” và “nobody … pretended otherwise” là nhận thay đổi có lý; hàng người và bàn tay còn đặt trên cánh cửa cho thấy điều mất đi. Không câu nào nói quyết định ấy vội hay sai."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bốn người viết về cùng một cuốn tiểu thuyết",
+   "task": "Read what four people wrote about the same novel. For questions 1–8, choose the reviewer (A–D). Each reviewer may be chosen more than once.",
+   "texts": [
+    {
+     "title": "Reviewer A",
+     "paras": [
+      "Halfway through The Ninth Bridge, Marta, who has been sent home to inspect the bridge that her father built, finds a crack in it as wide as her thumb. She writes down its length, closes her notebook and asks him what he would like for dinner. Nothing more is said about it for sixty pages. Another writer would have given us tears; Orla Fenwick gives us soup, and I could hardly breathe. I only wish that she had trusted her readers as far as the last chapter, in which everybody sits down and explains how they feel. Had she left us on the bridge, in the fog, it would have been perfect. As it is, it is merely the best thing I have read this year."
+     ]
+    },
+    {
+     "title": "Reviewer B",
+     "paras": [
+      "I gave up on page forty, and said so to anyone who would listen. So much steel! Then a long train journey, a dead telephone and nothing else in my bag sent me back to it, and I owe Ms Fenwick an apology. The pages about bolts and rust, which had bored me so thoroughly, are the heart of the thing: this is how Marta and her father talk to each other, and it is the only way they know. My one regret is that old Tomas, who runs the café beside the bridge and misses nothing, appears in only three scenes. I would gladly have followed him out of the door and into a book of his own."
+     ]
+    },
+    {
+     "title": "Reviewer C",
+     "paras": [
+      "By now you will have heard that this novel is going to change your life. Mine has survived intact. It is a decent, careful story about a decent, careful family, and if the publishers had been content to say so, I should have nothing to grumble about. But “the book of the century”? The plot would fit on a postcard and leave room for the weather. What it does have is a convincing sense of work. I spent thirty years going from house to house inspecting roofs, and I have never seen it put so exactly: the ladder, the silence, the polite dislike with which one is offered a coffee."
+     ]
+    },
+    {
+     "title": "Reviewer D",
+     "paras": [
+      "Let me be honest: somewhere in the middle there are eighty pages about the history of the valley which could be taken out without anybody noticing, Marta least of all. The jokes can be counted on one hand. And yet I have already bought three more copies, one for each of my brothers. We have not talked properly since our father fell ill, and here is a novel that knows how people who love one another can discuss the price of cement for an entire evening. If your family chats easily, you may wonder what the fuss is about. If it doesn't, leave this one lying where somebody will find it."
+     ]
+    }
+   ],
+   "gloss": {
+    "built": "đã xây",
+    "as wide as her thumb": "rộng bằng ngón tay cái",
+    "hardly breathe": "gần như nghẹt thở",
+    "as it is": "còn thực tế thì",
+    "dead telephone": "điện thoại hết pin",
+    "bolts and rust": "bu lông và gỉ sét",
+    "the heart of the thing": "phần cốt lõi của cuốn sách",
+    "misses nothing": "chẳng bỏ sót chuyện gì",
+    "gladly": "sẵn lòng, vui lòng",
+    "grumble about": "phàn nàn",
+    "leave room for": "còn thừa chỗ cho",
+    "dislike": "sự không ưa",
+    "counted on one hand": "đếm trên đầu ngón tay",
+    "copies": "cuốn (sách)",
+    "fell ill": "đổ bệnh",
+    "cement": "xi măng",
+    "what the fuss is about": "có gì mà người ta làm ầm lên",
+    "leave this one lying": "cứ để cuốn này nằm"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-1",
+     "prompt": "Which reviewer can confirm from experience that a job is truthfully described?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 2,
+     "explain": "C từng đi kiểm tra mái nhà ba mươi năm và viết “I have never seen it put so exactly”. A có nhắc việc Marta kiểm tra cây cầu, nhưng không nói mình từng làm nghề ấy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-2",
+     "prompt": "Which reviewer changed their mind about the book?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 1,
+     "explain": "B có đủ hai ý, trước và sau: “I gave up on page forty”, rồi “I owe Ms Fenwick an apology”. D cũng vừa chê vừa khen, nhưng chê khen cùng một lúc, không phải đổi ý."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-3",
+     "prompt": "Which reviewer thinks that the story should have stopped sooner?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 0,
+     "explain": "A tiếc chương cuối: “Had she left us on the bridge, in the fog, it would have been perfect”. D muốn bỏ một đoạn dài, nhưng ở giữa sách chứ không phải ở cuối."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-4",
+     "prompt": "Which reviewer hopes that the book may do something for people close to them?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 3,
+     "explain": "D mua ba cuốn cho ba anh em trai vì “We have not talked properly since our father fell ill”. B cũng nói về cách cha con Marta trò chuyện, nhưng không nhắc gì đến nhà mình."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-5",
+     "prompt": "Which reviewer feels that the book has been advertised in the wrong way?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 2,
+     "explain": "C chê nhà xuất bản: “if the publishers had been content to say so”, rồi nhắc lại đầy ngờ vực câu “the book of the century”. Bản thân cuốn sách thì C cho là tử tế (decent, careful)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-6",
+     "prompt": "Which reviewer would like to know more about one of the less important characters?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 1,
+     "explain": "B tiếc rằng ông Tomas “appears in only three scenes” và muốn theo ông “into a book of his own”. Ba người kia không nhắc tới nhân vật phụ nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-7",
+     "prompt": "Which reviewer finds that one long section adds nothing to the story?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 3,
+     "explain": "D nói tám mươi trang về lịch sử thung lũng “could be taken out without anybody noticing”. B từng chán những trang về bu lông và gỉ sét, nhưng nay coi chúng là “the heart of the thing”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-giong-nguoi-viet-3-8",
+     "prompt": "Which reviewer describes a scene that is powerful because so little is said in it?",
+     "options": [
+      "Reviewer A",
+      "Reviewer B",
+      "Reviewer C",
+      "Reviewer D"
+     ],
+     "inOrder": true,
+     "answer": 0,
+     "explain": "A kể cảnh Marta thấy vết nứt rồi chỉ hỏi cha muốn ăn gì: “Nothing more is said”, vậy mà “I could hardly breathe”. C cũng có chữ silence, nhưng để tả công việc, không phải một cảnh trong truyện."
+    }
+   ]
+  }
+ ]
+}

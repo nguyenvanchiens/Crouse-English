@@ -1,0 +1,632 @@
+{
+ "slug": "thi-c1-chon-hai-tranh",
+ "level": "C1",
+ "vi": "Chọn hai trong ba bức tranh rồi so sánh",
+ "lead": "Bạn sẽ biết cách chọn hai trong ba bức tranh, so sánh và trả lời hai câu hỏi ghi phía trên, tất cả trong một phút. Bạn cũng tập trả lời trong nửa phút một câu hỏi về tranh của người thi cùng.",
+ "how": {
+  "title": "Cách làm bài nói với ba bức tranh",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Có kỳ thi bậc C1 đưa cho bạn **ba bức tranh** hoặc ảnh cùng một chủ đề, phía trên ghi **hai câu hỏi**. Bạn chọn **hai trong ba** bức, so sánh chúng và trả lời cả hai câu hỏi, một mình, trong khoảng **một phút**. Sau đó giám khảo hỏi người thi cùng một câu ngắn về tranh của bạn. Rồi đổi vai: họ nói, còn bạn trả lời một câu về tranh của họ trong khoảng **nửa phút**. Trong phòng thi thường không có phút chuẩn bị. Ở đây đồng hồ cho bạn một phút để nghĩ; quen rồi thì hãy thử bỏ phút đó đi."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** **Một:** đọc hai câu hỏi trước, rồi mới nhìn tranh. **Hai:** chọn hai bức có **câu trả lời khác nhau nhất**, không phải hai bức đẹp nhất. **Ba:** mười giây đầu nói bạn chọn bức nào và chúng giống nhau ở điểm gì. **Bốn:** khoảng hai mươi lăm giây cho câu hỏi thứ nhất, khoảng hai mươi lăm giây cho câu thứ hai, và ở câu nào cũng nói về **cả hai** bức. Bạn không cần một đoạn tả riêng: tả đến đâu, dùng chi tiết ấy để trả lời đến đó."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Để so sánh",
+     "Khung câu",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Nói mình chọn bức nào",
+      "I've chosen … and …, because …",
+      "I've chosen the first and the third, because they could hardly be more different."
+     ],
+     [
+      "Đặt hai bức vào một câu",
+      "…, whereas … / What sets … apart is …",
+      "What sets the second one apart is the size of the crowd."
+     ],
+     [
+      "Điều đúng với bức này, không đúng với bức kia",
+      "The same can't be said of …",
+      "The nurse looks calm. The same can't be said of her patient."
+     ],
+     [
+      "Sang câu hỏi thứ hai",
+      "As for …, I'd say …",
+      "As for how they feel, I'd say the older man is enjoying himself more."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Để phỏng đoán",
+     "Khung câu",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Việc xảy ra trước lúc ấy",
+      "may well have + V3 / may well have been + V-ing",
+      "She may well have missed her train."
+     ],
+     [
+      "Suy từ điều nhìn thấy",
+      "look as if + cả một câu / by the look of …",
+      "He looks as if he's been waiting for hours."
+     ],
+     [
+      "Cảm giác chung",
+      "I get the impression that … / There's something about … that suggests …",
+      "I get the impression that they've only just met."
+     ],
+     [
+      "Đoán mà không có bằng chứng chắc chắn",
+      "I'd hazard a guess that … / For all I know, …",
+      "For all I know, they're brother and sister."
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "I've chosen the climber and the pianist. Both of them have just done something difficult, but there's nobody there to see the climber, whereas the pianist has a full hall in front of her. He may well have been walking since before sunrise, while she's probably been practising for years. He looks as if he just wants to sit down. She looks as if she can't believe it's over.",
+    "vi": "Tôi chọn người leo núi và cô nghệ sĩ dương cầm. Cả hai vừa làm xong một việc khó, nhưng chẳng có ai ở đó để thấy người leo núi, còn cô nghệ sĩ thì có cả một khán phòng chật kín trước mặt. Rất có thể anh ấy đã đi từ trước lúc mặt trời mọc, còn cô ấy chắc đã tập nhiều năm. Trông anh ấy như chỉ muốn ngồi xuống. Trông cô ấy như không tin nổi là đã xong.",
+    "note": "Đề: ba bức tranh về thành công, hai câu hỏi là How much effort might it have taken? và How might the people be feeling? Hãy để ý: hai người luôn được nói tới cạnh nhau, và chi tiết nào nêu ra cũng dùng để trả lời một trong hai câu hỏi."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "In picture one I can see a driver. He may well been up all night. In picture two I can see a woman on a bus.",
+    "right": "The driver may well have been up all night, whereas the woman on the bus looks as if she's slept the whole way.",
+    "why": "Hai lỗi cùng lúc. Một: tả hết tranh này rồi sang tranh kia thì chưa phải so sánh. Hai: đoán về việc đã qua thì sau may well phải có have, rồi mới đến been."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy của bài này:** nói về cả ba bức nên bức nào cũng qua loa; tả kỹ bức thứ nhất rồi hết giờ; quên câu hỏi thứ hai. Nói được nửa chừng, hãy tự nhắc: còn một câu hỏi nữa. Với câu hỏi về tranh của người khác, hãy **chọn ngay ở câu đầu**, nêu lý do lấy từ tranh, thêm một câu nói vì sao không phải bức kia, rồi dừng. Đừng so sánh lại từ đầu."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc hai câu hỏi trước, chọn hai bức có câu trả lời khác nhau nhất.",
+     "Đặt cả hai bức vào cùng một câu, không tả lần lượt từng bức.",
+     "Đoán cả việc xảy ra trước đó: may well have + V3, may well have been + V-ing.",
+     "Chia đôi thời gian cho hai câu hỏi, câu nào cũng nói về cả hai bức.",
+     "Tranh của người thi cùng: chọn ngay, một lý do từ tranh, rồi dừng."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Cụm từ để so sánh và phỏng đoán",
+   "task": "Learn the phrases for comparing pictures and saying what may have happened. Then choose the best answer, write the missing word or words, or put the words in order.",
+   "words": [
+    {
+     "en": "may well have + V3",
+     "vi": "rất có thể đã (làm gì)",
+     "ex": "They may well have known each other since school."
+    },
+    {
+     "en": "by the look of",
+     "vi": "nhìn (ai, cái gì) thì đoán là",
+     "ex": "By the look of his shoes, he's walked here across the fields."
+    },
+    {
+     "en": "get the impression that",
+     "vi": "có cảm giác là",
+     "ex": "I got the impression that she wanted to be left alone."
+    },
+    {
+     "en": "there's something about … that suggests",
+     "vi": "có gì đó ở … cho thấy",
+     "ex": "There's something about his smile that suggests he isn't telling us everything."
+    },
+    {
+     "en": "hazard a guess",
+     "vi": "đoán liều",
+     "ex": "I'd hazard a guess that he's about forty."
+    },
+    {
+     "en": "for all I know",
+     "vi": "tôi chẳng rõ, có khi lại là",
+     "ex": "Don't ask me where he is. For all I know, he's in Australia."
+    },
+    {
+     "en": "what strikes me about … is",
+     "vi": "điều đập vào mắt tôi ở … là",
+     "ex": "What strikes me about this town is how quiet it is."
+    },
+    {
+     "en": "set something apart",
+     "vi": "làm cho … khác hẳn những cái khác",
+     "ex": "It's the service that sets this hotel apart."
+    },
+    {
+     "en": "the same can't be said of",
+     "vi": "nhưng … thì không như vậy",
+     "ex": "Her first book was a joy to read. The same can't be said of her second."
+    },
+    {
+     "en": "a world of difference between",
+     "vi": "khác nhau một trời một vực",
+     "ex": "There's a world of difference between a hotel and a home."
+    },
+    {
+     "en": "speak volumes",
+     "vi": "tự nó nói lên rất nhiều",
+     "ex": "She said nothing, but the look she gave him spoke volumes."
+    },
+    {
+     "en": "be written all over somebody's face",
+     "vi": "hiện rõ trên mặt ai",
+     "ex": "You're in love. It's written all over your face!"
+    },
+    {
+     "en": "lost in thought",
+     "vi": "đang mải nghĩ, chìm trong suy nghĩ",
+     "ex": "He was so lost in thought that he missed his stop."
+    },
+    {
+     "en": "on the receiving end of",
+     "vi": "là người phải hứng chịu",
+     "ex": "Nobody likes being on the receiving end of a joke."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-1",
+     "prompt": "The three pictures show people waiting for news. You have chosen pictures one and three. Which is the best first sentence?",
+     "options": [
+      "I can see three pictures here, and in the first one there's a man in a grey suit.",
+      "In pictures one and three, the people are waiting for news, but only the woman seems to expect good news.",
+      "These pictures are very interesting, and I'd like to describe them to you one by one.",
+      "First I'll describe picture one, then I'll describe picture three, and then I'll compare them."
+     ],
+     "answer": 1,
+     "explain": "“In pictures one and three …, but only the woman …” cho biết ngay bạn chọn bức nào, chúng giống và khác nhau ở đâu, tức là đã bắt đầu so sánh. Hai câu có “describe” chỉ hứa là sẽ tả: tốn mấy giây mà chưa so sánh được gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-2",
+     "prompt": "He hasn't said a word all evening, but those folded arms ___ volumes.",
+     "options": [
+      "say",
+      "tell",
+      "talk",
+      "speak"
+     ],
+     "answer": 3,
+     "explain": "Cụm cố định là speak volumes: tự nó nói lên rất nhiều. Say, tell và talk gần nghĩa nhưng không đi với volumes."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-chon-hai-tranh-1-3",
+     "prompt": "She's still got her coat on, so she may ___ have come straight from the airport. (rất có thể, một từ)",
+     "answers": [
+      "well",
+      "easily"
+     ],
+     "explain": "May well have + V3: rất có thể đã. Chữ well làm khả năng mạnh hơn hẳn may have, và đứng ngay sau may.",
+     "meaning": {
+      "en": "She's still got her coat on, so she may well have come straight from the airport.",
+      "vi": "Cô ấy còn mặc nguyên áo khoác, nên rất có thể đã đi thẳng từ sân bay tới đây."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-4",
+     "prompt": "“What does your new neighbour do?” “I've no idea. ___, he's a spy. We've never spoken.”",
+     "options": [
+      "For all I know",
+      "As far as I know",
+      "As you know",
+      "To my knowledge"
+     ],
+     "answer": 0,
+     "explain": "“I've no idea” cho biết người nói không hề biết: for all I know là biết đâu lại thế, tôi có biết gì đâu. As far as I know và to my knowledge thì ngược lại: theo những gì tôi biết thì đúng là vậy."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-chon-hai-tranh-1-5",
+     "prompt": "The colours make this photograph different from all the others. → What ___ is its colours. (SETS, 4 từ)",
+     "answers": [
+      "sets this photograph apart",
+      "sets the photograph apart",
+      "sets this photo apart",
+      "sets this one apart",
+      "sets the photo apart",
+      "sets this picture apart",
+      "sets that photograph apart"
+     ],
+     "explain": "Set something apart: làm cho cái gì khác hẳn những cái còn lại. Tân ngữ đứng giữa set và apart.",
+     "meaning": {
+      "en": "What sets this photograph apart is its colours.",
+      "vi": "Điều làm bức ảnh này khác hẳn những bức khác là màu sắc."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-6",
+     "prompt": "___ the look of those clouds, we're going to get very wet.",
+     "options": [
+      "At",
+      "On",
+      "By",
+      "In"
+     ],
+     "answer": 2,
+     "explain": "By the look of + danh từ: nhìn … thì đoán là. Người Anh cũng nói from the look of; còn at, on và in không dùng trong cụm này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-chon-hai-tranh-1-7",
+     "prompt": "The first office is tidy and full of light. The same ___ of the second one: there are papers all over the floor. (SAID, 3 từ)",
+     "answers": [
+      "can't be said",
+      "cannot be said",
+      "couldn't be said"
+     ],
+     "explain": "The same can't be said of …: điều vừa khen ở trên không đúng với cái thứ hai. “Papers all over the floor” cho thấy phải là câu phủ định.",
+     "meaning": {
+      "en": "The same can't be said of the second one: there are papers all over the floor.",
+      "vi": "Văn phòng thứ hai thì không được như vậy: giấy tờ vương vãi khắp sàn."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-8",
+     "prompt": "Which sentence says how two pictures differ, instead of listing what is in each of them?",
+     "options": [
+      "In picture one there's a nurse with a patient, and in picture two there's a teacher with a class.",
+      "Picture one shows a hospital, and picture two shows a classroom with a board and some desks.",
+      "The nurse is dressed in white and is holding a pen, and the teacher is wearing a long red dress.",
+      "The nurse can give all her attention to one person, whereas the teacher has thirty to think of."
+     ],
+     "answer": 3,
+     "explain": "“All her attention to one person, whereas … thirty to think of” đặt hai người cạnh nhau theo cùng một tiêu chí. Ba câu kia có đủ hai bức tranh nhưng chỉ nối hai lời tả bằng and."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-chon-hai-tranh-1-9",
+     "prompt": "He didn't even hear me come in. He was sitting at the window, lost in ___. (THINK, một từ)",
+     "answers": [
+      "thought"
+     ],
+     "explain": "Lost in thought: đang mải nghĩ. Sau in cần danh từ của think là thought, và trong cụm này thought ở số ít, không có the."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-10",
+     "prompt": "I can't be sure, but I'd ___ a guess that the two men are brothers.",
+     "options": [
+      "pay",
+      "hazard",
+      "set",
+      "hold"
+     ],
+     "answer": 1,
+     "explain": "Hazard a guess: đoán liều, biết là có thể sai. Nói thường ngày thì have a guess hay make a guess cũng được; pay, set và hold không đi với guess."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-11",
+     "prompt": "“There's something about the way she's holding the letter that suggests bad news.” What does the speaker mean?",
+     "options": [
+      "She has just told them what the letter says.",
+      "She suggests that they should not open the letter.",
+      "How she holds it makes the speaker expect bad news.",
+      "She is holding the letter where nobody can read it."
+     ],
+     "answer": 2,
+     "explain": "“There's something about the way …” là có gì đó ở cách cô ấy cầm lá thư, không nói rõ được là gì. Suggests ở đây là cho thấy, khiến người ta nghĩ đến, không phải đề nghị."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-chon-hai-tranh-1-12",
+     "prompt": "You don't need to ask whether they've won. It's written all ___ their faces. (một từ)",
+     "answers": [
+      "over",
+      "across"
+     ],
+     "explain": "Be written all over somebody's face: hiện rõ trên mặt, ai nhìn cũng biết. Chủ ngữ thường là it hoặc một cảm xúc, như Relief was written all over her face."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-13",
+     "prompt": "Waiters have to stay polite, even when they're on the ___ end of somebody's bad temper.",
+     "options": [
+      "receiving",
+      "accepting",
+      "getting",
+      "taking"
+     ],
+     "answer": 0,
+     "explain": "On the receiving end of: là người phải hứng chịu điều gì, thường là điều khó chịu. Các từ kia cũng có nghĩa nhận, nhưng cụm này chỉ dùng receiving."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-chon-hai-tranh-1-14",
+     "prompt": "Điều đập vào mắt tôi ở bức tranh thứ hai là trông ai cũng bình thản.",
+     "words": [
+      "What",
+      "strikes",
+      "me",
+      "about",
+      "the",
+      "second",
+      "picture",
+      "is",
+      "how",
+      "calm",
+      "everybody",
+      "looks"
+     ],
+     "also": [
+      [
+       "How",
+       "calm",
+       "everybody",
+       "looks",
+       "is",
+       "what",
+       "strikes",
+       "me",
+       "about",
+       "the",
+       "second",
+       "picture"
+      ]
+     ],
+     "explain": "What strikes me about … is …: cả cụm bắt đầu bằng What là chủ ngữ. Sau how + tính từ là trật tự câu kể: how calm everybody looks."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-chon-hai-tranh-1-15",
+     "prompt": "There's a ___ of difference between hearing advice and following it.",
+     "options": [
+      "land",
+      "sky",
+      "world",
+      "globe"
+     ],
+     "answer": 2,
+     "explain": "A world of difference: khác nhau một trời một vực. Globe cũng là quả địa cầu, nhưng cụm cố định này chỉ dùng world."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-chon-hai-tranh-1-16",
+     "prompt": "They're sitting at opposite ends of the bench, so I ___ the impression that they've had an argument. (một từ)",
+     "answers": [
+      "get",
+      "have",
+      "got",
+      "had",
+      "gain"
+     ],
+     "explain": "Get the impression that …: có cảm giác là, từ những gì mình thấy. Cụm này có the trước impression."
+    }
+   ]
+  },
+  {
+   "kind": "talk",
+   "title": "Lượt của bạn: nhờ người khác giúp việc học",
+   "task": "Here are your three pictures. They show people getting help with their studies. Choose two of them, compare them and answer these two questions: Why might the people need this kind of help? How might they feel about getting it? You have about one minute, and nobody will interrupt you. Then the examiner asks your partner one short question about the same pictures: take your partner's place and answer it as well.",
+   "pictures": [
+    {
+     "lesson": "van-phong-hoc-thuat",
+     "shows": "In a room full of books, an old man in a brown jacket is thinking over a pile of papers with red marks on them, while a young woman with a long plait is standing at the desk and writing in a notebook."
+    },
+    {
+     "lesson": "viet-luan-va-tom-tat",
+     "shows": "In an old room, an elderly woman behind a desk is cutting a very long sheet of writing with a pair of scissors, and a young man in a yellow top is scratching his head and smiling."
+    },
+    {
+     "lesson": "lam-quen-bang-ipa",
+     "shows": "In an empty classroom after dark, a young man is pointing at a line in a big open book, and a young woman beside him has one hand up next to her mouth and is saying something."
+    }
+   ],
+   "talk": 1,
+   "hints": [
+    "I've chosen pictures … and …, because …",
+    "In both of them …, but …, whereas …",
+    "As for why he needs help, I'd say …",
+    "The other student may well have …",
+    "What strikes me about … is …, so I get the impression that …",
+    "The other one seems far more …"
+   ],
+   "model": [
+    "I've chosen pictures two and three, because the help looks so different. In both of them somebody's stuck, but the student in yellow is getting advice from an older woman, probably his tutor, whereas the other two are about the same age.",
+    "As for why he needs help, I'd say his essay is far too long. It's hanging off the desk, and she's cutting it with a pair of scissors! The young man in the classroom may well have come across a word he can't pronounce, because he's pointing at the page, and his friend looks as if she's saying it for him.",
+    "What strikes me about the first student is his smile. He's scratching his head, so I get the impression that he's embarrassed, but he can see the funny side. The other one seems far more relaxed. It's always easier to admit to a friend that there's something you don't know."
+   ],
+   "checklist": [
+    "Tôi nói ngay mình chọn hai bức nào và chúng giống nhau ở điểm gì, rồi không nhắc tới bức thứ ba nữa.",
+    "Có ít nhất hai câu đặt cả hai bức cạnh nhau, không tả hết bức này rồi mới sang bức kia.",
+    "Tôi trả lời đủ hai câu hỏi, câu nào cũng nói về người trong cả hai bức.",
+    "Có ít nhất ba chỗ phỏng đoán, một chỗ về việc đã xảy ra trước đó (may well have …).",
+    "Tôi nói gần đủ một phút, và câu hỏi thứ hai được khoảng một phần ba thời gian trở lên."
+   ],
+   "follow": [
+    {
+     "q": "Which of these students do you think will remember this help for the longest time? Why?",
+     "model": "The one whose essay is being cut, without a doubt. If she'd simply told him that it was too long, he'd have nodded and gone home. But nobody forgets a pair of scissors! By the look of his face, he's got the message, and I'd be surprised if his next essay was half as long. The two in the classroom, on the other hand, will have looked up another twenty words by the end of the week."
+    }
+   ],
+   "sound": {
+    "hash": "5d3fa6d4",
+    "bytes": 309332,
+    "seconds": 61.8,
+    "at": [
+     0.2,
+     16.97,
+     37,
+     54.77
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Tranh của người thi cùng: một việc tử tế",
+   "task": "Your partner has just compared two of these three pictures. They show people doing something kind for somebody else. Now the examiner turns to you and asks: Which of these people do you think will be most touched by what is being done for them? Why? Answer in about half a minute. Do not compare the pictures from the beginning again.",
+   "pictures": [
+    {
+     "lesson": "ky-nghi-cua-toi",
+     "shows": "In an office, a smiling woman in a yellow dress is handing a present with a red ribbon to a man in a green jumper, who looks surprised, and on the desk there are a vase of pink blossom and a red envelope."
+    },
+    {
+     "lesson": "da-phai-va-khong-the",
+     "shows": "In a kitchen, a woman is holding out a piece of cake with a candle in it to a man with untidy hair, who has one hand on his heart."
+    },
+    {
+     "lesson": "loi-moi-va-de-nghi",
+     "shows": "In a bright entrance hall with a sofa and a pot of tea, a young woman in a green suit is taking a large brown bag from an old man in a dark suit."
+    }
+   ],
+   "talk": 0.5,
+   "hints": [
+    "…, I'd say, because …",
+    "By the look of …, he …",
+    "The present in the office is …, too, but …",
+    "It's written all over …"
+   ],
+   "model": [
+    "The man in the kitchen, I'd say. By the look of his hair, he's only just got up, and there's somebody waiting for him with a candle in a piece of cake! The present in the office is lovely, too, but with that blossom on the desk it may well be New Year, when everybody gets something. The man in the kitchen can't have been expecting anything. You can see that from the hand on his heart."
+   ],
+   "checklist": [
+    "Câu đầu tiên đã nói tôi chọn ai.",
+    "Lý do của tôi dựa vào một chi tiết nhìn thấy trong tranh.",
+    "Tôi nói một câu vì sao không phải người trong bức khác.",
+    "Tôi không tả lại từng bức và dừng sau khoảng nửa phút."
+   ],
+   "follow": [
+    {
+     "q": "And which of these three kind acts would you yourself find hardest to accept?",
+     "model": "The help with the bag, to be honest. I know it's kindly meant, but the first time somebody offered to carry mine, I went home and had a long look in the mirror! I'd like to carry my own things for as long as I can. A present or a piece of cake is different. Nobody bakes you a cake because they think you can't manage on your own."
+    }
+   ],
+   "sound": {
+    "hash": "453d68ff",
+    "bytes": 172532,
+    "seconds": 34.4,
+    "at": [
+     0.2,
+     28.53
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Lượt của bạn: một ngày khó ở chỗ làm",
+   "task": "Here are three more pictures. They show people having a hard time at work. Choose two of them, compare them and answer these two questions: What might have led to these situations? What would help the people most? You have about one minute. Then take your partner's place again and answer the examiner's short question about the same pictures.",
+   "pictures": [
+    {
+     "lesson": "cac-thi-hoan-thanh-tiep-dien",
+     "shows": "In an office in the daytime, a man with untidy hair is yawning at a desk with five cups, a tall pile of papers and a lamp that is on, and a woman in a purple dress is bringing him another hot drink."
+    },
+    {
+     "lesson": "gia-dinh-khong-that",
+     "shows": "In a large office with empty desks behind them, a woman with headphones round her neck is covering her ears and looks unhappy, while the man at the next desk is leaning towards her and talking."
+    },
+    {
+     "lesson": "dong-tu-khuyet-thieu-qua-khu",
+     "shows": "At a small round table, a woman is talking calmly to a young man in a tie, who has one hand behind his head and a stack of blue files in front of him."
+    }
+   ],
+   "talk": 1,
+   "hints": [
+    "I'd like to compare … and …",
+    "Both of them show …, but for quite different reasons.",
+    "He may well have been …, because …",
+    "She looks as if …",
+    "So what would help? For him, …",
+    "What she needs is …, so I'd hazard a guess that …"
+   ],
+   "model": [
+    "I'd like to compare pictures one and two. Both of them show somebody who's had enough, but for quite different reasons. The man in the first one has simply done too much. He may well have been working all night: the lamp's still on in broad daylight, and there are five cups on his desk. The woman in the big office has the opposite problem. She can't get anything done, because, by the look of it, her neighbour never stops talking.",
+    "So what would help? For him, certainly not another coffee, kind as it is. If I were his colleague, I'd take half of those papers and send him home to bed. A good night's sleep won't solve her problem, though. What she needs is a quiet room, or the courage to say something. She's got headphones round her neck, so I'd hazard a guess that she's already tried the polite way."
+   ],
+   "checklist": [
+    "Ngay câu đầu, người nghe biết tôi chọn hai bức nào.",
+    "Tôi so sánh nguyên nhân của hai tình huống, không chỉ kể ra đồ vật trên bàn.",
+    "Có ít nhất một câu may well have been + V-ing hoặc may well have + V3.",
+    "Tôi nói điều gì giúp được từng người, và vì sao điều giúp người này lại không giúp được người kia.",
+    "Tôi nói trọn cả hai câu hỏi trước khi hết giờ."
+   ],
+   "follow": [
+    {
+     "q": "Which of these three situations do you think will be easiest to put right? Why?",
+     "model": "The one at the round table, I think, because they're already talking about it. He may well have made a mistake, but she doesn't look angry, and he's even managing a smile. Once a problem is out in the open, you can usually find a way round it. The woman with the talkative neighbour still has to begin that conversation, and that's the hard part. I know, because I put one off for two years."
+    }
+   ],
+   "sound": {
+    "hash": "4fe3fae1",
+    "bytes": 314252,
+    "seconds": 62.7,
+    "at": [
+     0.2,
+     29.51,
+     55.78
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Tranh của người thi cùng: trước một chuyến đi",
+   "task": "Your partner has just compared two of these three pictures. They show people getting ready for a trip. Now the examiner turns to you and asks: Which of these trips do you think has been planned most carefully? Why? Answer in about half a minute. Do not compare the pictures from the beginning again.",
+   "pictures": [
+    {
+     "lesson": "dieu-kien-loai-0-va-1",
+     "shows": "At a table in front of a view of green mountains, a woman with fair hair is holding up a thick blue jacket beside a full backpack with a woollen hat on it, a man is giving her a thumbs-up, and on the table there are lunch boxes, a bottle of water and a notebook."
+    },
+    {
+     "lesson": "cau-hoi-duoi",
+     "shows": "In an office at sunset, a woman in a sun hat is sitting on a table next to a bag with a towel, sunglasses and a camera in it, and a laughing man is holding a yellow swimming ring."
+    },
+    {
+     "lesson": "du-doan-tuong-lai",
+     "shows": "In a room near the sea, a man with his hand on his chin and a woman in an orange blouse are studying a large map of islands, and she is pointing at one of them."
+    }
+   ],
+   "talk": 0.5,
+   "hints": [
+    "The one to …, without a doubt.",
+    "She's thought of everything: …",
+    "The two with the map, on the other hand, …",
+    "As for the other two, I'd hazard a guess that …"
+   ],
+   "model": [
+    "The one to the mountains, without a doubt. She's thought of everything: a warm jacket, a woollen hat, water, even a notebook, and her friend clearly approves. The two with the map, on the other hand, are still choosing an island, by the look of it. As for the other two, all I can see is a towel, a camera and a swimming ring, so I'd hazard a guess that they've packed for the fun and nothing else!"
+   ],
+   "checklist": [
+    "Câu đầu tiên đã nói tôi chọn chuyến đi nào.",
+    "Tôi nêu ít nhất hai thứ nhìn thấy trong tranh làm bằng chứng.",
+    "Tôi nói một câu ngắn về bức khác để cho thấy vì sao không chọn nó.",
+    "Có ít nhất một chỗ phỏng đoán (by the look of it, I'd hazard a guess …).",
+    "Tôi dừng sau khoảng nửa phút."
+   ],
+   "follow": [
+    {
+     "q": "Which of the three trips would you most like to go on yourself?",
+     "model": "The islands, because nothing's been decided yet, and I like a trip with a few holes in it. Two years ago we got on the wrong boat and ended up in a village with one café and no signal, and it was the best day of the whole holiday. I'd borrow that blue jacket, though. I've been cold on a boat before, and once is enough."
+    }
+   ],
+   "sound": {
+    "hash": "10eaa17a",
+    "bytes": 172172,
+    "seconds": 34.3,
+    "at": [
+     0.2,
+     29.47
+    ]
+   }
+  }
+ ]
+}

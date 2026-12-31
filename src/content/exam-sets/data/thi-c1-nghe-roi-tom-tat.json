@@ -1,0 +1,676 @@
+{
+ "slug": "thi-c1-nghe-roi-tom-tat",
+ "level": "C1",
+ "vi": "Nghe bạn cùng thi nói rồi tóm tắt và hỏi",
+ "lead": "Bạn sẽ nghe một người cùng thi nói khoảng hai phút, ghi vài chữ, rồi tóm tắt bài của họ bằng lời của mình trong một phút và hỏi một câu đưa ý ấy đi xa hơn. Bạn làm hai lần với hai bài nói khác nhau.",
+ "how": {
+  "title": "Cách tóm tắt bài nói của người khác và đặt câu hỏi",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Ở một số kỳ thi nói bậc C1, hai người thi cùng lúc. Người kia nói một bài ngắn, sau đó **bạn tóm tắt lại và hỏi họ một câu**. Phần này không hỏi bạn nghĩ gì. Người ta nghe xem bạn có nắm được **ý chính** không, có nói lại bằng **lời của mình** không, và câu hỏi của bạn có cho thấy bạn đã thật sự nghe không."
+   },
+   {
+    "kind": "text",
+    "body": "**Khi nghe,** chia tờ giấy làm ba phần. **Phần đầu:** người ấy muốn nói điều gì? Thường nghe thấy ở đầu bài và nghe lại ở câu cuối. **Phần giữa:** hai hoặc ba lý do hay ví dụ, mỗi cái hai, ba chữ. **Phần cuối:** một dấu hỏi. Hễ thấy chỗ nào người ấy bỏ qua hay nói lướt, hãy ghi vào đây; câu hỏi của bạn sẽ từ đó mà ra. Đừng ghi cả câu, vì ghi cả câu thì khi nói bạn sẽ đọc lại nguyên lời họ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trong một phút",
+     "Nói gì",
+     "Khoảng"
+    ],
+    "rows": [
+     [
+      "Mở",
+      "Cảm ơn, rồi nói ngay ý chính trong một câu",
+      "10 giây"
+     ],
+     [
+      "Giữa",
+      "Hai hoặc ba điểm đỡ cho ý chính, theo thứ tự người ấy nói",
+      "30 giây"
+     ],
+     [
+      "Cuối",
+      "Người ấy kết lại thế nào",
+      "5 giây"
+     ],
+     [
+      "Hỏi",
+      "Nhắc lại chỗ bạn muốn hỏi, rồi hỏi một câu",
+      "15 giây"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn muốn",
+     "Câu dùng được",
+     "Nghĩa"
+    ],
+    "rows": [
+     [
+      "Nêu ý chính",
+      "If I've understood you correctly, your main point was that …",
+      "Nếu tôi hiểu đúng thì ý chính của bạn là …"
+     ],
+     [
+      "Nêu ý chính",
+      "What I took away from your talk is that …",
+      "Điều đọng lại trong tôi sau bài của bạn là …"
+     ],
+     [
+      "Nối các điểm",
+      "You began with …, and then you went on to explain …",
+      "Bạn mở đầu bằng …, rồi giải thích tiếp …"
+     ],
+     [
+      "Quay lại một chỗ",
+      "I'd like to come back to something you said about …",
+      "Tôi muốn quay lại điều bạn nói về …"
+     ],
+     [
+      "Hỏi xa hơn",
+      "What would you say to somebody who …?",
+      "Bạn sẽ nói gì với một người …?"
+     ],
+     [
+      "Hỏi xa hơn",
+      "Where would you draw the line?",
+      "Bạn đặt giới hạn ở đâu?"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“We swapped our big weekly shop for a small one every day. It takes longer, but we've stopped throwing food away, and I know the baker's name now.” → You found that shopping little and often costs you time, but saves food and brings you closer to people.",
+    "vi": "“Nhà tôi bỏ chuyến mua sắm lớn hằng tuần, chuyển sang mỗi ngày mua một ít. Tốn thời gian hơn, nhưng nhà tôi không còn vứt thức ăn đi, và giờ tôi biết tên chú bán bánh mì.” → Bạn nhận thấy mua mỗi lần một ít nhưng mua thường xuyên thì tốn thời gian hơn, bù lại đỡ phí thức ăn và gần gũi với mọi người hơn.",
+    "note": "Chi tiết the baker's name được nâng lên thành một ý: brings you closer to people. Câu hỏi đi xa hơn: What would you suggest to somebody who only gets home after the shops have closed?"
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Câu hỏi đi xa hơn bằng cách",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Đưa ra một trường hợp người ấy chưa nói tới",
+      "How would that work for people who live alone?"
+     ],
+     [
+      "Nói hộ một người sẽ phản đối",
+      "What would you say to a shopkeeper who loses customers?"
+     ],
+     [
+      "Hỏi giới hạn",
+      "What would you still buy only once a month?"
+     ],
+     [
+      "Hỏi điều sẽ xảy ra tiếp",
+      "What do you think will happen once everybody does it?"
+     ]
+    ]
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy thường gặp:** kể lại từng câu từ đầu tới cuối nên hết giờ mà chưa tới ý chính; chen ý mình vào (I totally agree …) khi người ta mới chỉ bảo tóm tắt; hỏi điều người ấy đã nói rồi, hoặc hỏi một câu chỉ cần đáp yes. Lỡ không nghe kịp một đoạn thì tóm tắt phần đã hiểu, rồi lấy chính chỗ ấy làm câu hỏi: You touched on …, could you expand on that?"
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Khi nghe: ý chính, hai hoặc ba điểm, một dấu hỏi. Chỉ ghi chữ rời.",
+     "Nói ý chính trước, chi tiết sau, và nói bằng lời của mình.",
+     "Tóm tắt thì chưa khen, chưa chê, chưa đồng ý hay phản đối.",
+     "Câu hỏi hay bắt đầu từ một điều người ấy đã nói và đi tới một điều chưa nói."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Những câu để tóm tắt và để hỏi",
+   "task": "Learn the eight phrases for summing up a talk and asking about it. Then do the exercises.",
+   "words": [
+    {
+     "en": "if I've understood you correctly",
+     "vi": "nếu tôi hiểu đúng ý bạn",
+     "ex": "If I've understood you correctly, you'd rather have more time than more money."
+    },
+    {
+     "en": "what I took away from",
+     "vi": "điều tôi rút ra được từ",
+     "ex": "What I took away from your talk is that small habits matter."
+    },
+    {
+     "en": "go on to do something",
+     "vi": "rồi chuyển sang làm việc tiếp theo",
+     "ex": "She described the problem and then went on to suggest a solution."
+    },
+    {
+     "en": "touch on something",
+     "vi": "nhắc qua, nói lướt qua",
+     "ex": "You only touched on the cost, so I'd like to hear more about it."
+    },
+    {
+     "en": "come back to something",
+     "vi": "quay lại một điều đã nói",
+     "ex": "Can I come back to your second example?"
+    },
+    {
+     "en": "expand on something",
+     "vi": "nói rõ thêm về",
+     "ex": "Could you expand on that last point a little?"
+    },
+    {
+     "en": "pick up on something",
+     "vi": "nối tiếp một ý người khác vừa nói",
+     "ex": "I'd like to pick up on what Anna said about the cost."
+    },
+    {
+     "en": "leave something open",
+     "vi": "để ngỏ, chưa trả lời",
+     "ex": "You left open the question of who should pay."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-1-1",
+     "prompt": "Another candidate has just given a talk. You are asked to sum it up. Which beginning is the best?",
+     "options": [
+      "I totally agree with you, and I'd like to tell you why.",
+      "You said a lot of interesting things about a lot of topics.",
+      "If I've understood you correctly, you'd like schools to open later.",
+      "My summary is about the talk that all of us have just heard."
+     ],
+     "answer": 2,
+     "explain": "Chỉ câu “If I've understood you correctly, …” nói ngay ý chính của bài. “I totally agree with you” là ý kiến riêng, chưa phải tóm tắt, còn hai câu kia không cho biết bài nói về điều gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-1-2",
+     "prompt": "The speaker said, “I'd rather own three good tools than thirty cheap ones.” Which sentence sums this up best?",
+     "options": [
+      "You put quality before quantity when you buy tools.",
+      "You own three good tools and thirty cheap ones.",
+      "You feel that good tools have become too expensive.",
+      "You would like to replace the cheap tools you bought."
+     ],
+     "answer": 0,
+     "explain": "“Three good … than thirty cheap” là chất lượng hơn số lượng: quality before quantity. “You own three good tools and thirty cheap ones” giữ nguyên con số nhưng hiểu sai “I'd rather”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-1-3",
+     "prompt": "You began with your childhood in a fishing village, and then you went on ___ why you had left it. (EXPLAIN, 2 từ)",
+     "answers": [
+      "to explain"
+     ],
+     "explain": "Go on to do something là chuyển sang làm việc tiếp theo. Go on doing là làm tiếp chính việc đang làm, mà ở đây trước đó là kể về tuổi thơ, chưa hề giải thích."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-1-4",
+     "prompt": "You touched ___ the risks at the end, but you didn't go into detail. (một từ)",
+     "answers": [
+      "on",
+      "upon"
+     ],
+     "explain": "Touch on something là nhắc qua, khớp với “you didn't go into detail”. Thiếu on thì touch là chạm tay vào."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-nghe-roi-tom-tat-1-5",
+     "wrong": "I'd like to know how do you deal with complaints.",
+     "answers": [
+      "I'd like to know how you deal with complaints.",
+      "I'd like to know how you would deal with complaints.",
+      "I'd like to know how you'd deal with complaints.",
+      "I would like to know how you deal with complaints.",
+      "I would like to know how you would deal with complaints.",
+      "How do you deal with complaints?"
+     ],
+     "explain": "Sau I'd like to know, câu hỏi trở về trật tự câu kể: how you deal, không có do. Đây là lỗi rất dễ mắc đúng lúc bạn hỏi người cùng thi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-1-6",
+     "prompt": "The speaker said, “In our office nobody answers messages after six, and we all sleep better.” Which question takes the idea further?",
+     "options": [
+      "After what time does nobody answer messages?",
+      "Did you say that all of you sleep better now?",
+      "Would you agree that sleep is very important?",
+      "What if a customer abroad needs help at night?"
+     ],
+     "answer": 3,
+     "explain": "Câu hỏi về “a customer abroad” đưa ra một trường hợp người nói chưa nghĩ tới. “After what time” và “Did you say” hỏi lại điều đã nói, còn “Would you agree” chỉ cần đáp yes là xong."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-1-7",
+     "prompt": "I'd like to come ___ to something you said right at the beginning. (một từ)",
+     "answers": [
+      "back"
+     ],
+     "explain": "Come back to something là quay lại một điều đã nói; “right at the beginning” cho biết điều ấy đã qua."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-1-8",
+     "prompt": "Could you say a little more about that point? → Could you ___ that point a little? (EXPAND, 2 từ)",
+     "answers": [
+      "expand on",
+      "expand upon"
+     ],
+     "explain": "“Say more about” đổi thành expand on. Đừng quên on: expand that point nghe như làm cho điểm ấy to ra.",
+     "meaning": {
+      "en": "Could you expand on that point a little?",
+      "vi": "Bạn nói rõ thêm một chút về điểm đó được không?"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-1-9",
+     "prompt": "“I'd like to pick up on what you said about your neighbours.” What is the speaker going to do?",
+     "options": [
+      "Ask the other person to say it all again.",
+      "Say or ask more about the neighbours.",
+      "Leave the neighbours and change the subject.",
+      "Sum up the whole talk from the beginning."
+     ],
+     "answer": 1,
+     "explain": "Pick up on something là nối tiếp một ý người kia đã nói để bàn hoặc hỏi thêm, ở đây là chuyện hàng xóm. Cụm này không phải lời nhờ nhắc lại, càng không phải chuyển sang chuyện khác."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-1-10",
+     "prompt": "Which sentence belongs in a summary, because it adds no opinion of your own?",
+     "options": [
+      "You're right that children get far too much homework.",
+      "You argued that children should get less homework.",
+      "You forgot to say that some children enjoy homework.",
+      "You should have told us more about your own children."
+     ],
+     "answer": 1,
+     "explain": "“You argued that …” chỉ kể lại điều người ấy nói. “You're right” là đồng ý, “You forgot” và “You should have” là chê; những câu ấy để dành cho lúc được hỏi ý kiến."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-nghe-roi-tom-tat-1-11",
+     "wrong": "You left open that who should take care of the garden.",
+     "answers": [
+      "You left open who should take care of the garden.",
+      "You left open the question of who should take care of the garden.",
+      "You left it open who should take care of the garden.",
+      "You left open the question who should take care of the garden.",
+      "You left the question of who should take care of the garden open."
+     ],
+     "explain": "Trước một từ để hỏi như who thì không thêm that: You left open who should …, nghĩa là bạn để ngỏ chuyện ai phải làm."
+    }
+   ]
+  },
+  {
+   "kind": "listen",
+   "title": "Bài nói 1: tập thua",
+   "task": "You will hear another candidate, Daniel, give a talk of about two minutes. For questions 1–6, complete the notes with words or a number from the talk. For question 7, choose the best answer. Take a few notes of your own, too: in the next part you will sum up the talk.",
+   "lines": [
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "I've chosen to talk about something most of us are bad at, and that's losing. Last spring my nephew's school held a sports day, and every child was given a medal, whether they'd won or not. My nephew came home, looked at his, and asked me what it was for. I had no idea what to tell him.",
+     "vi": "Tôi chọn nói về một việc mà phần lớn chúng ta đều kém, đó là thua. Mùa xuân vừa rồi trường của cháu trai tôi tổ chức ngày hội thể thao, và đứa trẻ nào cũng được phát huy chương, dù có thắng hay không. Cháu tôi về nhà, nhìn cái huy chương rồi hỏi tôi nó được trao vì việc gì. Tôi chẳng biết trả lời thế nào."
+    },
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "Now, I can see why schools do it. Nobody likes to watch a seven-year-old cry. But when we hide a defeat, we tell children that it's something terrible, something we don't even dare to mention. And I'd say that frightens them far more than the defeat itself.",
+     "vi": "Tôi hiểu vì sao các trường làm thế. Chẳng ai muốn nhìn một đứa trẻ bảy tuổi khóc. Nhưng khi giấu một thất bại đi, ta bảo với bọn trẻ rằng đó là chuyện khủng khiếp, chuyện mà ta còn không dám nhắc tới. Và theo tôi điều ấy làm chúng sợ hơn nhiều so với chính sự thất bại."
+    },
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "My own teacher was my grandmother, who played cards with me every Sunday. She never once let me win. What she did do, and it took me years to appreciate it, was this. After each game she'd ask me what I'd do differently next time. So losing wasn't the end of the game. It was the second half.",
+     "vi": "Người thầy của tôi là bà tôi, Chủ nhật nào bà cũng chơi bài với tôi. Chưa một lần nào bà nhường cho tôi thắng. Nhưng bà có làm một việc mà phải nhiều năm sau tôi mới thấy quý. Sau mỗi ván, bà hỏi lần sau tôi sẽ đánh khác đi thế nào. Thế nên thua không phải là hết ván. Nó là hiệp hai."
+    },
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "My second point is about what happens later. In my twenties I ran a small bakery with a friend, and it closed after fourteen months. I was upset, of course, but the next morning I sat down and wrote a list of what had gone wrong.",
+     "vi": "Ý thứ hai của tôi là về chuyện sau này. Hồi ngoài hai mươi, tôi mở một tiệm bánh nhỏ với một người bạn, và sau mười bốn tháng thì phải đóng cửa. Dĩ nhiên tôi buồn, nhưng sáng hôm sau tôi ngồi xuống viết ra một danh sách những gì đã làm sai."
+    },
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "My friend had always come top at school. After the bakery, he didn't answer his phone for half a year. Now, he wasn't any weaker than me, and he certainly wasn't less clever. He'd simply had no practice.",
+     "vi": "Bạn tôi thì ở trường lúc nào cũng đứng đầu lớp. Sau vụ tiệm bánh, suốt nửa năm cậu ấy không nghe điện thoại. Mà cậu ấy đâu có yếu đuối hơn tôi, và chắc chắn cũng chẳng kém thông minh. Chỉ là cậu ấy chưa được tập bao giờ."
+    },
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "Some of you will say that life's hard as it is, and that it'll teach them soon enough. Well, it will. But life doesn't sit down with you afterwards and talk about the game. A parent or a teacher can.",
+     "vi": "Sẽ có người nói rằng đời đã đủ vất vả rồi, và chẳng mấy chốc nó sẽ tự dạy bọn trẻ. Vâng, đúng thế. Nhưng sau đó cuộc đời đâu có ngồi xuống cùng ta mà bàn lại ván chơi. Cha mẹ hay thầy cô thì làm được."
+    },
+    {
+     "who": "Daniel",
+     "voice": "am_michael",
+     "en": "So I'm not against medals. Give them to the winners, by all means. And then spend ten minutes with everybody else, because that's where the real lesson is. Thank you.",
+     "vi": "Vậy nên tôi không phản đối huy chương. Cứ trao cho những em thắng cuộc. Rồi hãy dành mười phút cho tất cả những em còn lại, vì bài học thật sự nằm ở đó. Cảm ơn mọi người."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-2-1",
+     "prompt": "On sports day at his nephew's school, nobody went home without a ___. (một từ)",
+     "answers": [
+      "medal"
+     ],
+     "explain": "“Every child was given a medal, whether they'd won or not”: nobody went home without là cách nói khác của every child was given."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-2-2",
+     "prompt": "As a child, Daniel learnt to lose by playing ___ with his grandmother. (một từ)",
+     "answers": [
+      "cards"
+     ],
+     "explain": "“My grandmother, who played cards with me every Sunday” và “She never once let me win”. Play cards luôn có s."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-2-3",
+     "prompt": "He and a friend had to give up their ___ after little more than a year. (một hoặc hai từ)",
+     "answers": [
+      "bakery",
+      "small bakery"
+     ],
+     "explain": "“I ran a small bakery with a friend, and it closed after fourteen months”: fourteen months là little more than a year."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-2-4",
+     "prompt": "Afterwards, his friend could not be reached by phone for ___. (hai hoặc ba từ)",
+     "answers": [
+      "half a year",
+      "six months",
+      "6 months",
+      "half-a-year"
+     ],
+     "explain": "“He didn't answer his phone for half a year.” Fourteen months là thời gian tiệm bánh mở cửa, không phải thời gian anh bạn im lặng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-2-5",
+     "prompt": "Daniel believes that his friend took it so badly because he had had no ___ in losing. (một từ)",
+     "answers": [
+      "practice"
+     ],
+     "explain": "“He'd simply had no practice.” Weaker và less clever là hai lý do anh gạt đi ngay trước đó."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-2-6",
+     "prompt": "He suggests giving medals to the winners and ___ of your time to the others. (một số và một từ)",
+     "answers": [
+      "ten minutes",
+      "10 minutes"
+     ],
+     "explain": "“Give them to the winners … And then spend ten minutes with everybody else”: everybody else là the others."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-2-7",
+     "prompt": "What is the main point of Daniel's talk?",
+     "options": [
+      "Schools should stop giving medals to children altogether.",
+      "Children who often lose do better in business later on.",
+      "Adults should help children to lose and to learn from it.",
+      "Life itself will teach children all they need to know."
+     ],
+     "answer": 2,
+     "explain": "Chuyện người bà hỏi lại sau mỗi ván và câu “A parent or a teacher can” cùng dẫn tới một ý: người lớn nên giúp trẻ học từ lúc thua. Anh nói rõ “I'm not against medals”, và cũng không nói ai hay thua thì làm ăn giỏi hơn: tiệm bánh của chính anh đã đóng cửa."
+    }
+   ],
+   "sound": {
+    "hash": "413292cb",
+    "bytes": 579812,
+    "seconds": 115.9,
+    "at": [
+     0.2,
+     20.42,
+     37.73,
+     58.8,
+     75.28,
+     89.53,
+     103.71
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Tóm tắt bài của Daniel và hỏi một câu",
+   "task": "You have just heard Daniel's talk about losing. First sum up his main points in your own words, as you would for somebody who had missed the talk. Then ask him one question that takes his idea further. Do not say yet whether you agree with him. Talk for about one minute.",
+   "talk": 1,
+   "hints": [
+    "Thank you, Daniel. If I've understood you correctly, your main point was that …",
+    "You gave us two examples. The first was …",
+    "You then went on to talk about …",
+    "And you ended by suggesting that …",
+    "I'd like to come back to … What advice would you give to …?"
+   ],
+   "model": [
+    "Thank you, Daniel. If I've understood you correctly, your main point was that children ought to find out early what losing feels like, and that adults do them no favours by pretending that everybody has won.",
+    "You gave us two examples. The first was your grandmother, who never went easy on you at cards, but always talked the game over with you, so that you learnt something from it. You then went on to compare yourself with an old friend. When your business failed, you were soon on your feet again, whereas he, who had always been successful and had never learnt to lose, was lost for months. And you ended by suggesting that the time after a game matters more than the prize.",
+    "I'd like to come back to your grandmother. She had a whole Sunday for one child. What advice would you give to a teacher with thirty pupils, one of whom comes last every single time?"
+   ],
+   "checklist": [
+    "Tôi nói ý chính của Daniel ngay trong một, hai câu đầu.",
+    "Tôi nhắc tới cả hai ví dụ (người bà, tiệm bánh), mỗi ví dụ nói nó chứng tỏ điều gì.",
+    "Tôi dùng lời của mình, không lặp lại nguyên câu của anh ấy.",
+    "Tôi không nói mình đồng ý hay phản đối.",
+    "Câu hỏi của tôi bắt đầu từ một điều anh ấy đã nói và hỏi một điều anh ấy chưa nói."
+   ],
+   "follow": [
+    {
+     "q": "What did you find most convincing in Daniel's talk, and why?",
+     "model": "The story about his friend, I think. We tend to believe that children who always do well are the lucky ones, and it had never occurred to me that they might be the least prepared. I saw something similar in my own class: the best student failed her driving test, only once, and then refused to get into a car for two years. So what he said about practice made perfect sense to me."
+    },
+    {
+     "q": "Is there anything important that he left out?",
+     "model": "I'd have liked to hear more about the winners. He gives them their medals and moves on, but winning badly is just as common as losing badly, and a good deal more annoying. Children also have to learn not to laugh at whoever comes last. Apart from that, he spoke about games and business, where you can usually try again. With an exam that decides your future, it may not be quite so simple."
+    }
+   ],
+   "sound": {
+    "hash": "ad2512c0",
+    "bytes": 310172,
+    "seconds": 61.9,
+    "at": [
+     0.2,
+     13.59,
+     41.46,
+     53.55,
+     58.11
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Bài nói 2: học thuộc lòng",
+   "task": "You will hear another candidate, Marta, give a talk of about two minutes. For questions 1–6, complete the notes with words or a number from the talk. For question 7, choose the best answer. Take a few notes of your own, too: in the next part you will sum up the talk.",
+   "lines": [
+    {
+     "who": "Marta",
+     "voice": "af_bella",
+     "en": "My talk is about an old-fashioned habit that I'd like to bring back, and that's learning things by heart. I don't mean telephone numbers or dates. I mean poems, songs, a page you love. When I was at school, we had to do it every week, and I hated every minute of it.",
+     "vi": "Bài nói của tôi là về một thói quen cũ mà tôi muốn mang trở lại, đó là học thuộc lòng. Tôi không nói tới số điện thoại hay ngày tháng. Tôi nói tới thơ, bài hát, một trang sách mà bạn yêu thích. Hồi đi học, tuần nào chúng tôi cũng phải học thuộc, và tôi ghét cay ghét đắng việc ấy."
+    },
+    {
+     "who": "Marta",
+     "voice": "af_bella",
+     "en": "What changed my mind was a stay in hospital four years ago. I'd had an operation on my eyes, and for nine days I wasn't allowed to read or look at a screen. The woman in the next bed was over eighty. Every evening she recited a poem from memory for the whole room, and it was never the same one twice.",
+     "vi": "Điều làm tôi đổi ý là một lần nằm viện bốn năm trước. Tôi vừa mổ mắt, và suốt chín ngày tôi không được đọc hay nhìn màn hình. Bà cụ giường bên đã ngoài tám mươi. Tối nào bà cũng đọc thuộc một bài thơ cho cả phòng nghe, mà không lần nào trùng lần nào."
+    },
+    {
+     "who": "Marta",
+     "voice": "af_bella",
+     "en": "So what do you get out of it? First of all, company. A poem you know by heart is still there when your battery's dead and your train's stuck in a tunnel. And secondly, you understand it better. I'd read one of those poems ten times and thought it was about winter. Only when I was learning it did I notice that it was about a marriage.",
+     "vi": "Vậy bạn được gì? Trước hết là có bạn đồng hành. Bài thơ bạn thuộc lòng vẫn ở đó khi điện thoại hết pin và tàu thì kẹt trong đường hầm. Và thứ hai, bạn hiểu nó hơn. Có một bài trong số ấy tôi đã đọc mười lần và cứ tưởng nó nói về mùa đông. Chỉ đến khi học thuộc tôi mới nhận ra nó nói về một cuộc hôn nhân."
+    },
+    {
+     "who": "Marta",
+     "voice": "af_bella",
+     "en": "You'll tell me that nobody needs this any more, because we can look everything up in seconds. That's true. But looking something up isn't the same as having it. I can look at a photo of my best friend at any time, too, and I'd still like to remember her face.",
+     "vi": "Bạn sẽ bảo tôi rằng chẳng ai cần việc này nữa, vì cái gì ta cũng tra được trong vài giây. Đúng thế. Nhưng tra được một điều không có nghĩa là đã có nó trong mình. Tôi cũng có thể mở ảnh cô bạn thân nhất ra xem bất cứ lúc nào, vậy mà tôi vẫn muốn nhớ được khuôn mặt cô ấy."
+    },
+    {
+     "who": "Marta",
+     "voice": "af_bella",
+     "en": "At the language school where I work, we've tried it with adults. Each of them learns eight lines a month, of anything they like. One man chose a football song, and somebody else a recipe. There were complaints at first. But after a while the teachers noticed that everybody's pronunciation was improving, because they'd said those lines a hundred times in the shower.",
+     "vi": "Ở trường ngoại ngữ nơi tôi làm việc, chúng tôi đã thử với người lớn. Mỗi người học thuộc tám dòng một tháng, thích gì thì chọn nấy. Một anh chọn bài hát bóng đá, một người khác chọn công thức nấu ăn. Lúc đầu cũng có người phàn nàn. Nhưng một thời gian sau, các giáo viên nhận thấy phát âm của ai cũng khá lên, vì họ đã đọc những dòng ấy cả trăm lần trong lúc tắm."
+    },
+    {
+     "who": "Marta",
+     "voice": "af_bella",
+     "en": "I'm not asking anyone to learn a whole book. I'd only suggest that you choose one thing this month that's worth keeping, and put it where nobody can delete it. Thank you.",
+     "vi": "Tôi không bảo ai phải học thuộc cả một cuốn sách. Tôi chỉ gợi ý là tháng này bạn hãy chọn một thứ đáng giữ lại, và cất nó vào chỗ không ai xóa được. Cảm ơn mọi người."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-4-1",
+     "prompt": "Marta could not read for nine days because doctors had operated on her ___. (một từ)",
+     "answers": [
+      "eyes",
+      "eye"
+     ],
+     "explain": "“I'd had an operation on my eyes, and for nine days I wasn't allowed to read”: had operated on là cách nói khác của had an operation on."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-4-2",
+     "prompt": "The old lady beside her knew a different poem for every ___. (một từ)",
+     "answers": [
+      "evening"
+     ],
+     "explain": "“Every evening she recited a poem from memory … and it was never the same one twice”: never the same one twice là a different poem."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-4-3",
+     "prompt": "Poems keep you company when your phone has died or your ___ has stopped. (một từ)",
+     "answers": [
+      "train"
+     ],
+     "explain": "“When your battery's dead and your train's stuck in a tunnel”: stuck là không đi tiếp được. Tunnel là nơi tàu kẹt, không phải thứ dừng lại."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-4-4",
+     "prompt": "By learning one of the poems, she discovered that its real subject was a ___. (một từ)",
+     "answers": [
+      "marriage"
+     ],
+     "explain": "“Only when I was learning it did I notice that it was about a marriage.” Winter là điều cô tưởng lúc mới đọc (thought it was about winter)."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-4-5",
+     "prompt": "At her language school, adults learn ___ by heart every month. (một số và một từ)",
+     "answers": [
+      "eight lines",
+      "8 lines"
+     ],
+     "explain": "“Each of them learns eight lines a month, of anything they like.” Football song và recipe là ví dụ về thứ họ chọn, không phải số lượng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-nghe-roi-tom-tat-4-6",
+     "prompt": "As a result, the students' ___ got better. (một từ)",
+     "answers": [
+      "pronunciation"
+     ],
+     "explain": "“The teachers noticed that everybody's pronunciation was improving”: was improving là got better. Chú ý chính tả: pronunciation, không phải pronounciation."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-nghe-roi-tom-tat-4-7",
+     "prompt": "What is the main point of Marta's talk?",
+     "options": [
+      "It still pays to know a few texts by heart.",
+      "Schools should make pupils learn more poems.",
+      "Poems are the best way to learn a language.",
+      "People spend far too long on their phones."
+     ],
+     "answer": 0,
+     "explain": "Câu cuối “choose one thing … that's worth keeping” gom cả bài lại: thuộc lòng vài thứ vẫn đáng. Cô không đòi trường học bắt các em học thơ, chỉ mời mỗi người nghe tự chọn một thứ (“I'd only suggest”); phát âm khá lên chỉ là một ví dụ."
+    }
+   ],
+   "sound": {
+    "hash": "b942b416",
+    "bytes": 610292,
+    "seconds": 122,
+    "at": [
+     0.2,
+     19.78,
+     42.57,
+     65.69,
+     83.37,
+     110.05
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Tóm tắt bài của Marta và hỏi một câu",
+   "task": "You have just heard Marta's talk about learning by heart. First sum up her main points in your own words, as you would for somebody who had missed the talk. Then ask her one question that takes her idea further. Do not say yet whether you agree with her. Talk for about one minute.",
+   "talk": 1,
+   "hints": [
+    "Thank you, Marta. What I took away from your talk is that …",
+    "You began with …, and from there you went on to …",
+    "You also answered those who say that …",
+    "And the adults at your school show that …",
+    "One thing you left open is … What would you say to somebody who …?"
+   ],
+   "model": [
+    "Thank you, Marta. What I took away from your talk is that it's still worth carrying a few texts in your head, even now that we can find anything in seconds.",
+    "You began with your own change of mind. As a schoolgirl you couldn't stand it, but then you met an old lady in hospital who had a new poem ready every evening. From there you went on to the benefits: what you've learnt is always with you, and you understand it far better than something you've only read. You also answered those who say that we have our phones for that. For you, finding a thing and owning it are quite different. And the adults at your school show that it helps people speak more clearly.",
+    "One thing you left open is how to persuade those who feel as you did at school. What would you say to a fifteen-year-old who calls it a waste of time?"
+   ],
+   "checklist": [
+    "Tôi nói ý chính của Marta ngay trong một, hai câu đầu.",
+    "Tôi nêu ít nhất hai cái được của việc thuộc lòng và lời cô ấy đáp lại người phản đối.",
+    "Tôi gom chi tiết lại thành ý, không kể lần lượt từng câu.",
+    "Tôi không nói mình đồng ý hay phản đối.",
+    "Câu hỏi của tôi không thể trả lời chỉ bằng yes hoặc no, và chưa được trả lời trong bài."
+   ],
+   "follow": [
+    {
+     "q": "Is there anything that you still know by heart yourself? How did you learn it?",
+     "model": "Yes, a song my mother used to sing while she was hanging out the washing. Nobody ever taught it to me. I must have heard it a thousand times, and one day I found that I was singing it to my own son. If you asked me to write the words down, I'd probably get stuck, but as soon as I start singing, they come by themselves. So perhaps the best way to learn something is not to try too hard."
+    },
+    {
+     "q": "Why do you think so many people remember learning by heart as something unpleasant?",
+     "model": "Because it was often used as a punishment. In my school, anyone who talked in class had to learn twenty lines by the next morning and recite them in front of everybody. You can't expect a child to love a poem she's been given for being naughty. I'm sure it would feel different if pupils could choose the text themselves and say it to one friend instead of thirty. What puts people off is the fear of forgetting, not the poem."
+    }
+   ],
+   "sound": {
+    "hash": "3a36b4d6",
+    "bytes": 357212,
+    "seconds": 71.4,
+    "at": [
+     0.2,
+     12.4,
+     48.07,
+     58.99,
+     65.37
+    ]
+   }
+  }
+ ]
+}

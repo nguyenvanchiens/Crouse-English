@@ -1,0 +1,593 @@
+{
+ "slug": "thi-b2-dien-tu-vao-bai",
+ "level": "B2",
+ "vi": "Điền từ vào bài đọc",
+ "lead": "Bạn sẽ chọn được từ đi đúng với những chữ đứng cạnh nó, và tự viết được từ nhỏ còn thiếu trong một bài đọc.",
+ "how": {
+  "title": "Cách làm bài điền từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi có hai dạng bài này. Dạng một: mỗi chỗ trống có **bốn từ để chọn**, nghĩa thường gần nhau nhưng chỉ một từ đi được với các chữ bên cạnh. Dạng hai: **không có từ để chọn**, bạn tự viết **đúng một từ**, thường là từ nhỏ như it, to, in, who, so."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1:** đọc cả bài một lượt, chưa điền gì, để biết chuyện gì xảy ra. **Bước 2:** ở mỗi chỗ trống, nhìn **ngay trước và ngay sau**: có giới từ không, có to V không, sau nó là người hay vật? **Bước 3:** thử từng từ vào câu và loại những từ không đi được với chữ bên cạnh. **Bước 4:** điền xong thì đọc lại cả câu xem nghĩa có hợp với bài không."
+   },
+   {
+    "kind": "example",
+    "en": "The noise from the street made it hard to sleep.",
+    "vi": "Tiếng ồn ngoài phố làm cho khó ngủ.",
+    "note": "Trong đề, câu này là “made ___ hard to sleep”. Sau chỗ trống là tính từ hard rồi đến to sleep, nên còn thiếu một chữ đứng giữ chỗ cho “to sleep”: đó là it. This và that không làm được việc này."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Ví dụ",
+     "Nghĩa"
+    ],
+    "rows": [
+     [
+      "make + it + tính từ + to V",
+      "The app makes it easy to pay.",
+      "Ứng dụng làm cho việc trả tiền dễ dàng."
+     ],
+     [
+      "find + it + tính từ + to V",
+      "I find it hard to get up early.",
+      "Tôi thấy dậy sớm là khó."
+     ],
+     [
+      "think + it + tính từ + to V",
+      "She thought it rude to ask.",
+      "Cô ấy cho rằng hỏi như vậy là bất lịch sự."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ",
+     "Theo sau là",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "prove (hóa ra là)",
+      "(to be) + tính từ hoặc danh từ",
+      "The plan proved to be too expensive."
+     ],
+     [
+      "result in (gây ra kết quả)",
+      "danh từ hoặc V-ing",
+      "The mistake resulted in a long delay."
+     ],
+     [
+      "end in (kết thúc bằng)",
+      "danh từ, thường là kết cục không vui",
+      "Their meeting ended in an argument."
+     ],
+     [
+      "lead to (dẫn đến)",
+      "danh từ hoặc V-ing",
+      "One question led to another."
+     ],
+     [
+      "cause (gây ra)",
+      "danh từ, không có giới từ; hoặc người + to V",
+      "The snow caused a long delay."
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The rain made difficult to drive.",
+    "right": "The rain made it difficult to drive.",
+    "why": "Khi việc được nói đến là to V đứng ở cuối câu, sau make phải có it rồi mới đến tính từ."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp:** hai lựa chọn dịch ra tiếng Việt giống nhau. Say và tell đều là “nói”, nhưng chỉ tell đi thẳng với người nghe: **tell me**, không phải say me. Vì vậy đừng chỉ dịch; hãy nhìn chữ đứng ngay sau."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc hết bài rồi mới điền.",
+     "Chữ ngay trước và ngay sau chỗ trống quyết định từ nào đúng.",
+     "Make, find, think + **it** + tính từ + to V.",
+     "Result **in**, end **in**, lead **to**, prove **to be**; cause không cần giới từ."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Luyện mẫu câu trước khi vào bài",
+   "task": "Complete each sentence so that it is correct. Look at the words directly before and after the gap.",
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-1-1",
+     "prompt": "The new bus makes ___ easier to get home after work.",
+     "options": [
+      "us",
+      "that",
+      "it",
+      "this"
+     ],
+     "answer": 2,
+     "explain": "Mẫu “makes it easier to get home”: it giữ chỗ cho “to get home”. Us sai vì không phải chúng tôi dễ hơn, mà là việc về nhà dễ hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-1-2",
+     "prompt": "I find it ___ to remember people's names.",
+     "options": [
+      "difficult",
+      "difficulty",
+      "with difficulty",
+      "more difficulty"
+     ],
+     "answer": 0,
+     "explain": "Sau “find it” cần tính từ: “find it difficult to remember”. Difficulty là danh từ nên không đứng ở đây được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-1-3",
+     "prompt": "It was hard for her to say no. → She found ___ no. (HARD, 4 từ)",
+     "answers": [
+      "it hard to say"
+     ],
+     "explain": "“Found it hard to say”: find + it + tính từ + to V. Đừng quên it.",
+     "meaning": {
+      "en": "She found it hard to say no.",
+      "vi": "Cô ấy thấy khó mà nói không."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-1-4",
+     "prompt": "With her help, moving house was easier. → Her help made ___ to move house. (EASIER, 2 từ)",
+     "answers": [
+      "it easier"
+     ],
+     "explain": "“Made it easier to move house”: make + it + tính từ so sánh hơn + to V.",
+     "meaning": {
+      "en": "Her help made it easier to move house.",
+      "vi": "Nhờ cô ấy giúp mà chuyển nhà dễ hơn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-1-5",
+     "prompt": "In our opinion it is wrong to read other people's letters. → We think ___ to read other people's letters. (WRONG, 2 từ)",
+     "answers": [
+      "it wrong",
+      "it's wrong"
+     ],
+     "explain": "“Think it wrong to read”: think + it + tính từ + to V. Nói đủ câu “think it's wrong to read” cũng đúng.",
+     "meaning": {
+      "en": "We think it wrong to read other people's letters.",
+      "vi": "Chúng tôi cho rằng đọc thư của người khác là sai."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-1-6",
+     "prompt": "The short cut ___ to be longer than the main road.",
+     "options": [
+      "resulted",
+      "proved",
+      "led",
+      "ended"
+     ],
+     "answer": 1,
+     "explain": "Trong bốn từ, chỉ prove đi được với “to be”: hóa ra đường tắt lại dài hơn. Result và end cần in, còn lead to phải có danh từ hoặc V-ing theo sau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-1-7",
+     "prompt": "Two years of talks ___ in an agreement that nobody was happy with.",
+     "options": [
+      "led",
+      "proved",
+      "caused",
+      "resulted"
+     ],
+     "answer": 3,
+     "explain": "Chữ “in” cho biết đáp án: result in. Led cũng nghĩa là dẫn đến, nhưng phải là led to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-1-8",
+     "prompt": "Working late every night can ___ to serious health problems.",
+     "options": [
+      "lead",
+      "result",
+      "cause",
+      "end"
+     ],
+     "answer": 0,
+     "explain": "Chữ “to” cho biết đáp án: lead to. Cause cùng nghĩa nhưng đi thẳng với danh từ: cause serious health problems."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-1-9",
+     "prompt": "The long dry summer ___ a sharp rise in the price of vegetables.",
+     "options": [
+      "resulted",
+      "led",
+      "caused",
+      "went"
+     ],
+     "answer": 2,
+     "explain": "Ngay sau chỗ trống là “a sharp rise”, không có giới từ, nên chỉ caused đúng. Resulted cần in, led cần to."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-1-10",
+     "prompt": "What began as a joke ended ___ a fight. (một từ)",
+     "answers": [
+      "in",
+      "with",
+      "as"
+     ],
+     "explain": "“Ended in a fight” nói kết cục: rốt cuộc thành đánh nhau. “Ended with a fight” (việc cuối cùng là đánh nhau) và “ended as a fight” (đi cùng “began as”) cũng đúng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-1-11",
+     "prompt": "In the end we saw that the cheaper phone was the better one. → The cheaper phone ___ the better one. (PROVED, 3 từ)",
+     "answers": [
+      "proved to be"
+     ],
+     "explain": "“Proved to be the better one”: prove + to be + danh từ, nghĩa là hóa ra là.",
+     "meaning": {
+      "en": "The cheaper phone proved to be the better one.",
+      "vi": "Hóa ra chiếc điện thoại rẻ hơn lại là chiếc tốt hơn."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-dien-tu-vao-bai-1-12",
+     "wrong": "The heavy bags made difficult to walk.",
+     "answers": [
+      "The heavy bags made it difficult to walk.",
+      "The heavy bags made walking difficult."
+     ],
+     "explain": "Thiếu it: “made it difficult to walk”. Cũng có thể đưa việc lên trước tính từ: “made walking difficult”."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-dien-tu-vao-bai-1-13",
+     "wrong": "The meeting resulted a new plan.",
+     "answers": [
+      "The meeting resulted in a new plan.",
+      "The meeting led to a new plan."
+     ],
+     "explain": "Result không đi thẳng với danh từ: phải là “resulted in a new plan”. “Led to” cũng nói được ý này."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b2-dien-tu-vao-bai-1-14",
+     "prompt": "Cô ấy cho rằng về sớm là bất lịch sự.",
+     "words": [
+      "She",
+      "thought",
+      "it",
+      "rude",
+      "to",
+      "leave",
+      "early."
+     ],
+     "explain": "Think + it + tính từ + to V: “thought it rude to leave”. Tính từ đứng ngay sau it, trước to."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Chọn từ đi đúng với chữ bên cạnh",
+   "task": "Read the text and decide which word best fits each gap.",
+   "texts": [
+    {
+     "title": "Borrow it, don't buy it",
+     "paras": [
+      "Most of us own a drill that has been used for ten minutes in its whole life. That thought (1) ______ to Rosa Lindqvist while she was clearing out her garage, and it has changed the street she lives in. Instead of selling her tools, she put them on shelves, typed a list and invited the neighbours to borrow whatever they needed.",
+      "The first weeks were not easy. Several people found it (2) ______ to ask a stranger for something without paying, and the tools that came back dirty or late nearly (3) ______ Rosa give up. What helped was a small rule: all borrowers had to keep a (4) ______ of what they had used each thing for. Reading one another's pages soon (5) ______ to be half the fun. One woman had baked a wedding cake with a borrowed mixer; a man from number twelve had (6) ______ advantage of a free weekend to build his daughter a bed.",
+      "Today there are over four hundred objects on the shelves, from ladders to sewing machines. Two other towns have shown an (7) ______ in the idea and have (8) ______ Rosa for advice. Not everything has gone well: an argument about a broken lawnmower (9) ______ in two families not speaking for a month, and there is never enough room. (10) ______, Rosa has no plans to charge money. The day people pay, she says, they will treat the place like a shop, and a shop is exactly what she never wanted to run."
+     ]
+    }
+   ],
+   "gloss": {
+    "drill": "máy khoan",
+    "own": "có, sở hữu",
+    "free weekend": "cuối tuần rảnh",
+    "over four hundred": "hơn bốn trăm",
+    "charge money": "thu tiền",
+    "treat the place like": "coi chỗ này như",
+    "clearing out": "dọn dẹp, bỏ bớt đồ",
+    "shelves": "kệ, giá",
+    "typed a list": "gõ ra một danh sách",
+    "give up": "bỏ cuộc",
+    "borrowers": "người mượn",
+    "one another's": "của nhau",
+    "half the fun": "một nửa cái vui",
+    "mixer": "máy trộn bột",
+    "number twelve": "nhà số mười hai",
+    "build": "đóng (giường, tủ)",
+    "gone well": "suôn sẻ, tốt đẹp",
+    "argument": "cuộc cãi nhau",
+    "broken": "bị hỏng",
+    "lawnmower": "máy cắt cỏ",
+    "not speaking": "không nói chuyện với nhau",
+    "enough room": "đủ chỗ",
+    "the day people pay": "đến ngày người ta phải trả tiền",
+    "run": "quản lý, trông coi (cửa hàng)"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-1",
+     "prompt": "Gap 1",
+     "options": [
+      "struck",
+      "occurred",
+      "crossed",
+      "reminded"
+     ],
+     "answer": 1,
+     "explain": "Trong bốn từ, chỉ occur đi với to: “that thought occurred to Rosa”, ý nghĩ ấy nảy ra với Rosa. Struck cũng dùng cho ý nghĩ nhưng không có to: the thought struck her."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-2",
+     "prompt": "Gap 2",
+     "options": [
+      "embarrassing",
+      "embarrassed",
+      "ashamed",
+      "shy"
+     ],
+     "answer": 0,
+     "explain": "“Found it embarrassing to ask”: tính từ nói về việc hỏi mượn (it), nên có đuôi -ing. Embarrassed, ashamed và shy nói về người đang ngượng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-3",
+     "prompt": "Gap 3",
+     "options": [
+      "caused",
+      "forced",
+      "led",
+      "made"
+     ],
+     "answer": 3,
+     "explain": "Sau người là động từ nguyên mẫu không có to (“Rosa give up”), nên chỉ made đúng. Caused, forced và led đều cần to give up."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-4",
+     "prompt": "Gap 4",
+     "options": [
+      "notice",
+      "memory",
+      "record",
+      "mark"
+     ],
+     "answer": 2,
+     "explain": "“Keep a record of” là ghi chép lại; câu sau nói mọi người đọc những trang đó của nhau. Notice là tờ thông báo, không đi với keep và of theo nghĩa này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-5",
+     "prompt": "Gap 5",
+     "options": [
+      "resulted",
+      "proved",
+      "ended",
+      "showed"
+     ],
+     "answer": 1,
+     "explain": "“Proved to be half the fun”: hóa ra lại là một nửa cái vui. Resulted và ended cần in; showed không đi thẳng với to be."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-6",
+     "prompt": "Gap 6",
+     "options": [
+      "made",
+      "done",
+      "found",
+      "taken"
+     ],
+     "answer": 3,
+     "explain": "Cụm cố định là “take advantage of”, tận dụng. Made nghe hợp trong tiếng Việt nhưng tiếng Anh không nói make advantage of."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-7",
+     "prompt": "Gap 7",
+     "options": [
+      "interest",
+      "attention",
+      "opinion",
+      "attraction"
+     ],
+     "answer": 0,
+     "explain": "“Show an interest in”: tỏ ra quan tâm đến. Attention gần nghĩa nhưng đi với to (pay attention to) và không có an."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-8",
+     "prompt": "Gap 8",
+     "options": [
+      "requested",
+      "demanded",
+      "asked",
+      "enquired"
+     ],
+     "answer": 2,
+     "explain": "Chỉ ask đi với người rồi for: “asked Rosa for advice”. Request và demand đi thẳng với thứ mình xin: request advice from Rosa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-9",
+     "prompt": "Gap 9",
+     "options": [
+      "led",
+      "resulted",
+      "caused",
+      "proved"
+     ],
+     "answer": 1,
+     "explain": "Ngay sau chỗ trống là “in”, nên là resulted in. Led cũng nghĩa là dẫn đến, nhưng phải đi với to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dien-tu-vao-bai-2-10",
+     "prompt": "Gap 10",
+     "options": [
+      "Although",
+      "Despite",
+      "Even though",
+      "Even so"
+     ],
+     "answer": 3,
+     "explain": "Sau chỗ trống là dấu phẩy rồi một câu trọn vẹn, nên cần “Even so”, dù vậy. Although và even though phải nối hai mệnh đề, despite phải đi với danh từ hoặc V-ing."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Tự viết một từ vào mỗi chỗ trống",
+   "task": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "texts": [
+    {
+     "title": "My fifty minutes",
+     "paras": [
+      "Three years ago I changed jobs. My new office was across the river, and the traffic on the bridge made (1) ______ impossible to drive there in under an hour. One morning the queue was (2) ______ long that I left the car in a side street and walked. I reached my desk before the colleague (3) ______ had been right behind me on the bridge.",
+      "I have walked to work ever (4) ______. It takes me fifty minutes each way, and I would (5) ______ lose an hour of sleep than give them up. Not that it was love at first sight. In the first week I set off too late every day, which resulted (6) ______ a red face and a wet shirt. Without the radio, I also had no idea (7) ______ to do with my thoughts.",
+      "That has changed completely. I solve problems on the way in, and on the way home I leave them behind somewhere near the bridge. My wife says I have become easier to live (8) ______. The habit has even led (9) ______ a friendship: the man who sells newspapers by the river and I now play chess on Fridays. And what do I do when it rains? I get wet, of (10) ______."
+     ]
+    }
+   ],
+   "gloss": {
+    "across the river": "ở bên kia sông",
+    "left the car": "để xe lại",
+    "side street": "phố nhỏ, phố ngang",
+    "reached my desk": "đến chỗ ngồi của mình",
+    "right behind me": "ngay sau tôi",
+    "ever": "suốt, mãi",
+    "each way": "mỗi lượt đi hoặc về",
+    "lose an hour of sleep": "mất một tiếng ngủ",
+    "give them up": "từ bỏ chúng",
+    "not that it was": "nói vậy không có nghĩa nó là",
+    "under an hour": "chưa đầy một tiếng",
+    "had no idea": "hoàn toàn không biết",
+    "love at first sight": "yêu ngay từ cái nhìn đầu tiên",
+    "set off": "lên đường, xuất phát",
+    "resulted": "gây ra kết quả",
+    "on the way in": "trên đường đến chỗ làm",
+    "on the way home": "trên đường về nhà",
+    "leave them behind": "bỏ chúng lại",
+    "get wet": "bị ướt"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-1",
+     "prompt": "Gap 1: the traffic on the bridge made ___ impossible to drive there (một từ)",
+     "answers": [
+      "it"
+     ],
+     "explain": "Make + it + tính từ + to V: “made it impossible to drive”. It giữ chỗ cho “to drive there”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-2",
+     "prompt": "Gap 2: the queue was ___ long that I left the car in a side street (một từ)",
+     "answers": [
+      "so"
+     ],
+     "explain": "“So long that”: dài đến nỗi. Chữ that phía sau cho biết phải là so; too và very không đi với that."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-3",
+     "prompt": "Gap 3: the colleague ___ had been right behind me (một từ)",
+     "answers": [
+      "who",
+      "that"
+     ],
+     "explain": "Cần đại từ quan hệ chỉ người và làm chủ ngữ của “had been”: who hoặc that. Whom và which đều không được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-4",
+     "prompt": "Gap 4: I have walked to work ever ___. (một từ)",
+     "answers": [
+      "since"
+     ],
+     "explain": "“Ever since”: suốt từ đó đến nay, đi với hiện tại hoàn thành “have walked”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-5",
+     "prompt": "Gap 5: I would ___ lose an hour of sleep than give them up (một từ)",
+     "answers": [
+      "rather",
+      "sooner"
+     ],
+     "explain": "“Would rather… than…”: thà… còn hơn. Would sooner cùng nghĩa. Prefer không được, vì sau nó phải là to lose."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-6",
+     "prompt": "Gap 6: which resulted ___ a red face and a wet shirt (một từ)",
+     "answers": [
+      "in"
+     ],
+     "explain": "“Result in” là gây ra kết quả. Result from thì ngược lại: là kết quả của điều gì."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-7",
+     "prompt": "Gap 7: I also had no idea ___ to do with my thoughts (một từ)",
+     "answers": [
+      "what"
+     ],
+     "explain": "“No idea what to do with…”: không biết làm gì với. Không dùng how, vì do ở đây còn thiếu tân ngữ, và what chính là tân ngữ đó."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-8",
+     "prompt": "Gap 8: I have become easier to live ___. (một từ)",
+     "answers": [
+      "with"
+     ],
+     "explain": "Người vợ sống với anh (live with him), nên giới từ with vẫn phải đứng ở cuối: “easier to live with”, dễ sống chung hơn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-9",
+     "prompt": "Gap 9: The habit has even led ___ a friendship (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "“Lead to” là dẫn đến. In chỉ đi với result và end."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-dien-tu-vao-bai-3-10",
+     "prompt": "Gap 10: I get wet, of ___. (một từ)",
+     "answers": [
+      "course"
+     ],
+     "explain": "“Of course”: tất nhiên. Câu hỏi ngay trước đó có câu trả lời ai cũng đoán được."
+    }
+   ]
+  }
+ ]
+}

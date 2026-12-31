@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { StoryList } from "@/components/stories/story-list";
+import { ShelfList } from "@/components/shelf-list";
 import { SHELF } from "@/content/stories/shelf";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function StoriesPage() {
       <p className="mt-2 max-w-2xl text-lg text-ink-soft sm:mt-3">
         {SHELF.length} truyện từ dễ đến khó. Vừa nghe vừa đọc, chạm vào từ lạ để xem nghĩa. Mỗi truyện còn dạy thêm một điểm và cho bạn kể lại bằng lời của mình.
       </p>
-      <StoryList />
+      <ShelfList of="stories" />
     </div>
   );
 }

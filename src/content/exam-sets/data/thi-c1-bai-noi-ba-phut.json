@@ -1,0 +1,218 @@
+{
+ "slug": "thi-c1-bai-noi-ba-phut",
+ "level": "C1",
+ "vi": "Bài nói ba phút có chuẩn bị",
+ "lead": "Bạn sẽ chuẩn bị rồi nói liền ba phút về một trong hai đề, có mở đầu, hai hoặc ba ý và lời kết. Sau đó bạn trả lời hai câu hỏi mà mình chưa hề chuẩn bị.",
+ "how": {
+  "title": "Cách làm bài nói ba phút",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi bậc C1 đưa **hai đề, bạn chọn một**, rồi nói một mình chừng ba phút. Có kỳ thi cho hai mươi phút chuẩn bị, có kỳ thi cho ít hơn nhiều. Bạn thường được cầm tờ ghi chú, nhưng không được đọc một bài viết sẵn. Nói xong, giám khảo hoặc bạn cùng thi hỏi thêm **những câu không báo trước**. Dưới đây có hai đề: hôm nay chọn một, hôm khác làm đề kia."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1. Chọn đề** trong một phút: lấy đề mà bạn nghĩ ra ngay hai chuyện có thật để kể, không phải đề nghe hay hơn. **Bước 2. Viết câu kết trước**: bạn muốn người nghe nhớ điều gì? **Bước 3. Chọn hai hoặc ba ý** dẫn tới câu kết ấy, mỗi ý kèm một ví dụ. **Bước 4. Ghi chú bằng chữ rời**, mỗi ý ba đến năm chữ. Đã viết thành câu thì khi nói bạn sẽ cúi xuống đọc. **Bước 5.** Nói thử một lần, bấm giờ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Phần",
+     "Khoảng",
+     "Nói gì"
+    ],
+    "rows": [
+     [
+      "Mở đầu",
+      "25 giây",
+      "Đề tài, vì sao đáng nói, sẽ nói những phần nào"
+     ],
+     [
+      "Ý thứ nhất",
+      "45 giây",
+      "Một ý, một ví dụ có người, có chỗ"
+     ],
+     [
+      "Ý thứ hai",
+      "45 giây",
+      "Ý mới hoặc mặt kia của chuyện"
+     ],
+     [
+      "Ý thứ ba",
+      "35 giây",
+      "Có thể bỏ nếu hai ý đầu đã dài"
+     ],
+     [
+      "Lời kết",
+      "30 giây",
+      "Gom lại trong một câu, rồi nói bạn đứng về phía nào"
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Để làm gì",
+     "Cách nói"
+    ],
+    "rows": [
+     [
+      "Vào đề",
+      "I'd like to talk about … / My subject today is …"
+     ],
+     [
+      "Báo trước các phần",
+      "I'll begin with …, then …, and finally …"
+     ],
+     [
+      "Sang ý mới",
+      "That brings me to my second point, which is …"
+     ],
+     [
+      "Lật sang mặt kia",
+      "On the other hand, … / And yet …"
+     ],
+     [
+      "Kết",
+      "So, to sum up, … / So my conclusion is this: …"
+     ],
+     [
+      "Có thêm vài giây trước câu hỏi khó",
+      "I haven't really thought about that before, but … / Let me think aloud for a moment."
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "When I was little, the fish seller at the market knew my name. At the supermarket nobody needs to know it, because the machine reads my card.",
+    "vi": "Hồi tôi còn nhỏ, cô bán cá ngoài chợ biết tên tôi. Ở siêu thị thì chẳng ai cần biết, vì đã có cái máy đọc thẻ của tôi.",
+    "note": "Trên giấy chỉ có năm chữ: fish seller, name, supermarket, card. Hai cảnh đặt cạnh nhau đã nói thay ý “mua sắm nhanh hơn nhưng lạnh lùng hơn”. Người nghe nhớ cô bán cá lâu hơn nhớ một câu chung chung như Life is more convenient."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "That's all. I have finished.",
+    "right": "So my conclusion is this: … Thank you for listening.",
+    "why": "Câu bên trái đúng ngữ pháp nhưng làm bài nói đứt ngang. Lời kết phải gom ý lại và cho người nghe biết trước là bạn sắp dừng."
+   },
+   {
+    "kind": "text",
+    "body": "**Hai câu hỏi cuối.** Người hỏi muốn nghe bạn nghĩ tại chỗ, không chờ câu trả lời hoàn hảo. Nói một câu để lấy vài giây, rồi trả lời **thẳng một ý**, kèm một lý do hoặc một ví dụ, chừng ba mươi giây. Chưa hiểu câu hỏi thì hỏi lại: **Do you mean …?** Bẫy hay gặp là lặp lại đoạn vừa nói trong bài: hãy đưa ra ít nhất một điều mới."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Chọn đề mà bạn có sẵn hai chuyện để kể.",
+     "Viết câu kết trước, ghi chú bằng chữ rời, không viết thành câu.",
+     "Báo trước các phần, báo khi sang ý mới, báo khi sắp kết.",
+     "Gặp câu hỏi bất ngờ: một câu để nghĩ, một ý thẳng, một lý do."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "talk",
+   "title": "Đề 1: ra ở riêng hay ở với gia đình",
+   "task": "Prepare a talk of about three minutes on this subject. “Some people say that young adults should live on their own for a while. Others say that they are better off staying with their family.” What do you think, and why? Give your talk a clear beginning, two or three main points with examples, and an end. You may use short notes, but do not read out a text.",
+   "talk": 3,
+   "hints": [
+    "I'd like to talk about something that …",
+    "I'm going to look at …, then at …, and at the end I'll …",
+    "Let me start with the case for …",
+    "That brings me to my second point, which is …",
+    "And there's a third thing, which we don't talk about enough: …",
+    "So, to sum up, … If you asked me for advice, I'd say …"
+   ],
+   "model": [
+    "I'd like to talk about something that causes arguments in a great many families, including mine: whether young adults should move out and live alone for a while, or stay at home until they have a family of their own. I'm going to look at what people gain by leaving, then at what we tend to forget about staying, and at the end I'll tell you where I stand.",
+    "Let me start with the case for leaving. The main thing you learn, I'd say, isn't how to cook or pay the bills. It's what you're like when nobody's watching. At twenty-three I rented a room in Da Nang, a long way from my parents, and in the first month I found out that I could forget the electricity bill, live on instant noodles and feel lonely in a street full of people. None of that was pleasant. But by the end of the year I was making decisions without wondering first what my mother would say, and I doubt that I'd have got there at home.",
+    "That brings me to my second point, which is money. It's all very well telling young people to be independent, but a room in a big city can easily swallow half of a first salary. A friend of mine stayed with her parents until she was thirty, and people teased her about it. Well, she's now got a flat of her own, while those of us who moved out in our early twenties are still paying rent. So staying at home isn't necessarily laziness. It can be a plan.",
+    "And there's a third thing, which we don't talk about enough: it all depends on how you live together. I know people who live alone and take their washing home every weekend, and I know people who share a house with their parents and grandparents and run the whole household. If you pay your share, do your share and can close your own door, you can grow up perfectly well under your parents' roof. If your mother still makes your bed, you can't, however old you are.",
+    "So, to sum up, living alone teaches you a lot very quickly, staying at home saves money and keeps a family close, and in both cases what really matters is responsibility. If you asked me for advice, I'd say: go, if you can afford it, even if it's only for a year. Not because family life is bad for you, but because you appreciate it far more once you've eaten dinner on your own a few hundred times. Thank you for listening."
+   ],
+   "checklist": [
+    "Trong câu đầu và câu thứ hai, tôi đã nêu đề tài và báo trước sẽ nói những phần nào.",
+    "Tôi có hai hoặc ba ý, mỗi ý kèm một ví dụ cụ thể về một người hay một chuyện.",
+    "Tôi đã báo khi sang ý mới (That brings me to …, And there's a third thing …).",
+    "Tôi đã kết bằng cách gom các ý và nói rõ ý kiến của mình.",
+    "Tôi nói từ hai phút rưỡi đến ba phút rưỡi và không đọc nguyên câu trên giấy."
+   ],
+   "follow": [
+    {
+     "q": "Would your answer be the same for a son and for a daughter?",
+     "model": "That's an interesting one. In principle, yes, it should be exactly the same. In practice, though, I suspect that many parents worry more about a daughter, and that the neighbours are quicker to talk. What I've noticed is that a daughter who stays at home often ends up doing far more of the housework than her brother. So I'd actually say that it's the sons who need that year on their own most."
+    },
+    {
+     "q": "What could a city do to make it easier for young people to find a place of their own?",
+     "model": "I haven't really thought about that before, so let me think aloud for a moment. The obvious answer is to build more small flats, but that takes years. Something quicker might be to help people share. There are older people with two empty bedrooms, and there are students with nowhere to live. If the city checked both sides and provided a fair contract, I think quite a few of them would give it a try."
+    }
+   ],
+   "sound": {
+    "hash": "954a605f",
+    "bytes": 877412,
+    "seconds": 175.4,
+    "at": [
+     0.2,
+     25.65,
+     66.21,
+     100.43,
+     132.13,
+     164.45,
+     168.95
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Đề 2: một việc nay đã dễ hơn nhiều",
+   "task": "Prepare a talk of about three minutes on this subject. Describe something that has become much easier in your lifetime, for example paying, shopping, keeping in touch or finding your way. What have we gained by it, and has anything been lost? Give your talk a clear beginning, two or three main points with examples, and an end. You may use short notes, but do not read out a text.",
+   "talk": 3,
+   "hints": [
+    "My subject today is something so ordinary that …",
+    "I'll begin with …, then I'll say …, and finally …",
+    "When I was a child, …",
+    "So what have we gained? …, obviously. But for me …",
+    "On the other hand, something has quietly disappeared. …",
+    "Would I go back? To be honest, … So my conclusion is this: …"
+   ],
+   "model": [
+    "My subject today is something so ordinary that we hardly notice it any more: finding our way. I've chosen it because it has changed completely in my lifetime, and because I'm not sure that the change has been entirely for the better. I'll begin with how things used to be, then I'll say what we've gained, and finally what I think we've lost.",
+    "When I was a child, a journey to a new place began the evening before. My father would draw a little map on the back of an envelope, with a petrol station, a bridge and a big tree on it. He almost always got lost, and then he had to do the one thing he hated, which was to stop and ask. These days I simply type in the address, and a calm voice takes me to the door.",
+    "So what have we gained? Time, obviously. But for me the greatest gain is confidence. My mother's seventy, and a few years ago she'd never have crossed the city alone. Now she visits her old school friends all over the place, because she knows that, whatever happens, the phone will get her home. And somebody who drives a taxi can start work in a town they've never seen before. We shouldn't make light of that.",
+    "On the other hand, something has quietly disappeared. First of all, I no longer know where I am. I've driven to my dentist a dozen times, and if my phone died halfway, I'd have no idea whether to turn left or right. I follow the voice, and I learn nothing. And secondly, we've stopped talking to strangers. My father's wrong turnings led to a good many conversations, and once even to lunch with a family we'd never met before. Nobody has ever been invited to lunch by an app.",
+    "Would I go back to the envelope? To be honest, no, and certainly not in the rain. What I do now is a small compromise. When I'm not in a hurry, I look at the map once, put the phone in my pocket and try to manage by myself. Sometimes I get lost, and that's rather the point. So my conclusion is this: the easier something becomes, the more carefully we have to decide which part of the trouble was worth keeping. Thank you for listening."
+   ],
+   "checklist": [
+    "Tôi đã nêu đề tài, nói vì sao chọn nó và báo trước các phần.",
+    "Tôi đã kể trước đây việc ấy khó thế nào bằng một cảnh cụ thể, dùng thì quá khứ, used to hoặc would.",
+    "Tôi đã nói cả điều được lẫn điều mất, và báo rõ khi chuyển từ mặt này sang mặt kia.",
+    "Tôi đã kết bằng một câu gom cả điều được lẫn điều mất, dễ nhớ và nói rõ ý kiến của mình.",
+    "Tôi nói từ hai phút rưỡi đến ba phút rưỡi và không đọc nguyên câu trên giấy."
+   ],
+   "follow": [
+    {
+     "q": "Should children today still learn things that a machine can do for them?",
+     "model": "I'd say yes, but not all of them. Take reading a paper map. Children won't need it every day, but a map shows them how places fit together, whereas a voice only tells them what to do next. So I'd keep the things that help them understand the world, and I'd happily drop the rest. I spent weeks at school learning to do long sums by hand, and I can't say that I've ever missed it."
+    },
+    {
+     "q": "Is there anything that you would not want to become easier?",
+     "model": "Goodness, that's a hard question. Let me see. Cooking for friends, perhaps. I could order a whole dinner in two minutes, and it would probably taste better than mine. But then nobody would come into the kitchen and stand in my way while I was chopping the onions, and that's when we have our best conversations. So I'd like that to stay exactly as inconvenient as it is now."
+    }
+   ],
+   "sound": {
+    "hash": "4e76d799",
+    "bytes": 757292,
+    "seconds": 151.4,
+    "at": [
+     0.2,
+     23.56,
+     48.82,
+     77.71,
+     111.63,
+     141.78,
+     146.89
+    ]
+   }
+  }
+ ]
+}

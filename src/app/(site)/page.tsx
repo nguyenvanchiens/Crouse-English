@@ -91,7 +91,7 @@ export default async function Home() {
               ))}
             </ol>
             <p className="mt-3 max-w-xl text-pretty text-lg leading-snug">
-              Mỗi ngày 3 lượt, khoảng 19 phút: {A1_TAKES.three} xong A1, {ALL_TAKE} tới bài thi C1.
+              Mỗi ngày 3 lượt, khoảng 20 phút: {A1_TAKES.three} xong A1, {ALL_TAKE} tới bài thi C1.
             </p>
           </div>
         </section>
@@ -106,7 +106,8 @@ export default async function Home() {
           <p className="mt-7 max-w-2xl text-pretty text-ink-soft">
             Hôm nào rảnh hơn, bạn mở bài đầy đủ: có giảng ngữ pháp bằng tiếng Việt, thêm bài tập, luyện nói và viết. Muốn quen tai thì{" "}
             <Link href="/nghe" className="font-semibold text-ink underline underline-offset-4">nghe người Mỹ nói thật</Link>, hơn 100 đoạn ngắn từ A1 đến C1. Muốn đọc nhiều thì có{" "}
-            <Link href="/truyen" className="font-semibold text-ink underline underline-offset-4">40 truyện vừa đọc vừa nghe</Link>.
+            <Link href="/truyen" className="font-semibold text-ink underline underline-offset-4">40 truyện vừa đọc vừa nghe</Link>. Sắp đi thi thì{" "}
+            <Link href="/luyen-thi" className="font-semibold text-ink underline underline-offset-4">luyện từng dạng bài thi</Link>, có chỉ cách làm.
           </p>
         </section>
 

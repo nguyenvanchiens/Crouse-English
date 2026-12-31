@@ -1,0 +1,520 @@
+{
+ "slug": "thi-b1-ban-ke-hoach",
+ "level": "B1",
+ "vi": "Cùng một người khác lên kế hoạch",
+ "lead": "Bạn sẽ bàn được một kế hoạch với người cùng thi trong khoảng ba phút: nêu ý, đáp lại điều người kia nói, chia việc và chốt lại. Bạn cũng biết dùng câu hỏi lại ngắn như Did she? để cuộc nói chuyện tự nhiên hơn.",
+ "how": {
+  "title": "Cách làm bài cùng nhau lên kế hoạch",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Đề cho hai người một tình huống, ví dụ chuẩn bị một chuyến đi hay một bữa tiệc, cùng một tờ giấy ghi vài điểm cần bàn. Hai bạn nói với nhau khoảng ba phút, rồi phải **đi đến một kế hoạch**. Ở nhiều kỳ thi, giám khảo để ý xem bạn có nghe và đáp lại người kia không. Ý tưởng không cần độc đáo."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Người kia nói",
+     "Bạn hỏi lại",
+     "Vì sao"
+    ],
+    "rows": [
+     [
+      "My sister works at night.",
+      "Does she?",
+      "Động từ thường ở hiện tại: mượn does."
+     ],
+     [
+      "We came by train.",
+      "Did you?",
+      "Quá khứ đơn, cả used to: mượn did. We đổi thành you."
+     ],
+     [
+      "I've found a cheap hotel.",
+      "Have you?",
+      "Có sẵn have thì dùng lại have."
+     ],
+     [
+      "The museum is closed.",
+      "Is it?",
+      "Có sẵn is thì dùng lại is."
+     ],
+     [
+      "He can't swim.",
+      "Can't he?",
+      "Câu phủ định thì hỏi lại cũng phủ định."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "Câu hỏi lại ngắn cho thấy bạn đang nghe và thấy điều đó đáng chú ý, giống như **Thế à?** hay **Vậy sao?** trong tiếng Việt. Khác với câu hỏi đuôi, nó **giữ nguyên** khẳng định hay phủ định của câu vừa nghe. Bạn hãy lên giọng nhẹ, rồi nói thêm ngay một câu nữa: **Does she? Then let's meet in the afternoon.** Người Mỹ còn hay nói **She does?**, cách đó cũng đúng."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn muốn",
+     "Bạn nói",
+     "Lưu ý"
+    ],
+    "rows": [
+     [
+      "Nêu ý",
+      "How about meeting at six? Why don't we meet at six?",
+      "How about + V-ing, why don't we + V"
+     ],
+     [
+      "Nhận một việc",
+      "I'll buy the drinks. Leave that to me.",
+      "Quyết định ngay lúc nói thì dùng I'll"
+     ],
+     [
+      "Nhờ người kia",
+      "Could you call the restaurant? Would you mind calling the restaurant?",
+      "Could you + V, would you mind + V-ing"
+     ],
+     [
+      "Đổi việc cho nhau",
+      "I'll cook if you do the shopping.",
+      "Sau if dùng hiện tại đơn"
+     ],
+     [
+      "Chưa đồng ý",
+      "I'm not sure about that, because it's quite far.",
+      "Nói lý do, rồi nêu ý khác"
+     ],
+     [
+      "Chốt lại",
+      "So you'll call them, and I'll buy the drinks.",
+      "Nói rõ ai làm việc gì"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc các điểm trên tờ giấy, nghĩ nhanh một ý cho mỗi điểm. Hai: mở đầu bằng một đề nghị kèm lý do, rồi hỏi người kia nghĩ sao. Ba: ở mỗi lượt, **đáp lại điều vừa nghe** trước, sau đó mới nêu ý của mình. Bốn: việc nào bàn xong thì chia luôn: ai làm. Năm: khi gần hết giờ, tóm tắt lại cả kế hoạch. Cái bẫy là nói một mình quá lâu, hoặc chỉ đáp Yes và OK. Chưa nghe rõ thì cứ hỏi: **Sorry, could you say that again?**"
+   },
+   {
+    "kind": "example",
+    "en": "“My brother doesn't like the beach.” “Doesn't he? Then why don't we go to the mountains? I'll look for a hotel if you check the buses.”",
+    "vi": "“Anh trai tôi không thích biển.” “Thế à? Vậy sao mình không đi núi nhỉ? Tôi sẽ tìm khách sạn nếu bạn xem giờ xe buýt.”",
+    "note": "Một lượt có đủ ba phần: hỏi lại ngắn, một ý mới hợp với điều vừa nghe, và chia việc."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "“She plays the piano.” “Is she?”",
+    "right": "“She plays the piano.” “Does she?”",
+    "why": "Plays là động từ thường, nên câu hỏi lại phải mượn does. Chỉ dùng is khi câu vừa nghe có is."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Mỗi lượt: đáp lại điều vừa nghe, nêu ý của mình, rồi hỏi hoặc chia việc.",
+     "Câu hỏi lại dùng đúng trợ động từ của câu vừa nghe, và giữ nguyên khẳng định hay phủ định.",
+     "Nhận việc bằng I'll…, nhờ người kia bằng Could you…?",
+     "Kết thúc bằng một câu tóm tắt: ai làm việc gì, khi nào."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Hỏi lại ngắn và chia việc",
+   "task": "Learn the phrases, then complete the short conversations.",
+   "words": [
+    {
+     "en": "share out",
+     "vi": "chia nhau (việc, đồ ăn)",
+     "ex": "We shared out the jobs, so nobody had too much to do."
+    },
+    {
+     "en": "Leave that to me.",
+     "vi": "Việc đó cứ để tôi lo.",
+     "ex": "“We still need some music.” “Leave that to me.”"
+    },
+    {
+     "en": "It's up to you.",
+     "vi": "Tùy bạn quyết định.",
+     "ex": "We can meet on Friday or on Saturday. It's up to you."
+    },
+    {
+     "en": "I don't mind either way.",
+     "vi": "Thế nào tôi cũng được.",
+     "ex": "“Shall we walk or take the bus?” “I don't mind either way.”"
+    },
+    {
+     "en": "take turns",
+     "vi": "thay phiên nhau",
+     "ex": "We took turns to drive, so nobody got too tired."
+    },
+    {
+     "en": "be in charge of",
+     "vi": "phụ trách",
+     "ex": "Nam is in charge of the tickets, so ask him."
+    },
+    {
+     "en": "What if …?",
+     "vi": "Nhỡ … thì sao?",
+     "ex": "What if the restaurant is full? We should book a table."
+    },
+    {
+     "en": "That's settled, then.",
+     "vi": "Vậy là chốt nhé.",
+     "ex": "Saturday at ten is fine for everybody? That's settled, then."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-1",
+     "prompt": "“My brother lives in Canada.” “___? That's a long way from here!”",
+     "options": [
+      "Is he",
+      "Does he",
+      "Has he",
+      "Did he"
+     ],
+     "answer": 1,
+     "explain": "Lives là động từ thường ở hiện tại, chủ ngữ là my brother, nên hỏi lại bằng Does he? Is he? chỉ dùng khi câu vừa nghe có is.",
+     "meaning": {
+      "en": "“My brother lives in Canada.” “Does he? That's a long way from here!”",
+      "vi": "“Anh trai tôi sống ở Canada.” “Thế à? Xa đây quá nhỉ!”"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ban-ke-hoach-1-2",
+     "prompt": "“I've sold my car.” “___? How do you get to work now?” (hai từ)",
+     "answers": [
+      "Have you",
+      "You have"
+     ],
+     "explain": "I've là I have, nên dùng lại have và đổi I thành you: Have you?",
+     "meaning": {
+      "en": "“I've sold my car.” “Have you? How do you get to work now?”",
+      "vi": "“Tôi bán ô tô rồi.” “Thế à? Vậy giờ bạn đi làm bằng gì?”"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ban-ke-hoach-1-3",
+     "prompt": "“We went to the new market on Sunday.” “___? What was it like?” (hai từ)",
+     "answers": [
+      "Did you",
+      "You did"
+     ],
+     "explain": "Went là quá khứ đơn, nên mượn did; we đổi thành you vì bạn hỏi lại chính họ.",
+     "meaning": {
+      "en": "“We went to the new market on Sunday.” “Did you? What was it like?”",
+      "vi": "“Chủ nhật chúng tôi đi khu chợ mới.” “Thế à? Ở đó thế nào?”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-4",
+     "prompt": "“I can't find my glasses.” “___? Look, they're on your head!”",
+     "options": [
+      "Can you",
+      "Aren't you",
+      "Don't you",
+      "Can't you"
+     ],
+     "answer": 3,
+     "explain": "Câu vừa nghe là phủ định (can't), nên câu hỏi lại cũng phủ định: Can't you? Can you? chỉ hợp khi người kia nói I can.",
+     "meaning": {
+      "en": "“I can't find my glasses.” “Can't you? Look, they're on your head!”",
+      "vi": "“Tôi không tìm thấy kính đâu cả.” “Thế à? Kìa, nó ở trên đầu bạn đấy!”"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ban-ke-hoach-1-5",
+     "prompt": "“Mrs Linh is leaving our team next week.” “___? Nobody told me!” (hai từ)",
+     "answers": [
+      "Is she",
+      "She is"
+     ],
+     "explain": "Câu vừa nghe có is leaving, nên dùng lại is và thay Mrs Linh bằng she: Is she?",
+     "meaning": {
+      "en": "“Mrs Linh is leaving our team next week.” “Is she? Nobody told me!”",
+      "vi": "“Tuần sau chị Linh rời nhóm mình.” “Thế à? Chẳng ai bảo tôi cả!”"
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ban-ke-hoach-1-6",
+     "prompt": "“Lan didn't come to the meeting.” “___? I hope she isn't ill.” (hai từ)",
+     "answers": [
+      "Didn't she",
+      "She didn't"
+     ],
+     "explain": "Câu vừa nghe có didn't, nên hỏi lại giữ nguyên phủ định: Didn't she? Lan là phụ nữ, câu sau cũng dùng she.",
+     "meaning": {
+      "en": "“Lan didn't come to the meeting.” “Didn't she? I hope she isn't ill.”",
+      "vi": "“Lan không đến họp.” “Thế à? Mong là cô ấy không ốm.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-7",
+     "prompt": "I'll book the table ___ you tell the others.",
+     "options": [
+      "that",
+      "if",
+      "for",
+      "than"
+     ],
+     "answer": 1,
+     "explain": "I'll… if you… là cách đổi việc cho nhau: tôi làm việc này nếu bạn làm việc kia. Sau if dùng hiện tại đơn: you tell.",
+     "meaning": {
+      "en": "I'll book the table if you tell the others.",
+      "vi": "Tôi sẽ đặt bàn nếu bạn báo cho những người khác."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-ban-ke-hoach-1-8",
+     "prompt": "Would you mind ___ to the restaurant tomorrow? (WRITE, một từ)",
+     "answers": [
+      "writing"
+     ],
+     "explain": "Sau would you mind là V-ing: writing. Would you mind…? là cách nhờ lịch sự.",
+     "meaning": {
+      "en": "Would you mind writing to the restaurant tomorrow?",
+      "vi": "Ngày mai bạn viết cho nhà hàng giúp nhé?"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-9",
+     "prompt": "“Who can make the cake?” “___ that to me. I love baking.”",
+     "options": [
+      "Let",
+      "Make",
+      "Leave",
+      "Stay"
+     ],
+     "answer": 2,
+     "explain": "Leave that to me: việc đó cứ để tôi lo. Let cũng có khi dịch là để, nhưng phải nói let me do that, không nói let that to me.",
+     "meaning": {
+      "en": "“Who can make the cake?” “Leave that to me. I love baking.”",
+      "vi": "“Ai làm bánh được nhỉ?” “Cứ để tôi lo. Tôi mê làm bánh lắm.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-10",
+     "prompt": "“Shall we eat inside or outside?” “You decide. It's ___ to you.”",
+     "options": [
+      "on",
+      "for",
+      "up",
+      "in"
+     ],
+     "answer": 2,
+     "explain": "It's up to you: tùy bạn quyết định. Câu này trả lời đúng ý You decide ở phía trước.",
+     "meaning": {
+      "en": "“Shall we eat inside or outside?” “You decide. It's up to you.”",
+      "vi": "“Mình ăn trong nhà hay ngoài trời?” “Bạn quyết đi. Tùy bạn.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-11",
+     "prompt": "“Shall we meet at six or at seven?” “___ I'm free all evening.”",
+     "options": [
+      "That's settled, then.",
+      "I don't mind either way.",
+      "Leave that to me.",
+      "What if I'm late?"
+     ],
+     "answer": 1,
+     "explain": "I don't mind either way: thế nào cũng được, hợp với “I'm free all evening”. That's settled, then chỉ nói khi đã chọn xong, mà ở đây người kia còn đang hỏi.",
+     "meaning": {
+      "en": "“Shall we meet at six or at seven?” “I don't mind either way. I'm free all evening.”",
+      "vi": "“Mình gặp nhau lúc sáu giờ hay bảy giờ?” “Thế nào tôi cũng được. Cả tối tôi rảnh.”"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-12",
+     "prompt": "There are ten jobs and five of us, so let's ___ them out.",
+     "options": [
+      "share",
+      "turn",
+      "leave",
+      "run"
+     ],
+     "answer": 0,
+     "explain": "Share out là chia nhau: mười việc cho năm người. Leave out nghĩa là bỏ ra ngoài, không tính đến, nên trái ý.",
+     "meaning": {
+      "en": "There are ten jobs and five of us, so let's share them out.",
+      "vi": "Có mười việc mà mình có năm người, nên chia nhau ra nhé."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-13",
+     "prompt": "It's six hours by car, so let's take ___ to drive.",
+     "options": [
+      "turns",
+      "times",
+      "parts",
+      "changes"
+     ],
+     "answer": 0,
+     "explain": "Take turns to drive: thay phiên nhau lái. Đây là cụm cố định, không thay turns bằng times được.",
+     "meaning": {
+      "en": "It's six hours by car, so let's take turns to drive.",
+      "vi": "Đi ô tô mất sáu tiếng, nên mình thay phiên nhau lái nhé."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-ban-ke-hoach-1-14",
+     "prompt": "“___ it rains on Saturday?” “Then we'll have the party inside.”",
+     "options": [
+      "What about",
+      "What if",
+      "How about",
+      "Why"
+     ],
+     "answer": 1,
+     "explain": "What if + cả câu: nhỡ trời mưa thì sao? Sau what about và how about thường là danh từ hoặc V-ing, không phải một câu như it rains.",
+     "meaning": {
+      "en": "“What if it rains on Saturday?” “Then we'll have the party inside.”",
+      "vi": "“Nhỡ thứ Bảy trời mưa thì sao?” “Thì mình tổ chức tiệc trong nhà.”"
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b1-ban-ke-hoach-1-15",
+     "prompt": "Sắp xếp các từ thành câu hoàn chỉnh",
+     "words": [
+      "Who",
+      "is",
+      "in",
+      "charge",
+      "of",
+      "the",
+      "food?"
+     ],
+     "explain": "Be in charge of + danh từ: phụ trách việc gì. Who là chủ ngữ, nên is đứng ngay sau who.",
+     "meaning": {
+      "en": "Who is in charge of the food?",
+      "vi": "Ai phụ trách đồ ăn?"
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-ban-ke-hoach-1-16",
+     "wrong": "Why don't we to ask Nam to help?",
+     "answers": [
+      "Why don't we ask Nam to help?",
+      "Why don't we ask Nam to help us?",
+      "Why don't we ask Nam for help?",
+      "Why not ask Nam to help?"
+     ],
+     "explain": "Sau why don't we là động từ nguyên mẫu không to: ask. Chữ to thứ hai vẫn giữ, vì ask somebody to do something.",
+     "meaning": {
+      "en": "Why don't we ask Nam to help?",
+      "vi": "Sao mình không nhờ Nam giúp nhỉ?"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "discuss",
+   "title": "Tiệc chia tay một đồng nghiệp",
+   "task": "Helen has worked in your office for six years, and now she is going home to Scotland. You and your partner want to give her a goodbye party. Talk about all the points on the sheet, share out the work and agree on a plan. You have about three minutes.",
+   "options": [
+    "When and where?",
+    "Who to invite",
+    "Food and drink",
+    "A present",
+    "Music or games",
+    "Who does what?"
+   ],
+   "voice": "bm_fable",
+   "turns": [
+    {
+     "partner": "Right, let's plan Helen's party. I've just heard that she's leaving next Friday, not at the end of the month! So when should we have the party, and where?",
+     "vi": "Nào, mình lên kế hoạch tiệc cho Helen đi. Tôi vừa nghe nói thứ Sáu tuần sau chị ấy đi rồi, không phải cuối tháng đâu! Vậy mình nên tổ chức hôm nào, ở đâu?",
+     "you": "Tỏ ra ngạc nhiên bằng một câu hỏi lại ngắn, rồi đề nghị ngày và chỗ, kèm một lý do.",
+     "model": "Is she? That's sooner than I thought. How about next Thursday after work, in the big meeting room? It's free, and nobody has to travel."
+    },
+    {
+     "partner": "Yes, that could work. The only thing is, Helen doesn't really like big parties. She told me so at New Year. What do you think we should do about that?",
+     "vi": "Ừ, vậy cũng được. Chỉ có điều là Helen không thích tiệc đông người lắm. Dịp năm mới chị ấy bảo tôi thế. Theo bạn thì mình nên làm sao?",
+     "you": "Hỏi lại ngắn (câu vừa nghe là phủ định), rồi nói nên mời ai, khoảng bao nhiêu người.",
+     "model": "Doesn't she? Then let's only invite our team and two or three of her friends. About twelve people would be enough, don't you think?"
+    },
+    {
+     "partner": "I'm sure she'd be happy with that. Now, food and drink. I can't cook at all, and last time somebody forgot to buy the drinks! What shall we do this time?",
+     "vi": "Chắc chắn chị ấy sẽ vui với cách đó. Giờ đến đồ ăn thức uống. Tôi chẳng biết nấu nướng gì, mà lần trước có người quên mua đồ uống! Lần này mình làm thế nào?",
+     "you": "Đáp lại điều bạn ấy vừa kể, đề nghị món ăn, nhận một việc và nhờ bạn ấy một việc.",
+     "model": "Can't you? Don't worry, neither can I. I'll order some pizzas if you buy the drinks. Would that be all right for you?"
+    },
+    {
+     "partner": "Well, I'm happy to help. But two people in our team don't eat meat, and a party always costs money. How are we going to pay for everything?",
+     "vi": "Ừ, tôi sẵn lòng giúp. Nhưng nhóm mình có hai người không ăn thịt, mà tiệc nào chẳng tốn tiền. Mình lấy tiền đâu ra để lo hết?",
+     "you": "Công nhận là bạn ấy nói đúng, rồi giải quyết cả hai chuyện: món không thịt và tiền. Hỏi xem bạn ấy thấy sao.",
+     "model": "You're right, I hadn't thought of that. Let's get some food without meat too. And if everybody pays the price of a normal lunch, it should be enough. What do you think?"
+    },
+    {
+     "partner": "OK, I think people will agree to that. What about a present? My first idea was flowers, but she's going by plane, with only one suitcase. Have you got a better idea?",
+     "vi": "Được, tôi nghĩ mọi người sẽ đồng ý thôi. Còn quà thì sao? Lúc đầu tôi nghĩ đến hoa, nhưng chị ấy đi máy bay, chỉ mang một va li. Bạn có ý nào hay hơn không?",
+     "you": "Nói bạn nghĩ gì về hoa, nêu một món quà khác kèm lý do, rồi hỏi ý bạn ấy.",
+     "model": "Flowers are difficult to take on a plane, aren't they? Why don't we make a small book with photos of the team? It's light, and she can't buy it anywhere. Do you like the idea?"
+    },
+    {
+     "partner": "I think she'll like anything that comes from all of us. And what about music, or some games? I used to play the guitar in a band, you know.",
+     "vi": "Tôi nghĩ quà gì của cả nhóm tặng thì chị ấy cũng thích. Thế còn âm nhạc hay trò chơi thì sao? Bạn biết không, trước tôi từng chơi ghi ta trong một ban nhạc đấy.",
+     "you": "Hỏi lại ngắn vì bất ngờ (used to là chuyện ngày trước), chọn âm nhạc hay trò chơi và nói lý do, rồi nhờ bạn ấy một việc.",
+     "model": "Did you? I didn't know that! Then could you play two or three songs for her? I'd choose music, because people can still talk to each other. Games take too much time."
+    },
+    {
+     "partner": "Let me think about it. We still have to tell everybody, and I'd like it to be a surprise for Helen. Who should write to people, and what if she finds out?",
+     "vi": "Để tôi nghĩ đã. Mình còn phải báo cho mọi người, mà tôi muốn Helen được bất ngờ. Ai nên viết cho mọi người, và nhỡ chị ấy biết thì sao?",
+     "you": "Nhận việc báo tin hoặc nhờ bạn ấy, rồi nói cách giữ bí mật.",
+     "model": "Leave that to me. I'll write to everybody tonight, but not in our office group, because Helen reads that. And if she asks, we'll just say that it's a normal meeting."
+    },
+    {
+     "partner": "Good thinking. We haven't got much time left, so let's go through the plan again. Who does what, and by when?",
+     "vi": "Nghĩ hay đấy. Mình không còn nhiều thời gian nữa, nên điểm lại kế hoạch đi. Ai làm việc gì, và chậm nhất là bao giờ?",
+     "you": "Tóm tắt kế hoạch: việc của bạn, việc của bạn ấy, và chậm nhất khi nào phải xong.",
+     "model": "Right. I'll write to everybody tonight and order the food by Tuesday. You'll buy the drinks by Wednesday and bring your guitar. And we'll both look for good photos this weekend, won't we?"
+    },
+    {
+     "partner": "Yes, I think we can do all that. So is there anything else, or are we ready?",
+     "vi": "Ừ, tôi nghĩ mình làm được hết. Vậy còn gì nữa không, hay là xong rồi?",
+     "you": "Nói là đã xong, hẹn một lần kiểm tra lại, và kết thúc vui vẻ.",
+     "model": "I think we're ready. Let's have a quick coffee on Wednesday, just to check everything. That's settled, then. I'm sure Helen will love it!"
+    }
+   ],
+   "checklist": [
+    "Tôi đã nêu ý của mình ở mọi điểm trên tờ giấy, và nói lý do cho ít nhất ba ý.",
+    "Tôi đã hỏi lại ngắn (Is she? Did you?) ít nhất hai lần, đúng trợ động từ.",
+    "Tôi đã nhận ít nhất một việc và nhờ bạn cùng nói ít nhất một việc.",
+    "Tôi đã hỏi xem bạn cùng nói nghĩ gì, không chỉ nói ý của mình.",
+    "Cuối cùng tôi đã tóm tắt ai làm việc gì và chậm nhất khi nào."
+   ],
+   "sound": {
+    "hash": "8ad032b9",
+    "bytes": 554132,
+    "seconds": 110.7,
+    "at": [
+     0.2,
+     12.76,
+     26.67,
+     41.01,
+     53.06,
+     68.59,
+     80.73,
+     92.91,
+     102.98
+    ]
+   }
+  }
+ ]
+}

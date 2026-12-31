@@ -1,0 +1,912 @@
+{
+ "slug": "thi-b2-cau-tao-tu",
+ "level": "B2",
+ "vi": "Tạo từ, cụm cố định và hộp mười lăm từ",
+ "lead": "Bạn sẽ biến được một từ gốc thành đúng từ mà chỗ trống cần, kể cả khi chính phần gốc cũng viết khác đi, hoặc khi phải thêm tiền tố phủ định. Bạn cũng học mười ba cụm và mẫu câu hay bị hỏi, rồi điền một lá thư bằng các từ trong hộp.",
+ "how": {
+  "title": "Cách làm bài tạo từ và bài có hộp từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi B2 có một trong hai bài này. **Bài tạo từ:** một bài đọc có chỗ trống, cạnh mỗi chỗ là một từ gốc in hoa, và bạn đổi từ ấy cho vừa câu. **Bài có hộp từ:** một lá thư có mười chỗ trống và một hộp mười lăm từ. Mỗi từ dùng nhiều nhất một lần, nên năm từ sẽ thừa ra."
+   },
+   {
+    "kind": "text",
+    "body": "**Bài tạo từ, bốn câu hỏi.** Một: chỗ trống cần danh từ, động từ, tính từ hay trạng từ? Nhìn từ ngay trước và ngay sau. Hai: nghĩa là khẳng định hay phủ định? Đọc hết câu, có khi cả câu sau. Ba: danh từ có cần số nhiều không, động từ cần thì nào? Bốn: từ này có **đổi gốc** không, tức là chính phần gốc cũng viết khác đi, như long thành length? Gần như lúc nào bạn cũng phải thay đổi từ gốc, nên nếu định chép nguyên nó vào thì hãy đọc lại câu."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cách tạo từ",
+     "Ví dụ",
+     "Lưu ý"
+    ],
+    "rows": [
+     [
+      "Tính từ + -en: làm cho, trở nên",
+      "wide, widen; weak, weaken; dark, darken",
+      "Không phải tính từ nào cũng thêm được: big không có biggen"
+     ],
+     [
+      "Danh từ + -en, khi tính từ không thêm được",
+      "long, length, lengthen",
+      "Đi qua danh từ trước, không có longen"
+     ],
+     [
+      "Danh từ đổi gốc",
+      "curious, curiosity; high, height; poor, poverty",
+      "Bỏ, thêm hoặc đổi chữ, nên phải học cả cặp"
+     ],
+     [
+      "un-, in-, dis- đổi thành nghĩa trái ngược",
+      "unfair, incorrect, dislike",
+      "Không có quy tắc chắc chắn, học theo từng từ"
+     ],
+     [
+      "im- hay đứng trước p, m; ir- trước r",
+      "impolite, immoral, irregular",
+      "Vẫn có ngoại lệ: unpleasant, unreliable"
+     ],
+     [
+      "mis-: làm sai, làm không đúng cách",
+      "misunderstand, misspell",
+      "Misspell có hai chữ s"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "His handwriting was so bad that the letter was ___. (READ)",
+    "vi": "Chữ anh ấy xấu đến mức không đọc nổi lá thư.",
+    "note": "Sau was cần một tính từ, vậy là readable. Nhưng “so bad that” cho biết nghĩa phủ định, nên đáp án là **unreadable**. Dừng ở readable là sập đúng cái bẫy của bài: loại từ đúng mà nghĩa ngược."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Câu gốc",
+     "Câu bị động",
+     "Khi nào"
+    ],
+    "rows": [
+     [
+      "People believe that the ring was stolen.",
+      "The ring is believed to have been stolen.",
+      "Chuyện đã xảy ra: to have + V3"
+     ],
+     [
+      "People believe that he lives abroad.",
+      "He is believed to live abroad.",
+      "Chuyện bây giờ: to + V"
+     ],
+     [
+      "The city carried out a survey.",
+      "A survey was carried out.",
+      "Out đi liền sau carried, không được bỏ"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Bài có hộp từ, bốn bước.** Một: đọc cả thư một lượt, chưa điền gì. Hai: điền trước những chỗ nằm trong một **cụm cố định**, vì chỉ một từ đi được, và gạch từ ấy trong hộp: thấy take care ___ the dog thì điền ngay OF. Ba: chỗ ở đầu câu thường cần từ nối. Yet, nghĩa là thế mà, đứng đầu một câu trọn vẹn được. Although và because thì mở một vế phụ, câu phải còn một vế nữa. Bốn: với mỗi từ còn thừa, hãy thử nó vào những chỗ bạn chưa chắc."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "She moved to the city in the hope to find work.",
+    "right": "She moved to the city in the hope of finding work.",
+    "why": "Trong cụm này, sau hope là of + V-ing (hoặc that + cả một câu). Động từ hope thì đi với to V: She hoped to find work."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Hỏi theo thứ tự: loại từ, khẳng định hay phủ định, số và thì, có đổi gốc không.",
+     "Học cả cặp: long, length, lengthen; generous, generosity.",
+     "Im- hay đứng trước p và m, ir- trước r, mis- là làm sai.",
+     "Be believed to have + V3 nói về chuyện đã xảy ra.",
+     "Hộp từ: điền cụm cố định trước, từ nối sau, rồi thử những từ thừa."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Đổi đuôi, đổi gốc và thêm tiền tố",
+   "task": "Learn the words. Then use the word in capitals to form a word that fits the gap, choose the right answer, or put the sentence right.",
+   "words": [
+    {
+     "en": "shorten",
+     "vi": "làm ngắn lại, rút ngắn (short)",
+     "ex": "Could you shorten these trousers for me?"
+    },
+    {
+     "en": "lengthen",
+     "vi": "dài ra, làm dài ra (long)",
+     "ex": "The shadows lengthened as the sun went down."
+    },
+    {
+     "en": "loosen",
+     "vi": "nới lỏng (loose)",
+     "ex": "He loosened his tie as soon as the meeting was over."
+    },
+    {
+     "en": "worsen",
+     "vi": "xấu đi, tệ hơn (worse)",
+     "ex": "The traffic has worsened since the bridge was closed."
+    },
+    {
+     "en": "threaten to do something",
+     "vi": "dọa sẽ làm gì (threat)",
+     "ex": "He threatened to call the police if we didn't leave."
+    },
+    {
+     "en": "generosity",
+     "vi": "lòng hào phóng, rộng rãi (generous)",
+     "ex": "My aunt is known for her generosity to her neighbours."
+    },
+    {
+     "en": "repetition",
+     "vi": "sự lặp lại (repeat)",
+     "ex": "You learn the moves of a dance through repetition."
+    },
+    {
+     "en": "expectations",
+     "vi": "sự mong đợi, kỳ vọng (expect)",
+     "ex": "The film didn't meet my expectations, so I left early."
+    },
+    {
+     "en": "apologetic about",
+     "vi": "tỏ ra áy náy về (apologise)",
+     "ex": "The waiter was very apologetic about the long wait."
+    },
+    {
+     "en": "unbearable",
+     "vi": "không thể chịu nổi (bear)",
+     "ex": "The heat was unbearable, so we stayed indoors all day."
+    },
+    {
+     "en": "inability to do something",
+     "vi": "việc không có khả năng làm gì (able)",
+     "ex": "His inability to listen makes him hard to work with."
+    },
+    {
+     "en": "inaccurate",
+     "vi": "không chính xác (accurate)",
+     "ex": "The map was inaccurate, and we took the wrong road."
+    },
+    {
+     "en": "immature",
+     "vi": "chưa chín chắn, trẻ con (mature)",
+     "ex": "He's twenty-five, but he can be very immature."
+    },
+    {
+     "en": "irrational",
+     "vi": "vô lý, không theo lý trí (rational)",
+     "ex": "It's irrational, but I can't sleep with the door open."
+    },
+    {
+     "en": "disapprove of",
+     "vi": "không tán thành (approve)",
+     "ex": "My grandparents disapprove of people eating in the street."
+    },
+    {
+     "en": "misbehave",
+     "vi": "cư xử hư, không ngoan (behave)",
+     "ex": "If you misbehave, we're going straight home."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-1",
+     "prompt": "The new road will ___ the journey to the airport by twenty minutes. (SHORT)",
+     "answers": [
+      "shorten"
+     ],
+     "explain": "Sau “will” cần động từ nguyên mẫu: shorten, làm ngắn lại. Shortly và shortage cũng từ short, nhưng không phải động từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-2",
+     "prompt": "This skirt is far too short for the office. Could you ___ it by a few centimetres? (LONG)",
+     "answers": [
+      "lengthen"
+     ],
+     "explain": "Long không thêm -en được: phải qua danh từ length rồi mới thành lengthen. “Far too short” cho biết cần làm cho váy dài ra."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-3",
+     "prompt": "I've eaten so much that I'll have to ___ my belt. (LOOSE)",
+     "answers": [
+      "loosen"
+     ],
+     "explain": "“Have to” đi với động từ nguyên mẫu: loosen, nới lỏng. Đừng viết lose hay loose: lose là làm mất, loose là tính từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-4",
+     "prompt": "The doctors did everything they could, but his condition ___ during the night. (WORSE)",
+     "answers": [
+      "worsened"
+     ],
+     "explain": "Sau chủ ngữ “his condition” còn thiếu động từ, và “did”, “during the night” cho biết là quá khứ: worsened, xấu đi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-1-5",
+     "prompt": "The workers have ___ to go on strike if their pay isn't raised.",
+     "options": [
+      "suggested",
+      "threatened",
+      "warned",
+      "complained"
+     ],
+     "answer": 1,
+     "explain": "“To go on strike” theo ngay sau nên cần threaten to V: dọa sẽ làm gì. Warn đi với người nghe hoặc that: warned the manager that they would strike."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-6",
+     "prompt": "We'll never forget the ___ of the strangers who gave us a bed that night. (GENEROUS)",
+     "answers": [
+      "generosity"
+     ],
+     "explain": "Giữa “the” và “of” cần danh từ. Generous bỏ chữ u khi thành generosity, giống như curious thành curiosity."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-7",
+     "prompt": "Your essay is good, but there's a lot of unnecessary ___. You say the same thing three times. (REPEAT)",
+     "answers": [
+      "repetition"
+     ],
+     "explain": "Sau tính từ “unnecessary” cần danh từ: repetition. Chữ ea của repeat chỉ còn là e, và đuôi là -ition."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-8",
+     "prompt": "The hotel was simple but very clean, and it met all our ___. (EXPECT)",
+     "answers": [
+      "expectations"
+     ],
+     "explain": "Sau “all our” cần danh từ số nhiều: expectations. Quên chữ s là mất điểm, dù đã đổi đúng loại từ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-9",
+     "prompt": "The receptionist was very ___ about the mistake and gave us a better room. (APOLOGISE)",
+     "answers": [
+      "apologetic"
+     ],
+     "explain": "Sau “was very” cần tính từ: apologetic, tỏ ra áy náy. Apology là danh từ, không đứng sau very được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-10",
+     "prompt": "The noise from the building site was ___, so we moved to another room. (BEAR)",
+     "answers": [
+      "unbearable"
+     ],
+     "explain": "Sau “was” cần tính từ là bearable, nhưng “so we moved to another room” cho biết nghĩa phủ định: unbearable."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-1-11",
+     "prompt": "Half of the figures were ___, so the whole report had to be written again.",
+     "options": [
+      "unaccurate",
+      "misaccurate",
+      "inaccurate",
+      "disaccurate"
+     ],
+     "answer": 2,
+     "explain": "Accurate đi với in-: inaccurate, không chính xác. Ba từ kia không có trong tiếng Anh, dù un- và dis- cũng là tiền tố phủ định."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-12",
+     "prompt": "It was very ___ of him to walk out just because he had lost the game. (MATURE)",
+     "answers": [
+      "immature"
+     ],
+     "explain": "Bỏ về chỉ vì thua là chuyện trẻ con, nên cần nghĩa phủ định. Mature bắt đầu bằng m nên đi với im-, và từ có hai chữ m: immature."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-1-13",
+     "prompt": "My uncle has an ___ fear of lifts. He knows they're safe, but he always takes the stairs.",
+     "options": [
+      "irrational",
+      "irregular",
+      "irresponsible",
+      "irrelevant"
+     ],
+     "answer": 0,
+     "explain": "“He knows they're safe” mà vẫn sợ, vậy nỗi sợ ấy không theo lý trí: irrational. Irregular là không đều, irresponsible là vô trách nhiệm, irrelevant là không liên quan."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-cau-tao-tu-1-14",
+     "wrong": "Her parents disapprove her new boyfriend.",
+     "answers": [
+      "Her parents disapprove of her new boyfriend.",
+      "Her parents don't approve of her new boyfriend.",
+      "Her parents disapproved of her new boyfriend."
+     ],
+     "explain": "Disapprove và approve theo nghĩa này đều cần of trước người hoặc việc: “disapprove of her new boyfriend”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-15",
+     "prompt": "The boys ___ all afternoon, so nobody got any ice cream. (BEHAVE)",
+     "answers": [
+      "misbehaved",
+      "had misbehaved"
+     ],
+     "explain": "“Nobody got any ice cream” cho biết bọn trẻ hư: misbehaved, chia ở quá khứ. Behaved có nghĩa ngược lại là đã ngoan."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-1-16",
+     "prompt": "Her ___ to say no means that she's always doing other people's work. (ABLE)",
+     "answers": [
+      "inability"
+     ],
+     "explain": "Sau “her” cần danh từ ability, và vế sau cho biết cô không nói “không” được: inability. Danh từ dùng in-, còn tính từ lại là unable."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Mười ba cụm và mẫu câu",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word or words, or complete the second sentence so that it means the same as the first, using the word given without changing it.",
+   "words": [
+    {
+     "en": "in the hope of",
+     "vi": "với hy vọng sẽ (+ V-ing)",
+     "ex": "He called every hotel in the hope of finding a room."
+    },
+    {
+     "en": "carry out a survey",
+     "vi": "tiến hành một cuộc khảo sát",
+     "ex": "They carried out a survey of a thousand train passengers."
+    },
+    {
+     "en": "be believed to have done something",
+     "vi": "được cho là đã làm gì",
+     "ex": "The driver is believed to have fallen asleep."
+    },
+    {
+     "en": "can't do without",
+     "vi": "không thể thiếu",
+     "ex": "I can't do without a cup of tea in the morning."
+    },
+    {
+     "en": "win somebody over",
+     "vi": "làm cho ai chịu ủng hộ, xiêu lòng",
+     "ex": "Her parents didn't like him, but his cooking won them over."
+    },
+    {
+     "en": "by no means",
+     "vi": "hoàn toàn không, không hề",
+     "ex": "It's by no means certain that the team will win."
+    },
+    {
+     "en": "yet",
+     "vi": "thế mà, vậy mà (đứng đầu câu)",
+     "ex": "He's over eighty. Yet he still cycles to the market."
+    },
+    {
+     "en": "make up for",
+     "vi": "bù lại, bù đắp",
+     "ex": "The view from the window made up for the tiny room."
+    },
+    {
+     "en": "make the most of",
+     "vi": "tận dụng tối đa",
+     "ex": "The sun's out at last, so let's make the most of it."
+    },
+    {
+     "en": "no matter how",
+     "vi": "dù … đến đâu, dù thế nào",
+     "ex": "No matter how early I get up, I'm always late."
+    },
+    {
+     "en": "keep up with",
+     "vi": "theo kịp (ai)",
+     "ex": "She walks so fast that I can't keep up with her."
+    },
+    {
+     "en": "out of the question",
+     "vi": "không thể được, khỏi bàn",
+     "ex": "Going on foot is out of the question: it's thirty kilometres."
+    },
+    {
+     "en": "in favour of",
+     "vi": "tán thành, ủng hộ",
+     "ex": "Most parents were in favour of a later start to the school day."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-1",
+     "prompt": "Hundreds of people queued all night in the ___ of getting a ticket.",
+     "options": [
+      "wish",
+      "dream",
+      "will",
+      "hope"
+     ],
+     "answer": 3,
+     "explain": "“In the hope of getting” là cụm cố định: với hy vọng sẽ có. Wish và dream gần nghĩa, nhưng không đi trong cụm này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-2",
+     "prompt": "She learnt Italian because she hoped to find a job in Rome. → She learnt Italian in ___ a job in Rome. (HOPE, 4 từ)",
+     "answers": [
+      "the hope of finding",
+      "the hope of getting"
+     ],
+     "explain": "In the hope of + V-ing. Động từ hope đi với to V, còn cụm này có of nên phải là finding.",
+     "meaning": {
+      "en": "She learnt Italian in the hope of finding a job in Rome.",
+      "vi": "Cô học tiếng Ý với hy vọng tìm được việc ở Rome."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-3",
+     "prompt": "Before it changes the timetable, the bus company is going to ___ out a survey.",
+     "options": [
+      "take",
+      "carry",
+      "make",
+      "hold"
+     ],
+     "answer": 1,
+     "explain": "“Carry out a survey”: tiến hành khảo sát. Make out và take out đều có thật, nhưng nghĩa là nhìn ra được và lấy ra."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-4",
+     "prompt": "Two students carried out the survey. → The survey ___ by two students. (CARRIED, 3 từ)",
+     "answers": [
+      "was carried out"
+     ],
+     "explain": "Câu thứ hai bắt đầu bằng the survey nên cần bị động: was carried out. Đừng bỏ out, vì carried đứng một mình là được mang đi.",
+     "meaning": {
+      "en": "The survey was carried out by two students.",
+      "vi": "Cuộc khảo sát do hai sinh viên tiến hành."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-5",
+     "prompt": "People believe that the painting was stolen by a guard. → The painting is believed ___ stolen by a guard. (BEEN, 3 từ)",
+     "answers": [
+      "to have been"
+     ],
+     "explain": "Việc trộm đã xảy ra, và bức tranh bị trộm, nên là “to have been stolen”. To be stolen thiếu ý đã qua.",
+     "meaning": {
+      "en": "The painting is believed to have been stolen by a guard.",
+      "vi": "Người ta cho rằng bức tranh đã bị một người bảo vệ lấy trộm."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-6",
+     "prompt": "The missing man is believed ___ the country last week.",
+     "options": [
+      "that he left",
+      "to have left",
+      "to leave",
+      "having left"
+     ],
+     "answer": 1,
+     "explain": "“Last week” là chuyện đã qua nên cần to have + V3: “is believed to have left”. Muốn dùng that thì phải mở đầu khác: It is believed that he left…"
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-7",
+     "prompt": "Take the television if you like, but I can't ___ without the radio.",
+     "options": [
+      "have",
+      "make",
+      "do",
+      "keep"
+     ],
+     "answer": 2,
+     "explain": "“Can't do without” là không thể thiếu. Khác với I could have done without the radio, tức là giá đừng có thì hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-8",
+     "prompt": "At first the villagers were against the wind farm, but the engineers answered every question and slowly ___ them over.",
+     "options": [
+      "won",
+      "agreed",
+      "convinced",
+      "persuaded"
+     ],
+     "answer": 0,
+     "explain": "“Won them over” là làm cho họ chịu ủng hộ. Convinced và persuaded cùng nghĩa, nhưng không đi với over: slowly persuaded them."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-9",
+     "prompt": "The exam was ___ easy, but in the end everybody passed.",
+     "options": [
+      "by all means",
+      "no matter",
+      "by means of",
+      "by no means"
+     ],
+     "answer": 3,
+     "explain": "“But in the end everybody passed” cho biết đề không hề dễ: by no means easy. By all means là lời đồng ý (cứ tự nhiên), by means of là bằng cách."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-10",
+     "prompt": "The restaurant is expensive and the waiters are rude. ___ it's full every evening.",
+     "options": [
+      "Yet",
+      "Although",
+      "Despite",
+      "Because"
+     ],
+     "answer": 0,
+     "explain": "Câu sau chỉ có một vế và trái với điều vừa nói, nên cần yet: thế mà. Although phải có thêm một vế nữa, despite thì đi với danh từ hoặc V-ing."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-11",
+     "prompt": "I'm so sorry I forgot your birthday. Let me take you out to dinner to make up ___ it. (một từ)",
+     "answers": [
+      "for"
+     ],
+     "explain": "“Make up for” là bù lại một điều không hay. Make something up, không có for, lại là bịa ra chuyện."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-12",
+     "prompt": "We only have one day in Hue, so let's ___ of it.",
+     "options": [
+      "do the most",
+      "take the best",
+      "make the most",
+      "have the best"
+     ],
+     "answer": 2,
+     "explain": "“Make the most of” là tận dụng tối đa. Take advantage of gần nghĩa nên dễ kéo ta chọn take, nhưng take the best of không phải là một cụm."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-13",
+     "prompt": "I push very hard, but this door never opens. → This door never opens, no ___ I push. (MATTER, 3 từ)",
+     "answers": [
+      "matter how hard"
+     ],
+     "explain": "No matter how + trạng từ + chủ ngữ + động từ: dù … đến đâu. Tương tự có no matter what, no matter who. Hard phải đi ngay sau how.",
+     "meaning": {
+      "en": "This door never opens, no matter how hard I push.",
+      "vi": "Cánh cửa này chẳng bao giờ mở, dù tôi đẩy mạnh đến đâu."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-14",
+     "prompt": "Could you speak more slowly? I can't keep up ___ you. (một từ)",
+     "answers": [
+      "with"
+     ],
+     "explain": "“Keep up with somebody” là theo kịp ai. Đừng nhầm với keep it up: cứ thế nhé."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-cau-tao-tu-2-15",
+     "prompt": "With rents as high as they are, a flat in the city centre is ___ for us.",
+     "options": [
+      "out of order",
+      "out of the question",
+      "out of date",
+      "out of breath"
+     ],
+     "answer": 1,
+     "explain": "Giá thuê cao như thế thì chuyện ấy khỏi bàn: out of the question. Out of order là bị hỏng, out of date là lỗi thời, out of breath là hụt hơi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-2-16",
+     "prompt": "Are you in ___ of the new law, or are you against it? (một từ)",
+     "answers": [
+      "favour",
+      "favor",
+      "support"
+     ],
+     "explain": "“In favour of” trái nghĩa với against: tán thành. Favor là cách viết của người Mỹ, và in support of cũng đúng ở đây."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài tạo từ: thị trấn tắt đèn",
+   "task": "Read the text. Use the word in capitals after each gap to form a word that fits the gap. Write one word for each gap.",
+   "texts": [
+    {
+     "title": "Lights out in Oakmere",
+     "paras": [
+      "Until six years ago the streets of Oakmere were lit all night, although hardly anybody used them after eleven. Then the town ran short of money, and the council decided to turn off the lamps at ten. The (1) ______ (ANNOUNCE) was met with anger. People were afraid that there would be more crime, and some older residents complained that the (2) ______ (DARK) made them feel like prisoners in their own homes.",
+      "Owen Pryce, a retired teacher, saw things differently. On the first night he carried a chair into the middle of the road and looked up. “I'd lived here for forty years,” he says, “and I'd forgotten how many stars there are.” He invited his neighbours to join him, and before long there were thirty chairs in the road every Friday. Most people came without any great (3) ______ (EXPECT), and many of them stayed until two in the morning.",
+      "Today Oakmere is proud of its nights. When the council offered to turn the lamps on again, a large (4) ______ (MAJOR) of the residents voted against it. Crime, which everybody had feared so much, has in fact fallen (5) ______ (CONSIDER). The only hotel in town, which had been (6) ______ (THREAT) with closure, now has guests all winter, because that is when the nights are longest. The evenings outside have also (7) ______ (STRONG) the friendship between old and young. The pensioners know the names of the stars, and the teenagers know how to find them with a phone.",
+      "Not everybody is happy, of course. Some visitors from the city strongly (8) ______ (APPROVE) of the idea and call it dangerous. Others find the first hour outside (9) ______ (BEAR) and have to be taken back to the hotel. But Owen only smiles. “People have an (10) ______ (RATIONAL) fear of the dark,” he says. “Give your eyes ten minutes. After that, you won't want the lamps back.”"
+     ]
+    }
+   ],
+   "gloss": {
+    "lit": "được thắp sáng",
+    "all night": "suốt đêm",
+    "hardly anybody": "hầu như không ai",
+    "ran short of": "bị thiếu",
+    "turn off the lamps": "tắt đèn đường",
+    "met with anger": "bị mọi người phản ứng giận dữ",
+    "feel like prisoners": "cảm thấy như tù nhân",
+    "saw things differently": "nhìn chuyện này theo cách khác",
+    "looked up": "ngước nhìn lên",
+    "before long": "chẳng bao lâu sau",
+    "any great": "… nào thật lớn",
+    "turn the lamps on": "bật đèn đường lên",
+    "voted against": "bỏ phiếu chống",
+    "had feared": "đã lo sợ",
+    "fallen": "giảm",
+    "longest": "dài nhất",
+    "pensioners": "người già đã nghỉ hưu",
+    "strongly": "một cách mạnh mẽ",
+    "call it dangerous": "bảo rằng nó nguy hiểm",
+    "find": "cảm thấy, thấy là",
+    "have to be taken back": "phải được đưa về",
+    "smiles": "mỉm cười",
+    "of the dark": "đối với bóng tối",
+    "give your eyes ten minutes": "hãy cho mắt bạn mười phút",
+    "the lamps back": "có lại đèn đường",
+    "expect": "mong đợi",
+    "approve": "tán thành",
+    "bear": "chịu đựng",
+    "major": "lớn, quan trọng",
+    "know how to find": "biết cách tìm ra"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-1",
+     "prompt": "Gap 1: The ___ was met with anger. (ANNOUNCE)",
+     "answers": [
+      "announcement"
+     ],
+     "explain": "Sau “The” và trước “was” cần danh từ số ít: announcement, lời thông báo. Announcer là phát thanh viên, không hợp với chuyện tắt đèn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-2",
+     "prompt": "Gap 2: some older residents complained that the ___ made them feel like prisoners (DARK)",
+     "answers": [
+      "darkness"
+     ],
+     "explain": "Sau “the” cần danh từ: darkness, bóng tối. The dark cũng có nghĩa này, nhưng đề yêu cầu đổi từ gốc."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-3",
+     "prompt": "Gap 3: Most people came without any great ___ (EXPECT)",
+     "answers": [
+      "expectations",
+      "expectation"
+     ],
+     "explain": "Sau tính từ “great” cần danh từ. Thường dùng số nhiều expectations, tức là họ đến mà không mong đợi gì nhiều."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-4",
+     "prompt": "Gap 4: a large ___ of the residents voted against it (MAJOR)",
+     "answers": [
+      "majority"
+     ],
+     "explain": "Giữa “a large” và “of” cần danh từ: majority, đa số. Nhớ đuôi -ity, không có majorness."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-5",
+     "prompt": "Gap 5: Crime has in fact fallen ___. (CONSIDER)",
+     "answers": [
+      "considerably"
+     ],
+     "explain": "Câu đã đủ, chỗ trống bổ nghĩa cho “has fallen” nên cần trạng từ: considerably, đáng kể. Phải thêm hai đuôi: consider, considerable, considerably."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-6",
+     "prompt": "Gap 6: The only hotel in town, which had been ___ with closure, now has guests all winter (THREAT)",
+     "answers": [
+      "threatened"
+     ],
+     "explain": "Sau “had been” cần V3: threatened, có nguy cơ bị đóng cửa. Threat thêm -en thành động từ rồi mới thêm -ed."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-7",
+     "prompt": "Gap 7: The evenings outside have also ___ the friendship between old and young. (STRONG)",
+     "answers": [
+      "strengthened"
+     ],
+     "explain": "Sau “have also” cần V3. Strong đi qua danh từ strength rồi thành strengthen, thêm -ed: strengthened, làm bền chặt hơn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-8",
+     "prompt": "Gap 8: Some visitors from the city strongly ___ of the idea and call it dangerous. (APPROVE)",
+     "answers": [
+      "disapprove"
+     ],
+     "explain": "“Call it dangerous” cho biết họ phản đối, nên là disapprove. Chủ ngữ là visitors, số nhiều, nên không thêm s."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-9",
+     "prompt": "Gap 9: Others find the first hour outside ___ and have to be taken back to the hotel. (BEAR)",
+     "answers": [
+      "unbearable"
+     ],
+     "explain": "Find + tân ngữ + tính từ. “Have to be taken back to the hotel” cho biết họ không chịu nổi: unbearable, không phải bearable."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-3-10",
+     "prompt": "Gap 10: People have an ___ fear of the dark (RATIONAL)",
+     "answers": [
+      "irrational"
+     ],
+     "explain": "Mạo từ “an” báo trước một từ bắt đầu bằng nguyên âm, và Owen cho rằng chẳng có gì phải sợ: irrational."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Hộp mười lăm từ: lá thư về cây cầu",
+   "task": "Read the letter and complete it with words from the box. Use each word once only. There are five words that you do not need. The box: ABOUT, ALTHOUGH, BY, FAVOUR, FOR, MATTER, ON, OUT, SINCE, SPITE, THAT, WHAT, WHETHER, WITHOUT, YET.",
+   "texts": [
+    {
+     "title": "A letter to the council",
+     "paras": [
+      "Dear Ms Whitlock,",
+      "I am writing (1) ______ behalf of the people who live in Mill Lane. Last week we read in the paper that the council wants to take down the old footbridge over the river. According to the article, a survey was carried (2) ______ in January, and it showed that hardly anybody uses the bridge any more. (3) ______ nobody in our street was ever asked a single question.",
+      "We know that the bridge is old and that repairing it will be (4) ______ no means cheap. We also understand that the council has to make up (5) ______ the money it lost last year. However, some of us simply cannot do (6) ______ the bridge. My neighbour, who is eighty-one, visits her husband in the nursing home every morning. The path across the river is the only one (7) ______ is short enough for her. By road, the same journey would take her almost an hour.",
+      "Could you please tell us (8) ______ the decision has already been made? If it hasn't, we would like to invite you to walk across the bridge with us one morning, no (9) ______ how bad the weather is. Most of us would even be in (10) ______ of paying a small part of the costs ourselves.",
+      "I look forward to hearing from you.",
+      "Yours sincerely, Martin Oduya"
+     ]
+    }
+   ],
+   "gloss": {
+    "dear": "kính gửi",
+    "mill lane": "",
+    "carried": "thuộc một cụm cố định cùng với chỗ trống",
+    "means": "thuộc một cụm cố định cùng với chỗ trống",
+    "make up": "thuộc một cụm cố định cùng với chỗ trống",
+    "behalf": "thuộc một cụm cố định cùng với chỗ trống",
+    "read in the paper": "đọc thấy trên báo",
+    "take down": "tháo dỡ",
+    "footbridge": "cầu dành cho người đi bộ",
+    "article": "bài báo",
+    "showed": "cho thấy",
+    "hardly anybody": "hầu như không ai",
+    "any more": "nữa",
+    "was ever asked": "từng được hỏi",
+    "a single question": "một câu nào",
+    "has to": "phải",
+    "eighty-one": "tám mươi mốt (81)",
+    "nursing home": "viện dưỡng lão",
+    "the only one": "cái duy nhất",
+    "by road": "nếu đi theo đường ô tô",
+    "take her": "làm bà mất (thời gian)",
+    "been made": "được đưa ra",
+    "we would like to": "chúng tôi muốn",
+    "costs": "chi phí",
+    "look forward to hearing from you": "mong nhận được hồi âm của bà",
+    "yours sincerely": "trân trọng (câu kết thư)"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-1",
+     "prompt": "Gap 1: I am writing ___ behalf of the people who live in Mill Lane. (một từ trong hộp)",
+     "answers": [
+      "on"
+     ],
+     "explain": "“On behalf of” là cụm cố định: thay mặt cho. Đây là chỗ nên điền trước, vì không từ nào khác trong hộp đứng trước behalf được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-2",
+     "prompt": "Gap 2: a survey was carried ___ in January (một từ trong hộp)",
+     "answers": [
+      "out"
+     ],
+     "explain": "“A survey was carried out” là bị động của carry out a survey. On cũng đi với carry, nhưng carry on là tiếp tục, và on đã cần cho chỗ số 1."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-3",
+     "prompt": "Gap 3: ___ nobody in our street was ever asked a single question. (một từ trong hộp)",
+     "answers": [
+      "yet"
+     ],
+     "explain": "Câu chỉ có một vế và trái với câu trước (có khảo sát, mà không ai được hỏi), nên là yet: thế mà. Although và since cần thêm một vế nữa trong cùng câu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-4",
+     "prompt": "Gap 4: repairing it will be ___ no means cheap (một từ trong hộp)",
+     "answers": [
+      "by"
+     ],
+     "explain": "“By no means cheap” là không hề rẻ. Means trong cụm này luôn có s và luôn đi sau by."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-5",
+     "prompt": "Gap 5: the council has to make up ___ the money it lost last year (một từ trong hộp)",
+     "answers": [
+      "for"
+     ],
+     "explain": "“Make up for the money it lost” là bù lại số tiền đã mất. Without không hợp, vì make up without không phải là một cụm."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-6",
+     "prompt": "Gap 6: some of us simply cannot do ___ the bridge (một từ trong hộp)",
+     "answers": [
+      "without"
+     ],
+     "explain": "“Cannot do without the bridge” là không thể thiếu cây cầu, và câu sau kể ngay một người như thế. Do about thì hay đi với what hoặc something: What can we do about it?"
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-7",
+     "prompt": "Gap 7: The path across the river is the only one ___ is short enough for her. (một từ trong hộp)",
+     "answers": [
+      "that"
+     ],
+     "explain": "Mệnh đề quan hệ bổ nghĩa cho “the only one” và còn thiếu chủ ngữ cho is: that. What không nối vào một danh từ hay one như thế được, vì bản thân nó đã có nghĩa là “cái mà”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-8",
+     "prompt": "Gap 8: Could you please tell us ___ the decision has already been made? (một từ trong hộp)",
+     "answers": [
+      "whether"
+     ],
+     "explain": "Đây là câu hỏi có hay không được hỏi gián tiếp: tell us whether, cho biết là đã hay chưa. Câu sau, “If it hasn't”, cho thấy người viết chưa biết, nên that không hợp."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-9",
+     "prompt": "Gap 9: no ___ how bad the weather is (một từ trong hộp)",
+     "answers": [
+      "matter"
+     ],
+     "explain": "“No matter how bad the weather is”: dù thời tiết xấu đến đâu. Nhìn hai bên là no và how, chỉ matter đứng giữa được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-cau-tao-tu-4-10",
+     "prompt": "Gap 10: Most of us would even be in ___ of paying a small part of the costs ourselves. (một từ trong hộp)",
+     "answers": [
+      "favour"
+     ],
+     "explain": "“Be in favour of” là tán thành. In spite of cũng có khung in … of, nhưng nghĩa là mặc dù và không đứng sau be như vậy."
+    }
+   ]
+  }
+ ]
+}

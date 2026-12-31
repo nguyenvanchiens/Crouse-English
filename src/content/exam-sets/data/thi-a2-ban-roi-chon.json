@@ -1,0 +1,221 @@
+{
+ "slug": "thi-a2-ban-roi-chon",
+ "level": "A2",
+ "vi": "Bàn với bạn rồi cùng chọn một ý",
+ "lead": "Bạn nói được mình nghĩ gì về từng gợi ý, hỏi lại người cùng nói, rồi hai người chọn chung một ý. Sau đó bạn trả lời thêm vài câu hỏi của giám khảo về cùng đề tài.",
+ "how": {
+  "title": "Cách làm bài bàn bạc rồi chọn",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong nhiều kỳ thi nói trình độ A2, hai thí sinh ngồi cạnh nhau. Giám khảo đưa một tờ giấy có vài gợi ý, thường là tranh hoặc một danh sách, ví dụ năm cách nghỉ cuối tuần. Hai người nói chuyện với nhau về từng gợi ý, rồi chọn một. Sau đó giám khảo hỏi thêm mỗi người vài câu về cùng đề tài. Không có ý nào đúng hay sai: người ta nghe xem bạn có nói được ý kiến, lý do và có hỏi lại không."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc nhanh cả danh sách, nghĩ sẵn cho mỗi ý một điểm hay hoặc một điểm khó. Hai: bàn từng ý một. Mỗi lượt nói làm ba việc: **nói ý kiến**, **nêu một lý do**, **hỏi lại**. Ba: nghe người kia nói gì rồi đáp vào đúng điều đó, đừng chỉ đọc tiếp ý mình đã nghĩ sẵn. Bốn: khi đã nói hết các ý, rủ người kia chọn một ý và nói vì sao."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bạn muốn",
+     "Câu dùng được"
+    ],
+    "rows": [
+     [
+      "Nói ý kiến",
+      "I think it's a good idea because... / I'm not sure about this one because..."
+     ],
+     [
+      "Hỏi lại",
+      "What do you think? / What about you?"
+     ],
+     [
+      "Đồng ý",
+      "I agree. / That's true. / Good idea!"
+     ],
+     [
+      "Không đồng ý mà vẫn lịch sự",
+      "Maybe, but... / I don't think so, because..."
+     ],
+     [
+      "Rủ chọn một ý",
+      "Shall we choose...? / Why don't we choose...? / Let's choose..."
+     ],
+     [
+      "Chưa nghe kịp",
+      "Sorry, can you say that again?"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "A: What do you think about the beach? B: It's a nice idea because we can swim. But it's two hours by bus. What do you think?",
+    "vi": "A: Bạn nghĩ sao về việc đi biển? B: Ý đó hay vì mình được bơi. Nhưng đi xe buýt mất hai tiếng. Bạn thấy sao?",
+    "note": "B chỉ nói ba câu ngắn mà đủ cả: ý kiến và lý do (a nice idea because we can swim), một điểm khó (two hours by bus), rồi hỏi lại. Câu ngắn mà đủ ý vẫn hơn một câu dài bị dở giữa chừng."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Yes, I like.",
+    "right": "Yes, I like it because it's cheap. What about you?",
+    "why": "Sau like cần nói rõ thích cái gì hay việc gì: I like it, I like picnics, I like swimming. Và nếu bạn chỉ đáp một câu rồi im, người kia phải nói thay cả hai: thêm một lý do và một câu hỏi."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I am agree with you.",
+    "right": "I agree with you.",
+    "why": "Agree là động từ, không cần am. Không đồng ý thì nói I don't agree."
+   },
+   {
+    "kind": "tip",
+    "body": "Cái bẫy của bài này là chọn quá sớm. Mới nói đến ý đầu tiên mà đã “Let's choose this one” thì hai người hết chuyện để nói. Hãy bàn hết các ý rồi mới chọn. Nếu người kia thích ý khác thì cũng không sao: nêu lý do của mình, nghe lý do của họ, rồi một người nhường."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Mỗi lượt nói: ý kiến, một lý do, rồi hỏi lại.",
+     "Đáp vào điều người kia vừa nói, kể cả khi bạn không đồng ý.",
+     "Bàn hết các ý rồi mới chọn, và nói vì sao chọn.",
+     "Nói I agree, không nói I am agree; nói I like it, không nói I like."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "discuss",
+   "title": "Thứ Bảy này cả lớp làm gì?",
+   "task": "Your English class has a free Saturday and wants to do something together. Here are five ideas. Talk to your partner about each idea and say what you think. Then choose one idea together.",
+   "options": [
+    "have a picnic in the park",
+    "cook a meal together at somebody's home",
+    "visit a museum",
+    "go for a bike ride by the river",
+    "see a film at the cinema"
+   ],
+   "voice": "bm_fable",
+   "turns": [
+    {
+     "partner": "OK, so we need to choose something for Saturday. Let's start with the first idea, a picnic in the park. What do you think about that?",
+     "vi": "Rồi, vậy mình cần chọn một việc cho thứ Bảy. Bắt đầu với ý đầu tiên nhé, đi dã ngoại ở công viên. Bạn nghĩ sao về ý đó?",
+     "you": "Nói bạn có thích ý này không, nêu một lý do, rồi hỏi lại bạn ấy.",
+     "model": "I like it because it's cheap and everyone can bring some food. The park is also near our school. What about you? Do you like picnics?"
+    },
+    {
+     "partner": "Well, I like the park, but it often rains at this time of year. What about the second idea? Would you like to cook a meal together at somebody's home?",
+     "vi": "Ừm, mình thích công viên, nhưng mùa này hay mưa. Còn ý thứ hai thì sao? Bạn có muốn cùng nấu một bữa ở nhà ai đó không?",
+     "you": "Nói một điểm hay và một điểm khó của việc nấu ăn cùng nhau.",
+     "model": "That sounds fun, and we can learn to cook something new. But there are twelve people in our class, and my kitchen is too small. What do you think?"
+    },
+    {
+     "partner": "Hmm, I'm a terrible cook, so I can only wash the plates! Let's talk about the museum now. Do you think it's a good place for our class?",
+     "vi": "Hừm, mình nấu ăn dở lắm, nên chỉ rửa đĩa được thôi! Giờ mình nói về bảo tàng nhé. Bạn có nghĩ đó là chỗ hợp với lớp mình không?",
+     "you": "Nói bảo tàng có hợp với lớp không và vì sao, rồi hỏi lại.",
+     "model": "Yes, I think so. We can see interesting things and learn some new words in English. It's also a good place when it rains. Do you like museums?"
+    },
+    {
+     "partner": "Well, I don't often go to museums, and my brother says they're always boring. Do you agree with him? Why, or why not?",
+     "vi": "À, mình ít đi bảo tàng, còn anh trai mình thì nói bảo tàng lúc nào cũng chán. Bạn có đồng ý với anh ấy không? Vì sao có, vì sao không?",
+     "you": "Nói bạn đồng ý hay không đồng ý một cách lịch sự, kèm lý do hoặc một ví dụ.",
+     "model": "No, I don't agree with him. Some museums are boring, but the one near the station has a lot of old photos of our city. I went there last year, and I loved it."
+    },
+    {
+     "partner": "I see. Now, the bike ride by the river. I'd love to do that, but I don't have a bike. What can I do?",
+     "vi": "Mình hiểu rồi. Giờ đến chuyện đạp xe dọc bờ sông. Mình rất muốn đi, nhưng mình không có xe đạp. Mình phải làm sao đây?",
+     "you": "Gợi ý một cách để bạn ấy có xe, rồi nói bạn nghĩ gì về ý này.",
+     "model": "Don't worry. You can rent a bike near the bridge, and it isn't expensive. I really like this idea because the river is beautiful in the morning."
+    },
+    {
+     "partner": "OK, I'll think about it. The last idea is the cinema. But we can't talk during a film! Is it a good idea for an English class?",
+     "vi": "Được, để mình nghĩ xem. Ý cuối cùng là đi xem phim. Nhưng trong lúc xem thì đâu có nói chuyện được! Ý đó có hợp với một lớp tiếng Anh không?",
+     "you": "Đáp lại điều bạn ấy vừa nói, rồi nêu ý kiến của bạn về việc đi xem phim.",
+     "model": "You're right, we can't talk in the cinema. But we can go to a café after the film and talk about it in English. The problem is the price. The tickets are a bit expensive."
+    },
+    {
+     "partner": "Right, that's all five ideas. We can only choose one, so first let's say no to one of them. Which idea isn't so good for our class, and why?",
+     "vi": "Rồi, thế là đủ cả năm ý. Mình chỉ được chọn một, nên trước hết hãy bỏ bớt một ý đi. Ý nào không hợp lắm với lớp mình, và vì sao?",
+     "you": "Chọn một ý để bỏ, nói vì sao, rồi hỏi bạn ấy có đồng ý không.",
+     "model": "I don't think we should cook at home. It's a nice idea, but twelve people can't cook in one small kitchen. Do you agree?"
+    },
+    {
+     "partner": "Yes, OK, we can forget that one. So which of the other four shall we choose for Saturday, and why?",
+     "vi": "Ừ, được, bỏ ý đó đi. Vậy trong bốn ý còn lại, mình chọn ý nào cho thứ Bảy đây, và vì sao?",
+     "you": "Rủ bạn ấy chọn một ý, nêu một hai lý do, so sánh với ý khác nếu được.",
+     "model": "Why don't we choose the bike ride? It's cheaper than the cinema, we can talk all the time, and it's good for our health. Is that OK with you?"
+    },
+    {
+     "partner": "Yes, I'm happy with that. Good choice! So what time shall we meet on Saturday, and what do we need to bring?",
+     "vi": "Ừ, mình thấy ổn đấy. Chọn hay lắm! Vậy thứ Bảy mình gặp nhau lúc mấy giờ, và cần mang theo gì?",
+     "you": "Hẹn giờ và chỗ gặp, nói cần mang gì, rồi chào.",
+     "model": "Let's meet at eight o'clock in front of the school, because it's too hot later. We need to bring some water and a hat. See you on Saturday!"
+    }
+   ],
+   "checklist": [
+    "Bạn nói ý kiến về cả năm ý, và ý nào cũng có một lý do.",
+    "Bạn hỏi lại người cùng nói ít nhất ba lần.",
+    "Có lúc bạn không đồng ý hoặc nêu một điểm khó mà vẫn lịch sự.",
+    "Bạn chỉ chọn sau khi đã bàn hết các ý, và nói vì sao chọn.",
+    "Cuối cùng hai người có một ý chung và một giờ hẹn."
+   ],
+   "sound": {
+    "hash": "a85d97dd",
+    "bytes": 569492,
+    "seconds": 113.8,
+    "at": [
+     0.2,
+     13.04,
+     26.89,
+     39.6,
+     51.59,
+     64,
+     79.04,
+     93.29,
+     102.85
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Giám khảo hỏi thêm",
+   "task": "Now the examiner asks you: \"Do you prefer to spend your free time with friends or alone? Why?\" Answer the question and talk for about one minute. Then answer two more questions.",
+   "talk": 1,
+   "hints": [
+    "I prefer to spend my free time...",
+    "I like it because...",
+    "At the weekend, I usually...",
+    "But sometimes I...",
+    "I think everyone needs..."
+   ],
+   "model": [
+    "I like both, but I prefer to spend my free time with friends. I work in a quiet office all week, so at the weekend I want to talk and laugh. We usually go to a café or ride our bikes around the lake. It doesn't cost much, and I always feel happy after that.",
+    "But sometimes I'm too tired to go out. Then I stay at home alone, listen to music and cook something nice. I think everyone needs a quiet evening sometimes."
+   ],
+   "checklist": [
+    "Bạn trả lời thẳng câu hỏi ngay ở câu đầu tiên.",
+    "Bạn nêu ít nhất một lý do bằng because hoặc so.",
+    "Bạn kể một hai việc mình thật sự hay làm.",
+    "Bạn nói được gần một phút, không dừng lại quá lâu."
+   ],
+   "follow": [
+    {
+     "q": "What did you do the last time you went out with your friends?",
+     "model": "Last Saturday I went to a new noodle restaurant with two friends from work. We talked about our holidays, and we ate too much! After that, we walked around the old streets and took some photos. It was a bit cold, but we had a great time. I got home at about ten."
+    },
+    {
+     "q": "Is it better to spend a free day in the city or in the countryside? Why?",
+     "model": "I think the countryside is better because it's quieter and the air is fresh. In the city there are more things to do, but everything is expensive and the traffic is terrible. When I have a free day, I like to visit my grandparents' village. I walk by the river and eat vegetables from their garden."
+    }
+   ],
+   "sound": {
+    "hash": "4848fbde",
+    "bytes": 265172,
+    "seconds": 52.9,
+    "at": [
+     0.2,
+     24.84,
+     39.99,
+     45.4
+    ]
+   }
+  }
+ ]
+}

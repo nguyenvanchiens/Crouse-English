@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { MockScore } from "@/components/mock-score";
+import { EXAM_SETS } from "@/content/exam-sets/shelf";
 import { MOCK_EXAMS } from "@/content/mock-exams";
 import { MOCK_BUTTON } from "@/content/mock-exams/types";
 import type { Level } from "@/content/types";
 import { getCourses } from "@/lib/content";
 import { flattenLessons, suggestCourseSlug } from "@/lib/course-utils";
 import { byYourself, passText, points } from "@/lib/mock-exam";
+import { SETS_HREF } from "@/lib/stories";
 
 export const mockMetadata = (level: Level): Metadata => ({
   title: `Thi thử ${level} ở nhà | Crouse English`,
@@ -33,6 +36,12 @@ export async function MockExamPage({ level }: { level: Level }) {
           telc là một tổ chức thi ngôn ngữ của Đức, cho tải miễn phí một đề mẫu {level}. Đề có đủ nghe, đọc, viết và nói, nên cho bạn biết rõ
           hơn bài kiểm tra cuối khóa. Cả đề mất {exam.lasts}.
         </p>
+        {EXAM_SETS.some((s) => s.level === level) && (
+          <p className="mt-3 max-w-2xl text-lg">
+            Chưa quen dạng bài nào thì{" "}
+            <Link href={SETS_HREF} className="font-semibold underline underline-offset-4">luyện từng dạng bài thi</Link> trước, có chỉ cách làm.
+          </p>
+        )}
       </header>
 
       <section aria-labelledby="get">

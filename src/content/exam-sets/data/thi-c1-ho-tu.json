@@ -1,0 +1,1038 @@
+{
+ "slug": "thi-c1-ho-tu",
+ "level": "C1",
+ "vi": "Tạo từ khi phải đổi hai, ba chỗ cùng lúc",
+ "lead": "Nhìn một từ gốc in hoa, bạn sẽ biết cách tìm ra đúng danh từ, động từ, tính từ hay trạng từ mà câu cần, kể cả khi thân từ thay đổi hoặc phải thêm cả đầu lẫn đuôi. Bạn cũng nhớ được mỗi từ trong cụm mà nó hay đi cùng.",
+ "how": {
+  "title": "Cách làm bài tạo từ khi một bước chưa đủ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 có một bài ngắn với khoảng tám chỗ trống. Cạnh mỗi chỗ là một **từ gốc in hoa**, và bạn viết **đúng một từ** cùng họ với nó. Không có lựa chọn nào để đoán, và viết sai chính tả thường là mất điểm. Ở trình độ này nhiều chỗ cần hai, ba thay đổi cùng lúc: thân từ đổi, phía trước thêm phần phủ định, phía sau thêm đuôi."
+   },
+   {
+    "kind": "text",
+    "body": "Đọc cả bài một lượt để biết bài nói gì. Sau đó, ở mỗi chỗ trống, hỏi **bốn câu theo thứ tự**. Một: chỗ này cần **loại từ** nào? Hai: ý câu có đòi nghĩa **phủ định** không? Ba: nếu là danh từ thì có phải **số nhiều** không, nếu là động từ thì chia thế nào? Bốn: có phải thêm **-ly** để thành trạng từ không? Viết xong, đọc lại cả câu với từ vừa điền."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Quanh chỗ trống",
+     "Cần loại từ",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Sau the, a, its hoặc sau tính từ; trước of",
+      "Danh từ",
+      "the severity of the storm"
+     ],
+     [
+      "Sau several, many; trước were, have",
+      "Danh từ số nhiều",
+      "Several complaints were received."
+     ],
+     [
+      "Sau to, will, can; trước tân ngữ",
+      "Động từ",
+      "to clarify the rules"
+     ],
+     [
+      "Trước danh từ; sau be, seem, become",
+      "Tính từ",
+      "a decisive moment"
+     ],
+     [
+      "Trước tính từ; bên cạnh động từ; mở đầu câu, có dấu phẩy",
+      "Trạng từ",
+      "a surprisingly cheap room"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "The man at the desk was ___ vague about the delay. (HELP)",
+    "vi": "Người đàn ông ở quầy trả lời rất mập mờ về vụ trễ giờ, chẳng giúp được gì.",
+    "note": "Chỗ trống đứng trước tính từ vague nên cần trạng từ. Vague là lời chê nên cần nghĩa phủ định. Đi từng bước: help, helpful, unhelpful, unhelpfully. Dừng ở unhelpful là sai loại từ, còn viết helpfully là ngược ý."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ",
+     "Mẫu danh từ hay gặp",
+     "Nhưng cũng có"
+    ],
+    "rows": [
+     [
+      "-de: decide, conclude",
+      "-sion: decision, conclusion",
+      "guide, guidance"
+     ],
+     [
+      "-mit: admit, permit",
+      "-mission: admission, permission",
+      "commit, commitment"
+     ],
+     [
+      "-tain: abstain",
+      "-tention: abstention",
+      "maintain, maintenance; entertain, entertainment"
+     ],
+     [
+      "-olve: solve, evolve",
+      "-olution: solution, evolution",
+      "involve, involvement"
+     ],
+     [
+      "-y: comply, ally",
+      "-iance: compliance, alliance",
+      "deny, denial; apply, application"
+     ],
+     [
+      "-er, -ur: enter, occur",
+      "Vài từ bỏ e: entrance; gấp đôi r: occurrence",
+      "deliver, delivery; consider, consideration"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Động từ** có thể mang phần thêm ở cuối (-en, -ify, -ise), ở đầu (en-, be-), hoặc cả hai: live thành **enliven** (làm cho sôi nổi lên). Nghĩa **phủ định** thường nằm ở đầu từ: un-, dis-, in-. Riêng in- thường đổi theo chữ đứng sau: **il-** trước l (illegal), **im-** trước m, p, b (impatient), **ir-** trước r (irrelevant). Nhiều từ lại dùng un- (unlikely, unreasonable), nên hãy học mỗi từ **cùng cụm** của nó. Ví dụ, LEGISLATE thường cho ra legislation trong cụm pass legislation (thông qua luật); danh từ này không đếm được nên không thêm -s."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "The bus was unusual crowded this morning.",
+    "right": "The bus was unusually crowded this morning.",
+    "why": "Trước tính từ crowded phải là trạng từ. Bẫy ở đây là đã thêm un- nên tưởng xong: hãy hỏi tiếp câu thứ tư, có cần -ly không."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Bốn câu hỏi: **loại từ** nào, có **phủ định** không, **số nhiều** hay chia động từ thế nào, có cần **-ly** không.",
+     "Tìm bằng chứng trong câu cho nghĩa phủ định: một lời chê, một từ như although hay normally.",
+     "Thân từ hay đổi: -de thành **-sion**, -mit thành **-mission**, -y thành **-iance**; mẫu nào cũng có ngoại lệ.",
+     "Học từ trong cụm: pass **legislation**, seek **permission**, reach a **conclusion**.",
+     "Viết xong thì soát chính tả và đọc lại cả câu."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Sang danh từ, thân từ thay đổi",
+   "task": "Learn the fourteen phrases. Then complete each sentence with a word formed from the word in capitals, choose the best answer, or correct the sentence.",
+   "words": [
+    {
+     "en": "staff retention",
+     "vi": "việc giữ chân nhân viên (gốc: retain)",
+     "ex": "Since pay went up, staff retention has improved noticeably."
+    },
+    {
+     "en": "the abolition of",
+     "vi": "việc bãi bỏ (gốc: abolish)",
+     "ex": "The abolition of entrance fees doubled the number of visitors."
+    },
+    {
+     "en": "powers of persuasion",
+     "vi": "tài thuyết phục (gốc: persuade)",
+     "ex": "It took all my powers of persuasion to get him to see a doctor."
+    },
+    {
+     "en": "an intrusion into",
+     "vi": "sự xâm phạm (đời tư) (gốc: intrude)",
+     "ex": "She regards calls after work as an intrusion into her private life."
+    },
+    {
+     "en": "an omission from",
+     "vi": "việc bị bỏ sót khỏi (gốc: omit)",
+     "ex": "His name was a surprising omission from the list of winners."
+    },
+    {
+     "en": "a peaceful resolution",
+     "vi": "cách giải quyết hòa bình (gốc: resolve)",
+     "ex": "Both countries say they want a peaceful resolution to the conflict."
+    },
+    {
+     "en": "heavy reliance on",
+     "vi": "sự phụ thuộc nhiều vào (gốc: rely)",
+     "ex": "The island's heavy reliance on tourism makes bad summers dangerous."
+    },
+    {
+     "en": "in defiance of",
+     "vi": "bất chấp (lệnh, luật) (gốc: defy)",
+     "ex": "The march went ahead in defiance of a police ban."
+    },
+    {
+     "en": "more of a hindrance than a help",
+     "vi": "vướng chân hơn là giúp được (gốc: hinder)",
+     "ex": "He came to help us move, but he was more of a hindrance than a help."
+    },
+    {
+     "en": "perseverance pays off",
+     "vi": "kiên trì rồi sẽ có kết quả (gốc: persevere)",
+     "ex": "She passed at the fifth attempt, which shows that perseverance pays off."
+    },
+    {
+     "en": "prevent a recurrence",
+     "vi": "ngăn chuyện cũ lặp lại (gốc: recur)",
+     "ex": "New checks were introduced to prevent a recurrence of the accident."
+    },
+    {
+     "en": "under false pretences",
+     "vi": "bằng cách nói dối, giả danh (gốc: pretend)",
+     "ex": "He got into the building under false pretences, saying he was an engineer."
+    },
+    {
+     "en": "a revival of interest in",
+     "vi": "sự quan tâm trở lại với (gốc: revive)",
+     "ex": "There has been a revival of interest in traditional weaving."
+    },
+    {
+     "en": "a breadth of experience",
+     "vi": "kinh nghiệm rộng, nhiều mặt (gốc: broad)",
+     "ex": "She brings a remarkable breadth of experience to the team."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-1",
+     "prompt": "The singer called the photographs taken in her garden an unforgivable ___ into her family's life. (INTRUDE)",
+     "answers": [
+      "intrusion"
+     ],
+     "explain": "“An unforgivable ___ into” cần danh từ số ít đi với into: intrusion, sự xâm phạm. Intruder là kẻ đột nhập, không hợp vì câu nói về những tấm ảnh."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-2",
+     "prompt": "Without proper training, the new software will be more of a ___ than a help. (HINDER)",
+     "answers": [
+      "hindrance"
+     ],
+     "explain": "Sau “more of a” cần danh từ trái nghĩa với help: hindrance, thứ gây cản trở. Nhớ bỏ e của hinder: không viết hinderance."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-3",
+     "prompt": "The hospital has finally solved its problem with staff ___: only two nurses resigned last year. (RETAIN)",
+     "answers": [
+      "retention"
+     ],
+     "explain": "Sau “problem with staff” cần danh từ, và “only two nurses resigned” cho biết đó là việc giữ người: retention. Thân từ đổi từ -tain sang -tention, giống abstain, abstention."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-4",
+     "prompt": "The film led to a ___ of interest in a dance that had almost been forgotten. (REVIVE)",
+     "answers": [
+      "revival"
+     ],
+     "explain": "Sau “led to a” cần danh từ, và “almost been forgotten” cho thấy sự quan tâm sống lại: revival. Danh từ này lấy đuôi -al như arrive, arrival."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-5",
+     "prompt": "After weeks of talks, the two villages reached a peaceful ___ of their dispute over the river. (RESOLVE)",
+     "answers": [
+      "resolution"
+     ],
+     "explain": "Sau “a peaceful” cần danh từ: resolution, đuôi -olve thành -olution như solve, solution. Resolve cũng là danh từ nhưng nghĩa là quyết tâm, không đi với dispute."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-6",
+     "prompt": "Nobody thought he would agree, but Mai's powers of ___ are famous in our family. (PERSUADE)",
+     "answers": [
+      "persuasion"
+     ],
+     "explain": "Sau “powers of” cần danh từ: persuasion, đuôi -de đổi thành -sion. Persuasiveness là sức thuyết phục của một lời nói hay lập luận, không đi trong cụm này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ho-tu-1-7",
+     "prompt": "The flat had been rented under false ___: the tenants never intended to live there.",
+     "options": [
+      "pretensions",
+      "pretends",
+      "pretenders",
+      "pretences"
+     ],
+     "answer": 3,
+     "explain": "“Under false” đi với pretences: bằng cách nói dối về mục đích thật, đúng với “never intended to live there”. Pretensions gần giống về mặt chữ nhưng là sự tự phụ, làm ra vẻ hơn người."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-8",
+     "prompt": "Several cafés stayed open all night in ___ of the new regulations. (DEFY)",
+     "answers": [
+      "defiance"
+     ],
+     "explain": "“In ___ of the new regulations” là cụm in defiance of: bất chấp. Y đổi thành i trước -ance, như comply, compliance."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-9",
+     "prompt": "What impressed the panel was the ___ of his knowledge, which ranged from law to gardening. (BROAD)",
+     "answers": [
+      "breadth"
+     ],
+     "explain": "Giữa “the” và “of” cần danh từ, và “ranged from law to gardening” nói về bề rộng: breadth. Nguyên âm đổi như long, length; broadness ít gặp và không đi trong cụm này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-10",
+     "prompt": "Her arguments were so ___ that even the oldest members changed their minds. (PERSUADE)",
+     "answers": [
+      "persuasive"
+     ],
+     "explain": "Cùng gốc với persuasion, nhưng “were so ___ that” cần tính từ: persuasive, có sức thuyết phục. Luôn hỏi loại từ trước, đừng viết ngay danh từ vừa học."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-11",
+     "prompt": "The budget looks healthy, but there are two important ___ from it: repairs and insurance. (OMIT)",
+     "answers": [
+      "omissions"
+     ],
+     "explain": "“There are two important” đòi danh từ số nhiều, và “from it” cho biết hai khoản ấy bị bỏ sót khỏi bản dự toán: omissions. Viết omission là đúng họ từ nhưng quên câu hỏi về số nhiều."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-12",
+     "prompt": "It took eleven years of sheer ___ to restore the old mill, and twice they nearly gave up. (PERSEVERE)",
+     "answers": [
+      "perseverance"
+     ],
+     "explain": "Sau tính từ “sheer” cần danh từ, và “twice they nearly gave up” nói đến sự bền bỉ: perseverance. Đuôi là -ance, không phải -ence."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ho-tu-1-13",
+     "prompt": "Engineers are worried about the city's heavy ___ on a single source of water.",
+     "options": [
+      "reliability",
+      "reliance",
+      "reliant",
+      "relying"
+     ],
+     "answer": 1,
+     "explain": "“Heavy ___ on” cần danh từ chỉ sự phụ thuộc: reliance. Reliability cũng là danh từ của rely, nhưng nghĩa là độ tin cậy và không đi với on."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-14",
+     "prompt": "The pipes have been replaced in order to prevent a ___ of last winter's flood. (RECUR)",
+     "answers": [
+      "recurrence"
+     ],
+     "explain": "“Prevent a ___ of” cần danh từ số ít: recurrence, việc xảy ra lần nữa. Trọng âm rơi vào cuối recur nên gấp đôi r, và đuôi là -ence."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-1-15",
+     "prompt": "The ___ of the tax was welcomed by everyone who had been paying it for years. (ABOLISH)",
+     "answers": [
+      "abolition"
+     ],
+     "explain": "Giữa “The” và “of” cần danh từ: abolition, việc bãi bỏ. Abolishment có trong vài từ điển nhưng rất hiếm gặp, trong bài thi hãy viết abolition."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ho-tu-1-16",
+     "wrong": "The detain of the two journalists lasted three days.",
+     "answers": [
+      "The detention of the two journalists lasted three days.",
+      "The two journalists' detention lasted three days.",
+      "The two journalists were detained for three days.",
+      "The detainment of the two journalists lasted three days."
+     ],
+     "explain": "Giữa “The” và “of” phải là danh từ: detention, việc giam giữ. Detain là động từ, đổi như retain, retention."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Sang động từ: -en, en-, -ify, -ise",
+   "task": "Learn the fourteen verbs. Then complete each sentence with a word formed from the word in capitals, choose the best answer, or correct the sentence. Put each verb in the right form.",
+   "words": [
+    {
+     "en": "exemplify something",
+     "vi": "là ví dụ điển hình cho (gốc: example)",
+     "ex": "This small bakery exemplifies what careful planning can achieve."
+    },
+    {
+     "en": "amplify the sound",
+     "vi": "làm âm thanh to lên (gốc: ample)",
+     "ex": "The empty hall amplified the sound of our steps."
+    },
+    {
+     "en": "quantify the damage",
+     "vi": "tính thiệt hại ra con số (gốc: quantity)",
+     "ex": "Nobody has been able to quantify the damage to the firm's good name."
+    },
+    {
+     "en": "capitalise on",
+     "vi": "tận dụng (cơ hội, lợi thế) (gốc: capital)",
+     "ex": "The café capitalised on the warm weather by putting tables outside."
+    },
+    {
+     "en": "familiarise yourself with",
+     "vi": "tìm hiểu cho quen với (gốc: familiar)",
+     "ex": "Please familiarise yourself with the safety rules before you start."
+    },
+    {
+     "en": "subsidise public transport",
+     "vi": "trợ giá giao thông công cộng (gốc: subsidy)",
+     "ex": "Tickets are cheap here because the city subsidises public transport."
+    },
+    {
+     "en": "penalise somebody for",
+     "vi": "phạt, làm ai chịu thiệt vì (gốc: penalty)",
+     "ex": "Nobody should be penalised for asking a question."
+    },
+    {
+     "en": "revitalise the town centre",
+     "vi": "đem sức sống mới cho trung tâm (gốc: vital)",
+     "ex": "The Saturday market has revitalised the town centre."
+    },
+    {
+     "en": "lessen the impact of",
+     "vi": "làm nhẹ bớt tác động của (gốc: less)",
+     "ex": "Careful planning lessened the impact of the strike."
+    },
+    {
+     "en": "hasten the end of",
+     "vi": "khiến cho mau kết thúc (gốc: haste)",
+     "ex": "The scandal hastened the end of his career."
+    },
+    {
+     "en": "enlighten somebody",
+     "vi": "giải thích cho ai hiểu ra (gốc: light)",
+     "ex": "I don't understand this rule. Can anyone enlighten me?"
+    },
+    {
+     "en": "enlist somebody's help",
+     "vi": "nhờ được ai giúp một tay (gốc: list)",
+     "ex": "We enlisted our neighbours' help to move the piano."
+    },
+    {
+     "en": "necessitate a change of plan",
+     "vi": "khiến phải đổi kế hoạch (gốc: necessary)",
+     "ex": "The storm necessitated a change of plan."
+    },
+    {
+     "en": "befriend somebody",
+     "vi": "kết bạn, làm thân với ai (gốc: friend)",
+     "ex": "On her first day at work she befriended a colleague from Peru."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ho-tu-2-1",
+     "prompt": "Everybody agrees that the course is useful, but it is hard to ___ its benefits in exact figures.",
+     "options": [
+      "qualify",
+      "quantity",
+      "quantify",
+      "quantitative"
+     ],
+     "answer": 2,
+     "explain": "Sau “hard to” cần động từ, và “in exact figures” là bằng con số: quantify. Qualify cũng là động từ nhưng nghĩa là đủ tiêu chuẩn hoặc nói giảm bớt đi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-2",
+     "prompt": "The arrival of cheap imports ___ the decline of the local shoe industry in the nineties. (HASTE)",
+     "answers": [
+      "hastened"
+     ],
+     "explain": "Trước tân ngữ “the decline” cần động từ, và “in the nineties” đòi thì quá khứ: hastened, làm cho đến nhanh hơn. Chữ t trong hasten là âm câm nhưng vẫn phải viết."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-3",
+     "prompt": "Her long career seems to ___ the old saying that slow and steady wins the race. (EXAMPLE)",
+     "answers": [
+      "exemplify"
+     ],
+     "explain": "Sau “seems to” và trước tân ngữ “the old saying” cần động từ nguyên mẫu: exemplify, là ví dụ sống cho. Thân từ đổi từ exampl- sang exempl-."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-4",
+     "prompt": "Before crossing the desert, they wisely ___ the help of a local guide. (LIST)",
+     "answers": [
+      "enlisted"
+     ],
+     "explain": "Câu kể chuyện đã qua và “the help of a local guide” là tân ngữ: enlisted, nhờ được. Listed chỉ là liệt kê, không đi với the help of."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-5",
+     "prompt": "Lunch in the canteen costs very little because it is ___ by the company. (SUBSIDY)",
+     "answers": [
+      "subsidised",
+      "subsidized"
+     ],
+     "explain": "“It is ___ by the company” là câu bị động nên cần V3: subsidised, được trợ giá. Bỏ y của subsidy trước khi thêm -ise."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-6",
+     "prompt": "The tablets will not take the pain away completely, but they should ___ it. (LESS)",
+     "answers": [
+      "lessen"
+     ],
+     "explain": "Sau “should” cần động từ nguyên mẫu, và “not … completely, but” cho biết cơn đau chỉ giảm bớt: lessen. Less không làm động từ được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-7",
+     "prompt": "On the ferry he ___ an elderly couple, who later invited him to stay on their farm. (FRIEND)",
+     "answers": [
+      "befriended"
+     ],
+     "explain": "Trước tân ngữ “an elderly couple” cần động từ ở quá khứ, vì sau đó là “later invited”: befriended, làm thân với. Friended chỉ dùng cho việc kết bạn trên mạng xã hội."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-8",
+     "prompt": "The hotel was quick to ___ on its sudden fame by opening a second building. (CAPITAL)",
+     "answers": [
+      "capitalise",
+      "capitalize"
+     ],
+     "explain": "“Quick to ___ on” cần động từ đi với on: capitalise on, tận dụng. Viết với z cũng đúng."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ho-tu-2-9",
+     "wrong": "The council wants to popular cycling among older residents.",
+     "answers": [
+      "The council wants to popularise cycling among older residents.",
+      "The council wants to popularize cycling among older residents.",
+      "The council wants to make cycling popular among older residents.",
+      "The council wants to make cycling more popular among older residents.",
+      "The council wants to make cycling popular with older residents.",
+      "The council wants to make cycling more popular with older residents."
+     ],
+     "explain": "Sau “wants to” cần động từ mà popular là tính từ: popularise, làm cho phổ biến. Cách nói make cycling popular cũng đúng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-10",
+     "prompt": "The shape of the cave ___ every sound, so that even a whisper seems loud. (AMPLE)",
+     "answers": [
+      "amplifies"
+     ],
+     "explain": "Câu thiếu động từ, chủ ngữ “The shape” là số ít và “seems” cho biết thì hiện tại: amplifies. Tìm ra amplify rồi vẫn phải chia, y đổi thành ie trước s."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-11",
+     "prompt": "The discovery of an old mine under the site ___ a new route, so the road opened a year late. (NECESSARY)",
+     "answers": [
+      "necessitated"
+     ],
+     "explain": "Câu thiếu động từ, và “opened a year late” cho biết chuyện đã qua: necessitated, khiến phải có. Necessity là danh từ nên không đứng giữa chủ ngữ và tân ngữ được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-12",
+     "prompt": "In this competition, writers are not ___ for small spelling mistakes. (PENALTY)",
+     "answers": [
+      "penalised",
+      "penalized"
+     ],
+     "explain": "“Are not ___ for” là câu bị động: penalised for, bị trừ điểm vì. Đuôi -ty của penalty mất đi trước -ise; penalties không đi được sau “writers are not”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-13",
+     "prompt": "Could somebody please ___ me as to why the lift has been switched off again? (LIGHT)",
+     "answers": [
+      "enlighten"
+     ],
+     "explain": "“Could somebody ___ me” cần động từ nghĩa là giải thích cho hiểu: enlighten, thêm cả en- lẫn -en. Lighten là làm cho nhẹ hơn hoặc sáng hơn, không đi với me trong câu này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-14",
+     "prompt": "The old port had been dying for years when a new museum completely ___ it. (VITAL)",
+     "answers": [
+      "revitalised",
+      "revitalized"
+     ],
+     "explain": "Sau chủ ngữ “a new museum” cần động từ ở quá khứ: revitalised, làm sống lại. “Had been dying” cho biết nơi ấy từng sống động rồi lụi đi, nên phải có re- (trở lại)."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-15",
+     "prompt": "New staff are given a week to ___ themselves with the system. (FAMILIAR)",
+     "answers": [
+      "familiarise",
+      "familiarize"
+     ],
+     "explain": "Sau “to” và trước “themselves with” cần động từ: familiarise oneself with, tìm hiểu cho quen. Familiar là tính từ nên không đứng trước themselves được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-2-16",
+     "prompt": "A single wrong figure can ___ the results of the whole study. (VALID)",
+     "answers": [
+      "invalidate"
+     ],
+     "explain": "Sau “can” cần động từ, và “a single wrong figure” chỉ có thể làm hỏng kết quả nên cần nghĩa phủ định: invalidate, làm mất giá trị. Validate là xác nhận, ngược hẳn ý câu."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Phủ định cộng thêm đuôi",
+   "task": "Learn the fourteen words. Then complete each sentence with a word formed from the word in capitals, choose the best answer, or correct the sentence. Most answers need a change at both ends.",
+   "words": [
+    {
+     "en": "inexplicably",
+     "vi": "không hiểu vì sao (gốc: explain)",
+     "ex": "The letter had inexplicably disappeared from the file."
+    },
+    {
+     "en": "unmistakably",
+     "vi": "rõ rành rành, không lẫn được (gốc: mistake)",
+     "ex": "The voice on the phone was unmistakably my father's."
+    },
+    {
+     "en": "postpone something indefinitely",
+     "vi": "hoãn vô thời hạn (gốc: define)",
+     "ex": "The concert has been postponed indefinitely."
+    },
+    {
+     "en": "indiscriminately",
+     "vi": "bừa bãi, không phân biệt (gốc: discriminate)",
+     "ex": "The chemical kills insects indiscriminately, including the useful ones."
+    },
+    {
+     "en": "uncharacteristically quiet",
+     "vi": "im lặng khác hẳn ngày thường (gốc: character)",
+     "ex": "Tom, who never stops talking, was uncharacteristically quiet."
+    },
+    {
+     "en": "disapprovingly",
+     "vi": "với vẻ không tán thành (gốc: approve)",
+     "ex": "The librarian looked at my muddy shoes disapprovingly."
+    },
+    {
+     "en": "unfailingly polite",
+     "vi": "lúc nào cũng lịch sự (gốc: fail)",
+     "ex": "Even at the end of a long day, the staff were unfailingly polite."
+    },
+    {
+     "en": "irresistibly drawn to",
+     "vi": "bị cuốn hút không cưỡng nổi (gốc: resist)",
+     "ex": "Children are irresistibly drawn to water."
+    },
+    {
+     "en": "unwillingness to + V",
+     "vi": "sự không chịu làm gì (gốc: will)",
+     "ex": "His unwillingness to listen cost him many friends."
+    },
+    {
+     "en": "in disbelief",
+     "vi": "với vẻ không tin nổi (gốc: believe)",
+     "ex": "She stared at the bill in disbelief."
+    },
+    {
+     "en": "inconsistencies in",
+     "vi": "những chỗ không khớp trong (gốc: consistent)",
+     "ex": "The police noticed several inconsistencies in his story."
+    },
+    {
+     "en": "financial irregularities",
+     "vi": "sai phạm về tài chính (gốc: regular)",
+     "ex": "The bank reported financial irregularities to the police."
+    },
+    {
+     "en": "indispensable to",
+     "vi": "không thể thiếu đối với (gốc: dispense)",
+     "ex": "Her local knowledge proved indispensable to the team."
+    },
+    {
+     "en": "prove unfounded",
+     "vi": "hóa ra là vô căn cứ (gốc: found)",
+     "ex": "The rumours about the sale of the shop proved unfounded."
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-1",
+     "prompt": "Nets of this kind kill ___: turtles and dolphins die along with the tuna. (DISCRIMINATE)",
+     "answers": [
+      "indiscriminately"
+     ],
+     "explain": "Bổ nghĩa cho “kill” là trạng từ, và con nào cũng chết nên cần nghĩa phủ định: indiscriminately, không phân biệt. Bỏ e trước -ly là sai: -ate + -ly giữ nguyên e."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-2",
+     "prompt": "When her number was read out, she could only shake her head in ___. (BELIEVE)",
+     "answers": [
+      "disbelief"
+     ],
+     "explain": "Sau “in” cần danh từ, và “shake her head” cho biết chị không tin nổi: in disbelief. Unbelief cũng có thật nhưng nói về việc không có đức tin tôn giáo."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-3",
+     "prompt": "The handwriting was ___ hers: nobody else drew such a long tail on a “y”. (MISTAKE)",
+     "answers": [
+      "unmistakably",
+      "unmistakeably"
+     ],
+     "explain": "“Was ___ hers” đã đủ động từ và bổ ngữ nên chỉ thiếu trạng từ; “nobody else” cho biết không thể nhầm: unmistakably. Mistakenly là do nhầm lẫn, ngược ý."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-4",
+     "prompt": "In twenty years Mrs Reed has made herself ___ to the firm: nothing works when she is away. (DISPENSE)",
+     "answers": [
+      "indispensable"
+     ],
+     "explain": "“Made herself ___ to” cần tính từ, và “nothing works when she is away” là không thể thiếu bà: indispensable. Đuôi là -able, không phải -ible."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-5",
+     "prompt": "In thirty years at the front desk she has been ___ kind to every single guest. (FAIL)",
+     "answers": [
+      "unfailingly"
+     ],
+     "explain": "Trước tính từ “kind” cần trạng từ, và “every single guest” cho biết chưa lần nào khác đi: unfailingly. Từ này có un- nhưng là lời khen."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-6",
+     "prompt": "___, the lights came on again at midnight, although nobody had touched the switch. (EXPLAIN)",
+     "answers": [
+      "Inexplicably",
+      "Unexplainably"
+     ],
+     "explain": "Đứng đầu câu, có dấu phẩy là trạng từ, và “although nobody had touched the switch” cho biết không ai hiểu vì sao: inexplicably. Thân từ đổi từ explain sang explic-; unexplainably có thật nhưng rất ít người dùng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-7",
+     "prompt": "The two witnesses cannot both be right: there are serious ___ between their accounts. (CONSISTENT)",
+     "answers": [
+      "inconsistencies"
+     ],
+     "explain": "“Cannot both be right” đòi nghĩa phủ định, còn “there are” đòi số nhiều: inconsistencies. Đây là ba bước: in-, đổi -t thành -cy, rồi -cies."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-ho-tu-3-8",
+     "wrong": "The chairs had been placed uncomfortable close together.",
+     "answers": [
+      "The chairs had been placed uncomfortably close together.",
+      "The chairs had been put uncomfortably close together."
+     ],
+     "explain": "Từ này bổ nghĩa cho “close” nên phải là trạng từ: uncomfortably. Người viết đã nhớ un- nhưng quên -ly."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-9",
+     "prompt": "“You can't wear that to a wedding,” my aunt said ___, and sent me upstairs to change. (APPROVE)",
+     "answers": [
+      "disapprovingly"
+     ],
+     "explain": "Bên cạnh “said” cần trạng từ, và “You can't wear that” là lời chê: disapprovingly. Approvingly đúng loại từ nhưng ngược ý."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-10",
+     "prompt": "The parents' fears about the new teacher proved ___: the children adore him. (FOUND)",
+     "answers": [
+      "unfounded"
+     ],
+     "explain": "Sau “proved” cần tính từ, và “the children adore him” cho biết nỗi lo không có cơ sở: unfounded. Found ở đây là đặt nền móng; founded một mình là được thành lập, không hợp với fears."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-11",
+     "prompt": "The talks broke down because of both sides' ___ to compromise. (WILL)",
+     "answers": [
+      "unwillingness"
+     ],
+     "explain": "Sau “both sides'” cần danh từ, và “broke down” cho biết không bên nào chịu nhượng bộ: unwillingness. Ba phần được thêm vào will: un-, -ing và -ness."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-12",
+     "prompt": "With fresh water and plenty of fish, they could have stayed on the island ___. (DEFINE)",
+     "answers": [
+      "indefinitely"
+     ],
+     "explain": "Cuối câu, sau “stayed on the island”, cần trạng từ nói về thời gian: indefinitely, bao lâu cũng được. Definitely là chắc chắn, không cho biết ở bao lâu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-ho-tu-3-13",
+     "prompt": "The smell of fresh bread drew us ___ towards the little shop on the corner.",
+     "options": [
+      "irresistibly",
+      "irresistible",
+      "resistant",
+      "unresisting"
+     ],
+     "answer": 0,
+     "explain": "Bổ nghĩa cho “drew us towards” là trạng từ: irresistibly, không cưỡng lại được. Irresistible đúng nghĩa nhưng là tính từ, thiếu -ly."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-14",
+     "prompt": "Our teacher, normally the most patient of women, was ___ sharp with us that morning. (CHARACTER)",
+     "answers": [
+      "uncharacteristically"
+     ],
+     "explain": "Trước tính từ “sharp” cần trạng từ, và “normally the most patient” cho biết hôm ấy cô khác hẳn ngày thường: uncharacteristically. Tính từ đuôi -ic thường thêm -ally chứ không chỉ -ly."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-3-15",
+     "prompt": "The treasurer resigned after a number of ___ were found in the club's accounts. (REGULAR)",
+     "answers": [
+      "irregularities"
+     ],
+     "explain": "“A number of ___ were” cần danh từ số nhiều, và “resigned” cho biết có chuyện sai trái: irregularities. Trước r, in- đổi thành ir- nên có hai chữ r."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ nhất: tàu đêm trở lại",
+   "task": "Read the text. Use the word given in capitals after each gap to form a word that fits in the gap.",
+   "texts": [
+    {
+     "title": "Asleep at a hundred miles an hour",
+     "paras": [
+      "Twenty years ago, few people would have bet on the future of the night train. Cheap flights had taken its passengers, and one service after another was disappearing from the timetable. Today the picture is very different. The (1) ______ (REVIVE) of interest has been so strong that beds on popular routes can be sold out months in advance, and several private firms are hoping to (2) ______ (CAPITAL) on the trend.",
+      "Concern about the climate is only part of the explanation. Regular passengers praise the (3) ______ (SIMPLE) of going to bed in one city and waking up in the middle of another. They are also remarkably forgiving. Compartments are small, often (4) ______ (BEAR) hot in July, and shared with strangers who snore. Yet people who would never accept such conditions in a hotel describe them as part of the adventure.",
+      "Whether the success will last is another matter. The main obstacle is a (5) ______ (SHORT) of carriages: hardly any were built for decades, and a new one takes years to deliver. Fares are high wherever the service is not (6) ______ (SUBSIDY) by the state. Noise is a further problem, since repairs to the track are often done at night. The operators have promised to (7) ______ (LESS) it, but so far there is little sign that they have succeeded. For the moment, the night train survives largely thanks to the loyalty of its passengers and their (8) ______ (WILL) to board yet another plane."
+     ]
+    }
+   ],
+   "gloss": {
+    "bet on": "đặt cược vào, tin vào",
+    "sold out": "bán hết vé",
+    "private firms": "các công ty tư nhân",
+    "remarkably forgiving": "dễ bỏ qua đến lạ, ít khi trách móc",
+    "compartments": "khoang (trên tàu)",
+    "snore": "ngáy",
+    "is another matter": "lại là chuyện khác",
+    "carriages": "toa tàu",
+    "hardly any were built": "gần như chẳng toa nào được đóng",
+    "fares": "giá vé tàu",
+    "track": "đường ray",
+    "operators": "các hãng chạy tàu",
+    "little sign": "ít dấu hiệu",
+    "for the moment": "trong lúc này",
+    "survives": "tồn tại được",
+    "loyalty": "sự gắn bó, trung thành",
+    "yet another": "lại thêm một … nữa"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-1",
+     "prompt": "Gap 1: The ___ of interest has been so strong that beds can be sold out months in advance. (REVIVE)",
+     "answers": [
+      "revival"
+     ],
+     "explain": "Giữa “The” và “of” cần danh từ, và đoạn đầu kể tàu đêm từng gần như biến mất rồi trở lại: revival of interest."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-2",
+     "prompt": "Gap 2: several private firms are hoping to ___ on the trend (CAPITAL)",
+     "answers": [
+      "capitalise",
+      "capitalize"
+     ],
+     "explain": "“Hoping to ___ on” cần động từ nguyên mẫu đi với on: capitalise on the trend, tận dụng xu hướng này."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-3",
+     "prompt": "Gap 3: Regular passengers praise the ___ of going to bed in one city and waking up in another. (SIMPLE)",
+     "answers": [
+      "simplicity"
+     ],
+     "explain": "Sau “praise the” và trước “of” cần danh từ: simplicity, sự đơn giản. Đuôi -le đổi thành -licity; simplification là việc đơn giản hóa một thứ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-4",
+     "prompt": "Gap 4: Compartments are small, often ___ hot in July (BEAR)",
+     "answers": [
+      "unbearably"
+     ],
+     "explain": "Trước tính từ “hot” cần trạng từ, và cả câu kể điều khó chịu: bear, bearable, unbearable, unbearably. Bearably thì lại thành nóng vừa đủ chịu, ngược ý."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-5",
+     "prompt": "Gap 5: The main obstacle is a ___ of carriages: hardly any were built for decades. (SHORT)",
+     "answers": [
+      "shortage"
+     ],
+     "explain": "Sau “a” và trước “of carriages” cần danh từ, và “hardly any were built” cho biết toa tàu bị thiếu: shortage. Shortness là độ ngắn, không phải sự thiếu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-6",
+     "prompt": "Gap 6: Fares are high wherever the service is not ___ by the state. (SUBSIDY)",
+     "answers": [
+      "subsidised",
+      "subsidized"
+     ],
+     "explain": "“Is not ___ by the state” là câu bị động nên cần V3: subsidised. Chữ not đã có sẵn, đừng thêm phủ định lần nữa."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-7",
+     "prompt": "Gap 7: Noise is a further problem. The operators have promised to ___ it, but there is little sign that they have succeeded. (LESS)",
+     "answers": [
+      "lessen"
+     ],
+     "explain": "Sau “promised to” cần động từ, và tiếng ồn là thứ người ta muốn bớt đi: lessen. Lesser là tính từ, không đứng sau to ở đây."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-4-8",
+     "prompt": "Gap 8: the loyalty of its passengers and their ___ to board yet another plane (WILL)",
+     "answers": [
+      "unwillingness"
+     ],
+     "explain": "Sau “their” cần danh từ; tàu đêm sống được nhờ khách không muốn đi máy bay nữa nên cần nghĩa phủ định: unwillingness. Viết willingness thì câu thành vô lý."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bài đọc thứ hai: tấm bản đồ và ông đưa thư",
+   "task": "Read the text. Use the word given in capitals after each gap to form a word that fits in the gap.",
+   "texts": [
+    {
+     "title": "The village that was not there",
+     "paras": [
+      "When a small museum on the coast bought a map said to be four hundred years old, nobody questioned its (1) ______ (AUTHENTIC). The paper was the right age, the style seemed (2) ______ (MISTAKE) that of a famous mapmaker, and the seller was charming and extremely (3) ______ (KNOW). For eleven years the map hung proudly in the entrance hall.",
+      "Then Walter Finch, a retired postman who came in every Thursday to keep warm, noticed something odd. The map showed every village along the river except his own, the oldest of them all. The staff put this (4) ______ (OMIT) down to the mapmaker's poor memory and thought no more about it. Finch did. Over the next two years he (5) ______ (LIST) the help of a chemistry student, wrote to libraries all over Europe and found no fewer than fourteen (6) ______ (CONSISTENT) between the map and others of the same period. In the end the museum gave in and had it examined. The ink turned out to be about thirty years old.",
+      "The director is said to have read the report in (7) ______ (BELIEVE). To his credit, he did not hide the map away. It still hangs in the entrance hall, under a new label: “A clever fake, discovered by Mr W. Finch”. What could have been an embarrassment has become the museum's main attraction, and the whole affair now (8) ______ (EXAMPLE) something that every expert should remember: the most useful question is sometimes asked by the person who knows least about the subject and most about the place."
+     ]
+    }
+   ],
+   "gloss": {
+    "said to be": "được cho là",
+    "mapmaker": "người vẽ bản đồ",
+    "seller": "người bán",
+    "hung proudly": "được treo ở chỗ trang trọng",
+    "came in": "ghé vào",
+    "retired postman": "ông đưa thư đã về hưu",
+    "oldest of them all": "lâu đời nhất trong tất cả",
+    "down to": "(put … down to) cho là do",
+    "thought no more about it": "không bận tâm tới chuyện đó nữa",
+    "no fewer than": "không dưới, tới tận",
+    "of the same period": "cùng thời kỳ",
+    "gave in": "đành chịu, nhượng bộ",
+    "had it examined": "cho người giám định nó",
+    "turned out to be": "hóa ra là",
+    "is said to have read": "nghe nói đã đọc",
+    "to his credit": "điều đáng khen là",
+    "hide the map away": "cất giấu tấm bản đồ",
+    "fake": "đồ giả",
+    "embarrassment": "chuyện đáng xấu hổ",
+    "main attraction": "thứ hút khách nhất",
+    "affair": "vụ việc, câu chuyện",
+    "knows least": "biết ít nhất"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-1",
+     "prompt": "Gap 1: nobody questioned its ___ (AUTHENTIC)",
+     "answers": [
+      "authenticity"
+     ],
+     "explain": "Sau “its” cần danh từ: authenticity, tính xác thực. Không ai nghi ngờ nên không thêm phủ định: nobody đã mang nghĩa ấy rồi."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-2",
+     "prompt": "Gap 2: the style seemed ___ that of a famous mapmaker (MISTAKE)",
+     "answers": [
+      "unmistakably",
+      "unmistakeably"
+     ],
+     "explain": "“Seemed ___ that of” đã có bổ ngữ là that of, nên chỉ thiếu trạng từ: unmistakably, không lẫn vào đâu được. Mistakenly là do nhầm lẫn, không hợp vì lúc ấy ai cũng tin."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-3",
+     "prompt": "Gap 3: the seller was charming and extremely ___ (KNOW)",
+     "answers": [
+      "knowledgeable"
+     ],
+     "explain": "Sau “extremely” và song song với “charming” cần tính từ tả người: knowledgeable, hiểu biết rộng. Nhớ giữ e sau g. Knowing là ra vẻ biết chuyện, còn known là được biết đến."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-4",
+     "prompt": "Gap 4: The staff put this ___ down to the mapmaker's poor memory. (OMIT)",
+     "answers": [
+      "omission"
+     ],
+     "explain": "Sau “this” cần danh từ số ít chỉ việc thiếu mất một ngôi làng: omission. Viết hai chữ s và một chữ m."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-5",
+     "prompt": "Gap 5: he ___ the help of a chemistry student and wrote to libraries all over Europe (LIST)",
+     "answers": [
+      "enlisted"
+     ],
+     "explain": "Song song với “wrote” và “found” là động từ quá khứ, đi với “the help of”: enlisted. Listed chỉ là liệt kê."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-6",
+     "prompt": "Gap 6: He found no fewer than fourteen ___ between the map and others of the same period. (CONSISTENT)",
+     "answers": [
+      "inconsistencies"
+     ],
+     "explain": "“Fourteen” đòi số nhiều, và điều ông tìm ra khiến bảo tàng phải cho kiểm tra, nên đó là những chỗ không khớp: inconsistencies. Consistencies thì lại chứng minh bản đồ là thật."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-7",
+     "prompt": "Gap 7: The director is said to have read the report in ___. (BELIEVE)",
+     "answers": [
+      "disbelief"
+     ],
+     "explain": "Sau “in” cần danh từ, và kết quả “about thirty years old” làm ông sững sờ: in disbelief. Belief thì phải nói in the belief that."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-ho-tu-5-8",
+     "prompt": "Gap 8: the whole affair now ___ something that every expert should remember (EXAMPLE)",
+     "answers": [
+      "exemplifies"
+     ],
+     "explain": "Câu thiếu động từ, chủ ngữ “the whole affair” là số ít, và “now” cho biết đang nói chuyện hiện tại: exemplifies. Exemplify không có -s là quên chia động từ."
+    }
+   ]
+  }
+ ]
+}

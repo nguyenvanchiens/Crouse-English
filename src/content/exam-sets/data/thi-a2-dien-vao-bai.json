@@ -1,0 +1,535 @@
+{
+ "slug": "thi-a2-dien-vao-bai",
+ "level": "A2",
+ "vi": "Điền từ vào bài đọc ngắn",
+ "lead": "Bạn điền được chỗ trống trong bài đọc và email ngắn, cả khi có ba từ để chọn lẫn khi phải tự viết một từ. Bạn cũng dùng đúng is made, are sold, và phân biệt được offer, invite, ask, prefer.",
+ "how": {
+  "title": "Cách làm bài điền vào chỗ trống",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi trình độ A2 cho một bài ngắn có vài chỗ trống, theo hai kiểu. **Kiểu chọn**: mỗi chỗ có ba từ, bạn chọn một; ba từ thường gần nghĩa nhau, hoặc là ba dạng của cùng một từ. **Kiểu tự viết**: không có gì để chọn, bạn viết đúng một từ. Đó thường là từ nhỏ như is, are, did, to, at, than, much."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một: đọc cả bài một lượt, chưa điền gì, để biết bài nói chuyện gì và ở thời nào. Hai: ở mỗi chỗ trống, nhìn từ đứng ngay trước và ngay sau, vì chúng cho biết cần loại từ nào. Ba: kiểu chọn thì thử cả ba từ vào câu, kiểu tự viết thì đoán loại từ rồi mới tìm từ. Bốn: đọc lại cả câu với từ đã điền. Kiểu tự viết chỉ được viết một từ, viết hai từ là sai."
+   },
+   {
+    "kind": "example",
+    "en": "There ___ a lot of people at the market yesterday.",
+    "vi": "Hôm qua ở chợ có rất đông người.",
+    "note": "Trước chỗ trống là There, vậy cần một dạng của be. Sau đó là a lot of people (số nhiều) và yesterday (quá khứ). Từ cần viết là **were**, không phải are hay was."
+   },
+   {
+    "kind": "text",
+    "body": "**Is / are + V3.** Khi muốn nói một thứ được làm ra, được bán, được dùng mà không cần nói ai làm, tiếng Anh dùng is hoặc are với V3, tức dạng thứ ba của động từ. Động từ có quy tắc thì V3 thêm -ed; động từ bất quy tắc thì phải nhớ, như trong bảng dưới. Một thứ hoặc danh từ không đếm được đi với **is**, số nhiều đi với **are**. Muốn nói ai làm thì thêm **by**: This soup is made by my aunt."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ",
+     "V3",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "make",
+      "made",
+      "These toys are made of wood."
+     ],
+     [
+      "speak",
+      "spoken",
+      "Spanish is spoken in Mexico."
+     ],
+     [
+      "sell",
+      "sold",
+      "Flowers are sold outside the station."
+     ],
+     [
+      "grow",
+      "grown",
+      "Rice is grown in many countries."
+     ],
+     [
+      "clean",
+      "cleaned",
+      "The rooms are cleaned every day."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Động từ",
+     "Theo sau là gì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "offer (mời, đưa ra)",
+      "người + đồ vật",
+      "He offered me a chair."
+     ],
+     [
+      "offer (ngỏ ý giúp)",
+      "to + động từ",
+      "He offered to help."
+     ],
+     [
+      "invite (mời đến, mời đi)",
+      "người + to + nơi, bữa ăn, bữa tiệc hoặc động từ",
+      "They invited us to dinner. They invited us to stay."
+     ],
+     [
+      "ask (nhờ, bảo)",
+      "người + to + động từ",
+      "I asked him to wait."
+     ],
+     [
+      "ask for (xin, gọi món)",
+      "đồ vật",
+      "I asked for some water."
+     ],
+     [
+      "prefer (thích hơn)",
+      "A + to + B, hoặc to + động từ",
+      "I prefer tea to coffee. I prefer to cook at home."
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "She invited me a cup of tea.",
+    "right": "She offered me a cup of tea.",
+    "why": "Tiếng Việt đều nói “mời”, nên rất dễ nhầm khi đề đặt offer và invite cạnh nhau. Mời ai một món đồ thì dùng offer; mời ai đến đâu hoặc làm gì thì dùng invite. Đừng chọn theo nghĩa tiếng Việt, hãy nhìn từ đứng sau chỗ trống."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả bài trước, rồi nhìn từ ngay trước và ngay sau chỗ trống.",
+     "Một thứ được làm, được bán: is / are + V3 (is made, are sold), thêm by nếu nói ai làm.",
+     "Offer someone something, offer to do; invite someone to something; ask someone to do, ask for something.",
+     "Prefer A to B, không dùng than.",
+     "Điền xong thì đọc lại cả câu, và không bỏ trống chỗ nào."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Luyện trước từng câu",
+   "task": "Practise the grammar first. Complete the sentences, put the words in order or correct the mistake.",
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-1-1",
+     "prompt": "These shoes are ___ in Vietnam.",
+     "options": [
+      "make",
+      "making",
+      "made"
+     ],
+     "answer": 2,
+     "explain": "Giày không tự làm, nó được làm ra: are + V3, “are made”. Are making nghĩa là đang làm ra thứ gì đó."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-1-2",
+     "prompt": "Rice ___ sold in big bags at this shop. (is hoặc are)",
+     "answers": [
+      "is"
+     ],
+     "explain": "Rice không đếm được nên đi với is: “Rice is sold”. Bags là số nhiều nhưng không phải chủ ngữ của câu."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-1-3",
+     "prompt": "Bus tickets ___ sold at the small shop near the station. (is hoặc are)",
+     "answers": [
+      "are"
+     ],
+     "explain": "Tickets là số nhiều nên dùng are: “Bus tickets are sold”. Đừng nhìn shop, vì shop chỉ nói nơi bán."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-1-4",
+     "prompt": "English is ___ in many hotels here. (SPEAK, một từ)",
+     "answers": [
+      "spoken"
+     ],
+     "explain": "Tiếng Anh được nói: is + V3 của speak là “is spoken”. Spoke là dạng quá khứ, không đi sau is."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-1-5",
+     "prompt": "These vegetables are ___ by my uncle. (GROW, một từ)",
+     "answers": [
+      "grown"
+     ],
+     "explain": "Rau được trồng, và by my uncle cho biết ai trồng: are + V3 của grow là “are grown”. Grew là dạng quá khứ, không đi sau are."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-a2-dien-vao-bai-1-6",
+     "wrong": "This bag is make in Italy.",
+     "answers": [
+      "This bag is made in Italy.",
+      "This bag was made in Italy."
+     ],
+     "explain": "Sau is phải là V3: “is made”. Make là dạng nguyên mẫu, không đi sau is."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-a2-dien-vao-bai-1-7",
+     "prompt": "Sắp xếp các từ thành câu: Những chiếc bánh này do bà tôi làm.",
+     "words": [
+      "These",
+      "cakes",
+      "are",
+      "made",
+      "by",
+      "my",
+      "grandmother"
+     ],
+     "explain": "Đồ vật + are + V3 + by + người làm: “are made by my grandmother”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-1-8",
+     "prompt": "Our neighbours ___ us to their daughter's wedding.",
+     "options": [
+      "invited",
+      "offered",
+      "said"
+     ],
+     "answer": 0,
+     "explain": "Mời ai đến một buổi tiệc: “invited us to their daughter's wedding”. Offer đi với món đồ đưa cho ai, không đi với us to a wedding."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-1-9",
+     "prompt": "The waiter ___ us a table near the window.",
+     "options": [
+      "invited",
+      "offered",
+      "asked"
+     ],
+     "answer": 1,
+     "explain": "Sau chỗ trống là người rồi đến đồ vật (us a table), nên dùng offer: “offered us a table”. Invite không đi thẳng với một đồ vật như vậy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-1-10",
+     "prompt": "My boss ___ me to send the email again.",
+     "options": [
+      "offered",
+      "said",
+      "asked"
+     ],
+     "answer": 2,
+     "explain": "Nhờ hay bảo ai làm gì: “asked me to send”. Said không đi thẳng với me; offer to do là tự mình ngỏ ý làm giúp, không có me ở giữa."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-a2-dien-vao-bai-1-11",
+     "wrong": "The woman next to me on the train invited me a sandwich.",
+     "answers": [
+      "The woman next to me on the train offered me a sandwich.",
+      "The woman next to me on the train offered a sandwich to me.",
+      "The woman next to me on the train gave me a sandwich.",
+      "The woman next to me on the train invited me to have a sandwich.",
+      "The woman next to me on the train invited me to eat a sandwich."
+     ],
+     "explain": "Mời ai một món ăn thì dùng offer: “offered me a sandwich”. Invite là mời ai đến đâu hoặc làm gì."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-a2-dien-vao-bai-1-12",
+     "prompt": "Sắp xếp các từ thành câu: Anh ấy ngỏ ý xách va li giúp tôi.",
+     "words": [
+      "He",
+      "offered",
+      "to",
+      "carry",
+      "my",
+      "suitcase"
+     ],
+     "explain": "Ngỏ ý làm giúp: offer + to + động từ, “offered to carry”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-1-13",
+     "prompt": "I prefer the train ___ the bus. (một từ)",
+     "answers": [
+      "to",
+      "over"
+     ],
+     "explain": "Thích A hơn B: “prefer the train to the bus”. Prefer không đi với than; over cũng có người dùng, nhưng to là cách thông thường nhất."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-1-14",
+     "prompt": "I don't like big hotels. I prefer ___ stay with a family. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Thích làm gì hơn: prefer + to + động từ, “prefer to stay”."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Hai bài ngắn, chọn một trong ba từ",
+   "task": "Read the two texts. For each gap, choose the correct word.",
+   "texts": [
+    {
+     "title": "A village of hats",
+     "paras": [
+      "My aunt lives in a village near Hue. Almost every family there makes hats from leaves. All the hats are (1) ______ by hand, and it takes about a day to finish one. Then they are (2) ______ at the big market in the city.",
+      "My aunt loves visitors. She always (3) ______ them some fruit from her garden, and she shows them how to make a hat. Last summer she (4) ______ me to stay for a week. I live in the city centre, but now I prefer her quiet village (5) ______ my noisy street!"
+     ]
+    },
+    {
+     "title": "A small hotel by the sea",
+     "paras": [
+      "The Blue Door is a small hotel by the sea. English, French and Spanish are (6) ______ at reception, so most guests feel at home. The vegetables for dinner are (7) ______ in the garden behind the kitchen, so they are always fresh.",
+      "There is a free bus to the beach, but many guests (8) ______ to walk because the path is so beautiful. If you arrive late and you are hungry, just (9) ______ for a sandwich. The owner, Marta, is very kind. She always (10) ______ to carry the bags, and she is seventy years old!"
+     ]
+    }
+   ],
+   "gloss": {
+    "by hand": "bằng tay",
+    "feel at home": "thấy thoải mái như ở nhà",
+    "path": "con đường nhỏ, lối đi bộ"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-1",
+     "prompt": "Gap 1",
+     "options": [
+      "make",
+      "made",
+      "making"
+     ],
+     "answer": 1,
+     "explain": "Nón được làm bằng tay: “the hats are made by hand”. Are making là đang làm ra một thứ khác, mà nón thì không làm ra gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-2",
+     "prompt": "Gap 2",
+     "options": [
+      "sold",
+      "sell",
+      "sells"
+     ],
+     "answer": 0,
+     "explain": "They ở đây là the hats, nón được bán: “they are sold at the big market”. Sau are không dùng sell hay sells."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-3",
+     "prompt": "Gap 3",
+     "options": [
+      "invites",
+      "asks",
+      "offers"
+     ],
+     "answer": 2,
+     "explain": "Sau chỗ trống là người rồi đến đồ ăn (them some fruit), nên dùng offers. Invites cũng dịch là mời, nhưng phải là invite someone to something."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-4",
+     "prompt": "Gap 4",
+     "options": [
+      "offered",
+      "invited",
+      "let"
+     ],
+     "answer": 1,
+     "explain": "Mời ai làm gì: “invited me to stay”. Offered không có người đứng trước to + động từ, còn let me thì đi với stay, không có to."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-5",
+     "prompt": "Gap 5",
+     "options": [
+      "than",
+      "from",
+      "to"
+     ],
+     "answer": 2,
+     "explain": "Prefer A to B: “I prefer her quiet village to my noisy street”. Than đi với so sánh hơn, như quieter than, không đi với prefer."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-6",
+     "prompt": "Gap 6",
+     "options": [
+      "said",
+      "spoken",
+      "told"
+     ],
+     "answer": 1,
+     "explain": "Nói một thứ tiếng là speak a language, nên các thứ tiếng “are spoken”. Say đi với lời nói ra, tell đi với người nghe hoặc câu chuyện."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-7",
+     "prompt": "Gap 7",
+     "options": [
+      "grown",
+      "grow",
+      "grew"
+     ],
+     "answer": 0,
+     "explain": "Rau được trồng trong vườn: are + V3, “are grown”. Grew là quá khứ đơn, không đi sau are."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-8",
+     "prompt": "Gap 8",
+     "options": [
+      "enjoy",
+      "mind",
+      "prefer"
+     ],
+     "answer": 2,
+     "explain": "Có xe buýt miễn phí, nhưng nhiều khách thích đi bộ hơn: “prefer to walk”. Enjoy và mind đi với V-ing (enjoy walking), không đi với to walk."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-9",
+     "prompt": "Gap 9",
+     "options": [
+      "ask",
+      "invite",
+      "offer"
+     ],
+     "answer": 0,
+     "explain": "Khách đói thì xin một cái bánh: “ask for a sandwich”. Offer là mời người khác món gì, và không có for theo sau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-dien-vao-bai-2-10",
+     "prompt": "Gap 10",
+     "options": [
+      "gives",
+      "invites",
+      "offers"
+     ],
+     "answer": 2,
+     "explain": "Ngỏ ý làm giúp: “offers to carry the bags”. Invite cần có người theo sau (invites you to), còn give đi với đồ vật."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Hai email, tự viết một từ",
+   "task": "Read the two emails. Write ONE word in each gap.",
+   "texts": [
+    {
+     "title": "From Emma to Huong",
+     "paras": [
+      "Hi Huong,",
+      "What (1) ______ you do last weekend? I went to the cake festival in Milton with my cousin. It happens every May, and hundreds of different cakes (2) ______ sold there. My favourite ones are made (3) ______ my cousin's grandmother. She is eighty, and she still bakes every day!",
+      "There were a lot of people, but we had a great time. Usually I prefer quiet places (4) ______ noisy ones, so I was surprised!",
+      "Emma"
+     ]
+    },
+    {
+     "title": "From Huong to Emma",
+     "paras": [
+      "Hi Emma,",
+      "Your weekend sounds wonderful! I was ill, so I stayed (5) ______ home and slept a lot. My neighbour was very kind. She offered (6) ______ go to the shops for me, and she made me some hot soup.",
+      "I feel fine now, and I'd love to go to the festival with you next year. How (7) ______ does a ticket cost? And are you free this Sunday? There is a new café near my flat. The coffee there is really good, and it is cheaper (8) ______ in the city centre.",
+      "Huong"
+     ]
+    }
+   ],
+   "gloss": {
+    "had a great time": "đã rất vui"
+   },
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-1",
+     "prompt": "Gap 1: What ___ you do last weekend? (một từ)",
+     "answers": [
+      "did"
+     ],
+     "explain": "Câu hỏi về quá khứ (last weekend) cần did trước chủ ngữ: “What did you do last weekend?”. Do là hiện tại, không đi với last weekend."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-2",
+     "prompt": "Gap 2: It happens every May, and hundreds of different cakes ___ sold there. (một từ)",
+     "answers": [
+      "are"
+     ],
+     "explain": "Bánh được bán: are + V3, “cakes are sold”. Lễ hội “happens every May”, năm nào cũng có, nên dùng hiện tại, không dùng were."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-3",
+     "prompt": "Gap 3: My favourite ones are made ___ my cousin's grandmother. (một từ)",
+     "answers": [
+      "by"
+     ],
+     "explain": "Nói ai làm thì dùng by: “are made by my cousin's grandmother”. Câu sau cho biết bà vẫn nướng bánh hằng ngày, nên bà là người làm, không phải người được tặng (for)."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-4",
+     "prompt": "Gap 4: Usually I prefer quiet places ___ noisy ones. (một từ)",
+     "answers": [
+      "to",
+      "over"
+     ],
+     "explain": "Prefer A to B: “prefer quiet places to noisy ones”. Không dùng than sau prefer; over cũng có người dùng."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-5",
+     "prompt": "Gap 5: I was ill, so I stayed ___ home and slept a lot. (một từ)",
+     "answers": [
+      "at"
+     ],
+     "explain": "Ở nhà là “at home”: “I stayed at home”. Không dùng in trước home khi nói ở nhà mình."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-6",
+     "prompt": "Gap 6: She offered ___ go to the shops for me. (một từ)",
+     "answers": [
+      "to"
+     ],
+     "explain": "Ngỏ ý làm giúp: offer + to + động từ, “offered to go”."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-7",
+     "prompt": "Gap 7: How ___ does a ticket cost? (một từ)",
+     "answers": [
+      "much"
+     ],
+     "explain": "Hỏi giá: “How much does it cost?”. How many dùng để hỏi số lượng của thứ đếm được, không hỏi giá."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-dien-vao-bai-3-8",
+     "prompt": "Gap 8: The coffee there is really good, and it is cheaper ___ in the city centre. (một từ)",
+     "answers": [
+      "than"
+     ],
+     "explain": "Ngay trước chỗ trống là so sánh hơn cheaper, nên cần than: “cheaper than in the city centre”."
+    }
+   ]
+  }
+ ]
+}

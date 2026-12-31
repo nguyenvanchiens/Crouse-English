@@ -1,0 +1,531 @@
+{
+ "slug": "thi-b1-viet-thu-va-truyen",
+ "level": "B1",
+ "vi": "Viết email trả lời bạn và viết tiếp một câu chuyện",
+ "lead": "Bạn sẽ viết được một email khoảng 100 từ trả lời đủ bốn ghi chú của đề, và một câu chuyện khoảng 100 từ đi tiếp từ câu đầu cho sẵn. Trước đó bạn học mười sáu cụm từ dùng được ngay cho hai bài này.",
+ "how": {
+  "title": "Cách viết email và viết truyện trình độ B1",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần Viết của một số kỳ thi trình độ B1 có hai bài, mỗi bài khoảng **100 từ**. **Bài email**: đề cho email của một người bạn, bên cạnh là **bốn ghi chú**. Bạn viết thư trả lời và phải dùng đủ cả bốn. **Bài truyện**: đề cho sẵn **câu đầu tiên**, bạn viết tiếp thành một câu chuyện có đầu có cuối. Có kỳ thi cho bạn chọn giữa bài truyện và một bài viết ngắn cho tạp chí."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước viết email.** Một: đọc email của bạn mình, xem mỗi ghi chú đi với câu nào (ở phần luyện bên dưới, số (1) đến (4) cho bạn biết điều đó). Hai: bên mỗi ghi chú, viết nhanh hai ba chữ về điều mình sẽ nói, kèm một lý do hay một chi tiết. Ba: viết lần lượt theo thứ tự các ghi chú cho khỏi sót, mỗi ghi chú một đến ba câu. Bốn: thêm lời chào ở đầu và ở cuối, giọng thân mật như viết cho bạn. Năm: đánh dấu lại từng ghi chú, rồi đếm từ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Ghi chú trong đề",
+     "Bạn phải làm gì",
+     "Câu mở đầu dùng được"
+    ],
+    "rows": [
+     [
+      "Great news!",
+      "nói cảm xúc của mình trước tin của bạn",
+      "What great news! / I'm so happy for you!"
+     ],
+     [
+      "Say which",
+      "chọn một, và nói lý do",
+      "I'd go for the first one, because …"
+     ],
+     [
+      "No, because …",
+      "từ chối nhẹ nhàng, có lý do thật",
+      "I'd love to, but … / The only problem is that …"
+     ],
+     [
+      "Suggest …",
+      "đưa ra một hai việc cụ thể",
+      "It might be a good idea to … / You could always …"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "I'd love to go running with you on Sunday. The only problem is that I work in the café every Sunday morning. How about Saturday?",
+    "vi": "Chủ nhật được chạy bộ với bạn thì thích quá. Chỉ có một vấn đề là sáng Chủ nhật nào mình cũng làm ở quán cà phê. Hay là thứ Bảy nhé?",
+    "note": "Bạn hỏi: “Can we go running on Sunday?”, ghi chú là “No, because …”. Nếu chỉ viết “No, I can't.” thì thiếu lý do và nghe cộc lốc. Ba câu này lần lượt nói mình cũng muốn, nêu lý do thật, rồi đưa ra ngày khác."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước viết truyện.** Một: đọc kỹ câu đầu tiên, xem ai đang kể (I hay một cái tên), ở đâu, lúc nào. Hai: trước khi viết, trả lời ba câu hỏi: **chuyện gì xảy ra, vì sao, kết thúc thế nào**. Chỉ cần **một** sự việc, 100 từ không đủ chỗ cho hai. Ba: chép đúng câu đầu rồi viết tiếp, giữ nguyên người kể. Bốn: chia hai ba đoạn: dựng cảnh, chuyện bất ngờ, kết thúc. Năm: soát lại từng động từ."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trong truyện",
+     "Thì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Các việc nối tiếp nhau (phần lớn câu chuyện)",
+      "quá khứ đơn",
+      "I got up and opened the window."
+     ],
+     [
+      "Cảnh nền, việc đang diễn ra",
+      "was hoặc were + V-ing",
+      "It was raining, and a man was standing under the tree."
+     ],
+     [
+      "Việc đã xong từ trước, một hai chỗ là đủ",
+      "had + V3",
+      "He had lost his keys."
+     ]
+    ]
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp.** Email: bỏ sót một ghi chú, hoặc có viết đến mà không nói lý do. Vì vậy hãy đánh số từ 1 đến 4 rồi soát lại. Truyện: đổi câu đầu tiên, đang kể **I** lại chuyển sang **he**, hoặc dùng had ở mọi câu: “I had heard a noise, so I had got up” phải là “I heard a noise, so I got up”, vì hai việc này nối tiếp nhau."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Email: đủ bốn ghi chú, mỗi ghi chú một đến ba câu, lần lượt cho khỏi sót.",
+     "Chọn thì nói vì sao, từ chối thì có lý do, gợi ý thì cụ thể.",
+     "Truyện: một sự việc bất ngờ, nghĩ ra cái kết trước khi viết.",
+     "Quá khứ đơn là chính, thêm một hai chỗ was + V-ing và had + V3.",
+     "Khoảng 100 từ: ngắn quá thì thiếu ý, dài quá thì dễ sai thêm."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Mười sáu cụm từ cho email và truyện",
+   "task": "Learn the phrases. Then choose the right answer, write the missing word, put the words in order or correct the mistake.",
+   "words": [
+    {
+     "en": "What great news!",
+     "vi": "Tin vui quá!",
+     "ex": "You've found a flat? What great news!"
+    },
+    {
+     "en": "I'm so happy for you!",
+     "vi": "Mình mừng cho bạn quá!",
+     "ex": "You got the job! I'm so happy for you!"
+    },
+    {
+     "en": "I'd go for …",
+     "vi": "nếu là mình thì mình chọn …",
+     "ex": "Both trains are fine, but I'd go for the early one."
+    },
+    {
+     "en": "the only problem is that …",
+     "vi": "chỉ có một vấn đề là …",
+     "ex": "I'd love to come. The only problem is that I work on Saturdays."
+    },
+    {
+     "en": "it might be a good idea to …",
+     "vi": "có lẽ nên …",
+     "ex": "It might be a good idea to book our tickets early."
+    },
+    {
+     "en": "you could always …",
+     "vi": "hay là bạn cứ … (gợi ý)",
+     "ex": "If there isn't a bus, you could always take a taxi."
+    },
+    {
+     "en": "by the way",
+     "vi": "à này, nhân tiện",
+     "ex": "By the way, have you still got my umbrella?"
+    },
+    {
+     "en": "say hello to somebody from me",
+     "vi": "cho mình gửi lời chào ai",
+     "ex": "Say hello to your parents from me."
+    },
+    {
+     "en": "at that moment",
+     "vi": "đúng lúc đó",
+     "ex": "At that moment, the door opened."
+    },
+    {
+     "en": "all of a sudden",
+     "vi": "bỗng nhiên (như suddenly)",
+     "ex": "All of a sudden, all the lights went out."
+    },
+    {
+     "en": "I couldn't believe my eyes",
+     "vi": "tôi không tin vào mắt mình",
+     "ex": "I couldn't believe my eyes: there was a horse in the garden!"
+    },
+    {
+     "en": "have no idea",
+     "vi": "không hề biết",
+     "ex": "I had no idea who she was."
+    },
+    {
+     "en": "it turned out that …",
+     "vi": "hóa ra là …",
+     "ex": "It turned out that the two men were brothers."
+    },
+    {
+     "en": "burst out laughing",
+     "vi": "phá lên cười (quá khứ cũng là burst)",
+     "ex": "He looked at my hat and burst out laughing."
+    },
+    {
+     "en": "just in time",
+     "vi": "vừa kịp lúc",
+     "ex": "We got to the station just in time."
+    },
+    {
+     "en": "I'll never forget …",
+     "vi": "tôi sẽ không bao giờ quên …",
+     "ex": "I'll never forget my first day in Hue."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-1",
+     "prompt": "Your friend writes: “I've got the job I always wanted!” What do you write back?",
+     "options": [
+      "I'm so happy for you!",
+      "I'm so sorry for you!",
+      "I'm so glad it's over!"
+     ],
+     "answer": 0,
+     "explain": "Bạn có tin vui thì mừng cho bạn: “I'm so happy for you!”. Sorry for you là thương cho ai gặp chuyện buồn, còn it's over nói về một việc khó chịu vừa xong."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-viet-thu-va-truyen-1-2",
+     "wrong": "You passed your exam? What a great news!",
+     "answers": [
+      "You passed your exam? What great news!",
+      "You passed your exam? That's great news!",
+      "You passed your exam? Great news!",
+      "You passed your exam? What a great piece of news!"
+     ],
+     "explain": "News không đếm được, nên không có a: “What great news!”. So với What a great idea! thì idea đếm được.",
+     "meaning": {
+      "en": "You passed your exam? What great news!",
+      "vi": "Bạn thi đỗ rồi à? Tin vui quá!"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-3",
+     "prompt": "Both hotels look nice, but I'd ___ for the one near the beach.",
+     "options": [
+      "choose",
+      "take",
+      "go",
+      "get"
+     ],
+     "answer": 2,
+     "explain": "Chữ for quyết định: “I'd go for” là mình sẽ chọn. Choose và take cũng hợp nghĩa nhưng đi thẳng với danh từ, không có for: I'd choose the one near the beach.",
+     "meaning": {
+      "en": "Both hotels look nice, but I'd go for the one near the beach.",
+      "vi": "Hai khách sạn trông đều đẹp, nhưng mình thì mình chọn cái gần biển."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-viet-thu-va-truyen-1-4",
+     "prompt": "I'd love to come to your party. The only ___ is that I finish work at nine. (một từ)",
+     "answers": [
+      "problem",
+      "trouble",
+      "thing",
+      "difficulty",
+      "issue",
+      "catch",
+      "snag"
+     ],
+     "explain": "“The only problem is that…” đưa ra lý do sau khi đã nói mình cũng muốn. Trouble và thing cũng dùng được ở đây.",
+     "meaning": {
+      "en": "I'd love to come to your party. The only problem is that I finish work at nine.",
+      "vi": "Mình rất muốn đến dự tiệc của bạn. Chỉ có một vấn đề là chín giờ mình mới tan làm."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-viet-thu-va-truyen-1-5",
+     "prompt": "It gets cold in the mountains at night, so it might be a good ___ to take a thick jumper. (một từ)",
+     "answers": [
+      "idea",
+      "plan",
+      "thing"
+     ],
+     "explain": "“It might be a good idea to” + động từ: có lẽ nên làm gì. Might làm lời gợi ý nhẹ hơn is.",
+     "meaning": {
+      "en": "It gets cold in the mountains at night, so it might be a good idea to take a thick jumper.",
+      "vi": "Trên núi ban đêm lạnh lắm, nên có lẽ nên mang theo một cái áo len dày."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-6",
+     "prompt": "“My oven is broken, and eight people are coming to dinner!” “Don't worry. You could ___ order some pizzas.”",
+     "options": [
+      "never",
+      "ever",
+      "always"
+     ],
+     "answer": 2,
+     "explain": "“You could always…” là lời gợi ý: hay là cứ gọi pizza. Ở đây always không có nghĩa là lúc nào cũng làm việc đó.",
+     "meaning": {
+      "en": "Don't worry. You could always order some pizzas.",
+      "vi": "Đừng lo. Hay là bạn cứ gọi mấy cái pizza."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-7",
+     "prompt": "So that's all my news from Hanoi. ___, have you still got my blue umbrella?",
+     "options": [
+      "In the end",
+      "By the way",
+      "At that moment",
+      "Because of this"
+     ],
+     "answer": 1,
+     "explain": "Người viết chuyển sang một chuyện khác không liên quan: “By the way”, à này. In the end là kết cục của một câu chuyện, còn at that moment kể việc xảy ra đúng lúc đó.",
+     "meaning": {
+      "en": "So that's all my news from Hanoi. By the way, have you still got my blue umbrella?",
+      "vi": "Tin của mình ở Hà Nội chỉ có thế thôi. À này, bạn còn giữ cái ô xanh của mình không?"
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b1-viet-thu-va-truyen-1-8",
+     "wrong": "Please say hello your sister from me.",
+     "answers": [
+      "Please say hello to your sister from me.",
+      "Please say hi to your sister from me.",
+      "Please say hello to your sister for me.",
+      "Please say hello from me to your sister."
+     ],
+     "explain": "Say hello **to** somebody: gửi lời chào ai. Sau say, người nghe luôn cần to.",
+     "meaning": {
+      "en": "Please say hello to your sister from me.",
+      "vi": "Cho mình gửi lời chào chị gái bạn nhé."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-9",
+     "prompt": "A friend asks: “Can I stay at your place on Friday?” Your note says: “No, because…”. Which answer is best?",
+     "options": [
+      "No, you can't stay at my place on Friday.",
+      "I'd love that, but my parents are staying here on Friday.",
+      "Yes, of course, but you'll have to sleep on the sofa."
+     ],
+     "answer": 1,
+     "explain": "Câu này vừa nhẹ nhàng (“I'd love that, but”) vừa có lý do: thứ Sáu đó bố mẹ đến ở. Câu thứ nhất không có lý do, còn câu thứ ba lại là đồng ý, trái với ghi chú."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-10",
+     "prompt": "I ___ for the bus when a man in a wedding suit ran past me.",
+     "options": [
+      "waited",
+      "was waiting",
+      "had waited",
+      "have waited"
+     ],
+     "answer": 1,
+     "explain": "Đang đợi xe thì người đàn ông chạy qua: việc làm nền là “was waiting”, việc chen vào là ran.",
+     "meaning": {
+      "en": "I was waiting for the bus when a man in a wedding suit ran past me.",
+      "vi": "Tôi đang đợi xe buýt thì một người đàn ông mặc đồ cưới chạy vụt qua."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-viet-thu-va-truyen-1-11",
+     "prompt": "It was very quiet in the room. Then, all of a ___, somebody started to sing. (một từ)",
+     "answers": [
+      "sudden"
+     ],
+     "explain": "“All of a sudden” là bỗng nhiên, giống suddenly. Trong cụm này dùng sudden, không dùng suddenly.",
+     "meaning": {
+      "en": "It was very quiet in the room. Then, all of a sudden, somebody started to sing.",
+      "vi": "Trong phòng rất yên tĩnh. Rồi bỗng nhiên có ai đó cất tiếng hát."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-12",
+     "prompt": "At that moment I saw the empty plate on the table. Somebody ___ my cake!",
+     "options": [
+      "has eaten",
+      "eats",
+      "had eaten",
+      "was eating"
+     ],
+     "answer": 2,
+     "explain": "Đĩa đã trống (empty), nghĩa là bánh bị ăn xong từ trước lúc tôi nhìn thấy: “had eaten”. Was eating là lúc đó vẫn đang ăn, còn has eaten không đi với chuyện kể ở quá khứ (saw).",
+     "meaning": {
+      "en": "At that moment I saw the empty plate on the table. Somebody had eaten my cake!",
+      "vi": "Đúng lúc đó tôi thấy cái đĩa trống trên bàn. Ai đó đã ăn mất bánh của tôi rồi!"
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-13",
+     "prompt": "We all thought the old man was the gardener. Then it ___ out that he owned the whole hotel.",
+     "options": [
+      "turned",
+      "found",
+      "looked",
+      "gave"
+     ],
+     "answer": 0,
+     "explain": "“It turned out that…”: hóa ra là. Find out là phát hiện ra, chủ ngữ là người biết được điều đó: We found out that he owned the hotel.",
+     "meaning": {
+      "en": "We all thought the old man was the gardener. Then it turned out that he owned the whole hotel.",
+      "vi": "Chúng tôi ai cũng tưởng ông cụ là người làm vườn. Hóa ra ông là chủ của cả khách sạn."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b1-viet-thu-va-truyen-1-14",
+     "prompt": "My brother came in with Grandma's hat on, and we all ___ out laughing. (BURST, một từ)",
+     "answers": [
+      "burst"
+     ],
+     "explain": "Burst không đổi ở quá khứ: burst, burst, burst. “Burst out laughing” là phá lên cười.",
+     "meaning": {
+      "en": "My brother came in with Grandma's hat on, and we all burst out laughing.",
+      "vi": "Em trai tôi đội mũ của bà bước vào, và cả nhà phá lên cười."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-viet-thu-va-truyen-1-15",
+     "prompt": "The train was already moving when we jumped on. We were just ___ time!",
+     "options": [
+      "at",
+      "of",
+      "by",
+      "in"
+     ],
+     "answer": 3,
+     "explain": "“Just in time” là vừa kịp lúc, chậm chút nữa là lỡ. At, of và by không ghép với time theo nghĩa này.",
+     "meaning": {
+      "en": "The train was already moving when we jumped on. We were just in time!",
+      "vi": "Tàu đã chuyển bánh khi chúng tôi nhảy lên. Vừa kịp lúc!"
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b1-viet-thu-va-truyen-1-16",
+     "prompt": "Khi mở hộp ra, tôi không tin vào mắt mình.",
+     "words": [
+      "When",
+      "I",
+      "opened",
+      "the",
+      "box",
+      "I",
+      "couldn't",
+      "believe",
+      "my",
+      "eyes"
+     ],
+     "also": [
+      [
+       "I",
+       "couldn't",
+       "believe",
+       "my",
+       "eyes",
+       "when",
+       "I",
+       "opened",
+       "the",
+       "box"
+      ]
+     ],
+     "explain": "“I couldn't believe my eyes”: tôi không tin vào mắt mình. Tiếng Anh nói believe my eyes, không có in."
+    }
+   ]
+  },
+  {
+   "kind": "write",
+   "title": "Email: Nina muốn đến chơi",
+   "task": "Read this email from your friend Nina and the notes you have made. Write your email to Nina in about 100 words, using all the notes.",
+   "given": [
+    {
+     "title": "Email from Nina",
+     "lines": [
+      "Hi!",
+      "Guess what! I passed my driving test last week, so now I can come and see you in my own car! (1)",
+      "I'm free on the first weekend and the last weekend of June. Which one is better for you? (2)",
+      "Can I bring my dog Bruno? He's very big, but he's friendly, and he can sleep in my room. (3)",
+      "And what can we do if it rains all weekend? (4)",
+      "See you soon!",
+      "Nina"
+     ]
+    },
+    {
+     "title": "Your notes",
+     "lines": [
+      "1. Great news!",
+      "2. Say which weekend and why",
+      "3. No, because…",
+      "4. Suggest something"
+     ]
+    }
+   ],
+   "prompt": "Viết email khoảng 100 từ trả lời Nina. Dùng đủ bốn ghi chú: chúc mừng bạn ấy, chọn cuối tuần nào và vì sao, giải thích vì sao không mang chó theo được, gợi ý việc để làm nếu trời mưa.",
+   "hints": [
+    "Lời chào: Hi Nina, / Thanks for your email.",
+    "Ghi chú 1, vui cùng bạn: What great news! / I'm so happy for you! / I still …",
+    "Ghi chú 2, chọn một và nói lý do: I'd go for the … weekend, because …",
+    "Ghi chú 3, từ chối nhẹ nhàng: I'd love to meet Bruno. The only problem is that … / Could … look after him?",
+    "Ghi chú 4, gợi ý cụ thể: If it rains, we could always … / It might be a good idea to bring …",
+    "Lời kết: I can't wait to see you! / Say hello to … from me. / Love, … hoặc Best wishes, …"
+   ],
+   "model": "Hi Nina,\n\nWhat great news! I'm so happy for you. I failed my test twice, so I still go everywhere by bus!\n\nI'd go for the first weekend, because I'm working on the last one.\n\nI'd love to meet Bruno. The only problem is that my flatmate is afraid of dogs, and our flat is very small. Could your brother look after him?\n\nIf it rains, we could always stay in and cook together. I'll teach you how to make spring rolls! There's also a new museum nearby, so it might be a good idea to bring an umbrella.\n\nDrive carefully, and say hello to your parents from me!\n\nLove,\nLinh",
+   "checklist": [
+    "Đủ cả bốn ghi chú, không sót ghi chú nào.",
+    "Đã chọn một cuối tuần và nói lý do.",
+    "Nói nhẹ nhàng rằng không mang chó theo được, có lý do cụ thể.",
+    "Có ít nhất một gợi ý cụ thể cho ngày mưa.",
+    "Có lời chào đầu và cuối thư, giọng thân mật, dài khoảng 100 từ."
+   ],
+   "minWords": 90
+  },
+  {
+   "kind": "write",
+   "title": "Truyện: tiếng gõ cửa lúc gần nửa đêm",
+   "task": "Your English teacher has asked you to write a story. Your story must begin with the sentence below. Write your story in about 100 words.",
+   "given": [
+    {
+     "title": "Your story must begin with this sentence:",
+     "lines": [
+      "It was almost midnight when somebody knocked at my door."
+     ]
+    }
+   ],
+   "prompt": "Viết tiếp câu chuyện khoảng 100 từ, bắt đầu bằng đúng câu cho sẵn. Người kể là I. Nghĩ trước: ai gõ cửa, vì sao lại vào giờ đó, và chuyện kết thúc thế nào.",
+   "hints": [
+    "Chép câu đầu, rồi dựng cảnh bằng was + V-ing và had + V3: I was … , and I had already …",
+    "Mở cửa, chuyện bất ngờ: I opened the door, and I couldn't believe my eyes. … was standing there with …",
+    "Diễn biến, quá khứ đơn: At that moment … / All of a sudden, … / I had no idea what to …",
+    "Giải thích vì sao: It turned out that …",
+    "Kết thúc: We all burst out laughing. / In the end, … / I'll never forget …"
+   ],
+   "model": "It was almost midnight when somebody knocked at my door. I was reading in bed, and I had already turned off the other lights. Who could it be?\n\nI opened the door, and I couldn't believe my eyes. My neighbours' little boy was standing there in his pyjamas with a big cake in his hands! I had no idea what to say. At that moment, his mother came running out of their flat. It turned out that the cake was for my birthday the next day, but he hadn't wanted to wait.\n\nWe all burst out laughing. In the end, we ate the cake at half past twelve, so it really was my birthday. I'll never forget it!",
+   "checklist": [
+    "Bắt đầu bằng đúng câu cho sẵn và giữ người kể là I đến hết.",
+    "Người đọc biết ai gõ cửa, vì sao, và chuyện kết thúc thế nào.",
+    "Các việc nối tiếp nhau ở quá khứ đơn, có thêm một chỗ was hoặc were + V-ing và một chỗ had + V3.",
+    "Có ít nhất ba cụm từ nối của truyện, như at that moment, it turned out that, in the end.",
+    "Chia hai ba đoạn, dài khoảng 100 từ."
+   ],
+   "minWords": 90
+  }
+ ]
+}

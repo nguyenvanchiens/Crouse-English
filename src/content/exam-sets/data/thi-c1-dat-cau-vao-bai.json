@@ -1,0 +1,274 @@
+{
+ "slug": "thi-c1-dat-cau-vao-bai",
+ "level": "C1",
+ "vi": "Đặt sáu câu bị lấy ra vào lại bài báo",
+ "lead": "Bạn sẽ biết cách trả từng câu bị lấy ra về đúng chỗ trong một bài báo dài, nhờ những từ chỉ về câu trước và câu sau. Bạn cũng sẽ biết cách nhận ra câu thừa.",
+ "how": {
+  "title": "Cách làm bài đặt câu vào chỗ trống",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Bài thi cho bạn một bài báo dài đã bị lấy ra một số câu (có kỳ thi lấy ra cả đoạn). Các câu ấy được xếp lẫn lộn, thường kèm **ít nhất một câu thừa**. Bài này không thử xem bạn biết bao nhiêu từ khó, mà thử xem bạn có theo được **mạch của bài** không: cái gì đã nói rồi, cái gì sắp nói tới."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bước",
+     "Việc cần làm"
+    ],
+    "rows": [
+     [
+      "1",
+      "Đọc cả bài một lượt, chưa nhìn các câu bị lấy ra. Tự nói mỗi đoạn kể chuyện gì."
+     ],
+     [
+      "2",
+      "Đọc từng câu bị lấy ra, gạch chân những từ chỉ về một thứ nằm ngoài câu: người nào, nơi nào, việc nào?"
+     ],
+     [
+      "3",
+      "Ở mỗi chỗ trống, đọc kỹ câu ngay trước và câu ngay sau, rồi mới chọn."
+     ],
+     [
+      "4",
+      "Điền chỗ chắc nhất trước, gạch câu đã dùng. Chỗ còn phân vân thì để lại sau."
+     ],
+     [
+      "5",
+      "Thử câu thừa ở mọi chỗ trống và nói được vì sao nó hỏng. Chưa nói được thì xem lại các chỗ đã điền."
+     ],
+     [
+      "6",
+      "Đọc lại cả bài cùng các câu đã đặt vào, như đọc một bài báo bình thường."
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Từ trong câu bị lấy ra",
+     "Phải tìm thấy gì trong bài"
+    ],
+    "rows": [
+     [
+      "this decision, such delays",
+      "Ngay trước đó có một quyết định, có những lần chậm trễ, dù bài dùng từ khác."
+     ],
+     [
+      "both, neither, the two of them",
+      "Đúng hai người hoặc hai thứ vừa được nhắc tới."
+     ],
+     [
+      "also, another",
+      "Một điều cùng loại đã được nêu rồi."
+     ],
+     [
+      "yet, even so, by contrast",
+      "Hai ý thật sự ngược nhau."
+     ],
+     [
+      "so, as a result, thanks to this",
+      "Câu trước là nguyên nhân của câu này."
+     ],
+     [
+      "he, her, it, there",
+      "Người ấy, vật ấy, nơi ấy đã có tên ở gần đó."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ví dụ nhỏ.** Bài viết: “The hotel had promised us a view of the sea. (?) We laughed about it for the rest of the week.” Có hai câu để chọn: **What it gave us was a view of the car park** và **It was the finest view any of us had ever had**."
+   },
+   {
+    "kind": "text",
+    "body": "Cả hai câu đều có từ view, đều nối được với câu trước. Quyết định nằm ở **câu sau**: “We laughed about it” cần một chuyện đáng cười. Cảnh đẹp nhất đời thì không ai cười cả tuần, còn hứa biển mà cho xem bãi đỗ xe thì có. Hơn nữa “What it gave us” trả lời thẳng cho “had promised us”. Vậy chọn câu thứ nhất."
+   },
+   {
+    "kind": "tip",
+    "body": "**Cái bẫy thường gặp:** câu thừa nhắc lại đúng người, đúng nơi trong bài nên trông rất hợp. Đừng chọn vì thấy trùng từ. Hãy hỏi hai câu: từ nối của nó có **đúng chiều** không, và nó có **nói trái** với điều bài vừa kể không?"
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả bài trước, rồi gạch chân những từ chỉ ra ngoài trong mỗi câu bị lấy ra.",
+     "Một câu chỉ đúng khi nối được với **cả câu trước lẫn câu sau**.",
+     "Trùng từ chưa phải là bằng chứng. Từ chỉ về (this, neither, there) và từ nối (yet, so, also) mới là bằng chứng.",
+     "Câu thừa phải hỏng ở mọi chỗ, và bạn nói được vì sao."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Một tháng không dùng bản đồ trên điện thoại",
+   "task": "You are going to read an article by a writer who gave up using directions on her phone. Six sentences have been removed from the article. Choose from the sentences A–G the one which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+   "texts": [
+    {
+     "title": "A month without the map",
+     "paras": [
+      "It began with a small humiliation. A woman with a suitcase stopped me outside my own front door, in a street where I have lived for eleven years, and asked the way to the nearest chemist. I knew there was one; I had driven there only the week before. (1) ______ All I could offer was a gesture towards the main road and an apology.",
+      "The culprit, of course, was in my pocket. For years a calm voice had told me when to turn, and I had turned. (2) ______ I arrived everywhere on time and had no idea where I had been. That evening I set myself a rule: for one whole month, no directions from a screen. I was allowed a paper map, and I was allowed to ask people, but nothing that had to be charged overnight.",
+      "The first week was every bit as bad as my family had predicted. I was late for two meetings, missed a birthday lunch altogether and, one wet Thursday, drove past the same petrol station four times. (3) ______ Drivers who are being guided can let their minds wander; those who have gone wrong have to look up, compare, remember the church with the crooked tower, and decide. By the second weekend I was doing all of this without effort, and a city I had merely passed through for years was beginning to acquire a shape.",
+      "I also found myself talking to strangers. Asking the way is an odd kind of conversation: it is brief, it is practical and, for a minute or so, one person is entirely in the hands of another. An elderly man outside a bakery drew me a plan of the old harbour on a paper bag. A teenager walked two streets out of her way rather than trust me to remember the word 'left'. (4) ______ The voice in my pocket had been more accurate than either of them, but it had never once wished me luck.",
+      "It would be easy to make too much of this. There are evenings when it is raining, the children are hungry and the quickest way home is the only one worth knowing. (5) ______ A nurse looking for the house of a patient she has never met cannot afford to admire the architecture, and a friend of mine whose memory was damaged by an illness describes the voice, quite simply, as her freedom. I would not dream of lecturing them.",
+      "What I object to, then, is not the device but the habit of reaching for it before I have asked myself whether I need it. (6) ______ On unfamiliar roads, or when somebody is waiting, I switch the voice on without a second thought; the rest of the time it stays silent and I work things out for myself. Last week another stranger stopped me, at almost exactly the same spot, and wanted to know where she could post a parcel. I told her in four sentences, landmarks included. She thanked me warmly and then, being a sensible person, checked it on her phone."
+     ]
+    }
+   ],
+   "gloss": {
+    "humiliation": "sự bẽ mặt",
+    "front door": "cửa trước, cửa chính",
+    "nearest": "gần nhất",
+    "culprit": "thủ phạm",
+    "turn": "rẽ",
+    "all i could offer": "tất cả những gì tôi giúp được",
+    "for years": "trong nhiều năm",
+    "set myself a rule": "tự đặt cho mình một quy định",
+    "charged overnight": "sạc (pin) qua đêm",
+    "every bit as bad as": "tệ y như, không kém chút nào",
+    "missed": "lỡ, không dự được",
+    "altogether": "hẳn, hoàn toàn",
+    "drove past": "lái xe đi ngang qua",
+    "petrol station": "trạm xăng",
+    "being guided": "đang được chỉ đường",
+    "let their minds wander": "để đầu óc nghĩ lan man",
+    "gone wrong": "đi nhầm đường",
+    "look up": "ngước lên nhìn",
+    "crooked": "cong, vẹo",
+    "passed through": "đi ngang qua",
+    "acquire a shape": "hiện ra thành hình rõ ràng",
+    "found myself": "nhận ra mình đang (làm gì đó)",
+    "kind of": "kiểu, loại",
+    "in the hands of": "trông cả vào, phụ thuộc vào",
+    "a plan of": "sơ đồ của",
+    "out of her way": "(đi) vòng thêm để giúp người khác",
+    "make too much of": "coi (chuyện gì) quan trọng quá mức",
+    "quickest": "nhanh nhất",
+    "worth knowing": "đáng biết",
+    "cannot afford to": "không thể cho phép mình",
+    "admire": "ngắm nhìn thích thú",
+    "memory": "trí nhớ",
+    "quite simply": "đơn giản là",
+    "would not dream of": "không đời nào (làm gì)",
+    "lecturing": "lên lớp, dạy bảo",
+    "object to": "phản đối, không thích",
+    "reaching for": "với tay lấy",
+    "switch": "bật (switch on)",
+    "without a second thought": "không cần nghĩ ngợi",
+    "the rest of the time": "thời gian còn lại",
+    "work things out": "tự tìm ra, tự tính ra",
+    "post a parcel": "gửi một bưu kiện",
+    "landmarks": "điểm mốc dễ nhận ra",
+    "included": "kể cả, gồm cả",
+    "thanked": "cảm ơn",
+    "warmly": "nồng nhiệt"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dat-cau-vao-bai-1-1",
+     "prompt": "Gap 1",
+     "options": [
+      "Neither of them seemed to regard it as a nuisance.",
+      "Even so, I could have walked there with my eyes closed.",
+      "So the month has ended, but a version of the rule has survived it.",
+      "What I could not do was tell her how I had got there.",
+      "There are also people for whom being lost is no adventure.",
+      "In return for this obedience, it had relieved me of the need to notice anything at all.",
+      "Yet these failures were teaching me something that success never had."
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "“Her” là “a woman with a suitcase”, “there” là hiệu thuốc mà tác giả “had driven there only the week before”: đi được mà không chỉ được đường. Câu “Even so, I could have walked there with my eyes closed” cũng nói về nơi ấy, nhưng người thuộc đường như thế thì đâu phải chỉ có “a gesture … and an apology”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dat-cau-vao-bai-1-2",
+     "prompt": "Gap 2",
+     "options": [
+      "Neither of them seemed to regard it as a nuisance.",
+      "Even so, I could have walked there with my eyes closed.",
+      "So the month has ended, but a version of the rule has survived it.",
+      "What I could not do was tell her how I had got there.",
+      "There are also people for whom being lost is no adventure.",
+      "In return for this obedience, it had relieved me of the need to notice anything at all.",
+      "Yet these failures were teaching me something that success never had."
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "“This obedience” tóm lại “told me when to turn, and I had turned”, và “it” là “a calm voice”; vì không phải để ý gì nên mới “had no idea where I had been”. Câu “What I could not do was tell her …” cần một người phụ nữ và một nơi cụ thể, đoạn này không có cả hai."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dat-cau-vao-bai-1-3",
+     "prompt": "Gap 3",
+     "options": [
+      "Neither of them seemed to regard it as a nuisance.",
+      "Even so, I could have walked there with my eyes closed.",
+      "So the month has ended, but a version of the rule has survived it.",
+      "What I could not do was tell her how I had got there.",
+      "There are also people for whom being lost is no adventure.",
+      "In return for this obedience, it had relieved me of the need to notice anything at all.",
+      "Yet these failures were teaching me something that success never had."
+     ],
+     "answer": 6,
+     "inOrder": true,
+     "explain": "“These failures” là đi muộn, lỡ bữa trưa sinh nhật, bốn lần qua cùng một trạm xăng; câu sau nói rõ điều học được: người đi lạc “have to look up, compare, remember”. Câu “There are also people for whom being lost is no adventure” có also, nhưng trước đó chưa nhắc tới ai hay trường hợp nào cùng loại."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dat-cau-vao-bai-1-4",
+     "prompt": "Gap 4",
+     "options": [
+      "Neither of them seemed to regard it as a nuisance.",
+      "Even so, I could have walked there with my eyes closed.",
+      "So the month has ended, but a version of the rule has survived it.",
+      "What I could not do was tell her how I had got there.",
+      "There are also people for whom being lost is no adventure.",
+      "In return for this obedience, it had relieved me of the need to notice anything at all.",
+      "Yet these failures were teaching me something that success never had."
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“Neither of them” là đúng hai người vừa giúp, “an elderly man” và “a teenager”; câu sau tiếp tục bằng “either of them”. Câu “Even so, I could have walked there with my eyes closed” nói trái với chuyện đang kể: tác giả phải hỏi đường vì không biết đường."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dat-cau-vao-bai-1-5",
+     "prompt": "Gap 5",
+     "options": [
+      "Neither of them seemed to regard it as a nuisance.",
+      "Even so, I could have walked there with my eyes closed.",
+      "So the month has ended, but a version of the rule has survived it.",
+      "What I could not do was tell her how I had got there.",
+      "There are also people for whom being lost is no adventure.",
+      "In return for this obedience, it had relieved me of the need to notice anything at all.",
+      "Yet these failures were teaching me something that success never had."
+     ],
+     "answer": 4,
+     "inOrder": true,
+     "explain": "“There are also people” nối với “There are evenings when …”: thêm một trường hợp nữa mà đi lạc không vui gì, rồi câu sau nêu hai người như thế, “a nurse” và “a friend of mine”. Câu “So the month has ended …” không được câu nào sau đó nói tiếp."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dat-cau-vao-bai-1-6",
+     "prompt": "Gap 6",
+     "options": [
+      "Neither of them seemed to regard it as a nuisance.",
+      "Even so, I could have walked there with my eyes closed.",
+      "So the month has ended, but a version of the rule has survived it.",
+      "What I could not do was tell her how I had got there.",
+      "There are also people for whom being lost is no adventure.",
+      "In return for this obedience, it had relieved me of the need to notice anything at all.",
+      "Yet these failures were teaching me something that success never had."
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "“A version of the rule” được giải thích ngay sau đó: khi cần thì “I switch the voice on”, còn lại “it stays silent”. “Neither of them” có vẻ hợp với hai thứ “the device” và “the habit”, nhưng “seemed to regard” chỉ nói được về người."
+    }
+   ]
+  }
+ ]
+}

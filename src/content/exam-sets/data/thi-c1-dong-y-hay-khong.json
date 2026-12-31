@@ -1,0 +1,723 @@
+{
+ "slug": "thi-c1-dong-y-hay-khong",
+ "level": "C1",
+ "vi": "Nghe xem hai người có cùng ý không",
+ "lead": "Bạn sẽ nghe ba cuộc nói chuyện ngắn và nhận ra hai người cùng ý ở đâu, khác ý ở đâu, và một câu nói thật ra có ý gì. Bạn cũng học mười hai cụm mà người ta hay dùng khi nói về điều bất ngờ, điều mình thích hơn và khi đồng ý hay phản đối.",
+ "how": {
+  "title": "Cách làm bài nghe hỏi hai người có cùng ý hay không",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi bậc C1 có một phần nghe gồm vài cuộc nói chuyện ngắn, mỗi cuộc khoảng một phút, không liên quan đến nhau. Câu hỏi ít khi hỏi sự việc. Thường gặp ba kiểu: hai người **cùng ý** về điều gì (agree), **khác ý** về điều gì (disagree), và một người **thật ra muốn nói gì** (really mean)."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc câu hỏi trước, gạch chân agree, disagree, both, at the end và người được hỏi (the man hay the woman). **Bước 2.** Mỗi lựa chọn thường nêu một chuyện nhỏ. Khi nghe, ghi cho từng chuyện hai dấu: một dấu của người nam, một dấu của người nữ, + là thích hay cho là đúng, − là chê hay không tin. **Bước 3.** Hai dấu giống nhau là cùng ý, trái nhau là khác ý. Chỉ có một dấu thì chưa chọn được: người kia chưa nói gì về chuyện đó. **Bước 4.** Nếu được nghe lần hai, chỉ nghe kỹ những chỗ còn thiếu dấu."
+   },
+   {
+    "kind": "example",
+    "en": "“The hotel was lovely.” “The room was, yes. But did you see the bill?” “Don't remind me.”",
+    "vi": "“Khách sạn đẹp thật.” “Phòng thì đẹp, đúng. Nhưng bạn có xem hóa đơn không?” “Thôi đừng nhắc nữa.”",
+    "note": "Hỏi: What do they agree about? Phòng: + và +. Giá tiền: − và −, vì Don't remind me là cách nói “tôi cũng xót đây”. Vậy họ cùng ý cả về phòng lẫn về giá, dù không ai nói I agree. Lựa chọn “họ khác ý về giá tiền” là sai."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cụm khi nói",
+     "Đi với gì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "hadn't bargained for",
+      "Danh từ, hoặc danh từ + V-ing",
+      "We hadn't bargained for the lift breaking down."
+     ],
+     [
+      "I'd sooner",
+      "Động từ nguyên mẫu, không có to; so sánh thì thêm than",
+      "I'd sooner walk than wait."
+     ],
+     [
+      "I'd sooner + người khác",
+      "Thì quá khứ, dù nói về bây giờ hay sắp tới",
+      "I'd sooner you told me now."
+     ],
+     [
+      "I'm with you",
+      "there, hoặc on + danh từ",
+      "I'm with you on the price."
+     ],
+     [
+      "see eye to eye",
+      "with + người, on + chuyện",
+      "I don't see eye to eye with him on money."
+     ],
+     [
+      "I'll give you that",
+      "Đứng riêng: nhận một điểm, rồi thường nói but",
+      "He's quick, I'll give you that, but he isn't careful."
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I'd sooner to stay at home.",
+    "right": "I'd sooner stay at home.",
+    "why": "I'd sooner dùng giống I'd rather: động từ đứng ngay sau, không có to."
+   },
+   {
+    "kind": "text",
+    "body": "**Bẫy hay gặp.** Lựa chọn sai thường nhắc đúng từ bạn vừa nghe, nhưng chỉ **một** người nghĩ thế. Có khi một người đổi ý giữa chừng (I hadn't thought of that): câu hỏi có chữ at the end thì chỉ tính ý cuối cùng. Cũng đừng coi một câu hỏi lại hay một tiếng Hm là đồng ý."
+   },
+   {
+    "kind": "tip",
+    "body": "Lời khen đi ngay sau một chuyện dở thường là nói ngược. Người ta kể máy hỏng, gọi thợ ba ngày không ai đến, rồi nói **Very helpful of them**: ý thật là chẳng giúp được gì. Hãy hỏi: câu ngay trước nói chuyện tốt hay chuyện xấu?"
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Với mỗi chuyện nhỏ, ghi hai dấu + hoặc −, mỗi người một dấu, rồi mới chọn.",
+     "Đồng ý thường không có chữ agree: I'm with you there, Tell me about it, Don't remind me.",
+     "I'd sooner + động từ nguyên mẫu; I'd sooner + người khác + thì quá khứ.",
+     "Khen ngay sau chuyện dở thường là nói ngược."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Mười hai cụm về bất ngờ, sở thích và đồng ý",
+   "task": "Learn the twelve expressions. Then do the exercises.",
+   "words": [
+    {
+     "en": "not bargain for something",
+     "vi": "không lường trước, không tính đến",
+     "ex": "We hadn't bargained for so much traffic on a Sunday."
+    },
+    {
+     "en": "I might have known",
+     "vi": "lẽ ra tôi phải đoán được",
+     "ex": "The shop's shut again. I might have known."
+    },
+    {
+     "en": "be taken aback",
+     "vi": "sững người vì bất ngờ",
+     "ex": "She was taken aback by how much he had changed."
+    },
+    {
+     "en": "not all it's cracked up to be",
+     "vi": "không hay như người ta khen",
+     "ex": "Being your own boss isn't all it's cracked up to be."
+    },
+    {
+     "en": "I'd sooner",
+     "vi": "tôi thà, tôi thích … hơn",
+     "ex": "I'd sooner take the stairs than get stuck in that lift."
+    },
+    {
+     "en": "given the choice",
+     "vi": "nếu được chọn",
+     "ex": "Given the choice, most of us would start work later."
+    },
+    {
+     "en": "I'm with you there",
+     "vi": "chỗ này tôi cùng ý với bạn",
+     "ex": "“These chairs are awful.” “I'm with you there.”"
+    },
+    {
+     "en": "tell me about it",
+     "vi": "tôi lạ gì chuyện đó",
+     "ex": "“The trains are never on time.” “Tell me about it. I waited an hour today.”"
+    },
+    {
+     "en": "I'll give you that",
+     "vi": "điểm này thì tôi công nhận",
+     "ex": "It's a beautiful car, I'll give you that, but who can afford it?"
+    },
+    {
+     "en": "I wouldn't go that far",
+     "vi": "tôi không nghĩ đến mức ấy",
+     "ex": "“So the trip was a disaster.” “I wouldn't go that far. We had one good day.”"
+    },
+    {
+     "en": "see eye to eye",
+     "vi": "cùng quan điểm với nhau",
+     "ex": "My father and I have never seen eye to eye on politics."
+    },
+    {
+     "en": "agree to differ",
+     "vi": "đành mỗi người giữ ý mình",
+     "ex": "We've argued about this for years, so let's just agree to differ."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-1-1",
+     "prompt": "“Why did the food run out by eight?” “We hadn't ___ everybody bringing their children.”",
+     "options": [
+      "settled for",
+      "bargained for",
+      "made up for",
+      "stood up for"
+     ],
+     "answer": 1,
+     "explain": "Hadn't bargained for là không lường trước: không tính đến chuyện ai cũng dắt con theo. Settle for là đành nhận thứ kém hơn điều mình muốn, không hợp ở đây."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-1-2",
+     "prompt": "“Everybody says that new phone is wonderful.” “I've had one for a month. It isn't all it's cracked up to be.” What does the second speaker mean?",
+     "options": [
+      "The phone broke soon after she bought it.",
+      "The phone does more than she had expected.",
+      "The phone is less good than people say.",
+      "The phone costs more than it used to."
+     ],
+     "answer": 2,
+     "explain": "Not all it's cracked up to be là không hay như người ta khen. Cụm này không nói máy bị vỡ hay hỏng, dù crack một mình có nghĩa là nứt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-1-3",
+     "prompt": "“This heat is impossible. I haven't slept for three nights.” “___ I've been getting up at four just to open the windows.”",
+     "options": [
+      "Tell me about it.",
+      "I wouldn't go that far.",
+      "We'll have to agree to differ.",
+      "It's not all it's cracked up to be."
+     ],
+     "answer": 0,
+     "explain": "Người đáp cũng khổ vì nóng (getting up at four), nên nói Tell me about it: tôi lạ gì chuyện đó, chứ không phải nhờ người kia kể. I wouldn't go that far thì ngược lại: bảo người kia nói quá."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-1-4",
+     "prompt": "“That was the best film of the year.” “___ It was good, but I've seen better.”",
+     "options": [
+      "I'm with you there.",
+      "Tell me about it.",
+      "I might have known.",
+      "I wouldn't go that far."
+     ],
+     "answer": 3,
+     "explain": "It was good, but I've seen better cho thấy chỉ đồng ý một phần, nên là I wouldn't go that far: tôi không nghĩ đến mức ấy. I'm with you there là đồng ý, trái với vế but."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-1-5",
+     "prompt": "“He's rude, and he's never on time.” “He's never on time, ___, but I've always found him polite.”",
+     "options": [
+      "given the choice",
+      "I'll give you that",
+      "I might have known",
+      "we agree to differ"
+     ],
+     "answer": 1,
+     "explain": "Người đáp nhận một điểm (never on time) rồi phản đối điểm kia sau but, nên dùng I'll give you that. Given the choice là nếu được chọn, ở đây không có gì để chọn."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-6",
+     "prompt": "“The repair costs more than the machine did.” “I might have ___. It was too cheap to be any good.” (một từ, bắt đầu bằng k)",
+     "answers": [
+      "known"
+     ],
+     "explain": "I might have known là lẽ ra tôi phải đoán được: sau might have là V3 của know."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-7",
+     "prompt": "I was quite ___ aback when he asked me how much I earned. (một từ)",
+     "answers": [
+      "taken"
+     ],
+     "explain": "Be taken aback là sững người vì bất ngờ, thường ở dạng bị động nên dùng V3 taken."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-8",
+     "prompt": "I'd sooner ___ the truth now than find it out next week. (know)",
+     "answers": [
+      "know"
+     ],
+     "explain": "Sau I'd sooner là động từ nguyên mẫu không có to, giống như I'd rather: I'd sooner know … than find …"
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-9",
+     "prompt": "I'd sooner you ___ anybody about this until Monday. (not tell)",
+     "answers": [
+      "didn't tell",
+      "did not tell"
+     ],
+     "explain": "Sau I'd sooner là một người khác (you) thì động từ ở quá khứ, dù chuyện là từ giờ đến thứ Hai: I'd sooner you didn't tell …"
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-10",
+     "prompt": "My sister and I have never agreed on money. → My sister and I have never ___ on money. (EYE, 4 từ)",
+     "answers": [
+      "seen eye to eye"
+     ],
+     "explain": "See eye to eye on something là cùng quan điểm về một chuyện. Sau have never là V3: seen.",
+     "meaning": {
+      "en": "My sister and I have never seen eye to eye on money.",
+      "vi": "Chị em tôi chưa bao giờ cùng quan điểm về chuyện tiền bạc."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-11",
+     "prompt": "We didn't expect the lift to be out of order. → We hadn't ___ the lift being out of order. (BARGAINED, 2 từ)",
+     "answers": [
+      "bargained for"
+     ],
+     "explain": "Bargain for + danh từ + V-ing: hadn't bargained for the lift being out of order. Đừng quên for.",
+     "meaning": {
+      "en": "We hadn't bargained for the lift being out of order.",
+      "vi": "Chúng tôi không lường trước chuyện thang máy hỏng."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-dong-y-hay-khong-1-12",
+     "prompt": "I'd prefer to stay here rather than move again. → I'd ___ move again. (SOONER, 4 từ)",
+     "answers": [
+      "sooner stay here than"
+     ],
+     "explain": "I'd prefer to … rather than … đổi thành I'd sooner … than …: bỏ to sau sooner và chỉ giữ than.",
+     "meaning": {
+      "en": "I'd sooner stay here than move again.",
+      "vi": "Tôi thà ở lại đây còn hơn phải chuyển nhà lần nữa."
+     }
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-dong-y-hay-khong-1-13",
+     "wrong": "I'd sooner to cook at home than eat out tonight.",
+     "answers": [
+      "I'd sooner cook at home than eat out tonight.",
+      "I would sooner cook at home than eat out tonight.",
+      "I'd rather cook at home than eat out tonight.",
+      "I would rather cook at home than eat out tonight."
+     ],
+     "explain": "I'd sooner đi thẳng với động từ nguyên mẫu, không có to: I'd sooner cook … than eat …"
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-dong-y-hay-khong-1-14",
+     "prompt": "Sắp xếp thành câu đúng: Nếu được chọn, ngày nào tôi cũng làm ở nhà.",
+     "words": [
+      "Given",
+      "the",
+      "choice,",
+      "I'd",
+      "work",
+      "from",
+      "home",
+      "every",
+      "day."
+     ],
+     "also": [
+      [
+       "I'd",
+       "work",
+       "from",
+       "home",
+       "every",
+       "day,",
+       "given",
+       "the",
+       "choice."
+      ],
+      [
+       "Given",
+       "the",
+       "choice,",
+       "every",
+       "day",
+       "I'd",
+       "work",
+       "from",
+       "home."
+      ],
+      [
+       "Given",
+       "the",
+       "choice,",
+       "I'd",
+       "work",
+       "every",
+       "day",
+       "from",
+       "home."
+      ]
+     ],
+     "explain": "Given the choice đứng đầu câu (hoặc cuối câu) và thay cho cả vế if I were given the choice, nên vế chính dùng I'd."
+    }
+   ]
+  },
+  {
+   "kind": "listen",
+   "title": "Cuộc nói chuyện 1: vừa xem kịch xong",
+   "task": "You will hear two friends talking after seeing a play. For questions 1–3, choose the best answer.",
+   "lines": [
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "Well, that was quite an evening. I knew the play was on in an old swimming pool, but I hadn't bargained for three hours on a cold stone step.",
+     "vi": "Chà, một buổi tối đáng nhớ thật. Tôi biết vở kịch diễn trong một bể bơi cũ, nhưng không lường trước chuyện phải ngồi ba tiếng trên bậc đá lạnh ngắt."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_emma",
+     "en": "Tell me about it. I can hardly feel my legs. Mind you, I can't imagine that story anywhere else now. When the lights went down and you could hear the water dripping, I forgot I was in a theatre at all.",
+     "vi": "Tôi lạ gì. Chân tôi gần như mất cảm giác rồi. Nhưng mà giờ tôi không hình dung nổi câu chuyện ấy diễn ở chỗ nào khác. Lúc đèn tắt, nghe tiếng nước nhỏ giọt, tôi quên hẳn là mình đang ngồi trong nhà hát."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "No, I'm with you there. I thought the pool was just a trick to sell tickets, and in the end it was half the play. It was what kept me going, to be honest, with the daughter shouting every single line.",
+     "vi": "Ừ, chỗ đó thì tôi cùng ý với bạn. Tôi cứ tưởng cái bể bơi chỉ là chiêu để bán vé, hóa ra nó là một nửa vở kịch. Nói thật, nhờ nó tôi mới ngồi được đến cuối, chứ cô con gái thì câu nào cũng gào lên."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_emma",
+     "en": "She'd just lost her home and her family. What did you want, a polite cough?",
+     "vi": "Cô ấy vừa mất nhà, mất cả gia đình. Bạn muốn gì nào, một tiếng ho lịch sự chắc?"
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "I'd sooner have had a whisper now and then, that's all. If everything's loud, nothing is.",
+     "vi": "Tôi chỉ muốn thỉnh thoảng có một câu thì thầm thôi. Cái gì cũng to thì chẳng còn cái gì là to nữa."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_emma",
+     "en": "Well, she had me in tears. And what did you make of the ending? He picks up his coat, he walks off, and that's that.",
+     "vi": "Còn tôi thì cô ấy làm tôi khóc đấy. Thế bạn thấy cái kết thế nào? Ông ấy cầm áo khoác lên, bỏ đi, thế là hết."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "I know. I sat there waiting for somebody to come back on and explain.",
+     "vi": "Ừ. Tôi cứ ngồi chờ có ai quay ra giải thích."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_emma",
+     "en": "So did I, for about a minute. Then I thought, no, it's better like this. We'll still be arguing about it at breakfast.",
+     "vi": "Tôi cũng thế, được chừng một phút. Rồi tôi nghĩ, không, thế này hay hơn. Đến bữa sáng mai mình vẫn còn cãi nhau về nó cho mà xem."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_george",
+     "en": "That's just what I was going to say. If they'd told us where he went, we'd have forgotten the whole thing before we got to the car park.",
+     "vi": "Đúng điều tôi định nói. Nếu họ cho biết ông ấy đi đâu thì mình quên sạch trước khi ra tới bãi xe rồi."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-2-1",
+     "prompt": "What do the two friends disagree about?",
+     "options": [
+      "whether the pool suited the story",
+      "whether the daughter was well played",
+      "whether the seats were comfortable"
+     ],
+     "answer": 1,
+     "explain": "Người nam chê the daughter shouting every single line, người nữ thì she had me in tears. Về bể bơi họ cùng ý (I'm with you there), về chỗ ngồi cũng vậy (Tell me about it)."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-2-2",
+     "prompt": "When the woman says “What did you want, a polite cough?”, what does she mean?",
+     "options": [
+      "The shouting was right for that character.",
+      "The audience made too much noise.",
+      "The man should be kinder about the actress."
+     ],
+     "answer": 0,
+     "explain": "Ngay trước đó cô nói She'd just lost her home and her family: người mất hết thì gào lên là phải. Cô không nói gì về khán giả, cũng không bảo người nam phải lịch sự."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-2-3",
+     "prompt": "What do they both think of the ending?",
+     "options": [
+      "It needed a few words of explanation.",
+      "It came before the story was finished.",
+      "It works because it leaves a question open."
+     ],
+     "answer": 2,
+     "explain": "Người nữ nói it's better like this, người nam đáp That's just what I was going to say: nếu kể rõ thì xem xong quên ngay. Lúc đầu cả hai có chờ lời giải thích, nhưng sau đó họ nghĩ khác."
+    }
+   ],
+   "sound": {
+    "hash": "e3cfd40e",
+    "bytes": 435452,
+    "seconds": 87,
+    "at": [
+     0.2,
+     10.32,
+     26.48,
+     40.81,
+     46.81,
+     53.37,
+     62.58,
+     68.46,
+     77.73
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Cuộc nói chuyện 2: tuần làm bốn ngày",
+   "task": "You will hear two colleagues talking about a change at work. For questions 1–3, choose the best answer.",
+   "lines": [
+    {
+     "who": "Woman",
+     "voice": "af_heart",
+     "en": "So, that's three months of the four-day week. Are you going to vote to keep it?",
+     "vi": "Vậy là được ba tháng làm tuần bốn ngày rồi. Anh có bỏ phiếu giữ nó không?"
+    },
+    {
+     "who": "Man",
+     "voice": "am_michael",
+     "en": "I am, but not for the reason they gave us. “More time for the people you love.” My Fridays are all laundry and dentist appointments.",
+     "vi": "Có, nhưng không phải vì lý do họ đưa ra. “Thêm thời gian cho những người bạn yêu quý.” Thứ Sáu của tôi toàn giặt giũ với đi nha sĩ."
+    },
+    {
+     "who": "Woman",
+     "voice": "af_heart",
+     "en": "Mine too, and I'm not complaining. At least my weekends are weekends again.",
+     "vi": "Của tôi cũng thế, mà tôi không phàn nàn đâu. Ít ra cuối tuần của tôi lại ra cuối tuần."
+    },
+    {
+     "who": "Man",
+     "voice": "am_michael",
+     "en": "Right. No, what I like is that nobody calls a meeting now unless there's something to decide. We used to have, what, nine a week? Now it's three, and I actually get things done.",
+     "vi": "Đúng. Không, cái tôi thích là giờ chẳng ai gọi họp nếu không có việc cần quyết. Trước đây tuần nào cũng, bao nhiêu nhỉ, chín cuộc? Giờ còn ba, và tôi làm được việc hẳn hoi."
+    },
+    {
+     "who": "Woman",
+     "voice": "af_heart",
+     "en": "That's one way of looking at it. They didn't disappear, though. They just moved into my inbox. I had eighty messages waiting for me on Monday.",
+     "vi": "Đó là một cách nhìn. Nhưng mấy cuộc họp ấy có biến mất đâu. Chúng chỉ chuyển vào hộp thư của tôi thôi. Thứ Hai tôi có tám mươi cái thư đang chờ."
+    },
+    {
+     "who": "Man",
+     "voice": "am_michael",
+     "en": "Eighty? OK, that's a lot, I'll give you that. So you're voting no?",
+     "vi": "Tám mươi á? Ừ, thế thì nhiều thật, tôi công nhận. Vậy cô bỏ phiếu chống à?"
+    },
+    {
+     "who": "Woman",
+     "voice": "af_heart",
+     "en": "I didn't say that. I'd sooner have one awful Monday than five ordinary ones, believe me. What I can't stand is being told it costs us nothing. Did you see the director's email? “Same work, same pay, and everybody's happier.”",
+     "vi": "Tôi có nói thế đâu. Tôi thà có một ngày thứ Hai kinh khủng còn hơn năm ngày bình thường, thật đấy. Cái tôi không chịu nổi là bị bảo rằng chuyện này chẳng tốn gì của mình cả. Anh có xem email của giám đốc không? “Vẫn việc ấy, vẫn lương ấy, và ai cũng vui hơn.”"
+    },
+    {
+     "who": "Man",
+     "voice": "am_michael",
+     "en": "Oh, sure. And who's fitting the same work into four days? Not him.",
+     "vi": "Ồ, vâng. Thế ai là người nhồi từng ấy việc vào bốn ngày? Có phải ông ấy đâu."
+    },
+    {
+     "who": "Woman",
+     "voice": "af_heart",
+     "en": "My point exactly. Just say there's a price. I'm happy to pay it, but don't tell me it isn't there.",
+     "vi": "Đúng ý tôi. Cứ nói thẳng là có cái giá của nó. Tôi sẵn lòng trả, nhưng đừng bảo tôi là không có."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-3-1",
+     "prompt": "What do the two colleagues disagree about?",
+     "options": [
+      "whether the free day is mostly spent on chores",
+      "whether the shorter week should continue",
+      "whether having fewer meetings has saved time"
+     ],
+     "answer": 2,
+     "explain": "Người nam thấy bớt họp nên I actually get things done, người nữ thì They just moved into my inbox. Việc nhà ngày thứ Sáu thì cả hai như nhau (Mine too), và cả hai đều muốn giữ tuần bốn ngày."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-3-2",
+     "prompt": "What do we learn about the woman's vote?",
+     "options": [
+      "She will vote for the change in spite of its cost.",
+      "She will vote against it because of her Mondays.",
+      "She can't decide until she knows the real cost."
+     ],
+     "answer": 0,
+     "explain": "I'd sooner have one awful Monday than five ordinary ones và I'm happy to pay it: cô chấp nhận cái giá. Khi được hỏi có bỏ phiếu chống không, cô đáp I didn't say that."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-3-3",
+     "prompt": "When the man says “Oh, sure”, what does he mean?",
+     "options": [
+      "He is certain that everybody is happier now.",
+      "He does not believe what the email says.",
+      "He remembers reading the director's email."
+     ],
+     "answer": 1,
+     "explain": "Ngay sau đó anh hỏi who's fitting the same work into four days? Not him, nên Oh, sure là nói ngược: anh không tin lời trong email. Nghe sure mà chọn certain là mắc bẫy từ."
+    }
+   ],
+   "sound": {
+    "hash": "1ca4e068",
+    "bytes": 380972,
+    "seconds": 76.1,
+    "at": [
+     0.2,
+     5.14,
+     14.3,
+     19.41,
+     32.48,
+     42.22,
+     47.82,
+     63.3,
+     69.11
+    ]
+   }
+  },
+  {
+   "kind": "listen",
+   "title": "Cuộc nói chuyện 3: con phố không còn ô tô",
+   "task": "You will hear two neighbours talking about plans for a street in their town. For questions 1–3, choose the best answer.",
+   "lines": [
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Have you seen the plans for Mill Street? No cars at all from March, and trees and benches down the middle.",
+     "vi": "Chị xem bản quy hoạch phố Mill chưa? Từ tháng Ba cấm hẳn ô tô, trồng cây và đặt ghế dọc giữa phố."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "I have, and I can't wait. You can't hear yourself think down there.",
+     "vi": "Xem rồi, và tôi mong lắm. Ở dưới đó ồn đến mức chẳng nghĩ được gì."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Oh, I shan't miss the noise, or the smell. It's what comes afterwards that worries me. First it's benches, then it's three coffee shops, and before you know it there's nowhere left to buy a screw.",
+     "vi": "Ồ, tiếng ồn với mùi xe thì tôi chẳng tiếc. Cái làm tôi lo là những gì đến sau đó. Đầu tiên là ghế, rồi ba quán cà phê, rồi chẳng mấy chốc không còn chỗ nào mua nổi một con ốc."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Mr Hollis has survived two supermarkets. He'll survive a few trees.",
+     "vi": "Ông Hollis đã trụ được qua hai cái siêu thị. Vài cái cây thì ông ấy cũng trụ được."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "He told me he's thinking of closing. People won't carry two tins of paint half a mile to the bus.",
+     "vi": "Ông ấy bảo tôi đang tính đóng cửa. Chẳng ai xách hai thùng sơn đi gần một cây số ra bến xe buýt đâu."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Did he? Oh. I hadn't thought of that. No, that would be a real loss.",
+     "vi": "Thế à? Ôi. Tôi chưa nghĩ đến chuyện đó. Ừ, thế thì mất mát thật."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "They might at least have asked people like him before they drew their pretty pictures.",
+     "vi": "Ít ra họ cũng nên hỏi những người như ông ấy trước khi ngồi vẽ mấy bức tranh đẹp đẽ."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "There was a meeting, you know. In October, at the library.",
+     "vi": "Có họp mà anh. Hồi tháng Mười, ở thư viện."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "On a Tuesday, at ten in the morning, when he's behind his counter. Very thoughtful of them.",
+     "vi": "Vào thứ Ba, mười giờ sáng, đúng lúc ông ấy đang đứng bán hàng. Chu đáo quá cơ."
+    },
+    {
+     "who": "Woman",
+     "voice": "bf_isabella",
+     "en": "Yes, all right. There were five of us, and two had only come in to get warm. But I'd still sooner see it done now and put right later than wait ten years for the perfect plan.",
+     "vi": "Ừ, thôi được. Hôm đó có năm người, mà hai người chỉ vào cho ấm. Nhưng tôi vẫn muốn họ làm luôn rồi sửa sau, còn hơn chờ mười năm để có bản quy hoạch hoàn hảo."
+    },
+    {
+     "who": "Man",
+     "voice": "bm_fable",
+     "en": "Hm. Ask me again when we're buying our light bulbs online.",
+     "vi": "Hừm. Bao giờ phải lên mạng mua bóng đèn thì chị hỏi lại tôi nhé."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-4-1",
+     "prompt": "What do the two neighbours agree about from the beginning?",
+     "options": [
+      "The traffic in the street is unpleasant.",
+      "The small shops will not be harmed.",
+      "The new street will need more benches."
+     ],
+     "answer": 0,
+     "explain": "Người nữ: You can't hear yourself think down there, người nam: I shan't miss the noise, or the smell. Về cửa hàng nhỏ thì khác nhau: cô nghĩ He'll survive, còn anh thì lo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-4-2",
+     "prompt": "When the man says “Very thoughtful of them”, what does he mean?",
+     "options": [
+      "The council took care to invite older people.",
+      "The council thought about the plan for a long time.",
+      "The council chose a time that kept shopkeepers away."
+     ],
+     "answer": 2,
+     "explain": "Cuộc họp vào mười giờ sáng thứ Ba, when he's behind his counter, nên lời khen là nói ngược: chủ cửa hàng không thể đến. Thoughtful ở đây là chu đáo, không phải nghĩ lâu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dong-y-hay-khong-4-3",
+     "prompt": "What is the woman's opinion at the end?",
+     "options": [
+      "The council should start again and ask the shopkeepers.",
+      "The work should go ahead although the plan has faults.",
+      "The street is not worth changing if Mr Hollis closes."
+     ],
+     "answer": 1,
+     "explain": "I'd still sooner see it done now and put right later: cô nhận là cách làm có lỗi nhưng vẫn muốn làm luôn. Cô có nói mất cửa hàng là a real loss, nhưng không vì thế mà bỏ kế hoạch."
+    }
+   ],
+   "sound": {
+    "hash": "8b280bd9",
+    "bytes": 389732,
+    "seconds": 77.8,
+    "at": [
+     0.2,
+     7.63,
+     12.61,
+     25.38,
+     30.71,
+     37.73,
+     45.28,
+     50.15,
+     54.68,
+     61.67,
+     72.62
+    ]
+   }
+  }
+ ]
+}

@@ -18,9 +18,9 @@ export default async function home({ page, learners, as, screen, expect, words, 
       const button = await link.boundingBox();
       expect(button.y + button.height <= 740 - 66, `${name}: the day's button is below the first screen, ${JSON.stringify(button)}`);
       const when = () => road.locator("dd").last().innerText();
-      await road.getByRole("button", { name: /13 phút/ }).click();
+      await road.getByRole("button", { name: /14 phút/ }).click();
       const slow = await when();
-      await road.getByRole("button", { name: /25 phút/ }).click();
+      await road.getByRole("button", { name: /27 phút/ }).click();
       expect(/năm|tháng/.test(slow) && slow !== (await when()), `${name}: the pace changes nothing, ${slow}`);
     } else {
       const ways = await page.locator("main ul").first().getByRole("link").evaluateAll((all) => all.map((a) => ({ to: a.getAttribute("href"), end: a.getBoundingClientRect().bottom })));

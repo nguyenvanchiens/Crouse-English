@@ -1,0 +1,841 @@
+{
+ "slug": "thi-c1-thanh-ngu-va-cum-dong-tu",
+ "level": "C1",
+ "vi": "Thành ngữ và cụm động từ theo tình huống",
+ "lead": "Bạn sẽ hiểu và dùng được ba mươi thành ngữ và cụm động từ hay gặp ở bậc C1, phân biệt chúng với những cụm gần giống, và thay được một cách nói dài bằng một cụm gọn.",
+ "how": {
+  "title": "Cách làm bài với thành ngữ và cụm động từ",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi C1 không có phần riêng cho thành ngữ, nhưng chúng nằm rải rác khắp đề: trong bài chọn một trong bốn từ, trong bài **viết lại câu** với từ cho sẵn, và trong lời người nói ở phần nghe. Nghĩa của cả cụm thường không đoán được từ từng chữ, và đề hay đặt cạnh nhau những cụm trông rất giống nhau."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1.** Đọc cả câu để hiểu tình huống: ai làm gì, chuyện tốt hay xấu, đã xong hay chưa. **Bước 2.** Tự nói ý ấy bằng một cách thường, ví dụ “hủy”, “hiểu sai”. **Bước 3.** Xem sau chỗ trống có tân ngữ hay không, có giới từ nào không, rồi loại những cụm không hợp mẫu. **Bước 4.** Giữa hai cụm gần giống, tìm trong câu một chi tiết chỉ hợp với một cụm. **Bước 5.** Khi phải tự viết, soát từng chữ nhỏ: a, the, of, on và số nhiều."
+   },
+   {
+    "kind": "example",
+    "en": "The concert has been ___; there will be no new date. (put off / called up / called off / set off)",
+    "vi": "Buổi hòa nhạc đã bị hủy; sẽ không có ngày diễn mới.",
+    "note": "Put off (hoãn) và called off (hủy) đều hợp với concert. Chi tiết quyết định là no new date: không có ngày mới tức là hủy hẳn, nên chọn called off."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Cụm",
+     "Nghĩa",
+     "Dễ nhầm với"
+    ],
+    "rows": [
+     [
+      "water down",
+      "làm yếu đi, bớt mạnh",
+      "turn down: từ chối"
+     ],
+     [
+      "get cold feet",
+      "chùn bước vào phút chót",
+      "be in two minds: phân vân, chưa quyết"
+     ],
+     [
+      "hit it off",
+      "hợp nhau ngay lần đầu",
+      "patch things up: làm lành sau khi giận nhau"
+     ],
+     [
+      "pull your weight",
+      "làm đủ phần việc của mình",
+      "throw your weight about: cậy quyền, ra oai"
+     ],
+     [
+      "gloss over",
+      "nói lướt cho qua",
+      "go over: xem kỹ lại"
+     ],
+     [
+      "come to light",
+      "lộ ra (không có tân ngữ)",
+      "bring something to light: làm lộ ra (có tân ngữ)"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Chỗ đứng của tân ngữ** cũng là điều đề hay hỏi. Phase out, water down, hammer out, weigh up tách được, nên đại từ đứng giữa: phase **it** out. Với tide somebody over và take it out on somebody, người hoặc chữ it cũng đứng giữa: tide **me** over, take **it** out on me. Gloss over và boil down to thì không tách: gloss over **it**. Crop up và come to light không có tân ngữ, nên không có bị động."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "A new problem was cropped up during the meeting.",
+    "right": "A new problem cropped up during the meeting.",
+    "why": "Tiếng Việt nói “bị nảy sinh một vấn đề”, nên dễ thêm was. Crop up không có tân ngữ, vì vậy không có dạng bị động."
+   },
+   {
+    "kind": "tip",
+    "body": "Thành ngữ là một khối cố định: a **pinch** of salt, không phải a spoon of salt; cold **feet**, không phải a cold foot. Thường chỉ đổi thì của động từ và từ chỉ người: pull **your** weight, he pulls **his** weight. Phần lớn thành ngữ ở đây hợp với văn nói, báo chí, email thân mật; trong bài luận trang trọng thì dùng ít thôi. Riêng phase out, weigh up, come to light thì viết trang trọng cũng dùng được."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Hiểu tình huống trước, tự nói ý bằng cách thường, rồi mới tìm cụm.",
+     "Giữa hai cụm gần giống, tìm **chi tiết trong câu** chỉ hợp với một cụm.",
+     "Để ý tân ngữ: cụm tách được thì đại từ đứng giữa, phase it out.",
+     "**Crop up, come to light** không có tân ngữ và không có bị động.",
+     "Viết đúng từng chữ nhỏ của thành ngữ; thường chỉ đổi thì và từ chỉ người."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Công việc và quyết định",
+   "task": "Learn the ten expressions. Then complete or correct the sentences.",
+   "words": [
+    {
+     "en": "phase out something",
+     "vi": "bỏ dần, ngừng dùng dần",
+     "ex": "The city plans to phase out diesel buses within ten years."
+    },
+    {
+     "en": "water down something",
+     "vi": "làm yếu đi, bớt mạnh (luật, đề xuất)",
+     "ex": "The law was watered down until it changed almost nothing."
+    },
+    {
+     "en": "hammer out something",
+     "vi": "bàn cãi mãi mới đạt được",
+     "ex": "After ten hours of talks, they hammered out a deal."
+    },
+    {
+     "en": "weigh up something",
+     "vi": "cân nhắc kỹ lợi hại",
+     "ex": "Take a week to weigh up the options."
+    },
+    {
+     "en": "branch out",
+     "vi": "mở rộng sang việc mới",
+     "ex": "The bakery has branched out into catering."
+    },
+    {
+     "en": "get cold feet",
+     "vi": "chùn bước vào phút chót",
+     "ex": "He was going to buy the boat, but he got cold feet."
+    },
+    {
+     "en": "be in two minds",
+     "vi": "còn phân vân, chưa quyết",
+     "ex": "I'm in two minds about accepting the offer."
+    },
+    {
+     "en": "bite off more than you can chew",
+     "vi": "ôm việc quá sức mình",
+     "ex": "By promising two books a year, he bit off more than he could chew."
+    },
+    {
+     "en": "put something on the back burner",
+     "vi": "tạm gác lại, để sau",
+     "ex": "We've put the new menu on the back burner until spring."
+    },
+    {
+     "en": "keep somebody in the loop",
+     "vi": "cho ai biết tình hình thường xuyên",
+     "ex": "Please keep me in the loop while I'm away."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-1",
+     "prompt": "The government intends to ___ coal power gradually over the next fifteen years.",
+     "options": [
+      "run out",
+      "give out",
+      "phase out",
+      "check out"
+     ],
+     "answer": 2,
+     "explain": "“Gradually over the next fifteen years” là bỏ dần: phase out. Run out là cạn hết và phải có of mới nhận tân ngữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-2",
+     "prompt": "To please the industry, ministers ___ the proposal until it meant almost nothing.",
+     "options": [
+      "watered down",
+      "turned down",
+      "wound down",
+      "looked down"
+     ],
+     "answer": 0,
+     "explain": "“Until it meant almost nothing” là làm yếu đi từng chút: watered down. Turned down là từ chối, làm một lần là xong, không đi với until như thế."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-3",
+     "prompt": "The two sides spent all night trying to ___ an agreement, which they finally signed at dawn.",
+     "options": [
+      "rule out",
+      "fall out",
+      "back out",
+      "hammer out"
+     ],
+     "answer": 3,
+     "explain": "“Spent all night” rồi “finally signed” là bàn cãi mãi mới xong: hammer out. Rule out là loại trừ, trái với việc cuối cùng đã ký."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-4",
+     "prompt": "Before you decide, think carefully about the advantages and disadvantages. → Before you decide, ___ the advantages and disadvantages. (WEIGH, 2 từ)",
+     "answers": [
+      "weigh up",
+      "carefully weigh"
+     ],
+     "explain": "“Think carefully about” hai mặt của một việc là weigh up. Weigh down thì khác hẳn: đè nặng lên.",
+     "meaning": {
+      "en": "Before you decide, weigh up the advantages and disadvantages.",
+      "vi": "Trước khi quyết định, hãy cân nhắc kỹ mặt lợi và mặt hại."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-5",
+     "prompt": "After twenty years of making shoes, the firm has ___ into handbags and belts.",
+     "options": [
+      "broken out",
+      "branched out",
+      "dropped out",
+      "turned out"
+     ],
+     "answer": 1,
+     "explain": "“Into handbags and belts” là mở rộng sang mặt hàng mới: branch out into. Break out là bùng phát, nói về lửa, bệnh hoặc chiến tranh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-6",
+     "prompt": "They were about to sign the contract when the buyer ___ and walked away.",
+     "options": [
+      "broke the ice",
+      "found his feet",
+      "got cold feet",
+      "got into hot water"
+     ],
+     "answer": 2,
+     "explain": "“About to sign … walked away” là chùn bước vào phút chót: got cold feet. Find one's feet cũng có feet, nhưng là quen việc, trở nên tự tin."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-7",
+     "prompt": "I'm ___ about the job in Da Nang: the pay is good, but I'd miss my friends.",
+     "options": [
+      "in two minds",
+      "of one mind",
+      "out of my mind",
+      "in my right mind"
+     ],
+     "answer": 0,
+     "explain": "“The pay is good, but I'd miss my friends” kéo về hai phía: in two minds. Of one mind thì khác hẳn: nhiều người cùng một ý."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-8",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "I",
+      "think",
+      "she",
+      "has",
+      "bitten",
+      "off",
+      "more",
+      "than",
+      "she",
+      "can",
+      "chew."
+     ],
+     "explain": "Bite off more than you can chew là ôm việc quá sức, như cắn một miếng quá to không nhai nổi. Off đứng ngay sau bitten, và you đổi theo người: she."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-9",
+     "prompt": "“We've put the new website on the back burner.” What does the speaker mean?",
+     "options": [
+      "The website has to be finished more quickly.",
+      "The plan has been given up for good.",
+      "Customers have complained about the website.",
+      "Work on it has been stopped for the time being."
+     ],
+     "answer": 3,
+     "explain": "“On the back burner” là tạm gác lại, như nồi để ở bếp phía sau, chứ chưa bỏ hẳn. “Given up for good” là bỏ luôn, mạnh hơn điều được nói."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-10",
+     "prompt": "I'll be on leave next week, but please keep me in the ___ about the talks. (một từ)",
+     "answers": [
+      "loop",
+      "picture",
+      "know"
+     ],
+     "explain": "“Keep me in the …” là cho tôi biết tình hình thường xuyên: in the loop. Keep somebody in the picture cũng đúng và cùng nghĩa."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-1-11",
+     "wrong": "The old machines will be phased off next year.",
+     "answers": [
+      "The old machines will be phased out next year.",
+      "The old machines are going to be phased out next year.",
+      "The old machines are being phased out next year.",
+      "The old machines are to be phased out next year."
+     ],
+     "explain": "Bỏ dần là phase out, bị động là be phased out. Off cũng gợi ý tắt đi, nhưng không ghép với phase để mang nghĩa này."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Người với người",
+   "task": "Learn the ten expressions. Then complete or correct the sentences.",
+   "words": [
+    {
+     "en": "hit it off",
+     "vi": "hợp nhau ngay lần đầu gặp",
+     "ex": "We met at a conference and hit it off at once."
+    },
+    {
+     "en": "patch things up",
+     "vi": "làm lành, hàn gắn",
+     "ex": "They had a row in March, but they've patched things up."
+    },
+    {
+     "en": "be on the same wavelength",
+     "vi": "hiểu nhau, cùng cách nghĩ",
+     "ex": "We hardly need to talk; we're on the same wavelength."
+    },
+    {
+     "en": "rub somebody up the wrong way",
+     "vi": "vô tình làm ai khó chịu",
+     "ex": "His jokes rub some people up the wrong way."
+    },
+    {
+     "en": "talk down to somebody",
+     "vi": "nói với ai giọng kẻ cả",
+     "ex": "Good teachers never talk down to their students."
+    },
+    {
+     "en": "give somebody the cold shoulder",
+     "vi": "cố ý lạnh nhạt với ai",
+     "ex": "After the argument, he gave me the cold shoulder for weeks."
+    },
+    {
+     "en": "take it out on somebody",
+     "vi": "trút giận lên người vô can",
+     "ex": "I know you've had a bad day, but don't take it out on me."
+    },
+    {
+     "en": "pull your weight",
+     "vi": "làm đủ phần việc của mình",
+     "ex": "If everyone pulls their weight, we'll finish by noon."
+    },
+    {
+     "en": "stick to your guns",
+     "vi": "giữ vững ý mình dù bị phản đối",
+     "ex": "Her boss disagreed, but she stuck to her guns."
+    },
+    {
+     "en": "bend over backwards",
+     "vi": "cố hết sức để giúp, để chiều",
+     "ex": "The staff bent over backwards to make us feel welcome."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-1",
+     "prompt": "I had never met her before, but we ___ straight away and talked until midnight.",
+     "options": [
+      "made it up",
+      "called it off",
+      "took it out",
+      "hit it off"
+     ],
+     "answer": 3,
+     "explain": "“Never met her before” và “straight away” là hợp nhau ngay lần đầu: hit it off. Make it up là làm lành, phải giận nhau trước đã."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-2",
+     "prompt": "They quarrelled last year, but now they are friends again. → They quarrelled last year, but they have since ___ up. (PATCHED, 2 từ)",
+     "answers": [
+      "patched things",
+      "patched it",
+      "patched matters",
+      "patched everything"
+     ],
+     "explain": "“Quarrelled” rồi “friends again” là làm lành: patch things up. Things đứng giữa patched và up.",
+     "meaning": {
+      "en": "They quarrelled last year, but they have since patched things up.",
+      "vi": "Năm ngoái họ cãi nhau, nhưng từ đó đến nay đã làm lành rồi."
+     }
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-3",
+     "prompt": "There's nothing wrong with what he says; it's the tone he uses that ___ people up the wrong way.",
+     "options": [
+      "brushes",
+      "rubs",
+      "strokes",
+      "pushes"
+     ],
+     "answer": 1,
+     "explain": "“… people up the wrong way” đi với rub: làm người ta khó chịu, như vuốt ngược lông mèo. Stroke cũng là vuốt ve, nhưng không có trong thành ngữ này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-4",
+     "prompt": "My sister often finishes my sentences for me; we've always been on the same ___.",
+     "options": [
+      "signal",
+      "channel",
+      "wavelength",
+      "station"
+     ],
+     "answer": 2,
+     "explain": "“Finishes my sentences for me” là rất hiểu nhau: on the same wavelength. Channel và station cũng thuộc về đài phát, nhưng không phải thành ngữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-5",
+     "prompt": "I stopped asking that doctor questions because he always ___ me, as if I were a child.",
+     "options": [
+      "talked down to",
+      "looked up to",
+      "looked out for",
+      "stood up for"
+     ],
+     "answer": 0,
+     "explain": "“As if I were a child” là nói giọng kẻ cả: talk down to. Look up to thì ngược lại, là kính trọng, ngưỡng mộ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-6",
+     "prompt": "“When I walked in, she gave me the cold shoulder.” What did she do?",
+     "options": [
+      "She put her coat round my shoulders.",
+      "She was unfriendly to me on purpose.",
+      "She asked me to leave the room.",
+      "She told me that she was not well."
+     ],
+     "answer": 1,
+     "explain": "“Gave me the cold shoulder” là cố ý lạnh nhạt, làm như không thấy. Đuổi ra ngoài (asked me to leave) là việc khác, câu không nói tới."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-7",
+     "wrong": "I'm sorry I shouted: I shouldn't take out it on you.",
+     "answers": [
+      "I'm sorry I shouted: I shouldn't take it out on you.",
+      "I'm sorry I shouted: I shouldn't have taken it out on you."
+     ],
+     "explain": "Trong take it out on somebody, chữ it luôn đứng giữa take và out. Người bị trút giận đứng sau on."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-8",
+     "prompt": "The others are tired of doing his share of the work. He simply isn't ___.",
+     "options": [
+      "losing weight",
+      "putting on weight",
+      "pulling his weight",
+      "throwing his weight about"
+     ],
+     "answer": 2,
+     "explain": "“Doing his share of the work” hộ anh ta tức là anh ta không làm đủ phần: pull one's weight. Throw one's weight about là cậy quyền ra oai."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-9",
+     "prompt": "Everyone told her to drop the plan, but she ___ and was proved right in the end.",
+     "options": [
+      "stuck to her guns",
+      "lost her nerve",
+      "changed her tune",
+      "laid down her arms"
+     ],
+     "answer": 0,
+     "explain": "“Everyone told her to drop the plan, but” cho biết cô ấy không nghe theo: stuck to her guns. Change one's tune là đổi giọng, đổi ý, trái với chữ but."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-2-10",
+     "prompt": "The hotel staff did everything they could to help us. → The hotel staff bent ___ to help us. (BACKWARDS, 2 từ)",
+     "answers": [
+      "over backwards"
+     ],
+     "explain": "“Did everything they could” là bend over backwards, quá khứ là bent. Đừng bỏ over.",
+     "meaning": {
+      "en": "The hotel staff bent over backwards to help us.",
+      "vi": "Nhân viên khách sạn đã cố hết sức để giúp chúng tôi."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Nói chuyện, tin tức và tiền bạc",
+   "task": "Learn the ten expressions. Then complete the sentences.",
+   "words": [
+    {
+     "en": "beat about the bush",
+     "vi": "nói vòng vo, không vào thẳng việc",
+     "ex": "Stop beating about the bush and tell me what happened."
+    },
+    {
+     "en": "gloss over something",
+     "vi": "nói lướt, che bớt điều không hay",
+     "ex": "The report glosses over the rising costs."
+    },
+    {
+     "en": "get the wrong end of the stick",
+     "vi": "hiểu sai hẳn một chuyện",
+     "ex": "I thought they were married, but I'd got the wrong end of the stick."
+    },
+    {
+     "en": "take something with a pinch of salt",
+     "vi": "nghe nhưng đừng tin hết",
+     "ex": "I'd take his stories with a pinch of salt."
+    },
+    {
+     "en": "come to light",
+     "vi": "lộ ra, được phát hiện",
+     "ex": "New evidence came to light after the trial."
+    },
+    {
+     "en": "crop up",
+     "vi": "bất ngờ nảy sinh",
+     "ex": "I'll be late: something has cropped up at work."
+    },
+    {
+     "en": "boil down to something",
+     "vi": "rốt cuộc chỉ là, chung quy là",
+     "ex": "In the end, it all boils down to trust."
+    },
+    {
+     "en": "make ends meet",
+     "vi": "xoay xở vừa đủ sống",
+     "ex": "She works two jobs to make ends meet."
+    },
+    {
+     "en": "foot the bill",
+     "vi": "đứng ra trả tiền, chịu chi phí",
+     "ex": "Who is going to foot the bill for the damage?"
+    },
+    {
+     "en": "tide somebody over",
+     "vi": "giúp ai cầm cự qua lúc túng",
+     "ex": "Could you lend me fifty dollars to tide me over until Friday?"
+    }
+   ],
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-1",
+     "prompt": "Don't beat about the ___: did you get the job or not? (một từ)",
+     "answers": [
+      "bush"
+     ],
+     "explain": "“Did you get the job or not?” là đòi câu trả lời thẳng: đừng beat about the bush. Người Mỹ thường nói beat around the bush."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-2",
+     "prompt": "The company's statement ___ the accident in half a sentence and moved on to the sales figures.",
+     "options": [
+      "looked over",
+      "glossed over",
+      "took over",
+      "handed over"
+     ],
+     "answer": 1,
+     "explain": "“In half a sentence and moved on” là nói lướt cho qua: glossed over. Look over là xem qua một lượt, việc của người đọc chứ không phải của bản thông báo."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-3",
+     "prompt": "No, I'm not leaving the company! You've got the wrong end of the ___.",
+     "options": [
+      "stick",
+      "line",
+      "story",
+      "rope"
+     ],
+     "answer": 0,
+     "explain": "“No, I'm not leaving” cho biết người kia hiểu sai hẳn: the wrong end of the stick. Story nghe hợp nghĩa, nhưng thành ngữ này chỉ có stick."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-4",
+     "prompt": "“I'd take that review with a pinch of salt.” The speaker thinks that the review ___.",
+     "options": [
+      "is full of complaints",
+      "was written by a cook",
+      "is worth reading twice",
+      "may not be quite reliable"
+     ],
+     "answer": 3,
+     "explain": "“With a pinch of salt” là nghe nhưng đừng tin hết, vì có thể không đúng hẳn. Câu không nói bài nhận xét khen hay chê, nên “full of complaints” là suy thêm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-5",
+     "prompt": "The missing documents ___ when workmen were repairing the roof.",
+     "options": [
+      "brought to light",
+      "made light",
+      "came to light",
+      "saw the light"
+     ],
+     "answer": 2,
+     "explain": "Sau chỗ trống không có tân ngữ, nên là came to light: lộ ra. Brought to light cần tân ngữ hoặc phải ở bị động: were brought to light."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-6",
+     "prompt": "I was just about to leave the office when a problem ___.",
+     "options": [
+      "cropped up",
+      "shot up",
+      "took up",
+      "made up"
+     ],
+     "answer": 0,
+     "explain": "“Just about to leave … when” là chuyện bất ngờ: crop up. Shoot up là tăng vọt, nói về giá cả, con số hoặc chiều cao."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-7",
+     "prompt": "They argue about many things, but the real reason is simply money. → They argue about many things, but it all ___ money. (BOILS, 3 từ)",
+     "answers": [
+      "boils down to"
+     ],
+     "explain": "“The real reason is simply” là boil down to: chung quy chỉ là. Đừng quên to trước danh từ.",
+     "meaning": {
+      "en": "They argue about many things, but it all boils down to money.",
+      "vi": "Họ cãi nhau đủ chuyện, nhưng chung quy cũng chỉ vì tiền."
+     }
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-8",
+     "prompt": "Sắp xếp thành câu đúng",
+     "words": [
+      "Many",
+      "families",
+      "are",
+      "finding",
+      "it",
+      "hard",
+      "to",
+      "make",
+      "ends",
+      "meet."
+     ],
+     "explain": "Make ends meet là xoay xở vừa đủ sống; ends ở số nhiều và meet giữ nguyên mẫu. Find it hard to + động từ là thấy khó làm gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-9",
+     "prompt": "The insurance company refused to pay, so the owners had to ___ the bill themselves.",
+     "options": [
+      "toe",
+      "step",
+      "walk",
+      "foot"
+     ],
+     "answer": 3,
+     "explain": "“Refused to pay” nên chủ nhà phải tự trả: foot the bill, ở đây foot là động từ. Toe cũng thành động từ, nhưng trong toe the line, nghĩa là tuân lệnh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-3-10",
+     "prompt": "This loan is only meant to ___ us over until the customer pays.",
+     "options": [
+      "flow",
+      "tide",
+      "stream",
+      "wave"
+     ],
+     "answer": 1,
+     "explain": "“Until the customer pays” là cầm cự qua một quãng thiếu tiền: tide somebody over. Wave somebody over là vẫy tay gọi ai lại gần."
+    }
+   ]
+  },
+  {
+   "kind": "drill",
+   "title": "Thay cách nói thường bằng thành ngữ",
+   "task": "Complete the second sentence so that it means the same as the first, using the word given. Do not change the word given.",
+   "items": [
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-1",
+     "prompt": "The factory will gradually stop using plastic packaging. → The factory is going to ___ plastic packaging. (PHASE, 2 từ)",
+     "answers": [
+      "phase out"
+     ],
+     "explain": "“Gradually stop using” gói lại thành phase out. Cut out là bỏ hẳn, thiếu ý dần dần.",
+     "meaning": {
+      "en": "The factory is going to phase out plastic packaging.",
+      "vi": "Nhà máy sẽ bỏ dần bao bì nhựa."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-2",
+     "prompt": "I still can't decide whether to move. → I'm still in ___ about moving. (MINDS, 2 từ)",
+     "answers": [
+      "two minds"
+     ],
+     "explain": "“Can't decide” là be in two minds about + V-ing. Minds ở số nhiều vì có two.",
+     "meaning": {
+      "en": "I'm still in two minds about moving.",
+      "vi": "Tôi vẫn còn phân vân chuyện chuyển nhà."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-3",
+     "prompt": "He was going to give a speech, but he became too nervous at the last moment. → He was going to give a speech, but he ___ at the last moment. (FEET, 3 từ)",
+     "answers": [
+      "got cold feet",
+      "had cold feet",
+      "developed cold feet"
+     ],
+     "explain": "“Too nervous at the last moment” là chùn bước: get cold feet, quá khứ là got. Không có a, vì feet ở số nhiều.",
+     "meaning": {
+      "en": "He was going to give a speech, but he got cold feet at the last moment.",
+      "vi": "Anh ấy định phát biểu, nhưng đến phút chót lại chùn bước."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-4",
+     "prompt": "She has agreed to do more work than she can manage. → She has bitten ___ she can chew. (MORE, 3 từ)",
+     "answers": [
+      "off more than"
+     ],
+     "explain": "“More work than she can manage” là bite off more than you can chew. Hay thiếu nhất là chữ off.",
+     "meaning": {
+      "en": "She has bitten off more than she can chew.",
+      "vi": "Cô ấy đã ôm việc quá sức mình."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-5",
+     "prompt": "We've decided to leave the project for now and return to it later. → We've put the project on the ___. (BURNER, 2 từ)",
+     "answers": [
+      "back burner"
+     ],
+     "explain": "“Leave … for now and return to it later” là put something on the back burner: tạm gác, chưa bỏ hẳn.",
+     "meaning": {
+      "en": "We've put the project on the back burner.",
+      "vi": "Chúng tôi đã tạm gác dự án lại."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-6",
+     "prompt": "My flatmate never does his share of the housework. → My flatmate never ___ when it comes to housework. (WEIGHT, 3 từ)",
+     "answers": [
+      "pulls his weight"
+     ],
+     "explain": "“Does his share” là pull one's weight. Chủ ngữ là một người nên pull thêm s, và your đổi thành his.",
+     "meaning": {
+      "en": "My flatmate never pulls his weight when it comes to housework.",
+      "vi": "Bạn cùng nhà của tôi chẳng bao giờ làm đủ phần việc nhà của mình."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-7",
+     "prompt": "She was deliberately unfriendly to me all evening. → She gave me ___ all evening. (SHOULDER, 3 từ)",
+     "answers": [
+      "the cold shoulder"
+     ],
+     "explain": "“Deliberately unfriendly” là give somebody the cold shoulder. Mạo từ là the, không phải a.",
+     "meaning": {
+      "en": "She gave me the cold shoulder all evening.",
+      "vi": "Suốt buổi tối cô ấy cố ý lạnh nhạt với tôi."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-8",
+     "prompt": "You've completely misunderstood what I said. → You've got the ___ the stick. (END, 3 từ)",
+     "answers": [
+      "wrong end of"
+     ],
+     "explain": "“Completely misunderstood” là get the wrong end of the stick: cầm nhầm đầu gậy, tức là hiểu sai hẳn.",
+     "meaning": {
+      "en": "You've got the wrong end of the stick.",
+      "vi": "Bạn hiểu sai hẳn ý tôi rồi."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-9",
+     "prompt": "You shouldn't believe everything the advertisement says. → You should take what the advertisement says with ___ salt. (PINCH, 3 từ)",
+     "answers": [
+      "a pinch of"
+     ],
+     "explain": "“Shouldn't believe everything” là take something with a pinch of salt. Mạo từ a và giới từ of đều phải có.",
+     "meaning": {
+      "en": "You should take what the advertisement says with a pinch of salt.",
+      "vi": "Lời quảng cáo ấy thì nghe vậy thôi, đừng tin hết."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-10",
+     "prompt": "Several mistakes in the accounts were discovered last week. → Several mistakes in the accounts ___ last week. (LIGHT, 3 từ)",
+     "answers": [
+      "came to light"
+     ],
+     "explain": "“Were discovered” đổi thành came to light, không có was hay were vì cụm này không có bị động. Were brought to light cũng đúng nghĩa, nhưng dài bốn từ.",
+     "meaning": {
+      "en": "Several mistakes in the accounts came to light last week.",
+      "vi": "Tuần trước lộ ra mấy chỗ sai trong sổ sách."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-11",
+     "prompt": "The minister said as little as possible about the failure. → The minister ___ the failure. (GLOSSED, 2 từ)",
+     "answers": [
+      "glossed over"
+     ],
+     "explain": "“Said as little as possible about” một chuyện không hay là gloss over. Cụm này không tách: glossed over it.",
+     "meaning": {
+      "en": "The minister glossed over the failure.",
+      "vi": "Bộ trưởng nói lướt qua thất bại ấy."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-c1-thanh-ngu-va-cum-dong-tu-4-12",
+     "prompt": "They lent me some money so that I could manage until payday. → They lent me some money to ___ until payday. (TIDE, 3 từ)",
+     "answers": [
+      "tide me over"
+     ],
+     "explain": "“So that I could manage until” là tide somebody over. Me đứng giữa tide và over, không viết tide over me.",
+     "meaning": {
+      "en": "They lent me some money to tide me over until payday.",
+      "vi": "Họ cho tôi vay ít tiền để cầm cự đến ngày lĩnh lương."
+     }
+    }
+   ]
+  }
+ ]
+}

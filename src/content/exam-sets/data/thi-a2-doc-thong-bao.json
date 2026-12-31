@@ -1,0 +1,562 @@
+{
+ "slug": "thi-a2-doc-thong-bao",
+ "level": "A2",
+ "vi": "Đọc biển báo, tin nhắn và tìm xem ai nói gì",
+ "lead": "Bạn hiểu được một tấm biển, một tin nhắn hay một nhãn chai nói gì, kể cả khi câu hỏi dùng từ khác. Bạn cũng biết đọc ba bài ngắn của ba người rồi tìm ra mỗi câu hỏi nói về ai.",
+ "how": {
+  "title": "Cách làm bài đọc rất ngắn và bài “Who…?”",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần Đọc của nhiều kỳ thi trình độ A2 thường có hai dạng này. **Dạng một**: vài bài rất ngắn như biển báo, tin nhắn, email, thông báo, nhãn chai; mỗi bài có một câu hỏi và ba lựa chọn. **Dạng hai**: ba người viết về cùng một chuyện, theo sau là khoảng bảy câu hỏi bắt đầu bằng **Who…?** (ai), và bạn chọn tên người."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước với bài rất ngắn.** Một: xem đó là loại bài gì, ai viết cho ai. Hai: đọc hết bài rồi tự hỏi: người viết muốn mình biết gì, hay muốn mình làm gì? Ba: lúc đó mới đọc ba lựa chọn, và tìm chỗ sai của từng câu. Bốn: chọn câu **cùng ý** với bài, dù nó dùng từ khác. Nếu đề hỏi **Why did … write?** (viết để làm gì), hãy tìm câu quan trọng nhất trong tin, thường là một câu nhờ hoặc một câu hỏi."
+   },
+   {
+    "kind": "example",
+    "en": "Phone shop: Tomorrow we open at ten, not at nine, because our staff have a meeting.",
+    "vi": "Cửa hàng điện thoại: Ngày mai chúng tôi mở cửa lúc mười giờ, không phải chín giờ, vì nhân viên có cuộc họp.",
+    "note": "“The shop is closed tomorrow” sai, vì mai vẫn mở. “The meeting is at ten” nhặt lại hai chữ meeting và ten, nhưng mười giờ là giờ mở cửa. “The shop opens late tomorrow” đúng: ten, not at nine tức là muộn hơn mọi ngày, dù trên biển không có chữ late."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trong bài viết",
+     "Câu hỏi có thể nói",
+     "Cần nhớ"
+    ],
+    "rows": [
+     [
+      "I hardly ever drive.",
+      "He almost never drives.",
+      "Hardly ever: hầu như không bao giờ"
+     ],
+     [
+      "Ann lent me a coat.",
+      "She borrowed a coat from Ann.",
+      "Lent là quá khứ của lend (cho mượn); borrow là đi mượn"
+     ],
+     [
+      "Please return the key.",
+      "Give the key back.",
+      "Return something: trả lại, không phải quay về"
+     ],
+     [
+      "It takes less than a week.",
+      "It doesn't take a whole week.",
+      "Less than: chưa đến"
+     ],
+     [
+      "It's an easy way to learn.",
+      "It isn't difficult to learn like this.",
+      "Way ở đây là cách, không phải đường đi"
+     ],
+     [
+      "I'm looking forward to the trip.",
+      "She is excited about the trip.",
+      "Look forward to: mong đến"
+     ],
+     [
+      "The sea became dangerous.",
+      "After that, the sea wasn't safe.",
+      "Become + tính từ: trở nên"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước với bài “Who…?”.** Một: đọc các câu hỏi trước và gạch chân ý chính của mỗi câu. Hai: đọc bài của người thứ nhất, xem những câu nào là của người đó, rồi mới sang người thứ hai. Ba: với mỗi câu, hãy chỉ được vào đúng chỗ trong bài nói điều đó. Bốn: một người có thể là đáp án của hai, ba câu, nên đừng chia đều. Câu nào chưa chắc thì để lại, làm sau cùng."
+   },
+   {
+    "kind": "tip",
+    "body": "Cái bẫy hay gặp: **cùng một từ có trong cả ba bài**. Đề hỏi “Who went by train?” và bài nào cũng có chữ train, nhưng một người đã đi tàu, một người lỡ tàu, còn một người chỉ làm việc ở ga. Thấy từ giống nhau thì chưa chọn vội, hãy đọc cả câu và nhìn động từ."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I'm looking forward to see you.",
+    "right": "I'm looking forward to seeing you.",
+    "why": "Sau look forward to là một danh từ (the party) hoặc V-ing (seeing). Cụm này hay đứng cuối email: người viết đang mong đến ngày gặp, không phải đang nhìn về phía trước."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc hết bài, tự nói lại ý chính, rồi mới đọc các lựa chọn.",
+     "Câu đúng thường nói cùng ý bằng từ khác; câu sai hay nhặt lại từ có trong bài.",
+     "Bài “Who…?”: đọc câu hỏi trước, rồi đọc từng người một.",
+     "Với mỗi câu, chỉ được vào chỗ trong bài nói điều đó thì mới chọn."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Từ hay gặp trong các bài ngắn",
+   "task": "Learn these words from signs, messages and short texts. Then do the exercises.",
+   "words": [
+    {
+     "en": "hardly ever",
+     "vi": "hầu như không bao giờ",
+     "ex": "I hardly ever drink coffee in the evening."
+    },
+    {
+     "en": "return something",
+     "vi": "trả lại, đem trả",
+     "ex": "Please return the chairs to room four."
+    },
+    {
+     "en": "less than ten minutes",
+     "vi": "chưa đến mười phút",
+     "ex": "The bus takes less than ten minutes."
+    },
+    {
+     "en": "an easy way to do something",
+     "vi": "một cách dễ để làm gì",
+     "ex": "Singing is an easy way to learn new words."
+    },
+    {
+     "en": "look forward to something",
+     "vi": "mong đến, háo hức chờ",
+     "ex": "I'm looking forward to the weekend."
+    },
+    {
+     "en": "become famous",
+     "vi": "trở nên nổi tiếng (quá khứ: became)",
+     "ex": "The song became famous in one week."
+    },
+    {
+     "en": "on my own",
+     "vi": "một mình, không ai giúp",
+     "ex": "I can't carry this table on my own."
+    },
+    {
+     "en": "pick something up",
+     "vi": "đến lấy thứ gì",
+     "ex": "I'm going to pick up my new glasses after work."
+    },
+    {
+     "en": "let somebody know",
+     "vi": "báo cho ai biết",
+     "ex": "Let me know when you get home."
+    },
+    {
+     "en": "out of order",
+     "vi": "bị hỏng, không dùng được",
+     "ex": "The coffee machine is out of order again."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-1-1",
+     "prompt": "“I hardly ever eat breakfast.” What does it mean?",
+     "options": [
+      "I eat breakfast very fast.",
+      "I almost never eat breakfast.",
+      "I always eat a big breakfast."
+     ],
+     "answer": 1,
+     "explain": "Hardly ever nghĩa là hầu như không bao giờ, tức “almost never”. Hardly trông giống hard nhưng không nói gì về chuyện vất vả hay nhanh chậm."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-1-2",
+     "prompt": "“Please return the umbrella to reception.” What should you do?",
+     "options": [
+      "Buy an umbrella at reception.",
+      "Wait at reception when it rains.",
+      "Give the umbrella back at reception."
+     ],
+     "answer": 2,
+     "explain": "Return + đồ vật là trả lại: “give the umbrella back”. Biển không nói gì về chuyện mua ô hay chờ hết mưa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-1-3",
+     "prompt": "“Tom lent me his bike.” What happened?",
+     "options": [
+      "I used Tom's bike.",
+      "Tom used my bike.",
+      "Tom sold me his bike."
+     ],
+     "answer": 0,
+     "explain": "Lent là quá khứ của lend, cho mượn: Tom cho tôi mượn, nên tôi là người dùng xe của Tom. Cho mượn thì sau đó phải trả, không phải sold (đã bán)."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-doc-thong-bao-1-4",
+     "prompt": "I borrowed this coat from my sister. → My sister ___ me this coat. (LEND, một từ)",
+     "answers": [
+      "lent"
+     ],
+     "explain": "Tôi mượn của chị (borrowed from) tức là chị cho tôi mượn: “My sister lent me this coat”. Quá khứ của lend là lent.",
+     "meaning": {
+      "en": "My sister lent me this coat.",
+      "vi": "Chị tôi cho tôi mượn cái áo khoác này."
+     }
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-doc-thong-bao-1-5",
+     "prompt": "The shop is very near. You can walk there in ___ than five minutes. (một từ, cả cụm nghĩa là chưa đến năm phút)",
+     "answers": [
+      "less",
+      "fewer"
+     ],
+     "explain": "“Less than five minutes” là chưa đến năm phút. Fewer than cũng đúng, nhưng nói về thời gian thì less than quen tai hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-1-6",
+     "prompt": "“The lift is out of order.” What does it mean?",
+     "options": [
+      "There are too many people in the lift.",
+      "Somebody bought a new lift.",
+      "The lift doesn't work now."
+     ],
+     "answer": 2,
+     "explain": "Out of order viết trên máy móc nghĩa là hỏng, không dùng được. Order ở đây không phải là đặt mua."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-doc-thong-bao-1-7",
+     "prompt": "The children are looking ___ to the school trip. (một từ, cả cụm nghĩa là mong đến)",
+     "answers": [
+      "forward"
+     ],
+     "explain": "Mong đến điều gì là “look forward to something”: “looking forward to the school trip”."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-a2-doc-thong-bao-1-8",
+     "wrong": "We're looking forward to meet your family.",
+     "answers": [
+      "We're looking forward to meeting your family.",
+      "We look forward to meeting your family."
+     ],
+     "explain": "Sau look forward to, động từ phải thêm -ing: “to meeting your family”. Chữ to ở đây không đi với động từ nguyên mẫu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-1-9",
+     "prompt": "After the film, the small village ___ famous.",
+     "options": [
+      "became",
+      "went",
+      "made"
+     ],
+     "answer": 0,
+     "explain": "Trở nên nổi tiếng là “became famous”. Made cần thêm một người hoặc vật ở sau: The film made the village famous."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-a2-doc-thong-bao-1-10",
+     "prompt": "Sắp xếp các từ thành câu: Có một cách dễ để nấu món cá này.",
+     "words": [
+      "There",
+      "is",
+      "an",
+      "easy",
+      "way",
+      "to",
+      "cook",
+      "this",
+      "fish"
+     ],
+     "explain": "Cách dễ để làm gì: an easy way + to + động từ, “an easy way to cook this fish”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-1-11",
+     "prompt": "“Let me know if you can't come.” What does the writer want?",
+     "options": [
+      "Come a little early.",
+      "Tell the writer if you're not coming.",
+      "Ask the writer for the address."
+     ],
+     "answer": 1,
+     "explain": "Let me know là báo cho tôi biết, tức “tell me”. Người viết chỉ cần tin báo khi bạn không đến được."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-doc-thong-bao-1-12",
+     "prompt": "Nobody helped Linh. She painted the kitchen on her ___. (một từ, cả cụm nghĩa là một mình)",
+     "answers": [
+      "own"
+     ],
+     "explain": "“On her own” là một mình, không ai giúp. Nói về tôi là on my own, về anh ấy là on his own."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-doc-thong-bao-1-13",
+     "prompt": "Your birthday cake is ready. You can ___ it up after three o'clock. (một từ, cả cụm nghĩa là đến lấy)",
+     "answers": [
+      "pick"
+     ],
+     "explain": "Đến lấy thứ gì là “pick it up”. Với it, them thì từ đó đứng giữa pick và up."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-a2-doc-thong-bao-1-14",
+     "prompt": "My grandfather ___ ever uses his phone, maybe once a month. (HARD, một từ)",
+     "answers": [
+      "hardly"
+     ],
+     "explain": "Mỗi tháng chỉ một lần, tức hầu như không bao giờ: “hardly ever uses his phone”. Hard thêm -ly thì nghĩa đổi hẳn: hardly là hầu như không, không phải chăm chỉ hay vất vả."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Năm bài rất ngắn",
+   "task": "Read the five short texts. For each question, choose the correct answer.",
+   "texts": [
+    {
+     "title": "Text 1: a sign at a bike shop",
+     "paras": [
+      "Bikes: €4 an hour. Please leave €50 with us too. You get it back when you return the bike."
+     ]
+    },
+    {
+     "title": "Text 2: a message from Ines to Duc",
+     "paras": [
+      "Hi Duc! You lent me your tent on Friday, and it was great. It hardly ever rains here in May, but last night it rained for hours! The tent is still wet, so can I bring it back on Wednesday, not tomorrow? Thanks, Ines"
+     ]
+    },
+    {
+     "title": "Text 3: an email from a small hotel",
+     "paras": [
+      "Dear Ms Lam,",
+      "Your room will be ready from 2 p.m. on Saturday. There is nobody at reception after 10 p.m. If you plan to arrive after that, please let us know, and we will leave your key in a box next to the door.",
+      "We look forward to meeting you!",
+      "Hotel Marina"
+     ]
+    },
+    {
+     "title": "Text 4: a notice on a drinks machine in a sports centre",
+     "paras": [
+      "Sorry! This machine is out of order. Please do not put any money in it. You can buy water and juice at reception, and they cost less there!"
+     ]
+    },
+    {
+     "title": "Text 5: a label on a bottle of medicine",
+     "paras": [
+      "For coughs. Take one spoonful after breakfast and one after dinner. Some people become sleepy, so do not drive after you take it. Keep it away from children."
+     ]
+    }
+   ],
+   "gloss": {
+    "leave": "để lại",
+    "return": "xem lại “return something” ở phần 1",
+    "hardly ever": "hầu như không bao giờ",
+    "May": "tháng Năm",
+    "let us know": "xem lại “let somebody know” ở phần 1",
+    "look forward to meeting you": "mong được gặp bạn",
+    "out of order": "xem lại cụm này ở phần 1",
+    "plan to arrive": "định đến nơi",
+    "Take one spoonful": "uống một thìa",
+    "become": "trở nên",
+    "after you take it": "sau khi uống thuốc này",
+    "Keep it away from": "để xa tầm tay (của ai)"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-2-1",
+     "prompt": "Text 1: What does the sign say?",
+     "options": [
+      "It costs €50 to ride a bike for an hour.",
+      "You lose the €50 if you don't bring the bike back.",
+      "You can keep the bike if you pay €50."
+     ],
+     "answer": 1,
+     "explain": "“You get it back when you return the bike”: trả xe thì nhận lại 50 euro, không trả thì mất. Còn 4 euro mới là tiền thuê một giờ, và return the bike nghĩa là phải trả xe, không được giữ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-2-2",
+     "prompt": "Text 2: Why did Ines write to Duc?",
+     "options": [
+      "to ask him to lend her his tent",
+      "to tell him that his tent is broken",
+      "to ask for more time with his tent"
+     ],
+     "answer": 2,
+     "explain": "“Can I bring it back on Wednesday, not tomorrow?”: Ines xin trả lều muộn hơn. “You lent me your tent” cho biết cô đã mượn rồi, và lều chỉ bị ướt (“still wet”), không hỏng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-2-3",
+     "prompt": "Text 3: What does the hotel want Ms Lam to do?",
+     "options": [
+      "tell them if she is going to come late at night",
+      "pick up her key before two o'clock",
+      "stay in her room after ten o'clock"
+     ],
+     "answer": 0,
+     "explain": "“If you plan to arrive after that, please let us know”: đến sau 10 giờ tối thì báo cho khách sạn. Hai giờ chiều là lúc phòng bắt đầu sẵn sàng, không phải hạn lấy chìa khóa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-2-4",
+     "prompt": "Text 4: What does the notice say?",
+     "options": [
+      "The machine is slow, so please wait for your drink.",
+      "There is another place to get a drink.",
+      "Drinks cost more money at reception."
+     ],
+     "answer": 1,
+     "explain": "“You can buy water and juice at reception”: vẫn mua được đồ uống ở chỗ khác. Máy “out of order” là hỏng, không phải chậm; còn “they cost less there” nghĩa là ở lễ tân rẻ hơn, không đắt hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-2-5",
+     "prompt": "Text 5: What does the label say about the medicine?",
+     "options": [
+      "It is for people who can't sleep at night.",
+      "You should take it before you eat.",
+      "It makes some people want to sleep."
+     ],
+     "answer": 2,
+     "explain": "“Some people become sleepy”: uống vào có người thấy buồn ngủ. Thuốc này để chữa ho (“for coughs”), không phải chữa mất ngủ, và uống “after breakfast”, “after dinner”, tức là sau bữa ăn."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Ba người trồng rau trong thành phố",
+   "task": "Three people write about growing food in the city. For each question, choose the correct person.",
+   "texts": [
+    {
+     "title": "Thao",
+     "paras": [
+      "I live on the ninth floor, so I don't have a garden. But I have a big balcony! Two years ago my neighbour gave me some tomato seeds and lent me a book about plants. I read it twice and started on my own. Now I grow tomatoes, onions and chillies, and I hardly ever buy vegetables at the market. I still buy fruit there, but in spring I'm going to plant strawberries. I'm really looking forward to that!"
+     ]
+    },
+    {
+     "title": "Colin",
+     "paras": [
+      "My wife and I have a garden on the roof of our building. Three other families helped us to start it. Before that, we only said hello to them on the stairs. Now we all have dinner together up there every month. People think a garden is expensive, but it isn't. Every family pays less than five pounds a month for water and seeds. Our only problem is the birds. Last summer they ate almost all our strawberries!"
+     ]
+    },
+    {
+     "title": "Rosa",
+     "paras": [
+      "I work in an office, and last year I was always tired and worried. “Grow something,” my doctor said. “It's an easy way to relax.” She was right! I put some boxes by my kitchen window and grew salad in them. At first I gave the plants too much water, and they died. Then I found a good teacher on the internet. Every week I take a photo of my plants and put it online. One day a newspaper wrote about them, and my little window became famous!"
+     ]
+    }
+   ],
+   "gloss": {
+    "ninth": "thứ chín",
+    "book about plants": "quyển sách về cây trồng",
+    "on my own": "một mình, không ai giúp",
+    "hardly ever": "xem lại cụm này ở phần 1",
+    "going to plant": "định trồng",
+    "looking forward to": "xem lại “look forward to” ở phần 1",
+    "up there": "ở trên đó",
+    "birds": "chim",
+    "was right": "nói đúng",
+    "by my kitchen window": "cạnh cửa sổ bếp nhà tôi",
+    "salad": "rau xà lách",
+    "take a photo": "chụp một tấm ảnh",
+    "put it online": "đăng lên mạng",
+    "died": "chết"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-1",
+     "prompt": "Who borrowed something at the beginning?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“My neighbour … lent me a book about plants”: hàng xóm cho mượn sách, tức là Thao đi mượn. Rosa cũng cần người chỉ, nhưng cô tìm một giáo viên trên mạng, không mượn gì."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-2",
+     "prompt": "Who has new friends because of the garden?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Trước kia nhà Colin chỉ chào các nhà khác (“we only said hello”), giờ thì “we all have dinner together”. Thao có một người hàng xóm tốt, nhưng chị làm vườn “on my own”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-3",
+     "prompt": "Who started growing things to feel better?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Rosa lúc đó “always tired and worried”, và bác sĩ bảo trồng cây là “an easy way to relax”. Thao và Colin không nói gì về sức khỏe hay lo lắng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-4",
+     "prompt": "Who says that growing food is cheap?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "“People think a garden is expensive, but it isn't”: mỗi nhà trả “less than five pounds a month”, chưa đến năm bảng. Thao được cho hạt giống, nhưng chị không nói gì về giá."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-5",
+     "prompt": "Who almost never buys vegetables now?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“I hardly ever buy vegetables at the market” của Thao chính là almost never. Chị vẫn mua trái cây, nhưng câu hỏi chỉ hỏi về rau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-6",
+     "prompt": "Whose plants do a lot of people know about?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "“A newspaper wrote about them, and my little window became famous”: báo viết về mấy chậu rau của Rosa nên nhiều người biết đến. Vườn của Colin có bốn gia đình cùng làm, nhưng anh không nói là người ngoài biết đến nó."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-a2-doc-thong-bao-3-7",
+     "prompt": "Who is excited about growing something new?",
+     "options": [
+      "Thao",
+      "Colin",
+      "Rosa"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“In spring I'm going to plant strawberries. I'm really looking forward to that!”: Thao mong đến lúc trồng dâu. Colin cũng nhắc đến strawberries, nhưng anh đã trồng rồi và bị chim ăn gần hết."
+    }
+   ]
+  }
+ ]
+}

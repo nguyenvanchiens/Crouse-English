@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // written by tools/browser-check/make.mjs
     "tools/browser-check/.out/**",
+    // what the tools keep for themselves
+    "tools/**/.work/**",
   ]),
 ]);
 

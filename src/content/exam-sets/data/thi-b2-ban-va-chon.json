@@ -1,0 +1,216 @@
+{
+ "slug": "thi-b2-ban-va-chon",
+ "level": "B2",
+ "vi": "Bàn năm đề xuất rồi chọn hai",
+ "lead": "Bạn sẽ cân nhắc từng đề xuất với một người khác, trả lời khi họ phản đối, và cùng họ chốt lại hai ý trong khoảng ba đến bốn phút.",
+ "how": {
+  "title": "Cách làm bài thảo luận và chọn",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Trong phần nói của nhiều kỳ thi, hai người dự thi nhận **một tình huống và vài đề xuất**, thường là năm. Hai bạn bàn từng ý, rồi **cùng chọn** một hoặc hai. Giám khảo ngồi nghe, sau đó hỏi thêm vài câu về cùng chủ đề. Không có lựa chọn đúng hay sai: điều được chấm là cách bạn nói và cách bạn đáp lời người kia."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1:** đọc tình huống, xem đề hỏi **cho ai** và **để làm gì**; mọi lý do phải quay về hai điều đó. **Bước 2:** với mỗi ý, nói một điểm lợi, một điểm lo, rồi hỏi lại. **Bước 3:** người kia phản đối thì trả lời đúng điều họ lo trước, rồi mới nêu ý mình. **Bước 4:** khi đã qua cả năm ý, loại bớt rồi chốt. **Bước 5:** nói lại quyết định chung trong một hai câu."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Khi cần",
+     "Câu dùng được"
+    ],
+    "rows": [
+     [
+      "Cân nhắc một ý",
+      "The good thing about it is… On the other hand, …"
+     ],
+     [
+      "Nêu điều mình lo",
+      "My only worry is that… / I doubt that…"
+     ],
+     [
+      "Đáp lời phản đối",
+      "That's a fair point. Perhaps we could… / I see what you mean, but…"
+     ],
+     [
+      "Hỏi lại",
+      "How do you feel about…? / Would you go along with that?"
+     ],
+     [
+      "Tiến tới quyết định",
+      "So shall we leave out…? / That leaves… and…"
+     ],
+     [
+      "Chốt",
+      "So we've agreed on… because…"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "“A garden on the roof would cost too much.” “That's a fair point. Perhaps we could start with a few plants by the entrance and see who looks after them.”",
+    "vi": "“Làm vườn trên mái thì tốn quá.” “Anh nói cũng phải. Có lẽ ta bắt đầu với vài chậu cây ở lối vào, rồi xem ai chăm chúng.”",
+    "note": "Người đáp nhận điều người kia lo (tốn tiền) rồi đưa ra cách làm rẻ hơn. Đáp “But gardens are beautiful” thì chưa trả lời gì về tiền."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp:** chọn xong ngay ở phút đầu rồi không còn gì để nói, hoặc ý nào cũng đáp “Yes, I agree”. Hãy để quyết định đến cuối, và mỗi khi đồng ý thì thêm một lý do mới của riêng bạn."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I suggest us to choose the cinema.",
+    "right": "I suggest choosing the cinema.",
+    "why": "Sau suggest là V-ing, hoặc that và một mệnh đề: I suggest that we choose the cinema. Không có suggest somebody to do."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Mỗi ý: một điểm lợi, một điểm lo, một câu hỏi lại.",
+     "Trả lời đúng điều người kia phản đối rồi mới nói tiếp.",
+     "Bàn hết các ý rồi mới chọn.",
+     "Kết thúc bằng một câu nói rõ hai bạn đã chọn gì và vì sao."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "discuss",
+   "title": "Dùng khu chợ cũ vào việc gì?",
+   "task": "The old market hall in your town has been empty for years, and the town would like to open it again. Talk to your partner for three to four minutes. First discuss how useful each of the five ideas would be for the people who live there. Then decide together which two ideas should share the building.",
+   "options": [
+    "a food market in the evenings",
+    "a quiet place to study and work",
+    "an indoor sports hall",
+    "a workshop where people repair things together",
+    "a small cinema"
+   ],
+   "voice": "bm_george",
+   "turns": [
+    {
+     "partner": "Right, shall we start with the food market in the evenings? I must say, I rather like the idea. Do you think people in the town would really use it?",
+     "vi": "Nào, mình bắt đầu với chợ đồ ăn buổi tối nhé? Phải nói là tôi khá thích ý này. Bạn có nghĩ người dân trong thị trấn sẽ thật sự đến không?",
+     "you": "Nói bạn nghĩ gì về chợ đồ ăn buổi tối, nêu một lý do, rồi hỏi lại.",
+     "model": "I think they would. There isn't much to do in a small town after eight o'clock, and good food brings people of all ages together. It would create a few jobs as well. Or can you see a problem?"
+    },
+    {
+     "partner": "Well, what worries me most is the neighbours. There'd be noise and cooking smells until late at night. What could we do about that?",
+     "vi": "Ừm, điều làm tôi lo nhất là hàng xóm xung quanh. Sẽ có tiếng ồn và mùi nấu nướng đến tận khuya. Mình làm gì được với chuyện đó?",
+     "you": "Nhận là điều đó đáng lo, rồi nêu một cách giải quyết cụ thể.",
+     "model": "That's a fair point. Perhaps it could close at ten and only open from Thursday to Saturday. If the rules were clear from the start, I think most of the neighbours could live with it."
+    },
+    {
+     "partner": "OK, let's keep that in mind. What about the quiet place to study and work? To be honest, I'm not sure anybody needs it. Can't students simply work at home?",
+     "vi": "Được, mình cứ nhớ điều đó. Còn chỗ yên tĩnh để học và làm việc thì sao? Nói thật, tôi không chắc có ai cần. Sinh viên học ở nhà không được à?",
+     "you": "Nói bạn có đồng ý không và vì sao. Nghĩ tới những người ở nhà chật hoặc ồn.",
+     "model": "Not everybody can, I'm afraid. Plenty of young people share a room with a brother or a sister, and in a café you have to buy something every hour. A quiet hall with free internet would really help them."
+    },
+    {
+     "partner": "Mm, that's something to think about. And the sports hall? Everybody says that people should move more, but it would cost a fortune, wouldn't it?",
+     "vi": "Ừm, chuyện đó cũng đáng để nghĩ. Còn nhà thể thao thì sao? Ai cũng bảo mọi người nên vận động nhiều hơn, nhưng làm cái đó sẽ tốn cả một gia tài, phải không?",
+     "you": "So cái lợi với cái giá phải trả, rồi nói theo bạn có đáng hay không.",
+     "model": "It probably would, and that's the trouble. It'd be good for people's health, of course, but a new floor, showers and changing rooms aren't cheap. Besides, the town could open the school's sports hall in the evenings instead."
+    },
+    {
+     "partner": "Well, we'll have to think about the money, whatever we choose. Now, the workshop where people repair things together: would you go there yourself?",
+     "vi": "Ừ, chọn gì thì mình cũng phải nghĩ đến chuyện tiền. Giờ đến xưởng để mọi người cùng sửa đồ: bản thân bạn có đến đó không?",
+     "you": "Nói bạn có đến không, ai sẽ được lợi, và một điểm yếu của ý này.",
+     "model": "I would, because I'm hopeless at repairing things and I'd like to learn. It's cheap to set up, too, and older people could pass on what they know. On the other hand, I doubt that it would be full every day."
+    },
+    {
+     "partner": "Fair enough. That leaves the small cinema. My problem with it is that everyone watches films at home now. Why would they pay to sit in an old market hall?",
+     "vi": "Nghe cũng phải. Vậy còn lại rạp chiếu phim nhỏ. Cái tôi ngại là giờ ai cũng xem phim ở nhà. Sao họ lại trả tiền để ngồi trong một khu chợ cũ?",
+     "you": "Đáp lại lời phản đối: đồng ý và thêm một lý do, hoặc nêu điều mà xem ở nhà không có.",
+     "model": "Some of them wouldn't, I agree. But watching a film with a hundred other people is quite different from watching it on a phone. It could show old films at weekends, or something for families on Sunday mornings."
+    },
+    {
+     "partner": "Well, we've been through all five now, and we can only have two. They'll have to share the building, remember. Which one would you put first, and why?",
+     "vi": "Vậy là mình đã xét hết năm ý, mà chỉ được chọn hai. Nhớ là hai ý đó phải dùng chung tòa nhà nhé. Bạn sẽ đặt ý nào lên đầu, và vì sao?",
+     "you": "Chọn một ý, nêu lý do mạnh nhất, rồi hỏi người kia có đồng ý không.",
+     "model": "For me it has to be the quiet place to study. People would need it every day, it costs very little, and it's useful for students and for anyone who works from home. Would you go along with that?"
+    },
+    {
+     "partner": "Yes, I can live with that. Now we need a second idea that fits into the same building without getting in its way. What do you suggest?",
+     "vi": "Được, tôi chấp nhận ý đó. Giờ mình cần ý thứ hai, sao cho ở chung một tòa nhà mà không cản trở ý kia. Bạn đề xuất gì?",
+     "you": "Đề xuất ý thứ hai và nói vì sao hai ý ở chung được: giờ giấc, tiếng ồn, tiền.",
+     "model": "What about the food market? People would study during the day, and the market would only open in the evening, so they'd hardly disturb each other. The money from the market could even pay for the internet."
+    },
+    {
+     "partner": "You know, I think that could work. So, just to make sure we both mean the same thing, what have we decided, and what's our main reason?",
+     "vi": "Này, tôi nghĩ như thế có thể ổn đấy. Vậy để chắc là hai ta cùng hiểu như nhau: mình đã quyết định gì, và lý do chính là gì?",
+     "you": "Nói lại quyết định chung trong hai câu: hai ý nào được chọn và lý do chính.",
+     "model": "We've agreed on two things: the study space during the day and the food market in the evening. Together they'd keep the hall busy from morning to night, and there'd be something in it for almost everybody in the town."
+    }
+   ],
+   "checklist": [
+    "Bạn đã nói về cả năm ý, mỗi ý có ít nhất một lý do",
+    "Khi người kia phản đối, bạn trả lời đúng điều họ lo rồi mới nói tiếp",
+    "Bạn đã hỏi lại người kia ít nhất hai lần",
+    "Lý do của bạn nói về người dân thị trấn, không chỉ về sở thích của riêng bạn",
+    "Cuối bài, bạn nói rõ hai ý được chọn và lý do chính"
+   ],
+   "sound": {
+    "hash": "188b8bdf",
+    "bytes": 502292,
+    "seconds": 100.4,
+    "at": [
+     0.2,
+     11.51,
+     21.85,
+     34.82,
+     45.55,
+     55.7,
+     68.5,
+     79.51,
+     90.32
+    ]
+   }
+  },
+  {
+   "kind": "talk",
+   "title": "Giám khảo hỏi thêm về cùng chủ đề",
+   "task": "The examiner asks you a question on the same subject: “Some people say that a town should spend its money on things everybody needs, such as roads, and not on free-time activities. What do you think?” Talk for about one minute.",
+   "hints": [
+    "I can see why people say that, because…",
+    "But I don't think that…",
+    "For young people in particular, …",
+    "So for me it's a question of…"
+   ],
+   "talk": 1,
+   "model": [
+    "I can see why people say that. If the road to the hospital is full of holes, nobody will thank the town for a new cinema. The basic things have to come first, and there's never enough money for everything.",
+    "But I don't think that free time is a luxury. When people have somewhere to meet, they get to know each other, and that makes a town friendlier and probably safer too. Young people in particular need a place to go in the evening. Otherwise they just sit at home in front of a screen.",
+    "So for me it's a question of balance. Most of the money should go on roads, schools and hospitals, but a small part of it, say ten per cent, should be kept for things that simply make life better."
+   ],
+   "checklist": [
+    "Bạn nói rõ mình nghĩ gì, không chỉ kể hai phía",
+    "Bạn nhắc tới ý ngược lại và đáp lại nó",
+    "Bạn có ít nhất một ví dụ cụ thể",
+    "Bạn kết bằng một câu tóm lại ý mình"
+   ],
+   "follow": [
+    {
+     "q": "Do people spend too much of their free time alone these days?",
+     "model": "Some of them do, I think. When I was a child, the whole street used to sit outside in the evening, whereas now people go straight home and close the door. On the other hand, being alone isn't always bad. After a day full of meetings I'm glad to have an hour with a book. It only becomes a problem when you'd like some company and don't know where to find it."
+    },
+    {
+     "q": "Who should decide what happens to an old building: the owner, the town, or the people who live nearby?",
+     "model": "If somebody owns it, they should have the last word, as long as it isn't dangerous. But if it belongs to the town, I'd ask the people who live nearby first, because they're the ones who'll hear the noise and see it every day. What I don't like is when everything has been decided already and people are only asked afterwards."
+    }
+   ],
+   "sound": {
+    "hash": "5967ee89",
+    "bytes": 328292,
+    "seconds": 65.5,
+    "at": [
+     0.2,
+     15.84,
+     36.74,
+     52.44,
+     57.41
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "slug": "thi-b2-dat-cau-vao-bai",
+ "level": "B2",
+ "vi": "Đặt câu trở lại vào bài đọc",
+ "lead": "Bạn sẽ tìm được chỗ đứng của một câu đã bị lấy ra khỏi bài, nhờ những từ nhỏ nối nó với câu trước và câu sau.",
+ "how": {
+  "title": "Cách làm bài đặt câu vào chỗ trống",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi lấy **sáu câu** ra khỏi một bài báo, trộn lẫn, thêm **một câu thừa**, rồi yêu cầu bạn đặt lại. Câu nào nghe cũng hợp với chủ đề, nên chỉ nhìn chủ đề thì không chọn được. Bạn phải tìm **mối nối** với câu đứng ngay trước và ngay sau."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1:** đọc cả bài một lượt, bỏ qua chỗ trống, để biết mỗi đoạn nói gì. **Bước 2:** ở mỗi chỗ trống, đọc kỹ một câu trước và một câu sau, tự đoán câu còn thiếu nói về điều gì. **Bước 3:** trong danh sách, gạch chân những từ phải dựa vào câu khác mới hiểu: this, she, both, instead. **Bước 4:** làm chỗ chắc nhất trước, gạch câu đã dùng. **Bước 5:** thử câu thừa vào từng chỗ xem nó hỏng ở đâu."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Từ trong câu",
+     "Phải tìm ở câu trước"
+    ],
+    "rows": [
+     [
+      "he, she, it, they",
+      "một người hay vật cùng số, cùng giới"
+     ],
+     [
+      "this + danh từ, these + danh từ",
+      "chính điều đó, vừa được nhắc bằng từ khác"
+     ],
+     [
+      "both, neither",
+      "đúng hai người hoặc hai vật"
+     ],
+     [
+      "all three, all of them",
+      "một nhóm đủ số đó"
+     ],
+     [
+      "instead",
+      "điều người ta chờ đợi hoặc định làm, nhưng không xảy ra"
+     ],
+     [
+      "even so, however",
+      "một điều ngược với câu này"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "My grandfather kept two clocks by his bed. (…) He always got up by the slower one.",
+    "vi": "Ông tôi để hai chiếc đồng hồ cạnh giường. (…) Ông luôn dậy theo chiếc chạy chậm hơn.",
+    "note": "Chọn “Neither of them showed the right time”, không chọn “It had stopped years before”: neither of them khớp với hai chiếc đồng hồ, còn it chỉ có một."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp:** câu thừa nhắc lại một từ của bài (bài nói về tàu hỏa, câu thừa cũng có train). Một từ giống nhau chưa đủ. Hãy hỏi: **they** là ai, **this** là điều gì? Không chỉ ra được thì câu đó không đứng ở đây."
+   },
+   {
+    "kind": "text",
+    "body": "Đừng quên **câu đứng sau** chỗ trống. Có khi câu trước cho phép hai lựa chọn, còn câu sau chỉ hợp với một. Đặt xong, đọc liền ba câu: câu trước, câu vừa chọn, câu sau. Nếu phải tự thêm một ý ở giữa mới hiểu thì hãy xem lại."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc cả bài trước, rồi mới nhìn danh sách.",
+     "Tìm từ chỉ ngược lại: this, she, both, all three, instead.",
+     "Kiểm cả câu trước lẫn câu sau chỗ trống.",
+     "Câu thừa phải hỏng ở mọi chỗ, vì một lý do bạn nói ra được."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Dàn hợp xướng của những người không biết hát",
+   "task": "You are going to read an article about an unusual choir. Six sentences have been removed from the article. Choose the sentence which fits each gap (1–6). There is one extra sentence which you do not need to use.",
+   "texts": [
+    {
+     "title": "Good voices not wanted",
+     "paras": [
+      "When Martin Hale put up a notice in the window of a bakery in the small town of Eastcombe, he expected two or three replies. “Choir for people who have been told that they cannot sing,” it said. “Good voices not wanted.” (1) ______ The room behind the bakery held twelve, so the rest of them had to stand in the corridor with the door open.",
+      "Hale, a retired maths teacher, had a reason of his own for starting the group. When he was nine, his music teacher, Miss Crane, had told him to stand in the back row at the school concert and move his lips without making a sound. (2) ______ He did not sing another note for fifty years, not even at his own daughter's birthday parties.",
+      "Nearly everybody in the room, it turned out, had a similar story. One woman had been laughed at by her brothers whenever she opened her mouth. A bus driver had been asked by his wife to stop singing in the car. (3) ______ Hale let everybody talk. That first evening there was no music at all, only tea and a great deal of laughter.",
+      "The second meeting was harder. When forty-one people who have not sung since childhood all begin at the same time, the result is not exactly music. (4) ______ Hale's answer was to forget about songs for a while. For three weeks the group did nothing but hum one low note together, as quietly as they could, and listen to the person next to them.",
+      "(5) ______ Most people who believe that they cannot sing, he explains, have nothing wrong with their voices. They have simply never learnt to listen. Once they really hear the note, the voice follows.",
+      "A year later the choir gave its first concert, in the hall of the railway station, for anybody who happened to be waiting for a train. They sang three songs, all of them short. Nobody in the audience would have called it perfect. (6) ______ A few passengers even let their train leave without them.",
+      "Since then Hale has had letters from eleven other towns, asking how to start a group like his. He always sends the same reply: find a room, make tea, and send away anybody who sings well. The last part, he admits, is a joke. Last winter a young woman came whose voice was so lovely that the others stopped to listen. They let her stay. At school, she said, she had always been told that she was too loud."
+     ]
+    }
+   ],
+   "gloss": {
+    "put up": "dán lên",
+    "meeting": "buổi gặp mặt",
+    "answer": "cách giải quyết",
+    "gave its first concert": "biểu diễn buổi đầu tiên",
+    "forty-one": "bốn mươi mốt",
+    "notice": "tờ thông báo",
+    "it said": "tờ thông báo viết",
+    "held": "chứa được",
+    "the rest": "phần còn lại",
+    "Miss": "cô (đứng trước họ của phụ nữ)",
+    "back row": "hàng cuối cùng",
+    "move his lips": "mấp máy môi",
+    "without making a sound": "không phát ra tiếng nào",
+    "note": "nốt nhạc",
+    "it turned out": "hóa ra",
+    "been laughed at": "bị cười nhạo",
+    "asked by his wife": "bị vợ yêu cầu",
+    "not exactly": "không hẳn là",
+    "for a while": "một thời gian",
+    "nothing but": "chỉ, không gì ngoài",
+    "hum": "ngân nga, miệng khép lại",
+    "low": "trầm (nốt nhạc, giọng)",
+    "as quietly as they could": "khẽ hết mức có thể",
+    "nothing wrong with": "không có vấn đề gì ở",
+    "once": "một khi",
+    "happened to be": "tình cờ đang",
+    "called it perfect": "gọi đó là hoàn hảo",
+    "let their train leave": "để tàu của mình chạy mất",
+    "since then": "từ đó đến nay",
+    "send away": "không nhận, mời về",
+    "well": "hay, giỏi",
+    "joke": "câu nói đùa"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dat-cau-vao-bai-1-1",
+     "prompt": "Gap 1",
+     "inOrder": true,
+     "options": [
+      "He had chosen this exercise for a good reason.",
+      "Both of them could laugh about it now, but neither had sung since.",
+      "He had known all of these songs by heart since he was a boy.",
+      "Even so, people clapped until the choir sang all three again.",
+      "Instead, forty-one people came to the first meeting.",
+      "It was more like a traffic jam, one member remembers, and by the break several people wanted to go home.",
+      "She probably forgot about it the same day, but the boy never did."
+     ],
+     "answer": 4,
+     "explain": "“Instead” ngược với “he expected two or three replies”, và “the rest of them” ở câu sau cần một nhóm đông hơn mười hai người. Không câu nào khác nói có bao nhiêu người đến."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dat-cau-vao-bai-1-2",
+     "prompt": "Gap 2",
+     "inOrder": true,
+     "options": [
+      "He had chosen this exercise for a good reason.",
+      "Both of them could laugh about it now, but neither had sung since.",
+      "He had known all of these songs by heart since he was a boy.",
+      "Even so, people clapped until the choir sang all three again.",
+      "Instead, forty-one people came to the first meeting.",
+      "It was more like a traffic jam, one member remembers, and by the break several people wanted to go home.",
+      "She probably forgot about it the same day, but the boy never did."
+     ],
+     "answer": 6,
+     "explain": "“She” là cô giáo dạy nhạc, Miss Crane, “the boy” là Hale lúc chín tuổi, và “never did” giải thích vì sao ông không hát suốt năm mươi năm. Câu có “these songs” cũng nhắc tới “a boy”, nhưng ở đây chưa có bài hát nào được nêu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dat-cau-vao-bai-1-3",
+     "prompt": "Gap 3",
+     "inOrder": true,
+     "options": [
+      "He had chosen this exercise for a good reason.",
+      "Both of them could laugh about it now, but neither had sung since.",
+      "He had known all of these songs by heart since he was a boy.",
+      "Even so, people clapped until the choir sang all three again.",
+      "Instead, forty-one people came to the first meeting.",
+      "It was more like a traffic jam, one member remembers, and by the break several people wanted to go home.",
+      "She probably forgot about it the same day, but the boy never did."
+     ],
+     "answer": 1,
+     "explain": "“Both of them” và “neither” cần đúng hai người: người phụ nữ bị anh em cười và người lái xe buýt. Câu có “the boy” sai vì trong đoạn này không có cậu bé nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dat-cau-vao-bai-1-4",
+     "prompt": "Gap 4",
+     "inOrder": true,
+     "options": [
+      "He had chosen this exercise for a good reason.",
+      "Both of them could laugh about it now, but neither had sung since.",
+      "He had known all of these songs by heart since he was a boy.",
+      "Even so, people clapped until the choir sang all three again.",
+      "Instead, forty-one people came to the first meeting.",
+      "It was more like a traffic jam, one member remembers, and by the break several people wanted to go home.",
+      "She probably forgot about it the same day, but the boy never did."
+     ],
+     "answer": 5,
+     "explain": "“It” là “the result” vừa được nói là không hẳn là âm nhạc, còn “Hale's answer” ở câu sau cần một vấn đề để giải quyết: vài người muốn bỏ về. Câu có “all three” sai vì ở đây chưa có ba bài hát nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dat-cau-vao-bai-1-5",
+     "prompt": "Gap 5",
+     "inOrder": true,
+     "options": [
+      "He had chosen this exercise for a good reason.",
+      "Both of them could laugh about it now, but neither had sung since.",
+      "He had known all of these songs by heart since he was a boy.",
+      "Even so, people clapped until the choir sang all three again.",
+      "Instead, forty-one people came to the first meeting.",
+      "It was more like a traffic jam, one member remembers, and by the break several people wanted to go home.",
+      "She probably forgot about it the same day, but the boy never did."
+     ],
+     "answer": 0,
+     "explain": "“This exercise” là việc cùng ngân một nốt thấp và lắng nghe người bên cạnh; các câu sau nêu lý do (“he explains”). Câu có “these songs” sai vì trong ba tuần đó họ không hát bài nào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-dat-cau-vao-bai-1-6",
+     "prompt": "Gap 6",
+     "inOrder": true,
+     "options": [
+      "He had chosen this exercise for a good reason.",
+      "Both of them could laugh about it now, but neither had sung since.",
+      "He had known all of these songs by heart since he was a boy.",
+      "Even so, people clapped until the choir sang all three again.",
+      "Instead, forty-one people came to the first meeting.",
+      "It was more like a traffic jam, one member remembers, and by the break several people wanted to go home.",
+      "She probably forgot about it the same day, but the boy never did."
+     ],
+     "answer": 3,
+     "explain": "“Even so” ngược với ý không ai cho là hoàn hảo, “all three” là ba bài hát vừa nêu. Câu có “these songs” là câu thừa: đoạn này không có “he” nào, và câu sau nói về khán giả (“a few passengers even…”)."
+    }
+   ]
+  }
+ ]
+}

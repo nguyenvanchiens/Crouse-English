@@ -1,0 +1,454 @@
+{
+ "slug": "thi-c1-dung-sai-khong-co",
+ "level": "C1",
+ "vi": "Đúng, sai hay bài không nói tới",
+ "lead": "Bạn sẽ biết cách chọn giữa True, False và Not in the text trên một bản nội quy và một bản báo cáo dày thông tin. Bạn cũng sẽ biết cách nhìn ra một điều cấm vẫn còn cho phép những gì.",
+ "how": {
+  "title": "Cách làm bài True, False, Not in the text",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Bài thi cho một văn bản dày thông tin (nội quy, điều khoản, báo cáo) và một loạt câu nhận định, thường xếp theo thứ tự của văn bản. Bạn phải nói mỗi câu là đúng, là sai, hay bài không cho biết. Khó nhất là phân biệt **False** với **Not in the text**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Chọn",
+     "Khi bạn làm được việc này"
+    ],
+    "rows": [
+     [
+      "True",
+      "Chỉ ra được câu trong bài có cùng nghĩa, dù dùng từ khác."
+     ],
+     [
+      "False",
+      "Chỉ ra được câu trong bài nói ngược lại với nhận định."
+     ],
+     [
+      "Not in the text",
+      "Đã tìm đúng chỗ bài nói về chuyện ấy mà vẫn chưa có câu trả lời: muốn biết thì phải hỏi người viết."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước.** Một, gạch chân trong nhận định phần quyết định đúng sai: ai, khi nào, bao nhiêu, vì sao, và những từ như **all, only, always, alone**. Hai, tìm đoạn nói về chuyện ấy. Ba, đọc trọn câu trong bài, nhất là phần đi sau **unless, except, only, provided that, however**. Bốn, tự đặt tay lên câu làm bằng chứng rồi mới chọn. Không có câu nào để chỉ vào thì đó là Not in the text."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Câu trong nội quy",
+     "Điều bị cấm",
+     "Điều vẫn được phép"
+    ],
+    "rows": [
+     [
+      "Deliveries may not be made before eight.",
+      "Giao hàng trước tám giờ",
+      "Giao hàng từ đúng tám giờ trở đi"
+     ],
+     [
+      "Each passenger may bring no more than two bags.",
+      "Mang từ ba túi trở lên",
+      "Mang một hoặc hai túi"
+     ],
+     [
+      "Photographs may be taken only with written permission.",
+      "Chụp khi chưa có giấy cho phép",
+      "Chụp khi đã có giấy"
+     ],
+     [
+      "The garden is closed to visitors except on Sundays.",
+      "Khách vào từ thứ Hai đến thứ Bảy",
+      "Khách vào ngày Chủ nhật"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Ví dụ nhỏ.** Nội quy viết: “Dogs must be kept on a lead, except in the meadow behind the car park, and are not allowed in the café.” Nhận định **There is one place where a dog may run free** là True, vì except chừa ra bãi cỏ. **A dog may enter the café if it is on a lead** là False, vì bài cấm hẳn. **The café sells food for dogs** là Not in the text: có nhắc quán, có nhắc chó, nhưng không nói quán bán gì."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy thường gặp:** một điều nghe rất hợp lý ngoài đời nhưng bài không viết. Bảng ghi “No food may be sold here” thì bạn chỉ biết là cấm **bán**. Có được mang đồ ăn theo hay không thì bài chưa nói, nên là Not in the text, không phải True cũng không phải False."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy về mức độ và lý do:** bài viết “most”, nhận định viết “all” thì là False. Bài chỉ nói một việc đã xảy ra, còn nhận định thêm **lý do** hay **mong muốn** của ai đó thì thường là Not in the text."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "True và False đều cần **một câu trong bài để chỉ vào**. Không có câu nào thì chọn Not in the text.",
+     "Đọc hết câu, nhất là phần sau **unless, except, only, provided that**.",
+     "Một điều cấm có ranh giới: hãy hỏi ngay bên ngoài ranh giới ấy thì được làm gì.",
+     "Chỉ dùng điều bài viết, không dùng điều bạn biết ngoài đời."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Nội quy của một xưởng thủ công chung",
+   "task": "Read the conditions of use of a workshop which its members share. For each statement (1–10) choose True if the text says so, False if the text says the opposite, or Not in the text if there is no information about it.",
+   "texts": [
+    {
+     "title": "Fernhill Community Workshop: conditions of use",
+     "paras": [
+      "1. Membership. Anyone aged eighteen or over may join. Applicants of sixteen or seventeen may be accepted with the written consent of a parent or guardian, but may not be in the building unless a member of staff is present. Members who give notice by the twentieth of the month will not be charged for the next; those whose notice arrives later will be charged for one further month.",
+      "2. Access. The workshop is staffed from ten until six, Tuesday to Saturday. Outside these hours members may let themselves in with their key card at any time of day or night, with the exception of the wood room, which is locked whenever staff are absent. Cards are personal: a member who lends a card to anyone, another member included, can expect to have it withdrawn.",
+      "3. Machines. Hand tools may be used without any formality. Machines bearing a red label may be operated only by members who have completed the induction for the machine in question; experience gained elsewhere, however extensive, is no substitute. Inductions are free of charge, but anyone who fails to attend without giving twenty-four hours' notice will be asked to pay for the next one. Red-label machines must not be used by anybody who is alone in the building.",
+      "4. Guests. Members may bring up to two guests at a time, during staffed hours only. Guests are welcome to watch and, under the supervision of the member who invited them, to use hand tools; they may not operate machines of any kind. Nobody may be brought as a guest on more than three occasions in a calendar year.",
+      "5. Storage. Unfinished work may be left on the shelves by the entrance for up to fourteen days, provided that it is labelled with the owner's name and the date. Items without a label, and those which have outstayed the fourteen days, will be moved to the yard and, unless claimed within a further two weeks, given away.",
+      "6. Selling. Members are at liberty to sell what they make here. The name and address of the workshop may not, however, appear in advertisements, nor may customers be received on the premises. Anybody who expects to work here for business purposes on more than ten days a month should apply for trade membership, which is granted at the manager's discretion.",
+      "7. Damage. Tools wear out, and no one will be charged for ordinary wear. Breakages must be reported on the same day, whoever has caused them. The cost of a repair will be passed on to a member only where the damage results from instructions having been ignored."
+     ]
+    }
+   ],
+   "gloss": {
+    "membership": "tư cách thành viên",
+    "guardian": "người giám hộ",
+    "present": "có mặt",
+    "give notice": "báo trước (là sẽ thôi)",
+    "notice": "lời báo trước",
+    "twentieth": "ngày hai mươi",
+    "further": "thêm nữa",
+    "access": "quyền ra vào",
+    "workshop": "xưởng",
+    "staffed": "có nhân viên trực",
+    "let themselves in": "tự mở cửa đi vào",
+    "key card": "thẻ mở cửa",
+    "lends": "cho mượn",
+    "withdrawn": "thu hồi",
+    "formality": "thủ tục",
+    "bearing": "mang, có (nhãn)",
+    "red-label": "có nhãn đỏ",
+    "induction": "buổi hướng dẫn trước khi dùng máy",
+    "in question": "đang được nói tới",
+    "free of charge": "miễn phí",
+    "fails to attend": "không đến dự",
+    "up to": "tối đa là",
+    "at a time": "cùng một lúc",
+    "under the supervision of": "dưới sự giám sát của",
+    "of any kind": "thuộc bất cứ loại nào",
+    "calendar year": "năm tính từ tháng Một đến tháng Mười hai",
+    "storage": "việc cất giữ đồ",
+    "unfinished": "chưa làm xong",
+    "be left": "được để lại",
+    "shelves": "kệ",
+    "provided that": "miễn là",
+    "labelled": "có dán nhãn",
+    "outstayed": "nằm lại quá (thời hạn)",
+    "claimed": "đến nhận lại",
+    "given away": "đem cho",
+    "received on the premises": "tiếp ngay tại cơ sở",
+    "for business purposes": "vì mục đích kinh doanh",
+    "apply for": "xin, nộp đơn xin",
+    "trade": "dành cho người hành nghề",
+    "granted": "cấp, cho phép",
+    "at the manager's discretion": "tùy người quản lý quyết định",
+    "wear out": "mòn, hỏng dần vì dùng nhiều",
+    "wear": "sự hao mòn",
+    "breakages": "đồ bị làm gãy, hỏng",
+    "reported": "báo lại",
+    "passed on to": "chuyển sang cho (ai đó chịu)",
+    "results from": "do (việc gì) gây ra",
+    "expects to": "dự định, tính sẽ",
+    "can expect to": "chắc chắn sẽ (bị)",
+    "included": "kể cả",
+    "welcome to": "cứ thoải mái (làm gì)",
+    "the cost of": "chi phí của"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-1",
+     "prompt": "A seventeen-year-old who has a parent's written consent may work in the building when no staff are there.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Người mười sáu, mười bảy tuổi “may not be in the building unless a member of staff is present”. Giấy của bố mẹ chỉ cho phép tham gia, không cho phép ở đó một mình."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-2",
+     "prompt": "At midnight an adult member can get into the building, but not into the wood room.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Thành viên được tự vào “at any time of day or night, with the exception of the wood room, which is locked whenever staff are absent”. Nửa đêm không có nhân viên, nên chỉ phòng làm đồ gỗ là đóng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-3",
+     "prompt": "A professional carpenter may use red-label machines without having done the induction.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Bài không nhắc tới thợ mộc nhưng vẫn trả lời: chỉ người đã qua buổi hướng dẫn mới được dùng, và “experience gained elsewhere, however extensive, is no substitute”. Vì thế đây là False, không phải Not in the text."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-4",
+     "prompt": "Some inductions take longer than others.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Bài nói buổi hướng dẫn “free of charge” và phải báo trước nếu vắng, không nói buổi nào kéo dài bao lâu. Điều này nghe hợp lý, nhưng không có câu nào để chỉ vào."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-5",
+     "prompt": "An adult member who is alone in the building may still use hand tools.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Lệnh cấm khi ở một mình chỉ áp dụng cho “red-label machines”, còn “hand tools may be used without any formality”. Đây là điều mà lệnh cấm vẫn cho phép."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-6",
+     "prompt": "Guests have to be at least sixteen years old.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Tuổi mười sáu chỉ xuất hiện ở mục 1, nói về người xin làm thành viên. Mục 4 về khách nêu số người, giờ giấc và dụng cụ, không nêu tuổi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-7",
+     "prompt": "A member may bring the same friend three times in one calendar year.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“Nobody may be brought as a guest on more than three occasions” cấm từ lần thứ tư, nên đúng ba lần thì vẫn được. Ai chọn False là đã đọc “more than three” thành ba."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-8",
+     "prompt": "Members may sell a chair they have made here, provided that the buyer does not come to the workshop for it.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Thành viên “are at liberty to sell what they make here”, chỉ không được để khách đến xưởng: “nor may customers be received on the premises”. Bán ở nơi khác thì được."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-9",
+     "prompt": "Trade membership is more expensive than ordinary membership.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Về “trade membership”, bài chỉ nói ai nên xin và người quản lý quyết định: “granted at the manager's discretion”. Giá thì không nhắc tới, dù ngoài đời loại này thường đắt hơn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-1-10",
+     "prompt": "A member who breaks a tool has to pay for the repair in every case.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Thành viên trả tiền “only where the damage results from instructions having been ignored”, tức là chỉ khi hỏng vì không làm theo hướng dẫn. Chữ “in every case” nói ngược lại; việc phải làm mỗi lần là báo trong ngày."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Báo cáo về những buổi sáng yên tĩnh",
+   "task": "Read the report on a trial at a freight company. For each statement (1–8) choose True if the text says so, False if the text says the opposite, or Not in the text if there is no information about it.",
+   "texts": [
+    {
+     "title": "Quiet mornings at Harcombe Freight: report on a six-month trial",
+     "paras": [
+      "Background. In January the management of Harcombe Freight agreed to a trial that had been proposed by the staff council. For six months, no internal meetings were to be held before eleven o'clock, and employees were not expected to answer messages from colleagues until that hour. Calls from customers were excluded from the arrangement and had to be taken as usual. The trial covered the head office and two of the company's five depots. The other three, where work is organised in shifts, did not take part.",
+      "Method. All 214 employees at the three sites were invited to complete a questionnaire at the beginning of the trial and again at the end; seventy-one per cent did so on both occasions. The working group also interviewed eighteen managers and compared the number of errors found in customs documents with the figures for the same months of the previous year.",
+      "Findings. Sixty-eight per cent of respondents reported that they had been able to concentrate better, and almost as many wished the arrangement to become permanent. Errors in customs documents fell by roughly a fifth. The working group is reluctant to attribute this solely to the quiet mornings, since new software for these documents was introduced in March. The total time spent in meetings remained much the same: rather than disappearing, many of them simply moved to the afternoon. Dissatisfaction was greatest among part-time staff who leave at one o'clock and who found that decisions were increasingly being taken in their absence. Several managers admitted, for their part, that they had continued to send messages early in the morning, albeit without expecting an immediate reply.",
+      "Recommendations. The working group recommends that the arrangement be continued at the three sites until the end of the year, with two modifications. First, one morning a week, to be chosen by each department, should be open for meetings, so that part-time staff can take part. Secondly, no meeting should be arranged that is likely to end after five o'clock. The group does not propose extending quiet mornings to the depots that work in shifts, although it would welcome a separate study there. The management is expected to announce its decision in September."
+     ]
+    }
+   ],
+   "gloss": {
+    "background": "bối cảnh",
+    "trial": "đợt thử nghiệm",
+    "staff council": "hội đồng nhân viên",
+    "be held": "được tổ chức",
+    "calls": "cuộc gọi",
+    "head office": "trụ sở chính",
+    "depots": "kho, trạm trung chuyển hàng",
+    "take part": "tham gia",
+    "sites": "địa điểm",
+    "seventy-one": "bảy mươi mốt",
+    "sixty-eight": "sáu mươi tám",
+    "did so": "làm như vậy",
+    "working group": "nhóm công tác",
+    "interviewed": "phỏng vấn",
+    "reported": "cho biết",
+    "wished": "mong muốn",
+    "a fifth": "một phần năm",
+    "introduced": "đưa vào sử dụng",
+    "moved": "chuyển, dời",
+    "dissatisfaction": "sự không hài lòng",
+    "greatest": "lớn nhất",
+    "being taken": "được đưa ra (nói về quyết định)",
+    "in their absence": "khi họ vắng mặt",
+    "for their part": "về phía mình",
+    "recommendations": "đề xuất, khuyến nghị",
+    "recommends": "đề xuất",
+    "secondly": "thứ hai là",
+    "department": "phòng ban",
+    "study": "nghiên cứu",
+    "is expected to": "dự kiến sẽ",
+    "not expected to": "không bị đòi hỏi phải",
+    "organised": "được sắp xếp, tổ chức"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-1",
+     "prompt": "The idea for the trial came from the management.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Ban giám đốc chỉ “agreed to a trial that had been proposed by the staff council”: ý tưởng là của hội đồng nhân viên. Đồng ý khác với đề xuất."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-2",
+     "prompt": "The three depots that work in shifts had asked to be left out of the trial.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Bài chỉ viết ba kho ấy “did not take part”, không nói ai quyết định hay họ có xin hay không. Nhận định thêm một mong muốn mà bài không nhắc tới."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-3",
+     "prompt": "More than a quarter of those invited did not complete both questionnaires.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“Seventy-one per cent did so on both occasions”, vậy còn hai mươi chín phần trăm không điền đủ hai lần, tức là hơn một phần tư. Con số trong nhận định phải tự tính ra."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-4",
+     "prompt": "The working group is convinced that the quiet mornings alone brought down the number of errors.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Nhóm “is reluctant to attribute this solely to the quiet mornings”, vì tháng Ba còn có phần mềm mới. Số lỗi giảm là thật, nhưng chữ “alone” nói ngược lại với “reluctant to attribute this solely”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-5",
+     "prompt": "Employees spent about as much time in meetings during the trial as they had before.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "“The total time spent in meetings remained much the same” nghĩa là gần như giữ nguyên. Các cuộc họp chỉ chuyển sang buổi chiều, không mất đi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-6",
+     "prompt": "Most part-time employees would like the quiet mornings to be abolished.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Bài nói “dissatisfaction was greatest among part-time staff” và vì sao họ không hài lòng, không nói họ muốn bỏ hẳn hay chỉ muốn sửa. Không hài lòng chưa phải là đòi bỏ."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-7",
+     "prompt": "If the recommendations are followed, each department will be able to hold meetings before eleven on one day a week.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 0,
+     "inOrder": true,
+     "explain": "Đề xuất thứ nhất: “one morning a week, to be chosen by each department, should be open for meetings”. Vậy lệnh cấm họp trước mười một giờ được bỏ vào một buổi sáng mỗi tuần."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-c1-dung-sai-khong-co-2-8",
+     "prompt": "The working group sees no point in looking into the situation at the depots that work in shifts.",
+     "options": [
+      "True",
+      "False",
+      "Not in the text"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Nhóm không đề nghị mở rộng sang các kho ấy, nhưng “would welcome a separate study there”, tức là muốn có người tìm hiểu. Hai việc khác nhau: áp dụng ngay và nghiên cứu."
+    }
+   ]
+  }
+ ]
+}

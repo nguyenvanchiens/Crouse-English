@@ -6,11 +6,12 @@ import { SHELF } from "@/content/stories/shelf";
 import type { Level } from "@/content/types";
 import { topicsIn } from "./bank";
 import { getCourses, summarizeCourse } from "./content";
+import { REVIEW_AT } from "./due";
 import { lessonsOf } from "./learn-path";
 import { nextStep, practiceStart } from "./next-step";
 import { MARKS_OF, partsOf } from "./part-marks";
-import { applyLeaveMarks, applyStoryLater, applyStoryRead, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, STORY_PLACE, topicKey, vocabKey, type ProgressState } from "./progress-core";
-import { isRead, minutesOf, parseStoryDraft, readText, sizeText, storiesRead, storyAfter, storyMarks, storyNow } from "./stories";
+import { addDays, applyLeaveMarks, applyStoryLater, applyStoryRead, emptyState, exerciseKey, lessonKey, parseState, partsCopy, savedState, STORY_PLACE, topicKey, vocabKey, type ProgressState } from "./progress-core";
+import { BUSY_REST, isRead, minutesOf, parseStoryDraft, readText, sizeText, storiesRead, storyAfter, storyBefore, storyMarks, storyNow } from "./stories";
 import { faultsOf } from "./story-check";
 import { courseWords } from "./review-source";
 import { storyPage, storySound } from "./story-page";
@@ -138,9 +139,28 @@ describe("the story of the day", () => {
     expect(next.bunch?.now ?? false).toBe(false);
     expect(tomorrowOf({ state: s, book: wordBook([]), study: next.study, pack: null, today: TODAY, waiting: { taught: [], added: [] }, missing: false, ahead: () => null })).toMatchObject({ kind: "test" });
   });
+  it("comes once a week while a review's worth of words is due, which it would not ask", () => {
+    const keys = listsOf(courseWords(whole)).flat().map((w) => vocabKey(whole.slug, w.w));
+    const most = after("A1", SHELF[2].after);
+    // the first story read so many days ago, and right after a review
+    const s = (n: number, ago: number): ProgressState => {
+      const read = applyStoryRead(most, first.slug, noon(addDays(TODAY, -ago)));
+      return { ...read, reviews: { ...read.reviews, run: 1 }, srs: Object.fromEntries(keys.slice(0, n).map((k) => [k, { box: 1, due: TODAY }])) };
+    };
+    const story = (n: number, ago: number) => nextStep(courses, s(n, ago), TODAY)!.story?.slug ?? null;
+    expect(nextStep(courses, s(REVIEW_AT, 1), TODAY)!.reviewFirst).toBe(false);
+    expect(story(REVIEW_AT, BUSY_REST - 1)).toBeNull();
+    expect(story(REVIEW_AT, BUSY_REST)).toBe(SHELF[1].slug);
+    expect(story(REVIEW_AT - 1, 1)).toBe(SHELF[1].slug);
+    // and not at all while two reviews would not get through them
+    const late = s(0, BUSY_REST);
+    const { study } = nextStep(courses, late, TODAY)!;
+    expect(storyBefore(study, late, TODAY, 2 * REVIEW_AT - 1)?.slug).toBe(SHELF[1].slug);
+    expect(storyBefore(study, late, TODAY, 2 * REVIEW_AT)).toBeNull();
+  });
   it("is told of the day before", () => {
     const told = tomorrowOf({ state: at, book: wordBook([]), study: nextStep(courses, at, TODAY)!.study, pack: null, today: "2026-12-30", waiting: { taught: [], added: [] }, missing: false, ahead: () => null });
-    expect(told).toMatchObject({ kind: "story", story: first.vi });
+    expect(told).toMatchObject({ kind: "story", story: `Đọc truyện: ${first.vi}` });
   });
 });
 

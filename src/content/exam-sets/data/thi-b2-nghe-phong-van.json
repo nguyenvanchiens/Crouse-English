@@ -1,0 +1,623 @@
+{
+ "slug": "thi-b2-nghe-phong-van",
+ "level": "B2",
+ "vi": "Nghe bản tin và một cuộc phỏng vấn",
+ "lead": "Bạn sẽ nghe một bản tin ngắn đúng một lần mà vẫn biết câu nào đúng, câu nào sai. Rồi bạn nghe một cuộc phỏng vấn và nhận ra người nói thật sự nghĩ gì, nhờ những tín hiệu như mind you, having said that.",
+ "how": {
+  "title": "Cách làm bài nghe tin và nghe phỏng vấn",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần nghe của nhiều kỳ thi B2 có hai dạng này. **Bản tin ngắn**: vài tin nối nhau, có kỳ thi chỉ cho nghe **một lần**, kèm những câu để chọn đúng hay sai. **Phỏng vấn**: một người hỏi, một người trả lời trong khoảng ba phút, mỗi câu hỏi thường có ba lựa chọn. Câu hỏi thường theo thứ tự của bài và hỏi về **ý kiến, lý do, cảm xúc**, ít khi hỏi con số."
+   },
+   {
+    "kind": "text",
+    "body": "**Bản tin.** Trước khi nghe, đọc mọi câu và gạch dưới chữ dễ bị đổi: con số, ai làm, all hay most, đã xong hay sắp làm. Nghe hết tin nào thì chọn ngay câu của tin ấy. Lỡ một câu thì đoán rồi đi tiếp, đừng để mất luôn tin sau. Với bản tin ở dưới, bạn hãy tự giữ luật ấy: nghe đúng một lần rồi chấm, sau đó mới nghe lại. **Bẫy** hay gặp là câu gần đúng, chỉ sai một chi tiết, hoặc bản tin nêu kế hoạch cũ trước rồi mới nói điều đã đổi."
+   },
+   {
+    "kind": "example",
+    "en": "The bridge was going to open in May, but the work has taken longer than expected, and drivers will now have to wait until the autumn.",
+    "vi": "Cây cầu dự kiến thông xe vào tháng Năm, nhưng công việc kéo dài hơn dự tính, và giờ tài xế phải đợi đến mùa thu.",
+    "note": "Câu “The bridge opened in May” là sai: tháng Năm chỉ là kế hoạch (was going to), còn “will now have to wait” mới là thực tế."
+   },
+   {
+    "kind": "text",
+    "body": "**Phỏng vấn.** Một: đọc câu hỏi, khoan đọc lựa chọn, để biết họ hỏi ý kiến, lý do hay cảm xúc. Hai: nghe lần đầu và tự trả lời trong đầu. Ba: chọn câu gần nhất với điều bạn vừa nghe. Bốn: nghe lần hai để loại hai câu kia. Câu sai thường dùng lại đúng chữ của bài nhưng khác ý, hoặc đúng với một người khác hay một lúc khác."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Tín hiệu",
+     "Người nói sắp làm gì",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "mind you, having said that",
+      "Nói bớt lại, hoặc nêu mặt kia của điều vừa nói",
+      "It's a long day. Mind you, the pay is good."
+     ],
+     [
+      "not that I…",
+      "Chặn trước một điều bạn có thể hiểu lầm",
+      "I left early. Not that I was bored."
+     ],
+     [
+      "people think…, you'd expect…",
+      "Nêu ý của người khác, rồi thường bác lại",
+      "People think it's easy. It isn't."
+     ],
+     [
+      "what really…, the real change…",
+      "Nêu điều quan trọng nhất",
+      "What really helped was the silence."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Điều kiện giấu trong câu.** “Without my brother I'd never have met her” không có if, nhưng nghĩa là: nếu không có anh tôi thì tôi đã chẳng gặp cô ấy. Vậy thực tế là tôi **đã gặp** cô ấy, nhờ anh tôi. Nghe thấy **would have, wouldn't have, would never have** thì hỏi ngay: chuyện gì đã thật sự xảy ra? Điều kiện có thể nằm sau without, trong một khoảng thời gian (a year earlier and…), hoặc ngay trong chủ ngữ: “A braver man would have said no” nghĩa là tôi đã không dám nói không."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đọc câu hỏi trước khi nghe, gạch dưới chữ dễ bị đổi.",
+     "Bản tin nghe một lần: chọn ngay sau mỗi tin, lỡ thì đi tiếp.",
+     "Sau mind you, having said that, hãy chờ mặt kia của vấn đề.",
+     "Would have, would never have nói điều không xảy ra: tự đổi lại thành sự thật.",
+     "Câu có chữ giống bài chưa chắc đúng; so ý, không so chữ."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "listen",
+   "once": true,
+   "title": "Bản tin sáng trên đài địa phương",
+   "task": "You will hear a short news bulletin on local radio. You will hear it only once. Decide whether each statement is true or false.",
+   "lines": [
+    {
+     "who": "Newsreader",
+     "voice": "bf_isabella",
+     "en": "Good morning. It's eight o'clock, and here's the news from the Carrow Valley.",
+     "vi": "Xin chào quý vị. Bây giờ là tám giờ, sau đây là tin tức từ thung lũng Carrow."
+    },
+    {
+     "who": "Newsreader",
+     "voice": "bf_isabella",
+     "en": "The ferry to the island of Sund will start running again tomorrow, two days earlier than expected. The boat was damaged in last week's storm, and at first it was thought that it would need a new engine. In the end, the old one could be repaired. Until the weekend, however, the ferry will only take people on foot, and no cars.",
+     "vi": "Chuyến phà ra đảo Sund sẽ chạy trở lại từ ngày mai, sớm hơn dự kiến hai ngày. Con phà bị hư hại trong trận bão tuần trước, và lúc đầu người ta tưởng phải thay động cơ mới. Cuối cùng thì động cơ cũ vẫn sửa được. Tuy vậy, cho đến cuối tuần, phà chỉ chở khách đi bộ, không chở ô tô."
+    },
+    {
+     "who": "Newsreader",
+     "voice": "bf_isabella",
+     "en": "Bus drivers have cancelled the strike they'd planned for Monday. They'll get four per cent more pay this year, which is less than they'd asked for, but their working day will be half an hour shorter. The drivers' spokeswoman said that the shorter day had mattered more to them than the money.",
+     "vi": "Các tài xế xe buýt đã hủy cuộc đình công dự định vào thứ Hai. Năm nay họ sẽ được tăng lương bốn phần trăm, ít hơn mức họ yêu cầu, nhưng ngày làm việc sẽ ngắn hơn nửa tiếng. Người phát ngôn của các tài xế cho biết với họ, ngày làm ngắn hơn quan trọng hơn tiền."
+    },
+    {
+     "who": "Newsreader",
+     "voice": "bf_isabella",
+     "en": "The Toy Museum will be closed for eight months from the first of March. That's not because of a lack of visitors, as one newspaper reported: last year was the museum's best ever. The building simply needs a new roof. Most of the toys will move to the town hall until the work is finished, but the famous doll's houses won't, as they're too easily broken.",
+     "vi": "Bảo tàng Đồ chơi sẽ đóng cửa tám tháng kể từ mồng một tháng Ba. Lý do không phải là thiếu khách, như một tờ báo đã đưa: năm ngoái là năm đông khách nhất từ trước đến nay của bảo tàng. Đơn giản là tòa nhà cần mái mới. Hầu hết đồ chơi sẽ được chuyển sang tòa thị chính cho đến khi xong việc, nhưng những ngôi nhà búp bê nổi tiếng thì không, vì chúng quá dễ vỡ."
+    },
+    {
+     "who": "Newsreader",
+     "voice": "bf_isabella",
+     "en": "And finally, a cow that had been missing for nine days has turned up on a golf course, four kilometres from her farm. Players had seen her every morning, but they'd all thought she was there to keep the grass short. The farmer says she's in excellent health, and that she's put on a little weight.",
+     "vi": "Và cuối cùng, một con bò mất tích chín ngày đã được tìm thấy trên một sân golf, cách trang trại của nó bốn cây số. Sáng nào người chơi golf cũng nhìn thấy nó, nhưng ai cũng tưởng nó ở đó để gặm cho cỏ ngắn bớt. Người chủ trại cho biết nó rất khỏe mạnh, và còn tăng cân chút ít."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-1",
+     "prompt": "The ferry has been given a new engine.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "“It would need a new engine” chỉ là điều người ta tưởng lúc đầu. Thực tế là “the old one could be repaired”: vẫn là động cơ cũ, đã sửa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-2",
+     "prompt": "Drivers cannot take their cars across on the ferry tomorrow.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Phà chạy lại từ ngày mai, nhưng “until the weekend… only take people on foot, and no cars”: ngày mai chưa chở ô tô."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-3",
+     "prompt": "The bus drivers are not going to be on strike on Monday.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "“Bus drivers have cancelled the strike they'd planned for Monday”: cuộc đình công đã bị hủy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-4",
+     "prompt": "The bus drivers will get the pay rise that they had asked for.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Họ có được tăng lương, nhưng “less than they'd asked for”: ít hơn mức đã đòi. Câu này chỉ sai đúng một chi tiết."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-5",
+     "prompt": "The museum is closing because too few people visit it.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "“Not because of a lack of visitors”: đó là điều một tờ báo đưa sai. Lý do thật là tòa nhà “needs a new roof”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-6",
+     "prompt": "Everything in the museum will be moved to the town hall.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "“Most of the toys” chứ không phải tất cả: những ngôi nhà búp bê không được chuyển vì “too easily broken”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-7",
+     "prompt": "The golfers had noticed the cow but did not know that she was lost.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "“Players had seen her every morning”, nhưng họ tưởng con bò ở đó “to keep the grass short”, tức là không biết nó đi lạc."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-1-8",
+     "prompt": "The cow is heavier now than when she disappeared.",
+     "inOrder": true,
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "“She's put on a little weight”: nó tăng cân chút ít. Put on weight là lên cân, ngược với lose weight."
+    }
+   ],
+   "sound": {
+    "hash": "4b242dd7",
+    "bytes": 501692,
+    "seconds": 100.2,
+    "at": [
+     0.2,
+     6.76,
+     31.84,
+     52.29,
+     79.69
+    ]
+   }
+  },
+  {
+   "kind": "drill",
+   "title": "Nghe tín hiệu, hiểu ý thật",
+   "task": "Learn the phrases. Then decide what the speaker means, or complete the sentence.",
+   "words": [
+    {
+     "en": "mind you",
+     "vi": "nhưng mà này (nói bớt lại)",
+     "ex": "It's a tiny kitchen. Mind you, I hardly ever cook."
+    },
+    {
+     "en": "having said that",
+     "vi": "nói vậy chứ, tuy thế",
+     "ex": "The hotel was noisy. Having said that, the staff were wonderful."
+    },
+    {
+     "en": "all the same",
+     "vi": "dù vậy vẫn",
+     "ex": "I knew the answer, but I checked it all the same."
+    },
+    {
+     "en": "to be fair",
+     "vi": "nói cho công bằng thì",
+     "ex": "He was late. To be fair, the trains weren't running."
+    },
+    {
+     "en": "come to think of it",
+     "vi": "giờ nghĩ lại mới thấy",
+     "ex": "Come to think of it, I haven't seen her since Monday."
+    },
+    {
+     "en": "funnily enough",
+     "vi": "lạ một nỗi là",
+     "ex": "Funnily enough, we were born on the same day."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-1",
+     "prompt": "“The hotel was rather old. Having said that, I'd go back tomorrow.” What does the speaker think of the hotel?",
+     "options": [
+      "It was too old to enjoy.",
+      "It had its faults, but it was good.",
+      "It used to be better than it is now."
+     ],
+     "answer": 1,
+     "explain": "Sau “having said that” là mặt kia: “I'd go back tomorrow”, tức là ông ấy vẫn thích. Phần chê ở câu đầu không phải là kết luận."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-2",
+     "prompt": "“I've sold the car. Not that I needed the money.” What do we learn about the speaker?",
+     "options": [
+      "He had another reason for selling it.",
+      "He sold it because he needed money.",
+      "He got less money than he wanted."
+     ],
+     "answer": 0,
+     "explain": "“Not that I needed the money” chặn trước cách hiểu “bán vì thiếu tiền”: ông ấy bán vì lý do khác."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-3",
+     "prompt": "“Without that awful summer job I'd never have learnt to cook.” What is true about the speaker?",
+     "options": [
+      "She has never learnt to cook.",
+      "She could cook before she got the job.",
+      "She can cook because of the job."
+     ],
+     "answer": 2,
+     "explain": "“I'd never have learnt” là điều không xảy ra. Thực tế: cô ấy có làm công việc đó và nhờ vậy đã biết nấu ăn."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-4",
+     "prompt": "“It's a long way to the office. Mind you, I get a lot of reading done on the train.” What is the speaker's point?",
+     "options": [
+      "The journey has a good side.",
+      "The journey is a waste of time.",
+      "The office should be nearer the station."
+     ],
+     "answer": 0,
+     "explain": "“Mind you” nói bớt lời than vừa rồi: đường tuy xa nhưng đọc được nhiều sách, nên chuyến đi cũng có mặt tốt."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-5",
+     "prompt": "“A more sensible person would have gone home.” What did the speaker do?",
+     "options": [
+      "He went home early.",
+      "He sent somebody home.",
+      "He stayed where he was."
+     ],
+     "answer": 2,
+     "explain": "Điều kiện giấu trong chủ ngữ: một người biết điều hơn thì đã về. Vậy người nói đã không về mà ở lại."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-6",
+     "prompt": "“Five minutes later and we'd have missed the plane.” What happened?",
+     "options": [
+      "They missed the plane by five minutes.",
+      "They caught the plane, but only just.",
+      "The plane left five minutes late."
+     ],
+     "answer": 1,
+     "explain": "“We'd have missed” là điều không xảy ra: muộn thêm năm phút nữa thì đã lỡ, tức là họ vừa kịp."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-phong-van-2-7",
+     "prompt": "The film was far too long. ___ said that, the last half hour was brilliant. (HAVE, một từ)",
+     "answers": [
+      "Having"
+     ],
+     "explain": "Cụm cố định là “having said that”: nói vậy chứ."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-phong-van-2-8",
+     "prompt": "I don't eat much cake. ___ you, I'd never say no to one of yours. (nhưng mà này, một từ)",
+     "answers": [
+      "Mind"
+     ],
+     "explain": "“Mind you” đứng đầu câu để nói bớt lại điều vừa nói: ít ăn bánh, nhưng bánh của bạn thì không từ chối."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-9",
+     "prompt": "The weather forecast was terrible, but we went camping ___.",
+     "options": [
+      "on the contrary",
+      "in that case",
+      "in other words",
+      "all the same"
+     ],
+     "answer": 3,
+     "explain": "Dự báo xấu mà vẫn đi: all the same, dù vậy vẫn. On the contrary là “trái lại”, dùng để bác một ý vừa nêu."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-10",
+     "prompt": "He shouted at me for five minutes. ___, I had just driven into his car.",
+     "options": [
+      "For example",
+      "To be fair",
+      "In other words",
+      "As a result"
+     ],
+     "answer": 1,
+     "explain": "Câu sau đưa ra lý do bênh người kia: tôi vừa đâm vào xe ông ấy. Nói cho công bằng là “to be fair”. As a result thì ngược: vụ đâm xe là nguyên nhân, không phải kết quả."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-11",
+     "prompt": "“You look tired.” “I am. ___, I haven't had anything to eat since yesterday.”",
+     "options": [
+      "All the same",
+      "Having said that",
+      "Come to think of it",
+      "In that case"
+     ],
+     "answer": 2,
+     "explain": "Người nói chợt nhớ ra một điều giải thích cho sự mệt: “come to think of it”. Having said that phải mở ra một ý ngược lại, mà ở đây hai câu cùng chiều."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-2-12",
+     "prompt": "I'd never met the woman next to me on the plane, but ___, she'd grown up in the same street as me.",
+     "options": [
+      "in other words",
+      "for instance",
+      "on the contrary",
+      "funnily enough"
+     ],
+     "answer": 3,
+     "explain": "Hai người lạ mà lớn lên cùng một phố là chuyện trùng hợp lạ lùng: “funnily enough”. In other words chỉ dùng khi nói lại cùng một ý bằng chữ khác."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-nghe-phong-van-2-13",
+     "prompt": "I met my wife only because I missed that train. → If I ___ that train, I'd never have met my wife. (MISSED, 2–3 từ)",
+     "answers": [
+      "hadn't missed",
+      "had not missed"
+     ],
+     "explain": "Đổi sự thật thành điều không có thật thì đảo khẳng định thành phủ định và lùi thì: missed thành hadn't missed.",
+     "meaning": {
+      "en": "If I hadn't missed that train, I'd never have met my wife.",
+      "vi": "Nếu không lỡ chuyến tàu ấy thì tôi đã chẳng gặp vợ tôi."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "listen",
+   "title": "Phỏng vấn: từ thợ sửa thang máy đến nhà văn",
+   "task": "You will hear a radio interview with Carla Benning, who used to repair lifts and now writes crime novels. For each question, choose the best answer.",
+   "lines": [
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "My guest this morning is Carla Benning, whose third crime novel came out last week. Carla, before you became a writer, you repaired lifts for fourteen years. You must have been glad to get away from it.",
+     "vi": "Khách mời sáng nay của tôi là Carla Benning. Cuốn tiểu thuyết trinh thám thứ ba của chị vừa ra mắt tuần trước. Carla này, trước khi thành nhà văn, chị sửa thang máy suốt mười bốn năm. Chắc hẳn chị mừng lắm khi thoát được khỏi công việc ấy."
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "People always expect me to say yes. Actually, no. I liked the work, and I was good at it. But you spend half the day on your knees, and in the end my doctor said, that's enough. So there I was, thirty-eight, stuck at home and bored. That's when the writing started.",
+     "vi": "Ai cũng tưởng tôi sẽ nói là có. Thật ra thì không. Tôi thích việc ấy, và tôi làm giỏi. Nhưng nửa ngày làm việc là phải quỳ gối, và rốt cuộc bác sĩ của tôi bảo: đủ rồi đấy. Thế là tôi, ba mươi tám tuổi, bó chân ở nhà và buồn chán. Tôi bắt đầu viết từ dạo đó."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "So the lifts had nothing to do with the books?",
+     "vi": "Vậy là thang máy chẳng liên quan gì đến sách?"
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "Oh, they had everything to do with them. When you're repairing a lift, nobody sees you. People walk past and go on arguing, or crying, or telling lies on the phone. Without those years in other people's buildings, I'd never have learnt how people really talk. No book can teach you that.",
+     "vi": "Ồ, liên quan nhiều lắm chứ. Khi mình sửa thang máy, chẳng ai để ý thấy mình. Người ta đi ngang qua và cứ tiếp tục cãi nhau, khóc lóc, hay nói dối qua điện thoại. Không có những năm trong nhà người khác ấy, tôi đã chẳng bao giờ biết người ta thật sự nói chuyện ra sao. Không sách nào dạy được điều đó."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "But you did go on a writing course, didn't you?",
+     "vi": "Nhưng chị có đi học một khóa viết văn, phải không?"
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "I did, for one winter, and I can't say the lessons helped me much. Mind you, I met four people there who still read every page before anyone else does, and they're not polite about it. So I'd tell anybody to go. Just don't go for the teacher.",
+     "vi": "Có, một mùa đông, và nói thật là các bài học chẳng giúp tôi được bao nhiêu. Nhưng mà này, ở đó tôi quen bốn người đến giờ vẫn đọc từng trang của tôi trước tất cả mọi người, và họ chẳng nể nang gì đâu. Nên gặp ai tôi cũng khuyên đi học. Chỉ đừng đi vì người dạy."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Your first book was turned down by eleven publishers. That must have hurt.",
+     "vi": "Cuốn sách đầu tiên của chị bị mười một nhà xuất bản từ chối. Chắc là đau lắm."
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "It did. I put the thing in a drawer for a year. But when I took it out again, I could see what was wrong: the first hundred pages were terribly slow, so I cut them. If somebody had said yes straight away, that slow book would be in the shops now, with my name on it. I ought to send all eleven of them flowers.",
+     "vi": "Đau chứ. Tôi cất nó vào ngăn kéo cả năm trời. Nhưng khi lấy ra đọc lại, tôi thấy ngay chỗ dở: một trăm trang đầu chậm kinh khủng, nên tôi cắt đi. Giá mà có người gật đầu ngay thì giờ cuốn sách lê thê ấy đang nằm ngoài hiệu, in tên tôi trên bìa. Tôi nên gửi hoa cảm ơn cả mười một nhà ấy mới phải."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Readers love your detective, Inspector Moss. Is she you?",
+     "vi": "Độc giả rất mê nữ thanh tra của chị, thanh tra Moss. Đó có phải là chị không?"
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "Everybody asks that. She drives my old van and she can't cook, and that's where it ends. Moss can sit in a room and say nothing until the other person starts to talk. I'd have filled the silence after ten seconds. Not that I'm complaining. It's fun to write about somebody who can do what you can't.",
+     "vi": "Ai cũng hỏi thế. Cô ấy lái chiếc xe tải nhỏ cũ của tôi và không biết nấu ăn, giống nhau đến đó là hết. Moss có thể ngồi trong phòng, không nói một lời cho đến khi người kia mở miệng. Là tôi thì mười giây sau đã nói cho đỡ im lặng rồi. Không phải tôi than phiền gì đâu. Viết về một người làm được điều mình không làm được thì vui lắm."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Your books sell very well now. Has that changed your life?",
+     "vi": "Giờ sách của chị bán rất chạy. Điều đó có làm đời chị thay đổi không?"
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "Well, I still get up at six and I still write at the kitchen table. The real change is the letters. A man in Norway sent me four pages about a mistake I'd made with a lock. He was quite right, too, so I've put him in the new book.",
+     "vi": "Thì tôi vẫn dậy lúc sáu giờ và vẫn viết ở bàn bếp. Thay đổi thật sự là thư từ. Một ông ở Na Uy gửi cho tôi bốn trang về một lỗi tôi viết sai về cái ổ khóa. Mà ông ấy đúng thật, nên tôi đã cho ông ấy vào cuốn mới."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "And finally, should people who want to write give up their jobs?",
+     "vi": "Và câu cuối: người muốn viết có nên bỏ việc không?"
+    },
+    {
+     "who": "Carla",
+     "voice": "bf_emma",
+     "en": "No, keep the job as long as you can. Having said that, don't wait for a quiet year either, because it never comes. Half an hour before breakfast, every day, is worth more than a month by the sea.",
+     "vi": "Không, cứ giữ việc chừng nào còn giữ được. Nói vậy chứ cũng đừng đợi đến một năm rảnh rang, vì năm ấy chẳng bao giờ đến. Mỗi ngày nửa tiếng trước bữa sáng còn đáng giá hơn cả tháng ngồi bên bờ biển."
+    },
+    {
+     "who": "Interviewer",
+     "voice": "bm_george",
+     "en": "Carla Benning, thank you very much.",
+     "vi": "Cảm ơn chị Carla Benning rất nhiều."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-1",
+     "prompt": "Why did Carla stop repairing lifts?",
+     "options": [
+      "She had become bored with the work.",
+      "It had become bad for her health.",
+      "She wanted to spend her time writing."
+     ],
+     "answer": 1,
+     "explain": "“You spend half the day on your knees… my doctor said, that's enough”: vì đầu gối và lời bác sĩ. Cô chán là chuyện sau đó, khi “stuck at home”; còn công việc thì “I liked the work”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-2",
+     "prompt": "What does Carla say about her years as a lift engineer?",
+     "options": [
+      "They gave her plenty of time to read.",
+      "People there used to tell her their problems.",
+      "They taught her how people speak."
+     ],
+     "answer": 2,
+     "explain": "“Without those years… I'd never have learnt how people really talk”: thực tế là cô đã học được điều đó. Không ai kể chuyện riêng cho cô cả, vì “nobody sees you”: họ nói với nhau, cô chỉ nghe thấy."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-3",
+     "prompt": "Why would Carla recommend a writing course?",
+     "options": [
+      "Because of the other students",
+      "Because of what the teacher says",
+      "Because you write more regularly"
+     ],
+     "answer": 0,
+     "explain": "Sau “mind you” là lý do thật: “I met four people there who still read every page”. Về người dạy thì cô nói ngược lại: “don't go for the teacher”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-4",
+     "prompt": "How does Carla feel now about the publishers who said no?",
+     "options": [
+      "She thinks they took too long to answer.",
+      "She is still hurt by what they wrote.",
+      "She believes that they helped her."
+     ],
+     "answer": 2,
+     "explain": "“If somebody had said yes straight away, that slow book would be in the shops now”: nhờ bị từ chối mà cô sửa được sách, nên cô muốn gửi hoa cho họ. Slow nói về trang sách, không nói về các nhà xuất bản."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-5",
+     "prompt": "In what way is Carla different from her detective?",
+     "options": [
+      "Carla is a much worse cook.",
+      "Carla finds it hard to keep quiet.",
+      "Carla drives a different kind of van."
+     ],
+     "answer": 1,
+     "explain": "Moss ngồi im được, còn Carla “I'd have filled the silence after ten seconds”: là cô thì đã nói ngay. Chuyện chiếc xe và nấu ăn là điểm giống nhau."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-6",
+     "prompt": "According to Carla, what has changed because of her success?",
+     "options": [
+      "Her readers write to her.",
+      "She works at different times.",
+      "She has found a better place to write."
+     ],
+     "answer": 0,
+     "explain": "“The real change is the letters”: độc giả viết thư cho cô, như ông người Na Uy. Giờ giấc và chỗ viết thì vẫn vậy: “still get up at six”, “still write at the kitchen table”."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-nghe-phong-van-3-7",
+     "prompt": "What does Carla advise people who want to write?",
+     "options": [
+      "To wait until their life is less busy",
+      "To begin now without leaving their job",
+      "To spend some time in a quiet place"
+     ],
+     "answer": 1,
+     "explain": "“Keep the job” và “don't wait for a quiet year”: cứ giữ việc và viết ngay, mỗi ngày nửa tiếng. Một tháng bên bờ biển là thứ cô cho là kém hơn."
+    }
+   ],
+   "sound": {
+    "hash": "01cc1e49",
+    "bytes": 963572,
+    "seconds": 192.6,
+    "at": [
+     0.2,
+     14.85,
+     36.43,
+     39.98,
+     62.86,
+     66.09,
+     85.97,
+     92.14,
+     116.88,
+     122.33,
+     146.5,
+     151.82,
+     169.9,
+     174.2,
+     189.63
+    ]
+   }
+  }
+ ]
+}

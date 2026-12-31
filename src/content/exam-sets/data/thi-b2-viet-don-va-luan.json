@@ -1,0 +1,407 @@
+{
+ "slug": "thi-b2-viet-don-va-luan",
+ "level": "B2",
+ "vi": "Viết thư xin việc và bài luận",
+ "lead": "Bạn sẽ viết được một lá thư xin việc trả lời đúng từng điều quảng cáo cần, và một bài luận có đủ hai ghi chú của đề cùng một ý của riêng bạn, mỗi bài 140 đến 190 từ.",
+ "how": {
+  "title": "Cách viết thư xin việc và bài luận B2",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Phần viết của nhiều kỳ thi B2 có hai dạng này, mỗi bài thường **140 đến 190 từ**. **Thư xin việc**: đề cho một mẩu quảng cáo, bạn viết thư trả lời. **Bài luận**: đề cho một nhận định hoặc câu hỏi kèm **hai ghi chú**, và bạn phải thêm **một ý của riêng mình**. Bài thường được chấm theo bốn điều: có trả lời đủ các điểm của đề không, bố cục, giọng văn, và ngôn ngữ có đúng và phong phú không."
+   },
+   {
+    "kind": "text",
+    "body": "**Bước 1:** gạch dưới từng điều đề đòi và đánh số. **Bước 2:** cạnh mỗi số, ghi vài chữ về một việc thật của bạn hoặc một ví dụ, chưa viết câu. **Bước 3:** xếp các số vào đoạn, mỗi đoạn một ý chính. **Bước 4:** viết, vừa viết vừa nhìn lại các số. **Bước 5:** để dành năm phút cuối để soát: đủ các số chưa, bao nhiêu từ, có dạng rút gọn nào không, động từ có thiếu -s không."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Thư xin việc",
+     "Viết gì",
+     "Câu dùng được"
+    ],
+    "rows": [
+     [
+      "Lời chào",
+      "Biết tên thì ghi tên, không biết thì Sir or Madam",
+      "Dear Ms Reed, / Dear Sir or Madam,"
+     ],
+     [
+      "Mở đầu",
+      "Xin việc nào, thấy quảng cáo ở đâu",
+      "I am writing to apply for the position of…, which I saw advertised in…"
+     ],
+     [
+      "Kinh nghiệm",
+      "Việc đã làm, đặt cạnh điều họ cần",
+      "I have two years' experience in… / This has taught me to…"
+     ],
+     [
+      "Vì sao hợp",
+      "Điểm mạnh, điều bạn thích ở việc này",
+      "What attracts me to the job is…"
+     ],
+     [
+      "Câu hỏi",
+      "Một điều quảng cáo không nói",
+      "I would be grateful if you could tell me whether…"
+     ],
+     [
+      "Kết thư",
+      "Khi nào phỏng vấn được, lời chào cuối",
+      "I am available for interview… / Yours sincerely, (có tên) / Yours faithfully, (Sir or Madam)"
+     ]
+    ]
+   },
+   {
+    "kind": "example",
+    "en": "Although I have never worked in a school, I have looked after my neighbour's two sons every Saturday for three years, so I am used to keeping children busy.",
+    "vi": "Tuy chưa từng làm việc ở trường học, tôi đã trông hai cậu con trai của nhà hàng xóm mỗi thứ Bảy suốt ba năm nay, nên tôi quen với việc bày trò cho trẻ con.",
+    "note": "Quảng cáo ghi “experience with children”. Nếu chỉ chép lại “I have experience with children” thì người đọc không tin. Câu này nêu một việc thật, làm bao lâu, và việc ấy cho thấy điều gì. Chưa đủ kinh nghiệm thì nhận thẳng bằng although rồi đưa ra điều bạn có."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Bài luận",
+     "Viết gì",
+     "Câu dùng được"
+    ],
+    "rows": [
+     [
+      "Mở bài",
+      "Nêu vấn đề bằng lời của mình",
+      "It is often said that…"
+     ],
+     [
+      "Đoạn 2",
+      "Ghi chú thứ nhất: ý, lý do, ví dụ",
+      "As far as cost is concerned, …"
+     ],
+     [
+      "Đoạn 3",
+      "Ghi chú thứ hai: ý, lý do, ví dụ",
+      "Another point to consider is… / This is particularly true of…"
+     ],
+     [
+      "Đoạn 4",
+      "Ý của riêng bạn",
+      "What is often forgotten is that…"
+     ],
+     [
+      "Kết bài",
+      "Trả lời thẳng câu hỏi của đề",
+      "On the whole, I believe that…"
+     ]
+    ]
+   },
+   {
+    "kind": "mistake",
+    "wrong": "I am writing to apply the job of receptionist.",
+    "right": "I am writing to apply for the job of receptionist.",
+    "why": "Apply for + công việc, apply to + công ty hoặc trường. Đây là câu đầu tiên người ta đọc, nên sai ở đây rất đáng tiếc."
+   },
+   {
+    "kind": "tip",
+    "body": "**Bẫy hay gặp.** Một: bỏ sót một điểm, thường là câu hỏi trong thư hoặc ý riêng trong bài luận. Hai: chép nguyên câu của đề, mà chữ chép thì không cho thấy bạn viết được gì. Ba: lẫn giọng, như I'm, a lot of stuff, Hi trong một lá thư trang trọng. Bốn: kết luận mà không nói rõ bạn đồng ý hay không."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Đánh số các điều đề đòi, viết xong soát lại từng số.",
+     "Thư xin việc: mỗi điều họ cần đi kèm một việc thật của bạn.",
+     "Bài luận: mỗi ghi chú một đoạn, ý riêng một đoạn, kết bài nói rõ ý mình.",
+     "Dùng lời của mình, viết đủ I am, do not, không rút gọn."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "drill",
+   "title": "Mười cụm cho thư xin việc và bài luận",
+   "task": "Learn the phrases. Then choose the best answer, write the missing word or put the sentence right.",
+   "words": [
+    {
+     "en": "apply for the position of",
+     "vi": "nộp đơn xin vị trí",
+     "ex": "I would like to apply for the position of assistant manager."
+    },
+    {
+     "en": "meet the requirements",
+     "vi": "đáp ứng các yêu cầu",
+     "ex": "Only two of the applicants met all the requirements."
+    },
+    {
+     "en": "have experience in + V-ing",
+     "vi": "có kinh nghiệm làm gì",
+     "ex": "She has five years' experience in teaching adults."
+    },
+    {
+     "en": "be available for interview",
+     "vi": "có thể đến phỏng vấn",
+     "ex": "I am available for interview on any day next week."
+    },
+    {
+     "en": "I would be grateful if you could",
+     "vi": "tôi rất biết ơn nếu ông bà có thể",
+     "ex": "I would be grateful if you could send me some more information."
+    },
+    {
+     "en": "what attracts me to … is",
+     "vi": "điều khiến tôi muốn đến với … là",
+     "ex": "What attracts me to this company is its work with young people."
+    },
+    {
+     "en": "it is often said that",
+     "vi": "người ta hay nói rằng",
+     "ex": "It is often said that money cannot buy happiness."
+    },
+    {
+     "en": "as far as … is concerned",
+     "vi": "xét về mặt, còn về",
+     "ex": "As far as price is concerned, the train is the better choice."
+    },
+    {
+     "en": "this is particularly true of",
+     "vi": "điều này đặc biệt đúng với",
+     "ex": "City life can be lonely. This is particularly true of older people."
+    },
+    {
+     "en": "on the whole",
+     "vi": "nhìn chung",
+     "ex": "There were a few problems, but on the whole the trip went well."
+    }
+   ],
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-viet-don-va-luan-1-1",
+     "prompt": "Which is the best first sentence for a letter of application?",
+     "options": [
+      "My name is Huy and I need a job as a museum guide.",
+      "I saw your advert for a museum guide and it sounds great!",
+      "I am writing to apply for the position of museum guide."
+     ],
+     "answer": 2,
+     "explain": "“I am writing to apply for the position of…” nói ngay lý do viết thư, giọng trang trọng. Hai câu kia đúng ngữ pháp, nhưng một câu cộc lốc, một câu suồng sã; tên bạn thì để ở cuối thư."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-don-va-luan-1-2",
+     "prompt": "I would like to apply ___ the position of night receptionist. (một từ)",
+     "answers": [
+      "for"
+     ],
+     "explain": "Apply for + công việc. Apply to đi với công ty hoặc trường: apply to the hotel."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-viet-don-va-luan-1-3",
+     "prompt": "I believe that I ___ all the requirements in your advertisement.",
+     "options": [
+      "reach",
+      "meet",
+      "do",
+      "make"
+     ],
+     "answer": 1,
+     "explain": "“Meet the requirements”: đáp ứng các yêu cầu, giống meet a deadline. Reach đi với agreement hoặc decision, không đi với requirements."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-don-va-luan-1-4",
+     "prompt": "I have three years' experience ___ working with elderly people. (một từ)",
+     "answers": [
+      "in",
+      "of"
+     ],
+     "explain": "Experience in + V-ing, hoặc experience of + V-ing. Cũng nhớ dấu ' sau years: three years' experience."
+    },
+    {
+     "kind": "correct",
+     "id": "thi-b2-viet-don-va-luan-1-5",
+     "wrong": "I have worked in a hotel since two years.",
+     "answers": [
+      "I have worked in a hotel for two years.",
+      "I have been working in a hotel for two years.",
+      "I have worked in a hotel for the last two years.",
+      "I have worked in a hotel for the past two years."
+     ],
+     "explain": "Two years là khoảng thời gian nên đi với for. Since đi với mốc bắt đầu: since 2024, since May."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-viet-don-va-luan-1-6",
+     "prompt": "You want to know the working hours. Which question fits best in a letter of application?",
+     "options": [
+      "I would be grateful if you could tell me what the working hours are.",
+      "I would be grateful if you could tell me what are the working hours.",
+      "Please tell me the working hours, because I really have to know."
+     ],
+     "answer": 0,
+     "explain": "Giọng lịch sự và đúng trật tự câu hỏi gián tiếp: “what the working hours are”. Câu thứ hai đảo are lên trước nên sai ngữ pháp, câu thứ ba nghe như ra lệnh."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-don-va-luan-1-7",
+     "prompt": "I am ___ for interview on any weekday after four o'clock. (có thể đến, một từ)",
+     "answers": [
+      "available",
+      "free"
+     ],
+     "explain": "“Available for interview”: có thể đến phỏng vấn. Cụm này thường không có an trước interview; free cũng hiểu được nhưng kém trang trọng hơn."
+    },
+    {
+     "kind": "reorder",
+     "id": "thi-b2-viet-don-va-luan-1-8",
+     "prompt": "Điều khiến tôi muốn làm việc này là cơ hội được đi đây đi đó.",
+     "words": [
+      "What",
+      "attracts",
+      "me",
+      "to",
+      "the",
+      "job",
+      "is",
+      "the",
+      "chance",
+      "to",
+      "travel."
+     ],
+     "also": [
+      [
+       "The",
+       "chance",
+       "to",
+       "travel",
+       "is",
+       "what",
+       "attracts",
+       "me",
+       "to",
+       "the",
+       "job."
+      ]
+     ],
+     "explain": "What + động từ + … + is: what đứng thay “điều mà”. Cả cụm “What attracts me to the job” là chủ ngữ của is. Đảo lại, “The chance to travel is what attracts me to the job”, cũng đúng."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-viet-don-va-luan-1-9",
+     "prompt": "The statement is “No child under twelve should have a mobile phone.” Which is the best first sentence for the essay?",
+     "options": [
+      "No child under twelve should have a mobile phone.",
+      "It is often said that small children are better off without a phone.",
+      "In this essay I will write about the statement and my notes."
+     ],
+     "answer": 1,
+     "explain": "“It is often said that…” đưa vấn đề ra bằng lời của mình. Câu thứ nhất chép nguyên đề, câu thứ ba chưa nói được điều gì."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-don-va-luan-1-10",
+     "prompt": "As ___ as safety is concerned, the new road is a great improvement. (một từ)",
+     "answers": [
+      "far"
+     ],
+     "explain": "As far as + chủ đề + is concerned: xét về mặt. Danh từ số nhiều thì là are concerned."
+    },
+    {
+     "kind": "fill-blank",
+     "id": "thi-b2-viet-don-va-luan-1-11",
+     "prompt": "Learning a language takes patience, and this is particularly true ___ grammar. (một từ)",
+     "answers": [
+      "of",
+      "for",
+      "with"
+     ],
+     "explain": "“This is particularly true of…”: điều này đặc biệt đúng với. For cũng được dùng, nhưng of hay gặp hơn trong bài viết."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b2-viet-don-va-luan-1-12",
+     "prompt": "Both sides have good arguments. ___, however, I believe that the advantages are greater.",
+     "options": [
+      "By the way",
+      "At the end",
+      "On the whole",
+      "For instance"
+     ],
+     "answer": 2,
+     "explain": "“On the whole” cân nhắc lại tất cả rồi mới kết luận: nhìn chung. At the end chỉ là “ở cuối” một thứ gì đó: at the end of the film."
+    }
+   ]
+  },
+  {
+   "kind": "write",
+   "title": "Thư xin việc ở một thủy cung",
+   "task": "You have seen this advertisement on the internet. Write your letter of application in 140–190 words in an appropriate style.",
+   "given": [
+    {
+     "title": "Summer guides wanted",
+     "lines": [
+      "The Harbour Aquarium is looking for guides for July and August.",
+      "You will show visitors our fish and sea animals and answer their questions, in English and in at least one other language.",
+      "Are you good with people of all ages?",
+      "Do you stay calm when everything happens at once?",
+      "Have you ever worked with customers or guests?",
+      "You do not need to know anything about fish: we will teach you.",
+      "Write to Ms Karen Holt and tell us why you are the right person. If there is anything you would like to know, please ask."
+     ]
+    }
+   ],
+   "prompt": "Viết thư gửi bà Karen Holt để xin làm hướng dẫn viên mùa hè ở thủy cung (aquarium). Nói bạn xin việc nào, trả lời từng điều quảng cáo hỏi bằng một việc có thật của bạn, và hỏi một điều bạn muốn biết.",
+   "hints": [
+    "Dear Ms Holt, (biết tên người nhận, nên cuối thư là Yours sincerely)",
+    "Đoạn 1, việc nào, thấy ở đâu: I am writing to apply for the position of … , which I saw advertised …",
+    "Đoạn 2, việc đã làm với khách, lúc bận rộn thì sao: For the last … I have worked … , so I am used to …",
+    "Đoạn 3, ngoại ngữ và lý do muốn làm: As far as languages are concerned, … / What attracts me to the job is …",
+    "Đoạn 4, một câu hỏi: I would be grateful if you could tell me whether …",
+    "Kết thư: I am available for interview … / I look forward to hearing from you. / Yours sincerely,"
+   ],
+   "model": "Dear Ms Holt,\n\nI am writing to apply for the position of summer guide, which I saw advertised on your website.\n\nI am a student of tourism in Da Nang. For the last two years I have worked at the reception desk of a small hotel every weekend, so I am used to dealing with everybody from small children to retired couples. When thirty people arrive at once and somebody has lost a key, I stay calm and do one thing at a time.\n\nAs far as languages are concerned, I speak Vietnamese and English, and I can hold a simple conversation in Korean. Although I know very little about fish, I learn quickly, and what attracts me to the job is the chance to explain something new to curious people every day.\n\nI would be grateful if you could tell me whether guides have to work every weekend, as I have an examination on the second Saturday in July.\n\nI am available for interview at any time in June, and I look forward to hearing from you.\n\nYours sincerely,\n\nNguyen Thu Trang",
+   "checklist": [
+    "Đoạn đầu nói rõ xin việc nào và thấy quảng cáo ở đâu.",
+    "Đủ bốn điều họ cần: hợp với mọi lứa tuổi, bình tĩnh, đã làm với khách, ngoại ngữ; mỗi điều có một chi tiết cụ thể.",
+    "Có một câu hỏi lịch sự về điều quảng cáo không nói.",
+    "Giọng trang trọng, không rút gọn; Dear Ms Holt đi với Yours sincerely.",
+    "Dài 140 đến 190 từ, chia đoạn rõ ràng."
+   ],
+   "minWords": 140
+  },
+  {
+   "kind": "write",
+   "title": "Bài luận: học nấu ăn ở trường",
+   "task": "In your English class you have been talking about what children should learn at school. Now your teacher has asked you to write an essay. Write 140–190 words, use all the notes and give reasons for your point of view.",
+   "given": [
+    {
+     "title": "Every child should learn to cook at school. Do you agree?",
+     "lines": [
+      "Write about:",
+      "1. Health",
+      "2. Money",
+      "3. … (your own idea)"
+     ]
+    }
+   ],
+   "prompt": "Viết bài luận trả lời câu hỏi: có nên dạy mọi trẻ em nấu ăn ở trường không. Viết về sức khỏe, về tiền bạc, và một ý thứ ba do bạn tự nghĩ ra, rồi nói rõ bạn có đồng ý không.",
+   "hints": [
+    "Mở bài, nêu vấn đề bằng lời mình: It is often said that … / But should … ?",
+    "Đoạn 2, sức khỏe: As far as health is concerned, … / Children who can … do not have to …",
+    "Đoạn 3, tiền bạc, có thể nêu cả hai mặt: Another point to consider is … / On the other hand, …",
+    "Đoạn 4, ý của bạn, chẳng hạn làm việc cùng nhau, truyền thống gia đình, thời gian học: What is often forgotten is that …",
+    "Kết bài, trả lời thẳng: On the whole, I agree … because … / I do not believe that … , unless …"
+   ],
+   "model": "It is often said that young people leave school without knowing how to look after themselves. Would this change if every child had cooking lessons?\n\nAs far as health is concerned, there is a lot to be said for the idea. Children who can make a simple soup do not have to live on crisps when their parents come home late. They also learn what is really in their food.\n\nAnother point to consider is money. A meal made at home usually costs much less than one from a restaurant, and this is particularly important for students and young families. On the other hand, kitchens are expensive, and not every school can afford one.\n\nWhat is often forgotten is that cooking teaches children to work together. Four pupils who have to put a meal on the table in an hour soon learn to plan, to share the work and to clean up afterwards.\n\nOn the whole, I agree with the statement. One lesson a week would be enough, and children would use what they learnt for the rest of their lives.",
+   "checklist": [
+    "Mở bài nêu vấn đề bằng lời của bạn, không chép câu của đề.",
+    "Đủ ba ý: sức khỏe, tiền bạc và ý riêng của bạn, mỗi ý một đoạn.",
+    "Mỗi ý có một lý do hoặc một ví dụ cụ thể.",
+    "Kết bài trả lời thẳng bạn có đồng ý hay không.",
+    "Dài 140 đến 190 từ, không rút gọn, các đoạn nối nhau bằng cụm từ nối."
+   ],
+   "minWords": 140
+  }
+ ]
+}

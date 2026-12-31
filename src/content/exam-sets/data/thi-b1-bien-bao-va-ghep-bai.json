@@ -1,0 +1,426 @@
+{
+ "slug": "thi-b1-bien-bao-va-ghep-bai",
+ "level": "B1",
+ "vi": "Hiểu biển báo, tin nhắn và ghép người với quảng cáo",
+ "lead": "Bạn sẽ đọc được biển báo và tin nhắn ngắn nói ai phải làm gì, khi nào, nếu không thì sao. Sau đó bạn tìm được cho mỗi người đúng một quảng cáo hợp với mọi điều người đó cần.",
+ "how": {
+  "title": "Cách làm bài biển báo và bài ghép người với quảng cáo",
+  "blocks": [
+   {
+    "kind": "text",
+    "body": "Nhiều kỳ thi mở đầu phần Đọc bằng vài tấm biển, tin nhắn hay email rất ngắn: với mỗi bài, bạn chọn câu nói đúng điều nó nói. Tiếp theo thường là bài ghép: có vài người, mỗi người cần vài điều, và **số quảng cáo nhiều hơn số người**."
+   },
+   {
+    "kind": "table",
+    "headers": [
+     "Trên biển có",
+     "Nghĩa là",
+     "Đừng hiểu thành"
+    ],
+    "rows": [
+     [
+      "even if you have a card",
+      "kể cả khi bạn có thẻ, có thẻ cũng vậy thôi",
+      "chỉ khi bạn có thẻ"
+     ],
+     [
+      "unless you have a card",
+      "trừ khi bạn có thẻ, tức là nếu bạn không có thẻ",
+      "nếu bạn có thẻ"
+     ],
+     [
+      "until Friday",
+      "cho đến thứ Sáu, sau đó thì thôi",
+      "từ thứ Sáu trở đi"
+     ],
+     [
+      "by Friday",
+      "muộn nhất là thứ Sáu, sớm hơn càng tốt",
+      "phải đúng ngày thứ Sáu"
+     ],
+     [
+      "up to an hour before the film",
+      "lúc nào cũng được, miễn là còn ít nhất một tiếng nữa mới đến giờ phim",
+      "trong một tiếng cuối cùng"
+     ],
+     [
+      "under ten, over ten",
+      "chưa đến mười, trên mười",
+      "có tính cả số mười"
+     ],
+     [
+      "free of charge",
+      "miễn phí",
+      "phải trả tiền"
+     ],
+     [
+      "no longer possible",
+      "không còn được nữa",
+      "không lâu, không dài"
+     ],
+     [
+      "The gate will be locked.",
+      "Cổng sẽ bị khóa. (will be + V3: không cần nói ai khóa)",
+      "Cổng sẽ khóa cái gì đó."
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước với biển báo và tin nhắn.** Một: xem ai viết cho ai. Hai: gạch chân từ nói về luật (must, only, unless), các con số và giờ giấc. Ba: tự nói lại bằng một câu tiếng Việt: ai làm gì, khi nào, nếu không thì sao. Bốn: lúc đó mới đọc các lựa chọn. Chọn một câu rồi, bạn hãy chỉ ra được hai câu kia sai ở chữ nào."
+   },
+   {
+    "kind": "example",
+    "en": "This lift is only for guests with heavy bags. Everyone else, please take the stairs.",
+    "vi": "Thang máy này chỉ dành cho khách có hành lý nặng. Những người khác xin đi cầu thang bộ.",
+    "note": "Câu “You should walk up if you have no heavy bags” đúng, vì everyone else là những người không có hành lý nặng. Câu “This lift is too heavy to use” nhặt lại chữ heavy và lift nhưng nói chuyện khác."
+   },
+   {
+    "kind": "tip",
+    "body": "Cái bẫy hay gặp: câu sai dùng lại **đúng những từ trên biển**, còn câu đúng nói bằng từ khác. Cũng nên nghi ngờ những từ quá mạnh như **everybody, never, all day** khi tấm biển chỉ nói về một số người hay vài giờ."
+   },
+   {
+    "kind": "text",
+    "body": "**Các bước với bài ghép.** Một: đọc về từng người và đánh số những điều người đó cần, thường là ba. Hai: tìm trong các quảng cáo điều dễ kiểm tra nhất trước: ngày, giờ, tuổi. Ba: quảng cáo nào sai **dù chỉ một điều** thì gạch đi, kể cả khi mọi điều khác đều hợp. Ví dụ Nam mới tập bơi và chỉ rảnh cuối tuần: lớp học thứ Bảy, rẻ, gần nhà mà ghi **for good swimmers** thì vẫn phải gạch. Bốn: với quảng cáo thừa, tìm ra vì sao nó không hợp ai. Nếu không tìm ra, hãy xem lại người gần với nó nhất."
+   },
+   {
+    "kind": "mistake",
+    "wrong": "Unless you don't have a card, you can't come in.",
+    "right": "Unless you have a card, you can't come in.",
+    "why": "Unless đã có nghĩa là if… not, nên ở đây không thêm not nữa. Câu đúng nghĩa là: không có thẻ thì không được vào."
+   },
+   {
+    "kind": "summary",
+    "points": [
+     "Tìm từ nói về luật trước: only, unless, until, by, up to, even if.",
+     "Tự nói lại ý của tấm biển rồi mới đọc các lựa chọn.",
+     "Một từ giống trên biển chưa làm cho lựa chọn thành đúng.",
+     "Bài ghép: quảng cáo phải hợp với mọi điều người đó cần, không phải với phần lớn."
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "kind": "read",
+   "title": "Bốn tấm biển",
+   "task": "Read the four notices. For each notice, choose the sentence that says what it means.",
+   "texts": [
+    {
+     "title": "Notice 1: at a swimming pool",
+     "paras": [
+      "Children under ten may only swim if an adult is in the water with them. Watching from the café is not enough."
+     ]
+    },
+    {
+     "title": "Notice 2: in a supermarket car park",
+     "paras": [
+      "Parking is free for two hours if you show your shopping receipt at the exit. Without a receipt, you pay £5."
+     ]
+    },
+    {
+     "title": "Notice 3: on the website of a train company",
+     "paras": [
+      "You can change your ticket free of charge up to 24 hours before your train leaves. After that, changes are no longer possible."
+     ]
+    },
+    {
+     "title": "Notice 4: on a new phone",
+     "paras": [
+      "Do not open this box unless you are sure that you want to keep the phone. We do not take back phones in opened boxes."
+     ]
+    }
+   ],
+   "gloss": {
+    "receipt": "hóa đơn, giấy in ra khi trả tiền",
+    "take back": "nhận lại hàng đã bán",
+    "under ten": "dưới mười tuổi",
+    "free of charge": "miễn phí",
+    "up to": ""
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-1-1",
+     "prompt": "Notice 1 (swimming pool): What does it say?",
+     "options": [
+      "Parents may look after small children from the café.",
+      "A child of nine needs an adult in the pool with them.",
+      "Children of twelve must have an adult in the water."
+     ],
+     "answer": 1,
+     "explain": "“Children under ten may only swim if an adult is in the water with them”: chín tuổi là dưới mười, nên cần người lớn xuống nước cùng. Ngồi ở café thì “not enough”, còn trẻ mười hai tuổi không thuộc luật này."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-1-2",
+     "prompt": "Notice 2 (car park): What does it say?",
+     "options": [
+      "Drivers who cannot show a receipt have to pay.",
+      "Customers can leave their cars here free all day.",
+      "Everybody pays £5 first and gets it back at the exit."
+     ],
+     "answer": 0,
+     "explain": "“Without a receipt, you pay £5”: không có hóa đơn thì phải trả tiền. Người có hóa đơn cũng chỉ được miễn phí “for two hours”, không phải all day."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-1-3",
+     "prompt": "Notice 3 (train tickets): What does it say?",
+     "options": [
+      "It costs extra to change your ticket a week before you travel.",
+      "You can still change your ticket an hour before the train leaves.",
+      "If you want a different train, change your ticket at least a day before."
+     ],
+     "answer": 2,
+     "explain": "“Up to 24 hours before your train leaves” nghĩa là muộn nhất là một ngày trước khi tàu chạy; sau đó thì “no longer possible”. Đổi trước một tuần vẫn “free of charge”, không mất thêm tiền."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-1-4",
+     "prompt": "Notice 4 (new phone): What does it say?",
+     "options": [
+      "You can only return the phone if its box is still closed.",
+      "You should open the box and try the phone before you decide.",
+      "You must put the phone back in its box when you are not using it."
+     ],
+     "answer": 0,
+     "explain": "“We do not take back phones in opened boxes”: hộp đã mở thì cửa hàng không nhận lại. Mở ra thử rồi mới quyết định là đúng điều tấm biển bảo đừng làm (“do not open this box unless you are sure”)."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bốn tin nhắn ngắn",
+   "task": "Read the four messages. For each message, choose the correct answer.",
+   "texts": [
+    {
+     "title": "Message 1: from the library to Ms Tran",
+     "paras": [
+      "The book that you asked for is here. We will keep it for you at the front desk until 6 p.m. on Saturday. If you have not come by then, the next reader on our list will get it."
+     ]
+    },
+    {
+     "title": "Message 2: from Mark to Lan",
+     "paras": [
+      "The meeting with our visitors is now at 3, not at 2, so there is no need to hurry back from lunch. But could you bring the photos? They are on my desk, not in the cupboard."
+     ]
+    },
+    {
+     "title": "Message 3: from the manager of an office",
+     "paras": [
+      "To all staff: from Monday the back door will be locked at 6 p.m. If you work later than that, please leave by the main entrance and write your name in the book at the desk."
+     ]
+    },
+    {
+     "title": "Message 4: from the owner of a building to the people who live there",
+     "paras": [
+      "There will be no water tomorrow from 9 to 12, because we have to repair the pipes. Please do not use the washing machines until I write to you again, even if you have water before 12."
+     ]
+    }
+   ],
+   "gloss": {
+    "washing machines": "máy giặt",
+    "staff": "nhân viên",
+    "book that you asked for": "quyển sách bạn hỏi mượn",
+    "book at the desk": "quyển sổ ở quầy lễ tân",
+    "front desk": "quầy ở gần lối vào",
+    "visitors": "khách đến làm việc",
+    "later than that": "muộn hơn giờ đó",
+    "back door": "cửa sau",
+    "locked": "khóa lại",
+    "leave by": "ra về bằng (cửa nào)",
+    "have to": "phải"
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-2-1",
+     "prompt": "Message 1: What should Ms Tran do if she still wants the book?",
+     "options": [
+      "Wait for another message after Saturday.",
+      "Ask the library to put her name on the list.",
+      "Pick it up by six o'clock on Saturday."
+     ],
+     "answer": 2,
+     "explain": "Thư viện giữ sách “until 6 p.m. on Saturday”; đến lúc đó chị chưa tới thì người khác được mượn. List trong tin là danh sách những người đang chờ sau chị, chị không cần ghi tên nữa."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-2-2",
+     "prompt": "Message 2: What does Mark want Lan to do?",
+     "options": [
+      "Come back from lunch earlier than usual.",
+      "Get some photos from his desk.",
+      "Put the photos back in the cupboard."
+     ],
+     "answer": 1,
+     "explain": "“Could you bring the photos? They are on my desk”: Mark nhờ Lan lấy ảnh trên bàn. Buổi họp lùi lại nên “no need to hurry back”, và trong cupboard thì không có ảnh."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-2-3",
+     "prompt": "Message 3: What does the manager say?",
+     "options": [
+      "Nobody may stay in the building after six.",
+      "Staff who leave after six have to use another door.",
+      "Everybody has to write their name in a book every evening."
+     ],
+     "answer": 1,
+     "explain": "Cửa sau khóa lúc sáu giờ, ai làm muộn hơn thì “leave by the main entrance”, tức là đi cửa khác. Chỉ những người về muộn mới phải ghi tên, không phải everybody."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-2-4",
+     "prompt": "Message 4: When can people use the washing machines again?",
+     "options": [
+      "When they get another message from the owner.",
+      "As soon as there is water in the building.",
+      "At twelve o'clock, when the repairs end."
+     ],
+     "answer": 0,
+     "explain": "“Do not use the washing machines until I write to you again”: phải chờ tin tiếp theo. Có nước sớm cũng chưa được dùng, vì chủ nhà viết “even if you have water before 12”."
+    }
+   ]
+  },
+  {
+   "kind": "read",
+   "title": "Bốn người và sáu lớp nấu ăn",
+   "task": "The people below all want to take a cooking class. Read about the four people and the six classes. Decide which class would be the best for each person. There are two classes that you do not need.",
+   "texts": [
+    {
+     "title": "The people",
+     "paras": [
+      "On weekdays Mai works until seven. She has never cooked before, and she wants to learn a few quick dishes for the evening. She does not eat meat or fish.",
+      "At home Oliver does all the cooking, and he is good at it. He would like to learn some dishes from another country. He is only in town for one Wednesday, and he wants to sit down and eat with the rest of the group.",
+      "At the weekend Thu wants to make a birthday cake with her sons, who are six and nine. They would like to take the cake home.",
+      "This winter Peter wants to bake bread for the first time. He lives far from town and has no car, so he has to learn at home. He would like to ask the teacher questions while he is working."
+     ]
+    },
+    {
+     "title": "The Family Kitchen",
+     "paras": [
+      "Beginners are welcome! On Mondays at six we cook quick dinners without meat or fish. On Saturdays we make birthday cakes, and you can take yours home. Bring your children too, if they are over ten."
+     ]
+    },
+    {
+     "title": "Open Oven",
+     "paras": [
+      "Never made bread? Join our live class on the internet every Sunday morning. You work in your own kitchen. The teacher watches you on the screen and answers you while you bake."
+     ]
+    },
+    {
+     "title": "Spice Road",
+     "paras": [
+      "One day, one country, five new dishes! On Tuesdays we cook food from Thailand, on Wednesdays from India, on Thursdays from Mexico. Our classes are for people who can already cook. At the end, everybody has a long lunch together."
+     ]
+    },
+    {
+     "title": "The Green Table",
+     "paras": [
+      "Start from zero and learn six easy dishes with vegetables, rice and eggs. Each of them is ready in twenty minutes. Our small group meets on four Tuesday evenings from 8 to 10."
+     ]
+    },
+    {
+     "title": "Bread from Everywhere",
+     "paras": [
+      "Bake bread from twelve countries without leaving your house. You get a new video every Wednesday, and you can watch it as often as you like. There is a page with answers to common questions, but there is no teacher to talk to."
+     ]
+    },
+    {
+     "title": "Sweet Sunday",
+     "paras": [
+      "Make a birthday cake with your family! We meet every Sunday from 2 to 5 p.m. The class is for adults with children from five to twelve. Please bring a box, because your cake goes home with you."
+     ]
+    }
+   ],
+   "gloss": {
+    "live class": "lớp học trực tiếp, đang diễn ra (không phải video quay sẵn)",
+    "good at it": "giỏi việc đó",
+    "rest of the group": "những người còn lại trong nhóm",
+    "has to": "phải",
+    "would like to": "muốn",
+    "take the cake home": "mang bánh về nhà",
+    "take yours home": "mang bánh của bạn về nhà",
+    "sit down": "ngồi xuống",
+    "as often as you like": "bao nhiêu lần tùy thích",
+    "answers to common questions": "câu trả lời cho những câu hỏi hay gặp",
+    "in town": "có mặt ở thành phố này",
+    "over ten": "trên mười tuổi",
+    "Mai": "",
+    "Oliver": "",
+    "Thu": "",
+    "Peter": "",
+    "Thailand": "",
+    "India": "",
+    "Mexico": ""
+   },
+   "items": [
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-3-1",
+     "prompt": "Which class is best for Mai?",
+     "options": [
+      "The Family Kitchen",
+      "Open Oven",
+      "Spice Road",
+      "The Green Table",
+      "Bread from Everywhere",
+      "Sweet Sunday"
+     ],
+     "answer": 3,
+     "inOrder": true,
+     "explain": "The Green Table bắt đầu “from zero”, món nào cũng xong “in twenty minutes”, không có thịt cá, và học từ 8 giờ tối. The Family Kitchen cũng dạy món nhanh không thịt cá, nhưng học lúc sáu giờ, khi Mai còn đang làm việc."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-3-2",
+     "prompt": "Which class is best for Oliver?",
+     "options": [
+      "The Family Kitchen",
+      "Open Oven",
+      "Spice Road",
+      "The Green Table",
+      "Bread from Everywhere",
+      "Sweet Sunday"
+     ],
+     "answer": 2,
+     "inOrder": true,
+     "explain": "Spice Road dạy món Ấn Độ vào thứ Tư (“on Wednesdays from India”), dành cho người “who can already cook”, và cuối buổi cả nhóm ăn trưa cùng nhau. Bread from Everywhere cũng có chữ Wednesday và countries, nhưng bạn xem video một mình ở nhà."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-3-3",
+     "prompt": "Which class is best for Thu and her sons?",
+     "options": [
+      "The Family Kitchen",
+      "Open Oven",
+      "Spice Road",
+      "The Green Table",
+      "Bread from Everywhere",
+      "Sweet Sunday"
+     ],
+     "answer": 5,
+     "inOrder": true,
+     "explain": "Sweet Sunday nhận “children from five to twelve”, học vào Chủ nhật, và bánh được mang về. The Family Kitchen cũng làm bánh sinh nhật vào thứ Bảy, nhưng trẻ phải “over ten”, mà hai con của Thu mới sáu và chín tuổi."
+    },
+    {
+     "kind": "multiple-choice",
+     "id": "thi-b1-bien-bao-va-ghep-bai-3-4",
+     "prompt": "Which class is best for Peter?",
+     "options": [
+      "The Family Kitchen",
+      "Open Oven",
+      "Spice Road",
+      "The Green Table",
+      "Bread from Everywhere",
+      "Sweet Sunday"
+     ],
+     "answer": 1,
+     "inOrder": true,
+     "explain": "Open Oven dạy trên mạng, và giáo viên “answers you while you bake”. Bread from Everywhere cũng học ở nhà, nhưng “there is no teacher to talk to”, nên Peter không hỏi được."
+    }
+   ]
+  }
+ ]
+}
