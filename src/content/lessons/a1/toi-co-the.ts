@@ -59,7 +59,7 @@ export default lesson({
     reorder("a1-n11-6", "Where can I park my car?", "Where đứng đầu, sau đó đảo can lên trước I."),
     listen("a1-n11-7", "She can't cook, but she can sing.", ["Cô ấy biết nấu ăn nhưng không biết hát.", "Cô ấy không biết nấu ăn và không biết hát.", "Cô ấy không biết nấu ăn nhưng biết hát."], 2, "Can't đọc mạnh và dài; can sau but đọc nhẹ, nhấn vào sing."),
     listen("a1-n11-8", "Can I use your phone?", ["Tôi dùng điện thoại của bạn được không?", "Bạn có biết dùng điện thoại không?", "Bạn dùng điện thoại của tôi đi."], 0, "Can I…? là câu xin phép cho chính mình."),
-    correct("a1-n11-9", "My father can drives a car.", ["My father can drive a car."], "Sau can là động từ nguyên mẫu: can drive. Không thêm -s cho động từ sau can, dù chủ ngữ là he."),
+    correct("a1-n11-9", "My father can drives a car.", ["My father can drive a car.", "My father drives a car."], "Sau can là động từ nguyên mẫu: can drive. Không thêm -s cho động từ sau can, dù chủ ngữ là he."),
     correct("a1-n11-10", "Your sister can play the guitar?", ["Can your sister play the guitar?"], "Câu hỏi với can phải đảo can lên đầu câu, không giữ trật tự câu kể như tiếng Việt."),
     fill("a1-n11-11", "___ I borrow your pen, please?", ["Can", "can", "Could", "could", "May", "may"], "Xin phép làm gì: Can I + động từ nguyên mẫu, please?"),
     fill("a1-n11-12", "My son can ___ a bike. (đi xe)", ["ride"], "Đi xe đạp, xe máy là ride a bike, ride a motorbike; lái ô tô mới là drive a car. Sau can, ride giữ nguyên."),

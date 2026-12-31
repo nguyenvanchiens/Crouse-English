@@ -8,7 +8,7 @@ export default lesson({
     title: "Câu hỏi Wh- ở quá khứ đơn và động từ bất quy tắc",
     blocks: [
       p("Nghỉ Tết hay nghỉ hè xong, quay lại công ty, đồng nghiệp nước ngoài sẽ hỏi bạn: **Where did you go?**, **How long did you stay?** Câu hỏi thì dễ hiểu, nhưng đến lượt mình hỏi lại, rất nhiều người Việt buột miệng “Where you went?”. Bài này giúp bạn hỏi và kể về một kỳ nghỉ cho trọn vẹn."),
-      p("Công thức chỉ có một: **Từ để hỏi + did + chủ ngữ + động từ nguyên mẫu?** Did đã gánh phần quá khứ, nên động từ chính được “nghỉ”, quay về dạng nguyên mẫu."),
+      p("Công thức với động từ thường: **Từ để hỏi + did + chủ ngữ + động từ nguyên mẫu?** Did đã gánh phần quá khứ, nên động từ chính được “nghỉ”, quay về dạng nguyên mẫu. Khi từ để hỏi chính là chủ ngữ thì không có did, động từ chia thẳng ở quá khứ: **Who went with you?** (Ai đi cùng bạn?), **What happened?** (Có chuyện gì vậy?)"),
       table(
         ["Từ để hỏi", "Câu hỏi", "Trả lời mẫu"],
         ["Where (ở đâu)", "Where did you go?", "We went to Phu Quoc."],
@@ -36,7 +36,7 @@ export default lesson({
         ["drive", "drove", "lái xe"],
       ),
       tip("Học động từ bất quy tắc theo **nhóm cùng vần** thì nhanh thuộc hơn nhiều: **sleep – slept, leave – left, spend – spent** (đều kết thúc bằng /t/); **bring – brought, buy – bought** (đều có vần “ought”, đọc là /ɔːt/). Đọc brought là /brɔːt/, không đọc thành “brao”."),
-      mistake("Where you went last summer?", "Where did you go last summer?", "Tiếng Việt hỏi “Bạn đã đi đâu?” mà không cần trợ động từ, nên người học hay bỏ did. Câu hỏi quá khứ trong tiếng Anh bắt buộc có did đứng trước chủ ngữ."),
+      mistake("Where you went last summer?", "Where did you go last summer?", "Tiếng Việt hỏi “Bạn đã đi đâu?” mà không cần trợ động từ, nên người học hay bỏ did. Với động từ thường, câu hỏi quá khứ có chủ ngữ như you, she, they bắt buộc phải có did đứng trước chủ ngữ ấy."),
       mistake("How long did you stayed there?", "How long did you stay there?", "Đã có did báo quá khứ rồi thì động từ chính phải về nguyên mẫu. Quá khứ chỉ đánh dấu một lần."),
       mistake("I went to Nha Trang in holiday.", "I went to Nha Trang on holiday.", "Dịch từng chữ “trong kỳ nghỉ” sẽ ra in. Tiếng Anh nói đi nghỉ là on holiday."),
       habit("Nhớ một câu: **có did thì động từ nghỉ**, trở về nguyên mẫu. Tối nay tự hỏi rồi tự trả lời: Where **did** I **go**? What **did** I **eat**? Who **did** I **talk** to? Câu trả lời khẳng định thì không còn did, động từ lại chia ở quá khứ: I **went** to the market."),

@@ -98,7 +98,7 @@ My tip: say the word slowly, one syllable at a time. Then say it again at normal
   exercises: [
     mc("pa-n01-1", "Trong phiên âm, dấu ː (hai chấm) cho biết điều gì?", ["Âm tiết đứng sau được nhấn mạnh", "Nguyên âm đứng trước được kéo dài", "Chỗ tách giữa hai âm tiết", "Âm đứng trước không được đọc"], 1, "Dấu ː nghĩa là kéo dài nguyên âm: /iː/ trong sheep dài hơn /ɪ/ trong ship."),
     mc("pa-n01-2", "Theo phiên âm /ˈkʌmf.tə.bəl/, từ comfortable có mấy âm tiết?", ["Hai", "Bốn", "Năm", "Ba"], 3, "Có hai dấu chấm nên có ba âm tiết: /ˈkʌmf/, /tə/, /bəl/. Chữ viết có bốn cụm nguyên âm nhưng người Anh thường chỉ đọc ba âm tiết (cách đọc bốn âm tiết cũng có, trọng âm vẫn ở đầu)."),
-    fill("pa-n01-3", "Check the ___ of the word in your dictionary. (cách phát âm)", ["pronunciation"], "Danh từ là pronunciation (pro-NUN-ci-a-tion), không viết pronounciation dù động từ là pronounce."),
+    fill("pa-n01-3", "Check the ___ of the word in your dictionary. (cách phát âm)", ["pronunciation"], "Danh từ là pronunciation (âm tiết thứ hai viết nun; nhấn chính ở A: pro-nun-ci-A-tion), không viết pronounciation dù động từ là pronounce."),
     fill("pa-n01-4", "The words tough and cough both end in the letters ___, but they sound like /f/. (hai chữ cái cuối)", ["gh", "GH"], "Trong tough /tʌf/ và cough /kɒf/, hai chữ gh cuối đọc là /f/. Chữ viết và âm không trùng nhau, nên phải xem phiên âm."),
     reorder("pa-n01-5", "How do you pronounce this word?", "How do you + động từ + tân ngữ? Đây là câu các bạn dùng để hỏi thầy cô hoặc người bản xứ cách đọc một từ."),
     reorder("pa-n01-6", "This word has three syllables.", "Chủ ngữ this word + has + số lượng + danh từ số nhiều syllables."),

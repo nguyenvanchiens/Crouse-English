@@ -76,7 +76,7 @@ export const IPA_SOUNDS: IpaSound[] = [
     "Trượt từ “u” sang “ơ”: giống “ua”. Nhiều người Anh trẻ đọc thành /ɔː/ (tour /tɔː/)."),
   // ---- phụ âm ----
   s("p", "consonant", [["pen", "/pen/"], ["happy", "/ˈhæp.i/"], ["stop", "/stɒp/"]],
-    "Đầu âm tiết được nhấn (pen, happy) bật hơi mạnh: đặt tay trước miệng phải thấy luồng gió; sau /s/ (spend) thì không bật hơi. Cuối từ (stop) người Anh thường khép hai môi rồi dừng, không bật ra, nhưng phải khép môi thật, đừng bỏ âm; trước nguyên âm thì nối sang: stop‿it.", ["b", "pen", "Ben"], false),
+    "Đầu âm tiết được nhấn (pen) bật hơi mạnh: đặt tay trước miệng phải thấy luồng gió; trước nguyên âm không nhấn (happy) chỉ bật nhẹ; sau /s/ (spend) thì không bật hơi. Cuối từ (stop) người Anh thường khép hai môi rồi dừng, không bật ra, nhưng phải khép môi thật, đừng bỏ âm; trước nguyên âm thì nối sang: stop‿it.", ["b", "pen", "Ben"], false),
   s("b", "consonant", [["bag", "/bæɡ/"], ["baby", "/ˈbeɪ.bi/"], ["job", "/dʒɒb/"]],
     "Gần “b” tiếng Việt, hai môi khép rồi mở, cổ họng rung. Cuối từ (job) hai môi vẫn phải khép lại, và nguyên âm đứng trước đọc dài hơn so với trước /p/: cab dài hơn cap.", ["p", "Ben", "pen"], true),
   s("t", "consonant", [["tea", "/tiː/"], ["water", "/ˈwɔː.tə/"], ["cat", "/kæt/"]],

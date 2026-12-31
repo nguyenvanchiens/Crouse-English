@@ -21,7 +21,7 @@ export default lesson({
       ex("If you don't hurry, you'll miss the bus.", "Nếu bạn không nhanh lên, bạn sẽ lỡ xe buýt."),
       ex("If she has time, she might call you tonight.", "Nếu có thời gian, tối nay có thể cô ấy sẽ gọi cho bạn.", "Chưa chắc chắn thì dùng might ở vế chính, như bạn đã học ở bài Dự đoán tương lai."),
       p("**Dấu phẩy**: mệnh đề if đứng đầu câu thì có dấu phẩy ngăn cách; mệnh đề if đứng sau thì không cần: If it rains, I'll stay at home. / I'll stay at home if it rains. **Unless** nghĩa là “trừ khi”, tức là **if… not**: Unless you hurry, you'll miss the bus = If you don't hurry, you'll miss the bus."),
-      tip("Mẹo nhớ: **sau if không có will**. Will chỉ đứng ở vế kết quả. Khi nói, I'll, you'll, it'll đọc lướt thành một âm: /aɪl/, /juːl/, /ˈɪt.əl/. Nhớ đọc âm /l/ ở cuối, nếu không người nghe sẽ tưởng bạn nói I, you, it (chuyện hiện tại)."),
+      tip("Mẹo nhớ: **sau if không có will**. Will chỉ đứng ở vế kết quả. Khi nói, I'll, you'll, it'll đọc gọn lại: /aɪl/ và /juːl/ chỉ một âm tiết, /ˈɪt.əl/ hai âm tiết. Nhớ đọc âm /l/ ở cuối, nếu không người nghe sẽ tưởng bạn nói I, you, it (chuyện hiện tại)."),
       mistake("If it will rain tomorrow, we'll stay at home.", "If it rains tomorrow, we'll stay at home.", "Tiếng Việt nói “nếu mai trời sẽ mưa” cũng được, nên người học hay đưa will vào vế if. Trong tiếng Anh, vế if dùng hiện tại đơn dù nói về tương lai."),
       mistake("If I have time, I call you tonight.", "If I have time, I'll call you tonight.", "Tiếng Việt “có thời gian thì tối nay tôi gọi” không cần chữ “sẽ”. Nhưng đây là một lần cụ thể ở tương lai, nên vế chính cần will."),
       mistake("Unless you don't hurry, you'll miss the bus.", "Unless you hurry, you'll miss the bus.", "Unless đã mang nghĩa “nếu không” rồi. Thêm don't nữa là phủ định hai lần, câu mang nghĩa ngược lại."),
@@ -41,7 +41,7 @@ export default lesson({
     word("loud", "/laʊd/", "to, ồn (âm thanh)", "If the music is too loud, I can't sleep.", "loud", 0, "Kết thúc bằng /d/: giữ âm cuối, đừng đọc thành “lao”."),
     word("boil", "/bɔɪl/", "sôi, đun sôi", "Water boils at one hundred degrees.", "boil", 0, "Nguyên âm đôi /ɔɪ/ như “oi” rồi thêm /l/: “boi-l”, đừng đọc thành “bôn”."),
     word("hurry", "/ˈhʌr.i/", "vội, nhanh lên", "If you don't hurry, you'll miss the bus.", "hur|ry", 0, "Âm /ʌ/ ngắn như “ă”: HĂ-ri, không đọc theo mặt chữ thành “hu-ri”."),
-    word("dangerous", "/ˈdeɪn.dʒər.əs/", "nguy hiểm", "It's dangerous if you ride through deep water.", "dan|ger|ous", 0, "Nhấn âm đầu: ĐÂYN-giơ-rợt. Chữ a đọc là /eɪ/ như “ây”."),
+    word("dangerous", "/ˈdeɪn.dʒər.əs/", "nguy hiểm", "It's dangerous if you ride through deep water.", "dan|ger|ous", 0, "Nhấn âm đầu: DAYN-jər-əs, giữ âm /s/ ở cuối. Chữ a đọc là /eɪ/, gần như “ê-i” đọc liền."),
     word("safe", "/seɪf/", "an toàn", "If you wear a helmet, you'll be safe.", "safe", 0, "Kết thúc bằng âm /f/: cắn nhẹ môi dưới rồi thổi hơi, đừng đọc thành “xây”."),
   ],
   exercises: [

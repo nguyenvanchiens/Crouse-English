@@ -320,7 +320,7 @@ export const IN_TEXT_C1: Record<string, Record<string, string>> = {
     regular: "nhất quán, theo đúng quy tắc",
     "this is where": "đây chính là chỗ (mà)",
     "mean the same thing": "có cùng một nghĩa",
-    irresponsible: "vô trách nhiệm",
+    incapable: "không có khả năng, không làm được",
     "there is no": "không có",
     rule: "quy tắc",
     predict: "đoán trước",
@@ -1322,6 +1322,7 @@ export const IN_TEXT_C1: Record<string, Record<string, string>> = {
   },
   "viet-luan-va-tom-tat": {
     "old town": "phố cổ",
+    today: "ngày nay, hiện nay",
     once: "đã có thời, trước đây",
     "trading port": "thương cảng, cảng buôn bán",
     "a busy evening": "một buổi tối đông khách",

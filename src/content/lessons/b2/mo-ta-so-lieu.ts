@@ -74,7 +74,7 @@ export default lesson({
     listen("b2-n10-8", "Just over a third of the staff work from home.", ["Gần một phần ba số nhân viên làm việc ở nhà.", "Chỉ một phần ba số nhân viên đến văn phòng.", "Đúng một phần ba số nhân viên làm việc ở nhà.", "Nhỉnh hơn một phần ba số nhân viên làm việc ở nhà."], 3, "Just over: hơn một chút. Ngược lại là just under: hụt một chút."),
     correct("b2-n10-9", "Sales increased dramatic in the second quarter.", ["Sales increased dramatically in the second quarter."], "Bổ nghĩa cho động từ increased phải là trạng từ có đuôi -ly: dramatically. Tính từ dramatic chỉ đứng trước danh từ: a dramatic increase."),
     correct("b2-n10-10", "There was a rise by twelve per cent in online orders.", ["There was a rise of twelve per cent in online orders.", "There was a twelve per cent rise in online orders."], "Sau danh từ a rise dùng of để nêu mức thay đổi. By chỉ đi với động từ: Online orders rose by twelve per cent."),
-    fill("b2-n10-11", "The price of rice remained ___ at around twenty thousand dong a kilo all year. (không thay đổi, ổn định)", ["stable", "steady", "constant", "unchanged", "flat"], "Remain + tính từ: remained stable / steady / constant / unchanged: giữ nguyên, không lên không xuống."),
+    fill("b2-n10-11", "The price of rice remained ___ at around twenty thousand dong a kilo all year. (không thay đổi, ổn định)", ["stable", "steady", "constant", "unchanged", "flat", "the same"], "Remain + tính từ: remained stable / steady / constant / unchanged: giữ nguyên, không lên không xuống."),
     fill("b2-n10-12", "There was a gradual ___ in the number of visitors, from five hundred to eight hundred a day. (sự tăng lên)", ["increase", "rise", "growth"], "Sau a gradual cần một danh từ: a gradual increase / rise. Không dùng động từ increased."),
     correct("b2-n10-13", "The number of tourists have doubled since twenty twenty.", ["The number of tourists has doubled since twenty twenty."], "Chủ ngữ là the number (con số), số ít, nên dùng has. Đừng để danh từ tourists đứng gần làm bạn chia theo số nhiều. Ngược lại: A number of tourists have… (nhiều du khách)."),
     reorder("b2-n10-14", "The price of petrol has almost doubled.", "Almost đứng giữa has và V3: has almost doubled, nghĩa là tăng gần gấp đôi."),
@@ -104,7 +104,7 @@ export default lesson({
     A("What's the forecast for the next quarter?", "Dự báo cho quý tới thế nào?"),
     B("Online sales are expected to peak at around twelve thousand units in September.", "Doanh số trực tuyến dự kiến sẽ đạt đỉnh vào khoảng mười hai nghìn sản phẩm trong tháng Chín."),
     A("Great. Please put those figures in a chart for Friday's meeting.", "Tốt lắm. Em đưa các số liệu đó vào biểu đồ cho buổi họp thứ Sáu nhé."),
-    B("Sure. I'll send it to you by Thursday afternoon.", "Vâng. Em sẽ gửi chị trước chiều thứ Năm."),
+    B("Sure. I'll send it to you by Thursday afternoon.", "Vâng. Chậm nhất là chiều thứ Năm em sẽ gửi chị."),
   ),
   dialogueQuestions: [
     listenQ("b2-n10-d1", "What happened to sales in the shops in May?", "There was a sharp fall in May, from nine thousand to just under seven thousand units.", ["They rose steadily to nine thousand units.", "They fell slightly by seven hundred units.", "They levelled off at around seven thousand units.", "They fell sharply to just under seven thousand units."], 3, "A sharp fall… from nine thousand to just under seven thousand: giảm mạnh, xuống còn chưa đến bảy nghìn."),

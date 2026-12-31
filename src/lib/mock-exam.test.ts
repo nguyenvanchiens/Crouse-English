@@ -24,6 +24,21 @@ describe("the points of the mock exams", () => {
     C1: { most: { reading: 48, words: 22, listening: 48, writing: 48, speaking: 48 }, pass: [99, 29] },
   };
 
+  it("go up as the booklets have it, where that is not in even steps", () => {
+    const uneven = exams.flatMap((e) => e.skills.flatMap((k) => k.marks.filter((m) => m.worth).map((m) => ({ at: `${e.level} ${markKey(k, m)}`, m }))));
+    expect(uneven.length).toBeGreaterThan(8);
+    for (const { at, m } of uneven) {
+      expect(m.worth, at).toHaveLength(m.levels!.length);
+      expect(m.worth!.at(-1), at).toBe(m.of * m.each);
+      expect([...m.worth!].sort((x, y) => x - y), at).toEqual(m.worth);
+    }
+    // telc's C in all three criteria of the B1 letter
+    const { skills } = MOCK_EXAMS.B1;
+    const writing = skills.find((k) => k.id === "writing")!;
+    const all = mockResult(MOCK_EXAMS.B1, Object.fromEntries(writing.marks.map((m) => [markKey(writing, m), 1])));
+    expect(all.total).toBe(9);
+  });
+
   it("are those of the booklets", () => {
     for (const exam of exams) {
       expect(Object.fromEntries(exam.skills.map((s) => [s.id, mostOf(s)])), exam.level).toEqual(BOOKLETS[exam.level].most);

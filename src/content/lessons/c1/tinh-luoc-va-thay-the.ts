@@ -64,8 +64,8 @@ export default lesson({
     listen("c1-n02-8", "I thought the flight would be delayed, and it was.", ["Tôi nghĩ chuyến bay sẽ đúng giờ, và quả thật vậy.", "Tôi đã nghĩ chuyến bay sẽ bị hoãn, nhưng không phải.", "Tôi đã nghĩ chuyến bay sẽ bị hoãn, và quả thật vậy."], 2, "And it was là tỉnh lược của and it was delayed."),
     correct("c1-n02-9", "Would you like to come to the launch party? — Yes, I'd love.", ["Would you like to come to the launch party? — Yes, I'd love to.", "Would you like to come to the launch party? — Yes, I would love to.", "Yes, I'd love to.", "Yes, I would love to."], "Khi lược động từ nguyên mẫu có to, phải giữ lại to: I'd love to. Chữ to báo cho người nghe biết phía sau có một động từ bị lược đi (come to the launch party)."),
     correct("c1-n02-10", "My manager hasn't read the proposal, and so have I.", ["My manager hasn't read the proposal, and neither have I.", "My manager hasn't read the proposal, and nor have I.", "My manager hasn't read the proposal, and I haven't either."], "Vế trước là phủ định (hasn't read), nên đồng tình bằng neither hoặc nor + trợ động từ + chủ ngữ. So have I chỉ dùng sau câu khẳng định."),
-    fill("c1-n02-11", "I'd like to help, but I'm not sure I'll be able ___.", ["to"], "Lược động từ sau be able, nhưng giữ to: I'll be able to (help)."),
-    fill("c1-n02-12", "Has the report been finished? If ___, please send it to me this afternoon.", ["so"], "If so: nếu đúng vậy, thay cho cả mệnh đề if the report has been finished. Phủ định là if not."),
+    fill("c1-n02-11", "I'd like to help, but I'm not sure I'll be able ___. (một từ)", ["to"], "Lược động từ sau be able, nhưng giữ to: I'll be able to (help)."),
+    fill("c1-n02-12", "Has the report been finished? If ___, please send it to me this afternoon. (một từ thay cho cả mệnh đề)", ["so"], "If so: nếu đúng vậy, thay cho cả mệnh đề if the report has been finished. Phủ định là if not."),
     reorder("c1-n02-13", "He promised to finish it, but he didn't.", "But he didn't: lược finish it, chỉ giữ trợ động từ đúng thì quá khứ."),
     correct("c1-n02-14", "She said she would call me, and she was.", ["She said she would call me, and she did."], "Trợ động từ thay thế phải khớp với động từ bị lược: call là động từ thường ở quá khứ, nên dùng did, không dùng was."),
   ],
@@ -77,7 +77,7 @@ export default lesson({
   freeSpeaking: free(
     "Before the meeting starts, a colleague asks you: Have you read the agenda? Is the director coming? Could you take the minutes? And do you like the new office?",
     "Trả lời lần lượt bốn câu hỏi nhanh của đồng nghiệp trước giờ họp, mỗi câu thật gọn: dừng ở trợ động từ, dùng so hoặc not, one hoặc ones, neither hoặc so. Sau đó nói thêm một hai câu về ý kiến của bạn.",
-    "Yes, I have, although I only skimmed the second half. Is the director coming? I'm afraid not. She's flying to Singapore this afternoon, but her deputy is, so we'll still have someone from the board. Could I take the minutes? I'd be happy to, as long as someone else does so next week. And the new office? Honestly, I love it. The old desks were tiny, and the new ones are much bigger. The only problem is the air conditioning. I don't like it, and neither does anyone else on my floor, I suspect.",
+    "Yes, I have, although I only skimmed the second half. Is the director coming? I'm afraid not, but her deputy is, so we'll still have someone from the board. The director herself is flying to Singapore this afternoon. Could I take the minutes? I'd be happy to, as long as someone else does so next week. And the new office? Honestly, I love it. The old desks were tiny, and the new ones are much bigger. The only problem is the air conditioning. I don't like it, and neither does anyone else on my floor, I suspect.",
   ),
   dialogue: dialogue(
     "Giờ nghỉ giải lao ở hội nghị quốc tế",

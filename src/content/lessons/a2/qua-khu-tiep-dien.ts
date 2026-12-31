@@ -45,7 +45,7 @@ export default lesson({
   },
   words: [
     word("thunder", "/ˈθʌn.də/", "sấm", "I was sleeping when the thunder woke me up.", "thun|der", 0, "Âm đầu /θ/: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi, không đọc thành “thăn-đơ” hay “tăn-đơ”."),
-    word("rainy", "/ˈreɪ.ni/", "có mưa, mưa nhiều", "It was a rainy evening, and we were watching TV at home.", "rai|ny", 0, "Nguyên âm đôi /eɪ/ như “ây”: RÂY-ni, không đọc thành “ren-ni”."),
+    word("rainy", "/ˈreɪ.ni/", "có mưa, mưa nhiều", "It was a rainy evening, and we were watching TV at home.", "rai|ny", 0, "Nguyên âm đôi /eɪ/ gần như “ê-i” đọc liền: RAY-ni, không đọc thành “ren-ni”."),
     word("knock", "/nɒk/", "gõ (cửa)", "Someone knocked on the door while I was having a shower.", "knock", 0, "Chữ k đầu từ không đọc: /nɒk/, giống know, knife."),
     word("drop", "/drɒp/", "làm rơi, đánh rơi", "I dropped my phone while I was running for the bus.", "drop", 0, "Quá khứ là dropped, gấp đôi p và đọc /drɒpt/, chỉ thêm âm /t/ nhẹ."),
     word("hit", "/hɪt/", "đâm vào, va vào, đánh", "A big tree fell and hit two cars.", "hit", 0, "Quá khứ của hit vẫn là hit. Nguyên âm ngắn /ɪ/, khác với heat /hiːt/ (làm nóng)."),
@@ -139,7 +139,7 @@ Nobody was hurt in the storm, but the city is still cleaning the streets today.`
       "Có 1 câu when + quá khứ đơn cho việc chen ngang (when the lights suddenly went out)",
       "Có 1 câu while + quá khứ tiếp diễn (While my mother was looking for a torch)",
       "Chủ ngữ số ít dùng was, số nhiều dùng were",
-      "Động từ trạng thái (have, know, want) dùng quá khứ đơn, không dùng -ing",
+      "Động từ trạng thái (know, want, have nghĩa là có) dùng quá khứ đơn, không dùng -ing",
     ],
     minWords: 45,
   }),

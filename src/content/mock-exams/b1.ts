@@ -59,9 +59,9 @@ export const B1: MockExam = {
       minutes: "30 phút",
       todo: "Đọc một quảng cáo rồi viết email hỏi thêm thông tin, đủ 4 ý đề cho. Xếp thứ tự các ý trước khi viết, nhớ lời chào đầu thư và cuối thư. Đề không nói phải viết bao nhiêu từ, nhưng nên dài hơn hẳn các tin nhắn 30 từ trong phần Nói và viết: mỗi ý 2 hoặc 3 câu.",
       marks: [
-        { id: "points", label: "Viết được mấy ý trong 4 ý", of: 3, each: 5, levels: ["0 hoặc 1 ý", "2 ý", "3 ý", "Đủ 4 ý"] },
-        { id: "design", label: "Cách viết và nối các câu", of: 3, each: 5, levels: ["Chỉ có vài câu rời", "Đủ câu nhưng chưa nối với nhau", "Các câu có nối, còn đơn giản", "Có lời chào, lịch sự, ý nối liền nhau"] },
-        { id: "accuracy", label: "Ngữ pháp và chính tả", of: 3, each: 5, levels: ["Sai nhiều, khó hiểu", "Sai cả câu cơ bản, vẫn đoán được", "Có lỗi, đọc vẫn hiểu", "Ít lỗi, đọc là hiểu ngay"] },
+        { id: "points", label: "Viết được mấy ý trong 4 ý", of: 3, each: 5, worth: [0, 3, 9, 15], levels: ["0 hoặc 1 ý", "2 ý", "3 ý", "Đủ 4 ý"] },
+        { id: "design", label: "Cách viết và nối các câu", of: 3, each: 5, worth: [0, 3, 9, 15], levels: ["Chỉ có vài câu rời", "Đủ câu nhưng chưa nối với nhau", "Các câu có nối, còn đơn giản", "Có lời chào, lịch sự, ý nối liền nhau"] },
+        { id: "accuracy", label: "Ngữ pháp và chính tả", of: 3, each: 5, worth: [0, 3, 9, 15], levels: ["Sai nhiều, khó hiểu", "Sai cả câu cơ bản, vẫn đoán được", "Có lỗi, đọc vẫn hiểu", "Ít lỗi, đọc là hiểu ngay"] },
       ],
       again: "Viết lại phần Nói và viết của hai bài này, lần này dài gấp đôi. Nối các câu bằng because, so, but, và đừng mở đầu câu nào cũng bằng I.",
       lessons: [["cau-hoi-gian-tiep", "own"], ["dong-tu-theo-sau", "own"]],

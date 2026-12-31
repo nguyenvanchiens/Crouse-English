@@ -69,11 +69,11 @@ export default lesson({
     listen("a2-n16-7", "I haven't tidied my room yet.", ["Tôi đã dọn phòng rồi.", "Tôi vừa mới dọn phòng.", "Tôi chưa dọn phòng."], 2, "Haven't... yet nghĩa là chưa làm."),
     listen("a2-n16-8", "They've already booked the tickets.", ["Họ đã đặt vé rồi.", "Họ chưa đặt vé.", "Họ sắp đặt vé."], 0, "Already nghĩa là đã... rồi."),
     correct("a2-n16-9", "I didn't send the email yet.", ["I haven't sent the email yet."], "“Chưa làm” đi với yet thì dùng hiện tại hoàn thành: haven't + V3 (sent), không dùng didn't. (Tiếng Anh-Mỹ thân mật đôi khi nói didn't… yet, nhưng bài này theo tiếng Anh-Anh.)"),
-    correct("a2-n16-10", "Have you yet had lunch?", ["Have you had lunch yet?"], "Trong câu hỏi và câu phủ định, yet thường đứng cuối câu. Just và already mới chen vào giữa have và V3."),
+    correct("a2-n16-10", "Have you yet had lunch?", ["Have you had lunch yet?", "Have you already had lunch?", "Have you had lunch already?"], "Trong câu hỏi và câu phủ định, yet thường đứng cuối câu. Just và already mới chen vào giữa have và V3."),
     fill("a2-n16-11", "Have you ___ the report yet? The meeting starts at ten. (write)", ["written"], "Hiện tại hoàn thành: have + V3. Write → wrote → written."),
     fill("a2-n16-12", "She hasn't ___ the email yet. (send)", ["sent"], "Send → sent → sent. Hasn't + V3 + yet: chưa làm."),
     reorder("a2-n16-13", "We haven't booked the tickets yet.", "Phủ định “chưa”: haven't + V3 + yet. Yet đứng cuối câu."),
-    correct("a2-n16-14", "I've already finished the report yesterday.", ["I finished the report yesterday.", "I've already finished the report."], "Có thời điểm cụ thể (yesterday) thì dùng quá khứ đơn: I finished... Muốn giữ I've already finished thì phải bỏ yesterday."),
+    correct("a2-n16-14", "I've already finished the report yesterday.", ["I finished the report yesterday.", "I've already finished the report.", "I already finished the report yesterday."], "Có thời điểm cụ thể (yesterday) thì dùng quá khứ đơn: I finished... Muốn giữ I've already finished thì phải bỏ yesterday."),
   ],
   freeSpeaking: free(
     "What have you done today, and what haven't you done yet?",

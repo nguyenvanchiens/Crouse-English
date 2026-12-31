@@ -33,7 +33,7 @@ export default lesson({
       p("Khó hơn nữa là **cụm phụ âm cuối**: hai, ba phụ âm đứng liền nhau như /st/ trong **first**, /ks/ trong **six**, /nts/ trong **students**, /kst/ trong **next**. Phải đọc đủ từng âm, nối liền nhau, và **không chèn nguyên âm** vào giữa."),
       table(
         ["Cụm cuối", "Ví dụ", "Lỗi hay gặp"],
-        ["/st/", "first /fɜːst/, last /lɑːst/", "đọc thành “phớt”, mất cả /s/ lẫn /t/"],
+        ["/st/", "first /fɜːst/, last /lɑːst/", "đọc thành “phớt”, mất /s/"],
         ["/ks/", "six /sɪks/, box /bɒks/", "đọc thành “xíc”, mất /s/"],
         ["/nts/", "students /ˈstjuː.dənts/", "đọc thành “xờ-tiu-đần”, mất /ts/"],
         ["/kst/", "next /nekst/, text /tekst/", "đọc thành “néc”, mất /st/"],

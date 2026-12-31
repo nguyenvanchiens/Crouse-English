@@ -43,7 +43,7 @@ const vietEmail = lesson({
         ["Rất lịch sự", "Would you mind + V-ing…?", "Would you mind sending me the file?"],
         ["Trang trọng nhất", "I would appreciate it if you could + V…", "I would appreciate it if you could send me the file."],
       ),
-      ex("Could you send me the updated figures by Friday?", "Anh/chị có thể gửi tôi số liệu cập nhật trước thứ Sáu được không?"),
+      ex("Could you send me the updated figures by Friday?", "Chậm nhất thứ Sáu, anh/chị có thể gửi tôi số liệu cập nhật được không?"),
       ex("I would appreciate it if you could confirm the meeting time.", "Tôi rất cảm kích nếu anh/chị xác nhận giúp thời gian cuộc họp.", "Sau “I would appreciate it if you could” là động từ nguyên mẫu. Chữ “it” không được bỏ."),
       ex("Please find attached the signed contract.", "Xin gửi kèm theo đây bản hợp đồng đã ký.", "Đây là cụm cố định có trật tự đặc biệt: attached đứng trước tân ngữ. Cũng có thể viết The signed contract is attached."),
       ex("Would you mind checking the figures before I send them to the client?", "Anh/chị có phiền kiểm tra giúp các số liệu trước khi tôi gửi cho khách không?", "Would you mind + V-ing. Nghĩa đen là “anh/chị có phiền không”, nên muốn đồng ý thì trả lời “No, not at all.”"),
@@ -90,7 +90,7 @@ const vietEmail = lesson({
   ],
   speaking: [
     say("I am writing regarding the meeting next week.", "Tôi viết thư về cuộc họp tuần tới."),
-    say("Could you send me the report by Friday?", "Anh/chị có thể gửi tôi bản báo cáo trước thứ Sáu không?"),
+    say("Could you send me the report by Friday?", "Chậm nhất thứ Sáu, anh/chị có thể gửi tôi bản báo cáo được không?"),
     say("I look forward to hearing from you.", "Tôi mong sớm nhận được phản hồi của anh/chị."),
   ],
   freeSpeaking: free(
@@ -149,7 +149,7 @@ So before you click send, read your message once more and ask yourself one quest
     B("Then say exactly that: Price list and delivery date for order two four five.", "Vậy thì ghi đúng như thế: Bảng giá và ngày giao hàng cho đơn hai bốn năm."),
     A("Good idea. And the first line? I wrote: Send me the price list.", "Hay quá. Còn câu đầu tiên thì sao ạ? Em viết: Send me the price list."),
     B("That sounds like an order. Try: I am writing to enquire about your updated price list.", "Câu đó nghe như ra lệnh. Em thử viết: Tôi viết thư để hỏi về bảng giá cập nhật của quý công ty."),
-    A("And for the date, could I write: Could you confirm the delivery date by Friday?", "Còn phần ngày giao hàng, em viết “Ông có thể xác nhận ngày giao hàng trước thứ Sáu không?” có được không ạ?"),
+    A("And for the date, could I write: Could you confirm the delivery date by Friday?", "Còn phần ngày giao hàng, em viết “Chậm nhất thứ Sáu, ông có thể xác nhận ngày giao hàng không?” có được không ạ?"),
     B("Perfect. It's polite, and it tells him exactly what to do and when.", "Rất tốt. Câu đó lịch sự, lại nói rõ ông ấy cần làm gì và khi nào."),
     A("At the end I wrote: I look forward to hear from you.", "Cuối thư em viết: I look forward to hear from you."),
     B("Almost. It's look forward to hearing, with -ing. Then Kind regards and your full name.", "Gần đúng rồi. Phải là look forward to hearing, có -ing. Sau đó là Kind regards và họ tên đầy đủ của em."),
@@ -432,7 +432,7 @@ Staff representatives were more positive. A spokesperson for the chain's barista
 
 Customer groups gave the plan a cautious welcome. The head of a local consumer organisation said that it sounded reasonable, but she warned that promises were easy to make. She suggested publishing average waiting times on the company website every month, so that customers could check whether the situation was really improving.
 
-The app has already been tried out at three branches in Hoan Kiem district. According to the company, the average wait there fell from eighteen minutes to seven during the trial, although some users complained that the app had crashed several times on the first weekend. Ms Pham apologised for the problems and reassured customers that they had been fixed before the wider launch.
+The app has already been tried out at three branches near Hoan Kiem Lake. According to the company, the average wait there fell from eighteen minutes to seven during the trial, although some users complained that the app had crashed several times on the first weekend. Ms Pham apologised for the problems and reassured customers that they had been fixed before the wider launch.
 
 Morning Bean's share price rose by three per cent after the press conference. However, some analysts claimed that the real test would come in the summer, when demand for iced drinks usually reaches its peak.
 
@@ -465,7 +465,7 @@ In the meantime, the company has asked customers to send their feedback through 
     B("That's good to hear. Did he raise any problems?", "Nghe vui đấy. Ông ấy có nêu vấn đề gì không?"),
     A("He complained about two damaged boxes, and he insisted on getting replacements this month.", "Ông ấy phàn nàn về hai thùng hàng bị hỏng và khăng khăng đòi được thay trong tháng này."),
     B("Fair enough. What did you say?", "Cũng phải thôi. Em trả lời thế nào?"),
-    A("I apologised for the damage and promised to send new boxes by the twentieth.", "Em xin lỗi về chỗ hàng hỏng và hứa gửi thùng mới trước ngày hai mươi."),
+    A("I apologised for the damage and promised to send new boxes by the twentieth.", "Em xin lỗi về chỗ hàng hỏng và hứa chậm nhất ngày hai mươi sẽ gửi thùng mới."),
     B("Good. Did he ask for a discount?", "Tốt. Ông ấy có đòi giảm giá không?"),
     A("He did. He asked us to cut the price by five per cent, but I refused to agree to anything before talking to you.", "Có ạ. Ông ấy đề nghị mình giảm năm phần trăm, nhưng em từ chối hứa hẹn gì trước khi bàn với chị."),
     B("Quite right. Anything about the next order?", "Đúng đấy. Còn đơn hàng tiếp theo thì sao?"),
@@ -994,7 +994,7 @@ const finalTestBase: Exercise[] = [
   fill("b2-f07", "We ___ have booked a taxi. Our host was already waiting for us at the airport. (không cần, nhưng đã lỡ làm)", ["needn't", "need not"], "Needn't have + V3: đã làm rồi mới thấy không cần thiết."),
   reorder("b2-f08", "I would rather you didn't tell anyone.", "Would rather + người khác + quá khứ đơn: muốn người khác làm (hoặc không làm) gì."),
   listenQ("b2-f09", "What does the speaker regret?", "If I had checked the address before I left, I wouldn't be standing outside the wrong building now.", ["Arriving too early", "Not checking the address", "Getting on the wrong bus", "Forgetting the time of the meeting"], 1, "Câu hỗn hợp: không kiểm tra địa chỉ (quá khứ) nên bây giờ đứng nhầm tòa nhà."),
-  correct("b2-f10", "It's time we start preparing for the audit.", ["It's time we started preparing for the audit.", "It is time we started preparing for the audit.", "It's time for us to start preparing for the audit.", "It is time for us to start preparing for the audit."], "It's time + chủ ngữ + động từ dạng quá khứ (thường là quá khứ đơn): lẽ ra phải làm rồi. Muốn giữ nguyên mẫu thì dùng It's time for us to start…"),
+  correct("b2-f10", "It's time we start preparing for the audit.", ["It's time we started preparing for the audit.", "It is time we started preparing for the audit.", "It's time for us to start preparing for the audit.", "It is time for us to start preparing for the audit.", "It's time to start preparing for the audit.", "It is time to start preparing for the audit."], "It's time + chủ ngữ + động từ dạng quá khứ (thường là quá khứ đơn): lẽ ra phải làm rồi. Muốn giữ nguyên mẫu thì dùng It's time for us to start…"),
   // Chapter 3: presentation language, data, linkers, participle clauses
   mc("b2-f11", "Profits fell ___ twelve per cent, from five million to 4.4 million dollars.", ["by", "to", "at", "of"], 0, "By chỉ mức thay đổi; to chỉ con số đạt được."),
   fill("b2-f12", "The first quarter was very difficult. ___, sales recovered strongly in the second quarter. (tuy nhiên)", ["However", "Nevertheless", "Nonetheless", "Even so", "Still", "That said", "Despite this", "In spite of this", "Despite that", "In spite of that"], "Trạng từ liên kết chỉ sự đối lập đứng sau dấu chấm, có dấu phẩy phía sau."),

@@ -7,7 +7,7 @@ export default lesson({
   lecture: {
     title: "Each, every, both, either, neither và few, most, none",
     blocks: [
-      p("Sau buổi phỏng vấn, hai trưởng nhóm bàn nhau: **Both candidates are good, but neither of them has led a team. Few people applied this time.** Chỉ trong ba câu, họ đã dùng ba từ chỉ số lượng. Ở chỗ làm, bạn sẽ phải nói như vậy hằng ngày: mỗi người trong nhóm làm gì, cả hai phương án ra sao, không ai đồng ý điều gì."),
+      p("Sau buổi phỏng vấn, hai trưởng nhóm bàn nhau: **Both candidates are good, but neither of them has led a team. Few people applied this time.** Chỉ trong hai câu, họ đã dùng ba từ chỉ số lượng. Ở chỗ làm, bạn sẽ phải nói như vậy hằng ngày: mỗi người trong nhóm làm gì, cả hai phương án ra sao, không ai đồng ý điều gì."),
       p("Ở A2 bạn đã học **much / many / a lot of / a few / a little** để nói nhiều hay ít. Bài này đi tiếp: chọn đúng **each** hay **every**, dùng **both / either / neither** khi nói về hai người hoặc hai thứ, phân biệt **few** với **a few**, và nói **most of / none of** cho đúng."),
       table(
         ["Từ", "Đi với", "Ví dụ"],
@@ -133,7 +133,7 @@ None of these changes is final yet. We will hold an open meeting on 12 December,
     A("Most of the people in your team are quite quiet. Would a very confident person fit in?", "Hầu hết người trong nhóm anh khá ít nói. Một người rất tự tin có hòa hợp được không?"),
     B("I think either of them would fit in. Why don't we give each of them a small test project?", "Tôi nghĩ ai trong hai người cũng hòa hợp được. Sao mình không giao cho mỗi người một dự án thử nhỏ?"),
     A("Good idea. I'll email them both today.", "Ý hay đấy. Hôm nay tôi sẽ gửi email cho cả hai."),
-    B("Great. Then let's make a decision by Friday.", "Tuyệt. Vậy mình quyết định trước thứ Sáu nhé."),
+    B("Great. Then let's make a decision by Friday.", "Tuyệt. Vậy chậm nhất là thứ Sáu mình quyết định nhé."),
   ),
   task: task({
     prompt: "Bạn vừa nhận được hai lời mời làm việc. Viết một đoạn văn (khoảng 100–130 từ) so sánh hai công việc: điểm giống nhau, điểm khác nhau, những người bạn đã gặp ở mỗi nơi, và bạn sẽ chọn nơi nào, vì sao.",

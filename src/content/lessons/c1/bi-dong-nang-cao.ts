@@ -46,7 +46,7 @@ export default lesson({
   words: [
     word("allegedly", "/əˈledʒ.ɪd.li/", "bị cho là, theo lời cáo buộc", "The director allegedly accepted bribes from suppliers.", "al|leg|ed|ly", 1, "Đọc đủ bốn âm tiết, đuôi ed đọc là /ɪd/: a-LEDGE-id-ly."),
     word("reportedly", "/rɪˈpɔː.tɪd.li/", "theo như tin tức đưa", "The singer has reportedly cancelled her world tour.", "re|port|ed|ly", 1),
-    word("perpetrator", "/ˈpɜː.pə.treɪ.tə/", "thủ phạm", "The perpetrators are believed to have escaped by boat.", "per|pe|tra|tor", 0, "Trọng âm ở âm đầu: PER-pe-tra-tor; chữ r không đọc."),
+    word("perpetrator", "/ˈpɜː.pə.treɪ.tə/", "thủ phạm", "The perpetrators are believed to have escaped by boat.", "per|pe|tra|tor", 0, "Trọng âm ở âm đầu: PER-pe-tra-tor; chữ r trong “per” và ở cuối từ không đọc, còn r trong “tra” /treɪ/ thì vẫn đọc."),
     word("deem", "/diːm/", "cho là, coi là (trang trọng)", "The bridge was deemed to be unsafe and closed immediately.", "deem", 0, "Deem thường dùng ở bị động: be deemed (to be) + tính từ."),
     word("casualty", "/ˈkæʒ.ju.əl.ti/", "thương vong, người bị thương hoặc thiệt mạng", "No casualties have been reported so far.", "cas|u|al|ty", 0),
     word("evacuate", "/ɪˈvæk.ju.eɪt/", "sơ tán", "Thousands of residents are reported to have been evacuated before the storm.", "e|vac|u|ate", 1),

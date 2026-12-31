@@ -20,7 +20,7 @@ export default lesson({
       ex("When I was five, I could swim, but I couldn't ride a bike.", "Hồi năm tuổi tôi đã biết bơi, nhưng chưa biết đi xe đạp.", "Could ở đây là khả năng chung trong một khoảng thời gian (hồi năm tuổi)."),
       ex("I couldn't call you yesterday. My phone was dead.", "Hôm qua tôi không gọi cho bạn được. Điện thoại tôi hết pin."),
       ex("The bus didn't come, so we had to take a taxi.", "Xe buýt không đến nên chúng tôi phải đi taxi.", "Câu hỏi và phủ định của had to dùng did như động từ thường: Did you have to...? We didn't have to..."),
-      p("Khi muốn nói **một lần cụ thể đã làm được** việc gì, nhất là sau khi gặp khó khăn, người bản xứ dùng **was / were able to**, không dùng could: The road was closed, but we **were able to** find another way. Ở dạng phủ định thì **couldn't** và **wasn't able to** đều được."),
+      p("Khi muốn nói **một lần cụ thể đã làm được** việc gì, nhất là sau khi gặp khó khăn, người bản xứ dùng **was / were able to**, không dùng could: The road was closed, but we **were able to** find another way. Ở dạng phủ định thì **couldn't** và **wasn't able to** đều được. Trong câu hỏi, bạn cũng sẽ gặp could: **Could you call anybody?** (Lúc đó bạn có gọi được cho ai không?)"),
       ex("The shop was closed, but I was able to buy some water at the station.", "Cửa hàng đóng cửa, nhưng tôi đã mua được ít nước ở nhà ga."),
       tip("**Could** đọc /kʊd/, chữ l câm; **couldn't** đọc /ˈkʊd.ənt/, nhớ giữ âm /t/ cuối, nếu không người nghe tưởng bạn nói could. **Had to** đọc liền thành /ˈhæd.tə/, chữ to rất nhẹ."),
       p("Bộ từ **some- / any- / no-** đi với **-thing** (vật), **-body** hoặc **-one** (người), **-where** (nơi chốn). Quy tắc giống some và any ở khóa A1: **some-** trong câu khẳng định và lời mời, **any-** trong câu phủ định và câu hỏi. **No-** mang sẵn nghĩa phủ định nên đi với **động từ khẳng định**. Muốn nói “khắp nơi”, dùng **everywhere**."),
@@ -35,7 +35,7 @@ export default lesson({
       mistake("I couldn't found my keys.", "I couldn't find my keys.", "Người Việt sợ thiếu dấu hiệu quá khứ nên đổi cả động từ chính. Couldn't đã báo quá khứ rồi, động từ sau nó giữ nguyên mẫu."),
       mistake("I must work late yesterday.", "I had to work late yesterday.", "Must không có dạng quá khứ. Kể chuyện đã phải làm gì thì dùng had to."),
       mistake("I didn't see nobody at the station.", "I didn't see anybody at the station.", "Tiếng Việt nói “không thấy ai cả” có hai chữ phủ định vẫn đúng. Tiếng Anh chỉ phủ định một lần: didn't + anybody, hoặc I saw nobody."),
-      mistake("The road was closed, but we could find another way.", "The road was closed, but we were able to find another way.", "Một lần cụ thể đã làm được sau khi gặp khó khăn thì dùng was / were able to. Could chỉ nói khả năng chung, hoặc dùng ở dạng phủ định couldn't."),
+      mistake("The road was closed, but we could find another way.", "The road was closed, but we were able to find another way.", "Một lần cụ thể đã làm được sau khi gặp khó khăn thì dùng was / were able to. Trong câu khẳng định, could thường chỉ nói khả năng chung; còn một lần không làm được thì vẫn dùng couldn't."),
       habit("Kể lại một ngày tệ, như đang kể cho đồng nghiệp nghe: một câu **couldn't**, một câu **had to**, một câu **was able to** và một câu có **nothing** hoặc **nobody**. Rồi dò lại: không động từ nào đi với hai chữ phủ định. Đã có not thì dùng any-: I **didn't** eat **anything**."),
       summary(
         "Couldn't / could + động từ nguyên mẫu: không thể / có thể trong quá khứ (I couldn't sleep).",

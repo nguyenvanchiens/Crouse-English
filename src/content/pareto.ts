@@ -43,6 +43,6 @@ export const PARETO_RULES: { title: string; body: string }[] = [
   },
   {
     title: "Giới hạn của 80/20",
-    body: "Hiểu 80% chữ chưa phải là hiểu bài: các nghiên cứu cho thấy cần biết ít nhất 95% số chữ trong bài (khoảng 4.000–5.000 họ từ) mới tự đọc hiểu được, và 98% (khoảng 8.000 họ từ) thì đọc thoải mái. Phần cuối là phần dài nhất, nên đi tới C1 vẫn cần đủ giờ. 80/20 giúp bạn dùng được sớm, không thay được cả chặng đường.",
+    body: "Hiểu 80% chữ chưa phải là hiểu bài: các nghiên cứu cho thấy cần biết ít nhất 95% số chữ trong bài (khoảng 4.000–5.000 họ từ) mới tự đọc hiểu được, và 98% (khoảng 8.000 họ từ) thì đọc thoải mái. Hai số họ từ này ít hơn trong bảng của Oxford ở trên, vì được đo trên bài đọc khác và coi tên riêng là chữ đã biết. Phần cuối là phần dài nhất, nên đi tới C1 vẫn cần đủ giờ. 80/20 giúp bạn dùng được sớm, không thay được cả chặng đường.",
   },
 ];

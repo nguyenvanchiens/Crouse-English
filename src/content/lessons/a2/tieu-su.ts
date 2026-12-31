@@ -66,7 +66,7 @@ export default lesson({
     fill("a2-n04-11", "Where ___ your parents born? (be)", ["were"], "Hỏi nơi sinh: Where was / were + chủ ngữ + born? Your parents là số nhiều nên dùng were."),
     fill("a2-n04-12", "She ___ a teacher when she was twenty-three. (become)", ["became"], "Become là động từ bất quy tắc: become → became."),
     reorder("a2-n04-13", "Where was your mother born?", "Where + was + chủ ngữ + born? Was đứng trước chủ ngữ trong câu hỏi."),
-    correct("a2-n04-14", "Before she become a nurse, she worked in a shop.", ["Before she became a nurse, she worked in a shop.", "She worked in a shop before she became a nurse."], "Mệnh đề sau before kể chuyện đã qua nên cũng chia quá khứ đơn: become → became."),
+    correct("a2-n04-14", "Before she become a nurse, she worked in a shop.", ["Before she became a nurse, she worked in a shop.", "She worked in a shop before she became a nurse.", "Before becoming a nurse, she worked in a shop.", "She worked in a shop before becoming a nurse."], "Mệnh đề sau before kể chuyện đã qua nên cũng chia quá khứ đơn: become → became."),
   ],
   freeSpeaking: free(
     "Tell me about the life of someone in your family.",

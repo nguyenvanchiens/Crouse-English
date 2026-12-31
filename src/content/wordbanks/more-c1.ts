@@ -109,7 +109,7 @@ const topics: WordTopic[] = [
       word("coordinate", "/kəʊˈɔː.dɪ.neɪt/", "điều phối, phối hợp", "Vy was asked to coordinate the work of all three teams.", "co|or|di|nate", 1),
       word("situate", "/ˈsɪtʃ.u.eɪt/", "đặt vào (bối cảnh, vị trí)", "To understand the poem, we must situate it in its historical context.", "sit|u|ate", 0, "Nói một nơi nằm ở đâu thì dùng be situated: The hotel is situated near the beach."),
       word("accommodate", "/əˈkɒm.ə.deɪt/", "đủ chỗ cho, chứa được (bao nhiêu người)", "The new hall can accommodate up to five hundred guests.", "ac|com|mo|date", 1, "Viết hai chữ c và hai chữ m: accommodate, cũng như accommodation (chỗ ở)."),
-      word("comply", "/kəmˈplaɪ/", "tuân thủ (quy định, yêu cầu)", "All restaurants must comply with strict rules on food safety.", "com|ply", 1, "Luôn đi với with: comply with the rules, không nói comply the rules."),
+      word("comply", "/kəmˈplaɪ/", "tuân thủ (quy định, yêu cầu)", "All restaurants must comply with strict rules on food safety.", "com|ply", 1, "Trước danh từ phải có with: comply with the rules, không nói comply the rules."),
       word("inhibit", "/ɪnˈhɪb.ɪt/", "kìm hãm, ức chế (sự phát triển)", "A lack of light will inhibit the growth of most plants.", "in|hib|it", 1),
       word("constrain", "/kənˈstreɪn/", "hạn chế, bó buộc (khả năng, lựa chọn)", "Budget cuts will constrain what the hospital can offer its patients.", "con|strain", 1),
     ],

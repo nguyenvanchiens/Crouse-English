@@ -12,6 +12,8 @@ export interface MockMark {
   of: number;
   each: number;
   levels?: readonly string[];
+  /** the points of each of the `levels`, where the exam does not go up in even steps; the last is `of` times `each` */
+  worth?: readonly number[];
 }
 
 export type MockSkillId = "words" | "listening" | "replies" | "reading" | "writing" | "speaking";

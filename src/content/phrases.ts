@@ -146,6 +146,7 @@ export const IN_TEXT: Record<string, Record<string, string>> = {
     "moved to": "chuyển đến",
     "thirty-five": "ba mươi lăm (35)",
     "reading club": "câu lạc bộ đọc sách",
+    today: "ngày nay, hiện nay",
     began: "bắt đầu (quá khứ của begin)",
     books: "sách",
   },

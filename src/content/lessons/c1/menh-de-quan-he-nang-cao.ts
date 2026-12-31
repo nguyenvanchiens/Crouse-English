@@ -15,7 +15,7 @@ export default lesson({
         ["in which thay cho where", "the city where I grew up", "the city in which I grew up"],
         ["whereby", "a system where users pay monthly", "a system whereby users pay monthly"],
       ),
-      p("Quy tắc: khi đưa giới từ lên trước, chỉ được dùng **which** (cho vật) hoặc **whom** (cho người). **Không bao giờ** dùng that hay who ngay sau giới từ. Giới từ nào thì do động từ hoặc tính từ trong mệnh đề quyết định: rely **on**, responsible **for**, work **under** conditions."),
+      p("Quy tắc: khi đưa giới từ lên trước, dùng **which** (cho vật) hoặc **whom** (cho người); muốn nói “của người đó, của vật đó” thì dùng **whose** + danh từ (without **whose** advice). **Không bao giờ** dùng that hay who ngay sau giới từ. Giới từ nào thì do động từ hoặc tính từ trong mệnh đề quyết định: rely **on**, responsible **for**, work **under** conditions."),
       ex("The conditions under which the staff work are unacceptable.", "Điều kiện làm việc của nhân viên là không thể chấp nhận được.", "Gốc là: the staff work under these conditions. Giới từ under được đưa lên trước which."),
       ex("She is the colleague on whom I rely most.", "Cô ấy là đồng nghiệp mà tôi dựa vào nhiều nhất.", "Rely on somebody, nên giới từ on đi cùng whom."),
       mistake("The person to who I spoke was very helpful.", "The person to whom I spoke was very helpful.", "Tiếng Việt chỉ có một chữ “mà” dù đứng ở đâu. Tiếng Anh đổi hình thức: đứng sau giới từ thì bắt buộc là whom. Cũng không dùng that sau giới từ: không nói in that I was born."),
@@ -37,7 +37,7 @@ export default lesson({
       tip("Mẹo chọn giới từ: tách mệnh đề ra thành một câu riêng. “I spoke **to** the man” thì viết **to whom**; “I work **for** the company” thì viết **for which**. Còn với lượng từ, hãy thử thay bằng **of them**: nếu “most of them” đúng thì “most of whom/which” cũng đúng."),
       habit("Tìm trong bài báo hai câu ngắn mà câu sau nhắc lại người hay vật ở câu trước, rồi gộp lại: “We interviewed ten people. None of them agreed.” thành **We interviewed ten people, none of whom agreed.** Đừng lạm dụng: mỗi đoạn văn trang trọng chỉ cần một hai câu như vậy."),
       summary(
-        "Giới từ đứng trước thì chỉ dùng **which** (vật) hoặc **whom** (người), không bao giờ dùng that hay who.",
+        "Giới từ đứng trước thì dùng **which** (vật), **whom** (người) hoặc **whose** + danh từ (sở hữu), không bao giờ dùng that hay who.",
         "Đã đưa giới từ lên trước thì **bỏ giới từ ở cuối**: the hotel in which we stayed.",
         "**Whereby** nghĩa là mà theo đó, đi sau system, scheme, agreement, arrangement, process.",
         "**Lượng từ + of whom / of which** luôn đứng sau dấu phẩy: most of whom, none of which. Không nối hai câu bằng dấu phẩy + of them.",
@@ -49,7 +49,7 @@ export default lesson({
   words: [
     word("whereby", "/weəˈbaɪ/", "mà theo đó, nhờ đó (trang trọng)", "We have an arrangement whereby my neighbour feeds the cat when I travel.", "where|by", 1),
     word("respondent", "/rɪˈspɒn.dənt/", "người trả lời khảo sát", "The survey had five hundred respondents, most of whom were under thirty.", "re|spon|dent", 1),
-    word("eligible", "/ˈel.ɪ.dʒə.bəl/", "đủ điều kiện, đủ tư cách", "Only staff with two years' service are eligible for the bonus, most of whom work in sales.", "el|i|gi|ble", 0, "Trọng âm ở âm đầu: EL-i-gi-ble; chữ g đọc /dʒ/."),
+    word("eligible", "/ˈel.ɪ.dʒə.bəl/", "đủ điều kiện, đủ tư cách", "Only staff with two years' service, most of whom work in sales, are eligible for the bonus.", "el|i|gi|ble", 0, "Trọng âm ở âm đầu: EL-i-gi-ble; chữ g đọc /dʒ/."),
     word("entitle", "/ɪnˈtaɪ.təl/", "cho quyền, cho phép hưởng", "All employees are entitled to twenty days of paid leave.", "en|ti|tle", 1),
     word("allocate", "/ˈæl.ə.keɪt/", "phân bổ, cấp phát", "The council has allocated funds to the schools, all of which need new roofs.", "al|lo|cate", 0),
     word("incentive", "/ɪnˈsen.tɪv/", "sự khuyến khích, động lực", "Lower taxes are an incentive for companies to invest.", "in|cen|tive", 1),

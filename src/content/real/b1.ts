@@ -142,7 +142,7 @@ export const REAL_B1: Record<string, RealPassage> = {
     ],
     questions: [
       mc("b1-n15-h1", "What will Emma be doing in early June?", ["Performing in Austin", "Taking a vacation", "Recording new songs"], 0, "Emma nói in early June, I'll be performing at several venues across Austin: đầu tháng Sáu cô sẽ biểu diễn. Nghỉ phép (my vacation week) là Anna."),
-      mc("b1-n15-h2", "How does Emma feel about Anna's plan to meet in Chicago?", ["She is excited about it.", "She would rather not do it.", "She is angry about it."], 1, "Emma chỉ đáp Yeah, uh maybe rồi chuyển ngay sang chuyện nghe nhạc. Cô không nói thẳng là không muốn, nhưng cách trả lời cho thấy điều đó."),
+      mc("b1-n15-h2", "How does Emma feel about Anna's plan to meet in Chicago?", ["She is excited about it.", "She would rather not do it.", "She is angry about it."], 1, "Emma chỉ đáp Yeah, maybe rồi chuyển ngay sang chuyện nghe nhạc. Cô không nói thẳng là không muốn, nhưng cách trả lời cho thấy điều đó."),
     ],
   },
   "dong-tu-theo-sau": {

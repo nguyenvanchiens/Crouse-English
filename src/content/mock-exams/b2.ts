@@ -59,12 +59,13 @@ export const B2: MockExam = {
       minutes: "30 phút",
       todo: "Có 2 đề, chọn 1: email hỏi thông tin hoặc email khiếu nại. Viết ít nhất 150 từ, giọng lịch sự, nêu 3 ý; 1 trong 3 ý có thể do bạn tự nghĩ ra. Xếp thứ tự các ý trước khi viết. Nhớ dòng tiêu đề, lời chào và lời kết.",
       marks: [
-        { id: "points", label: "Số ý viết rõ, có giải thích", of: 3, each: 5, levels: ["Chưa có ý nào", "1 ý", "2 ý", "3 ý trở lên"] },
+        { id: "points", label: "Số ý viết rõ, có giải thích", of: 3, each: 5, worth: [0, 3, 9, 15], levels: ["Chưa có ý nào", "1 ý", "2 ý", "3 ý trở lên"] },
         {
           id: "design",
           label: "Cách viết: giọng thư, từ ngữ, nối ý",
           of: 3,
           each: 5,
+          worth: [0, 3, 9, 15],
           levels: ["Rời rạc, không ra một lá thư", "Hiểu được, câu còn đơn giản", "Rõ ràng, đúng giọng lịch sự", "Rất mạch lạc, từ ngữ phong phú"],
         },
         {
@@ -72,6 +73,7 @@ export const B2: MockExam = {
           label: "Ngữ pháp và chính tả",
           of: 3,
           each: 5,
+          worth: [0, 3, 9, 15],
           levels: ["Sai nhiều, cả ở câu đơn giản", "Sai khá nhiều, vẫn hiểu được", "Sai ít, không gây hiểu lầm", "Gần như không sai"],
         },
       ],
@@ -91,6 +93,7 @@ export const B2: MockExam = {
           label: "Từ ngữ: đủ để nói điều mình muốn",
           of: 3,
           each: 7,
+          worth: [0, 9, 15, 21],
           levels: ["Không đủ để nói", "Thiếu ở nhiều chỗ", "Đủ ở phần lớn các chỗ", "Đủ và đa dạng"],
         },
         {
@@ -98,6 +101,7 @@ export const B2: MockExam = {
           label: "Nói trôi chảy, làm đủ cả 3 trang",
           of: 3,
           each: 7,
+          worth: [0, 9, 15, 21],
           levels: ["Gần như không nói được", "Hay ngắc ngứ, còn thiếu nhiều", "Phần lớn trôi chảy", "Trôi chảy và đủ hết"],
         },
         {
@@ -105,6 +109,7 @@ export const B2: MockExam = {
           label: "Ngữ pháp khi nói",
           of: 3,
           each: 7,
+          worth: [0, 9, 15, 21],
           levels: ["Sai nhiều, không hiểu được", "Sai nhiều, khó hiểu", "Có sai nhưng vẫn hiểu", "Gần như không sai"],
         },
         {
@@ -112,6 +117,7 @@ export const B2: MockExam = {
           label: "Phát âm và ngữ điệu",
           of: 3,
           each: 4,
+          worth: [0, 3, 6, 12],
           levels: ["Nhiều chỗ không nghe ra", "Phải cố nghe mới hiểu", "Còn giọng Việt, vẫn dễ hiểu", "Rõ và tự nhiên"],
         },
       ],

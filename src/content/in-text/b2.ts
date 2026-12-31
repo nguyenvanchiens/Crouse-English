@@ -348,6 +348,7 @@ export const IN_TEXT_B2: Record<string, Record<string, string>> = {
     "only if": "chỉ khi",
     works: "chạy tốt, dùng được",
     "as they put it": "như cách họ nói",
+    today: "ngày nay, hiện nay",
     "arrived ready": "đến khi đã sẵn sàng",
   },
   "dieu-kien-khong-chi-if": {
@@ -494,6 +495,7 @@ export const IN_TEXT_B2: Record<string, Record<string, string>> = {
     "have been disappearing": "đang dần biến mất",
     "all over the world": "khắp thế giới",
     "were told": "được bảo, được nghe nói",
+    today: "ngày nay, hiện nay",
     teamwork: "việc phối hợp, làm việc nhóm",
     "speed up": "đẩy nhanh, làm nhanh hơn",
     "would rather": "muốn … hơn, thích … hơn",
@@ -1135,6 +1137,7 @@ export const IN_TEXT_B2: Record<string, Record<string, string>> = {
     "send out": "gửi đi (nhiều nơi)",
     "dozens of": "hàng chục",
     cvs: "bản lý lịch, hồ sơ xin việc",
+    candidate: "ứng viên (người xin việc)",
     "most list": "phần lớn (đều) liệt kê",
     certificate: "chứng chỉ",
     "what makes": "điều gì khiến",

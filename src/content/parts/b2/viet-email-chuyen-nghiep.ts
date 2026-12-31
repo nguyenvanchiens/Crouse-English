@@ -94,7 +94,7 @@ export default parts({
         ["Would you mind sending me", "Phiền cô gửi cho tôi…"],
         ["the timetable and a list of the fees?", "lịch học và bảng học phí được không ạ?"],
         ["I would also appreciate it if you could", "Tôi cũng rất cảm kích nếu cô có thể…"],
-        ["confirm by Friday", "xác nhận trước thứ Sáu…"],
+        ["confirm by Friday", "xác nhận chậm nhất là thứ Sáu…"],
         ["whether beginners are welcome.", "là người mới học có tham gia được không."],
         ["whether there are any places left.", "là có còn chỗ trống không."],
         ["I look forward to hearing from you.", "Tôi mong sớm nhận được hồi âm của cô."],

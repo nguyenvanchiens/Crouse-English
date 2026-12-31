@@ -13,7 +13,7 @@ export default lesson({
         ["Nối phụ âm – nguyên âm", "từ trước tận cùng bằng phụ âm, từ sau bắt đầu bằng nguyên âm", "turn it off, an apple", "/tɜː.nɪ.tɒf/, /ə.ˈnæp.əl/"],
         ["Âm lướt /j/", "từ trước tận cùng bằng /iː/, /aɪ/, /eɪ/, /ɔɪ/, từ sau bắt đầu bằng nguyên âm", "I am, see it, say it", "I‿y‿am, see‿y‿it"],
         ["Âm lướt /w/", "từ trước tận cùng bằng /uː/, /əʊ/, /aʊ/, từ sau bắt đầu bằng nguyên âm", "go on, do it, how are you", "go‿w‿on, do‿w‿it"],
-        ["R nối", "từ tận cùng bằng chữ r (bình thường không đọc), từ sau bắt đầu bằng nguyên âm", "far away, for an hour, here it is", "far‿r‿away"],
+        ["R nối", "từ tận cùng bằng chữ r hoặc re (bình thường không đọc r), từ sau bắt đầu bằng nguyên âm", "far away, for an hour, here it is", "far‿r‿away"],
         ["Lược âm", "/t/ hoặc /d/ kẹp giữa hai phụ âm", "next door, last night, sandwich", "/neks dɔː/, /lɑːs naɪt/"],
         ["Đồng hóa", "âm cuối đổi theo âm đầu của từ sau", "ten boys, did you, would you", "/tem bɔɪz/, /ˈdɪdʒ.u/, /ˈwʊdʒ.u/"],
       ),

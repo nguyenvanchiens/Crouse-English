@@ -43,7 +43,7 @@ export default lesson({
     word("think", "/θɪŋk/", "nghĩ", "I think it's a good idea.", "think", 0, "Đầu lưỡi giữa hai răng, thổi hơi; không đọc thành sink hay “tink”."),
     word("this", "/ðɪs/", "này, đây", "This is my friend, Nam.", "this", 0, "Giống /θ/ nhưng cổ họng rung; không đọc thành “dít”."),
     word("very", "/ˈver.i/", "rất", "The food here is very good.", "ver|y", 0, "Răng trên chạm môi dưới cho /v/; đừng đọc thành “ye-ry” hay “be-ry”."),
-    word("zoo", "/zuː/", "sở thú", "The children love the zoo.", "zoo", 0, "/z/ có rung ở cổ họng như tiếng ong; không đọc thành “du” hay “su”."),
+    word("zoo", "/zuː/", "sở thú", "The children love the zoo.", "zoo", 0, "/z/ có rung ở cổ họng như tiếng ong, giống “d” giọng Hà Nội trong “du”; không phải “d” giọng miền Nam (/j/), cũng không đọc thành “su”."),
     word("shoe", "/ʃuː/", "chiếc giày", "I can't find my other shoe.", "shoe", 0, "Chu môi tròn như ra hiệu “suỵt” cho /ʃ/; khác với sue /suː/."),
     word("measure", "/ˈmeʒ.ə/", "đo", "Please measure the room.", "meas|ure", 0, "/ʒ/ là bản hữu thanh của /ʃ/: đặt lưỡi và chu môi y như khi nói /ʃ/ (“suỵt”), rồi cho cổ họng rung. Đừng đọc thành “gi” hay “d” tiếng Việt."),
     word("judge", "/dʒʌdʒ/", "thẩm phán; đánh giá", "Don't judge a book by its cover.", "judge", 0, "Có hai âm /dʒ/, đầu và cuối; cuối từ vẫn phải bật nhẹ /dʒ/ ra."),

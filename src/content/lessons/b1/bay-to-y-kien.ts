@@ -80,7 +80,7 @@ export default lesson({
     title: "Letter to the editor: Car-free weekend evenings",
     text: `Dear Editor,
 
-I am writing about the city's decision to keep cars and motorbikes out of the streets around Hoan Kiem Lake on weekend evenings. In my opinion, it is an excellent idea, and I hope the city will keep it and try it on Sunday mornings too.
+I am writing about the city's decision to keep cars and motorbikes out of the streets around Hoan Kiem Lake on weekend evenings. In my opinion, it is an excellent idea, and I hope the city will keep it and try it in other parts of the city too.
 
 Firstly, the city centre is too noisy and polluted. On a car-free evening, families can walk, children can play safely and old people can sit by the lake without breathing in smoke. Secondly, local businesses may earn more money, because people walk slowly and stop at cafés and shops.
 

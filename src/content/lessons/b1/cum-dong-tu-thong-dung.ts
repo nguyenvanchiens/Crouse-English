@@ -42,7 +42,7 @@ export default lesson({
       mistake("We've run out paper, so I can't print the report.", "We've run out of paper, so I can't print the report.", "Tiếng Việt nói “hết giấy” không cần giới từ, nên người Việt hay bỏ of. Run out of là một khối ba chữ, thiếu of là sai."),
       p("Cụm động từ mang sắc thái **thân mật, tự nhiên**, rất hợp khi nói chuyện, nhắn tin hay viết email cho đồng nghiệp. Trong thông báo chính thức hoặc thư gửi khách hàng, người ta hay dùng động từ một chữ: **postpone** thay cho put off, **discover** thay cho find out, **refuse** thay cho turn down. Cũng nhớ lại bài Động từ theo sau: look forward to + V-ing và give up + V-ing, chữ to và up ở đây không kéo theo động từ nguyên mẫu."),
       ex("Because of the storm, the conference has been postponed. / They've put the conference off because of the storm.", "Vì cơn bão, hội nghị đã bị hoãn lại.", "Câu đầu dùng trong thông báo chính thức, câu sau dùng khi kể với đồng nghiệp."),
-      tip("Khi nói, **nhấn giọng vào tiểu từ**, không nhấn vào động từ: put it OFF, turn it DOWN, sort it OUT. Với cụm ba thành phần, nhấn vào chữ giữa: run OUT of, come UP with, put UP with."),
+      tip("Khi nói, **nhấn giọng vào tiểu từ**, không nhấn vào động từ: put it OFF, turn it DOWN, sort it OUT. Với cụm ba thành phần, nhấn vào chữ giữa: run OUT of, come UP with, put UP with. Riêng deal with thì nhấn vào động từ: DEAL with it."),
       habit("Học **nguyên cụm có sẵn đại từ**: put it off, turn it down, look after them, deal with it. Nhờ vậy bạn nhớ luôn chỗ đặt it, khỏi viết put off it. Rồi nghĩ lại một việc bạn vừa hoãn, từ chối hay xử lý trong ngày và nói một câu về nó."),
       summary(
         "Nghĩa của cụm động từ thường không đoán được từ từng chữ: put off là hoãn, turn down là từ chối.",
@@ -60,7 +60,7 @@ export default lesson({
     word("annoying", "/əˈnɔɪ.ɪŋ/", "gây khó chịu, phiền phức", "It's really annoying when the printer runs out of ink.", "an|noy|ing", 1),
     word("mess", "/mes/", "sự bừa bộn, tình trạng lộn xộn", "Sorry about the mess. I'll sort it out tonight.", "mess", 0, "Âm /e/ ngắn và kết thúc bằng /s/ rõ ràng, đừng đọc thành “mét”."),
     word("babysitter", "/ˈbeɪ.biˌsɪt.ə/", "người trông trẻ", "We need a babysitter to look after the kids on Saturday.", "ba|by|sit|ter", 0),
-    word("issue", "/ˈɪʃ.uː/", "vấn đề (cần giải quyết)", "I'll deal with this issue first thing tomorrow.", "is|sue", 0, "Đọc /ˈɪʃ.uː/ với âm /ʃ/ (giống “s” uốn lưỡi), không đọc “i-xiu”."),
+    word("issue", "/ˈɪʃ.uː/", "vấn đề (cần giải quyết)", "I'll deal with this issue first thing tomorrow.", "is|sue", 0, "Đọc /ˈɪʃ.uː/ với âm /ʃ/ (giống “s” uốn lưỡi). Một số người Anh đọc /ˈɪs.juː/, cũng đúng nhưng ít gặp hơn."),
   ],
   exercises: [
     mc("b1-n16-1", "The printer isn't working because it has ___ ink.", ["run out", "run out of", "run off", "run out with"], 1, "Run out of + thứ bị hết: run out of ink. Thiếu of là lỗi người Việt hay mắc."),

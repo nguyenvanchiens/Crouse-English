@@ -54,7 +54,7 @@ export default lesson({
     mc("a2-n03-1", "When I was a child, I ___ climb trees in my village.", ["use to", "was use to", "used to", "uses to"], 2, "Câu khẳng định nói về thói quen ngày xưa: used to + động từ nguyên mẫu."),
     mc("a2-n03-2", "Chọn câu đúng.", ["I used to go to Da Lat three times last year.", "I went to Da Lat three times last year.", "I didn't went to Da Lat last year."], 1, "Có số lần cụ thể (three times) và thời điểm (last year) thì dùng quá khứ đơn, không dùng used to."),
     fill("a2-n03-3", "My grandfather ___ smoke, but he stopped ten years ago. (hai từ)", ["used to"], "Ông từng có thói quen hút thuốc, giờ đã bỏ: used to smoke. Thói quen ngày xưa, bây giờ không còn, thì dùng used to."),
-    fill("a2-n03-4", "Did you ___ to walk to school?", ["use"], "Trong câu hỏi đã có did, nên dùng use to, không có d."),
+    fill("a2-n03-4", "Did you ___ to walk to school? (hỏi ngày xưa bạn có hay đi bộ không)", ["use"], "Trong câu hỏi đã có did, nên dùng use to, không có d."),
     reorder("a2-n03-5", "I didn't use to like vegetables.", "Phủ định: didn't use to + động từ nguyên mẫu."),
     reorder("a2-n03-6", "Did you use to live in the countryside?", "Nghi vấn: Did + chủ ngữ + use to + động từ nguyên mẫu."),
     listen("a2-n03-7", "There used to be a big tree in front of my house.", ["Trước nhà tôi ngày xưa có một cái cây to.", "Trước nhà tôi sẽ có một cái cây to.", "Trước nhà tôi bây giờ có một cái cây to."], 0, "There used to be nghĩa là ngày xưa từng có, bây giờ không còn."),

@@ -18,8 +18,8 @@ export default lesson({
       ),
       ex("My brother lives in Hue and works in a hotel.", "Anh trai tôi sống ở Huế và làm việc ở một khách sạn.", "Hai động từ cùng một chủ ngữ thì không cần nhắc lại chủ ngữ sau and; lives và works đều có -s."),
       ex("Our office is small, but it's very nice.", "Văn phòng của chúng tôi nhỏ, nhưng rất đẹp."),
-      ex("Are you from Korea or Japan?", "Bạn là người Hàn hay người Nhật?", "Câu hỏi lựa chọn với or không trả lời bằng Yes hay No, mà chọn một ý: I'm from Japan."),
-      p("Hai từ dễ nhầm nhất là **so** và **because**. Chúng nói cùng một chuyện nhưng nhìn từ hai phía: **because** đứng trước **lý do**, **so** đứng trước **kết quả**. Thử đổi chỗ hai vế: nếu câu vẫn đúng nghĩa thì bạn đã chọn đúng từ."),
+      ex("Are you from Korea or Japan?", "Bạn là người Hàn hay người Nhật?", "Câu hỏi lựa chọn với or thường không trả lời bằng Yes hay No, mà chọn một ý: I'm from Japan. Riêng khi được mời (Do you want tea or coffee?), không muốn món nào thì vẫn đáp No, thanks."),
+      p("Hai từ dễ nhầm nhất là **so** và **because**. Chúng nói cùng một chuyện nhưng nhìn từ hai phía: **because** đứng trước **lý do**, **so** đứng trước **kết quả**. Thử đổi chỗ hai vế và thay so bằng because (hoặc ngược lại): nếu câu vẫn đúng nghĩa thì bạn đã chọn đúng từ."),
       table(
         ["Lý do", "Kết quả", "Câu với so", "Câu với because"],
         ["It's cold.", "I stay at home.", "It's cold, so I stay at home.", "I stay at home because it's cold."],
@@ -63,7 +63,7 @@ export default lesson({
     correct("a1-n18-10", "I take a taxi so it's rainy.", ["I take a taxi because it's rainy.", "It's rainy, so I take a taxi.", "Because it's rainy, I take a taxi."], "Trời mưa là lý do, đi taxi là kết quả. So phải đứng trước kết quả, nên ở đây dùng because (đứng trước lý do), hoặc đổi thứ tự: It's rainy, so I take a taxi."),
     fill("a1-n18-11", "My office is very cold, ___ I wear a jacket at work. (nối kết quả)", ["so"], "I wear a jacket là kết quả của việc văn phòng lạnh, nên dùng so; trước so thường có dấu phẩy."),
     fill("a1-n18-12", "I love coffee, ___ I never drink it at night. (ý trái ngược)", ["but"], "Thích cà phê nhưng không bao giờ uống buổi tối: hai ý trái ngược nên dùng but."),
-    reorder("a1-n18-13", "My office is near my house, so I walk to work.", "Vế đầu là lý do (văn phòng gần nhà), so đứng trước kết quả (tôi đi bộ đi làm)."),
+    reorder("a1-n18-13", "My office is near my house, so I walk to work.", "Vế đầu là lý do (văn phòng gần nhà), so đứng trước kết quả (tôi đi bộ đi làm).", ["My house is near my office, so I walk to work."]),
     correct("a1-n18-14", "My father likes tea, so my mother likes coffee.", ["My father likes tea, but my mother likes coffee.", "My father likes tea, and my mother likes coffee."], "Bố thích trà không phải lý do để mẹ thích cà phê, nên không dùng so. Hai ý khác nhau thì dùng but (hoặc and nếu chỉ kể thêm)."),
   ],
   speaking: [

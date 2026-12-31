@@ -62,7 +62,7 @@ export default lesson({
     correct("b1-n15-9", "By the time we will get there, the shop will have closed.", "By the time we get there, the shop will have closed.", "Sau by the time dùng hiện tại đơn dù đang nói về tương lai: by the time we get there."),
     correct("b1-n15-10", "By next month, she will have save enough money for the trip.", "By next month, she will have saved enough money for the trip.", "Sau will have phải là V3: saved."),
     fill("b1-n15-11", "This time tomorrow, we ___ over the sea to Japan. (fly)", ["will be flying", "'ll be flying"], "This time tomorrow: việc đang diễn ra tại thời điểm đó trong tương lai, dùng will be + V-ing."),
-    fill("b1-n15-12", "By the time she retires next year, she ___ at the bank for forty years. (work)", ["will have worked", "'ll have worked", "will have been working"], "By the time + mốc tương lai, tính tổng thời gian đến mốc đó: will have + V3 (worked)."),
+    fill("b1-n15-12", "By the time she retires next year, she ___ at the bank for forty years. (work)", ["will have worked", "'ll have worked", "will have been working", "'ll have been working"], "By the time + mốc tương lai, tính tổng thời gian đến mốc đó: will have + V3 (worked)."),
     correct("b1-n15-13", "Don't call me at eight tonight. I will watch the football match then.", ["Don't call me at eight tonight. I will be watching the football match then.", "Don't call me at eight tonight. I'll be watching the football match then."], "Lúc tám giờ trận đấu đang diễn ra, nên dùng will be + V-ing, không dùng will + V."),
     reorder("b1-n15-14", "My sister won't have finished her exams.", "Phủ định của tương lai hoàn thành: won't have + V3."),
   ],

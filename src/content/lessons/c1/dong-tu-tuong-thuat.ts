@@ -53,7 +53,7 @@ export default lesson({
     fill("c1-n10-4", "A new study has cast serious doubt ___ the safety of the drug.", ["on", "upon", "over"], "Cast doubt on (upon): làm dấy lên nghi ngờ về. Không nói doubt about trong thành ngữ này."),
     fill("c1-n10-5", "The former minister is accused ___ having misled Parliament.", ["of"], "Accuse somebody of V-ing; ở bị động: be accused of (having) done something."),
     fill("c1-n10-6", "Although she ___ that the project was over budget, she maintained that it had been worth every penny. (thừa nhận, miễn cưỡng)", ["conceded", "acknowledged", "admitted", "accepted", "granted"], "Vế although cần một động từ nhượng bộ: conceded, acknowledged (trang trọng hơn admitted). Maintained ở vế sau là giữ vững lập trường."),
-    fill("c1-n10-7", "Campaigners have called ___ the government to ban single-use plastic bags.", ["on", "upon"], "Call on (upon) somebody to V: kêu gọi ai làm gì, trang trọng hơn ask, gần nghĩa urge."),
+    fill("c1-n10-7", "Campaigners have called ___ the government to ban single-use plastic bags.", ["on", "upon", "for"], "Call on (upon) somebody to V: kêu gọi ai làm gì, trang trọng hơn ask, gần nghĩa urge. Call for somebody to V cũng đúng và hay gặp trên báo."),
     reorder("c1-n10-8", "He dismissed the idea as unrealistic.", "Dismiss + tân ngữ + as + tính từ: gạt đi, coi là không thực tế."),
     reorder("c1-n10-9", "Police attributed the accident to dangerous driving.", "Attribute + kết quả (the accident) + to + nguyên nhân (dangerous driving)."),
     reorder("c1-n10-10", "Critics have questioned the reliability of the data.", "Question dùng như động từ tường thuật: đặt nghi vấn về điều gì, nhẹ hơn reject."),
@@ -64,7 +64,7 @@ export default lesson({
   ],
   speaking: [
     say("She conceded that the figures were disappointing.", "Cô ấy thừa nhận các con số đáng thất vọng."),
-    say("Critics have cast doubt on the official figures.", "Giới phê bình đã đặt nghi vấn về các số liệu chính thức."),
+    say("Critics have cast doubt on the official figures.", "Những người chỉ trích đã đặt nghi vấn về các số liệu chính thức."),
     say("The company attributed the delay to bad weather.", "Công ty cho rằng sự chậm trễ là do thời tiết xấu."),
   ],
   freeSpeaking: free(

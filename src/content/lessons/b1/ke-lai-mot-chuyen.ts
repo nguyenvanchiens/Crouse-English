@@ -66,7 +66,7 @@ export default lesson({
     fill("b1-1-11", "I ___ along the beach when I found an old gold ring in the sand. (walk)", ["was walking"], "Đi dạo là cảnh nền đang diễn ra, việc tìm thấy chiếc nhẫn chen vào: was walking."),
     correct("b1-1-12", "When we arrived at the hotel, we were checking in and went straight to bed.", "When we arrived at the hotel, we checked in and went straight to bed.", "Làm thủ tục rồi đi ngủ là hai việc nối tiếp nhau, việc này xong mới đến việc kia, nên dùng quá khứ đơn: checked in. Quá khứ tiếp diễn chỉ dành cho cảnh nền."),
     reorder("b1-1-13", "I realised that someone was following me.", "Realised là việc chính ở quá khứ đơn; việc ai đó đang đi theo là cảnh nền: someone was following me."),
-    correct("b1-1-14", "At the end, we found a small hotel near the station.", ["In the end, we found a small hotel near the station.", "Eventually, we found a small hotel near the station.", "Finally, we found a small hotel near the station.", "At last, we found a small hotel near the station."], "Muốn nói “cuối cùng, sau nhiều chuyện” thì dùng in the end (hoặc eventually, finally). At the end phải có of + danh từ theo sau: at the end of the day."),
+    correct("b1-1-14", "At the end, we found a small hotel near the station.", ["In the end, we found a small hotel near the station.", "Eventually, we found a small hotel near the station.", "Finally, we found a small hotel near the station.", "At last, we found a small hotel near the station."], "Muốn nói “cuối cùng, sau nhiều chuyện” thì dùng in the end (hoặc eventually, finally). At the end lại là “ở đoạn cuối” của một cái gì đó, nên thường có of + danh từ theo sau: at the end of the film."),
   ],
   speaking: [
     say("I was walking home when I saw an old friend.", "Tôi đang đi bộ về nhà thì gặp một người bạn cũ."),
@@ -95,7 +95,7 @@ First, Hanh and I turned on the torches on our phones. Then we went from room to
 
 Twenty minutes later, the generator finally started, and the lights came back on. Everyone cheered, even the baby's tired mother. In the end, nobody was hurt, and the next morning the head nurse thanked us in front of the whole team.
 
-Since that night, I always keep a small torch in my uniform pocket. I also think about that old man quite often. He taught me something important: in a frightening situation, one calm person can make everyone feel safer.`,
+Since that night, I have always kept a small torch in my uniform pocket. I also think about that old man quite often. He taught me something important: in a frightening situation, one calm person can make everyone feel safer.`,
     glossary: [
       ["shift", "ca làm việc"],
       ["generator", "máy phát điện"],
@@ -109,7 +109,7 @@ Since that night, I always keep a small torch in my uniform pocket. I also think
       mc("b1-1-r2", "What was Hanh doing when the lights went out?", ["Checking the patients on the third floor", "Opening the curtains in room twelve", "Making tea in the staff room", "Starting the generator"], 2, "Đoạn hai dựng cảnh nền: my colleague Hanh was making tea in the staff room. Đó là việc đang diễn ra lúc mất điện."),
       fill("b1-1-r3", "Thu and Hanh used the ___ on their phones to see in the dark.", ["torches", "torch"], "Đoạn bốn: Hanh and I turned on the torches on our phones."),
       mc("b1-1-r4", "What can we guess about the old man in room twelve?", ["He had lived through much harder times.", "He was once a doctor at the hospital.", "He was too weak to sit up in his bed.", "He was a member of Hanh's family."], 0, "Ông nói I lived through the war. A bit of darkness is nothing. Ta suy ra ông đã trải qua những lúc khó khăn hơn nhiều, nên mất điện chẳng làm ông sợ."),
-      mc("b1-1-r5", "What does Thu do now because of that night?", ["She always works on the third floor.", "She keeps a small torch in her pocket.", "She never works on Friday evenings.", "She visits the old man every week."], 1, "Đoạn cuối: Since that night, I always keep a small torch in my uniform pocket."),
+      mc("b1-1-r5", "What does Thu do now because of that night?", ["She always works on the third floor.", "She keeps a small torch in her pocket.", "She never works on Friday evenings.", "She visits the old man every week."], 1, "Đoạn cuối: Since that night, I have always kept a small torch in my uniform pocket."),
     ],
   }),
   dialogue: dialogue(

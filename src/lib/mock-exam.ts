@@ -35,7 +35,7 @@ export interface MockResult {
 export function mockResult(exam: MockExam, marked: Marked): MockResult {
   const all = exam.skills.map((skill) => {
     const given = skill.marks.map((m) => ({ m, n: marked[markKey(skill, m)] }));
-    return { skill, left: given.filter((x) => x.n === undefined).length, points: sum(given.map(({ m, n }) => (n ?? 0) * m.each)), most: mostOf(skill) };
+    return { skill, left: given.filter((x) => x.n === undefined).length, points: sum(given.map(({ m, n }) => (n === undefined ? 0 : (m.worth?.[n] ?? n * m.each)))), most: mostOf(skill) };
   });
   const short = exam.pass.flatMap(({ skills, need, name }) => {
     const missing = need - sum(all.filter((x) => skills.includes(x.skill.id)).map((x) => x.points));

@@ -27,6 +27,6 @@ export const FINAL_EXTRA_PHAT_AM_IPA: Exercise[][] = [
     listen("pa-f27", "Pick it up, please.", ["Làm ơn đặt nó xuống.", "Làm ơn nhặt nó lên.", "Làm ơn mở nó ra."], 1, "Ba từ nối liền: pi‿ki‿tup /pɪ.kɪ.tʌp/. Pick up là nhặt lên; nghe ra chỗ nối thì không bị lạc nhịp."),
     listen("pa-f28", "The oranges are on the table.", ["Những quả cam ở dưới bàn.", "Một quả cam ở trên bàn.", "Những quả cam ở trên bàn."], 2, "Orange tận cùng bằng /dʒ/ nên oranges có thêm âm tiết /ɪz/, đi với are: nhiều quả cam. On the table là ở trên bàn."),
     correct("pa-f29", "I'll have a sanwich and a cup of tea.", ["I'll have a sandwich and a cup of tea.", "I will have a sandwich and a cup of tea."], "Khi nói, chữ d trong sandwich thường không đọc: /ˈsæn.wɪdʒ/. Nghe sao viết vậy thì dễ quên chữ d; chữ viết đúng vẫn là sandwich."),
-    correct("pa-f30", "The word visited has two syllables.", ["The word visited has three syllables.", "The word visited has 3 syllables."], "Visit tận cùng bằng /t/ nên -ed thêm hẳn một âm tiết /ɪd/: visited /ˈvɪz.ɪ.tɪd/ có ba âm tiết VI-zi-tid."),
+    correct("pa-f30", "The word visited has two syllables.", ["The word visited has three syllables.", "The word visited has 3 syllables.", "The word visit has two syllables."], "Visit tận cùng bằng /t/ nên -ed thêm hẳn một âm tiết /ɪd/: visited /ˈvɪz.ɪ.tɪd/ có ba âm tiết VI-zi-tid."),
   ],
 ];

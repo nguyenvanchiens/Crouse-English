@@ -186,7 +186,7 @@ const giaDinh = lesson({
     title: "a/an, số nhiều và this, that, these, those",
     blocks: [
       p("Ngày đầu đi làm, đồng nghiệp chỉ cho bạn chỗ ngồi: This is your desk. These are your pens. Đi học thêm, cô giáo hỏi: Is that your umbrella? Để gọi tên và chỉ vào đồ vật, bạn cần ba thứ nhỏ nhưng dùng hằng ngày: **a/an**, **số nhiều** và **this, that, these, those**. Chữ my và your các bạn đã gặp ở bài trước; bài Gia đình của tôi sẽ học đủ cả nhóm này."),
-      p("Trước danh từ số ít đếm được, tiếng Anh luôn cần một từ đứng trước (a/an, the, my, this…); bài này học **a** hoặc **an** (một). Dùng **a** trước **âm** phụ âm và **an** trước **âm** nguyên âm. Hãy nghe âm đầu, đừng nhìn chữ cái."),
+      p("Trước danh từ số ít đếm được, tiếng Anh gần như luôn cần một từ đứng trước (a/an, the, my, this…), trừ một số cụm cố định như by bus (bằng xe buýt); bài này học **a** hoặc **an** (một). Dùng **a** trước **âm** phụ âm và **an** trước **âm** nguyên âm. Hãy nghe âm đầu, đừng nhìn chữ cái."),
       table(
         ["Dùng", "Khi âm đầu là", "Ví dụ"],
         ["a", "phụ âm", "a bag, a phone, a university"],
@@ -215,7 +215,7 @@ const giaDinh = lesson({
       mistake("These is my notebooks.", "These are my notebooks.", "Tiếng Việt chỉ có một chữ “là” cho mọi trường hợp. Tiếng Anh thì these và those là số nhiều, phải đi với are."),
       habit("Nhìn quanh phòng, chỉ tay và nói cả câu: **This is a pen. These are my books. That is a door. Those are chairs.** Đuôi -s phải nghe thấy rõ, thà hơi quá còn hơn nuốt mất; riêng boxes đọc thành hai âm tiết /ˈbɒk.sɪz/."),
       summary(
-        "Danh từ số ít đếm được luôn cần một từ đứng trước. Nói “một”: **a** (trước âm phụ âm) hoặc **an** (trước âm nguyên âm): a bag, an umbrella, an hour.",
+        "Danh từ số ít đếm được gần như luôn cần một từ đứng trước. Nói “một”: **a** (trước âm phụ âm) hoặc **an** (trước âm nguyên âm): a bag, an umbrella, an hour.",
         "Từ hai vật trở lên thì thêm **-s/-es** hoặc dùng dạng bất quy tắc: two books, two boxes, three children.",
         "**This, these** chỉ vật ở gần; **that, those** chỉ vật ở xa.",
         "This, that đi với **is**; these, those đi với **are**: These are my pens.",
@@ -233,7 +233,7 @@ const giaDinh = lesson({
     word("notebook", "/ˈnəʊt.bʊk/", "quyển vở, sổ tay", "Those notebooks are for the new students.", "note|book", 0),
   ],
   exercises: [
-    mc("a1-2-1", "This is ___ umbrella.", ["a", "an", "(bỏ trống)"], 1, "Umbrella bắt đầu bằng âm nguyên âm /ʌ/ nên dùng an. Bỏ trống thì sai, vì danh từ số ít đếm được luôn cần một từ đứng trước."),
+    mc("a1-2-1", "This is ___ umbrella.", ["a", "an", "(bỏ trống)"], 1, "Umbrella bắt đầu bằng âm nguyên âm /ʌ/ nên dùng an. Bỏ trống thì sai, vì danh từ số ít đếm được cần một từ đứng trước."),
     mc("a1-2-2", "Those ___ are for the office.", ["box", "boxs", "boxes"], 2, "Danh từ tận cùng bằng -x thêm -es: boxes. Those là số nhiều nên danh từ cũng phải ở số nhiều."),
     fill("a1-2-3", "It's ___ old phone, but it's a good phone. (một)", ["an"], "Âm đầu của old là nguyên âm /əʊ/ nên dùng an. Để ý: a hay an phụ thuộc vào từ đứng ngay sau, ở đây là old chứ không phải phone."),
     fill("a1-2-4", "Look at these two ___. (watch)", ["watches"], "Watch tận cùng bằng -ch nên thêm -es: watches."),
@@ -267,7 +267,7 @@ const giaDinh = lesson({
     title: "Tờ giấy ở cửa lớp học",
     text: `Lost and found
 
-Is this your umbrella? Are these your notebooks? Every week, students forget things in our classrooms.
+Is this your umbrella? Are these your notebooks? Every week, students leave things in our classrooms.
 
 Here is our list for this week: two phones, three umbrellas, an old bag, a small box with four pens, five notebooks and two watches.
 
@@ -276,6 +276,7 @@ The phones and the watches aren't in the classroom. They're in the office in Roo
 Please come to Room 2 and ask for Hoa. She is there from Monday to Friday, from eight o'clock to five o'clock. And please, don't forget your things again!`,
     glossary: [
       ["lost and found", "đồ thất lạc"],
+      ["leave", "để quên, bỏ lại (ở đâu đó)"],
       ["forget", "quên"],
       ["things", "đồ đạc"],
       ["list", "danh sách"],
@@ -285,7 +286,7 @@ Please come to Room 2 and ask for Hoa. She is there from Monday to Friday, from 
       ["ask for", "hỏi gặp (ai)"],
     ],
     questions: [
-      mc("a1-2-r1", "Đây là loại văn bản gì?", ["Danh sách đồ dùng học viên cần mua", "Thông báo về đồ học viên bỏ quên", "Quảng cáo bán điện thoại và đồng hồ cũ"], 1, "Tiêu đề Lost and found và câu students forget things in our classrooms cho biết đây là thông báo đồ thất lạc."),
+      mc("a1-2-r1", "Đây là loại văn bản gì?", ["Danh sách đồ dùng học viên cần mua", "Thông báo về đồ học viên bỏ quên", "Quảng cáo bán điện thoại và đồng hồ cũ"], 1, "Tiêu đề Lost and found và câu students leave things in our classrooms (học viên để quên đồ trong lớp) cho biết đây là thông báo đồ thất lạc."),
       mc("a1-2-r2", "Có bao nhiêu chiếc ô bị bỏ quên?", ["Hai", "Ba", "Năm"], 1, "Three umbrellas: ba chiếc ô. Hai là số điện thoại và số đồng hồ, năm là số quyển vở."),
       fill("a1-2-r3", "Hoàn thành câu theo bài đọc: There are five ___ on the list.", ["notebooks"], "Five notebooks: năm quyển vở. Có từ hai trở lên nên notebook thêm -s."),
       mc("a1-2-r4", "Điện thoại và đồng hồ ở đâu?", ["Ở lớp học, phòng số 1", "Ở gần cửa phòng số 5", "Ở văn phòng, phòng 2"], 2, "The phones and the watches aren't in the classroom. They're in the office in Room 2."),
@@ -360,7 +361,7 @@ const soTuoi = lesson({
       ex("How old are you? I'm twenty-five.", "Bạn bao nhiêu tuổi? Tôi hai mươi lăm tuổi."),
       ex("My son is eight years old.", "Con trai tôi tám tuổi.", "Đã nói years thì phải có old: không nói “He is eight years.”"),
       ex("How old is your mother? She's sixty.", "Mẹ bạn bao nhiêu tuổi? Mẹ tôi sáu mươi tuổi.", "Your mother là she nên dùng is. Câu trả lời ngắn gọn chỉ cần She's sixty."),
-      mistake("I have 25 years old.", "I'm 25 years old.", "Tiếng Việt nói “tôi có 25 tuổi”, nhưng tiếng Anh dùng to be (am, is, are), không dùng have."),
+      mistake("I have 25 years old.", "I'm 25 years old.", "Tiếng Việt nói “tôi 25 tuổi”, không có động từ, nên có bạn chêm have (có) vào cho đủ câu. Tiếng Anh nói tuổi bằng to be (am, is, are), không dùng have."),
       mistake("How many years old are you?", "How old are you?", "Đừng dịch từng chữ “bao nhiêu tuổi”. Hỏi tuổi chỉ cần How old."),
       p("Số điện thoại được đọc **từng chữ số một**, ngắt nghỉ theo nhóm. Số 0 thường đọc là **oh** (kiểu Anh) hoặc zero. Hai chữ số giống nhau đứng liền nhau có thể đọc là **double**: 55 là double five."),
       ex("What's your phone number? It's oh nine oh four, double five six, seven eight one.", "Số điện thoại của bạn là gì? Là 0904 556 781.", "Ngắt nghỉ sau mỗi nhóm số giúp người nghe kịp ghi lại."),
@@ -662,7 +663,7 @@ const doAn = lesson({
         ["Lời mời, xin", "some", "Would you like some tea?"],
       ),
       ex("Would you like some tea? Yes, please.", "Bạn uống chút trà nhé? Vâng, cảm ơn.", "Đây là câu hỏi nhưng vẫn dùng some, vì là lời mời: người mời mong bạn nhận lời."),
-      p("Khi gọi món, dùng **Can I have...?** hoặc **I'd like...** Hãy học hai câu này như một cụm cố định; chữ can sẽ được học kỹ ở bài Tôi có thể…. Muốn hỏi giá, nói **How much is it?** (một món) hoặc **How much are they?** (nhiều món)."),
+      p("Khi gọi món, dùng **Can I have...?** hoặc **I'd like...** Hãy học hai câu này như một cụm cố định; chữ can sẽ được học kỹ ở bài Tôi có thể…. Muốn hỏi giá, nói **How much is it?** (một món) hoặc **How much are they?** (mấy thứ cùng loại, như ba quả trứng). Hỏi tất cả hết bao nhiêu thì vẫn nói **How much is it?**, dù bạn gọi nhiều món."),
       ex("Can I have a cup of coffee, please?", "Cho tôi một cốc cà phê nhé?"),
       ex("How much is it? It's thirty thousand dong.", "Bao nhiêu tiền vậy? Ba mươi nghìn đồng.", "Khi nói giá tiền, thousand không thêm -s: thirty thousand."),
       tip("Thêm **please** vào cuối câu để lịch sự hơn. Câu “Give me a coffee” nghe khá cộc lốc với người bản xứ. Lưu ý: khi gọi đồ uống ở quán, người ta vẫn nói **a coffee**, **two teas** với nghĩa một cốc, hai tách: I'd like two teas, please. Cách nói đầy đủ two cups of tea cũng đúng."),
@@ -673,7 +674,7 @@ const doAn = lesson({
         "Đếm bằng đồ đựng: **a cup of** tea, **two bowls of** rice; -s thêm vào đồ đựng, không thêm vào món.",
         "**Some** dùng trong câu khẳng định và khi mời, xin; **any** dùng trong câu phủ định và câu hỏi.",
         "Gọi món lịch sự: **Can I have ..., please?** hoặc **I'd like ...**",
-        "Hỏi giá: **How much is it?** cho một món, **How much are they?** cho nhiều món.",
+        "Hỏi giá: **How much is it?** cho một món hoặc tổng số tiền, **How much are they?** cho mấy thứ cùng loại.",
       ),
     ],
   },
@@ -931,7 +932,7 @@ The rent is five million dong a month. Call Mr Pham on oh nine one six, double t
       "Thêm một câu phủ định: There isn't... hoặc There aren't any...",
       "Không dịch “có” thành have.",
     ],
-    model: "This is my bedroom. There is a bed next to the window. There is a small table between the bed and the door. There are two books on the table. My bag is under the chair. There isn't a TV in my room.",
+    model: "This is my bedroom. There is a bed next to the window. There is a small table between the bed and the door. There are two books on the table. My bag is under the bed. There isn't a TV in my room.",
     checklist: [
       "Dùng there is với danh từ số ít, there are với danh từ số nhiều",
       "Không có câu nào dùng have để nói ở đâu đó có cái gì",
@@ -989,7 +990,7 @@ export const tiengAnhA1: Course = {
       listenQ("a1-f09", "Tom làm gì vào cuối tuần?", "Tom works from Monday to Friday. At the weekend, he loves playing football.", ["Anh ấy vẫn đi làm", "Anh ấy chơi bóng đá", "Anh ấy xem bóng đá"], 1, "At the weekend, he loves playing football: cuối tuần anh ấy thích chơi bóng đá. Anh ấy đi làm từ thứ Hai đến thứ Sáu."),
       correct("a1-f10", "He don't like watching TV.", ["He doesn't like watching TV.", "He doesn't like to watch TV."], "Chủ ngữ he thì phủ định dùng doesn't, không dùng don't."),
       // chương 3: đếm được và không đếm được, some/any, mua sắm, How much, can, have got
-      mc("a1-f11", "It's raining! How much ___ the umbrellas?", ["does", "is", "are"], 2, "The umbrellas là số nhiều nên hỏi giá bằng How much are...? How much is chỉ dùng cho một món; đã có to be thì không cần does."),
+      mc("a1-f11", "It's raining! How much ___ the umbrellas?", ["does", "is", "are"], 2, "The umbrellas là số nhiều nên hỏi giá bằng How much are...? How much is đi với danh từ số ít hoặc không đếm được; đã có to be thì không cần does."),
       fill("a1-f12", "My sister ___ got long black hair.", ["has", "'s"], "My sister là she nên dùng has got (viết tắt 's got)."),
       reorder("a1-f13", "I'd like a red dress, please.", "Tính từ chỉ màu đứng trước danh từ: a red dress, không nói a dress red."),
       listen("a1-f14", "My sister can't swim, but she can ride a bike.", ["Em gái tôi biết bơi nhưng không biết đi xe đạp.", "Em gái tôi không biết bơi nhưng biết đi xe đạp.", "Em gái tôi không biết bơi và cũng không biết đi xe đạp."], 1, "Can't swim là không biết bơi; can ride a bike là biết đi xe đạp."),
