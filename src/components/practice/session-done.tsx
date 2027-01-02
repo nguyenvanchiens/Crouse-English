@@ -10,7 +10,7 @@ import { wonBadges, type Badge } from "@/lib/badges";
 import type { Bunch } from "@/lib/bunch";
 import { bunchDone, learnWords, metLine } from "@/lib/bunch-text";
 import { bonusLine, cardNote, chainText, doneSteps, hourText, inGoogle, isBehind, justPassed, ownLead, reviewTitle, weekMarks, type DayMark } from "@/lib/done-text";
-import { dueMistakes, dueWords, needsReview, waitingFor } from "@/lib/due";
+import { dueMistakes, dueWords, lateOf, needsReview, waitingFor } from "@/lib/due";
 import { lessonHref, lessonsOf, stepHref, studyStep, type StudyStep } from "@/lib/learn-path";
 import { PART_POSE, resultPose, type Pose } from "@/lib/mascot";
 import { BUNCH_HREF } from "@/lib/next-step";
@@ -418,12 +418,13 @@ function onFrom(study: StudyStep | null, state: ProgressState, left: number): { 
   return study && study.kind !== "done" ? { href: stepHref(study), says: stepLink(study, null) } : null;
 }
 
-/** What is still to be asked once a session is over: the words due, those of full lessons never asked, and how many in all as needsReview counts them. */
-function leftOver({ info, book, waiting }: DoneProps): { words: number; left: number } {
+/** What is still to be asked once a session is over: the words due, those of full lessons never asked, how many in all and how many of them late, as needsReview counts them. */
+function leftOver({ info, book, waiting }: DoneProps): { words: number; left: number; late: number } {
   const today = todayKey();
-  const words = dueWords(info.after.srs, today, (k) => book.get(k) !== undefined).length;
+  const due = dueWords(info.after.srs, today, (k) => book.get(k) !== undefined);
+  const words = due.length;
   const taught = waiting.taught.length;
-  return { words: words + taught, left: waitingFor({ words, mistakes: dueMistakes(info.after.mistakes, today).length, taught, added: waiting.added.length }) };
+  return { words: words + taught, left: waitingFor({ words, mistakes: dueMistakes(info.after.mistakes, today).length, taught, added: waiting.added.length }), late: lateOf(info.after, due, taught, today) };
 }
 
 /**
@@ -432,8 +433,8 @@ function leftOver({ info, book, waiting }: DoneProps): { words: number; left: nu
  */
 function AfterReview({ onAgain, ...done }: DoneProps & { onAgain: () => void }) {
   const { info, missing, study, ahead } = done;
-  const { words, left } = leftOver(done);
-  const another = !missing && needsReview(left, info.after.reviews.run);
+  const { words, left, late } = leftOver(done);
+  const another = !missing && needsReview(left, info.after.reviews.run, late);
   const coming = !missing && study ? ahead({ state: info.after, study, reviewFirst: false, waiting: 0 }) : null;
   const on = coming?.now ? { href: BUNCH_HREF, says: learnWords(coming) } : missing ? null : onFrom(study, info.after, left);
   return (

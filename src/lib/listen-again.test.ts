@@ -57,6 +57,21 @@ describe("the piece a review ends with", () => {
     expect(piecesToHear(covered, all, [])[0].lesson).toBe(two);
   });
 
+  it("is of no part still to come in the lesson they are at, though the lesson is behind them after two", () => {
+    const at = (marks: string[], more: object = {}) => ({ ...studied({ [one]: marks }), practiced: { [key(one)]: { n: 2, covered: true } }, ...more }) as unknown as ProgressState;
+    const parts = (s: ProgressState) => [...new Set(piecesToHear(s, all, []).map((p) => p.of))].sort();
+    expect(parts(at(["words", "talk"]))).toEqual(["talk"]);
+    expect(parts(at(["words", "talk", "hear"]))).toEqual(["hear", "talk"]);
+    // the rest left for good, or the lesson behind them before it had parts
+    expect(parts(at(["words", "talk", "skip"]))).toEqual(["hear", "talk"]);
+    expect(parts(at(["words"], { before: [key(one)] }))).toEqual(["hear", "talk"]);
+    // from A2 on real people have no part of their own: nothing would ever bring them
+    const a2 = course("tieng-anh-a2");
+    const theirs = coursePieces(a2).filter((p) => p.of === "hear");
+    const s = { ...emptyState(), parts: { [lessonKey(a2.slug, theirs[0].lesson)]: ["words", "talk"] }, practiced: { [lessonKey(a2.slug, theirs[0].lesson)]: { n: 2, covered: true } } } as unknown as ProgressState;
+    expect(piecesToHear(s, { [a2.slug]: theirs }, []).length).toBeGreaterThan(0);
+  });
+
   it("is one never heard, before those heard in their lesson", () => {
     const s = studied({ [one]: ["words", "talk", "heard:talk", "hear", "heard:hear"], [two]: ["words", "talk", "hear", "heard:hear"] });
     expect(piecesToHear(s, all, [])[0]).toMatchObject({ lesson: two, of: "talk" });

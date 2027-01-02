@@ -100,8 +100,8 @@ describe("what waits tomorrow", () => {
     // mistakes wait too, counted apart from the words, and no more of them than are asked
     expect(read(after({ srs: cards(OLD.slice(0, 19), () => ({ box: 1, due: NEXT })), mistakes: wrong(3) }))).toMatchObject({ kind: "review", more: 15, mistakes: 3 });
     expect(read(after({ srs: cards(OLD.slice(0, 19), () => ({ box: 1, due: NEXT })), mistakes: wrong(9) }))).toMatchObject({ kind: "review", more: 15, mistakes: 4 });
-    // four in a row were just done: the lesson has its turn
-    expect(read(after({ srs: cards(OLD.slice(0, 40), () => ({ box: 1, due: NEXT })), reviews: { n: 4, best: 90, at: `${TODAY}T09:00:00.000Z`, run: 4 } }))!.kind).toBe("lesson");
+    // one was just done: the lesson has its turn
+    expect(read(after({ srs: cards(OLD.slice(0, 40), () => ({ box: 1, due: NEXT })), reviews: { n: 1, best: 90, at: `${TODAY}T09:00:00.000Z`, run: 1 } }))!.kind).toBe("lesson");
   });
 
   it("words of a full lesson never asked, after the few that are due, and how many of those the learner added", () => {

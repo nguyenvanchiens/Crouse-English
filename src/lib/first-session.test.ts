@@ -203,11 +203,11 @@ describe("how many sessions came before", () => {
 
 describe("pictures for a beginner's words", async () => {
   const a1 = (await getCourses()).find((c) => c.slug === "tieng-anh-a1")!;
-  /** Each lesson with all the words it teaches, those of its listening and reading parts too. */
+  /** Each lesson with all the words it teaches, those of its conversation, listening and reading parts too. */
   const lessons = practiceParams([a1])
     .map(({ lesson }) => buildPack(a1, lesson)!)
     .filter((p) => !p.review)
-    .map((p) => ({ lesson: p.lesson, words: [...p.words, ...p.parts!.extra.hear, ...p.parts!.extra.read] }));
+    .map((p) => ({ lesson: p.lesson, words: [...p.words, ...p.parts!.extra.talk, ...p.parts!.extra.hear, ...p.parts!.extra.read] }));
 
   it("are drawings on the cards of its lesson, never the same for two of its words, eight or more in every lesson", () => {
     expect(lessons.length).toBe(22);

@@ -239,7 +239,7 @@ export default async function StartHerePage() {
         <div className="mt-5 space-y-2 text-pretty text-lg">
           <p>Ngày ba lượt thì {A1_TAKES.three} là xong A1; hai lượt thì {A1_TAKES.two}; một lượt thì {A1_TAKES.one}.</p>
           <p>Hôm nào bận, một lượt {SHORT} là đủ để giữ chuỗi ngày học.</p>
-          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu. Mỗi cấp mất khoảng nửa năm nếu học ngày ba lượt, bảy đến tám tháng nếu hai lượt, và hơn một năm nếu chỉ một lượt, vì khi đó phần lớn là ôn từ cũ.</p>
+          <p>Từ A2 đến C1 học y như vậy, chỉ khác là phần 3 luyện câu. Mỗi cấp mất khoảng năm tháng nếu học ngày ba lượt, bảy đến tám tháng nếu hai lượt, và hơn một năm nếu chỉ một lượt, vì khi đó phần lớn là ôn từ cũ.</p>
         </div>
       </section>
 

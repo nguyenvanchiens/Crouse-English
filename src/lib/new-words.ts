@@ -42,7 +42,7 @@ export function freshWords(pack: PracticePack, part: LessonPart | null, { srs, d
   const extra = newWords(apartFrom(unmet(wordsOfText(pack, part)), own), old);
   // a word written like a new one of the lesson waits for another day, and any of them in a chapter's practice
   const theirs = pack.review ? [] : apartFrom(added, [...own, ...extra]);
-  const places = newPlaces(part, due.length);
+  const places = newPlaces(part, due.length, pack.parts?.hear !== undefined);
   const kept = (part === null || part === "words") && places > 2 && theirs.length > 0 ? 1 : 0;
   const a = own.slice(0, places - kept - (part === "talk" ? Math.min(extra.length, places) : 0));
   const b = extra.slice(0, places - kept - a.length);

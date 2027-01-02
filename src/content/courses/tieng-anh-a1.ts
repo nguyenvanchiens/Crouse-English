@@ -35,8 +35,8 @@ const chaoHoi = lesson({
         ["Chủ ngữ", "to be", "Viết tắt", "Ví dụ"],
         ["I (tôi)", "am", "I'm", "I'm Lan."],
         ["you (bạn)", "are", "you're", "You're a student."],
-        ["he / she / it", "is", "he's / she's / it's", "She's my teacher."],
-        ["we / they", "are", "we're / they're", "We're from Vietnam."],
+        ["he (anh ấy) / she (cô ấy) / it (nó)", "is", "he's / she's / it's", "She's my teacher."],
+        ["we (chúng tôi) / they (họ)", "are", "we're / they're", "We're from Vietnam."],
       ),
       p("Muốn hỏi, đảo **to be** lên trước chủ ngữ. Muốn phủ định, thêm **not** sau **to be**. Câu trả lời ngắn chỉ cần Yes hoặc No, chủ ngữ và to be."),
       table(
@@ -67,7 +67,7 @@ const chaoHoi = lesson({
       mistake("Yes, I'm.", "Yes, I am.", "Dạng viết tắt không đứng ở cuối câu. Trả lời ngắn phải dùng dạng đầy đủ: Yes, I am. Yes, she is. Riêng câu phủ định thì viết tắt được: No, I'm not."),
       habit("Mỗi sáng nói to ba câu về mình: tên, nghề, quê. Mỗi lần nói **am, is, are** thì gõ nhẹ ngón tay xuống bàn. Nói hết câu mà tay chưa gõ là bạn vừa bỏ sót to be, một lỗi rất dễ mắc vì tiếng Việt nói “tôi người Huế” vẫn được."),
       summary(
-        "**To be** có ba dạng: I **am**; he, she, it **is**; you, we, they **are**.",
+        "**To be** có ba dạng: I (tôi) **am**; he (anh ấy), she (cô ấy), it (nó) **is**; you (bạn), we (chúng tôi), they (họ) **are**.",
         "Câu tiếng Anh chuẩn không bỏ to be: **I'm from Vietnam**, không nói I from Vietnam.",
         "Câu hỏi đảo to be lên trước chủ ngữ (**Are you** a student?); phủ định thêm **not** sau to be (I'm not, he isn't, we aren't).",
         "Trả lời ngắn dùng dạng đầy đủ: **Yes, I am.** Không nói Yes, I'm.",

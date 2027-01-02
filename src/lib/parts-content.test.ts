@@ -75,7 +75,7 @@ describe("the parts of the A1 lessons", () => {
 
   it("teach every one of their words once, and none that a lesson teaches", () => {
     const taught = new Set(inCourse.flatMap(({ l }) => l.steps.flatMap((s) => (s.type === "vocab" ? s.words.map((w) => w.word.toLowerCase()) : []))));
-    const words = Object.values(all).flatMap((p) => [...(p.words.hear ?? []), ...p.words.read]);
+    const words = Object.values(all).flatMap((p) => [...(p.words.talk ?? []), ...(p.words.hear ?? []), ...p.words.read]);
     expect(words.filter((w, i) => words.indexOf(w) !== i)).toEqual([]);
     expect(words.filter((w) => taught.has(w.toLowerCase()))).toEqual([]);
   });
@@ -171,9 +171,12 @@ for (const { l, chapter } of inCourse) {
 
     it("has its five words in the texts they are met before", () => {
       const r = l.steps.find((s): s is ReadingStep => s.type === "reading")!;
-      expect(p.words.hear!.length + p.words.read.length).toBe(5);
-      const said = hear.lines.map((x) => x.en).join(" ");
-      expect(p.words.hear!.filter((w) => !standsIn(said, w)), "not in the recording").toEqual([]);
+      const { talk = [], hear: heard = [], read } = p.words;
+      expect(talk.length + heard.length + read.length).toBe(5);
+      const lines = l.steps.flatMap((s) => (s.type === "dialogue" ? s.lines.map((x) => x.en) : [])).join(" ");
+      const said = [...hear.lines.map((x) => x.en), hear.message.audioText].join(" ");
+      expect(talk.filter((w) => !standsIn(lines, w)), "not in the conversation").toEqual([]);
+      expect(heard.filter((w) => !standsIn(said, w)), "not in the recording or the message").toEqual([]);
       expect(p.words.read.filter((w) => !standsIn(r.paragraphs.join(" "), w)), "not in the reading text").toEqual([]);
     });
 

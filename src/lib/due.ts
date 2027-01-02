@@ -24,8 +24,13 @@ export const REVIEW_WORDS = 30;
 export const REVIEW_MISTAKES = 4;
 /** This many waiting at once and a review comes before a new lesson: about three quarters of what one asks. */
 export const REVIEW_AT = 22;
-/** This many are a heap: right after a review another one comes only then, and the words due change their order. */
+/** This many are a heap: the words due change their order, and right after a review another one may come. */
 export const HEAP = 32;
+/** It does once so many of them are so many days late: a word a day late is hardly forgotten, and the lessons ask old words too. */
+export const LATE_DAYS = 2;
+export const LATE_AT = 8;
+/** Or once so many are waiting, late or not: who takes on more than they can go over would only see it weeks later. */
+export const PILE = 46;
 /** Reviews in a row, at most: then a lesson, however much is waiting. */
 export const REVIEWS_IN_A_ROW = 4;
 
@@ -111,8 +116,19 @@ export const waitingFor = ({ words, mistakes, taught }: Load): number => words +
 /** Whether a review has anything of its own to ask, beyond words whose day has not come. */
 export const asksAnything = ({ words, mistakes, taught, added }: Load): boolean => words + mistakes + taught + added > 0;
 
-/** Whether a review comes before the next lesson: `waiting` as counted by waitingFor, after `run` reviews in a row. */
-export const needsReview = (waiting: number, run: number): boolean => run < REVIEWS_IN_A_ROW && waiting >= (run === 0 ? REVIEW_AT : HEAP);
+/**
+ * Of the words due on a day and the exercises done wrong, how many have waited LATE_DAYS or more; and with them all those
+ * `taught` in full lessons and never asked: they have no day of their own, and nothing but a review ever asks them.
+ */
+export function lateOf({ srs, mistakes }: { srs: Record<string, SrsCard>; mistakes: Record<string, SrsCard> }, words: readonly string[], taught: number, day: string): number {
+  return taught + [...words.map((k) => srs[k]), ...dueMistakes(mistakes, day).map((k) => mistakes[k])].filter((c) => dayNumber(day) - dayNumber(c.due) >= LATE_DAYS).length;
+}
+
+/**
+ * Whether a review comes before the next lesson: `waiting` as counted by waitingFor, after `run` reviews in a row,
+ * `late` as counted by lateOf. Right after one it is the lesson's turn, unless what is due is falling behind or piling up.
+ */
+export const needsReview = (waiting: number, run: number, late: number): boolean => (run === 0 ? waiting >= REVIEW_AT : run < REVIEWS_IN_A_ROW && (waiting >= PILE || (waiting >= HEAP && late >= LATE_AT)));
 
 /** The words whose day has not come, the soonest first, without those written like one that is due. */
 export function comingWords(srs: Record<string, SrsCard>, day: string, known: (key: string) => boolean = () => true): string[] {
@@ -161,10 +177,12 @@ export function reviewPlan({ words, mistakes, taught, added }: Load): ReviewPlan
 /**
  * New words a lesson's session teaches: fewer the more old ones are due, so those still fit. In a lesson learned part
  * by part: four of its words first, then three before each of its texts and before its exercises, where old words are
- * asked on boards and take less time; none among the learner's own sentences.
+ * asked on boards and take less time; none among the learner's own sentences. With `real` people to hear in a part of
+ * their own, as in A1, the conversation and they have four each: a beginner knows hardly a word of what is said.
  */
-export function newPlaces(part: LessonPart | null, due: number): number {
+export function newPlaces(part: LessonPart | null, due: number, real = false): number {
   if (part === null) return due <= 9 ? NEW_PER_SESSION : due <= 11 ? 3 : 2;
   if (part === "words") return due <= 9 ? NEW_PER_SESSION : 3;
-  return part === "own" ? 0 : 3;
+  if (part === "own") return 0;
+  return real && part !== "read" ? NEW_PER_SESSION : 3;
 }

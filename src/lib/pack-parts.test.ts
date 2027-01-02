@@ -59,9 +59,10 @@ describe("what a lesson's short sessions are made of", () => {
   });
 
   it("has the five words from the bank, with their sound, meaning and example", () => {
-    expect(p.extra.hear.map((w) => w.w)).toEqual(parts.words.hear);
+    expect(p.extra.talk.map((w) => w.w)).toEqual(parts.words.talk ?? []);
+    expect(p.extra.hear.map((w) => w.w)).toEqual(parts.words.hear ?? []);
     expect(p.extra.read.map((w) => w.w)).toEqual(parts.words.read);
-    for (const w of [...p.extra.hear, ...p.extra.read]) expect([w.vi, w.ipa, w.ex].every(Boolean), w.w).toBe(true);
+    for (const w of [...p.extra.talk, ...p.extra.hear, ...p.extra.read]) expect([w.vi, w.ipa, w.ex].every(Boolean), w.w).toBe(true);
   });
 
   it("explains words that go together in one, and every such phrase stands in a text", () => {

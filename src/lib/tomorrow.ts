@@ -1,5 +1,5 @@
 import { BUNCH, type Bunch } from "./bunch";
-import { asksAnything, dueMistakes, dueWords, NAMED, needsReview, reviewPlan, sureOf, waitingFor } from "./due";
+import { asksAnything, dueMistakes, dueWords, lateOf, NAMED, needsReview, reviewPlan, sureOf, waitingFor } from "./due";
 import type { StudyStep } from "./learn-path";
 import { freshWords } from "./new-words";
 import { comingOf, type Coming } from "./part-text";
@@ -67,7 +67,7 @@ export function tomorrowOf({ state, book, study, pack, today, waiting, missing, 
       : null;
   const load = { words: words.length, mistakes: dueMistakes(state.mistakes, day).length, taught: taught.length, added: added.length };
   const waits = waitingFor(load);
-  const reviewFirst = needsReview(waits, state.reviews.run);
+  const reviewFirst = needsReview(waits, state.reviews.run, lateOf(state, words.map((x) => x.key), load.taught, day));
   const coming = ahead(reviewFirst, waits);
   const bunch = coming?.now ? { count: Math.min(BUNCH, coming.words.length), topic: coming.topic.title, words: coming.words.slice(0, NAMED).map((x) => x.w) } : null;
   if (!reviewFirst && bunch) return { kind: "bunch", again: [], more: 0, mistakes: 0, fresh: [], added: 0, next: null, bunch };

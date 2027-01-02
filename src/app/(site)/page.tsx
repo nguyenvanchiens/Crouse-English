@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Học hết các khóa thì mình đạt được C1 không?",
-    a: `Chỉ học trên trang thì chưa đủ. Học đều hết 5 cấp, bạn gặp khoảng 3.000–4.000 từ hay dùng và hiểu phần lớn chữ trong một đề C1, mất khoảng ${LEVEL_HOURS} giờ mỗi cấp. Cambridge English ước tính cần khoảng 700–800 giờ, tính từ đầu, để đạt C1. Phần còn lại là nghe, đọc nhiều, tập nói với người thật và nhờ người sửa bài viết. Trang của từng cấp chỉ rõ nên làm thêm gì.`,
+    a: `Chỉ học trên trang thì chưa đủ. Học đều hết 5 cấp, bạn gặp khoảng 2.500–3.300 từ hay dùng và hiểu phần lớn chữ trong một đề C1, mất khoảng ${LEVEL_HOURS} giờ mỗi cấp. Cambridge English ước tính cần khoảng 700–800 giờ, tính từ đầu, để đạt C1. Phần còn lại là nghe, đọc nhiều, tập nói với người thật và nhờ người sửa bài viết. Trang của từng cấp chỉ rõ nên làm thêm gì.`,
   },
 ];
 

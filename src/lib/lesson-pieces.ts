@@ -29,7 +29,7 @@ export function coursePieces(course: Course): Piece[] {
     const heard = { talk: parts.talk, hear: parts.hear ?? realAfter(course, lesson) };
     return (["talk", "hear"] as const).flatMap((of) => {
       const { scene, asks = [] } = heard[of] ?? {};
-      return scene ? asks.map((ask): Piece => ({ lesson: lesson.slug, title: lesson.title, of, scene: cutScene(scene, ask), exercise: ask.exercise })) : [];
+      return scene ? asks.map((ask): Piece => ({ lesson: lesson.slug, title: lesson.title, of, ...(of === "hear" && parts.hear ? { apart: true as const } : {}), scene: cutScene(scene, ask), exercise: ask.exercise })) : [];
     });
   });
 }

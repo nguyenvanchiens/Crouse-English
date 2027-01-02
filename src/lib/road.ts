@@ -20,9 +20,9 @@ export const USUAL: Pace = 3;
 
 /** The days a level takes at each pace, from the end of the one before to its test passed, as tools/learner-sim/whole.ts finds them. */
 export const DAYS: Record<Pace, Record<Level, number>> = {
-  2: { A1: 204, A2: 270, B1: 265, B2: 258, C1: 244 },
-  3: { A1: 149, A2: 202, B1: 216, B2: 214, C1: 193 },
-  4: { A1: 106, A2: 180, B1: 182, B2: 177, C1: 155 },
+  2: { A1: 192, A2: 222, B1: 222, B2: 234, C1: 200 },
+  3: { A1: 136, A2: 150, B1: 154, B2: 167, C1: 152 },
+  4: { A1: 104, A2: 142, B1: 137, B2: 139, C1: 120 },
 };
 
 /** The short sessions a lesson is made of. */

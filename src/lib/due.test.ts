@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asksAnything, comingWords, dueMistakes, dueWords, HEAP, needsReview, reviewPlan, TAUGHT_AT_ONCE, waitingFor, type Load } from "./due";
+import { asksAnything, comingWords, dueMistakes, dueWords, HEAP, lateOf, needsReview, reviewPlan, TAUGHT_AT_ONCE, waitingFor, type Load } from "./due";
 import type { SrsCard } from "./progress-core";
 
 const DAY = "2026-12-23";
@@ -78,36 +78,43 @@ describe("the mistakes due on a day", () => {
 });
 
 describe("when old things come before a new lesson", () => {
-  it("from twenty-two due; again at once only while a heap is left, and never five times running", () => {
-    expect(needsReview(21, 0)).toBe(false);
-    expect(needsReview(22, 0)).toBe(true);
-    expect(needsReview(31, 1)).toBe(false);
-    expect(needsReview(32, 1)).toBe(true);
-    expect(needsReview(31, 3)).toBe(false);
-    expect(needsReview(32, 3)).toBe(true);
-    expect(needsReview(500, 4)).toBe(false);
-    expect(needsReview(500, 7)).toBe(false);
+  it("from twenty-two due; again at once only from a heap with eight things days late, or from a pile, and never five times running", () => {
+    expect(needsReview(21, 0, 9)).toBe(false);
+    expect(needsReview(22, 0, 0)).toBe(true);
+    expect(needsReview(45, 1, 7)).toBe(false);
+    expect(needsReview(31, 1, 8)).toBe(false);
+    expect(needsReview(32, 1, 8)).toBe(true);
+    expect(needsReview(32, 3, 8)).toBe(true);
+    expect(needsReview(46, 1, 0)).toBe(true);
+    expect(needsReview(500, 4, 90)).toBe(false);
+  });
+
+  it("late is a word, or an exercise done wrong, two days or more past its day", () => {
+    const srs = cards([["a/today", 1, DAY], ["a/one", 1, "2026-12-22"], ["a/two", 1, "2026-12-21"], ["a/old", 4, "2026-11-01"]]);
+    expect(lateOf({ srs, mistakes: {} }, dueWords(srs, DAY), 0, DAY)).toBe(2);
+    const mistakes = cards([["m/one", 0, "2026-12-22"], ["m/two", 0, "2026-12-21"], ["m/coming", 1, "2026-12-30"]]);
+    expect(lateOf({ srs, mistakes }, dueWords(srs, DAY), 0, DAY)).toBe(3);
+    // those of full lessons never asked have no day: each of them counts
+    expect(lateOf({ srs, mistakes }, dueWords(srs, DAY), 30, DAY)).toBe(33);
   });
 
   it("words taught in full lessons and never asked count like those due", () => {
     const none = { words: 0, mistakes: 0, taught: 0, added: 0 };
-    const waits = (load: Partial<Load>, run: number) => needsReview(waitingFor({ ...none, ...load }), run);
+    const waits = (load: Partial<Load>, run: number) => needsReview(waitingFor({ ...none, ...load }), run, 0);
     expect(waits({ taught: 21 }, 0)).toBe(false);
     expect(waits({ taught: 22 }, 0)).toBe(true);
-    // who studies in full gets the second review they need as well
-    expect(waits({ taught: 31 }, 1)).toBe(false);
-    expect(waits({ taught: 32 }, 1)).toBe(true);
-    expect(waits({ words: 10, taught: 22 }, 1)).toBe(true);
+    expect(waits({ words: 10, taught: 12 }, 0)).toBe(true);
+    expect(waits({ words: 10, taught: 22 }, 1)).toBe(false);
     // the learner's own and their topics' wait for a free place, however many there are
-    expect(needsReview(waitingFor({ ...none, words: 21, added: 700 }), 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, words: 21, added: 700 }), 0, 0)).toBe(false);
   });
 
   it("a heap of mistakes counts for no more than one review asks of it", () => {
     const none = { words: 0, mistakes: 0, taught: 0, added: 0 };
-    expect(needsReview(waitingFor({ ...none, mistakes: 90 }), 0)).toBe(false);
-    expect(needsReview(waitingFor({ ...none, words: 17, mistakes: 90 }), 0)).toBe(false);
-    expect(needsReview(waitingFor({ ...none, words: 18, mistakes: 90 }), 0)).toBe(true);
-    expect(needsReview(waitingFor({ ...none, words: 18, mistakes: 3 }), 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, mistakes: 90 }), 0, 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, words: 17, mistakes: 90 }), 0, 0)).toBe(false);
+    expect(needsReview(waitingFor({ ...none, words: 18, mistakes: 90 }), 0, 0)).toBe(true);
+    expect(needsReview(waitingFor({ ...none, words: 18, mistakes: 3 }), 0, 0)).toBe(false);
   });
 });
 

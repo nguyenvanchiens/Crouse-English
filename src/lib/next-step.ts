@@ -1,7 +1,7 @@
 import type { Course } from "@/content/types";
 import { banksOf, topicsIn } from "./bank";
 import { bunchOf, type Bunch } from "./bunch";
-import { dueMistakes, dueWords, needsReview, reviewPlan, waitingFor, type ReviewPlan } from "./due";
+import { dueMistakes, dueWords, lateOf, needsReview, reviewPlan, waitingFor, type ReviewPlan } from "./due";
 import { currentLevel, lessonsOf, REVIEW_HREF, stepHref, studyStep, type StudyStep } from "./learn-path";
 import { customWordKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
 import { storyBefore, type ShelfCard } from "./stories";
@@ -53,14 +53,15 @@ export function nextStep(courses: Course[], state: ProgressState, today: string)
   const study = studyStep(courses, state);
   if (!study) return null;
   const { taught, added } = neverAsked(state, Object.fromEntries(courses.map((c) => [c.slug, spellings(c)])), currentLevel(courses, state)?.slug);
+  const due = dueWords(state.srs, today, knownWords(courses, state));
   const load = {
-    words: dueWords(state.srs, today, knownWords(courses, state)).length,
+    words: due.length,
     mistakes: dueMistakes(state.mistakes, today).length,
     taught: taught.length,
     added: added.length,
   };
   const waiting = waitingFor(load);
-  const reviewFirst = needsReview(waiting, state.reviews.run);
+  const reviewFirst = needsReview(waiting, state.reviews.run, lateOf(state, due, load.taught, today));
   const bunch = bunchOf({ courses, state, study, reviewFirst, waiting, banks: banksOf(courses) });
   return { reviewFirst, review: reviewPlan(load), study, bunch, story: reviewFirst || bunch?.now ? null : storyBefore(study, state, today, waiting) };
 }

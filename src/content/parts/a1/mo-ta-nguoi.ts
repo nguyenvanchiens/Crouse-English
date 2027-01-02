@@ -1,7 +1,7 @@
 import { askCard, frame, heard, listenQ, mc, parts, reply, statement } from "../../builders";
 
 export default parts({
-  words: { hear: ["look", "short"], read: ["long", "red", "little"] },
+  words: { talk: ["look", "short"], read: ["long", "red", "little"] },
   talk: {
     pieces: [
       { to: 4, ask: ["a1-n12-d1"] },

@@ -74,9 +74,9 @@ const askedWords = (items: Item[]) => items.flatMap(itemWords);
 describe("a lesson's conversation", () => {
   const items = build("talk");
 
-  it("opens with a board of old words, teaches three new ones, then is heard piece by piece and whole", () => {
+  it("opens with a board of old words, teaches four new ones, then is heard piece by piece and whole", () => {
     expect(items[0].kind).toBe("pairs");
-    expect(taught(items)).toEqual(["echo", "foxtrot", "golf"]);
+    expect(taught(items)).toEqual(["echo", "foxtrot", "golf", "hotel"]);
     const at = (k: Item["kind"]) => kinds(items).indexOf(k);
     expect(at("teach")).toBeLessThan(at("scene"));
     expect(items.flatMap((x) => (x.kind === "scene" ? [[x.from, x.to, x.exercise.id]] : []))).toEqual([[0, 5, "d1"], [5, 10, "d2"], [5, 10, "d3"]]);
@@ -85,7 +85,7 @@ describe("a lesson's conversation", () => {
     // then something is said to the learner, and the new words come back on the last board
     expect(asks(items).filter((id) => id.startsWith("p")).length).toBeGreaterThanOrEqual(1);
     const last = items.findLast((x) => x.kind === "pairs")!;
-    expect(itemWords(last)).toEqual(expect.arrayContaining(["echo", "foxtrot", "golf"].map((w) => vocabKey("c", w))));
+    expect(itemWords(last)).toEqual(expect.arrayContaining(["echo", "foxtrot", "golf", "hotel"].map((w) => vocabKey("c", w))));
   });
 
   it("does not play a piece again for a second question about it", () => {
@@ -277,7 +277,7 @@ describe("every part", () => {
     for (const part of PARTS) {
       const old = (due: number) => new Set(askedWords(build(part, due)).filter((k) => k.startsWith("d/"))).size;
       expect(old(5)).toBe(5);
-      expect(old(20)).toBeGreaterThanOrEqual(12);
+      expect(old(20)).toBeGreaterThanOrEqual(11);
       const boards = build(part, 20).filter((x) => x.kind === "pairs").flatMap(itemWords);
       expect(new Set(boards).size).toBe(boards.length);
     }
@@ -328,7 +328,7 @@ describe("for who cannot listen now", () => {
   it("a recorded one done wrong comes back as what it was, and can be read again", () => {
     const sound = { src: "/du-lieu/nghe/y.mp3", bytes: 9, from: 1, to: 3 };
     const wrong = (x: ReturnType<typeof reply>, more = {}) => ({ key: `c/${x.id}#exercise`, exercise: x, from: "Bài khác", ...more });
-    const back = (m: ReturnType<typeof wrong>) => buildPart(pack, "talk", ctx({}, { mistakes: [m] })).find((x) => x.kind === "exercise" && x.from === "Bài khác")!;
+    const back = (m: ReturnType<typeof wrong>) => buildPart(pack, "talk", ctx(cards(0, OWN), { mistakes: [m] })).find((x) => x.kind === "exercise" && x.from === "Bài khác")!;
     expect(back(wrong(reply("p9"), { sound }))).toMatchObject({ of: "reply", sound });
     const message = back(wrong({ ...reply("m9"), question: "Ai gọi?" }, { sound }));
     expect(message).toMatchObject({ of: "message", sound });
@@ -396,16 +396,19 @@ describe("the new words of a session", () => {
   });
   const names = (x: KeyedWord[]) => x.map((k) => k.word.w);
 
-  it("are four in the first session, three in the next ones, none among the learner's own words", () => {
+  it("are four before what is heard, three before the text, none among the learner's own words", () => {
     expect(names(freshWords(pack, "words", at(0, [])).own)).toEqual(OWN.slice(0, 4));
     expect(names(freshWords(pack, "words", at(10, [])).own)).toEqual(OWN.slice(0, 3));
-    expect(names(freshWords(pack, "talk", at(20, FOUR)).own)).toEqual(OWN.slice(4, 7));
+    expect(names(freshWords(pack, "talk", at(20, FOUR)).own)).toEqual(OWN.slice(4, 8));
+    // three where there are no real people to hear in a part of their own
+    const others = { ...pack.parts!, hear: undefined };
+    expect(names(freshWords({ ...pack, parts: others }, "talk", at(20, FOUR)).own)).toEqual(OWN.slice(4, 7));
     expect(freshWords(pack, "own", at(0, FOUR, 3))).toEqual({ own: [], extra: [], added: [] });
   });
 
   it("are the lesson's before those of the text, and the learner's added ones after both", () => {
     const hearing = freshWords(pack, "hear", at(5, OWN.slice(0, 6), 5));
-    expect([names(hearing.own), names(hearing.extra), names(hearing.added)]).toEqual([OWN.slice(6), ["quebec"], []]);
+    expect([names(hearing.own), names(hearing.extra), names(hearing.added)]).toEqual([OWN.slice(6), ["quebec", "romeo"], []]);
     const reading = freshWords(pack, "read", at(5, [...OWN, "quebec", "romeo", "sierra"], 5));
     expect([names(reading.own), names(reading.extra), names(reading.added)]).toEqual([[], ["tango", "uniform"], ["olde30"]]);
     // one that the part before had no place for comes after them

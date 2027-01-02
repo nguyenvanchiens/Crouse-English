@@ -6,7 +6,7 @@ import { courseStanding, coursePath, currentLevel, isCovered, lessonNeeds, lesso
 import { BUNCH_HREF, knownWords, nextStep, practiceStart, topicsHref } from "./next-step";
 import { TAUGHT_AT_ONCE } from "./due";
 import { MARKS_OF, PARTS } from "./part-marks";
-import { applyCompleteLesson, applyFinishSession, applyPlacement, customWordKey, emptyState, lessonKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
+import { addDays, applyCompleteLesson, applyFinishSession, applyPlacement, customWordKey, emptyState, lessonKey, topicKey, vocabKey, type ProgressState } from "./progress-core";
 import { asWhole } from "./test-whole";
 
 const TODAY = "2026-12-23";
@@ -523,12 +523,17 @@ describe("old things first", () => {
     expect(nextStep(all, one, TODAY)!.review.added).toBe(0);
   });
 
-  it("never more than four in a row", () => {
+  it("two in a row only when many are days late or very many wait, and never five", () => {
     const run = (n: number, r: number) => nextStep(all, { ...due(n), reviews: { n: r, best: 90, at: "2026-12-22T00:00:00.000Z", run: r } }, TODAY)!.reviewFirst;
-    expect(run(31, 1)).toBe(false);
-    expect(run(32, 1)).toBe(true);
-    expect(run(130, 3)).toBe(true);
+    expect(run(130, 0)).toBe(true);
+    expect(run(45, 1)).toBe(false);
+    expect(run(46, 1)).toBe(true);
     expect(run(130, 4)).toBe(false);
+    const late = (n: number, r: number) => nextStep(all, { ...due(n), srs: Object.fromEntries(Object.entries(due(n).srs).map(([k, c], i) => [k, i < 8 ? { ...c, due: addDays(TODAY, -3) } : c])), reviews: { n: r, best: 90, at: "2026-12-22T00:00:00.000Z", run: r } }, TODAY)!.reviewFirst;
+    expect(late(31, 1)).toBe(false);
+    expect(late(32, 1)).toBe(true);
+    expect(late(130, 3)).toBe(true);
+    expect(late(130, 4)).toBe(false);
   });
 
   it("words no course teaches any more do not count, the learner's own do", () => {

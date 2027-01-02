@@ -18,13 +18,14 @@ import type { KeyedWord } from "./word-book";
  *   read  its reading text, questions about it, exercises
  *   own   two things to ask, some sentences about oneself to write, look at again and say
  * Each opens with a board of old words, teaches three new ones just before what follows, and matches them again at the
- * end. What is only good to have comes in while there is time for it. From B1 on, where a conversation, a text or a
- * message may take nearly all of it, so do that last board, a third one and an exercise: see Slot.
+ * end; four where a beginner is to hear people talk. What is only good to have comes in while there is time for it. In
+ * what A1 gives to hear, and from B1 on, where a conversation, a text or a message may take nearly all of it, so do that
+ * last board, a third one and an exercise: see Slot.
  */
 
 /**
  * Some screens in their place in the session. `want`: only if there is time, the lowest first. `gives`: there unless a
- * session of B1 or above is full without it; the lowest stays longest.
+ * session of B1 or above, or one of A1 to hear, is full without it; the lowest stays longest.
  */
 interface Slot {
   items: Item[];
@@ -164,5 +165,6 @@ export function buildPart(pack: PracticePack, part: Exclude<LessonPart, "words">
       ];
     },
   };
-  return inTime(of[part](parts), PACES[pack.level] ? FULL : Infinity);
+  const heardFirst = parts.hear !== undefined && (part === "talk" || part === "hear");
+  return inTime(of[part](parts), PACES[pack.level] || heardFirst ? FULL : Infinity);
 }
